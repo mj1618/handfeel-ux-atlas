@@ -88,5 +88,6 @@ One column, everything left-aligned. Heading, field and the most-read links fit 
 
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
 - [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md): Ask a question. The answer is on the left, the page it comes from is marked on the right.
+- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md) in Blog and news front pages: Each category has its own row with three chosen posts and a link to all.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.

@@ -51,6 +51,8 @@
   .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { color: var(--text); font-size: var(--fs-16); display: block; }
   .see .ui-dialog__body { padding: var(--sp-4); background: var(--bg); } .see .ui-segment { display: flex; margin-bottom: var(--sp-4); } .see .ui-segment > * { flex: 1; }
   @media (max-width: 980px) { .two { display: block; height: auto; } .two > * { overflow: visible; } .right { display: none; } .left { padding: var(--sp-4) var(--sp-4) 0; max-width: 640px; margin: 0 auto; } .left { display: flex; flex-direction: column; min-height: calc(100dvh - 56px); } .bar { display: flex; position: sticky; bottom: 0; margin-top: auto; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .top .w-only { display: none; } }
+  /* a line opens over the fields, never over the page it changes */
+  @media (min-width: 981px) { #sheet { --_from: -24px 0; inset: 60px auto 0 0; width: 460px; height: calc(100dvh - 60px); max-height: none; margin: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; } #sheet::backdrop { background: none; } #sheet .ui-dialog__head { padding: var(--sp-5) var(--sp-6) var(--sp-2) var(--sp-8); } #sheet .ui-dialog__body, #sheet .ui-dialog__foot { padding-inline: var(--sp-8); } }
 </style>
 </head>
 <body>
@@ -60,7 +62,8 @@
     <section><h2 class="ui-sr">Who and when</h2><div class="ui-fields">
       <div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a customer" id="custbox"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Find or add" aria-describedby="cust-h cust-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"></div></div><p class="ui-help" id="cust-h"></p><p class="ui-error" id="cust-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who this invoice is for.</span></p></div>
       <div class="ui-field is-half is-keep"><label class="ui-label" for="date">Invoice date</label><div class="ui-control" data-ui-date id="datebox"><input class="ui-input" id="date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
-      <div class="ui-field is-half is-keep"><label class="ui-label" for="terms">Pay within</label><span class="ui-select"><select id="terms"><option value="0">On receipt</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="45">45 days</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="terms">Pay within</label><span class="ui-select"><select id="terms"><option value="0">On receipt</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="x">Another date</option></select></span></div>
+      <div class="ui-field" id="due-f" hidden><label class="ui-label" for="due">Due date</label><div class="ui-control" data-ui-date id="duebox"><input class="ui-input" id="due"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
       <div class="ui-field is-half is-keep"><label class="ui-label" for="no">Number</label><input class="ui-input" id="no" autocomplete="off"></div>
       <div class="ui-field is-half is-keep"><label class="ui-label" for="ref">Their reference</label><input class="ui-input" id="ref" autocomplete="off" placeholder="Optional"></div>
       <p class="ui-error" id="no-e" style="grid-column:1/-1" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></section>
@@ -207,9 +210,9 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
     by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
     by('send-pdf').onclick = () => done('pdf');
     return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
-      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> for ${esc(c.name)}${s.due ? `, due ${day(i.due)}` : '. The deposit covers all of it'}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
       by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
-      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. ${s.due ? `Please pay by ${day(i.due)}.` : 'It is already paid in full.'}\n\n${US.name}`;
       ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
   }
   /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
@@ -236,7 +239,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
     by('s-done').onclick = () => { if (ok()) d.close(); };
     by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
     d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
-    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); const x = by(f ? 's-' + f.field : 's-' + field); x.focus(); x.select?.(); },
       picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
   }
   /* ---- this option: short fields at the left, what the customer gets at the right, always the same ---- */
@@ -260,16 +263,22 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   picks.attach((el, x, text) => sheet.picked(x, text));
   const openLine = (l) => sheet.open(l, `Line ${at(l) + 1} of ${inv.lines.length}`, 'qty');
   by('items').onclick = (e) => { const b = e.target.closest('button'), l = b && inv.lines.find((x) => x.id === +b.dataset.id); if (l) openLine(l); };
+  /* the page stays in reach while a line is open: a press on another line, or on Send, closes this one and goes there */
+  by('sheet').addEventListener('click', (e) => { if (e.target !== by('sheet') || innerWidth <= 980 || e.clientX < 460) return; const { clientX: x, clientY: y } = e; setTimeout(() => { if (!$('dialog[open]')) document.elementFromPoint(x, y)?.closest('[data-part], [data-look], [data-send]')?.click(); }, 0); });
   by('add').onclick = () => { const l = fresh(); inv.lines.push(l); sheet.open(l, 'New line'); };
 
   /* press a part of the page to get to its field */
-  by('view').addEventListener('click', (e) => { const p = e.target.closest('[data-part]'); if (!p || sent) return; const k = p.dataset.part; if (k === 'line') { const l = inv.lines.find((x) => x.id === +p.dataset.id); if (l) openLine(l); return; } const id = { customer: 'cust', no: 'no', date: 'date', due: 'terms', ref: 'ref', note: 'note', paid: 'dep-a', tax: '' }[k]; if (id) { by(id).focus(); by(id).select?.(); } });
+  by('view').addEventListener('click', (e) => { const p = e.target.closest('[data-part]'); if (!p || sent) return; const k = p.dataset.part; if (k === 'line') { const l = inv.lines.find((x) => x.id === +p.dataset.id); if (l) openLine(l); return; } const id = { customer: 'cust', no: 'no', date: 'date', due: byDate ? 'due' : 'terms', ref: 'ref', note: 'note', paid: 'dep-a', tax: '' }[k]; if (id) { by(id).focus(); by(id).select?.(); } });
 
   by('custbox').addEventListener('ui:change', ({ detail }) => { const ch = detail.chosen[0]; if (ch?.created) { CUSTOMERS.push({ id: ch.value, name: ch.label, who: 'Accounts payable', mail: '', addr: [], days: 14, owes: 0 }); customers(); } inv.cust = detail.value || ''; const c = customer(inv.cust); if (c) { setTerms(c.days); by('cust-e').hidden = true; by('cust').removeAttribute('aria-invalid'); } about(); changed('[data-part="customer"]'); });
   const about = () => { const c = customer(inv.cust); by('cust-h').textContent = !c ? '' : `${c.mail || 'No email address yet'}. Agreed terms: ${c.days} days.`; };
-  function setTerms(n) { inv.due = plus(inv.date, n); by('terms').value = String(n); }
-  by('terms').onchange = () => { setTerms(+by('terms').value); changed('[data-part="due"]'); };
-  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(inv.date); inv.date = detail.value; setTerms(+by('terms').value); changed('[data-part="date"]'); });
+  /* days for most, a date for the rest */
+  let byDate = false;
+  const terms = () => { by('terms').value = byDate ? 'x' : String(between(inv.date, inv.due)); by('due-f').hidden = !byDate; by('due').dataset.min = inv.date; by('duebox').uiSet(inv.due); };
+  function setTerms(n) { inv.due = plus(inv.date, n); byDate = !$(`#terms option[value="${n}"]`); terms(); }
+  by('terms').onchange = () => { if (by('terms').value === 'x') { byDate = true; terms(); by('due').focus(); by('due').select(); return; } setTerms(+by('terms').value); changed('[data-part="due"]'); };
+  by('duebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value || detail.value < inv.date) { by('duebox').uiSet(inv.due); return ui.toast('The due date cannot be before the invoice date', { kind: 'warn' }); } inv.due = detail.value; changed('[data-part="due"]'); });
+  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(inv.date); const n = between(inv.date, inv.due); inv.date = detail.value; if (byDate && inv.due >= inv.date) terms(); else setTerms(n); changed('[data-part="date"]'); });
   by('no').oninput = () => { inv.no = by('no').value.trim().toUpperCase(); changed('[data-part="no"]'); }; by('no').onchange = () => { by('no').value = inv.no; numberOk(); };
   function numberOk() { const t = !inv.no ? 'Every invoice needs a number. The next one is INV-2046.' : USED[inv.no] ? `${inv.no} is already used for ${USED[inv.no]}. The next free one is INV-2046.` : ''; by('no-e').hidden = !t; $('span', by('no-e')).textContent = t; t ? by('no').setAttribute('aria-invalid', true) : by('no').removeAttribute('aria-invalid'); return !t; }
   for (const f of ['ref', 'note']) by(f).oninput = () => { inv[f] = by(f).value; changed(`[data-part="${f}"]`); };
@@ -277,12 +286,12 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   by('dep').onchange = () => { by('dep-f').hidden = !by('dep').checked; deposit(); if (by('dep').checked) by('dep-a').focus(); }; by('dep-a').oninput = deposit; by('dep-a').onchange = () => { const max = sums({ ...inv, paid: [] }).total, n = Math.round(num(by('dep-a').value) * 100); if (n > max) ui.toast('The deposit is more than the total, so it was lowered', { kind: 'warn' }); if (!isNaN(n)) by('dep-a').value = cash(Math.min(n, max)); }; by('depbox').addEventListener('ui:change', deposit);
   by('see-b').onclick = () => ui.open('see');
 
-  function check() { let first = null; if (!inv.cust) { by('cust-e').hidden = false; by('cust').setAttribute('aria-invalid', true); first = by('cust'); } if (!numberOk()) first ??= by('no'); inv.lines.forEach((l) => { l.seen = true; }); const bad = inv.lines.filter((l) => fault(l)); by('line-e').hidden = inv.lines.length > 0 && !bad.length; $('span', by('line-e')).textContent = inv.lines.length ? `Fix ${plural(bad.length, 'line')} before sending.` : 'Add at least one line.'; items(); if (!by('line-e').hidden) first ??= bad.length ? $(`[data-id="${bad[0].id}"]`, by('items')) : by('add'); if (first) { first.focus(); first.scrollIntoView({ block: 'center' }); } return !first; }
+  function check() { let first = null; if (!inv.cust) { by('cust-e').hidden = false; by('cust').setAttribute('aria-invalid', true); first = by('cust'); } if (!numberOk()) first ??= by('no'); first ??= $$('#form [data-ui-date] input[aria-invalid="true"]').find((x) => x.offsetParent); inv.lines.forEach((l) => { l.seen = true; }); const bad = inv.lines.filter((l) => fault(l)); by('line-e').hidden = inv.lines.length > 0 && !bad.length; $('span', by('line-e')).textContent = inv.lines.length ? `Fix ${plural(bad.length, 'line')} before sending.` : 'Add at least one line.'; items(); if (!by('line-e').hidden) first ??= bad.length ? $(`[data-id="${bad[0].id}"]`, by('items')) : by('add'); if (first) { first.focus(); first.scrollIntoView({ block: 'center' }); } return !first; }
   const openSend = sender({ inv: () => inv, sent() { mark(true); }, undone() { mark(false); } });
   $$('[data-send]').forEach((b) => { b.onclick = () => { if (sent) return again(); if (check()) openSend(); }; }); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && !sent && !$('dialog[open]')) { e.preventDefault(); if (check()) openSend(); } });
   /* after sending: the fields give way to what happened, and to the one way to correct it */
   const again = () => { hush(); inv = blankInvoice(); inv.no = 'INV-2047'; look = 'pdf'; mark(false); fill(); by('cust').focus(); };
-  function mark(on) { sent = on; by('h1').textContent = on ? inv.no : 'New invoice'; by('stat').textContent = on ? 'Sent' : 'Draft'; by('stat').className = `ui-status${on ? ' ui-status--part' : ''}`; $$('[data-send]').forEach((b) => { b.textContent = on ? 'New invoice' : 'Review and send'; }); $$('section', by('form')).forEach((x) => { x.hidden = on; });
+  function mark(on) { sent = on; by('h1').textContent = on ? inv.no : 'New invoice'; by('stat').textContent = on ? 'Sent' : inv.replaces ? `Draft, replaces ${inv.replaces}` : 'Draft'; by('stat').className = `ui-status${on ? ' ui-status--part' : ''}`; $$('[data-send]').forEach((b) => { b.textContent = on ? 'New invoice' : 'Review and send'; }); $$('section', by('form')).forEach((x) => { x.hidden = on; });
     by('sentbox')?.remove(); if (!on) by('say').textContent = 'Saved'; else { const c = customer(inv.cust), s = sums(inv); by('say').textContent = '';
       by('form').insertAdjacentHTML('afterbegin', `<div class="ui-stack ui-stack--lg" id="sentbox"><div><p class="ui-muted" style="margin:0">${s.due ? 'To be paid by' : 'Already paid in full by'} ${esc(c.name)}</p><p class="big">${money(s.due)}</p><p class="ui-small ui-muted" style="margin:0">Due ${day(inv.due)}</p></div>
         <ol class="ui-timeline"><li class="is-now"><b>${c.mail ? `Sent to ${esc(c.mail)}` : 'PDF saved, marked as sent'}</b><time>Today, 2:41 pm</time></li>${inv.replaces ? `<li class="is-done"><span>${esc(inv.replaces)} cancelled by credit note CN-0118</span><time>Today, 2:41 pm</time></li>` : ''}${s.due ? `<li class="is-next"><span>Reminder, if it is still open</span><time>${day(plus(inv.due, 3))}</time></li>` : ''}</ol>
@@ -290,7 +299,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
       by('redo').onclick = () => { hush(); inv = { ...structuredClone(inv), no: 'INV-2047', replaces: inv.no }; mark(false); fill(); by('cust').focus(); ui.toast(`Draft ${inv.no} replaces ${inv.replaces}`); }; } }
 
   const customers = () => { const lb = $('.ui-listbox', by('custbox')); $$('.ui-option', lb).forEach((o) => o.remove()); lb.insertAdjacentHTML('afterbegin', customerOptions(inv.cust)); };
-  function fill() { customers(); by('custbox').uiSet(inv.cust || null); about(); by('datebox').uiSet(inv.date); by('terms').value = String(between(inv.date, inv.due)); by('no').value = inv.no; numberOk(); by('ref').value = inv.ref; by('note').value = inv.note; by('dep').checked = inv.paid.length > 0; by('dep-f').hidden = !inv.paid.length; by('dep-a').value = inv.paid.length ? cash(inv.paid[0].cents) : ''; by('line-e').hidden = true; items(); view(); }
+  function fill() { customers(); by('custbox').uiSet(inv.cust || null); about(); by('datebox').uiSet(inv.date); setTerms(between(inv.date, inv.due)); by('no').value = inv.no; numberOk(); by('ref').value = inv.ref; by('note').value = inv.note; by('dep').checked = inv.paid.length > 0; by('dep-f').hidden = !inv.paid.length; by('dep-a').value = inv.paid.length ? cash(inv.paid[0].cents) : ''; by('line-e').hidden = true; items(); view(); }
   document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; inv = s === 'empty' ? blankInvoice() : seed(); look = s === 'email' ? 'email' : s === 'payment-page' ? 'web' : 'pdf';
     if (s === 'errors') { inv = seed({ cust: 'mill', no: 'INV-2044', ref: '', paid: [], note: '' }); inv.due = plus(TODAY, 7); inv.lines = [lineOf('VISIT', 2), lineOf('MN-27', 'two', { qty: 'two' }), fresh({ name: 'Old printer taken away', qty: '1' })]; }
     if (s === 'many') { inv.lines = Array.from({ length: 32 }, (_, i) => { const x = LIST[(i * 7) % LIST.length]; return lineOf(x.code, 1 + (i * 5) % 9); }); }

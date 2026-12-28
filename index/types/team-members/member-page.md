@@ -85,6 +85,7 @@ The list first, with the search always in view, then the person as a page of its
 ## Also consider
 
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
+- [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 

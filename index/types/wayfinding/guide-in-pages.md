@@ -3,7 +3,7 @@
 
 One part per page, with a list of parts on top and the next part named at the end.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.
@@ -85,6 +85,7 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md): The page's headings stay beside the text, and the one you are reading is marked.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Tested by agents, not by people
 

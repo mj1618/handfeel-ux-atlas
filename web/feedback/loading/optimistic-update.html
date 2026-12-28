@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimistic update</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 904px; margin: 0 auto; padding: 32px 24px 24px; }
+  .panel .ui-card__head { position: sticky; top: 0; z-index: 2; min-height: 52px; padding: 0 12px 0 16px; align-items: end; justify-content: space-between; background: var(--surface); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+  .orders tbody tr { scroll-margin: 64px 0 12px; }
+  .panel .ui-tabs { background: none; gap: 24px; } .panel .ui-tab { height: 51px; font-size: var(--fs-16); }
+  #count { align-self: center; } #count.is-bad { color: var(--bad); }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) 160px auto; gap: 0 12px; align-items: end; padding: 14px 16px 16px; border-bottom: 1px solid var(--line); }
+  .add .ui-error { grid-column: 1 / -1; margin: 8px 0 0; }
+  .page { min-height: 392px; }
+  /* Every row always keeps room for its mark, so nothing moves when the mark comes or goes. */
+  .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 86px; } .orders th:nth-child(3) { width: 104px; } .orders th:nth-child(4) { width: 74px; } .orders th:nth-child(5) { width: 224px; } .orders th:nth-child(6) { width: 104px; }
+  .orders :is(td, th):first-child { padding-left: 16px; } .orders :is(td, th):last-child { padding-right: 16px; } .orders td { height: 45px; padding-block: 0; } .orders th { height: 38px; }
+  .orders tbody tr:last-child > * { border-bottom: 0; } .orders .who { max-width: 0; } .orders .no.is-new { color: var(--text-muted); }
+  .pack { display: inline-flex; vertical-align: middle; align-items: center; gap: 8px; } .pack__word { display: none; } .pack [aria-disabled="true"] { cursor: not-allowed; background: var(--surface-2); border-color: var(--line); }
+  .mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 28px; font-size: var(--fs-13); border-radius: var(--r-sm); }
+  .mark:focus { outline: 0; } .mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mark__say { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); white-space: nowrap; } .mark.is-bad .mark__say { color: var(--bad); font-weight: var(--fw-medium); margin-right: 4px; }
+  .mark__do { display: flex; gap: 6px; }
+  .people { margin: 0; } .people .ui-list__row { min-height: 49px; }
+  /* Sets how long the pretend server takes. Not part of the design. */
+  .demo { display: flex; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-13); } [data-preview] .demo { display: none; }
+  @media (max-width: 640px) {
+    main { padding: 16px 12px 24px; }
+    .add { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } .add .ui-field:first-child { grid-column: 1 / -1; } .add .ui-btn, #count { min-height: 44px; } .add .ui-error { margin: 0; }
+    .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 44px; }
+  }
+  /* Phone rows: name and total, then number and status, then Packed. The mark has the right side of the last two lines. */
+  @container ui-table (max-width: 640px) {
+    .orders.ui-table--reflow tbody tr, .orders.ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: auto auto minmax(0, 1fr); gap: 0 10px; padding: 11px 16px 8px; }
+    .orders.ui-table--reflow tbody tr > td { display: block; height: auto; padding: 0; margin: 0; max-width: none; text-align: left; font-size: var(--fs-13); }
+    .orders.ui-table--reflow tbody .who { grid-area: 1 / 1 / 2 / 4; margin-right: calc(var(--len) * 1ch + 8px); font-size: var(--fs-14); font-weight: var(--fw-medium); }
+    .orders.ui-table--reflow tbody .sum { grid-area: 1 / 3; text-align: right; font-size: var(--fs-14); }
+    .orders.ui-table--reflow tbody .no { grid-area: 2 / 1; line-height: 22px; color: var(--text-muted); } .orders.ui-table--reflow tbody .st { grid-area: 2 / 2; line-height: 22px; }
+    .orders.ui-table--reflow tbody .pk { grid-area: 3 / 1 / 4 / 3; } .orders.ui-table--reflow tbody .mk { grid-area: 2 / 3 / 4 / 4; align-self: start; }
+    .pack { min-height: 44px; } .pack__word { display: inline; }
+    .mark { flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 0; } .mark__say { min-height: 22px; } .mark.is-bad .mark__say { margin: 0; } .mark__do .ui-btn { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="ui-card panel" aria-label="Shop">
+  <div class="ui-card__head">
+    <div class="ui-tabs" role="tablist" aria-label="Page"><button type="button" class="ui-tab" role="tab" id="tab-orders" aria-controls="page-orders" aria-selected="true">Orders</button><button type="button" class="ui-tab" role="tab" id="tab-people" aria-controls="page-people" aria-selected="false">Customers</button></div>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="count" hidden></button>
+  </div>
+  <div class="page" id="page-orders">
+    <form class="add" id="add" novalidate>
+      <div class="ui-field"><label class="ui-label" for="who">Customer</label><input class="ui-input" id="who" autocomplete="off" maxlength="80"></div>
+      <div class="ui-field"><label class="ui-label" for="sum">Total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off"></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg">Add order</button>
+      <p class="ui-error" id="wrong" hidden></p>
+    </form>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><caption class="ui-sr">Orders, newest first</caption><thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col">Packed</th><th scope="col"><span class="ui-sr">Not saved yet</span></th><th scope="col" class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+  <div class="page" id="page-people" hidden><ul class="ui-list people" id="people"></ul></div>
+</section>
+<!-- handfeel:component:end -->
+<div class="demo"><span id="demo-l">Demo: play it again with a wait of</span><span class="ui-segment" role="group" aria-labelledby="demo-l" id="demo"><button type="button" aria-pressed="false" value="200">0.2 s</button><button type="button" aria-pressed="false" value="2000">2 s</button><button type="button" aria-pressed="true" value="10000">10 s</button><button type="button" aria-pressed="false" value="fail">Fails</button></span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+
+/* ---- The same orders as in the other loading demos. The last value: is it packed? ---- */
+const ORDERS = [
+  ['#1046', 'Harbour Bakery', 'Unpaid', 420, false], ['#1045', 'Lakeside Property Management and Maintenance Services', 'Paid', 1280, true], ['#1044', 'Imogen Clarke', 'Paid', 64.5, true],
+  ['#1043', 'Northside Dental', 'Paid', 312, false], ['#1042', 'Malik Osei', 'Refunded', 89, true]];
+const dot = { Paid: 'ui-status--done', Unpaid: 'ui-status--warn', Refunded: 'ui-status--stopped' };
+
+/* ---- A pretend server ----
+   The change is on the screen at once. For one second nothing else shows. What did show stays for at least 500 ms. */
+const QUIET = 1000, STAY = 500;
+let speed = '10000', rows = [], next = 1047, ids = 0;
+const failing = () => speed === 'fail', takes = () => (failing() ? 2000 : +speed);
+const setSpeed = (v) => { speed = v; $$('#demo button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
+const thing = (r) => (r.no ? `Order ${r.no.slice(1)}` : `Order for ${r.who}`);
+
+/** kind: 'add' or 'pack'. ran: how much of the wait is already over. */
+function send(r, kind, { ran = 0 } = {}) {
+  let ms = takes(); const fails = failing();
+  if (ran >= QUIET && ms < 9000) ms += QUIET; else if (ms > QUIET && ms < QUIET + STAY) ms = QUIET + STAY;
+  r.timers?.forEach(clearTimeout); r.timers = []; r.kind = kind; r.why = false;
+  const after = (t, fn) => { if (!hf.preview) r.timers.push(setTimeout(fn, Math.max(0, t))); };
+  const wait = () => { r.state = 'saving'; draw(r); };
+  r.state = 'quiet'; if (ran >= QUIET) wait(); else if (ms > QUIET) after(QUIET - ran, wait);
+  after(ms - ran, () => { const seen = r.state === 'saving'; fails ? lost(r) : kept(r); if (fails) hf.announce(`${thing(r)} was not saved`); else if (seen) hf.announce(`${thing(r)} saved`); });
+  draw(r);
+}
+function kept(r) { r.no ??= `#${next++}`; r.state = ''; r.server = r.packed; draw(r); }
+function lost(r) { r.state = 'failed'; draw(r); }
+
+/* ---- One row. Only its own cells change, so focus and everything around it stay where they are. ---- */
+const rowEl = (r) => $(`#r${r.id}`);
+function make(r) {
+  const el = document.createElement('tr'); el.id = `r${r.id}`; el.style.setProperty('--len', ui.money(r.sum).length); const who = ui.escape(r.who);
+  el.innerHTML = `<td class="ui-num no" data-m="meta"></td><td class="ui-truncate who" data-m="title" title="${who}">${who}</td><td class="st" data-m="meta-end"><span class="ui-status ${dot[r.st]}">${r.st}</span></td><td class="pk" data-m="status"><label class="pack"><input class="ui-check" type="checkbox" aria-label="Packed, ${who}"><span class="pack__word" aria-hidden="true">Packed</span></label></td><td class="mk" data-m="status-end"><div class="mark" tabindex="-1"></div></td><td class="is-num sum" data-m="end">${ui.money(r.sum)}</td>`;
+  return el;
+}
+function draw(r) {
+  const el = rowEl(r); if (!el) return;
+  const no = $('.no', el), box = $('.ui-check', el), mark = $('.mark', el), had = mark.contains(document.activeElement);
+  no.textContent = r.no ?? 'New'; no.classList.toggle('is-new', !r.no);
+  box.checked = r.packed; r.no ? box.removeAttribute('aria-disabled') : box.setAttribute('aria-disabled', 'true');
+  const failed = r.state === 'failed', back = r.kind === 'add' ? 'Remove' : 'Undo', name = ui.escape(thing(r)), wait = 'Save it before packing';
+  mark.classList.toggle('is-bad', failed);
+  mark.innerHTML = failed ? `<span class="mark__say">${r.why ? 'Save first' : 'Not saved'}</span><span class="mark__do"><button type="button" class="ui-btn ui-btn--sm" data-retry aria-label="Try again, ${name}">Try again</button><button type="button" class="ui-btn ui-btn--sm" data-back aria-label="${back}, ${name}">${back}</button></span>`
+    : r.why ? `<span class="mark__say">Pack it once it is saved</span>` : r.state === 'saving' ? `<span class="mark__say">${ui.icon('clock', 'sm')}Saving</span>` : '';
+  if (had) (mark.innerHTML ? mark : box).focus({ preventScroll: true }); // the button under the focus is gone: stay in the row, never on an empty space
+  count();
+}
+
+/* ---- The count that follows along: to other pages, and on this page when a row that failed is scrolled out of sight. ---- */
+const hidden = (r) => { const b = rowEl(r)?.getBoundingClientRect(); return !!b && (b.bottom < 72 || b.top > innerHeight - 20); };
+function count() {
+  const here = !$('#page-orders').hidden, lostOnes = rows.filter((r) => r.state === 'failed'), bad = lostOnes.length, on = rows.filter((r) => r.state === 'saving').length, el = $('#count');
+  el.hidden = here ? !lostOnes.some(hidden) : !(bad || on); el.classList.toggle('is-bad', !!bad);
+  const label = bad ? `${bad} not saved` : `${on} saving`; if (el.textContent === label) return;
+  el.innerHTML = `${ui.icon(bad ? 'alert' : 'clock', 'sm')}${label}`;
+  el.setAttribute('aria-label', `${label}, show in Orders`);
+}
+const go = (page) => $(`#tab-${page}`).click();
+document.addEventListener('ui:change', () => count()); addEventListener('scroll', () => count(), { passive: true }); addEventListener('resize', () => count());
+$('#count').addEventListener('click', () => { const r = rows.find((x) => x.state === 'failed' && !$('#page-orders').hidden && hidden(x)) ?? rows.find((x) => x.state === 'failed') ?? rows.find((x) => x.state === 'saving'); go('orders'); count(); if (r) { const el = rowEl(r); el.scrollIntoView({ block: 'nearest' }); ($('[data-retry]', el) ?? $('.mark', el)).focus({ preventScroll: true }); } });
+
+/* ---- Add an order ---- */
+function add(who, sum, o) { const r = { id: ++ids, who, sum, st: 'Unpaid', packed: false, server: false }; rows.unshift(r); $('#rows').prepend(make(r)); o ? send(r, 'add', o) : send(r, 'add'); return r; }
+const wrong = (field, text) => { $$('#who, #sum').forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }); $('#wrong').hidden = !text; $('#wrong').innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; if (field) { field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', 'wrong'); field.focus({ preventScroll: true }); hf.announce(text); } };
+let added = -1000, took = -1000;
+$('#add').addEventListener('submit', (e) => {
+  e.preventDefault(); if (performance.now() - Math.max(added, took) < 500) return $('#who').focus({ preventScroll: true }); // the second press of a double press, here or on Remove when the page got shorter
+  const who = $('#who').value.trim(), sum = Number($('#sum').value.replace(/[$,\s]/g, ''));
+  if (!who) return wrong($('#who'), 'Enter a customer');
+  if (!(sum > 0)) return wrong($('#sum'), 'Enter a total, such as 138.00');
+  if (sum >= 1e6) return wrong($('#sum'), 'Enter a total below $1,000,000');
+  added = performance.now(); wrong(); add(who, sum); hf.announce(`Order for ${who} added`); e.target.reset(); $('#who').focus({ preventScroll: true });
+});
+$('#add').addEventListener('input', () => { if (!$('#wrong').hidden) wrong(); });
+
+/* ---- Presses in a row ---- */
+const rowOf = (el) => rows.find((r) => `r${r.id}` === el.closest('tr')?.id);
+$('#rows').addEventListener('click', (e) => {
+  const r = rowOf(e.target); if (!r) return;
+  if (e.target.matches('.ui-check')) {
+    if (performance.now() - took < 500) return e.preventDefault(); // the second press of a double press on Undo
+    if (!r.no) { e.preventDefault(); r.why = true; hf.announce('You can pack it once it is saved'); return setTimeout(draw, 0, r); }
+    r.packed = e.target.checked;
+    if (r.state === 'failed' && r.packed === r.server) { r.state = ''; draw(r); return hf.announce('Change undone'); } // back to what the server has: nothing to send
+    return send(r, 'pack');
+  }
+  if (e.target.closest('[data-retry]')) { if (failing()) setSpeed('2000'); return send(r, r.kind, { ran: QUIET }); } // a press needs an answer at once, so no quiet second here
+  if (e.target.closest('[data-back]')) {
+    if (performance.now() - took < 500) return; took = performance.now(); // the rows move up, so a double press must not take the next one too
+    if (r.kind === 'pack') { r.packed = r.server; r.state = ''; draw(r); return hf.announce('Change undone'); }
+    const at = rows.indexOf(r); rows.splice(at, 1); rowEl(r).remove(); count();
+    const other = rows.find((x) => x.state === 'failed'); (other ? $('[data-retry]', rowEl(other)) : $('#who')).focus({ preventScroll: true });
+    ui.toast(`Order for ${r.who} removed`, { action: 'Undo', onAction() { rows.splice(at, 0, r); const el = make(r), below = rows[at + 1]; below ? rowEl(below).before(el) : $('#rows').append(el); draw(r); $('[data-retry]', el).focus({ preventScroll: true }); } });
+  }
+});
+
+$('#people').innerHTML = [...ORDERS.map((o) => o[1]), 'Greenway Cycles', 'Priya Shah'].sort().map((n) => `<li><div class="ui-list__row"><span class="ui-truncate">${n}</span></div></li>`).join('');
+
+/* The demo plays the common case: somebody has just added an order. */
+function start() {
+  rows.forEach((r) => r.timers?.forEach(clearTimeout)); next = 1047; wrong(); $('#add').reset();
+  rows = ORDERS.map(([no, who, st, sum, packed]) => ({ id: ++ids, no, who, st, sum, packed, server: packed })); $('#rows').replaceChildren(...rows.map(make)); rows.forEach(draw);
+}
+$('#demo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; setSpeed(b.value); go('orders'); start(); add('Priya Shah', 138); });
+const fail = (r, kind) => { r.kind = kind; r.timers?.forEach(clearTimeout); lost(r); };
+start();
+const priya = add('Priya Shah', 138, { ran: QUIET });
+if (ui.state === 'saved') { priya.timers.forEach(clearTimeout); kept(priya); setSpeed('200'); }
+else if (['not-saved', 'several', 'elsewhere'].includes(ui.state)) {
+  setSpeed('fail'); fail(priya, 'add');
+  if (ui.state === 'several') { setSpeed('10000'); add('Bayside Florist and Gift Hampers', 96.4, { ran: QUIET }); const r = rows.find((x) => x.no === '#1043'); r.packed = true; fail(r, 'pack'); }
+  if (ui.state === 'elsewhere') addEventListener('load', () => setTimeout(() => { go('people'); count(); }));
+}
+</script>
+</body>
+</html>

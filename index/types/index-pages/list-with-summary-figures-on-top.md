@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The page opens with "Open orders" pressed: rows and figure say the same.
 2. Press "Not paid $9,320". 14 rows stay, the largest debt first, and the total under them is $9,320.00.
-3. Tick two. The bar says "2 selected, $3,790.00 owing". Press "Record payment".
+3. Tick two. The bar says "2 selected, $3,790.00 owing" with Record payment, Change state and Assign to. Press "Record payment"; it is only there when a ticked record owes something.
 4. The figure drops to $5,530 and 12 orders at once. The two rows stay until you press "Tidy up".
 5. Press the figure again to let go: all 1,240 orders.
 
@@ -47,6 +47,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
+- A record is late from the day after its date until it has left, packed or not.
+- The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -56,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No permission: 48, 8, 9, 7, 14 with "orders" under them.
 - Loading: the strip keeps its height with grey bars, so the rows do not jump.
 - Nothing yet: a picture, one sentence on what belongs here, one button "Add the first order". Search, filters and the top button are gone.
-- Nothing matches: "No job matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
+- Nothing matches: "No order matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
 - Not allowed: a lock, "You cannot see orders yet", who can change that, and a button that asks them.
 - Not loaded: a message in place of the rows with "Try again", then grey rows. Never the empty state.
 - A field you may not see (the total): the column is left out everywhere, sorting and filters included, and one line says so.
@@ -72,7 +74,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The strip scrolls sideways, two and a half figures wide and about 90 px high; the pressed one moves to the middle. Rows are cards with the total and "Not paid" at the right. The total stands under the last card. The bar for ticked rows is at the bottom.
+The strip scrolls sideways, two and a half figures wide and about 90 px high; the pressed one moves to the middle. Rows are cards with the total and "Not paid" at the right. The total stands under the last card. The bar for ticked rows is at the bottom, in two lines: the sum, then the actions.
 
 ## Accessibility
 

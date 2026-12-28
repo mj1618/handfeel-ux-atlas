@@ -42,7 +42,9 @@
   .row-hits { min-height: 60px; }
   .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
   .more { justify-self: start; }
+  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } }
   .ui-tabbar > a { position: relative; } .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 10px); }
+  .task__main, .ui-two { overflow-wrap: anywhere; }
   .asks { color: var(--text) !important; font-weight: var(--fw-medium); }
   .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; max-width: 720px; } .ask p { margin: 0; } .ask ul { flex-basis: 100%; }
   .ui-list > li > .ask { padding: 0 0 var(--sp-3) 36px; margin-top: calc(var(--sp-1) * -1); } .ui-list > li.has-ask > .ui-list__row { border-bottom: 0; } .ui-list > li.has-ask { border-bottom: 1px solid var(--line); }
@@ -59,7 +61,7 @@
   .step__body { display: grid; gap: var(--sp-4); padding: 0 var(--sp-5) var(--sp-5) 52px; } .step__body p { margin: 0; max-width: 56ch; } .step__foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   .step__time { flex: none; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
   .pair { display: grid; grid-template-columns: 140px 140px; gap: var(--sp-4); }
-  .side .task { align-items: start; padding: 10px 0; } .side .task__end { flex-direction: column; align-items: end; }
+  .side .task { align-items: start; padding: 10px 0; } @media (min-width: 1081px) { .side .task__end { flex-direction: column; align-items: end; } }
   @media (max-width: 1080px) { .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .step__body { padding: 0 var(--sp-4) var(--sp-5); } .step__foot .ui-btn { flex: 1 1 100%; } .pair { grid-template-columns: 1fr 1fr; } .step__time { display: none; } .guide { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } }
 </style>
@@ -82,7 +84,7 @@
 <div class="ui-menu" id="companies" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Brightwell</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Brightwell Print</span></button></div>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Brightwell</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><nav aria-label="All places" data-nav></nav></div></dialog>
 <div class="ui-menu ui-menu--sheet" id="ask" popover><div class="ui-menu__label">Who should do this?</div><button class="ui-menu__item" data-ask="dele"><span>Dele Okonjo, accounts</span></button><button class="ui-menu__item" data-ask="ruben"><span>Ruben Achterberg, operations</span></button></div>
-<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search projects, customers, people, files" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search everything" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
 <script>
   /* ---- Brightwell, a company of 30 with six projects. The same day, records and tasks in every option of this type. ---- */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -181,10 +183,10 @@
   let seq = 0, shown = '';
   function draw(moveFocus) {
     const [r, id] = location.hash.slice(1).split('/'), key = ROUTES[r] && (r !== 'area' || AREAS[id]) && (r !== 'item' || ITEMS[id]) ? r : 'home';
-    const f = document.activeElement?.dataset?.f, [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
+    const f = document.activeElement?.dataset?.f, inside = page.contains(document.activeElement), [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
     document.title = `${title}, Brightwell`; $$('[data-title]').forEach((e) => { e.textContent = title; });
     nav(key, id); HOME.after && key === 'home' && HOME.after();
-    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`))?.focus({ preventScroll: true });
+    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`) || $('h1', page))?.focus({ preventScroll: true }); else if (inside) $('h1', page)?.focus({ preventScroll: true });
     shown = location.hash;
   }
   function nav(key, id) {
@@ -253,7 +255,7 @@
     away: () => { away = true; ui.toast('The guide is in the menu now', { action: 'Undo', onAction() { away = false; draw(); } }); },
     back: () => { away = false; location.hash = 'home'; }, steps: () => { away = 'show'; },
   });
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; held.invoices = b.dataset.ask; openStep = next().id === 'invoices' ? null : next().id; draw(); ui.say(`${first(held.invoices)} was asked`); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; held.invoices = b.dataset.ask; openStep = next().id === 'invoices' ? null : next().id; draw(); ui.say(`${first(held.invoices)} was asked`); setTimeout(() => $('[data-f="st-invoices"]')?.focus({ preventScroll: true }), 30); });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-guide]')) { e.preventDefault(); away = false; $$('dialog[open]').forEach((d) => d.close()); if (['', '#home'].includes(location.hash)) draw(true); else location.hash = 'home'; } });
   HOME.nav = () => (away === true && done.size < STEPS.length ? `<li><a class="ui-nav__item" href="#home" data-guide>${icon('flag')}<span>Finish set-up</span><span class="ui-count">${done.size} of ${STEPS.length}</span></a></li>` : '');
   HOME.title = 'Home';

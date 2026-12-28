@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Button in the top bar on every page: ring that fills, "2 running". With nothing to tell it reads "Tasks"
 2. It opens a panel 420 px wide: title, Clear finished, groups, one line at the foot
-3. Groups in this order: Needs you, Running, Waiting, Finished
+3. Groups in this order: Needs you, Running, Waiting, Stopped, Finished
 4. Row: icon of the area, name, bar, "546 of 1,250 sent, about 3 minutes left", one button
 5. A job of a colleague has "Started by" and the name, and no Stop
 6. The page where a job began shows the same bar at its top, in place of the button
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Send December invoices. A toast says it started, and the button counts one more
 2. Go to any page. The button stays
 3. Open the panel to see all. Press a name to go to the page where that job belongs
-4. A job ends: a toast with the result and one button, and the tray says "1 finished"
+4. A job ends: a toast with the result and one button, the tray says "1 finished", and the list on its page shows the new status
 5. A job fails: the tray button says "1 failed" until somebody deals with it
 
 ## Behaviour

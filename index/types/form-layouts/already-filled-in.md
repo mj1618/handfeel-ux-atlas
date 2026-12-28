@@ -4,7 +4,7 @@
 The form is already filled in. You only check the few doubtful answers.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Repeat orders, uploads, emails and imported data
 - Avoid when: Little is known beforehand, or most guesses would be wrong
@@ -86,3 +86,12 @@ The same single column. Questions keep the quote above the answer. In the folded
 
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+
+## Tested by agents, not by people
+
+- Feel: Three real questions instead of a form. The quoted words make each one easy to judge.
+- Reached 8 of 10 goals, 3.6 presses on average, ease 5.6 of 7
+- Easy: Five presses from an email to a saved project, and nothing typed; Create project goes to the first open question instead of failing; Each answer can be opened again
+- Hard: A wrong answer among the eleven sure ones stays folded away; Of no use without something to read from
+- Still open: The way to a second record was not tried: the demo has one email
+- Verdict: ship-with-caveats

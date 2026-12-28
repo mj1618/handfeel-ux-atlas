@@ -29,8 +29,10 @@
   .err .lead { max-width: 52ch; }
   .err .acts { justify-content: center; width: 100%; }
   @media (max-width: 860px) { .err { padding-top: 72px; } }
+  #support .ui-dl > div { align-items: center; }
   /* Nothing in the menu works while the whole app is down. */
   .is-down :is([data-nav], .ui-navbar__end, .ui-topbar > button) { display: none; }
+  .is-down .ui-topbar { padding-inline: var(--sp-4); }
 </style>
 </head>
 <body>
@@ -47,7 +49,7 @@
 </main>
 <main class="ui-page ui-page--narrow" id="there" hidden></main>
 <dialog class="ui-dialog ui-dialog--sheet" id="support" aria-labelledby="support-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="support-t">Contact support</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>(08) 5550 0142</dd><button class="ui-btn ui-btn--sm" data-ui-copy="(08) 5550 0142" aria-label="Copy the phone number">Copy</button></div><div><dt>Email</dt><dd>support@harrow.example</dd><button class="ui-btn ui-btn--sm" data-ui-copy="support@harrow.example" aria-label="Copy the email address">Copy</button></div></dl><p class="fine" style="margin-top:12px">Weekdays, 8 am to 6 pm.</p></div></dialog>
+  <div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd><a class="ui-link" href="tel:+61855500142">(08) 5550 0142</a></dd><button class="ui-btn ui-btn--sm" data-ui-copy="(08) 5550 0142" aria-label="Copy the phone number">Copy</button></div><div><dt>Email</dt><dd><a class="ui-link" href="mailto:support@harrow.example">support@harrow.example</a></dd><button class="ui-btn ui-btn--sm" data-ui-copy="support@harrow.example" aria-label="Copy the email address">Copy</button></div><div id="support-ref"><dt>Reference</dt><dd class="ui-mono">H-2207</dd><button class="ui-btn ui-btn--sm" data-ui-copy="H-2207" aria-label="Copy the reference">Copy</button></div></dl><p class="fine" style="margin-top:12px">Weekdays, 8 am to 6 pm.</p></div></dialog>
 <script>
   /* ---- The rest of the app: small, but every link goes somewhere. The browser's Back returns here. ---- */
   const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], id = (s) => document.getElementById(s);
@@ -64,7 +66,7 @@
   const day = (t) => t.replace(/ \d{4}$/, '');
   const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
   const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
-  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
   const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
   const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
   const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
@@ -107,7 +109,7 @@
   const kind = CASES[ui.state] ? ui.state : 'not-found', c = CASES[kind];
   let tries = 0;
   document.body.classList.toggle('is-down', kind === 'maintenance');
-  id('title').textContent = c[0]; id('lead').textContent = c[1]; id('acts').innerHTML = c[2]; id('code').textContent = c[3];
+  id('title').textContent = c[0]; id('lead').textContent = c[1]; id('acts').innerHTML = c[2]; id('code').textContent = c[3]; if (kind !== 'server-error') id('support-ref').remove();
   errorTitle = `${c[0]}, Harrow Accounts`;
   function extraPage(path) {
     /* What the plain page cannot do: the form comes back empty. */

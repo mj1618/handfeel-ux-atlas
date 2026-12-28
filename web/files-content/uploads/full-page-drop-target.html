@@ -36,7 +36,7 @@
   .desk { user-select: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
   .ui-pagehead > nav { flex-basis: 100%; } .ui-pagehead > nav a, .nm a { display: inline-block; padding-block: 4px; } .bottom { display: none; }
   @media (hover: none), (max-width: 639px) { .desk { display: none; } }
-  @media (max-width: 639px) { .ui-pagehead__actions, .ui-pagehead > nav { display: none; } .ui-toasts { bottom: 84px; } .files td:first-child { width: auto; } .files tr.is-new { background: var(--wash-accent); } .files tr.is-new > td { background: none; } .files tr > td[data-m="meta"] { grid-column: 2; padding-left: 52px; } .files tr > td[data-m="title"] { grid-column: 2 / -1; padding-right: 48px; } .bottom:not([hidden]) { display: block; position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } }
+  @media (max-width: 639px) { .ui-pagehead__actions, .ui-pagehead > nav { display: none; } .ui-toasts { bottom: 84px; } .files td:first-child { width: auto; } .files tr.is-new { background: var(--wash-accent); } .files tr.is-new > td { background: none; } .files tr > td[data-m="meta"] { grid-column: 2; padding-left: 52px; } .files tr > td[data-m="title"] { grid-column: 2 / -1; padding-right: 48px; } .files .ui-two > small { white-space: normal; } .bottom:not([hidden]) { display: block; position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } }
 </style>
 </head>
 <body>
@@ -176,7 +176,7 @@ function add(list, into = here) {
   if (ok.length) follow({ ok, d, start: `Uploading ${plural(ok.length, 'file')} to ${d.name}${no ? `, ${no} refused` : ''}`, end: `${plural(ok.length, 'file')} uploaded to ${d.name}`, back() { ok.forEach(drop); d.files = d.files.filter((f) => !ok.includes(f)); } });
   else if (into !== here) ui.toast(list[0].note, { kind: 'bad' }); else ui.say(`${list[0].name} was not added. ${list[0].note}`);
 }
-$('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (!b) return; const f = folders[here].files.find((x) => x.id === +b.dataset.again); Object.assign(f, { part: 0, note: '' }); upload(f); draw(); $('[data-upload]').focus({ preventScroll: true }); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (!b) return; const f = folders[here].files.find((x) => x.id === +b.dataset.again); Object.assign(f, { part: 0, note: '' }); upload(f); draw(); $(`[data-key="m${f.id}"]`)?.focus({ preventScroll: true }); });
 onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; }; onChange = () => { folders[here].files.forEach((f) => { if (f.state === 'failed') f.note = f.why; }); draw(); arrived(); };
 /* Each file: Replace, and Remove (or Cancel upload while it is on its way). */
 let at = null; const goes = (f) => f.state === 'going' || f.state === 'waiting';

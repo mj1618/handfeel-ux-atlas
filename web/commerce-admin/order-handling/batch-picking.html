@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch picking list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  body { min-height: 100vh; }
+  .top { display: flex; align-items: center; gap: 8px 16px; padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 3; } .top h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); white-space: nowrap; } .top .ui-progress { flex: 1; max-width: 260px; } .top .end { margin-left: auto; }
+  .walk { min-height: calc(100vh - 48px); display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  .stops { border-right: 1px solid var(--line); padding: 20px 0 32px; } .stops h2, .cart h2 { margin: 0 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .stops h2 { padding: 0 24px; }
+  .stops ol { list-style: none; margin: 0; padding: 0; } .stops button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; width: 100%; align-items: center; min-height: 40px; padding: 6px 24px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .stops button:hover { background: var(--wash-1); } .stops button[aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); } .stops .is-done { color: var(--text-muted); } .stops b { font-variant-numeric: tabular-nums; }
+  .now { padding: 28px 40px 40px; min-width: 0; max-width: 940px; }
+  .take { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .shelf { display: grid; justify-items: center; padding: 10px 20px 14px; min-width: 116px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); } .shelf span { font-size: var(--fs-13); } .shelf b { font-size: 48px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.03em; }
+  .what { display: flex; gap: 20px; align-items: center; min-width: 0; } .what .pic { width: 92px; height: 92px; padding: 10px; stroke-width: 1.1; } .what h2 { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--fw-regular); } .what h2 b { display: block; font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .qty { text-align: right; } .qty span { display: block; color: var(--text-muted); } .qty b { font-size: 48px; line-height: 50px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .cart { padding: 20px 0; } .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .grid button, .grid .off { display: grid; grid-template-columns: 1fr auto; align-content: space-between; width: 100%; height: 76px; padding: 8px 10px; border-radius: var(--r-md); font: inherit; text-align: left; color: var(--text-muted); border: 1px solid var(--line); background: none; }
+  .grid button { border: 2px solid var(--accent); background: var(--surface); color: var(--text); cursor: pointer; } .grid .no { font-variant-numeric: tabular-nums; font-size: var(--fs-13); } .grid .plus { font-size: 24px; line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .grid small { grid-column: 1 / -1; font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--line-press); } .grid .is-short { border-color: var(--warn); } .grid .plus { white-space: nowrap; }
+  .acts { display: flex; gap: 8px; } .short { padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 12px; } .short p { margin: 0; } .short .ui-row { flex-wrap: wrap; gap: 12px; } .short .ui-stepper { width: 150px; }
+  .stopbtn { display: none; }
+  .start, .end-page { max-width: 640px; margin: 0 auto; padding: 48px 24px; } .start h2, .end-page h2 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .start > p, .end-page > p { margin: 6px 0 24px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .bad { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); } .bad li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .bad b { min-width: 54px; } .bad .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 900px) { .walk { grid-template-columns: minmax(0, 1fr); } .stops { display: none; } .stopbtn { display: inline-flex; } .now { padding: 20px 24px 120px; } }
+  @media (max-width: 640px) {
+    .top { padding: 8px 16px; } .top .ui-progress { max-width: none; } .top h1 span { display: none; } .now { padding: 16px 16px 120px; }
+    .take { grid-template-columns: auto 1fr; gap: 14px; padding-bottom: 16px; } .shelf { min-width: 104px; } .qty { grid-row: 1; grid-column: 2; } .what { grid-column: 1 / -1; gap: 14px; } .what .pic { width: 72px; height: 72px; padding: 8px; } .what h2 { font-size: 16px; line-height: 20px; } .what h2 b { font-size: 24px; line-height: 28px; }
+    .cart { padding: 14px 0; } .grid { gap: 6px; } .grid button, .grid .off { height: 62px; padding: 5px 7px; } .grid small { display: none; } .grid button { align-content: start; } .grid .plus { grid-column: 1 / -1; } .grid .is-short .plus { font-size: 15px; }
+    .acts { position: fixed; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); z-index: 4; } .acts #got { flex: 1; } .acts #back { padding-inline: 12px; } .acts #back span { display: none; } .ui-toasts { bottom: 84px; }
+    .start, .end-page { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="top" id="top"><h1><span>Picking </span><b id="howmany"></b></h1><progress class="ui-progress" id="prog" aria-label="Shelves done"></progress><span class="ui-num ui-muted" id="progt"></span><span class="end"><button class="ui-btn ui-btn--sm stopbtn" data-ui-dialog="all">All shelves</button></span></div>
+<div id="page"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="all" aria-labelledby="allt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="allt">All shelves</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body stops" style="padding:0;border:0;display:block"><ol id="allo"></ol></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 11:20 am. The same 90 orders in every option.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const ORDERS = (() => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => !['LMP-B', 'APR-N'].includes(c)), out = [];
+    // Placed Wed 23 to Mon 28 Dec; the shop was closed from Friday to Sunday
+    const NEEDS = { 27: 'address', 44: 'risk', 52: 'stock', 24: 'unpaid' }, COLLECT = { 5: -4, 16: -4, 25: 0, 38: 0, 49: null, 63: null, 80: null };
+    for (let i = 0; i < 90; i++) {
+      const late = i < 2, state = i in NEEDS ? 'needs' : i in COLLECT ? 'collect' : i >= 2 && i <= 21 ? 'sent' : 'pack';
+      const day = late ? -5 : i < 34 ? -4 : i < 42 ? -3 : i < 54 ? -2 : i < 72 ? -1 : 0, span = { '-5': 0, '-4': 2, '-3': 34, '-2': 42, '-1': 54, 0: 72 }[day], n = { '-5': 2, '-4': 32, '-3': 8, '-2': 12, '-1': 18, 0: 18 }[day];
+      const mins = day ? 480 + Math.floor((i - span) * 780 / n + rnd() * 24) : 330 + Math.floor((i - span) * 340 / n + rnd() * 15);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3, 4]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : day ? 0 : 1, express: rnd() < .12 && !(i in COLLECT), state, issue: NEEDS[i] ?? null, ready: COLLECT[i], lines, note: '' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: false, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: true, lines: { 'BWL-S': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', lines: { 'SOP-O': 6, 'TWL-H': 4 }, express: false }); set(4828, { name: 'Marcus Hall', street: 'Orchard Lane', lines: { 'MUG-O': 4, 'JUG-O': 1 } });
+    set(4845, { name: 'Dana Kirk', lines: { 'LMP-B': 2, 'THR-G': 2 }, express: true }); set(4853, { name: 'Ruth Castellano', lines: { 'LMP-B': 1, 'CSH-R': 2 } });
+    set(4826, { name: 'Tom Hargreaves', lines: { 'VAS-T': 1 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', lines: { 'TEA-3': 4, 'MUG-O': 12, 'TRY-O': 2 }, express: false });
+    const grace = { name: 'Grace Okonkwo', street: '14 Wattle Avenue', suburb: 'Fitzroy North', st: 'VIC', post: '3068', express: false };
+    set(4846, { ...grace, lines: { 'MUG-O': 2, 'CND-S': 1, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' }); set(4861, { ...grace, lines: { 'CSH-R': 2 } });
+    set(4834, { lines: { 'APR-N': 1, 'TEA-3': 1 }, express: false }); set(4849, { lines: { 'APR-N': 2 }, express: false });
+    set(4856, { name: 'Aroha Ngata', street: '27 Tinakori Road', suburb: 'Thorndon, Wellington', st: 'New Zealand', post: '6011', abroad: true, express: false, lines: { 'CND-L': 2 } });
+    set(4858, { name: 'Zoe Haddad', street: '8 Station Road', suburb: 'Fitzroy North', st: 'VIC', post: '3058' });
+    set(4847, { name: 'Nadia Rahman', lines: { 'CND-S': 2, 'VAS-T': 1 }, note: 'It is a gift. No prices in the box, please.' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)));
+      const goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.state === 'collect' ? 0 : o.abroad ? 24 : o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150) };
+    });
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 680;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
+
+// One cart, one box per order. The walk is sorted by shelf, and each shelf says which boxes get how many
+let size = 20, mode = 'walk', at = 0, run = [], stops = [], shortN = null;
+const queue = ORDERS.filter((o) => o.state === 'pack' && o.id !== 4831).sort((a, b) => (a.due > 0) - (b.due > 0) || (b.due < 0) - (a.due < 0) || b.express - a.express || a.id - b.id);
+function plan(n) {
+  run = queue.slice(0, n).map((o, i) => ({ box: i + 1, o })); const m = {};
+  run.forEach(({ box, o }) => o.lines.forEach((l) => { (m[l.code] ??= { code: l.code, to: [], state: 'open', put: new Set(), got: null }).to.push({ box, n: l.n, gets: l.n }); }));
+  return Object.values(m).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)) || a.code.localeCompare(b.code));
+}
+const sum = (s) => s.to.reduce((t, x) => t + x.n, 0), openAt = (from) => { for (let k = 0; k < stops.length; k++) { const i = (from + k) % stops.length; if (stops[i].state === 'open') return i; } return -1; };
+const missing = () => { const m = {}; stops.forEach((s) => s.to.forEach((t) => { if (t.gets < t.n) (m[t.box] ??= []).push(`${t.n - t.gets} × ${nameOf(s.code)}`); })); return m; };
+// Too few on the shelf: what is there goes to the boxes that were promised first
+function share(s, have) { let left = have; [...s.to].sort((a, b) => a.box - b.box).forEach((t) => { t.gets = Math.min(t.n, left); left -= t.gets; }); }
+const stopRow = (s, i) => `<li><button class="${s.state === 'done' ? 'is-done' : ''}" data-stop="${i}" ${i === at && mode === 'walk' ? 'aria-current="step"' : ''}><b>${shelfOf(s.code)}</b><span>${nameOf(s.code)}</span><span class="ui-num">${s.state === 'done' ? (s.got < sum(s) ? `${s.got} of ${sum(s)}` : ui.icon('check', 'sm')) : sum(s)}</span></button></li>`;
+function draw() {
+  const done = stops.filter((s) => s.state === 'done').length; by('top').hidden = mode === 'start'; by('top').style.display = mode === 'start' ? 'none' : ''; by('howmany').textContent = some(run.length, 'order'); by('prog').max = stops.length; by('prog').value = done; by('progt').textContent = `${done} of ${stops.length} done`;
+  by('allo').innerHTML = stops.map(stopRow).join('');
+  if (mode === 'start') {
+    const items = stops.reduce((t, s) => t + sum(s), 0);
+    by('page').innerHTML = `<main class="start"><h2>Pick for ${run.length} orders in one walk</h2><p>${stops.length} products, ${items} items, from shelf ${shelfOf(stops[0].code)} to ${shelfOf(stops.at(-1).code)}. The oldest orders come first.</p>
+      <div class="ui-stack ui-stack--lg"><div class="ui-field"><span class="ui-label" id="bl">Boxes on your cart</span><span class="ui-segment" style="justify-self:start;width:fit-content" role="group" aria-labelledby="bl" id="size">${[10, 20, 30].map((n) => `<button data-n="${n}" aria-pressed="${n === size}">${n}</button>`).join('')}</span><p class="ui-help">Put empty boxes on the cart and number them 1 to ${size}. Orders with more than 15 items are picked on their own.</p></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start at shelf ${shelfOf(stops[0].code)}</button><button class="ui-btn ui-btn--xl" id="paper">Print it instead</button></div></div></main>`; ui.enhance(by('page')); return;
+  }
+  if (mode === 'done') {
+    const m = missing(), k = Object.keys(m);
+    by('page').innerHTML = `<main class="end-page"><h2 tabindex="-1" id="dt">${k.length ? `${run.length - k.length} of ${run.length} boxes are complete` : `All ${run.length} boxes are complete`}</h2><p>${k.length ? `${some(k.length, 'box', 'boxes')} short. Put ${k.length === 1 ? 'it' : 'them'} on the side shelf; the order${k.length === 1 ? ' is' : 's are'} under “Need you” with what is missing.` : 'Take the cart to the packing table.'}</p>
+      ${k.length ? `<ul class="bad">${k.map((b) => { const o = run[b - 1].o; return `<li><b>Box ${b}</b><span class="ui-two ui-two--wrap"><span>${esc(o.name)}, #${o.id}</span><small>Missing ${m[b].join(', ')}</small></span></li>`; }).join('')}</ul>` : ''}
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pack">Pack ${run.length - k.length} orders</button><button class="ui-btn ui-btn--xl" id="again">Pick the next ${size}</button></div></main>`; return;
+  }
+  const s = stops[at], total = sum(s), have = shortN ?? (s.got ?? total); if (shortN != null) share(s, shortN);
+  const cells = run.map(({ box, o }) => { const t = s.to.find((x) => x.box === box), name = `<small>${esc(o.name)}</small>`; return t ? `<li><button data-box="${box}" aria-pressed="${s.put.has(box)}" class="${t.gets < t.n ? 'is-short' : ''}" aria-label="Box ${box}, ${esc(o.name)}: put in ${t.gets}${t.gets < t.n ? ` instead of ${t.n}` : ''}"><span class="no">${s.put.has(box) ? ui.icon('check', 'sm') : box}</span><span class="plus">${t.gets < t.n ? `${t.gets} of ${t.n}` : `+${t.gets}`}</span>${name}</button></li>` : `<li><div class="off"><span class="no">${box}</span><span></span>${name}</div></li>`; }).join('');
+  const lose = s.to.filter((t) => t.gets < t.n);
+  by('page').innerHTML = `<div class="walk"><nav class="stops" aria-label="All shelves"><h2>Your walk</h2><ol>${stops.map(stopRow).join('')}</ol></nav>
+    <main class="now"><div class="take"><div class="shelf"><span>Shelf</span><b>${shelfOf(s.code)}</b></div><div class="what">${pic(s.code)}<h2 id="wt" tabindex="-1">${PRODUCTS[s.code][0]}<b>${PRODUCTS[s.code][1]}</b></h2></div><div class="qty"><span>Take</span><b>${have}</b></div></div>
+      <section class="cart"><h2>${s.to.length === 1 ? `All in box ${s.to[0].box}` : `Share between ${s.to.length} boxes`}</h2><ul class="grid">${cells}</ul></section>
+      ${shortN != null ? `<div class="short"><div class="ui-row"><label for="have"><b>How many are on the shelf?</b></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-h="-1" aria-label="One fewer" ${shortN <= 0 ? 'disabled' : ''}>${ui.icon('minus', 'sm')}</button><input class="ui-input" id="have" type="number" min="0" max="${total}" value="${shortN}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-h="1" aria-label="One more" ${shortN >= total ? 'disabled' : ''}>${ui.icon('plus', 'sm')}</button></div></div>
+        <p role="status">${lose.length ? `${shortN} of ${total}. Box ${lose.map((t) => t.box).join(', ')} ${lose.length === 1 ? 'goes' : 'go'} short. Lower numbers are more urgent, so they are filled first.` : 'That is enough for everyone.'}</p></div><div style="height:16px"></div>` : ''}
+      <div class="acts"><button class="ui-btn ui-btn--xl" id="back" ${stops.some((x) => x.state === 'done') ? '' : 'disabled'} aria-label="Back one shelf">${ui.icon('arrow-left')}<span>Back</span></button>${shortN != null ? '<button class="ui-btn ui-btn--xl" id="noshort">Cancel</button>' : '<button class="ui-btn ui-btn--xl" id="few">Not enough</button>'}<button class="ui-btn ui-btn--primary ui-btn--xl" id="got">${shortN != null ? (shortN ? `Took ${shortN}, go on` : 'None there, go on') : `Got ${have}, next`}</button></div></main></div>`;
+  ui.enhance(by('page'));
+}
+let trail = [];
+const go = () => { const s = stops[at]; if (shortN == null) share(s, sum(s)); s.got = shortN ?? sum(s); s.state = 'done'; s.short = shortN != null; trail.push(at); shortN = null; const n = openAt(at + 1); if (n < 0) mode = 'done'; else at = n; draw(); scrollTo(0, 0); if (mode === 'done') by('dt').focus(); else { by('got').focus({ preventScroll: true }); ui.say(`Shelf ${shelfOf(stops[at].code)}, take ${sum(stops[at])} ${nameOf(stops[at].code)}`); } };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'got') go(); else if (b.id === 'few') { shortN = Math.max(0, sum(stops[at]) - 1); draw(); by('have').focus(); by('have').select(); } else if (b.id === 'noshort') { shortN = null; share(stops[at], sum(stops[at])); draw(); by('few').focus(); }
+  else if (b.dataset.h) { shortN = Math.max(0, Math.min(sum(stops[at]), shortN + +b.dataset.h)); draw(); const n = document.querySelector(`[data-h="${b.dataset.h}"]`); (n.disabled ? by('have') : n).focus(); }
+  else if (b.id === 'back') { at = trail.pop() ?? at; stops[at].state = 'open'; stops[at].got = null; shortN = null; share(stops[at], sum(stops[at])); draw(); by('got').focus(); }
+  else if (b.dataset.box) { const p = stops[at].put, x = +b.dataset.box; p.has(x) ? p.delete(x) : p.add(x); draw(); document.querySelector(`[data-box="${x}"]`).focus(); }
+  else if (b.dataset.stop) { const i = +b.dataset.stop; if (by('all').open) ui.close('all'); if (stops[i].state === 'done') { stops[i].state = 'open'; stops[i].got = null; share(stops[i], sum(stops[i])); trail = trail.filter((x) => x !== i); } mode = 'walk'; at = i; shortN = null; draw(); by('got').focus({ preventScroll: true }); ui.say(`Shelf ${shelfOf(stops[i].code)}, ${nameOf(stops[i].code)}`); }
+  else if (b.dataset.n) { size = +b.dataset.n; stops = plan(size); draw(); document.querySelector(`[data-n="${size}"]`).focus(); }
+  else if (b.id === 'go') { mode = 'walk'; at = 0; trail = []; draw(); by('got').focus(); } else if (b.id === 'paper') ui.toast('Picking list sent to the printer'); else if (b.id === 'pack') ui.toast('The packing screen opens here, with these orders'); else if (b.id === 'again') { mode = 'start'; queue.push(...queue.splice(0, size)); stops = plan(size); draw(); by('go').focus(); }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'have') { shortN = Math.max(0, Math.min(sum(stops[at]), Math.round(+e.target.value) || 0)); draw(); by('got').focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'have') { e.preventDefault(); e.target.blur(); } if (e.key === 'Escape' && shortN != null) by('noshort').click(); });
+function start() {
+  size = 20; stops = plan(size); trail = []; shortN = null; mode = ui.state === 'start' ? 'start' : 'walk'; at = 0;
+  const upto = (n) => { for (let i = 0; i < n; i++) { stops[i].state = 'done'; stops[i].got = sum(stops[i]); trail.push(i); } at = Math.min(n, stops.length - 1); };
+  const mug = stops.findIndex((s) => s.code === 'CND-L'); if (mode === 'walk') upto(ui.state === 'done' ? stops.length : mug);
+  if (ui.state === 'short') shortN = sum(stops[at]) - 5; if (ui.state === 'done') { const s = stops[mug]; share(s, sum(s) - 5); s.got = sum(s) - 5; mode = 'done'; } draw();
+}
+start(); document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

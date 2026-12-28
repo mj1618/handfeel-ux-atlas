@@ -94,12 +94,13 @@ The avatar beside the box goes away. In the open box the line about who sees it 
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 
 ## Tested by agents, not by people
 
 - Feel: Reads like a shared notebook. What people wrote stands out from what the system wrote.
 - Reached 8 of 8 goals, 0.3 presses on average, ease 5.8 of 7
 - Easy: Adding a note takes one press, typing and one press, also with the keyboard alone; A double press on Add note adds one note; "Edited" shows the earlier words
-- Hard: A plan is only known if somebody wrote it down, and then without a date; Every time is a stop for the Tab key: 14 stops before the button for more
+- Hard: A plan is only known if somebody wrote it down, and then without a date; Every time is a stop for the Tab key: 17 stops before the button for more
 - Still open: Many Tab stops, because each time is a button with the exact date
 - Verdict: ship

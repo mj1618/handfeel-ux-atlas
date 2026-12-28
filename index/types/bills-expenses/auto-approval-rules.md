@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Slow price rises slip through below the limit; Somebody has to read the monthly list; Auditors may ask for a person anyway
 - Seen in: ApprovalMax, Ramp Bill Pay
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/auto-approval-rules.html (add `?state=offer`, `?state=rules`, `?state=too-few`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg)
 
 ## Anatomy
 
@@ -34,7 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 - All conditions must be true. A known bank account and no duplicate are always checked and cannot be switched off
 - A new bank account stops the whole rule until somebody confirms the account
 - Fewer than five bills: no rule can be made, and it says so
-- Limits above 500.00 need the second person
+- Limits above 500.00 need the second person. Until she agrees the rule waits and the bills come to you
+- A limit below every past bill says that the rule would approve nothing
 - Rules end on a day, one year ahead unless changed, and then ask again
 - What a rule approved can be taken back until it is paid
 - Saying no to the offer is remembered for that supplier

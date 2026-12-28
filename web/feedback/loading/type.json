@@ -2,8 +2,8 @@
   "id": "loading",
   "name": "Loading states",
   "section": "feedback",
-  "job": "Show that content is on its way, and what to do when it is slow or fails.",
-  "summary": "Spinner, skeleton screen, old content kept while refreshing, progressive loading, long-wait message.",
+  "job": "Show that content or a change is on its way, and what to do when it is slow or fails.",
+  "summary": "Spinner, skeleton screen, optimistic update, old content kept while refreshing, progressive loading, long-wait message.",
   "usefulness": 88,
   "aka": [
     "spinner",
@@ -29,7 +29,13 @@
     "staged loading",
     "pending state",
     "long wait",
-    "slow loading message"
+    "slow loading message",
+    "optimistic update",
+    "optimistic UI",
+    "optimistic save",
+    "instant update",
+    "unsaved row",
+    "message not sent"
   ],
   "tags": [
     "performance",
@@ -37,7 +43,8 @@
     "waiting",
     "refresh",
     "retry",
-    "timeouts"
+    "timeouts",
+    "saving"
   ],
   "decide": [
     {
@@ -49,6 +56,11 @@
       "if": "A page, table or list opens for the first time",
       "use": "shape-of-the-page",
       "because": "The layout is there from the start, so nothing jumps."
+    },
+    {
+      "if": "Somebody adds, ticks or changes something small that almost always works",
+      "use": "optimistic-update",
+      "because": "It shows at once, so they can go straight on to the next one."
     },
     {
       "if": "Somebody filters, sorts or refreshes what is already on the screen",
@@ -109,6 +121,13 @@
         "After Cancel",
         "Message in its place",
         "Cancel and notify need a server"
+      ],
+      "optimistic-update": [
+        "Your change, already in place",
+        "0 to 2 seconds",
+        "Yes",
+        "Row stays, with Try again",
+        "A way back for every action"
       ]
     }
   },
@@ -118,7 +137,8 @@
     "Bars that pulse, shimmer or stand still",
     "Bar thickness and corners",
     "A thin moving line on top of the list, the card or the whole window",
-    "Muted text or a grey background on old rows"
+    "Muted text or a grey background on old rows",
+    "The mark on an unsaved row: a clock, a word, or paler text"
   ],
   "pitfalls": [
     "An indicator that flashes. Show nothing for the first 300 ms, and keep what did appear for at least 500 ms.",
@@ -131,7 +151,9 @@
     "Covering the whole page for a wait that belongs to one button or one panel.",
     "An invented percentage. If you know the real count, show a progress bar.",
     "A button that moves when its neighbour changes. The second press of a double press then lands on Cancel.",
-    "A busy button whose label is hidden and leaves it without a name for screen readers."
+    "A busy button whose label is hidden and leaves it without a name for screen readers.",
+    "Showing a change at once and dropping it without a word when it fails. Keep what was typed, and say \"Not saved\".",
+    "Showing a payment, a booking or a sent message as done before the server has said yes."
   ],
   "usedIn": [
     "dashboards",
@@ -208,6 +230,46 @@
       "url": "https://swr.vercel.app/docs/advanced/understanding",
       "publisher": "Vercel",
       "howUsed": "The difference between a first load and a refresh of something you already have, and keeping the previous result while a search changes.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "What's optimistic and what isn't",
+      "url": "https://getstream.io/chat/docs/sdk/react/state/writing-messages/whats-optimistic-and-what-isnt.md",
+      "publisher": "Stream",
+      "howUsed": "Messages and reactions show before the server answers and a failed message stays in the list for a retry; archiving, pinning and member changes wait for the server.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Optimistic updates",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "publisher": "TanStack",
+      "howUsed": "A temporary item while the save runs, which can stay visible after an error with a retry button.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "useOptimistic",
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "publisher": "React",
+      "howUsed": "A pending mark on each item of its own, several items pending at once, and the need to say what went wrong when a change is taken back.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "True Lies Of Optimistic User Interfaces",
+      "url": "https://www.smashingmagazine.com/2016/11/true-lies-of-optimistic-user-interfaces/",
+      "publisher": "Smashing Magazine",
+      "howUsed": "Only for actions that succeed about 97 to 99% of the time and answer in under 2 seconds, and showing a failure as soon as possible.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Sync indicators",
+      "url": "https://www.atlassian.com/engineering/sync-indicators",
+      "publisher": "Atlassian",
+      "howUsed": "A small indicator on the card or comment itself while it is queued or being sent, which goes away once it is saved.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -307,7 +369,8 @@
       "alternatives": [
         "shape-of-the-page",
         "keep-the-old",
-        "slow-and-honest"
+        "slow-and-honest",
+        "optimistic-update"
       ],
       "states": [
         "loading",
@@ -423,6 +486,134 @@
       ]
     },
     {
+      "id": "optimistic-update",
+      "name": "Optimistic update",
+      "usefulness": 77,
+      "idea": "Your change shows at once, with a small mark if saving takes a while.",
+      "bestFor": "Small, frequent changes that almost always work: adding a row or a comment, ticking a task, changing a status",
+      "avoidWhen": "Payments, bookings, messages to customers, or anything the server often refuses. Use a loading button there",
+      "tradeoffs": {
+        "gains": [
+          "No wait: the next item can be typed straight away",
+          "A failure keeps what was typed, on the row it belongs to",
+          "Nothing moves when it is saved"
+        ],
+        "costs": [
+          "For a moment the screen shows something that is not saved yet",
+          "People can miss a failure when they have scrolled on or left, so a count has to follow them",
+          "Every action needs its own way back, also when it was added by mistake"
+        ]
+      },
+      "seenIn": [
+        "Stream Chat (messages and reactions)",
+        "Trello (indicator on cards and comments that are not sent yet)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The form above the list: Customer, Total, Add order",
+          "The new row in its final place, here at the top, in full colour",
+          "\"New\" where the number will be, because only the server can give the number",
+          "The mark: a fixed space in every row, empty in the normal case. \"Saving\" with a small clock, or \"Not saved\" in red with Try again and Remove",
+          "A small count at the top right, \"1 saving\" or \"1 not saved\". It shows on other pages, and on this one when a failed row is scrolled out of sight"
+        ],
+        "flow": [
+          "Type a customer and a total, and press Add order.",
+          "The row is in the list at once. The form is empty and the cursor is back in Customer.",
+          "Saved within 1 second: \"New\" becomes #1047, and nothing else ever shows.",
+          "Slower: \"Saving\" stands on that row only, and goes away when it is saved.",
+          "Failed: the row stays with everything that was typed, and says \"Not saved\" with Try again and Remove.",
+          "Tick Packed on a saved order: the tick is there at once. If it fails, the tick stays and the row says \"Not saved\" with Try again and Undo."
+        ],
+        "behaviour": [
+          "Nothing but the change itself shows for the first second. A \"Saving\" that has appeared stays for at least 500 ms.",
+          "Try again shows \"Saving\" at once, because a press has to be answered.",
+          "Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, and no row appears.",
+          "Several items can wait at the same time, each with its own mark. One failure does not hold up the others.",
+          "New rows go on top in the order they were added, and stay there when their numbers arrive or when a retry works.",
+          "The mark has its space in every row from the start, so no row changes height and no button moves.",
+          "Changes to the same row: the last one wins. An earlier answer that arrives late is thrown away.",
+          "What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says \"Pack it once it is saved\".",
+          "Remove takes the row away and offers Undo for 6 seconds. A second press within 500 ms does nothing, because the rows have moved up.",
+          "The mark offers no way to take back an order that is still saving. In a real product the list's own Delete does that, also once it is saved.",
+          "Undo on a failed change puts back the last saved value. Pressing the box itself back does the same, and the mark goes without a new save.",
+          "The count shows failures first. Pressing it opens the list at a row that is not saved. The top bar stays in place while the list scrolls, so the count can always be seen.",
+          "In a real product, closing the browser while something is not saved asks first. The demo sits in a frame and does not ask.",
+          "In a real product, no answer after 30 seconds counts as not saved. Send an id made in the browser with each new item, so that trying again cannot create it twice."
+        ],
+        "states": [
+          "saving: the new row with \"Saving\"",
+          "not-saved: the new row with \"Not saved\", Try again and Remove",
+          "several: one row saving, one new row and one changed row not saved",
+          "saved: the row with its number and no mark",
+          "elsewhere: the Customers page with \"1 not saved\" at the top",
+          "quick answer: the row, and never a mark"
+        ],
+        "keyboard": [
+          "Enter in the form: adds the order, and focus goes to Customer for the next one",
+          "Tab: form, then row by row: Packed, Try again, Remove or Undo",
+          "After Try again, focus stays on that row's mark, and moves to its Packed box when it is saved. After Undo it goes to the box at once",
+          "After Remove, focus goes to the next failed row, or to Customer",
+          "Enter on the count: opens Orders with focus on Try again"
+        ],
+        "phone": "Each row is a card: customer and total, then number and status, then Packed. The mark has the right side of the last two lines in every card, with its two buttons 44 px high, so nothing moves there either. Total and Add order share a line below Customer.",
+        "a11y": [
+          "\"Order for Priya Shah added\" is announced at once, and \"Order 1047 saved\" only if \"Saving\" had been shown",
+          "A failure is always announced, on every page: \"Order for Priya Shah was not saved\"",
+          "Each button names its row: \"Try again, Order for Priya Shah\"",
+          "\"Not saved\" is words with a colour, never a colour alone",
+          "The box that has to wait uses aria-disabled, so it can be reached and can say why"
+        ],
+        "copy": [
+          "\"Saving\", then nothing. Not \"Saved\" on every row",
+          "\"Not saved\", not \"Error\" or \"Something went wrong\"",
+          "Remove for something new, Undo for a change to something that was there"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same row with the same mark. Without a connection, changes wait on the phone and are sent when it is back."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The tick shows with a tap on the wrist at once. A second, different tap only if it was not saved."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Added.\" And only if it fails: \"The order for Priya Shah was not saved. Shall I try again?\""
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The new line prints at once, and its first character changes from a dot to a tick or a cross."
+        }
+      ],
+      "alternatives": [
+        "keep-the-old",
+        "spinner",
+        "buttons/reports-its-own-progress",
+        "toasts/inline-confirmation",
+        "toasts/persistent-error-toast",
+        "saving-changes/saves-itself"
+      ],
+      "states": [
+        "saving",
+        "not-saved",
+        "several",
+        "saved",
+        "elsewhere"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
       "id": "keep-the-old",
       "name": "Stale content while refreshing",
       "usefulness": 76,
@@ -518,7 +709,8 @@
       "alternatives": [
         "spinner",
         "shape-of-the-page",
-        "sync-presence/newer-version-waiting"
+        "sync-presence/newer-version-waiting",
+        "optimistic-update"
       ],
       "states": [
         "filtering",

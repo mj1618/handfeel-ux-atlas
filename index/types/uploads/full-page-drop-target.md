@@ -4,12 +4,12 @@
 Drag files anywhere over the page; a frame and one line say where they will go.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: File lists, folders, boards and chats: pages that are about one place.
 - Avoid when: A page has several fields that take files, or most people are on phones.
 - Gains: No aiming, the target is the whole screen; Costs no space until it is needed; Files can go straight into a folder in the list
-- Costs: Nobody finds it without a button and a hint; Does nothing on a phone; Easy to drop into the wrong place without a clear line
+- Costs: Nobody finds it without a button and a hint; Dragging does nothing on a phone, only the button is left; Easy to drop into the wrong place without a clear line
 - Seen in: Google Drive, Shopify Polaris
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/full-page-drop-target.html (add `?state=rest`, `?state=over-folder`, `?state=landed`, `?state=view-only`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target-phone.jpg)
@@ -20,15 +20,16 @@ Rebuild it with the product's own components. Not tested yet.
 2. While dragging: a frame around the content area (not the sidebar), with the page still readable under a light tint
 3. A dark line at the bottom centre: "Drop 6 files into Oak desk"
 4. Folder rows that light up when the files are over them
-5. New rows at the top of the files, with their own progress
+5. New rows at the top of the files, with their own progress. Every file row ends in an actions button: Replace, and Remove or Cancel upload
 
 ## Flow
 
 1. Drag files from the desktop into the window. Frame and line appear at once
 2. Move over a folder: only that row is marked, and the line changes to "Drop 6 files into Photos"
-3. Let go. Rows appear with bars, and a message says "6 files added to Oak desk" with Undo
+3. Let go. Rows appear with bars, and a message says "Uploading 6 files to Oak desk" with Cancel
 4. Dropped into a folder: you stay where you are, and the folder shows "Uploading 6", then its new count
-5. Or press Upload, or paste
+5. When all have arrived the message turns into "6 files uploaded to Oak desk" with Undo. Not before
+6. Or press Upload, or paste
 
 ## Behaviour
 
@@ -36,16 +37,17 @@ Rebuild it with the product's own components. Not tested yet.
 - The frame leaves at once when the pointer leaves the window
 - The number comes from the drag. If the browser does not tell it, say "files"
 - A taken name gets a number, and the row says so
-- A file that is too big gets a row with the reason, which goes at the next upload
+- A file that is too big gets a row with the reason. Remove takes it away, and it goes by itself at the next upload
 - While a dialog is open the page takes nothing
-- Undo removes the files just added, also running ones
+- Undo removes the files just added; Cancel does the same while they are still going up
+- Replace keeps the row where it is, and offers Undo when the new file has arrived
 
 ## States
 
 - Rest: an ordinary page with the button and the hint
 - Files over the page: frame and line
 - Files over a folder: row marked, thin frame
-- Landed: tinted new rows, bars, message with Undo
+- Landed: tinted new rows, bars, message with Cancel, later with Undo
 - Stopped: reason and Try again in the row
 - View only: grey frame, "You can only view Oak desk", nothing is added
 - Empty folder: picture, the same hint
@@ -54,17 +56,17 @@ Rebuild it with the product's own components. Not tested yet.
 
 - U: open the file window
 - Cmd or Ctrl + V: add files from the clipboard
-- Tab: Upload, then the folders
+- Tab: Upload, the folders, then the actions of each file
 
 ## On a phone
 
-There is no dragging. A full-width "Upload files" button sticks to the bottom, and the hint about dropping is left out.
+There is no dragging. A full-width "Upload files" button sticks to the bottom, and the hint about dropping is left out. The actions of a file open as a sheet from the bottom.
 
 ## Accessibility
 
 - The Upload button does the same and is never missing
 - The frame is only a picture and does not take the focus or the pointer
-- Announce the result: "6 files added to Oak desk", not the dragging
+- Announce the start and the result: "Uploading 6 files to Oak desk", "6 files uploaded to Oak desk", not the dragging
 - Do not rely on the tint: the line names the place
 
 ## Wording
@@ -83,3 +85,11 @@ There is no dragging. A full-width "Upload files" button sticks to the bottom, a
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
+
+## Tested by agents, not by people
+
+- Feel: With a mouse the fastest way in: let go anywhere. On a phone it is just a list with an upload button.
+- Reached 8 of 10 goals, 1.9 presses on average, ease 6 of 7
+- Easy: One drag for any number of files, also straight into a folder; Always knowing where they go: the line names the place; Taking back a wrong drop with Undo
+- Hard: Going to another page while files go up; On a phone nothing of the idea is left
+- Verdict: ship

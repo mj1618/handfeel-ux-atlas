@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Required fields per stage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 20px 24px 16px; }
+.top__name { flex: 1 1 220px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.top p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.top__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.find { width: 180px; }
+.next { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.next .ui-icon { flex: none; width: 14px; height: 14px; }
+.next.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.next.is-none { color: var(--warn); font-weight: var(--fw-medium); }
+.nowrap { white-space: nowrap; }
+.late { color: var(--bad); }
+
+/* The deal, opened */
+#deal .ui-dialog__body { display: grid; gap: 24px; align-content: start; padding-top: 16px; }
+.deal__name { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.deal__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+.block { display: grid; gap: 12px; min-width: 0; }
+.block > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.block > p { margin: 0; }
+.plan { display: grid; gap: 12px; min-width: 0; }
+.plan .ui-segment { justify-self: start; max-width: 100%; }
+.plan__quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan__when { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.now { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.now > .ui-two { flex: 1 1 160px; min-width: 0; }
+.why { display: grid; gap: 16px; }
+.why .ui-error, .plan .ui-error { color: var(--bad); }
+@media (max-width: 640px) {
+  .top { padding: 14px 16px 12px; gap: 10px; }
+  .top__tools { flex: 1 0 100%; order: 3; }
+  .find { flex: 1 1 140px; width: auto; }
+  .plan .ui-segment { justify-self: stretch; } .plan .ui-segment > button { flex: 1; padding: 0 6px; }
+}
+.ui-btn[aria-pressed="true"] > .ui-count { color: var(--text); }
+
+/* ---- This option ---- */
+.split { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 100dvh; min-height: 480px; }
+.side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
+.side__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 16px 12px; } .side__head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.side__list { flex: 1; overflow-y: auto; padding: 0 8px 24px; scrollbar-width: thin; }
+.side__list h2 { display: flex; gap: 8px; margin: 0; padding: 16px 8px 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .side__list h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+.side__list ul { list-style: none; margin: 0; padding: 0; }
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
+.pick:hover { background: var(--wash-1); } .pick[aria-current="true"] { background: var(--wash-accent); }
+.pick span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }
+.pick small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.rec { min-width: 0; overflow-y: auto; } .rec__in { max-width: 840px; padding: 24px 32px 48px; display: grid; gap: 24px; }
+.rec__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; } .rec__head > div { flex: 1 1 240px; min-width: 0; }
+.rec__head h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; overflow-wrap: anywhere; } .rec__head p { margin: 2px 0 0; color: var(--text-muted); }
+.rec__acts { display: flex; flex: none !important; gap: 8px; }
+.back.ui-btn { display: none; }
+/* Stages as a path */
+.path { display: flex; margin: 0; padding: 0; list-style: none; }
+.path li { flex: 1 1 0; min-width: 0; margin-right: -6px; } .path li:last-child { margin-right: 0; }
+.path button { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 40px; padding: 0 10px 0 20px; border: 0; background: var(--surface-2); color: var(--text-muted); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.path li:first-child button { padding-left: 12px; border-radius: var(--r-md) 0 0 var(--r-md); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.path li:last-child button { border-radius: 0 var(--r-md) var(--r-md) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); }
+.path button:hover { color: var(--text); background: color-mix(in oklab, var(--text) 12%, var(--surface)); }
+.path .is-past { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); }
+.path [aria-current="step"] { background: var(--strong); color: var(--on-strong); } .path [aria-current="step"]:hover { background: var(--strong); color: var(--on-strong); }
+.path [aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); color: var(--text); }
+.path button:focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.path .ui-truncate { min-width: 0; }
+.path-phone { display: none; gap: 8px; } .path-phone p { margin: 0; } .path-phone p span { color: var(--text-muted); font-size: var(--fs-13); } .path-phone .ui-field { margin-top: 8px; }
+.bits { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .bits i { height: 6px; border-radius: 3px; background: var(--surface-2); } .bits .is-on { background: var(--primary); }
+.gate { display: grid; gap: 20px; padding: 20px 24px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.gate h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .gate__sub { margin: 2px 0 0; color: var(--text-muted); }
+.known { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .known li { display: grid; grid-template-columns: 20px minmax(110px, 160px) minmax(0, 1fr); gap: 8px; align-items: start; } .known .ui-icon { color: var(--good); } .known span:nth-of-type(1) { color: var(--text-muted); } .known span:last-child { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.gate .ui-choices { gap: 8px; } .gate .ui-field { max-width: 100%; }
+.gate__foot { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+.gate--done { border-color: var(--line); } .gate .ui-error { color: var(--bad); }
+@media (max-width: 860px) {
+  .split { display: block; height: auto; } .side { border: 0; min-height: 100dvh; background: var(--surface); } .side__list { overflow: visible; }
+  .show-deal .side, .split:not(.show-deal) .rec { display: none; } .back.ui-btn { display: inline-flex; justify-self: start; margin-left: -8px; } .rec { overflow: visible; }
+  .rec__in { padding: 12px 16px 40px; gap: 20px; } .rec__head h2 { font-size: 22px; line-height: 28px; }
+  .pick { padding: 10px 8px; }
+}
+@media (max-width: 640px) {
+  .path { display: none; } .path-phone { display: grid; }
+  .gate { padding: 16px; } .known li { grid-template-columns: 20px minmax(0, 1fr); row-gap: 0; } .known span:last-child { grid-column: 2; }
+  .gate__foot .ui-btn--primary { flex: 1 0 100%; }
+}
+</style>
+</head>
+<body>
+<main class="split show-deal" id="split">
+  <section class="side" aria-label="Deals"><header class="side__head"><h1>Deals</h1><button class="ui-btn ui-btn--sm" data-add="new"><i data-ui-icon="plus sm"></i>Add deal</button></header><div class="side__list" id="side"></div></section>
+  <section class="rec" id="rec" aria-label="Deal"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="deal">
+  <div class="ui-dialog__head"><div class="deal__name"><h2 class="ui-dialog__title" id="dl-title"></h2><p id="dl-sub"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="dl-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-outcome="lost">Mark as lost</button><button class="ui-btn" data-outcome="won">Mark as won</button></div>
+</dialog>
+<dialog class="ui-dialog" id="lost">
+  <form id="lost-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lost-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body why" id="lost-body"></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Mark as lost</button></div>
+  </form>
+</dialog>
+<dialog class="ui-dialog" id="add">
+  <form id="add-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a deal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="ad-co">Company</label><input class="ui-input" id="ad-co" autofocus autocomplete="off" aria-describedby="ad-co-e"><p class="ui-error" id="ad-co-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the company name</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="ad-what">What they want</label><input class="ui-input" id="ad-what" placeholder="Laptop rollout, 40 seats"></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ad-val">Value <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ad-val" inputmode="numeric"></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ad-stage">Stage</label><span class="ui-select"><select id="ad-stage"></select></span></div>
+    </div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add deal</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- The same 25 open deals in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const STAGES = [['new', 'New', 14], ['qual', 'Qualified', 21], ['prop', 'Proposal sent', 28], ['nego', 'Negotiation', 21]].map(([id, name, limit]) => ({ id, name, limit }));
+const stageName = (id) => ({ won: 'Won', lost: 'Lost' })[id] ?? STAGES.find((s) => s.id === id).name;
+const PEOPLE = [['ana', 'Ana Ferreira', 1], ['malik', 'Malik Osei', 3], ['priya', 'Priya Raghunathan', 4]].map(([id, name, c]) => ({ id, name, c, ini: name.split(' ').map((w) => w[0]).join('') }));
+const person = (id) => PEOPLE.find((p) => p.id === id);
+let lockStage = false; // set by the option that has its own way of changing the stage
+const ME = 'ana', RATE = 1.52; // 1 US$ in dollars
+let nextId = 1;
+const N = (kind, on, at) => ({ kind, on, at: at ?? null });
+const D = (co, what, value, stage, owner, close, who, phone, next, days, note, o = {}) => ({ id: `d${nextId++}`, co, what, value, cur: '', stage, owner, close, who, phone, next, days, note, log: [], ...o });
+let deals = [
+  D('Harbour View Dental', 'IT support plan, 2 years', 14400, 'new', 'ana', '2027-03-12', 'Rosa Lindgren', '02 5550 0142', N('Call', '2026-12-28', '10:00 am'), 5, 'Asked for a price for two clinics, open six days a week.'),
+  D('Kestrel Freight', 'Laptop rollout, 40 seats', 52000, 'new', 'malik', '2027-03-30', 'Dev Anand', '03 5550 0118', N('Email', '2026-12-29'), 6, 'Leases end in April. Wants everything replaced in one weekend.'),
+  D('Juniper Early Learning', 'Wi-Fi upgrade', 6800, 'new', 'ana', '2027-02-19', 'Hannah Boyle', '02 5550 0177', null, 12, 'Said the second building has no signal at all.'),
+  D('Stonebridge Property Group', 'Office move', 21500, 'new', 'priya', '2027-04-16', 'Marcus Teo', '02 5550 0109', N('Meeting', '2027-01-06', '11:00 am'), 8, 'New lease is signed. 35 desks and a server room.'),
+  D('Paper Lane Print', 'Backup service', 3900, 'new', 'malik', null, 'Ivy Chen', '03 5550 0163', N('Task', '2026-12-30'), 4, 'Lost a week of files in October and wants that never again.'),
+  D('Association of Independent Regional Pharmacies', 'Managed IT for 62 member pharmacies', 96000, 'new', 'priya', '2027-05-28', 'Bartholomew Featherstone', '02 5550 0190', N('Call', '2027-01-11', '9:30 am'), 10, 'The board meets in February. Needs a price per pharmacy.'),
+  D('Corner Grove Cafes', 'Point of sale, 2 cafes', 5600, 'new', 'ana', '2027-02-24', 'Leo Marchetti', '02 5550 0125', N('Call', '2027-01-06', '2:00 pm'), 4, 'Card reader drops out at lunch. Both cafes use tablets.'),
+  D('Bellbird Primary School', 'Tablet hire, 90 tablets', 18200, 'qual', 'ana', '2027-01-29', 'Grace Whitlam', '02 5550 0131', N('Call', '2026-12-23', '3:30 pm'), 9, 'Budget is approved. Needs delivery before term starts on 1 February.'),
+  D('Marlow and Finch Lawyers', 'Security review', 9500, 'qual', 'ana', '2027-01-22', 'Owen Finch', '02 5550 0156', N('Meeting', '2026-12-28', '2:30 pm'), 11, 'Their insurer asks for a review by the end of January.'),
+  D('Coastal Veterinary Clinics', 'Phone system, 6 sites', 27600, 'qual', 'malik', '2027-02-12', 'Tara Singh', '03 5550 0184', null, 24, 'Wanted to talk to the other partners first.'),
+  D('Redgum Builders', 'Support plan, 1 year', 8400, 'qual', 'priya', '2027-02-26', 'Joel Baxter', '02 5550 0147', N('Email', '2026-12-31'), 7, 'Four people in the office, eleven on site with phones.'),
+  D('Norwood Theatre', 'Ticket office network', 11900, 'qual', 'malik', '2027-02-05', 'Celia Drummond', '03 5550 0115', N('Call', '2026-12-28', '11:30 am'), 13, 'Has to be finished before the season opens in March.'),
+  D('Okafor Accounting', 'Move to the cloud', 16000, 'qual', 'ana', '2027-03-05', 'Chidi Okafor', '02 5550 0168', N('Call', '2026-12-30', '10:30 am'), 10, 'Worried about downtime in tax season. Send two references.'),
+  D('Tidewater Hotels', 'Guest Wi-Fi, 3 hotels', 38000, 'qual', 'priya', '2027-03-19', 'Nadia Rahman', '02 5550 0193', N('Meeting', '2027-01-07', '10:00 am'), 14, 'Walked through the first hotel. 84 rooms, thick walls.'),
+  D('Mapleton Council', 'Network audit', 22000, 'qual', 'ana', '2027-03-26', 'Stephen Orr', '02 5550 0104', null, 16, 'Three quotes are needed. We are the second.'),
+  D('Lantern Health', 'Support plan, 3 years', 48600, 'prop', 'ana', '2027-01-15', 'Amara Nwosu', '02 5550 0139', N('Call', '2026-12-28', '4:00 pm'), 6, 'Added a third year after our meeting. Going through the proposal with finance.'),
+  D('Tamar Cycles', 'Point of sale, 4 shops', 12700, 'prop', 'malik', '2026-12-18', 'Ruth Calloway', '03 5550 0171', null, 31, 'Said the owner is away until after New Year.'),
+  D('Greyfriars College', 'Laptop rollout, 120 seats', 74000, 'prop', 'priya', '2027-02-26', 'Ian Prescott', '02 5550 0188', N('Meeting', '2027-01-12', '1:00 pm'), 12, 'Two other suppliers. Decision after the January board meeting.'),
+  D('Aster Legal', 'Document archive', 7300, 'prop', 'ana', '2027-01-08', 'Mei Tanaka', '02 5550 0122', N('Email', '2026-12-29'), 8, 'Happy with the price. Asked where the data is kept.'),
+  D('Summit Outdoor Gear', 'Support plan, 1 year', 18000, 'prop', 'malik', '2027-01-27', 'Kyle Brandt', '+1 555 010 0160', N('Call', '2026-12-30', '8:00 am'), 9, 'Pays from the Denver office, in US dollars.', { cur: 'US' }),
+  D('Willowbank Aged Care', 'Nurse call network', 33500, 'prop', 'ana', '2027-02-17', 'Pauline Hayes', '02 5550 0150', N('Email', '2026-12-24'), 19, 'Took one wing out of the proposal to stay in budget.'),
+  D('Pellrow Engineering', 'Server replacement', 29800, 'nego', 'ana', '2026-12-30', 'Tim Pellrow', '02 5550 0111', N('Call', '2026-12-28', '12:00 pm'), 7, 'Accepts the price if we can install on a Saturday.'),
+  D('Quayside Markets', 'Payment terminals', 8900, 'nego', 'priya', '2026-12-22', 'Dana Petrov', '02 5550 0135', N('Call', '2026-12-24', '9:00 am'), 25, 'Contract is with their manager since 10 December.'),
+  D('Hollis Rowe Architects', 'Support plan, 2 years', 19200, 'nego', 'malik', '2027-01-12', 'Fran Hollis', '03 5550 0128', N('Meeting', '2027-01-05', '3:00 pm'), 5, 'Wants to pay monthly instead of once a year.'),
+  D('City Library Network', 'Public computers, 9 branches', 61400, 'nego', 'priya', '2027-01-29', 'Yusuf Demir', '02 5550 0199', N('Task', '2027-01-04'), 11, 'Added a ninth branch. Their lawyers are reading the contract.'),
+];
+const dealById = (id) => deals.find((d) => d.id === id);
+const isOpen = (d) => STAGES.some((s) => s.id === d.stage);
+function manyDeals() { // 200 deals, for the hard case
+  const a = ['Ashby', 'Birchwood', 'Calder', 'Dunmore', 'Easton', 'Foxhill', 'Glenside', 'Hartley', 'Inverell', 'Kingsford', 'Larkfield', 'Merriton', 'Northcote', 'Oakridge', 'Pinehurst'], b = ['Plumbing', 'Dental', 'Motors', 'Bakery', 'Legal', 'Physio', 'Real Estate', 'Furniture', 'Nursery', 'Opticians', 'Catering', 'Transport'];
+  const w = [['Support plan, 1 year', 7200], ['Laptop rollout', 23500], ['Wi-Fi upgrade', 5400], ['Phone system', 11800], ['Backup service', 3600], ['Security review', 8900], ['Office move', 16400]], first = ['Alex', 'Sam', 'Jo', 'Kim', 'Robin'], kinds = ['Call', 'Email', 'Meeting', 'Task'];
+  for (let i = 0; deals.length < 200; i++) {
+    const [what, v] = w[i % 7], st = STAGES[[0, 0, 0, 1, 1, 1, 2, 2, 3][i % 9]].id, day = (n) => ui.date.iso(ui.date.addDays(ui.date.today(), n));
+    deals.push(D(`${a[i % 15]} ${b[(i * 5 + Math.floor(i / 15)) % 12]}`, what, v + (i % 11) * 350, st, PEOPLE[i % 3].id, day(20 + (i * 13) % 110), `${first[i % 5]} ${a[(i + 4) % 15]}`, '02 5550 0100', i % 8 === 3 ? null : N(kinds[i % 4], day(i % 17 === 0 ? -3 : 1 + (i * 7) % 24)), 1 + (i * 3) % 20, 'Asked for a price by email.'));
+  }
+}
+
+/* ---- Words and figures ---- */
+const inDollars = (d) => (d.value ?? 0) * (d.cur ? RATE : 1);
+const money = (n) => `${n < 0 ? '\u2212' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
+const price = (d) => d.value == null ? 'No value yet' : d.cur ? `US$${d.value.toLocaleString('en-AU')}` : money(d.value);
+const sum = (list) => list.reduce((n, d) => n + inDollars(d), 0);
+const count = (n, one = 'deal', more = 'deals') => `${n} ${n === 1 ? one : more}`;
+const away = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+const MON = (d) => ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${MON(d)}`; };
+const weekday = (iso) => { const d = ui.date.fromIso(iso); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${day(iso)}`; };
+const when = (iso) => { const n = away(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 && n < 8 ? weekday(iso) : day(iso); };
+const KIND = { Call: 'phone', Email: 'mail', Meeting: 'users', Task: 'check-circle' };
+const isLate = (d) => !!d.next && away(d.next.on) < 0;
+const isStuck = (d) => isOpen(d) && d.days > STAGES.find((s) => s.id === d.stage).limit;
+const needsCare = (d) => isOpen(d) && (!d.next || isLate(d) || isStuck(d));
+function nextText(d) {
+  if (!d.next) return 'No next activity';
+  return isLate(d) ? `${d.next.kind} overdue, ${day(d.next.on)}` : `${d.next.kind} ${when(d.next.on)}${d.next.at && away(d.next.on) < 1 ? `, ${d.next.at}` : ''}`;
+}
+const nextHtml = (d) => `<span class="next${!d.next ? ' is-none' : isLate(d) ? ' is-late' : ''}">${ui.icon(d.next ? KIND[d.next.kind] : 'alert', 'sm')}<span>${nextText(d)}</span></span>`;
+const urgency = (d) => !d.next ? 0.5 : away(d.next.on); // overdue, today, nothing planned, then by date
+const clock = (t) => { const m = /(\d+):(\d+) (am|pm)/.exec(t ?? ''); return m ? (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : 1500; };
+const byNext = (a, b) => urgency(a) - urgency(b) || clock(a.next?.at) - clock(b.next?.at) || inDollars(b) - inDollars(a);
+const avatar = (id, size = 'sm') => { const p = person(id); return `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.c}" aria-hidden="true">${p.ini}</span>`; };
+const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); return s === '' ? null : /^\d+(\.\d+)?k?$/i.test(s) ? Math.round(parseFloat(s) * (/k$/i.test(s) ? 1000 : 1)) : NaN; };
+
+/* ---- Every change ends here: draw again, say it, offer Undo ---- */
+let draw = () => {}, afterDraw = () => {};
+function redraw(focus) {
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
+  if ($('#deal').open) fillDeal();
+  if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
+    const a = document.activeElement; if (a && a !== document.body && !focus) return;
+    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
+  });
+}
+function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
+function change(text, fn, { focus } = {}) {
+  const was = JSON.stringify(deals); fn(); redraw(focus);
+  tell(text, { action: 'Undo', onAction() { deals = JSON.parse(was); redraw(focus); ui.say('Undone'); } });
+}
+function setStage(id, stage, o = {}) {
+  const d = dealById(id); if (d.stage === stage) return;
+  if (stage === 'lost') return askLost([id]);
+  change(stage === 'won' ? `Won: ${d.co}, ${price(d)}` : `${d.co} moved to ${stageName(stage)}`, () => finish(d, stage), { focus: `open-${id}`, ...o });
+}
+function finish(d, stage, extra) { Object.assign(d, { stage, days: 0 }, extra); d.log.unshift({ on: ui.date.iso(ui.date.today()), text: stage === 'won' ? 'Won' : stage === 'lost' ? `Lost: ${extra.reason}` : `Moved to ${stageName(stage)}` }); if (!isOpen(d)) d.next = null; }
+
+/* ---- Lost asks why ---- */
+const REASONS = ['Price too high', 'Chose another supplier', 'Bad timing', 'No longer needed', 'No reply'];
+let losing = [];
+const reasonsHtml = (name) => `<fieldset class="ui-choices" aria-describedby="${name}-e"><legend>Why was it lost?</legend>${REASONS.map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${r}"><span>${r}</span></label>`).join('')}</fieldset>
+  <p class="ui-error" id="${name}-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a reason</span></p>
+  <div class="ui-field"><label class="ui-label" for="${name}-n">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${name}-n" rows="2"></textarea></div>`;
+function askLost(ids) {
+  losing = ids; const one = dealById(ids[0]);
+  $('#lost-title').textContent = ids.length > 1 ? `Mark ${ids.length} deals as lost` : `Mark ${one.co} as lost`;
+  $('#lost-body').innerHTML = reasonsHtml('why'); ui.open('lost');
+}
+$('#lost-form').addEventListener('submit', (e) => {
+  e.preventDefault(); const r = $('#lost-form [name="why"]:checked');
+  if (!r) { $('#why-e').hidden = false; $('#lost-form [name="why"]').focus(); return; }
+  const ids = losing, note = $('#why-n').value.trim(); ui.close('lost'); ui.close('deal');
+  change(ids.length > 1 ? `${ids.length} deals lost: ${r.value.toLowerCase()}` : `Lost: ${dealById(ids[0]).co}, ${r.value.toLowerCase()}`, () => ids.forEach((id) => finish(dealById(id), 'lost', { reason: r.value, ...(note && { note }) })), { focus: `open-${ids[0]}` });
+});
+document.addEventListener('change', (e) => { if (e.target.name === 'why') $('#why-e').hidden = true; });
+
+/* ---- Plan the next activity: kind, day, time ---- */
+const soon = () => { const t = ui.date.today(), add = (n) => ui.date.iso(ui.date.addDays(t, n)); return [['Tomorrow', add(1)], ['Thu 31 Dec', add(3)], ['Mon 4 Jan', add(7)]]; };
+const planHtml = (d, p, { kind = d.next?.kind ?? 'Call', on = '', at = '' } = {}) => `<div class="plan" data-planner="${d.id}">
+  <span class="ui-segment" role="group" aria-label="Kind of activity" data-plan-kind>${Object.keys(KIND).map((k) => `<button type="button" aria-pressed="${k === kind}" data-value="${k}">${k}</button>`).join('')}</span>
+  <div class="plan__quick">${soon().map(([t, v]) => `<button type="button" class="ui-btn ui-btn--sm" data-soon="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>
+  <div class="plan__when">
+    <div class="ui-field"><label class="ui-label" for="${p}-on">Day</label><div class="ui-control" data-ui-date data-plan-on><input class="ui-input" id="${p}-on" data-value="${on}" data-min="2026-12-28" aria-describedby="${p}-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+    <div class="ui-field"><label class="ui-label" for="${p}-at">Time <span class="ui-label__hint">Optional</span></label><div class="ui-combo" data-ui-time="30" data-min="8am" data-max="6pm" data-plan-at><div class="ui-control"><input class="ui-input" id="${p}-at" data-value="${at}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+  </div>
+  <p class="ui-error" id="${p}-e" data-plan-error hidden>${ui.icon('alert', 'sm')}<span>Choose a day</span></p></div>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-soon]'); if (!b) return; const p = b.closest('[data-planner]');
+  $('[data-plan-on]', p).uiSet(b.dataset.soon); $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+document.addEventListener('ui:change', (e) => { const p = e.target.matches?.('[data-plan-on]') && e.target.closest('[data-planner]'); if (p) { $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.soon === e.detail.value)); } });
+function readPlan(root) {
+  const p = $('[data-planner]', root), on = $('[data-plan-on]', p).uiValue;
+  if (!on) { $('[data-plan-error]', p).hidden = false; $('[data-plan-on] input', p).focus(); return null; }
+  return N($('[data-plan-kind] [aria-pressed="true"]', p).dataset.value, on, $('[data-plan-at] input', p).value.trim() || null);
+}
+
+/* ---- The deal, opened at the side ---- */
+let openId = null, planning = false;
+function openDeal(id, plan = false) { openId = id; planning = plan; fillDeal(); ui.open('deal'); if (plan) requestAnimationFrame(() => $('#dl-plan')?.scrollIntoView({ block: 'nearest' })); }
+function fillDeal() {
+  const d = dealById(openId); if (!d) return; const open = isOpen(d);
+  $('#dl-title').textContent = d.co; $('#dl-sub').textContent = d.what;
+  $$('#deal [data-outcome]').forEach((b) => { b.hidden = !open || lockStage; });
+  $('#dl-body').innerHTML = `<section class="block" id="dl-plan"><h3>Next activity</h3>${!open ? `<p class="ui-muted">${d.stage === 'won' ? 'This deal is won.' : `Lost: ${esc(d.reason ?? '')}.`}</p>` : planning ? `<form data-plan-form novalidate class="plan">${planHtml(d, 'pl', { on: d.next && !isLate(d) ? d.next.on : '', at: d.next?.at ?? '' })}<div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Save activity</button><button class="ui-btn" type="button" data-plan-cancel>Cancel</button></div></form>`
+    : `<div class="now">${d.next ? `<span class="ui-two"><span>${nextHtml(d)}</span><small>${esc(d.who)}, ${d.phone}</small></span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Change</button>` : `<span class="ui-two">${nextHtml(d)}</span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Plan one</button>`}</div>`}</section>
+  <section class="block"><h3>Deal</h3><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
+  <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
+}
+$('#deal').addEventListener('click', (e) => {
+  if (e.target.closest('[data-plan-open]')) { planning = true; fillDeal(); $('#dl-body [data-soon]').focus(); }
+  if (e.target.closest('[data-plan-cancel]')) { planning = false; fillDeal(); $('#dl-body [data-plan-open]').focus(); }
+  const o = e.target.closest('[data-outcome]')?.dataset.outcome; if (o === 'won') { ui.close('deal'); setStage(openId, 'won'); } if (o === 'lost') askLost([openId]);
+});
+$('#deal').addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (!$('dialog[open]') && (!a || a === document.body)) $(`[data-k="open-${openId}"]`)?.focus({ preventScroll: true }); }, 0));
+$('#deal').addEventListener('submit', (e) => { e.preventDefault(); const n = readPlan(e.target); if (!n) return; planning = false; change(`${n.kind} planned for ${when(n.on)}`, () => { dealById(openId).next = n; }, { focus: 'replan' }); });
+$('#deal').addEventListener('change', (e) => {
+  const d = dealById(openId), v = e.target.value;
+  if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
+  if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); }
+});
+$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value !== d.close) change(`${d.co} closes ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); } });
+
+/* ---- Add a deal ---- */
+$('#ad-stage').innerHTML = STAGES.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+function addDeal(stage = 'new') { $('#add-form').reset(); $('#ad-stage').value = stage; $('#ad-co-e').hidden = true; $('#ad-co').removeAttribute('aria-invalid'); ui.open('add'); }
+$('#add-form').addEventListener('submit', (e) => {
+  e.preventDefault(); const co = $('#ad-co').value.trim(); $('#ad-co-e').hidden = !!co; if (!co) { $('#ad-co').setAttribute('aria-invalid', 'true'); return $('#ad-co').focus(); }
+  const v = parseMoney($('#ad-val').value), d = D(co, $('#ad-what').value.trim() || 'Not described yet', Number.isNaN(v) ? null : v, $('#ad-stage').value, ME, null, 'No contact yet', 'no phone number', null, 0, 'Added by you.'); ui.close('add');
+  change(`${co} added to ${stageName(d.stage)}`, () => { deals.unshift(d); }, { focus: `open-${d.id}` });
+});
+document.addEventListener('click', (e) => {
+  const o = e.target.closest?.('[data-open]'); if (o) openDeal(o.dataset.open);
+  const p = e.target.closest?.('[data-plan-for]'); if (p) openDeal(p.dataset.planFor, true);
+  if (e.target.closest?.('[data-add]')) addDeal(e.target.closest('[data-add]').dataset.add || 'new');
+});
+
+/* ---- Required fields per stage: what the next stage needs stands on the deal itself ---- */
+lockStage = true;
+const F = { value: { name: 'Value', kind: 'money', help: '' }, close: { name: 'Expected close', kind: 'date' }, signer: { name: 'Who signs', kind: 'text', help: 'The person who can say yes, not only the contact.' }, pays: { name: 'How they pay', kind: 'pick', of: ['Once', 'Monthly', 'Yearly'] }, sent: { name: 'Proposal sent on', kind: 'date' }, signed: { name: 'Signed on', kind: 'date' }, start: { name: 'Work starts', kind: 'date' } };
+const NEEDS = { new: [], qual: ['value'], prop: ['close', 'signer', 'pays'], nego: ['sent'], won: ['signed', 'start'] };
+const PATH = ['new', 'qual', 'prop', 'nego', 'won'], ERR = { value: 'Enter the value', close: 'Choose the day you expect a yes', signer: 'Enter who signs', pays: 'Choose how they pay', sent: 'Choose the day it was sent', signed: 'Choose the day it was signed', start: 'Choose the first day of work' };
+deals.forEach((d, i) => { const at = PATH.indexOf(d.stage); d.f = {}; if (at >= 2) { d.f.signer = d.who; d.f.pays = ['Once', 'Monthly', 'Yearly'][i % 3]; } if (at >= 3) d.f.sent = ['2026-12-14', '2026-12-09', '2026-12-17', '2026-12-11'][i % 4]; });
+const val = (d, k) => k === 'value' ? d.value : k === 'close' ? d.close : d.f?.[k];
+const has = (d, k) => { const v = val(d, k); return v != null && v !== '' && !(k === 'close' && away(v) < 0 && isOpen(d)); };
+const put = (d, k, v) => { if (k === 'value' || k === 'close') d[k] = v; else (d.f ??= {})[k] = v; };
+const show = (d, k) => k === 'value' ? price(d) : F[k].kind === 'date' ? day(val(d, k)) : esc(val(d, k));
+const needsFor = (d, to) => { const a = PATH.indexOf(d.stage), z = PATH.indexOf(to); return z <= a ? [] : PATH.slice(1, z + 1).flatMap((s) => NEEDS[s]); };
+const missing = (d, to) => needsFor(d, to).filter((k) => !has(d, k));
+const nextOf = (d) => PATH[PATH.indexOf(d.stage) + 1];
+const S0 = { default: ['d9'], 'skipping-ahead': ['d9', 'nego'], won: ['d22', 'won'], lost: ['d9', 'lost'], ready: ['d19', 'nego'] }[ui.state] ?? ['d9'];
+if (ui.state === 'ready') dealById('d19').f.sent = '2026-12-21';
+const view = { id: S0[0], to: S0[1] ?? null, errors: false };
+function field(d, k) {
+  const f = F[k], id = `f-${k}`, bad = view.errors, err = `<p class="ui-error" id="${id}-e"${bad ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${ERR[k]}</span></p>`, inv = bad ? ' aria-invalid="true"' : '';
+  if (f.kind === 'pick') return `<fieldset class="ui-choices" data-f="${k}" aria-describedby="${id}-e"><legend>${f.name}</legend>${f.of.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${o}"${view.draft?.[k] === o ? ' checked' : ''}><span>${o}</span></label>`).join('')}${err}</fieldset>`;
+  if (f.kind === 'date') { const past = k === 'close' && d.close ? `<p class="ui-help">It was ${day(d.close)}, which has passed.</p>` : ''; return `<div class="ui-field" data-f="${k}"><label class="ui-label" for="${id}">${f.name}</label><div class="ui-control" data-ui-date><input class="ui-input" id="${id}"${view.draft?.[k] ? ` data-value="${view.draft[k]}"` : ''}${k === 'sent' || k === 'signed' ? ' data-max="2026-12-28"' : ' data-min="2026-12-28"'} aria-describedby="${id}-e"${inv}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${past}${err}</div>`; }
+  return `<div class="ui-field" data-f="${k}"><label class="ui-label" for="${id}">${f.name}</label>${f.kind === 'money' ? `<div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="${id}" inputmode="numeric" aria-describedby="${id}-e"${inv} value="${esc(view.draft?.[k] ?? '')}"></div>` : `<input class="ui-input" id="${id}" autocomplete="off" aria-describedby="${id}-e"${inv} value="${esc(view.draft?.[k] ?? '')}">`}${f.help ? `<p class="ui-help">${f.help}</p>` : ''}${err}</div>`;
+}
+function gate(d) {
+  if (!isOpen(d)) return `<section class="gate gate--done"><div><h3>${d.stage === 'won' ? 'Won' : 'Lost'}</h3><p class="gate__sub">${d.stage === 'won' ? `Signed ${d.f?.signed ? day(d.f.signed) : 'today'}. Work starts ${d.f?.start ? day(d.f.start) : 'soon'}.` : `${esc(d.reason ?? '')}${d.rival ? `: ${esc(d.rival)}` : ''}.`}</p></div><div><button class="ui-btn" data-reopen>Open the deal again</button></div></section>`;
+  const to = view.to ?? nextOf(d);
+  if (to === 'lost') return `<form class="gate" id="gate" novalidate><div><h3>Mark as lost</h3><p class="gate__sub">One answer is needed. It goes into the report on lost deals.</p></div>${reasonsHtml('lostwhy').replace('<div class="ui-field">', `<div class="ui-field" id="rival" hidden><label class="ui-label" for="rival-in">Which supplier? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="rival-in" autocomplete="off"></div><div class="ui-field">`)}<div class="gate__foot"><button class="ui-btn ui-btn--primary" type="submit">Mark as lost</button><button class="ui-btn" type="button" data-untarget>Cancel</button></div></form>`;
+  if (PATH.indexOf(to) < PATH.indexOf(d.stage)) return `<form class="gate" id="gate" novalidate><div><h3>Move back to ${stageName(to)}</h3><p class="gate__sub">Nothing is needed, and nothing you filled in is lost.</p></div><div class="gate__foot"><button class="ui-btn ui-btn--primary" type="submit">Move back to ${stageName(to)}</button><button class="ui-btn" type="button" data-untarget>Cancel</button></div></form>`;
+  const all = needsFor(d, to), miss = missing(d, to), skip = PATH.indexOf(to) - PATH.indexOf(d.stage) > 1, done = all.filter((k) => !miss.includes(k)), name = to === 'won' ? 'Mark as won' : `Move to ${stageName(to)}`;
+  return `<form class="gate" id="gate" novalidate><div><h3>${name}</h3><p class="gate__sub">${miss.length ? `${miss.length} of ${all.length} ${all.length === 1 ? 'detail' : 'details'} still needed${skip ? ', including those of the stages you skip' : ''}.` : 'Everything it needs is filled in.'}</p></div>
+    ${done.length ? `<ul class="known">${done.map((k) => `<li>${ui.icon('check')}<span>${F[k].name}</span><span>${show(d, k)}</span></li>`).join('')}</ul>` : ''}${miss.map((k) => field(d, k)).join('')}
+    <div class="gate__foot"><button class="ui-btn ui-btn--primary" type="submit">${name}</button>${miss.length ? '<button class="ui-btn" type="button" data-keep>Save without moving</button>' : ''}${view.to && view.to !== nextOf(d) ? '<button class="ui-btn" type="button" data-untarget>Cancel</button>' : ''}</div></form>`;
+}
+draw = () => {
+  const d = dealById(view.id), at = PATH.indexOf(d.stage), to = view.to ?? nextOf(d), top = $('#side').scrollTop;
+  $('#side').innerHTML = STAGES.map((s) => { const l = deals.filter((x) => x.stage === s.id).sort(byNext); return `<h2>${s.name} <span>${l.length}</span></h2><ul>${l.map((x) => { const m = missing(x, nextOf(x)).length; return `<li><button type="button" class="pick" data-pick="${x.id}" data-k="pick-${x.id}" aria-current="${x.id === view.id}"><span>${esc(x.co)}</span><span>${x.value == null ? '' : price(x)}</span><small>${m ? `${count(m, 'detail', 'details')} missing for ${stageName(nextOf(x))}` : `Ready for ${stageName(nextOf(x))}`}</small></button></li>`; }).join('')}</ul>`; }).join(''); $('#side').scrollTop = top;
+  $('#rec').innerHTML = `<div class="rec__in"><button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Deals</button>
+    <header class="rec__head"><div><h2 id="co" tabindex="-1">${esc(d.co)}</h2><p>${esc(d.what)}</p></div><div class="rec__acts">${isOpen(d) ? `<button class="ui-btn" data-target="lost" data-k="t-lost" aria-pressed="${to === 'lost'}">Mark as lost</button>` : ''}</div></header>
+    ${d.stage === 'lost' ? '' : `<ol class="path" aria-label="Stages">${PATH.map((s, i) => `<li><button type="button" data-target="${s}" data-k="t-${s}" class="${i < at ? 'is-past' : ''}" ${i === at ? 'aria-current="step"' : `aria-pressed="${isOpen(d) && s === to}"`}${isOpen(d) || i === at ? '' : ' disabled'}>${i < at ? ui.icon('check', 'sm') : ''}<span class="ui-truncate">${stageName(s)}</span>${i === at ? '<span class="ui-sr">, now</span>' : ''}</button></li>`).join('')}</ol><div class="path-phone"><p><b>${stageName(d.stage)}</b> <span>stage ${at + 1} of ${PATH.length}</span></p><div class="bits" aria-hidden="true">${PATH.map((s, i) => `<i class="${i <= at ? 'is-on' : ''}"></i>`).join('')}</div>${isOpen(d) ? `<div class="ui-field"><label class="ui-label" for="to">Move to</label><span class="ui-select"><select id="to" data-k="to">${to === 'lost' ? '<option value="lost" selected>Lost</option>' : ''}${PATH.filter((s) => s !== d.stage).map((s) => `<option value="${s}"${s === to ? ' selected' : ''}>${stageName(s)}</option>`).join('')}</select></span></div>` : ''}</div>`}
+    ${gate(d)}
+    <section class="facts"><h3>Deal details <button class="ui-btn ui-btn--sm" data-open="${d.id}" data-k="open-${d.id}">Edit</button></h3><dl class="ui-dl ui-dl--rows">${[['Value', d.value == null ? '' : `${price(d)}${d.cur ? `, about ${money(inDollars(d))}` : ''}`], ['Expected close', d.close && `${day(d.close)}${isOpen(d) && away(d.close) < 0 ? ', passed' : ''}`], ['Who signs', esc(d.f?.signer ?? '')], ['How they pay', d.f?.pays], ['Contact', `${esc(d.who)}, ${d.phone}`], ['Next activity', isOpen(d) ? nextText(d) : 'None, the deal is closed'], ['Owner', person(d.owner).name], ['Last contact', esc(d.note)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b || '<span class="ui-muted">Not known yet</span>'}</dd></div>`).join('')}</dl></section></div>`;
+};
+function collect() { const out = {}; $$('#gate [data-f]').forEach((x) => { const k = x.dataset.f, f = F[k]; out[k] = f.kind === 'pick' ? $('input:checked', x)?.value : f.kind === 'date' ? $('[data-ui-date]', x).uiValue : $('input', x).value.trim(); }); return out; }
+const good = (k, v) => k === 'value' ? parseMoney(v || '') > 0 : !!v && !(k === 'close' && away(v) < 0);
+function complain(bad) { $$('#gate [data-f]').forEach((x) => { const no = bad.includes(x.dataset.f); $('.ui-error', x).hidden = !no; $$('input:not([type=radio])', x).forEach((i) => no ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); }); if (bad.length) { $(`#gate [data-f="${bad[0]}"] input`).focus(); ui.say(`${count(bad.length, 'detail is', 'details are')} missing`); } }
+const store = (d, got) => Object.entries(got).forEach(([k, v]) => { if (good(k, v)) put(d, k, k === 'value' ? parseMoney(v) : v); });
+$('#rec').addEventListener('submit', (e) => {
+  e.preventDefault(); if (e.target.id !== 'gate') return; const d = dealById(view.id), to = view.to ?? nextOf(d);
+  if (to === 'lost') {
+    const r = $('[name="lostwhy"]:checked')?.value; if (!r) { $('#lostwhy-e').hidden = false; $('[name="lostwhy"]').focus(); return; }
+    const rival = $('#rival-in').value.trim(), note = $('#lostwhy-n').value.trim(); view.to = null; return change(`Lost: ${d.co}, ${r.toLowerCase()}`, () => { finish(d, 'lost', { reason: r, rival: r === REASONS[1] ? rival : '', ...(note && { note }) }); }, { focus: 'x' });
+  }
+  const got = collect(), bad = Object.keys(got).filter((k) => !good(k, got[k])); complain(bad); if (bad.length) return;
+  view.to = null; view.draft = null; change(to === 'won' ? `Won: ${d.co}, ${price(d)}` : `${d.co} moved to ${stageName(to)}`, () => { store(d, got); finish(d, to); }, { focus: `t-${to}` });
+});
+for (const type of ['input', 'change']) $('#rec').addEventListener(type, (e) => { if (type === 'change' && e.target.type !== 'radio') return; const x = e.target.closest('[data-f]'); if (x) { const k = x.dataset.f, v = collect()[k]; if (good(k, v)) { $('.ui-error', x).hidden = true; e.target.removeAttribute('aria-invalid'); } } if (e.target.name === 'lostwhy') { $('#lostwhy-e').hidden = true; $('#rival').hidden = e.target.value !== REASONS[1]; } });
+$('#rec').addEventListener('ui:change', (e) => { const x = e.target.closest('[data-f]'); if (x && e.detail.value) $(`#f-${x.dataset.f}-e`).hidden = true; });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('button'); if (!b) return; const v = b.dataset;
+  if (v.pick) { view.id = v.pick; view.to = view.draft = null; $('#split').classList.add('show-deal'); draw(); $('#rec').scrollTop = 0; if (innerWidth <= 860) { scrollTo(0, 0); $('#co').focus(); } else $(`[data-k="pick-${v.pick}"]`).focus({ preventScroll: true }); }
+  if (b.id === 'back') { $('#split').classList.remove('show-deal'); $(`[data-k="pick-${view.id}"]`)?.focus(); }
+  if (v.target) { const d = dealById(view.id); if (v.target === d.stage) return; view.draft = { ...view.draft, ...collect() }; view.to = v.target; redraw(`t-${v.target}`); ui.say($('#gate h3')?.textContent + '. ' + $('.gate__sub').textContent); }
+  if (v.untarget !== undefined) { view.to = null; redraw(`t-${nextOf(dealById(view.id))}`); }
+  if (v.keep !== undefined) { const d = dealById(view.id), got = collect(), n = Object.keys(got).filter((k) => good(k, got[k])).length; if (!n) return tell('Nothing is filled in yet', { kind: 'info' }); view.draft = null; change(`${count(n, 'detail', 'details')} saved. Still in ${stageName(d.stage)}`, () => store(d, got)); }
+  if (v.reopen !== undefined) { const d = dealById(view.id); change(`${d.co} is open again in Negotiation`, () => finish(d, 'nego'), { focus: 't-nego' }); }
+});
+$('#rec').addEventListener('change', (e) => { if (e.target.id !== 'to') return; view.draft = { ...view.draft, ...collect() }; view.to = e.target.value; redraw('to'); });
+draw();
+if (ui.state === 'default' && innerWidth > 860) requestAnimationFrame(() => { const p = $('.pick[aria-current="true"]'); $('#side').scrollTop = p.offsetTop - $('#side').offsetTop - 160; });
+</script>
+</body>
+</html>

@@ -72,7 +72,7 @@
   const day = (t) => t.replace(/ \d{4}$/, '');
   const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
   const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
-  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
   const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
   const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
   const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
@@ -144,14 +144,22 @@
     ...NAV.map((x) => ({ href: `#/${x[0]}`, a: x[1], b: 'Page', i: x[2] }))];
   const q = id('q'), hits = id('hits');
   const nav = ui.listbox(q, hits, { pick(o) { location.hash = o.dataset.href; } });
+  /* Nothing has every word: offer what has most of them, or the same digits in another order. Whole words from 3 letters on. */
+  const digits = (w) => [...w].sort().join('');
+  function closest(t) {
+    const words = (t.toLowerCase().match(/[a-z]{3,}|\d{3,}/g) ?? []).filter((w) => !['inv', 'and', 'the', 'for'].includes(w));
+    const score = (f) => { const has = `${f.a} ${f.b}`.toLowerCase().match(/[a-z]+|\d+/g); return words.filter((w) => has.some((h) => /\d/.test(w) ? h.length === w.length && digits(h) === digits(w) : h === w)).length; };
+    const all = FIND.map((f) => [score(f), f]), top = Math.max(...all.map((x) => x[0]));
+    return top ? all.filter((x) => x[0] === top).map((x) => x[1]) : [];
+  }
   q.addEventListener('input', () => {
-    const t = q.value.trim(), all = t ? FIND.filter((f) => ui.matches(`${f.a} ${f.b}`, t)) : [], got = all.slice(0, 5);
+    const t = q.value.trim(), exact = t ? FIND.filter((f) => ui.matches(`${f.a} ${f.b}`, t)) : [], near = !exact.length && !!t, all = near ? closest(t) : exact, got = all.slice(0, 5);
     hits.innerHTML = got.map((f) => `<div class="ui-option" role="option" data-href="${f.href}">${ui.icon(f.i)}<span class="ui-two"><span>${ui.mark(f.a, t)}</span><small>${ui.mark(f.b, t)}</small></span></div>`).join('');
     hits.hidden = !got.length; q.setAttribute('aria-expanded', !!got.length);
-    id('none').hidden = !t || (all.length <= 5 && got.length > 0);
-    id('none').textContent = got.length ? `5 of ${all.length} shown. Type more to narrow it down.` : `Nothing found for “${t}”. Try an invoice number or a customer's name.`;
+    id('none').hidden = !t || (!near && all.length <= 5 && got.length > 0);
+    id('none').textContent = near && got.length ? `Nothing matches “${t}” exactly. ${got.length === 1 ? 'This is' : 'These are'} the closest.` : got.length ? `5 of ${all.length} shown. Type more to narrow it down.` : `Nothing found for “${t}”. Try an invoice number or a customer's name.`;
     nav.refresh();
-    clearTimeout(q.t); if (t) q.t = setTimeout(() => ui.say(got.length ? `${all.length} results` : id('none').textContent), 500);
+    clearTimeout(q.t); if (t) q.t = setTimeout(() => ui.say(got.length && !near ? `${all.length} results` : id('none').textContent), 500);
   });
   q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); } });
 

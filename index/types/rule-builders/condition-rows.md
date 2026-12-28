@@ -75,7 +75,7 @@ Each condition takes two lines: field and remove, then comparison and value (thr
 ## Wording
 
 - "13 orders match, of 634 in the last 30 days"
-- "Without “delivery is pick up in store”, 2 orders would match."
+- "Without “Discount code”, 1 order would match."
 - "Is one order missing?" rather than "Test a record"
 - Say 0 earlier orders as "it is the customer’s first order"
 

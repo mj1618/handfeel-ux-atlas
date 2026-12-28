@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Two lists around one text can distract; On a phone both lists have to fold away; The list is only as good as the titles
 - Seen in: GitHub Docs, Google Help
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-article-with-side-navigation.html (add `?state=helped`, `?state=not-helped`, `?state=older-article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation-phone.jpg)
 
 ## Anatomy
 

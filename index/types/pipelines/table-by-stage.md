@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Totals are less visible than on a board; A deal jumps to another group when its stage changes; Editing in cells takes care to build well
 - Seen in: Pipedrive, Attio, Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/table-by-stage.html (add `?state=editing`, `?state=selected`, `?state=many`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage-phone.jpg)
 
 ## Anatomy
 
@@ -23,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Point at a cell: it gets a line, which says it can be changed
-2. Value: press, type, Enter. The next row is ready for the same
+2. Value: press, type, Enter. The focus goes to the value in the next row
 3. Stage and owner: press and choose from a menu. Stage also has Won and Lost
 4. Expected close: press and choose a day. Next activity: press, choose the kind and day, save
 5. Tick several deals, then change stage or owner once for all

@@ -4,11 +4,11 @@
 All sections on one page. Press Change to edit a line in place.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Memberships, newsletters and small shops with a handful of things to look after
 - Avoid when: Customers have long order lists, or the account has more than about seven sections.
-- Gains: One press to change anything, and no page to come back from; The browser's own search finds every word; Easy to print, to explain on the phone and to build; People see what the shop knows about them
+- Gains: One press opens any line for editing, and there is no page to come back from; The browser's own search finds every word; Easy to print, to explain on the phone and to build; People see what the shop knows about them
 - Costs: Long, above all on a phone; Nothing stands out unless it is in trouble; An order opened in the middle pushes the rest down; Every new feature makes it longer
 - Seen in: Shopify customer accounts (profile page), Skio customer portal
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/single-page-account.html (add `?state=editing`, `?state=saved`, `?state=all-orders`, `?state=payment-failed`, `?state=no-orders`)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Scroll to the section and press the button of the line.
 2. Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
-3. Press an order: it opens under its row with day, steps, actions, goods and facts. Pressing the row again closes it. One order is open at a time.
+3. Press an order: it opens under its row with day, steps, actions, tracking history, goods and facts. Pressing the row again closes it. One order is open at a time.
 4. Switches work at once, without Save.
 
 ## Behaviour
@@ -44,6 +44,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A new email, a new password and closing the account ask for the password again, in the same form. Name, phone, addresses and emails do not. A new email only counts once the link we sent to it has been pressed, and the row says so until then.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - Cancelling the subscription and closing the account are ordinary lines in their sections: "Active. Cancel any time, no fee" with Cancel at the end.
+- A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
+- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
 
 ## States
 
@@ -91,3 +94,11 @@ The section name goes above its content. Label and value stand on top of each ot
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
+
+## Tested by agents, not by people
+
+- Feel: Honest and plain. You scroll instead of navigating, and changes happen where you are looking.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
+- Easy: The address took two presses, one fewer than everywhere else; Nothing to come back from after a change
+- Hard: The page is 2,788 px long on a phone, more than three screens; All sections look alike, so the eye has to read headings
+- Verdict: ship

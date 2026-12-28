@@ -77,4 +77,4 @@ The large number, then the bars in full width, then today, orders, devices and s
 
 - [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
-- [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md): Show that content is on its way, and what to do when it is slow or fails.
+- [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.

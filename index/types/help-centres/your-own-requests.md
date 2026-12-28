@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs an account; Lies as soon as staff forget the status; One more place to look. Every news needs an email that links here
 - Seen in: Zendesk customer portal, Slack
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/your-own-requests.html (add `?state=needs-you`, `?state=with-us`, `?state=solved`, `?state=none`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests-phone.jpg)
 
 ## Anatomy
 

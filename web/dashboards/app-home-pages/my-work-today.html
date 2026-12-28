@@ -42,7 +42,9 @@
   .row-hits { min-height: 60px; }
   .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
   .more { justify-self: start; }
+  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } }
   .ui-tabbar > a { position: relative; } .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 10px); }
+  .task__main, .ui-two { overflow-wrap: anywhere; }
   .asks { color: var(--text) !important; font-weight: var(--fw-medium); }
   .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; max-width: 720px; } .ask p { margin: 0; } .ask ul { flex-basis: 100%; }
   .ui-list > li > .ask { padding: 0 0 var(--sp-3) 36px; margin-top: calc(var(--sp-1) * -1); } .ui-list > li.has-ask > .ui-list__row { border-bottom: 0; } .ui-list > li.has-ask { border-bottom: 1px solid var(--line); }
@@ -66,6 +68,7 @@
     .plan > li { grid-template-columns: 68px minmax(0, 1fr); } .wd { display: none; } .task { gap: var(--sp-2); } .main { gap: var(--sp-5); }
     .task__end { gap: 0; } .plan .is-done .task__end > span { margin-left: var(--sp-1); }
     details.later > summary { min-height: 44px; }
+    .task.is-moved { flex-wrap: wrap; } .task.is-moved .task__end { flex-basis: 100%; justify-content: space-between; padding-left: 28px; }
   }
 </style>
 </head>
@@ -88,7 +91,7 @@
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Brightwell</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><nav aria-label="All places" data-nav></nav></div></dialog>
 <div class="ui-menu ui-menu--sheet" id="move" popover><div class="ui-menu__label">Move to</div><button class="ui-menu__item" data-to-day="1"><span>Tomorrow</span><kbd>Tue 29 Dec</kbd></button><button class="ui-menu__item" data-to-day="2"><span>Wednesday</span><kbd>Wed 30 Dec</kbd></button><button class="ui-menu__item" data-to-day="7"><span>Next Monday</span><kbd>Mon 4 Jan</kbd></button><div class="ui-menu__sep"></div><button class="ui-menu__item" id="other-day"><i data-ui-icon="calendar"></i><span>Another day</span></button></div>
 <dialog class="ui-dialog ui-dialog--sm" id="pick"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Move to another day</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:grid;justify-items:center"><div class="ui-cal" data-ui-calendar data-min="2026-12-28" id="cal"></div></div></dialog>
-<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search projects, customers, people, files" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search everything" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
 <script>
   /* ---- Brightwell, a company of 30 with six projects. The same day, records and tasks in every option of this type. ---- */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -187,10 +190,10 @@
   let seq = 0, shown = '';
   function draw(moveFocus) {
     const [r, id] = location.hash.slice(1).split('/'), key = ROUTES[r] && (r !== 'area' || AREAS[id]) && (r !== 'item' || ITEMS[id]) ? r : 'home';
-    const f = document.activeElement?.dataset?.f, [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
+    const f = document.activeElement?.dataset?.f, inside = page.contains(document.activeElement), [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
     document.title = `${title}, Brightwell`; $$('[data-title]').forEach((e) => { e.textContent = title; });
     nav(key, id); HOME.after && key === 'home' && HOME.after();
-    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`))?.focus({ preventScroll: true });
+    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`) || $('h1', page))?.focus({ preventScroll: true }); else if (inside) $('h1', page)?.focus({ preventScroll: true });
     shown = location.hash;
   }
   function nav(key, id) {

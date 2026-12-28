@@ -3,7 +3,7 @@
 
 Says what was not found and offers to remove one filter at a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists and tables with search and filters
@@ -83,6 +83,7 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 
 ## Also consider
 
+- [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md): Nothing in this list, but it says where matches are: archive, trash, another account.
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
@@ -92,5 +93,5 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 - Feel: It answers the next question before it is asked: which filter is in the way, and what comes back without it.
 - Reached 8 of 8 goals, 0.8 presses on average, ease 6.8 of 7
 - Easy: One press to real results; A misspelt search gets a suggestion with its number of results; Works from the keyboard, slash to search and Escape to clear
-- Hard: When nothing helps alone, all filters go at once and have to be set again
+- Hard: When nothing helps alone, all filters go at once and have to be set again; It knows only this list: a search for corduroy, which the found elsewhere state finds in the archive, ends at "Clear search and filters"
 - Verdict: ship

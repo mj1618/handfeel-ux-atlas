@@ -89,3 +89,4 @@ Name and conditions first, the result with its bar below them. The opened row us
 
 - [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md): The accepted answer comes right under the question, the others follow by votes.
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
+- [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.

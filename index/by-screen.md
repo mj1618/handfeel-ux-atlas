@@ -7,21 +7,21 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Data tables (data-tables): buttons, menus, empty-states, table-filters, page-headers, confirmations, loading, record-pages, popovers-tooltips, pagination, avatars, small-screen-tables, segmented-controls, drawers, bulk-actions, saved-views, imports-exports
 - Navbars (navbars): sidebars, menus, search-boxes, phone-navigation, page-headers, launchers, switchers, footers, about-pages, portfolio-pages
 - Form layouts (form-layouts): buttons, text-fields, selects, comboboxes, form-validation, inline-messages, page-headers, choice-lists, saving-changes, popovers-tooltips, multi-step-forms, uploads
-- App shells (app-shells): sidebars, navbars, settings-pages, phone-navigation, page-headers, list-and-detail, launchers, switchers, error-pages, drawers, notification-centres, banners, social-feeds
+- App shells (app-shells): sidebars, navbars, settings-pages, phone-navigation, page-headers, list-and-detail, launchers, switchers, error-pages, drawers, notification-centres, banners, help-centres, social-feeds
 - Dialogs (dialogs): buttons, form-validation, confirmations, toasts, drawers
 - List pages (index pages) (index-pages): data-tables, app-shells, empty-states, table-filters, page-headers, record-pages, pagination, small-screen-tables, bulk-actions, card-grids, kanban, editable-grids, saved-views, imports-exports
 - Lists and feeds (stacked-lists): empty-states, table-filters, loading, pagination, bulk-actions, card-grids
-- Settings pages (settings-pages): text-fields, form-layouts, app-shells, checkboxes-switches, selects, search-boxes, form-validation, inline-messages, page-headers, confirmations, choice-lists, saving-changes, description-lists, switchers, wayfinding, plan-pickers, extra-checks, accordions, team-members, setup-checklists, profile-security, notification-preferences, billing-pages, imports-exports, integrations
+- Settings pages (settings-pages): text-fields, form-layouts, app-shells, checkboxes-switches, selects, search-boxes, form-validation, inline-messages, page-headers, confirmations, choice-lists, saving-changes, description-lists, switchers, wayfinding, plan-pickers, extra-checks, accordions, team-members, setup-checklists, profile-security, notification-preferences, billing-pages, imports-exports, permissions, integrations
 - Search and results (search-boxes): data-tables, navbars, empty-states, comboboxes, table-filters, launchers, pagination, saved-views
 - Validation and errors (form-validation): text-fields, inline-messages, number-fields, confirmations, saving-changes, date-ranges, long-jobs
 - Sign-up and joining (sign-up): sign-in, form-validation, multi-step-forms, address-fields, account-recovery, extra-checks, team-members, first-run, policy-pages
 - Filters (table-filters): data-tables, empty-states, checkboxes-switches, selects, search-boxes, pagination, small-screen-tables, multi-selects, bulk-actions, saved-views
 - Page headers (page-headers): buttons, menus, app-shells, tabs, table-filters, record-pages, stat-tiles, segmented-controls, wayfinding
-- Record pages and their headers (record-pages): buttons, text-fields, menus, form-layouts, app-shells, status-labels, selects, tabs, inline-messages, page-headers, loading, list-and-detail, saving-changes, popovers-tooltips, description-lists, pagination, avatars, error-pages, wayfinding, timelines, prompt-boxes
+- Record pages and their headers (record-pages): buttons, text-fields, menus, form-layouts, app-shells, status-labels, selects, tabs, inline-messages, page-headers, loading, list-and-detail, saving-changes, popovers-tooltips, description-lists, pagination, avatars, error-pages, wayfinding, timelines, message-composers, prompt-boxes, pipelines
 - List with detail and split views (list-and-detail): data-tables, sidebars, app-shells, empty-states, stacked-lists, search-boxes, table-filters, record-pages, toasts
 - Dashboards (dashboards): app-shells, empty-states, page-headers, loading, stat-tiles, popovers-tooltips, segmented-controls, error-pages, date-ranges, trend-charts, setup-checklists, bar-share-charts
 - Multi-step forms (multi-step-forms): text-fields, form-layouts, form-validation, choice-lists, saving-changes, setup-checklists
-- App home pages (app-home-pages): sidebars, app-shells, empty-states, stacked-lists, loading, dashboards, launchers, switchers, notification-centres, banners, card-grids, setup-checklists, task-lists, first-run, prompt-boxes, social-feeds, changelog-pages, template-gallery-pages
+- App home pages (app-home-pages): sidebars, app-shells, empty-states, stacked-lists, loading, dashboards, launchers, switchers, notification-centres, banners, card-grids, setup-checklists, task-lists, first-run, prompt-boxes, bills-expenses, pipelines, social-feeds, changelog-pages, template-gallery-pages
 - Landing pages (landing-pages): navbars, sign-up, plan-pickers, footers, faq-pages, policy-pages, contact-pages, comparisons, about-pages, blog-index-pages, event-pages, local-business-pages, changelog-pages, case-study-pages, job-board-pages, portfolio-pages, event-discovery-pages
 - Password reset and session timeout (account-recovery): sign-in, dialogs, sign-up, saving-changes, switchers, extra-checks, profile-security
 - Search results pages (search-results-pages): empty-states, search-boxes, table-filters, loading, launchers, pagination, saved-views, product-listings, ai-answers, seller-shop-pages
@@ -30,8 +30,8 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Repeating rows and line items (line-items): comboboxes, form-validation, number-fields, toasts, editable-grids, imports-exports
 - Notification centres (notification-centres): navbars, empty-states, popovers-tooltips, toasts, banners, notification-preferences
 - Line charts and trends (trend-charts): dashboards, stat-tiles, segmented-controls, date-ranges, bar-share-charts
-- Team members and invitations (team-members): data-tables, sign-up, page-headers, confirmations, avatars, multi-selects, bulk-actions, extra-checks, billing-pages, share-dialogs
-- Inbox pages (mail-inbox): sidebars, empty-states, stacked-lists, list-and-detail, toasts, bulk-actions, notification-centres
+- Team members and invitations (team-members): data-tables, sign-up, page-headers, confirmations, avatars, multi-selects, bulk-actions, extra-checks, billing-pages, share-dialogs, permissions
+- Inbox pages (mail-inbox): sidebars, empty-states, stacked-lists, list-and-detail, toasts, bulk-actions, notification-centres, message-composers, message-threads
 - Card grids (card-grids): empty-states, stacked-lists, search-boxes, table-filters, loading, pagination, small-screen-tables, segmented-controls, bulk-actions
 - Setup checklists (setup-checklists): empty-states, team-members, first-run, imports-exports
 - Task lists and task pages (task-lists): date-time-fields, list-and-detail, avatars, toasts, bulk-actions, kanban
@@ -47,33 +47,39 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Checkouts (checkouts): buttons, sign-in, form-validation, inline-messages, choice-lists, description-lists, multi-step-forms, address-fields, account-recovery, accordions, baskets, customer-account-pages, policy-pages, order-confirmation-pages
 - Product lists and shop filters (product-listings): navbars, search-boxes, table-filters, number-fields, pagination, card-grids, product-pages, baskets, comparisons
 - Product pages (product-pages): number-fields, choice-lists, wayfinding, accordions, checkouts, product-listings, baskets, comparisons, shop-home-pages, chat-widgets, saved-items-pages, seller-shop-pages
-- FAQ pages (faq-pages): search-boxes, wayfinding, accordions, footers, contact-pages
+- FAQ pages (faq-pages): search-boxes, wayfinding, accordions, footers, help-centres, contact-pages
+- Message composers (message-composers): text-fields, mail-inbox, uploads, text-editors, prompt-boxes, ai-assistant-pages, discussion-pages
 - Text and block editors (text-editors): text-fields, saving-changes, launchers, uploads
 - Article and blog post pages (article-pages): navbars, wayfinding, footers, share-dialogs, docs-pages, comparisons, blog-index-pages
 - First-run questions and templates (first-run): empty-states, sign-up, choice-lists, multi-step-forms, plan-pickers, setup-checklists, imports-exports, integrations, template-gallery-pages
 - Imports and exports (imports-exports): data-tables, empty-states, inline-messages, confirmations, multi-step-forms, toasts, line-items, team-members, uploads, editable-grids, long-jobs
 - Shopping carts (baskets): empty-states, sign-up, number-fields, toasts, drawers, checkouts, product-listings, product-pages, order-confirmation-pages, saved-items-pages
-- My account pages (customer-account-pages): sign-in, address-fields, accordions, timelines, profile-security, notification-preferences, billing-pages, status-trackers, faq-pages, policy-pages, order-confirmation-pages, order-history-pages, chat-widgets, saved-items-pages, my-bookings-pages
+- My account pages (customer-account-pages): sign-in, address-fields, accordions, timelines, profile-security, notification-preferences, billing-pages, status-trackers, faq-pages, help-centres, policy-pages, order-confirmation-pages, order-history-pages, chat-widgets, saved-items-pages, my-bookings-pages
+- Help centres, articles and portals (help-centres): search-boxes, error-pages, wayfinding, accordions, faq-pages, text-editors, article-pages, contact-pages, docs-pages, chat-widgets, changelog-pages, status-pages, discussion-pages, forum-home-pages
 - Legal and policy pages (policy-pages): wayfinding, accordions, banners, footers, faq-pages, docs-pages
 - Booking pages and time slots (slot-pickers): date-time-fields, multi-step-forms, calendars, contact-pages, my-bookings-pages
 - Sharing and access (share-dialogs): dialogs, avatars, multi-selects, error-pages, team-members, article-pages
+- Roles and permissions (permissions): checkboxes-switches, settings-pages, confirmations, saving-changes, error-pages, team-members, share-dialogs, integrations
+- Orders and dispatch (order-handling): data-tables, status-labels, inline-messages, record-pages, stat-tiles, description-lists, toasts, address-fields, drawers, bulk-actions, timelines, status-trackers
 - Documentation pages (docs-pages): sidebars, tabs, launchers, wayfinding, accordions, footers, changelog-pages, video-pages
-- Integrations, API keys and webhooks (integrations): empty-states, checkboxes-switches, description-lists, card-grids, notification-preferences, imports-exports, docs-pages, rule-builders, directory-pages, bank-reconciliation, changelog-pages, status-pages
+- Integrations, API keys and webhooks (integrations): empty-states, checkboxes-switches, description-lists, card-grids, notification-preferences, imports-exports, permissions, docs-pages, rule-builders, directory-pages, bank-reconciliation, changelog-pages, status-pages
 - Order history pages (order-history-pages): data-tables, empty-states, search-boxes, table-filters, pagination, drawers, status-trackers, baskets, customer-account-pages, order-confirmation-pages, chat-widgets, seller-shop-pages
 - Shop home pages (shop-home-pages): navbars, search-boxes, banners, footers, product-listings, product-pages, baskets, policy-pages, order-history-pages
 - Project home pages (project-home-pages): form-layouts, status-labels, empty-states, tabs, page-headers, stat-tiles, task-lists, kanban, first-run, share-dialogs, template-gallery-pages
 - About pages (about-pages): contact-pages, blog-index-pages, case-study-pages, job-board-pages
 - Blog and news front pages (blog-index-pages): tabs, search-boxes, table-filters, pagination, card-grids, footers, article-pages, case-study-pages
-- AI assistant pages (ai-assistant-pages): data-tables, app-shells, empty-states, prompt-boxes, ai-answers
+- Bills, receipts and expense claims (bills-expenses): data-tables, form-validation, inline-messages, number-fields, bulk-actions, line-items, uploads, status-trackers, rule-builders, bank-reconciliation
+- Chat widgets and live chat (chat-widgets): toasts, faq-pages, message-composers, help-centres, contact-pages, ai-answers, order-history-pages
+- AI assistant pages (ai-assistant-pages): data-tables, app-shells, empty-states, message-composers, prompt-boxes, ai-answers
 - Public profile pages (public-profile-pages): navbars, menus, empty-states, tabs, avatars, card-grids, timelines
 - Directory pages (directory-pages): empty-states, search-boxes, table-filters, pagination, search-results-pages, card-grids, integrations, public-profile-pages, local-business-pages, map-search-pages, seller-shop-pages
 - Analytics report pages (analytics-report-pages): data-tables, empty-states, table-filters, loading, dashboards, stat-tiles, date-ranges, trend-charts, bar-share-charts, report-library-pages
-- Report library pages (report-library-pages): data-tables, empty-states, search-boxes, dashboards, imports-exports, share-dialogs, analytics-report-pages
-- Bank reconciliation (bank-reconciliation): bulk-actions, invoice-editors, editable-grids, imports-exports, rule-builders, transaction-history-pages, bank-overview-pages
-- Team wiki pages (team-wiki-pages): launchers, text-editors, share-dialogs, docs-pages, ai-answers
+- Report library pages (report-library-pages): data-tables, empty-states, search-boxes, dashboards, imports-exports, share-dialogs, permissions, analytics-report-pages
+- Bank reconciliation (bank-reconciliation): bulk-actions, invoice-editors, editable-grids, imports-exports, bills-expenses, rule-builders, transaction-history-pages, bank-overview-pages
+- Team wiki pages (team-wiki-pages): launchers, text-editors, help-centres, share-dialogs, docs-pages, ai-answers
 - Feed pages (social-feeds): empty-states, stacked-lists, phone-navigation, loading, notification-centres, public-profile-pages
 - Saved items and wish list pages (saved-items-pages): empty-states, toasts, card-grids, notification-preferences, product-listings, product-pages, baskets, customer-account-pages, share-dialogs, comparisons, order-history-pages, shop-home-pages, listing-detail-pages
-- Client portal pages (client-portal-pages): sign-in, empty-states, timelines, uploads, invoice-editors, status-trackers, customer-account-pages, slot-pickers, project-home-pages, my-bookings-pages, forum-home-pages, health-record-pages
+- Client portal pages (client-portal-pages): sign-in, empty-states, timelines, uploads, invoice-editors, status-trackers, customer-account-pages, slot-pickers, message-threads, project-home-pages, my-bookings-pages, forum-home-pages, health-record-pages
 - Event pages (event-pages): confirmations, banners, calendars, checkouts, slot-pickers, order-confirmation-pages, my-bookings-pages, video-pages, event-discovery-pages
 - My bookings and trips pages (my-bookings-pages): sign-in, empty-states, tabs, stacked-lists, confirmations, drawers, status-trackers, calendars, slot-pickers, order-confirmation-pages, event-pages
 - Small business website pages (local-business-pages): navbars, landing-pages, footers, uploads, faq-pages, slot-pickers, contact-pages, shop-home-pages, about-pages, event-discovery-pages
@@ -81,16 +87,16 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Changelog and release pages (changelog-pages): status-labels, tabs, notification-centres, banners, article-pages, docs-pages, blog-index-pages
 - Media library pages (media-library-pages): empty-states, search-boxes, table-filters, confirmations, bulk-actions, card-grids, uploads, saved-views, share-dialogs, video-pages
 - Case study and customer story pages (case-study-pages): landing-pages, plan-pickers, article-pages, contact-pages, comparisons, about-pages, blog-index-pages, video-pages
-- Transaction history pages (transaction-history-pages): empty-states, search-boxes, table-filters, pagination, date-ranges, uploads, bank-reconciliation, bank-overview-pages
+- Transaction history pages (transaction-history-pages): empty-states, search-boxes, table-filters, pagination, date-ranges, uploads, bills-expenses, bank-reconciliation, bank-overview-pages
 - Property and rental listing pages (listing-detail-pages): tabs, description-lists, date-ranges, product-pages, slot-pickers, share-dialogs, comparisons
 - Bank account overview pages (bank-overview-pages): stacked-lists, stat-tiles, app-home-pages, trend-charts, bank-reconciliation, transaction-history-pages
 - Template gallery pages (template-gallery-pages): dialogs, empty-states, search-boxes, table-filters, landing-pages, card-grids, first-run, ai-assistant-pages, directory-pages, media-library-pages
 - Travel and availability results pages (availability-results-pages): empty-states, date-time-fields, table-filters, loading, date-ranges, checkouts, my-bookings-pages, map-search-pages, listing-detail-pages
-- Service status pages (status-pages): status-labels, error-pages, banners, timelines, notification-preferences, contact-pages
-- Discussion and question pages (discussion-pages): empty-states, notification-centres, public-profile-pages, social-feeds, forum-home-pages
-- Seller pages in a marketplace (seller-shop-pages): empty-states, tabs, card-grids, product-listings, product-pages, baskets, policy-pages, shop-home-pages, public-profile-pages
+- Service status pages (status-pages): status-labels, error-pages, banners, timelines, notification-preferences, help-centres, contact-pages
+- Discussion and question pages (discussion-pages): empty-states, notification-centres, message-composers, public-profile-pages, social-feeds, forum-home-pages
+- Seller pages in a marketplace (seller-shop-pages): empty-states, tabs, card-grids, product-listings, product-pages, baskets, policy-pages, message-threads, shop-home-pages, public-profile-pages
 - Course home pages (course-home-pages): stat-tiles, app-home-pages, accordions, setup-checklists, uploads, calendars, video-pages, discussion-pages, forum-home-pages, lesson-pages
 - What’s on pages (event-discovery-pages): empty-states, date-time-fields, search-boxes, date-ranges, event-pages, my-bookings-pages
-- Forum and community home pages (forum-home-pages): empty-states, search-boxes, notification-centres, faq-pages, public-profile-pages, social-feeds, discussion-pages
+- Forum and community home pages (forum-home-pages): empty-states, search-boxes, notification-centres, faq-pages, message-threads, public-profile-pages, social-feeds, discussion-pages
 - Lesson pages (lesson-pages): tabs, drawers, uploads, status-trackers, video-pages, course-home-pages
 - Health record and test result pages (health-record-pages): description-lists, small-screen-tables, notification-centres, trend-charts, task-lists, timelines, share-dialogs, client-portal-pages, my-bookings-pages

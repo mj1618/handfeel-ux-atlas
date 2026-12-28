@@ -79,6 +79,6 @@ All buttons fade away while you type, and only the current paragraph stays dark.
 
 ## Often used with it
 
-[Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
+[Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=text-editors. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.json

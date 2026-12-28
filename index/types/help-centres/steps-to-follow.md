@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: A good picture for every step is real work, and again after every change of the product; Long: five steps fill two screens, and five on a phone; Experts want to skim, so all steps must stay readable
 - Seen in: iFixit
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html (add `?state=step-3`, `?state=worked`, `?state=did-not-work`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg)
 
 ## Anatomy
 

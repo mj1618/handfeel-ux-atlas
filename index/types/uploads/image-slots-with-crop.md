@@ -4,7 +4,7 @@
 Named places show which photos you need; crop, swap or replace each in place.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape.
 - Avoid when: Files of any kind, or an open number of photos without roles.
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press an empty place and choose a photo. It appears at once, cropped to its middle, with a bar while it uploads
+1. Press an empty place and choose one photo or several. The first goes there, the rest fill the free places. They appear at once, cropped to their middle, with a bar while they upload
 2. Press a photo to crop it. Drag the photo behind the frame, zoom, then Save crop
 3. Drag a photo onto another place: the two swap. Onto a free place: it moves
 4. Or open the actions: Crop, Replace, Move to (each place by name, Swap or Free), Remove
@@ -36,8 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Cropping only stores a frame. The whole photo is kept and can be cropped again
 - Zoom goes from the largest square that fits up to 4 times. The photo can never leave an empty edge in the frame
 - Below 1,000 pixels the crop still works, but says the photo will look soft
-- Several files dropped at once: the first goes where it was dropped, the rest fill free places in order
-- A photo that is too small, or not a photo, is refused under its place. The old one stays
+- Several photos chosen or dropped at once: the first goes where it was meant, the rest fill free places in order. What does not fit is counted in a message
+- A photo that is too small, or not a photo, is refused under its place and the old one stays. If others went through, a message names it: "Left out: …"
 - Move, swap and remove offer Undo
 - The crop and the description travel with the photo when it moves
 
@@ -86,3 +86,11 @@ Main photo across the full width, the others two in a row. No dragging between p
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+
+## Tested by agents, not by people
+
+- Feel: You see the shop page fill up. Swapping and cropping feel direct, and Undo makes both safe.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 5.4 of 7
+- Easy: Seeing which picture is still missing; Swapping two photos, by drag or by name in the menu; Crop by keyboard: arrows, plus and minus, Escape
+- Hard: More photos than places; That a photo opens the crop when pressed is only found by pressing it
+- Verdict: ship

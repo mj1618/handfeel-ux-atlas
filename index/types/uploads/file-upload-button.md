@@ -4,12 +4,12 @@
 Press "Choose file"; the file and its actions take the button's place.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.
 - Avoid when: People bring many files, or already have them open in a folder next to the browser.
-- Gains: Everybody knows it; Takes one line in a form; Same on a phone, with camera included
-- Costs: No dragging from the desktop; Slow for more than about five files; Easy to miss in a long form
+- Gains: Everybody knows it, and Replace fixes a wrong file in one step; Takes one line in a form; Same on a phone, with camera included
+- Costs: No dragging from the desktop; Slow for more than about five files, and you wait on the form; Easy to miss in a long form
 - Seen in: GOV.UK Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/file-upload-button.html (add `?state=one-field`, `?state=wrong-kind`, `?state=stopped`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Label, in the same style as the other fields
 2. Rule line under it: kinds and size ("PDF, up to 10 MB")
 3. Button "Choose file" with an upload icon, then the words "No file chosen"
-4. Once chosen: a 40 px tile with the kind (or a 72 px preview for a photo), the name, one line with kind and size
+4. Once chosen: a 40 px tile with the kind (or a 72 px preview for a photo), the name, and one line that says it arrived: a green tick and "Uploaded, 2.4 MB"
 5. Under the file: Replace and Remove
 6. Error line at the bottom of the field
 
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press the button. The file window of the computer or phone opens
 2. Choose a file. The window closes and upload starts at once, without a second button
 3. The file row shows a bar with "1.3 of 2.4 MB" and Cancel
-4. Done: the bar gives way to kind and size, and Cancel becomes Replace and Remove
+4. Done: the bar gives way to the tick and "Uploaded, 2.4 MB", and Cancel becomes Replace and Remove
 5. Remove takes the file away and offers Undo for 6 seconds
 
 ## Behaviour
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Check kind, size and empty files before sending anything. A refused file never replaces the good one already there
 - Replace opens the file window. The old file stays until a new one passes the checks
 - A name that does not fit is shortened in the middle, so the ending stays readable
-- For several files: a list, "Add files" below it, and a count ("2 of 5"). The same name twice is refused with a sentence
+- For several files: a list, "Add files" below it, and a count ("2 of 5"). The good ones go in; each refused one, or one already there, gets its own line with the reason
 - Small version: a paperclip inside another field. Files become tokens in the foot of that field
 - Files upload before the form is saved. Unsaved ones are deleted on the server after a day
 
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Empty: button and "No file chosen"
 - Uploading: bar, amount sent, Cancel
-- Uploaded: file with Replace and Remove
+- Uploaded: tick, size, Replace and Remove
 - Refused: empty again, with a sentence that names the file and what to choose
 - Stopped: file stays, "The connection broke.", Try again and Remove
 - Not allowed: file without actions, and who can change it
@@ -82,3 +82,11 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 ## Also consider
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The field says what it wants, the file sits where the button was, and Replace is right there.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.8 of 7
+- Easy: Putting another file in place of a wrong one: two presses; A refusal names the file, the reason and what to choose; Whole flow by keyboard: Tab, Enter, and Escape goes back to the button
+- Hard: More than about five files; You have to stay on the form while they go up
+- Verdict: ship

@@ -4,12 +4,12 @@
 Your change shows at once, with a small mark if saving takes a while.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small, frequent changes that almost always work: adding a row or a comment, ticking a task, changing a status
 - Avoid when: Payments, bookings, messages to customers, or anything the server often refuses. Use a loading button there
 - Gains: No wait: the next item can be typed straight away; A failure keeps what was typed, on the row it belongs to; Nothing moves when it is saved
-- Costs: For a moment the screen shows something that is not saved yet; People can leave before they see a failure, so a count has to follow them; Every action needs its own way back: Remove, or Undo
+- Costs: For a moment the screen shows something that is not saved yet; People can miss a failure when they have scrolled on or left, so a count has to follow them; Every action needs its own way back, also when it was added by mistake
 - Seen in: Stream Chat (messages and reactions), Trello (indicator on cards and comments that are not sent yet)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/optimistic-update.html (add `?state=not-saved`, `?state=several`, `?state=saved`, `?state=elsewhere`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/optimistic-update.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/optimistic-update-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The new row in its final place, here at the top, in full colour
 3. "New" where the number will be, because only the server can give the number
 4. The mark: a fixed space in every row, empty in the normal case. "Saving" with a small clock, or "Not saved" in red with Try again and Remove
-5. On other pages: a small count at the top right, "1 saving" or "1 not saved"
+5. A small count at the top right, "1 saving" or "1 not saved". It shows on other pages, and on this one when a failed row is scrolled out of sight
 
 ## Flow
 
@@ -35,15 +35,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Nothing but the change itself shows for the first second. A "Saving" that has appeared stays for at least 500 ms.
 - Try again shows "Saving" at once, because a press has to be answered.
-- Check what you can before adding: an empty customer or a total of 0 is refused in the form, and no row appears.
+- Check what you can before adding: an empty customer, a total of 0 or one of $1,000,000 or more is refused in the form, and no row appears.
 - Several items can wait at the same time, each with its own mark. One failure does not hold up the others.
 - New rows go on top in the order they were added, and stay there when their numbers arrive or when a retry works.
 - The mark has its space in every row from the start, so no row changes height and no button moves.
 - Changes to the same row: the last one wins. An earlier answer that arrives late is thrown away.
 - What needs the server has to wait. Packing needs an order number, so the box is off on a new row, and pressing it says "Pack it once it is saved".
 - Remove takes the row away and offers Undo for 6 seconds. A second press within 500 ms does nothing, because the rows have moved up.
-- Undo on a failed change puts back the last saved value.
-- On another page the count shows failures first. Pressing it opens the list at the first row that is not saved.
+- The mark offers no way to take back an order that is still saving. In a real product the list's own Delete does that, also once it is saved.
+- Undo on a failed change puts back the last saved value. Pressing the box itself back does the same, and the mark goes without a new save.
+- The count shows failures first. Pressing it opens the list at a row that is not saved. The top bar stays in place while the list scrolls, so the count can always be seen.
 - In a real product, closing the browser while something is not saved asks first. The demo sits in a frame and does not ask.
 - In a real product, no answer after 30 seconds counts as not saved. Send an id made in the browser with each new item, so that trying again cannot create it twice.
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter in the form: adds the order, and focus goes to Customer for the next one
 - Tab: form, then row by row: Packed, Try again, Remove or Undo
-- After Try again, focus stays on that row's mark
+- After Try again, focus stays on that row's mark, and moves to its Packed box when it is saved. After Undo it goes to the box at once
 - After Remove, focus goes to the next failed row, or to Customer
 - Enter on the count: opens Orders with focus on Try again
 
@@ -97,3 +98,11 @@ Each row is a card: customer and total, then number and status, then Packed. The
 - [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md) in Toasts and undo messages: No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+
+## Tested by agents, not by people
+
+- Feel: The only one where a change needs no waiting: you go straight on to the next.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6 of 7
+- Easy: Three orders in a row were typed without waiting for the first, and kept their order when the numbers came; A failure keeps the row and all that was typed, and one press tries again; A failure is counted at the top when its row is scrolled away or you are on another page
+- Hard: "Saving" and saved differ only by a small mark, so a quick look does not tell if it is really in; An order added by mistake has no way back until it fails; It helps with changes only: it does nothing for rows that still have to load
+- Verdict: ship

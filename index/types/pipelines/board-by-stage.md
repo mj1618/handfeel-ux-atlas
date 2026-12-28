@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Long columns hide most of their cards; Cards show few details and cannot be compared; Says nothing about when money comes in
 - Seen in: Pipedrive, HubSpot, Attio
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/board-by-stage.html (add `?state=needs-attention`, `?state=folded`, `?state=many`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage-phone.jpg)
 
 ## Anatomy
 

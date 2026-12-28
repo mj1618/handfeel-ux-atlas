@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live order board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .top { display: flex; align-items: center; gap: 8px 20px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .top .vans { color: var(--text-muted); } .top .vans b { color: var(--text); font-variant-numeric: tabular-nums; } .top .end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .top h1 { outline: none; } .board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(230px, 1fr)); overflow-x: auto; }
+  .col { min-width: 0; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); } .col:last-child { border: 0; }
+  .col > header { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; min-height: 52px; } .col h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .col > header .ui-btn { margin-left: auto; }
+  .stack { list-style: none; margin: 0; padding: 0 12px 24px; display: grid; gap: 10px; align-content: start; overflow-y: auto; flex: 1; }
+  .t { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 12px 14px; display: grid; gap: 8px; }
+  .t .due { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .t .due b { color: var(--text); font-weight: var(--fw-strong); } .t.is-late .due b { color: var(--bad); } .t.is-soon .due b { color: var(--warn); }
+  .t h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .t ul { list-style: none; margin: 0; padding: 0; } .t li { display: grid; grid-template-columns: 22px minmax(0, 1fr); } .t li b { font-variant-numeric: tabular-nums; }
+  .t .nt { display: flex; gap: 6px; font-size: var(--fs-13); line-height: var(--lh-13); } .t .nt .ui-icon { flex: none; margin-top: 1px; } .t footer { display: flex; align-items: center; gap: 8px; } .t footer .ui-btn:last-child { margin-left: auto; } .t .me { font-size: var(--fs-13); }
+  .t.is-new { animation: new 1.6s var(--ease-out); } @keyframes new { from { box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 50%, transparent); } }
+  .morebtn { justify-self: stretch; } .nothing { padding: 20px 8px; color: var(--text-muted); text-align: center; }
+  .pick { display: none; padding: 12px 16px 0; }
+  @media (max-width: 860px) { .pick { display: block; } .pick .ui-tabs { overflow-x: auto; } .board { display: block; overflow: visible; } body { height: auto; min-height: 100vh; overflow: visible; } .col:not(.is-on) { display: none; } .col { border: 0; } .stack { padding: 0 16px 32px; overflow: visible; } .col > header h2 { display: none; } .col > header { min-height: 0; padding: 12px 16px 0; } .col > header .ui-btn { margin: 0; flex: 1; } .col > header .ui-count { display: none; } .stack { padding-top: 12px; } .top { padding: 12px 16px; } .top .vans { flex-basis: 100%; order: 3; } }
+</style>
+</head>
+<body>
+<div class="top"><h1>Order board</h1><span class="vans" id="vans"></span><span class="end"><span class="ui-num" id="clock"></span><button class="ui-btn ui-btn--sm" id="hold" aria-pressed="false" data-ui-press>Pause updates</button></span></div>
+<div id="offline" class="ui-banner ui-banner--bad" hidden><p>Not connected since 11:12 am. You see the last known state, and buttons wait until it is back.</p></div>
+<div class="pick"><nav class="ui-tabs" role="tablist" aria-label="Step" id="pick"></nav></div>
+<main class="board" id="board"></main>
+<div class="ui-menu ui-menu--sheet" id="tm" popover></div>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 11:20 am. The same 90 orders in every option.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const ORDERS = (() => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => !['LMP-B', 'APR-N'].includes(c)), out = [];
+    // Placed Wed 23 to Mon 28 Dec; the shop was closed from Friday to Sunday
+    const NEEDS = { 27: 'address', 44: 'risk', 52: 'stock', 24: 'unpaid' }, COLLECT = { 5: -4, 16: -4, 25: 0, 38: 0, 49: null, 63: null, 80: null };
+    for (let i = 0; i < 90; i++) {
+      const late = i < 2, state = i in NEEDS ? 'needs' : i in COLLECT ? 'collect' : i >= 2 && i <= 21 ? 'sent' : 'pack';
+      const day = late ? -5 : i < 34 ? -4 : i < 42 ? -3 : i < 54 ? -2 : i < 72 ? -1 : 0, span = { '-5': 0, '-4': 2, '-3': 34, '-2': 42, '-1': 54, 0: 72 }[day], n = { '-5': 2, '-4': 32, '-3': 8, '-2': 12, '-1': 18, 0: 18 }[day];
+      const mins = day ? 480 + Math.floor((i - span) * 780 / n + rnd() * 24) : 330 + Math.floor((i - span) * 340 / n + rnd() * 15);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3, 4]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : day ? 0 : 1, express: rnd() < .12 && !(i in COLLECT), state, issue: NEEDS[i] ?? null, ready: COLLECT[i], lines, note: '' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: false, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: true, lines: { 'BWL-S': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', lines: { 'SOP-O': 6, 'TWL-H': 4 }, express: false }); set(4828, { name: 'Marcus Hall', street: 'Orchard Lane', lines: { 'MUG-O': 4, 'JUG-O': 1 } });
+    set(4845, { name: 'Dana Kirk', lines: { 'LMP-B': 2, 'THR-G': 2 }, express: true }); set(4853, { name: 'Ruth Castellano', lines: { 'LMP-B': 1, 'CSH-R': 2 } });
+    set(4826, { name: 'Tom Hargreaves', lines: { 'VAS-T': 1 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', lines: { 'TEA-3': 4, 'MUG-O': 12, 'TRY-O': 2 }, express: false });
+    const grace = { name: 'Grace Okonkwo', street: '14 Wattle Avenue', suburb: 'Fitzroy North', st: 'VIC', post: '3068', express: false };
+    set(4846, { ...grace, lines: { 'MUG-O': 2, 'CND-S': 1, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' }); set(4861, { ...grace, lines: { 'CSH-R': 2 } });
+    set(4834, { lines: { 'APR-N': 1, 'TEA-3': 1 }, express: false }); set(4849, { lines: { 'APR-N': 2 }, express: false });
+    set(4856, { name: 'Aroha Ngata', street: '27 Tinakori Road', suburb: 'Thorndon, Wellington', st: 'New Zealand', post: '6011', abroad: true, express: false, lines: { 'CND-L': 2 } });
+    set(4858, { name: 'Zoe Haddad', street: '8 Station Road', suburb: 'Fitzroy North', st: 'VIC', post: '3058' });
+    set(4847, { name: 'Nadia Rahman', lines: { 'CND-S': 2, 'VAS-T': 1 }, note: 'It is a gift. No prices in the box, please.' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)));
+      const goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.state === 'collect' ? 0 : o.abroad ? 24 : o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150) };
+    });
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 680;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
+
+const ME = 'You', TEAM = { You: ['YO', 1], 'Mia Chen': ['MC', 2], 'Jack Wilson': ['JW', 4] }, COLS = [['pack', 'To pack'], ['doing', 'Being packed'], ['ready', 'Ready for the van'], ['counter', 'At the counter']];
+const VAN = 930; let now, list, more, on, timer, fresh = null, quietUntil = 0, off = false, nextId;
+const due = (o) => o.collect ? null : o.due < 0 ? -1 : o.express ? VAN - .5 : o.due > 0 ? VAN + 1440 : VAN;
+function make() {
+  now = 680; more = false; on ??= 'pack'; nextId = 4891; off = ui.state === 'offline';
+  list = ORDERS.filter((o) => o.state === 'pack' || o.state === 'collect').map((o) => ({ ...o, collect: o.state === 'collect', col: o.state === 'pack' || o.ready == null ? 'pack' : 'counter', who: null, since: o.ready === 0 ? 600 : null }));
+  const put = (id, col, who, since) => Object.assign(list.find((o) => o.id === id), { col, who, since }); put(4824, 'doing', 'Mia Chen', 672); put(4846, 'doing', 'Jack Wilson', 676); put(4837, 'ready', null, 668); put(4823, 'ready', null, 655); put(4827, 'ready', null, 661); put(4835, 'ready', null, 664);
+  if (ui.state === 'packing') put(4801, 'doing', ME, 680);
+  if (ui.state === 'quiet') list = list.filter((o) => o.col === 'counter');
+}
+const order = (a, b) => (a.collect ? 700 : due(a)) - (b.collect ? 700 : due(b)) || a.id - b.id;
+const inCol = (k) => list.filter((o) => o.col === k).sort(k === 'counter' ? (a, b) => (a.ready ?? 0) - (b.ready ?? 0) || (a.since ?? 0) - (b.since ?? 0) : order);
+function dueText(o) { if (o.collect) return o.col === 'counter' ? [`<b>${esc('Collect')}</b>`, o.ready < 0 ? `since ${dayOf(o.ready)}` : `ready ${clock(o.since ?? now)}`] : ['<b>Collect</b>', 'as soon as you can'];
+  const d = due(o); if (d < 0) return ['<b>Late</b>', o.express ? 'Express, was due Thu 24 Dec' : 'was due Thu 24 Dec']; if (d > 1440) return ['<b>Tomorrow</b>', '3:30 pm van']; const l = Math.ceil(d) - now; return [`<b>${o.express ? 'Express, ' : ''}${clock(VAN)} van</b>`, l <= 0 ? 'gone' : l < 60 ? `${l} min left` : `${Math.floor(l / 60)} h ${l % 60} min`]; }
+function ticket(o) {
+  const d = o.collect ? 9999 : due(o), [a, b] = dueText(o), next = { pack: o.collect ? 'Get it ready' : 'Start', doing: 'Packed', ready: null, counter: 'Handed over' }[o.col], mine = o.who === ME;
+  const lines = o.col === 'pack' || o.col === 'doing' ? o.lines : [], cut = o.col === 'doing' ? 9 : 3;
+  return `<li class="t ${o.col !== 'ready' && d < 0 ? 'is-late' : o.col !== 'ready' && d - now < 60 && d > 0 ? 'is-soon' : ''} ${fresh === o.id ? 'is-new' : ''}" data-t="${o.id}"><div class="due"><span>${a}</span><span>${b}</span></div><h3>${esc(o.name)}</h3>
+    ${lines.length ? `<ul>${lines.slice(0, cut).map((l) => `<li><b>${l.n}</b><span>${nameOf(l.code)}</span></li>`).join('')}${lines.length > cut ? `<li><b></b><span class="ui-muted">and ${lines.length - cut} more</span></li>` : ''}</ul>` : ''}${o.note && lines.length ? `<div class="nt">${ui.icon(o.note.startsWith('It is') ? 'gift' : 'chat', 'sm')}<span>${esc(o.note)}</span></div>` : ''}
+    <footer>${o.who ? `<span class="ui-avatar ui-avatar--sm ui-avatar--${TEAM[o.who][1]}" aria-hidden="true">${TEAM[o.who][0]}</span><span class="me">${o.who}, ${now - o.since < 1 ? 'just now' : `${now - o.since} min`}</span>` : `<span class="ui-muted ui-small">#${o.id}</span>`}
+      <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-more="${o.id}" aria-label="More for ${esc(o.name)}">${ui.icon('more', 'sm')}</button>${next ? `<button class="ui-btn ui-btn--sm ${mine ? 'ui-btn--primary' : ''}" data-go="${o.id}" ${off ? 'disabled' : ''}>${next}</button>` : ''}</footer></li>`;
+}
+function draw() {
+  const f = document.activeElement?.dataset, keep = f?.go ? `[data-go="${f.go}"]` : f?.more ? `[data-more="${f.more}"]` : document.activeElement?.closest('#board') && document.activeElement.id ? `#${document.activeElement.id}` : null, scroll = [...document.querySelectorAll('.stack')].map((s) => s.scrollTop);
+  by('clock').textContent = clock(now); by('offline').hidden = !off; const t = list.filter((o) => !o.collect && (o.due <= 0 || o.express) && (o.col === 'pack' || o.col === 'doing')), x = t.filter((o) => o.express).length;
+  by('vans').innerHTML = t.length ? `<b>${t.length}</b> still to pack for the ${clock(VAN)} van${x ? `, <b>${x}</b> of them Express` : ''}` : `Nothing left to pack for the ${clock(VAN)} van`;
+  by('pick').innerHTML = COLS.map(([k, n]) => `<button class="ui-tab" role="tab" data-value="${k}" aria-selected="${k === on}">${{ ready: 'Ready', counter: 'Counter', doing: 'Packing' }[k] ?? n} <span class="ui-tab__n">${inCol(k).length}</span></button>`).join('');
+  by('board').innerHTML = COLS.map(([k, n]) => { const all = inCol(k), today = k === 'pack' ? all.filter((o) => o.collect || o.due <= 0) : all, later = all.length - today.length, base = today.length ? today : all, lim = k === 'pack' && !more ? 8 : 99, l = more ? all : base.slice(0, lim), rest = base.length - l.length;
+    return `<section class="col ${k === on ? 'is-on' : ''}" aria-label="${n}"><header><h2>${n}</h2><span class="ui-count">${all.length}</span>${k === 'ready' && all.length ? `<button class="ui-btn ui-btn--sm" id="van" ${off ? 'disabled' : ''}>The van took ${all.length === 1 ? 'it' : `all ${all.length}`}</button>` : ''}</header>
+      <ul class="stack">${l.map(ticket).join('') || `<li class="nothing">${{ pack: 'Nothing to pack. New orders appear here by themselves.', doing: 'Nobody is packing.', ready: 'Packed parcels wait here for the van.', counter: 'Nobody is collecting.' }[k]}</li>`}${k === 'pack' && !more && (rest > 0 || later) ? `<li class="morebtn"><button class="ui-btn ui-btn--block" id="more">Show ${rest > 0 ? `${rest} more for today` : ''}${rest > 0 && later ? ', ' : ''}${later ? `${later} for tomorrow` : ''}</button></li>` : k === 'pack' && more ? '<li class="morebtn"><button class="ui-btn ui-btn--block" id="more">Show only the next 8</button></li>' : ''}</ul></section>`; }).join('');
+  ui.enhance(document.body); document.querySelectorAll('.stack').forEach((s, i) => { s.scrollTop = scroll[i] ?? 0; }); if (keep) (document.querySelector(keep) ?? document.querySelector('[data-go]'))?.focus({ preventScroll: true }); fresh = null;
+}
+const get = (id) => list.find((o) => o.id === +id), STEPS = { pack: 'doing', doing: 'ready', counter: 'gone' };
+function move(o, to, who = ME) {
+  const was = { ...o }, i = list.indexOf(o); if (o.collect && to === 'ready') to = 'counter'; o.col = to; o.who = to === 'doing' ? who : null; o.since = now; if (to === 'counter' && o.ready == null) o.ready = 0; fresh = o.id; if (to === 'gone') list.splice(i, 1);
+  return () => { if (to === 'gone') list.splice(i, 0, o); Object.assign(o, was); fresh = o.id; draw(); document.querySelector(`[data-t="${o.id}"] footer .ui-btn:last-child`)?.focus({ preventScroll: true }); };
+}
+const NAME = (o) => o.name.length > 26 ? `${o.name.slice(0, 24)}…` : o.name;
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) { const o = get(d.go), to = STEPS[o.col], li = b.closest('li'), nx = (li.nextElementSibling ?? li.previousElementSibling)?.dataset.t, other = o.col === 'doing' && o.who !== ME ? o.who : null, back = move(o, to); draw(); (document.querySelector(`[data-go="${to === 'doing' && innerWidth > 860 ? o.id : nx}"]`) ?? document.querySelector('[data-go]'))?.focus({ preventScroll: true });
+    ui.toast(to === 'doing' ? `${NAME(o)}: you are packing it` : to === 'gone' ? `Handed over to ${NAME(o)}` : o.collect ? `${NAME(o)} was told it is ready` : `${NAME(o)} is packed${other ? `, started by ${other}` : ''}`, { action: 'Undo', onAction: back }); }
+  else if (b.id === 'van') { const l = inCol('ready'), n = l.length; list = list.filter((o) => o.col !== 'ready'); draw(); document.querySelector('[data-go]')?.focus({ preventScroll: true }); ui.toast(`${some(n, 'parcel')} left with the van. Customers were emailed`, { action: 'Undo', onAction() { list.push(...l); draw(); by('van').focus({ preventScroll: true }); } }); }
+  else if (b.id === 'more') { more = !more; draw(); by('more')?.focus({ preventScroll: true }); }
+  else if (d.more) { const o = get(d.more); by('tm').innerHTML = `<div class="ui-menu__label">#${o.id}, ${esc(NAME(o))}</div>${COLS.filter(([k]) => k !== o.col && (o.collect ? k !== 'ready' : k !== 'counter')).map(([k, n]) => `<button class="ui-menu__item" data-to="${k}" data-id="${o.id}" ${off ? 'disabled' : ''}>${ui.icon('arrow-right')}<span>Move to “${n}”</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="out" data-id="${o.id}" ${off ? 'disabled' : ''}>${ui.icon('pause')}<span>Take off the board: something is wrong</span></button>`; ui.show(by('tm'), b, { align: 'end' }); }
+  else if (d.to) { const o = get(d.id); by('tm').hidePopover(); if (d.to === 'out') { const i = list.indexOf(o); list.splice(i, 1); draw(); document.querySelector('[data-go]')?.focus({ preventScroll: true }); ui.toast(`${NAME(o)} moved to “Need you”`, { action: 'Undo', onAction() { list.splice(i, 0, o); draw(); document.querySelector(`[data-more="${o.id}"]`)?.focus({ preventScroll: true }); } }); } else { const back = move(o, d.to); draw(); ui.toast(`${NAME(o)} moved`, { action: 'Undo', onAction: back }); } } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#pick')) { on = e.detail.value; draw(); by('pick').querySelector('[aria-selected=true]').focus(); } });
+// The others work too. Nothing moves by itself for three seconds after you last moved or pressed
+['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((t) => document.addEventListener(t, () => { quietUntil = performance.now() + 3000; }, { passive: true }));
+let step = 0; const paused = () => off || window.hf?.paused || by('hold').getAttribute('aria-pressed') === 'true' || performance.now() < quietUntil || by('tm').matches(':popover-open') || ui.state === 'quiet';
+function tick() { if (paused()) return; now += 1; const who = step % 2 ? 'Jack Wilson' : 'Mia Chen', k = step++ % 3, busy = list.find((o) => o.col === 'doing' && o.who === who);
+  if (k < 2 && busy) move(busy, 'ready'); else if (k < 2) { const o = inCol('pack').filter((x) => !x.collect)[0]; if (o) move(o, 'doing', who); } else { const o = { ...ORDERS[60 + (nextId % 25)], id: nextId++, name: ['Priya Menon', 'Harbour Street Physiotherapy', 'Ben Sutherland', 'Lucia Ferrante'][nextId % 4], day: 0, due: 1, express: nextId % 2 === 0, collect: false, col: 'pack', who: null, note: '' }; if (o.express) o.due = 0; list.push(o); fresh = o.id; if (o.express) ui.say(`New Express order, ${o.name}`); }
+  draw(); }
+function start() { clearInterval(timer); make(); draw(); step = 0; timer = setInterval(tick, 7000); if (off) by('clock').textContent = 'Last seen 11:12 am'; }
+start(); document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

@@ -91,9 +91,9 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 
 ## Tested by agents, not by people
 
-- Feel: A real table that fits, with the rest folded under each row. Pleasant until the wanted column is a hidden one.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 5.2 of 7
-- Easy: Two or three rows open together, in place; Overdue shows although its column is folded
-- Hard: Ranking by a hidden column: five presses; Three open rows are taller than the screen
-- Still open: The two column lists are the device’s own select. The test set them by script, once by keyboard at 1280 px, and counted two presses for each change
+- Feel: A real table that fits, with the rest under each row. Pleasant until the wanted column is a hidden one.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5 of 7
+- Easy: The record unfolds in place and the other invoices of the customer stay in view; Due date and total are enough to pick the row, and heads sort with one press
+- Hard: Ranking by owing or shipping: five presses through the Columns sheet; Open all shows the hidden figure of five invoices, but spread over more than two screens
+- Still open: The two column lists are the device’s own select. The test chose in them with the keyboard and counted two presses for each change
 - Verdict: ship

@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs every change recorded from day one; Not a place to work in all day; The chart takes a moment to learn
 - Seen in: Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-changed.html (add `?state=one-step`, `?state=no-change`, `?state=nothing-changed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed-phone.jpg)
 
 ## Anatomy
 

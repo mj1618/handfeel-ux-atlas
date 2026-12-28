@@ -4,12 +4,12 @@
 Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Boxes, memberships and repeat orders: food, coffee, pet food, contact lenses, medicine
 - Avoid when: Most customers buy once. Then the page is empty for nearly everybody.
 - Gains: Every way to have less is in sight, so ending it is not the only one; Price, charge day and cut-off are beside each change; Deliveries weeks ahead can be changed before a holiday; No surprise on the bank statement
-- Costs: One job only: orders and details are rows at the bottom; Needs clear rules in the back office: cut-off, moved dates, one-time changes; More controls on one screen than any other layout here
+- Costs: One job only: finding out where a parcel is takes two presses, through a row at the bottom; Needs clear rules in the back office: cut-off, moved dates, one-time changes; More controls on one screen than any other layout here
 - Seen in: Skio customer portal, Shopify Subscriptions, HelloFresh
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/subscription-control-page.html (add `?state=skipped`, `?state=paused`, `?state=cut-off-passed`, `?state=cancelled`, `?state=payment-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page-phone.jpg)
@@ -45,6 +45,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A failed payment names the amount, the card, how long the order is held and what happens then. The pay form suggests another card, refuses the one that failed, and offers to use the new one for the subscription too.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - Each change has Undo.
+- A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
+- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
 
 ## States
 
@@ -96,3 +99,12 @@ One column: title, goods with the stepper under the name, bill, the three button
 - [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
 - [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+
+## Tested by agents, not by people
+
+- Feel: A control panel for the next box: every way to have less, with the money beside it. Orders are an afterthought.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.6 of 7
+- Easy: Skip answers every follow-up: next date, next charge, what is saved; The delivery address is a setting of the subscription, so no detour through the address book
+- Hard: Where is my parcel takes two presses and, on a phone, a long scroll; The most controls on one screen of all five
+- Still open: A parcel under way is only mentioned in a row near the bottom of the page. A shop with many one-off orders should pick another layout.
+- Verdict: ship-with-caveats

@@ -76,6 +76,6 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 
 ## Often used with it
 
-[Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=ai-assistant-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.json

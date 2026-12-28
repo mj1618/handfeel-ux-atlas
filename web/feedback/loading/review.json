@@ -1,7 +1,7 @@
 {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Second testing agent, fresh to the demos. It used every option before reading its code or the first results.",
+  "tester": "Second testing agent, fresh to the demos. It used every option before reading its code or the first results. Optimistic update was added later and tested by another fresh agent with the same goals; it also used Spinner and Stale content again, and their results stand.",
   "goals": [
     "I just came in. Is it working, and what am I about to get?",
     "Only the ones who still owe me money. Who owes the most?",
@@ -592,6 +592,123 @@
       "openIssues": [
         "The message can only be seen on the same page, because the demo has only one."
       ]
+    },
+    "optimistic-update": {
+      "results": [
+        {
+          "goal": 0,
+          "width": 1280,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "The new order was in the list, with \"Saving\" on its row. It does not say how long."
+        },
+        {
+          "goal": 1,
+          "width": 1280,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "All rows could be read during the wait: two unpaid, Harbour Bakery owes the most. There is no filter here."
+        },
+        {
+          "goal": 2,
+          "width": 1280,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "A wrong tick on Packed went back at once with a second press. An order added by mistake cannot be taken back while it saves."
+        },
+        {
+          "goal": 3,
+          "width": 1280,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7,
+          "note": "\"Not saved\" and Try again stood on the row itself. \"Saving\" came at once, then the number."
+        },
+        {
+          "goal": 4,
+          "width": 1280,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 5,
+          "note": "Went to Customers: \"1 saving\" came along and the order was saved. Nobody says when it is done, and closing the browser is not covered here."
+        },
+        {
+          "goal": 0,
+          "width": 390,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "The new order was in the list, with \"Saving\" on its row. It does not say how long."
+        },
+        {
+          "goal": 1,
+          "width": 390,
+          "reached": true,
+          "presses": 0,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "All rows could be read during the wait: two unpaid, Harbour Bakery owes the most. There is no filter here."
+        },
+        {
+          "goal": 2,
+          "width": 390,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 6,
+          "note": "A wrong tick on Packed went back at once with a second press. An order added by mistake cannot be taken back while it saves."
+        },
+        {
+          "goal": 3,
+          "width": 390,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 7,
+          "note": "\"Not saved\" and Try again stood on the row itself. \"Saving\" came at once, then the number."
+        },
+        {
+          "goal": 4,
+          "width": 390,
+          "reached": true,
+          "presses": 1,
+          "wrongTurns": 0,
+          "firstPressRight": true,
+          "ease": 5,
+          "note": "Went to Customers: \"1 saving\" came along and the order was saved. Nobody says when it is done, and closing the browser is not covered here."
+        }
+      ],
+      "feel": "The only one where a change needs no waiting: you go straight on to the next.",
+      "easy": [
+        "Three orders in a row were typed without waiting for the first, and kept their order when the numbers came",
+        "A failure keeps the row and all that was typed, and one press tries again",
+        "A failure is counted at the top when its row is scrolled away or you are on another page"
+      ],
+      "hard": [
+        "\"Saving\" and saved differ only by a small mark, so a quick look does not tell if it is really in",
+        "An order added by mistake has no way back until it fails",
+        "It helps with changes only: it does nothing for rows that still have to load"
+      ],
+      "verdict": "ship",
+      "openIssues": []
     }
   },
   "best": [
@@ -604,6 +721,11 @@
       "option": "shape-of-the-page",
       "for": "The first opening of a table or page",
       "why": "It showed what was coming from the first moment, and nothing moved when the rows arrived. The spinner only said that something was coming."
+    },
+    {
+      "option": "optimistic-update",
+      "for": "Adding, ticking or changing something small",
+      "why": "Nothing had to be waited for: three orders were typed in a row while the first was still saving. The spinner kept its own button busy until the save was over."
     },
     {
       "option": "spinner",
@@ -735,6 +857,42 @@
       "severity": "minor",
       "what": "With reduced motion the moving line could not be seen: it jumped between two places outside the panel. Skeleton bars stopped at a random strength.",
       "fix": "The line stands still over the full width, and the bars stand still in full strength, also in the skeleton and progressive options."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "major",
+      "what": "A failure on a row that was scrolled out of sight showed nothing on the screen.",
+      "fix": "The top bar stays in place and shows \"1 not saved\" there too. Pressing it goes to the row."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "major",
+      "what": "With the keyboard, focus ended on an empty framed space after Try again had worked, and after Undo.",
+      "fix": "It moves to the Packed box of the same row."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "minor",
+      "what": "Pressing the box back after a failed tick sent a new save, and then said \"Not saved\" about a value that was right.",
+      "fix": "The mark goes away and nothing is sent."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "minor",
+      "what": "On a phone a long name ran into a total of a million, and very large totals ran out of the table on a wide screen.",
+      "fix": "The name leaves room for its total, and the form refuses $1,000,000 or more."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "minor",
+      "what": "On a phone \"Saving\" stood lower than the status beside it, and the buttons almost touched the line below.",
+      "fix": "Same line as the status, and more space under the buttons."
+    },
+    {
+      "option": "optimistic-update",
+      "severity": "minor",
+      "what": "A double press on Add order added one order, but took the cursor out of Customer. Buttons did nothing in the first half second after opening.",
+      "fix": "The cursor goes back to Customer, and the buttons work from the start."
     }
   ]
 }

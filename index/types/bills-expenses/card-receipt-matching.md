@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs a live feed from the card; Tips, fees and late postings break exact matches; Reminders and card limits can annoy people
 - Seen in: Ramp, Expensify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/card-receipt-matching.html (add `?state=reading`, `?state=which-one`, `?state=no-purchase`, `?state=all-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/card-receipt-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/card-receipt-matching-phone.jpg)
 
 ## Anatomy
 

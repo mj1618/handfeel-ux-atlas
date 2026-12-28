@@ -3,13 +3,13 @@
 
 One link that returns to the list you came from, with its filter and scroll place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Records opened from a filtered list or a search: invoices, orders, tickets, customers.
 - Avoid when: People arrive from everywhere and need to see what the page belongs to: use breadcrumbs.
 - Gains: Back means back: same filter, same place, the row you left marked; Says where it goes before you press; The same on every screen size
-- Costs: Does not say where the record belongs in the product; Has nothing to remember when somebody opens a shared link; The list and its scroll place have to be stored
+- Costs: Does not say where the record belongs in the product; Has nothing to remember when somebody opens a shared link; The list and its scroll place have to be stored; Leads to one list only, not to the record you had open before
 - Seen in: GOV.UK Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/back-link.html (add `?state=list`, `?state=from-search`, `?state=from-a-link`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link-phone.jpg)
@@ -81,6 +81,7 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 - [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md): A clock button on every page lists the last ten records you opened.
 
 ## Tested by agents, not by people
 

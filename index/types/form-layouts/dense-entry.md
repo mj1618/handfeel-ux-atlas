@@ -4,7 +4,7 @@
 The whole record on one screen, filled with the keyboard only. Enter moves on.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Back offices that key in dozens of records a day from paper or by phone
 - Avoid when: Anybody uses it less than daily, or on a phone
@@ -89,3 +89,12 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
+
+## Tested by agents, not by people
+
+- Feel: Very fast once known: codes and Enter, never the mouse. Without that knowledge it is a wall of boxes.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.3 of 7
+- Easy: A whole record with the keyboard only, and the next one is ready by itself; Correcting an earlier project sets the half-typed one aside and brings it back; The count of fields to fix goes down while typing
+- Hard: Sixteen presses for a whole record, more than any other, though nearly all are Enter; On a phone it is a long column of small labels without the keys that make it fast; Nothing explains the codes until you try
+- Still open: Not for a phone, except for one correction
+- Verdict: ship-with-caveats

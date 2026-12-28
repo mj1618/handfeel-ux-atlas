@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Finding one record among many and opening it: orders, invoices, contacts, bookings
 - Avoid when: People compare three or more figures between rows, or no two fields are enough to recognise a record
 - Gains: About nine records on a screen, read at a glance; Feels like any list on a phone, so nothing has to be learned; Selecting and acting on many rows still works
-- Costs: Half the columns are a press away; Values have no labels, so the row must explain itself; Only one figure can be compared at a time: tax on three invoices took six presses
+- Costs: Half the columns are a press away; Values have no labels, so the row must explain itself; Only one figure can be compared at a time: the shipping on one customer’s five invoices took four presses, against one in the frozen table
 - Seen in: Shopify Polaris (condensed index table)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html (add `?state=sorted-by-owing`, `?state=open`, `?state=selected`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows-phone.jpg)
@@ -99,8 +99,8 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 
 ## Tested by agents, not by people
 
-- Feel: Like the list in any phone app. Quick to read, and the record is one press away; comparing two figures is slow.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
-- Easy: Finding one record: nine rows on a screen, and the search says which field matched; Going through records with the arrows and coming back to the same place; Ticking several rows and undoing Mark as paid
-- Hard: Two figures of several invoices are never on one screen; Ticked rows can be out of sight behind a search; only the number in the title tells
+- Feel: Like any list on a phone. Finding and opening is effortless; ranking goes through a sheet.
+- Reached 10 of 10 goals, 3 presses on average, ease 6 of 7
+- Easy: Four invoices of one customer, told apart by the date on the second line, then one press to the contact; The figure on the row changes to the one the list is sorted by, so the answer is on the first line; Coming back lands on the same row, marked
+- Hard: One figure at a time: to see shipping the whole list has to be sorted by it; Ticked rows can be out of sight behind a search; only the number in the title tells
 - Verdict: ship

@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: No totals, and stages are only a word at the side; Worthless if people do not plan activities; Every call takes a small form afterwards
 - Seen in: Close, Pipedrive
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html (add `?state=logging`, `?state=nothing-planned`, `?state=day-done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg)
 
 ## Anatomy
 

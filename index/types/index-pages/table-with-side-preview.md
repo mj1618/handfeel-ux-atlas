@@ -46,6 +46,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
+- A record is late from the day after its date until it has left, packed or not.
+- The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -54,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: narrow table, marked row.
 - Gone: "Kestrel Dental was deleted. Rosa Quill deleted order 1176 two minutes ago."
 - Nothing yet: a picture, one sentence on what belongs here, one button "Add the first order". Search, filters and the top button are gone.
-- Nothing matches: "No job matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
+- Nothing matches: "No order matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
 - Not allowed: a lock, "You cannot see orders yet", who can change that, and a button that asks them.
 - Not loaded: a message in place of the rows with "Try again", then grey rows. Never the empty state.
 - A field you may not see (the total): the column is left out everywhere, sorting and filters included, and one line says so.

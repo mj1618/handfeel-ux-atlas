@@ -28,7 +28,8 @@
   .spw-more button { display: block; width: 100%; min-height: 42px; margin-top: 6px; border-radius: 21px; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px; }
   .spw-one { display: flex; flex-direction: column; background: var(--bg); }
   .spw-back { display: flex; align-items: center; gap: 4px; min-height: 42px; padding: 4px 40px 0 10px !important; font-weight: 650 !important; text-align: left; }
-  .spw-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 34px 0 16px; }
+  .spw-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin: 0 24px 0 6px; padding: 0 10px; border-radius: 14px; }
+  .spw-mid:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
   .spw-val { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .spw-val.is-word { font-size: 35px; }
   .spw-val em { font-style: normal; font-size: 19px; letter-spacing: 0; font-weight: 600; }
@@ -64,10 +65,10 @@
   const $ = (id) => document.getElementById(id);
   const clock = (m) => `${Math.floor((m + 660) / 60) % 12 + 1}:${String(m % 60).padStart(2, '0')}`;
   const S = [
-    { id: 'tap', name: 'Next lesson', opts: [0, 5, 10, 15, 20, 30], v: 2, big: (o) => o ? `${o}<em> min</em>` : 'Off', word: (o) => !o, row: (o) => o ? `${o} min before` : 'Off', note: (o) => o ? 'A tap on your wrist before each lesson.' : 'No tap before lessons.' },
+    { id: 'tap', name: 'Lesson reminder', opts: [0, 5, 10, 15, 20, 30], v: 2, big: (o) => o ? `${o}<em> min</em>` : 'Off', word: (o) => !o, row: (o) => o ? `${o} min before` : 'Off', note: (o) => o ? 'A tap on your wrist before each lesson.' : 'No tap before lessons.' },
     { id: 'force', name: 'Tap strength', opts: ['Light', 'Normal', 'Strong'], v: 1, big: (o) => o, word: () => true, row: (o) => o, note: () => 'You feel it as you choose.' },
     { id: 'quiet', name: 'Quiet from', opts: Array.from({ length: 21 }, (_, i) => 1020 + i * 15), v: 12, big: (o) => `${clock(o)}<em> pm</em>`, word: () => false, row: (o) => `${clock(o)} pm`, note: () => 'No taps until 7:00 am.' },
-    { id: 'names', name: 'Show pupils’ names', on: true, yes: 'On', no: 'Off, initials only' },
+    { id: 'names', name: 'Pupils’ names', on: true, yes: 'Shown', no: 'Only initials' },
   ];
   let open = null, was = 0, accum = 0;
 
@@ -142,11 +143,13 @@
     next.focus(); next.scrollIntoView({ block: 'nearest' });
   });
   // Drag up and down on the value works like the crown.
-  let y0 = null;
+  let y0 = null, v0 = 0;
   $('dial').style.touchAction = 'none';
-  $('dial').addEventListener('pointerdown', (e) => { y0 = e.clientY; $('dial').setPointerCapture(e.pointerId); });
+  $('dial').addEventListener('pointerdown', (e) => { y0 = e.clientY; v0 = open.v; $('dial').setPointerCapture(e.pointerId); });
   $('dial').addEventListener('pointermove', (e) => { if (y0 === null) return; while (Math.abs(y0 - e.clientY) >= 16) { const d = Math.sign(y0 - e.clientY); y0 -= d * 16; step(d); } });
-  for (const t of ['pointerup', 'pointercancel']) $('dial').addEventListener(t, () => { y0 = null; });
+  $('dial').addEventListener('pointerup', () => { y0 = null; });
+  // The system took the touch away (a call, a palm): nothing was chosen, so nothing changes.
+  $('dial').addEventListener('pointercancel', () => { if (y0 !== null && open) { open.v = v0; paint(); } y0 = null; });
 
   rows();
   if (hf.preview) {

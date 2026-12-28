@@ -17,11 +17,11 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title, search and Filter
-2. A line with the count at the left; at the right “Columns 1 to 3 of 8” with an arrow back and an arrow on
+2. A line with the count at the left; at the right “Columns 1 to 3 of 9” with an arrow back and an arrow on
 3. Table head, 44 px, frozen at the top; every head is a sort button. While the list is by due date the first head says so in small print
 4. Name column, 120 px, frozen at the left: customer on up to two lines, the due date small under it
-5. Columns in this order: subtotal, shipping, tax, total, owing, status, invoice number, city. Figures first, words last, each 76 to 110 px
-6. A soft shade on each side where more columns are hidden
+5. Columns in this order: subtotal, shipping, tax, total, owing, status, invoice number, city, contact. Figures first, words last, each 76 to 104 px
+6. A soft shade on each side where more columns are hidden. It ends with the last row
 7. Total row, frozen at the bottom
 
 ## Flow
@@ -77,13 +77,13 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 - The scrolling box is a named region that takes focus, so it can be scrolled by keyboard
 - Heads have a scroll margin as wide as the frozen column, so a focused head is never hidden under it
 - The arrows do by press what dragging does
-- The shade is decoration: the text “Columns 4 to 5 of 8” says the same
+- The shade is decoration: the text “Columns 4 to 6 of 9” says the same
 - The focus ring of the scrolling box is drawn over the frozen cells, which would otherwise hide it
 
 ## Wording
 
 - Short heads: “Shipping”, not “Shipping and handling”
-- “Columns 1 to 3 of 8”, counted without the customer
+- “Columns 1 to 3 of 9”, counted without the customer
 
 ## The same job elsewhere
 
@@ -100,8 +100,8 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 
 ## Tested by agents, not by people
 
-- Feel: The table people know, seen through a narrow window. The best one for figures, a little cramped for names.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
-- Easy: Sorting: press the head, highest comes first; Reading down a column with the customer always beside it; A pressed row stays marked while the columns move
-- Hard: Two presses on the arrow in a row went past the wanted column on the first try; Names have 120 px: long ones end in dots, and a match in the contact makes the row taller
+- Feel: The table people know through a narrow window. Best for figures, cramped for names.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.1 of 7
+- Easy: One press on a head and the highest is on top; Search for a customer and all their figures stand under each other, with their sum: the hard goal took one press
+- Hard: Which page a column is on has to be found out: total, owing and status are one press away; Nothing on the row says that pressing the customer opens the record; Names have 120 px: long ones end in dots
 - Verdict: ship

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal list by next activity</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 20px 24px 16px; }
+.top__name { flex: 1 1 220px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.top p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.top__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.find { width: 180px; }
+.next { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.next .ui-icon { flex: none; width: 14px; height: 14px; }
+.next.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.next.is-none { color: var(--warn); font-weight: var(--fw-medium); }
+.nowrap { white-space: nowrap; }
+.late { color: var(--bad); }
+
+/* The deal, opened */
+#deal .ui-dialog__body { display: grid; gap: 24px; align-content: start; padding-top: 16px; }
+.deal__name { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.deal__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+.block { display: grid; gap: 12px; min-width: 0; }
+.block > h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.block > p { margin: 0; }
+.plan { display: grid; gap: 12px; min-width: 0; }
+.plan .ui-segment { justify-self: start; max-width: 100%; }
+.plan__quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan__when { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.now { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.now > .ui-two { flex: 1 1 160px; min-width: 0; }
+.why { display: grid; gap: 16px; }
+.why .ui-error, .plan .ui-error { color: var(--bad); }
+@media (max-width: 640px) {
+  .top { padding: 14px 16px 12px; gap: 10px; }
+  .top__tools { flex: 1 0 100%; order: 3; }
+  .find { flex: 1 1 140px; width: auto; }
+  .plan .ui-segment { justify-self: stretch; } .plan .ui-segment > button { flex: 1; padding: 0 6px; }
+}
+.ui-btn[aria-pressed="true"] > .ui-count { color: var(--text); }
+
+/* ---- This option ---- */
+.work { max-width: 1040px; margin: 0 auto; padding-bottom: 48px; }
+.agenda { padding: 0 24px; }
+.day { margin: 0 0 24px; }
+.day__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 10px 0 8px; border-bottom: 1px solid var(--line-press); background: var(--surface); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.day__head span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.day__head.is-late b { color: var(--bad); } .day__head.is-none b { color: var(--warn); }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.item { border-bottom: 1px solid var(--line); }
+.item__row { display: grid; grid-template-columns: 24px 84px minmax(0, 1.15fr) minmax(0, 1fr) 92px 92px; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; }
+.tick { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: transparent; cursor: pointer; border-radius: 50%; }
+.tick::before { content: ""; position: absolute; inset: 2px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+.tick .ui-icon { position: relative; width: 14px; height: 14px; } .tick:hover { color: var(--text); } .tick:hover::before { border-color: var(--text); }
+.tick.is-warn { color: var(--warn); cursor: default; } .tick.is-warn::before { display: none; } .tick.is-warn .ui-icon { width: 18px; height: 18px; }
+.at { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); } .at.late { color: var(--bad); }
+.todo { display: grid; gap: 1px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.todo b { font-weight: var(--fw-medium); } .todo:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.todo small, .which small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+.which { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.worth { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item__act { justify-self: end; }
+.item.is-open { margin: 8px -16px; padding: 0 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.log { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; padding: 8px 0 16px 36px; }
+.log__now { grid-column: 1 / -1; margin: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.log__last { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.log h3 { margin: 0 0 12px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.log .ui-textarea { min-height: 84px; }
+.log__side { display: grid; align-content: start; gap: 12px; }
+.log__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.log__foot .is-end { margin-left: auto; display: flex; gap: 8px; }
+.outs { justify-self: start; }
+.quiet { padding: 28px 0; }
+.quiet h3 { margin: 0; font-size: var(--fs-16); } .quiet p { margin: 4px 0 0; color: var(--text-muted); }
+@media (max-width: 760px) {
+  #only { flex: 1 1 auto; } #only > button { flex: 1 1 auto; padding: 0 8px; }
+  .agenda { padding: 0 16px; }
+  .item__row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 0; align-items: start; }
+  .tick { grid-row: 1 / span 3; width: 40px; height: 44px; margin: -8px 0 0 -8px; } .tick::before { inset: 9px 7px; border-width: 1.5px; width: 24px; height: 24px; }
+  .at { grid-column: 3; grid-row: 1; line-height: 20px; justify-self: end; } .todo { grid-column: 2; grid-row: 1; } .which { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .worth { grid-column: 3; grid-row: 2; font-size: var(--fs-13); }
+  .item__act { grid-column: 2 / -1; grid-row: 3; justify-self: start; margin-top: 8px; }
+  .item.is-open { margin: 8px -8px; padding: 0 8px; }
+  .log { grid-template-columns: minmax(0, 1fr); padding-left: 0; } .outs { justify-self: stretch; } .outs > button { flex: 1; padding: 0 4px; }
+  .log__foot > .ui-btn--primary { flex: 1 0 100%; } .log__foot .is-end { margin: 0; }
+}
+</style>
+</head>
+<body>
+<main class="work">
+  <header class="top">
+    <div class="top__name"><h1>What to do next</h1><p id="sub"></p></div>
+    <div class="top__tools">
+      <span class="ui-segment" role="group" aria-label="Show" id="only"><button value="all" aria-pressed="true">All</button><button value="Call" aria-pressed="false">Calls</button><button value="none" aria-pressed="false">Nothing planned</button></span>
+      <button class="ui-btn" data-ui-menu="owners"><span id="owner">My deals</span><i data-ui-icon="chevron-down sm"></i></button>
+    </div>
+    <button class="ui-btn" data-add="new"><i data-ui-icon="plus"></i>Add deal</button>
+  </header>
+  <div class="agenda" id="agenda"></div>
+</main>
+<div class="ui-menu" id="owners" popover aria-label="Whose deals"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="deal">
+  <div class="ui-dialog__head"><div class="deal__name"><h2 class="ui-dialog__title" id="dl-title"></h2><p id="dl-sub"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="dl-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-outcome="lost">Mark as lost</button><button class="ui-btn" data-outcome="won">Mark as won</button></div>
+</dialog>
+<dialog class="ui-dialog" id="lost">
+  <form id="lost-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lost-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body why" id="lost-body"></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Mark as lost</button></div>
+  </form>
+</dialog>
+<dialog class="ui-dialog" id="add">
+  <form id="add-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a deal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="ad-co">Company</label><input class="ui-input" id="ad-co" autofocus autocomplete="off" aria-describedby="ad-co-e"><p class="ui-error" id="ad-co-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the company name</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="ad-what">What they want</label><input class="ui-input" id="ad-what" placeholder="Laptop rollout, 40 seats"></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ad-val">Value <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ad-val" inputmode="numeric"></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="ad-stage">Stage</label><span class="ui-select"><select id="ad-stage"></select></span></div>
+    </div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add deal</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- The same 25 open deals in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const STAGES = [['new', 'New', 14], ['qual', 'Qualified', 21], ['prop', 'Proposal sent', 28], ['nego', 'Negotiation', 21]].map(([id, name, limit]) => ({ id, name, limit }));
+const stageName = (id) => ({ won: 'Won', lost: 'Lost' })[id] ?? STAGES.find((s) => s.id === id).name;
+const PEOPLE = [['ana', 'Ana Ferreira', 1], ['malik', 'Malik Osei', 3], ['priya', 'Priya Raghunathan', 4]].map(([id, name, c]) => ({ id, name, c, ini: name.split(' ').map((w) => w[0]).join('') }));
+const person = (id) => PEOPLE.find((p) => p.id === id);
+let lockStage = false; // set by the option that has its own way of changing the stage
+const ME = 'ana', RATE = 1.52; // 1 US$ in dollars
+let nextId = 1;
+const N = (kind, on, at) => ({ kind, on, at: at ?? null });
+const D = (co, what, value, stage, owner, close, who, phone, next, days, note, o = {}) => ({ id: `d${nextId++}`, co, what, value, cur: '', stage, owner, close, who, phone, next, days, note, log: [], ...o });
+let deals = [
+  D('Harbour View Dental', 'IT support plan, 2 years', 14400, 'new', 'ana', '2027-03-12', 'Rosa Lindgren', '02 5550 0142', N('Call', '2026-12-28', '10:00 am'), 5, 'Asked for a price for two clinics, open six days a week.'),
+  D('Kestrel Freight', 'Laptop rollout, 40 seats', 52000, 'new', 'malik', '2027-03-30', 'Dev Anand', '03 5550 0118', N('Email', '2026-12-29'), 6, 'Leases end in April. Wants everything replaced in one weekend.'),
+  D('Juniper Early Learning', 'Wi-Fi upgrade', 6800, 'new', 'ana', '2027-02-19', 'Hannah Boyle', '02 5550 0177', null, 12, 'Said the second building has no signal at all.'),
+  D('Stonebridge Property Group', 'Office move', 21500, 'new', 'priya', '2027-04-16', 'Marcus Teo', '02 5550 0109', N('Meeting', '2027-01-06', '11:00 am'), 8, 'New lease is signed. 35 desks and a server room.'),
+  D('Paper Lane Print', 'Backup service', 3900, 'new', 'malik', null, 'Ivy Chen', '03 5550 0163', N('Task', '2026-12-30'), 4, 'Lost a week of files in October and wants that never again.'),
+  D('Association of Independent Regional Pharmacies', 'Managed IT for 62 member pharmacies', 96000, 'new', 'priya', '2027-05-28', 'Bartholomew Featherstone', '02 5550 0190', N('Call', '2027-01-11', '9:30 am'), 10, 'The board meets in February. Needs a price per pharmacy.'),
+  D('Corner Grove Cafes', 'Point of sale, 2 cafes', 5600, 'new', 'ana', '2027-02-24', 'Leo Marchetti', '02 5550 0125', N('Call', '2027-01-06', '2:00 pm'), 4, 'Card reader drops out at lunch. Both cafes use tablets.'),
+  D('Bellbird Primary School', 'Tablet hire, 90 tablets', 18200, 'qual', 'ana', '2027-01-29', 'Grace Whitlam', '02 5550 0131', N('Call', '2026-12-23', '3:30 pm'), 9, 'Budget is approved. Needs delivery before term starts on 1 February.'),
+  D('Marlow and Finch Lawyers', 'Security review', 9500, 'qual', 'ana', '2027-01-22', 'Owen Finch', '02 5550 0156', N('Meeting', '2026-12-28', '2:30 pm'), 11, 'Their insurer asks for a review by the end of January.'),
+  D('Coastal Veterinary Clinics', 'Phone system, 6 sites', 27600, 'qual', 'malik', '2027-02-12', 'Tara Singh', '03 5550 0184', null, 24, 'Wanted to talk to the other partners first.'),
+  D('Redgum Builders', 'Support plan, 1 year', 8400, 'qual', 'priya', '2027-02-26', 'Joel Baxter', '02 5550 0147', N('Email', '2026-12-31'), 7, 'Four people in the office, eleven on site with phones.'),
+  D('Norwood Theatre', 'Ticket office network', 11900, 'qual', 'malik', '2027-02-05', 'Celia Drummond', '03 5550 0115', N('Call', '2026-12-28', '11:30 am'), 13, 'Has to be finished before the season opens in March.'),
+  D('Okafor Accounting', 'Move to the cloud', 16000, 'qual', 'ana', '2027-03-05', 'Chidi Okafor', '02 5550 0168', N('Call', '2026-12-30', '10:30 am'), 10, 'Worried about downtime in tax season. Send two references.'),
+  D('Tidewater Hotels', 'Guest Wi-Fi, 3 hotels', 38000, 'qual', 'priya', '2027-03-19', 'Nadia Rahman', '02 5550 0193', N('Meeting', '2027-01-07', '10:00 am'), 14, 'Walked through the first hotel. 84 rooms, thick walls.'),
+  D('Mapleton Council', 'Network audit', 22000, 'qual', 'ana', '2027-03-26', 'Stephen Orr', '02 5550 0104', null, 16, 'Three quotes are needed. We are the second.'),
+  D('Lantern Health', 'Support plan, 3 years', 48600, 'prop', 'ana', '2027-01-15', 'Amara Nwosu', '02 5550 0139', N('Call', '2026-12-28', '4:00 pm'), 6, 'Added a third year after our meeting. Going through the proposal with finance.'),
+  D('Tamar Cycles', 'Point of sale, 4 shops', 12700, 'prop', 'malik', '2026-12-18', 'Ruth Calloway', '03 5550 0171', null, 31, 'Said the owner is away until after New Year.'),
+  D('Greyfriars College', 'Laptop rollout, 120 seats', 74000, 'prop', 'priya', '2027-02-26', 'Ian Prescott', '02 5550 0188', N('Meeting', '2027-01-12', '1:00 pm'), 12, 'Two other suppliers. Decision after the January board meeting.'),
+  D('Aster Legal', 'Document archive', 7300, 'prop', 'ana', '2027-01-08', 'Mei Tanaka', '02 5550 0122', N('Email', '2026-12-29'), 8, 'Happy with the price. Asked where the data is kept.'),
+  D('Summit Outdoor Gear', 'Support plan, 1 year', 18000, 'prop', 'malik', '2027-01-27', 'Kyle Brandt', '+1 555 010 0160', N('Call', '2026-12-30', '8:00 am'), 9, 'Pays from the Denver office, in US dollars.', { cur: 'US' }),
+  D('Willowbank Aged Care', 'Nurse call network', 33500, 'prop', 'ana', '2027-02-17', 'Pauline Hayes', '02 5550 0150', N('Email', '2026-12-24'), 19, 'Took one wing out of the proposal to stay in budget.'),
+  D('Pellrow Engineering', 'Server replacement', 29800, 'nego', 'ana', '2026-12-30', 'Tim Pellrow', '02 5550 0111', N('Call', '2026-12-28', '12:00 pm'), 7, 'Accepts the price if we can install on a Saturday.'),
+  D('Quayside Markets', 'Payment terminals', 8900, 'nego', 'priya', '2026-12-22', 'Dana Petrov', '02 5550 0135', N('Call', '2026-12-24', '9:00 am'), 25, 'Contract is with their manager since 10 December.'),
+  D('Hollis Rowe Architects', 'Support plan, 2 years', 19200, 'nego', 'malik', '2027-01-12', 'Fran Hollis', '03 5550 0128', N('Meeting', '2027-01-05', '3:00 pm'), 5, 'Wants to pay monthly instead of once a year.'),
+  D('City Library Network', 'Public computers, 9 branches', 61400, 'nego', 'priya', '2027-01-29', 'Yusuf Demir', '02 5550 0199', N('Task', '2027-01-04'), 11, 'Added a ninth branch. Their lawyers are reading the contract.'),
+];
+const dealById = (id) => deals.find((d) => d.id === id);
+const isOpen = (d) => STAGES.some((s) => s.id === d.stage);
+function manyDeals() { // 200 deals, for the hard case
+  const a = ['Ashby', 'Birchwood', 'Calder', 'Dunmore', 'Easton', 'Foxhill', 'Glenside', 'Hartley', 'Inverell', 'Kingsford', 'Larkfield', 'Merriton', 'Northcote', 'Oakridge', 'Pinehurst'], b = ['Plumbing', 'Dental', 'Motors', 'Bakery', 'Legal', 'Physio', 'Real Estate', 'Furniture', 'Nursery', 'Opticians', 'Catering', 'Transport'];
+  const w = [['Support plan, 1 year', 7200], ['Laptop rollout', 23500], ['Wi-Fi upgrade', 5400], ['Phone system', 11800], ['Backup service', 3600], ['Security review', 8900], ['Office move', 16400]], first = ['Alex', 'Sam', 'Jo', 'Kim', 'Robin'], kinds = ['Call', 'Email', 'Meeting', 'Task'];
+  for (let i = 0; deals.length < 200; i++) {
+    const [what, v] = w[i % 7], st = STAGES[[0, 0, 0, 1, 1, 1, 2, 2, 3][i % 9]].id, day = (n) => ui.date.iso(ui.date.addDays(ui.date.today(), n));
+    deals.push(D(`${a[i % 15]} ${b[(i * 5 + Math.floor(i / 15)) % 12]}`, what, v + (i % 11) * 350, st, PEOPLE[i % 3].id, day(20 + (i * 13) % 110), `${first[i % 5]} ${a[(i + 4) % 15]}`, '02 5550 0100', i % 8 === 3 ? null : N(kinds[i % 4], day(i % 17 === 0 ? -3 : 1 + (i * 7) % 24)), 1 + (i * 3) % 20, 'Asked for a price by email.'));
+  }
+}
+
+/* ---- Words and figures ---- */
+const inDollars = (d) => (d.value ?? 0) * (d.cur ? RATE : 1);
+const money = (n) => `${n < 0 ? '\u2212' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
+const price = (d) => d.value == null ? 'No value yet' : d.cur ? `US$${d.value.toLocaleString('en-AU')}` : money(d.value);
+const sum = (list) => list.reduce((n, d) => n + inDollars(d), 0);
+const count = (n, one = 'deal', more = 'deals') => `${n} ${n === 1 ? one : more}`;
+const away = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.today()) / 864e5);
+const MON = (d) => ui.date.MONTHS[d.getMonth()].slice(0, 3);
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${MON(d)}`; };
+const weekday = (iso) => { const d = ui.date.fromIso(iso); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${day(iso)}`; };
+const when = (iso) => { const n = away(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 && n < 8 ? weekday(iso) : day(iso); };
+const KIND = { Call: 'phone', Email: 'mail', Meeting: 'users', Task: 'check-circle' };
+const isLate = (d) => !!d.next && away(d.next.on) < 0;
+const isStuck = (d) => isOpen(d) && d.days > STAGES.find((s) => s.id === d.stage).limit;
+const needsCare = (d) => isOpen(d) && (!d.next || isLate(d) || isStuck(d));
+function nextText(d) {
+  if (!d.next) return 'No next activity';
+  return isLate(d) ? `${d.next.kind} overdue, ${day(d.next.on)}` : `${d.next.kind} ${when(d.next.on)}${d.next.at && away(d.next.on) < 1 ? `, ${d.next.at}` : ''}`;
+}
+const nextHtml = (d) => `<span class="next${!d.next ? ' is-none' : isLate(d) ? ' is-late' : ''}">${ui.icon(d.next ? KIND[d.next.kind] : 'alert', 'sm')}<span>${nextText(d)}</span></span>`;
+const urgency = (d) => !d.next ? 0.5 : away(d.next.on); // overdue, today, nothing planned, then by date
+const clock = (t) => { const m = /(\d+):(\d+) (am|pm)/.exec(t ?? ''); return m ? (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : 1500; };
+const byNext = (a, b) => urgency(a) - urgency(b) || clock(a.next?.at) - clock(b.next?.at) || inDollars(b) - inDollars(a);
+const avatar = (id, size = 'sm') => { const p = person(id); return `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.c}" aria-hidden="true">${p.ini}</span>`; };
+const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); return s === '' ? null : /^\d+(\.\d+)?k?$/i.test(s) ? Math.round(parseFloat(s) * (/k$/i.test(s) ? 1000 : 1)) : NaN; };
+
+/* ---- Every change ends here: draw again, say it, offer Undo ---- */
+let draw = () => {}, afterDraw = () => {};
+function redraw(focus) {
+  const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
+  if ($('#deal').open) fillDeal();
+  if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
+    const a = document.activeElement; if (a && a !== document.body && !focus) return;
+    const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
+  });
+}
+function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
+function change(text, fn, { focus } = {}) {
+  const was = JSON.stringify(deals); fn(); redraw(focus);
+  tell(text, { action: 'Undo', onAction() { deals = JSON.parse(was); redraw(focus); ui.say('Undone'); } });
+}
+function setStage(id, stage, o = {}) {
+  const d = dealById(id); if (d.stage === stage) return;
+  if (stage === 'lost') return askLost([id]);
+  change(stage === 'won' ? `Won: ${d.co}, ${price(d)}` : `${d.co} moved to ${stageName(stage)}`, () => finish(d, stage), { focus: `open-${id}`, ...o });
+}
+function finish(d, stage, extra) { Object.assign(d, { stage, days: 0 }, extra); d.log.unshift({ on: ui.date.iso(ui.date.today()), text: stage === 'won' ? 'Won' : stage === 'lost' ? `Lost: ${extra.reason}` : `Moved to ${stageName(stage)}` }); if (!isOpen(d)) d.next = null; }
+
+/* ---- Lost asks why ---- */
+const REASONS = ['Price too high', 'Chose another supplier', 'Bad timing', 'No longer needed', 'No reply'];
+let losing = [];
+const reasonsHtml = (name) => `<fieldset class="ui-choices" aria-describedby="${name}-e"><legend>Why was it lost?</legend>${REASONS.map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${r}"><span>${r}</span></label>`).join('')}</fieldset>
+  <p class="ui-error" id="${name}-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a reason</span></p>
+  <div class="ui-field"><label class="ui-label" for="${name}-n">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${name}-n" rows="2"></textarea></div>`;
+function askLost(ids) {
+  losing = ids; const one = dealById(ids[0]);
+  $('#lost-title').textContent = ids.length > 1 ? `Mark ${ids.length} deals as lost` : `Mark ${one.co} as lost`;
+  $('#lost-body').innerHTML = reasonsHtml('why'); ui.open('lost');
+}
+$('#lost-form').addEventListener('submit', (e) => {
+  e.preventDefault(); const r = $('#lost-form [name="why"]:checked');
+  if (!r) { $('#why-e').hidden = false; $('#lost-form [name="why"]').focus(); return; }
+  const ids = losing, note = $('#why-n').value.trim(); ui.close('lost'); ui.close('deal');
+  change(ids.length > 1 ? `${ids.length} deals lost: ${r.value.toLowerCase()}` : `Lost: ${dealById(ids[0]).co}, ${r.value.toLowerCase()}`, () => ids.forEach((id) => finish(dealById(id), 'lost', { reason: r.value, ...(note && { note }) })), { focus: `open-${ids[0]}` });
+});
+document.addEventListener('change', (e) => { if (e.target.name === 'why') $('#why-e').hidden = true; });
+
+/* ---- Plan the next activity: kind, day, time ---- */
+const soon = () => { const t = ui.date.today(), add = (n) => ui.date.iso(ui.date.addDays(t, n)); return [['Tomorrow', add(1)], ['Thu 31 Dec', add(3)], ['Mon 4 Jan', add(7)]]; };
+const planHtml = (d, p, { kind = d.next?.kind ?? 'Call', on = '', at = '' } = {}) => `<div class="plan" data-planner="${d.id}">
+  <span class="ui-segment" role="group" aria-label="Kind of activity" data-plan-kind>${Object.keys(KIND).map((k) => `<button type="button" aria-pressed="${k === kind}" data-value="${k}">${k}</button>`).join('')}</span>
+  <div class="plan__quick">${soon().map(([t, v]) => `<button type="button" class="ui-btn ui-btn--sm" data-soon="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>
+  <div class="plan__when">
+    <div class="ui-field"><label class="ui-label" for="${p}-on">Day</label><div class="ui-control" data-ui-date data-plan-on><input class="ui-input" id="${p}-on" data-value="${on}" data-min="2026-12-28" aria-describedby="${p}-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+    <div class="ui-field"><label class="ui-label" for="${p}-at">Time <span class="ui-label__hint">Optional</span></label><div class="ui-combo" data-ui-time="30" data-min="8am" data-max="6pm" data-plan-at><div class="ui-control"><input class="ui-input" id="${p}-at" data-value="${at}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+  </div>
+  <p class="ui-error" id="${p}-e" data-plan-error hidden>${ui.icon('alert', 'sm')}<span>Choose a day</span></p></div>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-soon]'); if (!b) return; const p = b.closest('[data-planner]');
+  $('[data-plan-on]', p).uiSet(b.dataset.soon); $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+document.addEventListener('ui:change', (e) => { const p = e.target.matches?.('[data-plan-on]') && e.target.closest('[data-planner]'); if (p) { $('[data-plan-error]', p).hidden = true; $$('[data-soon]', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.soon === e.detail.value)); } });
+function readPlan(root) {
+  const p = $('[data-planner]', root), on = $('[data-plan-on]', p).uiValue;
+  if (!on) { $('[data-plan-error]', p).hidden = false; $('[data-plan-on] input', p).focus(); return null; }
+  return N($('[data-plan-kind] [aria-pressed="true"]', p).dataset.value, on, $('[data-plan-at] input', p).value.trim() || null);
+}
+
+/* ---- The deal, opened at the side ---- */
+let openId = null, planning = false;
+function openDeal(id, plan = false) { openId = id; planning = plan; fillDeal(); ui.open('deal'); if (plan) requestAnimationFrame(() => $('#dl-plan')?.scrollIntoView({ block: 'nearest' })); }
+function fillDeal() {
+  const d = dealById(openId); if (!d) return; const open = isOpen(d);
+  $('#dl-title').textContent = d.co; $('#dl-sub').textContent = d.what;
+  $$('#deal [data-outcome]').forEach((b) => { b.hidden = !open || lockStage; });
+  $('#dl-body').innerHTML = `<section class="block" id="dl-plan"><h3>Next activity</h3>${!open ? `<p class="ui-muted">${d.stage === 'won' ? 'This deal is won.' : `Lost: ${esc(d.reason ?? '')}.`}</p>` : planning ? `<form data-plan-form novalidate class="plan">${planHtml(d, 'pl', { on: d.next && !isLate(d) ? d.next.on : '', at: d.next?.at ?? '' })}<div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Save activity</button><button class="ui-btn" type="button" data-plan-cancel>Cancel</button></div></form>`
+    : `<div class="now">${d.next ? `<span class="ui-two"><span>${nextHtml(d)}</span><small>${esc(d.who)}, ${d.phone}</small></span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Change</button>` : `<span class="ui-two">${nextHtml(d)}</span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Plan one</button>`}</div>`}</section>
+  <section class="block"><h3>Deal</h3><div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
+  <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
+}
+$('#deal').addEventListener('click', (e) => {
+  if (e.target.closest('[data-plan-open]')) { planning = true; fillDeal(); $('#dl-body [data-soon]').focus(); }
+  if (e.target.closest('[data-plan-cancel]')) { planning = false; fillDeal(); $('#dl-body [data-plan-open]').focus(); }
+  const o = e.target.closest('[data-outcome]')?.dataset.outcome; if (o === 'won') { ui.close('deal'); setStage(openId, 'won'); } if (o === 'lost') askLost([openId]);
+});
+$('#deal').addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (!$('dialog[open]') && (!a || a === document.body)) $(`[data-k="open-${openId}"]`)?.focus({ preventScroll: true }); }, 0));
+$('#deal').addEventListener('submit', (e) => { e.preventDefault(); const n = readPlan(e.target); if (!n) return; planning = false; change(`${n.kind} planned for ${when(n.on)}`, () => { dealById(openId).next = n; }, { focus: 'replan' }); });
+$('#deal').addEventListener('change', (e) => {
+  const d = dealById(openId), v = e.target.value;
+  if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
+  if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); }
+});
+$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value !== d.close) change(`${d.co} closes ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); } });
+
+/* ---- Add a deal ---- */
+$('#ad-stage').innerHTML = STAGES.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+function addDeal(stage = 'new') { $('#add-form').reset(); $('#ad-stage').value = stage; $('#ad-co-e').hidden = true; $('#ad-co').removeAttribute('aria-invalid'); ui.open('add'); }
+$('#add-form').addEventListener('submit', (e) => {
+  e.preventDefault(); const co = $('#ad-co').value.trim(); $('#ad-co-e').hidden = !!co; if (!co) { $('#ad-co').setAttribute('aria-invalid', 'true'); return $('#ad-co').focus(); }
+  const v = parseMoney($('#ad-val').value), d = D(co, $('#ad-what').value.trim() || 'Not described yet', Number.isNaN(v) ? null : v, $('#ad-stage').value, ME, null, 'No contact yet', 'no phone number', null, 0, 'Added by you.'); ui.close('add');
+  change(`${co} added to ${stageName(d.stage)}`, () => { deals.unshift(d); }, { focus: `open-${d.id}` });
+});
+document.addEventListener('click', (e) => {
+  const o = e.target.closest?.('[data-open]'); if (o) openDeal(o.dataset.open);
+  const p = e.target.closest?.('[data-plan-for]'); if (p) openDeal(p.dataset.planFor, true);
+  if (e.target.closest?.('[data-add]')) addDeal(e.target.closest('[data-add]').dataset.add || 'new');
+});
+
+/* ---- Deal list by next activity: the order is what to do and when, not the stage ---- */
+if (ui.state === 'day-done') deals.forEach((d) => { if (d.owner === ME && (!d.next || away(d.next.on) < 1)) d.next = N(d.next?.kind ?? 'Call', d.id > 'd2' ? '2027-01-05' : '2027-01-04', '10:00 am'); });
+const view = { only: ui.state === 'nothing-planned' ? 'none' : 'all', owner: ME, log: ui.state === 'logging' ? 'd1' : null, done: ui.state === 'day-done' ? 7 : 0 };
+const VERB = { Call: 'Call', Email: 'Email', Meeting: 'Meet', Task: 'Follow up with' };
+const OUT = { Call: ['Spoke', 'Left a message', 'No answer'], Email: ['Sent', 'Not sent yet'], Meeting: ['Met', 'Did not happen'], Task: ['Done', 'Not done yet'] };
+const GROUPS = [['late', 'Overdue', (d) => d.next && away(d.next.on) < 0], ['today', 'Today', (d) => d.next && away(d.next.on) === 0], ['none', 'Nothing planned', (d) => !d.next], ['soon', 'Tomorrow', (d) => d.next && away(d.next.on) === 1], ['week', 'This week', (d) => d.next && away(d.next.on) > 1 && away(d.next.on) < 7], ['later', 'Later', (d) => d.next && away(d.next.on) >= 7]];
+const mail = (d) => `${d.who.split(' ')[0].toLowerCase()}@${d.co.split(' ')[0].toLowerCase()}.example`;
+const mine = () => deals.filter((d) => isOpen(d) && (!view.owner || d.owner === view.owner));
+const passes = (d) => view.only === 'all' || (view.only === 'none' ? !d.next : d.next?.kind === view.only);
+function logForm(d) {
+  const k = d.next?.kind, outs = k && OUT[k];
+  return `<form class="log" data-log="${d.id}" novalidate>${view.started === d.id && k ? `<p class="log__now">${k === 'Call' ? `Calling ${esc(d.who)} on ${d.phone}` : `A new email to ${mail(d)} is open in your mail`}</p>` : ''}<p class="log__last">Last contact: ${esc(d.note)}</p>
+    ${outs ? `<div class="log__side"><h3 style="margin:0">How did it go?</h3><span class="ui-segment outs" role="group" aria-label="Result" id="lg-out">${outs.map((o, i) => `<button type="button" aria-pressed="${!i}">${o}</button>`).join('')}</span><div class="ui-field"><label class="ui-label" for="lg-note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="lg-note" rows="3"></textarea></div></div>` : ''}
+    <div class="log__side"><h3 style="margin:0">Next activity</h3>${planHtml(d, 'lg', { kind: 'Call' })}</div>
+    <div class="log__foot"><button class="ui-btn ui-btn--primary" type="submit">${outs ? 'Save and plan next' : 'Save activity'}</button><button class="ui-btn" type="button" data-log-cancel>Cancel</button><span class="is-end"><button class="ui-btn" type="button" data-end="lost">Mark as lost</button><button class="ui-btn" type="button" data-end="won">Mark as won</button></span></div></form>`;
+}
+function item(d, g) {
+  const open = view.log === d.id, n = d.next, name = d.co, act = !n ? '' : `${VERB[n.kind]} ${d.who}`;
+  return `<li class="item${open ? ' is-open' : ''}"><div class="item__row">
+    ${n ? `<button type="button" class="tick" data-do="${d.id}" data-k="tick-${d.id}" aria-expanded="${open}" data-ui-tip="Done" aria-label="Done: ${esc(act)}, ${esc(name)}">${ui.icon('check', 'sm')}</button>` : `<span class="tick is-warn">${ui.icon('alert', 'sm')}</span>`}
+    <span class="at${g === 'late' ? ' late' : ''}">${!n ? `${d.days} days ago` : g === 'today' ? n.at ?? 'Any time' : g === 'late' ? day(n.on) : g === 'soon' ? n.at ?? 'Any time' : weekday(n.on)}</span>
+    <button type="button" class="todo" data-open="${d.id}" data-k="open-${d.id}"><b>${n ? esc(act) : esc(name)}</b><small>${n ? `${n.kind === 'Call' ? d.phone : n.kind === 'Email' ? mail(d) : n.kind === 'Meeting' ? 'At their office, 1 hour' : 'Send what they asked for'}` : esc(d.what)}</small></button>
+    <span class="which"><span>${n ? esc(name) : esc(d.who)}</span><small>${n ? esc(d.what) : d.phone}</small></span>
+    <span class="worth">${price(d)}<br><small class="ui-small ui-muted">${stageName(d.stage)}</small></span>
+    ${open ? '' : (n?.kind === 'Call' || n?.kind === 'Email') && (g === 'late' || g === 'today') ? `<button type="button" class="ui-btn ui-btn--sm item__act" data-start="${d.id}" data-k="start-${d.id}" aria-label="${esc(act)}">${ui.icon(KIND[n.kind], 'sm')}${n.kind}</button>` : !n ? `<button type="button" class="ui-btn ui-btn--sm item__act" data-do="${d.id}" data-k="tick-${d.id}" aria-label="Plan an activity for ${esc(name)}">Plan</button>` : ''}
+  </div>${open ? logForm(d) : ''}</li>`;
+}
+let shown = [];
+draw = () => {
+  const all = mine(), l = all.filter(passes).sort(byNext), due = all.filter((d) => d.next && away(d.next.on) <= 0).length, none = all.filter((d) => !d.next).length; shown = [];
+  $('#sub').textContent = `Monday 28 December. ${due ? `${due} to do` : 'Nothing left to do'}${view.done ? `, ${view.done} done` : ''}${none ? `, ${count(none)} with nothing planned` : ''}`;
+  $('#owner').textContent = view.owner ? (view.owner === ME ? 'My deals' : person(view.owner).name) : 'Everyone';
+  $$('#only button').forEach((b) => b.setAttribute('aria-pressed', b.value === view.only));
+  const groups = GROUPS.map(([id, name, is]) => ({ id, name, list: l.filter(is) })).filter((g) => g.list.length); groups.forEach((g) => shown.push(...g.list.map((d) => d.id)));
+  const quiet = !due && !none && view.only === 'all' ? `<div class="quiet"><h3>Done for today</h3><p>Every deal has a next activity. The first is ${l[0]?.next ? `${VERB[l[0].next.kind].toLowerCase()} ${esc(l[0].who)}, ${weekday(l[0].next.on)}` : 'not planned'}.</p></div>` : '';
+  $('#agenda').innerHTML = quiet + (groups.map((g) => `<section class="day" aria-label="${g.name}"><h2 class="day__head${g.id === 'late' ? ' is-late' : g.id === 'none' ? ' is-none' : ''}"><b>${g.name}</b><span>${g.list.length}</span></h2><ul>${g.list.map((d) => item(d, g.id)).join('')}</ul></section>`).join('') || (quiet ? '' : `<div class="quiet"><h3>${view.only === 'none' ? 'Every deal has a next activity' : 'No calls planned'}</h3><p>Choose All to see the rest.</p></div>`));
+};
+function openLog(id) { view.log = view.log === id ? null : id; redraw(view.log ? undefined : `tick-${id}`); if (view.log) requestAnimationFrame(() => { ($('#lg-out button') ?? $('.log [data-soon]')).focus({ preventScroll: true }); $('.item.is-open').scrollIntoView({ block: 'nearest' }); }); }
+const after = (id) => { const i = shown.indexOf(id); return `tick-${shown[i + 1] ?? shown[i - 1]}`; };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('button'); if (!b) return; const v = b.dataset;
+  if (v.do) { view.started = null; openLog(v.do); }
+  if (v.start) { view.log = null; view.started = v.start; openLog(v.start); }
+  if (v.logCancel !== undefined) openLog(view.log);
+  if (v.end) { const id = view.log, next = after(id); if (v.end === 'lost') askLost([id]); else { view.log = null; view.done += 1; setStage(id, 'won', { focus: next }); } }
+  if (b.closest('#lg-out')) { const again = !['Spoke', 'Sent', 'Met', 'Done'].includes(b.textContent), p = $('.log [data-planner]'); if (again) { const k = dealById(view.log).next.kind; $$('[data-plan-kind] button', p).forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === k)); $('[data-soon]', p).click(); } }
+  if (v.owner !== undefined) { view.owner = v.owner || null; view.log = null; draw(); }
+});
+$('#agenda').addEventListener('submit', (e) => {
+  e.preventDefault(); const n = readPlan(e.target); if (!n) return; const id = view.log, d = dealById(id), was = d.next, out = $('#lg-out [aria-pressed="true"]')?.textContent, note = $('#lg-note')?.value.trim(), next = after(id), before = view.done;
+  view.log = null; if (was) view.done += 1;
+  change(`${was ? `${was.kind} logged. ` : ''}Next for ${d.co}: ${n.kind.toLowerCase()} ${when(n.on)}`, () => { if (was) d.log.unshift({ on: '2026-12-28', text: `${was.kind}: ${out.toLowerCase()}${note ? `. ${note}` : ''}` }); if (note) d.note = note; d.next = n; }, { focus: next });
+  $('.ui-toast button')?.addEventListener('click', () => { view.done = before; draw(); });
+});
+$('#only').addEventListener('ui:change', (e) => { view.only = e.detail.value; view.log = null; draw(); });
+for (const k of ['click', 'keydown']) document.addEventListener(k, (e) => { if (e.target.closest?.('[data-ui-menu="owners"]')) $('#owners').innerHTML = [['', 'Everyone'], ...PEOPLE.map((p) => [p.id, p.id === ME ? 'My deals' : p.name])].map(([id, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${(view.owner ?? '') === id}" data-owner="${id}">${ui.icon('check')}<span>${t}</span></button>`).join(''); }, true);
+draw();
+</script>
+</body>
+</html>

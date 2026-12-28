@@ -3,7 +3,7 @@
 
 Let someone fill in or change a record, however long the form is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 9 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -34,47 +34,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Single-column form (`one-column`)
 
-All fields stand one below the other, with the button at the end. Best for: Most forms of up to about 15 fields, for new records and for changes. Avoid when: Trained people type in dozens of records a day, or the form has 30 fields or more.
+All fields stand one below the other, with the button at the end. Best for: Most forms of up to about 15 fields, for new records and for changes. Avoid when: Trained people type in dozens of records a day, or the form has 30 fields or more. In the test: Nothing to work out. Top to bottom, one button at the end, and the answer page says what was saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/one-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/one-column.html)
 
 ### 2. Two-column edit page (`two-column-edit-page`)
 
-Main fields in a wide column, status, dates and owner in a narrow one beside it. Best for: Records that are opened and edited often: products, projects, posts, customers. Avoid when: There are fewer than eight fields, or people fill it in once from top to bottom.
+Main fields in a wide column, status, dates and owner in a narrow one beside it. Best for: Records that are opened and edited often: products, projects, posts, customers. Avoid when: There are fewer than eight fields, or people fill it in once from top to bottom. In the test: The quickest page for changing one thing: status, dates and owner are in sight, and Save appears when needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/two-column-edit-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/two-column-edit-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/two-column-edit-page.html)
 
 ### 3. Form with section descriptions (`explained-sections`)
 
-Each group has a short explanation on the left and its fields on the right. Best for: Settings, set-up and records that are made a few times a year. Avoid when: People use the form every day, or there is nothing worth explaining.
+Each group has a short explanation on the left and its fields on the right. Best for: Settings, set-up and records that are made a few times a year. Avoid when: People use the form every day, or there is nothing worth explaining. In the test: Calm and sure. The text answers what will happen before you ask, and Create stays in view.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/explained-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/explained-sections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/explained-sections.html)
 
 ### 4. Quick-create dialog (`quick-then-more`)
 
-A small dialog asks for two things. The full form is one press away. Best for: Adding a record in the middle of other work, or several in a row. Avoid when: The record is useless or unsafe until it is complete.
+A small dialog asks for two things. The full form is one press away. Best for: Adding a record in the middle of other work, or several in a row. Avoid when: The record is useless or unsafe until it is complete. In the test: The fastest start: name, customer, Enter, and you are back at the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/quick-then-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/quick-then-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/quick-then-more.html)
 
 ### 5. Form with live summary (`with-live-summary`)
 
-A summary beside the form shows price and date changing as you answer. Best for: Orders, quotes and bookings, where people try answers until the outcome suits them. Avoid when: The answers have no visible result, or the result needs a slow calculation.
+A summary beside the form shows price and date changing as you answer. Best for: Orders, quotes and bookings, where people try answers until the outcome suits them. Avoid when: The answers have no visible result, or the result needs a slow calculation. In the test: Trying answers is pleasant, because price and ready date follow at once and stay in view.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/with-live-summary.html)
 
 ### 6. Edit form in side panel (`beside-the-list`)
 
-The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there.
+The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there. In the test: Made for going through records. Fix, Save and next, fix, without leaving the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html)
 
 ### 7. Long form with section navigation (`long-form-with-contents`)
 
-One long page with a section menu that shows what is done and what is wrong. Best for: Records of 30 fields or more, filled in any order and over several visits. Avoid when: People need to be led, or later questions depend on earlier ones. Use steps.
+One long page with a section menu that shows what is done and what is wrong. Best for: Records of 30 fields or more, filled in any order and over several visits. Avoid when: People need to be led, or later questions depend on earlier ones. Use steps. In the test: Long, but never lost: the section menu says where you are, what is done and what is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/long-form-with-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/long-form-with-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/long-form-with-contents.html)
 
 ### 8. Prefilled form to check (`already-filled-in`)
 
-The form is already filled in. You only check the few doubtful answers. Best for: Repeat orders, uploads, emails and imported data. Avoid when: Little is known beforehand, or most guesses would be wrong.
+The form is already filled in. You only check the few doubtful answers. Best for: Repeat orders, uploads, emails and imported data. Avoid when: Little is known beforehand, or most guesses would be wrong. In the test: Three real questions instead of a form. The quoted words make each one easy to judge.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/already-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/already-filled-in.html)
 
 ### 9. Dense data entry (`dense-entry`)
 
-The whole record on one screen, filled with the keyboard only. Enter moves on. Best for: Back offices that key in dozens of records a day from paper or by phone. Avoid when: Anybody uses it less than daily, or on a phone.
+The whole record on one screen, filled with the keyboard only. Enter moves on. Best for: Back offices that key in dozens of records a day from paper or by phone. Avoid when: Anybody uses it less than daily, or on a phone. In the test: Very fast once known: codes and Enter, never the mouse. Without that knowledge it is a wall of boxes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/dense-entry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/dense-entry.html)
 
 ## Pitfalls
@@ -90,6 +90,39 @@ The whole record on one screen, filled with the keyboard only. Enter moves on. B
 - A section menu without states. If it does not show what is done and what is wrong, it only takes space.
 - A save bar that pushes the page down when it appears. The next press lands on the wrong field. Let it cover something that does not matter just then.
 - A date without a year read as this year. In December, "19 feb" then becomes a day that passed ten months ago, and is saved like that.
+
+## Test results
+
+agent-driven browser session, same goals on every option. The agent first explored each option from screenshots. After the fixes it did one clean run for each goal and width. Presses are clicks, taps, command keys and choices in a list box. Typed text is not counted., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for No special reason to do otherwise: **Single-column form**. All five goals reached at both widths without a wrong turn, and the same layout on the phone. It costs eight presses for a full record.
+- Best for A record that is opened again and again to change one thing: **Two-column edit page**. A new due date took three presses with the field in view at 1280. All five goals reached.
+- Best for Starting a record in the middle of other work, or several in a row: **Quick-create dialog**. Four presses for a saved project against eight in the full forms, and an accidental close kept the text.
+- Best for Going through a list and correcting: **Edit form in side panel**. Two presses filled in a missing due date, and one opened the next record. It cannot create one.
+- Best for A form people meet once or twice a year: **Form with section descriptions**. As many presses as one column, but it says what each answer will cause, and the count and the button stay in view.
+- Best for Choices that add up to a price: **Form with live summary**. Seven presses to a priced project with the total always in sight. The date can only be read, not chosen.
+- Best for Thirty fields or more, over several visits: **Long form with section navigation**. Leaving halfway lost nothing, and the menu led straight to each gap. Sending took one press for each gap.
+- Best for Something to read the answers from: **Prefilled form to check**. Five presses and no typing for a saved project, the only option without a word typed.
+- Best for Trained people keying in all day: **Dense data entry**. A whole record without the mouse, nearly all of it Enter, and the next one opens by itself. On a phone it was the hardest.
+
+Goals:
+1. Put a new project on the books and get it saved
+2. The deadline moved: give a project a later due date and keep it
+3. Leave out something required, find what is wrong, put it right
+4. Get interrupted halfway, leave, and get back what was typed
+5. Do another one straight after
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Single-column form | 5/5 | 4 | 5/5 | 6.4 | 5/5 | 4 | 5/5 | 6.4 | 0 |
+| Two-column edit page | 5/5 | 3.2 | 5/5 | 6.4 | 5/5 | 3.2 | 5/5 | 6.2 | 0 |
+| Form with section descriptions | 5/5 | 4.2 | 5/5 | 6.2 | 5/5 | 4.2 | 5/5 | 5.8 | 0 |
+| Quick-create dialog | 5/5 | 3.2 | 5/5 | 6.8 | 5/5 | 3.2 | 5/5 | 6.8 | 0 |
+| Form with live summary | 4/5 | 3.4 | 4/5 | 4.8 | 4/5 | 3.4 | 4/5 | 4.8 | 2 |
+| Edit form in side panel | 4/5 | 2.4 | 4/5 | 5.6 | 4/5 | 2.4 | 4/5 | 5.6 | 2 |
+| Long form with section navigation | 4/5 | 3.4 | 4/5 | 5 | 4/5 | 3.6 | 4/5 | 4.8 | 2 |
+| Prefilled form to check | 4/5 | 3.6 | 4/5 | 5.6 | 4/5 | 3.6 | 4/5 | 5.6 | 2 |
+| Dense data entry | 5/5 | 5.2 | 5/5 | 6 | 5/5 | 3.6 | 5/5 | 4.6 | 0 |
 
 ## Often used with it
 

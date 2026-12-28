@@ -124,9 +124,9 @@ const pages = (d) => Math.max(1, Math.ceil((d === 5 && !have[5] ? 0 : all(d).len
 const left = (d) => all(d).filter((o) => !o.done).length;
 function paint() {
   const here = all(day).slice(page * N, page * N + N);
-  $('title').textContent = DAYS[day][0]; $('count').textContent = `${DAYS[day][1].replace(/^\w+ /, '')}${state || !have[day] || !all(day).length ? '' : left(day) ? `, ${left(day)} to pack` : ', all packed'}`;
+  $('title').textContent = DAYS[day][0]; $('count').textContent = `${DAYS[day][1].replace(/^\w+ /, '')}${!have[day] || !all(day).length ? '' : left(day) ? `, ${left(day)} to pack` : ', all packed'}`;
   $('tabs').innerHTML = DAYS.map(([w, d], i) => `<button data-d="${i}" aria-current="${i === day}" aria-label="${w}, ${left(i)} to pack">${d.slice(0, 3)}<small>${d.slice(4, 6).trim()}</small></button>`).join('');
-  $('where').textContent = `Page ${page + 1} of ${pages(day)}`; $('as').textContent = have[day] ? 'Copied at 8:40 am' : 'Not copied yet';
+  $('where').textContent = `Page ${page + 1} of ${pages(day)}`; $('as').textContent = have[day] ? 'Copied today at 8:40 am' : 'Not copied yet';
   $('prev').setAttribute('aria-disabled', !day && !page); $('next').setAttribute('aria-disabled', day === 6 && page === pages(6) - 1);
   $('list').innerHTML = !have[day] ? `<li class="le-msg">${state === 'wait' ? '<b>Copying Monday…</b>You can keep reading other pages.' : state === 'error' ? '<b>No Wi-Fi here</b>Monday could not be copied. The other days are still on this device.<button id="get">Try again</button>' : '<b>Monday is not on this device yet</b>It has 10 orders to pack.<button id="get">Copy it now</button>'}</li>`
     : here.length ? here.map((o) => `<li class="le-row" data-id="${o.id}"><button class="le-box" role="checkbox" aria-checked="${o.done}" aria-label="${o.name}, packed"><i></i></button><div><b${o.name.length > 40 ? ' class="long"' : ''}>${o.name}</b>${o.note ? `<p>${o.note}</p>` : ''}</div><em>${items(o.items)}<br>#${o.id}</em><svg class="le-ink" aria-hidden="true"><path d="${o.done ? o.ink || TICK : ''}"/></svg></li>`).join('')
@@ -156,17 +156,19 @@ let pen = null, swipe = null, skip = 0;
 $('list').addEventListener('pointerdown', (e) => {
   const b = e.target.closest('.le-box'); swipe = b ? null : { x: e.clientX, y: e.clientY }; if (!b) return;
   const li = b.parentElement, r = li.getBoundingClientRect(), o = ORDERS.find((x) => x.id === +li.dataset.id); b.setPointerCapture(e.pointerId);
-  pen = { o, r, path: li.querySelector('path'), pts: [[e.clientX - r.left, e.clientY - r.top]], len: 0 };
+  pen = { o, r, path: li.querySelector('path'), had: o.done ? li.querySelector('path').getAttribute('d') : '', pts: [[e.clientX - r.left, e.clientY - r.top]], len: 0 };
 });
 addEventListener('pointermove', (e) => {
-  if (!pen) return; const p = [Math.max(-12, Math.min(110, e.clientX - pen.r.left)), Math.max(-14, Math.min(100, e.clientY - pen.r.top))], q = pen.pts.at(-1); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 2) return;
-  pen.len += d; pen.pts.push(p.map((v) => Math.round(v * 10) / 10)); if (!pen.o.done) pen.path.setAttribute('d', 'M' + pen.pts.map((x) => x.join(' ')).join('L'));
+  if (!pen) return; const p = [Math.max(-12, Math.min(66, e.clientX - pen.r.left)), Math.max(-14, Math.min(100, e.clientY - pen.r.top))], q = pen.pts.at(-1); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 2) return;
+  pen.len += d; pen.pts.push(p.map((v) => Math.round(v * 10) / 10)); pen.path.setAttribute('d', pen.had + 'M' + pen.pts.map((x) => x.join(' ')).join('L'));
 });
 addEventListener('pointerup', (e) => {
-  if (pen) { const p = pen; pen = null; if (p.len > 14 && !p.o.done) { skip = Date.now(); tick(p.o, 'M' + p.pts.map((x) => x.join(' ')).join('L')); } return; }
+  if (pen) { const p = pen; pen = null; const ink = p.had + 'M' + p.pts.map((x) => x.join(' ')).join('L');
+    /* A second stroke, as in a cross, adds to the mark. Only a tap takes it away. */
+    if (p.len > 14) { skip = Date.now(); p.o.done ? p.o.ink = ink : tick(p.o, ink); } else p.path.setAttribute('d', p.had); return; }
   if (swipe) { const x = e.clientX - swipe.x; swipe = null; if (Math.abs(x) > 60) turn(x < 0 ? 1 : -1); }
 });
-addEventListener('pointercancel', () => { if (pen && !pen.o.done) pen.path.setAttribute('d', ''); pen = swipe = null; });
+addEventListener('pointercancel', () => { if (pen) pen.path.setAttribute('d', pen.had); pen = swipe = null; });
 $('list').style.touchAction = 'none';
 $('list').addEventListener('click', (e) => { const b = e.target.closest('.le-box'); if (!b || Date.now() - skip < 80) return; tick(ORDERS.find((x) => x.id === +b.parentElement.dataset.id)); });
 $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { show(+b.dataset.d, 0); $('tabs').children[day].focus({ preventScroll: true, focusVisible: false }); } };

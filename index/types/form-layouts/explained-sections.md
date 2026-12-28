@@ -4,7 +4,7 @@
 Each group has a short explanation on the left and its fields on the right.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Settings, set-up and records that are made a few times a year
 - Avoid when: People use the form every day, or there is nothing worth explaining
@@ -90,3 +90,11 @@ Each text moves above its fields, under the heading. Pairs become single fields.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+
+## Tested by agents, not by people
+
+- Feel: Calm and sure. The text answers what will happen before you ask, and Create stays in view.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6 of 7
+- Easy: Choosing the customer fills in email and phone; The bar keeps the count and the button in view all the way down; See the first email shows what the customer will get
+- Hard: The text pushes the fields down on a phone, the first field starts at 230 px; The same eight presses as one column, with more to scroll
+- Verdict: ship

@@ -82,4 +82,5 @@ Title, field and examples, then the boards two in a row. The lists follow below.
 ## Also consider
 
 - [Question and answer board](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/question-and-answer-board.md): Only questions, each with its number of answers, Solved, and the answer in the list.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.

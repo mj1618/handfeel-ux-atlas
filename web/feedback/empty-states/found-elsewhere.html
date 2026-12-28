@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No results here, found elsewhere</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Only the panel that is empty, large in the middle */
+  body { background: var(--bg); }
+  .stage { display: grid; align-content: center; min-height: 100dvh; max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .panel { display: flex; flex-direction: column; min-height: 520px; }
+  .panel > .ui-card__head { min-height: 56px; padding: 10px var(--sp-5); }
+  .panel > .ui-card__head h1 { font-size: var(--fs-16); }
+  .shop { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); white-space: nowrap; }
+  .fill { flex: 1; display: grid; align-content: center; }
+  .fill[hidden], .panel [hidden] { display: none; }
+  .ui-input::-webkit-search-cancel-button { display: none; }
+  .ui-toolbar { padding: 12px var(--sp-5); border-bottom: 1px solid var(--line); } .ui-toolbar .ui-control { width: 280px; }
+  /* The message: title, one sentence, the places */
+  .nothing { padding: var(--sp-8) var(--sp-5); gap: 6px; }
+  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+  .nothing h2, .count, .ui-toast, .nothing .ui-btn { overflow-wrap: anywhere; } .nothing h2:focus { outline: 0; }
+  .nothing p { max-width: 46ch; }
+  .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-4); }
+  .places { width: min(420px, 100%); margin-top: var(--sp-4); text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .places .ui-list__row { min-height: 56px; } .places .ui-two > :first-child { font-weight: var(--fw-medium); } .places .ui-two > * { white-space: normal; }
+  .places .ui-list__row > .ui-icon:first-child { color: var(--text-muted); } .places .ui-two { flex: 1; min-width: 0; }
+  .places .wait { color: var(--text-muted); }
+  .count { margin: 0; padding: var(--sp-4) var(--sp-5) 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); outline: 0; }
+  /* Where you are now, and the way back */
+  .where { display: flex; padding: 8px var(--sp-5) 8px calc(var(--sp-5) - 10px); border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  #found th:first-child, #found td:first-child { padding-left: var(--sp-5); } #found th:last-child, #found td:last-child { padding-right: var(--sp-5); }
+  @container ui-table (max-width: 640px) { .panel .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: var(--sp-4); } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } #found td:first-child { padding-left: 0; } #found td:last-child { padding-right: 0; } .when { position: static; width: auto; height: auto; margin: 0; clip: auto; clip-path: none; overflow: visible; } }
+  @media (max-width: 640px) { .stage { align-content: start; padding: 12px 12px 96px; } .panel > .ui-card__head { padding-inline: var(--sp-4); } .ui-toolbar { padding-inline: var(--sp-4); } .ui-toolbar .ui-control { width: 100%; } .count { padding-inline: var(--sp-4); } .where { padding-left: 6px; } .fill { align-content: start; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<section class="ui-card panel"><header class="ui-card__head"><h1 class="ui-card__title" id="h">Products</h1><span class="shop"><span class="ui-avatar ui-avatar--square ui-avatar--xs" id="s-mark" aria-hidden="true"></span><span id="s-name"></span></span></header>
+<div class="where" id="where" hidden><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left sm"></i><span></span></button></div>
+<div class="ui-toolbar" role="search" aria-label="Find products">
+  <div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+</div>
+<div id="found">
+  <h2 class="count" id="count" tabindex="-1"></h2>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><caption class="ui-sr">Products</caption><thead><tr><th>Product</th><th id="c-when">Status</th><th class="is-num">Stock</th><th class="is-num" id="c-end">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div class="fill" id="nothing" hidden><div class="ui-empty nothing">
+  <h2 id="n-title" tabindex="-1"></h2>
+  <p id="n-text"></p>
+  <ul class="ui-list places" id="places" aria-label="Other places"></ul>
+  <div class="ui-empty__actions" id="more"></div>
+</div></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add product</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="addform" novalidate>
+    <div class="ui-dialog__body"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="a-name">Name</label><input class="ui-input" id="a-name" autocomplete="off" autofocus aria-describedby="a-err"><p class="ui-error" id="a-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a product name</span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a-price" inputmode="decimal" placeholder="0.00"></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="a-stock">In stock</label><input class="ui-input ui-input--num" id="a-stock" inputmode="numeric" placeholder="0"></div>
+    </div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add product</button></div>
+  </form>
+</dialog>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+  /* shop, place, name, stock, price, status or date. A shop this person may not open is not in here, and is never mentioned. */
+  const N = 'Acme North', S = 'Acme South', W = 'Acme West';
+  const ITEMS = [
+    [N, 'current', 'Cotton T-shirt', 120, 25, 'Active'], [N, 'current', 'Oxford shirt', 48, 60, 'Active'], [N, 'current', 'Linen shirt, long sleeve', 30, 75, 'Draft'],
+    [N, 'current', 'Canvas work jacket', 14, 140, 'Active'], [N, 'current', 'Rain jacket', 22, 120, 'Active'], [N, 'current', 'Quilted winter jacket with detachable hood and inside pocket', 0, 190, 'Draft'],
+    [N, 'current', 'Canvas tote bag', 64, 30, 'Active'], [N, 'current', 'Leather weekend bag', 0, 220, 'Active'], [N, 'current', 'Wool hat', 40, 28, 'Active'],
+    [N, 'archived', 'Corduroy overshirt', 0, 95, '2026-03-14'], [N, 'archived', 'Corduroy trousers, wide leg', 3, 110, '2026-03-14'], [N, 'archived', 'Corduroy cap', 0, 26, '2025-11-02'], [N, 'archived', 'Wool scarf', 0, 45, '2026-06-08'], [N, 'archived', 'Canvas apron', 5, 38, '2026-06-08'],
+    [N, 'deleted', 'Corduroy tote bag', 0, 34, '2027-01-12'], [N, 'deleted', 'Wool scarf, fringed', 0, 52, '2027-01-19'],
+    [S, 'current', 'Corduroy jacket', 18, 130, 'Active'], [S, 'current', 'Corduroy overshirt', 26, 95, 'Active'], [S, 'current', 'Wool scarf', 12, 45, 'Active'], [S, 'current', 'Rain jacket', 9, 120, 'Active'], [S, 'current', 'Cotton T-shirt', 80, 25, 'Active'],
+    [W, 'current', 'Wool scarf', 31, 45, 'Active'], [W, 'current', 'Canvas cap', 25, 24, 'Active'],
+  ].map(([shop, view, name, stock, price, info]) => ({ shop, view, name, stock, price, info }));
+  const SHOPS = [N, S, W];
+  const VIEW = { current: { title: 'Products', name: 'Current products', back: 'current products', in: '', icon: 'tag' }, archived: { title: 'Archived products', name: 'Archived', back: 'archived products', in: 'archived ', icon: 'archive' }, deleted: { title: 'Deleted products', name: 'Deleted', back: 'deleted products', in: 'deleted ', icon: 'trash' } };
+  const day = (iso) => { const d = ui.date.fromIso(iso), now = ui.date.today(); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${Math.abs(d - now) > 300 * 864e5 ? ' ' + d.getFullYear() : ''}`; };
+  const many = (n) => `${n} product${n === 1 ? '' : 's'}`;
+  const short = (q) => { const t = q.trim(); return t.length > 40 ? t.slice(0, 38).trimEnd() + '…' : t; };
+
+  /* ---- where we are, and what is asked for ---- */
+  const START = { found: 'corduroy', checking: 'corduroy', nowhere: 'velvet', 'one-failed': 'corduroy', opened: 'corduroy' };
+  const first = ui.state === 'default' ? 'found' : ui.state;
+  let at = { shop: N, view: 'current' }, q = START[first] || '', trail = [];
+  let look = 'done', all = false, broken = first === 'one-failed' ? S : '';   /* a shop that does not answer */
+  const find = (p, words = q) => ITEMS.filter((x) => x.shop === p.shop && x.view === p.view && ui.matches(x.name, words));
+
+  /* The other places: this shop first, then the other shops */
+  const others = () => [...Object.keys(VIEW).filter((v) => v !== at.view).map((view) => ({ shop: at.shop, view })), ...SHOPS.filter((s) => s !== at.shop).map((shop) => ({ shop, view: 'current' }))];
+  const label = (p) => p.shop === at.shop ? VIEW[p.view].name : `Switch to ${p.shop}`;
+  function detail(p, hits) {
+    if (p.shop !== at.shop || p.view === 'current') { const stock = hits.reduce((s, x) => s + x.stock, 0); return `${many(hits.length)}, ${stock ? stock + ' in stock' : 'out of stock'}`; }
+    const dates = hits.map((x) => x.info).sort();
+    return p.view === 'archived' ? `${many(hits.length)}, ${hits.length > 1 ? 'last ' : ''}archived ${day(dates.at(-1))}` : `${many(hits.length)}, kept until ${day(dates[0])}`;
+  }
+  const listed = (words) => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} or ${words.at(-1)}`;
+
+  /* A misspelt word: the nearest word that is in any of the places, one or two letters off */
+  const far = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let up = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const was = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, up + (a[i - 1] !== b[j - 1])); up = was; } } return d[b.length]; };
+  const meant = () => { const w = q.trim().toLowerCase(); if (w.length < 4) return ''; const words = [...new Set(ITEMS.flatMap((x) => x.name.toLowerCase().split(/[^\p{L}-]+/u)).filter((x) => x.length > 3))]; const [best] = words.map((x) => [far(w, x), x]).sort((a, b) => a[0] - b[0]); return best[0] > 0 && best[0] <= (w.length > 6 ? 2 : 1) ? best[1] : ''; };
+
+  let shown = [];
+  function draw() {
+    const hits = find(at), any = hits.length > 0, asked = q.trim() !== '', v = VIEW[at.view];
+    $('#h').textContent = v.title; $('#s-name').textContent = at.shop; $('#s-mark').textContent = at.shop.split(' ')[1][0]; $('#s-mark').className = `ui-avatar ui-avatar--square ui-avatar--xs ui-avatar--${SHOPS.indexOf(at.shop) + 1}`;
+    const from = trail.at(-1); $('#where').hidden = !from; if (from) $('#back span').textContent = `Back to ${from.shop === at.shop ? VIEW[from.view].back : from.shop}`;
+    $('#found').hidden = !any; $('#nothing').hidden = any;
+    if (any) {
+      const old = at.view !== 'current';
+      $('#count').textContent = `${hits.length} ${v.in}product${hits.length === 1 ? '' : 's'}${asked ? ` ${hits.length === 1 ? 'matches' : 'match'} “${short(q)}”` : ''}`;
+      $('#c-when').textContent = { current: 'Status', archived: 'Archived', deleted: 'Kept until' }[at.view]; $('#c-end').innerHTML = old ? '<span class="ui-sr">Restore</span>' : 'Price';
+      $('#rows').innerHTML = hits.map((p) => `<tr><td data-m="title">${ui.mark(p.name, q)}</td><td data-m="meta">${{ current: '', archived: '<span class="ui-sr when">Archived </span>', deleted: '<span class="ui-sr when">Kept until </span>' }[at.view]}${old ? day(p.info) : p.info}</td><td class="is-num" ${old ? '' : 'data-m="meta-end"'}>${p.stock ? `${p.stock} in stock` : 'Out of stock'}</td><td class="is-num" data-m="end">${old ? `<button class="ui-btn ui-btn--sm" data-restore="${ITEMS.indexOf(p)}" aria-label="Restore ${ui.escape(p.name)}">Restore</button>` : p.price ? ui.money(p.price) : '<span class="ui-muted">No price</span>'}</td></tr>`).join('');
+      return;
+    }
+    $('#n-title').textContent = asked ? `No ${v.in}products match “${short(q)}” in ${at.shop}` : `No ${v.in}products in ${at.shop}`;
+    const box = $('#places'), more = $('#more'), text = $('#n-text'); shown = []; box.hidden = !asked; more.innerHTML = ''; text.hidden = false;
+    if (!asked) { text.hidden = true; return; }
+    if (look === 'busy') { text.textContent = 'Not in this list.'; box.innerHTML = '<li><div class="ui-list__row wait"><span class="ui-spinner" aria-hidden="true"></span><span>Looking in other places</span></div></li>'; return; }
+    const ok = others().filter((p) => p.shop !== broken), bad = others().find((p) => p.shop === broken);
+    const hit = ok.map((p) => ({ p, hits: find(p) })).filter((x) => x.hits.length); shown = all || hit.length < 4 ? hit : hit.slice(0, 3);
+    const fail = bad ? `<li><div class="ui-list__row">${ui.icon('alert')}<span class="ui-two"><span>${bad.shop}</span><small>Could not be checked</small></span><button class="ui-btn ui-btn--sm" id="again"><span>Try again</span></button></div></li>` : '';
+    box.innerHTML = shown.map(({ p, hits }, i) => `<li><button class="ui-list__row" data-place="${i}">${ui.icon(p.shop === at.shop ? VIEW[p.view].icon : 'store')}<span class="ui-two"><span>${label(p)}</span><small>${detail(p, hits)}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('') + fail;
+    box.hidden = !shown.length && !fail;
+    const rest = hit.length - shown.length, near = hit.length ? '' : meant();
+    text.textContent = hit.length ? 'Found in other places:' : `Not in ${listed(ok.map((p) => p.shop === at.shop ? VIEW[p.view].back : p.shop))} either.`;
+    const add = at.view === 'current' ? `<button class="ui-btn${hit.length || near || bad ? '' : ' ui-btn--primary'}" id="new">${hit.length ? 'Add new product' : `Add “${ui.escape(short(q))}”`}</button>` : '';
+    more.innerHTML = (rest ? `<button class="ui-btn" id="rest">Show ${rest} more place${rest > 1 ? 's' : ''}</button>` : '') + (near ? `<button class="ui-btn ui-btn--primary" id="near" data-word="${ui.escape(near)}">Search for “${ui.escape(near)}”</button>` : '') + add;
+  }
+
+  /* ---- looking ---- */
+  const calm = (el) => el?.focus({ focusVisible: false });
+  const told = () => find(at).length ? $('#count').textContent : `${$('#n-title').textContent}. ${shown.length ? `Found in ${shown.map((x) => label(x.p).replace('Switch to ', '')).join(', ')}` : $('#n-text').textContent}`;
+  let run = 0;
+  function search(ms = 500) {
+    const me = ++run; all = false; look = q.trim() && !find(at).length ? 'busy' : 'done'; draw();
+    if (look === 'done') { setTimeout(() => { if (me === run) ui.say(told()); }, 600); return; }
+    setTimeout(() => { if (me !== run) return; look = 'done'; draw(); ui.say(told()); }, ms);
+  }
+  function setQ(text) { q = text; $('#q').value = q; $('[data-ui-clear]').hidden = !q; }
+  let typing; $('#q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { q = $('#q').value; search(); }, 150); });
+
+  /* ---- opening a place, and back ---- */
+  /* The second half of a double press must not hit what has just moved under the pointer */
+  let moved = -1e4; const tooSoon = () => performance.now() - moved < 400;
+  function open(p) { clearTimeout(typing); moved = performance.now(); run++; look = 'done'; all = false; trail.push({ ...at, q }); at = { ...p }; $$('.ui-toasts').forEach((t) => t.replaceChildren()); draw(); calm($('#count')); ui.say(`${VIEW[at.view].title}, ${at.shop}. ${$('#count').textContent}`); }
+  $('#places').onclick = (e) => {
+    const b = e.target.closest('[data-place]'); if (b) return open(shown[b.dataset.place].p);
+    const r = e.target.closest('#again'); if (r && !r.getAttribute('aria-busy')) { const me = run; r.setAttribute('aria-busy', true); setTimeout(() => { if (me !== run) return; const shop = broken; broken = ''; draw(); const i = shown.findIndex((x) => x.p.shop === shop); calm(i < 0 ? $('#n-title') : $(`[data-place="${i}"]`)); ui.say(i < 0 ? `Not in ${shop} either` : `Found in ${shop}: ${detail(shown[i].p, shown[i].hits)}`); }, 900); }
+  };
+  $('#back').onclick = () => {
+    if (tooSoon()) return; moved = performance.now();
+    const left = at, was = trail.pop(); run++; look = 'done'; at = { shop: was.shop, view: was.view }; setQ(was.q); draw();
+    if (find(at).length) return calm($('#count'));
+    const i = shown.findIndex((x) => x.p.shop === left.shop && x.p.view === left.view); calm(i < 0 ? $('#n-title') : $(`[data-place="${i}"]`));
+  };
+  $('#rows').onclick = (e) => {
+    const b = e.target.closest('[data-restore]'); if (!b || tooSoon()) return; moved = performance.now(); const p = ITEMS[b.dataset.restore], was = { view: p.view, info: p.info };
+    p.view = 'current'; p.info = 'Active'; look = 'done'; draw(); calm(find(at).length ? $('#count') : $('#n-title'));
+    note(`${p.name} restored to current products`, { action: 'Undo', onAction: () => { Object.assign(p, was); look = 'done'; draw(); calm(find(at).length ? $('#count') : $('#n-title')); } });
+  };
+
+  /* ---- nowhere: the nearest word, or add it ---- */
+  const complain = (bad) => { $('#a-err').hidden = !bad; bad ? $('#a-name').setAttribute('aria-invalid', true) : $('#a-name').removeAttribute('aria-invalid'); };
+  $('#more').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'rest') { all = true; draw(); calm($('[data-place="3"]')); }
+    if (b.id === 'near') { setQ(b.dataset.word); search(); calm(find(at).length ? $('#count') : $('#n-title')); }
+    if (b.id === 'new') { const t = q.trim(); $('#a-name').value = t ? t[0].toUpperCase() + t.slice(1) : ''; ui.open('add', b); }
+  };
+  $('#a-name').oninput = () => complain(false); $('#add').addEventListener('close', () => { $('#addform').reset(); complain(false); });
+  $('#addform').onsubmit = (e) => {
+    e.preventDefault(); const name = $('#a-name').value.trim(); if (!name) { complain(true); $('#a-name').focus(); return; }
+    const p = { shop: at.shop, view: 'current', name, price: parseFloat($('#a-price').value.replace(/[^\d.]/g, '')) || 0, stock: parseInt($('#a-stock').value, 10) || 0, info: 'Active' }, before = q;
+    ITEMS.push(p); ui.close('add'); if (!ui.matches(name, q)) setQ(''); look = 'done'; draw(); setTimeout(() => calm($('#count')), 40);
+    note(`${short(name)} added`, { action: 'Undo', onAction: () => { ITEMS.splice(ITEMS.indexOf(p), 1); setQ(before); look = 'done'; draw(); calm(find(at).length ? $('#count') : $('#n-title')); } });
+  };
+
+  setQ(q);
+  if (first === 'opened') { trail = [{ ...at, q }]; at = { shop: N, view: 'archived' }; }
+  if (first === 'checking') search(5000); else draw();
+</script>
+</body>
+</html>

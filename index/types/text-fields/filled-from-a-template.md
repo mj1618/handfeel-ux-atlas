@@ -83,6 +83,7 @@ No Tab key there, so "Next blank" under the box does that job. Ready answers wra
 ## Also consider
 
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md): The box grows as you type and counts. Text over the limit is marked, not cut off.
+- [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 
 ## Tested by agents, not by people
 

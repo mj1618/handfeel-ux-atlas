@@ -4,7 +4,7 @@
 The form opens in a panel on the right while the list stays in view.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating
 - Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there
@@ -85,3 +85,12 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md): The whole record on one screen, filled with the keyboard only. Enter moves on.
+
+## Tested by agents, not by people
+
+- Feel: Made for going through records. Fix, Save and next, fix, without leaving the list.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 5.6 of 7
+- Easy: Two presses to fill in a missing due date; The next record opens with the cursor in its first gap; Closing with changes asks once, in the panel, and names the record
+- Hard: Nothing new can be created here; On a phone the list is hidden while the form is open
+- Still open: Needs another way to create a record
+- Verdict: ship-with-caveats

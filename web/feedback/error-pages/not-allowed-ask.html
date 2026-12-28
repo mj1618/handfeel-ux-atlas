@@ -72,7 +72,7 @@
   const day = (t) => t.replace(/ \d{4}$/, '');
   const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
   const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
-  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
   const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
   const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
   const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
@@ -143,10 +143,10 @@
     id('ask').innerHTML = BODY[s.step]();
     id('else').hidden = s.step === 'granted' || s.step === 'wrong' || s.step === 'edit';
     if (focus) { id('title').focus(); scrollTo(0, 0); }
-    const why = id('why'); if (why) why.oninput = () => { const left = 300 - why.value.length; id('why-h').textContent = left > 50 ? 'Dana sees this, your name and your email.' : `${left} ${left === 1 ? 'letter' : 'letters'} left.`; };
+    const why = id('why'); if (why) why.oninput = () => { const left = 300 - why.value.length; id('why-h').textContent = left > 50 ? 'Dana sees this, your name and your email.' : `${left} ${left === 1 ? 'character' : 'characters'} left.`; };
   }
   /* While somebody waits, the answer turns up on the page; anywhere else it is a message. An open note is never taken away. */
-  function wait() { clearTimeout(answer); answer = setTimeout(() => { if (s.step === 'edit') return wait(); const here = !id('error').hidden; s.step = 'granted'; paint(false); if (here) ui.say('Dana gave you access. Open Payroll is ready.'); else ui.toast('Dana gave you access to Payroll', { action: 'Open Payroll', onAction() { location.hash = PAGE; }, ms: 0 }); }, 12000); }
+  function wait() { clearTimeout(answer); answer = setTimeout(() => { if (s.step === 'edit') return wait(); const here = !id('error').hidden, had = id('ask').contains(document.activeElement); s.step = 'granted'; paint(false); if (had) $('.ui-btn--primary', id('ask')).focus(); if (here) ui.say('Dana gave you access. Open Payroll is ready.'); else ui.toast('Dana gave you access to Payroll', { action: 'Open Payroll', onAction() { location.hash = PAGE; }, ms: 0 }); }, 12000); }
   const to = (step, focus = true) => { s.step = step; paint(focus); if (step === 'asked') wait(); else if (step !== 'edit') clearTimeout(answer); };
   function become(k) {
     s.as = k; id('me-av').textContent = ME[k][0]; id('me-av').className = `ui-avatar ui-avatar--xs ui-avatar--${ME[k][3]}`; id('me-name').textContent = ME[k][1]; id('me-mail').textContent = ME[k][2];

@@ -35,7 +35,7 @@
   #can .ui-list__row { min-height: 64px; }
   .off { width: min(696px, 100% - 64px); margin: 0 auto; padding: var(--sp-10) 0 var(--sp-16); display: grid; gap: var(--sp-6); }
   @media (max-width: 860px) { .off { width: calc(100% - 32px); padding-top: var(--sp-6); } }
-  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .check > .ui-btn, .check > .acts { flex: 1 1 100%; } .tel { min-height: 44px; } }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .check > .ui-btn, .check > .acts { flex: 1 1 100%; } #can .ui-btn { min-height: 44px; } .check { padding-right: var(--sp-4); } }
 </style>
 </head>
 <body>
@@ -53,7 +53,7 @@
     <ul class="flat">
       <li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Look up an invoice</span><small>Read only, as of 12:55 pm</small></span><button class="ui-btn ui-btn--sm" id="read">Open the copy</button></li>
       <li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Start a new invoice</span><small id="w-sub">Saved when we are back</small></span><button class="ui-btn ui-btn--sm" data-ui-dialog="write">Write a draft</button></li>
-      <li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Call us if it cannot wait</span><small>Harrow support, until 6 pm</small></span><a class="ui-btn ui-btn--sm tel" href="tel:+61855500142" id="call"><i data-ui-icon="phone sm"></i>(08) 5550 0142</a></li>
+      <li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Call us if it cannot wait</span><small>Harrow support, until 6 pm</small></span><a class="ui-btn ui-btn--sm" href="tel:+61855500142" id="call"><i data-ui-icon="phone sm"></i>(08) 5550 0142</a></li>
     </ul></section>
   <section class="part" id="news"><h2>Updates</h2><ol class="ui-timeline" id="log"></ol></section>
   <p class="foot" id="mail"></p>
@@ -79,7 +79,7 @@
   const day = (t) => t.replace(/ \d{4}$/, '');
   const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
   const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
-  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
   const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
   const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
   const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
@@ -121,8 +121,10 @@
   const listPage = pageFor;
   pageFor = (path) => {
     if (path === '' && document.body.classList.contains('open')) { history.replaceState(null, '', '#/invoices'); path = 'invoices'; } // no way back to a closed door
+    const kept = s.kept[/^invoices\/draft-(\d+)$/.exec(path)?.[1]];
+    if (kept) return { nav: 'invoices', up: ['#/invoices', 'Invoices'], title: 'Draft invoice', badge: '<span class="ui-badge">Draft</span>', lead: customer(kept.who), html: `<dl class="ui-dl ui-dl--rows"><div><dt>Amount</dt><dd class="ui-num">${ui.money(kept.sum)}</dd></div><div><dt>What for</dt><dd>${ui.escape(kept.text) || 'Not filled in'}</dd></div></dl>` };
     const p = listPage(path);
-    if (p && path === 'invoices' && s.kept.length) { p.top = `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${many(s.kept.length)} from this device ${s.kept.length === 1 ? 'is' : 'are'} saved</p></div></div>`; p.html = `<ul class="flat">${s.kept.map((k) => plain(customer(k.who), ui.escape(k.text) || 'Not sent yet', `<span class="ui-badge">Draft</span>${sum(k.sum)}`)).join('')}${INVOICES.map(invoiceRow).join('')}</ul>`; }
+    if (p && path === 'invoices' && s.kept.length) { p.top = `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${many(s.kept.length)} from this device ${s.kept.length === 1 ? 'is' : 'are'} saved</p></div></div>`; p.html = `<ul class="flat">${s.kept.map((k, i) => row(`#/invoices/draft-${i}`, customer(k.who), ui.escape(k.text) || 'Not sent yet', `<span class="ui-badge">Draft</span>${sum(k.sum)}`)).join('')}${INVOICES.map(invoiceRow).join('')}</ul>`; }
     return p;
   };
 
@@ -170,11 +172,13 @@
   /* Reading what this device keeps */
   function showOffline(on) {
     id('error').hidden = on; id('offline').hidden = !on;
-    if (on) { id('offline').innerHTML = `<div><button class="ui-btn ui-btn--ghost" id="o-back" style="margin:0 0 8px -12px">${ui.icon('arrow-left', 'sm')}Back</button><h1 tabindex="-1">Your invoices</h1><p class="lead">The copy on this device, from 12:55 pm today. To read only.</p></div><ul class="flat">${s.kept.map((k) => plain(customer(k.who), `Kept here, saved when we are back. ${ui.escape(k.text)}`, `<span class="ui-badge">Draft</span>${sum(k.sum)}`)).join('')}${INVOICES.map((i) => plain(customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`)).join('')}</ul>`; $('h1', id('offline')).focus(); id('o-back').onclick = () => showOffline(false); }
+    if (on) { id('offline').innerHTML = `<div><button class="ui-btn ui-btn--ghost" id="o-back" style="margin:0 0 8px -12px">${ui.icon('arrow-left', 'sm')}Back</button><h1 tabindex="-1">Your invoices</h1><p class="lead">The copy on this device, from 12:55 pm today. Read only.</p></div><ul class="flat">${s.kept.map((k) => plain(customer(k.who), `Kept here, saved when we are back. ${ui.escape(k.text)}`, `<span class="ui-badge">Draft</span>${sum(k.sum)}`)).join('')}${INVOICES.map((i) => plain(customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`)).join('')}</ul>`; $('h1', id('offline')).focus(); id('o-back').onclick = () => history.back(); }
     else (s.step === 2 ? id('open') : id('read')).focus();
     scrollTo(0, 0);
   }
-  id('read').addEventListener('click', () => showOffline(true));
+  /* The copy is a step in the history: the browser's Back, or the gesture on a phone, closes it. */
+  id('read').addEventListener('click', () => { history.pushState({ copy: 1 }, ''); showOffline(true); });
+  addEventListener('popstate', () => { if (!document.body.classList.contains('open') && !location.hash) showOffline(!!history.state?.copy); });
   id('write-f').addEventListener('submit', (e) => { e.preventDefault(); const n = parseFloat(id('am').value.replace(/[$,\s]/g, '')), ok = n > 0; id('am-e').hidden = ok; id('am').setAttribute('aria-invalid', !ok); if (!ok) return id('am').focus();
     s.kept.unshift({ who: id('cu').value, sum: n, text: id('tx').value.trim() }); e.target.reset(); ui.close('write'); id('w-sub').textContent = `${many(s.kept.length)} kept on this device`; ui.say(s.step === 2 ? 'Your draft is saved' : 'Kept on this device. Saved when we are back.'); line(); if (s.step === 2) id('open').focus(); });
 

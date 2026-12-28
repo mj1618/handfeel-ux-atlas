@@ -4,12 +4,12 @@
 Drop files on one area or press it; each file gets its own row below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forms and records that take a handful of files, up to about 20, of the same kinds.
 - Avoid when: One small file in a long form, or hundreds of files.
 - Gains: Dragging, choosing and pasting in one place; Every file says for itself what is wrong; Several files in one go
-- Costs: Takes 150 px of height, even when empty; The area is only a button on a phone; A long list pushes the rest of the form down
+- Costs: Takes 150 px of height, even when empty; The area is only a button on a phone; No Replace on a row: a wrong file is removed and the right one added, unless it has the same name
 - Seen in: Shopify Polaris, React Aria, GOV.UK Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/dropzone-with-file-list.html (add `?state=empty`, `?state=over`, `?state=refused`, `?state=same-name`, `?state=full`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/dropzone-with-file-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/dropzone-with-file-list-phone.jpg)
@@ -39,6 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - At the limit the area turns grey: "All 10 places are used. Remove a file to add another."
 - A file dropped beside the area is ignored. It must never open in place of the page
 - Remove offers Undo for 6 seconds; Cancel on a running upload does not
+- A refused file that comes a second time is not listed twice
+- A finished row has a tick and its size. The foot tells arrived from saved: "3 files uploaded, not saved yet", then "3 files saved."
 
 ## States
 
@@ -74,6 +76,7 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 - While dragging: "Drop to add 3 files"
 - "48 MB is too big. The most is 20 MB."
 - While Save waits: "Saves as soon as 2 uploads are done."
+- At rest: "3 files uploaded, not saved yet"
 
 ## The same job elsewhere
 
@@ -87,3 +90,12 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 - [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+
+## Tested by agents, not by people
+
+- Feel: The most forgiving of the six for a handful of files: everything lands in the list, also what was refused.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 5.2 of 7
+- Easy: Several files at once, by drop, press or paste; Seeing which file has a problem, and why; Save while files are still going up: it waits and then saves by itself
+- Hard: Changing one wrong file: remove and add are two separate steps; The foot has to be read to know that uploaded is not yet saved
+- Still open: No Replace on a row. It is in the tradeoffs; add it to the row where people often swap versions.
+- Verdict: ship

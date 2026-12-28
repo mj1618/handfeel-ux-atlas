@@ -59,7 +59,7 @@ function steps() {
     const dot = `<span class="dot" aria-hidden="true">${kind === 'done' ? ui.icon('check', 'sm') : kind === 'bad' ? '!' : i + 1}</span>`, word = { done: 'Done: ', now: mode === 'stopped' ? 'Stopped: ' : 'Now: ', bad: 'Stuck: ', next: 'Next: ' }[kind];
     const right = kind === 'done' ? s.took : kind === 'now' || kind === 'bad' ? `<span ${kind === 'now' ? 'id="n"' : ''}>${num(n)} of 1,250</span>` : '';
     const bar = kind === 'now' || kind === 'bad' ? `<progress class="ui-progress ui-progress--thick ${kind === 'bad' ? 'ui-progress--bad' : ''}" max="${TOTAL}" value="${n}" aria-label="${s.name}"></progress>` : '';
-    const under = kind === 'done' ? `<details><summary>${s.out}${ui.icon('chevron-right', 'sm')}</summary><ul>${s.more.map((m) => `<li>${m}</li>`).join('')}</ul></details>` : kind === 'next' && s.next ? `<p>${s.next}</p>` : kind === 'now' && i === 2 ? '<p>If you stop now, the emails already sent stay sent.</p>' : '';
+    const under = kind === 'done' ? `<details><summary>${s.out}${ui.icon('chevron-right', 'sm')}</summary><ul>${s.more.map((m) => `<li>${m}</li>`).join('')}</ul></details>` : kind === 'next' && s.next ? `<p>${s.next}</p>` : kind === 'now' && i === 2 && mode === 'running' ? '<p>If you stop now, the emails already sent stay sent.</p>' : '';
     const fix = kind === 'bad' ? `<div class="fix"><p><b>14 invoices are in US dollars, and you have no US account on them.</b> Customers would not know where to pay.</p><fieldset class="ui-choices"><legend class="ui-sr">What to do with the 14</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="usd" checked><span>Show the US dollar account ending 8830</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="aud"><span>Show the business account ending 4471</span></label></fieldset><button class="ui-btn ui-btn--primary" type="button" data-do="fix">Save and go on</button></div>` : '';
     return `<li class="is-${kind}" ${kind === 'now' || kind === 'bad' ? 'aria-current="step"' : ''}>${dot}<div style="min-width:0"><div class="st__line"><h2><span class="ui-sr">${word}</span>${s.name}</h2><span class="st__n">${right}</span></div>${bar}${under}${fix}</div></li>`;
   }).join('');
@@ -68,7 +68,7 @@ function show(next, move) { mode = next; quarter = Math.floor(n / TOTAL * 4); dr
 document.querySelector('main').addEventListener('click', (e) => {
   const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return;
   if (what === 'start') { at = 0; n = 0; show('running', true); }
-  if (what === 'stop') { show('stopped', true); ui.say(`Stopped. ${gone()}`); }
+  if (what === 'stop') { n = Math.floor(n); show('stopped', true); ui.say(`Stopped. ${gone()}`); }
   if (what === 'on') show(willBreak && !fixed ? 'stuck' : 'running', true);
   if (what === 'fix') { fixed = true; willBreak = false; show('running', true); ui.say('Saved. Going on with step 2.'); }
 });

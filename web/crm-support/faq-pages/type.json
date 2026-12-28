@@ -46,7 +46,7 @@
     {
       "if": "You have more than 100 questions, or visitors arrive with a word in mind",
       "use": "searchable-faq",
-      "because": "Nobody reads 200 lines. Add the words people really use, or the search will miss."
+      "because": "Nobody reads 200 lines. Test it with the words people really use: a plain word match opened a wrong answer in our test."
     },
     {
       "if": "You cannot decide between the accordion and answer pages",
@@ -65,7 +65,7 @@
     ],
     "rows": {
       "faq-accordion": [
-        "1",
+        "1, after scrolling",
         "No, about three screens",
         "5 presses, same page",
         "Needs extra care",
@@ -73,7 +73,7 @@
         "8 to 30"
       ],
       "open-question-list": [
-        "1, or 0 by scrolling",
+        "1, on a phone 2",
         "Yes, in the contents list",
         "0 presses",
         "Works by itself",
@@ -97,7 +97,7 @@
         "15 to 100"
       ],
       "searchable-faq": [
-        "1 word, 1 press",
+        "Type, then 0 or 1",
         "No, only the most asked",
         "5 searches",
         "Uses its own search",
@@ -127,7 +127,9 @@
     "Answers that are out of date. Say when they were checked, and write both prices when one is about to change.",
     "One answer for places with different rules. If delivery differs between two countries, show each country by name in the same answer. With more than about five, ask for the place first.",
     "Using the page to hide the contact details. It belongs at the end of every view, and in the empty search result.",
-    "A page of questions that repairs unclear pages elsewhere. When one question is asked all the time, answer it where it comes up."
+    "A page of questions that repairs unclear pages elsewhere. When one question is asked all the time, answer it where it comes up.",
+    "Showing one weak search result as if it were the answer. Say which word was not found, and list the near misses.",
+    "An answer that opens under the edge of the window: the press seems to do nothing. Scroll just enough to show it."
   ],
   "usedIn": [
     "storefront-screen",
@@ -313,13 +315,14 @@
         ],
         "flow": [
           "Look over the headings, then the questions of one topic",
-          "Press the whole line: the answer unfolds below, the chevron turns up, the question itself does not move",
+          "Press the whole line: the answer unfolds below and the chevron turns up",
           "Press another question: it opens too, the first stays open",
           "Press a See also link: that question opens, moves to 24 px under the top edge and gets a light background",
           "Nothing fits: press Contact us at the end, type the question and an email address, Send message"
         ],
         "behaviour": [
           "At the start the first answer is open, to show how the lines work, and all others are closed. Any number can be open",
+          "If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move",
           "Order: topics by how often they are needed, questions inside a topic the same way. Never by alphabet",
           "Opening a question puts its address in the address bar without a new step in the history. Closing the same one takes it out",
           "An address with a question opens that question only, scrolls to it, puts the focus on it and gives it a light background until the next press",
@@ -419,7 +422,7 @@
         ],
         "costs": [
           "Looks like a lot of text to somebody with one question",
-          "On a phone it is very long, and the list on top shrinks to the topics",
+          "On a phone it is more than twelve screens long, and the list on top folds into its topics: two presses to an answer",
           "After a jump you need a way back up",
           "One long answer makes the page longer for everybody"
         ]
@@ -431,7 +434,7 @@
       ],
       "spec": {
         "anatomy": [
-          "Title, one line with what is covered and the date of the last update, Print at the right",
+          "Title, one line with what is covered and the date of the last update, Print and Contact us at the right. Contact stands on top as well because the end is about nine screens away",
           "List of all questions as links, by topic, in three columns between two lines",
           "For each topic a band: its name in a 240 px column at the left, the answers at the right",
           "Under the topic’s name: \"All questions\" with an arrow up",
@@ -461,7 +464,7 @@
           "Printed: one column of 13 px text, topic names with a line",
           "Fewer than six questions: no list on top and no topics",
           "Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page",
-          "After sending a message: the contact block itself says \"Message sent. We will answer name@mail.example by tomorrow evening.\""
+          "After sending a message: from the end of the page, the contact block itself says \"Message sent. We will answer name@mail.example by tomorrow evening.\" From the button on top a short message says it, and the page does not move"
         ],
         "keyboard": [
           "Tab: through the list of links first. The skip link goes past the header",
@@ -469,12 +472,13 @@
           "Enter on All questions: back to the list, focus on the list",
           "Find and Print of the browser work as on any page"
         ],
-        "phone": "The list on top is reduced to the six topics with their numbers, 48 px each. Each topic’s name becomes a bar of 52 px that stays at the top edge while its answers pass, with All questions at its right end. Link buttons are always visible. Print goes under the title.",
+        "phone": "The list on top folds into the six topics with their numbers, 48 px each. A press shows the questions of that topic as lines of 44 px, and a press on one jumps to its answer; several topics can be unfolded. Each topic’s name becomes a bar of 52 px that stays at the top edge while its answers pass, with All questions at its right end. Link buttons are always visible. Print and Contact us stand under the title.",
         "a11y": [
           "nav around the list, named \"All 30 questions\"",
           "Topics are second-level headings, questions third-level: the heading list of a screen reader is the contents list",
           "Jumped-to questions are never covered by the bar that stays",
-          "Places are pairs in a dl, not a picture of two columns"
+          "Places are pairs in a dl, not a picture of two columns",
+          "On a phone each topic in the list is a button with aria-expanded; on a desktop it is a link to the topic"
         ],
         "copy": [
           "Shorter answers than in the accordion pay off: every sentence is in everybody’s way",
@@ -536,7 +540,7 @@
           "Grows to a hundred questions without a new design"
         ],
         "costs": [
-          "Two decisions: the topic, then the question",
+          "Usually two presses: the topic, then the question",
           "Topics overlap: \"When do I get my refund?\" is about returns and about payment",
           "Takes 300 px at the side for six words",
           "On a phone the topics cost most of the first screen"
@@ -568,6 +572,7 @@
           "A See also or an \"often looked for here\" link opens the question in its own topic and marks that topic",
           "Order of the topics: asked most first. Keep the number between 5 and 12. Above that, group the topics or put a search field on top",
           "More than about ten questions in a topic: show the eight asked most and \"Show 6 more\"",
+          "If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move",
           "Any number of answers can be open; printing opens them all and leaves the topics out"
         ],
         "states": [
@@ -647,7 +652,7 @@
       "avoidWhen": "Most answers are a yes or a no: a whole page for one sentence is a wasted trip.",
       "tradeoffs": {
         "gains": [
-          "Thirty questions in three columns: the only one where all of them fit in one screen",
+          "Thirty questions in three columns fit in one screen, with nothing else on the page to read past",
           "Room for steps with pictures, different cases, related questions and \"Was this helpful?\"",
           "Each answer has its own title and address: good to send, to print and to find from outside",
           "One page is one text to keep up, with its own numbers: read, helped, did not help"
@@ -778,10 +783,11 @@
           "Can grow to thousands with the same page"
         ],
         "costs": [
-          "Fails on other words unless you keep a list of them: \"postage\" and \"delivery\", \"broken\" and \"damaged\"",
+          "Fails on other words unless you keep a list of them: \"postage\" and \"delivery\", \"hasn’t arrived\" and \"Where is my order?\"",
           "You must know what to ask. The page does not show what there is",
           "The most work to build and to keep good",
-          "On a phone the keyboard covers half of the results"
+          "On a phone the keyboard covers half of the results",
+          "A search that finds the wrong answer looks as sure of itself as one that finds the right one"
         ]
       },
       "seenIn": [
@@ -810,15 +816,18 @@
         "behaviour": [
           "Searches from the first letter, without a button, in questions, answers and a hidden list of other words for each question",
           "Order: the word in the question, then in the other words, then in the answer. Same rank keeps the usual order",
-          "All words must match. If no answer has all of them, it shows the ones with most of them and says so",
+          "All words should match. If the words only turn up somewhere inside an answer, questions that match most of them better are listed too, and first. If no answer has all of them, it shows the ones with most of them and names the missing word: \"No answer mentions “engrave”. Showing answers for “name”.\"",
           "Small words (how, do, my, the) are ignored, so a whole sentence can be typed or pasted",
           "The start of a word is enough, singular and plural are the same. Words of up to three letters match whole words first, so that \"car\" does not find \"card\" while \"car\" exists",
-          "Same meaning: postage finds delivery, broken finds damaged, coupon finds discount code. The word found is the one that is marked",
+          "Same meaning: postage finds delivery, broken finds damaged, coupon finds discount code. It counts half of the real word, and a match of that kind deep in an answer is left out when better ones are there. The word found is the one that is marked",
           "A slip of one letter (two in long words) is put right, and the page says it: \"Nothing for “refnud”. Showing “refund”.\"",
           "Only one result: it is open at once. More than ten: eight, then \"Show 5 more\"",
           "If the word is in the question, the line below is the start of the answer; otherwise it is the sentence with the word, at most 140 characters",
           "The search is in the address, so results can be sent and Back works. Results are never a separate page",
-          "Searches without a result are kept for the people who write the answers"
+          "Searches without a result are kept for the people who write the answers",
+          "Typing further down the page brings the first result to stand right under the field, never behind it",
+          "Contact us takes the typed words along into the message, from the end of the page as well as from \"No answer\"",
+          "If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move"
         ],
         "states": [
           "Start: six asked most and the topics",

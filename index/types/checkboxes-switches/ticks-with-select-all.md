@@ -84,6 +84,7 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 
 ## Tested by agents, not by people
 

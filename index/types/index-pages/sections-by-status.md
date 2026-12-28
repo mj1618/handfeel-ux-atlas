@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title "Orders", and one filled button "New order" in the corner.
 2. Toolbar: search, Filter, and "48 open orders, 1,192 shipped".
 3. One set of column heads for all sections: customer with items, contact, ship-by date, person, total. There is no state column: the heading says it.
-4. Sections in this order: Ready to ship, Waiting for owner, Waiting for stock, Packing, New, Shipped. What faces a customer comes first, finished work last and folded.
+4. Sections in this order: Ready to ship, Waiting for customer, Waiting for stock, Packing, New, Shipped. What faces a customer comes first, finished work last and folded.
 5. Section head: arrow, name, count, a quiet line on what to do ("Call, and get a yes or a no"), and "1 late" at the right end.
 6. At the end of each row the next step of that section: Mark shipped, Customer said yes, Stock is here, Mark packed, Start packing.
 
@@ -45,6 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
+- A record is late from the day after its date until it has left, packed or not.
+- The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Folded: the head alone, with count and late.
 - Moved: a line with Undo where the row was.
 - Nothing yet: a picture, one sentence on what belongs here, one button "Add the first order". Search, filters and the top button are gone.
-- Nothing matches: "No job matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
+- Nothing matches: "No order matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
 - Not allowed: a lock, "You cannot see orders yet", who can change that, and a button that asks them.
 - Not loaded: a message in place of the rows with "Try again", then grey rows. Never the empty state.
 - A field you may not see (the total): the column is left out everywhere, sorting and filters included, and one line says so.
@@ -93,5 +95,6 @@ Under the search box a line of section names with counts sticks to the top and s
 ## Also consider
 
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.

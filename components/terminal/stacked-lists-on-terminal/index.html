@@ -107,57 +107,64 @@ const items = (n) => (n === 1 ? '1 item' : `${n} items`);
 const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
 const $ = (id) => document.getElementById(id), H = 24;
 const FRESH = [{ id: 1103, name: 'Riverside Dental', items: 3, note: 'Leave at reception', day: 0, total: 151.2, fresh: true }, { id: 1102, name: 'Hazel Morgan', items: 1, note: '', day: 1, total: 29, fresh: true }];
-let list = ORDERS.filter((o) => !o.done), cur = 0, y = 0, q = '', typing = false, mark = new Set(), open = new Set(), waiting = false, tries = 0, busy = '', undo = null, note = '', nudge = 0;
+let list = ORDERS.filter((o) => !o.done), cur = 0, y = 0, q = '', typing = false, mark = new Set(), open = new Set(), waiting = false, tries = 0, busy = '', undo = [], note = '', nudge = 0;
 const shown = () => list.filter((o) => q.toLowerCase().split(/\s+/).every((w) => `${o.id} ${o.name} ${o.note}`.toLowerCase().includes(w)));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s.padEnd(n));
 function lit(s) { let h = esc(s); q.trim().split(/\s+/).filter(Boolean).forEach((w) => { h = h.replace(new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>'); }); return h; }
-const head = (d, n) => `${DAYS[d][0]} <span>${DAYS[d][1]}  ${n} to pack ${'─'.repeat(90)}</span>`;
+const date = (d) => (d < 2 ? DAYS[d][1] : DAYS[d][1].slice(4));
+const head = (d, n) => `${DAYS[d][0]} <span>${date(d)}  ${n} to pack ${'─'.repeat(90)}</span>`;
 function paint() {
-  const s = shown(); cur = Math.max(0, Math.min(cur, s.length - 1));
-  $('top').innerHTML = `<b>orders</b>  <span class="lr-dim">${q ? `${s.length} of ${list.length}` : list.filter((o) => !o.done).length + ' to pack'}, soonest first</span>${mark.size ? `   <span class="lr-acc">${mark.size} marked</span>` : ''}${waiting ? '   <span class="lr-acc">2 new orders, press r</span>' : ''}`;
+  const s = shown(), hid = [...mark].filter((o) => !s.includes(o)).length; cur = Math.max(0, Math.min(cur, s.length - 1));
+  $('top').innerHTML = `<b>orders</b>  <span class="lr-dim">${q ? `${s.length} of ${list.length}${typing ? '' : ` match "${esc(q)}", Esc shows all`}` : list.filter((o) => !o.done).length + ' to pack, soonest first'}</span>${mark.size ? `   <span class="lr-acc">${mark.size} marked${hid ? `, ${hid} not shown` : ''}</span>` : ''}${waiting ? '   <span class="lr-acc">2 new orders, press r</span>' : ''}`;
   let h = '', d = -1;
   s.forEach((o, i) => {
     if (o.day !== d) { d = o.day; const n = s.filter((x) => x.day === d && !x.done).length; h += `<div class="lr-head" data-day="${d}">${head(d, n)}</div>`; }
     h += `<div class="lr-row${i === cur ? ' is-cur' : ''}${o.done ? ' lr-dim' : ''}" role="option" id="r${o.id}" data-i="${i}" aria-selected="${mark.has(o)}" aria-label="${esc(o.name)}, ${items(o.items)}${o.done ? ', packed' : ''}">${i === cur ? '>' : ' '} <span class="lr-acc">${mark.has(o) ? '*' : ' '}</span> <span class="lr-dim">${lit(String(o.id))}</span>  ${lit(cut(o.name, 32))} ${o.done ? '<span class="lr-good">  packed</span>' : items(o.items).padStart(8)}  <span class="lr-dim">${lit(cut(o.note, 32))}</span>${o.fresh ? '<span class="lr-acc"> new </span>' : '     '}<span class="lr-dim"></span></div>`;
-    if (open.has(o)) h += `<div class="lr-more">${o.name.length > 32 ? esc(o.name) + '\n' : ''}${money(o.total)}, ${items(o.items)}, for ${DAYS[o.day].join(' ')}\n${o.note ? esc(o.note) + '\n' : ''}<span class="lr-dim">p ${o.done ? 'puts it back' : 'marks it packed'}, Enter closes</span></div>`;
+    if (open.has(o)) h += `<div class="lr-more">${o.name.length > 32 ? esc(o.name) + '\n' : ''}${money(o.total)}, ${items(o.items)}, for ${DAYS[o.day][0]} ${date(o.day)}\n${o.note ? esc(o.note) + '\n' : ''}<span class="lr-dim">p ${o.done ? 'puts it back' : 'marks it packed'}, Enter closes</span></div>`;
   });
   if (busy === 'first') h = '<div class="lr-dim">Reading orders…</div>';
   else if (!list.length) h = '<div>No orders to pack. New orders show up here.</div>';
   else if (!s.length) h = `<div>Nothing matches "${esc(q)}".</div><div class="lr-dim">Esc shows all ${list.length} again.</div>`;
   $('in').innerHTML = h;
-  const el = $('in').querySelector('.is-cur'), body = $('body').clientHeight, most = Math.max(H, $('in').scrollHeight - body), least = s.length && !busy ? H : 0;
+  const el = $('in').querySelector('.is-cur'), body = $('body').clientHeight, most = Math.max(s.length ? H : 0, $('in').scrollHeight - body), least = s.length && !busy ? H : 0;
   if (el && !nudge) { const more = el.nextElementSibling?.classList.contains('lr-more') ? el.nextElementSibling.offsetHeight : 0; const t = el.offsetTop; y = Math.min(y, t - (el.previousElementSibling?.classList.contains('lr-head') ? 0 : H)); y = Math.max(y, t + H + more + H - body); }
   y = Math.round(Math.max(least, Math.min(y, most)) / H) * H; $('in').style.top = -y + 'px';
+  /* Scrolling takes the cursor along, so that no key acts on a row out of sight. */
+  if (el && nudge && (el.offsetTop < y || el.offsetTop > y + body - H)) {
+    const seen = [...$('in').querySelectorAll('.lr-row')].filter((r) => r.offsetTop >= y && r.offsetTop <= y + body - H);
+    if (seen.length) { cur = +(el.offsetTop < y ? seen[0] : seen.at(-1)).dataset.i; return paint(); }
+  }
   /* The day you are in stays on the line above the rows. */
   let top = null; $('in').querySelectorAll('.lr-head').forEach((e) => { if (e.offsetTop < y) top = e; });
   $('pin').innerHTML = top ? top.innerHTML : '';
   if (el) $('body').setAttribute('aria-activedescendant', el.id); else $('body').removeAttribute('aria-activedescendant');
   $('help').innerHTML = (typing ? [['Enter', 'keep'], ['Esc', 'show all']] : [['j k', 'move', 'j'], ['[ ]', 'day', ']'], ['/', 'filter', '/'], ['space', 'mark', ' '], ['enter', 'details', 'Enter'], ['p', mark.size ? `pack ${mark.size}` : 'packed', 'p'], ['u', 'undo', 'u'], ['r', 'refresh', 'r']]).map(([k, t, v]) => `<button data-k="${v || k}"><b>${k}</b> ${t}</button>`).join('');
-  if (!typing) $('status').innerHTML = busy === 'more' ? '<span class="lr-dim">Asking the shop for new orders…</span>' : note || (q ? `<span class="lr-dim">filter: ${esc(q)}</span>` : '');
+  if (!typing) $('status').innerHTML = busy === 'more' ? '<span class="lr-dim">Asking the shop for new orders…</span>' : note;
 }
 function say(html) { note = html; }
 function filter() {
   typing = true; paint(); $('status').innerHTML = '/<input class="lr-in" id="f" aria-label="Filter orders" autocomplete="off" spellcheck="false">'; const f = $('f'); f.value = q; f.focus();
   f.oninput = () => { q = f.value; cur = 0; y = 0; paint(); };
 }
-function done(clear) { if (clear) { const keep = shown()[cur]; q = ''; cur = Math.max(0, list.indexOf(keep)); } typing = false; paint(); $('body').focus({ preventScroll: true }); }
+function done(clear) { if (clear) { const keep = shown()[cur]; q = ''; cur = Math.max(0, list.indexOf(keep)); } typing = false; paint(); if (q) hf.announce(`${shown().length} of ${list.length} match`); $('body').focus({ preventScroll: true }); }
 function pack() {
   const s = shown(), set = mark.size ? [...mark] : s[cur] ? [s[cur]] : []; if (!set.length) return;
-  const to = !set.every((o) => o.done); undo = set.map((o) => [o, o.done]); set.forEach((o) => { o.done = to; }); mark.clear();
+  const to = !set.every((o) => o.done); undo.push(set.map((o) => [o, o.done])); set.forEach((o) => { o.done = to; }); mark.clear();
   say(`<span class="lr-good">${set.length === 1 ? esc(set[0].name) : set.length + ' orders'} ${to ? 'packed' : 'back on the list'}.</span> u takes it back.`);
 }
 function refresh() {
   if (busy) return; busy = 'more'; say(''); paint();
   setTimeout(() => {
     busy = ''; if (tries++ === 0) say('<span class="lr-bad">No answer from the shop.</span> These are the orders from 10:20 am. r tries again.');
-    else if (FRESH.length) { const keep = shown()[cur]; list = list.concat(FRESH.splice(0)).sort((a, b) => a.day - b.day || a.id - b.id); cur = Math.max(0, shown().indexOf(keep)); waiting = false; say('2 new orders added, marked "new".'); } else say('Nothing new. Checked just now.');
+    else if (FRESH.length) { const keep = shown()[cur]; list = list.concat(FRESH.splice(0)).sort((a, b) => a.day - b.day || a.id - b.id); cur = Math.max(0, shown().indexOf(keep)); waiting = false; say('2 new orders, for today and tomorrow, marked "new".'); } else say('Nothing new. Checked just now.');
     paint();
   }, 900);
 }
 function press(k) {
   nudge = 0; const s = shown(), n = s.length;
   if (busy === 'first') return false;
+  if (!note.includes('lr-bad')) note = '';
   if (k === 'j' || k === 'ArrowDown') cur++; else if (k === 'k' || k === 'ArrowUp') cur--;
   else if (k === 'g' || k === 'Home') { cur = 0; y = 0; } else if (k === 'G' || k === 'End') cur = n - 1;
   else if (k === 'PageDown' || k === 'ArrowRight') cur += 16; else if (k === 'PageUp' || k === 'ArrowLeft') cur -= 16;
@@ -166,7 +173,7 @@ function press(k) {
   else if (k === '/') { note = ''; filter(); return true; }
   else if (k === ' ') { const o = s[cur]; if (o) { mark.has(o) ? mark.delete(o) : mark.add(o); cur++; } }
   else if (k === 'Enter') { const o = s[cur]; if (o) open.has(o) ? open.delete(o) : open.add(o); }
-  else if (k === 'p') pack(); else if (k === 'u') { if (undo) { undo.forEach(([o, was]) => { o.done = was; }); say('Taken back.'); undo = null; } else say('Nothing to undo.'); }
+  else if (k === 'p') pack(); else if (k === 'u') { if (undo.length) { const back = undo.pop(); back.forEach(([o, was]) => { o.done = was; }); say(`${back.length === 1 ? esc(back[0][0].name) : back.length + ' orders'}: taken back.`); } else say('Nothing to undo.'); }
   else if (k === 'r') { refresh(); return true; }
   else if (k === 'Escape') { if (q) return done(true), true; if (mark.size) mark.clear(); else open.clear(); note = ''; }
   else return false;
@@ -185,6 +192,8 @@ $('body').addEventListener('pointermove', (e) => { if (!from || !e.buttons) retu
 $('body').addEventListener('click', (e) => { if (from?.moved) return; const r = e.target.closest('.lr-row'); if (!r) return; nudge = 0; if (typing) done(); const i = +r.dataset.i; if (i === cur) press('Enter'); else { cur = i; paint(); } $('body').focus({ preventScroll: true }); });
 $('body').addEventListener('wheel', (e) => { e.preventDefault(); nudge = 1; y += Math.sign(e.deltaY) * 3 * H; paint(); }, { passive: false });
 $('body').style.outline = 'none';
+/* A screen reader or the browser may scroll the box itself: take that over, so the heading stays right. */
+$('body').addEventListener('scroll', () => { const by = $('body').scrollTop; if (!by) return; $('body').scrollTop = 0; nudge = 1; y += by; paint(); });
 busy = hf.preview ? '' : 'first'; if (hf.preview) { cur = 3; mark.add(list[1]); open.add(list[3]); }
 paint();
 if (!hf.preview) { setTimeout(() => { busy = ''; paint(); }, 500); setTimeout(() => { if (!FRESH.length) return; waiting = true; paint(); if (typing) { /* the filter keeps its own line */ } hf.announce('2 new orders. Press r to show them'); }, 9000); }

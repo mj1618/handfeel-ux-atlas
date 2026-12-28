@@ -4,11 +4,11 @@
 Main fields in a wide column, status, dates and owner in a narrow one beside it.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records that are opened and edited often: products, projects, posts, customers
 - Avoid when: There are fewer than eight fields, or people fill it in once from top to bottom
-- Gains: Status, dates and owner are seen without scrolling; Uses a wide screen without making fields too wide; New and existing records share one page; A changed date is saved in two presses, with nothing opened
+- Gains: Status, dates and owner are seen without scrolling; Uses a wide screen without making fields too wide; New and existing records share one page; One value is changed and saved without opening anything else
 - Costs: Two columns to read, so something on the right can be missed; On a phone the side column ends up at the bottom; Somebody has to decide what belongs on which side
 - Seen in: Shopify admin apps (details template)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/two-column-edit-page.html (add `?state=edited`, `?state=invalid`, `?state=new`)
@@ -85,3 +85,11 @@ One column: details, price, status, dates, organise. The saved status stays at t
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+
+## Tested by agents, not by people
+
+- Feel: The quickest page for changing one thing: status, dates and owner are in sight, and Save appears when needed.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
+- Easy: A new due date is saved in three presses without scrolling at 1280; The bar with Save appears where the eye is and nothing on the page moves; Only name and customer are needed for a new one
+- Hard: On a phone the dates are more than a screen down; A new record shows ten fields although two are enough
+- Verdict: ship

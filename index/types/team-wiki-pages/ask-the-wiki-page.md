@@ -90,5 +90,6 @@ Only the answer. A number or a source row opens the page over the full width at 
 
 - [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
 - [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.

@@ -52,16 +52,17 @@
     ['team', 'usage', 'Send anonymous usage numbers', { def: 'yes', you: 'no' }, ['yes', 'no'], 'telemetry tracking privacy'],
   ].map(([g, k, t, s, o, w]) => ({ g, k, key: `${g}.${k}`, t, s, o, w }));
   const from = (s) => s.s.lock ? 'lock' : s.s.here !== undefined ? 'here' : s.s.you !== undefined ? 'you' : 'def', val = (s) => s.s[from(s)];
+  const below = (s) => from(s) === 'here' && s.s.you !== undefined ? s.s.you : s.s.def; // what counts once the top value is gone
   const LABEL = { def: 'built in', you: 'you, everywhere', here: 'this project', lock: 'locked by your team' }, FILE = { def: 'relay 4.2', you: '~/.config/relay.toml', here: './relay.toml', lock: 'team policy, ask the platform group' };
-  let shown = S, cur = 0, edit = null, scope = 'here', err = '', undo = [], mt;
-  function filter() { const q = $('q').value.trim().toLowerCase(), at = shown[cur]; shown = S.filter((s) => `${s.key} ${s.t} ${val(s)} ${s.w} ${LABEL[from(s)]}`.toLowerCase().includes(q)); cur = Math.max(0, shown.indexOf(at)); }
+  let shown = S, cur = 0, last = null, edit = null, scope = 'here', err = '', undo = [], mt;
+  function filter() { const q = $('q').value.trim().toLowerCase(), at = shown[cur] || last; last = at; shown = S.filter((s) => `${s.key} ${s.t} ${val(s)} ${s.w} ${LABEL[from(s)]}`.toLowerCase().includes(q)); cur = Math.max(0, shown.indexOf(at)); }
   function draw() {
     let g = ''; $('list').innerHTML = shown.length ? shown.map((s, i) => { const f = from(s); return `<div class="spx-r ${f === 'here' ? 'is-here' : ''}" role="option" id="o${i}" aria-selected="${i === cur}"><span>${i === cur ? '›' : ''}</span><span>${s.key}</span><span class="v">${esc(val(s))}</span><span class="f">${LABEL[f]}</span></div>`; }).join('') : `\n<span class="spx-m">No setting matches “${esc($('q').value)}”. Esc clears the filter.</span>`;
     if (shown.length) $('list').setAttribute('aria-activedescendant', `o${cur}`); else $('list').removeAttribute('aria-activedescendant');
     document.querySelector('.spx-r[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
     detail(); keys(); void g;
   }
-  function detail() {
+  function detail(keep) {
     const s = shown[cur]; if (!s) { $('d').innerHTML = ''; return; }
     const f = from(s), rows = ['def', 'you', 'here', 'lock'].filter((k) => s.s[k] !== undefined);
     let h = `<b>${s.t}</b>\n`;
@@ -69,18 +70,19 @@
       h += `Set for ${scope === 'here' ? '<b>this project</b>' : '<b>you, everywhere</b>'}  <span class="spx-m">Tab switches</span>\n`;
       h += Array.isArray(s.o) ? `<span role="radiogroup" aria-label="${s.key}">${s.o.map((o) => `<span class="spx-o" role="radio" data-o="${o}" aria-checked="${o === edit.v}">${o}</span>`).join(' ')}</span>` : `<span class="spx-ed"><input id="e" value="${esc(edit.v)}" aria-label="New value for ${s.key}" spellcheck="false"></span>${s.o ? `  <span class="spx-m">${s.o.min} to ${s.o.max}</span>` : ''}`;
       h += err ? `\n<span class="spx-bad">${err}</span>` : `\n<span class="spx-m">$ relay config set ${s.key} ${esc(edit.v)}${scope === 'you' ? ' --everywhere' : ''}</span>`;
-    } else h += rows.map((k) => `<span class="ch ${k === f ? 'on' : ''}">${k === f ? '●' : '○'} ${LABEL[k].padEnd(20)}<span class="${k === f ? '' : 'cut'}">${esc(s.s[k])}</span>${' '.repeat(Math.max(2, 14 - String(s.s[k]).length))}${FILE[k]}</span>`).join('\n');
-    $('d').innerHTML = h; const e = $('e'); if (e && !hf.preview) { e.focus({ preventScroll: true }); e.setSelectionRange(99, 99); }
+    } else h += rows.map((k) => `<span class="ch ${k === f ? 'on' : ''}">${k === f ? '●' : '○'} ${LABEL[k].padEnd(22)}<span class="${k === f ? '' : 'cut'}">${esc(s.s[k])}</span>${' '.repeat(Math.max(2, 14 - String(s.s[k]).length))}${FILE[k]}</span>`).join('\n');
+    $('d').innerHTML = h; const e = $('e'); if (e && !hf.preview) { e.focus({ preventScroll: true }); if (keep) e.setSelectionRange(99, 99); else e.select(); }
   }
-  function keys() { const s = shown[cur], k = edit ? [['Enter', 'save'], ['Esc', 'cancel'], ...(Array.isArray(s.o) ? [['← →', 'choose']] : [])] : [['↑↓', 'move'], ['/', 'filter'], ...(s && !s.s.lock ? [['Enter', 'change']] : []), ...(s && ['here', 'you'].includes(from(s)) ? [['d', `drop ${LABEL[from(s)]}`]] : []), ...(undo.length ? [['u', 'undo']] : [])]; $('keys').innerHTML = k.map(([a, b]) => `<span><b>${a}</b> ${b}</span>`).join(''); }
+  function keys() { const s = shown[cur], k = edit ? [['Enter', 'save'], ['Esc', 'cancel'], ...(Array.isArray(s.o) ? [['← →', 'choose']] : [])] : [['↑↓', 'move'], ['/', 'filter'], ...(s && !s.s.lock ? [['Enter', 'change']] : []), ...(s && ['here', 'you'].includes(from(s)) ? [['d', `back to ${esc(below(s))}`]] : []), ...(undo.length ? [['u', 'undo']] : [])]; $('keys').innerHTML = k.map(([a, b]) => `<span><b>${a}</b> ${b}</span>`).join(''); }
   function say(t, bad) { $('msg').className = bad ? 'spx-bad' : 'spx-ok'; $('msg').textContent = t; hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 6000); }
   const put = (s, k, v) => { undo.push([s, { ...s.s }]); if (v === undefined) delete s.s[k]; else s.s[k] = v; };
   const back = () => { edit = null; err = ''; draw(); if (!hf.preview) $('list').focus({ preventScroll: true }); };
   function start() { const s = shown[cur]; if (!s) return; if (s.s.lock) return say('Locked by your team. Ask the platform group.', true); edit = { v: val(s) }; scope = from(s) === 'you' ? 'you' : 'here'; err = ''; draw(); }
   function save() {
     const s = shown[cur], v = String(edit.v).trim();
-    if (!v) err = 'Type a value, or press Esc and then d to drop it.'; else if (s.o?.min !== undefined && !(/^\d+$/.test(v) && +v >= s.o.min && +v <= s.o.max)) err = `“${esc(v)}” does not fit. Use a whole number from ${s.o.min} to ${s.o.max}.`;
+    if (!v) err = 'Type a value, or press Esc and then d to remove it.'; else if (s.o?.min !== undefined && !(/^\d+$/.test(v) && +v >= s.o.min && +v <= s.o.max)) err = `“${esc(v)}” does not fit. Use a whole number from ${s.o.min} to ${s.o.max}.`;
     if (err) { detail(); hf.announce(err); err = ''; return; }
+    if (s.s[scope] === v) { back(); return say(`${s.key} was already ${v} in ${FILE[scope]}`); }
     put(s, scope, v); const hid = scope === 'you' && s.s.here !== undefined; back(); say(hid ? `Saved, but this project still uses ${val(s)}` : `Saved ${s.key} = ${v} in ${FILE[scope]}`, hid);
   }
   $('q').oninput = () => { filter(); draw(); };
@@ -90,18 +92,18 @@
   addEventListener('keydown', (e) => {
     const k = e.key, s = shown[cur], inQ = e.target === $('q'); if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (edit) {
-      if (k === 'Enter') { e.preventDefault(); save(); } else if (k === 'Escape') { e.preventDefault(); back(); } else if (k === 'Tab') { e.preventDefault(); scope = scope === 'here' ? 'you' : 'here'; detail(); }
+      if (k === 'Enter') { e.preventDefault(); save(); } else if (k === 'Escape') { e.preventDefault(); back(); } else if (k === 'Tab') { e.preventDefault(); scope = scope === 'here' ? 'you' : 'here'; detail(true); }
       else if (Array.isArray(s.o) && /^Arrow(Left|Right|Up|Down)$/.test(k)) { e.preventDefault(); const d = /Right|Down/.test(k) ? 1 : -1; edit.v = s.o[(s.o.indexOf(edit.v) + d + s.o.length) % s.o.length]; detail(); hf.announce(edit.v); }
       return;
     }
-    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!shown.length) return; cur = Math.max(0, Math.min(shown.length - 1, cur + (k === 'ArrowDown' ? 1 : -1))); draw(); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!shown.length) return; $('msg').textContent = ''; cur = Math.max(0, Math.min(shown.length - 1, cur + (k === 'ArrowDown' ? 1 : -1))); draw(); }
     else if (k === 'Enter') { e.preventDefault(); start(); } else if (k === 'Escape') { $('q').value = ''; filter(); draw(); $('list').focus({ preventScroll: true }); }
-    else if (inQ) return; else if (k === '/') { e.preventDefault(); $('q').focus(); }
-    else if (k === 'd' && s && ['here', 'you'].includes(from(s))) { const f = from(s); put(s, f); draw(); say(`Dropped. ${s.key} is ${val(s)} again, ${LABEL[from(s)]}`); }
+    else if (inQ) return; else if (k === '/') { e.preventDefault(); $('q').focus(); $('q').select(); }
+    else if (k === 'd' && s && ['here', 'you'].includes(from(s))) { const f = from(s); put(s, f); draw(); say(`Removed from ${FILE[f]}. ${s.key} is ${val(s)}, ${LABEL[from(s)]}`); }
     else if (k === 'u' && undo.length) { const [x, old] = undo.pop(); x.s = old; filter(); draw(); say(`Undone. ${x.key} is ${val(x)}`); }
   });
   cur = 2; draw();
-  if (hf.preview) { let n = 0; setInterval(() => { if (!hf.paused) { cur = [0, 1, 2, 5][n++ % 4]; draw(); } }, 1800); } else $('list').focus({ preventScroll: true });
+  if (hf.preview) { let n = 0; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) { cur = [0, 1, 2, 5][n++ % 4]; draw(); } }, 1800); } else $('list').focus({ preventScroll: true });
 })();
 </script>
 </body>

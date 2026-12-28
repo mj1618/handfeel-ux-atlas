@@ -3,7 +3,7 @@
 
 The old rows stay on screen, greyed out, until the new rows replace them.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Filters, sorting, search, paging and Refresh
@@ -81,6 +81,7 @@ The same. The filters take the full width and the line of text has room for two 
 
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
+- [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
 
 ## Tested by agents, not by people
 

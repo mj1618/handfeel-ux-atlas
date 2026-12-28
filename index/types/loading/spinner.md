@@ -3,7 +3,7 @@
 
 A small turning circle where the content or the result will appear.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Buttons, fields and small areas, and content whose layout is not known yet
@@ -84,6 +84,7 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md): After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
 
 ## Tested by agents, not by people
 

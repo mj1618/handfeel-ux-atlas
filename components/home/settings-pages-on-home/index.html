@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
 <style>
   body { background: var(--bg); color: var(--text); font: 20px/1.3 var(--font-ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
-  .sph { position: fixed; inset: 0; display: grid; grid-template: 1fr 84px / 292px 1fr; }
+  .sph { user-select: none; -webkit-user-select: none; position: fixed; inset: 0; display: grid; grid-template: 1fr 84px / 292px 1fr; }
   .sph button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
   .sph :focus-visible { outline: 4px solid var(--accent-2); outline-offset: 2px; }
   .sph-side { padding: 20px 10px 0 20px; display: flex; flex-direction: column; gap: 8px; }
@@ -20,6 +20,7 @@
   .sph-in { position: absolute; inset: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
   .sph-in span { font-size: 17px; color: var(--text-muted); max-width: 190px; } .sph-in strong { font-size: 62px; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .sph-in strong.is-word { font-size: 42px; margin: 7px 0; }
   .sph-side2 { position: absolute; top: 50%; width: 60px; height: 60px; margin-top: -30px; border-radius: 30px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); text-align: center !important; font-size: 30px !important; }
+  .sph-side2[aria-disabled=true] { color: var(--border) !important; cursor: default !important; }
   .sph-side2:first-of-type { left: 8px; } .sph-side2:last-of-type { right: 14px; }
   .sph-say { grid-column: 1 / 3; display: flex; align-items: center; gap: 18px; margin: 0 20px 16px; padding: 0 10px 0 8px; border-radius: 34px; background: var(--surface); }
   .sph-mic { flex: none; width: 54px; height: 54px; border-radius: 27px; background: var(--accent) !important; color: var(--on-accent) !important; display: grid; place-items: center; }
@@ -42,10 +43,10 @@
   const $ = (id) => document.getElementById(id);
   const ten = Array.from({ length: 11 }, (_, i) => i);
   const S = [
-    { id: 'vol', name: 'Volume', opts: ten, v: 6, w: (o) => o ? `${o}` : 'Silent', n: (o) => o ? 'of 10' : 'Lesson reminders only show', tell: (o) => o ? `Volume ${o}` : 'The sound is off' },
-    { id: 'light', name: 'Screen at night', opts: ['Off', 'Clock only', 'Dim', 'As in the day'], v: 1, w: (o) => o, n: () => 'From 9 pm to 7 am', tell: (o) => `At night the screen is ${o === 'Clock only' ? 'only a clock' : o.toLowerCase()}` },
+    { id: 'vol', name: 'Volume', opts: ten, v: 6, w: (o) => o ? `${o}` : 'Silent', n: (o) => o ? 'of 10' : 'Reminders are silent', tell: (o) => o ? `Volume ${o}` : 'The sound is off' },
+    { id: 'light', name: 'Screen at night', opts: ['Off', 'Clock only', 'Dim', 'As in the day'], v: 1, w: (o) => o, n: () => 'From 9 pm to 7 am', tell: (o) => `At night the screen ${{ Off: 'is off', 'Clock only': 'shows only the clock', Dim: 'is dim' }[o] || 'stays as in the day'}` },
     { id: 'rem', name: 'Lesson reminder', opts: [0, 5, 10, 15, 20, 30, 45, 60], v: 5, w: (o) => o ? `${o} min` : 'Off', n: (o) => o ? 'before each lesson' : 'No reminders', tell: (o) => o ? `I will remind you ${o} minutes before each lesson` : 'I will not remind you of lessons' },
-    { id: 'who', name: 'Speak up for', opts: ['Nobody', 'Emma', 'Noah', 'Everyone'], v: 3, w: (o) => o, n: () => 'whose lessons are read out', tell: (o) => `I will read out lessons for ${o === 'Nobody' || o === 'Everyone' ? o.toLowerCase() : o}` },
+    { id: 'who', name: 'Read lessons aloud for', opts: ['Nobody', 'Emma', 'Noah', 'Everyone'], v: 3, w: (o) => o, n: () => '', tell: (o) => `I will read out lessons for ${o === 'Nobody' || o === 'Everyone' ? o.toLowerCase() : o}` },
   ];
   let cur = 2, back = null, acc = 0, hear, turn = 0;
   const hint = 'Say <q>remind us 15 minutes before</q>, or turn the dial.';
@@ -54,43 +55,57 @@
     const s = S[cur], o = s.opts[s.v], p = s.v / (s.opts.length - 1);
     $('nm').textContent = s.name; $('val').textContent = s.w(o); $('val').classList.toggle('is-word', s.w(o).length > 6); $('nt').textContent = s.n(o);
     $('arc').setAttribute('stroke-dasharray', `${Math.max(0.1, p * 270)} 360`);
-    const d = $('dial'); d.setAttribute('aria-label', s.name); d.setAttribute('aria-valuemin', 0); d.setAttribute('aria-valuemax', s.opts.length - 1); d.setAttribute('aria-valuenow', s.v); d.setAttribute('aria-valuetext', `${s.w(o)} ${s.n(o)}`);
+    const d = $('dial'); d.setAttribute('aria-label', s.name); d.setAttribute('aria-valuemin', 0); d.setAttribute('aria-valuemax', s.opts.length - 1); d.setAttribute('aria-valuenow', s.v); d.setAttribute('aria-valuetext', `${s.w(o)} ${s.n(o)}`.trim());
+    $('less').setAttribute('aria-disabled', s.v === 0); $('more').setAttribute('aria-disabled', s.v === s.opts.length - 1);
   }
   const talk = (html, undo) => { $('talk').innerHTML = html; $('undo').hidden = !undo; $('say').classList.remove('is-hear'); };
-  function set(i, spoken) {
-    const s = S[cur]; i = Math.max(0, Math.min(s.opts.length - 1, i)); if (i === s.v && !spoken) return;
+  const deaf = () => { clearTimeout(hear); if ($('say').classList.contains('is-hear')) talk(hint); }; // a touch wins over the microphone
+  function set(i, spoken, first = '') {
+    if (!spoken) deaf();
+    const s = S[cur]; i = Math.max(0, Math.min(s.opts.length - 1, i));
+    if (i === s.v) { if (spoken) { draw(); tell(`${first}Nothing to change. ${s.tell(s.opts[i])}.`); } return; } // the change before this one can still be undone
     if (!back || back.s !== s || spoken) back = { s, v: s.v };
-    s.v = i; draw(); const t = `${s.tell(s.opts[i])}.`; talk(t, back.v !== i); if (spoken || document.activeElement !== $('dial')) hf.announce(t);
+    s.v = i; draw(); const t = `${first}${s.tell(s.opts[i])}.`; talk(t, back.v !== i); if (spoken || document.activeElement !== $('dial')) hf.announce(t);
   }
-  function choose(i) { cur = i; back = null; draw(); talk(hint); }
+  const tell = (t) => { talk(t); hf.announce(t); };
+  function choose(i) { deaf(); cur = i; draw(); talk(hint); }
   $('side').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = [...$('side').children].indexOf(b); choose(i); $('side').children[i].focus({ preventScroll: true }); };
   $('less').onclick = () => set(S[cur].v - 1); $('more').onclick = () => set(S[cur].v + 1);
-  $('undo').onclick = () => { if (!back) return; back.s.v = back.v; cur = S.indexOf(back.s); const t = `Changed back. ${back.s.tell(back.s.opts[back.v])}.`; back = null; draw(); talk(t); hf.announce(t); if (!hf.preview) $('dial').focus({ preventScroll: true }); };
+  $('undo').onclick = () => { const held = document.activeElement === $('undo'); deaf(); if (!back) return; back.s.v = back.v; cur = S.indexOf(back.s); const t = `Changed back. ${back.s.tell(back.s.opts[back.v])}.`; back = null; draw(); talk(t); hf.announce(t); if (held) $('dial').focus({ preventScroll: true }); };
+  const NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty-five': 45, 'forty five': 45, sixty: 60 };
+  function amount(w) { // the number in a phrase, or null. 0 is a number too
+    if (/half (an )?hour/.test(w)) return 30; if (/three quarters/.test(w)) return 45; if (/quarter/.test(w)) return 15;
+    const m = w.match(/\d+/) || w.match(new RegExp(`\\b(${Object.keys(NUM).sort((a, b) => b.length - a.length).join('|')})\\b`)), n = m ? NUM[m[0]] ?? +m[0] : null;
+    return /hour/.test(w) ? (n || 1) * 60 : n;
+  }
   function heard(t) {
-    clearTimeout(hear); const w = t.toLowerCase(), num = { five: 5, ten: 10, fifteen: 15, twenty: 20, thirty: 30, 'an hour': 60, hour: 60 }, m = w.match(/\d+/) || w.match(/five|fifteen|ten|twenty|thirty|an hour|hour/), n = m && (num[m[0]] || +m[0]);
-    if (/undo|change.*back|never mind/.test(w)) return back ? $('undo').click() : talk('There is nothing to change back.');
-    const at = (id) => { cur = S.findIndex((s) => s.id === id); return S[cur]; };
-    if (/remind/.test(w)) { const s = at('rem'); if (/not|don.t|stop|off/.test(w)) return set(0, true); if (!n) { draw(); return talk(`It is ${s.w(s.opts[s.v])} now. How many minutes before?`); } const i = s.opts.reduce((a, o, j) => Math.abs(o - n) < Math.abs(s.opts[a] - n) ? j : a, 0); return set(i, true); }
-    if (/loud|quiet|volume|sound/.test(w)) { const s = at('vol'); return set(n ? n : /quiet|down/.test(w) ? s.v - 2 : /off/.test(w) ? 0 : s.v + 2, true); }
-    if (/night|clock|dim|bright/.test(w)) { at('light'); return set(/off/.test(w) ? 0 : /clock/.test(w) ? 1 : /dim/.test(w) ? 2 : 3, true); }
-    if (/read|for/.test(w)) { at('who'); return set(/emma/.test(w) ? 1 : /noah/.test(w) ? 2 : /nobody|no one/.test(w) ? 0 : 3, true); }
-    talk('I can change the volume, the screen at night, reminders, and who I read out.'); hf.announce($('talk').textContent);
+    clearTimeout(hear); $('say').classList.remove('is-hear'); const w = t.toLowerCase().replace(/’/g, "'"), n = amount(w);
+    if (/undo|change.*back|never mind/.test(w)) return back ? $('undo').onclick() : tell('There is nothing to change back.');
+    const at = (id) => { cur = S.findIndex((s) => s.id === id); return S[cur]; }, ask = (q) => { const s = S[cur]; draw(); tell(`${s.tell(s.opts[s.v])}. ${q}`); };
+    if (/remind/.test(w)) {
+      const s = at('rem'); if (/\bnot\b|don't|stop|\boff\b|\bno\b/.test(w)) return set(0, true); if (n === null) return ask('How many minutes before?');
+      const i = s.opts.reduce((a, o, j) => Math.abs(o - n) < Math.abs(s.opts[a] - n) ? j : a, 0); return set(i, true, s.opts[i] === n ? '' : `${n} is not a choice. `);
+    }
+    if (/loud|quiet|volume|sound|mute|silen/.test(w)) { const s = at('vol'); return n !== null ? set(n, true, n > 10 ? '10 is the loudest. ' : '') : /mute|silen|\boff\b/.test(w) ? set(0, true) : /quiet|down|lower/.test(w) ? set(s.v - 2, true) : /loud|\bup\b/.test(w) ? set(s.v + 2, true) : ask('Louder or quieter?'); }
+    if (/\bnight\b|screen/.test(w)) { at('light'); const i = /\boff\b/.test(w) ? 0 : /clock/.test(w) ? 1 : /\bdim/.test(w) ? 2 : /bright|\bday\b|normal/.test(w) ? 3 : -1; return i < 0 ? ask('Off, only the clock, dim, or as in the day?') : set(i, true); }
+    if (/\bread\b|speak/.test(w)) { at('who'); const i = /emma/.test(w) ? 1 : /noah/.test(w) ? 2 : /nobody|no one|don't|stop/.test(w) ? 0 : /everyone|everybody|all of us/.test(w) ? 3 : -1; return i < 0 ? ask('Emma, Noah, everyone or nobody?') : set(i, true); }
+    tell('I can change the volume, the screen at night, reminders, and who I read out.');
   }
   hf.on('voice', heard);
-  $('mic').onclick = () => { $('say').classList.add('is-hear'); $('talk').textContent = 'Listening'; $('undo').hidden = true; const t = ['Remind us 15 minutes before', 'Quieter', 'Only the clock at night'][turn++ % 3]; clearTimeout(hear); hear = setTimeout(() => { $('talk').innerHTML = `<q>${t}</q>`; hear = setTimeout(() => heard(t), 1100); }, 1000); };
+  $('mic').onclick = () => { if ($('say').classList.contains('is-hear')) return deaf(); $('say').classList.add('is-hear'); $('talk').textContent = 'Listening'; $('undo').hidden = true; const t = ['Remind us 15 minutes before', 'Quieter', 'Only the clock at night'][turn++ % 3]; clearTimeout(hear); hear = setTimeout(() => { $('talk').innerHTML = `<q>${t}</q>`; hear = setTimeout(() => heard(t), 1100); }, 1000); };
   addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; set(S[cur].v - d); } }, { passive: false });
   let ang = null; const angle = (e) => { const r = $('dial').getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
   $('dial').addEventListener('pointerdown', (e) => { ang = angle(e); $('dial').setPointerCapture(e.pointerId); });
-  $('dial').addEventListener('pointermove', (e) => { if (ang === null) return; let d = angle(e) - ang; d = (d + 540) % 360 - 180; const st = 270 / (S[cur].opts.length - 1); if (Math.abs(d) >= st * 0.8) { set(S[cur].v + Math.sign(d)); ang = angle(e); } });
+  $('dial').addEventListener('pointermove', (e) => { if (ang === null) return; const d = (angle(e) - ang + 540) % 360 - 180, st = 270 / (S[cur].opts.length - 1), n = Math.trunc(d / (st * 0.8)); if (n) { set(S[cur].v + n); ang += n * st; } }); // a fast turn covers several steps in one move
   for (const t of ['pointerup', 'pointercancel']) $('dial').addEventListener(t, () => { ang = null; });
   addEventListener('keydown', (e) => {
     const inSide = e.target.closest?.('#side'), up = { ArrowUp: 1, ArrowDown: -1 }[e.key], lr = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (inSide && up) { e.preventDefault(); const i = Math.max(0, Math.min(S.length - 1, cur - up)); choose(i); $('side').children[i].focus({ preventScroll: true }); }
     else if (up || lr) { e.preventDefault(); set(S[cur].v + (up || lr)); }
-    else if (e.key === 'Escape' && !$('undo').hidden) $('undo').click();
+    else if (e.key === 'Escape') { if ($('say').classList.contains('is-hear')) deaf(); else $('undo').onclick(); }
   });
   draw(); talk(hint);
-  if (hf.preview) { let k = 0; const f = () => { if (hf.paused) return; const n = k++ % 3; if (n === 0) { $('say').classList.add('is-hear'); talk('<q>Remind us 15 minutes before</q>'); } if (n === 1) heard('remind us 15 minutes before'); if (n === 2) { S[2].v = 5; draw(); talk(hint); } }; f(); setTimeout(f, 60); setInterval(f, 2600); }
+  if (hf.preview) { let k = 0; const f = () => { if (hf.paused) return; const n = k++ % 3; if (n === 0) { talk('<q>Remind us 15 minutes before</q>'); $('say').classList.add('is-hear'); } if (n === 1) heard('remind us 15 minutes before'); if (n === 2) { S[2].v = 5; draw(); talk(hint); } }; f(); setTimeout(f, 60); if (!hf.reducedMotion) setInterval(f, 2600); }
 })();
 </script>
 </body>

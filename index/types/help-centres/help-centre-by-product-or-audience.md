@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: One step before any help, and some people do not know their model; Every article needs the right labels; Links from outside can land on the wrong product
 - Seen in: Sonos, Apple, Airbnb (by audience)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-centre-by-product-or-audience.html (add `?state=chosen`, `?state=wrong-product`, `?state=audience`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience-phone.jpg)
 
 ## Anatomy
 

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order list by next action</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  main { padding-bottom: 96px; }
+  .ui-figs { margin-bottom: 0; }
+  .go { white-space: nowrap; }
+  .what { max-width: 340px; }
+  .row-name { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; max-width: 100%; }
+  .row-name:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+  .row-name > span:first-child { font-weight: var(--fw-medium); }
+  td .ui-two { max-width: 340px; }
+  .grp { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .needs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .needs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .needs h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .needs p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-wrap: pretty; }
+  .needs .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .fix { grid-column: 1 / -1; display: flex; gap: 8px; align-items: end; flex-wrap: wrap; padding-top: 6px; } .fix .ui-field { flex: 1 1 260px; max-width: 420px; min-width: 0; }
+  .lines { list-style: none; margin: 0; padding: 0; } .lines li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .lines b { font-variant-numeric: tabular-nums; min-width: 28px; } .lines span:last-child { margin-left: auto; }
+  .bar-ph, .ph { display: none; }
+  .none { padding: 24px 0 8px; } .noresult { padding: 48px 0; text-align: center; } .noresult p { margin: 0 0 12px; }
+  .ui-bulk { position: sticky; top: 0; z-index: 3; }
+  @media (max-width: 860px) { .mid { display: none; } }
+  @media (max-width: 672px) { .ph { display: inline; } }
+  @media (max-width: 640px) {
+    .ui-pagehead__actions { display: none; } .bar-ph { display: flex; position: fixed; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); z-index: 4; }
+    .bar-ph .ui-btn { flex: 1; }
+    .needs li { grid-template-columns: minmax(0, 1fr); } .needs .acts { justify-content: flex-start; } .needs .acts .ui-btn { flex: 1; }
+    .ui-figs { overflow-x: auto; } .ui-fig { flex: 0 0 98px; padding-inline: 12px; } .ui-toolbar .ui-control { flex: 1 1 100%; max-width: none; }
+    .ui-bulk { position: fixed; inset: auto 8px 8px; z-index: 5; flex-wrap: wrap; height: auto; padding: 8px 12px; } .ui-bulk .ui-bulk__sep { display: none; }
+    .ui-toasts { bottom: 84px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-print><i data-ui-icon="printer"></i>Print packing lists</button><button class="ui-btn ui-btn--primary" data-start></button></div></header>
+  <div class="ui-alert ui-alert--bad" id="failed" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">New orders have not loaded since 10:58 am</p><p>What you see below may be missing some. Packing these is safe.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>
+  <div class="ui-figs" role="tablist" aria-label="Orders by what has to happen next" id="figs">
+    <button class="ui-fig" role="tab" data-value="pack"><b></b><span>To pack</span></button>
+    <button class="ui-fig" role="tab" data-value="needs"><b></b><span>Need you</span></button>
+    <button class="ui-fig" role="tab" data-value="collect"><b></b><span>To collect</span></button>
+    <button class="ui-fig" role="tab" data-value="sent"><b></b><span>Sent today</span></button>
+    <button class="ui-fig" role="tab" data-value="all"><b></b><span>All</span></button>
+  </div>
+  <div class="ui-stack" id="panel" role="tabpanel" aria-label="Orders">
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" data-ui-key="/" aria-label="Find an order in any step" placeholder="Name, order number or product"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-select" id="sendw"><select id="send" aria-label="Delivery"><option value="">Any delivery</option><option value="x">Express only</option><option value="s">Standard only</option></select></span></div>
+    <div id="list"></div>
+  </div>
+</main>
+<div class="ui-bulk" id="bulk" role="region" aria-label="Actions for the selected orders" hidden style="display:none"></div>
+<div class="bar-ph"><button class="ui-btn ui-btn--primary ui-btn--lg" data-start></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="order" aria-labelledby="ot"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ot"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="ob"></div><div class="ui-dialog__foot" id="of"></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 11:20 am. The same 90 orders in every option.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const ORDERS = (() => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => !['LMP-B', 'APR-N'].includes(c)), out = [];
+    // Placed Wed 23 to Mon 28 Dec; the shop was closed from Friday to Sunday
+    const NEEDS = { 27: 'address', 44: 'risk', 52: 'stock', 24: 'unpaid' }, COLLECT = { 5: -4, 16: -4, 25: 0, 38: 0, 49: null, 63: null, 80: null };
+    for (let i = 0; i < 90; i++) {
+      const late = i < 2, state = i in NEEDS ? 'needs' : i in COLLECT ? 'collect' : i >= 2 && i <= 21 ? 'sent' : 'pack';
+      const day = late ? -5 : i < 34 ? -4 : i < 42 ? -3 : i < 54 ? -2 : i < 72 ? -1 : 0, span = { '-5': 0, '-4': 2, '-3': 34, '-2': 42, '-1': 54, 0: 72 }[day], n = { '-5': 2, '-4': 32, '-3': 8, '-2': 12, '-1': 18, 0: 18 }[day];
+      const mins = day ? 480 + Math.floor((i - span) * 780 / n + rnd() * 24) : 330 + Math.floor((i - span) * 340 / n + rnd() * 15);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3, 4]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : day ? 0 : 1, express: rnd() < .12 && !(i in COLLECT), state, issue: NEEDS[i] ?? null, ready: COLLECT[i], lines, note: '' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: false, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: true, lines: { 'BWL-S': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', lines: { 'SOP-O': 6, 'TWL-H': 4 }, express: false }); set(4828, { name: 'Marcus Hall', street: 'Orchard Lane', lines: { 'MUG-O': 4, 'JUG-O': 1 } });
+    set(4845, { name: 'Dana Kirk', lines: { 'LMP-B': 2, 'THR-G': 2 }, express: true }); set(4853, { name: 'Ruth Castellano', lines: { 'LMP-B': 1, 'CSH-R': 2 } });
+    set(4826, { name: 'Tom Hargreaves', lines: { 'VAS-T': 1 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', lines: { 'TEA-3': 4, 'MUG-O': 12, 'TRY-O': 2 }, express: false });
+    const grace = { name: 'Grace Okonkwo', street: '14 Wattle Avenue', suburb: 'Fitzroy North', st: 'VIC', post: '3068', express: false };
+    set(4846, { ...grace, lines: { 'MUG-O': 2, 'CND-S': 1, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' }); set(4861, { ...grace, lines: { 'CSH-R': 2 } });
+    set(4834, { lines: { 'APR-N': 1, 'TEA-3': 1 }, express: false }); set(4849, { lines: { 'APR-N': 2 }, express: false });
+    set(4856, { name: 'Aroha Ngata', street: '27 Tinakori Road', suburb: 'Thorndon, Wellington', st: 'New Zealand', post: '6011', abroad: true, express: false, lines: { 'CND-L': 2 } });
+    set(4858, { name: 'Zoe Haddad', street: '8 Station Road', suburb: 'Fitzroy North', st: 'VIC', post: '3058' });
+    set(4847, { name: 'Nadia Rahman', lines: { 'CND-S': 2, 'VAS-T': 1 }, note: 'It is a gift. No prices in the box, please.' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)));
+      const goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.state === 'collect' ? 0 : o.abroad ? 24 : o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150) };
+    });
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 680;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
+
+let tab = 'pack', sel = new Set(), last = null, fixing = null;
+const TRACK = (o) => `FW${3000417 + o.id * 37}`;
+ORDERS.forEach((o) => { if (o.state === 'sent') o.sentAt = 500 + (o.id - 4803) * 8; });
+const ISSUES = {
+  address: { why: 'The address has no house number', more: 'Orchard Lane, the courier will not take it.', acts: [['fix', 'Add the number', 1], ['ask', 'Ask the customer']] },
+  risk: { why: 'The payment looks unusual', more: 'First order, $550, and the card is from another country. Not proof of anything: a call settles most of these.', acts: [['ok', 'It is fine, pack it'], ['cancel', 'Cancel and refund']] },
+  stock: { why: 'The desk lamp is sold out until Wed 6 January', more: 'The 2 cushion covers are on the shelf and could go today.', acts: [['part', 'Send the covers now'], ['wait', 'Wait for the lamp']] },
+  unpaid: { why: 'The bank transfer has not arrived after 4 days', more: 'They ordered on Thursday 24 December. $230.00 is open.', acts: [['remind', 'Send a reminder'], ['paid', 'Mark as paid']] } };
+const isLate = (o) => o.state === 'pack' && o.due < 0;
+const how = (o) => o.state === 'collect' ? 'Collects it here' : o.abroad ? 'Overseas parcel' : o.express ? 'Express' : 'Standard';
+const nextOf = (o) => ({ pack: 'Pack it', needs: o.asked ? 'Waiting for a reply' : 'Needs you', collect: o.ready == null ? 'Get it ready' : 'Hand it over', sent: 'Nothing', gone: 'Nothing', cancelled: 'Nothing' })[o.state];
+const counts = () => Object.fromEntries(['pack', 'needs', 'collect', 'sent'].map((k) => [k, ORDERS.filter((o) => o.state === k).length]));
+const hit = (o) => ui.matches(`#${o.id} ${o.name} ${contents(o)}`, by('q').value);
+const wanted = () => ORDERS.filter((o) => (by('q').value || tab === 'all' || o.state === tab) && hit(o) && (!by('send').value || tab !== 'pack' || (by('send').value === 'x') === o.express));
+const who = (o, second) => `<button class="row-name ui-two" data-open="${o.id}"><span title="${esc(o.name)}">${ui.mark(o.name, by('q').value)}</span><small>#${ui.mark(String(o.id), by('q').value)}, ${second}</small></button>`;
+const first = (o) => `${o.lines[0].n > 1 ? `${o.lines[0].n} × ` : ''}${nameOf(o.lines[0].code)}${o.lines.length > 1 ? ` and ${o.lines.length - 1} more` : ''}`;
+const tick = (o) => `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-sel="${o.id}" ${sel.has(o.id) ? 'checked' : ''} aria-label="Select order ${o.id}, ${esc(o.name)}"></td>`;
+const group = (title, n, span, extra = '') => `<tr class="ui-table__group"><td colspan="${span}"><b>${title}</b> ${n}${extra}</td></tr>`;
+
+function table(head, body) { return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`; }
+function drawPack(list) {
+  const row = (o) => `<tr aria-selected="${sel.has(o.id)}">${tick(o)}<td data-m="title">${who(o, `ordered ${dayOf(o.day).replace('Today', 'today')}`)}</td>
+    <td class="mid" ><span class="ui-truncate what" style="display:block">${esc(first(o))}</span></td><td class="is-num">${o.items}</td>
+    <td data-m="meta"><span class="ph">${some(o.items, 'item')}, </span>${o.express ? '<b>Express</b>' : how(o)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm go" data-sent="${o.id}">Mark as sent</button></td></tr>`;
+  const late = list.filter(isLate), today = list.filter((o) => o.due === 0).sort((a, b) => b.express - a.express || a.id - b.id), then = list.filter((o) => o.due > 0);
+  const part = (t, l, x) => l.length ? group(t, some(l.length, 'order'), 6, x) + l.map(row).join('') : '';
+  return table('<th class="is-check"><input class="ui-check" type="checkbox" data-allsel aria-label="Select all in this list"></th><th>Customer</th><th class="mid">Contents</th><th class="is-num">Items</th><th>Delivery</th><th></th>',
+    part('<span class="ui-badge ui-badge--bad">Late</span> Promised for Thu 24 Dec', late) + part('Send today', today) + part('Send by tomorrow', then));
+}
+function drawNeeds(list) {
+  return `<ul class="needs">${list.map((o) => { const i = ISSUES[o.issue];
+    return `<li><div><h3>${o.asked ? o.asked : i.why}</h3><p>${esc(o.name)}, #${o.id}. ${o.asked ? 'It goes back to “To pack” by itself when they answer.' : i.more}</p></div>
+      <div class="acts">${(o.asked ? [['undoask', 'I have the answer']] : i.acts).map(([k, t]) => `<button class="ui-btn" data-do="${k}" data-id="${o.id}">${t}</button>`).join('')}</div>
+      ${fixing === o.id ? `<form class="fix" data-fix="${o.id}"><div class="ui-field"><label class="ui-label" for="st">Street and number</label><input class="ui-input" id="st" value="${esc(o.street)}" autocomplete="off"><p class="ui-error" id="ste" hidden></p></div><button class="ui-btn ui-btn--primary">Save and move to “To pack”</button></form>` : ''}</li>`; }).join('')}</ul>`;
+}
+function drawCollect(list) {
+  const row = (o) => `<tr><td data-m="title">${who(o, some(o.items, 'item'))}</td><td class="mid"><span class="ui-truncate what" style="display:block">${esc(first(o))}</span></td>
+    <td data-m="meta">${o.ready == null ? `Ordered ${dayOf(o.day).replace('Today', 'today')}` : o.ready === 0 ? 'Ready since today' : `Ready since ${dayOf(o.ready)}`}</td><td class="is-num" data-m="end">${o.ready == null ? `<button class="ui-btn ui-btn--sm go" data-ready="${o.id}">Ready, tell them</button>` : `<button class="ui-btn ui-btn--sm go" data-hand="${o.id}">Hand over</button>`}</td></tr>`;
+  const a = list.filter((o) => o.ready == null), b = list.filter((o) => o.ready != null).sort((x, y) => x.ready - y.ready);
+  return table('<th>Customer</th><th class="mid">Contents</th><th>Where it stands</th><th></th>', (a.length ? group('Get these ready', some(a.length, 'order'), 4) + a.map(row).join('') : '') + (b.length ? group('Waiting at the counter', some(b.length, 'order'), 4) + b.map(row).join('') : ''));
+}
+function drawSent(list) {
+  return table('<th>Customer</th><th>Delivery</th><th class="mid">Tracking</th><th class="is-num">Sent</th>', [...list].sort((a, b) => b.sentAt - a.sentAt).map((o) => `<tr><td data-m="title">${who(o, some(o.items, 'item'))}</td><td data-m="status">${how(o)}</td>
+    <td class="mid"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num" data-ui-copy="${TRACK(o)}">${TRACK(o)}</button></td><td class="is-num" data-m="end">${clock(o.sentAt)}</td></tr>`).join(''));
+}
+function drawAll(list) {
+  const paid = (o) => o.issue === 'unpaid' && o.state === 'needs' ? '<span class="ui-badge ui-badge--warn">Not paid</span>' : o.state === 'cancelled' ? 'Refunded' : 'Paid';
+  const sent = (o) => o.state === 'sent' ? '<span class="ui-status ui-status--done">Sent</span>' : o.state === 'gone' ? '<span class="ui-status ui-status--done">Collected</span>' : o.state === 'cancelled' ? '<span class="ui-status ui-status--stopped">Cancelled</span>' : '<span class="ui-status">Not sent</span>';
+  return table('<th>Customer</th><th>Payment</th><th>Parcel</th><th>Next step</th><th class="is-num">Total</th>', [...list].reverse().map((o) => `<tr><td data-m="title">${who(o, dayOf(o.day) + ', ' + clock(o.mins))}</td><td data-m="status">${paid(o)}</td><td data-m="status-end">${sent(o)}</td>
+    <td data-m="meta">${isLate(o) ? 'Pack it, <b>late</b>' : nextOf(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`).join(''));
+}
+const EMPTY = { pack: ['done', 'Everything is packed', 'New orders turn up here as soon as they are paid.'], needs: ['done', 'Nothing needs you', 'Orders with a problem stop here, so they are found before the label is bought.'], collect: ['box', 'Nobody is collecting', 'Orders for the counter turn up here.'], sent: ['box', 'Nothing sent yet today', 'Orders move here when they are sent.'] };
+function draw() {
+  const c = counts(), list = wanted(), q = by('q').value;
+  document.querySelectorAll('.ui-fig').forEach((f) => { const k = f.dataset.value; f.firstElementChild.textContent = k === 'all' ? ORDERS.length : c[k]; });
+  document.querySelectorAll('[data-start]').forEach((b) => { b.textContent = c.pack ? `Start packing ${c.pack}` : 'Nothing to pack'; b.disabled = !c.pack; }); document.querySelectorAll('[data-print]').forEach((b) => { b.disabled = !c.pack; });
+  by('sendw').hidden = tab !== 'pack' || !!q; by('q').closest('.ui-toolbar').hidden = !q && tab !== 'all' && !c[tab];
+  by('list').innerHTML = !list.length ? (q || by('send').value ? `<div class="noresult"><p>${q ? `No order matches “${esc(q)}” in any step.` : 'No orders with this delivery.'}</p><button class="ui-btn" id="clear">Show all of them</button></div>`
+      : `<div class="ui-empty none"><i data-ui-art="${EMPTY[tab][0]}"></i><h3>${EMPTY[tab][1]}</h3><p>${EMPTY[tab][2]}</p></div>`)
+    : q ? `<p class="ui-small ui-muted" style="margin:0 0 8px">${some(list.length, 'order')} found, in every step</p>${drawAll(list)}` : { pack: drawPack, needs: drawNeeds, collect: drawCollect, sent: drawSent, all: drawAll }[tab](list);
+  bulk();
+}
+function bulk() {
+  const b = by('bulk'), n = sel.size; b.hidden = !n; b.style.display = n ? '' : 'none';
+  if (n && b.parentElement !== by('list').parentElement) by('list').before(b);
+  if (n) b.innerHTML = `<b>${n} selected</b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-b="sent">Mark as sent</button><button class="ui-btn ui-btn--sm" data-b="print">Print lists</button><button class="ui-btn ui-btn--sm" data-b="clear">Clear</button>`;
+  const all = document.querySelector('[data-allsel]'); if (all) { const l = wanted(); all.checked = l.length && l.every((o) => sel.has(o.id)); all.indeterminate = !all.checked && n > 0; }
+  document.querySelectorAll('[data-sel]').forEach((x) => { x.checked = sel.has(+x.dataset.sel); x.closest('tr').setAttribute('aria-selected', x.checked); });
+}
+const get = (id) => ORDERS.find((o) => o.id === +id);
+function change(list, set, text) {
+  const was = list.map((o) => ({ ...o })); list.forEach((o) => { Object.assign(o, set); sel.delete(o.id); });
+  const f = document.activeElement, r = f?.closest('tr,li'), next = (r?.nextElementSibling ?? r?.previousElementSibling)?.querySelector('[data-open],[data-do]'), key = next ? (next.dataset.open ? `[data-open="${next.dataset.open}"]` : `[data-do][data-id="${next.dataset.id}"]`) : null;
+  draw(); (key && by('list').querySelector(key) || by('figs').querySelector('[aria-selected=true]')).focus({ preventScroll: true });
+  ui.toast(text, { action: 'Undo', onAction() { was.forEach((w, i) => Object.assign(list[i], w, { asked: w.asked })); draw(); (by('list').querySelector(`[data-open="${list[0].id}"], [data-do][data-id="${list[0].id}"]`) ?? by('figs').querySelector('[aria-selected=true]')).focus({ preventScroll: true }); } });
+}
+const NAME = (o) => o.name.length > 28 ? `${o.name.slice(0, 26)}…` : o.name;
+const ACTS = {
+  fix: (o) => { fixing = fixing === o.id ? null : o.id; draw(); by('st')?.focus(); by('st')?.setSelectionRange(0, 0); },
+  ask: (o) => change([o], { asked: 'You asked for the house number, no answer yet' }, `Email sent to ${NAME(o)}`), remind: (o) => change([o], { asked: 'Reminder sent today, no payment yet' }, `Reminder sent to ${NAME(o)}`),
+  ok: (o) => change([o], { state: 'pack' }, `${NAME(o)} moved to “To pack”`), paid: (o) => change([o], { state: 'pack' }, `${NAME(o)} is paid, and moved to “To pack”`), undoask: (o) => change([o], { asked: undefined }, 'Back to your decision'),
+  cancel: (o) => change([o], { state: 'cancelled' }, `Order ${o.id} cancelled, ${ui.money(o.total)} goes back`),
+  part: (o) => change([o], { state: 'pack', lines: o.lines.filter((l) => l.code !== 'LMP-B'), items: 2 }, `Covers moved to “To pack”. ${NAME(o)} hears about the lamp`), wait: (o) => change([o], { asked: 'Waits for the desk lamp until Wed 6 January' }, `${NAME(o)} told the new date`) };
+function openOrder(o) {
+  by('ot').textContent = `${o.name}`;
+  by('ob').innerHTML = `<p class="ui-muted" style="margin:0">#${o.id}, ordered ${dayOf(o.day).replace('Today', 'today')} at ${clock(o.mins)}</p>${o.note ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="chat"></i><div class="ui-alert__body"><p class="ui-alert__title">Note from the customer</p><p>${esc(o.note)}</p></div></div>` : ''}
+    <ul class="lines">${o.lines.map((l) => `<li>${pic(l.code)}<b>${l.n} ×</b><span>${nameOf(l.code)}</span><span class="ui-muted">Shelf ${shelfOf(l.code)}</span></li>`).join('')}</ul>
+    <dl class="ui-dl ui-dl--start"><dt>${o.state === 'collect' ? 'Delivery' : 'Send to'}</dt><dd>${o.state === 'collect' ? 'Collects it at the counter' : `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`}</dd><dt>By</dt><dd>${how(o)}</dd><dt>Total</dt><dd class="ui-num">${ui.money(o.total)}</dd></dl>`;
+  by('of').innerHTML = o.state === 'pack' ? `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close="sent">Mark as sent</button>` : '<button class="ui-btn" data-ui-close>Close</button>';
+  ui.enhance(by('order')); by('order').returnValue = ''; ui.open('order');
+  by('order').onclose = () => { if (by('order').returnValue === 'sent') change([o], { state: 'sent', sentAt: NOW }, `${NAME(o)} marked as sent`); };
+}
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#figs')) { tab = e.detail.value; sel.clear(); fixing = null; by('q').value = ''; by('q').dispatchEvent(new Event('input', { bubbles: true })); by('send').value = ''; draw(); } });
+by('q').addEventListener('input', () => { sel.clear(); draw(); }); by('send').onchange = () => { sel.clear(); draw(); };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,input'); if (!t) return; const d = t.dataset;
+  if (d.open) openOrder(get(d.open));
+  else if (d.sent) { const o = get(d.sent); change([o], { state: 'sent', sentAt: NOW }, `${NAME(o)} marked as sent`); }
+  else if (d.ready) { const o = get(d.ready); change([o], { ready: 0 }, `${NAME(o)} was emailed: ready to collect`); }
+  else if (d.hand) { const o = get(d.hand); change([o], { state: 'gone' }, `Handed over to ${NAME(o)}`); }
+  else if (d.do) ACTS[d.do](get(d.id));
+  else if (d.sel) { const id = +d.sel, ids = wanted().map((o) => o.id), order = [...document.querySelectorAll('[data-sel]')].map((x) => +x.dataset.sel);
+    if (e.shiftKey && last != null) { const [a, z] = [order.indexOf(last), order.indexOf(id)].sort((x, y) => x - y); order.slice(a, z + 1).forEach((x) => t.checked ? sel.add(x) : sel.delete(x)); } else t.checked ? sel.add(id) : sel.delete(id); last = id; bulk(); }
+  else if ('allsel' in d) { wanted().forEach((o) => t.checked ? sel.add(o.id) : sel.delete(o.id)); bulk(); }
+  else if (d.b === 'clear') { sel.clear(); bulk(); document.querySelector('[data-allsel]')?.focus(); }
+  else if (d.b === 'print') ui.toast(`${some(sel.size, 'packing list')} sent to the printer`);
+  else if (d.b === 'sent') { const l = ORDERS.filter((o) => sel.has(o.id)); change(l, { state: 'sent', sentAt: NOW }, `${some(l.length, 'order')} marked as sent`); }
+  else if ('print' in d) ui.toast(`${some(counts().pack, 'packing list')} sent to the printer`);
+  else if ('start' in d) ui.toast('The packing screen opens here, with the late orders first');
+  else if (t.id === 'clear') { by('q').value = ''; by('send').value = ''; by('q').dispatchEvent(new Event('input', { bubbles: true })); by('q').focus(); }
+  else if (t.id === 'retry') { t.setAttribute('aria-busy', 'true'); setTimeout(() => { by('failed').hidden = true; t.removeAttribute('aria-busy'); ui.toast('Up to date. No new orders', { kind: 'good' }); }, 900); }
+});
+document.addEventListener('submit', (e) => { const f = e.target.closest('[data-fix]'); if (!f) return; e.preventDefault(); const v = by('st').value.trim();
+  if (!/\d/.test(v)) { by('st').setAttribute('aria-invalid', 'true'); by('st').setAttribute('aria-describedby', 'ste'); by('ste').hidden = false; by('ste').innerHTML = `${ui.icon('alert', 'sm')}<span>Add the house number, such as 14 Orchard Lane</span>`; by('st').focus(); return; }
+  fixing = null; const o = get(f.dataset.fix); change([o], { state: 'pack', street: v }, `${NAME(o)} moved to “To pack”`); });
+const START = { 'needs-you': 'needs', 'to-collect': 'collect', sent: 'sent', all: 'all' };
+function start() {
+  if (ui.state === 'empty') ORDERS.forEach((o) => { if (o.state === 'pack') { o.state = 'sent'; o.sentAt = NOW - 5; } });
+  if (ui.state === 'selected') ORDERS.filter((o) => o.state === 'pack').slice(0, 4).forEach((o) => sel.add(o.id));
+  by('failed').hidden = ui.state !== 'not-up-to-date'; tab = START[ui.state] ?? 'pack';
+  document.querySelectorAll('.ui-fig').forEach((f) => f.setAttribute('aria-selected', f.dataset.value === tab)); draw();
+}
+start();
+</script>
+</body>
+</html>

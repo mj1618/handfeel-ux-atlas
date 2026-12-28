@@ -74,6 +74,6 @@ Reports are listed as questions. Press one and the answer opens under it. Best f
 
 ## Often used with it
 
-[Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md)
+[Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=report-library-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.json

@@ -396,7 +396,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Grouped rows: switches act at once, pickers open inside the row, and Undo stands in for Save.",
-   "description": "The usual settings screen of a native app. Switches sit in the list and work at once. A row with a value opens a wheel in place, so the settings around it stay in sight. Each change shows a bar with Undo. If a change cannot be saved, the switch goes back and says why in its own row. When the phone itself blocks notifications, the app says so at the top and leads to the page of the phone that decides.",
+   "description": "The usual settings screen of a native app. Switches sit in the list and work at once. A row with a value opens a wheel in place, so the settings around it stay in sight. Each change shows a bar with Undo, which goes back to the value from before the wheel was opened. The open wheel moves clear of that bar. If a change cannot be saved, the switch goes back and says why in its own row. When the phone itself blocks notifications, the app says so at the top and leads to the page of the phone that decides.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 78,
@@ -461,7 +461,7 @@
     "Shared company rules with side effects: use rows that open a sheet, with Save and a line about who is affected",
     "A page in the browser: see the web options"
    ],
-   "a11y": "Switches, expanded state and the list of values have roles and names. The wheel works with the arrow keys and closes with Enter or Escape. Changes and failures are announced. The wheel shows three values at a time. Gap: the bar with Undo leaves after six seconds.",
+   "a11y": "Switches, expanded state and the list of values have roles and names. The wheel works with the arrow keys and closes with Enter or Escape. Changes and failures are announced. The wheel shows three values at a time. After Undo the focus is on the setting that went back, and Ctrl or Cmd + Z does the same as the bar. Gap: the bar with Undo leaves after six seconds, unless the focus is on it.",
    "controls": [
     {
      "input": "Tap a switch",
@@ -477,7 +477,7 @@
     },
     {
      "input": "Undo",
-     "does": "Takes back the last change"
+     "does": "Takes back the last change: the whole turn of a wheel, or one switch. Ctrl or Cmd + Z works too"
     },
     {
      "input": "Search",
@@ -508,8 +508,49 @@
    "demo": "components/phone/settings-pages-on-phone/index.html",
    "preview": "components/phone/settings-pages-on-phone/preview.jpg",
    "meta": "components/phone/settings-pages-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/settings-pages-on-phone/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "One short swipe put lessons at 7:30, and Undo named what it would take back. But you have about five seconds, and it remembers only the last change.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The wheel opens inside the row, so the time in the row and the wheel change together. One swipe landed on 7:30.",
+     "The reminder rows say \"Waits for notifications\", and the message at the top leads to the switch that fixes it.",
+     "The locked row says who set it and who to ask, without a tap.",
+     "Searching for \"late\" found \"Cancel free until\", and it could be changed right in the results."
+    ],
+    "hard": [
+     "Undo leaves after 5.2 seconds. After that Ctrl + Z does nothing either, and the old value has to be remembered.",
+     "While a wheel stays open, all its turns count as one change, even with another change in between. 8:00 to 9:15, trial lesson off, then 9:45: Undo went to 8:00, not 9:15.",
+     "The Undo bar lies over the rows at the bottom. It hid the end of \"Ask Tobias to change it.\""
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this everyday component, so the verdict cannot be ship yet.",
+     "Minor: pressing Undo while a wheel is still moving takes back the wheel although the bar names another change. It said \"Offer a trial lesson: off\", and the first lesson went back to 8:00 am while the switch stayed off.",
+     "Minor: Undo skips a value that was chosen earlier in the same open wheel, even after another setting was changed in between.",
+     "Minor: Undo lasts about 5 seconds unless it has the keyboard focus, and goes back one change only.",
+     "Not tested: thumb reach, and how the wheel feels with real momentum scrolling. Swipes were sent to a headless browser."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "piano teacher on a bus, one thumb, then keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 6
+   }
   },
   {
    "id": "wip-limit-kanban",
@@ -1301,7 +1342,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Topics with their values at the left, the page at the right, choices beside the row, hours set by dragging.",
-   "description": "A split view: each topic says what it is set to, and its settings are always beside it. Choices open in a small menu next to the row, not over the page. Teaching hours are bars for each day whose ends you drag with a finger or pencil. Everything is saved at once, with one Undo that names what it takes back. In portrait the topics slide in from the left edge.",
+   "description": "A split view: each topic says what it is set to, and its settings are always beside it. Choices open in a small menu next to the row, not over the page. Teaching hours are bars for each day whose ends you drag with a finger or pencil. Everything is saved at once, with one Undo that names what it takes back. In portrait the topics slide in from the left edge, and a tap on the page behind only closes them.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 60,
@@ -1364,7 +1405,7 @@
     "Changes that must be checked and saved together: use the web option with a save bar",
     "A tablet that hangs on a wall for strangers: see the kiosk version"
    ],
-   "a11y": "Topics mark the current page. Menus take focus and give it back. Each end of a bar is a slider that moves half an hour with the arrow keys and speaks the time. Drag targets are 44 px. Gap: on a very short day the two handles overlap.",
+   "a11y": "Topics mark the current page. Menus take focus and give it back. Each end of a bar is a slider that moves half an hour with the arrow keys and speaks the time. Undo takes back a whole run of arrow keys and returns the focus to the setting. In portrait the list of topics takes the focus, and Escape gives it back. Drag targets are 44 px. Gap: on a very short day the two handles overlap, so the nearer one moves.",
    "controls": [
     {
      "input": "Tap a topic, or Up / Down",
@@ -1376,15 +1417,19 @@
     },
     {
      "input": "Drag the end of a bar, or Left / Right on it",
-     "does": "Changes when that day opens or closes"
+     "does": "Changes when that day opens or closes. The middle of a bar does nothing"
     },
     {
      "input": "Undo…",
      "does": "Takes back the last change"
     },
     {
-     "input": "Narrower than 860 px: All settings, or swipe from the left edge",
-     "does": "Shows the topics"
+     "input": "Upright, or narrower than 860 px: All settings, or swipe from the left edge",
+     "does": "Shows the topics. Escape or a tap beside them closes them"
+    },
+    {
+     "input": "Turn upright / Turn sideways",
+     "does": "Changes the width. This button is not part of the product"
     },
     {
      "input": "Payments",
@@ -1411,8 +1456,49 @@
    "demo": "components/tablet/settings-pages-on-tablet/index.html",
    "preview": "components/tablet/settings-pages-on-tablet/preview.jpg",
    "meta": "components/tablet/settings-pages-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/settings-pages-on-tablet/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "I pulled Friday to noon in one drag while the time counted along at the right. A whole week of hours is readable as six bars.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Topics show their values at the left, so \"14 days to pay\" could be read without opening Payments.",
+     "The drag follows in half hours, and the time at the right follows during the drag. A tap in the middle of a bar changes nothing.",
+     "\"Undo Fri hours\" says what it takes back, and an Undo offered in one topic still worked from another."
+    ],
+    "hard": [
+     "A day cannot be closed: the ends stop one hour apart, nothing says why, and there is no switch for it. Sunday is not in the list.",
+     "The time you are setting stands at the far right, away from the finger, so a drag means looking in two places.",
+     "Setting hours by keyboard is long: 17 Tab presses to the start of Friday, and 12 back to Undo. Ctrl + Z does nothing.",
+     "In portrait the choices for \"Remind families\" cover the end of that label."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this everyday component, so the verdict cannot be ship yet.",
+     "Minor: a day cannot be closed completely, and Sunday is missing. Known from round 1 and not fixed.",
+     "Minor: the controls say Up / Down shows the page of a topic. It only moved the focus: the page changed after Enter.",
+     "Minor: with a day of one hour, the two 44 px touch areas overlap, because an hour is about 27 px wide.",
+     "Not tested: precision with a real finger, which hides the end of the bar while dragging."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "school manager at the front desk, finger first, then keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "settings-pages-on-watch",
@@ -1495,7 +1581,7 @@
     },
     {
      "input": "Drag up or down on the value, or − and +",
-     "does": "Change it without the crown"
+     "does": "Change it without the crown. A drag that the system interrupts changes nothing"
     },
     {
      "input": "Back to…",
@@ -1531,8 +1617,48 @@
    "demo": "components/watch/settings-pages-on-watch/index.html",
    "preview": "components/watch/settings-pages-on-watch/preview.jpg",
    "meta": "components/watch/settings-pages-on-watch/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/watch/settings-pages-on-watch/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "Two notches took the reminder from 10 to 20 minutes, and the old value waited between the buttons. Close the setting and that way back is gone.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Every row shows its value, so three of the four settings can be read on the first screen without opening anything.",
+     "Two slow notches gave exactly 20 min, and the button in the middle changed to \"Back to 10 min\".",
+     "One very hard turn stopped at 30 min, the last value, and the plus button went grey."
+    ],
+    "hard": [
+     "The way back lasts only while the setting is open. I closed Quiet from at 10:00 pm, opened it again, and it said \"Saves as you turn\" with no trace of 8:00 pm.",
+     "The fourth setting and \"Open on phone\" start below the edge of the screen. The value of Pupils’ names is cut off until you scroll.",
+     "The switch for Pupils’ names has no undo and shows \"Only initials\" as its off state, so you read the line below to be sure what off means."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this everyday component, so the verdict cannot be ship yet.",
+     "Minor: once a setting is closed, its old value cannot be brought back. Known from round 1 and not fixed.",
+     "Minor: after pressing plus, a drag that the system interrupted went back to Light, but the live region still said \"Tap strength: Strong\".",
+     "Minor: dragging the value with a mouse selects its text. It did not happen with touch.",
+     "Not tested: the feel of the notches, the tap strength itself and reach with a wet finger. The crown was simulated with wheel events."
+    ],
+    "measured": {
+     "minTargetPx": 42,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "music teacher between lessons, crown first, then keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 4,
+    "fixed": 3
+   }
   },
   {
    "id": "sign-in-on-tv",
@@ -3477,7 +3603,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Language, text size, contrast and sound for this visit only, low on the screen, gone for the next person.",
-   "description": "A stranger has one minute, so there are only four settings, each with all its choices in view. The button is always at the bottom, where a child or somebody in a wheelchair can reach it, and so is the panel. Every choice changes the whole screen at once, including the language. Finish puts everything back. So does leaving: after 40 quiet seconds it asks whether you are still there.",
+   "description": "A stranger has one minute, so there are only four settings, each with all its choices in view. The button is always at the bottom, where a child or somebody in a wheelchair can reach it, and it names the other languages in their own words. Every choice changes the whole screen at once, including the language. Finish puts everything back. So does leaving: after 40 quiet seconds it asks whether you are still there, and a tap anywhere is enough.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 52,
@@ -3540,7 +3666,7 @@
     "Settings for the staff who run the machine: put those behind a sign-in, away from visitors",
     "As the only help for blind visitors: they also need keys that can be felt and a headphone socket"
    ],
-   "a11y": "Targets are 66 px or more. Radio groups with arrow keys, language marked on the page, high contrast independent of the theme. Reading aloud uses the voice of the browser and speaks what you press. Gaps: it does not read the whole page, and with the largest text and an open panel only the first tasks fit until you close it.",
+   "a11y": "Targets are 66 px or more. Radio groups with arrow keys, language marked on the page, high contrast independent of the theme. The button in the bar grows with the text. The question whether you are still there keeps the focus until it is answered. Reading aloud uses the voice of the browser and speaks what you press. Gaps: it does not read the whole page, the settings panel keeps its own text size, and with the largest text and an open panel the last task can be hidden until you close it.",
    "controls": [
     {
      "input": "Text, colour, sound",
@@ -3577,8 +3703,49 @@
    "demo": "components/kiosk/settings-pages-on-kiosk/index.html",
    "preview": "components/kiosk/settings-pages-on-kiosk/preview.jpg",
    "meta": "components/kiosk/settings-pages-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/settings-pages-on-kiosk/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "Each press changed the page above while the panel stayed put, so I could judge the result at once. But the panel itself stayed small when I asked for big.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Everything is one press after opening: size, language, contrast and sound are all visible together, without scrolling",
+     "The page above follows at once, so there is nothing to save or confirm",
+     "The other languages stand on the settings button in their own words, and the panel changes language with the page",
+     "The pause question came in the chosen language, size and colours, and a tap anywhere kept my settings"
+    ],
+    "hard": [
+     "Reading the panel after choosing very large text: the tasks grow from 26 to 39 px, but the choices stay at 22 px and “Only for you. It goes back when you finish.” at 21 px",
+     "Finish sits right beside Close and drops every setting at once, without a question or an undo"
+    ],
+    "openIssues": [
+     "No blind first-use test was done, so the verdict cannot be ship",
+     "The labels, choices and hint inside the panel do not grow with the text size, so the person who needs large text reads the smallest text on the screen",
+     "A press on Finish by mistake loses all settings, and they have to be chosen again",
+     "With the panel open the smallest target is 66 px, not the 76 px of the first screen",
+     "Read aloud was switched on, but the voice itself could not be heard in this test",
+     "Reach from a wheelchair and glare cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 76,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.39
+    },
+    "tester": "grandparent at a school reception without reading glasses, waiting for a lesson to end",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 11,
+    "fixed": 9
+   }
   },
   {
    "id": "kanban-on-phone",
@@ -4751,7 +4918,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Filter all settings as you type, see which file each value comes from, and change it for here or everywhere.",
-   "description": "One list of every setting with the value in force and where it comes from: built in, you, this project, or your team. The lower part shows all levels, with the overruled ones crossed out, and the file of each. Enter changes a value, Tab chooses between this project and everywhere, and the command that does the same is written underneath. d drops a value, so the one below counts again. u undoes.",
+   "description": "One list of every setting with the value in force and where it comes from: built in, you, this project, or your team. The lower part shows all levels, with the overruled ones crossed out, and the file of each. Enter changes a value, Tab chooses between this project and everywhere, and the command that does the same is written underneath. d removes a value, and the key line says beforehand what it goes back to. u undoes.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 48,
@@ -4823,11 +4990,11 @@
     },
     {
      "input": "/ then type",
-     "does": "Filter by name, value or meaning. “tracking” finds one, “zzz” none"
+     "does": "Filter by name, value or meaning. “tracking” finds one, “zzz” none. / again replaces the words"
     },
     {
      "input": "Enter",
-     "does": "Change. For numbers, 5 in deploy.timeout shows the error"
+     "does": "Change. The old value is selected, so just type. 5 in deploy.timeout shows the error"
     },
     {
      "input": "Tab while changing",
@@ -4835,7 +5002,7 @@
     },
     {
      "input": "d",
-     "does": "Drop the value, so that the next one counts"
+     "does": "Remove the value from its file, so that the next one counts"
     },
     {
      "input": "u",
@@ -4854,7 +5021,7 @@
    "tasks": [
     "Find out why this project does not ask before production",
     "Set the timeout to 600 for this project",
-    "Drop a value and undo it"
+    "Remove a value and undo it"
    ],
    "related": [
     "fuzzy-finder-preview",
@@ -4869,8 +5036,48 @@
    "demo": "components/terminal/settings-pages-on-terminal/index.html",
    "preview": "components/terminal/settings-pages-on-terminal/preview.jpg",
    "meta": "components/terminal/settings-pages-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/settings-pages-on-terminal/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "One word in the filter and the file to blame was on the screen. Then I typed “yes” to fix it, and the words landed in the filter and the list went blank.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The lower part shows every file that has a say and strikes out the values that do not count",
+     "The old value is selected on Enter, so typing 600 replaces it",
+     "The key line names the result, “d back to 300”, and u takes back several steps, one by one",
+     "Saving everywhere while the project has its own value says “Saved, but this project still uses 900”"
+    ],
+    "hard": [
+     "Changing a yes/no setting straight from the filter: the choice opens, but the cursor stays in the filter. Any letter goes there, the list empties and Enter does nothing until Escape",
+     "While you filter, the key line still offers d and /, but both are typed into the filter. “production” became “productiond” and nothing matched"
+    ],
+    "openIssues": [
+     "Major: / “production”, Enter, then any letter. The letter goes into the filter, the setting vanishes, the page throws “Cannot read properties of undefined (reading 'o')” and Enter is dead until Escape. Left, Right and Enter alone work. The 0 console errors in measured are from the start screen only",
+     "No blind first-use test was done, so the verdict cannot be ship",
+     "The key line shows d and / while the filter has the cursor, where they are only letters",
+     "A click on another row while a value is being typed drops the typed value without a word",
+     "The key names at the bottom do nothing when clicked"
+    ],
+    "measured": {
+     "minTargetPx": 22,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "developer who inherited a project and wants to know why it deploys without asking",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "log-histogram-time-hop",
@@ -6117,7 +6324,7 @@
     },
     {
      "input": "p, u",
-     "does": "Packed, undo"
+     "does": "Packed, undo, several times"
     },
     {
      "input": "r",
@@ -6125,7 +6332,7 @@
     },
     {
      "input": "Click, wheel, drag",
-     "does": "Choose or open a row, scroll"
+     "does": "Choose or open a row, scroll. The cursor stays in view"
     },
     {
      "input": "Start of the demo",
@@ -6153,8 +6360,48 @@
    "demo": "components/terminal/stacked-lists-on-terminal/index.html",
    "preview": "components/terminal/stacked-lists-on-terminal/preview.jpg",
    "meta": "components/terminal/stacked-lists-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/stacked-lists-on-terminal/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "My hands never left the keys: slash, four letters, there it was, and every key I pressed was explained on the bottom line.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 5,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The filter narrows with every letter, underlines the match and also looks in the notes.",
+     "Three marks and one key pack three orders, the help line changes to \"pack 3\", and one u takes all three back.",
+     "Undo goes back step by step and names what it took back.",
+     "When the shop does not answer, the list stays and the message says how old it is and which key tries again."
+    ],
+    "hard": [
+     "Marks win over the cursor. With two orders marked and then hidden by a filter, p packed those two and not the order under the cursor. The top line does say \"2 not shown\".",
+     "After a filter with no match, Esc puts the cursor on the first order and not where you were.",
+     "g, G and Page Up or Down are not on the help line, and ? does nothing.",
+     "After r the cursor stays on its order, but the row moved two lines down, because two orders came in above it."
+    ],
+    "openIssues": [
+     "No blind test result was supplied, and an everyday piece needs one before it can be marked ship.",
+     "p acts on marked orders even when a filter hides them. It is counted in the top line and can be undone, but it is easy to miss.",
+     "Only the browser version was tested, at 960 by 600. Narrow windows and real terminal colours were not."
+    ],
+    "measured": {
+     "minTargetPx": 24,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "shop owner at home in a shell, clearing orders before the courier comes",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 8
+   }
   },
   {
    "id": "reading-level-slider",
@@ -6881,7 +7128,7 @@
    "origin": "sourced",
    "equivalentOf": "stacked-lists",
    "summary": "Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long.",
-   "description": "The screen starts with the names that are likely now, the people on this morning's roster. The full staff list is one press away, split by first letter into groups that fit in one or two pages. Big arrows turn whole pages, so nobody has to know that a list can scroll. A name leads to one question with the time in the button. After 30 seconds without a touch the screen starts over for the next person.",
+   "description": "The screen starts with the names that are likely now, the people on this morning's roster. The full staff list is one press away, split by first letter into groups that fit in one or two pages. Big arrows turn whole pages, so nobody has to know that a list can scroll. A name leads to one question with the time in the button. A wrong name leads back to the same page, and a double tap never reaches the screen that follows. After 30 seconds without a touch the screen starts over for the next person.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 44,
@@ -6944,7 +7191,7 @@
     "Names must not be seen by strangers: ask for a code or a booking number",
     "Thousands of names: use a keyboard"
    ],
-   "a11y": "Everything is a button, at least 68 px high. Focus moves to the heading or the main button when the screen changes. Up and Down go through the rows and on to the next page. Whole pages mean no scrolling gesture. Known gaps: rows sit across the full height, so the top ones are out of reach from a wheelchair on a tall kiosk; place it lower or turn the list upside down there. The 30 second limit is not announced.",
+   "a11y": "Everything is a button, at least 68 px high. Focus moves to the heading or the main button when the screen changes. Up and Down go through the rows and on to the next page, and between the buttons of a shift. Whole pages mean no scrolling gesture. Known gaps: rows sit across the full height, so the top ones are out of reach from a wheelchair on a tall kiosk; place it lower or turn the list upside down there. The 30 second limit is not announced.",
    "controls": [
     {
      "input": "Tap a name",
@@ -6952,7 +7199,7 @@
     },
     {
      "input": "This is not me",
-     "does": "Back to the start"
+     "does": "Back to the same page of names"
     },
     {
      "input": "Arrows at the bottom, Page Up / Down",
@@ -6976,11 +7223,11 @@
     },
     {
      "input": "Undo",
-     "does": "Offered after starting or finishing"
+     "does": "Offered after starting or finishing. Back to the same page of names"
     },
     {
      "input": "Up / Down, Enter, Escape",
-     "does": "The same by keyboard"
+     "does": "The same by keyboard, also between the buttons of a shift"
     },
     {
      "input": "Leave it alone for 30 seconds",
@@ -7008,8 +7255,47 @@
    "demo": "components/kiosk/stacked-lists-on-kiosk/index.html",
    "preview": "components/kiosk/stacked-lists-on-kiosk/preview.jpg",
    "meta": "components/kiosk/stacked-lists-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/stacked-lists-on-kiosk/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "Three presses and I was signed in; the only pause was noticing that my name sat behind the small arrow, on page two.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Name, then one big button that says what it does and when: \"Start work now, 8:57 am\". Nothing else to read.",
+     "A slip costs one press. This is not me, Undo and Back return to the same page of names.",
+     "Double presses on a name, on Start, on Finish and on Done never went through to the next screen."
+    ],
+    "hard": [
+     "The names after M are on a second page. The only signs are \"1 of 2\" and an arrow at the foot; a line such as \"Names N to W\" would say more.",
+     "Rosa, who is not on the roster, needs five presses here, one of them only for the failed load.",
+     "The letters go by first name, but only the empty X-Z page says so.",
+     "After This is not me by keyboard, the focus is on the heading, not on the name you came from."
+    ],
+    "openIssues": [
+     "No blind test result was supplied, and an everyday piece needs one before it can be marked ship.",
+     "After Everybody has loaded, focus falls back to the page body and nothing is announced, so a screen reader is not told that the names have arrived.",
+     "Reach, glare and gloves on real glass cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 76,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "warehouse packer arriving with gloves on, a few people waiting behind",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 6
+   }
   },
   {
    "id": "trick-play-filmstrip",
@@ -7332,7 +7618,7 @@
    "name": "Settings on an e-reader",
    "origin": "sourced",
    "equivalentOf": "settings-pages",
-   "summary": "Try text size, letters and spacing on a small sample; the page is redrawn once, when you are done.",
+   "summary": "Try text size, font and spacing on a small sample; the page is redrawn once, when you are done.",
    "description": "E-paper is slow and blinks when the whole page changes. So the choices are made in a panel at the bottom and only a three-line sample follows along. “Show on the page” redraws the book a single time, “Leave as it was” drops everything. Each setting is one row of steps. There are no sliders, no fading and no greys, and all of it works with four page keys.",
    "level": "component",
    "tier": "everyday",
@@ -7398,7 +7684,7 @@
      "does": "Change by one step. Only the sample follows"
     },
     {
-     "input": "Show on the page (Enter)",
+     "input": "Show on the page, or Enter on a row",
      "does": "Redraws the page once"
     },
     {
@@ -7407,7 +7693,7 @@
     },
     {
      "input": "Aa",
-     "does": "Opens the settings again"
+     "does": "Opens the settings. It is gone while they are open, so that only the two buttons end them"
     }
    ],
    "simulates": "Page keys are the arrow keys, Enter and Escape. The refresh of e-paper is one short dark frame.",
@@ -7429,8 +7715,48 @@
    "demo": "components/eink/settings-pages-on-eink/index.html",
    "preview": "components/eink/settings-pages-on-eink/preview.jpg",
    "meta": "components/eink/settings-pages-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/settings-pages-on-eink/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "I changed four things and the page blinked only once. Until then it stayed calm above the sample, so I could compare old and new line by line.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Old page and new sample stand one above the other, with the same first words, so a difference is easy to see",
+     "Leave as it was really does: page, size and margins came back unchanged",
+     "The − or + disappears at the end of a range, so it is clear when there is no more",
+     "One short dark frame, then the page is in the new form"
+    ],
+    "hard": [
+     "Judging the larger sizes: from step 6 the sample shows two lines, too few to feel the space between lines or how much fits on a page",
+     "Going back after Show on the page: there is no undo and no way to the normal settings, so every old value must be remembered and set again"
+    ],
+    "openIssues": [
+     "No blind first-use test was done, so the verdict cannot be ship",
+     "The sample shows only two lines from text size 6 of 8 upwards",
+     "No undo and no reset to normal after the choice is on the page",
+     "A swipe to the left, which turns the page on many readers, does nothing here, so the new size cannot be tried on a second page",
+     "Ghosting, real refresh time and contrast of an e-paper screen cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 50,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.64
+    },
+    "tester": "evening reader with tired eyes, thumb on the page edge",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 6
+   }
   },
   {
    "id": "two-finger-range-compare",
@@ -8152,7 +8478,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Say it from across the room or turn the dial: one setting, one big value, and the answer in a sentence.",
-   "description": "A display in the kitchen is used with wet hands and from three metres away. Four settings are always listed with their values. The chosen one fills a dial that can be read from the door. “Remind us 15 minutes before” finds the right setting, turns the dial and answers with the new rule in a full sentence, so you hear what it understood. “Undo” takes it back.",
+   "description": "A display in the kitchen is used with wet hands and from three metres away. Four settings are always listed with their values. The chosen one fills a dial that can be read from the door. “Remind us 15 minutes before” finds the right setting, turns the dial and answers with the new rule in a full sentence, so you hear what it understood. A phrase without a value changes nothing: it says the value now and asks. “Undo” takes the last change back.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 40,
@@ -8220,15 +8546,19 @@
     },
     {
      "input": "Microphone",
-     "does": "Pretends to hear an example, a new one each time"
+     "does": "Pretends to hear an example, a new one each time. Tap again, or touch anything else, to cancel"
     },
     {
      "input": "Voice",
-     "does": "“Remind us 20 minutes before”, “quieter”, “only the clock at night”, “undo”"
+     "does": "“Remind us half an hour before”, “quieter”, “volume 0”, “mute”, “only the clock at night”, “read out for Emma”, “undo”"
     },
     {
      "input": "Undo or Escape",
-     "does": "Takes back the last change"
+     "does": "Takes back the last change, also after you looked at another setting"
+    },
+    {
+     "input": "“What is the volume”, or a phrase without a value",
+     "does": "Says the value now and asks for the new one. Nothing changes"
     },
     {
      "input": "A phrase it does not know",
@@ -8255,8 +8585,49 @@
    "demo": "components/home/settings-pages-on-home/index.html",
    "preview": "components/home/settings-pages-on-home/preview.jpg",
    "meta": "components/home/settings-pages-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/settings-pages-on-home/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship-with-caveats",
+    "feel": "I said it, the dial swung to 15 and the bar said the rule back in a full sentence. I never had to check whether it had understood.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 5,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "The answer is always a whole sentence with the new value, so a misheard phrase would show at once",
+     "“Half an hour”, “a quarter of an hour”, “volume zero” and “mute” are all understood",
+     "A number that is not on the dial is named: “7 is not a choice. I will remind you 5 minutes before each lesson.”",
+     "All four settings show their value in the list, without opening anything"
+    ],
+    "hard": [
+     "Taking back a change after looking at another setting: the Undo button is gone. Only saying “undo” or the Escape key still does it, and nothing on the screen says so",
+     "“Turn it down a bit” with the volume in mind is not understood. “Quieter” is, but the bar only ever suggests the reminder phrase, also while Volume is open"
+    ],
+    "openIssues": [
+     "No blind first-use test was done, so the verdict cannot be ship",
+     "The Undo button disappears as soon as another setting is opened, although the change can still be undone. On a device without keys only the voice is left",
+     "The suggested phrase is always about reminders, whichever setting is open",
+     "A tap on the ring does nothing. Only dragging, − and + move the value",
+     "The microphone is acted out: real speech, noise and distance were not tested",
+     "How the dial feels, and reading from across the room, cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 54,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "parent at the kitchen counter with flour on the hands",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 11,
+    "fixed": 10
+   }
   },
   {
    "id": "live-cursor-chat",
@@ -14035,7 +14406,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Half folded, your timetable stands on the upper half while you change how it looks on the lower half.",
-   "description": "On a flat phone, settings about looks hide the thing they change. Folded halfway, the upper half stands up and shows the real timetable, and the lower half lies flat with the choices. Each tap shows on the timetable at once. Nothing sits on the crease. Laid flat, it is one ordinary settings page again, with the same values.",
+   "description": "On a flat phone, settings about looks hide the thing they change. Folded halfway, the upper half stands up and shows the real timetable, and the lower half lies flat with the choices. Each tap shows on the timetable at once. Lessons that no longer fit are counted below the day, and a key says what the colours mean. Nothing sits on the crease. Laid flat, it is one ordinary settings page again, with the same values.",
    "level": "layout",
    "tier": "specialist",
    "usefulness": 30,
@@ -14095,7 +14466,7 @@
     "Settings without a visible effect: keep the flat page in every posture",
     "More than five choices, which do not fit on half a screen"
    ],
-   "a11y": "Choices are radio groups with arrow keys, 44 px high. The change of posture is announced and keeps every value. Gap: the change on the timetable itself is not spoken.",
+   "a11y": "Choices are radio groups with arrow keys, 44 px high. The change of posture is announced and keeps every value and the focus. Gap: the change on the timetable itself is not spoken.",
    "controls": [
     {
      "input": "Tap a choice, or Left / Right",
@@ -14107,7 +14478,7 @@
     },
     {
      "input": "Undo",
-     "does": "Takes back the last change"
+     "does": "Takes back the last change, and names it"
     },
     {
      "input": "Lay flat / Fold halfway, or F",
@@ -14134,8 +14505,48 @@
    "demo": "components/foldable/settings-pages-on-foldable/index.html",
    "preview": "components/foldable/settings-pages-on-foldable/preview.jpg",
    "meta": "components/foldable/settings-pages-on-foldable/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/foldable/settings-pages-on-foldable/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "Every tap below redrew the timetable above at once, so I chose by looking at it. Laid flat, the same choices are made blind.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "One tap for each choice, and the timetable changes at once. Nothing to open, save or close.",
+     "Undo names the setting: \"Undo text size\".",
+     "All choices were still there after laying flat and folding again, also with the F key, and the keyboard focus stayed on the same choice."
+    ],
+    "hard": [
+     "Laid flat there is no timetable at all, although about half of the page is empty. You have to fold the phone to see what a choice does.",
+     "With 5 days the lessons lose the name of the room, teacher or instrument. Only the colour is left, to be matched with the key at the top.",
+     "\"2 more\" below a day looks like something to open, but a tap does nothing, so with Large text those lessons cannot be seen here.",
+     "Undo goes back one change. After four changes, only the last could be taken back."
+    ],
+    "openIssues": [
+     "Minor: with 5 days, colour is the only sign of the room, teacher or instrument of a lesson. Somebody who cannot tell the colours apart has nothing else.",
+     "Minor: with Large text, 5 days and full names, many names are cut off, such as \"Olivia Mar…\". Known from round 1 and not fixed.",
+     "Minor: \"1 more\" and \"2 more\" cannot be opened.",
+     "Not tested: a real hinge, whether the phone stands still while the lower half is tapped, and reading from a music stand. The posture was changed with a button."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 6.19
+    },
+    "tester": "violin teacher, phone half folded on a music stand, then keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "kanban-on-kiosk",
@@ -15884,11 +16295,11 @@
     "Private content in a shared room",
     "Long lists where people compare rows"
    ],
-   "a11y": "An ordered list with numbers that match what can be said. What is spoken is shown as text and is a live region. Everything voice can do has a button: the suggestions behind the microphone can be pressed. Rows are 98 px high. Known gaps: no sound, and the suggestions close after 8 seconds.",
+   "a11y": "An ordered list with numbers that match what can be said. What is spoken is shown as text and is a live region. Everything voice can do has a button: the suggestions behind the microphone can be pressed. Rows are 98 px high. A double tap counts as one. Known gaps: no sound, and the suggestions close after 8 seconds.",
    "controls": [
     {
      "input": "Voice",
-     "does": "\"more\", \"back\", \"number five\", a customer, \"packed\", \"undo\", \"tomorrow\", \"how many\""
+     "does": "\"more\", \"back\", \"number five\", \"who is number five\", a customer, \"packed\", \"number two is packed\", \"undo\" or \"take it back\", \"tomorrow\", \"how many\""
     },
     {
      "input": "Microphone, then a suggestion",
@@ -15940,8 +16351,51 @@
    "demo": "components/home/stacked-lists-on-home/index.html",
    "preview": "components/home/stacked-lists-on-home/preview.jpg",
    "meta": "components/home/stacked-lists-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/stacked-lists-on-home/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "needs-work",
+    "feel": "By voice it answers like a colleague with the list in hand; with the dial alone I was stuck in today, and once the press opened the microphone instead.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "\"Who is number five\" opens the right order from any page, and the big numbers say what to ask for.",
+     "Packing and taking back are one word each, and the answer names the customer and how many are left.",
+     "It reads three rows, then stops and says what you can say next.",
+     "\"Packed\" without an order open asks which one, instead of guessing."
+    ],
+    "hard": [
+     "The dial cannot leave the day. Past the last order it only says \"This is the last one\"; it could go on to tomorrow or to a choice of days.",
+     "After the microphone was touched and a request spoken, turning the dial moved the highlight but the press opened the microphone, not the highlighted order.",
+     "With an order open, the dial press only switches packed on and off. Going back to the list needs the back key or a touch.",
+     "Turning the dial while rows are read out starts from a moving place: four clicks just after the start ended on number six, not five.",
+     "\"What is the fifth order\" and \"help\" were not understood, and a customer on another day is only \"not seen today\"."
+    ],
+    "openIssues": [
+     "Major: the dial has no way to another day, so the last task cannot be finished with the dial only.",
+     "Major: after using the microphone by touch, the dial press acts on the microphone and not on the highlighted order, because focus stays on that button.",
+     "Orders are numbered again when a day is reopened after packing, so \"number six\" no longer exists.",
+     "No blind test result was supplied, and an everyday piece needs one before it can be marked ship.",
+     "Real speech recognition, speaking pace and reading distance were not tested: voice input was sent as text."
+    ],
+    "measured": {
+     "minTargetPx": 68,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "packer with both hands full, two metres from the screen",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 7
+   }
   },
   {
    "id": "insulin-dose-calculator",
@@ -17267,7 +17721,7 @@
    "origin": "sourced",
    "equivalentOf": "stacked-lists",
    "summary": "A list in whole pages that never scrolls, with days as tabs on the edge and boxes you tick with a pen.",
-   "description": "Each page holds seven full rows, and a turn replaces the whole page at once. The days are tabs along the right edge, like a diary, so a day is one press away. The pen leaves its own mark in the box, a finger prints a tick. A page never changes by itself, and the foot says when the list was copied, because paper that looks current may be hours old.",
+   "description": "Each page holds seven full rows, and a turn replaces the whole page at once. The days are tabs along the right edge, like a diary, so a day is one press away. The pen leaves its own mark in the box, a finger prints a tick, and only a tap takes a mark away. A page never changes by itself, and the foot says when the list was copied, because paper that looks current may be hours old.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 25,
@@ -17349,7 +17803,7 @@
     },
     {
      "input": "Draw in a box",
-     "does": "Your own mark"
+     "does": "Your own mark. More strokes, such as a cross, add to it"
     },
     {
      "input": "Up / Down, Enter",
@@ -17389,8 +17843,48 @@
    "demo": "components/eink/stacked-lists-on-eink/index.html",
    "preview": "components/eink/stacked-lists-on-eink/preview.jpg",
    "meta": "components/eink/stacked-lists-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/stacked-lists-on-eink/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "It behaves like a printed list: I stroked a box, the mark stayed as drawn, and the days were always one press away at the edge.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 3,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Any day is one press away, and nothing moves under the pen.",
+     "A tap prints a tick, a stroke stays as your own mark, a cross in two strokes counts once, and a tap takes it away.",
+     "When a day could not be copied, the page says so and that the other days are still there."
+    ],
+    "hard": [
+     "On a day with one page the foot says \"Page 1 of 1\" next to a forward arrow. That it leads to tomorrow is only clear after pressing.",
+     "A tap on a customer name does nothing and gives no sign. Only the box counts.",
+     "The tabs do not show how many orders a day has, so an empty Wednesday must be opened to find out.",
+     "Mon and Tue each appear twice at the edge. Only the small date tells them apart."
+    ],
+    "openIssues": [
+     "No blind test result was supplied, and an everyday piece needs one before it can be marked ship.",
+     "Monday, copied during the session, shows the same \"Copied today at 8:40 am\" as the days copied earlier. The time is fixed text, so the age of a fresh copy is not reliable.",
+     "Nothing on the page tells you when Monday finishes copying while another day is open.",
+     "Refresh flashes, ghosting and the lag of a real pen cannot be seen in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 64,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.39
+    },
+    "tester": "shop assistant ticking off orders in a storeroom, pen in hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 4
+   }
   },
   {
    "id": "core-word-speech-board",

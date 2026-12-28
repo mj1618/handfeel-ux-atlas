@@ -44,6 +44,7 @@ Rebuild it with the product's own components.
 - Filter opens a bottom sheet: tick boxes for status and city, each with its count. The list behind follows at once, and the button in the sheet only closes it: “Show 14 invoices”, or “Nothing matches”. The Filter button then carries the number of filters that are on
 - A value that is not known yet reads “Not set”, never 0.00, is left out of every sum, and sorts last in both directions
 - Sum and count never depend on how many cards are loaded
+- After Mark as paid every card stays where it is, even when the order or a filter says otherwise, until the next search, filter or change of order. So a second press never lands on the next customer’s button
 - The message with Undo stands above the bottom bar, so it never covers the sum
 
 ## States
@@ -95,8 +96,8 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete: nothing to open and nothing to guess. A lot of scrolling for sixty records.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.4 of 7
-- Easy: Reading one record in full without a press; Marking the right invoice as paid, because the button is on it
-- Hard: Two cards on a screen, so every comparison is from memory; Sixty invoices are six pages of ten cards
+- Feel: Calm and complete: nothing to open, nothing to guess. A lot of scrolling.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.4 of 7
+- Easy: Contact, date and every amount are there without opening anything; The sorted figure is bold on each card, so the eye finds it
+- Hard: Two cards on a screen: comparing three late invoices meant scrolling and remembering; The fourth invoice of one customer is a long swipe down
 - Verdict: ship

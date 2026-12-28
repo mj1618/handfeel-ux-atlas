@@ -74,3 +74,7 @@ A bar at the bottom, "Put something in", opens the same menu, because / is two t
 - phone: A bar at the bottom opens the same list without the character.
 - terminal: A slash at the start of a prompt lists commands, and Tab completes them.
 - tablet: The same menu from the bar above the keyboard, or a tap with the pencil on an empty line.
+
+## Also consider
+
+- [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.

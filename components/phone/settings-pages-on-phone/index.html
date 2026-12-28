@@ -27,6 +27,7 @@
   .spp-row small { display: block; font-size: 13.5px; color: var(--text-muted); margin-top: 1px; }
   .spp-row small.bad { color: var(--bad); }
   .spp-now { color: var(--text-muted); white-space: nowrap; }
+  .is-open { scroll-margin: 64px 0 92px; } /* clear of the bar with Undo */
   .is-open .spp-now { color: var(--accent); font-weight: 600; }
   .spp-sw { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--text-muted); position: relative; transition: background var(--dur-2); }
   .spp-sw i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); }
@@ -87,7 +88,7 @@
       { id: 'pay', name: 'Days to pay', lock: '14 days', why: 'Set by the owner. Ask Tobias to change it.', words: 'invoice payment due' }]],
   ];
   const all = G.flatMap(([g, l]) => l.map((s) => Object.assign(s, { g })));
-  let open = null, allowed = false, timer, back = null, query = '';
+  let open = null, from = null, allowed = false, timer, back = null, query = '';
   const esc = (t) => t.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
   function item(s, group) {
@@ -120,35 +121,37 @@
     w.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const i = Math.max(0, Math.min(kids.length - 1, s.opts.indexOf(s.v) + d)); w.scrollTop = i * 44; mark(i); if (s.opts[i] !== s.v) set(s, s.opts[i]); } if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); toggle(s.id); } });
   }
   function set(s, v) {
-    const old = s.v; s.v = v;
+    s.v = v; const old = from; // Undo goes back to the value from before the wheel was opened, not one notch.
     const row = document.querySelector(`[data-row="${s.id}"] .spp-now`); if (row) row.textContent = v;
-    say(`${s.name}: ${v}`, () => { s.v = old; draw(); });
+    if (v === old) { $('toast').hidden = true; back = null; return hf.announce(`${s.name}: ${v}`); }
+    say(`${s.name}: ${v}`, () => { s.v = old; draw(); (open === s.id ? $('wheel') : document.querySelector(`[data-row="${s.id}"]`))?.focus(); return `${s.name} back to ${old}`; });
   }
-  function toggle(id) { open = open === id ? null : id; draw(); (open ? $('wheel') : document.querySelector(`[data-row="${id}"]`))?.focus({ preventScroll: true }); if (open) document.querySelector('.is-open').scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  function toggle(id) { open = open === id ? null : id; from = open && all.find((x) => x.id === id).v; draw(); (open ? $('wheel') : document.querySelector(`[data-row="${id}"]`))?.focus({ preventScroll: true }); if (open) document.querySelector('.is-open').scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
   function say(text, undo) {
     $('said').textContent = text; back = undo; $('toast').hidden = false; hf.announce(text);
-    clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+    hideLater();
   }
-  $('undo').onclick = () => { const u = back; $('toast').hidden = true; u?.(); hf.announce('Undone'); };
+  function hideLater() { clearTimeout(timer); timer = setTimeout(() => { if (document.activeElement === $('undo')) return hideLater(); $('toast').hidden = true; back = null; }, 6000); }
+  $('undo').onclick = () => { const u = back; back = null; $('toast').hidden = true; if (u) hf.announce(u()); };
   $('body').addEventListener('click', (e) => {
     const r = e.target.closest('[data-row]'), w = e.target.closest('[data-sw]');
     if (r) return toggle(r.dataset.row);
     if (e.target.id === 'ask') { $('app').hidden = true; $('sys').hidden = false; $('allow').focus(); $('toast').hidden = true; return; }
     if (!w) return;
-    const s = all.find((x) => x.id === w.dataset.sw), old = s.on;
+    const s = all.find((x) => x.id === w.dataset.sw), old = s.on; if (s.wait) return;
     s.on = !s.on; w.setAttribute('aria-checked', s.on); s.err = '';
     if (s.fails) { // The first try has no connection: the switch goes back and says so in its own row.
-      s.fails = 0;
-      return setTimeout(() => { s.on = old; s.err = 'Not changed: no connection. Try again.'; draw(); document.querySelector(`[data-sw="${s.id}"]`)?.focus({ preventScroll: true }); hf.announce(`${s.name} not changed: no connection`); }, 700);
+      s.fails = 0; s.wait = true;
+      return setTimeout(() => { const here = document.activeElement === w; s.wait = false; s.on = old; s.err = 'Not changed: no connection. Try again.'; draw(); if (here) document.querySelector(`[data-sw="${s.id}"]`)?.focus({ preventScroll: true }); hf.announce(`${s.name} not changed: no connection`); }, 700);
     }
     w.querySelector('small.bad')?.remove();
-    say(`${s.name}: ${s.on ? 'on' : 'off'}`, () => { s.on = old; draw(); });
+    say(`${s.name}: ${s.on ? 'on' : 'off'}`, () => { s.on = old; draw(); document.querySelector(`[data-sw="${s.id}"]`)?.focus(); return `${s.name}: ${old ? 'on' : 'off'}`; });
   });
   $('q').addEventListener('input', () => { query = $('q').value; open = null; draw(); });
   $('allow').onclick = () => { allowed = !allowed; $('allow').setAttribute('aria-checked', allowed); };
   $('home').onclick = () => { $('sys').hidden = true; $('app').hidden = false; draw(); ($('ask') || document.querySelector('[data-row="rem"]')).focus({ preventScroll: true }); if (allowed) hf.announce('Notifications are on'); };
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sys').hidden) $('home').click(); });
-  if (hf.preview) { allowed = true; open = 'first'; }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sys').hidden) $('home').click(); if (e.key === 'z' && (e.metaKey || e.ctrlKey) && back && e.target !== $('q')) { e.preventDefault(); $('undo').click(); } });
+  if (hf.preview) { allowed = true; open = 'first'; from = '8:00 am'; }
   draw();
 })();
 </script>

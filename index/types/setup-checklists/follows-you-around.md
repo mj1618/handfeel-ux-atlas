@@ -89,6 +89,7 @@ Sits above the tab bar, as wide as the screen, and covers half of it. So it is s
 ## Also consider
 
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+- [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 
 ## Tested by agents, not by people
 

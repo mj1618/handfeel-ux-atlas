@@ -46,7 +46,6 @@
     .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .r:not([aria-expanded]) > .n:not(.n--d), .n--d:empty { display: none; } .r > .n--d { grid-area: 2 / 3 / 3 / 5; justify-self: start; height: 44px; margin: -20px 0 -6px; padding: 0 6px; } .n__who { display: inline; }
     .n--d:not(.late) .n__who:not(:last-child)::after, .n--d.late .n__who::after { content: ",\00a0"; } [data-act="in"] > kbd, [data-act="out"] > kbd, [data-act="up"] > kbd, [data-act="down"] > kbd { display: none; } .r:not([aria-expanded]) > .r__t { grid-column: 3 / 5; } .r > .ui-check { margin-top: 13px; } .r > * { margin-top: 2px; }
     .fold { width: 32px; height: 44px; } .r__t { font-size: 16px; line-height: 22px; padding-block: 11px; } .n { height: 44px; } .r .ui-btn { --_h: 40px; }
-    body:has(#dock:not([hidden])) .ui-toasts { bottom: calc(68px + env(safe-area-inset-bottom)); }
     .dock:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-btn { flex: 1; } #page { padding-bottom: 80px; } .add { min-height: 48px; }
   }
 </style>
@@ -89,8 +88,6 @@
   };
   addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
   addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
-  /* pressing a line whose list is already open by hovering must not close that list */
-  addEventListener('click', (e) => { const it = e.target.closest?.('.ui-menu__item[data-ui-menu]'); if (!it || !e.detail) return; e.stopPropagation(); it.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); }, true);
   addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
   /* a choice draws the list again, so give the focus back to the new copy of the button */
   addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
@@ -174,7 +171,7 @@
   });
   $('#dock').addEventListener('pointerdown', (e) => e.preventDefault()); // the phone keyboard stays
   $('#dock').addEventListener('click', (e) => { const b = e.target.closest('[data-dock]'), box = document.activeElement; if (b && box.matches('.r__t')) structure(DO[b.dataset.dock], box.closest('.r').dataset.id, box); });
-  $('#tree').addEventListener('focusin', (e) => { $('#dock').hidden = !e.target.matches('.r__t'); });
+  $('#tree').addEventListener('focusin', (e) => { $('#dock').hidden = !e.target.matches('.r__t'); dispatchEvent(new Event('resize')); }); // a message moves above the bar
   $('#tree').addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement.matches('.r__t')) $('#dock').hidden = true; }, 60));
   $('#tree').addEventListener('input', (e) => { if (!e.target.matches('.r__t')) return; if (e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\n+/g, ' '); a[at(e.target.closest('.r').dataset.id)].title = e.target.value; });
   $('#tree').addEventListener('change', (e) => {

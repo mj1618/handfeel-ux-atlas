@@ -4,12 +4,12 @@
 A list of topics stays beside the questions; press one to jump to its group.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Twenty-five to a hundred questions in five to twelve topics that people would name the same way.
 - Avoid when: There are fewer than about 15 questions, or nobody can say which topic a question belongs to.
 - Gains: Six words to read before any question: most of the page is ruled out; The topics stay in view, so the next question is never a scroll to the top away; Everything is still one page: scroll on if the topic was the wrong one; Grows to a hundred questions without a new design
-- Costs: Two decisions: the topic, then the question; Topics overlap: "When do I get my refund?" is about returns and about payment; Takes 300 px at the side for six words; On a phone the topics cost most of the first screen
+- Costs: Usually two presses: the topic, then the question; Topics overlap: "When do I get my refund?" is about returns and about payment; Takes 300 px at the side for six words; On a phone the topics cost most of the first screen
 - Seen in: U.S. Web Design System (in-page navigation)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-with-topic-sidebar.html (add `?state=topic`, `?state=long-answer`, `?state=old-link`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar-phone.jpg)
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A See also or an "often looked for here" link opens the question in its own topic and marks that topic
 - Order of the topics: asked most first. Keep the number between 5 and 12. Above that, group the topics or put a search field on top
 - More than about ten questions in a topic: show the eight asked most and "Show 6 more"
+- If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move
 - Any number of answers can be open; printing opens them all and leaves the topics out
 
 ## States
@@ -82,4 +83,13 @@ The topics stand as six lines of 48 px between the title and the first question,
 
 - [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md): A search field on top narrows the questions as you type and marks the words.
+- [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
 - [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick once the topic is clear. For 30 questions it saves scrolling, not presses.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.7 of 7
+- Easy: One press puts the right group at the top, with all its questions in view; The line "Often looked for here" catches a question sought in the wrong topic; On a phone the bar at the top opens the topics from anywhere
+- Hard: You have to guess which topic a voucher belongs to; Contact us is only at the end
+- Verdict: ship

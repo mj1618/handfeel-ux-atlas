@@ -32,32 +32,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Pipeline board (`board-by-stage`)
 
 One column per stage with its total. Drag a deal to the next column. Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together. Avoid when: There are hundreds of small deals, or the question is what to do today or what comes in this month.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/board-by-stage.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/board-by-stage.html)
 
 ### 2. Deal table by stage (`table-by-stage`)
 
 Deals as rows under each stage. Change stage, value or date in the row. Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go. Avoid when: People want a feel for the whole at a glance, or mostly work on a phone.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/table-by-stage.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/table-by-stage.html)
 
 ### 3. Deal list by next activity (`list-by-next-step`)
 
 Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html)
 
 ### 4. Required fields per stage (`asks-at-the-door`)
 
 Pick the next stage and fill in only what it needs. Losing a deal asks why. Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals. Avoid when: One or two people sell, or nobody uses the details that are asked for.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/asks-at-the-door.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/asks-at-the-door.html)
 
 ### 5. Forecast by close date (`what-will-come-in`)
 
 One column per month against its goal. Drag a deal to the month it will close. Best for: Sales leads and owners who plan money, stock or staff on what will be signed. Avoid when: Close dates are guesses nobody keeps up to date, or there are only a handful of deals.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-will-come-in.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-will-come-in.html)
 
 ### 6. Pipeline changes this week (`what-changed`)
 
 A chart from last week's total to today's. Press a step to see its deals. Best for: Weekly sales meetings and managers who look after several sellers. Avoid when: One person sells, or the product keeps no history of changes.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-changed.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-changed.html)
 
 ## Pitfalls
 

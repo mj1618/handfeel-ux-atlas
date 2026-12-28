@@ -101,6 +101,7 @@ Columns are 84% of the width and snap, so the edge of the next one shows. Hold a
 
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
 - [Board with WIP limits](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/with-a-limit.md): Each column shows its limit, turns red when over it, and says what to finish first.
+- [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.

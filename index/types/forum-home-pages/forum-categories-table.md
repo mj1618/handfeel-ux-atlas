@@ -75,9 +75,10 @@ Each board is a block: name and number, description, latest topic. About five fi
 
 - phone: A list of boards with number of new topics; the latest topic only for boards you follow.
 - kiosk: Large rows for the subjects only, read without signing in. See [List on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json): Tap your name in a short list with big rows. Pages instead of scrolling, and letters when the list is long. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/)
-- web: The same overview by subject for articles written by the company.
+- web: The same overview by subject for articles written by the company. See [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Also consider
 
 - [Categories with latest topics](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
 - [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md): One large search field on top; results show the answer, and asking comes last.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.

@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 
 - Bars are measured against the highest value of the invoices shown, start at zero, and all have one colour
 - The order can be Highest first, Lowest first or By date. Highest and lowest move with the column; By date stays when the column changes, so rows can be followed
-- A value of zero has the thinnest visible bar and counts in the average. A value that is not set has no bar and no part in the sums
+- A value of zero has no bar, only $0.00, and counts in the average. A value that is not set has no bar and no part in the sums
 - Sum and average follow search and filters
 - Only figures are offered. Words are in the record and in the filter
 - Search looks at every column and the contact, also the ones that are not on screen. It filters while the person types; the count reads “1 of 60” with a Clear button beside it
@@ -90,8 +90,8 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 
 ## Tested by agents, not by people
 
-- Feel: One question, one answer: pick a figure and the highest is on top. Everything else needs another press.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
-- Easy: Which is highest, and by how much; Sum and average follow the search and the filters
-- Hard: Two figures of one invoice are only together in the record; Rows change place with the column; By date keeps them still
+- Feel: One question, one answer: pick a figure and the highest is on top, with bars to show by how much.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.4 of 7
+- Easy: Which is highest, and by how much, in two presses for every figure; With the late ones filtered the biggest was already first; Sum and average follow the search
+- Hard: Status is not on the row: only the filter tells what is late; Two figures of one invoice are only together in the record
 - Verdict: ship

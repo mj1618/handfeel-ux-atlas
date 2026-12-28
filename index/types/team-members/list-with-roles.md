@@ -92,6 +92,7 @@ Each row becomes a card: person on top with the menu at the right, below it last
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
 
 ## Tested by agents, not by people
 

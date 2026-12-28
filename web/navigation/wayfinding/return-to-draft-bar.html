@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return to draft bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+/* the bar on top: the same on every page */
+.site { position: sticky; top: 0; z-index: 6; border-bottom: 1px solid var(--line); background: var(--surface); }
+.site__in { display: flex; align-items: center; gap: var(--sp-5); height: 52px; max-width: 780px; margin-inline: auto; padding: 0 var(--sp-8); }
+.site nav { display: flex; gap: var(--sp-5); height: 100%; } .site nav .ui-tab { height: 100%; } .site nav .ui-tab::after { bottom: -1px; }
+.site__name { display: none; font-weight: var(--fw-strong); } .site .ui-btn { margin-left: auto; }
+#main { outline: 0; max-width: 780px; margin-inline: auto; padding: var(--sp-8); }
+.titl { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); } .titl__do { display: flex; gap: var(--sp-2); margin-left: auto; }
+.lead { margin: 4px 0 0; color: var(--text-muted); }
+.body { margin-top: var(--sp-5); } .body h2 { margin: var(--sp-8) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lines li > :is(a, div) { display: flex; align-items: center; gap: var(--sp-4); min-height: 48px; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.lines a:hover { background: var(--wash-1); } .lines a:focus-visible { outline-offset: -2px; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-badge { width: 72px; justify-content: center; } .lines a > .ui-icon { color: var(--text-muted); }
+@media (max-width: 860px) {
+  .site__in { height: 56px; padding: 0 var(--sp-4); } .site nav { display: none; } .site__name { display: block; }
+  #main { padding: var(--sp-5) var(--sp-4) 88px; } h1 { font-size: 22px; line-height: 28px; } .ui-toasts { bottom: 72px; }
+}
+@media (max-width: 640px) { .lines .wide { display: none; } .titl__do { width: 100%; margin: var(--sp-1) 0 0; } }
+.site__name { flex: 1; }
+.ui-tabs { margin-top: var(--sp-4); } .ui-tabs + .lines { border-top: 0; }
+/* the bar that brings you back */
+.wait { position: fixed; z-index: 7; left: 50%; bottom: var(--sp-5); translate: -50% 0; display: grid; grid-template-columns: auto minmax(0, 1fr) fit-content(46%) auto; align-items: center; gap: 0 var(--sp-3); width: min(716px, calc(100vw - 32px)); padding: 10px 10px 10px 16px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); animation: up var(--dur-3) var(--ease-out); }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } }
+.wait p { margin: 0; line-height: 20px; } .wait p > * { display: block; } .wait b, .wait .back > span { display: flex; min-width: 0; font-weight: var(--fw-medium); white-space: pre; } .wait :is(b, .back) .cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .wait .back { min-width: 0; } .wait small { font-size: var(--fs-13); } .wait small a { color: inherit; text-underline-offset: 3px; }
+.ui-dl .ui-link { display: inline-block; padding-block: 3px; margin-block: -3px; }
+.wait .narrow { display: none; } .wait .ui-btn { margin: 0; } .wait .back { --_bg: var(--on-strong); --_fg: var(--strong); --_line: transparent; background: var(--on-strong); color: var(--strong); } .wait .back:hover { background: color-mix(in srgb, var(--on-strong) 88%, var(--strong)); }
+.wait .shut { --_bg: transparent; --_fg: inherit; --_line: transparent; color: inherit; } .wait .shut:hover { background: color-mix(in srgb, var(--on-strong) 16%, transparent); } .wait :focus-visible { outline-color: var(--on-strong); }
+body:has(.wait:not([hidden])) #main { padding-bottom: 120px; } body:has(.wait:not([hidden])) .ui-toasts { bottom: 96px; }
+/* the invoice being written */
+.new { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .new .ui-totals { width: min(300px, 100%); margin-left: auto; }
+.items { display: grid; gap: var(--sp-2); } .items__row { display: grid; grid-template-columns: minmax(0, 1fr) 88px 120px 36px; gap: var(--sp-2); align-items: end; } .items__row:not(:first-child) .ui-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.items__row .ui-field { min-width: 0; } .new__end { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .new__end p { margin: 0 0 0 auto; }
+.rate { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; gap: var(--sp-3); align-items: start; margin-top: var(--sp-3); } .rate > .ui-btn { margin-top: 26px; } .lines .is-new > div { background: var(--wash-accent); }
+@media (max-width: 860px) { .wait { bottom: calc(68px + env(safe-area-inset-bottom)); } body:has(.wait:not([hidden])) #main { padding-bottom: 200px; } body:has(.wait:not([hidden])) .ui-toasts { bottom: 148px; } }
+@media (max-width: 640px) {
+  .wait { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 var(--sp-1); padding: 8px 4px 8px 14px; } .wait > .ui-icon { display: none; } .wait .wide { display: none; } .wait .narrow { display: inline; }
+  .wait.is-made { grid-template-columns: minmax(0, 1fr) auto; } .wait.is-made .back { grid-row: 2; grid-column: 1 / -1; margin: 4px 10px 4px 0; } body:has(.wait.is-made:not([hidden])) .ui-toasts { bottom: 200px; }
+  .items__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; padding-bottom: var(--sp-3); } .items__row > :first-child { grid-column: 1 / -1; } .items__row:not(:first-child) .ui-label { position: static; width: auto; height: auto; clip-path: none; }
+  .rate { grid-template-columns: minmax(0, 1fr) 96px; } .rate > .ui-btn { margin: 0; grid-column: 1 / -1; } .new__end p { margin: 0; width: 100%; order: -1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the page</a>
+<header class="site"><div class="site__in"><nav aria-label="Main" id="nav"></nav><span class="site__name" id="area"></span>
+  <a class="ui-btn" href="#new"><i data-ui-icon="plus"></i>New invoice</a></div></header>
+<!-- before the page, so the keyboard reaches it from the title with Shift and Tab -->
+<section class="wait" id="wait" aria-label="Unfinished work" hidden></section>
+<main id="main" tabindex="-1"></main>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabbar"></nav>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const here = () => decodeURIComponent(location.hash.slice(1));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); } });
+/* ---- the business: 38 customers with four invoices each ---- */
+const CUSTOMERS = `Acorn Property Group;Mia Larsson;Leeds|Ashworth Dental;Daniel Osei;York|Beacon Legal;Ruth Kaplan;Leeds|Bellbird Foods;Priya Raman;Bristol|Bright Path Tutoring;Tom Baker;Cardiff|Calder Physiotherapy;Anna Kowalski;Leeds|Carter and Sons Plumbing;Joe Carter;Hull|Cedar Lane Bakery;Sofia Marino;Bath|Clearview Windows;Mark Ellison;York|Corner House Cafe;Lena Vogel;Bristol|Delta Freight;Omar Haddad;Hull|Eastfield School;Grace Mensah;York|Elm Street Books;Nora Quinn;Bath|Everest Travel;Sanjay Thapa;Leeds|Fairview Hotel;Chloe Martin;Bath|Garland Events;Isaac Cole;Bristol|Greenway Gardens;Helen Frost;Cardiff|Harbour Fitness;Luca Ferri;Hull|Hillcrest Vets;Emily Tran;York|Ivory Interiors;Zara Hussain;Leeds|Juniper Skincare;Freya Lind;Bristol|Kestrel Cycles;Ben Ashby;Bath|Lakeside Clinic;Maria Santos;Cardiff|Linden Architects;Paul Weber;Leeds|Maple Tree Nursery;Aisha Bello;York|Metro Cleaning;Victor Hale;Hull|Northgate Motors;Kate Dolan;Leeds|Oakline Furniture;Peter Lindqvist;Bristol|Okafor and Daughters;Ada Okafor;Cardiff|Parkside Pharmacy;Ravi Shah;York|Pine Valley Lodge;Laura Jensen;Bath|Quayside Studios;Finn Murray;Hull|Rosewood Catering;Jade Turner;Bristol|Sterling Accountants;Hugo Blanc;Leeds|Summit Outdoor;Erin Walsh;Cardiff|Tidewater Seafood;Marco Silva;Hull|Vantage Security;Sam Whitfield;York|Willow and Finch International Trading Company;Olivia Grant;Bristol`.split('|').map((s) => {
+  const [name, contact, city] = s.split(';'); return { id: name.toLowerCase().replace(/ /g, '-'), name, contact, city, mail: `${contact.split(' ')[0].toLowerCase()}@${name.split(' ')[0].toLowerCase()}.example` };
+});
+const TODAY = ui.date.today(), addDays = ui.date.addDays, customer = (id) => CUSTOMERS.find((c) => c.id === id);
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : `\u00a0${d.getFullYear()}`}`;
+const INVOICES = CUSTOMERS.flatMap((c, i) => [0, 1, 2, 3].map((j) => {
+  const sent = addDays(TODAY, -(j * 31 + (i * 5) % 29 + 1)), due = addDays(sent, 14), paid = j ? (i * 7 + j) % 11 !== 0 : i % 4 === 0;
+  return { c, sent, due, amount: 180 + ((i * 37 + j * 53) % 90) * 55.5, state: paid ? 'paid' : due < TODAY ? 'overdue' : 'due' };
+})).sort((a, b) => b.sent - a.sent).map((x, n) => ({ ...x, id: `inv-${2199 - n}`, name: `INV-${2199 - n}` }));
+const stateText = (x) => (x.state === 'paid' ? '<span class="ui-badge">Paid</span>' : x.state === 'overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : '<span class="ui-badge ui-badge--outline">Due</span>');
+const PROJECTS = [['Website redesign', 'bellbird-foods', 60], ['Office move', 'ashworth-dental', 24], ['Packaging 2027', 'acorn-property-group', 95], ['Online booking', 'calder-physiotherapy', 38], ['Spring campaign', 'bright-path-tutoring', 74], ['Staff handbook', 'eastfield-school', 45]].map(([name, c, d], i) => ({ id: `project-${i + 1}`, name, c: customer(c), ends: addDays(TODAY, d), done: false }));
+/* The clock of the demo: 2:40 pm on the day of the demo, and it runs. */
+const now = () => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate(), 14, 40, 0, performance.now());
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`;
+const AREAS = [['customers', 'Customers', 'users'], ['invoices', 'Invoices', 'receipt'], ['projects', 'Projects', 'folder'], ['settings', 'Settings', 'settings']];
+const orderNo = (c) => `PO-${48210 + CUSTOMERS.indexOf(c) * 7}`;
+
+/* ---- what is kept: tax rates, drafts, and the one draft the bar is about ---- */
+let rates = [{ id: 'none', name: 'No tax', pct: 0 }, { id: 'reduced', name: 'Reduced rate', pct: 5 }], drafts = [], count = 0;
+let held = null, made = null;                       // id of the draft that waits; what the detour made: { field, value, name }
+const draftOf = (id) => drafts.find((d) => d.id === id), blank = () => ({ id: `draft-${++count}`, customer: '', order: '', days: '14', items: [{ what: '', qty: '1', price: '' }], tax: '', note: '', saved: now(), left: null });
+/** Fields the person filled. What was there from the start does not count. */
+const filled = (d) => [d.customer, d.order, d.tax, d.note, ...d.items.flatMap((i) => [i.what, i.price])].filter(Boolean).length;
+const ENOUGH = 2, offline = ui.state === 'not-saved', savedText = (d) => (offline ? 'Not saved yet. Keep this browser tab open' : `Draft saved ${clock(d.saved)}`);
+const title = (d) => (d.customer ? `Invoice for ${customer(d.customer).name}` : 'New invoice');
+
+function seed() {
+  const d = Object.assign(blank(), { customer: 'cedar-lane-bakery', items: [{ what: 'Website care, January', qty: '1', price: '480.00' }, { what: 'Photos for the new menu', qty: '3', price: '95.00' }], saved: new Date(+now() - 12e4), left: { field: 'tax', y: 0 } }); drafts = [d];
+  if (ui.state === 'drafts') drafts.unshift(Object.assign(blank(), { customer: 'lakeside-clinic', items: [{ what: 'Booking page, first half', qty: '1', price: '1400.00' }], saved: new Date(+now() - 6e4), left: { field: 'price-0', y: 0 } }));
+  if (ui.state === 'made') addRate('GST', 10);
+  held = ui.state === 'form' ? null : drafts[0].id; if (ui.state === 'made') made = { field: 'tax', value: rates.at(-1).id, name: 'GST 10%', word: 'GST', pct: 10 };
+}
+const START = { form: 'draft-1', drafts: 'drafts' };
+
+/* ---- the bar ---- */
+let barSays = '';
+function bar() {
+  const el = $('#wait'), d = draftOf(held); if (!d) { held = made = null; } const show = !!d && here() !== held; el.hidden = !show; if (!show) { barSays = ''; return; }
+  const more = drafts.filter((x) => x !== d && x.id !== here() && filled(x)).length, w = (t) => `<span class="wide">${t}</span>`, who = d.customer ? `${w('Invoice for ')}<span class="cut">${esc(customer(d.customer).name)}</span>${w(' is not finished')}` : `New invoice${w(' is not finished')}`;
+  const html = `<i data-ui-icon="edit"></i><p><b>${who}</b><small><span class="narrow">${offline ? 'Not saved yet' : d.customer ? 'Invoice not finished' : 'Not finished'}</span>${w(`${savedText(d)}${more ? `. <a href="#drafts">${more} more in Drafts</a>` : ''}`)}</small></p>
+    <button class="ui-btn back" data-back>${made ? `<span>Use <span class="cut">${esc(made.word)}</span> ${made.pct}% in the invoice</span>` : 'Back to invoice'}</button><button class="ui-btn ui-btn--icon shut" data-shut aria-label="Close. The draft stays in Drafts"><i data-ui-icon="x"></i></button>`;
+  el.classList.toggle('is-made', !!made); if (html !== barSays) el.innerHTML = barSays = html;
+}
+/** Somebody left a form. Little in it: no bar. Something in it: this is now the one that waits. */
+function leave(id) {
+  const d = draftOf(id); if (!d) return; const n = filled(d); if (!n) { drafts = drafts.filter((x) => x !== d); return; }
+  if (n < ENOUGH) return; held = d.id; made = null; ui.say(`${title(d)} saved as a draft. The way back is just before the page content.`);
+}
+$('#wait').addEventListener('click', (e) => {
+  const d = draftOf(held); if (!d) return;
+  if (e.target.closest('[data-shut]')) { held = made = null; bar(); $('#main').focus({ preventScroll: true }); return ui.toast('The draft is kept in Invoices, under Drafts', { action: 'Open Drafts', onAction() { location.hash = 'drafts'; } }); }
+  if (!e.target.closest('[data-back]')) return;
+  if (made) { d[made.field] = made.value; d.saved = now(); d.left = { ...d.left, field: made.field, from: made.name }; }
+  location.hash = d.id;
+});
+
+/* ---- pages ---- */
+const list = (rows) => `<ul class="lines">${rows.join('')}</ul>`, chev = '<i data-ui-icon="chevron-right sm"></i>';
+const facts = (l) => `<dl class="ui-dl ui-dl--rows">${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const invoiceRow = (x) => `<li><a href="#${x.id}"><span class="ui-num">${x.name}</span><span class="grow ui-truncate">${esc(x.c.name)}</span><span class="ui-num wide">${ui.money(x.amount)}</span>${stateText(x)}</a></li>`;
+const invoiceTabs = (on) => `<nav class="ui-tabs" aria-label="Invoices"><a class="ui-tab" href="#invoices"${on ? '' : ' aria-current="page"'}>All invoices</a><a class="ui-tab" href="#drafts"${on ? ' aria-current="page"' : ''}>Drafts${drafts.length ? ` <span class="ui-tab__n">${drafts.length}</span>` : ''}</a></nav>`;
+const PAGES = {
+  customers: () => ['Customers', `<div class="body">${list(CUSTOMERS.map((c) => `<li><a href="#${c.id}"><span class="grow ui-truncate">${esc(c.name)}</span><span class="ui-muted wide">${c.city}</span>${chev}</a></li>`))}</div>`],
+  projects: () => ['Projects', `<div class="body">${list(PROJECTS.map((p) => `<li><a href="#${p.c.id}"><span class="grow ui-truncate">${esc(p.name)}</span><span class="ui-muted wide">${esc(p.c.name)}</span>${chev}</a></li>`))}</div>`],
+  invoices: () => ['Invoices', invoiceTabs() + list(INVOICES.slice(0, 30).map(invoiceRow))],
+  drafts: () => ['Invoices', invoiceTabs(true) + (drafts.length ? list(drafts.map((d) => `<li><a href="#${d.id}"><span class="grow ui-truncate">${d.customer ? esc(customer(d.customer).name) : 'No customer yet'}</span><span class="ui-muted wide">Saved ${clock(d.saved)}</span><span class="ui-num">${ui.money(sums(d).sub + sums(d).tax)}</span>${chev}</a></li>`)) : '<div class="ui-empty"><i data-ui-icon="file"></i><h3>No drafts</h3><p>An invoice you leave half written is kept here.</p></div>')],
+  settings: () => ['Tax rates', `<p class="lead">The rates you can choose on an invoice.</p><div class="body">${list(rates.map((r) => `<li${r.fresh ? ' class="is-new"' : ''}><div><span class="grow">${esc(r.name)}</span><span class="ui-num">${r.pct}%</span></div></li>`))}<h2>Add a rate</h2>
+    <form class="rate" id="rate" novalidate><div class="ui-field"><label class="ui-label" for="rate-name">Name</label><input class="ui-input" id="rate-name" autocomplete="off" aria-describedby="rate-name-e"><p class="ui-error" id="rate-name-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="rate-pct">Rate</label><div class="ui-control"><input class="ui-input ui-input--num" id="rate-pct" inputmode="decimal" autocomplete="off" aria-describedby="rate-pct-e"><span class="ui-control__affix">%</span></div><p class="ui-error" id="rate-pct-e" hidden></p></div><button class="ui-btn ui-btn--lg">Add rate</button></form></div>`],
+};
+const addRate = (name, pct) => { rates.forEach((r) => { r.fresh = false; }); const r = { id: `rate-${rates.length}`, name, pct, fresh: true }; rates.push(r); return r; };
+const num = (s) => parseFloat(String(s).replace(/[, ]/g, '')) || 0;
+function sums(d) { const sub = d.items.reduce((s, i) => s + num(i.qty) * num(i.price), 0), r = rates.find((x) => x.id === d.tax); return { sub, r, tax: r ? sub * r.pct / 100 : 0 }; }
+const totals = (d) => { const { sub, r, tax } = sums(d); return `<dt>Subtotal</dt><dd>${ui.money(sub, '')}</dd><dt>${r ? esc(r.pct ? `${r.name} ${r.pct}%` : r.name) : 'Tax'}</dt><dd>${r ? ui.money(tax, '') : 'Choose a rate'}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${ui.money(sub + tax, '')}</dd></div>`; };
+const field = (id, label, control, more = '', cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${label}</label>${control}${more}</div>`;
+const pick = (id, options, value) => `<span class="ui-select"><select id="${id}" aria-describedby="${id}-h ${id}-e">${options.map(([v, n]) => `<option value="${v}"${v === value ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></span>`;
+const err = (id) => `<p class="ui-error" id="${id}-e" hidden></p>`;
+function form(d) {
+  const c = customer(d.customer), from = d.left?.from;
+  return `<form class="new" id="form" novalidate><div class="ui-fields">
+    ${field('customer', 'Customer', pick('customer', [['', 'Choose a customer'], ...CUSTOMERS.map((x) => [x.id, x.name])], d.customer), err('customer'), 'is-half')}
+    ${field('days', 'Pay within', pick('days', [['7', '7 days'], ['14', '14 days'], ['30', '30 days']], d.days), '', 'is-half')}
+    ${field('order', 'Their order number <span class="ui-label__hint">Optional</span>', `<input class="ui-input" id="order" autocomplete="off" value="${esc(d.order)}" aria-describedby="order-h">`, `<p class="ui-help" id="order-h">${c ? `It is on the page of <a class="ui-link" href="#${c.id}" data-for="order">${esc(c.name)}</a>.` : 'Choose the customer first to look it up.'}</p>`, 'is-half')}
+    ${field('tax', 'Tax rate', pick('tax', [['', 'Choose a rate'], ...rates.map((r) => [r.id, r.pct ? `${r.name} ${r.pct}%` : r.name])], d.tax), `<p class="ui-help" id="tax-h">${from ? `${esc(from)} was added in Settings and filled in here.` : 'Not in the list? <a class="ui-link" href="#settings" data-for="tax">Add a rate in Settings</a>'}</p>${err('tax')}`, 'is-half')}</div>
+    <div class="items">${d.items.map((i, n) => `<div class="items__row">${field(`what-${n}`, 'What', `<input class="ui-input" id="what-${n}" autocomplete="off" value="${esc(i.what)}">`)}${field(`qty-${n}`, 'Quantity', `<input class="ui-input ui-input--num" id="qty-${n}" inputmode="decimal" autocomplete="off" value="${esc(i.qty)}">`)}${field(`price-${n}`, 'Price', `<input class="ui-input ui-input--num" id="price-${n}" inputmode="decimal" autocomplete="off" value="${esc(i.price)}">`)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-less="${n}" aria-label="Remove line ${n + 1}"${d.items.length < 2 ? ' disabled' : ''}><i data-ui-icon="x sm"></i></button></div>`).join('')}</div>
+    <div class="ui-spread"><button class="ui-btn" type="button" data-more><i data-ui-icon="plus"></i>Add a line</button><dl class="ui-totals" id="totals">${totals(d)}</dl></div>
+    ${field('note', 'Note <span class="ui-label__hint">Optional</span>', `<textarea class="ui-textarea" id="note" rows="3">${esc(d.note)}</textarea>`)}
+    <div class="new__end"><button class="ui-btn ui-btn--primary">Create invoice</button><button class="ui-btn" type="button" data-drop>Delete draft</button><p class="ui-small ui-muted" id="saved">${filled(d) ? savedText(d) : ''}</p></div></form>`;
+}
+function draw(moved) {
+  let id = here(), d = draftOf(id);
+  if (id === 'new') { d = blank(); drafts.unshift(d); id = d.id; history.replaceState(null, '', '#' + id); }
+  let c = customer(id), x = INVOICES.find((y) => y.id === id);
+  if (!d && !c && !x && !PAGES[id]) { id = moved ? 'drafts' : START[ui.state] ?? 'settings'; d = draftOf(id); history.replaceState(null, '', '#' + id); }
+  if (page && page !== id && page.startsWith('draft-')) leave(page);
+  page = id;
+  const [name, body] = d ? [title(d), form(d)] : c ? [c.name, `<div class="body">${facts([['Contact', esc(c.contact)], ['Email', c.mail], ['City', c.city], ['Order number for invoices', `<span class="ui-num">${orderNo(c)}</span>`]])}</div>`]
+    : x ? [x.name, `<div class="body">${facts([['Customer', `<a class="ui-link" href="#${x.c.id}">${esc(x.c.name)}</a>`], ['Amount', `<span class="ui-num">${ui.money(x.amount)}</span>`], ['Sent', day(x.sent)], ['Due', day(x.due)]])}</div>`] : PAGES[id]();
+  const area = d || x || id === 'drafts' ? 'invoices' : c ? 'customers' : id; document.title = name;
+  $('#main').innerHTML = `<div class="titl"><h1 tabindex="-1">${esc(name)}</h1>${x ? stateText(x) : ''}</div>${body}`;
+  $('#nav').innerHTML = AREAS.map(([k, n]) => `<a class="ui-tab" href="#${k}"${k === area ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  $('#tabbar').innerHTML = AREAS.map(([k, n, i]) => `<a href="#${k}"${k === area ? ' aria-current="page"' : ''}><i data-ui-icon="${i}"></i><span>${n}</span></a>`).join('');
+  $('#area').textContent = AREAS.find(([k]) => k === area)[1];
+  if (d && held === d.id) { held = made = null; } bar(); keep();
+  if (!moved) return;
+  // Back in the form: the same scroll place, the cursor in the field you left or in the one just filled.
+  const f = d?.left && document.getElementById(d.left.field); scrollTo(0, f ? d.left.y : 0); (f ?? $('h1')).focus({ preventScroll: true });
+  if (f) { const r = f.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - ($('#tabbar').offsetHeight || 8)) f.scrollIntoView({ block: 'center' }); if (d.left.from) { ui.say(`${d.left.from} filled in`); delete d.left.from; } }
+}
+let page = '';
+
+/* ---- writing the invoice: every change goes into the draft at once ---- */
+const open = () => draftOf(page);
+function note(e) {
+  const d = open(), id = e.target.id; if (!d || !e.target.closest('#form')) return; const [k, n] = id.split('-'), v = e.target.value;
+  if (n !== undefined) d.items[n][k] = v; else d[id] = v; d.saved = now(); keep();
+  $('#totals').innerHTML = totals(d); $('#saved').textContent = filled(d) ? savedText(d) : ''; wrong(id, '');
+  if (id === 'customer') { $('h1').textContent = document.title = title(d); const c = customer(d.customer); $('#order-h').innerHTML = c ? `It is on the page of <a class="ui-link" href="#${c.id}" data-for="order">${esc(c.name)}</a>.` : 'Choose the customer first to look it up.'; }
+}
+document.addEventListener('input', note);
+function wrong(id, text) { const p = document.getElementById(`${id}-e`), f = document.getElementById(id); if (!p) return; p.hidden = !text; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; text ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !!text; }
+document.addEventListener('focusin', (e) => { const d = open(); if (d && e.target.matches('#form :is(input, select, textarea)')) d.left = { ...d.left, field: e.target.id }; });
+addEventListener('scroll', () => { const d = open(); if (d && here() === page && $('#form')) d.left = { ...(d.left ?? { field: 'customer' }), y: scrollY }; }, { passive: true });
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const d = open();
+  if (e.target.id === 'rate') {
+    const name = $('#rate-name').value.trim(), typed = $('#rate-pct').value.trim(), pct = parseFloat(typed.replace('%', '')), a = wrong('rate-name', name ? '' : 'Give the rate a name, such as GST'), b = wrong('rate-pct', pct >= 0 && pct <= 100 ? '' : 'Type 0 to 100');
+    if (a || b) return $(a ? '#rate-name' : '#rate-pct').focus();
+    const r = addRate(name, pct), w = draftOf(held); if (w && !w.tax) made = { field: 'tax', value: r.id, name: `${r.name} ${r.pct}%`, word: r.name, pct: r.pct };
+    draw('stay'); $('#rate button').focus({ preventScroll: true }); $('.is-new')?.scrollIntoView({ block: 'nearest' }); return ui.say(made ? `${made.name} added. You can use it in the invoice: the button is just before the page content.` : `${r.name} added`);
+  }
+  if (!d) return; const a = wrong('customer', d.customer ? '' : 'Choose who pays'), b = wrong('tax', d.tax ? '' : 'Choose a rate'); if (a || b) return $(a ? '#customer' : '#tax').focus();
+  const { sub, tax } = sums(d), n = 2200 + INVOICES.filter((y) => y.fresh).length; INVOICES.unshift({ c: customer(d.customer), sent: TODAY, due: addDays(TODAY, +d.days), amount: sub + tax, state: 'due', id: `inv-${n}`, name: `INV-${n}`, fresh: true });
+  drafts = drafts.filter((y) => y !== d); page = ''; history.replaceState(null, '', `#inv-${n}`); draw(true); ui.toast(`INV-${n} created`, { kind: 'good' });
+});
+document.addEventListener('click', (e) => {
+  const d = open(); if (!d) return; const link = e.target.closest('[data-for]'); if (link) d.left = { y: scrollY, field: link.dataset.for };
+  const redo = (f) => { d.saved = now(); $('.new').outerHTML = form(d); keep(); document.getElementById(f)?.focus(); };
+  if (e.target.closest('[data-more]')) { d.items.push({ what: '', qty: '1', price: '' }); redo(`what-${d.items.length - 1}`); }
+  const less = e.target.closest('[data-less]'); if (less) { const n = +less.dataset.less, [gone] = d.items.splice(n, 1); redo(`what-${Math.max(0, n - 1)}`); if (gone.what || gone.price) ui.toast('Line removed', { action: 'Undo', onAction() { d.items.splice(n, 0, gone); redo(`what-${n}`); } }); }
+  if (e.target.closest('[data-drop]')) { const i = drafts.indexOf(d); drafts.splice(i, 1); page = ''; location.hash = 'invoices'; if (filled(d)) ui.toast('Draft deleted', { action: 'Undo', onAction() { drafts.splice(i, 0, d); location.hash = d.id; } }); }
+});
+addEventListener('hashchange', () => draw(true));
+
+/* A reload keeps everything, the bar too. A real product keeps it with the person, on the server. */
+const BOX = 'return-to-draft-bar', reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+function keep() { try { sessionStorage.setItem(BOX, JSON.stringify({ state: ui.state, rates, drafts, count, held, made })); } catch { /* not allowed: only this page view then */ } }
+function restore() { try { const k = JSON.parse(sessionStorage.getItem(BOX)); if (!reload || k?.state !== ui.state) return false; ({ rates, count, held, made } = k); drafts = k.drafts.map((d) => ({ ...d, saved: new Date(d.saved) })); return true; } catch { return false; } }
+if (!restore()) seed();
+draw();
+</script>
+</body>
+</html>

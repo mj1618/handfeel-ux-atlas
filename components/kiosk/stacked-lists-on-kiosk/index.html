@@ -102,11 +102,11 @@ Tobias Lindqvist|Warehouse|m|8:52 am
 Uma Desai|Accounts
 Victor Lange|Security|e
 Wen Jia Lau|Packing|m
-Will Turner|Delivery`.split('\n').map((l) => { const [name, team, shift = '', since = ''] = l.split('|'); return { name, team, shift, since }; });
+Will Turner|Delivery`.split('\n').map((l) => { const [name, team, shift = '', since = ''] = l.split('|'); return { name, team, shift, since, out: '' }; });
 const HOURS = { m: '9:00 am to 5:00 pm', e: '5:00 pm to 11:00 pm' };
 const ABC = ['A-C', 'D-F', 'G-I', 'J-L', 'M-O', 'P-S', 'T-W', 'X-Z'];
 const $ = (id) => document.getElementById(id);
-let tab = 'm', letters = 0, page = 0, loaded = false, failed = false, idle = 0, busy = 0;
+let tab = 'm', letters = 0, page = 0, loaded = false, failed = false, idle = 0, busy = 0, calm = 0;
 const pool = () => tab === 'all' ? STAFF.filter((s) => s.name[0] >= ABC[letters][0] && s.name[0] <= ABC[letters][2]) : STAFF.filter((s) => s.shift === tab);
 const size = () => tab === 'all' ? 6 : 7;
 
@@ -120,7 +120,7 @@ function paint(state) {
   $('prev').setAttribute('aria-disabled', page === 0); $('next').setAttribute('aria-disabled', page === last);
   $('list').innerHTML = state === 'loading' ? '<li class="lk-skel"></li>'.repeat(6)
     : state === 'error' ? '<li class="lk-msg"><b>The full list did not load</b>The names for this morning and this evening still work.<br><button class="lk-big" id="again">Try again</button></li>'
-    : all.length ? all.slice(page * n, page * n + n).map((s) => `<li><button class="lk-row" data-n="${STAFF.indexOf(s)}"><b${s.name.length > 28 ? ' class="long"' : ''}>${s.name}</b><span class="${s.since ? 'in' : ''}">${s.since ? 'Since ' + s.since : tab === 'all' ? s.team : HOURS[s.shift].split(' to ')[0]}</span></button></li>`).join('')
+    : all.length ? all.slice(page * n, page * n + n).map((s) => `<li><button class="lk-row" data-n="${STAFF.indexOf(s)}"><b${s.name.length > 28 ? ' class="long"' : ''}>${s.name}</b><span class="${s.since ? 'in' : ''}">${s.since ? 'Since ' + s.since : s.out ? 'Finished ' + s.out : tab === 'all' ? s.team : HOURS[s.shift].split(' to ')[0]}</span></button></li>`).join('')
     : `<li class="lk-msg"><b>No names with ${ABC[letters][0]}, Y or Z</b>Look under the first letter of your first name.</li>`;
 }
 function load() {
@@ -130,19 +130,24 @@ function load() {
 function pick(s) {
   const first = s.name.split(' ')[0];
   $('one').hidden = false;
-  $('one').innerHTML = `<h2>${s.since ? '' : 'Good morning, '}${first}</h2><p class="strong">${s.name}, ${s.team.toLowerCase()}</p><p>${s.since ? `Working since ${s.since}` : s.shift ? `Your shift is ${HOURS[s.shift]}` : 'You are not on the roster today. You can still start.'}</p>
+  $('one').innerHTML = `<h2>${s.since ? '' : 'Good morning, '}${first}</h2><p class="strong">${s.name}, ${s.team.toLowerCase()}</p><p>${s.since ? `Working since ${s.since}` : s.out ? `You finished at ${s.out}. You can start again.` : s.shift ? `Your shift is ${HOURS[s.shift]}` : 'You are not on the roster today. You can still start.'}</p>
     <div><button class="lk-big" id="go">${s.since ? 'Finish work now, 8:57 am' : 'Start work now, 8:57 am'}</button><button class="lk-big quiet" id="no">This is not me</button></div>`;
-  $('no').onclick = home;
-  const at = Date.now(); $('go').onclick = () => { if (Date.now() - at < 400) return; const was = s.since; s.since = was ? '' : '8:57 am'; finish(first, was, s); };
+  $('no').onclick = back; calm = Date.now();
+  $('go').onclick = () => { const was = s.since, out = s.out; s.since = was ? '' : '8:57 am'; s.out = was ? '8:57 am' : ''; finish(first, was, out, s); };
   look('#go'); hf.announce(`${s.name}, ${s.team}`); rest();
 }
-function finish(first, was, s) {
+function finish(first, was, out, s) {
+  calm = Date.now();
   $('one').innerHTML = `<svg class="lk-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><h2>${was ? `Goodbye, ${first}` : `You are in, ${first}`}</h2><p class="strong">${was ? `Finished at 8:57 am. You started at ${was}.` : 'Started at 8:57 am.'}</p><div><button class="lk-big quiet" id="done">Done</button><button class="lk-big quiet" id="undo">Undo</button></div>`;
-  $('undo').onclick = () => { s.since = was; home(); hf.announce('Undone'); };
+  $('undo').onclick = () => { s.since = was; s.out = out; back(); hf.announce('Undone'); };
   $('done').onclick = home; look('#done'); hf.announce(was ? 'Finished at 8:57 am' : 'Started at 8:57 am'); rest(7000);
 }
 function look(sel) { if (!hf.preview) document.querySelector(sel).focus({ preventScroll: true, focusVisible: false }); }
-function home() { clearTimeout(idle); $('one').hidden = true; tab = 'm'; page = 0; letters = 0; paint(); look('#title'); }
+function home() { tab = 'm'; page = 0; letters = 0; back(); }
+/* A slip of the finger: the same page of names again. Only "Done" and the time limit go to the start. */
+function back() { clearTimeout(idle); if (!$('one').hidden) calm = Date.now(); $('one').hidden = true; $('one').innerHTML = ''; tab === 'all' && !loaded ? load() : paint(); look('#title'); if (tab !== 'm' || page) rest(); }
+/* The second half of a double tap, or a key that repeats, must not land on the screen that just appeared. */
+$('lk').addEventListener('click', (e) => { if (Date.now() - calm < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
 /* Strangers walk away. After a while the screen goes back to the start, so nobody acts for the last person. */
 function rest(ms = 30000) { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(home, ms); }
 addEventListener('pointerdown', () => { if (!$('done')) rest(); }); addEventListener('keydown', () => { if (!$('done')) rest(); });
@@ -153,13 +158,13 @@ $('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) retur
 const turn = (d) => { const to = page + d; if (to < 0 || to * size() >= pool().length) return; page = to; paint(); hf.announce($('where').textContent); };
 $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
 $('help').onclick = () => {
-  $('one').hidden = false; $('one').innerHTML = '<h2>Not on the list?</h2><p class="strong">Look under Everybody first. New people are added by the office.</p><p>Marguerite is at the front desk, or call extension 14.</p><div><button class="lk-big" id="every">Show everybody</button><button class="lk-big quiet" id="no">Back</button></div>';
-  $('no').onclick = home; $('every').onclick = () => { $('one').hidden = true; tab = 'all'; page = 0; loaded ? paint() : load(); look('#title'); }; look('#every'); rest();
+  $('one').hidden = false; calm = Date.now(); const seen = tab === 'all' && loaded; $('one').innerHTML = `<h2>Not on the list?</h2><p class="strong">${seen ? 'Look under the first letter of your first name.' : 'Look under Everybody first.'} New people are added by the office.</p><p>Marguerite is at the front desk, or call extension 14.</p><div>${seen ? '' : '<button class="lk-big" id="every">Show everybody</button>'}<button class="lk-big quiet" id="no">Back</button></div>`;
+  $('no').onclick = back; if (!seen) $('every').onclick = () => { calm = Date.now(); $('one').hidden = true; tab = 'all'; page = 0; loaded ? paint() : load(); look('#title'); }; look(seen ? '#no' : '#every'); rest();
 };
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') return home();
   const inOne = !$('one').hidden;
-  if (inOne && e.key === 'Tab') { const b = [...$('one').querySelectorAll('button')], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); return; }
+  if (e.key === 'Escape') return inOne && !$('done') ? back() : home();
+  if (inOne && ['Tab', 'ArrowDown', 'ArrowUp'].includes(e.key)) { const b = [...$('one').querySelectorAll('button')], i = b.indexOf(document.activeElement), up = e.shiftKey || e.key === 'ArrowUp'; e.preventDefault(); b[i < 0 ? 0 : (i + (up ? b.length - 1 : 1)) % b.length].focus(); return; }
   if (inOne) return;
   if (e.key === 'PageDown') turn(1); if (e.key === 'PageUp') turn(-1);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const b = [...$('list').querySelectorAll('button')], i = b.indexOf(document.activeElement); if (!b.length) return; const to = i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1); if (to >= b.length) { turn(1); $('list').querySelector('button')?.focus(); } else if (to < 0) { if (page) { turn(-1); [...$('list').querySelectorAll('button')].pop().focus(); } } else b[to].focus(); }

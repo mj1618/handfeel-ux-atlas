@@ -21,6 +21,8 @@
   .spf-les { flex: 0 0 auto; padding: 5px 8px; border-radius: 7px; border-left: 5px solid var(--k); background: color-mix(in oklab, var(--k) 13%, var(--surface)); font-size: calc(12px * var(--z)); line-height: 1.25; overflow: hidden; color: var(--text); }
   .spf-les b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
   .spf-les i { font-style: normal; white-space: nowrap; }
+  .spf-rest { padding-left: 13px; font-size: 13px; line-height: 1.2; color: var(--text-muted); white-space: nowrap; }
+  .spf-key { display: flex; gap: 14px; } .spf-key i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; background: var(--k); }
   .spf h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
   .spf-undo { min-height: 44px; padding: 0 14px !important; border-radius: 12px; font-size: 15px !important; font-weight: 600 !important; color: var(--accent) !important; }
   .spf-undo[hidden] { display: none; }
@@ -33,10 +35,8 @@
   .spf-flat { position: absolute; inset: 0; padding: 40px 28px; background: var(--bg); overflow-y: auto; }
   .spf-flat h1 { font-size: 30px; margin-bottom: 4px; }
   .spf-flat p { margin: 0 0 18px; color: var(--text-muted); }
-  .spf-flat h2 { font-size: 15px; margin: 22px 0 8px; color: var(--text-muted); font-weight: 600; }
   .spf-card { border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); padding: 0 18px; }
   .spf-card .spf-ctl:first-child { border-top: 0; }
-  .spf-line { display: flex; justify-content: space-between; align-items: center; min-height: 54px; border-top: 1px solid var(--border); } .spf-line:first-child { border-top: 0; } .spf-line span { color: var(--text-muted); }
   .spf [hidden] { display: none; }
   .spf-pose { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-radius: 22px; background: var(--text); color: var(--bg); font: 600 14px var(--font-ui); cursor: pointer; z-index: 3; }
   .spf-pose.is-flat { top: auto; bottom: 14px; transform: none; }
@@ -47,7 +47,7 @@
 <!-- handfeel:component:start -->
 <main class="spf">
   <div id="half">
-    <section class="spf-up" aria-label="How your timetable looks now"><div class="spf-day">Your timetable <span id="week"></span></div><div class="spf-grid" id="grid"></div></section>
+    <section class="spf-up" aria-label="How your timetable looks now"><div class="spf-day">Your timetable <span class="spf-key" id="key"></span></div><div class="spf-grid" id="grid"></div></section>
     <section class="spf-down" id="down"></section>
     <div class="spf-crease" aria-hidden="true"></div>
   </div>
@@ -61,30 +61,37 @@
   const S = [
     { id: 'size', name: 'Text size', opts: ['Small', 'Normal', 'Large'], v: 1 },
     { id: 'days', name: 'Days shown', opts: ['1 day', '3 days', '5 days'], v: 1 },
-    { id: 'colour', name: 'Colour shows', opts: ['Teacher', 'Room', 'Instrument'], v: 1 },
+    { id: 'colour', name: 'Colour shows', short: 'colour', opts: ['Teacher', 'Room', 'Instrument'], v: 1 },
     { id: 'pupil', name: 'Pupils’ names', opts: ['Full name', 'First name'], v: 0 },
   ];
   const start = () => S.map((s) => s.v);
   const D = ['Mon 15', 'Tue 16', 'Wed 17', 'Thu 18', 'Fri 19'];
-  const L = [['9:00', 'Emma Taylor', 'Piano', 0, 'Room 1', 0], ['9:30', 'Noah Fischer', 'Violin', 1, 'Room 2', 1], ['10:15', 'Olivia Martin-Hughes', 'Piano', 0, 'Room 1', 0], ['11:00', 'Liam Chen', 'Guitar', 2, 'Room 3', 2], ['14:00', 'Mia Kowalski', 'Violin', 1, 'Room 2', 0], ['15:30', 'Jack Wilson', 'Drums', 3, 'Room 3', 1], ['16:15', 'Ava Brown', 'Guitar', 2, 'Room 1', 2]];
+  // The lessons of each day: time, pupil, teacher, room, instrument. Settings change how they look, never which they are.
+  const K = [['Ines', 'Karl', 'Rosa'], ['Room 1', 'Room 2', 'Room 3'], ['Piano', 'Violin', 'Guitar', 'Drums']];
+  const L = [
+    [['9:00', 'Emma Taylor', 0, 0, 0], ['9:30', 'Olivia Martin-Hughes', 1, 1, 1], ['10:15', 'Mia Kowalski', 0, 0, 0], ['11:00', 'Ava Brown', 2, 2, 2], ['14:00', 'Noah Fischer', 1, 1, 1], ['15:30', 'Liam Chen', 1, 2, 3]],
+    [['9:00', 'Ava Brown', 2, 0, 2], ['11:00', 'Jack Wilson', 1, 2, 3], ['14:00', 'Emma Taylor', 0, 0, 0], ['15:30', 'Olivia Martin-Hughes', 1, 1, 1], ['16:15', 'Mia Kowalski', 0, 0, 0]],
+    [['9:00', 'Jack Wilson', 1, 2, 3], ['9:30', 'Emma Taylor', 0, 0, 0], ['10:15', 'Noah Fischer', 1, 1, 1], ['11:00', 'Mia Kowalski', 0, 0, 0], ['14:00', 'Ava Brown', 2, 0, 2], ['16:15', 'Liam Chen', 1, 2, 3]],
+    [['10:15', 'Noah Fischer', 1, 1, 1], ['11:00', 'Liam Chen', 1, 2, 3], ['14:00', 'Jack Wilson', 2, 2, 2], ['15:30', 'Emma Taylor', 0, 0, 0]],
+    [['9:00', 'Liam Chen', 1, 2, 3], ['9:30', 'Jack Wilson', 2, 0, 2], ['11:00', 'Olivia Martin-Hughes', 1, 1, 1], ['15:30', 'Ava Brown', 2, 2, 2], ['16:15', 'Noah Fischer', 1, 1, 1]],
+  ];
   const C = ['--c1', '--c2', '--c6', '--c5'];
   let last = null, flat = false;
   function look() {
     const [size, days, col, nm] = start(), n = [1, 3, 5][days];
     $('grid').style.setProperty('--n', n); $('grid').style.setProperty('--z', [1, 1.2, 1.5][size]);
-    $('week').textContent = n === 1 ? 'Tuesday 16 March' : `${n} days`;
+    $('key').innerHTML = K[col].map((k, i) => `<span><i style="--k:var(${C[i]})"></i>${k}</span>`).join('');
     const fit = [6, 5, 4][size];
-    $('grid').innerHTML = D.slice(n === 1 ? 1 : 0, n === 1 ? 2 : n).map((d, i) => `<div class="spf-col"><b>${d}</b>${Array.from({ length: fit }, (_, j) => { const a = L[(i * 3 + j) % 7], b = L[(i * 5 + j * 2) % 7]; return [a[0], b[1], ...a.slice(2)]; }).sort((a, b) => parseFloat(a[0].replace(':', '.')) - parseFloat(b[0].replace(':', '.'))).map((l) => {
-      const k = C[col === 0 ? l[5] : col === 1 ? +l[4].slice(-1) - 1 : l[3]], who = nm ? l[1].split(' ')[0] : l[1];
-      return `<div class="spf-les" style="--k:var(${k})"><b>${who}</b><i>${l[0]} ${n === 5 ? '' : col === 0 ? ['Ines', 'Karl', 'Rosa'][l[5]] : col === 1 ? l[4] : l[2]}</i></div>`;
-    }).join('')}</div>`).join('');
+    $('grid').innerHTML = D.map((d, i) => [d, L[i]]).slice(n === 1 ? 1 : 0, n === 1 ? 2 : n).map(([d, all]) => `<div class="spf-col"><b>${d}</b>${all.slice(0, fit).map((l) =>
+      `<div class="spf-les" style="--k:var(${C[l[2 + col]]})"><b>${nm ? l[1].split(' ')[0] : l[1]}</b><i>${l[0]} ${n === 5 ? '' : K[col][l[2 + col]]}</i></div>`).join('')}${all.length > fit ? `<div class="spf-rest">${all.length - fit} more</div>` : ''}</div>`).join('');
   }
   const ctl = (s) => `<div class="spf-ctl"><span id="l-${s.id}">${s.name}</span><div class="spf-seg" role="radiogroup" aria-labelledby="l-${s.id}">${s.opts.map((o, i) => `<button type="button" role="radio" aria-checked="${i === s.v}" tabindex="${i === s.v ? 0 : -1}" data-s="${s.id}" data-i="${i}">${o}</button>`).join('')}</div></div>`;
-  const undo = () => `<button type="button" class="spf-undo" data-undo ${last ? '' : 'hidden'}>Undo</button>`;
+  const undo = () => `<button type="button" class="spf-undo" data-undo ${last ? '' : 'hidden'}>Undo ${last ? last[0].short || last[0].name.toLowerCase() : ''}</button>`;
   function draw() {
     $('half').hidden = flat; $('flat').hidden = !flat;
     $('pose').textContent = flat ? 'Fold halfway' : 'Lay flat'; $('pose').classList.toggle('is-flat', flat);
-    if (flat) $('flat').innerHTML = `<h1>How it looks${undo()}</h1><p>Only for you. Fold the phone halfway to see each change on your timetable.</p><div class="spf-card">${S.map(ctl).join('')}</div><h2>Also in Settings</h2><div class="spf-card"><div class="spf-line">Lessons <span>30 minutes, 8 am to 8 pm</span></div><div class="spf-line">Reminders <span>10 minutes before</span></div></div>`;
+    $(flat ? 'down' : 'flat').innerHTML = ''; // only one set of choices exists at a time
+    if (flat) $('flat').innerHTML = `<h1>How it looks${undo()}</h1><p>Only for you. Fold the phone halfway to see each change on your timetable.</p><div class="spf-card">${S.map(ctl).join('')}</div>`;
     else { $('down').innerHTML = `<h1>How it looks${undo()}</h1>${S.map(ctl).join('')}`; look(); }
   }
   function set(id, i, focus = true) {
@@ -103,9 +110,9 @@
     if (b && u) { e.preventDefault(); const i = S.findIndex((x) => x.id === b.dataset.s) + u; if (S[i]) document.querySelector(`[data-s="${S[i].id}"][aria-checked=true]`).focus({ preventScroll: true }); return; }
     if (e.key === 'f') $('pose').click();
   });
-  $('pose').onclick = () => { flat = !flat; draw(); hf.announce(flat ? 'Flat. The whole settings page' : 'Half open. Your timetable is on the upper half'); };
+  $('pose').onclick = () => { const at = document.activeElement?.dataset?.s; flat = !flat; draw(); if (at) document.querySelector(`[data-s="${at}"][aria-checked=true]`).focus({ preventScroll: true }); hf.announce(flat ? 'Flat. One settings page' : 'Half open. Your timetable is on the upper half'); };
   draw();
-  if (hf.preview) { $('pose').hidden = true; let k = 0; const demo = [['size', 2], ['colour', 2], ['days', 0], ['size', 1], ['days', 1], ['colour', 1]]; setInterval(() => { if (!hf.paused) set(...demo[k++ % demo.length], false); }, 2200); }
+  if (hf.preview) { $('pose').hidden = true; let k = 0; const demo = [['size', 2], ['colour', 2], ['days', 0], ['size', 1], ['days', 1], ['colour', 1]]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) set(...demo[k++ % demo.length], false); }, 2200); }
 })();
 </script>
 </body>

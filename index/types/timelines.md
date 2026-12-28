@@ -26,7 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Timeline with collapsed repeats | Hides noise, keeps problems | Hundreds a day | Newest first | Open a group | Very good | Medium: grouping rules |
 | Timeline with type tabs | Shows one kind in one press | 30 to 1,000 events | Newest first | Switch kind, jump to month | Good, tabs scroll sideways | Medium: keeping the place |
 | Horizontal timeline | Shows gaps between dates | Milestones, 3 to 15 per view | Left to right | Zoom, step through | Weak: dots without labels | Large: labels must not collide |
-| Shared event across timelines | One event, no copies | Mail and calls about several records | Newest first | Follow links, refile | Works, half as many events | Large: links between records |
+| Shared event across timelines | One event, no copies | Mail and calls about several records | Newest first | Follow links, refile | Works, fewer events per screen | Large: links between records |
 
 ## Options
 

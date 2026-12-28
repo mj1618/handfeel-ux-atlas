@@ -3,7 +3,7 @@
 
 The page's headings stay beside the text, and the one you are reading is marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.
@@ -84,6 +84,7 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 - [Guide split into pages](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/guide-in-pages.md): One part per page, with a list of parts on top and the next part named at the end.
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md): A row of section links stays at the top and marks the section in view.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
 
 ## Tested by agents, not by people
 

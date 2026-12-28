@@ -3,7 +3,7 @@
 
 Grey bars in the shape of the content, until the content takes their place.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: The first opening of a page, table, list or card with a known layout

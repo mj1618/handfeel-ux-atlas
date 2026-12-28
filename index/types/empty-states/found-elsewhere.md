@@ -4,7 +4,7 @@
 Nothing in this list, but it says where matches are: archive, trash, another account.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists with an archive or trash, and people who work in more than one account
 - Avoid when: There is one account and no archive, or a filter in this list is the cause
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Archived and deleted products have a Restore button. A toast confirms it and offers Undo
 - Back returns to the list, the search and the row that was pressed
 - Nothing anywhere: if a word one or two letters away exists in one of the places, "Search for “corduroy”" comes first. Then "Add “velvet”", which opens the form with the name filled in
+- For 400 ms after a place opens, a product is restored or Back is pressed, a second press on Restore or Back is ignored. A double press must not hit the row that moves up
 
 ## States
 
@@ -91,3 +92,12 @@ The rows take the full width and are at least 56 px high. The way back stays und
 - [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+
+## Tested by agents, not by people
+
+- Feel: It answers "but I know we had it". The place, the number and the date are there before anything is pressed.
+- Reached 8 of 8 goals, 0.8 presses on average, ease 7 of 7
+- Easy: One press to the matches, with the search kept; Always clear which account is open, and how to get back; A misspelt word gets one suggestion that has matches; The add form has the searched word filled in
+- Hard: With matches in four places, the fourth is behind "Show 1 more place"; The matches themselves are only visible after opening a place; The rows come about half a second after the title in this demo, later on a slow server
+- Still open: The demo runs all searches in the page. The time and the check of rights on a real server were not tested
+- Verdict: ship

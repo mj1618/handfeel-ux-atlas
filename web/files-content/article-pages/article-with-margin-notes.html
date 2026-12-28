@@ -63,6 +63,10 @@
     .notes .back, .foot a { padding: 10px 0; } .notes .back { display: inline; } .ref { padding: 15px 14px; margin: 0 -12px 0 -13px; }
   }
   @media print { .site, .skip, .acts, .more, .foot, .back { display: none !important; } .art { max-width: none; padding: 0; } .text { font-size: 11.5pt; } figure, table, blockquote { break-inside: avoid; } h2 { break-after: avoid; } }
+  /* Each part has its own address: a quiet button beside the heading copies it. Always there on a touch screen. */
+  .hd { display: flex; align-items: center; gap: 6px; margin: 46px 0 14px; } .text .hd h2 { margin: 0; min-width: 0; } .hd button { flex: none; color: var(--text-muted); opacity: 0; } .hd:hover button, .hd button:focus-visible { opacity: 1; }
+  @media (max-width: 860px), (hover: none) { .hd { margin: 40px 0 12px; } .hd button { width: 44px; height: 44px; margin-block: -8px; opacity: 1; } }
+  @media print { .hd button { display: none; } }
   /* The picture: flat shapes in the theme's own colours */
   .pic { --sky: color-mix(in oklab, var(--c1) 13%, var(--surface)); display: block; width: 100%; height: 100%; background: var(--sky); }
   .pic path, .pic circle { stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -86,7 +90,7 @@
   .is-beside figure.small.mg { padding: 0; margin-left: 0; width: 200px; } .is-beside figcaption.mg { padding: 0; margin-left: 0; }
   /* No room, or notes put away: the note opens under its paragraph */
   .is-inline .note { display: none; margin: -.4em 0 1.1em; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font-size: 15px; } .is-inline li .note { margin: .4em 0 .6em; } .is-inline .note.is-open { display: flex; } .is-inline figure.small { max-width: 260px; }
-  @media (max-width: 860px) { .top, .text { max-width: 660px; margin-inline: auto; } .switch { display: none; } button.ref { padding-inline: 14px; margin: -15px -12px -15px -13px; } }
+  @media (max-width: 860px) { .top, .text { max-width: 660px; margin-inline: auto; } .switch { display: none; } .hero { margin-inline: 0; } .hero .frame { border-radius: var(--r-md); } .text .hero figcaption { padding: 0; } button.ref { padding-inline: 14px; margin: -15px -12px -15px -13px; } }
   @media print { .switch { display: none; } .mg { position: static !important; width: auto !important; } .is-inline .note { display: flex; } }
 </style>
 </head>
@@ -176,7 +180,7 @@
 <li><b>Show the delivery date at the checkout.</b> Move it as soon as you fall behind, not after the truck has left.</li>
 </ol>
 </section>
-<section aria-labelledby="other-busy-days"><h2 id="other-busy-days" tabindex="-1">How it compares</h2>
+<section aria-labelledby="other-busy-days"><h2 id="other-busy-days" tabindex="-1">Other busy days</h2>
 <p>Monday was the busiest day the shop has ever had. On Black Friday, four weeks earlier, it sent 5,400 orders and the truck was only 40 minutes <span class="nb">late,<button class="ref" type="button" id="r7" aria-controls="n7" aria-expanded="false" aria-label="Note 7">7</button></span> with the same people and the same belt.</p>
 <aside class="mg note" id="n7" data-for="r7" aria-label="Note 7"><b>7</b><span>For Black Friday the shop had booked a second truck in October. For the winter sale it had not.</span></aside>
 <div class="ui-tablewrap tw" role="region" aria-label="The four busiest days at Harrow Street" tabindex="0"><table class="ui-table ui-table--compact"><caption>The four busiest days at Harrow Street</caption><thead><tr><th scope="col">Day</th><th scope="col" class="is-num">Orders</th><th scope="col" class="is-num">Last truck</th></tr></thead><tbody><tr><th scope="row">28 December 2026, winter sale</th><td class="is-num">6,100</td><td class="is-num">8:05 pm</td></tr><tr><th scope="row">27 November 2026, Black Friday</th><td class="is-num">5,400</td><td class="is-num">5:40 pm</td></tr><tr><th scope="row">28 November 2025, Black Friday</th><td class="is-num">4,900</td><td class="is-num">6:10 pm</td></tr><tr><th scope="row">29 December 2025, winter sale</th><td class="is-num">3,800</td><td class="is-num">5:00 pm</td></tr></tbody></table></div>
@@ -251,16 +255,24 @@
   /* Glide when the target is near, jump when it is far or motion is not wanted */
   const goTo = (el, block = 'start') => { const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2; el.scrollIntoView({ block, behavior: far || calm() ? 'instant' : 'smooth' }); };
   document.addEventListener('click', (e) => {
-    const away = e.target.closest('[data-away]'), save = e.target.closest('[data-save]'), share = e.target.closest('[data-share]'), hash = e.target.closest('a[href^="#"]');
+    const away = e.target.closest('[data-away]'), save = e.target.closest('[data-save]'), share = e.target.closest('[data-share]'), hash = e.target.closest('a[href^="#"]'), part = e.target.closest('[data-part]');
     if (away) { e.preventDefault(); const name = ($('b', away) || away).textContent.trim(); if (away.closest('dialog')) ui.close('nav'); ui.toast('“' + name + '” would open here'); }
     else if (save) { const on = save.getAttribute('aria-pressed') !== 'true'; save.setAttribute('aria-pressed', on); $('span', save).textContent = on ? 'Saved' : 'Save'; }
     else if (share) { const said = $('span', share); navigator.clipboard?.writeText(location.href.split('#')[0]).catch(() => {}); said.textContent = 'Copied'; ui.say('Link copied'); clearTimeout(share.t); share.t = setTimeout(() => { said.textContent = 'Copy link'; }, 2000); }
+    else if (part) { navigator.clipboard?.writeText(location.href.split('#')[0] + '#' + part.dataset.part).catch(() => {}); ui.toast('Link to “' + document.getElementById(part.dataset.part).textContent + '” copied'); }
     else if (hash && !e.defaultPrevented) {
       const to = document.getElementById(hash.getAttribute('href').slice(1)); if (!to) return;
-      e.preventDefault(); goTo(to, /^[nr]\d/.test(to.id) ? 'center' : 'start');
+      e.preventDefault(); if (location.hash !== '#' + to.id) try { history.pushState(null, '', '#' + to.id); } catch {}
+      goTo(to, /^[nr]\d/.test(to.id) ? 'center' : 'start');
       $$('.is-here').forEach((n) => n.classList.remove('is-here')); if (/^n\d/.test(to.id)) to.classList.add('is-here');
       if (!to.matches('a, button, [tabindex]')) to.tabIndex = -1; to.focus({ preventScroll: true });
     }
+  });
+
+  /* A button beside each heading copies the address of that part */
+  $$('.text section > h2[tabindex]').forEach((h) => {
+    const box = document.createElement('div'); box.className = 'hd'; h.before(box); box.append(h);
+    box.insertAdjacentHTML('beforeend', '<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-part="' + h.id + '" data-ui-tip="Copy link to this part" aria-label="Copy link to: ' + ui.escape(h.textContent) + '"><i data-ui-icon="link sm"></i></button>');
   });
 
   /* Orders packed, planned and real, drawn to the width it has */

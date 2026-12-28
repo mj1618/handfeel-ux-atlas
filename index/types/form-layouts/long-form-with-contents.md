@@ -4,7 +4,7 @@
 One long page with a section menu that shows what is done and what is wrong.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records of 30 fields or more, filled in any order and over several visits
 - Avoid when: People need to be led, or later questions depend on earlier ones. Use steps
@@ -86,3 +86,12 @@ The contents become one line that stays at the top: "4 of 8, Content, 2 to fix".
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+
+## Tested by agents, not by people
+
+- Feel: Long, but never lost: the section menu says where you are, what is done and what is wrong.
+- Reached 8 of 10 goals, 3.5 presses on average, ease 4.9 of 7
+- Easy: Pressing a section with something to fix puts the cursor in the wrong field; Nothing has to be saved. The draft keeps up while typing; On a phone the menu is one line at the top
+- Hard: Send stops at each gap in turn: three presses for four missing answers; Opens as forty-three fields, a lot at first sight; No next step after sending
+- Still open: No way to start another from the sent form
+- Verdict: ship-with-caveats

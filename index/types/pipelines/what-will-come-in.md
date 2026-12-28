@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Only as good as the dates; Says little about what to do next; Goals have to be set by somebody
 - Seen in: Pipedrive, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-will-come-in.html (add `?state=dates-changed`, `?state=no-goal`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg)
 
 ## Anatomy
 
@@ -46,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates changed: line with the effect per month and Undo all
 - No goals set: the bar without a line, and what comes in if all are won
 - Month with nothing: No deals close here. Drag one in.
-- Goal reached: says so in place of the gap
+- Goal reached: says so in place of the gap. Nothing committed yet: only the goal
 
 ## Keyboard
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message requests: Fairlane Furniture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every conversation option ---- */
+  .talk { display: flex; flex-direction: column; height: 100dvh; min-width: 0; background: var(--surface); overflow: hidden; }
+  .talk__head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 60px; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); }
+  .talk__head h1, .talk__head h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .talk__name { flex: 1; min-width: 0; } .talk__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .grow { flex: 1; min-width: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .linky { min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .filecard { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 12px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .filecard:hover { background: var(--wash-1); } .filecard > .ui-icon { color: var(--text-muted); flex: none; } .filecard .ui-two > span { white-space: normal; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .talk__head { padding: 8px var(--sp-4); } .linky { min-height: 36px; } }
+  .ui-toasts { inset: 68px var(--sp-5) auto auto; } @media (max-width: 860px) { .ui-toasts { inset: 68px var(--sp-4) auto; } } /* never over the box people write in */
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100dvh; background: var(--surface); } .two > * { min-width: 0; min-height: 0; }
+  .list { display: flex; flex-direction: column; border-right: 1px solid var(--line); } .list__in { flex: 1; overflow-y: auto; } .list .ui-tabs { margin: 0 var(--sp-4); } @media (min-width: 861px) { .ui-toasts { inset: auto auto var(--sp-5) var(--sp-5); } .ui-toasts .ui-toast { max-width: 300px; } }
+  .rowb { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; min-height: 68px; padding: 10px var(--sp-4); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .rowb:hover { background: var(--wash-1); } .rowb[aria-current="true"] { background: var(--wash-accent); } .rowb:focus-visible { outline-offset: -2px; } .rowb b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rowb small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rowb time { align-self: start; color: var(--text-muted); font-size: var(--fs-13); padding-top: 2px; }
+  .note { margin: 0; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ask { flex: 1; overflow-y: auto; } .ask__in { max-width: 680px; margin: 0 auto; padding: var(--sp-6) var(--sp-5); } .ask__who { display: flex; align-items: center; gap: 14px; margin-bottom: var(--sp-4); } .ask__who h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ask__who p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .facts { display: grid; gap: 8px; margin: 0 0 var(--sp-6); padding: 0; list-style: none; } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .facts .ui-icon { color: var(--text-muted); } .facts .is-warn .ui-icon { color: var(--warn); }
+  .talkin { display: flex; flex-direction: column; gap: 4px; } .talkin .ui-bubble { max-width: min(88%, 60ch); padding: 10px 14px; line-height: 22px; border-radius: 18px 18px 18px 5px; } .talkin .ui-bubble--me { border-radius: 18px 18px 5px 18px; } .talkin .ui-bubble p + p { margin-top: 8px; } .meta { margin: 2px 6px 10px; color: var(--text-muted); font-size: var(--fs-12); } .meta--me { align-self: flex-end; }
+  .held { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-height: 40px; margin: 2px 0; padding: 6px 14px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); color: var(--text-muted); font-size: var(--fs-13); } .dead { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .93em; } .talkin .filecard { width: fit-content; }
+  .choose { flex: none; border-top: 1px solid var(--line); background: var(--surface); padding: var(--sp-4) var(--sp-5); } .choose > * { max-width: 640px; margin-inline: auto; } .choose h3 { margin: 0 auto; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .choose p { margin-block: 2px 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .choose__b { display: flex; flex-wrap: wrap; gap: 8px; } .choose__b .is-end { margin-left: auto; }
+  .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .only-phone { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .list { border: 0; } .two[data-show="list"] > .talk, .two[data-show="one"] > .list { display: none; } .only-phone { display: inline-flex; } .rowb[aria-current="true"] { background: none; } .two > .talk .talk__head { padding-left: var(--sp-2); } .ask__in { padding: var(--sp-4); } .choose { padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); } .choose__b .ui-btn { flex: 1; } .choose__b .is-end { flex: 1 0 100%; margin: 0; } }
+  @media (min-width: 861px) { .two > .talk .talk__head { display: none; } }
+</style>
+</head>
+<body>
+<div class="two" id="two" data-show="list">
+<section class="list" aria-label="Messages">
+  <header class="talk__head" style="border:0;padding-inline:var(--sp-4)"><div class="talk__name"><h1>Messages</h1></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Messages" id="tabs"><button class="ui-tab" role="tab" data-value="chats">Chats <span class="ui-tab__n" id="n-chats"></span></button><button class="ui-tab" role="tab" data-value="requests" aria-selected="true">Requests <span class="ui-tab__n" id="n-req"></span></button><button class="ui-tab" role="tab" data-value="decided">Decided <span class="ui-tab__n" id="n-dec"></span></button></div>
+  <div class="list__in" id="rows"></div>
+</section>
+<main class="talk"><header class="talk__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></button><div class="talk__name"><h2 id="top"></h2></div></header><div id="one" style="display:contents"></div></main>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="block" aria-label="Block and report"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="block-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0">New messages from this address are thrown away. They are not told.</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="rep" checked><span>Report as spam, with these messages</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="block">Block</button></div></dialog>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The same order in every option. You are Imogen Kerr. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day0 = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()), ago = (d) => Math.round((day0(now()) - day0(d)) / 864e5);
+const dayName = (d) => ['Today', 'Yesterday'][ago(d)] ?? `${WEEK[d.getDay()]} ${d.getDate()} ${MONTH[d.getMonth()]}`;
+const when = (d) => (ago(d) === 0 ? clock(d) : ago(d) < 7 ? `${WEEK[d.getDay()]}, ${clock(d)}` : `${d.getDate()} ${MONTH[d.getMonth()].slice(0, 3)}, ${clock(d)}`);
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Customer service', 1], malik: ['Malik Osei', 'Warehouse', 2], priya: ['Priya Raghunathan', 'Sales', 5], tom: ['Tom Halvorsen', 'Driver', 3],
+  dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 4], yuki: ['Yuki Tanabe', 'Accounts', 6], rosa: ['Rosa Almeida', 'Warehouse', 3], sam: ['Sam Whitlock', 'Left the company', 0],
+  colleen: ['Colleen Marchetti', 'Bellbird Primary School', 4],
+};
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0];
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const fileCard = (f) => `<button type="button" class="filecard" data-do="file" data-name="${esc(f.n)}">${icon(/jpg|png/.test(f.n) ? 'image' : 'file')}<span class="ui-two"><span>${esc(f.n)}</span><small>${f.s}</small></span></button>`;
+
+/* ---- this option ---- */
+const at = (d, h, m) => new Date(2026, 11, d, h, m);
+let people = [
+  { id: 'nadia', name: 'Nadia Fournier', addr: 'nadia.fournier@lakeviewcollege.example', c: 5, at: at(28, 11, 40), from: 'Wrote through the contact form on your website', facts: [['briefcase', 'Works at Lakeview College, says her address'], ['users', 'Colleen Marchetti at Bellbird Primary School knows her, says the message']],
+    msgs: [['text', 'Hello, Colleen from Bellbird Primary School gave me your name. She told me about the 120 chairs you deliver to her on Monday 11 January.'], ['text', 'We need 80 of the same ones in March. Could you send me a quote? A photo of our hall is attached.'], ['photo', 'hall.jpg']] },
+  { id: 'kyle', name: 'Kyle at BestLeads', addr: 'kyle@bestleads-now.example', c: 3, at: at(28, 8, 5), from: 'Wrote to your work address', warn: 'Sent the same text to 6 people at Fairlane Furniture', facts: [['link', 'The message has a link']],
+    msgs: [['text', 'Hi Imogen! Quick question: who looks after sales at Fairlane Furniture? We bring companies like yours 50 new customers a month.'], ['link', 'Pick a time here: ', 'bestleads-now.example/call?id=88213']] },
+  { id: 'number', name: '0491 570 156', addr: 'No name, a mobile number', c: 0, at: at(27, 17, 22), from: 'Sent a text message to your work number', facts: [['help', 'Not in your contacts, and never called before']],
+    msgs: [['text', 'Hi, this is Aldo, I drive the truck for Harcourt Legal tomorrow. Is there a code for the yard?']] },
+], decided = [{ id: 'old1', name: 'Marta Lindqvist', addr: 'marta@lindqvistevents.example', c: 6, at: at(18, 9, 30), yes: true, msgs: [['text', 'Do you rent chairs for a weekend as well?']] }, { id: 'old2', name: 'Prize Office', addr: 'win@prize-office.example', c: 0, at: at(11, 6, 2), blocked: true, msgs: [['text', 'You have been chosen. Answer today.']] }];
+const chats = [{ id: 'colleen', name: full('colleen'), addr: 'Bellbird Primary School', c: 4, at: at(28, 11, 12), msgs: [['text', 'Can we move the delivery to Monday 11 January, 7:30 am?']] }, { id: 'malik', name: full('malik'), addr: 'Warehouse', c: 2, at: at(28, 14, 32), msgs: [['text', 'Their gate is 2.6 m high. Shall I plan the small truck?']] }, { id: 'tom', name: full('tom'), addr: 'Driver', c: 3, at: at(28, 14, 10), msgs: [['text', 'I plan the route at 4 pm today.']] }];
+let tab = 'requests', cur = 'nadia'; const lists = { chats: () => chats.sort((a, b) => b.at - a.at), requests: () => people, decided: () => decided.sort((a, b) => b.at - a.at) }, find = (id) => [...people, ...decided, ...chats].find((p) => p.id === id);
+const pic = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${/^\d/.test(p.name) ? icon('phone', 'sm') : esc(p.name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span>`, call = (p) => (/^\d/.test(p.name) ? 'this number' : p.name.split(' ')[0]), Call = (p) => call(p).replace(/^t/, 'T');
+const lastOf = (p) => { const m = p.msgs.at(-1); return m[0] === 'photo' ? 'Photo' : (m[0] === 'me' ? 'You: ' : '') + m[1]; }, says = (p) => (p.blocked ? 'Blocked' : p.yes ? 'Accepted' : 'Declined');
+function rows() {
+  $('#n-chats').textContent = chats.length; $('#n-req').textContent = people.length; $('#n-dec').textContent = decided.length; const l = lists[tab]();
+  $('#rows').innerHTML = (tab === 'requests' && l.length ? '<p class="note">People who write to you for the first time. They cannot see that you read it.</p>' : tab === 'decided' ? '<p class="note">Your answers, one for each person. You can change them here.</p>' : '') + (l.map((p) => `<button type="button" class="rowb" data-p="${p.id}"${p.id === cur ? ' aria-current="true"' : ''}>${pic(p)}<span class="grow"><b>${esc(p.name)}</b><small>${tab === 'decided' ? says(p) : esc(tab === 'requests' ? p.msgs[0][1] : lastOf(p))}</small></span><time>${ago(p.at) ? (ago(p.at) === 1 ? 'Yesterday' : `${p.at.getDate()} Dec`) : clock(p.at)}</time></button>`).join('') || '<div class="ui-empty"><h3>No requests</h3><p>When somebody writes to you for the first time, the message waits here.</p></div>');
+}
+/* before you decide: no pictures are loaded, links are only text, and they do not see that you read it */
+function part(m, safe) {
+  const [k, t, x] = m; if (k === 'me') return `<div class="ui-bubble ui-bubble--me"><p>${esc(t)}</p></div>`; if (k === 'photo') return safe ? fileCard({ n: t, s: '1.4 MB' }) : `<span class="held">${icon('image', 'sm')}Photo, not loaded until you accept</span>`;
+  if (k === 'link') return `<div class="ui-bubble"><p>${esc(t)}${safe ? `<a class="ui-link" href="#link">${esc(x)}</a>` : `<span class="dead">${esc(x)}</span>`}</p></div>`; return `<div class="ui-bubble"><p>${esc(t).replace(/(\d) (am|pm|m)\b/g, '$1\u00a0$2')}</p></div>`;
+}
+function one(focus) {
+  const p = find(cur), box = $('#one'); $('#top').textContent = p?.name ?? '';
+  if (!p) { box.innerHTML = `<div class="ui-empty" style="margin:auto"><i data-ui-art="done"></i><h3 tabindex="-1">Nobody is waiting</h3><p>New people show up under Requests. Everybody you accepted is under Chats.</p></div>`; ui.enhance(box); if (focus) $('h3', box).focus({ focusVisible: false }); return; }
+  const wait = people.includes(p), ok = p.yes || chats.includes(p), ms = p.msgs.filter((m) => m[0] !== 'me');
+  box.innerHTML = `<div class="ask" tabindex="0" role="region" aria-label="Message from ${esc(p.name)}"><div class="ask__in"><div class="ask__who">${pic(p, 'ui-avatar--lg')}<div><h2 tabindex="-1">${esc(p.name)}</h2><p>${esc(p.addr)}</p></div></div>
+    ${wait ? `<ul class="facts">${p.warn ? `<li class="is-warn">${icon('alert')}<span>${p.warn}</span></li>` : ''}<li>${icon('info')}<span>${p.from}</span></li>${p.facts.map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul>` : ''}
+    <div class="talkin">${p.msgs.map((m) => part(m, ok)).join('')}<span class="meta${p.msgs.at(-1)[0] === 'me' ? ' meta--me' : ''}">${p.sentAt ? `${clock(p.sentAt)}, sent` : when(p.at)}</span></div></div></div>
+    <div class="choose">${wait ? `<h3>Let ${esc(call(p))} write to you?</h3><p>${esc(Call(p))} does not see your answer. It counts for later messages too.</p><div class="choose__b"><button class="ui-btn ui-btn--primary" data-go="yes">Accept</button><button class="ui-btn" data-go="no">Decline</button><button class="ui-btn ui-btn--danger-quiet is-end" data-go="block">Block and report</button></div>`
+      : ok ? `<form class="say"><input class="ui-input" aria-label="Write to ${esc(call(p))}" placeholder="Write to ${esc(call(p))}" autocomplete="off"><button class="ui-btn ui-btn--primary">Send</button></form>${decided.includes(p) ? `<div style="margin-top:6px"><button type="button" class="linky" data-go="back">Do not accept any more</button></div>` : ''}`
+        : `<h3>${p.blocked ? `You blocked ${esc(call(p))}` : `You declined ${esc(call(p))}`}</h3><p>${p.blocked ? 'New messages are thrown away.' : 'New messages stay here and you do not hear about them.'}</p><div class="choose__b"><button class="ui-btn" data-go="yes">${p.blocked ? 'Unblock and accept' : 'Accept after all'}</button></div>`}</div>`;
+  ui.enhance(box); if (focus) $('h2', box).focus({ focusVisible: false, preventScroll: true });
+  const f = $('.say', box); if (f) f.onsubmit = (e) => { e.preventDefault(); const t = $('input', f).value.trim(); if (!t) return; p.msgs.push(['me', t]); p.sentAt = now(); p.at = now(); rows(); one(); $('.say input').focus(); $('.ask').scrollTop = 1e5; };
+}
+function decide(p, what) {
+  const i = people.indexOf(p), was = { yes: p.yes, blocked: p.blocked, tab, chats: [...chats], people: [...people], decided: [...decided] };
+  p.yes = what === 'yes'; p.blocked = what === 'block'; if (i >= 0) { people.splice(i, 1); decided.push(p); } const c = chats.indexOf(p); if (p.yes && c < 0) chats.push(p); if (!p.yes && c >= 0) chats.splice(c, 1);
+  if (what === 'yes') { one(); $('.say input').focus(); } else if (i >= 0) { cur = (people[i] ?? people[i - 1])?.id ?? null; one(true); if (phone()) { $('#two').dataset.show = 'list'; } } else one(true);
+  rows(); if (phone() && what !== 'yes') ($('#rows .rowb') ?? $('#tabs button')).focus();
+  ui.toast({ yes: `${p.name} is in your chats now`, no: `${p.name} declined`, block: `${p.name} blocked`, back: `${p.name} declined` }[what], { kind: what === 'yes' ? 'good' : undefined, action: 'Undo', onAction() { p.yes = was.yes; p.blocked = was.blocked; chats.splice(0, 99, ...was.chats); people = was.people; decided = was.decided; cur = p.id; tab = was.tab; pick(); rows(); one(true); } });
+}
+const phone = () => matchMedia('(max-width: 860px)').matches; let asked = null;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go], [data-p]'); if (b) { if (b.dataset.p) { cur = b.dataset.p; rows(); $('#two').dataset.show = 'one'; one(phone()); if (!phone()) $(`[data-p="${cur}"]`).focus(); return; } const p = find(cur); if (b.dataset.go === 'block') { asked = p; $('#block-t').textContent = `Block ${call(p)}?`; ui.open('block', b); } else decide(p, b.dataset.go); } if (e.target.closest('[data-do="file"]')) ui.toast('hall.jpg is downloading'); });
+$('#block').addEventListener('close', (e) => { if (e.target.returnValue === 'block') decide(asked, 'block'); });
+$('#back').onclick = () => { $('#two').dataset.show = 'list'; ($(`[data-p="${cur}"]`) ?? $('#rows .rowb') ?? $('#tabs button')).focus(); };
+const pick = () => $$('#tabs [role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.value === tab)));
+$('#tabs').addEventListener('ui:change', (e) => { const v = e.detail?.value; if (!v || v === tab) return; tab = v; cur = lists[tab]()[0]?.id ?? null; rows(); one(); });
+if (ui.state === 'accepted' || ui.state === 'declined') { const p = people.shift(); decided.push(p); if (ui.state === 'accepted') { p.yes = true; chats.push(p); tab = 'chats'; } else tab = 'decided'; $('#two').dataset.show = 'one'; }
+if (ui.state === 'reading') $('#two').dataset.show = 'one';
+if (ui.state === 'none') { people = []; cur = null; }
+pick(); rows(); one();
+</script>
+</body>
+</html>

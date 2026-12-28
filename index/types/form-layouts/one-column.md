@@ -4,7 +4,7 @@
 All fields stand one below the other, with the button at the end.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most forms of up to about 15 fields, for new records and for changes
 - Avoid when: Trained people type in dozens of records a day, or the form has 30 fields or more
@@ -91,3 +91,11 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to work out. Top to bottom, one button at the end, and the answer page says what was saved.
+- Reached 10 of 10 goals, 4 presses on average, ease 6.4 of 7
+- Easy: One order for reading, Tab and thumb, the same at both widths; Every missing answer gets its message, and the cursor stands in the first; After saving, the record is shown with a way to change it or add another
+- Hard: The end of the form and its button are out of view at 1280 x 800 and on a phone; Eight presses for a full record, twice as many as the quick window
+- Verdict: ship

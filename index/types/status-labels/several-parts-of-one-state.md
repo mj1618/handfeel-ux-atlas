@@ -77,6 +77,7 @@ The badge goes under the name across the full width, two equal halves of 44 px. 
 
 - [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
 - [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 
 ## Tested by agents, not by people
 

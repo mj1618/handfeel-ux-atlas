@@ -16,8 +16,10 @@
   .spk h1 { margin: 0 0 8px; font-size: calc(46px * var(--zz, 1)); line-height: 1.08; letter-spacing: -.02em; } .spk p { margin: 0 0 24px; color: var(--text-muted); }
   .spk-go { display: grid; gap: 14px; }
   .spk-go button { min-height: 92px; padding: 10px 28px; border-radius: 20px; text-align: left; font-weight: 650; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); }
+  .spk-go button { display: flex; justify-content: space-between; align-items: center; } .spk-go button[aria-pressed=true]::after { content: '✓' / ''; }
   .spk-go button:first-child { background: var(--accent); color: var(--on-accent); box-shadow: none; }
-  .spk-bar { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 18px 48px 28px; font-size: 24px; }
+  .spk-bar { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 18px 48px 28px; font-size: min(30px, calc(24px * var(--z, 1))); line-height: 1.15; }
+  .spk-bar small { display: block; margin-top: 2px; font-size: 22px; font-weight: 500; }
   .spk-bar button { min-height: 76px; padding: 0 28px; border-radius: 38px; font-weight: 650; background: var(--surface); box-shadow: inset 0 0 0 3px var(--text); }
   .spk-set { padding: 22px 48px 6px; border-top: 3px solid var(--text); background: var(--surface); font-size: 24px; }
   .spk-set h2 { margin: 0; font-size: 30px; } .spk-set > p { margin: 2px 0 12px; font-size: 21px; }
@@ -36,27 +38,28 @@
   <section class="spk-top"><h1 id="t"></h1><p id="s"></p><div class="spk-go" id="go"></div></section>
   <section class="spk-set" id="set" hidden aria-labelledby="sh"><h2 id="sh"></h2><p id="sp"></p><div id="rows"></div></section>
   <div class="spk-bar"><button type="button" id="open" aria-controls="set"></button><button type="button" id="fin"></button></div>
-  <div class="spk-ask" id="ask" hidden><div role="alertdialog" aria-labelledby="ah" aria-describedby="ap"><h2 id="ah"></h2><p id="ap"></p><button type="button" id="stay"></button></div></div>
+  <div class="spk-ask" id="ask" hidden><div role="alertdialog" aria-modal="true" aria-labelledby="ah" aria-describedby="ap"><h2 id="ah"></h2><p id="ap"></p><button type="button" id="stay"></button></div></div>
 </main>
 <!-- handfeel:component:end -->
 <script>
 (() => {
   const $ = (id) => document.getElementById(id), root = $('root');
   const W = {
-    en: { t: 'Welcome to Hornbeam', s: 'What would you like to do?', go: ['Check in for a lesson', 'Find a room', 'Pay an invoice'], open: 'Text, colour, sound', close: 'Close', fin: 'Finish', sh: 'Make this screen easier', sp: 'Only for you. It goes back when you finish.', lang: 'Language', size: 'Text size', con: 'Colours', snd: 'Read aloud', con2: ['Normal', 'High contrast'], snd2: ['Off', 'On'], size2: ['Normal text', 'Large text', 'Very large text'], ah: 'Are you still there?', ap: (n) => `This screen starts again in ${n} seconds.`, stay: 'I am still here', reset: 'Everything is back to normal', done: (x) => `You chose: ${x}. Please go on at the desk.` },
-    es: { t: 'Bienvenidos a Hornbeam', s: '¿Qué desea hacer?', go: ['Registrar mi llegada', 'Buscar una sala', 'Pagar una factura'], open: 'Texto, color, sonido', close: 'Cerrar', fin: 'Terminar', sh: 'Pantalla más fácil', sp: 'Solo para usted, hasta que termine.', lang: 'Idioma', size: 'Texto', con: 'Colores', snd: 'Leer en voz alta', con2: ['Normales', 'Alto contraste'], snd2: ['No', 'Sí'], size2: ['Texto normal', 'Texto grande', 'Texto muy grande'], ah: '¿Sigue ahí?', ap: (n) => `La pantalla empieza de nuevo en ${n} segundos.`, stay: 'Sigo aquí', reset: 'Todo vuelve a lo normal', done: (x) => `Ha elegido: ${x}. Continúe en la recepción.` },
-    fr: { t: 'Bienvenue chez Hornbeam', s: 'Que souhaitez-vous faire ?', go: ['Signaler mon arrivée', 'Trouver une salle', 'Payer une facture'], open: 'Texte, couleur, son', close: 'Fermer', fin: 'Terminer', sh: 'Un écran plus facile', sp: 'Pour vous seulement, jusqu’à la fin.', lang: 'Langue', size: 'Texte', con: 'Couleurs', snd: 'Lire à voix haute', con2: ['Normales', 'Contraste élevé'], snd2: ['Non', 'Oui'], size2: ['Texte normal', 'Grand texte', 'Très grand texte'], ah: 'Êtes-vous toujours là ?', ap: (n) => `L’écran recommence dans ${n} secondes.`, stay: 'Je suis là', reset: 'Tout est revenu à la normale', done: (x) => `Votre choix : ${x}. Continuez à l’accueil.` },
+    en: { t: 'Hornbeam Music School', s: 'What would you like to do?', go: ['Check in for a lesson', 'Find a room', 'Pay an invoice'], open: 'Text, colour, sound', close: 'Close', fin: 'Finish', sh: 'Make this screen easier', sp: 'Only for you. It goes back when you finish.', lang: 'Language', size: 'Text size', con: 'Colours', snd: 'Read aloud', con2: ['Normal', 'High contrast'], snd2: ['Off', 'On'], size2: ['Normal text', 'Large text', 'Very large text'], ah: 'Are you still there?', ap: (n) => `This screen starts again in ${n} seconds.`, stay: 'I am still here', reset: 'Everything is back to normal', done: 'Please go to the desk.' },
+    es: { t: 'Hornbeam Music School', s: '¿Qué desea hacer?', go: ['Registrar mi llegada', 'Buscar una sala', 'Pagar una factura'], open: 'Texto, color, sonido', close: 'Cerrar', fin: 'Terminar', sh: 'Pantalla más fácil', sp: 'Solo para usted, hasta que termine.', lang: 'Idioma', size: 'Texto', con: 'Colores', snd: 'Leer en voz alta', con2: ['Normales', 'Alto contraste'], snd2: ['No', 'Sí'], size2: ['Texto normal', 'Texto grande', 'Texto muy grande'], ah: '¿Sigue ahí?', ap: (n) => `La pantalla empieza de nuevo en ${n} segundos.`, stay: 'Sigo aquí', reset: 'Todo vuelve a lo normal', done: 'Pase a la recepción.' },
+    fr: { t: 'Hornbeam Music School', s: 'Que souhaitez-vous faire ?', go: ['Signaler mon arrivée', 'Trouver une salle', 'Payer une facture'], open: 'Texte, couleur, son', close: 'Fermer', fin: 'Terminer', sh: 'Un écran plus facile', sp: 'Pour vous seulement, jusqu’à la fin.', lang: 'Langue', size: 'Texte', con: 'Couleurs', snd: 'Lire à voix haute', con2: ['Normales', 'Contraste élevé'], snd2: ['Non', 'Oui'], size2: ['Texte normal', 'Grand texte', 'Très grand texte'], ah: 'Êtes-vous toujours là ?', ap: (n) => `L’écran recommence dans ${n} secondes.`, stay: 'Je suis là', reset: 'Tout est revenu à la normale', done: 'Passez à l’accueil.' },
   };
   const fresh = () => ({ lang: 'en', size: 0, con: 0, snd: 0 });
-  let v = fresh(), open = false, idle = 0, left = 0, note = '';
+  let v = fresh(), open = false, idle = 0, left = 0, chosen = -1;
   function seg(id, label, opts) { return `<div class="spk-r"><span id="l-${id}">${label}</span><div class="spk-seg" role="radiogroup" aria-labelledby="l-${id}">${opts.map(([val, html, name, st]) => `<button type="button" role="radio" data-k="${id}" data-v="${val}" aria-checked="${v[id] === val}" tabindex="${v[id] === val ? 0 : -1}" ${name ? `aria-label="${name}"` : ''} ${st ? `style="${st}"` : ''} ${id === 'lang' ? `lang="${val}"` : ''}>${html}</button>`).join('')}</div></div>`; }
   function draw() {
     const w = W[v.lang]; root.lang = v.lang; root.classList.toggle('is-high', v.con === 1);
     root.style.setProperty('--z', [1, 1.25, 1.5][v.size]); root.style.setProperty('--zz', [1, 1.12, 1.2][v.size]);
-    $('t').textContent = w.t; $('s').textContent = note || w.s; $('go').innerHTML = w.go.map((g, i) => `<button type="button" data-g="${i}">${g}</button>`).join('');
-    $('set').hidden = !open; $('open').textContent = open ? w.close : w.open; $('open').setAttribute('aria-expanded', open); $('fin').textContent = w.fin;
+    $('t').textContent = w.t; $('s').textContent = chosen < 0 ? w.s : w.done; $('go').innerHTML = w.go.map((g, i) => `<button type="button" data-g="${i}" aria-pressed="${i === chosen}"><span>${g}</span></button>`).join('');
+    $('set').hidden = !open; $('open').innerHTML = open ? w.close : `${w.open}<small>${Object.entries({ en: 'English', es: 'Español', fr: 'Français' }).filter(([k]) => k !== v.lang).map(([k, n]) => `<span lang="${k}">${n}</span>`).join(' · ')}</small>`; // whoever cannot read the first line finds their own language in the second
+    $('open').setAttribute('aria-expanded', open); $('fin').textContent = w.fin;
     $('sh').textContent = w.sh; $('sp').textContent = w.sp;
-    $('rows').innerHTML = seg('lang', w.lang, [['en', 'English'], ['es', 'Español'], ['fr', 'Français']]) + seg('size', w.size, [0, 1, 2].map((i) => [i, 'A', w.size2[i], `font-size:${[22, 32, 44][i]}px`])) + seg('con', w.con, w.con2.map((c, i) => [i, c, '', i ? 'background:#000;color:#ffe500;box-shadow:inset 0 0 0 4px #ffe500' : ''])) + seg('snd', w.snd, w.snd2.map((c, i) => [i, c]));
+    $('rows').innerHTML = seg('lang', w.lang, [['en', 'English'], ['es', 'Español'], ['fr', 'Français']]) + seg('size', w.size, [0, 1, 2].map((i) => [i, 'A', w.size2[i], `font-size:${[22, 32, 44][i]}px`])) + seg('con', w.con, w.con2.map((c, i) => [i, c, '', i ? 'background:#000;color:#ffe500' : ''])) + seg('snd', w.snd, w.snd2.map((c, i) => [i, c]));
     if (v.con === 1) $('rows').querySelector('[data-k=con][data-v="1"]').style.cssText = 'background:#ffe500;color:#000';
     // Large text needs the room: with the panel open, the last tasks wait below it.
     const kids = [...$('go').children]; kids.forEach((k) => { k.hidden = false; }); const max = $('go').parentNode.getBoundingClientRect().bottom;
@@ -64,25 +67,27 @@
   }
   const say = (t) => { hf.announce(t); if (v.snd && !hf.preview && navigator.userActivation?.hasBeenActive && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = v.lang; speechSynthesis.speak(u); } };
   function pick(k, val) { v[k] = k === 'lang' ? val : +val; draw(); const b = $('rows').querySelector(`[data-k="${k}"][data-v="${val}"]`); if (!hf.preview) b.focus({ preventScroll: true }); say(b.getAttribute('aria-label') || b.textContent); }
-  function reset() { const w = W[v.lang]; if ('speechSynthesis' in window) speechSynthesis.cancel(); v = fresh(); open = false; note = ''; $('ask').hidden = true; left = 0; draw(); hf.announce(w.reset); if (!hf.preview) $('open').focus({ preventScroll: true }); }
+  function reset() { const w = W[v.lang]; if ('speechSynthesis' in window) speechSynthesis.cancel(); v = fresh(); open = false; chosen = -1; asking(false); draw(); hf.announce(w.reset); if (!hf.preview) $('open').focus({ preventScroll: true }); }
   $('rows').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k, b.dataset.v); };
-  $('go').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; note = W[v.lang].done(b.textContent); draw(); say(note); };
-  $('open').onclick = () => { open = !open; draw(); if (open) { say(W[v.lang].sh); if (!hf.preview) $('rows').querySelector('[aria-checked=true]').focus({ preventScroll: true }); } };
+  $('go').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; chosen = +b.dataset.g; draw(); if (!hf.preview) $('go').children[chosen].focus({ preventScroll: true }); say(`${W[v.lang].go[chosen]}. ${W[v.lang].done}`); };
+  function asking(on) { $('ask').hidden = !on; left = on ? 20 : 0; idle = 0; for (const el of root.children) if (el !== $('ask')) el.inert = on; }
+  $('open').onclick = () => { open = !open; draw(); if (!open) { if (!hf.preview) $('open').focus({ preventScroll: true }); } else { say(W[v.lang].sh); if (!hf.preview) $('rows').querySelector('[aria-checked=true]').focus({ preventScroll: true }); } };
   $('fin').onclick = reset;
-  $('stay').onclick = () => { $('ask').hidden = true; left = 0; idle = 0; $('open').focus({ preventScroll: true }); };
+  $('ask').onclick = () => { asking(false); // a tap anywhere is an answer
+    $('open').focus({ preventScroll: true }); };
   for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { idle = 0; }, true);
   addEventListener('keydown', (e) => {
     const b = e.target.closest?.('[data-k]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (b && d) { e.preventDefault(); const l = [...b.parentNode.children], n = l[(l.indexOf(b) + d + l.length) % l.length]; pick(n.dataset.k, n.dataset.v); }
-    if (e.key === 'Escape') { if (!$('ask').hidden) $('stay').click(); else if (open) $('open').click(); }
+    if (e.key === 'Escape') { if (!$('ask').hidden) $('ask').click(); else if (open) $('open').click(); }
   });
   setInterval(() => {
     if (hf.paused || hf.preview) return;
-    const touched = open || note || JSON.stringify(v) !== JSON.stringify(fresh()); if (!touched) return;
+    const touched = open || chosen >= 0 || JSON.stringify(v) !== JSON.stringify(fresh()); if (!touched) return;
     if (left) { left--; if (!left) return reset(); $('ap').textContent = W[v.lang].ap(left); return; }
-    if (++idle >= 40) { left = 20; const w = W[v.lang]; $('ah').textContent = w.ah; $('ap').textContent = w.ap(left); $('stay').textContent = w.stay; $('ask').hidden = false; $('stay').focus({ preventScroll: true }); }
+    if (++idle >= 40) { asking(true); const w = W[v.lang]; $('ah').textContent = w.ah; $('ap').textContent = w.ap(left); $('stay').textContent = w.stay; $('stay').focus({ preventScroll: true }); }
   }, 1000);
-  if (hf.preview) { open = true; v.size = 1; let k = 0; const steps = [['con', 1], ['size', 2], ['size', 1], ['con', 0]]; setInterval(() => { if (!hf.paused) pick(...steps[k++ % 4]); }, 2200); }
+  if (hf.preview) { open = true; v.size = 1; let k = 0; const steps = [['con', 1], ['size', 2], ['size', 1], ['con', 0]]; if (!hf.reducedMotion) setInterval(() => { if (!hf.paused) pick(...steps[k++ % 4]); }, 2200); }
   draw();
 })();
 </script>

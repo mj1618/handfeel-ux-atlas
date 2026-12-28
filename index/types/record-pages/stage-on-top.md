@@ -83,12 +83,13 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - phone: The same five cells across the top with the open step below, and the way on as a bar at the bottom.
 - watch: A ring with five parts, the name of the step and its first open need with one button.
 - kiosk: On a workshop wall: the steps as columns and the jobs moving through them, see the board.
-- desktop: All records at once: one column per step, and what a step needs is asked when a card is dropped.
+- desktop: All records at once: one column per step, and what a step needs is asked when a card is dropped. See [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 
 ## Also consider
 
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md): Six key details in a strip under the title. Click one to see more or change it.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 

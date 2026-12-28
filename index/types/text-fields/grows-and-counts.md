@@ -83,6 +83,7 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md): A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Textarea with templates](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md): Pick a ready-made text, then press Tab to jump from blank to blank.
+- [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 
 ## Tested by agents, not by people

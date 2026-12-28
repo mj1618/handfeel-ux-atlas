@@ -53,7 +53,7 @@
   #pop { width: 320px; } #pop .ui-stack { gap: var(--sp-3); } .days { display: flex; flex-wrap: wrap; gap: 6px; } .pick-list { max-height: 280px; overflow-y: auto; margin: 0 -8px -4px; }
   .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { color: var(--text); font-size: var(--fs-16); }
   @media (max-width: 860px) { .doc { padding: 32px 24px; } .kill { position: static; } }
-  @media (max-width: 640px) { main { padding: var(--sp-3) 0 0; background: var(--surface); } .ui-paper { box-shadow: none; border-radius: 0; } .doc { padding: 8px 16px 32px; } .ed, .ed.ed { min-height: 44px; } input.ed, textarea.ed { font-size: 16px; } textarea.ed { padding-block: 12px; } .tip { padding: 0 var(--sp-4); } .strip { margin-inline: var(--sp-4); } .bar { display: flex; padding-inline: var(--sp-4); } .top .d-only { display: none; } .doc__facts { align-items: center; gap: 0 var(--sp-4); } .doc__facts .ed, .doc__facts input.ed { margin-left: -6px; text-align: left; } .doc .ui-totals { align-items: center; } #pop { width: calc(100vw - 32px); } }
+  @media (max-width: 640px) { main { padding: var(--sp-3) 0 0; background: var(--surface); } .ui-paper { box-shadow: none; border-radius: 0; } .doc { padding: 8px 16px 32px; } .ed, .ed.ed { min-height: 44px; } input.ed, textarea.ed { font-size: 16px; } textarea.ed { padding-block: 12px; } .tip { padding: 0 var(--sp-4); } .strip { margin-inline: var(--sp-4); } .bar { display: flex; padding-inline: var(--sp-4); } .top .d-only { display: none; } .doc__facts { align-items: center; gap: 0 var(--sp-4); } .doc__facts .ed, .doc__facts input.ed { margin-left: -6px; text-align: left; font-size: 16px; } .doc .ui-totals { align-items: center; } #pop { width: calc(100vw - 32px); } }
 </style>
 </head>
 <body>
@@ -195,9 +195,9 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
     by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
     by('send-pdf').onclick = () => done('pdf');
     return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
-      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> for ${esc(c.name)}${s.due ? `, due ${day(i.due)}` : '. The deposit covers all of it'}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
       by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
-      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. ${s.due ? `Please pay by ${day(i.due)}.` : 'It is already paid in full.'}\n\n${US.name}`;
       ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
   }
   /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
@@ -224,7 +224,7 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
     by('s-done').onclick = () => { if (ok()) d.close(); };
     by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
     d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
-    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); const x = by(f ? 's-' + f.field : 's-' + field); x.focus(); x.select?.(); },
       picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
   }
   /* ---- this option: the page that will be sent is the form ---- */

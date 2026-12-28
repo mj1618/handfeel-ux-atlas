@@ -4,17 +4,18 @@
 Tell people why nothing is here, and what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list.
+7 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list, search other folders, found in archive, results in trash, search all accounts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If nothing has been added yet: **First-use empty state** (`first-use-one-step`). One sentence and one button. Build this for every list first.
 - If A search or filter hides everything: **No results state** (`nothing-matches`). The filters are the cause, so help people change them.
+- If the search may be right, but in the wrong place: **No results here, found elsewhere** (`found-elsewhere`). It names the archive, trash or other account that has the match.
 - If people start with a file, a template or nothing: **Empty state with starting options** (`pick-a-way-to-start`). Each group gets its own way in, with the time it takes.
 - If empty is the goal, as in an inbox or task list: **All caught up state** (`all-done`). It is good news. Say so and ask for nothing.
-- If A dashboard or report makes no sense when empty: **Sample data state** (`example-filled-in`). Sample data shows what it is for, if it is clearly marked.
-- If it is connected, but data has not arrived: **Waiting for data state** (`waiting-for-data`). People cannot tell "not yet" from "broken". Say which.
+- If A dashboard or report makes no sense when empty: **Sample data state** (`example-filled-in`). Marked sample data shows what the page is for.
+- If something is connected, but its data is not here yet: **Waiting for data state** (`waiting-for-data`). It says when to expect data, and a test shows that it works.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | First-use empty state | Nothing added yet | Add the first one | 2, with a short form | Yes | Little |
 | No results state | Search or filters too narrow | Remove one filter | 1 | No, suggestions instead | Medium: counts per filter |
 | Empty state with starting options | Nothing added yet | Import, template or scratch | 2 from scratch, 3 otherwise | One for each option | Much: three flows |
+| No results here, found elsewhere | Matches are in another place | Open that place | 1, if it exists elsewhere | No, places instead | Medium: search each place |
 | All caught up state | All work is done | None | None needed | Yes | Little |
 | Sample data state | No figures yet | Look, then add your own | 0 sample, 2 real | No, the page itself | Much: believable sample data |
 | Waiting for data state | Data is on its way | Wait, or send a test | None, it arrives itself | No, a timeline | Medium: real status checks |
@@ -44,17 +46,22 @@ Says what was not found and offers to remove one filter at a time. Best for: Lis
 Offers three cards: import a file, use a template, or start from scratch. Best for: Products that need a lot of content first, where people may have it in a file. Avoid when: A simple list where nearly everybody does the same thing. In the test: Slower at the start, but the import brings 14 items for the presses that others need for one or two.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html)
 
-### 4. All caught up state (`all-done`)
+### 4. No results here, found elsewhere (`found-elsewhere`)
+
+Nothing in this list, but it says where matches are: archive, trash, another account. Best for: Lists with an archive or trash, and people who work in more than one account. Avoid when: There is one account and no archive, or a filter in this list is the cause. In the test: It answers "but I know we had it". The place, the number and the date are there before anything is pressed.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/found-elsewhere.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/found-elsewhere-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/found-elsewhere.html)
+
+### 5. All caught up state (`all-done`)
 
 Says that everything is done, and asks for nothing. Best for: Inboxes, approvals, tasks and other lists that people want to empty. Avoid when: An empty list means something is missing. In the test: A quiet full stop. Nothing asks for attention, and leaving feels fine.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html)
 
-### 5. Sample data state (`example-filled-in`)
+### 6. Sample data state (`example-filled-in`)
 
 Fills the page with marked sample data until the first real data arrives. Best for: Dashboards and reports that make no sense when empty. Avoid when: People could mistake the figures for real ones. In the test: It explains the report better than any sentence. One real order then looks bare after the full sample.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html)
 
-### 6. Waiting for data state (`waiting-for-data`)
+### 7. Waiting for data state (`waiting-for-data`)
 
 Shows that it is connected, when to expect data, and how to test it. Best for: Payments, tracking, feeds and other connections. Avoid when: People add the data themselves, or it comes within seconds. In the test: The test payment settles the doubt in seconds. After that it is waiting, but not worrying.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html)
@@ -67,6 +74,8 @@ Shows that it is connected, when to expect data, and how to test it. Best for: P
 - A button for something the person is not allowed to do. Say who can, and let them ask.
 - Only "Clear all filters", when one filter is the cause.
 - Saying "yet" after somebody deleted the last one.
+- "No results" when only this list was searched. Name the list, and the places that were looked in.
+- Hinting at matches in a place the person may not open. That gives away that they exist.
 - Showing search, filters and sorting above a list that has never had anything in it.
 - Two or three equal buttons, when most people need one.
 - Sample data without a clear mark. It ends up in a screenshot or a report.
@@ -79,6 +88,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 
 - Best for Any list, page or card that people fill by hand: **First-use empty state**. The first item was in after 2 presses, the first press was always right, and it got the highest ease on that goal.
 - Best for A list with search or filters: **No results state**. One press led to results, and their number was known before pressing.
+- Best for A list with an archive or trash, or people with several accounts: **No results here, found elsewhere**. A search for corduroy led to 3 archived products in 1 press. In the no results state, the same word left only clearing everything.
 - Best for Moving many items in from a file or another product: **Empty state with starting options**. 14 products were in after 3 presses. The plain button needs 2 presses and a form for each one.
 - Best for An inbox, approvals or tasks that people want to finish: **All caught up state**. It was read as good news without a press. It was also the only option where nothing could be added, so never use it for a list that should have content.
 - Best for A dashboard or report: **Sample data state**. The only option that showed what the page is for before any data was there. The own first order replaced the sample in 2 presses.
@@ -95,6 +105,7 @@ Goals:
 | First-use empty state | 4/4 | 1 | 4/4 | 7 | 4/4 | 1 | 4/4 | 6.8 | 0 |
 | No results state | 4/4 | 0.8 | 4/4 | 6.8 | 4/4 | 0.8 | 4/4 | 6.8 | 0 |
 | Empty state with starting options | 4/4 | 1.3 | 4/4 | 6 | 4/4 | 1.3 | 4/4 | 6 | 0 |
+| No results here, found elsewhere | 4/4 | 0.8 | 4/4 | 7 | 4/4 | 0.8 | 4/4 | 7 | 0 |
 | All caught up state | 3/4 | 1 | 3/4 | 5.8 | 3/4 | 1 | 3/4 | 5.8 | 0 |
 | Sample data state | 4/4 | 1 | 3/4 | 6 | 4/4 | 1 | 3/4 | 6 | 0 |
 | Waiting for data state | 4/4 | 0.8 | 4/4 | 6 | 4/4 | 0.8 | 4/4 | 6 | 0 |

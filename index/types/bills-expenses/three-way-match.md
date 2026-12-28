@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Orders and deliveries must be in the system; Late bookings look like missing goods; Without a tolerance people drown in cents
 - Seen in: ServiceTitan, NetSuite, Microsoft Dynamics 365
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/three-way-match.html (add `?state=price-differs`, `?state=agrees`, `?state=not-delivered`, `?state=approved`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match-phone.jpg)
 
 ## Anatomy
 

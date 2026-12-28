@@ -263,8 +263,8 @@
   const editor = (host, f, o) => ({ list: ticks, number: range, date: dates })[FIELDS[f].kind](host, f, o);
   /** Once it is open: when there are more values than fit, the last one in view is cut in half, so it is plain that the list goes on. On a phone a box with a search line keeps its height, or the line would jump away under the thumb. */
   function steady(el) {
-    el.style.maxHeight = el.style.minHeight = ''; const list = $('.vals', el), one = list && $('.ui-option', list); if (!one) return;
-    if (list.scrollHeight > list.clientHeight + 4) { const h = one.offsetHeight, start = one.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop, cut = (((list.clientHeight - start) % h) - h / 2 + h) % h; el.style.maxHeight = `${el.offsetHeight - cut}px`; }
+    el.style.maxHeight = el.style.minHeight = ''; const list = $('.vals', el); if (!list || !$('.ui-option', list)) return;
+    if (list.scrollHeight > list.clientHeight + 4) { const end = list.getBoundingClientRect().bottom, half = $$('.ui-option', list).map((o) => o.getBoundingClientRect()).map((r) => (r.top + r.bottom) / 2).filter((y) => y <= end).at(-1); if (half) el.style.maxHeight = `${Math.round(el.offsetHeight - (end - half))}px`; }
     if (phone() && $('.find', el)) el.style.minHeight = `${el.offsetHeight}px`;
   }
   /** A floating box for one field. Put data-ui-popover="p-<field>" on the button that opens it. */

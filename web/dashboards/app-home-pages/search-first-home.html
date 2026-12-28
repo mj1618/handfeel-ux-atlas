@@ -42,7 +42,9 @@
   .row-hits { min-height: 60px; }
   .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
   .more { justify-self: start; }
+  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } }
   .ui-tabbar > a { position: relative; } .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 10px); }
+  .task__main, .ui-two { overflow-wrap: anywhere; }
   .asks { color: var(--text) !important; font-weight: var(--fw-medium); }
   .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; max-width: 720px; } .ask p { margin: 0; } .ask ul { flex-basis: 100%; }
   .ui-list > li > .ask { padding: 0 0 var(--sp-3) 36px; margin-top: calc(var(--sp-1) * -1); } .ui-list > li.has-ask > .ui-list__row { border-bottom: 0; } .ui-list > li.has-ask { border-bottom: 1px solid var(--line); }
@@ -79,7 +81,7 @@
 <nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home" data-tab="home"><i data-ui-icon="home"></i><span>Home</span></a><a href="#work" data-tab="work"><i data-ui-icon="list-check"></i><span>My work</span><b class="ui-count" data-n hidden></b></a><a href="#updates" data-tab="updates"><i data-ui-icon="history"></i><span>Updates</span></a><button data-ui-dialog="nav"><i data-ui-icon="menu"></i><span>Menu</span></button></nav>
 <div class="ui-menu" id="companies" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Brightwell</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Brightwell Print</span></button></div>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Brightwell</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><nav aria-label="All places" data-nav></nav></div></dialog>
-<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search projects, customers, people, files" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search everything" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
 <script>
   /* ---- Brightwell, a company of 30 with six projects. The same day, records and tasks in every option of this type. ---- */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -178,10 +180,10 @@
   let seq = 0, shown = '';
   function draw(moveFocus) {
     const [r, id] = location.hash.slice(1).split('/'), key = ROUTES[r] && (r !== 'area' || AREAS[id]) && (r !== 'item' || ITEMS[id]) ? r : 'home';
-    const f = document.activeElement?.dataset?.f, [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
+    const f = document.activeElement?.dataset?.f, inside = page.contains(document.activeElement), [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
     document.title = `${title}, Brightwell`; $$('[data-title]').forEach((e) => { e.textContent = title; });
     nav(key, id); HOME.after && key === 'home' && HOME.after();
-    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`))?.focus({ preventScroll: true });
+    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`) || $('h1', page))?.focus({ preventScroll: true }); else if (inside) $('h1', page)?.focus({ preventScroll: true });
     shown = location.hash;
   }
   function nav(key, id) {
@@ -241,7 +243,7 @@
     const pick = (o) => { if ('say' in o.dataset) return say(o.dataset.say); const w = q.trim(); if (w && !LAST.includes(w)) { LAST.unshift(w); LAST.length = Math.min(LAST.length, 3); } q = ''; location.hash = o.dataset.to; };
     box = ui.listbox(i, l, { first: !!q, pick }); fill();
     i.addEventListener('input', () => { q = i.value; room = 8; kind = ''; fill(); if (q.trim()) { const o = box.all()[0]; if (o) box.set(o); } });
-    $('.front').addEventListener('keydown', (e) => { if (e.key === 'Escape' && q) { e.preventDefault(); say(''); } });
+    $('.front').addEventListener('keydown', (e) => { if (e.key === '/' && !q) e.preventDefault(); if (e.key === 'Escape' && q) { e.preventDefault(); say(''); } });
     $('#clear').addEventListener('click', () => say('')); $('#none').addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
     $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) { kind = b.dataset.kind; room = 8; fill(); $(`[data-kind="${kind}"]`)?.focus(); } });
     $('#more').addEventListener('click', () => { const n = box.all().length; room += 20; fill(); i.focus(); if (box.all()[n]) box.set(box.all()[n]); });

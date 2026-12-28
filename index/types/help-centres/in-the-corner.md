@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Covers a corner of the page, here the last column of a table; Needs suggestions for every page, or it feels random; Too narrow for long articles; A chat promises an answer within minutes: somebody must be there
 - Seen in: Help Scout Beacon, Intercom Messenger
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/in-the-corner.html (add `?state=closed`, `?state=article`, `?state=chat`, `?state=away`, `?state=rated`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner-phone.jpg)
 
 ## Anatomy
 

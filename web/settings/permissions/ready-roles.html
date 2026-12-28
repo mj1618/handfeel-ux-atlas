@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predefined roles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1160px; margin-inline: auto; gap: 28px; }
+.split { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 48px; align-items: start; }
+.roles { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.roles li { border-bottom: 1px solid var(--line); }
+.roles button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; width: 100%; padding: 11px 12px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.roles button:hover { background: var(--wash-1); } .roles button[aria-current="true"] { background: var(--wash-accent); }
+.roles b { font-weight: var(--fw-strong); } .roles small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .roles .n { color: var(--text-muted); font-size: var(--fs-13); }
+.role { display: grid; gap: 28px; outline: 0; min-width: 0; }
+.rhead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; } .rhead > div { flex: 1 1 260px; min-width: 0; } .rhead h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .rhead p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+.cans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; } .cans h3 { margin: 0 0 10px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.cans ul, .diff ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; } .cans li, .diff li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; }
+.cans .no { color: var(--text-muted); } .cans li .ui-icon, .diff li .ui-icon { margin-top: 2px; width: 16px; height: 16px; color: var(--text-muted); } .cans .yes .ui-icon { color: var(--good); }
+.every { border-block: 1px solid var(--line); } .every > summary { padding: 12px 0; cursor: pointer; font-weight: var(--fw-medium); } .every > div { padding: 4px 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+.every h4 { margin: 0 0 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .every ul { margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .every li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; } .every li span:last-child { flex: none; } .every .off { color: var(--text-muted); }
+.who .ui-list__row { padding-inline: 0; } .who .ui-list { border-top: 1px solid var(--line); }
+.backbar { display: none; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.diff { display: grid; gap: 16px; } .diff h3 { margin: 0 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .diff .more { color: var(--text-muted); }
+#d .ui-dialog__body { min-height: 330px; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 0; } [data-at="list"] .role, [data-at="role"] :is(.roles, .ui-pagehead) { display: none; } [data-at="role"].ui-page { padding-top: 8px; }
+  .backbar { display: block; margin: 0 0 -20px -12px; } .roles { margin-inline: -16px; } .roles button[aria-current="true"] { background: none; } .roles button { padding: 12px 16px; }
+}
+@media (max-width: 640px) { .cans, .every > div, .pick { grid-template-columns: minmax(0, 1fr); } .rhead .ui-btn { width: 100%; } #d .ui-dialog__body { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page" data-at="list">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Roles</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="split">
+    <ul class="roles" id="roles" aria-label="Roles"></ul>
+    <section class="role" id="role" tabindex="-1" aria-label="Role"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Change a role</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="pick"><div class="ui-field"><label class="ui-label" for="d-who">Person</label><span class="ui-select"><select id="d-who"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="d-role">New role</label><span class="ui-select"><select id="d-role"></select></span></div></div>
+    <div class="diff" id="diff" aria-live="polite"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="d-ok">Change role</button></div>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+</script>
+<script>
+const PLAIN = {
+  owner: [['Do everything a manager can', 'Change bank details', 'Change the plan and pay for it', 'Make somebody else an owner', 'Close the account'], []],
+  manager: [['Work with all orders, customers, products and stock', 'Refund any amount', 'See cost prices, profit and payouts', 'Order from suppliers', 'Invite people and change their roles'], ['Change bank details', 'Change the plan or billing', 'Make somebody an owner', 'Close the account']],
+  sales: [['See all orders, customers and stock', 'Create orders and invoices', 'Change or cancel their own orders', 'Refund up to $200', 'Create discount codes', 'See sales reports'], ['Change orders of other people', 'Refund more than $200', 'See cost prices or profit', 'Change selling prices', 'Export customer lists']],
+  service: [['See all orders, customers and invoices', 'Create, change and cancel any order', 'Refund up to $200', 'Add and edit customers', 'See stock levels'], ['Refund more than $200', 'Send invoices or record payments', 'See sales reports or cost prices', 'Change products or stock', 'Export customer lists']],
+  warehouse: [['See orders and delivery addresses', 'Pack and dispatch orders', 'Receive deliveries', 'Correct stock counts and move stock', 'Add and edit products'], ['Create, change or cancel orders', 'Give refunds', 'See invoices or cost prices', 'Order from suppliers', 'See reports']],
+  accounts: [['Send invoices and record payments', 'Refund any amount and issue credit notes', 'See payouts and the bank balance', 'See cost prices and profit reports', 'Change credit limits'], ['Create or change orders', 'Change bank details', 'Change products or stock', 'Export customer lists', 'Invite people']],
+  viewer: [['See orders, customers and products', 'See stock levels', 'See sales reports'], ['Change anything', 'Give refunds', 'See invoices, cost prices or profit', 'Export anything']],
+};
+const readOnly = ui.state === 'read-only', me = byName(readOnly ? 'Grace Whitlock' : 'Isobel Tan');
+let open = readOnly ? 'sales' : 'service';
+if (ui.state === 'last-owner') { byName('Marcus Webb').role = 'manager'; open = 'owner'; }
+$('lead').textContent = readOnly ? `Your role is ${role(me.role).name}. Isobel Tan or Marcus Webb can change it.` : `${many(PEOPLE.length, 'person', 'people')}, one role each. A role decides what a person can see and do.`;
+const li = (t, icon) => `<li>${ui.icon(icon, 'sm')}<span>${t}</span></li>`;
+function draw() {
+  $('roles').innerHTML = ROLES.map((r) => `<li><button data-role="${r.id}"${r.id === open ? ' aria-current="true"' : ''}><b>${r.name}</b><span class="n">${many(inRole(r.id).length, 'person', 'people')}</span><small>${r.does}</small></button></li>`).join('');
+  const r = role(open), [can, cannot] = PLAIN[open], who = inRole(open);
+  $('role').innerHTML = `<div class="backbar"><button class="ui-btn ui-btn--ghost" id="back">${ui.icon('chevron-left')}Roles</button></div>
+  <header class="rhead"><div><h2>${r.name}</h2><p>${r.does}</p></div>${readOnly ? '' : `<button class="ui-btn ui-btn--primary" data-give="${open}">Give someone this role</button>`}</header>
+  <div class="cans"><div class="yes"><h3>Can</h3><ul>${can.map((t) => li(t, 'check')).join('')}</ul></div>${cannot.length ? `<div class="no"><h3>Cannot</h3><ul>${cannot.map((t) => li(t, 'x')).join('')}</ul></div>` : ''}</div>
+  <details class="every"><summary>All ${RIGHTS.length} permissions</summary><div>${AREAS.map((a) => `<div><h4>${a.name}</h4><ul>${a.rights.map((x) => { const v = has(open, x); return `<li${v ? '' : ' class="off"'}><span>${x.words}</span><span>${v === 'own' ? 'Own only' : v ? 'Yes' : 'No'}</span></li>`; }).join('')}</ul></div>`).join('')}</div></details>
+  <div class="who"><div class="ui-heading"><h2>${who.length ? many(who.length, 'person has this role', 'people have this role') : 'Nobody has this role yet'}</h2></div>
+  ${who.length ? `<ul class="ui-list">${who.map((p) => `<li><div class="ui-list__row">${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}${p === me ? ' (you)' : ''}</span><small>${p.job}</small></span>${readOnly ? '' : `<span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-change="${p.id}" aria-label="Change the role of ${esc(p.name)}">Change role</button></span>`}</div></li>`).join('')}</ul>` : ''}</div>`;
+}
+function ask(p, to) {
+  $('d-who').innerHTML = (p ? '' : '<option value="">Choose a person</option>') + ROLES.map((r) => `<optgroup label="${r.name}">${inRole(r.id).map((x) => `<option value="${x.id}"${x === p ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+  $('d-role').innerHTML = (to ? '' : '<option value="">Choose a role</option>') + ROLES.map((r) => `<option value="${r.id}"${r.id === to ? ' selected' : ''}>${r.name}</option>`).join('');
+  compare(); ui.open('d'); $(p ? 'd-role' : 'd-who').focus();
+}
+function compare() {
+  const p = person($('d-who').value), to = $('d-role').value, ok = $('d-ok');
+  ok.textContent = 'Change role'; ok.disabled = true;
+  if (!p || !to) { $('diff').innerHTML = `<p class="ui-muted ui-small" style="margin:0">Choose both to see what changes.</p>`; return; }
+  if (p.role === to) { $('diff').innerHTML = `<p class="ui-muted ui-small" style="margin:0">${esc(p.first)} already has this role.</p>`; return; }
+  if (p.role === 'owner' && inRole('owner').length === 1) { $('diff').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${p === me ? 'You are' : `${esc(p.first)} is`} the only owner</p><p>Give somebody else the owner role first. An account without an owner cannot be managed.</p></div></div>`; return; }
+  const rank = { '': 0, own: 1, all: 2 }, gains = RIGHTS.filter((r) => rank[has(to, r)] > rank[has(p.role, r)]), loses = RIGHTS.filter((r) => rank[has(to, r)] < rank[has(p.role, r)]);
+  const some = (a, icon) => { a = [...a].sort((x, y) => y.hot - x.hot); return `<ul>${a.slice(0, 5).map((r) => li(r.words + (has(to, r) === 'own' ? ', only their own' : ''), icon)).join('')}${a.length > 5 ? `<li class="more"><span></span><span>and ${a.length - 5} more</span></li>` : ''}</ul>`; };
+  const self = p === me && !has(to, 't.roles');
+  $('diff').innerHTML = `${self ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>You will lose this page. Only another owner or a manager can change it back.</p></div></div>` : ''}
+  <div><h3>${esc(p.first)} can now also</h3>${gains.length ? some(gains, 'plus') : '<p class="ui-muted" style="margin:0">Nothing new</p>'}</div><div><h3>${esc(p.first)} can no longer</h3>${loses.length ? some(loses, 'minus') : '<p class="ui-muted" style="margin:0">Nothing is taken away</p>'}</div>`;
+  ok.disabled = false; ok.textContent = `Change ${p === me ? 'my' : `${p.first}’s`} role`;
+}
+$('d-who').onchange = $('d-role').onchange = compare;
+$('d-ok').onclick = () => {
+  const p = person($('d-who').value), was = p.role, to = $('d-role').value; p.role = to; ui.close('d'); draw(); $('role').focus({ preventScroll: true });
+  ui.toast(`${p.name} now has the role ${role(to).name}`, { action: 'Undo', onAction() { p.role = was; draw(); } });
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.role) { open = b.dataset.role; draw(); if (small.matches) { $('page').dataset.at = 'role'; scrollTo(0, 0); $('role').focus({ preventScroll: true }); } else $('roles').querySelector('[aria-current]').focus(); }
+  if (b.id === 'back') { $('page').dataset.at = 'list'; scrollTo(0, 0); $('roles').querySelector('[aria-current]').focus(); }
+  if (b.dataset.give) ask(null, b.dataset.give);
+  if (b.dataset.change) ask(person(b.dataset.change), '');
+});
+$('roles').addEventListener('keydown', (e) => { const s = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!s) return; const all = [...$('roles').querySelectorAll('button')], to = all[all.indexOf(document.activeElement) + s]; if (to) { e.preventDefault(); to.focus(); } });
+draw();
+if (ui.state === 'change-role') addEventListener('load', () => ask(byName('Zoe Campbell'), 'service'));
+if (ui.state === 'last-owner') addEventListener('load', () => ask(me, 'manager'));
+if (readOnly) $('page').dataset.at = 'role';
+</script>
+</body>
+</html>

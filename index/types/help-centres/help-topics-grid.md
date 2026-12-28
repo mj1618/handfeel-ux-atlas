@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: People must guess the topic, and some questions fit two; Contact starts below the cards; The cards take a whole screen, and three on a phone if you keep them as cards
 - Seen in: Shopify, Sonos, Slack
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-topics-grid.html (add `?state=topic-open`, `?state=known-problem`, `?state=article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg)
 
 ## Anatomy
 

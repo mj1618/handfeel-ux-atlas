@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Every path has to be written, tested and kept right; Slow for people who already know the cause; One wrong answer leads down the wrong path, so answers must be easy to change
 - Seen in: GOV.UK visa check, Stonly guides
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html (add `?state=third-question`, `?state=cure`, `?state=to-person`, `?state=fixed`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg)
 
 ## Anatomy
 

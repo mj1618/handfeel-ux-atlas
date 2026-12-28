@@ -71,7 +71,7 @@
   const day = (t) => t.replace(/ \d{4}$/, '');
   const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
   const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
-  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
   const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
   const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
   const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
@@ -116,8 +116,9 @@
   pageFor = (path) => {
     if (path === '' && s.over) { history.replaceState(null, '', '#/invoices'); path = 'invoices'; } // Back never returns to an error that is over
     const p = listPage(path);
+    if (path === `invoices/${DRAFT.n}` && s.kind !== 'page') return { nav: 'invoices', up: ['#/invoices', 'Invoices'], title: DRAFT.n, badge: s.saved ? badge(DRAFT) : '<span class="ui-badge ui-badge--warn">Not saved yet</span>', lead: `${customer(DRAFT.who)}, due ${DRAFT.due}`, html: table(['What for', 'Amount'], DRAFT.lines.map((l) => [l[0], ui.money(l[1])]), ['Total', ui.money(DRAFT.sum)]) };
     if (path !== 'invoices' || s.kind === 'page') return p;
-    p.html = `<ul class="flat"><li class="ui-list__row"><span class="ui-two"><span>${customer(DRAFT.who)}</span><small>${DRAFT.n}, ${s.saved ? `due ${day(DRAFT.due)}` : 'on this device'}</small></span><span class="ui-list__end">${s.saved ? badge(DRAFT) : '<span class="ui-badge ui-badge--warn">Not saved yet</span>'}${sum(DRAFT.sum)}</span></li>${INVOICES.map(invoiceRow).join('')}</ul>`;
+    p.html = `<ul class="flat">${row(`#/invoices/${DRAFT.n}`, customer(DRAFT.who), `${DRAFT.n}, ${s.saved ? `due ${day(DRAFT.due)}` : 'on this device'}`, `${s.saved ? badge(DRAFT) : '<span class="ui-badge ui-badge--warn">Not saved yet</span>'}${sum(DRAFT.sum)}`)}${INVOICES.map(invoiceRow).join('')}</ul>`;
     p.top = s.saved ? (landing ? `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your invoice is saved</p><p>${DRAFT.n} for ${customer(DRAFT.who)}, at ${landing}.</p></div></div>` : '')
       : `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">1 invoice is not saved yet</p><p>It is kept on this device and saves by itself when Harrow works again.</p></div><button class="ui-btn ui-btn--sm" id="again2"><span>Save now</span></button></div>`;
     p.after = () => { const b = id('again2'); if (b) { if (s.busy) b.setAttribute('aria-busy', 'true'); b.addEventListener('click', () => attempt(b)); } };
@@ -162,8 +163,8 @@
     }, 1100);
   }
   function done() {
-    s.saved = s.kind !== 'page'; s.over = true; landing = now(); clearInterval(timer);
-    if (location.hash === '#/invoices') route(); else if (id('error').hidden) { if (s.saved) ui.toast('Your invoice is saved', { kind: 'good' }); } else { history.replaceState(null, '', '#/invoices'); route(); }
+    s.saved = s.kind !== 'page'; s.over = true; landing = now(); clearInterval(timer); ui.toast.clear(); // no old "Still not saved" beside the good news
+    if (location.hash === '#/invoices' || location.hash === `#/invoices/${DRAFT.n}`) route(); else if (id('error').hidden) { if (s.saved) ui.toast('Your invoice is saved', { kind: 'good' }); } else { history.replaceState(null, '', '#/invoices'); route(); }
   }
   id('again').addEventListener('click', () => attempt());
   id('later').addEventListener('click', () => { location.hash = s.kind === 'page' ? '#/dashboard' : '#/invoices'; });

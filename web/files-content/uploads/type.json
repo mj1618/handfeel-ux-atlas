@@ -85,7 +85,7 @@
         "The same"
       ],
       "dropzone-with-file-list": [
-        "Two to twenty",
+        "Two to twenty at once",
         "Drop, press, paste",
         "The person",
         "150 px and a row each",
@@ -93,7 +93,7 @@
         "Area becomes a button"
       ],
       "document-checklist": [
-        "One or two per item",
+        "One at a time, per item",
         "Button or drop, per item",
         "You: a fixed list",
         "A row per document",
@@ -113,7 +113,7 @@
         "Drop anywhere, button, paste",
         "The person",
         "None until dragging",
-        "Reason in the file's row",
+        "Reason and retry in its row",
         "Only the button is left"
       ],
       "background-upload-queue": [
@@ -143,6 +143,7 @@
     "\"Upload failed\" without the file, the reason and a way out.",
     "Throwing away the good file when its replacement is refused.",
     "Losing uploaded files because another field of the form has an error.",
+    "A green \"6 files added\" while they are still going up. Say \"Uploading\" first, and \"uploaded\" only when it is true.",
     "Showing 100% while the server still works on the file. Say \"Checking\" or \"Preparing\".",
     "Starting a large file again from zero after a short break.",
     "Listing 400 rows with 400 bars.",
@@ -266,13 +267,13 @@
       "avoidWhen": "People bring many files, or already have them open in a folder next to the browser.",
       "tradeoffs": {
         "gains": [
-          "Everybody knows it",
+          "Everybody knows it, and Replace fixes a wrong file in one step",
           "Takes one line in a form",
           "Same on a phone, with camera included"
         ],
         "costs": [
           "No dragging from the desktop",
-          "Slow for more than about five files",
+          "Slow for more than about five files, and you wait on the form",
           "Easy to miss in a long form"
         ]
       },
@@ -284,7 +285,7 @@
           "Label, in the same style as the other fields",
           "Rule line under it: kinds and size (\"PDF, up to 10 MB\")",
           "Button \"Choose file\" with an upload icon, then the words \"No file chosen\"",
-          "Once chosen: a 40 px tile with the kind (or a 72 px preview for a photo), the name, one line with kind and size",
+          "Once chosen: a 40 px tile with the kind (or a 72 px preview for a photo), the name, and one line that says it arrived: a green tick and \"Uploaded, 2.4 MB\"",
           "Under the file: Replace and Remove",
           "Error line at the bottom of the field"
         ],
@@ -292,21 +293,21 @@
           "Press the button. The file window of the computer or phone opens",
           "Choose a file. The window closes and upload starts at once, without a second button",
           "The file row shows a bar with \"1.3 of 2.4 MB\" and Cancel",
-          "Done: the bar gives way to kind and size, and Cancel becomes Replace and Remove",
+          "Done: the bar gives way to the tick and \"Uploaded, 2.4 MB\", and Cancel becomes Replace and Remove",
           "Remove takes the file away and offers Undo for 6 seconds"
         ],
         "behaviour": [
           "Check kind, size and empty files before sending anything. A refused file never replaces the good one already there",
           "Replace opens the file window. The old file stays until a new one passes the checks",
           "A name that does not fit is shortened in the middle, so the ending stays readable",
-          "For several files: a list, \"Add files\" below it, and a count (\"2 of 5\"). The same name twice is refused with a sentence",
+          "For several files: a list, \"Add files\" below it, and a count (\"2 of 5\"). The good ones go in; each refused one, or one already there, gets its own line with the reason",
           "Small version: a paperclip inside another field. Files become tokens in the foot of that field",
           "Files upload before the form is saved. Unsaved ones are deleted on the server after a day"
         ],
         "states": [
           "Empty: button and \"No file chosen\"",
           "Uploading: bar, amount sent, Cancel",
-          "Uploaded: file with Replace and Remove",
+          "Uploaded: tick, size, Replace and Remove",
           "Refused: empty again, with a sentence that names the file and what to choose",
           "Stopped: file stays, \"The connection broke.\", Try again and Remove",
           "Not allowed: file without actions, and who can change it"
@@ -384,7 +385,7 @@
         "costs": [
           "Takes 150 px of height, even when empty",
           "The area is only a button on a phone",
-          "A long list pushes the rest of the form down"
+          "No Replace on a row: a wrong file is removed and the right one added, unless it has the same name"
         ]
       },
       "seenIn": [
@@ -414,7 +415,9 @@
           "A row that failed or asks something stops Save. The focus goes to the first of them",
           "At the limit the area turns grey: \"All 10 places are used. Remove a file to add another.\"",
           "A file dropped beside the area is ignored. It must never open in place of the page",
-          "Remove offers Undo for 6 seconds; Cancel on a running upload does not"
+          "Remove offers Undo for 6 seconds; Cancel on a running upload does not",
+          "A refused file that comes a second time is not listed twice",
+          "A finished row has a tick and its size. The foot tells arrived from saved: \"3 files uploaded, not saved yet\", then \"3 files saved.\""
         ],
         "states": [
           "Empty: only the area",
@@ -442,7 +445,8 @@
           "\"Drop files here or choose files\"",
           "While dragging: \"Drop to add 3 files\"",
           "\"48 MB is too big. The most is 20 MB.\"",
-          "While Save waits: \"Saves as soon as 2 uploads are done.\""
+          "While Save waits: \"Saves as soon as 2 uploads are done.\"",
+          "At rest: \"3 files uploaded, not saved yet\""
         ]
       },
       "equivalents": [
@@ -501,7 +505,7 @@
         ],
         "costs": [
           "Somebody has to define every item and its rule",
-          "Each file is a separate step",
+          "Each file is a separate step, a pile cannot be dropped at once",
           "Needs people or software that check and answer"
         ]
       },
@@ -520,25 +524,26 @@
         "flow": [
           "Read the title: how many are left",
           "Press Upload on a row and choose the file. It uploads in the row and is sent by itself",
-          "The row says \"Being checked\", and the focus moves to the next open document",
-          "A paper that is not right comes back as \"Upload again\" with the reason under the file, and an email with the same words",
+          "The row says \"Being checked\", and the focus moves to the missing side, or to the next open document",
+          "A paper that is not right comes back as \"Not accepted\" with the reason under the file, an \"Upload new file\" button, and an email with the same words",
           "When nothing is open: \"Everything is in\" and when to expect the answer"
         ],
         "behaviour": [
           "The list keeps its order. Rows never jump when their status changes",
           "A document is sent once all its parts have arrived, so one side of an ID does not go alone",
-          "Until somebody has accepted it, the file can be replaced. After that it is fixed",
+          "Until somebody has accepted it, the file can be replaced, each side of a two-sided paper by itself. After that it is fixed",
           "A document sent back counts as open again",
           "One file may serve two documents, unless the rules forbid it",
           "\"I do not have this\" asks for the reason (I will get it later, it does not apply to me) and an optional message. The row then counts as answered, and can still be uploaded",
           "Leaving and coming back shows the same state on any device",
-          "Files can also be dropped on their row"
+          "Files can also be dropped on their row",
+          "Cancel while uploading brings back the file and the status that were there before"
         ],
         "states": [
           "To upload: dashed circle",
-          "Uploading: bar in the row",
+          "Uploading: neutral mark, bar in the row, Cancel. Never the red mark of the file it replaces",
           "Being checked: clock, file name, Replace",
-          "Upload again: red mark, old file and reason",
+          "Not accepted: red mark, old file, reason and \"Upload new file\"",
           "1 of 2 sides: the missing side is dashed",
           "Answered: the words the person sent",
           "Accepted: green tick and file name, no actions",
@@ -547,7 +552,7 @@
         "keyboard": [
           "Tab: through the open actions from top to bottom",
           "Enter: open the file window for that document",
-          "After an upload: focus on Upload of the next open document"
+          "After an upload: focus on Upload of the next open document. While uploading and after Cancel it stays in the row"
         ],
         "phone": "One column. Status goes under the name and Upload fills the width. The camera is the first choice for papers and IDs; front and back stand below each other.",
         "a11y": [
@@ -635,7 +640,7 @@
           "Crop dialog: photo behind a fixed square, zoom slider, size left in pixels, description field"
         ],
         "flow": [
-          "Press an empty place and choose a photo. It appears at once, cropped to its middle, with a bar while it uploads",
+          "Press an empty place and choose one photo or several. The first goes there, the rest fill the free places. They appear at once, cropped to their middle, with a bar while they upload",
           "Press a photo to crop it. Drag the photo behind the frame, zoom, then Save crop",
           "Drag a photo onto another place: the two swap. Onto a free place: it moves",
           "Or open the actions: Crop, Replace, Move to (each place by name, Swap or Free), Remove"
@@ -645,8 +650,8 @@
           "Cropping only stores a frame. The whole photo is kept and can be cropped again",
           "Zoom goes from the largest square that fits up to 4 times. The photo can never leave an empty edge in the frame",
           "Below 1,000 pixels the crop still works, but says the photo will look soft",
-          "Several files dropped at once: the first goes where it was dropped, the rest fill free places in order",
-          "A photo that is too small, or not a photo, is refused under its place. The old one stays",
+          "Several photos chosen or dropped at once: the first goes where it was meant, the rest fill free places in order. What does not fit is counted in a message",
+          "A photo that is too small, or not a photo, is refused under its place and the old one stays. If others went through, a message names it: \"Left out: …\"",
           "Move, swap and remove offer Undo",
           "The crop and the description travel with the photo when it moves"
         ],
@@ -733,7 +738,7 @@
         ],
         "costs": [
           "Nobody finds it without a button and a hint",
-          "Does nothing on a phone",
+          "Dragging does nothing on a phone, only the button is left",
           "Easy to drop into the wrong place without a clear line"
         ]
       },
@@ -747,13 +752,14 @@
           "While dragging: a frame around the content area (not the sidebar), with the page still readable under a light tint",
           "A dark line at the bottom centre: \"Drop 6 files into Oak desk\"",
           "Folder rows that light up when the files are over them",
-          "New rows at the top of the files, with their own progress"
+          "New rows at the top of the files, with their own progress. Every file row ends in an actions button: Replace, and Remove or Cancel upload"
         ],
         "flow": [
           "Drag files from the desktop into the window. Frame and line appear at once",
           "Move over a folder: only that row is marked, and the line changes to \"Drop 6 files into Photos\"",
-          "Let go. Rows appear with bars, and a message says \"6 files added to Oak desk\" with Undo",
+          "Let go. Rows appear with bars, and a message says \"Uploading 6 files to Oak desk\" with Cancel",
           "Dropped into a folder: you stay where you are, and the folder shows \"Uploading 6\", then its new count",
+          "When all have arrived the message turns into \"6 files uploaded to Oak desk\" with Undo. Not before",
           "Or press Upload, or paste"
         ],
         "behaviour": [
@@ -761,15 +767,16 @@
           "The frame leaves at once when the pointer leaves the window",
           "The number comes from the drag. If the browser does not tell it, say \"files\"",
           "A taken name gets a number, and the row says so",
-          "A file that is too big gets a row with the reason, which goes at the next upload",
+          "A file that is too big gets a row with the reason. Remove takes it away, and it goes by itself at the next upload",
           "While a dialog is open the page takes nothing",
-          "Undo removes the files just added, also running ones"
+          "Undo removes the files just added; Cancel does the same while they are still going up",
+          "Replace keeps the row where it is, and offers Undo when the new file has arrived"
         ],
         "states": [
           "Rest: an ordinary page with the button and the hint",
           "Files over the page: frame and line",
           "Files over a folder: row marked, thin frame",
-          "Landed: tinted new rows, bars, message with Undo",
+          "Landed: tinted new rows, bars, message with Cancel, later with Undo",
           "Stopped: reason and Try again in the row",
           "View only: grey frame, \"You can only view Oak desk\", nothing is added",
           "Empty folder: picture, the same hint"
@@ -777,13 +784,13 @@
         "keyboard": [
           "U: open the file window",
           "Cmd or Ctrl + V: add files from the clipboard",
-          "Tab: Upload, then the folders"
+          "Tab: Upload, the folders, then the actions of each file"
         ],
-        "phone": "There is no dragging. A full-width \"Upload files\" button sticks to the bottom, and the hint about dropping is left out.",
+        "phone": "There is no dragging. A full-width \"Upload files\" button sticks to the bottom, and the hint about dropping is left out. The actions of a file open as a sheet from the bottom.",
         "a11y": [
           "The Upload button does the same and is never missing",
           "The frame is only a picture and does not take the focus or the pointer",
-          "Announce the result: \"6 files added to Oak desk\", not the dragging",
+          "Announce the start and the result: \"Uploading 6 files to Oak desk\", \"6 files uploaded to Oak desk\", not the dragging",
           "Do not rely on the tint: the line names the place"
         ],
         "copy": [
@@ -850,6 +857,7 @@
         "costs": [
           "Covers a corner of the page",
           "Ends when the tab is closed, unless the server can resume",
+          "No Replace in the panel: a wrong photo that is up is changed on its own page, or by uploading one with the same name",
           "The most work to build: resume, order, conflicts"
         ]
       },
@@ -862,7 +870,7 @@
           "Head: \"Uploading 118 of 400\", buttons Pause, Make small, Stop; bar; \"About 6 minutes left\"",
           "First in the list: what needs an answer, such as a name that is taken",
           "Then what could not be uploaded, with the reason",
-          "Then the three files uploading now, and one line for the rest: \"and 279 more photos waiting\"",
+          "Then the three files uploading now, each with an x to leave it out, and one line for the rest: \"and 279 more photos waiting\"",
           "Foot: \"You can work on other pages. Keep this tab open.\""
         ],
         "flow": [
@@ -879,7 +887,8 @@
           "Questions and errors never stop the other files",
           "A file that breaks is tried three times before it is reported",
           "Never list hundreds of rows. Show what is moving and count the rest",
-          "Make small keeps the title, bar and time. The choice stays between pages",
+          "Leaving out one file offers Undo. The next file takes over the row of a finished one, so the rows do not move under the pointer",
+          "Make small keeps the title, bar and time. Pressing it anywhere opens it again. The choice stays between pages",
           "Stop asks first and says what stays: \"282 photos are not uploaded yet. The 118 that are done stay.\"",
           "Closing the tab while it runs shows the browser's own warning",
           "The panel stays open at the end until it is closed. It opens by itself only when something is left to answer"
@@ -899,7 +908,7 @@
           "Tab: Pause, Make small, Stop, then the questions",
           "Escape in the question about stopping: keep uploading"
         ],
-        "phone": "A bar along the bottom edge with title, bar and time. The arrow opens it to three quarters of the screen. The phone may stop the upload when the browser is in the background, so say \"Keep this tab open\".",
+        "phone": "A bar along the bottom edge with title, bar and time. A tap anywhere on it opens it to three quarters of the screen. The phone may stop the upload when the browser is in the background, so say \"Keep this tab open\".",
         "a11y": [
           "A region called \"Uploads\", last on the page, with a key to reach it",
           "Announce each quarter, a lost connection and the end. Never every file",

@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title "Orders", and one filled button "New order" in the corner.
 2. One toolbar for all three: search, Filter, count and chips, and at the right end the switch Table, Board, Calendar, with icon and word.
 3. Table: seven columns, sortable, 25 rows a page.
-4. Board: one column for each state the filter lets through, in the order of the work, with its count and "3 late" in the head. Card: customer, items, person, date, total, a three-dot menu. Each column scrolls alone.
+4. Board: one column for each state the filter lets through, in the order of the work, with its count and "3 late" in the head. Card: customer, items, person, date, total, a three-dot menu. Each column scrolls alone. While only open records are shown, a narrow "Shipped" column at the right end is the place to drop finished ones. It lists names only, so the board keeps its width.
 5. Calendar: five weeks from Monday, starting two weeks before this one, so that late ones and the coming weeks are both on screen. Sunday is narrower. A day holds three names, or two and "2 more". Beside it "No date 3".
 
 ## Flow
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Column limits: 20 cards, then "12 more. See them in the table". The finished column shows the last 10.
 - A drag starts after 6 px. The column or day under it gets a border. Escape puts it back. Near the end of a column it scrolls.
 - Everything a drag does, a menu does too: the three dots for the state, "Change date" for the day.
-- The arrows of the calendar move four weeks and say how many records are out there: "1 ›".
+- The arrows of the calendar move four weeks and say how many records are out there: "1 later".
 - Finished records stand on the day they were finished and cannot be moved.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
@@ -45,6 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
+- A record is late from the day after its date until it has left, packed or not.
+- The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Calendar with only undated records: empty weeks, and all of them in the list at the side.
 - Late: red name in the calendar, "10 days late" on the card.
 - Nothing yet: a picture, one sentence on what belongs here, one button "Add the first order". Search, filters and the top button are gone.
-- Nothing matches: "No job matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
+- Nothing matches: "No order matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
 - Not allowed: a lock, "You cannot see orders yet", who can change that, and a button that asks them.
 - Not loaded: a message in place of the rows with "Try again", then grey rows. Never the empty state.
 - A field you may not see (the total): the column is left out everywhere, sorting and filters included, and one line says so.

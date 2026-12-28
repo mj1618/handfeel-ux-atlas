@@ -89,6 +89,7 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 ## Also consider
 
 - [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
+- [Auto-growing chat input](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md) in Message composers: One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.

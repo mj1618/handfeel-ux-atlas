@@ -4,14 +4,14 @@
 Leave a half-filled form to fix something, and a bar takes you back to it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Halfway through an invoice the tax rate is missing. Existing ways: a dialog for small things, a new browser tab for big ones, or a draft you have to find again in a list. The closest things found are a bar that leads back to a running call, and a "restore draft" link on the form's own page. This bar follows the person to every page and also carries back what was made. It fails if it shows up after every half-typed box, or stays when the work is done.
 
 - Best for: Long forms that depend on things set up elsewhere: invoices, orders, quotes, bookings, new staff.
 - Avoid when: The missing thing is small: let people create it in a dialog and never leave the form.
 - Gains: Nothing is typed twice, and no second browser tab; One press back to the same field, however many pages later; What you just created is filled in for you
-- Costs: Takes 60 px at the bottom of every page until the work is done or the bar is closed; Forms must save drafts and know which field was left; Holds one form only. Older ones are in Drafts
+- Costs: Takes 60 px at the bottom of every page until the work is done or the bar is closed; Forms must save drafts and know which field was left; Holds one form only. Older ones are in Drafts, and do not return to the bar by themselves
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/return-to-draft-bar.html (add `?state=made`, `?state=form`, `?state=drafts`, `?state=not-saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/return-to-draft-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/return-to-draft-bar-phone.jpg)
 
@@ -54,11 +54,12 @@ A new idea of this library, not seen in a product yet. Halfway through an invoic
 - No customer chosen yet: "New invoice is not finished"
 - Several drafts: the newest in the bar, a link to the rest
 - No connection: "Not saved yet. Keep this browser tab open" in place of the time
+- Long names: the customer and the thing made are cut in the middle of the sentence, so "is not finished" and "20% in the invoice" stay readable
 - Draft sent or deleted: the bar goes
 
 ## Keyboard
 
-- Tab: the bar comes after the page content, so it is the last stop
+- Shift+Tab from the page title: the cross, then the button. The bar stands before the page content in the code, so a long list is never in between
 - Enter on the button: back to the form, focus on the field
 - Escape does nothing here. Closing takes a press on the cross
 
@@ -69,7 +70,7 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 ## Accessibility
 
 - A section with the name "Unfinished work", not a dialog. It never takes the focus
-- When it appears: "Invoice for Cedar Lane Bakery saved as a draft. The way back is at the end of the page." is announced once
+- When it appears: "Invoice for Cedar Lane Bakery saved as a draft. The way back is just before the page content." is announced once
 - When the button changes, the new thing and the place of the button are announced
 - The cross is named "Close. The draft stays in Drafts"
 - After closing, the focus is on the page content
@@ -93,3 +94,12 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+
+## Tested by agents, not by people
+
+- Feel: You walk off in the middle of an invoice and nothing is lost. One press puts the cursor back, and the new tax rate is already in.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4 of 7
+- Easy: Two pages away, the way back was still one press; After adding GST the button said "Use GST 10% in the invoice", and the press filled the field and the total; Leaving with one filled field showed no new bar; A reload kept the bar and the draft
+- Hard: It helps with nothing but the unfinished form; It covers 60 px of every page until it is closed; After the second form is sent, the first one is only in Drafts
+- Still open: After a second form is sent, the bar does not return for the first one; That the bar is gone the next day is described, but cannot be tried in the demo
+- Verdict: ship

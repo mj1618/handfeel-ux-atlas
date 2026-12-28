@@ -58,7 +58,7 @@
 </head>
 <body>
 <main class="ui-main">
-  <div class="ui-page" style="max-width:1040px">
+  <div class="ui-page" style="max-width:1040px;margin-inline:auto">
     <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check risky orders</h1><span class="ui-badge" id="on">Off</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button></div></header>
     <div id="tree"></div>
     <div class="then"><span class="ui-muted">Then</span><span class="ui-select"><select id="act" aria-label="What happens"><option value="hold it for a check">Hold the order for a check</option><option value="ask the customer to confirm it">Ask the customer to confirm</option><option value="add the tag “Check”">Add the tag “Check”</option></select></span></div>
@@ -205,7 +205,7 @@
     walk(root, (x, d) => { if (!isG(x)) return; const el = $(`[data-n="${x.key}"]`); if (el) el.innerHTML = d === 1 || !ready(x) ? '' : `${whole(hits(x).length)} <span>orders</span>`; });
     const n = hits(root).length; id('n').textContent = n ? plural(n, 'order') : 'No orders'; id('of').textContent = `match, of ${whole(RECENT.length)} in the last 30 days`;
     // When the outer group is "any", each of its parts gets its own line: easier to check than brackets.
-    const l = root.items.filter(ready); id('words').innerHTML = !l.length ? '<p>No conditions yet, so the rule never applies.</p>' : !root.all && l.length > 1 ? l.map((y, i) => `<p>${i ? '<b>or</b> when' : 'When'} ${words(y, true)}${i === l.length - 1 ? `, <b>${esc(id('act').value)}</b>.` : ','}</p>`).join('') : `<p>When ${words(root, true)}, <b>${esc(id('act').value)}</b>.</p>`;
+    const l = root.items.filter(ready); id('words').innerHTML = !l.length ? '<p>No conditions yet, so the rule never applies.</p>' : !root.all && l.length > 1 ? l.map((y, i) => `<p>${i ? '<b>or</b> when' : 'When'} ${words(y, true)}${i === l.length - 1 ? `, <b>${esc(id('act').value)}</b>.` : ','}</p>`).join('') : `<p>When ${words(l.length === 1 ? l[0] : root, true)}, <b>${esc(id('act').value)}</b>.</p>`;
     clearTimeout(speak); speak = setTimeout(() => ui.say(`${n ? plural(n, 'order') : 'No orders'} match`), 700);
   }
   function draw(focus) { id('tree').innerHTML = html(root, 1); count(); if (focus) id(focus)?.focus({ focusVisible: false }); }

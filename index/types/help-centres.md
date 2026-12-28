@@ -35,47 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ### 1. Search-first help centre (`ask-first`)
 
 One large search field on top; the best answer appears in full while you type. Best for: Thirty articles or more, and visitors who arrive with a problem in mind. Avoid when: You have ten questions. Then a page with folding answers is less work and faster to read: faq-pages.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/ask-first.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/ask-first.html)
 
 ### 2. Help topics grid (`help-topics-grid`)
 
 Eight topics as cards, each with the three articles people read most. Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called. Avoid when: You have only a handful of articles, or so many that a topic holds more than about 30.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-topics-grid.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-topics-grid.html)
 
 ### 3. Help widget (`in-the-corner`)
 
 A Help button in the corner opens answers for this page, and a person if they fail. Best for: Products and shops where questions come up in the middle of something, with staff to answer. Avoid when: Nobody can answer within a day, or the corner already holds an important button.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/in-the-corner.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/in-the-corner.html)
 
 ### 4. Help article with side navigation (`help-article-with-side-navigation`)
 
 The article stands between a list of all articles and the headings of this page. Best for: Readers who come from a search engine, and topics of 4 to 15 articles that belong together. Avoid when: The article is a task done by hand, or it is shown inside the product.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-article-with-side-navigation.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-article-with-side-navigation.html)
 
 ### 5. Step-by-step help article (`steps-to-follow`)
 
 Every step has a picture; the current one is marked and a bar takes you to the next. Best for: Something done with the hands or in another window, in 3 to 12 steps. Avoid when: The article explains or compares, or the whole task is a single press.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html)
 
 ### 6. Help from your order (`start-from-your-order`)
 
 Pick the order it is about, then what is wrong. The answer has your dates and amounts. Best for: Shops, delivery, travel and tickets, where most questions are about one order or booking. Avoid when: Your system cannot look up the order and act on it, or questions are mostly about how to use something.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/start-from-your-order.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/start-from-your-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/start-from-your-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/start-from-your-order.html)
 
 ### 7. My support requests (`your-own-requests`)
 
 Everything you asked support, sorted by whose turn it is, with the thing they need on top. Best for: Matters that take days: repairs, refunds, claims, account changes, business customers. Avoid when: Questions are answered in minutes, or visitors have no account.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/your-own-requests.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/your-own-requests.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/your-own-requests.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/your-own-requests.html)
 
 ### 8. Help centre by product or audience (`help-centre-by-product-or-audience`)
 
 First pick your product or your role; then you see only the articles that fit. Best for: Several products that differ a lot, or groups with other needs, such as guests and hosts. Avoid when: One product, or articles that are mostly the same for all.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-centre-by-product-or-audience.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-centre-by-product-or-audience.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-centre-by-product-or-audience.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-centre-by-product-or-audience-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-centre-by-product-or-audience.html)
 
 ### 9. Guided troubleshooter (`guided-troubleshooter`)
 
 One question at a time leads to the likely cause and its cure, or to a person. Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves. Avoid when: General questions, or a fault with one usual cure. Then say the cure.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html)
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html)
 
 ## Pitfalls
 

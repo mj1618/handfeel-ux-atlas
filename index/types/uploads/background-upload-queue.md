@@ -4,12 +4,12 @@
 Uploads run in a small corner panel while you keep working on other pages.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Dozens to thousands of files, or large ones such as video, that take minutes.
 - Avoid when: One or two files that belong to a form: show them in the form.
 - Gains: Work goes on while files go up; A lost connection costs nothing; All problems collected in one place
-- Costs: Covers a corner of the page; Ends when the tab is closed, unless the server can resume; The most work to build: resume, order, conflicts
+- Costs: Covers a corner of the page; Ends when the tab is closed, unless the server can resume; No Replace in the panel: a wrong photo that is up is changed on its own page, or by uploading one with the same name; The most work to build: resume, order, conflicts
 - Seen in: Uppy
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/background-upload-queue.html (add `?state=name-taken`, `?state=paused`, `?state=offline`, `?state=finished`, `?state=small`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Head: "Uploading 118 of 400", buttons Pause, Make small, Stop; bar; "About 6 minutes left"
 3. First in the list: what needs an answer, such as a name that is taken
 4. Then what could not be uploaded, with the reason
-5. Then the three files uploading now, and one line for the rest: "and 279 more photos waiting"
+5. Then the three files uploading now, each with an x to leave it out, and one line for the rest: "and 279 more photos waiting"
 6. Foot: "You can work on other pages. Keep this tab open."
 
 ## Flow
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Questions and errors never stop the other files
 - A file that breaks is tried three times before it is reported
 - Never list hundreds of rows. Show what is moving and count the rest
-- Make small keeps the title, bar and time. The choice stays between pages
+- Leaving out one file offers Undo. The next file takes over the row of a finished one, so the rows do not move under the pointer
+- Make small keeps the title, bar and time. Pressing it anywhere opens it again. The choice stays between pages
 - Stop asks first and says what stays: "282 photos are not uploaded yet. The 118 that are done stay."
 - Closing the tab while it runs shows the browser's own warning
 - The panel stays open at the end until it is closed. It opens by itself only when something is left to answer
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A bar along the bottom edge with title, bar and time. The arrow opens it to three quarters of the screen. The phone may stop the upload when the browser is in the background, so say "Keep this tab open".
+A bar along the bottom edge with title, bar and time. A tap anywhere on it opens it to three quarters of the screen. The phone may stop the upload when the browser is in the background, so say "Keep this tab open".
 
 ## Accessibility
 
@@ -90,3 +91,11 @@ A bar along the bottom edge with title, bar and time. The arrow opens it to thre
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+
+## Tested by agents, not by people
+
+- Feel: You forget about it, which is the point. Problems wait politely in the panel while the rest goes on.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.9 of 7
+- Easy: Working on another page while hundreds of files go up; A cut connection: it says so and goes on by itself; Leaving out one file, with Undo
+- Hard: Changing a photo that is already up; On a phone the open panel covers much of the page
+- Verdict: ship

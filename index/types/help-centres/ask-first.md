@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: People who lack the word are left with the topics below; Poor without synonyms and tolerance for typing errors; Shows little of what help exists
 - Seen in: Slack, Airbnb
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/ask-first.html (add `?state=results`, `?state=nothing-found`, `?state=known-problem`, `?state=article`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first-phone.jpg)
 
 ## Anatomy
 

@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs a link to the bank, or a file to upload there; The second person can hold everything up; One wrong tick is easy to miss among forty
 - Seen in: QuickBooks Bill Pay, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/batch-bill-payment.html (add `?state=short`, `?state=check`, `?state=needs-second`, `?state=sent`, `?state=one-failed`, `?state=empty`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment-phone.jpg)
 
 ## Anatomy
 
@@ -32,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Left after = balance, less wages and other planned payments, less chosen bills, plus credit notes used
+- Left after = balance, less wages, payments already set and other planned ones, less chosen bills, plus credit notes used
 - Below zero the button is off, and one press leaves out the bills that are not due yet, when that is enough
 - Bills on hold cannot be ticked and say why in the row
 - Bills to one supplier on one day are one payment. A credit note is taken off the largest of them

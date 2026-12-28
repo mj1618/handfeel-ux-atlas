@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom role editor with checkboxes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html { scroll-padding: 76px 0 110px; } body { background: var(--surface); }
+.ui-page { max-width: 1160px; margin-inline: auto; gap: 24px; padding-bottom: 0; }
+.ui-pagehead > nav { flex-basis: 100%; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+.work { display: grid; grid-template-columns: 184px minmax(0, 1fr) 268px; gap: 36px; align-items: start; border-top: 1px solid var(--line-press); padding-top: 20px; }
+.areas { position: sticky; top: 16px; display: grid; gap: 2px; } .areas a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; margin-left: -10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; line-height: 20px; } .areas a:hover { background: var(--wash-2); } .areas span { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.find { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .find .ui-control { flex: 1; min-width: 0; }
+.area { border-bottom: 1px solid var(--line); padding: 12px 0; } .area:last-of-type { border: 0; }
+.area > summary { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; font-size: var(--fs-16); font-weight: var(--fw-strong); } .area > summary::-webkit-details-marker { display: none; } .area > summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .area[open] > summary .ui-icon { rotate: 90deg; } .area > summary small { margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; min-height: 36px; padding: 4px 0 4px 24px; } .r .ui-choice { min-width: 0; } .r .ui-select { width: 116px; } .r .tag { color: var(--text-muted); font-size: var(--fs-13); }
+.r .note { grid-column: 1 / -1; margin: 0 0 4px 26px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.r.new .ui-choice > span { font-weight: var(--fw-strong); }
+.sum { position: sticky; top: 16px; display: grid; gap: 16px; } .sum h2 { margin: 0; font-size: var(--fs-16); } .sum h3 { margin: 0 0 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .sum ul, .hit { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; } .sum li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .sum li .ui-icon { margin-top: 2px; width: 16px; height: 16px; color: var(--text-muted); } .sum li small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .sum p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+.none { padding: 28px 0; color: var(--text-muted); }
+.ui-savebar { margin-top: 0; background: var(--surface); } .ui-savebar p small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.hit { gap: 0; border-top: 1px solid var(--line); } .hit li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .hit .ui-two { flex: 1; } .hit > li > span:last-child { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+@media (max-width: 1020px) { .work { grid-template-columns: minmax(0, 1fr) 256px; } .areas { display: none; } }
+@media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); gap: 16px; } .work { grid-template-columns: minmax(0, 1fr); gap: 20px; } .sum { position: static; padding: 20px 0 24px; border-top: 1px solid var(--line-press); } .r { padding-left: 0; min-height: 48px; } .r .note { margin-left: 30px; } .area > summary { min-height: 44px; } .r .ui-select > select { height: 44px; } }
+@media (max-width: 480px) { .r .ui-select { width: 106px; } .r.has-scope .ui-choice { min-width: 0; } .ui-savebar { flex-wrap: wrap; } .ui-savebar > p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#roles">Roles</a></li><li aria-current="page" id="crumb">New role</li></ol></nav><div class="ui-pagehead__title"><h1 id="h1">New role</h1></div></header>
+  <div class="top">
+    <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ds">Description <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ds" autocomplete="off"></div>
+    <div class="ui-field" id="from-f"><label class="ui-label" for="from">Start from</label><span class="ui-select"><select id="from"></select></span></div>
+  </div>
+  <div class="work">
+    <nav class="areas" id="areas" aria-label="Areas"></nav>
+    <section aria-label="Permissions">
+      <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" data-ui-key="/" placeholder="Find a permission" aria-label="Find a permission"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+      <div id="rights"></div>
+    </section>
+    <aside class="sum" id="sum" aria-live="polite"></aside>
+  </div>
+  <div class="ui-savebar"><p id="bar"></p><button class="ui-btn" id="undo" type="button">Undo changes</button><button class="ui-btn ui-btn--primary" id="save" type="button">Create role</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rev"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rev-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="rev-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep editing</button><button class="ui-btn ui-btn--primary" id="rev-ok">Save role</button></div></dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people, 7 roles and 44 permissions. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const small = matchMedia('(max-width: 860px)');
+const ROLES = [
+  ['owner', 'Owner', 'Can do everything, including billing and closing the account.'],
+  ['manager', 'Manager', 'Runs the business day to day. Everything except bank details and billing.'],
+  ['sales', 'Sales', 'Creates orders and quotes, and looks after their own customers.'],
+  ['service', 'Customer service', 'Answers customers, changes orders and gives refunds up to $200.'],
+  ['warehouse', 'Warehouse', 'Packs orders, receives deliveries and counts stock.'],
+  ['accounts', 'Accounts', 'Handles invoices, payments, refunds and reports.'],
+  ['viewer', 'Viewer', 'Looks at orders, stock and sales. Changes nothing.'],
+].map(([id, name, does]) => ({ id, name, does }));
+/* area, then: id, words, who has it (M S C W A V, small letter = only their own), needs, ! = sensitive */
+const AREAS = [
+  ['orders', 'Orders', [
+    ['o.view', 'See orders', 'MSCWAV'], ['o.create', 'Create orders', 'MSC', 'o.view c.view'], ['o.edit', 'Change orders before they ship', 'MsC', 'o.view'],
+    ['o.pack', 'Pack and dispatch orders', 'MW', 'o.view s.view'], ['o.cancel', 'Cancel orders', 'MsC', 'o.edit'], ['o.refund', 'Refund up to $200', 'MSCA', 'o.view'],
+    ['o.refundany', 'Refund any amount', 'MA', 'o.refund', 1], ['o.export', 'Export orders', 'MA', 'o.view']]],
+  ['customers', 'Customers', [
+    ['c.view', 'See customers', 'MSCWAV'], ['c.edit', 'Add and edit customers', 'MsC', 'c.view'], ['c.notes', 'Write notes on customers', 'MSCA', 'c.view'],
+    ['c.credit', 'Change credit limits', 'MA', 'c.edit m.view', 1], ['c.export', 'Export customer lists', 'M', 'c.view', 1], ['c.delete', 'Delete customers', 'M', 'c.edit', 1]]],
+  ['products', 'Products', [
+    ['p.view', 'See products', 'MSCWAV'], ['p.edit', 'Add and edit products', 'MW', 'p.view'], ['p.price', 'Change selling prices', 'M', 'p.edit'],
+    ['p.cost', 'See cost prices and margins', 'MA', 'p.view', 1], ['p.discount', 'Create discount codes', 'MS', 'p.view']]],
+  ['stock', 'Stock', [
+    ['s.view', 'See stock levels', 'MSCWAV', 'p.view'], ['s.count', 'Correct stock counts', 'MW', 's.view'], ['s.move', 'Move stock between locations', 'MW', 's.view'],
+    ['s.receive', 'Receive deliveries', 'MW', 's.view'], ['s.buy', 'Order from suppliers', 'M', 's.view p.cost']]],
+  ['money', 'Invoices and payments', [
+    ['m.view', 'See invoices', 'MSCA', 'c.view'], ['m.send', 'Create and send invoices', 'MSA', 'm.view'], ['m.pay', 'Record payments', 'MA', 'm.view'], ['m.credit', 'Issue credit notes', 'MA', 'm.send'],
+    ['m.payout', 'See payouts and bank balance', 'MA', '', 1], ['m.bank', 'Change bank details', '', 'm.payout', 1]]],
+  ['reports', 'Reports', [
+    ['r.sales', 'See sales reports', 'MSAV', 'o.view'], ['r.profit', 'See profit reports', 'MA', 'r.sales p.cost', 1], ['r.staff', 'See figures for each person', 'M', 'r.sales'], ['r.export', 'Export reports', 'MA', 'r.sales']]],
+  ['team', 'Team', [
+    ['t.view', 'See the team list', 'MSCWAV'], ['t.invite', 'Invite and remove people', 'M', 't.view', 1], ['t.roles', 'Change roles and permissions', 'M', 't.view', 1], ['t.log', 'See the activity log', 'M', 't.view']]],
+  ['settings', 'Settings', [
+    ['g.shop', 'Change store details', 'M'], ['g.ship', 'Change delivery and tax', 'M'], ['g.apps', 'Connect other apps', 'M', '', 1], ['g.brand', 'Change logo and emails', 'M'], ['g.bill', 'Change the plan and pay for it', '', '', 1], ['g.close', 'Close the account', '', '', 1]]],
+].map(([id, name, rows]) => ({ id, name, rights: rows.map(([r, words, who, needs = '', hot = 0]) => ({ id: r, area: id, words, who, needs: needs.split(' ').filter(Boolean), hot: !!hot })) }));
+const RIGHTS = AREAS.flatMap((a) => a.rights), right = (id) => RIGHTS.find((r) => r.id === id), role = (id) => ROLES.find((r) => r.id === id);
+const LETTER = { manager: 'M', sales: 'S', service: 'C', warehouse: 'W', accounts: 'A', viewer: 'V' };
+/* 'all', 'own' or '' */
+const has = (roleId, r) => { r = typeof r === 'string' ? right(r) : r; const l = LETTER[roleId]; return !l || r.who.includes(l) ? 'all' : r.who.includes(l.toLowerCase()) ? 'own' : ''; };
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager'], ['Marcus Webb', 'owner', 'Director'], ['Priya Raghunathan', 'manager', 'Sales lead'], ['Dylan Foster', 'manager', 'Warehouse manager'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'service', 'Customer service'], ['Fatima Siddiqui', 'service', 'Customer service'], ['Hannah Brooks', 'service', 'Customer service'],
+  ['Grace Whitlock', 'sales', 'Sales'], ['Luca Moretti', 'sales', 'Sales'], ['Oscar Reyes', 'sales', 'Sales'], ['Tom Abara', 'sales', 'Sales'], ['Chloe Nguyen', 'sales', 'Marketing'], ['Daniel Kim', 'sales', 'Marketing'],
+  ['Ben Carter', 'warehouse', 'Warehouse'], ['Jack Sullivan', 'warehouse', 'Warehouse'], ['Noah Lindqvist', 'warehouse', 'Warehouse'], ['Suresh', 'warehouse', 'Warehouse'], ['Elena Petrova', 'warehouse', 'Purchasing'], ['Mei Nakamura', 'warehouse', 'Purchasing'],
+  ['Amira Haddad', 'accounts', 'Accounts'], ['Henry Doyle', 'viewer', 'Board'], ['Ruth Okonkwo', 'viewer', 'Board'], ['Sam Whitaker', 'viewer', 'Outside accountant'], ['Zoe Campbell', 'viewer', 'Trainee'],
+].map(([name, role, job], i) => ({ id: i + 1, name, role, job, first: name.split(' ')[0] }));
+const person = (id) => PEOPLE.find((p) => p.id === +id), byName = (n) => PEOPLE.find((p) => p.name === n), inRole = (id) => PEOPLE.filter((p) => p.role === id);
+const initials = (n) => n.split(/[\s-]+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+</script>
+<script>
+const SCOPED = { 'o.view': 'orders', 'o.edit': 'orders', 'o.cancel': 'orders', 'c.view': 'customers', 'c.edit': 'customers' };
+const OWNER_ONLY = ['m.bank', 'g.bill', 'g.close'];
+const editing = { review: 'sales', 'own-role': 'manager' }[ui.state] ?? '';        // '' = a new role
+const meNeeds = ui.state === 'own-role' ? ['t.roles', 't.view'] : [];             // what the person editing needs to get back here
+/* How often each person used a permission in the last 30 days (from the activity log) */
+const USED = { 'o.refund': { 'Grace Whitlock': 9, 'Tom Abara': 4, 'Luca Moretti': 1 }, 'p.discount': { 'Chloe Nguyen': 12, 'Daniel Kim': 3 }, 'm.send': { 'Grace Whitlock': 31, 'Luca Moretti': 26, 'Oscar Reyes': 14, 'Tom Abara': 19 }, 'r.sales': { 'Chloe Nguyen': 8, 'Grace Whitlock': 5 } };
+let base = editing || 'warehouse', d = {}, notes = {}, q = '', shut = new Set();
+const from = (id) => Object.fromEntries(RIGHTS.map((r) => [r.id, id === 'none' ? '' : OWNER_ONLY.includes(r.id) ? '' : has(id, r)]));
+let done = null;                                                   // what was saved during this visit
+const baseSet = () => ({ ...(done ?? from(base)) }), names = (ids) => list(ids.map((i) => `“${right(i).words}”`));
+const needsAll = (id) => right(id).needs.flatMap((n) => [n, ...needsAll(n)]);
+const dependants = (id) => RIGHTS.filter((r) => needsAll(r.id).includes(id)).map((r) => r.id);
+function put(id, v) {
+  notes = {};
+  if (v) { const also = [...new Set(needsAll(id))].filter((n) => !d[n]); also.forEach((n) => { d[n] = 'all'; }); if (also.length) notes[id] = `Also turned on ${names(also)}, which this needs.`; }
+  else { const also = dependants(id).filter((n) => d[n]); also.forEach((n) => { d[n] = ''; }); if (also.length) notes[id] = `Also turned off ${names(also)}, which ${also.length > 1 ? 'need' : 'needs'} this.`; }
+  d[id] = v;
+}
+const changes = () => { const b = baseSet(); return RIGHTS.filter((r) => d[r.id] !== b[r.id]); };
+function row(r) {
+  const b = baseSet(), v = d[r.id], locked = OWNER_ONLY.includes(r.id), mine = meNeeds.includes(r.id), scope = v && SCOPED[r.id];
+  return `<div class="r${v !== b[r.id] ? ' new' : ''}${scope ? ' has-scope' : ''}"><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="${r.id}"${v ? ' checked' : ''}${locked || mine ? ' disabled' : ''}${notes[r.id] ? ` aria-describedby="n-${r.id}"` : ''}><span>${ui.mark(r.words, q)}</span></label>
+  ${scope ? `<span class="ui-select ui-select--sm"><select data-scope="${r.id}" aria-label="${r.words}: which ${scope}">${[['all', 'All'], ['own', 'Own only']].map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span>` : locked ? '<span class="tag">Owners only</span>' : r.hot ? '<span class="tag">Sensitive</span>' : ''}
+  ${mine ? '<p class="note">You need this yourself to get back to this page. Another manager can turn it off.</p>' : ''}${notes[r.id] ? `<p class="note" id="n-${r.id}">${notes[r.id]}</p>` : ''}</div>`;
+}
+function draw() {
+  let any = false;
+  $('rights').innerHTML = AREAS.map((a) => { const some = a.rights.filter((r) => ui.matches(`${r.words} ${a.name}`, q)); if (!some.length) return ''; any = true; const on = a.rights.filter((r) => d[r.id]).length;
+    return `<details class="area" id="a-${a.id}" data-area="${a.id}"${q || !shut.has(a.id) ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}${a.name}<small>${on} of ${a.rights.length} on</small></summary>${some.map(row).join('')}</details>`; }).join('') || `<p class="none">No permission matches “${esc(q)}”. Try the thing it is about, such as refund or stock.</p>`;
+  $('areas').innerHTML = AREAS.map((a) => `<a href="#a-${a.id}">${a.name}<span>${a.rights.filter((r) => d[r.id]).length}/${a.rights.length}</span></a>`).join('');
+  const c = changes(), b = baseSet(), start = base === 'none' ? 'an empty role' : role(base).name, added = c.filter((r) => d[r.id] && !b[r.id]), gone = c.filter((r) => !d[r.id]), other = c.filter((r) => d[r.id] && b[r.id]);
+  const rows = (a, icon) => `<ul>${a.map((r) => `<li>${ui.icon(icon, 'sm')}<span>${r.words}${r.hot && icon === 'plus' ? '<small>Sensitive</small>' : ''}${icon === 'edit' ? `<small>${d[r.id] === 'own' ? 'Own only' : 'All'}</small>` : ''}</span></li>`).join('')}</ul>`;
+  $('sum').innerHTML = `<h2>${editing ? 'Your changes' : `Compared with ${start}`}</h2>${added.length ? `<div><h3>Added</h3>${rows(added.slice(0, 8), 'plus')}${added.length > 8 ? `<p>and ${added.length - 8} more</p>` : ''}</div>` : ''}${gone.length ? `<div><h3>Taken away</h3>${rows(gone, 'minus')}</div>` : ''}${other.length ? `<div><h3>Changed</h3>${rows(other, 'edit')}</div>` : ''}${c.length ? '' : `<p>${editing ? 'Nothing changed yet.' : base === 'none' ? 'Nothing ticked yet.' : `The same as ${start} so far. Tick or untick what is different.`}</p>`}`;
+  const n = RIGHTS.filter((r) => d[r.id]).length, people = editing ? inRole(editing).length : 0;
+  $('bar').innerHTML = `${n} of ${RIGHTS.length} permissions on<small>${c.length ? `${many(c.length, 'change')}${editing ? '' : ` from ${start}`}. ` : ''}${editing ? `${many(people, 'person has', 'people have')} this role` : 'Nobody has it yet'}</small>`;
+  $('undo').hidden = !c.length; $('save').disabled = !!editing && !c.length; if (!editing) $('save').textContent = 'Create role';
+}
+function redraw(sel) { draw(); document.querySelector(sel)?.focus({ preventScroll: true }); }
+$('rights').addEventListener('change', (e) => { const t = e.target; if (t.dataset.r) { put(t.dataset.r, t.checked ? 'all' : ''); redraw(`[data-r="${t.dataset.r}"]`); if (notes[t.dataset.r]) ui.say(notes[t.dataset.r]); } if (t.dataset.scope) { notes = {}; d[t.dataset.scope] = t.value; redraw(`[data-scope="${t.dataset.scope}"]`); } });
+$('rights').addEventListener('toggle', (e) => { const a = e.target.dataset?.area; if (a && !q) shut[e.target.open ? 'delete' : 'add'](a); }, true);
+$('areas').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (!t) return; t.open = true; t.scrollIntoView({ block: 'start' }); t.querySelector('summary').focus({ preventScroll: true }); });
+$('q').oninput = () => { q = $('q').value.trim(); draw(); };
+$('from').innerHTML = `<option value="none">An empty role</option>` + ROLES.filter((r) => r.id !== 'owner').map((r) => `<option value="${r.id}">${r.name}</option>`).join('');
+$('from').onchange = () => { const had = changes().length; base = $('from').value; d = baseSet(); notes = {}; draw(); if (had) ui.toast('Permissions replaced with the new starting role'); };
+$('undo').onclick = () => { d = baseSet(); notes = {}; draw(); $('q').focus({ preventScroll: true }); };
+function wrong(text) { $('nm-e').hidden = !text; $('nm-e').querySelector('span').textContent = text; $('nm')[text ? 'setAttribute' : 'removeAttribute']('aria-invalid', 'true'); if (text) $('nm').focus(); return !!text; }
+const check = () => { const n = $('nm').value.trim(); return wrong(!n ? 'Give the role a name, such as the job title' : ROLES.some((r) => r.id !== editing && r.name.toLowerCase() === n.toLowerCase()) ? `There is already a role called ${n}. Choose another name` : ''); };
+$('nm').onblur = () => { if ($('nm').value.trim()) { const f = document.activeElement; check(); f?.focus?.(); } };
+$('nm').oninput = () => wrong('');
+$('save').onclick = () => {
+  if (check()) return;
+  if (!editing) { if (!RIGHTS.some((r) => d[r.id])) return ui.toast('Tick at least one permission first', { kind: 'warn' }); $('save').textContent = 'Role created'; $('save').disabled = true; ui.toast(`${$('nm').value.trim()} created. Give it to people on the Roles page`, { kind: 'good' }); return; }
+  const c = changes(), gone = c.filter((r) => !d[r.id] || d[r.id] === 'own' && baseSet()[r.id] === 'all'), who = inRole(editing);
+  const uses = (p) => gone.map((r) => [r, USED[r.id]?.[p.name] ?? 0]).filter(([, n]) => n);
+  $('rev-t').textContent = `Change ${role(editing).name} for ${many(who.length, 'person', 'people')}?`;
+  $('rev-b').innerHTML = `<p>${gone.length ? `They will no longer be able to: ${gone.map((r) => r.words.toLowerCase()).join(', ')}.` : ''} ${c.filter((r) => !gone.includes(r)).length ? `They will also be able to: ${c.filter((r) => !gone.includes(r)).map((r) => r.words.toLowerCase()).join(', ')}.` : ''}</p>
+  ${gone.length ? `<div><h3 style="margin:0 0 8px;font-size:var(--fs-14)">Who used it in the last 30 days</h3><ul class="hit">${[...who].sort((a, b2) => uses(b2).reduce((s, x) => s + x[1], 0) - uses(a).reduce((s, x) => s + x[1], 0)).map((p) => { const u = uses(p); return `<li>${avatar(p.name)}<span class="ui-two"><span>${esc(p.name)}</span><small>${p.job}</small></span><span>${u.length ? u.map(([r, n]) => gone.length > 1 ? `${r.words}: ${n}` : many(n, 'time')).join('<br>') : 'Not used'}</span></li>`; }).join('')}</ul></div>` : ''}`;
+  ui.open('rev');
+};
+$('rev-ok').onclick = () => { ui.close('rev'); const was = done; done = { ...d }; notes = {}; draw(); $('q').focus({ preventScroll: true }); ui.toast(`${role(editing).name} saved for ${many(inRole(editing).length, 'person', 'people')}`, { kind: 'good', action: 'Undo', onAction() { done = was; d = baseSet(); draw(); } }); };
+/* start */
+if (ui.state === 'empty') base = 'none';
+d = baseSet(); $('from').value = base;
+if (editing) { $('from-f').hidden = true; document.querySelector('.top').style.gridTemplateColumns = small.matches ? '' : 'minmax(0,1fr) minmax(0,2fr)'; $('nm').value = role(editing).name; $('ds').value = role(editing).does; $('h1').textContent = `Edit ${role(editing).name}`; $('crumb').textContent = role(editing).name; $('save').textContent = 'Review and save'; }
+else if (base !== 'none') { $('nm').value = 'Purchasing'; $('ds').value = 'Orders from suppliers and receives deliveries.'; put('o.pack', ''); put('s.buy', 'all'); }
+if (ui.state === 'review') put('o.refund', '');
+if (ui.state === 'searching') { q = $('q').value = 'refund'; }
+if (small.matches) shut = new Set(AREAS.map((a) => a.id).filter((a) => a !== (editing ? 'team' : 'stock')));
+draw();
+if (ui.state === 'own-role') addEventListener('load', () => { const t = $('a-team'); t.scrollIntoView({ block: 'center' }); });
+if (ui.state === 'review') addEventListener('load', () => $('save').click());
+</script>
+</body>
+</html>

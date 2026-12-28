@@ -4,7 +4,7 @@
 A sidebar lists the sections. The overview shows the current order and subscription.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, banks, schools and clinics whose accounts have six or more parts, and accounts that will grow
 - Avoid when: There are two or three parts. Then the menu is longer than what it leads to.
@@ -22,20 +22,20 @@ Rebuild it with the product's own components. Not tested yet.
 4. Overview, top to bottom: title, what needs you (only if there is something), two blocks side by side, past orders.
 5. Left block "On the way": pictures of the goods, "Arrives Wednesday 30 December", order number, hours and address, button "Track order".
 6. Right block "Subscription": pictures, "Next delivery: Tuesday 12 January", what is in it, the charge and its date, buttons "Manage" and "Skip this delivery".
-7. Past orders: a table with the last four, and "All 9 orders" at the right of the heading.
+7. Past orders: a table with the last four (a press anywhere on a row opens the order), and "All 9 orders" at the right of the heading.
 8. Every page ends with the address to write to when something cannot be done here.
 
 ## Flow
 
 1. After signing in the overview opens. If something needs the person, it is the first block and has the only filled button.
 2. A menu item opens its part as a page. Back and links from emails work, because each part and each order has its own address.
-3. An order opens as a page: arrival day as the title, four steps, then delivery instructions, receipt, report a problem, then the goods and the facts.
+3. An order opens as a page: arrival day as the title, four steps, then delivery instructions, receipt, report a problem, then the folded tracking history, the goods and the facts.
 4. Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
 5. Skip works right on the overview.
 
 ## Behaviour
 
-- The left block shows the parcel that arrives next. With nothing under way it shows the last delivered order.
+- The left block shows the parcel that arrives next. Others under way follow as one line each: "Order 10495 arrives Tue 5 January". With nothing under way it shows the last delivered order.
 - The menu order is fixed: most used first, money and details after.
 - Orders: newest first. Search looks through number, goods, month and "refund", and filters while typing.
 - An order placed as a guest with the same email is offered above the order list: "We found guest order 9733 from 12 May. Add to my orders".
@@ -46,6 +46,9 @@ Rebuild it with the product's own components. Not tested yet.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - Business accounts show the company as the name, get the part People, and the order table gets a column "Ordered by".
 - The message with Undo shows one change at a time. A new one replaces the old.
+- A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
+- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
 
 ## States
 
@@ -95,3 +98,11 @@ The side menu goes away. The first page is the overview, and under the two block
 - [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md): Opens on the current order: delivery date, tracking and items. The rest is below.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - [Portal with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md) in Client portal pages: An overview lists what is waiting. Each kind of thing has its own tab with a count.
+
+## Tested by agents, not by people
+
+- Feel: Calm and predictable. Most goals start on the overview, and the sidebar always shows the way to the rest.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.5 of 7
+- Easy: The arrival day and the next delivery are both read without a press; The only layout where past orders show placed date, status and total in columns
+- Hard: On a phone the past orders are one page further away; A new address takes three presses: Addresses, Change, Save
+- Verdict: ship

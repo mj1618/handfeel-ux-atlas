@@ -4,12 +4,12 @@
 A list of the documents you need, each with its own upload button and status.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee.
 - Avoid when: You do not know beforehand which files will come, or nobody checks them.
 - Gains: Shows exactly what is still missing; One wrong paper is sent back alone, with the reason; Can be finished over several visits
-- Costs: Somebody has to define every item and its rule; Each file is a separate step; Needs people or software that check and answer
+- Costs: Somebody has to define every item and its rule; Each file is a separate step, a pile cannot be dropped at once; Needs people or software that check and answer
 - Seen in: Content Snare
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/document-checklist.html (add `?state=start`, `?state=wrong-file`, `?state=sent`, `?state=accepted`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist-phone.jpg)
@@ -27,27 +27,28 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the title: how many are left
 2. Press Upload on a row and choose the file. It uploads in the row and is sent by itself
-3. The row says "Being checked", and the focus moves to the next open document
-4. A paper that is not right comes back as "Upload again" with the reason under the file, and an email with the same words
+3. The row says "Being checked", and the focus moves to the missing side, or to the next open document
+4. A paper that is not right comes back as "Not accepted" with the reason under the file, an "Upload new file" button, and an email with the same words
 5. When nothing is open: "Everything is in" and when to expect the answer
 
 ## Behaviour
 
 - The list keeps its order. Rows never jump when their status changes
 - A document is sent once all its parts have arrived, so one side of an ID does not go alone
-- Until somebody has accepted it, the file can be replaced. After that it is fixed
+- Until somebody has accepted it, the file can be replaced, each side of a two-sided paper by itself. After that it is fixed
 - A document sent back counts as open again
 - One file may serve two documents, unless the rules forbid it
 - "I do not have this" asks for the reason (I will get it later, it does not apply to me) and an optional message. The row then counts as answered, and can still be uploaded
 - Leaving and coming back shows the same state on any device
 - Files can also be dropped on their row
+- Cancel while uploading brings back the file and the status that were there before
 
 ## States
 
 - To upload: dashed circle
-- Uploading: bar in the row
+- Uploading: neutral mark, bar in the row, Cancel. Never the red mark of the file it replaces
 - Being checked: clock, file name, Replace
-- Upload again: red mark, old file and reason
+- Not accepted: red mark, old file, reason and "Upload new file"
 - 1 of 2 sides: the missing side is dashed
 - Answered: the words the person sent
 - Accepted: green tick and file name, no actions
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: through the open actions from top to bottom
 - Enter: open the file window for that document
-- After an upload: focus on Upload of the next open document
+- After an upload: focus on Upload of the next open document. While uploading and after Cancel it stays in the row
 
 ## On a phone
 
@@ -88,3 +89,12 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+
+## Tested by agents, not by people
+
+- Feel: Calm and very clear. It says what is missing, what is wrong with a paper, and when you are done.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 6.2 of 7
+- Easy: Knowing what is left without thinking; Fixing the one paper that was sent back; Using a file that is already there for a second item: one press
+- Hard: Sending many papers together; On a phone the list is long, so the next open item can be below the screen
+- Still open: Several files dropped on a row: only the first is used, and a message says so. They are not sorted into the rows.
+- Verdict: ship

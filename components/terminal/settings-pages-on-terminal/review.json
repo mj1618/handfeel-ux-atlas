@@ -1,0 +1,143 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "developer on call, late, in a hurry",
+      "tasks": [
+        {
+          "task": "Find out why this project does not ask before production",
+          "completed": true,
+          "steps": 2,
+          "note": "/ and “production”. The row and the lower part name ./relay.toml."
+        },
+        {
+          "task": "Set the timeout to 600 for this project",
+          "completed": true,
+          "steps": 4,
+          "note": "The first try failed: the typed 600 was added to the old value. It worked after deleting that by hand."
+        },
+        {
+          "task": "Drop a value and undo it",
+          "completed": true,
+          "steps": 2,
+          "note": "d, then u. Both said what the value is now."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Enter opened the value with the cursor behind it. Typing 600 gave 900600 and an error, and the next try was added to that.",
+          "fixed": true,
+          "fix": "The old value is selected, so typing replaces it. After an error the wrong value is selected as well."
+        },
+        {
+          "severity": "major",
+          "what": "The key line offered “d drop this project”, which reads like deleting the project.",
+          "fixed": true,
+          "fix": "It names the result: “d back to 300”. The message says which file the value was removed from."
+        },
+        {
+          "severity": "minor",
+          "what": "/ with words still in the filter added the new ones behind them, and nothing matched.",
+          "fixed": true,
+          "fix": "/ selects the old words, so typing replaces them."
+        },
+        {
+          "severity": "minor",
+          "what": "After a filter without matches, Escape jumped to the first setting.",
+          "fixed": true,
+          "fix": "It goes back to the setting you were on."
+        },
+        {
+          "severity": "minor",
+          "what": "Saving an unchanged value said “Saved” and added an empty step to undo.",
+          "fixed": true,
+          "fix": "It says that the value was already so, and undo stays as it was."
+        },
+        {
+          "severity": "minor",
+          "what": "A message such as “Locked by your team” stayed while you moved on to other settings.",
+          "fixed": true,
+          "fix": "The message goes when you move."
+        },
+        {
+          "severity": "minor",
+          "what": "“locked by your team” ran into its value in the lower part.",
+          "fixed": true,
+          "fix": "The first column is wider."
+        },
+        {
+          "severity": "minor",
+          "what": "The preview kept jumping between rows with reduced motion.",
+          "fixed": true,
+          "fix": "It stands still with reduced motion."
+        },
+        {
+          "severity": "minor",
+          "what": "The key names at the bottom look like buttons to a mouse user, but a click on them does nothing.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "developer who inherited a project and wants to know why it deploys without asking",
+    "feel": "One word in the filter and the file to blame was on the screen. Then I typed “yes” to fix it, and the words landed in the filter and the list went blank.",
+    "easy": [
+      "The lower part shows every file that has a say and strikes out the values that do not count",
+      "The old value is selected on Enter, so typing 600 replaces it",
+      "The key line names the result, “d back to 300”, and u takes back several steps, one by one",
+      "Saving everywhere while the project has its own value says “Saved, but this project still uses 900”"
+    ],
+    "hard": [
+      "Changing a yes/no setting straight from the filter: the choice opens, but the cursor stays in the filter. Any letter goes there, the list empties and Enter does nothing until Escape",
+      "While you filter, the key line still offers d and /, but both are typed into the filter. “production” became “productiond” and nothing matched"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 3,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Find out why this project does not ask before production",
+        "completed": true,
+        "steps": 2,
+        "note": "/ and “production”: deploy.confirm is no, set in ./relay.toml. From the start, Up shows the same"
+      },
+      {
+        "task": "Set the timeout to 600 for this project",
+        "completed": true,
+        "steps": 3,
+        "note": "Enter, 600, Enter. The message names the value and the file"
+      },
+      {
+        "task": "Remove a value and undo it",
+        "completed": true,
+        "steps": 2,
+        "note": "d, then u. Both messages say what the value is now"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 22,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "Major: / “production”, Enter, then any letter. The letter goes into the filter, the setting vanishes, the page throws “Cannot read properties of undefined (reading 'o')” and Enter is dead until Escape. Left, Right and Enter alone work. The 0 console errors in measured are from the start screen only",
+      "No blind first-use test was done, so the verdict cannot be ship",
+      "The key line shows d and / while the filter has the cursor, where they are only letters",
+      "A click on another row while a value is being typed drops the typed value without a word",
+      "The key names at the bottom do nothing when clicked"
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

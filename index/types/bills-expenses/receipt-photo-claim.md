@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: One receipt at a time; Approvers get many small claims; Bad light and crumpled paper still need typing
 - Seen in: Expensify, Zoho Expense
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/receipt-photo-claim.html (add `?state=photo`, `?state=reading`, `?state=rule`, `?state=unreadable`, `?state=foreign-currency`, `?state=sent`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim-phone.jpg)
 
 ## Anatomy
 

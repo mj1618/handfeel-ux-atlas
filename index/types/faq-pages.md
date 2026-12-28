@@ -3,7 +3,7 @@
 
 Help visitors find the answer to a common question without contacting support.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: frequently asked questions, FAQ, FAQs, Q&A page, questions and answers page, help questions, common questions, FAQ section, self-service help.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -13,44 +13,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have fewer than 8, or people read, print or search the whole page: **FAQ with all answers open** (`open-question-list`). Nothing is hidden, so reading, printing and the find command all work without a press.
 - If you have 25 to 100 questions in clear topics: **FAQ with topic sidebar** (`faq-with-topic-sidebar`). One look at the topics rules out most of the page.
 - If answers need steps, pictures or several cases: **FAQ links to answer pages** (`faq-links-to-answer-pages`). Each answer gets room, a title and an address of its own.
-- If you have more than 100 questions, or visitors arrive with a word in mind: **Searchable FAQ** (`searchable-faq`). Nobody reads 200 lines. Add the words people really use, or the search will miss.
+- If you have more than 100 questions, or visitors arrive with a word in mind: **Searchable FAQ** (`searchable-faq`). Nobody reads 200 lines. Test it with the words people really use: a plain word match opened a wrong answer in our test.
 - If you cannot decide between the accordion and answer pages: **FAQ accordion** (`faq-accordion`). It is less work and suits most answers. Move the ones longer than half a screen to their own page and link to them.
 
 ## Compare
 
 | Option | Presses to one answer | All 30 questions visible at 1280 px | Reading five answers | Find command and printing | Room for long answers | Best number of questions |
 |---|---|---|---|---|---|---|
-| FAQ accordion | 1 | No, about three screens | 5 presses, same page | Needs extra care | Fair | 8 to 30 |
-| FAQ with all answers open | 1, or 0 by scrolling | Yes, in the contents list | 0 presses | Works by itself | Poor | Up to 30 |
+| FAQ accordion | 1, after scrolling | No, about three screens | 5 presses, same page | Needs extra care | Fair | 8 to 30 |
+| FAQ with all answers open | 1, on a phone 2 | Yes, in the contents list | 0 presses | Works by itself | Poor | Up to 30 |
 | FAQ with topic sidebar | 2: topic, question | No, but all topics are | 5 presses, same page | Needs extra care | Fair | 25 to 100 |
 | FAQ links to answer pages | 1, plus 1 back | Yes, in one screen | 5 page loads | Finds questions, not answers | Best | 15 to 100 |
-| Searchable FAQ | 1 word, 1 press | No, only the most asked | 5 searches | Uses its own search | Fair | 100 and more |
+| Searchable FAQ | Type, then 0 or 1 | No, only the most asked | 5 searches | Uses its own search | Fair | 100 and more |
 
 ## Options
 
 ### 1. FAQ accordion (`faq-accordion`)
 
-Questions are closed lines; press one and its answer opens right below. Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site. Avoid when: People read most of the answers, or a typical answer is longer than half a screen.
+Questions are closed lines; press one and its answer opens right below. Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site. Avoid when: People read most of the answers, or a typical answer is longer than half a screen. In the test: Nothing to learn: read down, press, read. The only effort is scrolling past the topics you do not need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-accordion-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-accordion.html)
 
 ### 2. FAQ with all answers open (`open-question-list`)
 
-Every answer is open on one page, with a list of links to jump from on top. Best for: Up to thirty short answers that people read through, print, search in the browser or reach from a web search. Avoid when: There are more than about ten pages of text, or two answers with long tables that everybody else has to scroll past.
+Every answer is open on one page, with a list of links to jump from on top. Best for: Up to thirty short answers that people read through, print, search in the browser or reach from a web search. Avoid when: There are more than about ten pages of text, or two answers with long tables that everybody else has to scroll past. In the test: Fast on a desktop: the whole list in one look, one press to a marked answer. On a phone the page is very long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/open-question-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/open-question-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/open-question-list.html)
 
 ### 3. FAQ with topic sidebar (`faq-with-topic-sidebar`)
 
-A list of topics stays beside the questions; press one to jump to its group. Best for: Twenty-five to a hundred questions in five to twelve topics that people would name the same way. Avoid when: There are fewer than about 15 questions, or nobody can say which topic a question belongs to.
+A list of topics stays beside the questions; press one to jump to its group. Best for: Twenty-five to a hundred questions in five to twelve topics that people would name the same way. Avoid when: There are fewer than about 15 questions, or nobody can say which topic a question belongs to. In the test: Calm and quick once the topic is clear. For 30 questions it saves scrolling, not presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-with-topic-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-with-topic-sidebar.html)
 
 ### 4. FAQ links to answer pages (`faq-links-to-answer-pages`)
 
-The page lists only questions, and each one links to a page with the full answer. Best for: Answers with steps, pictures or several cases, and questions people type into a web search. Avoid when: Most answers are a yes or a no: a whole page for one sentence is a wasted trip.
+The page lists only questions, and each one links to a page with the full answer. Best for: Answers with steps, pictures or several cases, and questions people type into a web search. Avoid when: Most answers are a yes or a no: a whole page for one sentence is a wasted trip. In the test: The easiest list to look over. Short answers look lonely on their page, long ones have all the room they need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/faq-links-to-answer-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-links-to-answer-pages.html)
 
 ### 5. Searchable FAQ (`searchable-faq`)
 
-A search field on top narrows the questions as you type and marks the words. Best for: A hundred questions and more, or visitors who arrive with a word: a product, a fee, an error message. Avoid when: There are a dozen questions: reading them is quicker than thinking of a word.
+A search field on top narrows the questions as you type and marks the words. Best for: A hundred questions and more, or visitors who arrive with a word: a product, a fee, an error message. Avoid when: There are a dozen questions: reading them is quicker than thinking of a word. In the test: Quick when the word is known, and it says so when a word is not found. You have to think of the word first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/searchable-faq.html)
 
 ## Pitfalls
@@ -65,9 +65,36 @@ A search field on top narrows the questions as you type and marks the words. Bes
 - One answer for places with different rules. If delivery differs between two countries, show each country by name in the same answer. With more than about five, ask for the place first.
 - Using the page to hide the contact details. It belongs at the end of every view, and in the empty search result.
 - A page of questions that repairs unclear pages elsewhere. When one question is asked all the time, answer it where it comes up.
+- Showing one weak search result as if it were the answer. Say which word was not found, and list the near misses.
+- An answer that opens under the edge of the window: the press seems to do nothing. Scroll just enough to show it.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Every goal was done at 1280 and 390 px, and done again on each option whose behaviour was changed. Presses count clicks and taps, not scrolling and not typed letters; scrolling is in the notes. Then keyboard only, double presses, very long input, Escape, Back, an old link and the dark theme on every option., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for 8 to 30 short answers on an ordinary site: **FAQ accordion**. Every answer took at most one press at both widths and there was nothing to learn. The price is up to two screens of scrolling to a later topic.
+- Best for Visitors on a desktop with short answers, or a page that is read or printed: **FAQ with all answers open**. All 30 questions were in view and each answer was one press or none away. At 390 px the same goals took two presses, on a page of more than twelve screens.
+- Best for More questions than fit in three screens, in clear topics: **FAQ with topic sidebar**. One press put the whole right group in view, without scrolling. With only 30 questions it needed one press more than the accordion for three of the five goals at 1280 px.
+- Best for Answers with steps or pictures, and quick looking over: **FAQ links to answer pages**. One press for every goal at both widths, on a page that holds nothing but the questions, all in one window at 1280 px. The five steps with pictures were easy to follow; two-line answers looked lost.
+- Best for Far more questions than anybody would read through: **Searchable FAQ**. Everyday words found the answer in one or two presses, however long the list. It was only as good as its list of other words: before the repair "who pays to send it back" opened a wrong answer.
+
+Goals:
+1. The lamp I bought last week still hasn't turned up. What should I do now?
+2. I changed my mind about it. If I post it to you, who covers that?
+3. My aunt gave me a voucher two years ago. Is it still good?
+4. I bought something an hour ago, but we have just moved. Get it sent to where we live now.
+5. Hard: can you engrave a name on a bowl? If nothing here says so, ask somebody.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| FAQ accordion | 5/5 | 0.8 | 5/5 | 5.4 | 5/5 | 0.8 | 5/5 | 5.4 | 0 |
+| FAQ with all answers open | 5/5 | 0.8 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| FAQ with topic sidebar | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| FAQ links to answer pages | 5/5 | 1 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 6.2 | 0 |
+| Searchable FAQ | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 6 | 0 |
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=faq-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.json

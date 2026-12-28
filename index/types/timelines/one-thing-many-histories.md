@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Mail and calls that concern a customer, a person, an order and an invoice at once.
 - Avoid when: Each event has exactly one owner.
 - Gains: No copies: a change shows everywhere; One press from an event to the whole story of its order or invoice; Something filed wrongly is put right on the spot
-- Costs: A row of links under every event: about half as many events fit on a phone; Automatic links are sometimes wrong; Rights get harder: who may see it on which record?
+- Costs: A row of links under every event: 5 events on a phone screen instead of 8; Automatic links are sometimes wrong; Rights get harder: who may see it on which record?
 - Seen in: HubSpot activity associations
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/one-thing-many-histories.html (add `?state=editing`, `?state=moved`, `?state=other-timeline`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories-phone.jpg)
@@ -87,6 +87,6 @@ The row of links uses the full width beside the marks and wraps, with Change at 
 - Feel: Links do real work: one press from an event to the full story of its order, and one press back to the same place.
 - Reached 8 of 8 goals, 0.5 presses on average, ease 5.3 of 7
 - Easy: Putting a wrongly filed email right: search, tick, untick, save, and Undo stays in the line; After a jump the event is tinted and in view
-- Hard: The delay is missing on the customer's timeline until you follow the link; At 390 px a screen holds 5 to 6 events; the plain list holds 8
+- Hard: The delay is missing on the customer's timeline until you follow the link; At 390 px the first screen holds 5 events; the plain list holds 8
 - Still open: The browser's Back button does nothing in the demo. In a product each timeline needs its own address; The row of links stands under every event, also under those with one owner
 - Verdict: ship-with-caveats

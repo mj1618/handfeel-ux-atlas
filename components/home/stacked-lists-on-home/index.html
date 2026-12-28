@@ -31,7 +31,7 @@
   .lh-btn.main { background: var(--accent) !important; color: var(--on-accent); }
   .lh-skel { height: 82px; margin: 8px 0; border-radius: 22px; background: var(--surface-2); }
   .lh-talk { display: flex; align-items: center; gap: 18px; padding: 0 20px 14px 32px; min-width: 0; }
-  .lh-said { flex: 1; min-width: 0; font-size: 20px; line-height: 26px; color: var(--text-muted); margin: 0; }
+  .lh-said { flex: 1; min-width: 0; font-size: 22px; line-height: 26px; color: var(--text); margin: 0; }
   .lh-said b { color: var(--text); font-weight: 600; }
   .lh-hints { flex: 1; display: flex; gap: 10px; min-width: 0; } .lh-hints[hidden], .lh-said[hidden] { display: none; }
   .lh-hints button { height: 52px; padding: 0 18px; border-radius: 26px; background: var(--surface-2); font-size: 18px; white-space: nowrap; }
@@ -119,7 +119,7 @@ const items = (n) => (n === 1 ? '1 item' : `${n} items`);
 const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
 const $ = (id) => document.getElementById(id);
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, first: 1, second: 2, third: 3 };
-let day = 0, rows = ORDERS.filter((o) => o.day === 0 && !o.done), at = 0, one = null, state = '', lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, reading = 0, listenT = 0, wait = 0, lastDone = null, doneAt = 0;
+let day = 0, rows = ORDERS.filter((o) => o.day === 0 && !o.done), at = 0, one = null, state = '', lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, reading = 0, listenT = 0, wait = 0, lastDone = null, calm = 0;
 const page = () => Math.floor(at / 3) * 3;
 const left = () => rows.filter((o) => !o.done).length;
 const dayWord = () => day < 2 ? DAYS[day][0].toLowerCase() : `on ${DAYS[day][0]}`;
@@ -152,21 +152,21 @@ function load(d) {
   state = 'loading'; rows = []; paint(); speak(`Getting ${DAYS[d][0]}`);
   wait = setTimeout(() => { if (d === 5 && failOnce) { failOnce = false; state = 'error'; paint(); speak('I could not get Monday. Say “try again” or “today”.'); } else { lit[d] = 1; go(); } }, 1000);
 }
-function open(o) { clearInterval(reading); one = o; at = rows.indexOf(o); paint(); speak(`${o.name}. ${items(o.items)}. ${o.note ? o.note + '. ' : ''}${o.done ? 'It is packed.' : 'Say “packed” when it is done.'}`); }
+function open(o) { calm = Date.now(); clearInterval(reading); one = o; at = rows.indexOf(o); paint(); speak(`${o.name}. ${items(o.items)}. ${o.note ? o.note + '. ' : ''}${o.done ? 'It is packed.' : 'Say “packed” when it is done.'}`); }
 function hear(text) {
-  stop(); const t = text.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/\b(please|open|show me|show|number|the|go)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  stop(); clearInterval(reading); const t = text.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/\b(please|open|show me|show|number|the|go|what is|whats|who is|whos|mark|as|order)\b/g, ' ').replace(/\s+/g, ' ').trim();
   const d = DAYS.findIndex((x) => t.includes(x[0].toLowerCase()));
   if (/try again/.test(t) && state) return load(day);
   if (d >= 0) return load(d);
   if (state) return speak('Say “try again” or “today”.');
-  if (/undo|not packed/.test(t)) { const o = one?.done ? one : lastDone; if (!o) return speak('There is nothing to undo.'); o.done = false; lastDone = null; paint(); return speak(`${o.name} is back on the list.`); }
-  if (/^(packed|done|mark packed|.* (is )?packed)$/.test(t)) {
-    const who = t.replace(/ ?(is )?packed| ?mark ?| ?done/g, '').trim(); const o = who ? find(who) : one; if (!o) return speak(who ? `I do not see “${who}” ${dayWord()}.` : 'Which one? Say its number first.');
-    o.done = true; lastDone = o; doneAt = Date.now(); paint(); return speak(`${o.name} is packed. ${left() ? left() + ' left' : 'That was the last one'}. Say “undo” if that is wrong.`);
+  if (/undo|not packed|unpack|wrong|mistake|(take|put) (it|that|this) back/.test(t)) { const o = one?.done ? one : lastDone; if (!o) return speak('There is nothing to undo.'); o.done = false; lastDone = null; paint(); return speak(`${o.name} is back on the list.`); }
+  if (/^(packed|done|.* (is )?packed)$/.test(t)) {
+    const who = t.replace(/ ?(is )?packed| ?done/g, '').replace(/^(it|this|that|this one|that one)$/, '').trim(); const o = who ? find(who) : one; if (!o) return speak(who ? `I do not see “${who}” ${dayWord()}.` : 'Which one? Say its number first.');
+    o.done = true; lastDone = o; calm = Date.now(); paint(); return speak(`${o.name} is packed. ${left() ? left() + ' left' : 'That was the last one'}. Say “undo” if that is wrong.`);
   }
   if (/how many/.test(t)) return speak(`${left()} to pack ${dayWord()}.`);
   if (/^(more|next)/.test(t)) { if (one) { const n = rows[at + 1]; return n ? open(n) : speak('That was the last one.'); } if (page() + 3 >= rows.length) return speak('That is all. Say “back” for the ones before.'); at = page() + 3; paint(); return read(); }
-  if (/back|before|previous|list/.test(t)) { if (one) { one = null; paint(); return speak('Say a number to open one.'); } if (!page()) return speak('These are the first ones.'); at = page() - 3; paint(); return read(); }
+  if (/back|before|previous|list/.test(t)) { if (one) { one = null; calm = Date.now(); paint(); return speak('Say a number to open one.'); } if (!page()) return speak('These are the first ones.'); at = page() - 3; paint(); return read(); }
   if (/read|again|repeat/.test(t)) { return one ? open(one) : read(); }
   if (/stop|thank/.test(t)) { clearInterval(reading); return speak('Say a number to open one.'); }
   const o = find(t); if (o) return open(o);
@@ -182,9 +182,9 @@ function listen() {
 function stop() { clearTimeout(listenT); $('lh').classList.remove('is-listening'); $('mic').setAttribute('aria-pressed', 'false'); $('hints').hidden = true; $('said').hidden = false; }
 hf.on('voice', hear);
 $('mic').onclick = () => $('lh').classList.contains('is-listening') ? (stop(), speak('Say a number to open one.')) : listen();
-$('lh').addEventListener('click', (e) => { const b = e.target.closest('[data-say], [data-i]'); if (!b) return; if (/^undo$/i.test(b.dataset.say) && Date.now() - doneAt < 600) return; b.dataset.say ? hear(b.dataset.say) : open(rows[+b.dataset.i]); });
+$('lh').addEventListener('click', (e) => { const b = e.target.closest('[data-say], [data-i]'); if (!b) return; /* the second half of a double tap */ if (Date.now() - calm < 500) return; b.dataset.say ? hear(b.dataset.say) : open(rows[+b.dataset.i]); });
 function step(d) {
-  clearInterval(reading); if (state || !rows.length) return; const to = at + d; if (to < 0 || to >= rows.length) return;
+  clearInterval(reading); if (state || !rows.length) return; const to = at + d; if (to < 0 || to >= rows.length) return speak(to < 0 ? 'This is the first one.' : 'This is the last one.');
   at = to; if (one) return open(rows[at]); const o = rows[at]; paint(); speak(`${at + 1}. ${o.name}, ${items(o.items)}.`);
 }
 let turn = 0;

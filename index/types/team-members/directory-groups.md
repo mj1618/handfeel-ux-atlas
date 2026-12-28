@@ -82,6 +82,7 @@ Each group is a row with its number of people below the name, which opens their 
 
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
+- [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md) in Roles and permissions: Pick a role by reading what it can and cannot do, then give it to someone.
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 
 ## Tested by agents, not by people

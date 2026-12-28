@@ -85,7 +85,7 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 
 - phone: The same stack, full width, with rows of 52 px.
 - tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- desktop: For more than about ten topics, a list of contents beside open text works better. See [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and let them go up a level or jump to a part of the page.
+- desktop: For more than about ten topics, a list of contents beside open text works better. See [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
 - voice: People ask the question itself. Read the first sentence of the answer, then offer the rest.

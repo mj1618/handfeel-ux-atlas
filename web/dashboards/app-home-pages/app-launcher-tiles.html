@@ -42,6 +42,7 @@
   .row-hits { min-height: 60px; }
   .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
   .more { justify-self: start; }
+  .task__main, .ui-two { overflow-wrap: anywhere; }
   .asks { color: var(--text) !important; font-weight: var(--fw-medium); }
   .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; max-width: 720px; } .ask p { margin: 0; } .ask ul { flex-basis: 100%; }
   .ui-list > li > .ask { padding: 0 0 var(--sp-3) 36px; margin-top: calc(var(--sp-1) * -1); } .ui-list > li.has-ask > .ui-list__row { border-bottom: 0; } .ui-list > li.has-ask { border-bottom: 1px solid var(--line); }
@@ -60,7 +61,7 @@
   .last ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-6); margin: var(--sp-1) 0 0; } .last .ui-list__row { padding-inline: 0; border-bottom: 0; }
   .mini { display: grid; grid-template-columns: repeat(3, 92px); gap: var(--sp-1); } .mini a { display: grid; justify-items: center; align-content: center; gap: var(--sp-1); min-height: 76px; border-radius: var(--r-md); color: inherit; text-decoration: none; font-size: var(--fs-13); } .mini a:hover { background: var(--wash-1); } .mini a[aria-current] { background: var(--wash-accent); }
   .locked .ui-list__row { padding-inline: 0; }
-  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .ui-main { min-height: 100dvh; } .ui-page { padding-bottom: 40px; } }
   @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .tile { min-height: 124px; padding: var(--sp-3); } .tile__pic { margin-bottom: var(--sp-1); width: 36px; height: 36px; } .tile__what { display: none; } .tile__wait { min-height: 44px; margin: 0; } .last ul { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -71,7 +72,7 @@
   <div class="ui-navbar__end"><button class="ui-btn find" data-ui-dialog="find" data-ui-key="mod+k"><i data-ui-icon="search"></i><span>Search</span><kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button><a class="ui-btn ui-btn--ghost" href="#work">My work</a><a class="ui-btn ui-btn--ghost" href="#updates">Updates</a><span class="ui-avatar ui-avatar--4" role="img" aria-label="Tamsin Hale">TH</span></div></header>
 <main class="ui-main"><div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="apps" aria-label="All apps"><i data-ui-icon="grid"></i></button><span class="ui-truncate" data-title>Home</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="find" aria-label="Search"><i data-ui-icon="search"></i></button></div><div class="ui-page ui-page--wide" id="page"></div></main>
 <div class="ui-popover" id="apps" popover><nav class="mini" id="mini" aria-label="All apps"></nav></div>
-<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search projects, customers, people, files" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search everything" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
 <script>
   /* ---- Brightwell, a company of 30 with six projects. The same day, records and tasks in every option of this type. ---- */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -170,10 +171,10 @@
   let seq = 0, shown = '';
   function draw(moveFocus) {
     const [r, id] = location.hash.slice(1).split('/'), key = ROUTES[r] && (r !== 'area' || AREAS[id]) && (r !== 'item' || ITEMS[id]) ? r : 'home';
-    const f = document.activeElement?.dataset?.f, [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
+    const f = document.activeElement?.dataset?.f, inside = page.contains(document.activeElement), [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
     document.title = `${title}, Brightwell`; $$('[data-title]').forEach((e) => { e.textContent = title; });
     nav(key, id); HOME.after && key === 'home' && HOME.after();
-    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`))?.focus({ preventScroll: true });
+    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`) || $('h1', page))?.focus({ preventScroll: true }); else if (inside) $('h1', page)?.focus({ preventScroll: true });
     shown = location.hash;
   }
   function nav(key, id) {

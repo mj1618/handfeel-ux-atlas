@@ -87,4 +87,5 @@ The votes move from the left into the row of buttons under the text. Everything 
 ## Also consider
 
 - [Grouped by solution](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
+- [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.

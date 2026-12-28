@@ -4,11 +4,11 @@
 The page lists only questions, and each one links to a page with the full answer.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Answers with steps, pictures or several cases, and questions people type into a web search.
 - Avoid when: Most answers are a yes or a no: a whole page for one sentence is a wasted trip.
-- Gains: Thirty questions in three columns: the only one where all of them fit in one screen; Room for steps with pictures, different cases, related questions and "Was this helpful?"; Each answer has its own title and address: good to send, to print and to find from outside; One page is one text to keep up, with its own numbers: read, helped, did not help
+- Gains: Thirty questions in three columns fit in one screen, with nothing else on the page to read past; Room for steps with pictures, different cases, related questions and "Was this helpful?"; Each answer has its own title and address: good to send, to print and to find from outside; One page is one text to keep up, with its own numbers: read, helped, did not help
 - Costs: A new page and a way back for every answer; A short answer looks lost on its page; Somebody with three questions loads seven pages; The find command of the browser sees the questions, not the answers
 - Seen in: U.S. Copyright Office
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/faq-links-to-answer-pages.html (add `?state=answer-page`, `?state=short-answer`, `?state=old-link`)
@@ -77,7 +77,7 @@ The list is one column; every question is a line of 48 px with 16 px text. The a
 
 ## The same job elsewhere
 
-- phone: List, then answer with a back arrow; steps with pictures, one screen each if they are followed on the same phone.
+- phone: List, then answer with a back arrow; steps with pictures, one screen each if they are followed on the same phone. See [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
 - tablet: The list stays at the left and the answer opens at the right: no way back needed. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - kiosk: Each answer is one screen with a large back button and a code to take it along on the phone.
 - voice: Says the short answer, then offers to send the steps to the phone.
@@ -85,6 +85,15 @@ The list is one column; every question is a line of 48 px with 16 px text. The a
 
 ## Also consider
 
+- [Help article with side navigation](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md) in Help centres, articles and portals: The article stands between a list of all articles and the headings of this page.
 - [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+
+## Tested by agents, not by people
+
+- Feel: The easiest list to look over. Short answers look lonely on their page, long ones have all the room they need.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.3 of 7
+- Easy: All 30 questions in one window at 1280 px, plainly links; Back returns to the same place with the focus on the link you pressed; Five steps with pictures are easy to follow
+- Hard: A second question means going back or finding it at the side; A two-line answer takes a whole page
+- Verdict: ship

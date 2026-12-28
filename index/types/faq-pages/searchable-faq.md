@@ -4,12 +4,12 @@
 A search field on top narrows the questions as you type and marks the words.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A hundred questions and more, or visitors who arrive with a word: a product, a fee, an error message.
 - Avoid when: There are a dozen questions: reading them is quicker than thinking of a word.
 - Gains: One word and one press, however many questions there are; Finds words inside answers, with the sentence shown before you open it; What people searched for and did not find tells you which answer to write next; Can grow to thousands with the same page
-- Costs: Fails on other words unless you keep a list of them: "postage" and "delivery", "broken" and "damaged"; You must know what to ask. The page does not show what there is; The most work to build and to keep good; On a phone the keyboard covers half of the results
+- Costs: Fails on other words unless you keep a list of them: "postage" and "delivery", "hasn’t arrived" and "Where is my order?"; You must know what to ask. The page does not show what there is; The most work to build and to keep good; On a phone the keyboard covers half of the results; A search that finds the wrong answer looks as sure of itself as one that finds the right one
 - Seen in: Home Chef, IRS frequently asked questions, PrivateAir help centre
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/searchable-faq.html (add `?state=narrowed`, `?state=misspelled`, `?state=nothing-found`, `?state=old-link`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/searchable-faq-phone.jpg)
@@ -37,15 +37,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Searches from the first letter, without a button, in questions, answers and a hidden list of other words for each question
 - Order: the word in the question, then in the other words, then in the answer. Same rank keeps the usual order
-- All words must match. If no answer has all of them, it shows the ones with most of them and says so
+- All words should match. If the words only turn up somewhere inside an answer, questions that match most of them better are listed too, and first. If no answer has all of them, it shows the ones with most of them and names the missing word: "No answer mentions “engrave”. Showing answers for “name”."
 - Small words (how, do, my, the) are ignored, so a whole sentence can be typed or pasted
 - The start of a word is enough, singular and plural are the same. Words of up to three letters match whole words first, so that "car" does not find "card" while "car" exists
-- Same meaning: postage finds delivery, broken finds damaged, coupon finds discount code. The word found is the one that is marked
+- Same meaning: postage finds delivery, broken finds damaged, coupon finds discount code. It counts half of the real word, and a match of that kind deep in an answer is left out when better ones are there. The word found is the one that is marked
 - A slip of one letter (two in long words) is put right, and the page says it: "Nothing for “refnud”. Showing “refund”."
 - Only one result: it is open at once. More than ten: eight, then "Show 5 more"
 - If the word is in the question, the line below is the start of the answer; otherwise it is the sentence with the word, at most 140 characters
 - The search is in the address, so results can be sent and Back works. Results are never a separate page
 - Searches without a result are kept for the people who write the answers
+- Typing further down the page brings the first result to stand right under the field, never behind it
+- Contact us takes the typed words along into the message, from the end of the page as well as from "No answer"
+- If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move
 
 ## States
 
@@ -86,13 +89,23 @@ The field stays at the top edge, and typing brings it there so that three result
 ## The same job elsewhere
 
 - phone: The field at the top opens the keyboard, results above it. See [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
-- voice: The question is spoken in one’s own words; one answer is said, the next two are offered.
+- voice: The question is spoken in one’s own words; one answer is said, the next two are offered. See [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - tv: Typing is slow there: the microphone key first, then the six asked most.
 - car: By voice only, one short answer, the rest is sent to the phone.
 - terminal: Type to narrow at the left, the answer at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
 
 ## Also consider
 
+- [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
 - [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+
+## Tested by agents, not by people
+
+- Feel: Quick when the word is known, and it says so when a word is not found. You have to think of the word first.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6 of 7
+- Easy: Own words worked in all five searches of the final version; The number of questions does not matter; A search without an answer turns into a message with the words already in it
+- Hard: The page shows only six of the 30 questions before you type or choose a topic; It works because of a hand-made list of other words: before the repair one of these searches opened a wrong answer
+- Still open: How good the search is depends on the list of other words, which has to be kept up; Back from an opened result shows the results again, but the focus is not on the result you came from
+- Verdict: ship-with-caveats

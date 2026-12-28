@@ -1,0 +1,156 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "parent cooking, wet hands, speaking from the stove",
+      "tasks": [
+        {
+          "task": "Get reminders 15 minutes before by voice",
+          "completed": true,
+          "steps": 1,
+          "note": "One phrase. The dial turns and the answer repeats the full rule."
+        },
+        {
+          "task": "Turn the volume down with the dial",
+          "completed": true,
+          "steps": 2,
+          "note": "Press Volume, then three detents: 6 to 3."
+        },
+        {
+          "task": "Undo the last change",
+          "completed": true,
+          "steps": 1,
+          "note": "Back to 6 with one press."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "“Volume 0” made it louder: from 8 to 10. “Volume zero” did the same, 6 to 8.",
+          "fixed": true,
+          "fix": "Zero counts as a number, also as a word. “Mute” is understood as well."
+        },
+        {
+          "severity": "major",
+          "what": "“Remind us half an hour before” set 60 minutes, or left 60 as it was.",
+          "fixed": true,
+          "fix": "Half an hour, a quarter and whole hours are read as amounts."
+        },
+        {
+          "severity": "major",
+          "what": "Any phrase with a known word but no value was taken as a change. In the code “what is the volume” meant louder, and “speak only for me” was answered with lessons for everyone.",
+          "fixed": true,
+          "fix": "Without a value nothing changes: it says the value now and asks for the new one."
+        },
+        {
+          "severity": "major",
+          "what": "Asking for something that was already so wiped the last real change. “Undo” then said “Changed back” although nothing had changed.",
+          "fixed": true,
+          "fix": "It answers “Nothing to change” and keeps the earlier change, which can still be undone."
+        },
+        {
+          "severity": "major",
+          "what": "Touching another setting while it listened was overruled a second later by what it heard.",
+          "fixed": true,
+          "fix": "A touch ends the listening. A second press on the microphone cancels too."
+        },
+        {
+          "severity": "minor",
+          "what": "A number that is not on the dial was changed without a word: 7 minutes became 5.",
+          "fixed": true,
+          "fix": "It says “7 is not a choice” before the value it took."
+        },
+        {
+          "severity": "minor",
+          "what": "Looking at another setting threw away the last change, so it could not be undone.",
+          "fixed": true,
+          "fix": "The last change is kept until the next one."
+        },
+        {
+          "severity": "minor",
+          "what": "A fast turn of the finger moved only one step for each movement of the pointer.",
+          "fixed": true,
+          "fix": "The dial moves as many steps as the angle covers."
+        },
+        {
+          "severity": "minor",
+          "what": "− and + looked usable at the ends of the range and did nothing.",
+          "fixed": true,
+          "fix": "They are greyed out at the end."
+        },
+        {
+          "severity": "minor",
+          "what": "“Speak up for: Everyone, whose lessons are read out” had to be read twice.",
+          "fixed": true,
+          "fix": "The setting is called “Read lessons aloud for”."
+        },
+        {
+          "severity": "minor",
+          "what": "A tap on the ring does nothing. Only dragging, − and + move it.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "parent at the kitchen counter with flour on the hands",
+    "feel": "I said it, the dial swung to 15 and the bar said the rule back in a full sentence. I never had to check whether it had understood.",
+    "easy": [
+      "The answer is always a whole sentence with the new value, so a misheard phrase would show at once",
+      "“Half an hour”, “a quarter of an hour”, “volume zero” and “mute” are all understood",
+      "A number that is not on the dial is named: “7 is not a choice. I will remind you 5 minutes before each lesson.”",
+      "All four settings show their value in the list, without opening anything"
+    ],
+    "hard": [
+      "Taking back a change after looking at another setting: the Undo button is gone. Only saying “undo” or the Escape key still does it, and nothing on the screen says so",
+      "“Turn it down a bit” with the volume in mind is not understood. “Quieter” is, but the bar only ever suggests the reminder phrase, also while Volume is open"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 5,
+      "forgiveness": 3,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Get reminders 15 minutes before by voice",
+        "completed": true,
+        "steps": 1,
+        "note": "One phrase. The bar repeats the full rule, which is why feedback is 5"
+      },
+      {
+        "task": "Turn the volume down with the dial",
+        "completed": true,
+        "steps": 2,
+        "note": "Press Volume, then turn: 6 to 3. Dragging the ring and the arrow keys work too"
+      },
+      {
+        "task": "Undo the last change",
+        "completed": true,
+        "steps": 1,
+        "note": "Undo in the bar, back to 6. With the keyboard Escape does it"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 54,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "No blind first-use test was done, so the verdict cannot be ship",
+      "The Undo button disappears as soon as another setting is opened, although the change can still be undone. On a device without keys only the voice is left",
+      "The suggested phrase is always about reminders, whichever setting is open",
+      "A tap on the ring does nothing. Only dragging, − and + move the value",
+      "The microphone is acted out: real speech, noise and distance were not tested",
+      "How the dial feels, and reading from across the room, cannot be judged in a browser"
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

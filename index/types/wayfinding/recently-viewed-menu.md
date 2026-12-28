@@ -4,12 +4,12 @@
 A clock button on every page lists the last ten records you opened.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: CRM, accounting, help desk and shop admin, where people jump between the same few records of different kinds all day.
 - Avoid when: The product has five pages or one kind of record: the browser's Back or a back link is enough.
 - Gains: Back to the record before this one in two presses, from any page; Finds "the one before lunch" by time, when the number is forgotten; Shows which records you changed
-- Costs: Adds nothing in a small product; Shows others what was opened when a screen is shared; Does not say where a record belongs, and is empty on the first day
+- Costs: Adds nothing in a small product; Shows others what was opened when a screen is shared; Opens a record at the top, not at the line you were reading; Does not say where a record belongs, and is empty on the first day
 - Seen in: Quickbase, Oracle NetSuite, Oracle Sales, Infor CRM
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/recently-viewed-menu.html (add `?state=changed`, `?state=all`, `?state=empty`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/recently-viewed-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/recently-viewed-menu-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The text tells what you did on the last visit. Looking again at a record you edited earlier removes "You edited it" from the row
 - "Only what I changed" sorts by your last change and shows the time of that change. The switch is off again the next time the menu opens, so the first row can be trusted
 - Times: "Just now", then "20 min ago" up to an hour, then "11:52 am", then "Thu 24 Dec". The full page shows clock times under the day
+- A record opens at the top. The menu does not restore a scroll place: that is the job of the back link or the browser's Back
 - The list is written when it opens and stays still while it is open
 - Deleted records, and those you may no longer see, are missing without a word. With Undo they return to their place
 - Kept on the server for the signed-in person, not in the browser: 50 entries or 30 days, whichever ends first
@@ -92,3 +93,12 @@ The button keeps its word and stays in the top bar. The menu comes up as a sheet
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+
+## Tested by agents, not by people
+
+- Feel: Whatever you had a moment ago is the first row, invoice or customer or report. It feels like a second memory, for records only.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: Any of ten records of four kinds took two presses, from any page; Recent and Enter went back and forth between two records, three times in a row; The deleted invoice was gone from the list, and Undo brought it back; Arrow keys, End, a first letter, Enter and Escape all worked
+- Hard: It does not keep a scroll place; It says nothing about where a record belongs; On the first day it is empty
+- Still open: Clearing at sign-out and hiding records without permission are described, but cannot be tried in the demo
+- Verdict: ship

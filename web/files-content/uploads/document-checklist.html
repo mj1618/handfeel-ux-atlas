@@ -223,7 +223,7 @@ $('#lack').addEventListener('close', () => { if ($('#lack').returnValue !== 'sen
 /* A file may also be dropped on its row. */
 const rowAt = (e) => { const r = e.target.closest?.('[data-drop]'); return r && doc(r.dataset.drop).state !== 'accepted' ? r : null; };
 addEventListener('dragover', (e) => { e.preventDefault(); const r = rowAt(e); $$('.doc').forEach((x) => x.classList.toggle('is-over', x === r)); e.dataTransfer.dropEffect = r ? 'copy' : 'none'; });
-addEventListener('drop', async (e) => { e.preventDefault(); const r = rowAt(e); $$('.doc').forEach((x) => x.classList.remove('is-over')); if (!r || !e.dataTransfer.files.length) return; const d = doc(r.dataset.drop), side = d.sides.find((s) => !d.files[s]) ?? d.sides[0]; take(d, side, { ...await real(e.dataTransfer.files[0]), fresh: true }); });
+addEventListener('drop', async (e) => { e.preventDefault(); const r = rowAt(e); $$('.doc').forEach((x) => x.classList.remove('is-over')); if (!r || !e.dataTransfer.files.length) return; const d = doc(r.dataset.drop), side = d.sides.find((s) => !d.files[s]) ?? d.sides[0]; const n = e.dataTransfer.files.length - 1; if (n) ui.toast(`Only ${e.dataTransfer.files[0].name} was used. Drop one file on each document.`, { kind: 'warn' }); take(d, side, { ...await real(e.dataTransfer.files[0]), fresh: true }); });
 draw();
 </script>
 </body>

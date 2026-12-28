@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recently viewed menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 30; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2)[tabindex="-1"]:focus { outline: 0; }
+/* the bar on top: the same on every page */
+.site { position: sticky; top: 0; z-index: 6; border-bottom: 1px solid var(--line); background: var(--surface); }
+.site__in { display: flex; align-items: center; gap: var(--sp-5); height: 52px; max-width: 780px; margin-inline: auto; padding: 0 var(--sp-8); }
+.site nav { display: flex; gap: var(--sp-5); height: 100%; } .site nav .ui-tab { height: 100%; } .site nav .ui-tab::after { bottom: -1px; }
+.site__name { display: none; font-weight: var(--fw-strong); } .site .ui-btn { margin-left: auto; }
+#main { outline: 0; max-width: 780px; margin-inline: auto; padding: var(--sp-8); }
+.titl { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); } .titl__do { display: flex; gap: var(--sp-2); margin-left: auto; }
+.lead { margin: 4px 0 0; color: var(--text-muted); }
+.body { margin-top: var(--sp-5); } .body h2 { margin: var(--sp-8) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lines { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lines li > :is(a, div) { display: flex; align-items: center; gap: var(--sp-4); min-height: 48px; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.lines a:hover { background: var(--wash-1); } .lines a:focus-visible { outline-offset: -2px; } .lines .grow { flex: 1; min-width: 0; } .lines .ui-badge { width: 72px; justify-content: center; } .lines a > .ui-icon { color: var(--text-muted); }
+@media (max-width: 860px) {
+  .site__in { height: 56px; padding: 0 var(--sp-4); } .site nav { display: none; } .site__name { display: block; }
+  #main { padding: var(--sp-5) var(--sp-4) 88px; } h1 { font-size: 22px; line-height: 28px; } .ui-toasts { bottom: 72px; }
+}
+@media (max-width: 640px) { .lines .wide { display: none; } .titl__do { width: 100%; margin: var(--sp-1) 0 0; } }
+/* the menu */
+.ui-menu.recent { width: 440px; max-height: min(680px, calc(100dvh - 72px)); }
+.recent__name { display: none; }
+.was { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; } .was > .ui-icon { flex: none; color: var(--text-muted); } .was > .ui-two { flex: 1; min-width: 0; } .was .ui-two > span { font-weight: var(--fw-medium); }
+.was__when { flex: none; display: grid; justify-items: end; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.was__when b { font-weight: var(--fw-medium); color: var(--text); }
+.recent .ui-menu__item[href^="#"] { min-height: 52px; } .recent .ui-menu__item.more { min-height: var(--h-md); color: var(--text); } .recent .more > .ui-icon { margin-left: 1px; } .recent .ui-menu__none { padding: 28px 24px; text-wrap: balance; } .recent .ui-menu__none b { display: block; margin-bottom: 4px; color: var(--text); font-weight: var(--fw-medium); }
+.recent .more[aria-checked] > .ui-icon:first-child { visibility: visible; color: var(--text-muted); }
+.sw { position: relative; flex: none; width: 32px; height: 20px; border: 1px solid var(--line-field); border-radius: 10px; background: var(--surface); } .sw::before { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); transition: translate var(--dur-2) var(--ease-out); }
+[aria-checked="true"] > .sw { background: var(--primary); border-color: var(--primary); } [aria-checked="true"] > .sw::before { translate: 12px 0; background: var(--on-primary); }
+/* the full page */
+.ui-dl .ui-link { display: inline-block; padding-block: 3px; margin-block: -3px; }
+.tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3); } .lines li > a:has(.was) { min-height: 56px; }
+@media (max-width: 640px) { .ui-menu.recent { width: 100vw; max-height: 84dvh; } .recent__name { display: block; padding: 8px 12px; font-size: var(--fs-16); color: var(--text); font-weight: var(--fw-strong); } .recent .ui-menu__item.more { min-height: 48px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the page</a>
+<header class="site"><div class="site__in"><nav aria-label="Main" id="nav"></nav><span class="site__name" id="area"></span>
+  <button class="ui-btn" id="recent-button" data-ui-menu="recent" data-ui-align="end"><i data-ui-icon="clock"></i>Recent</button></div></header>
+<main id="main" tabindex="-1"></main>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabbar"></nav>
+<div class="ui-menu ui-menu--sheet recent" id="recent" popover aria-label="Recently viewed"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const here = () => decodeURIComponent(location.hash.slice(1));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); } });
+/* ---- the business: 38 customers with four invoices each ---- */
+const CUSTOMERS = `Acorn Property Group;Mia Larsson;Leeds|Ashworth Dental;Daniel Osei;York|Beacon Legal;Ruth Kaplan;Leeds|Bellbird Foods;Priya Raman;Bristol|Bright Path Tutoring;Tom Baker;Cardiff|Calder Physiotherapy;Anna Kowalski;Leeds|Carter and Sons Plumbing;Joe Carter;Hull|Cedar Lane Bakery;Sofia Marino;Bath|Clearview Windows;Mark Ellison;York|Corner House Cafe;Lena Vogel;Bristol|Delta Freight;Omar Haddad;Hull|Eastfield School;Grace Mensah;York|Elm Street Books;Nora Quinn;Bath|Everest Travel;Sanjay Thapa;Leeds|Fairview Hotel;Chloe Martin;Bath|Garland Events;Isaac Cole;Bristol|Greenway Gardens;Helen Frost;Cardiff|Harbour Fitness;Luca Ferri;Hull|Hillcrest Vets;Emily Tran;York|Ivory Interiors;Zara Hussain;Leeds|Juniper Skincare;Freya Lind;Bristol|Kestrel Cycles;Ben Ashby;Bath|Lakeside Clinic;Maria Santos;Cardiff|Linden Architects;Paul Weber;Leeds|Maple Tree Nursery;Aisha Bello;York|Metro Cleaning;Victor Hale;Hull|Northgate Motors;Kate Dolan;Leeds|Oakline Furniture;Peter Lindqvist;Bristol|Okafor and Daughters;Ada Okafor;Cardiff|Parkside Pharmacy;Ravi Shah;York|Pine Valley Lodge;Laura Jensen;Bath|Quayside Studios;Finn Murray;Hull|Rosewood Catering;Jade Turner;Bristol|Sterling Accountants;Hugo Blanc;Leeds|Summit Outdoor;Erin Walsh;Cardiff|Tidewater Seafood;Marco Silva;Hull|Vantage Security;Sam Whitfield;York|Willow and Finch International Trading Company;Olivia Grant;Bristol`.split('|').map((s) => {
+  const [name, contact, city] = s.split(';'); return { id: name.toLowerCase().replace(/ /g, '-'), name, contact, city, mail: `${contact.split(' ')[0].toLowerCase()}@${name.split(' ')[0].toLowerCase()}.example` };
+});
+const TODAY = ui.date.today(), addDays = ui.date.addDays, customer = (id) => CUSTOMERS.find((c) => c.id === id);
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : `\u00a0${d.getFullYear()}`}`;
+const INVOICES = CUSTOMERS.flatMap((c, i) => [0, 1, 2, 3].map((j) => {
+  const sent = addDays(TODAY, -(j * 31 + (i * 5) % 29 + 1)), due = addDays(sent, 14), paid = j ? (i * 7 + j) % 11 !== 0 : i % 4 === 0;
+  return { c, sent, due, amount: 180 + ((i * 37 + j * 53) % 90) * 55.5, state: paid ? 'paid' : due < TODAY ? 'overdue' : 'due' };
+})).sort((a, b) => b.sent - a.sent).map((x, n) => ({ ...x, id: `inv-${2199 - n}`, name: `INV-${2199 - n}` }));
+const stateText = (x) => (x.state === 'paid' ? '<span class="ui-badge">Paid</span>' : x.state === 'overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : '<span class="ui-badge ui-badge--outline">Due</span>');
+const PROJECTS = [['Website redesign', 'bellbird-foods', 60], ['Office move', 'ashworth-dental', 24], ['Packaging 2027', 'acorn-property-group', 95], ['Online booking', 'calder-physiotherapy', 38], ['Spring campaign', 'bright-path-tutoring', 74], ['Staff handbook', 'eastfield-school', 45]].map(([name, c, d], i) => ({ id: `project-${i + 1}`, name, c: customer(c), ends: addDays(TODAY, d), done: false }));
+/* The clock of the demo: 2:40 pm on the day of the demo, and it runs. */
+const now = () => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate(), 14, 40, 0, performance.now());
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`;
+const REPORTS = [{ id: 'report-owed', name: 'Who owes money', fact: '38 customers' }, { id: 'report-months', name: 'Sales by month', fact: 'July to December' }];
+const AREAS = [['customers', 'Customers', 'users'], ['invoices', 'Invoices', 'receipt'], ['projects', 'Projects', 'folder'], ['reports', 'Reports', 'chart']];
+
+/* What a row in the list shows: name, kind and one fact that tells it from its neighbours. */
+function thing(id) {
+  let x = customer(id); if (x) return { x, area: 'customers', icon: 'building', name: x.name, fact: `Customer, ${x.city}` };
+  if ((x = INVOICES.find((y) => y.id === id))) return { x, area: 'invoices', icon: 'receipt', name: x.name, fact: `Invoice, ${x.c.name}` };
+  if ((x = PROJECTS.find((y) => y.id === id))) return { x, area: 'projects', icon: 'folder', name: x.name, fact: `Project, ${x.c.name}` };
+  if ((x = REPORTS.find((y) => y.id === id))) return { x, area: 'reports', icon: 'chart', name: x.name, fact: `Report, ${x.fact}` };
+}
+
+/* ---- what this person had open. One entry per thing: { id, at, did, changedAt, changed } ---- */
+const DID = { edited: 'You edited it', created: 'You created it' }, KEEP = 50, SHOW = 10;
+let past = [], onlyChanged = ui.state === 'changed';
+const inv = (c, j = 0) => INVOICES.filter((x) => x.c.id === c)[j].id;
+const at = (days, h, m) => { const d = addDays(TODAY, -days); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m); };
+const FIRST = inv('corner-house-cafe');
+function seed() {
+  if (ui.state === 'empty') return;
+  past = [['bellbird-foods', 0, 14, 34], [inv('bellbird-foods'), 0, 14, 20, 'edited'], ['report-owed', 0, 13, 55], ['project-1', 0, 11, 52, 'edited'], [inv('greenway-gardens', 1), 0, 11, 30], ['willow-and-finch-international-trading-company', 0, 10, 5], [inv('harbour-fitness'), 0, 9, 20, 'created'], ['project-2', 0, 9, 4],
+    ['cedar-lane-bakery', 4, 16, 48, 'edited'], [inv('cedar-lane-bakery'), 4, 16, 41], [inv('willow-and-finch-international-trading-company', 1), 4, 15, 10, 'edited'], ['report-months', 4, 9, 32], ['project-4', 5, 14, 26, 'edited'], [inv('sterling-accountants'), 5, 11, 3], ['lakeside-clinic', 5, 10, 47], [inv('lakeside-clinic', 2), 6, 15, 55], ['oakline-furniture', 6, 9, 18, 'created']]
+    .map(([id, d, h, m, did]) => ({ id, at: at(d, h, m), did, changed: did, changedAt: did && at(d, h, m) }));
+}
+const entry = (id) => past.find((p) => p.id === id);
+/** Opening something again moves its entry up. There is never a second one. */
+function visit(id) { const p = entry(id) ?? { id }; past = [{ ...p, at: now(), did: null }, ...past.filter((y) => y.id !== id)].slice(0, KEEP); }
+function changed(id, did = 'edited') { const p = entry(id); if (p) Object.assign(p, { at: now(), did, changed: did, changedAt: now() }); }
+/** Gone or not allowed: not in the list, and no mention of it. The page you are on is left out too. */
+function recent(changedOnly = onlyChanged) {
+  return past.filter((p) => thing(p.id) && p.id !== here() && (!changedOnly || p.changedAt)).map((p) => (changedOnly ? { ...p, at: p.changedAt, did: p.changed } : p)).sort((a, b) => b.at - a.at);
+}
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
+function when(d) { const min = Math.floor((now() - d) / 6e4); return min < 1 ? 'Just now' : min < 60 ? `${min} min ago` : sameDay(d, now()) ? clock(d) : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${day(d)}`; }
+const row = (p, time) => { const t = thing(p.id); return `<span class="was">${ui.icon(t.icon)}<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.fact)}</small></span><span class="was__when"><span>${time}</span>${p.did ? `<b>${DID[p.did]}</b>` : ''}</span></span>`; };
+
+/* ---- the menu: written when it opens and still while it is open ---- */
+let failed = ui.state === 'not-loaded';
+function fill() {
+  if (failed) { $('#recent').innerHTML = `<div class="ui-menu__label recent__name">Recent</div><p class="ui-menu__none"><b>Recent could not be loaded</b>Your records are fine. Only this list is missing.</p><button class="ui-menu__item more" role="menuitem" id="again"><i data-ui-icon="refresh"></i><span>Try again</span></button>`; return; }
+  const all = recent().slice(0, SHOW), none = onlyChanged ? '<b>You changed nothing lately</b>Turn the switch off to see all you opened.' : '<b>Nothing here yet</b>Records and reports you open are listed here, the last one first.';
+  $('#recent').innerHTML = `<div class="ui-menu__label recent__name">Recent</div>${all.length ? `<div role="group" aria-label="Last opened first">${all.map((p) => `<a class="ui-menu__item" role="menuitem" href="#${p.id}">${row(p, when(p.at))}</a>`).join('')}</div>` : `<p class="ui-menu__none">${none}</p>`}
+    ${all.length || onlyChanged ? `<div class="ui-menu__sep"></div><button class="ui-menu__item more" role="menuitemcheckbox" aria-checked="${onlyChanged}" id="only"><i data-ui-icon="edit"></i><span>Only what I changed</span><b class="sw"></b></button><a class="ui-menu__item more" role="menuitem" href="#recent-all"><i data-ui-icon="history"></i><span>All recent</span></a>` : ''}`;
+}
+fill();
+$('#recent').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fill(); else if (e.target.id === 'recent') onlyChanged = false; });   // off again next time: the first row stays the one before
+$('#recent').addEventListener('click', (e) => { if (e.target.closest('#again')) { e.stopPropagation(); failed = false; fill(); return $('#recent .ui-menu__item').focus(); } if (!e.target.closest('#only')) return; onlyChanged = !onlyChanged; fill(); $('#only').focus(); $('#recent').scrollTop = matchMedia('(max-width: 640px)').matches ? 9999 : 0; const n = recent().slice(0, SHOW).length; ui.say(`${n} ${n === 1 ? 'entry' : 'entries'}`); });
+
+/* ---- pages ---- */
+const list = (rows) => `<ul class="lines">${rows.join('')}</ul>`, go = (id, inner) => `<li><a href="#${id}">${inner}<i data-ui-icon="chevron-right sm"></i></a></li>`;
+const invoiceRows = (l, who) => list(l.map((x) => go(x.id, `<span class="ui-num">${x.name}</span><span class="grow ui-truncate">${who ? esc(x.c.name) : `<span class="ui-muted">Due ${day(x.due)}</span>`}</span><span class="ui-num wide">${ui.money(x.amount)}</span>${stateText(x)}`)));
+const facts = (l) => `<dl class="ui-dl ui-dl--rows">${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const link = (id, name) => `<a class="ui-link" href="#${id}">${esc(name)}</a>`;
+const PAGES = {
+  customers: () => ['Customers', '', list(CUSTOMERS.map((c) => go(c.id, `<span class="grow ui-truncate">${esc(c.name)}</span><span class="ui-muted wide">${c.city}</span>`)))],
+  invoices: () => ['Invoices', '', invoiceRows(INVOICES.slice(0, 40), true)],
+  projects: () => ['Projects', '', list(PROJECTS.map((p) => go(p.id, `<span class="grow ui-truncate">${esc(p.name)}</span><span class="ui-muted wide">${esc(p.c.name)}</span>`)))],
+  reports: () => ['Reports', '', list(REPORTS.map((r) => go(r.id, `<span class="grow">${r.name}</span>`)))],
+  'recent-all': all,
+};
+function all() {
+  const l = recent(allChanged), groups = []; for (const p of l) { const name = sameDay(p.at, now()) ? 'Today' : `${ui.date.DAYS[p.at.getDay()]} ${p.at.getDate()} ${ui.date.MONTHS[p.at.getMonth()]}`; (groups.at(-1)?.name === name ? groups.at(-1) : (groups.push({ name, l: [] }), groups.at(-1))).l.push(p); }
+  return ['Recent', '', `<div class="tools"><span class="ui-segment" role="group" aria-label="Show" id="show"><button value="all" aria-pressed="${!allChanged}">All</button><button value="changed" aria-pressed="${allChanged}">Changed by me</button></span>${past.length ? '<button class="ui-btn" data-clear>Clear the list</button>' : ''}</div>${groups.map((g) => `<h2>${g.name}</h2>${list(g.l.map((p) => `<li><a href="#${p.id}">${row(p, clock(p.at))}</a></li>`))}`).join('') || `<div class="ui-empty"><i data-ui-icon="clock"></i><h3>${past.length ? 'You changed nothing lately' : 'Nothing here yet'}</h3><p>${past.length ? 'Choose All to see what you opened.' : 'Records and reports you open are listed here for 30 days.'}</p></div>`}`];
+}
+let allChanged = false;
+function record(id) {
+  const t = thing(id), x = t.x;
+  if (t.area === 'customers') return [x.name, `<button class="ui-btn" data-do="hold">${x.hold ? 'Take off hold' : 'Put on hold'}</button>`, `${facts([['Contact', esc(x.contact)], ['Email', x.mail], ['City', x.city]])}<h2>Invoices</h2>${invoiceRows(INVOICES.filter((y) => y.c === x))}`, x.hold ? '<span class="ui-badge ui-badge--warn">On hold</span>' : ''];
+  if (t.area === 'invoices') return [x.name, `<button class="ui-btn" data-do="delete">Delete</button>${x.state === 'paid' ? '' : '<button class="ui-btn ui-btn--primary" data-do="pay">Mark as paid</button>'}`, facts([['Customer', link(x.c.id, x.c.name)], ['Amount', `<span class="ui-num">${ui.money(x.amount)}</span>`], ['Sent', day(x.sent)], ['Due', day(x.due)]]), stateText(x)];
+  if (t.area === 'projects') return [x.name, `<button class="ui-btn" data-do="finish">${x.done ? 'Open it again' : 'Mark as done'}</button>`, facts([['Customer', link(x.c.id, x.c.name)], ['Ends', day(x.ends)]]), x.done ? '<span class="ui-badge">Done</span>' : ''];
+  const sum = (l) => l.reduce((s, y) => s + y.amount, 0);
+  const rows = id === 'report-owed' ? CUSTOMERS.map((c) => ({ c, owes: sum(INVOICES.filter((y) => y.c === c && y.state !== 'paid')) })).filter((y) => y.owes).sort((a, b) => b.owes - a.owes).map((y) => go(y.c.id, `<span class="grow ui-truncate">${esc(y.c.name)}</span><span class="ui-num">${ui.money(y.owes)}</span>`))
+    : [12, 11, 10, 9].map((m) => `<li><div><span class="grow">${ui.date.MONTHS[m - 1]}</span><span class="ui-num">${ui.money(sum(INVOICES.filter((y) => y.sent.getMonth() === m - 1)))}</span></div></li>`);
+  return [x.name, '', list(rows)];
+}
+function draw(moved) {
+  let id = here(); if (!thing(id) && !PAGES[id]) { id = { all: 'recent-all' }[ui.state] ?? FIRST; history.replaceState(null, '', '#' + id); }
+  const t = thing(id); if (t && moved !== 'stay') visit(id);
+  const [name, does, body, mark = ''] = t ? record(id) : PAGES[id]();
+  document.title = name; const area = t ? t.area : id;
+  $('#main').innerHTML = `<div class="titl"><h1 tabindex="-1">${esc(name)}</h1>${mark}${does ? `<span class="titl__do">${does}</span>` : ''}</div><div class="body">${body}</div>`;
+  $('#nav').innerHTML = AREAS.map(([k, n]) => `<a class="ui-tab" href="#${k}"${k === area ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  $('#tabbar').innerHTML = AREAS.map(([k, n, i]) => `<a href="#${k}"${k === area ? ' aria-current="page"' : ''}><i data-ui-icon="${i}"></i><span>${n}</span></a>`).join('');
+  $('#area').textContent = AREAS.find(([k]) => k === area)?.[1] ?? 'Recent';
+  if (moved) { if (moved !== 'stay') scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
+}
+/** A change on a record: it also marks the entry in the list, and Undo takes both back. */
+function edit(set, back, text) { const id = here(), was = past.map((p) => ({ ...p })); set(); changed(id); draw('stay'); ui.toast(text, { kind: 'good', action: 'Undo', onAction() { back(); past = was; draw('stay'); } }); }
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-clear]')) { const was = past; past = []; draw('stay'); return ui.toast('List cleared', { action: 'Undo', onAction() { past = was; draw('stay'); } }); }
+  const b = e.target.closest('[data-do]'); if (!b) return; const x = thing(here()).x;
+  if (b.dataset.do === 'hold') edit(() => { x.hold = !x.hold; }, () => { x.hold = !x.hold; }, x.hold ? `${x.name} is off hold` : `${x.name} is on hold`);
+  if (b.dataset.do === 'finish') edit(() => { x.done = !x.done; }, () => { x.done = !x.done; }, x.done ? `${x.name} is open again` : `${x.name} is done`);
+  if (b.dataset.do === 'pay') { const was = x.state; edit(() => { x.state = 'paid'; }, () => { x.state = was; }, `${x.name} marked as paid`); }
+  if (b.dataset.do === 'delete') { const i = INVOICES.indexOf(x); INVOICES.splice(i, 1); location.hash = 'invoices'; ui.toast(`${x.name} deleted`, { action: 'Undo', onAction() { INVOICES.splice(i, 0, x); draw('stay'); } }); }
+});
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#show')) { allChanged = e.detail.value === 'changed'; draw('stay'); $('#show [aria-pressed="true"]').focus({ preventScroll: true }); } });
+addEventListener('hashchange', () => draw(true));
+seed(); draw();
+/* The demo opens with the menu showing, because the menu is what this option is about. */
+if (ui.state !== 'all') addEventListener('load', () => setTimeout(() => $('#recent-button').click(), 60));
+</script>
+</body>
+</html>

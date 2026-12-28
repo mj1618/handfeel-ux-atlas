@@ -4,12 +4,12 @@
 Opens on the current order: delivery date, tracking and items. The rest is below.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails
 - Avoid when: Nothing is delivered, or most customers have no order under way when they come.
-- Gains: The most common question costs no press at all; What can still be changed is beside the answer: delivery instructions, receipt, report a problem; A late parcel is explained where the person looks, before they write; Older orders open in the same place, so there is one page to learn
-- Costs: Everything else is under the order and opens in a drawer; Between orders the page shows old news; A subscription is two presses away
+- Gains: The most common question costs no press at all; What can still be changed is beside the answer: delivery instructions, receipt, report a problem; A late parcel is explained where the person looks, before they write; Older orders open in the same place, one press away, so there is one page to learn
+- Costs: Everything else is under the order and opens in a drawer; Between orders the page shows old news; A subscription is two presses away, and more than a screen down on a phone
 - Seen in: Shopify customer accounts (orders page first)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/latest-order-first.html (add `?state=late`, `?state=several`, `?state=payment-failed`, `?state=no-orders`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first-phone.jpg)
@@ -45,6 +45,9 @@ Rebuild it with the product's own components. Not tested yet.
 - An order placed as a guest with the same email is offered above the order list: "We found guest order 9733 from 12 May. Add to my orders". It shows after "Show all".
 - A new email, a new password and closing the account ask for the password again, in the same form. Name, phone, addresses and emails do not. A new email only counts once the link we sent to it has been pressed, and the row says so until then.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
+- A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
+- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
 
 ## States
 
@@ -93,3 +96,11 @@ One column: line, title, steps from top to bottom, actions, goods, then earlier 
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
+
+## Tested by agents, not by people
+
+- Feel: The answer is there before you ask. Everything that is not about an order feels like the back room.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
+- Easy: Where is it: no press at all; The old order with the refund opened in one press
+- Hard: Skip and address are in drawers, below the fold on a phone
+- Verdict: ship

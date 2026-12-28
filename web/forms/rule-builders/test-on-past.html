@@ -199,7 +199,7 @@
   }
   function list() {
     const l = now[tab], some = l.slice(0, more ? 40 : 5);
-    id('note').textContent = !l.length ? { caught: 'This rule would not have caught any bad order.', needless: 'No good order would have been held.', missed: 'It would have caught every bad order.' }[tab] : { caught: 'These were charged back or refused later. The rule would have stopped them before they were packed.', needless: 'These were fine. Each would have waited for somebody to look at it.', missed: 'These went wrong and the rule lets them through. The reason is beside each.' }[tab];
+    id('note').textContent = !l.length ? { caught: 'This rule would not have caught any bad order.', needless: 'No good order would have been held.', missed: 'It would have caught every bad order.' }[tab] : { caught: 'These were charged back or refused later. The rule would have stopped them before they were packed.', needless: 'These were fine. Each would have waited for somebody to look at it.', missed: 'These went wrong and the rule lets them through. Each says why.' }[tab];
     id('list').hidden = !l.length; id('list').innerHTML = some.map((o) => (tab === 'missed' ? orderRow(o).replace('<span class="end">', `<span class="why">${esc(why(o))}</span><span class="end">`) : orderRow(o))).join('');
     id('all').hidden = l.length <= 5; id('all').textContent = more ? 'Show fewer' : l.length > 40 ? 'Show 40' : `Show all ${l.length}`;
   }
@@ -223,7 +223,7 @@
   const only = (x) => { for (const k of ['tried', 'wait', 'none']) id(k).hidden = k !== x; };
   draw(); if (ui.state === 'changed') { $('[data-value="needless"]').click(); }
   if (ui.state === 'running') { only('wait'); id('bar').value = 1140; id('wait-t').textContent = 'Trying the rule on past orders: 1,140 of 1,900'; }
-  if (ui.state === 'no-history') { only('none'); id('other').hidden = true; }
+  if (ui.state === 'no-history') { only('none'); id('other').hidden = true; id('other').parentElement.classList.remove('ui-btn-group'); }
 })();
 </script>
 </body>

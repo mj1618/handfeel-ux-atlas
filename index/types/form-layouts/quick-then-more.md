@@ -4,7 +4,7 @@
 A small dialog asks for two things. The full form is one press away.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Adding a record in the middle of other work, or several in a row
 - Avoid when: The record is useless or unsafe until it is complete
@@ -89,3 +89,11 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
 - [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+
+## Tested by agents, not by people
+
+- Feel: The fastest start: name, customer, Enter, and you are back at the list.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.8 of 7
+- Easy: Four presses for a saved project, and the next one keeps the customer; Closing by accident loses nothing and says so; The full form opens with what was typed
+- Hard: Leaves projects without a date or price, which somebody has to finish; Two places to type the same thing
+- Verdict: ship

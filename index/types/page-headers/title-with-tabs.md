@@ -78,7 +78,7 @@ Title and main button in one row, the tabs in a 44 px row below. Four short name
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
 - [Title as view switcher](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md): Press the title to change the view, press the month to change the period.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
-- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and let them go up a level or jump to a part of the page.
+- [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
 
 ## Tested by agents, not by people
 

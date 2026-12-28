@@ -148,6 +148,7 @@ document.addEventListener('click', (e) => { const s = e.target.closest('.q > sum
 /* an answer that opens under the edge of the window is brought into view; the question itself never leaves it */
 const intoView = (q) => { const r = q.getBoundingClientRect(), stop = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stop')) || 24, by = Math.min(r.bottom - innerHeight + 16, r.top - stop); if (by > 0) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' }); };
 document.addEventListener('click', (e) => { const s = e.target.closest('.q > summary'); if (s) setTimeout(() => { if (s.parentElement.open) intoView(s.parentElement); }); });
+addEventListener('mousedown', (e) => { if (e.detail > 1 && e.target.closest('summary, .tries')) e.preventDefault(); });   // a double press does not select the answer
 /* paper has no way to open anything */
 let shut = []; addEventListener('beforeprint', () => { shut = items.filter((q) => !q.open); shut.forEach((q) => { q.open = true; }); }); addEventListener('afterprint', () => shut.forEach((q) => { q.open = false; }));
 /* ---- this option ---- */

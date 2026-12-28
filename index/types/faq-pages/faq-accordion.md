@@ -4,7 +4,7 @@
 Questions are closed lines; press one and its answer opens right below.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Eight to thirty questions with answers of two to five sentences, on nearly any site.
 - Avoid when: People read most of the answers, or a typical answer is longer than half a screen.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Look over the headings, then the questions of one topic
-2. Press the whole line: the answer unfolds below, the chevron turns up, the question itself does not move
+2. Press the whole line: the answer unfolds below and the chevron turns up
 3. Press another question: it opens too, the first stays open
 4. Press a See also link: that question opens, moves to 24 px under the top edge and gets a light background
 5. Nothing fits: press Contact us at the end, type the question and an email address, Send message
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - At the start the first answer is open, to show how the lines work, and all others are closed. Any number can be open
+- If the answer would open below the edge of the window, the page scrolls just far enough to show it, and never so far that the question leaves the top. Otherwise the question does not move
 - Order: topics by how often they are needed, questions inside a topic the same way. Never by alphabet
 - Opening a question puts its address in the address bar without a new step in the history. Closing the same one takes it out
 - An address with a question opens that question only, scrolls to it, puts the focus on it and gives it a light background until the next press
@@ -91,3 +92,12 @@ The same single column with 16 px at the edges. Lines are 56 px and wrap to two 
 - [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
 - [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: read down, press, read. The only effort is scrolling past the topics you do not need.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.4 of 7
+- Easy: The answer opens right under the question, at both widths; Several answers stay open, and Open all answers shows everything at once; Tab, Enter and Space do everything
+- Hard: A question in a later topic is two screens away, with nothing on top that says so; Contact us is only at the end
+- Verdict: ship

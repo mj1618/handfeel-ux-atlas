@@ -4,12 +4,12 @@
 One card per section shows its current value and one quick action.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rare visits by all kinds of people: shops, utilities, clinics, tenants, insurance
 - Avoid when: People come every day, or one question makes up most of the visits.
 - Gains: The state of everything is read without opening anything; The usual change starts on the card itself; Nothing to learn: no menu, no order to understand; Works the same for a person with one order and with a hundred
-- Costs: Going from one part to another always leads through the hub; All cards weigh the same, so the reason for the visit does not stand out; Long on a phone; Over nine cards it becomes a wall
+- Costs: Going from one part to another always leads through the hub; All cards weigh the same, so the reason for the visit does not stand out; Nearly two screens on a phone; Over nine cards it becomes a wall
 - Seen in: REI, Overstock
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/account-card-hub.html (add `?state=payment-failed`, `?state=skipped`, `?state=no-orders`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub-phone.jpg)
@@ -43,6 +43,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A swap changes the next delivery only. A line under it gives the new price and two ways on: "Apply to every delivery" and "undo the change".
 - A new email, a new password and closing the account ask for the password again, in the same form. Name, phone, addresses and emails do not. A new email only counts once the link we sent to it has been pressed, and the row says so until then.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
+- A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
+- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
 
 ## States
 
@@ -88,3 +91,11 @@ One card under the other at full width, less padding, button across the card. Si
 - [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md): All sections on one page. Press Change to edit a line in place.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+
+## Tested by agents, not by people
+
+- Feel: Six short answers on one screen. Quick for the common change, one page further for anything in the past.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
+- Easy: Skip and Track are buttons on the first screen at both widths; The card changes under your eyes, so you believe it
+- Hard: Nothing about past orders is visible before the Orders card is opened; The address card's button adds a new one. To change the old one you must press the card
+- Verdict: ship

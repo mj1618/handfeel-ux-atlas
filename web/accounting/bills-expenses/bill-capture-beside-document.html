@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill capture with document view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .t-small { font-size: var(--fs-13); line-height: 20px; } .t-muted { color: var(--text-muted); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  h2.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { margin: 0; } h2[tabindex]:focus { outline: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } }
+  @media (max-width: 480px) { .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, 500px); height: calc(100vh - 60px); } .two > * { min-width: 0; }
+  .doc { position: relative; background: var(--bg); border-right: 1px solid var(--line); overflow: auto; } .doc__in { padding: var(--sp-6); }
+  .doc__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 8px var(--sp-6); background: var(--bg); border-bottom: 1px solid var(--line); } .doc__bar .file { margin-right: auto; min-width: 0; }
+  .sheet { max-width: 640px; margin: 0 auto; padding: 40px 44px; font-size: var(--fs-13); line-height: 20px; }
+  .sheet.is-photo { transform: rotate(-.8deg); }
+  .sheet__top { display: flex; justify-content: space-between; gap: var(--sp-6); } .sheet__us { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sheet__t { font-size: var(--fs-16); line-height: 28px; }
+  .sheet__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .sheet__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; } .sheet__facts dt { color: var(--text-muted); } .sheet__facts dd { margin: 0; text-align: right; }
+  .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .sheet th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; } .sheet td { padding: 8px 0; border-bottom: 1px solid var(--line); } .sheet :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; }
+  .sheet .ui-totals { width: min(100%, 280px); margin: 14px 0 28px auto; }
+  .hit { padding: 2px 4px; margin: -2px -4px; border-radius: 3px; cursor: pointer; } .hit:hover { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+  .hit.is-on { outline: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); } .hit.is-doubt { outline: 2px solid var(--warn); }
+  .smudge { display: inline-block; filter: blur(1.4px); } .torn { display: inline-block; width: 84px; height: 18px; border-radius: 9px 4px 11px 5px; background: repeating-linear-gradient(165deg, var(--line-field) 0 3px, var(--line-press) 3px 7px); vertical-align: middle; }
+  .form { display: flex; flex-direction: column; overflow: auto; } .form__in { flex: 1; display: grid; gap: var(--sp-5); align-content: start; padding: var(--sp-5) var(--sp-6) var(--sp-6); }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: flex; gap: var(--sp-2); align-items: center; padding: 12px var(--sp-6); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn--primary { margin-left: auto; }
+  .is-doubt.ui-control { border-color: var(--warn); } .doubt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-13); line-height: 20px; } .doubt p { flex: 1 1 100%; display: flex; gap: 6px; } .doubt p .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: 6px 8px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ln:first-child { padding-top: 0; } .ln .ui-select { grid-column: 1; } .sum { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: 8px; align-items: center; padding-top: 10px; } .sum label { font-size: var(--fs-14); } .sum .ui-num { text-align: right; padding-right: 11px; }
+  .adds { grid-column: 1 / -1; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .adds .ui-icon { flex: none; margin-top: 2px; } .adds.is-bad { color: var(--bad); }
+  .cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: 20px; } .cmp :is(td, th) { padding: 4px 12px 4px 0; text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .cmp thead th { font-weight: var(--fw-strong); } .cmp tbody th { color: var(--text-muted); }
+  .skels { display: grid; gap: 20px; } .skels div { display: grid; gap: 8px; }
+  .fin { max-width: 560px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); } .fin .ui-list { margin-top: var(--sp-6); border-top: 1px solid var(--line); }
+  #big .ui-dialog__body { background: var(--bg); } #big .sheet { padding: 28px 24px; }
+  .m-only { display: none; } .ui-toasts { bottom: 76px; }
+  @media (max-width: 980px) { .two { display: block; height: auto; } .doc { position: sticky; top: 56px; z-index: 4; height: 216px; border-right: 0; border-bottom: 1px solid var(--line-press); } .doc__bar { display: none; } .doc__in { padding: 12px; } .doc .sheet { zoom: .8; padding: 24px; } .m-only { display: inline-flex; } .see { position: sticky; float: right; top: 160px; right: 12px; z-index: 3; margin: 0 12px -40px 0; background: var(--surface); }
+    .form { overflow: visible; min-height: calc(100dvh - 272px); max-width: 640px; margin: 0 auto; } .form__in { padding: var(--sp-4); scroll-margin-top: 280px; } .form :is(input, select) { scroll-margin-top: 300px; scroll-margin-bottom: 90px; } .foot { padding-inline: var(--sp-4); } .ui-toasts { bottom: 76px; } .w-only { display: none; } }
+  @media (max-width: 480px) { .top__end { gap: 0; } .top h1 { white-space: nowrap; } .top { gap: 0; padding-inline: 8px; } .sheet__who { gap: 12px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-btn--primary { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#bills" aria-label="Back to bills"><i data-ui-icon="arrow-left"></i></a><h1>Bills to check</h1>
+  <div class="top__end"><button class="ui-btn ui-btn--ghost" type="button" id="add" aria-label="Add bill"><i data-ui-icon="upload"></i><span class="w-only">Add bill</span></button><span id="nav" class="ui-row" style="gap:2px"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Bill before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="queue" id="pos"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next bill"><i data-ui-icon="chevron-right"></i></button></span></div></header>
+<div class="ui-menu" id="queue" popover data-ui-align="end" style="width:340px;max-width:calc(100vw - 24px)"></div>
+<main id="work" class="two">
+  <section class="doc" id="doc" aria-label="The bill as it arrived" tabindex="0"><div class="doc__bar"><span class="file ui-two"><span id="file"></span></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="out" aria-label="Smaller"><i data-ui-icon="minus sm"></i></button><span class="t-small ui-num" id="pct" style="min-width:44px;text-align:center">100%</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="in" aria-label="Larger"><i data-ui-icon="plus sm"></i></button></div>
+    <button class="ui-btn ui-btn--icon m-only see" type="button" id="see" aria-label="See the whole bill"><i data-ui-icon="maximize"></i></button><div class="doc__in" id="paper"></div></section>
+  <form class="form" id="form" novalidate autocomplete="off"><div class="form__in" id="fields"></div><div class="foot" id="foot"></div></form>
+</main>
+<main class="fin" id="fin" hidden></main>
+<dialog class="ui-dialog ui-dialog--full ui-dialog--lg" id="big" aria-labelledby="big-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="big-t">The bill</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="big-in"></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: the company, its people and suppliers. Amounts are in cents ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100), toCents = (t) => { const s = String(t).replace(/[\s,$]/g, ''); return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? Math.round(parseFloat(s) * 100) : NaN; };
+  const day = (iso, year) => D.text(D.fromIso(iso), !!year), weekday = (iso) => `${D.DAYS[D.fromIso(iso).getDay()].slice(0, 3)} ${day(iso)}`, plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const US = { name: 'Fieldhouse IT', mail: 'bills@fieldhouse.example' };
+  /* ---- this option ---- */
+  const CATS = ['Phone and internet', 'Stock and parts', 'Cleaning', 'Office supplies', 'Kitchen', 'Software', 'Rent', 'Freight'];
+  const SUPS = [['nort', 'Northline Telecom', 0], ['kest', 'Kestrel Components', 1], ['harb', 'Harbour Cleaning', 2], ['pape', 'Paperbark Office Supplies', 3], ['coba', 'Cobalt Water', 4], ['stac', 'Stackline Software', 5], ['vict', 'Victorian Metropolitan Freight and Courier Cooperative Limited', 7]];
+  const make = () => [
+    { id: 'NT', sup: 'nort', no: 'NT-88204', date: '2026-12-11', days: 30, file: 'northline-december.pdf', how: 'Emailed today, 8:02 am', lines: [['Business internet, December', 18900], ['Phone system, 8 lines', 10045]], gst: 2895, total: 31840, doubt: { f: 'date', a: '2026-12-11', b: '2026-12-17' }, bank: '083-004, 4417 0932' },
+    { id: 'KC', sup: 'kest', no: 'KC-5521', date: '2026-12-21', days: 14, file: 'scan-0412.pdf', how: 'Scanned today, 9:15 am', lines: [['Monitor, 27 inch, 12 at 245.00', 294000], ['USB-C dock, 20 at 118.00', 236000], ['Laptop stand, 40 at 32.00', 128000], ['Cable kit, 40 at 9.50', 38000]], gst: 69600, total: 765600, dup: true, bank: '063-182, 1048 7721' },
+    { id: 'HC', sup: 'harb', no: 'HC-1093', date: '2026-12-24', days: 14, file: 'harbour-invoice-1093.pdf', how: 'Emailed on 24 Dec, 4:48 pm', lines: [['Office cleaning, 4 visits in December', 48000], ['Window cleaning', 12000]], gst: 6000, total: 66000, bank: '733-009, 6620 9921', was: '063-000, 1123 2204', act: 'hold' },
+    { id: 'PB', sup: 'pape', no: 'PB-30417', date: '2026-12-23', days: 7, file: 'photo-23-dec.jpg', how: 'Photo by Malik Osei, 23 Dec', photo: true, lines: [['Paper A4, 10 reams', 8450], ['Toner, black', 8600]], gst: 1705, total: null, real: 18755, bank: '013-225, 5530 1846' },
+    { id: 'CW', sup: 'coba', no: 'CW-7719', date: '2026-12-28', days: 14, file: 'cobalt-cw-7719.pdf', how: 'Emailed today, 7:30 am', lines: [['Water, 6 bottles of 19 litres', 4800], ['Cooler hire, December', 600]], gst: 540, total: 5940, bank: '484-799, 2071 5528' }];
+  const EXTRA = () => ({ id: 'SL' + Date.now(), sup: 'stac', no: 'SL-2210', date: '2026-12-27', days: 14, file: 'stackline-2210.pdf', how: 'Added by you just now', lines: [['Help desk software, 6 people', 9900]], gst: 990, total: 10890, bank: '082-057, 7716 3310' });
+  let bills = [], at = 0, zoom = 100, field = null, busy = false, reading = false; const sup = (id) => SUPS.find((s) => s[0] === id) ?? [id, id, 0], cur = () => bills[at], left = () => bills.filter((b) => !b.done);
+  const fill = (b) => { b.due ??= plus(b.date, b.days); b.lines = b.lines.map((l) => (Array.isArray(l) ? { t: l[0], c: l[1], cat: sup(b.sup)[2] } : l)); b.orig ??= structuredClone({ sup: b.sup, no: b.no, date: b.date, due: b.due, gst: b.gst, total: b.total, lines: b.lines }); return b; };
+
+  /* the paper. Every value on it knows which field it belongs to and what kind of value it is */
+  const hit = (f, kind, v, text) => `<span class="hit" data-f="${f}" data-k="${kind}" data-v="${esc(v)}">${text ?? esc(v)}</span>`;
+  function sheet(b) { const o = b.orig, s = sup(o.sup), net = o.lines.reduce((a, l) => a + l.c, 0);
+    const date = b.doubt ? hit('date', 'date', o.date, '1<span class="smudge">1</span> Dec 2026') : hit('date', 'date', o.date, day(o.date, true));
+    return `<article class="ui-paper sheet${b.photo ? ' is-photo' : ''}"><div class="sheet__top"><div><p class="sheet__us">${hit('sup', 'text', s[1])}</p><p class="t-muted">ABN 98 765 432 ${100 + s[2]}</p></div><p class="sheet__t">Tax invoice</p></div>
+      <div class="sheet__who"><div><p class="t-muted">To</p><p>${US.name}</p><p>210 Station Street, Fairfield VIC 3078</p></div><dl class="sheet__facts"><dt>Number</dt><dd>${hit('no', 'text', o.no)}</dd><dt>Date</dt><dd>${date}</dd><dt>Terms</dt><dd>${o.due === plus(o.date, b.days) ? `${b.days} days` : ''}</dd></dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Amount</th></tr></thead><tbody>${o.lines.map((l, i) => `<tr><td>${hit('t' + i, 'text', l.t)}</td><td class="n">${hit('c' + i, 'sum', cash(l.c))}</td></tr>`).join('')}</tbody></table>
+      <dl class="ui-totals"><dt>Subtotal</dt><dd>${hit('net', 'sum', cash(net))}</dd><dt>GST 10%</dt><dd>${hit('gst', 'sum', cash(o.gst))}</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${o.total == null ? '<span class="torn" role="img" aria-label="A stain covers the total"></span>' : hit('total', 'sum', cash(o.total))}</dd></div></dl>
+      <p class="t-muted">Pay to</p><p>BSB and account ${hit('bank', 'text', b.bank)}</p></article>`; }
+  const light = () => { $$('.hit', by('paper')).forEach((h) => { h.classList.toggle('is-on', h.dataset.f === field); h.classList.toggle('is-doubt', !!cur()?.doubt && h.dataset.f === cur().doubt.f && field !== h.dataset.f); });
+    const on = $('.hit.is-on', by('paper')); if (on) { const box = by('doc'), r = on.getBoundingClientRect(), q = box.getBoundingClientRect(), pad = 40; if (r.top < q.top + pad || r.bottom > q.bottom - pad) box.scrollTop += r.top - q.top - q.height / 2; if (r.right > q.right - 20 || r.left < q.left) box.scrollLeft += r.left - q.left - 60; } };
+
+  const checks = (b) => { const net = b.lines.reduce((a, l) => a + (l.c || 0), 0), sum = net + (b.gst || 0); return { net, sum, ok: b.total != null && b.total === sum }; };
+  const catSel = (l, i) => `<span class="ui-select ui-select--sm"><select data-cat="${i}" aria-label="Category of line ${i + 1}">${CATS.map((c, n) => `<option value="${n}"${n === l.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></span>`;
+  const amt = (f, v, label, more = '') => `<input class="ui-input ui-input--num" data-f="${f}" data-kind="sum" id="f-${f}" inputmode="decimal" value="${v == null ? '' : cash(v)}"${label ? ` aria-label="${label}"` : ''}${more}>`;
+  function notice(b) {
+    if (b.dup) return `<div class="ui-alert ui-alert--warn"><i data-ui-icon="copy"></i><div class="ui-alert__body"><p class="ui-alert__title">You already have this bill</p><table class="cmp"><thead><tr><th><span class="ui-sr">Fact</span></th><th>This one</th><th>Already here</th></tr></thead><tbody><tr><th>Came in</th><td>Scanned today</td><td>Emailed 21 Dec</td></tr><tr><th>Number</th><td>KC-5521</td><td>KC-5521</td></tr><tr><th>Total</th><td>7,656.00</td><td>7,656.00</td></tr><tr><th>State</th><td>Not checked</td><td>Approved, to pay by 4 Jan</td></tr></tbody></table></div></div>`;
+    if (b.was) return `<div class="ui-alert ui-alert--bad"><i data-ui-icon="bank"></i><div class="ui-alert__body"><p class="ui-alert__title">This is not the bank account you paid before</p><table class="cmp"><tbody><tr><th>On this bill</th><td class="ui-num">${b.bank}</td></tr><tr><th>Paid 11 times</th><td class="ui-num">${b.was}</td></tr></tbody></table><p>Call them on <b class="ui-num">03 5550 0142</b>, the number you saved in March. Do not use a number from the bill or its email.</p></div></div>
+      <fieldset class="ui-choices"><legend>What to do about the account</legend>${[['hold', 'Hold the payment until somebody has called'], ['old', 'Pay the account you paid before'], ['new', 'They confirmed the new account by phone']].map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="act" value="${v}"${b.act === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><div class="ui-field" id="who-f"${b.act === 'new' ? '' : ' hidden'}><label class="ui-label" for="who">Who confirmed it?</label><input class="ui-input" id="who" value="${esc(b.who ?? '')}" placeholder="Name of the person you spoke to" aria-describedby="who-e"><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Write down who you spoke to. It is kept with the bill.</span></p></div>`;
+    return ''; }
+  function draw(focus) { const b = cur(), rest = left(); by('work').hidden = !rest.length; by('fin').hidden = !!rest.length; by('nav').hidden = !rest.length; if (!rest.length) return finish(); field = null; fill(b);
+    by('pos').innerHTML = `${rest.indexOf(b) + 1} of ${rest.length}<i data-ui-icon="chevron-down sm"></i>`; by('pos').setAttribute('aria-label', `Bill ${rest.indexOf(b) + 1} of ${rest.length}, show all`); by('prev').disabled = rest[0] === b; by('next').disabled = rest.at(-1) === b;
+    by('queue').innerHTML = rest.map((x) => `<button class="ui-menu__item" type="button" data-go="${x.id}"${x === b ? ' aria-current="true"' : ''}><span class="ui-two"><span>${esc(sup(x.sup)[1])}</span><small>${x.no}${x.dup ? ', already here' : x.was ? ', new bank account' : x.doubt ? ', date is unclear' : x.total == null ? ', total cannot be read' : ''}</small></span><kbd class="ui-num">${x.total == null ? '' : cash(x.total)}</kbd></button>`).join('');
+    by('file').innerHTML = `${esc(b.file)}`; by('file').parentElement.innerHTML = `<span id="file">${esc(b.file)}</span><small>${esc(b.how)}</small>`;
+    by('paper').innerHTML = sheet(b); by('doc').scrollTop = 0; size();
+    if (reading) { by('fields').innerHTML = `<p role="status">Reading ${esc(b.file)}</p><div class="skels" aria-hidden="true">${[90, 40, 60, 100, 100, 50].map((w) => `<div><span class="ui-skel" style="width:90px"></span><span class="ui-skel" style="width:${w}%;height:32px"></span></div>`).join('')}</div>`; by('foot').innerHTML = '<p class="t-small t-muted">Takes a few seconds. You can go on to another bill.</p>'; return; }
+    const dt = (f, label, v, extra = '') => `<div class="ui-field is-half is-keep"><label class="ui-label" for="f-${f}">${label}${b.doubt?.f === f ? '<span class="ui-badge ui-badge--warn">Check</span>' : ''}</label><div class="ui-control${b.doubt?.f === f ? ' is-doubt' : ''}" data-ui-date data-date="${f}"><input class="ui-input" id="f-${f}" data-f="${f}" data-kind="date" data-value="${v}"${b.doubt?.f === f ? ' aria-describedby="doubt-t"' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${label.toLowerCase()}"><i data-ui-icon="calendar"></i></button></div>${extra}</div>`;
+    by('fields').innerHTML = `${notice(b)}<div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="f-sup">Supplier</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a supplier" id="supbox"><div class="ui-control"><input class="ui-input" id="f-sup" data-f="sup" data-kind="text"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show suppliers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Suppliers">${SUPS.map((s) => `<div class="ui-option" role="option" data-value="${s[0]}"${s[0] === b.sup ? ' aria-selected="true"' : ''}><span class="ui-option__text">${esc(s[1])}</span></div>`).join('')}</div></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-no">Bill number</label><input class="ui-input" id="f-no" data-f="no" data-kind="text" value="${esc(b.no)}"></div>
+      ${dt('date', 'Bill date', b.date)}${dt('due', 'Due date', b.due)}
+      ${b.doubt ? `<div class="doubt" style="grid-column:1/-1"><p id="doubt-t"><i data-ui-icon="alert sm"></i><span>The second digit of the date is smudged. Which one is it?</span></p><button class="ui-btn ui-btn--sm" type="button" data-pick="${b.doubt.a}">${day(b.doubt.a, true)}</button><button class="ui-btn ui-btn--sm" type="button" data-pick="${b.doubt.b}">${day(b.doubt.b, true)}</button></div>` : ''}</div>
+      <section aria-label="Lines"><div class="ui-heading" style="margin-bottom:10px"><h2>Lines</h2></div>${b.lines.map((l, i) => `<div class="ln"><input class="ui-input" data-f="t${i}" data-kind="text" id="f-t${i}" value="${esc(l.t)}" aria-label="Line ${i + 1}">${amt('c' + i, l.c, `Amount of line ${i + 1}`)}${catSel(l, i)}</div>`).join('')}
+        <div class="sum"><label for="f-gst">GST</label>${amt('gst', b.gst)}<label for="f-total"><b>Total</b></label>${amt('total', b.total, '', ` aria-describedby="adds"${b.total == null ? ' aria-invalid="true"' : ''}`)}<div class="adds" id="adds"></div></div></section>`;
+    by('foot').innerHTML = b.dup ? '<button class="ui-btn" type="button" id="both">It is a different bill</button><button class="ui-btn ui-btn--primary" type="button" id="drop">Remove this copy</button>' : `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="more">Not a bill<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--primary" type="submit"><span>Save and next</span></button>`;
+    adds(); light(); if (focus) (b.doubt ? $('[data-pick]') : $('.foot .ui-btn--primary')).focus({ preventScroll: true }); }
+  function adds() { const b = cur(), k = checks(b), el = by('adds'); if (!el) return; el.classList.toggle('is-bad', !k.ok && b.total != null);
+    el.innerHTML = k.ok ? `${ui.icon('check', 'sm')}<span>Lines and GST add up to the total</span>` : b.total == null ? `${ui.icon('alert', 'sm')}<span>The total cannot be read. Lines and GST add up to ${cash(k.sum)}. <button class="ui-btn ui-btn--sm" type="button" id="use" style="margin-top:6px">Use ${cash(k.sum)}</button></span>` : `${ui.icon('alert', 'sm')}<span>Lines and GST add up to ${cash(k.sum)}, ${cash(Math.abs(k.sum - b.total))} ${k.sum > b.total ? 'more' : 'less'} than the total</span>`; }
+  function set(f, v) { const b = cur(); if (f === 'no') b.no = v; else if (f === 'gst' || f === 'total') { b[f] = v; } else if (f[0] === 'c' && /\d/.test(f)) b.lines[+f.slice(1)].c = v; else if (/^t\d/.test(f)) b.lines[+f.slice(1)].t = v; adds(); }
+  const settle = (iso) => { const b = cur(); b.date = iso; b.due = plus(iso, b.days); b.doubt = null; draw(); by('f-date').focus({ preventScroll: true }); ui.say(`Bill date ${day(iso, true)}, due ${day(b.due, true)}`); };
+
+  const F = by('form');
+  F.addEventListener('focusin', (e) => { const f = e.target.dataset?.f; if (f) { field = f; light(); } });
+  F.addEventListener('focusout', (e) => { const t = e.target; if (t.dataset?.kind === 'sum') { const raw = t.value.trim(), c = raw ? toCents(raw) : null; if (Number.isNaN(c)) { t.setAttribute('aria-invalid', true); return; } t.removeAttribute('aria-invalid'); if (raw) t.value = cash(c); set(t.dataset.f, c); } });
+  F.addEventListener('input', (e) => { const t = e.target; if (t.dataset?.kind === 'text' && t.dataset.f !== 'sup') set(t.dataset.f, t.value); if (t.dataset?.kind === 'sum') { const c = toCents(t.value); if (!Number.isNaN(c)) { if (cur()) set(t.dataset.f, c); t.removeAttribute('aria-invalid'); } } if (t.id === 'who') { cur().who = t.value; by('who-e').hidden = true; } });
+  F.addEventListener('change', (e) => { if (e.target.name === 'act') { cur().act = e.target.value; by('who-f').hidden = e.target.value !== 'new'; if (e.target.value === 'new') by('who').focus(); } if (e.target.dataset.cat) cur().lines[+e.target.dataset.cat].cat = +e.target.value; });
+  F.addEventListener('ui:change', (e) => { const b = cur(), f = e.target.dataset?.date; if (f && e.detail.value) { if (f === 'date' && e.detail.value !== b.date) { b.date = e.detail.value; b.due = plus(b.date, b.days); b.doubt = null; draw(); by('f-date').focus({ preventScroll: true }); } else if (f === 'due') b.due = e.detail.value; } if (e.target.id === 'supbox' && e.detail.value) { b.sup = e.detail.value; if (!SUPS.some((s) => s[0] === b.sup)) SUPS.push([b.sup, e.detail.chosen?.[0]?.label ?? b.sup, 3]); } });
+  F.addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'); if (p) return settle(p.dataset.pick); if (e.target.closest('#use')) { const k = checks(cur()); cur().total = k.sum; by('f-total').value = cash(k.sum); by('f-total').removeAttribute('aria-invalid'); adds(); by('f-total').focus(); }
+    if (e.target.closest('#both')) { cur().dup = false; draw(true); ui.toast('Kept. Both bills stay, and a note says why.'); } if (e.target.closest('#drop')) leave('removed', `This copy of ${cur().no} is removed`); });
+  /* a press on the paper: same kind of value goes into the field you are in, anything else takes you to its field */
+  by('paper').addEventListener('mousedown', (e) => { if (e.target.closest('.hit')) e.preventDefault(); });
+  by('paper').addEventListener('click', (e) => { const h = e.target.closest('.hit'), to = h && by('f-' + h.dataset.f), now = field && by('f-' + field); if (!h) return;
+    if (now && document.activeElement === now && now.dataset.kind === h.dataset.k && field !== 'sup') { if (h.dataset.k === 'date') return settle(h.dataset.v); now.value = h.dataset.v; set(field, h.dataset.k === 'sum' ? toCents(h.dataset.v) : h.dataset.v); now.removeAttribute('aria-invalid'); ui.say(`${h.dataset.v} put in`); return; }
+    if (to) { to.focus(); to.select?.(); } });
+  const size = () => { by('pct').textContent = zoom + '%'; const s = $('.sheet', by('paper')); if (s) s.style.zoom = matchMedia('(max-width: 980px)').matches ? '' : zoom / 100; by('out').disabled = zoom <= 60; by('in').disabled = zoom >= 200; };
+  by('in').onclick = () => { zoom += 20; size(); light(); }; by('out').onclick = () => { zoom -= 20; size(); }; by('see').onclick = () => { by('big-in').innerHTML = sheet(cur()); ui.open('big', by('see')); };
+  const step = (n) => { const r = left(), i = r.indexOf(cur()) + n; if (r[i]) { at = bills.indexOf(r[i]); draw(); } };
+  by('prev').onclick = () => step(-1); by('next').onclick = () => step(1); by('queue').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { at = bills.findIndex((b) => b.id === g.dataset.go); draw(); } });
+  function leave(how, text) { if (busy) return; const b = cur(), r = left(), i = r.indexOf(b), was = at; b.done = how; const next = r[i + 1] ?? r[i - 1]; if (next) at = bills.indexOf(next); busy = true; setTimeout(() => { busy = false; }, 600); draw(true); scrollTo(0, 0); by('form').scrollTop = 0;
+    ui.toast(text, { action: 'Undo', onAction() { b.done = null; at = was; draw(); } }); }
+  F.addEventListener('submit', (e) => { e.preventDefault(); const b = cur(); if (busy || !b) return;
+    if (b.doubt) { $('[data-pick]').focus(); ui.toast('First say which date is right', { kind: 'warn' }); return; }
+    const k = checks(b); if (!k.ok) { by('f-total').setAttribute('aria-invalid', true); by('f-total').focus(); ui.say('The total does not match the lines'); return; }
+    if (b.act === 'new' && !(b.who ?? '').trim()) { by('who-e').hidden = false; by('who').setAttribute('aria-invalid', true); by('who').focus(); return; }
+    leave(b.was && b.act === 'hold' ? 'held' : 'sent', b.was && b.act === 'hold' ? `${b.no} is saved. Payment is on hold until somebody calls.` : `${b.no} is with Priya for approval`); });
+  F.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); F.requestSubmit(); } else if (e.key === 'Enter' && e.target.matches('input:not([type=radio])') && !e.defaultPrevented) e.preventDefault(); });
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu" id="more" popover><button class="ui-menu__item" type="button" data-out="A statement"><span>It is a statement</span></button><button class="ui-menu__item" type="button" data-out="An advertisement"><span>It is an advertisement</span></button><button class="ui-menu__item" type="button" data-out="A private bill"><span>It is private</span></button></div>');
+  by('more').addEventListener('click', (e) => { const o = e.target.closest('[data-out]'); if (o) leave('out', `${o.dataset.out}: moved to other documents`); });
+  async function addBill() { bills.push(EXTRA()); at = bills.length - 1; reading = true; draw(); await wait(1500); reading = false; draw(true); }
+  by('add').onclick = () => { if (!reading) addBill(); };
+  function finish() { const n = bills.filter((b) => b.done === 'sent'), h = bills.filter((b) => b.done === 'held'), rows = bills.filter((b) => ['sent', 'held', 'removed'].includes(b.done));
+    by('fin').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing left to check</h3><p>${n.length ? `${plural(n.length, 'bill')} went to Priya for approval. ` : ''}${h.length ? `${plural(h.length, 'payment')} on hold. ` : ''}New bills turn up here when you forward them to ${US.mail}.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="more-b">Add a bill</button></div></div>${rows.length ? `<ul class="ui-list">${rows.map((b) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(sup(b.sup)[1])}</span><small>${b.no}</small></span><span class="ui-list__end"><span class="ui-num">${b.total == null ? '' : cash(b.total)}</span><span class="ui-status${b.done === 'held' ? ' ui-status--stopped' : b.done === 'removed' ? ' ui-status--done' : ' ui-status--part'}">${{ sent: 'With Priya', held: 'On hold', removed: 'Removed' }[b.done]}</span></span></li>`).join('')}</ul>` : ''}`; by('more-b').onclick = addBill; }
+  document.addEventListener('ui:state', ({ detail: { state } }) => { bills = make().map(fill); at = { duplicate: 1, 'bank-changed': 2, unreadable: 3 }[state] ?? 0; reading = state === 'reading'; if (state === 'reading') at = 4; if (state === 'done') bills.forEach((b, i) => { b.done = ['sent', 'removed', 'held', 'sent', 'sent'][i]; b.total ??= b.real; }); draw(); });
+  matchMedia('(max-width: 980px)').addEventListener('change', size);
+}
+</script>
+</body>
+</html>

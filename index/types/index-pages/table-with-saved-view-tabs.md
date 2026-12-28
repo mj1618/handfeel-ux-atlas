@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Leave it: go to another tab and back, and the change is still there, for you, for this visit. Reset takes it off.
 4. Or keep it. "Save to “Overdue” for everyone" overwrites, with Undo. "Save as a new view" asks for a name and who sees it: Only me, or Everyone in the shop.
 5. The new view becomes a tab before All orders and is open. The old one goes back to how it was saved.
-6. Tick rows and a dark bar takes the place of the column heads: "3 selected", Change state, Give to, a cross.
+6. Tick rows and a dark bar takes the place of the column heads: "3 selected", Change state, Assign to, a cross.
 
 ## Behaviour
 
@@ -48,6 +48,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
+- A record is late from the day after its date until it has left, packed or not.
+- The person can be changed on the record: press the name beside "Assigned to" and choose another, or "Nobody yet". The message offers Undo.
 - A new record goes on top of what is on the screen, whatever the filters say, with the focus on it. The message offers "Open it".
 
 ## States
@@ -55,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changed: a dot on the tab, Reset and Save view at the end of the line.
 - Ticked: the bar lies exactly over the heads and stays at the top while you scroll. Nothing moves.
 - Nothing yet: a picture, one sentence on what belongs here, one button "Add the first order". Search, filters and the top button are gone.
-- Nothing matches: "No job matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
+- Nothing matches: "No order matches “armchiar” here", what is searched, and either "Search all orders" (if there are hits outside the filters) or "Clear the search". The toolbar stays.
 - Not allowed: a lock, "You cannot see orders yet", who can change that, and a button that asks them.
 - Not loaded: a message in place of the rows with "Try again", then grey rows. Never the empty state.
 - A field you may not see (the total): the column is left out everywhere, sorting and filters included, and one line says so.

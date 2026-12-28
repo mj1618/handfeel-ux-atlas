@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email compose window</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the message and the box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .msg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; line-height: 22px; } .msg > .ui-avatar { margin-top: 2px; }
+  .msg__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } .msg__head b { font-weight: var(--fw-strong); } .msg__head small, .msg__foot { font-size: var(--fs-13); color: var(--text-muted); }
+  .msg p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch; }
+  .msg__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 6px; min-height: 24px; } .msg__foot > span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; } .msg__foot .ui-icon { flex: none; }
+  .msg--mine, .msg--note { padding: 12px 16px 12px 12px; border-radius: var(--r-lg); } .msg--mine { background: var(--surface-2); } .msg--note { background: color-mix(in oklab, var(--warn) 11%, var(--surface)); } :is(.msg--mine, .msg--note) :is(small, .msg__foot) { color: color-mix(in oklab, var(--text) 78%, var(--surface)); }
+  .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .files .ui-token { padding-right: 8px; gap: 6px; background: var(--surface); border: 1px solid var(--line); font-weight: var(--fw-regular); max-width: 100%; } .files .ui-token span, .mc__tray .ui-token span { overflow: hidden; text-overflow: ellipsis; }
+
+  .mc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; }
+  .mc:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .mc.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; }
+  .mc__text { position: relative; min-width: 0; }
+  .mc__in, .mc__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 4px; border: 0; font: inherit; font-size: var(--fs-14); line-height: 22px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .mc__in { position: relative; min-height: var(--min, 92px); max-height: var(--max, 356px); resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; } .mc__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .mc__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .mc__back mark { padding: 2px 0; font: inherit; text-decoration: none; box-shadow: none; border-radius: 3px; color: transparent; background: var(--tone, var(--wash-accent)); }
+  .mc__back .is-bad { --tone: color-mix(in oklab, var(--bad) 20%, var(--surface)); } .mc__back .is-warn { --tone: color-mix(in oklab, var(--warn) 26%, var(--surface)); } .mc__back .is-good { --tone: color-mix(in oklab, var(--good) 17%, var(--surface)); }
+  .mc__foot, .mc__start, .mc__end { display: flex; align-items: center; gap: 4px; min-width: 0; } .mc__foot { flex-wrap: wrap; } .mc__start { flex: 1 1 auto; } .mc__end { margin-left: auto; gap: 8px; } .mc__start .ui-btn--ghost { color: var(--text-muted); }
+  .mc__tray { display: flex; flex-wrap: wrap; gap: 6px; } .mc__tray[hidden] { display: none; } .mc__tray .ui-token { height: 30px; gap: 6px; font-weight: var(--fw-regular); } .mc__tray .ui-token > button { height: 30px; } .ui-token small { font-size: var(--fs-13); color: var(--text-muted); } .ui-token > .ui-icon { flex: none; color: var(--text-muted); } .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  .mc__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 10px 10px 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 11%, var(--surface)); line-height: 20px; cursor: default; } .mc__ask[hidden] { display: none; } .mc__ask > .ui-icon { flex: none; color: var(--warn); } .mc__ask > p { flex: 1 1 240px; min-width: 0; margin: 0; } .mc__ask > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc__note { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 24px; margin-top: 6px; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .mc__note:empty { display: none; } .mc__note .ui-icon { flex: none; } .mc__note > span { min-width: 0; } .mc__note > .ui-icon + span { max-width: calc(100% - 28px); } .mc__note.is-bad { color: var(--bad); } .mc__note.is-warn .ui-icon { color: var(--warn); }
+  @media (pointer: coarse), (max-width: 640px) { .mc__key { display: none; } }
+  .words { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .mc__in, .mc__back { font-size: var(--fs-16); line-height: 24px; } .words { min-height: 44px; } .mc__tray .ui-token, .mc__tray .ui-token > button { height: 40px; } .mc__tray .ui-token > button { width: 36px; } .mc__ask > div, .mc__ask > div > .ui-btn { flex: 1 1 auto; } }
+  /* ---- this option ---- */
+  .mails { position: fixed; z-index: 20; right: 24px; bottom: 0; left: 24px; display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-end; gap: 0 12px; pointer-events: none; } .mails > * { pointer-events: auto; }
+  .win { display: flex; flex-direction: column; width: min(560px, 100%); height: min(560px, calc(100dvh - 72px)); border: 1px solid var(--line-press); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); box-shadow: var(--shadow); overflow: clip; }
+  .win__bar { display: flex; align-items: center; gap: 2px; flex: none; min-height: 44px; padding: 0 6px 0 16px; background: var(--surface-2); } .win__bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .win__bar h2 button { display: block; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .win.is-min { width: 260px; height: auto; } .win.is-min > :not(.win__bar) { display: none; }
+  .win.is-full { position: fixed; inset: 32px max(32px, calc(50vw - 480px)) 32px; width: auto; height: auto; border-bottom: 1px solid var(--line-press); border-radius: var(--r-lg); } .shade { position: fixed; inset: 0; z-index: 19; background: color-mix(in oklab, var(--strong) 40%, transparent); } .shade[hidden] { display: none; }
+  .line { position: relative; display: flex; align-items: flex-start; gap: 8px; flex: none; margin: 0 16px; padding: 7px 0; border-bottom: 1px solid var(--line); } .line[hidden] { display: none; } .line > label { flex: none; width: 52px; line-height: 26px; color: var(--text-muted); } .line input { flex: 1 1 90px; line-height: 26px; min-width: 0; height: 26px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: var(--text); } .line:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; } .who .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .line .words { min-width: 24px; line-height: 26px; padding: 0; color: var(--text-muted); text-decoration: none; } .line .words:hover { color: var(--text); text-decoration: underline; }
+  .hits { position: absolute; z-index: 5; left: 60px; top: 100%; width: min(320px, calc(100% - 60px)); max-height: 220px; overflow: auto; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .hits[hidden] { display: none; }
+  .body { flex: 1; min-height: 90px; overflow-y: auto; padding: 14px 16px; outline: 0; line-height: 22px; overflow-wrap: anywhere; cursor: text; } .body p { margin: 0 0 12px; } .body ul, .body ol { margin: 0 0 12px; padding-left: 22px; } .body:empty::before { content: "Write your email"; color: var(--text-muted); }
+  .win .files { flex: none; margin: 0 16px 10px; } .win .files:empty { display: none; } .win .files .ui-token { padding-right: 0; }
+  .win .mc__ask { flex: none; margin: 0 12px 10px; } .acts { flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--line); } .acts small { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); } .fmt { flex: none; display: flex; gap: 2px; padding: 0 12px 8px; } .fmt[hidden] { display: none; } .acts .ui-btn--ghost, .fmt .ui-btn { color: var(--text-muted); } .fmt .ui-btn[aria-pressed="true"] { color: var(--text); }
+  body:has(.win) .ui-toasts { bottom: 64px; }
+  @media (max-width: 860px) { .behind { padding-bottom: 72px; } } @media (max-width: 640px) { .behind .ui-pagehead { display: grid; gap: 12px; } .behind .ui-pagehead__actions { margin: 0; flex-wrap: wrap; } }
+  @media (max-width: 640px) { .mails { left: 0; right: 0; gap: 0; } .win, .win.is-full { position: fixed; inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; } .win.is-min { position: static; width: 100%; height: auto; border-top: 1px solid var(--line-press); } .win__bar { min-height: 52px; } .win__size { display: none; } .line > label, .line .words, .line input { line-height: 36px; height: 36px; min-height: 36px; } .line input { font-size: var(--fs-16); } .body { font-size: var(--fs-16); line-height: 24px; } .hits { left: 0; width: 100%; } .hits .ui-option { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="behind">
+  <header class="ui-navbar"><a class="ui-navbar__brand" href="#home">Fernhill</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" aria-current="page">Orders</a><a class="ui-tab" href="#products">Products</a><a class="ui-tab" href="#customers">Customers</a></nav></header>
+  <div class="ui-page ui-page--wide">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Order #4182</h1><span class="ui-status ui-status--part">On its way</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="blank"><i data-ui-icon="plus"></i>New email</button><button class="ui-btn" id="write"><i data-ui-icon="mail"></i><span>Email Dana</span></button></div></header>
+    <dl class="ui-dl ui-dl--start"><dt>Customer</dt><dd>Dana Whitlock, Banksia Dental Group</dd><dt>Sent</dt><dd>Thursday 24 December</dd><dt>Arrives</dt><dd>Wednesday 30 December, 9 am to 1 pm</dd><dt>Deliver to</dt><dd>Level 2, 18 Quarry Road, Perth</dd><dt>Invoice</dt><dd>INV-2046, $1,914.00</dd></dl>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Item</th><th class="is-num">Total</th></tr></thead><tbody><tr><td data-m="title"><span class="ui-two"><span>Arlo desk chair, grey</span><small>6 at $295.00</small></span></td><td class="is-num" data-m="end">$1,770.00</td></tr><tr><td data-m="title">Delivery to Perth</td><td class="is-num" data-m="end">$144.00</td></tr></tbody></table></div>
+  </div>
+</div>
+<div class="shade" id="shade" hidden></div>
+<div class="mails" id="mails"></div>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="attach" popover aria-label="Attach a file"><div class="ui-menu__label">From order #4182</div><button class="ui-menu__item" data-file="INV-2046.pdf"><i data-ui-icon="file"></i><span class="ui-two"><span>INV-2046.pdf</span><small>84 KB</small></span></button><button class="ui-menu__item" data-file="Delivery note 4182.pdf"><i data-ui-icon="file"></i><span class="ui-two"><span>Delivery note 4182.pdf</span><small>61 KB</small></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" id="browse"><i data-ui-icon="upload"></i><span>Choose from this computer</span></button></div>
+<input type="file" id="pick" multiple hidden aria-label="Choose files">
+<script>
+/* ---- the shop: Fernhill Office Furniture. The same customer, order and questions in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DANA = { name: 'Dana Whitlock', first: 'Dana', mail: 'dana@banksia.example', company: 'Banksia Dental Group', initials: 'DW', tint: 4 };
+const TEAM = [{ name: 'Malik Osei', job: 'Warehouse', initials: 'MO', tint: 2 }, { name: 'Priya Raman', job: 'Support', initials: 'PR', tint: 5 }, { name: 'Tom Arden', job: 'Deliveries', initials: 'TA', tint: 3 }], ME = { name: 'Sam Okoro', first: 'Sam', initials: 'SO', tint: 1 };
+const ASK = 'Hi, our order #4182 has not arrived yet. When will the chairs be here?\n\nCould you also send me the invoice? And can the driver bring them up to level 2?';
+let clockAt = 16 * 60 + 40; const opened = Date.now();
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`, now = () => time(clockAt + Math.floor((Date.now() - opened) / 6e4));
+const face = (p) => `<span class="ui-avatar ui-avatar--${p.tint}" aria-hidden="true">${p.initials}</span>`;
+const fileChip = (f) => `<span class="ui-token">${icon('file', 'sm')}<span>${esc(f.name)}</span></span>`;
+/* One message. kind: '' from the customer, 'mine' sent by us, 'note' for the team only. foot is markup. */
+const message = (m) => `<li class="msg${m.kind ? ` msg--${m.kind}` : ''}"${m.id ? ` data-id="${m.id}"` : ''}>${face(m.who)}<div><div class="msg__head"><b>${esc(m.who.name)}</b><small>${m.sub ? `${esc(m.sub)}, ` : ''}${m.at}</small></div><p>${m.html ?? esc(m.text)}</p>${m.files?.length ? `<div class="files">${m.files.map(fileChip).join('')}</div>` : ''}${m.foot ? `<div class="msg__foot">${m.foot}</div>` : ''}</div></li>`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const size = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+/* A list the text box steers while the cursor stays in the text. It takes the arrow keys only while it is open. */
+function steer(input, list, { pick, close, tab = true }) {
+  let at = 0; const all = () => $$('[role="option"]', list);
+  const set = (i, reveal = true) => { const l = all(); at = l.length ? (i + l.length) % l.length : 0; l.forEach((x, n) => { x.classList.toggle('is-active', n === at); x.setAttribute('aria-selected', n === at); }); if (l[at]) { l[at].id ||= `${list.id}-${at}`; input.setAttribute('aria-activedescendant', l[at].id); if (reveal) { const b = l[at], t = b.offsetTop, h = list.clientHeight; if (t < list.scrollTop) list.scrollTop = t - 32; else if (t + b.offsetHeight > list.scrollTop + h) list.scrollTop = t + b.offsetHeight - h + 8; } nav.moved?.(l[at]); } else input.removeAttribute('aria-activedescendant'); };
+  input.addEventListener('keydown', (e) => {
+    if (!nav.open || e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); set(at + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if ((e.key === 'Enter' || (tab && e.key === 'Tab' && !e.shiftKey)) && all()[at]) { e.preventDefault(); pick(all()[at]); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  });
+  list.addEventListener('pointerdown', (e) => e.preventDefault()); // the cursor stays in the text
+  list.addEventListener('pointermove', (e) => { const i = all().indexOf(e.target.closest('[role="option"]')); if (i >= 0 && i !== at && (e.movementX || e.movementY)) set(i, false); });
+  list.addEventListener('click', (e) => { const x = e.target.closest('[role="option"]'); if (x) pick(x); });
+  const nav = { open: false, set, show(on) { nav.open = on; input.setAttribute('aria-expanded', on); if (on) set(0); else input.removeAttribute('aria-activedescendant'); } };
+  input.setAttribute('aria-haspopup', 'listbox'); input.setAttribute('aria-controls', list.id); input.setAttribute('aria-expanded', false); return nav;
+}
+
+/* ---- this option ---- */
+const BOOK = [{ name: 'Dana Whitlock', mail: DANA.mail, job: DANA.company, initials: 'DW', tint: 4 }, { name: 'Banksia accounts', mail: 'accounts@banksia.example', job: DANA.company, initials: 'BA', tint: 6 }, { name: 'Harbour Couriers, Perth depot', mail: 'perth@harbourcouriers.example', job: 'Courier', initials: 'HC', tint: 3 }, ...TEAM.map((p) => ({ ...p, mail: `${p.name.split(' ')[0].toLowerCase()}@fernhill.example`, job: `Fernhill, ${p.job}` }))];
+const MANY = ['Marchetti Catering', 'Okafor and Daughters', 'Bellbird Primary School', 'Kestrel Cycles', 'Tran Electrical', 'Delacroix Interiors', 'The Royal Hotel and Conference Centre at Port Melbourne', 'Quarry Road Physio', 'Lindgren Legal', 'Moss Street Library'].flatMap((n, i) => ['Accounts', 'Office', 'Reception'].map((p) => ({ name: `${n}, ${p}`, mail: `${p.toLowerCase()}@customer${i + 1}.example` })));
+const TEXT = '<p>Hi Dana,</p><p>Your six chairs arrive on Wednesday 30 December, between 9 am and 1 pm. The driver can bring them up to level 2.</p><p>The invoice is attached.</p><p>Kind regards,<br>Sam Okoro<br>Fernhill Office Furniture</p>';
+const isMail = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t);
+const small = matchMedia('(max-width: 640px)');
+/* What lies behind cannot be reached while a window covers it: large, or any open window on a phone */
+const cover = () => { const full = wins.some((w) => w.el.classList.contains('is-full')), open = wins.some((w) => !w.el.classList.contains('is-min')); $('#shade').hidden = !full; $('.behind').inert = full || (open && small.matches); }; small.addEventListener('change', () => cover());
+const wins = []; let serial = 0, menuFor = null;
+
+/* One line of people. Names while you type; an address is a token as soon as you type a comma, Tab or Enter. */
+function people(line, changed) {
+  const input = $('input', line), hits = $('.hits', line), who = $('.who', line); let list = [], open = false;
+  const draw = () => { $$('.ui-token, .more', who).forEach((x) => x.remove()); const some = open || list.length <= 6 ? list : list.slice(0, 3); input.insertAdjacentHTML('beforebegin', some.map((p) => `<span class="ui-token${p.bad ? ' ui-token--bad' : ''}" title="${esc(p.mail)}"><span>${esc(p.name ?? p.mail)}</span><button type="button" data-off="${list.indexOf(p)}" aria-label="Remove ${esc(p.name ?? p.mail)}">${icon('x', 'sm')}</button></span>`).join('') + (some.length < list.length ? `<button class="words more" type="button">and ${list.length - some.length} more</button>` : '')); $('.more', who)?.addEventListener('click', () => { open = true; draw(); input.focus(); }); };
+  const shut = () => { hits.hidden = true; nav.show(false); };
+  const add = (p) => { if (!list.some((x) => x.mail === p.mail)) list.push(p); input.value = ''; shut(); draw(); changed(); };
+  const typed = () => { const t = input.value.trim().replace(/[,;]$/, ''); if (t) add(BOOK.find((p) => p.mail === t) ?? { mail: t, bad: !isMail(t) }); };
+  const nav = steer(input, hits, { close: shut, pick: (x) => add(BOOK[x.dataset.i]) });
+  input.addEventListener('input', () => { if (/[,;]$/.test(input.value)) return typed(); const q = input.value.trim(), l = q ? BOOK.filter((p) => !list.includes(p) && ui.matches(`${p.name} ${p.mail} ${p.job}`, q)) : []; if (!l.length) return shut(); hits.innerHTML = l.map((p) => `<div class="ui-option" role="option" data-i="${BOOK.indexOf(p)}">${face(p)}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${ui.mark(p.mail, q)}</small></span></div>`).join(''); hits.hidden = false; nav.show(true); });
+  input.addEventListener('keydown', (e) => { if (e.defaultPrevented) return; if (e.key === 'Enter') { e.preventDefault(); typed(); } else if (e.key === 'Backspace' && !input.value && list.length) { list.pop(); draw(); changed(); } });
+  input.addEventListener('blur', () => { shut(); typed(); }); who.addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { list.splice(b.dataset.off, 1); draw(); changed(); input.focus(); } else if (e.target === who) input.focus(); });
+  return { input, typed, get list() { return list; }, set list(l) { list = l; draw(); } };
+}
+
+/* One window. full: large, min: only its bar. Opening one folds the others down to their bars. */
+function mail(o = {}) {
+  const id = ++serial, el = document.createElement('section'); el.className = 'win'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', `w${id}`);
+  const row = (k, name, extra = '') => `<div class="line" data-line="${k}"${k === 'cc' || k === 'bcc' ? ' hidden' : ''}><label for="${k}${id}">${name}</label><div class="who"><input id="${k}${id}" autocomplete="off" role="combobox" aria-autocomplete="list"></div>${extra}<div class="ui-listbox hits" id="hits-${k}${id}" role="listbox" aria-label="People" hidden></div></div>`;
+  const tool = (cmd, ic, name, key) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-cmd="${cmd}" aria-pressed="false" data-ui-tip="${name}"${key ? ` data-ui-tip-key="${key}"` : ''}>${icon(ic, 'sm')}</button>`;
+  el.innerHTML = `<header class="win__bar"><h2 id="w${id}"><button type="button" data-do="min"></button></h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="min" data-fold aria-label="Fold down">${icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm win__size" type="button" data-do="full" aria-label="Make large" aria-pressed="false">${icon('maximize', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="close" aria-label="Save draft and close">${icon('x', 'sm')}</button></header>
+    ${row('to', 'To', '<button class="words" type="button" data-show="cc">Cc</button><button class="words" type="button" data-show="bcc">Bcc</button>')}${row('cc', 'Cc')}${row('bcc', 'Bcc')}<div class="line"><label for="sub${id}">Subject</label><input id="sub${id}"></div>
+    <div class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Email text" tabindex="0" spellcheck="false"></div><div class="files"></div><div class="mc__ask" role="alert" hidden></div>
+    <div class="fmt" role="toolbar" aria-label="Format" hidden>${tool('bold', 'bold', 'Bold', 'mod+b')}${tool('italic', 'italic', 'Italic', 'mod+i')}${tool('underline', 'underline', 'Underline', 'mod+u')}${tool('insertUnorderedList', 'list', 'List')}${tool('insertOrderedList', 'list-number', 'Numbered list')}</div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="send">Send</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="attach" data-ui-tip="Attach a file">${icon('paperclip')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="format" aria-pressed="false" data-ui-tip="Format">Aa</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="bin" data-ui-tip="Delete draft">${icon('trash')}</button><small role="status"></small></div>`;
+  $('#mails').append(el);
+  const sub = $(`#sub${id}`), body = $('.body', el), filesEl = $('.files', el), bar = $('.mc__ask', el), saved = $('.acts small', el), title = $('h2 button', el); let timer, okFile = false, okSub = false, okMany = false;
+  const w = { el, body, files: [], order: !!o.order,
+    save() { saved.textContent = 'Saving'; clearTimeout(timer); timer = setTimeout(() => { saved.textContent = `Draft saved ${now()}`; }, 600); name(); w.ask(null); },
+    ask(text, actions = []) { bar.hidden = !text; bar.innerHTML = text ? `${icon('alert')}<p>${text}</p><div>${actions.map(([l], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${l}</button>`).join('')}</div>` : ''; $$('button', bar).forEach((b) => { b.onclick = () => { w.ask(null); actions[b.dataset.i][1](); }; }); if (text && actions.length) $('button', bar).focus({ preventScroll: true }); },
+    size(to) { if (to !== 'min') wins.forEach((x) => x !== w && x.size('min')); el.classList.toggle('is-min', to === 'min'); el.classList.toggle('is-full', to === 'full'); cover(); const f = $('[data-do="full"]', el), m = $('[data-fold]', el); f.setAttribute('aria-pressed', to === 'full'); f.setAttribute('aria-label', to === 'full' ? 'Make small' : 'Make large'); m.innerHTML = icon(to === 'min' ? 'chevron-up' : 'minus', 'sm'); m.setAttribute('aria-label', to === 'min' ? 'Open' : 'Fold down'); title.setAttribute('aria-expanded', to !== 'min'); },
+    file(name_, small = '84 KB') { if (!w.files.some((f) => f.name === name_)) w.files.push({ name: name_, small }); drawFiles(); w.save(); },
+    get empty() { return !body.textContent.trim() && !w.files.length && !sub.value.trim() && !(w.order ? 0 : to.list.length); },
+    gone() { el.remove(); wins.splice(wins.indexOf(w), 1); cover(); label(); }, back() { $('#mails').append(el); wins.push(w); w.size('open'); label(); body.focus({ preventScroll: true }); } };
+  const name = () => { title.textContent = sub.value.trim() || 'New email'; title.setAttribute('aria-label', `${title.textContent}, open or fold down`); };
+  const drawFiles = () => { filesEl.innerHTML = w.files.map((f, i) => `<span class="ui-token">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${esc(f.small)}</small><button type="button" data-off="${i}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); };
+  filesEl.onclick = (e) => { const b = e.target.closest('[data-off]'); if (b) { w.files.splice(b.dataset.off, 1); drawFiles(); w.save(); } };
+  const [to, cc, bcc] = ['to', 'cc', 'bcc'].map((k) => people($(`[data-line="${k}"]`, el), () => w.save()));
+  const reveal = (k) => { $(`[data-line="${k}"]`, el).hidden = false; $(`[data-show="${k}"]`, el).hidden = true; };
+  /* Before it goes: who, a wrong address, a missing file, too many strangers, no subject. One question at a time. */
+  function check() {
+    for (const l of [to, cc, bcc]) l.typed();
+    const all = [...to.list, ...cc.list, ...bcc.list], bad = all.find((p) => p.bad), says = body.innerText;
+    if (!all.length) { w.ask('<b>Who is it for?</b> Add at least one person.'); to.input.focus(); return false; }
+    if (bad) { w.ask(`<b>${esc(bad.mail)} is not an email address.</b> Change it, or take it out.`); to.input.focus(); return false; }
+    if (!okFile && !w.files.length && /\b(attached|attachment|attaching|enclosed)\b/i.test(says)) { w.ask('<b>You wrote “attached”, but there is no file.</b>', [...(w.order ? [['Attach INV-2046.pdf', () => { w.file('INV-2046.pdf'); $('[data-do="send"]', el).focus(); }]] : [['Attach a file', () => { $('[data-ui-menu]', el).click(); }]]), ['Send without a file', () => { okFile = true; send(); }]]); return false; }
+    if (!okMany && to.list.length + cc.list.length > 9) { w.ask(`<b>All ${to.list.length + cc.list.length} people will see each other's addresses.</b>`, [['Move them to Bcc', () => { reveal('bcc'); bcc.list = [...bcc.list, ...to.list, ...cc.list]; to.list = []; cc.list = []; w.save(); $('[data-do="send"]', el).focus(); }], ['Send as it is', () => { okMany = true; send(); }]]); return false; }
+    if (!okSub && !sub.value.trim()) { w.ask('<b>There is no subject.</b> People may overlook it.', [['Add a subject', () => sub.focus()], ['Send without it', () => { okSub = true; send(); }]]); return false; }
+    return true;
+  }
+  function send() { if (!check()) return; const all = [...to.list, ...cc.list, ...bcc.list]; w.gone(); ui.toast(all.length === 1 ? `Sent to ${all[0].name ?? all[0].mail}` : `Sent to ${all.length} people`, { action: 'Undo', ms: 10000, onAction: () => { w.back(); saved.textContent = 'Not sent. It is a draft again'; } }); }
+  el.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-show]'); if (s) { reveal(s.dataset.show); return $(`#${s.dataset.show}${id}`).focus(); }
+    const c = e.target.closest('[data-cmd]'); if (c) { body.focus(); document.execCommand(c.dataset.cmd); return marks(); }
+    const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+    if (d === 'min') w.size(el.classList.contains('is-min') ? 'open' : 'min'); else if (d === 'full') w.size(el.classList.contains('is-full') ? 'open' : 'full'); else if (d === 'send') send();
+    else if (d === 'format') { const b = $('[data-do="format"]', el), on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('.fmt', el).hidden = !on; }
+    else if (d === 'close') { const e_ = w.empty; w.gone(); if (!e_) { drafts.push(w); label(); ui.toast('Saved in Drafts', { action: 'Open', onAction: () => { if (drafts.includes(w)) { drafts.splice(drafts.indexOf(w), 1); w.back(); } } }); } }
+    else if (d === 'bin') { w.gone(); if (!w.empty) ui.toast('Draft deleted', { action: 'Undo', onAction: w.back }); }
+  });
+  const marks = () => { for (const b of $$('[data-cmd]', el)) b.setAttribute('aria-pressed', document.queryCommandState(b.dataset.cmd)); };
+  el.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); send(); } else if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); if (!bar.hidden) { w.ask(null); body.focus(); } else { w.size(el.classList.contains('is-full') ? 'open' : 'min'); if (el.classList.contains('is-min')) title.focus(); } } });
+  body.addEventListener('input', () => { if (body.innerHTML === '<br>') body.innerHTML = ''; w.save(); }); body.addEventListener('keyup', marks); body.addEventListener('mouseup', marks); sub.addEventListener('input', w.save);
+  for (const t of ['click', 'keydown']) $('[data-ui-menu]', el).addEventListener(t, () => { menuFor = w; }, true);
+  el.addEventListener('dragover', (e) => e.preventDefault()); el.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); [...e.dataTransfer.files].forEach((f) => w.file(f.name, size(f.size))); } });
+  if (o.order) { to.list = [BOOK[0]]; sub.value = 'Your order #4182'; } if (o.text) body.innerHTML = o.text; if (o.to) to.list = o.to; if (o.subject) sub.value = o.subject;
+  name(); if (o.text) saved.textContent = 'Draft saved 4:36 pm'; wins.push(w); w.size('open'); w.send = send; label(); return w;
+}
+const drafts = []; const label = () => { $('#write span').textContent = wins.some((w) => w.order) || drafts.some((w) => w.order) ? 'Continue email to Dana' : 'Email Dana'; };
+$('#write').onclick = () => { const on = wins.find((w) => w.order), d = drafts.find((w) => w.order); if (on) on.size('open'); else if (d) { drafts.splice(drafts.indexOf(d), 1); return d.back(); } else mail({ order: true }); wins.find((w) => w.order).body.focus({ preventScroll: true }); };
+$('#blank').onclick = () => { mail(); $('.win:not(.is-min) [data-line="to"] input').focus({ preventScroll: true }); };
+$('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) setTimeout(() => menuFor.file(b.dataset.file, $('small', b).textContent)); }); $('#browse').onclick = () => $('#pick').click(); $('#pick').onchange = (e) => { [...e.target.files].forEach((f) => menuFor.file(f.name, size(f.size))); e.target.value = ''; };
+
+if (ui.state === 'many-recipients') { const w = mail({ to: MANY, subject: 'Closed on Friday 1 January', text: '<p>Hello,</p><p>We are closed on Friday 1 January. Orders placed on that day leave our warehouse on Monday 4 January.</p><p>Kind regards,<br>Sam Okoro<br>Fernhill Office Furniture</p>' }); w.send(); }
+else { const w = mail({ order: true, text: TEXT }); if (ui.state === 'folded') w.size('min'); if (ui.state === 'large') w.size('full'); if (ui.state === 'missing-file') w.send(); }
+</script>
+</body>
+</html>

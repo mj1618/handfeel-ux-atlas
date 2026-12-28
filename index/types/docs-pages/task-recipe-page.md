@@ -84,7 +84,7 @@ The same column at full width. Title, answer, variations and the whole request f
 
 ## The same job elsewhere
 
-- phone: The same short answers in a panel inside the app, chosen by the screen you are on.
+- phone: The same short answers in a panel inside the app, chosen by the screen you are on. See [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - voice: The answer sentence is read out, and the code is sent to the phone or the mail.
 - terminal: A command that prints five to eight ready examples for a tool, one line each.
 - watch: Does not make sense: nothing can be copied or typed there.
@@ -92,5 +92,6 @@ The same column at full width. Title, answer, variations and the whole request f
 ## Also consider
 
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
+- [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.

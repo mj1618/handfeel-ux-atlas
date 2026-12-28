@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: People put it off until the end of the month; Receipts get lost while they wait; One doubtful line can hold up the rest, unless lines are approved apart
 - Seen in: Zoho Expense, Expensify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/expense-report.html (add `?state=empty`, `?state=ready`, `?state=sent`, `?state=returned`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report-phone.jpg)
 
 ## Anatomy
 

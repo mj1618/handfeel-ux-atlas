@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order detail page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  main { padding-bottom: 96px; }
+  .ui-pagehead > nav { flex: 1 0 100%; grid-column: 1 / -1; }
+  #twin:empty { display: none; } .quote { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  h1 { font-variant-numeric: tabular-nums; }
+  .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 20px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .next h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; } .next p { margin: 4px 0 0; color: var(--text-muted); max-width: 62ch; }
+  .next .ui-row { justify-content: flex-end; flex-wrap: wrap; }
+  .ui-with-aside { align-items: start; } .cols > * { min-width: 0; }
+  .part { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); } .part h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .part .end { margin-left: auto; }
+  .goods { list-style: none; margin: 0; padding: 0; } .goods li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 84px; gap: 4px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .goods li.is-off .ui-two span { text-decoration: line-through; color: var(--text-muted); }
+  .goods .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .goods .sum { text-align: right; }
+  .money { max-width: 380px; margin-left: auto; width: 100%; }
+  .diff { display: grid; gap: 12px; padding: 16px 0 0; } .diff .ui-row { justify-content: flex-end; flex-wrap: wrap; }
+  .diff .say { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .side { display: grid; gap: 24px; align-content: start; } .side section > h2 .ui-btn { margin-right: -10px; } .side section > h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; font-size: var(--fs-14); line-height: 28px; } .side p { margin: 0; }
+  .side .small-list { display: grid; gap: 4px; justify-items: start; } .ui-timeline { margin-top: 12px; }
+  .say-it { display: flex; gap: 8px; } .say-it .ui-input { flex: 1; min-width: 0; }
+  .ship { list-style: none; margin: 0; padding: 0; } .ship li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .ship .ui-two { flex: 1; min-width: 0; } .ship .ui-stepper { flex: none; width: 132px; }
+  .phonebar { display: none; }
+  @media (max-width: 640px) {
+    .next { grid-template-columns: minmax(0, 1fr); padding: 16px; } .next .ui-row { justify-content: flex-start; margin-top: 10px; } .next .main { display: none; } .next .ui-row:not(:has(.ui-btn:not(.main))) { display: none; }
+    .phonebar { display: flex; position: fixed; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); z-index: 4; } .phonebar .ui-btn { flex: 1; }
+    .goods li { grid-template-columns: 40px minmax(0, 1fr) auto; } .goods .n { grid-column: 2; grid-row: 2; justify-self: start; } .goods .sum { grid-column: 3; grid-row: 1; } .ui-toasts { bottom: 84px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Orders</a></li><li aria-current="page">#<span data-id></span></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="title" tabindex="-1" style="outline:none"></h1><span id="badges" class="ui-row" style="gap:12px"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="more" data-ui-align="end">More<i data-ui-icon="chevron-down sm"></i></button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <section class="next" id="next" aria-label="What to do next"></section>
+  <div class="ui-with-aside cols">
+    <div class="ui-stack ui-stack--lg">
+      <div id="twin"></div>
+      <div id="goods" class="ui-stack ui-stack--lg"></div>
+      <section aria-labelledby="mh"><div class="part"><h2 id="mh">Payment</h2></div><div id="money"></div></section>
+      <section aria-labelledby="sh"><div class="part"><h2 id="sh">What happened</h2></div>
+        <form class="say-it" id="note" style="margin-top:12px"><input class="ui-input" id="notein" aria-label="Add a note, only your team sees it" placeholder="Note for your team" autocomplete="off"><button class="ui-btn">Add note</button></form>
+        <ol class="ui-timeline" id="story"></ol></section>
+    </div>
+    <aside class="ui-aside side" id="side"></aside>
+  </div>
+</main>
+<div class="phonebar" id="phonebar"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ship" aria-labelledby="shipt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="shipt">What is in this parcel?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><ul class="ship" id="shipl"></ul>
+    <div class="ui-field"><label class="ui-label" for="track">Tracking number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="track" autocomplete="off" placeholder="Scan or paste it"></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="mail" checked><span id="mailt"></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="shipgo"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="askt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt"></h2></div><div class="ui-dialog__body" id="askb"></div><div class="ui-dialog__foot" id="askf"></div></dialog>
+<script>
+  // Fernway Home, an online homewares shop, on Monday 28 December 2026 at 11:20 am. The same 90 orders in every option.
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const ORDERS = (() => {
+    let s = 4801; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const first = 'Amelia Noah Isla Ravi Chloe Mateo Hana Oscar Leila Finn Ruby Kofi Zoe Marcus Ingrid Dev Alice Tane Nora Hugo Mei Callum Farah Elsie Jonah Sofia Aidan Yusuf Clara Theo'.split(' ');
+    const last = 'Barker,Nguyen,Fraser,Pillai,Whitcombe,Rossi,Tanaka,Lindqvist,Haddad,Murphy,Castellano,Mensah,Doyle,Bell,Sorensen,Kapoor,Winters,Walker,Papadakis,Keane,Zhang,Stewart,Aziz,Moreau,Hargreaves,Costa,Byrne,Demir,Vogel,Ashworth'.split(',');
+    const road = ['Acacia Street', 'Station Road', 'Wattle Avenue', 'Church Street', 'Bridge Road', 'Marine Parade', 'Orchard Lane', 'High Street', 'Lygon Street', 'Beach Road'];
+    const town = [['Fitzroy North', 'VIC', '3068'], ['Newtown', 'NSW', '2042'], ['Paddington', 'QLD', '4064'], ['Unley', 'SA', '5061'], ['Fremantle', 'WA', '6160'], ['Sandy Bay', 'TAS', '7005'], ['Geelong West', 'VIC', '3218'], ['Marrickville', 'NSW', '2204'], ['Braddon', 'ACT', '2612'], ['Yarraville', 'VIC', '3013']];
+    const codes = Object.keys(PRODUCTS).filter((c) => !['LMP-B', 'APR-N'].includes(c)), out = [];
+    // Placed Wed 23 to Mon 28 Dec; the shop was closed from Friday to Sunday
+    const NEEDS = { 27: 'address', 44: 'risk', 52: 'stock', 24: 'unpaid' }, COLLECT = { 5: -4, 16: -4, 25: 0, 38: 0, 49: null, 63: null, 80: null };
+    for (let i = 0; i < 90; i++) {
+      const late = i < 2, state = i in NEEDS ? 'needs' : i in COLLECT ? 'collect' : i >= 2 && i <= 21 ? 'sent' : 'pack';
+      const day = late ? -5 : i < 34 ? -4 : i < 42 ? -3 : i < 54 ? -2 : i < 72 ? -1 : 0, span = { '-5': 0, '-4': 2, '-3': 34, '-2': 42, '-1': 54, 0: 72 }[day], n = { '-5': 2, '-4': 32, '-3': 8, '-2': 12, '-1': 18, 0: 18 }[day];
+      const mins = day ? 480 + Math.floor((i - span) * 780 / n + rnd() * 24) : 330 + Math.floor((i - span) * 340 / n + rnd() * 15);
+      const lines = {}; for (let k = 0, m = pick([1, 1, 1, 2, 2, 3, 4]); k < m; k++) lines[pick(codes)] = pick([1, 1, 1, 1, 1, 2, 2, 4]);
+      const [suburb, st, post] = pick(town);
+      out.push({ id: 4801 + i, name: `${first[(i * 7 + 3) % 30]} ${last[(i * 11 + 4 + Math.floor(i / 30) * 7) % 30]}`, street: `${2 + Math.floor(rnd() * 180)} ${pick(road)}`, suburb, st, post, day, mins, due: late ? -4 : day ? 0 : 1, express: rnd() < .12 && !(i in COLLECT), state, issue: NEEDS[i] ?? null, ready: COLLECT[i], lines, note: '' });
+    }
+    const set = (id, o) => Object.assign(out[id - 4801], o);
+    set(4801, { name: 'Hannah Whitcombe', express: false, lines: { 'THR-G': 1, 'CND-L': 1 } }); set(4802, { name: 'Lucas Ferreira', express: true, lines: { 'BWL-S': 1 } });
+    set(4825, { name: 'Bayside Dental Rooms', lines: { 'SOP-O': 6, 'TWL-H': 4 }, express: false }); set(4828, { name: 'Marcus Hall', street: 'Orchard Lane', lines: { 'MUG-O': 4, 'JUG-O': 1 } });
+    set(4845, { name: 'Dana Kirk', lines: { 'LMP-B': 2, 'THR-G': 2 }, express: true }); set(4853, { name: 'Ruth Castellano', lines: { 'LMP-B': 1, 'CSH-R': 2 } });
+    set(4826, { name: 'Tom Hargreaves', lines: { 'VAS-T': 1 } });
+    set(4831, { name: 'Riverside Early Learning Centre and Community Kindergarten', lines: { 'TEA-3': 4, 'MUG-O': 12, 'TRY-O': 2 }, express: false });
+    const grace = { name: 'Grace Okonkwo', street: '14 Wattle Avenue', suburb: 'Fitzroy North', st: 'VIC', post: '3068', express: false };
+    set(4846, { ...grace, lines: { 'MUG-O': 2, 'CND-S': 1, 'TWL-H': 2 }, note: 'Please leave it behind the side gate.' }); set(4861, { ...grace, lines: { 'CSH-R': 2 } });
+    set(4834, { lines: { 'APR-N': 1, 'TEA-3': 1 }, express: false }); set(4849, { lines: { 'APR-N': 2 }, express: false });
+    set(4856, { name: 'Aroha Ngata', street: '27 Tinakori Road', suburb: 'Thorndon, Wellington', st: 'New Zealand', post: '6011', abroad: true, express: false, lines: { 'CND-L': 2 } });
+    set(4858, { name: 'Zoe Haddad', street: '8 Station Road', suburb: 'Fitzroy North', st: 'VIC', post: '3058' });
+    set(4847, { name: 'Nadia Rahman', lines: { 'CND-S': 2, 'VAS-T': 1 }, note: 'It is a gift. No prices in the box, please.' });
+    return out.map((o) => {
+      const lines = Object.entries(o.lines).map(([code, n]) => ({ code, n })).sort((a, b) => shelfOf(a.code).localeCompare(shelfOf(b.code)));
+      const goods = lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0), post = o.state === 'collect' ? 0 : o.abroad ? 24 : o.express ? 16 : goods >= 100 ? 0 : 9.5;
+      return { ...o, lines, goods, postage: post, total: goods + post, items: lines.reduce((t, l) => t + l.n, 0), grams: lines.reduce((t, l) => t + l.n * PRODUCTS[l.code][3], 150) };
+    });
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id), TODAY = ui.date.today(), NOW = 680;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const dayOf = (n, long) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : (([d]) => `${ui.date.DAYS[d.getDay()].slice(0, long ? 9 : 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, long ? 9 : 3)}`)([ui.date.addDays(TODAY, n)]);
+  const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
+  const contents = (o) => o.lines.map((l) => `${l.n} × ${nameOf(l.code)}`).join(' · ');
+
+// Order 4846 in each of its states. Lines carry how many were ordered, sent and refunded.
+const base = ORDERS.find((o) => o.id === 4846), twin = ORDERS.find((o) => o.id === 4861);
+let o, edit = null, joined = false;
+const story = () => [['Ordered in the web shop', 'Sat 26 Dec, 11:22 am'], ['Paid $132.00 by card ending 2207', 'Sat 26 Dec, 11:22 am'], ['Confirmation email sent', 'Sat 26 Dec, 11:23 am']];
+function make(kind) {
+  o = { lines: base.lines.map((l) => ({ ...l, sent: 0, back: 0 })), paid: 132, refunded: 0, asked: 0, hold: null, parcels: [], story: story(), street: base.street, express: false }; edit = null; joined = false;
+  if (kind === 'unpaid') { o.paid = 0; o.story = [['Chose bank transfer. Payment details emailed', 'Sat 26 Dec, 11:23 am'], ['Ordered in the web shop', 'Sat 26 Dec, 11:22 am']].reverse(); }
+  if (kind === 'part-sent') { o.lines[0].sent = 2; o.lines[1].sent = 1; parcel('Sat 26 Dec', '3:05 pm', 'FW3176204', [['TWL-H', 2], ['MUG-O', 1]]); o.story.push(['3 of 5 items sent with Standard, FW3176204', 'Sat 26 Dec, 3:05 pm'], ['Customer told that 2 items follow', 'Sat 26 Dec, 3:05 pm']); }
+  if (kind === 'refunded') { o.lines.forEach((l) => { l.sent = l.n; }); o.lines[1].back = 1; o.refunded = 24; parcel('Sat 26 Dec', '3:05 pm', 'FW3176204', o.lines.map((l) => [l.code, l.n])); o.story.push(['All 5 items sent with Standard, FW3176204', 'Sat 26 Dec, 3:05 pm'], ['Refunded $24.00 to card ending 2207: a mug arrived broken', 'Today, 10:12 am, Mia Chen']); }
+  if (kind === 'on-hold') { o.hold = 'Customer asked to wait until Mon 4 January'; o.story.push(['Put on hold: customer asked to wait until Mon 4 January', 'Today, 9:40 am, Mia Chen']); }
+  if (kind === 'changing') edit = { qty: { 'TWL-H': 2, 'MUG-O': 3, 'CND-S': 0 }, add: 'CND-L' };
+}
+const parcel = (day, at, code, items) => o.parcels.push({ day, at, code, items });
+const total = (ls = o.lines) => ls.reduce((t, l) => t + (l.n - (l.off ?? 0)) * PRODUCTS[l.code][2], 0) + (ls.reduce((t, l) => t + l.n * PRODUCTS[l.code][2], 0) >= 100 ? 0 : 9.5);
+const left = () => o.lines.map((l) => ({ code: l.code, n: l.n - l.sent })).filter((l) => l.n > 0), leftN = () => left().reduce((t, l) => t + l.n, 0), allN = () => o.lines.reduce((t, l) => t + l.n, 0);
+const log = (text, by2 = 'Mia Chen') => o.story.push([text, `Today, ${clock(NOW)}, ${by2}`]);
+const line = (code, n, extra = '', cls = '') => `<li class="${cls}">${pic(code)}<span class="ui-two"><span>${nameOf(code)}</span><small>${code}, shelf ${shelfOf(code)}</small></span>${extra || `<span class="n">${n} × ${ui.money(PRODUCTS[code][2])}</span>`}<span class="ui-num sum">${ui.money(n * PRODUCTS[code][2])}</span></li>`;
+
+function nextStep() {
+  const n = leftN(), owed = total() - (o.paid - o.refunded);
+  if (o.hold) return { t: 'On hold: do not pack yet', p: `${o.hold}. The stock stays reserved.`, b: 'Release the hold', k: 'release' };
+  if (!o.paid) return { t: 'Wait for the money: $132.00 by bank transfer', p: 'Ordered 2 days ago. Transfers usually take one or two working days, so nothing looks wrong yet.', b: 'Mark as paid', k: 'paid', b2: 'Send a reminder', k2: 'remind' };
+  if (!n) return o.refunded ? { t: 'Nothing left to do', p: `All ${allN()} items were sent on Saturday 26 December, and ${ui.money(o.refunded)} was refunded today.` } : { t: 'Nothing left to do', p: `All ${allN()} items are sent. The courier has not confirmed delivery yet.` };
+  const warn = o.asked ? ` ${ui.money(o.asked)} is still open: the payment link was sent today.` : '';
+  if (o.parcels.length) return { t: `Send the last ${some(n, 'item')} today`, p: `${allN() - n} of ${allN()} went on ${o.parcels[0].day}. ${left().map((l) => `${l.n} × ${nameOf(l.code)}`).join(' and ')} still ${n === 1 ? 'has' : 'have'} to go.${warn}`, b: `Send ${some(n, 'item')}`, k: 'ship' };
+  return { t: `Pack ${some(n, 'item')} and send ${n === 1 ? 'it' : 'them'} today`, p: `Paid. The customer was told it leaves by Monday 28 December.${warn}`, b: `Send ${some(n, 'item')}`, k: 'ship', b2: 'Print packing list', k2: 'print' };
+}
+function draw() {
+  const s = nextStep(), n = leftN(), sent = allN() - n, t = total();
+  document.querySelector('[data-id]').textContent = '4846'; by('title').textContent = 'Order 4846';
+  by('badges').innerHTML = `${!o.paid ? '<span class="ui-badge ui-badge--warn">Not paid</span>' : o.refunded ? '<span class="ui-badge">Part refunded</span>' : o.asked ? `<span class="ui-badge ui-badge--warn">${ui.money(o.asked)} open</span>` : '<span class="ui-badge">Paid</span>'}
+    <span class="ui-status ${!n ? 'ui-status--done' : sent ? 'ui-status--part' : o.hold ? 'ui-status--stopped' : ''}">${!n ? 'Sent' : sent ? `${sent} of ${allN()} sent` : o.hold ? 'On hold' : 'Not sent'}</span>`;
+  by('lead').textContent = `Grace Okonkwo, ordered Saturday 26 December at 11:22 am`;
+  by('next').innerHTML = `<div><h2>${s.t}</h2><p>${s.p}</p></div><div class="ui-row" ${edit || !s.b ? 'hidden style="display:none"' : ''}>${s.b2 ? `<button class="ui-btn ui-btn--lg" data-k="${s.k2}">${s.b2}</button>` : ''}${s.b ? `<button class="ui-btn ui-btn--primary ui-btn--lg main" data-k="${s.k}">${s.b}</button>` : ''}</div>`;
+  by('phonebar').innerHTML = s.b && !edit ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-k="${s.k}">${s.b}</button>` : ''; by('phonebar').style.display = s.b && !edit ? '' : 'none';
+  by('twin').innerHTML = n && !o.hold && !joined && !edit && o.paid ? `<div class="ui-alert"><i data-ui-icon="box"></i><div class="ui-alert__body"><p class="ui-alert__title">Grace has another open order to the same address</p><p>#4861: 2 × Cushion cover, Rust. One parcel saves you about $9.</p></div><button class="ui-btn ui-btn--sm" data-k="join">Send together</button></div>` : '';
+  const block = (h, meta, rows, note) => `<section><div class="part"><h2>${h}</h2>${meta}</div>${note ? `<p class="quote"><b>Grace wrote:</b> ${esc(base.note)}</p>` : ''}<ul class="goods">${rows}</ul></section>`;
+  by('goods').innerHTML = edit ? drawEdit() : (n ? block(sent ? 'Still to send' : 'To send', `<button class="ui-btn ui-btn--sm end" data-k="edit">Change items</button>`, left().map((l) => line(l.code, l.n)).join('') + (joined === true ? twin.lines.map((l) => line(l.code, l.n, `<span class="n">${l.n}, from #4861</span>`)).join('') : ''), true) : '')
+    + o.parcels.map((p) => block(`Sent ${p.day}`, `<span class="ui-muted ui-small">Standard, ${p.at}</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-num end" data-ui-copy="${p.code}">${p.code}</button>`, p.items.map(([c, k]) => line(c, k, o.lines.find((l) => l.code === c)?.back ? `<span class="n">${k}, ${o.lines.find((l) => l.code === c).back} refunded</span>` : '')).join(''))).join('');
+  by('mh').parentElement.parentElement.hidden = !!edit;
+  const goods = o.lines.reduce((a, l) => a + l.n * PRODUCTS[l.code][2], 0), open = t - o.paid + (o.refunded ? 0 : 0);
+  by('money').innerHTML = `<dl class="ui-totals money" style="margin-top:12px"><dt>${some(allN(), 'item')}</dt><dd>${ui.money(goods)}</dd><dt>Postage, Standard</dt><dd>${ui.money(t - goods)}</dd><div class="ui-totals__sum"><dt>Total AUD, tax included</dt><dd>${ui.money(t)}</dd></div>
+    ${o.paid ? `<dt>Paid by card ending 2207</dt><dd>${ui.money(o.paid)}</dd>` : ''}${o.refunded ? `<dt>Refunded today</dt><dd>${ui.money(-o.refunded)}</dd>` : ''}${Math.abs(open) > .001 ? `<dt><b>Still to pay</b></dt><dd><b>${ui.money(open)}</b></dd>` : ''}</dl>`;
+  by('story').innerHTML = [...o.story].reverse().map(([a, b], i) => `<li class="${i ? 'is-done' : 'is-now'}">${i ? `<span>${a}</span>` : `<b>${a}</b>`}<time>${b}</time></li>`).join('');
+  by('side').innerHTML = `<section><h2>Customer</h2><div class="small-list"><a class="ui-link" style="display:inline-block;padding:3px 0" href="#grace">Grace Okonkwo</a><span>grace.okonkwo@mail.example</span><span class="ui-num">0400 555 0146</span><span class="ui-muted ui-small">4 orders since March, none returned</span></div></section>
+    <section><h2>Send to <button class="ui-btn ui-btn--ghost ui-btn--sm" data-k="address" ${n ? '' : 'hidden'}>Change</button></h2><p>Grace Okonkwo<br>${esc(o.street)}<br>Fitzroy North VIC 3068</p></section>`;
+  by('more').innerHTML = `<button class="ui-menu__item" data-k="print">${ui.icon('printer')}<span>Print packing list</span></button><button class="ui-menu__item" data-k="edit" ${n ? '' : 'disabled'}>${ui.icon('edit')}<span>Change items</span></button><button class="ui-menu__item" data-k="${o.hold ? 'release' : 'hold'}" ${n ? '' : 'disabled'}>${ui.icon(o.hold ? 'play' : 'pause')}<span>${o.hold ? 'Release the hold' : 'Put on hold'}</span></button><button class="ui-menu__item" data-k="refund" ${o.paid > o.refunded ? '' : 'disabled'}>${ui.icon('undo')}<span>Refund</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-k="cancel" ${sent ? 'disabled' : ''}>${ui.icon('x-circle')}<span>${sent ? 'Cancel: too late, part is sent' : 'Cancel order'}</span></button>`;
+  document.querySelectorAll('main, #more').forEach((x) => ui.enhance(x));
+}
+// Changing what was ordered: every step shows the money it means
+function newLines() { const ls = o.lines.map((l) => ({ ...l, n: Math.max(l.sent, edit.qty[l.code] ?? l.n) })); if (edit.add) ls.push({ code: edit.add, n: edit.addN ?? 1, sent: 0, back: 0 }); return ls; }
+function drawEdit() {
+  const ls = newLines();
+  const row = (l, isNew) => { const was = o.lines.find((x) => x.code === l.code)?.n ?? 0;
+    return `<li class="${l.n ? '' : 'is-off'}">${pic(l.code)}<span class="ui-two"><span>${nameOf(l.code)}</span><small>${isNew ? 'New' : l.n === was ? `${ui.money(PRODUCTS[l.code][2])} each` : l.n ? `Was ${was}` : `Taken off, was ${was}`}${l.sent ? `, ${l.sent} already sent` : ''}</small></span>
+      <span class="n"><span class="ui-stepper" style="width:124px"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="-1" data-code="${l.code}" aria-label="One fewer ${nameOf(l.code)}" ${l.n <= l.sent ? 'disabled' : ''}>${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="${l.sent}" max="20" value="${l.n}" data-qty="${l.code}" aria-label="Quantity of ${nameOf(l.code)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="1" data-code="${l.code}" aria-label="One more ${nameOf(l.code)}">${ui.icon('plus', 'sm')}</button></span></span><span class="ui-num sum">${ui.money(l.n * PRODUCTS[l.code][2])}</span></li>`; };
+  const t = total(ls), d = Math.round((t - (o.paid ? o.paid - o.refunded : 0)) * 100) / 100, changed = ls.some((l) => l.n !== (o.lines.find((x) => x.code === l.code)?.n ?? 0)), none = !ls.some((l) => l.n);
+  const say = none ? 'Nothing is left. Cancel the order instead' : !changed ? 'No change yet' : !o.paid ? `New total ${ui.money(t)}, not paid yet` : d > 0 ? `${ui.money(d)} more to pay` : d < 0 ? `${ui.money(-d)} to give back` : 'Same total';
+  const go = !o.paid || !d ? 'Save the change' : d > 0 ? `Save and ask for ${ui.money(d)}` : `Save and refund ${ui.money(-d)}`;
+  return `<section><div class="part"><h2 id="edh" tabindex="-1">Change items</h2><span class="ui-muted ui-small">Nothing changes until you save</span></div><ul class="goods">${ls.map((l) => row(l, !o.lines.some((x) => x.code === l.code))).join('')}</ul>
+    <div class="diff"><div class="ui-field" style="max-width:320px" ${edit.add ? 'hidden' : ''}><label class="ui-label" for="add">Add a product</label><span class="ui-select"><select id="add"><option value="">Choose</option>${Object.keys(PRODUCTS).filter((c) => !o.lines.some((l) => l.code === c) && c !== 'LMP-B').map((c) => `<option value="${c}">${nameOf(c)}, ${ui.money(PRODUCTS[c][2])}</option>`).join('')}</select></span></div>
+      <div class="ui-spread"><div aria-live="polite"><div class="say">${say}</div>${changed && !none ? `<div class="ui-muted ui-small">Total ${ui.money(total())} becomes ${ui.money(t)}</div>` : ''}</div><div class="ui-row"><button class="ui-btn" data-k="noedit">Discard</button><button class="ui-btn ui-btn--primary" data-k="saveedit" ${changed && !none ? '' : 'disabled'}>${changed && !none ? go : 'Save the change'}</button></div></div></div></section>`;
+}
+const snap = () => { const c = structuredClone(o), j = joined; return () => { o = c; joined = j; edit = null; draw(); land(); }; };
+const land = () => ([...document.querySelectorAll('#next .main, #phonebar .ui-btn')].find((b) => b.offsetParent) ?? by('title')).focus({ preventScroll: true });
+const done = (text, back) => { draw(); land(); ui.toast(text, { action: 'Undo', onAction: back }); };
+function ask(title, body, yes, danger, fn) { by('askt').textContent = title; by('askb').innerHTML = body; by('askf').innerHTML = `<button class="ui-btn" data-ui-close>${danger ? 'Keep it' : 'Cancel'}</button><button class="ui-btn ${danger ? 'ui-btn--danger' : 'ui-btn--primary'}" id="askyes">${yes}</button>`; ui.open('ask'); by('askyes').onclick = () => { if (fn() !== false) { ui.close('ask'); setTimeout(land, 40); } }; }
+function openShip() {
+  const ls = [...left(), ...(joined === true ? twin.lines.map((l) => ({ ...l, twin: true })) : [])];
+  by('shipl').innerHTML = ls.map((l, i) => `<li>${pic(l.code)}<span class="ui-two"><span>${nameOf(l.code)}</span><small>${l.twin ? 'From #4861' : `${l.n} to send`}</small></span><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="${l.n}" value="${l.n}" data-i="${i}" aria-label="${nameOf(l.code)} in this parcel"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></span></li>`).join('');
+  const qty = () => [...by('shipl').querySelectorAll('input')].map((x) => Math.min(+x.max, Math.max(0, +x.value || 0)));
+  const text = () => { const q = qty(), n = q.reduce((a, b) => a + b, 0), all = ls.reduce((a, l) => a + l.n, 0); by('shipgo').textContent = n ? `Mark ${some(n, 'item')} as sent` : 'Nothing in it yet'; by('shipgo').disabled = !n; by('mailt').textContent = n < all && n ? `Email Grace: ${some(n, 'item')} on the way, ${all - n} follow${all - n === 1 ? 's' : ''}` : 'Email Grace that it is on the way'; };
+  by('ship').oninput = by('ship').onchange = text; by('ship').onclick = () => setTimeout(text); text(); by('track').value = ''; ui.enhance(by('ship')); ui.open('ship');
+  by('shipgo').onclick = () => { const back = snap(), q = qty(), items = []; let n = 0; ls.forEach((l, i) => { if (!q[i]) return; n += q[i]; items.push([l.code, q[i]]); if (!l.twin) o.lines.find((x) => x.code === l.code).sent += q[i]; }); if (joined) joined = 'gone';
+    const code = by('track').value.trim() || 'No tracking number'; parcel('today', clock(NOW), code, items); log(`${some(n, 'item')} sent with Standard${by('track').value.trim() ? `, ${esc(code)}` : ''}${by('mail').checked ? '. Customer emailed' : ''}`); ui.close('ship'); setTimeout(land, 40); done(`${some(n, 'item')} marked as sent`, back); };
+}
+const DO = {
+  ship: openShip, print: () => ui.toast('Packing list sent to the printer'),
+  paid: () => { const b = snap(); o.paid = total(); log('Marked as paid by bank transfer'); done('Marked as paid', b); },
+  remind: () => { log('Payment reminder sent'); draw(); ui.toast('Reminder sent to Grace Okonkwo'); },
+  release: () => { const b = snap(); o.hold = null; log('Hold released'); done('Hold released', b); },
+  hold: () => ask('Put order 4846 on hold?', `<div class="ui-stack"><p style="margin:0">It leaves the packing list. The stock stays reserved.</p><div class="ui-field"><label class="ui-label" for="why">Why</label><span class="ui-select"><select id="why"><option>Customer asked to wait</option><option>Waiting for stock</option><option>Address is not clear</option><option>Payment needs a check</option></select></span></div></div>`, 'Put on hold', false, () => { const b = snap(); o.hold = by('why').value; log(`Put on hold: ${o.hold.toLowerCase()}`); done('On hold', b); }),
+  refund: () => { const max = o.paid - o.refunded; ask('Refund', `<div class="ui-field"><label class="ui-label" for="amt">Amount <span class="ui-label__hint">Up to ${ui.money(max)}</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="${max.toFixed(2)}" aria-describedby="amte"></div><p class="ui-help" id="amte">Goes back to the card ending 2207 in 3 to 5 working days.</p></div>`, 'Refund', false, () => { const a = Math.round(parseFloat(by('amt').value) * 100) / 100; if (!(a > 0 && a <= max)) { by('amt').setAttribute('aria-invalid', 'true'); by('amte').className = 'ui-error'; by('amte').textContent = `Enter an amount from $0.01 to ${ui.money(max)}`; by('amt').focus(); return false; } o.refunded += a; log(`Refunded ${ui.money(a)} to card ending 2207`); draw(); ui.toast(`${ui.money(a)} refunded`); }); },
+  cancel: () => ask('Cancel order 4846?', `<p style="margin:0">${o.paid ? `${ui.money(o.paid - o.refunded)} goes back to the card ending 2207, and` : 'Nothing was paid.'} the 5 items go back on sale. Grace gets an email.</p>`, 'Cancel order', true, () => { log('Order cancelled'); o.hold = 'Cancelled today'; o.refunded = o.paid; o.lines.forEach((l) => { l.sent = l.n; }); draw(); by('next').innerHTML = `<div><h2>This order is cancelled</h2><p>${o.paid ? `${ui.money(o.refunded)} goes back to the card ending 2207 in 3 to 5 working days.` : 'Nothing was paid.'}</p></div>`; by('badges').innerHTML = '<span class="ui-status ui-status--stopped">Cancelled</span>'; by('phonebar').style.display = 'none'; by('goods').innerHTML = `<section><div class="part"><h2>Was ordered</h2></div><ul class="goods">${o.lines.map((l) => line(l.code, l.n)).join('')}</ul></section>`; }),
+  address: () => ask('Change the address', `<div class="ui-field"><label class="ui-label" for="street">Street and number</label><input class="ui-input" id="street" value="${esc(o.street)}" autocomplete="off"><p class="ui-help">Fitzroy North VIC 3068. No label is bought yet, so nothing is wasted.</p></div>`, 'Save address', false, () => { const v = by('street').value.trim(); if (!v) return false; const b = snap(); if (v !== o.street) { log(`Address changed from ${esc(o.street)} to ${esc(v)}`); o.street = v; done('Address changed', b); } }),
+  join: () => { const b = snap(); joined = true; log('Goes in one parcel with #4861'); done('Both orders go in one parcel', b); },
+  edit: () => { edit = { qty: {}, add: null }; draw(); by('edh').focus(); by('edh').scrollIntoView({ block: 'center' }); }, noedit: () => { edit = null; draw(); document.querySelector('.part [data-k=edit]')?.focus(); },
+  saveedit: () => { const b = snap(), t0 = total(), ls = newLines().filter((l) => l.n); o.lines = ls; const t = total(), d = Math.round((t - o.paid + o.refunded) * 100) / 100; edit = null; let say = 'Items changed';
+    if (o.paid && d > 0) { o.asked = d; say = `Items changed. Payment link for ${ui.money(d)} sent`; } else if (o.paid && d < 0) { o.refunded += -d; o.asked = 0; say = `Items changed. ${ui.money(-d)} refunded`; } log(`${say}. Total ${ui.money(t0)} became ${ui.money(t)}`); done(say, b); } };
+document.addEventListener('click', (e) => {
+  const st = e.target.closest('[data-step]'); if (st) { const c = st.dataset.code, cur = newLines().find((l) => l.code === c).n + +st.dataset.step; setQty(c, cur); const b = document.querySelector(`[data-step="${st.dataset.step}"][data-code="${c}"]`); (b && !b.disabled ? b : document.querySelector(`[data-qty="${c}"]`))?.focus(); return; }
+  const k = e.target.closest('[data-k]'); if (k && !k.disabled) { const m = k.closest('#more'); if (m) m.hidePopover(); DO[k.dataset.k](); } });
+function setQty(c, n) { n = Math.max(0, Math.min(20, n)); if (c === edit.add) { if (!n) { edit.add = null; edit.addN = null; } else edit.addN = n; } else edit.qty[c] = n; draw(); }
+document.addEventListener('change', (e) => { if (e.target.dataset.qty) setQty(e.target.dataset.qty, +e.target.value || 0); if (e.target.id === 'add' && e.target.value) { edit.add = e.target.value; edit.addN = 1; draw(); document.querySelector(`[data-step="1"][data-code="${edit.add}"]`)?.focus(); } });
+by('note').onsubmit = (e) => { e.preventDefault(); const v = by('notein').value.trim(); if (!v) return by('notein').focus(); log(`Note: ${esc(v)}`); by('notein').value = ''; draw(); ui.say('Note added'); };
+make(ui.state); draw(); document.addEventListener('ui:state', () => { make(ui.state); draw(); });
+</script>
+</body>
+</html>

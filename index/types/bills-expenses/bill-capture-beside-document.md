@@ -12,6 +12,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Costs: Needs a wide screen to be comfortable; Reading text from documents costs money and is never fully right; One bill at a time
 - Seen in: Dext, Ramp Bill Pay, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/bill-capture-beside-document.html (add `?state=duplicate`, `?state=bank-changed`, `?state=unreadable`, `?state=reading`, `?state=done`)
+- See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document-phone.jpg)
 
 ## Anatomy
 

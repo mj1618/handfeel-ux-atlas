@@ -42,8 +42,7 @@
   @media (max-width: 860px) {
     #page { gap: var(--sp-4); padding-bottom: 0; } .cols { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { display: none; } .title { font-size: 22px; line-height: 28px; }
     .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .chips .ui-btn { max-width: 100%; }
-    .ui-toasts { bottom: calc(80px + env(safe-area-inset-bottom)); }
-    .dock { position: sticky; bottom: 0; z-index: 3; margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } .dock .ui-avatar { display: none; } .say { grid-template-columns: minmax(0, 1fr); }
+       .dock { position: sticky; bottom: 0; z-index: 3; margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } .dock .ui-avatar { display: none; } .say { grid-template-columns: minmax(0, 1fr); }
     .s { min-height: 48px; } .plus { min-height: 48px; } .plus input { font-size: 16px; height: 44px; } .top .ui-crumbs li:not(:nth-child(2)), .top .ui-crumbs li::before, .top .ui-crumbs li::after { display: none; } .s { grid-template-columns: 20px minmax(0, 1fr) auto 40px; } .plus { grid-template-columns: 20px minmax(0, 1fr); }
     .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 30px; }
   }
@@ -156,8 +155,9 @@
   MENU.status = () => Object.keys(STATUS).map((k) => item('status', k, STATUS[k][0], { on: t.status === k })).join('');
   MENU.who = () => whoItems(t.who); MENU.due = () => dayItems(t.due); MENU.pr = () => Object.keys(PRIO).map((k) => item('pr', k, PRIO[k], { on: t.pr === k })).join('');
   MENU.sub = (n) => { const i = subs.findIndex((s) => s.id === +n); return (i ? item('up', n, 'Move up', { icon: 'arrow-up' }) : '') + (i < subs.length - 1 ? item('down', n, 'Move down', { icon: 'arrow-down' }) : '') + item('own', n, 'Make it a task of its own', { icon: 'external' }) + item('drop', n, 'Delete', { icon: 'trash', danger: true }); };
+  let asked;
   function finish() {
-    if (done() < subs.length) { const left = subs.length - done(); toast(`${many(left, 'subtask')} still open. Tick ${left === 1 ? 'it' : 'them'} too?`, { kind: 'warn', action: 'Tick all', ms: 12000, onAction: () => { subs.forEach((s) => { s.done = true; }); paint(); } }); }
+    if (done() < subs.length) { const left = subs.length - done(); asked = toast(`${many(left, 'subtask')} still open. Tick ${left === 1 ? 'it' : 'them'} too?`, { kind: 'warn', action: 'Tick all', ms: 12000, onAction: () => { subs.forEach((s) => { s.done = true; }); paint(); } }); }
     t.status = 'done'; t.byMe = true; t.back = false; event('marked it as <b>done</b>'); paint(); ui.say('Done');
   }
   document.addEventListener('click', (e) => {
@@ -165,7 +165,7 @@
     if (['status', 'who', 'due', 'pr'].includes(a)) return a === 'status' && v === 'done' ? finish() : set(a, v);
     if (a === 'pick-day') pickDay($$('[data-k="due"], [data-k="c-due"]').find((x) => x.offsetParent), t.due, (d) => set('due', d));
     if (a === 'done') finish();
-    if (a === 'reopen') { t.status = 'doing'; t.byMe = false; event('opened it again'); paint(); }
+    if (a === 'reopen') { asked?.remove(); t.status = 'doing'; t.byMe = false; event('opened it again'); paint(); }
     if (a === 'unwait') { t.waits = false; event('removed “Bank opens the account” from what it waits for'); paint(); toast('It no longer waits', { action: 'Undo', onAction: () => { t.waits = true; log.pop(); paint(); } }); }
     if (a === 'give-back') { const r = $('#reason').value.trim(); if (!r) return $('#reason').focus(); ui.close('give'); t.ask = r; t.back = true; t.status = 'doing'; event('gave it back to <b>Marcus Bell</b>'); paint(); }
     if (a === 'up' || a === 'down') { subs.splice(i, 1); subs.splice(i + (a === 'up' ? -1 : 1), 0, s); paint(); }
@@ -177,7 +177,7 @@
     if (e.target.id === 'plus') { e.preventDefault(); const i = $('#plus input'), v = i.value.trim(); if (v) { subs.push(P(v[0].toUpperCase() + v.slice(1), '', false)); paint(); } }
     if (e.target.id === 'say') { e.preventDefault(); const v = $('#words').value.trim(); if (!v) return; log.push({ who: ME, on: 'Just now', say: v }); $('#words').value = ''; $('#send').hidden = true; paint(); $('#log').lastElementChild.scrollIntoView({ block: 'nearest' }); $('#words').focus({ preventScroll: true }); ui.say('Comment added'); }
   });
-  $('#words').addEventListener('input', (e) => { $('#send').hidden = !e.target.value.trim(); });
+  $('#words').addEventListener('input', (e) => { $('#send').hidden = !e.target.value.trim(); dispatchEvent(new Event('resize')); }); // a message stays above the box
   $('#words').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#say').requestSubmit(); } });
   let name = $('#title').value;
   $('#title').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } if (e.key === 'Escape') { e.target.value = name; e.target.blur(); } });

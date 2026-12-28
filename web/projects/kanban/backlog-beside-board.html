@@ -499,7 +499,7 @@ function openAdd(foot, to) {
   form.onsubmit = (e) => {
     e.preventDefault(); const names = lines(); if (!names.length) return box.focus();
     const why = app.stops(to.col, names.length); if (why) return tell(why, { kind: 'warn' });
-    forget(); names.forEach((title) => { const t = T(to.col, title.slice(0, 200), '', null, null, { days: 0 }); tasks.push(t); if (to.lane !== undefined) app.setLane(t, to.lane); app.fresh?.(t); });
+    forget(); names.forEach((title) => { const t = T(to.col, title, '', null, null, { days: 0 }); tasks.push(t); if (to.lane !== undefined) app.setLane(t, to.lane); app.fresh?.(t); });
     box.value = ''; box.oninput(); redraw(); box.focus();
     const list = listAt(to.col, to.lane); if (list) list.scrollTop = list.scrollHeight;
     ui.say(names.length > 1 ? `${names.length} tasks added to ${colName(to.col)}` : `Added to ${colName(to.col)}`);
@@ -544,7 +544,7 @@ function fold(on) { open = on; $('#back').hidden = !on; $('#back').style.display
 $('#fold').onclick = () => { fold(false); $('#unfold').focus(); }; $('#unfold').onclick = () => { fold(true); $('#fold').focus(); };
 $('.tabs2').addEventListener('ui:change', (e) => { kb.dataset.show = e.detail.value; });
 $('#find').oninput = (e) => { query = e.target.value.trim(); redraw(); };
-$('#quick').onkeydown = (e) => { if (e.key !== 'Enter' || e.isComposing || !e.target.value.trim()) return; const t = T('backlog', e.target.value.trim().slice(0, 200), '', null, null); forget(); tasks.unshift(t); e.target.value = ''; redraw(); $('#back .list').scrollTop = 0; ui.say('Added at the top of the backlog'); };
+$('#quick').onkeydown = (e) => { if (e.key !== 'Enter' || e.isComposing || !e.target.value.trim()) return; const t = T('backlog', e.target.value.trim(), '', null, null); forget(); tasks.unshift(t); e.target.value = ''; redraw(); $('#back .list').scrollTop = 0; ui.say('Added at the top of the backlog'); };
 const sendOn = (ids) => { const i = tasks.findIndex((t) => t.id === ids[0]), near = inCell('backlog').find((t) => tasks.indexOf(t) > i && !ids.includes(t.id)); picked.clear(); document.activeElement.blur(); move(ids, { col: 'todo' }, {}); if (near) { const el = cardEl(near.id); el && $('.card__open', el).focus({ preventScroll: true }); } };
 document.addEventListener('click', (e) => {
   const s = e.target.closest?.('[data-send]'), p = e.target.closest?.('[data-pick]');

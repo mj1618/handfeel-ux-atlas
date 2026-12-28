@@ -4,7 +4,7 @@
 A summary beside the form shows price and date changing as you answer.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders, quotes and bookings, where people try answers until the outcome suits them
 - Avoid when: The answers have no visible result, or the result needs a slow calculation
@@ -81,3 +81,12 @@ The summary leaves the page. A bar at the bottom shows the amount, "so far, befo
 
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+
+## Tested by agents, not by people
+
+- Feel: Trying answers is pleasant, because price and ready date follow at once and stay in view.
+- Reached 8 of 10 goals, 3.4 presses on average, ease 4.8 of 7
+- Easy: The total and the date are in sight while every answer is given, on a phone in the bottom bar; Still needed names what is missing before anything is pressed
+- Hard: A wanted deadline cannot be typed in, only reached by changing answers; On a phone the breakdown is one press away in a sheet
+- Still open: No field for a deadline the customer asked for
+- Verdict: ship-with-caveats
