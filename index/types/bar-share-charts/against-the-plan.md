@@ -83,11 +83,13 @@ Three lines per row: name with the difference at the right, the bar with its mar
 - tv: Percent view only, for a sales room. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
 - voice: Two are behind plan: rugs by 23 thousand and lighting by 26 thousand.
 - paper: The table with bars, the difference in bold where it is over the limit.
+- Equivalent to [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 
 ## Also consider
 
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
 - Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaigns: calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .cal { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 24px; align-items: start; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .top h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); min-width: 118px; } .top__e { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; } .pick { display: flex; align-items: center; gap: 8px; } .pick label { white-space: nowrap; }
+  .grid { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .grid th { padding: 8px; font-size: var(--fs-13); font-weight: 500; color: var(--text-muted); text-align: left; } .grid td { position: relative; height: 112px; padding: 4px; border: solid var(--line); border-width: 1px 0 0 1px; vertical-align: top; } .grid td:first-child { border-left: 0; } .grid :is(th, td):last-child { width: 124px; }
+  .grid td.is-past { background: var(--bg); } .grid td.is-over { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .day { display: flex; justify-content: space-between; align-items: center; height: 24px; padding: 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .day b { display: grid; place-items: center; min-width: 22px; height: 22px; margin-left: -4px; border-radius: 11px; background: var(--text); color: var(--surface); font-weight: 600; }
+  .add { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; opacity: 0; } td:hover .add, .add:focus-visible { opacity: 1; } .add:hover { background: var(--wash-2); color: var(--text); }
+  .chip { display: grid; gap: 0; width: 100%; margin-top: 2px; padding: 5px 7px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: grab; touch-action: none; overflow-wrap: anywhere; } .chip:hover { border-color: var(--text-muted); } .chip b { font-weight: var(--fw-medium); } .chip small { font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .chip.is-draft { border-style: dashed; border-color: var(--line-field); } .chip.is-sent { cursor: pointer; background: var(--surface-2); border-color: transparent; } .chip.is-clash { border-color: var(--warn); } .chip.is-drag { background: var(--wash-3); }
+  .week { font-size: var(--fs-13); line-height: 18px; padding: 8px 8px 0 !important; } .week p { margin: 0; color: var(--text-muted); } .week b { color: var(--text); font-weight: var(--fw-medium); } .week button { display: block; width: 100%; padding: 6px 8px; margin: -4px 0 0 -4px; border: 1px solid var(--warn); border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 8%, var(--surface)); color: var(--warn); font: inherit; text-align: left; cursor: pointer; } .week button b { color: inherit; display: block; font-weight: 600; }
+  .tray { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .tray.is-over { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .tray h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .tray > p { margin: 2px 0 8px; } .tray .chip { margin-top: 6px; padding: 8px 10px; }
+  .ghost { position: fixed; z-index: 9; pointer-events: none; max-width: 200px; padding: 7px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); font-size: var(--fs-13); }
+  .pop { width: 336px; max-width: 100%; } .pop h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .pop p { margin: 0; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ways { display: grid; gap: 8px; } .ways button { display: grid; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .ways button:hover { background: var(--wash-1); border-color: var(--text-muted); } .ways small { color: var(--text-muted); font-size: var(--fs-13); } .which { margin: 0; padding: 0; list-style: none; } .which li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .agenda { display: grid; gap: 24px; } .agenda h3 { margin: 0 0 6px; font-size: var(--fs-14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .agenda h3 span { font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } .agenda .week { padding: 0 0 8px !important; } .agenda .week button { margin: 0; min-height: 44px; } .ag { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: start; padding: 4px 0; } .ag > span { padding-top: 10px; font-size: var(--fs-13); color: var(--text-muted); } .ag .chip, .tray .chip { min-height: 44px; } .tray .chip { touch-action: pan-y; } .agenda .chip { margin: 0; padding: 9px 12px; font-size: var(--fs-14); line-height: 20px; touch-action: auto; }
+  @media (max-width: 1080px) { .cal { grid-template-columns: minmax(0, 1fr); } .tray__l { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 8px; } }
+  @media (max-width: 760px) { .top__e { margin: 0; width: 100%; } .pick { flex: 1 1 100%; } .pick .ui-select { flex: 1; } .pick label { min-width: 104px; } .pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Campaigns</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new">New campaign</button></div></header>
+  <div class="top"><div class="ui-row"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button><h2 id="month" aria-live="polite"></h2></div>
+    <div class="top__e"><div class="pick"><label for="aud">What goes to</label><span class="ui-select"><select id="aud"></select></span></div><div class="pick"><label for="lim">Warn above</label><span class="ui-select"><select id="lim"><option value="1">1 a week per person</option><option value="2" selected>2 a week per person</option><option value="3">3 a week per person</option></select></span></div></div></div>
+  <div class="ui-alert" id="none" hidden><i data-ui-icon="calendar"></i><div class="ui-alert__body"><p class="ui-alert__title">Nothing planned yet</p><p>Press New campaign, then give the draft a day.</p></div></div>
+  <div class="cal"><div id="view"></div><aside class="tray" id="tray" aria-label="No date yet"><h2>No date yet</h2><p class="ui-small ui-muted" id="tray-p"></p><div class="tray__l" id="tray-l"></div></aside></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="card" popover aria-label="Campaign"><div class="pop ui-stack" id="card-b"></div></div>
+<div class="ui-popover ui-popover--sheet" id="clash" popover aria-label="Too many emails"><div class="pop ui-stack" id="clash-b"></div></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, date } = ui, num = (n) => n.toLocaleString('en-AU'), { iso, fromIso, addDays } = date;
+  /* ---- 5,206 customers, so every number is counted, not written down ---- */
+  const FIRST = ['Hannah', 'Oliver', 'Mei', 'Priya', 'Tomas', 'Grace', 'Ahmed', 'Chloe', 'Luca', 'Ngaire', 'Samuel', 'Ines', 'Daniel', 'Freya', 'Kofi', 'Isabel', 'Wei', 'Amelia', 'Jonah'];
+  const LAST = ['Whitfield', 'Nguyen', 'Okafor', 'Barlow', 'Castellanos', 'Reid', 'Haddad', 'Lindqvist', 'Moretti', 'Te Rangi', 'Fitzgerald', 'Abernathy-Clarke', 'Sorensen', 'Patel', 'Mensah', 'Doyle', 'Zhang', 'Kowalski', 'Bright', 'Achterberg', 'Rowe', 'Santos', 'Ferguson'];
+  const person = (i) => { const a = FIRST[i % 19], b = LAST[i % 23]; return { name: `${a} ${b}`, mail: `${a}.${b}${i > 436 ? i % 90 : ''}@mail.example`.toLowerCase().replace(/ /g, '') }; };
+  const span = (a, n) => (i) => i >= a && i < a + n;
+  const LISTS = { news: ['Newsletter', span(0, 3412)], vip: ['VIP customers', span(540, 286)], month: ['Bought in the last 30 days', span(780, 640)], carts: ['Left something in the basket', span(1400, 148)], trade: ['Trade customers', span(360, 116)], all: ['All customers', span(0, 5206)] };
+  LISTS.late = ['Orders held up by the holidays', span(476, 96)];
+  const ok = (i) => i >= 360 && i < 3412; /* can be written to: agreed, not unsubscribed, address works */
+  let k = 0; const C = (day, time, name, to, status = 'scheduled', skip, pin = false) => { const c = { id: `c${++k}`, day, time, name, to, status, skip, pin }; c.gets = []; for (let i = 360; i < 3412; i++) if (LISTS[to][1](i) && !(to !== 'trade' && LISTS.trade[1](i)) && !(skip && LISTS[skip][1](i))) c.gets.push(i); return c; };
+  const DATA = () => [
+    C('2026-12-28', '8:00 am', 'Your parcel is delayed', 'late', 'sent'), C('2027-01-01', '9:00 am', 'New Year sale', 'news', 'scheduled', 'late', true), C('2027-01-05', '9:00 am', 'VIPs: choose a gift', 'vip'), C('2027-01-06', '6:00 pm', 'Still in your basket', 'carts'),
+    C('2027-01-08', '9:00 am', 'Last weekend of the sale', 'news', 'scheduled', '', true), C('2027-01-10', '10:00 am', 'The sale ends tonight', 'news', 'scheduled', '', true), C('2027-01-14', '9:00 am', 'How to look after linen', 'month', 'draft'), C('2027-01-19', '9:00 am', 'New lamps are here', 'news'), C('2027-01-21', '7:30 am', 'Trade prices for 2027', 'trade', 'draft'), C('2027-01-28', '9:00 am', 'The January letter', 'news', 'draft'), C('2027-02-11', '9:00 am', 'Ideas for small balconies', 'news', 'draft'),
+    C('', '9:00 am', 'Autumn colours, a first look', 'news', 'draft'), C('', '9:00 am', 'How do you like your order?', 'month', 'draft'), C('', '9:00 am', 'Trade open day', 'trade', 'draft')];
+  let all = DATA(), view = new Date(2027, 0, 1, 12), limit = 2, aud = '', openId = null; const today = iso(date.today());
+  const monday = (d) => addDays(d, -((d.getDay() + 6) % 7)), find = (id) => all.find((c) => c.id === id), short = (s) => { const d = fromIso(s); return `${date.DAYS[d.getDay()].slice(0, 3)} ${date.text(d, false)}`; };
+  const inAud = (c) => !aud || c.gets.some(LISTS[aud][1]);
+  /* how many emails each person gets in the week that starts on this Monday */
+  function load(mon, list = all) { const from = iso(mon), to = iso(addDays(mon, 6)), n = new Uint8Array(3412), here = list.filter((c) => c.day && c.day >= from && c.day <= to); here.forEach((c) => c.gets.forEach((i) => { n[i]++; })); let most = 0, over = [], any = 0; for (let i = 360; i < 3412; i++) { if (aud && !LISTS[aud][1](i)) continue; if (n[i]) any++; if (n[i] > most) most = n[i]; if (n[i] > limit) over.push(i); } return { most, over, any, here }; }
+
+  const chip = (c, clash) => `<button class="chip is-${c.status}${clash ? ' is-clash' : ''}" data-id="${c.id}" aria-label="${esc(c.name)}, ${c.day ? `${short(c.day)} ${c.time}, ` : 'no date, '}${num(c.gets.length)} people, ${c.status}"><b>${esc(c.name)}</b><small>${c.status === 'sent' ? 'Sent' : c.status === 'draft' ? 'Draft' : c.time}, ${num(c.gets.length)}</small></button>`;
+  const weekHtml = (mon) => { const w = load(mon); return w.over.length ? `<button data-week="${iso(mon)}"><b>Up to ${w.most} emails</b>${num(w.over.length)} people get more than ${limit}</button>` : w.any ? `<p><b>${w.most === 1 ? '1 email' : `Up to ${w.most} emails`}</b><br>${num(w.any)} people</p>` : '<p>Nothing</p>'; };
+  const narrow = matchMedia('(max-width: 760px)');
+  function draw() {
+    const first = monday(view), last = date.addMonths(view, 1), weeks = []; for (let d = first; d < last; d = addDays(d, 7)) weeks.push(d);
+    $('#month').textContent = `${date.MONTHS[view.getMonth()]} ${view.getFullYear()}`; $('#prev').disabled = iso(view) <= '2026-12-01';
+    const on = (day) => all.filter((c) => c.day === day && inAud(c)).sort((a, b) => mins(a.time) - mins(b.time)), hits = (mon) => { const w = load(mon); return new Set(w.here.filter((c) => c.status !== 'sent' && c.gets.some((i) => w.over.includes(i))).map((c) => c.id)); };
+    if (narrow.matches) $('#view').innerHTML = `<div class="agenda">${weeks.map((mon) => { const h = hits(mon), l = Array.from({ length: 7 }, (_, j) => iso(addDays(mon, j))).flatMap(on), w = load(mon); return `<section><h3>${date.text(mon, false)} to ${date.text(addDays(mon, 6), false)}<span>${w.any && !w.over.length ? `${w.most === 1 ? '1 email' : `Up to ${w.most} emails`} per person` : ''}</span></h3>${w.over.length ? `<div class="week">${weekHtml(mon)}</div>` : ''}${l.length ? l.map((c) => `<div class="ag"><span>${short(c.day).slice(0, 6)}</span>${chip(c, h.has(c.id))}</div>`).join('') : '<p class="ui-small ui-muted" style="margin:0">Nothing planned</p>'}</section>`; }).join('')}</div>`;
+    else $('#view').innerHTML = `<table class="grid" aria-label="${$('#month').textContent}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<th scope="col">${date.DAYS[d].slice(0, 3)}</th>`).join('')}<th scope="col">Per person</th></tr></thead><tbody>${weeks.map((mon) => { const h = hits(mon); return `<tr>${Array.from({ length: 7 }, (_, j) => { const d = addDays(mon, j), s = iso(d), past = s < today; return `<td data-day="${s}"${past ? ' class="is-past"' : ''}><div class="day">${s === today ? `<b>${d.getDate()}</b>` : `<span>${d.getDate() === 1 || (!j && mon === first) ? date.text(d, false) : d.getDate()}</span>`}${past ? '' : `<button class="add" data-add="${s}" aria-label="New campaign on ${date.text(d, false)}">${icon('plus', 'sm')}</button>`}</div>${on(s).map((c) => chip(c, h.has(c.id))).join('')}</td>`; }).join('')}<td class="week">${weekHtml(mon)}</td></tr>`; }).join('')}</tbody></table>`;
+    $('#none').hidden = !!all.length; const t = all.filter((c) => !c.day && inAud(c)); $('#tray-l').innerHTML = t.map((c) => chip(c)).join(''); $('#tray-p').textContent = !all.length ? 'Drafts without a day wait here.' : !t.length ? 'Every draft has a day.' : narrow.matches ? 'Press one to give it a day.' : 'Drag one to a day.';
+  }
+  const mins = (t) => { const m = /(\d+):(\d+) ([ap])/.exec(t); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'p' ? 720 : 0) : 0; };
+  function move(id, day, focus = true) { const c = find(id), was = c.day; if (c.status === 'sent' || day === was) return; if (day && day < today) { ui.toast('That day is over. Choose today or later.', { kind: 'warn' }); return; }
+    const st = c.status; c.day = day; if (!day) c.status = 'draft'; draw(); if (focus) $(`.chip[data-id="${id}"]`)?.focus(); const w = day && load(monday(fromIso(day)));
+    ui.toast(day ? `${c.name}: ${short(day)}${w.over.length ? `. ${num(w.over.length)} people now get ${w.most} that week` : ''}` : `${c.name} has no date and will not go out`, { kind: w && w.over.length ? 'warn' : 'good', action: 'Undo', onAction: () => { c.day = was; c.status = st; draw(); } }); }
+
+  /* ---- one campaign ---- */
+  function card(id, by) {
+    const c = find(id); openId = id; const sent = c.status === 'sent';
+    $('#card-b').innerHTML = `<div><h3>${esc(c.name)}</h3><p class="ui-small ui-muted">${num(c.gets.length)} people: ${LISTS[c.to][0]}</p></div>${sent ? `<p>Sent ${short(c.day)} at ${c.time}.</p>` : `<div class="pair"><div class="ui-field"><label class="ui-label" for="c-day">Day</label><div class="ui-control" data-ui-date id="c-dayb"><input class="ui-input" id="c-day" data-value="${c.day}" data-min="${today}" placeholder="Choose"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div><div class="ui-field"><label class="ui-label" for="c-time">Time</label><span class="ui-select"><select id="c-time">${['7:30 am', '8:00 am', '9:00 am', '10:00 am', '12:00 pm', '3:00 pm', '6:00 pm'].map((t) => `<option${t === c.time ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-pin"${c.pin ? ' checked' : ''}><span class="ui-choice__text"><span>Has to go out on this day</span><span class="ui-small ui-muted">We never suggest moving it</span></span></label>${c.status === 'draft' ? '<p class="ui-small ui-muted">A draft only holds the day. It goes out once you schedule it.</p>' : ''}`}<div class="ui-row ui-row--wrap"><button class="ui-btn" data-page>Open campaign</button>${c.day && !sent ? '<button class="ui-btn ui-btn--ghost" data-off>Take off the calendar</button>' : ''}</div>`;
+    ui.show($('#card'), by);
+  }
+  $('#card').addEventListener('ui:change', (e) => { if (!e.target.closest('#c-dayb') || !e.detail.value) return; const v = e.detail.value, id = openId; if (v === find(id).day) return; ui.hide($('#card')); setTimeout(() => { const d = fromIso(v); if (d.getMonth() !== view.getMonth()) { view = new Date(d.getFullYear(), d.getMonth(), 1, 12); } move(id, v); }, 0); });
+  $('#card').addEventListener('change', (e) => { if (e.target.id === 'c-time') { find(openId).time = e.target.value; draw(); } if (e.target.id === 'c-pin') find(openId).pin = e.target.checked; });
+  $('#card').addEventListener('click', (e) => { if (e.target.closest('[data-page]')) { ui.hide($('#card')); ui.toast(`Opens the page of “${find(openId).name}”`, { kind: 'info' }); } if (e.target.closest('[data-off]')) { const id = openId; ui.hide($('#card')); setTimeout(() => move(id, ''), 0); } });
+
+  /* ---- a week with too many: which ones, and the smallest move that helps ---- */
+  function clash(s, by) {
+    const mon = fromIso(s), w = load(mon), mine = w.here.filter((c) => c.gets.some((i) => w.over.includes(i))), best = [];
+    for (const c of mine.filter((x) => x.status !== 'sent' && !x.pin)) { const was = c.day; let top = null; for (const dir of [1, -1]) for (let n = 1; n <= 12; n++) { const d = addDays(fromIso(was), n * dir), v = iso(d); if (v < today || [0, 6].includes(d.getDay()) || all.some((x) => x !== c && x.day === v && x.gets.some((i) => LISTS[c.to][1](i)))) continue; c.day = v; const left = load(mon).over.length + (iso(monday(d)) === s ? 0 : load(monday(d)).over.length); if (!top || left < top.left) top = { c, day: v, left, n }; } c.day = was; if (top && top.left < w.over.length) best.push(top); }
+    best.sort((a, b) => a.left - b.left || a.c.gets.length - b.c.gets.length || a.n - b.n);
+    $('#clash-b').innerHTML = `<div><h3>${num(w.over.length)} people get more than ${limit} emails</h3><p class="ui-small ui-muted">In the week of ${date.text(mon, false)}. These go to them:</p></div><ul class="which">${mine.map((c) => `<li><span>${esc(c.name)}</span><span class="ui-muted ui-num">${short(c.day)}${c.pin ? ', fixed' : ''}</span></li>`).join('')}</ul>${best.length ? `<div class="ways">${best.slice(0, 2).map((b) => `<button data-fix="${b.c.id}" data-to="${b.day}"><span>Move “${esc(b.c.name)}” to ${short(b.day)}</span><small>${b.left ? `Then ${num(b.left)} people still get too many` : 'Then nobody gets too many'}</small></button>`).join('')}</div>` : '<p>No single move solves this. Leave a list out of one campaign.</p>'}`;
+    ui.show($('#clash'), by);
+  }
+  $('#clash').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (b) { ui.hide($('#clash')); setTimeout(() => move(b.dataset.fix, b.dataset.to), 0); } });
+
+  const fresh = (day) => { const c = C(day, '9:00 am', 'New campaign', 'news', 'draft'); all.push(c); draw(); ui.toast(`Draft made${day ? ` for ${short(day)}` : ', without a date'}`, { action: 'Undo', onAction: () => { all = all.filter((x) => x !== c); draw(); } }); setTimeout(() => $(`.chip[data-id="${c.id}"]`)?.focus(), 0); };
+  let moved = 0;
+  document.addEventListener('click', (e) => { if (performance.now() - moved < 80) return; const c = e.target.closest('.chip'), w = e.target.closest('[data-week]'), a = e.target.closest('[data-add]'); if (c) card(c.dataset.id, c); if (w) clash(w.dataset.week, w); if (a) fresh(a.dataset.add); });
+  document.addEventListener('keydown', (e) => { const c = e.target.closest?.('.chip'); if (!c) return; const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!by || !e.altKey) return; e.preventDefault(); const x = find(c.dataset.id); move(x.id, x.day ? iso(addDays(fromIso(x.day), by)) : today); });
+  $('#new').onclick = () => fresh(''); $('#prev').onclick = () => { view = date.addMonths(view, -1); draw(); }; $('#next').onclick = () => { view = date.addMonths(view, 1); draw(); };
+  $('#aud').innerHTML = `<option value="">everybody</option>${['vip', 'month', 'carts', 'trade'].map((x) => `<option value="${x}">${LISTS[x][0]}</option>`).join('')}`; $('#aud').onchange = (e) => { aud = e.target.value; draw(); }; $('#lim').onchange = (e) => { limit = +e.target.value; draw(); };
+  narrow.addEventListener('change', draw);
+
+  /* ---- dragging to a day, or back to the drafts ---- */
+  let drag = null; const over = () => $$('.is-over').forEach((x) => x.classList.remove('is-over')), stop = () => { drag?.ghost?.remove(); over(); $('.is-drag')?.classList.remove('is-drag'); drag = null; };
+  document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.chip'); if (!c || e.button || narrow.matches || find(c.dataset.id).status === 'sent') return; drag = { id: c.dataset.id, x: e.clientX, y: e.clientY, el: c }; });
+  document.addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.ghost) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; drag.ghost = Object.assign(document.createElement('div'), { className: 'ghost', textContent: find(drag.id).name }); document.body.append(drag.ghost); drag.el.classList.add('is-drag'); } drag.ghost.style.cssText = `left:${e.clientX + 10}px;top:${e.clientY + 8}px`; over(); const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-day], #tray'); drag.to = t && !t.classList.contains('is-past') ? t : null; drag.to?.classList.add('is-over'); });
+  document.addEventListener('pointerup', () => { if (!drag) return; const d = drag; stop(); if (!d.ghost) return; moved = performance.now(); if (d.to) move(d.id, d.to.dataset.day ?? ''); }); document.addEventListener('pointercancel', stop); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) stop(); });
+
+  document.addEventListener('ui:state', () => {
+    const st = ui.state; if (st === 'one-audience') { aud = 'vip'; $('#aud').value = 'vip'; } if (st === 'empty') all = []; if (st === 'no-clash') find('c3').day = '2027-01-12', find('c4').day = '2027-01-13'; draw();
+    if (st === 'campaign-open') setTimeout(() => card('c8', $('.chip[data-id="c8"]')), 60); if (st === 'too-many') setTimeout(() => clash('2027-01-04', $('[data-week]')), 60);
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

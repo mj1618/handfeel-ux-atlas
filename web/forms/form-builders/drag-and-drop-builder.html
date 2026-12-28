@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form builder: drag and drop with a settings panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The frame every option shares: name and state at the left, preview and publish at the right */
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 11px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar__name { flex: 1 1 180px; min-width: 0; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .probs { width: 340px; max-width: calc(100vw - 16px); margin: 0; padding: 4px; list-style: none; } .probs button { display: grid; gap: 1px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { background: var(--wash-1); } .probs small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  /* An answer field as people see it. In the builder it is inert: a picture of the field, not a field */
+  .ans { display: block; min-width: 0; } .ans .ui-choices { gap: 10px; margin: 0; } .ans[inert] .ui-input { color: var(--text-muted); } .ans .ui-choice > span { min-width: 0; overflow-wrap: anywhere; }
+  .cond { display: grid; gap: 8px; } .cond__row { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .grip { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:hover { background: var(--wash-2); color: var(--text); } .grip:active { cursor: grabbing; }
+  .drop-line { position: fixed; z-index: 40; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+  .is-moving { outline: 2px dashed var(--line-field); outline-offset: -2px; border-radius: var(--r-lg); }
+  .pv { width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 0 12px; display: grid; gap: 24px; } .pv.is-phone { max-width: 340px; } .pv h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .pv h4 { margin: 8px 0 -8px; font-size: var(--fs-16); line-height: 24px; } .pv p { margin: 0; } .pv [hidden] { display: none !important; }
+  .pv-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .ui-menu__item > .pic { flex: none; display: flex; color: var(--text-muted); }
+  @media (max-width: 860px) { .bar { padding: 10px 16px; } }
+  @media (max-width: 480px) { .wide-only, #see .ui-icon { display: none; } }
+  @media (max-width: 640px) { .grip { width: 40px; height: 44px; } .pv-size { display: none !important; } }
+  .frame { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+  .work { display: grid; grid-template-columns: 264px minmax(0, 1fr) 320px; min-height: 0; }
+  .side { min-height: 0; overflow: auto; background: var(--surface); } .side--l { border-right: 1px solid var(--line); } .side--r { border-left: 1px solid var(--line); }
+  .side--l .ui-tabs { position: sticky; top: 0; z-index: 2; padding: 4px 16px 0; background: var(--surface); }
+  .pal { display: grid; gap: 20px; padding: 16px; } .pal h2 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .pal__g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { display: grid; justify-items: start; gap: 6px; min-height: 68px; padding: 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; font-weight: var(--fw-medium); text-align: left; cursor: grab; touch-action: none; user-select: none; } .tile:hover { border-color: var(--text-muted); background: var(--wash-1); } .tile .ui-icon { color: var(--text-muted); }
+  .ghost { position: fixed; z-index: 41; pointer-events: none; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge), var(--shadow); font-weight: var(--fw-medium); }
+  .out { display: grid; gap: 2px; margin: 0; padding: 8px; list-style: none; } .out button { display: grid; grid-template-columns: 24px 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; min-height: 34px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .out button:hover { background: var(--wash-1); } .out [aria-current=true] { background: var(--wash-accent); } .out .ui-icon { color: var(--text-muted); width: 16px; height: 16px; } .out .n { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .out .is-head { font-weight: var(--fw-strong); } .out li:has(.is-head):not(:first-child) { margin-top: 8px; } .out .bad .ui-icon { color: var(--bad); }
+  .stage { min-height: 0; overflow: auto; padding: 24px; background: var(--bg); }
+  .sheet { max-width: 640px; margin: 0 auto; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .fhead { display: block; width: calc(100% + 16px); margin: 0 -8px 8px; padding: 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fhead:hover { border-color: var(--line-press); } .fhead b { display: block; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .fhead span { color: var(--text-muted); }
+  .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; margin: 0 -8px; padding: 0; list-style: none; }
+  .q { position: relative; grid-column: 1 / -1; min-width: 0; padding: 10px 8px 14px; border-radius: var(--r-md); scroll-margin: 24px; } .q.is-half { grid-column: auto; } .q:hover { box-shadow: inset 0 0 0 1px var(--line-press); } .q.on { box-shadow: inset 0 0 0 2px var(--accent); }
+  .q__open { position: absolute; inset: 0; z-index: 1; border: 0; border-radius: inherit; background: none; cursor: pointer; } .q__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .q__name { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .q__name > span { flex: none; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .q--head .q__name { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .q__note { display: flex; gap: 6px; margin: 8px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .q__note--bad { color: var(--bad); } .q__note .ui-icon { flex: none; margin-top: 1px; }
+  .q__tools { position: absolute; right: 6px; top: -24px; z-index: 3; display: flex; gap: 0; padding: 2px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press); } .q__tools .ui-btn { width: 28px; height: 28px; min-height: 0; }
+  .none { display: grid; place-items: center; gap: 4px; min-height: 160px; margin-top: 8px; padding: 24px; border: 1px dashed var(--line-field); border-radius: var(--r-lg); color: var(--text-muted); text-align: center; } .none b { color: var(--text); }
+  .set { display: grid; gap: 20px; padding: 16px 20px 32px; } .set > h2 { display: flex; gap: 8px; align-items: center; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set > h2 .ui-icon { color: var(--text-muted); } .set .ui-textarea { resize: none; field-sizing: content; min-height: 0; } .set fieldset { margin: 0; } .set__req { padding: 12px 0; border-block: 1px solid var(--line); } .cond { margin: 4px 0 0 28px; }
+  .phonebar { display: none; }
+  @media (max-width: 1100px) { .work { grid-template-columns: 220px minmax(0, 1fr) 288px; } .stage { padding: 20px 16px; } }
+  @media (max-width: 860px) { html { --bar-bottom: 68px; } .work { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .stage { padding: 12px 12px 32px; } .sheet { padding: 16px; } .frame { grid-template-rows: auto minmax(0, 1fr) auto; } .q__tools { display: none; } .phonebar { display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .phonebar .ui-btn { flex: 1; } .set { padding: 0; } .pal { padding: 0; } .out { padding: 0; } .out button { min-height: 44px; } .set__move { display: flex; } }
+  @media (min-width: 861px) { .set__move { display: none; } }
+  @media (max-width: 480px) { .qs { grid-template-columns: minmax(0, 1fr); } .q.is-half { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="bar"><div class="bar__name"><h1 id="fname"></h1><p id="saved" role="status"></p></div>
+    <div class="bar__acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="probs" data-ui-popover="problist" data-ui-align="end" hidden><i data-ui-icon="alert"></i><span></span></button><button class="ui-btn" id="see"><i data-ui-icon="eye"></i>Preview</button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></div></header>
+  <div class="work">
+    <section class="side side--l" aria-label="Add and outline"><div class="ui-tabs" role="tablist" aria-label="Left panel"><button class="ui-tab" role="tab" aria-controls="p-add" id="t-add">Add</button><button class="ui-tab" role="tab" aria-controls="p-out" id="t-out">Outline <span class="ui-tab__n" id="count"></span></button></div><div id="p-add"><div class="pal" id="pal"></div></div><div id="p-out"><ol class="out" id="out"></ol></div></section>
+    <section class="stage" id="stage" aria-label="The form"><div class="sheet"><button class="fhead" id="fhead"></button><ol class="qs" id="qs" aria-label="Questions"></ol></div></section>
+    <aside class="side side--r" id="right" aria-label="Settings"><div class="set" id="set"></div></aside>
+  </div>
+  <div class="phonebar" data-ui-foot><button class="ui-btn ui-btn--lg" data-ui-dialog="s-out"><i data-ui-icon="list"></i>Outline</button><button class="ui-btn ui-btn--lg" data-ui-dialog="s-add"><i data-ui-icon="plus"></i>Add question</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="s-add" aria-label="Add a question"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a question</h2></div><div class="ui-dialog__body" id="s-add-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="s-out" aria-label="Outline"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Outline</h2></div><div class="ui-dialog__body" id="s-out-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="s-set" aria-label="Settings"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="s-set-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<div class="ui-popover ui-popover--flush" id="problist" popover aria-label="To fix"><ul class="probs" id="problems"></ul></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="preview" aria-labelledby="pv-t"><div class="ui-dialog__head pv-head"><h2 class="ui-dialog__title" id="pv-t">Preview</h2><span class="ui-segment pv-size" role="group" aria-label="Screen size" id="pv-size"><button type="button" aria-pressed="true" data-value="wide">Computer</button><button type="button" aria-pressed="false" data-value="phone">Phone</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close preview"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pv-b"></div></dialog>
+<script>
+/* ---- The same form in every option: questions, answer fields, conditions, problems, preview ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const T = {
+  short: ['Short answer', svg('<path d="M3 8h14M3 12h8"/>')], long: ['Long answer', svg('<path d="M3 5h14M3 8.5h14M3 12h14M3 15.5h8"/>')],
+  one: ['Single choice', svg('<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/>')], many: ['Checkboxes', svg('<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 10.2l2.1 2.1L13.2 8"/>')], drop: ['Dropdown', svg('<rect x="2.5" y="5" width="15" height="10" rx="2.5"/><path d="M11 9l1.8 1.8L14.6 9"/>')], yes: ['Yes or no', svg('<rect x="2.5" y="6" width="15" height="8" rx="4"/><circle cx="13.5" cy="10" r="2" fill="currentColor"/>')],
+  email: ['Email', icon('mail')], phone: ['Phone number', icon('phone')], number: ['Number', icon('hash')], date: ['Date', icon('calendar')], file: ['File upload', icon('paperclip')], head: ['Heading', icon('heading')],
+};
+const LISTS = ['one', 'many', 'drop'], PICKS = ['one', 'drop', 'yes', 'many'], isList = (q) => LISTS.includes(q.type), optsOf = (q) => (q.type === 'yes' ? ['Yes', 'No'] : q.opts);
+let uid = 0; const Q = (type, label, o = {}) => ({ id: o.id ?? `q${++uid}`, type, label, help: '', req: false, opts: LISTS.includes(type) ? ['Option 1', 'Option 2'] : [], when: null, half: false, n: 0, ...o });
+const enquiry = () => ({ title: 'Project enquiry', intro: 'Tell us what you need and we will reply within one working day.', button: 'Send enquiry', live: true, answers: 214, qs: [
+  Q('short', 'Full name', { id: 'name', req: true, n: 214, half: true }), Q('email', 'Work email', { id: 'email', req: true, n: 214, half: true }),
+  Q('one', 'What do you need help with?', { id: 'need', req: true, n: 214, opts: ['A new website', 'An online shop', 'Branding', 'Support for an existing site'] }),
+  Q('drop', 'What is your budget?', { id: 'budget', n: 169, opts: ['Under $5,000', '$5,000 to $20,000', 'Over $20,000', 'Not sure yet'], when: { q: 'need', op: 'not', v: 'Support for an existing site' } }),
+  Q('date', 'When would you like to start?', { id: 'start', n: 151 }), Q('long', 'Tell us about the project', { id: 'about', n: 203 }), Q('short', 'Company', { id: 'company', n: 187, half: true }), Q('phone', 'Phone', { id: 'phone', n: 142, half: true }), Q('file', 'Attach a brief', { id: 'brief', n: 38, help: 'PDF or Word, up to 20 MB.' })] });
+const blankForm = () => ({ title: 'Untitled form', intro: '', button: 'Send', live: false, answers: 0, qs: [] });
+const nameOf = (q) => q.label.trim() || `${T[q.type][0]} without a question`;
+
+/* what a question looks like to the person who answers it */
+function answer(q, p = 'x', live = false) {
+  const id = `${p}-${q.id}`, lab = live ? `id="${id}"${q.help ? ` aria-describedby="${id}-h"` : ''}` : `aria-label="${esc(nameOf(q))}"`, o = optsOf(q);
+  const box = { short: `<input class="ui-input" ${lab} autocomplete="off">`, long: `<textarea class="ui-textarea" ${lab} rows="3"></textarea>`, email: `<input class="ui-input" type="email" ${lab} placeholder="you@company.example" autocomplete="off">`, phone: `<input class="ui-input" type="tel" ${lab} autocomplete="off">`, number: `<input class="ui-input" inputmode="decimal" ${lab} autocomplete="off">`,
+    date: live ? `<div class="ui-control" data-ui-date><input class="ui-input" ${lab}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>` : `<div class="ui-control"><input class="ui-input" ${lab} placeholder="Day, month, year"><span class="ui-control__affix">${icon('calendar')}</span></div>`,
+    file: `<label class="ui-drop ui-drop--sm">${icon('upload')}<b>Choose a file</b><input type="file" aria-label="${esc(nameOf(q))}"></label>`, drop: `<span class="ui-select"><select ${lab}><option value="">Choose one</option>${o.map((v) => `<option>${esc(v)}</option>`).join('')}</select></span>` }[q.type];
+  if (box) return box; if (q.type === 'head') return '';
+  const kind = q.type === 'many' ? 'check' : 'radio'; return `<div class="ui-choices" role="${kind === 'radio' ? 'radiogroup' : 'group'}" aria-label="${esc(nameOf(q))}">${o.map((v) => `<label class="ui-choice"><input class="ui-${kind}" type="${kind === 'check' ? 'checkbox' : 'radio'}" name="${id}" value="${esc(v)}"><span>${esc(v) || '<span class="ui-muted">Empty option</span>'}</span></label>`).join('')}</div>`;
+}
+const shownWhen = (q, qs) => { const s = q.when && qs.find((x) => x.id === q.when.q); return !q.when ? '' : !s ? 'Depends on a question that is gone' : `Shown when “${nameOf(s)}” ${q.when.op === 'not' ? 'is not' : 'is'} “${q.when.v}”`; };
+
+/* a first guess at the kind of answer, from the words of the question */
+function guess(label) {
+  const s = label.toLowerCase(); for (const [re, t] of [[/^when\b/, 'date'], [/e-?mail/, 'email'], [/phone|mobile|call you/, 'phone'], [/\b(date|when|birthday|start|deadline|day)\b/, 'date'], [/attach|upload|file|photo|brief\b|\bcv\b|resume/, 'file'], [/how many|how much|number of|quantity|amount/, 'number'], [/tell us|describe|details|comments?|message|anything else|notes?\b|why\b/, 'long'], [/^(are|is|do|does|have|has|can|could|will|would|did|may) (you|your|we|this|there)\b/, 'yes'], [/which of|select all|all that apply/, 'many'], [/^(which|what kind|what type|choose)/, 'one']]) if (re.test(s)) return t; return 'short';
+}
+/* what would go wrong for somebody who fills it in */
+function problems(F) {
+  const out = []; F.qs.forEach((q, i) => {
+    if (!q.label.trim()) out.push([q, 'Question has no text']);
+    if (isList(q)) { const o = q.opts.map((x) => x.trim()), full = o.filter(Boolean); if (full.length < 2) out.push([q, 'Needs at least two options']); else if (full.length < o.length) out.push([q, 'One option is empty']); const twice = full.find((x, k) => full.indexOf(x) !== k); if (twice) out.push([q, `“${twice}” is there twice`]); }
+    if (q.when) { const k = F.qs.findIndex((x) => x.id === q.when.q), s = F.qs[k]; if (!s) out.push([q, 'Depends on a question that is gone']); else if (k > i) out.push([q, `Depends on “${nameOf(s)}”, which comes later`]); else if (!optsOf(s).includes(q.when.v)) out.push([q, `Depends on “${q.when.v}”, which is no longer an answer`]); }
+  }); if (!F.qs.some((q) => q.type !== 'head')) out.push([null, 'The form has no questions yet']); return out;
+}
+/* changing the kind of a question that people have answered */
+const TEXTY = ['short', 'long', 'email', 'phone', 'number'];
+const clash = (q, from) => (!q.n || from === q.type || (['short', 'long'].includes(q.type) && from !== 'file') || (['one', 'drop'].includes(from) && LISTS.includes(q.type)) || (from === 'many' && q.type === 'many') ? '' : TEXTY.includes(from) ? `${q.n} people already typed an answer here. Those stay in your results as text.` : `${q.n} people already answered with “${T[from][0].toLowerCase()}”. Those answers stay in your results as they were.`);
+
+/* the condition editor: a question before this one, is or is not, one of its answers */
+const sources = (q, F) => F.qs.slice(0, F.qs.indexOf(q)).filter((x) => PICKS.includes(x.type));
+function condition(q, F, p = 'c') {
+  const from = sources(q, F), s = F.qs.find((x) => x.id === q.when?.q);
+  if (!from.length) return '<p class="ui-help">Add a choice or yes-or-no question before this one first. A condition depends on its answer.</p>';
+  return `<div class="cond" data-cond="${q.id}"><div class="cond__row"><span class="ui-select"><select data-when="q" id="${p}-q" aria-label="Question it depends on"><option value="">Choose a question</option>${from.map((x) => `<option value="${x.id}"${x === s ? ' selected' : ''}>${esc(nameOf(x))}</option>`).join('')}</select></span>
+    <span class="ui-select"><select data-when="op" id="${p}-op" aria-label="Is or is not"><option value="is"${q.when?.op === 'is' ? ' selected' : ''}>is</option><option value="not"${q.when?.op === 'not' ? ' selected' : ''}>is not</option></select></span>
+    <span class="ui-select"><select data-when="v" id="${p}-v" aria-label="Answer"${s ? '' : ' disabled'}>${s ? `${optsOf(s).includes(q.when.v) ? '' : `<option value="${esc(q.when.v)}" selected>${esc(q.when.v)} (gone)</option>`}${optsOf(s).map((v) => `<option${v === q.when.v ? ' selected' : ''}>${esc(v)}</option>`).join('')}` : '<option>Answer</option>'}</select></span></div></div>`;
+}
+function setWhen(q, F, box) {
+  const id = $('[data-when=q]', box).value, s = F.qs.find((x) => x.id === id); if (!s) { q.when = null; return; }
+  const v = $('[data-when=v]', box).value, o = optsOf(s); q.when = { q: id, op: $('[data-when=op]', box).value, v: q.when?.q === id ? v : o[0] ?? '' };
+}
+
+/* the preview is the real form: it checks answers, follows conditions and says thank you */
+function preview(F, at) {
+  const box = $('#pv-b'), qs = F.qs, start = () => {
+    box.innerHTML = `<form class="pv${$('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true' ? ' is-phone' : ''}" novalidate><div class="ui-stack ui-stack--sm"><h3>${esc(F.title)}</h3>${F.intro ? `<p class="ui-muted">${esc(F.intro)}</p>` : ''}</div>${qs.map((q) => (q.type === 'head' ? `<h4 data-q="${q.id}">${esc(q.label)}</h4>` : `<div class="ui-field" data-q="${q.id}"><label class="ui-label" ${['one', 'many', 'yes', 'file'].includes(q.type) ? '' : `for="pv-${q.id}"`}>${esc(nameOf(q))}${q.req ? '' : ' <span class="ui-label__hint">Optional</span>'}</label>${answer(q, 'pv', true)}${q.help ? `<p class="ui-help" id="pv-${q.id}-h">${esc(q.help)}</p>` : ''}<p class="ui-error" hidden></p></div>`)).join('')}${qs.length ? `<div><button class="ui-btn ui-btn--primary ui-btn--lg">${esc(F.button)}</button></div>` : '<p class="ui-muted">Nothing to fill in yet.</p>'}</form>`; ui.enhance(box); follow();
+  };
+  const value = (q) => { const el = $(`[data-q="${q.id}"]`, box); return ['one', 'yes', 'many'].includes(q.type) ? $$('input:checked', el).map((x) => x.value) : [$('input, select, textarea', el)?.value ?? ''].filter(Boolean); };
+  const follow = () => { const on = {}; qs.forEach((q) => { const s = q.when && qs.find((x) => x.id === q.when.q); on[q.id] = !q.when || !s || (on[s.id] && value(s).length > 0 && (value(s).includes(q.when.v) === (q.when.op !== 'not'))); $(`[data-q="${q.id}"]`, box).hidden = !on[q.id]; }); return on; };
+  const wrong = (q) => { const v = value(q)[0]; return !v ? (q.req ? (isList(q) || q.type === 'yes' ? 'Choose an answer.' : `Enter ${/^(your|the|an?)\b/i.test(q.label) ? '' : 'your '}${q.type === 'email' ? 'email address' : q.label.toLowerCase().replace(/\?$/, '')}.`) : '') : q.type === 'email' && !/^\S+@\S+\.\S+$/.test(v) ? 'Enter a full email address, such as name@company.example.' : ''; };
+  box.oninput = box.onchange = () => $('form', box) && follow();
+  box.onsubmit = (e) => { e.preventDefault(); const on = follow(); let first; qs.filter((q) => q.type !== 'head').forEach((q) => { const el = $(`[data-q="${q.id}"]`, box), m = on[q.id] ? wrong(q) : '', p = $('.ui-error', el); p.hidden = !m; p.innerHTML = m ? `${icon('alert', 'sm')}<span>${esc(m)}</span>` : ''; const f = $('input, select, textarea', el); f?.toggleAttribute('aria-invalid', false); if (m) { f.setAttribute('aria-invalid', 'true'); first ??= f; } });
+    if (first) return first.focus(); box.innerHTML = `<div class="ui-empty">${icon('check-circle')}<h3>${esc(F.thanks ?? 'Thank you, we have your enquiry')}</h3><p>This was a preview. Nothing was sent or saved.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="pv-again">Fill it in again</button></div></div>`; $('#pv-again').onclick = () => { start(); $('input', box)?.focus(); }; $('#pv-again').focus(); };
+  $('#pv-size').onclick = () => queueMicrotask(() => $('form', box)?.classList.toggle('is-phone', $('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true'));
+  start(); ui.open('preview', at);
+}
+
+/* dragging in a list: a line shows where it will land; Escape puts it back. The caller draws the result */
+function dragList(list, item, done, stage = null) {
+  let d = null; const line = document.createElement('div'); line.className = 'drop-line'; line.hidden = true; document.body.append(line);
+  const rows = () => $$(item, list), stop = (drop) => { if (!d) return; const { el, to, on } = d; el.classList.remove('is-moving'); line.hidden = true; d = null; if (drop && on) { const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true)); done(el.dataset.id, to); } };
+  const spot = (y) => { const r = rows(); let i = r.findIndex((x) => { const b = x.getBoundingClientRect(); return y < b.top + b.height / 2; }); if (i < 0) i = r.length; return i; };
+  const mark = (i) => { const r = rows(), b = (r[i] ?? r.at(-1) ?? list).getBoundingClientRect(); Object.assign(line.style, { left: `${b.left}px`, width: `${b.width}px`, top: `${(r[i] ? b.top - 2 : b.bottom) - 1}px` }); line.hidden = false; };
+  list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || !list.contains(g) || e.button) return; d = { el: g.closest(item), y: e.clientY, on: false, to: 0, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; if (!d.on && Math.abs(e.clientY - d.y) < 5) return; if (!d.on) { d.on = true; d.el.classList.add('is-moving'); } d.to = spot(e.clientY); mark(d.to); const s = stage ?? document.scrollingElement, b = stage ? stage.getBoundingClientRect() : { top: 0, bottom: innerHeight }; if (e.clientY < b.top + 48) s.scrollBy(0, -12); if (e.clientY > b.bottom - 48) s.scrollBy(0, 12); });
+  addEventListener('pointerup', () => stop(true)); addEventListener('pointercancel', () => stop(false)); addEventListener('keydown', (e) => e.key === 'Escape' && d && stop(false), true);
+  return { spot, mark, clear: () => { line.hidden = true; } };
+}
+const moveTo = (F, id, to) => { const i = F.qs.findIndex((q) => q.id === id), [q] = F.qs.splice(i, 1); F.qs.splice(to > i ? to - 1 : to, 0, q); return i !== F.qs.indexOf(q); };
+
+/* ---- one form being edited: undo, what is not published yet, publish. An option gives redraw() and goTo(id) ---- */
+let F, past = [], pub = '';
+const core = () => JSON.stringify([F.title, F.intro, F.button, F.qs, F.fixed, F.known, F.paths]);
+const keep = () => { past.push(JSON.stringify(F)); if (past.length > 80) past.shift(); };
+function bar() {
+  const bad = problems(F), diff = core() !== pub; $('#fname').textContent = F.title || 'Untitled form';
+  $('#saved').textContent = !F.live ? 'Draft, only you can see it' : diff ? `Live, ${F.answers} answers. Your changes are not published yet` : `Live, ${F.answers} answers`;
+  $('#pub').textContent = F.live ? 'Publish changes' : 'Publish'; $('#pub').disabled = F.live && !diff; $('#undo').disabled = !past.length;
+  $('#probs').hidden = !bad.length; $('#probs span').innerHTML = `${bad.length}<span class="wide-only"> to fix</span>`; $('#probs').setAttribute('aria-label', `${bad.length} to fix`); $('#problems').innerHTML = bad.map(([q, t]) => `<li><button data-fix="${q?.id ?? ''}">${esc(t)}<small>${q ? esc(nameOf(q)) : ''}</small></button></li>`).join('');
+}
+function load(form) { F = form; past = []; pub = F.live ? core() : ''; }
+const back = () => { if (!past.length) return; ui.toast.clear(); F = JSON.parse(past.pop()); redraw(); bar(); ui.say('Undone'); };
+$('#undo').onclick = back; addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea, select, dialog, [contenteditable]')) { e.preventDefault(); back(); } });
+$('#see').onclick = (e) => preview(F, e.currentTarget);
+$('#problems').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; ui.hide($('#problist')); goTo(b.dataset.fix); };
+$('#pub').onclick = () => { const bad = problems(F); if (bad.length) { ui.toast(`Fix ${bad.length === 1 ? 'one problem' : `${bad.length} problems`} first: ${bad[0][1].charAt(0).toLowerCase()}${bad[0][1].slice(1)}.`, { kind: 'warn' }); goTo(bad[0][0]?.id ?? ''); return; } const was = F.live; F.live = true; pub = core(); bar(); ui.toast(was ? 'Published. People see the new version from now on.' : 'Published. Share the link to start collecting answers.', { kind: 'good' }); $('#see').focus(); };
+const gone = (q) => ui.toast(`“${nameOf(q)}” removed.${q.n ? ` Its ${q.n} answers stay in your results.` : ''}`, { action: 'Undo', onAction: back, ms: 10000 });
+
+/* ---- this option: kinds of question at the left, the real form in the middle, settings of the chosen one at the right ---- */
+let sel = null, warned = null; const narrow = matchMedia('(max-width: 860px)');
+const find = (id) => F.qs.find((q) => q.id === id), row = (id) => $(`.q[data-id="${id}"]`), list = $('#qs');
+$('#pal').innerHTML = [['Choices', ['one', 'many', 'drop', 'yes']], ['Text', ['short', 'long', 'number', 'head']], ['Contact and more', ['email', 'phone', 'date', 'file']]].map(([h, ks]) => `<div><h2>${h}</h2><div class="pal__g">${ks.map((k) => `<button class="tile" data-new="${k}">${T[k][1]}${T[k][0]}</button>`).join('')}</div></div>`).join('');
+const place = () => { (narrow.matches ? $('#s-add-b') : $('#p-add')).append($('#pal')); (narrow.matches ? $('#s-out-b') : $('#p-out')).append($('#out')); (narrow.matches ? $('#s-set-b') : $('#right')).append($('#set')); }; narrow.addEventListener('change', () => { place(); draw(); }); 
+
+function draw() {
+  const bad = problems(F); if (!find(sel)) sel = sel === 'form' ? 'form' : null;
+  $('#fhead').innerHTML = `<b>${esc(F.title || 'Untitled form')}</b><span>${esc(F.intro || 'Press to add an introduction')}</span>`; $('#fhead').style.boxShadow = sel === 'form' ? 'inset 0 0 0 2px var(--accent)' : '';
+  list.innerHTML = F.qs.map((q) => { const on = q.id === sel, b = bad.filter((x) => x[0] === q); return `<li class="q${q.half ? ' is-half' : ''}${on ? ' on' : ''}${q.type === 'head' ? ' q--head' : ''}" data-id="${q.id}"><button class="q__open" data-open aria-pressed="${on}" aria-label="${esc(nameOf(q))}"></button><p class="q__name">${esc(nameOf(q))}${q.req || q.type === 'head' ? '' : '<span>Optional</span>'}</p>${q.type === 'head' ? '' : `<div class="ans" inert>${answer(q)}</div>`}${q.help ? `<p class="q__note">${esc(q.help)}</p>` : ''}${q.when && find(q.when.q) ? `<p class="q__note">${icon('eye', 'sm')}${esc(shownWhen(q, F.qs))}</p>` : ''}${b.map((x) => `<p class="q__note q__note--bad">${icon('alert', 'sm')}${esc(x[1])}</p>`).join('')}${on ? `<div class="q__tools"><span class="grip" title="Drag to move">${icon('grip', 'sm')}</span>${tools(q)}</div>` : ''}</li>`; }).join('');
+  if (!F.qs.length) list.innerHTML = '<li class="none" style="grid-column:1/-1"><b>Drag a question here</b><span>or press one to add it.</span></li>';
+  let n = 0; $('#count').textContent = F.qs.filter((q) => q.type !== 'head').length; $('#out').innerHTML = F.qs.map((q) => { const b = bad.some((x) => x[0] === q); return `<li><button data-go="${q.id}" class="${q.type === 'head' ? 'is-head' : ''}" aria-current="${q.id === sel}"><span class="n">${q.type === 'head' ? '' : ++n}</span>${T[q.type][1]}<span>${esc(nameOf(q))}</span><span class="${b ? 'bad' : ''}">${b ? icon('alert', 'sm') : q.when ? icon('eye', 'sm') : ''}</span></button></li>`; }).join('') || '<li class="ui-muted" style="padding:8px">No questions yet.</li>';
+  bar();
+}
+const tools = (q) => [['up', 'arrow-up', 'Move up', F.qs[0] === q], ['down', 'arrow-down', 'Move down', F.qs.at(-1) === q], ['copy', 'copy', 'Duplicate'], ['del', 'trash', 'Delete']].map(([a, i, t, off]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-act="${a}" aria-label="${t}"${off ? ' disabled' : ''}>${icon(i, 'sm')}</button>`).join('');
+const field = (id, label, inner, help = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label>${inner}${help ? `<p class="ui-help">${help}</p>` : ''}</div>`;
+function panel() {
+  const q = find(sel), el = $('#set');
+  if (!q) { el.innerHTML = `<h2>Form</h2>${field('s-title', 'Title', `<input class="ui-input" id="s-title" data-form="title" value="${esc(F.title)}" autocomplete="off">`)}${field('s-intro', 'Introduction', `<textarea class="ui-textarea" id="s-intro" data-form="intro" rows="3">${esc(F.intro)}</textarea>`)}${field('s-btn', 'Button', `<input class="ui-input" id="s-btn" data-form="button" value="${esc(F.button)}" autocomplete="off">`)}<p class="ui-small ui-muted" style="margin:0">Press a question in the form to see its settings here.</p>`; return; }
+  const w = warned?.id === q.id ? clash(q, warned.from) : '';
+  el.innerHTML = `<h2>${T[q.type][1]}${T[q.type][0]}</h2>${field('s-label', q.type === 'head' ? 'Heading' : 'Question', `<textarea class="ui-textarea" id="s-label" data-f="label" rows="1">${esc(q.label)}</textarea>`)}
+    ${q.type === 'head' ? '' : `${field('s-help', 'Hint <span class="ui-label__hint">Optional</span>', `<input class="ui-input" id="s-help" data-f="help" value="${esc(q.help)}" autocomplete="off">`)}
+    ${field('s-type', 'Kind of answer', `<span class="ui-select"><select id="s-type">${Object.entries(T).filter(([k]) => k !== 'head').map(([k, [n]]) => `<option value="${k}"${k === q.type ? ' selected' : ''}>${n}</option>`).join('')}</select></span>`)}
+    ${w ? `<div class="ui-alert ui-alert--warn"><div class="ui-alert__body"><p>${esc(w)}</p><div><button class="ui-btn ui-btn--sm" data-act="untype" style="margin-top:6px">Go back to ${T[warned.from][0].toLowerCase()}</button></div></div></div>` : ''}
+    ${isList(q) ? field('s-opts', 'Options', `<textarea class="ui-textarea" id="s-opts" rows="4">${esc(q.opts.join('\n'))}</textarea>`, 'One on each line. You can paste a list.') : ''}
+    <label class="ui-choice set__req"><input class="ui-switch" type="checkbox" role="switch" data-req${q.req ? ' checked' : ''}><span>Required</span></label>
+    <div class="ui-field"><span class="ui-label" id="s-w">Width</span><span class="ui-segment" role="group" aria-labelledby="s-w" style="justify-self:start"><button data-value="full" data-width aria-pressed="${!q.half}">Full</button><button data-value="half" data-width aria-pressed="${q.half}">Half</button></span></div>
+    <fieldset class="ui-choices"><legend>Show this question</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="s-when" value="" ${q.when || q.asks ? '' : 'checked'}><span>Always</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="s-when" value="1" ${q.when || q.asks ? 'checked' : ''}><span>Only when an answer matches</span></label>${q.when || q.asks ? condition(q, F, 's') : ''}</fieldset>`}
+    <div class="set__move ui-row ui-row--wrap">${[['up', 'arrow-up', 'Move up', F.qs[0] === q], ['down', 'arrow-down', 'Move down', F.qs.at(-1) === q], ['copy', 'copy', 'Duplicate']].map(([a, i, t, off]) => `<button class="ui-btn" data-act="${a}"${off ? ' disabled' : ''}>${icon(i)}${t}</button>`).join('')}<button class="ui-btn ui-btn--danger-quiet" data-act="del">Delete question</button></div>`;
+}
+const redraw = () => { draw(); panel(); };
+function pick(id, o = {}) { if (sel !== id) warned = null; sel = id; draw(); panel(); $('#right').scrollTop = 0; if (id !== 'form') row(id)?.scrollIntoView({ block: o.centre ? 'center' : 'nearest' }); if (narrow.matches && !o.quiet) ui.open('s-set', id === 'form' ? $('#fhead') : $('.q__open', row(id))); else if (o.type) { $('#s-label').focus(); $('#s-label').select(); } else if (id !== 'form') $('.q__open', row(id)).focus({ preventScroll: true }); }
+const goTo = (id) => (id ? pick(id, { centre: true }) : $('[data-new]')?.focus());
+const change = (fn, focus) => { ui.toast.clear(); keep(); fn(); redraw(); if (focus) $(focus)?.focus(); };
+function add(k, at) { const q = Q(k, k === 'head' ? 'New heading' : ({ email: 'Email', phone: 'Phone number', date: 'Which day?', file: 'Attach a file', yes: 'Yes or no?', number: 'How many?' }[k] ?? 'New question')); keep(); if (at == null) { const i = F.qs.findIndex((x) => x.id === sel); at = i < 0 ? F.qs.length : i + 1; } F.qs.splice(at, 0, q); if ($('#s-add').open) ui.close('s-add'); pick(q.id, { type: true }); ui.say(`${T[k][0]} added as number ${at + 1}`); }
+
+$('#fhead').onclick = () => pick('form');
+$('#out').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; if ($('#s-out').open) ui.close('s-out'); pick(b.dataset.go, { centre: true }); if (!narrow.matches) $(`#out [data-go="${b.dataset.go}"]`).focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('.q'); if ('open' in b.dataset) return pick(li.dataset.id); if (b.dataset.new && !b.dragged) return add(b.dataset.new);
+  const q = find(sel), a = b.dataset.act; if (!q || !a) return; const i = F.qs.indexOf(q);
+  if (a === 'up' || a === 'down') return shift(a === 'up' ? -1 : 1);
+  if (a === 'copy') { const c = { ...structuredClone(q), id: `q${++uid}`, n: 0 }; keep(); F.qs.splice(i + 1, 0, c); if ($('#s-set').open) ui.close('s-set'); pick(c.id, { quiet: true }); }
+  if (a === 'del') { keep(); F.qs.splice(i, 1); sel = null; if ($('#s-set').open) ui.close('s-set'); redraw(); gone(q); ($$('.q__open')[Math.min(i, F.qs.length - 1)] ?? $('#fhead')).focus({ preventScroll: true }); }
+  if (a === 'untype') change(() => { q.type = warned.from; warned = null; }, '#s-type');
+});
+const shift = (d) => { const q = find(sel), i = F.qs.indexOf(q); if (!q || i + d < 0 || i + d >= F.qs.length) return; const onIt = document.activeElement?.matches('.q__open'), inSheet = $('#s-set').open; change(() => moveTo(F, sel, d < 0 ? i - 1 : i + 2)); row(sel).scrollIntoView({ block: 'nearest' }); const b = $$(`[data-act=${d < 0 ? 'up' : 'down'}]`, inSheet ? $('#set') : row(sel))[0]; (b.disabled || onIt ? $('.q__open', row(sel)) : b).focus({ preventScroll: true }); ui.say(`Now number ${i + d + 1} of ${F.qs.length}`); };
+list.addEventListener('keydown', (e) => { if (e.altKey && /^Arrow(Up|Down)$/.test(e.key) && find(sel)) { e.preventDefault(); shift(e.key === 'ArrowUp' ? -1 : 1); } if ((e.key === 'Delete' || e.key === 'Backspace') && e.target.matches('.q__open') && find(sel)) { e.preventDefault(); $('[data-act=del]', row(sel)).click(); } if (/^Arrow(Up|Down)$/.test(e.key) && !e.altKey && e.target.matches('.q__open')) { e.preventDefault(); const all = $$('.q__open'), n = all[all.indexOf(e.target) + (e.key === 'ArrowUp' ? -1 : 1)]; if (n && !narrow.matches) pick(n.closest('.q').dataset.id); } });
+
+/* the panel: typing changes the form at once, and the field being typed in is never drawn again */
+const set = $('#set'); set.addEventListener('focusin', (e) => { e.target.kept = false; }); const once = (el) => { if (!el.kept) { ui.toast.clear(); keep(); el.kept = true; } };
+set.addEventListener('input', (e) => { const q = find(sel), el = e.target; if (el.dataset.form) { once(el); F[el.dataset.form] = el.value; draw(); } if (el.dataset.f) { once(el); q[el.dataset.f] = el.value.replace(/\n/g, ' '); draw(); } if (el.id === 's-opts') { once(el); q.opts = el.value.replace(/\n$/, '').split('\n').map((s) => s.trim()); draw(); } });
+set.addEventListener('change', (e) => { const q = find(sel), el = e.target; if ('req' in el.dataset) { keep(); q.req = el.checked; draw(); }
+  if (el.id === 's-type') { const from = warned?.from ?? q.type; change(() => { q.type = el.value; if (isList(q) && !q.opts.length) q.opts = ['Option 1', 'Option 2']; warned = { id: q.id, from }; }, '#s-type'); }
+  if (el.name === 's-when') { change(() => { q.asks = !!el.value; if (!el.value) q.when = null; }); (el.value ? $('#s-q') ?? $('[name=s-when]:checked') : $('[name=s-when]:checked')).focus(); }
+  if (el.dataset.when) { const id = el.id; change(() => setWhen(q, F, el.closest('.cond')), `#${id}`); } });
+set.addEventListener('ui:change', (e) => { if ('width' in e.target.dataset) { keep(); find(sel).half = e.detail.value === 'half'; draw(); } });
+
+/* dragging: a question by its grip, or a kind of question out of the left panel */
+const drag = dragList(list, '.q', (id, to) => { change(() => moveTo(F, id, to)); row(id).scrollIntoView({ block: 'nearest' }); }, $('#stage'));
+let d = null; $('#pal').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-new]'); if (b && !e.button && !narrow.matches) d = { b, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+addEventListener('pointermove', (e) => { if (!d || d.id !== e.pointerId) return; if (!d.g && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; if (!d.g) { d.g = document.createElement('div'); d.g.className = 'ghost'; d.g.innerHTML = `${T[d.b.dataset.new][1]}${T[d.b.dataset.new][0]}`; document.body.append(d.g); } d.g.style.left = `${e.clientX + 8}px`; d.g.style.top = `${e.clientY + 8}px`; const r = $('#stage').getBoundingClientRect(); d.at = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top ? (F.qs.length ? drag.spot(e.clientY) : 0) : null; if (d.at == null) drag.clear(); else if (F.qs.length) drag.mark(d.at); if (e.clientY < r.top + 48) $('#stage').scrollBy(0, -12); if (e.clientY > r.bottom - 48) $('#stage').scrollBy(0, 12); });
+const drop = (ok) => { if (!d) return; const { g, at, b } = d; d = null; g?.remove(); drag.clear(); if (!g) return; b.dragged = true; setTimeout(() => { b.dragged = false; }); if (ok && at != null) add(b.dataset.new, at); };
+addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false)); addEventListener('keydown', (e) => e.key === 'Escape' && d && drop(false), true);
+
+/* the long version of the same form: 48 questions in seven parts */
+const longForm = () => { const f = enquiry(), by = (id) => f.qs.find((q) => q.id === id), h = (t) => Q('head', t), s = (...l) => l.map((x) => { const [label, type, opts] = [].concat(x); return Q(type ?? guess(label), label, opts ? { opts } : {}); }); f.title = 'Project enquiry, full brief'; f.answers = 31;
+  f.qs = [h('About you'), by('name'), by('email'), by('phone'), ...s('Job title', ['How should we contact you?', 'one', ['Email', 'Phone', 'Either']]), h('Your company'), by('company'), ...s('Company website', 'How many people work there?', 'Which industry are you in?', 'What do you sell, and to whom?', 'Who are your main competitors?', ['Is this your first project of this kind?', 'yes']),
+    h('What you need'), by('need'), by('budget'), by('about'), by('start'), ...s('Is there a fixed launch date?', 'Which day is it?', ['Which languages do you need?', 'many', ['English', 'French', 'German', 'Spanish']], 'Who will look after the site afterwards?'), h('Your site today'), ...s('Address of the current site', 'How many visitors do you have a month?', 'How many pages does it have?', 'What works well today?', 'What does not work?', 'Do you have access to the hosting?', 'Who built it?'),
+    h('Content and design'), ...s(['Who writes the text?', 'one', ['We do', 'You do', 'Together']], 'Do you have photos we can use?', 'Attach your logo', 'Do you have a style guide?', 'Three sites you like', 'What should visitors feel?', ['Which pages do you need?', 'many', ['Home', 'Services', 'About', 'Blog', 'Contact']]), h('Shop and systems'), ...s('How many products do you sell?', ['Which payment methods do you need?', 'many', ['Card', 'Bank transfer', 'Invoice']], 'Do you ship to other countries?', 'Which accounting system do you use?', 'Which email tool do you use?', 'Do customers need an account?', 'Do you need bookings?'),
+    h('Decision'), ...s('Who makes the decision?', 'When will you decide?', 'How many offers are you asking for?', ['How did you hear about us?', 'drop', ['Search', 'A friend', 'Social media', 'An event']]), by('brief'), ...s('Anything else we should know?')]; f.qs.forEach((q, i) => { q.half = ['name', 'email'].includes(q.id); q.n = q.type === 'head' ? 0 : 31; }); return f; };
+const STATES = {
+  default: () => { load(enquiry()); sel = 'need'; }, empty: () => { load(blankForm()); sel = 'form'; }, condition: () => { load(enquiry()); sel = 'budget'; },
+  errors: () => { load(enquiry()); keep(); find('budget').opts = ['Under $5,000']; find('budget').when.v = 'Rebranding'; F.qs.splice(4, 0, Q('one', '')); sel = 'budget'; },
+  'long-form': () => { load(longForm()); sel = 'budget'; },
+};
+document.addEventListener('ui:state', () => { place(); (STATES[ui.state] ?? STATES.default)(); redraw(); const go = () => { row(sel)?.scrollIntoView({ block: ui.state === 'default' ? 'nearest' : 'center' }); if (ui.state === 'long-form') { if (!narrow.matches) $('#t-out').click(); $('#out [aria-current=true]')?.scrollIntoView({ block: 'center' }); } if (ui.state === 'condition' && narrow.matches) ui.open('s-set', $('.q__open', row(sel))); if (ui.state === 'errors' && !narrow.matches) ui.show($('#problist'), $('#probs'), { align: 'end' }); }; queueMicrotask(go); });
+</script>
+</body>
+</html>

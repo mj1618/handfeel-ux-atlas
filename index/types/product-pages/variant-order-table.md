@@ -4,12 +4,12 @@
 Every size and colour is a row. Type how many of each, then add all at once.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product.
 - Avoid when: Private shoppers who buy one, or a product with more than about 100 versions: then ask for item numbers.
 - Gains: A mixed order in one go, with one total; Stock and price of all versions side by side; Prices per quantity count across versions, and the next step is written out
-- Costs: Pictures and persuasion are almost gone; Looks like work to somebody who wants one; On a phone only one size fits the screen at a time
+- Costs: Pictures and advice are almost gone: it does not help anybody decide; Looks like work to somebody who wants one; On a phone only one size fits the screen at a time
 - Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/variant-order-table.html (add `?state=more-than-in-stock`, `?state=one-frame`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table-phone.jpg)
@@ -19,8 +19,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Small picture of the row being filled in, name, one line of facts
 2. Price steps: 1 to 4 list price, 5 to 9 5% off, 10 to 24 10% off, 25 or more 15% off. The reached step is filled
 3. Filters: frame, Everything or My order, only what is in stock
-4. Table grouped by size: top and frame with a two-colour chip, item number, stock, price each, quantity, together
-5. Bar that stays at the bottom: what was saved and how far to the next step, Clear, total, number of desks and versions, Add to basket
+4. Table grouped by size: top and frame with a two-colour chip, item number, stock, price each, quantity, together. Column titles and the size stay in view while scrolling
+5. Bar that stays at the bottom: what was saved, how far to the next step, which day how many arrive, Clear, total, number of desks and versions, Add to basket
 
 ## Flow
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows never move or disappear while somebody types
 - Rows with a number have a light background
 - More than there is: "3 now, 9 on 18 January". It is still accepted, and the line says how it is split
-- Sold out rows stay in the table, with the return date and "Tell me" where the quantity was
+- Sold out rows stay in the table, with the return date and "Tell me" where the quantity was. Pressed, it becomes "Asked" and keeps the focus
 - Combinations that are not made are left out
 - "My order" switches the other filters off, so the rows always add up to the total
 - Clear can be undone
@@ -45,8 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Nothing chosen: "Prices drop from 5 desks", button off
-- Some chosen: saving, distance to the next step, total
+- Nothing chosen: "In stock arrives Thursday 31 December, free. Prices drop from 5 desks", button off
+- Some chosen: saving, distance to the next step, arrival days, total
 - Highest step: "That is the lowest price"
 - Added: "39 desks in 4 versions added. See basket" in the bar
 - More than in stock: split delivery in amber
@@ -73,6 +73,7 @@ Sizes are folded groups that show how many were chosen. Each version is two line
 ## Wording
 
 - "2 more for 10% off", with the number of pieces
+- "7 on Thursday 31 December, 1 on Monday 18 January, free"
 - "Sold out, back 18 January"
 - Always say whether prices include tax
 
@@ -94,3 +95,11 @@ Sizes are folded groups that show how many were chosen. Each version is two line
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
 - Alternative to [Variant matrix editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/options-make-a-grid.md) in Product and variant editors: Sizes across, colours down. Type one number in every version you selected.
+
+## Tested by agents, not by people
+
+- Feel: A small spreadsheet that already knows the prices. Quick for an order of several, cold for a first purchase.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 4.9 of 7
+- Easy: Three of one and two of another in one go, with one total and the discount for five; On a desktop, numbers can be typed down the column with Enter; More than there is in stock is split by day in words: how many now, how many later
+- Hard: Finding one version means reading rows; No help with whether it suits you
+- Verdict: ship

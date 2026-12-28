@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Accountants, agencies, support teams and groups with more than about ten workspaces.
 - Avoid when: There are fewer than ten. Then the search field only stands in the way of the list.
 - Gains: Same speed with 12 or 1,200; Starred and recent cover most changes without typing; The overview shows where work is waiting
-- Costs: You need to remember a part of the name or the town; Counts must be fetched for many workspaces; Enter without typing opens the first starred one, not the last one
+- Costs: You need part of the name or the town. It finds companies, not customers or invoices; Counts must be fetched for many workspaces; Enter without typing opens the first starred one, not the last one
 - Seen in: Shopify, with recent stores, then View all and a search, Xero, with the five last used organisations and a search, QuickBooks Online Accountant, with a client list
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/find-among-many.html (add `?state=searching`, `?state=no-access`, `?state=none`, `?state=all-companies`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many-phone.jpg)
@@ -91,7 +91,7 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 ## Tested by agents, not by people
 
 - Feel: As quick with 64 as with four. Recent and starred ones cover most moves, letters do the rest.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Reached 10 of 16 goals, 1.8 presses on average, ease 4.5 of 7
 - Easy: Part of the name is enough, and the one you are in comes last; What waits in each company stands beside it; A company without access is found and can be asked for
-- Hard: More to read than a short list when there are only a few; Enter without typing opens the first starred one, not the last one
+- Hard: More to read than a short list when there are only a few; Enter without typing opens the first starred one, not the last one; It finds companies only. A customer whose company you forgot stays hidden
 - Verdict: ship

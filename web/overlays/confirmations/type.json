@@ -3,7 +3,7 @@
   "name": "Confirmations and undo",
   "section": "overlays",
   "job": "Delete something without losing the wrong thing.",
-  "summary": "Six ways to delete safely: confirm dialog, undo, popover, typed name, reassign, grace period.",
+  "summary": "Seven ways to delete safely: confirm, undo, ask only when unusual, popover, typed name, reassign, grace period.",
   "usefulness": 88,
   "aka": [
     "delete dialog",
@@ -25,7 +25,12 @@
     "transfer ownership",
     "grace period",
     "scheduled deletion",
-    "pending deletion"
+    "pending deletion",
+    "smart confirmation",
+    "conditional confirmation",
+    "unusual activity warning",
+    "outlier warning",
+    "confirm large amounts"
   ],
   "tags": [
     "delete",
@@ -43,6 +48,11 @@
       "if": "It cannot be undone, or it affects other people",
       "use": "say-what-it-does",
       "because": "Tasks, guests and members were listed before anything happened, with what each is told."
+    },
+    {
+      "if": "It is done often, mostly harmless, and a few cases are not",
+      "use": "ask-only-when-unusual",
+      "because": "Three ordinary ones took three presses, and both odd ones were stopped with the reason."
     },
     {
       "if": "It cannot be undone, but one sentence says it all",
@@ -88,6 +98,13 @@
         "Yes, one Undo for all",
         "Restore, trash list, clean-up"
       ],
+      "ask-only-when-unusual": [
+        "1, or 2 when unusual",
+        "Undo, then 30 days",
+        "Only the odd fact",
+        "Yes, asks above your limit",
+        "Checks, usual values, restore"
+      ],
       "ask-beside-the-button": [
         "2, close together",
         "None",
@@ -129,6 +146,7 @@
   "pitfalls": [
     "\"Are you sure?\" with Yes and No. After a week nobody reads it. Name the thing and put the verb on the button.",
     "Asking although there is a way back. Offer undo and skip the question.",
+    "Asking about large and small alike. When 1 in 20 is unusual, the other 19 teach people to press Delete unread.",
     "The next row slides up and its delete button lands under the pointer: a double-click then deletes two.",
     "The red button has the first focus, so Enter deletes.",
     "A toast with Undo for 3 seconds as the only way back. Keep a list as well.",
@@ -158,7 +176,7 @@
       "title": "Confirmation Dialogs Can Prevent User Errors",
       "url": "https://www.nngroup.com/articles/confirmation-dialog/",
       "publisher": "Nielsen Norman Group",
-      "howUsed": "Be specific, label buttons with the act, no default yes, keep questions for serious cases, offer undo, and typing a word for the most dangerous ones.",
+      "howUsed": "Be specific, label buttons with the act, no default yes, keep questions for serious cases, offer undo, and typing a word for the most dangerous ones. Its bank example asks only above about twice the usual payment, and warns that repeated questions are answered without reading.",
       "accessed": "2026-12-28",
       "verified": true
     },
@@ -239,6 +257,30 @@
       "url": "https://workos.com/docs/admin-portal",
       "publisher": "WorkOS",
       "howUsed": "Deleting a connection asks for a typed phrase.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Notify a channel or workspace",
+      "url": "https://slack.com/help/articles/202009646-Notify-a-channel-or-workspace",
+      "publisher": "Slack",
+      "howUsed": "A message that notifies a whole channel is asked about only from six members up; owners and admins can turn the question off.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "MailTips in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
+      "publisher": "Microsoft Learn",
+      "howUsed": "A tip appears before sending only when a condition is met, such as a group of more than 25 members. The size is set by the organisation.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Unusually high invoice alerts",
+      "url": "https://www.stampli.com/unusually-high-invoice-alerts/",
+      "publisher": "Stampli",
+      "howUsed": "An invoice is compared with earlier ones from the same vendor and flagged only when it stands out or passes a set threshold.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -347,6 +389,7 @@
       ],
       "alternatives": [
         "ask-beside-the-button",
+        "ask-only-when-unusual",
         "type-its-name",
         "move-things-first",
         "bulk-actions/some-cannot",
@@ -466,7 +509,8 @@
         }
       ],
       "alternatives": [
-        "toasts/done-with-undo",
+        "toasts/toast-with-undo",
+        "ask-only-when-unusual",
         "file-managers/bin-with-days",
         "wait-then-gone",
         "ask-beside-the-button",
@@ -481,6 +525,144 @@
       ],
       "height": 640,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "ask-only-when-unusual",
+      "name": "Confirm only when unusual",
+      "usefulness": 69,
+      "idea": "Ordinary deletions go at once. It asks only when something is unusual, and shows what.",
+      "bestFor": "Acts people do often that are nearly always harmless: deleting, paying regular bills, sending to a list, changing prices.",
+      "avoidWhen": "The act is final and serious every time, or you have no history and no sensible limit to compare with.",
+      "tradeoffs": {
+        "gains": [
+          "One press for the ordinary case, with Undo",
+          "The question is rare and has one fact to read, so it is less likely to be answered by habit",
+          "Catches the wrong row or a slipped zero when the result stands out"
+        ],
+        "costs": [
+          "Silence can be read as \"checked and safe\", although only a few things are checked",
+          "A wrong row that looks ordinary goes through, so Undo is still needed",
+          "Limits must be set and looked after: too low and it asks all the time",
+          "Does not list everything that is lost"
+        ]
+      },
+      "seenIn": [
+        "Slack asks before a channel-wide mention only in channels with six members or more",
+        "Exchange and Outlook show a tip for groups of more than 25 people",
+        "Stampli flags an invoice that is high for that vendor",
+        "Nielsen Norman Group suggests asking only for payments of about twice the usual or more"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Page title, at its right the button \"Deleted projects\" with a count and an icon button \"When to ask\"",
+          "Table: checkbox, name with owner below, due date, number of tasks, a bin button at the end of the row",
+          "Ordinary deletion: the row keeps its place and height and becomes one line, name, \"deleted\", then Undo",
+          "Unusual deletion: a small window. Title, the question with the name: \"Delete Customer survey?\"",
+          "One sentence with the reason: \"It is much larger than the projects you usually delete.\"",
+          "Two columns between hairlines, \"This project\" and \"Usually\". Left the odd fact, large and bold (\"312 tasks\") with one grey line below (\"78 still open.\"); right the usual one in the same size, grey and regular (\"About 45 tasks\")",
+          "A grey line: \"You can restore it for 30 days.\" with the link \"Change when to ask\"",
+          "Footer, right-aligned: Keep the project, then the red button Delete project",
+          "Settings window \"When to ask before deleting\": one sentence on what happens otherwise, then a row per check with its name, a switch and its limit, then one line on how often these limits would have asked"
+        ],
+        "flow": [
+          "Press the bin. The checks run on facts the list already has, so there is no wait.",
+          "No check is hit: the row turns into \"Autumn catalogue deleted\" with Undo. Nothing says that it was checked.",
+          "A check is hit: the window opens with the odd fact beside the usual one.",
+          "Keep the project closes it and nothing has changed. Delete project does the same as an ordinary deletion, Undo included.",
+          "Several ticked: the same checks run on each of them and on their number.",
+          "Change when to ask closes the question without deleting and opens the settings. A new limit counts from the next press."
+        ],
+        "behaviour": [
+          "Two to four checks for each act, each a plain sentence somebody could check by hand. Here: changed in the last 3 days, over 90 tasks, more than 3 at once.",
+          "Usual is the median of what this team did with the same act in the last 12 months. The limit is about twice that, rounded, and shown as a number: \"Over 90 tasks\", never \"2x\" or a score.",
+          "Compare like with like: a payment with earlier ones to the same supplier, not with all payments.",
+          "Show two reasons at most, worst first: somebody is at work in it, then size, then number. The number is in the title anyway: \"Delete 5 projects?\"",
+          "With two reasons the sentence is \"Two things are unusual.\" and each gets its own line in the two columns. With three it says \"Three things are unusual. These two matter most.\" For several things the line names the one it is about, and adds \"and 2 more like it\" when others hit the same check.",
+          "No history yet: ask the first time and say so, \"This is the first project deleted here.\" Fewer than 5 earlier cases are no usual: leave the comparison out and use fixed limits.",
+          "If the facts are missing or take longer than half a second, ask: \"We could not check whether anything is unusual, so we ask.\" Never let it through in silence.",
+          "Undo is there after both ways. It stays 10 seconds, longer while the pointer or the focus is in the list, and then the project waits 30 days in Deleted projects.",
+          "For the first 400 ms no answer can be pressed, and a press outside does not close the window until 500 ms. Undo ignores presses for 400 ms too. A double-click on a bin therefore neither answers nor restores.",
+          "The settings replay the limits on the last 18 deletions while you change them: \"it would have asked about 2\". Above a quarter it adds: \"That is often. People stop reading a question they see every day.\"",
+          "The limits count for the whole team and take effect at once. With every switch off it says: \"It never asks.\"",
+          "An act that is final and serious every time does not belong here. It keeps its question, however ordinary it looks.",
+          "If the server refuses, the row comes back with \"Not deleted. We could not reach the server.\"",
+          "A project that belongs to somebody else has a lock where the others have a bin. Among several it is left out and named: \"Brand guidelines stays.\""
+        ],
+        "states": [
+          "Asks: one odd fact beside the usual one, over a list where an ordinary project has just gone",
+          "Straight through: the line with Undo, no question",
+          "In use: changed 20 minutes ago, usually 3 weeks",
+          "Two reasons: five at once, the two that matter most in the comparison, the locked one named",
+          "First time: no comparison, says why it asks",
+          "Not checked: the facts are missing, so it asks",
+          "Limits: the settings with the replay",
+          "Failed: the row returns with the reason"
+        ],
+        "keyboard": [
+          "Enter or Space on the bin: deletes and moves the focus to Undo, or opens the question",
+          "In the question Enter presses Keep the project, which has the focus; Tab goes on to Delete project",
+          "Escape: keeps the project and returns to its bin",
+          "Ctrl+Z or Cmd+Z: takes back the last deletion, unless the focus is in a text field"
+        ],
+        "phone": "The table becomes a two-line list with a 40 px bin. The question is a sheet from the bottom; the two columns stay side by side, because the comparison is the point, and long facts wrap. Its two buttons share the width, safe one on the left. The settings are a sheet as well, with each limit under its name.",
+        "a11y": [
+          "A modal dialog named by its question and described by the sentence with the reason",
+          "The comparison is a table with two column headings, so each fact is read with \"This project\" or \"Usually\"",
+          "Odd and usual differ in weight, place and heading, not only in colour",
+          "The focus starts on the safe button; after deleting it is on Undo",
+          "Announce politely: \"Autumn catalogue deleted. Undo is available.\" The replay line is announced after each change of a limit"
+        ],
+        "copy": [
+          "Fact, then the usual: \"312 tasks\" and \"About 45 tasks\"; \"20 minutes ago\" and \"3 weeks ago\"",
+          "For a payment: \"$4,200 to Harbour Bakery\" and \"About $420\", with the buttons Change amount and Pay $4,200. For a message: \"1,240 people\" and \"About 60\", Change recipients and Send to 1,240",
+          "Never \"suspicious\", \"risk\" or a score, and never \"checked\" or \"safe\" when it goes through",
+          "The settings use the same words as the question"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "menus/sheet-from-below",
+          "how": "The same sheet with the two facts side by side. Ordinary ones go with a swipe and Undo."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Ordinary ones go with one tap. An unusual one shows the odd figure large, the usual one below, and sends the decision to the phone."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "\"10 tickets?\" in large type, only above the usual number, with Change and Yes, 10 tickets."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Does ordinary requests at once. Otherwise: \"That is 312 tasks, usually about 45. Say delete it, or keep it.\""
+        }
+      ],
+      "alternatives": [
+        "do-it-and-offer-undo",
+        "say-what-it-does",
+        "form-validation/warn-but-allow",
+        "form-validation/hold-only-the-doubtful"
+      ],
+      "states": [
+        "asks",
+        "straight-through",
+        "active",
+        "two-reasons",
+        "first",
+        "unchecked",
+        "limits",
+        "failed"
+      ],
+      "height": 700,
+      "width": "full",
       "apps": [
         "any"
       ]

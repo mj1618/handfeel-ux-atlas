@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget cards with spending limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  /* ---- this option ---- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .card { position: relative; display: flex; flex-direction: column; gap: var(--sp-3); height: 100%; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .card:hover { background: var(--wash-1); }
+  .card h2 { margin: 0; font-size: var(--fs-16); line-height: 1.35; } .open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .open::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); } .open:focus-visible { outline: none; } .open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .top { display: flex; justify-content: space-between; gap: 12px; } .top small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); display: block; } .fig { font-size: var(--fs-24); line-height: 1.2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fig small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .bar2 { display: flex; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .bar2 i { flex: none; } .paid { background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .ordered { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--text) 62%, var(--surface)) 0 2px, color-mix(in oklab, var(--text) 18%, var(--surface)) 2px 5px); } .beyond { background: var(--bad); }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-13); color: var(--text-muted); } .sw { display: inline-flex; align-items: center; gap: 6px; } .sw::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: color-mix(in oklab, var(--text) 62%, var(--surface)); } .sw--o::before { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--text) 62%, var(--surface)) 0 2px, color-mix(in oklab, var(--text) 18%, var(--surface)) 2px 5px); }
+  .ask { position: relative; z-index: 1; margin-top: auto; padding-top: var(--sp-3); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .card > .ui-btn { position: relative; z-index: 1; align-self: flex-start; margin-top: auto; }
+  .lines { margin: 0; padding: 0; list-style: none; } .lines li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .lines .ui-num { white-space: nowrap; }
+  @media (min-width: 760px) { .cards li:has(.ask) { grid-column: 1 / -1; } .card:has(.ask) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-8); } .card:has(.ask) > * { grid-column: 1; } .card > .ask.ask { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; align-content: center; padding: 0 0 0 var(--sp-8); border: 0; border-left: 1px solid var(--line); } }
+  #dBody { gap: var(--sp-6); } #dBody h3 { margin: 0 0 4px; font-size: var(--fs-14); }
+  .res { padding: 12px; border-radius: var(--r-md); background: var(--bg); }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Team budgets</h1></div>
+    <div class="ui-pagehead__actions" id="acts"><button class="ui-btn" data-ui-dialog="edit" id="new"><i data-ui-icon="plus"></i>New budget</button></div></header>
+  <div id="some" class="ui-stack ui-stack--lg">
+    <div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+    <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Whose budgets" id="whose"><button aria-pressed="true" data-value="all">All budgets</button><button aria-pressed="false" data-value="ads">Seen by Malik</button></span><span class="facts"><span class="sw">Paid</span><span class="sw sw--o">Ordered, not paid yet</span></span></div>
+    <ul class="cards" id="cards"></ul>
+  </div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No team budgets yet</h3><p>Give a person an amount for a month, a year or one project. They see what is left before they spend it.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="edit">New budget</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="detail"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dTitle"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="dBody"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="more"><button class="ui-sheet__grip" type="button"></button><form id="moreForm"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mTitle"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="mSum">How much more?</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="mSum" inputmode="numeric" autofocus aria-describedby="mErr"></div><p class="ui-error" id="mErr" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="mWhy">What for?</label><textarea class="ui-textarea" id="mWhy" rows="3"></textarea></div>
+    <fieldset class="ui-choices" id="mHow"></fieldset><p class="res" id="mRes"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Ask Imogen</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit"><button class="ui-sheet__grip" type="button"></button><form id="editForm"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New budget</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="eName">What is it for?</label><input class="ui-input" id="eName" autofocus></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="eSum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="eSum" inputmode="numeric"></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="ePer">For</label><span class="ui-select"><select id="ePer"><option value="January">Each month</option><option value="July to June">Each year</option><option value="Until 30 June">One project</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="eWho">Who looks after it?</label><span class="ui-select"><select id="eWho"><option>Malik Osei</option><option>Priya Raghunathan</option><option>Tomas Lindgren</option><option>Imogen Kerr</option></select></span></div>
+    <fieldset class="ui-choices" style="grid-column:1/-1"><legend>When it is used up</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="stop" value="ask" checked><span class="ui-choice__text"><span>Ask me first</span><span class="ui-small ui-muted">An order that goes over waits for your yes</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="stop" value="tell"><span class="ui-choice__text"><span>Only tell me</span><span class="ui-small ui-muted">Spending goes on</span></span></label></fieldset></div><p class="ui-error" id="eErr" hidden style="margin-top:12px"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add budget</button></div></form></dialog>
+<script>
+/* ---------- The scenario: budgets that people in the shop look after, on 28 December 2026. Paid and ordered money both count as used. ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, whole = (n) => '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), sum = (a) => a.reduce((x, y) => x + y[2], 0);
+const PEOPLE = { malik: ['Malik Osei', 'MO', 3], priya: ['Priya Raghunathan', 'PR', 5], tomas: ['Tomas Lindgren', 'TL', 1], imogen: ['Imogen Kerr', 'IK', 2] };
+const make = () => [
+  { id: 'ads', name: 'Advertising', who: 'malik', limit: 14000, per: 'December', left: '3 days left', month: true, stop: 'ask', paid: [['Adreach, search and social', '22 Dec', 9840], ['Yarra Local Paper', '15 Dec', 1240], ['Brightside Print, posters', '8 Dec', 1560]], ordered: [['Adreach, New Year sale', 'from 29 Dec', 1980]], ask: { sum: 1500, why: 'The New Year sale posts start tomorrow. Last year they brought in 9,400.', how: 'once' } },
+  { id: 'courier', name: 'Courier and delivery', who: 'priya', limit: 8400, per: 'December', left: '3 days left', month: true, stop: 'tell', paid: [['Swift Parcel, 1 to 24 December', '24 Dec', 7920]], ordered: [] },
+  { id: 'repairs', name: 'Repairs and maintenance', who: 'tomas', limit: 6000, per: 'July to June', left: '6 months left', stop: 'ask', paid: [['Kestrel Doors, new front door', '12 Nov', 3960], ['Pell and Rowe Electrical', '4 Nov', 500], ['Smaller repairs', 'Jul to Oct', 1230]], ordered: [] },
+  { id: 'fitout', name: 'Fit-out of the Brunswick shop', who: 'tomas', limit: 24000, per: 'Until 31 March', left: '13 weeks left', stop: 'ask', paid: [['Northside Joinery, deposit', '3 Dec', 6500], ['Pell and Rowe Electrical', '18 Dec', 2800]], ordered: [['Northside Joinery, shelves', 'due 22 Jan', 9700], ['Hearth and Loom, curtains', 'due 5 Feb', 1500]] },
+  { id: 'packaging', name: 'Packaging', who: 'priya', limit: 5700, per: 'October to December', left: '3 days left', stop: 'tell', paid: [['Boxwell Supplies', '24 Nov', 2176], ['Boxwell Supplies', '9 Oct', 1310], ['Tissue and tape', '14 Dec', 980]], ordered: [] },
+  { id: 'photos', name: 'Product photos', who: 'malik', limit: 4800, per: 'July to June', left: '6 months left', stop: 'ask', paid: [['Studio day, spring range', '9 Sep', 1450]], ordered: [['Studio day, autumn range', '14 Jan', 1450]] },
+  { id: 'training', name: 'Staff training', who: 'imogen', limit: 3000, per: 'July to June', left: '6 months left', stop: 'ask', paid: [['First aid course', '16 Sep', 400]], ordered: [] },
+  { id: 'fair', name: 'Trade fair in Sydney', who: 'imogen', limit: 6500, per: 'February', left: 'Starts 1 February', stop: 'ask', paid: [], ordered: [] }];
+let all = [], whose = 'all', moreId = '';
+const paid = (b) => sum(b.paid), used = (b) => sum(b.paid) + sum(b.ordered), rest = (b) => b.limit - used(b), get = (id) => all.find((b) => b.id === id);
+const state = (b) => rest(b) < 0 ? 2 : used(b) / b.limit >= .9 ? 1 : 0;
+const person = (b, xs = 'xs') => `<span class="ui-avatar ui-avatar--${xs} ui-avatar--${PEOPLE[b.who][2]}" aria-hidden="true">${PEOPLE[b.who][1]}</span>`;
+function bar(b) { const u = used(b), top = Math.max(b.limit, u), inPaid = Math.min(paid(b), b.limit), inOrd = Math.max(0, Math.min(u, b.limit) - inPaid), w = (n) => `style="width:${n / top * 100}%"`; return `<div class="bar2" role="img" aria-label="${whole(paid(b))} paid and ${whole(sum(b.ordered))} ordered of ${whole(b.limit)}"><i class="paid" ${w(inPaid)}></i><i class="ordered" ${w(inOrd)}></i>${u > b.limit ? `<i class="beyond" ${w(u - b.limit)}></i>` : ''}</div>`; }
+function askBox(b, mine) {
+  if (!b.ask) return mine ? `<button class="ui-btn ui-btn--sm" data-more="${b.id}">Ask for more</button>` : '';
+  const first = PEOPLE[b.who][0].split(' ')[0], a = b.ask, later = a.how === 'once' ? `for ${b.month ? 'December only' : 'this budget'}` : 'from now on';
+  return `<div class="ask"><p><b>${mine ? 'You asked' : first + ' asks'} for ${whole(a.sum)} more</b> ${later}<br><span class="ui-small ui-muted">${esc(a.why)}</span></p>${mine ? `<div class="ui-spread"><span class="ui-status ui-status--part">Waiting for Imogen</span><button class="ui-btn ui-btn--sm" data-back="${b.id}">Take back</button></div>` : `<div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--sm" data-yes="${b.id}">Give ${whole(a.sum)} more</button><button class="ui-btn ui-btn--sm" data-no="${b.id}">Not now</button></div>`}</div>`;
+}
+function card(b, mine) {
+  const r = rest(b), s = state(b);
+  return `<li><article class="card" data-id="${b.id}"><div class="top"><h2><button class="open" data-open="${b.id}">${esc(b.name)}</button><small>${b.per} · ${b.left}</small></h2>${s ? `<span><span class="ui-badge ${s === 2 ? 'ui-badge--bad' : 'ui-badge--warn'}">${s === 2 ? 'Over' : 'Nearly used'}</span></span>` : ''}</div>
+    <div class="fig ${r < 0 ? 'bad' : ''}">${whole(r)} <small>${r < 0 ? 'over' : 'left'} of ${whole(b.limit)}</small></div>${bar(b)}
+    <div class="facts"><span>${whole(paid(b))} paid</span>${b.ordered.length ? `<span>${whole(sum(b.ordered))} ordered</span>` : ''}<span class="ui-row" style="gap:6px;margin-left:auto">${person(b)}${esc(PEOPLE[b.who][0])}</span></div>${askBox(b, mine)}</article></li>`;
+}
+function draw() {
+  document.querySelector('.ui-navbar .ui-person').innerHTML = whose === 'ads' ? '<span class="ui-avatar ui-avatar--sm ui-avatar--3">MO</span><span>Malik</span>' : '<span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span>';
+  $('some').hidden = !all.length; $('none').hidden = !!all.length; $('acts').hidden = !all.length || whose !== 'all';
+  const mine = whose === 'ads', list = all.filter((b) => !mine || b.who === 'malik').sort((a, b) => !!b.ask - !!a.ask || state(b) - state(a) || used(b) / b.limit - used(a) / a.limit);
+  $('cards').innerHTML = list.map((b) => card(b, mine)).join('');
+  const over = list.filter((b) => state(b) === 2), near = list.filter((b) => state(b) === 1), asks = list.filter((b) => b.ask);
+  const names = (a) => a.map((b) => b.name).join(' and ');
+  $('answer').textContent = over.length ? `${names(over)} ${over.length > 1 ? 'are' : 'is'} over budget` : near.length ? 'No budget is over' : 'All budgets have room';
+  $('why').textContent = [near.length ? `Nearly used: ${near.map((b) => b.name).join(', ')}.` : '', asks.length ? (mine ? 'Your question is with Imogen.' : `${asks.length} question waits for your answer.`) : '', 'Counted at 9:02 am.'].filter(Boolean).join(' ');
+}
+const focusOn = (id) => document.querySelector(`[data-open="${id}"]`)?.focus();
+function detail(id) {
+  const b = get(id), li = (x) => `<li><span class="ui-two ui-two--wrap"><span>${esc(x[0])}</span><small>${x[1]}</small></span><span class="ui-num">${ui.money(x[2])}</span></li>`;
+  $('dTitle').textContent = b.name;
+  $('dBody').innerHTML = `<div class="ui-stack ui-stack--sm"><div class="fig ${rest(b) < 0 ? 'bad' : ''}">${whole(rest(b))} <small>${rest(b) < 0 ? 'over' : 'left'} of ${whole(b.limit)}</small></div>${bar(b)}<p class="ui-small ui-muted">${b.per}, ${b.left.toLowerCase()}. Looked after by ${esc(PEOPLE[b.who][0])}.</p></div>
+    ${b.ordered.length ? `<div><h3>Ordered, not paid yet</h3><ul class="lines">${b.ordered.map(li).join('')}</ul></div>` : ''}<div><h3>Paid</h3>${b.paid.length ? `<ul class="lines">${b.paid.map(li).join('')}</ul>` : '<p class="ui-muted">Nothing yet.</p>'}</div>
+    ${whose === 'all' ? `<form class="ui-stack" data-limit="${id}"><div class="ui-field"><label class="ui-label" for="dLimit">Change the limit</label><div class="ui-row"><div class="ui-control" style="flex:1"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="dLimit" inputmode="numeric" value="${b.limit.toLocaleString('en-AU')}"></div><button class="ui-btn ui-btn--lg">Save</button></div><p class="ui-error" hidden></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-stop="${id}" ${b.stop === 'ask' ? 'checked' : ''}><span class="ui-choice__text"><span>Ask me before it goes over</span><span class="ui-small ui-muted">Off: spending goes on and you are told</span></span></label></form>` : ''}`;
+  ui.open('detail');
+}
+const num = (t) => { const n = Number(t.replace(/[\s,$]/g, '')); return t.trim() && n > 0 ? n : null; };
+$('cards').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.open) detail(d.open);
+  if (d.yes) { const b = get(d.yes), a = b.ask, was = b.limit; b.limit += a.sum; b.ask = null; draw(); focusOn(b.id); ui.toast(`${b.name} now has ${whole(b.limit)}. Malik has been told.`, { kind: 'good', action: 'Undo', onAction() { b.limit = was; b.ask = a; draw(); focusOn(b.id); } }); }
+  if (d.no) { const b = get(d.no), a = b.ask; b.ask = null; draw(); focusOn(b.id); ui.toast('Malik has been told: not now', { action: 'Undo', onAction() { b.ask = a; draw(); focusOn(b.id); } }); }
+  if (d.back) { const b = get(d.back), a = b.ask; b.ask = null; draw(); focusOn(b.id); ui.toast('Question taken back', { action: 'Undo', onAction() { b.ask = a; draw(); } }); }
+  if (d.more) openMore(d.more, t);
+});
+function openMore(id, by) { moreId = id; const b = get(id); $('mTitle').textContent = `More for ${b.name.toLowerCase()}`; $('mSum').value = rest(b) < 0 ? Math.ceil(-rest(b) / 100) * 100 : ''; $('mWhy').value = ''; $('mErr').hidden = true; $('mSum').removeAttribute('aria-invalid');
+  $('mHow').hidden = !b.month; $('mHow').innerHTML = `<legend>For how long?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="once" checked><span>December only</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="always"><span>Every month from now on</span></label>`; result(); ui.open('more', by); }
+function result() { const b = get(moreId), n = num($('mSum').value) ?? 0, r = rest(b) + n; $('mRes').innerHTML = `Then the limit is <b>${whole(b.limit + n)}</b>, with <b>${whole(r)} ${r < 0 ? 'still over' : 'left'}</b>.`; }
+$('mSum').addEventListener('input', () => { result(); $('mErr').hidden = true; $('mSum').removeAttribute('aria-invalid'); });
+$('moreForm').addEventListener('submit', (e) => { e.preventDefault(); const n = num($('mSum').value); if (!n) { $('mErr').hidden = false; $('mErr').textContent = 'Type an amount, such as 500.'; $('mSum').setAttribute('aria-invalid', 'true'); $('mSum').focus(); return; } const b = get(moreId); b.ask = { sum: n, why: $('mWhy').value.trim() || 'No reason given.', how: document.querySelector('[name=how]:checked')?.value ?? 'once' }; ui.close('more'); draw(); focusOn(b.id); ui.toast('Imogen has your question', { kind: 'good' }); });
+$('dBody').addEventListener('submit', (e) => { e.preventDefault(); const b = get(e.target.dataset.limit), n = num($('dLimit').value), err = e.target.querySelector('.ui-error'); if (!n) { err.hidden = false; err.textContent = 'Type an amount above zero.'; $('dLimit').setAttribute('aria-invalid', 'true'); $('dLimit').focus(); return; } const was = b.limit; b.limit = n; ui.close('detail'); draw(); focusOn(b.id); ui.toast(`${b.name} now has ${whole(n)}`, { kind: 'good', action: 'Undo', onAction() { b.limit = was; draw(); } }); });
+$('dBody').addEventListener('change', (e) => { if (e.target.dataset.stop) get(e.target.dataset.stop).stop = e.target.checked ? 'ask' : 'tell'; });
+$('editForm').addEventListener('submit', (e) => { e.preventDefault(); const name = $('eName').value.trim(), n = num($('eSum').value), bad = !name ? 'eName' : !n ? 'eSum' : ''; $('eErr').hidden = !bad; if (bad) { $('eErr').textContent = bad === 'eName' ? 'Say what the budget is for.' : 'Type an amount above zero.'; $(bad).focus(); return; }
+  const who = Object.keys(PEOPLE).find((k) => PEOPLE[k][0] === $('eWho').value), id = 'n' + Date.now(); all.push({ id, name, who, limit: n, per: $('ePer').value, left: $('ePer').value === 'January' ? 'Starts 1 January' : 'Starts today', month: $('ePer').value === 'January', stop: document.querySelector('[name=stop]:checked').value, paid: [], ordered: [] }); ui.close('edit'); e.target.reset(); draw(); focusOn(id); ui.toast(`${name} added. ${$('eWho').value.split(' ')[0]} can see it now.`, { kind: 'good' }); });
+$('whose').addEventListener('ui:change', (e) => { whose = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; all = s === 'empty' ? [] : make(); whose = s === 'my-budgets' || s === 'ask-for-more' ? 'ads' : 'all';
+  document.querySelectorAll('#whose button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === whose));
+  if (s === 'approved') { get('ads').limit += 1500; get('ads').ask = null; } if (s === 'ask-for-more') get('ads').ask = null; draw();
+  if (s === 'budget-open') setTimeout(() => detail('fitout'), 60);
+  if (s === 'ask-for-more') setTimeout(() => openMore('ads', document.querySelector('[data-more="ads"]')), 60);
+});
+</script>
+</body>
+</html>

@@ -4,14 +4,16 @@
 Let someone create an account and start using the product quickly.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, guest to account, join a workspace, account application, short sign-up form, registration form, email and password sign-up, join by invite link, team invite page, guest mode, delayed sign-up, lazy registration, save to continue, join an existing workspace, domain matching, find your workspace, apply for an account, verification and review, multi-step registration, waitlist sign-up, apply for access.
+7 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: registration, register, create account, join, accept an invitation, waitlist, waiting list, guest to account, join a workspace, account application, short sign-up form, registration form, email and password sign-up, join by invite link, team invite page, guest mode, delayed sign-up, lazy registration, save to continue, join an existing workspace, domain matching, find your workspace, apply for an account, verification and review, multi-step registration, waitlist sign-up, apply for access, step-by-step sign-up, sign-up wizard, multi-step sign-up, passwordless sign-up, magic link sign-up, email link registration.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If anyone can join and needs an account to start: **Single-page sign-up** (`one-short-form`). Two or three presses to the first screen. Everybody knows it. Build this first.
+- If you need the company and a plan before anyone can start: **Step-by-step sign-up** (`step-by-step`). One small question per screen, and the account is saved after the first. Ask only what changes the product.
 - If a colleague already invited this person: **Invitation sign-up** (`by-invitation`). Two presses, and they land in the team. Only a password is missing.
 - If visitors can make something useful within a minute: **Try first, sign up later** (`after-the-first-use`). You ask when there is something to save, so the reason is obvious.
+- If people come now and then, and a password would be forgotten: **Email-only sign-up** (`email-only`). One field, and the address is proven before the account exists. Every way in depends on the mailbox.
 - If colleagues sign up alone and create duplicate workspaces: **Sign-up with team discovery** (`finds-your-team`). In the tests only this and an invitation led people to their colleagues.
 - If someone must approve the account, or you need documents: **Application with approval** (`steps-with-approval`). People wait for days. They need to see who checks it and by when.
 
@@ -21,7 +23,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Single-page sign-up | Email and password | Seconds | Later, within 7 days | Email already in use | One screen |
 | Invitation sign-up | A password | Seconds | By opening the invitation | Expired, or signed in elsewhere | Just over one screen |
+| Step-by-step sign-up | Email, password, company, country, plan | About a minute | Later, within 7 days | People stop before the last step | One question per screen |
 | Try first, sign up later | Nothing | None, already using it | Later, by a link | Unsaved work lives in one browser | The email question is a sheet |
+| Email-only sign-up | Email | As fast as the email | First, by the link | Email late, filtered or elsewhere | One field, then the mail app |
 | Sign-up with team discovery | Email and a code | A minute, or a wait | First, with a code | A personal address finds nothing | Long list, button under each team |
 | Application with approval | About ten answers, in steps | Days | By the answer sent there | A document is missing or unclear | Long, one step at a time |
 
@@ -37,17 +41,27 @@ Email, password and one button. Everything else is asked later. Best for: Most p
 Shows who invited you and to what. You only choose a password. Best for: Team products, families, clients and anybody who is brought in by somebody else. Avoid when: Anyone may join. An invitation nobody sent is only a barrier. In the test: Personal and short. You know who asked, why, and what you may do before you type a single letter.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/by-invitation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/by-invitation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/by-invitation.html)
 
-### 3. Try first, sign up later (`after-the-first-use`)
+### 3. Step-by-step sign-up (`step-by-step`)
+
+One question per screen: account, company, then plan, with Back and what is left. Best for: Business products that need the company, the country or a plan before the first screen makes sense. Avoid when: Email and password are enough to start. Ask the rest later, where it is used. In the test: Calm. Each screen asks one easy thing and says what it is for, and you always see what is left.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/step-by-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/step-by-step.html)
+
+### 4. Try first, sign up later (`after-the-first-use`)
 
 Use the product without an account. Enter an email to save your work. Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute. Avoid when: Nothing works without the person's own data, or each try costs you real money. In the test: You are working before you notice there was no form. The email question comes when you ask to save, so it feels fair.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/after-the-first-use.html)
 
-### 4. Sign-up with team discovery (`finds-your-team`)
+### 5. Email-only sign-up (`email-only`)
+
+Type your email, open the link we send, and you are in. No password. Best for: Products people open now and then, and audiences who forget passwords: newsletters, bookings, client portals, small tools. Avoid when: People sign in several times a day, or work where filters hold back or open their mail. In the test: Very little to do and nothing to invent. All the doubt is in the wait for the email, and the page answers most of it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/email-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/email-only.html)
+
+### 6. Sign-up with team discovery (`finds-your-team`)
 
 After you confirm your work email, it lists the teams you can join. Best for: Work products where several people from one company sign up on their own. Avoid when: Accounts are private, or most people come with a personal address. In the test: The code slows you down for a moment. Then the list answers what other sign-ups never ask: is my team here?.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/finds-your-team.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/finds-your-team-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/finds-your-team.html)
 
-### 5. Application with approval (`steps-with-approval`)
+### 7. Application with approval (`steps-with-approval`)
 
 Apply in steps, then follow a status page until someone approves you. Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join. Avoid when: A plain account. If you would say yes to everybody, do not make them apply. In the test: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html)
@@ -66,6 +80,9 @@ Apply in steps, then follow a status page until someone approves you. Best for: 
 - Jumping to the next box of a date after two digits. People who press Tab then skip the month.
 - Steps that are not in the browser's history. Back then leaves the page in the middle of an application.
 - A new question on the page where people check their answers. It is easily overlooked, because everything else there is done.
+- Steps that save nothing until the last one. Create the account after the first step, so whoever stops can come back.
+- A link that creates the account as soon as it is opened anywhere. Mail filters open links too: ask for one press outside the browser that asked.
+- A message that appears when a field loses focus and pushes the button down. The press then lands beside it and nothing happens. Hold the layout until the press is over.
 
 ## Test results
 
@@ -76,6 +93,8 @@ agent-driven browser session, same goals on every option. Presses are clicks, ta
 - Best for The product is useful within a minute: **Try first, sign up later**. The only one that was useful before any press, and an unsaved change survived a reload.
 - Best for People from one company sign up separately: **Sign-up with team discovery**. The only open sign-up that led to colleagues, in three presses and a code. It was also the smoothest for people who had an account.
 - Best for Somebody must approve, or papers are needed: **Application with approval**. 8 to 12 presses, but nothing was lost by a reload, and the status page says who decides and by when.
+- Best for The company and a plan are needed before the first screen makes sense: **Step-by-step sign-up**. 4 presses at 1280 to a product that carries the company name and plan, and a wrong name was corrected in the least presses: 6, against 7 on the single page and 10 in the application.
+- Best for People come rarely and forget passwords: **Email-only sign-up**. One field, and new and returning people took the same 4 presses. A misspelt mail service was caught before anything was sent.
 
 Goals:
 1. Five minutes before a call: get set up and have something to work on
@@ -83,14 +102,19 @@ Goals:
 3. It turns out they know you from before. Get to your own things, not to a second empty place
 4. Hard: people from your company use this already. End up beside them
 5. The page reloads halfway. Carry on where you were
+6. Give the name of the firm, go on, then find it was wrong and put it right before the end
+7. The message never comes, because the address had a slip in it. Put it right
+8. You sit at the computer, but your messages arrive on your phone only
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Single-page sign-up | 4/5 | 2.2 | 4/5 | 5.4 | 4/5 | 3 | 4/5 | 5.4 | 0 |
+| Single-page sign-up | 7/8 | 3 | 7/8 | 5.5 | 7/8 | 3.9 | 7/8 | 5.5 | 0 |
 | Invitation sign-up | 5/5 | 2.8 | 5/5 | 6.4 | 5/5 | 3 | 5/5 | 6.2 | 0 |
+| Step-by-step sign-up | 6/7 | 3.9 | 6/7 | 5.7 | 6/7 | 5.7 | 6/7 | 5.7 | 0 |
 | Try first, sign up later | 4/5 | 2 | 4/5 | 5.2 | 4/5 | 2 | 4/5 | 5.2 | 0 |
-| Sign-up with team discovery | 5/5 | 3.2 | 5/5 | 6.6 | 5/5 | 3.2 | 5/5 | 6.6 | 0 |
-| Application with approval | 4/5 | 4.4 | 4/5 | 4.6 | 4/5 | 7.6 | 4/5 | 4.4 | 0 |
+| Email-only sign-up | 7/8 | 4.5 | 7/8 | 5.3 | 7/8 | 4.6 | 7/8 | 5.3 | 0 |
+| Sign-up with team discovery | 7/7 | 3.1 | 7/7 | 6.6 | 7/7 | 3.4 | 7/7 | 6.6 | 0 |
+| Application with approval | 5/6 | 5.3 | 5/6 | 4.7 | 5/6 | 8.8 | 5/6 | 4.5 | 0 |
 
 ## Often used with it
 

@@ -81,7 +81,6 @@ Answer, chart, weeks, then what is at the right. A week shows what is left, with
 - email: A message on Monday: the lowest day, who is late, what to approve. Sent earlier if the lowest day falls under the limit.
 - watch: One figure and its day: "Lowest $3,846, Thu 14 Jan".
 - tv: Not for a wall: balances are private. Show orders or tickets there. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
-- Equivalent to [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 
 ## Also consider
 
@@ -90,6 +89,7 @@ Answer, chart, weeks, then what is at the right. A week shows what is left, with
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - Alternative to [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - Alternative to [Business owner dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md) in Accounting screens: Three money figures, what is left after this week’s bills, and who to chase.
+- Alternative to [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Apply in steps, then follow a status page until someone approves you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join
@@ -88,6 +88,7 @@ The steps become a bar with only the current name. The box on the right moves un
 
 ## Also consider
 
+- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
@@ -98,7 +99,7 @@ The steps become a bar with only the current name. The box on the right moves un
 ## Tested by agents, not by people
 
 - Feel: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
-- Reached 8 of 10 goals, 6 presses on average, ease 4.5 of 7
+- Reached 10 of 12 goals, 7.1 presses on average, ease 4.6 of 7
 - Easy: Stop, reload or go back without losing an answer; No photo ID is an answer too, not a dead end; When something is missing it shows the old photo and asks for one thing
 - Hard: About ten answers before anything happens; The check page is one and a half phone screens long
 - Still open: Going from review to approved can only be seen through the demo states; An email with a typo can be seen on the check page, but not corrected after sending without withdrawing

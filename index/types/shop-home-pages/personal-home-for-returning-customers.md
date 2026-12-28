@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - Always probably, and always with the reason: You buy these about every 5 weeks. Last time was 23 November
 - Buy again: from the last 12 months, most often bought first, nothing that is already under running low or on its way
 - A changed price is said in the row: It was £10.50 then. A thing that is no longer made is replaced by the nearest one, and the row says so
-- The filled button adds everything in the box that is not in the basket yet. After one single Add the row says Added and the button says Add paw balm, £12. When all is in, it says See basket
+- The filled button adds everything in the box that is not in the basket yet. After one single Add the row says Added, after a second press 2 added, and the filled button says Add paw balm, £12. When all is in, it says See basket
 - Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
 - Uses only orders and what the person typed in. Not what they looked at, and nothing from other sites
 - Names, orders and sizes show only while signed in. Signing out changes the page at once
@@ -75,6 +75,7 @@ The running-low box with its full-width button fills the first screen. The parce
 - Old and new price have the words Was and Now for screen readers
 - The switches in What this page uses act at once and say what they are for
 - Removing a row is announced, with Undo
+- Each cross names its row: Take Oat shampoo, 250 ml off this list
 
 ## Wording
 
@@ -101,8 +102,8 @@ The running-low box with its full-width button fills the first screen. The parce
 ## Tested by agents, not by people
 
 - Feel: Like a shopkeeper who remembers you. Little help with anything new.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 5.4 of 7
-- Easy: The fish is the first thing on the page, with the reason and the date; Add M on the coats: the size is already right
-- Hard: The coats that fit are below Buy again and need a scroll; A new kind of thing goes through the menu, as on any page
-- Still open: Works only for a signed-in customer with orders. The other two states were opened, not run through all goals
+- Reached 12 of 12 goals, 1.6 presses on average, ease 5 of 7
+- Easy: The fish snacks are the first thing on the page, with the reason. Two presses, two bags; One press for a rain jacket, because the size is on file
+- Hard: The coats that fit are 1.4 screens down, 1.8 on a phone; For another dog the shelf Fits Biscuit is the wrong place: its buttons add size M
+- Still open: Works only for a signed-in customer with orders. The signed-out and no-orders states were opened, not run through all goals; The end of the sale is not on this page, only on the sale page
 - Verdict: ship

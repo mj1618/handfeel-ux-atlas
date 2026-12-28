@@ -4,7 +4,7 @@
 All products at one scale on a ruled shelf. Set your space to see what fits.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In other lists every product fills its tile, so an 18 cm lamp looks as big as a 66 cm one. Here the range is drawn at one scale beside a known object, with your own space drawn behind each. Closest: Sofa Sizer lists the nearest sofas to typed sizes, Tangiblee compares chosen products at scale, ThisBig shows one product beside an object. We found no shop that lists and filters a range this way. It could fail with wrong sizes, photos in perspective, or where detail matters more.
 
@@ -18,16 +18,16 @@ A new idea of this library, not seen in a product yet. In other lists every prod
 ## Anatomy
 
 1. Title and count: "48 products, all drawn to one scale"
-2. Two sliders for the space you have, height and width, and a choice of what to show beside the products: wine bottle, laptop, paperback
+2. Height and width of the space you have, each with a small field for the centimetres and a slider under it, and a choice of what to show beside the products: wine bottle, laptop, paperback
 3. Shelves with a ruler at the left and a line every 10 cm. The known object stands first on the first shelf
 4. Each product stands on the shelf line at its true size, from small to large, with name, height × width and price under it
-5. A dashed box of your space behind every product, once a slider is moved
+5. A dashed box of your space behind every product, once a size is set
 6. Last: "Just too big", with what is over by 3 cm or less
 
 ## Flow
 
 1. Look along the shelf. The bottle says how big things are
-2. Move a slider to the height or width you measured. What does not fit goes away, and the count says how many fit
+2. Type the height or width you measured, or drag the slider to try sizes out. What does not fit goes away, and the count says how many fit
 3. See in the dashed box how much of the space each one takes
 4. Look at what is just too big, and measure again if one of them is the right one
 5. Press a product to open it. Going back returns to the same place
@@ -42,23 +42,24 @@ A new idea of this library, not seen in a product yet. In other lists every prod
 - "Just too big" allows 3 cm for table lamps and 5 cm for floor lamps
 - Drawn from the real height and width of each product. One without measurements is left out and counted: "2 without sizes"
 - Offer it as a view of the normal grid, called "By size"
+- Field and slider follow each other. An empty field means any size. A single digit waits a moment, because it is often the start of two
 
 ## States
 
 - Default: all products
 - My space: 42 by 26 cm, dashed boxes and what is just too big
 - Floor: floor lamps beside a person
-- Nothing fits: names the smallest product and its size
+- Nothing fits: names the lowest product and the narrowest one, each with its size
 
 ## Keyboard
 
-- Arrow keys on a slider: one centimetre; Page Up and Page Down: larger steps
+- Digits in the field: the size at once. Arrow keys on a slider: one centimetre; Page Up and Page Down: larger steps
 - Tab: from product to product, from small to large
 - Enter: open
 
 ## On a phone
 
-Three products on a shelf, at a smaller scale that is again the same for all. The two sliders stand side by side, the known objects under them.
+Three products on a shelf, at a smaller scale that is again the same for all. The two sizes stand side by side, each with its field and slider: a slider this short is not exact to the centimetre, the known objects under them.
 
 ## Accessibility
 
@@ -86,3 +87,11 @@ Three products on a shelf, at a smaller scale that is again the same for all. Th
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md): One product per row, the same facts in columns. Tick a few to compare them.
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+
+## Tested by agents, not by people
+
+- Feel: The only one that answers "what fits in 32 cm?" exactly, and you see how much room is left.
+- Reached 10 of 10 goals, 3 presses on average, ease 4.7 of 7
+- Easy: Typing 32 left the 10 lamps that fit, each inside a dashed box of the space; The shelf "Just too big" shows what misses by 3 cm or less; A lamp next to a wine bottle needs no figures to judge its size
+- Hard: Light is not shown, so comparing two means opening both; Small lamps are drawn small, and white ones have little detail on the pale shelf; On a phone two or three lamps fit a shelf, so 48 lamps are a long page
+- Verdict: ship

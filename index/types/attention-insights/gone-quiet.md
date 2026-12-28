@@ -86,3 +86,4 @@ Only the list, with the dots under the name. A press opens the message as a shee
 - [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md): Each card names one thing to do, why, and a button that does it.
 - [Suggestion on the record](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/on-the-record.md): The suggestion sits on the customer’s own page, next to the facts it is based on.
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
+- [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.

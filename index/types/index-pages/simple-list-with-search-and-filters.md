@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Small products, lists under a few hundred, and people who come rarely
 - Avoid when: A team sets the same filter every morning, or has to compare figures down a column
 - Gains: Understood at first sight; The rows of the desk are nearly the rows of the phone: one layout to build and keep; First thing to build: tabs, figures or a preview can be added later without moving anything
-- Costs: The same filter is set by hand again and again; No column heads, so sorting hides in a menu and totals are harder to compare; No ticks: one record is changed at a time; Fewer facts in a row than a table shows
+- Costs: The same filter is set by hand again and again; No column heads, so sorting hides in a menu and totals are harder to compare; No ticks: giving six orders to somebody else took 22 presses, against 4 with a saved view and ticks; Fewer facts in a row than a table shows
 - Seen in: GitHub issue lists
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/simple-list-with-search-and-filters.html (add `?state=filtered`, `?state=no-match`, `?state=first-use`, `?state=load-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/simple-list-with-search-and-filters-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
-- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
+- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away. After "Tidy up" the focus is on the first row.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.

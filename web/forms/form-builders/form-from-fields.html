@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form builder: choose existing fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The frame every option shares: name and state at the left, preview and publish at the right */
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 11px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar__name { flex: 1 1 180px; min-width: 0; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .probs { width: 340px; max-width: calc(100vw - 16px); margin: 0; padding: 4px; list-style: none; } .probs button { display: grid; gap: 1px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { background: var(--wash-1); } .probs small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  /* An answer field as people see it. In the builder it is inert: a picture of the field, not a field */
+  .ans { display: block; min-width: 0; } .ans .ui-choices { gap: 10px; margin: 0; } .ans[inert] .ui-input { color: var(--text-muted); } .ans .ui-choice > span { min-width: 0; overflow-wrap: anywhere; }
+  .cond { display: grid; gap: 8px; } .cond__row { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .grip { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:hover { background: var(--wash-2); color: var(--text); } .grip:active { cursor: grabbing; }
+  .drop-line { position: fixed; z-index: 40; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+  .is-moving { outline: 2px dashed var(--line-field); outline-offset: -2px; border-radius: var(--r-lg); }
+  .pv { width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 0 12px; display: grid; gap: 24px; } .pv.is-phone { max-width: 340px; } .pv h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .pv h4 { margin: 8px 0 -8px; font-size: var(--fs-16); line-height: 24px; } .pv p { margin: 0; } .pv [hidden] { display: none !important; }
+  .pv-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .ui-menu__item > .pic { flex: none; display: flex; color: var(--text-muted); }
+  @media (max-width: 860px) { .bar { padding: 10px 16px; } }
+  @media (max-width: 480px) { .wide-only, #see .ui-icon { display: none; } }
+  @media (max-width: 640px) { .grip { width: 40px; height: 44px; } .pv-size { display: none !important; } }
+  .frame { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; }
+  .way { display: none; }
+  .two { grid-row: 3; display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 0; }
+  .fields { min-height: 0; overflow: auto; padding: 16px 0 24px; border-right: 1px solid var(--line); background: var(--surface); }
+  .fields__top { display: grid; gap: 12px; padding: 0 20px 8px; } .fields__top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .fl { margin: 0; padding: 0 12px; list-style: none; } .fl .ui-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 5px 8px; border-radius: var(--r-md); } .fl .ui-choice:hover { background: var(--wash-1); } .fl .ui-icon { color: var(--text-muted); } .fl small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .fl .is-bad small { color: var(--bad); } .fl .ui-choice > span { overflow-wrap: anywhere; }
+  .no { margin: 12px 12px 0; } .no summary { padding: 8px; border-radius: var(--r-md); cursor: pointer; font-weight: var(--fw-medium); } .no summary:hover { background: var(--wash-1); } .no ul { margin: 0; padding: 0; list-style: none; } .no li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 6px 8px; } .no li .ui-icon { margin-top: 1px; color: var(--text-muted); } .no small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .stage { min-height: 0; overflow: auto; padding: 16px 24px 64px; background: var(--bg); } .stage__in { max-width: 640px; margin: 0 auto; } .stage .ui-tabs { margin-bottom: 16px; }
+  .paper { padding: 22px 24px 26px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bare { width: calc(100% + 16px); margin: 0 -8px; padding: 3px 7px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; resize: none; field-sizing: content; } .bare:hover { border-color: var(--line-press); } .bare:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .bare::placeholder { color: var(--text-muted); } .bare--t { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .qs { margin: 12px 0 0; padding: 0; list-style: none; } .q { position: relative; padding: 10px 0 12px; scroll-margin: 60px; } .q__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; margin-bottom: 4px; } .q__top .bare { width: 100%; margin: 0 0 0 -8px; font-weight: var(--fw-medium); } .q__acts { display: flex; align-items: center; } .q__acts .ui-btn { color: var(--text-muted); } .q__acts [data-req] { font-weight: var(--fw-regular); }
+  .q__to { display: flex; gap: 6px; align-items: center; margin: 6px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .q.is-new { animation: arrive 1.2s var(--ease-out); } @keyframes arrive { from { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); } }
+  .rec { width: 100%; } .rec dl { margin: 0; } .rec .r { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .rec dt { color: var(--text-muted); } .rec dd { margin: 0; overflow-wrap: anywhere; } .rec dd small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rec .is-bad dd small { color: var(--bad); }
+  .rec h3 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; } .rec > p { margin: 0 0 12px; color: var(--text-muted); } .rec .ui-field { margin-top: 20px; }
+  .new { display: grid; gap: 14px; width: 340px; max-width: 100%; } .new h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .q__acts [data-req][aria-pressed="true"]:not(:hover) { background: none; } .q__acts [data-req][aria-pressed="true"] { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .way { grid-row: 2; display: flex; padding: 10px 16px; border-bottom: 1px solid var(--line); } .way .ui-segment { flex: 1; } .way .ui-segment button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .fields { border: 0; } .stage { padding: 12px 12px 48px; } .stage .ui-tabs { display: none; } .frame[data-see=fields] .stage, .frame:not([data-see=fields]) .fields { display: none; } .paper { padding: 16px; } .fl .ui-choice { min-height: 52px; } .no summary { min-height: 44px; } .new { width: 100%; } .rec .r { grid-template-columns: minmax(0, 1fr) auto; } .rec dt { grid-column: 1 / -1; font-size: var(--fs-13); } .q__top { grid-template-columns: minmax(0, 1fr); gap: 0; } .q__acts { margin-left: -10px; } }
+</style>
+</head>
+<body>
+<main class="frame" id="frame" data-see="form">
+  <header class="bar"><div class="bar__name"><h1 id="fname"></h1><p id="saved" role="status"></p></div>
+    <div class="bar__acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="probs" data-ui-popover="problist" data-ui-align="end" hidden><i data-ui-icon="alert"></i><span></span></button><button class="ui-btn" id="see"><i data-ui-icon="eye"></i>Preview</button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></div></header>
+  <div class="way"><span class="ui-segment" role="group" aria-label="Show" id="way"><button data-value="fields" aria-pressed="false">Fields</button><button data-value="form" aria-pressed="true">Form</button><button data-value="record" aria-pressed="false">Customer</button></span></div>
+  <div class="two">
+    <section class="fields" aria-label="Customer fields"><div class="fields__top"><h2>Customer fields</h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="seek" placeholder="Find a field" aria-label="Find a field"></div></div><ul class="fl" id="fl"></ul><p class="ui-small ui-muted" id="none" style="padding:4px 20px" hidden></p><div style="padding:8px 20px 0"><button class="ui-btn" id="add" data-ui-popover="newf"><i data-ui-icon="plus"></i>New field</button></div><details class="no" id="no"><summary></summary><ul></ul></details></section>
+    <section class="stage" id="stage" aria-label="Form and result"><div class="stage__in"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="p-form" id="t-form" data-value="form">Form</button><button class="ui-tab" role="tab" aria-controls="p-rec" id="t-rec" data-value="record">Customer it creates</button></div>
+      <div id="p-form"><article class="paper"><textarea class="bare bare--t" id="title" rows="1" aria-label="Form title"></textarea><textarea class="bare" id="intro" rows="1" aria-label="Introduction" placeholder="Add a short introduction"></textarea><ol class="qs" id="qs" aria-label="Questions"></ol></article></div><div id="p-rec"><article class="paper rec" id="rec"></article></div></div></section>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="newf" popover aria-label="New customer field"><form class="new" id="newform" novalidate><h2>New customer field</h2><div class="ui-field"><label class="ui-label" for="n-name">Name</label><input class="ui-input" id="n-name" autocomplete="off"><p class="ui-error" id="n-err" hidden></p></div><div class="ui-field"><label class="ui-label" for="n-type">Kind of answer</label><span class="ui-select"><select id="n-type"></select></span></div><div class="ui-field" id="n-ow"><label class="ui-label" for="n-opts">Options</label><textarea class="ui-textarea" id="n-opts" rows="3"></textarea><p class="ui-help">One on each line.</p></div><p class="ui-small ui-muted" style="margin:0">It is added to all 1,318 customers, empty, and to this form.</p><div class="ui-row"><button class="ui-btn ui-btn--primary">Add field</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div></form></div>
+<div class="ui-popover ui-popover--flush" id="problist" popover aria-label="To fix"><ul class="probs" id="problems"></ul></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="preview" aria-labelledby="pv-t"><div class="ui-dialog__head pv-head"><h2 class="ui-dialog__title" id="pv-t">Preview</h2><span class="ui-segment pv-size" role="group" aria-label="Screen size" id="pv-size"><button type="button" aria-pressed="true" data-value="wide">Computer</button><button type="button" aria-pressed="false" data-value="phone">Phone</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close preview"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pv-b"></div></dialog>
+<script>
+/* ---- The same form in every option: questions, answer fields, conditions, problems, preview ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const T = {
+  short: ['Short answer', svg('<path d="M3 8h14M3 12h8"/>')], long: ['Long answer', svg('<path d="M3 5h14M3 8.5h14M3 12h14M3 15.5h8"/>')],
+  one: ['Single choice', svg('<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/>')], many: ['Checkboxes', svg('<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 10.2l2.1 2.1L13.2 8"/>')], drop: ['Dropdown', svg('<rect x="2.5" y="5" width="15" height="10" rx="2.5"/><path d="M11 9l1.8 1.8L14.6 9"/>')], yes: ['Yes or no', svg('<rect x="2.5" y="6" width="15" height="8" rx="4"/><circle cx="13.5" cy="10" r="2" fill="currentColor"/>')],
+  email: ['Email', icon('mail')], phone: ['Phone number', icon('phone')], number: ['Number', icon('hash')], date: ['Date', icon('calendar')], file: ['File upload', icon('paperclip')], head: ['Heading', icon('heading')],
+};
+const LISTS = ['one', 'many', 'drop'], PICKS = ['one', 'drop', 'yes', 'many'], isList = (q) => LISTS.includes(q.type), optsOf = (q) => (q.type === 'yes' ? ['Yes', 'No'] : q.opts);
+let uid = 0; const Q = (type, label, o = {}) => ({ id: o.id ?? `q${++uid}`, type, label, help: '', req: false, opts: LISTS.includes(type) ? ['Option 1', 'Option 2'] : [], when: null, half: false, n: 0, ...o });
+const enquiry = () => ({ title: 'Project enquiry', intro: 'Tell us what you need and we will reply within one working day.', button: 'Send enquiry', live: true, answers: 214, qs: [
+  Q('short', 'Full name', { id: 'name', req: true, n: 214, half: true }), Q('email', 'Work email', { id: 'email', req: true, n: 214, half: true }),
+  Q('one', 'What do you need help with?', { id: 'need', req: true, n: 214, opts: ['A new website', 'An online shop', 'Branding', 'Support for an existing site'] }),
+  Q('drop', 'What is your budget?', { id: 'budget', n: 169, opts: ['Under $5,000', '$5,000 to $20,000', 'Over $20,000', 'Not sure yet'], when: { q: 'need', op: 'not', v: 'Support for an existing site' } }),
+  Q('date', 'When would you like to start?', { id: 'start', n: 151 }), Q('long', 'Tell us about the project', { id: 'about', n: 203 }), Q('short', 'Company', { id: 'company', n: 187, half: true }), Q('phone', 'Phone', { id: 'phone', n: 142, half: true }), Q('file', 'Attach a brief', { id: 'brief', n: 38, help: 'PDF or Word, up to 20 MB.' })] });
+const blankForm = () => ({ title: 'Untitled form', intro: '', button: 'Send', live: false, answers: 0, qs: [] });
+const nameOf = (q) => q.label.trim() || `${T[q.type][0]} without a question`;
+
+/* what a question looks like to the person who answers it */
+function answer(q, p = 'x', live = false) {
+  const id = `${p}-${q.id}`, lab = live ? `id="${id}"${q.help ? ` aria-describedby="${id}-h"` : ''}` : `aria-label="${esc(nameOf(q))}"`, o = optsOf(q);
+  const box = { short: `<input class="ui-input" ${lab} autocomplete="off">`, long: `<textarea class="ui-textarea" ${lab} rows="3"></textarea>`, email: `<input class="ui-input" type="email" ${lab} placeholder="you@company.example" autocomplete="off">`, phone: `<input class="ui-input" type="tel" ${lab} autocomplete="off">`, number: `<input class="ui-input" inputmode="decimal" ${lab} autocomplete="off">`,
+    date: live ? `<div class="ui-control" data-ui-date><input class="ui-input" ${lab}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>` : `<div class="ui-control"><input class="ui-input" ${lab} placeholder="Day, month, year"><span class="ui-control__affix">${icon('calendar')}</span></div>`,
+    file: `<label class="ui-drop ui-drop--sm">${icon('upload')}<b>Choose a file</b><input type="file" aria-label="${esc(nameOf(q))}"></label>`, drop: `<span class="ui-select"><select ${lab}><option value="">Choose one</option>${o.map((v) => `<option>${esc(v)}</option>`).join('')}</select></span>` }[q.type];
+  if (box) return box; if (q.type === 'head') return '';
+  const kind = q.type === 'many' ? 'check' : 'radio'; return `<div class="ui-choices" role="${kind === 'radio' ? 'radiogroup' : 'group'}" aria-label="${esc(nameOf(q))}">${o.map((v) => `<label class="ui-choice"><input class="ui-${kind}" type="${kind === 'check' ? 'checkbox' : 'radio'}" name="${id}" value="${esc(v)}"><span>${esc(v) || '<span class="ui-muted">Empty option</span>'}</span></label>`).join('')}</div>`;
+}
+const shownWhen = (q, qs) => { const s = q.when && qs.find((x) => x.id === q.when.q); return !q.when ? '' : !s ? 'Depends on a question that is gone' : `Shown when “${nameOf(s)}” ${q.when.op === 'not' ? 'is not' : 'is'} “${q.when.v}”`; };
+
+/* a first guess at the kind of answer, from the words of the question */
+function guess(label) {
+  const s = label.toLowerCase(); for (const [re, t] of [[/^when\b/, 'date'], [/e-?mail/, 'email'], [/phone|mobile|call you/, 'phone'], [/\b(date|when|birthday|start|deadline|day)\b/, 'date'], [/attach|upload|file|photo|brief\b|\bcv\b|resume/, 'file'], [/how many|how much|number of|quantity|amount/, 'number'], [/tell us|describe|details|comments?|message|anything else|notes?\b|why\b/, 'long'], [/^(are|is|do|does|have|has|can|could|will|would|did|may) (you|your|we|this|there)\b/, 'yes'], [/which of|select all|all that apply/, 'many'], [/^(which|what kind|what type|choose)/, 'one']]) if (re.test(s)) return t; return 'short';
+}
+/* what would go wrong for somebody who fills it in */
+function problems(F) {
+  const out = []; F.qs.forEach((q, i) => {
+    if (!q.label.trim()) out.push([q, 'Question has no text']);
+    if (isList(q)) { const o = q.opts.map((x) => x.trim()), full = o.filter(Boolean); if (full.length < 2) out.push([q, 'Needs at least two options']); else if (full.length < o.length) out.push([q, 'One option is empty']); const twice = full.find((x, k) => full.indexOf(x) !== k); if (twice) out.push([q, `“${twice}” is there twice`]); }
+    if (q.when) { const k = F.qs.findIndex((x) => x.id === q.when.q), s = F.qs[k]; if (!s) out.push([q, 'Depends on a question that is gone']); else if (k > i) out.push([q, `Depends on “${nameOf(s)}”, which comes later`]); else if (!optsOf(s).includes(q.when.v)) out.push([q, `Depends on “${q.when.v}”, which is no longer an answer`]); }
+  }); if (!F.qs.some((q) => q.type !== 'head')) out.push([null, 'The form has no questions yet']); return out;
+}
+/* changing the kind of a question that people have answered */
+const TEXTY = ['short', 'long', 'email', 'phone', 'number'];
+const clash = (q, from) => (!q.n || from === q.type || (['short', 'long'].includes(q.type) && from !== 'file') || (['one', 'drop'].includes(from) && LISTS.includes(q.type)) || (from === 'many' && q.type === 'many') ? '' : TEXTY.includes(from) ? `${q.n} people already typed an answer here. Those stay in your results as text.` : `${q.n} people already answered with “${T[from][0].toLowerCase()}”. Those answers stay in your results as they were.`);
+
+/* the condition editor: a question before this one, is or is not, one of its answers */
+const sources = (q, F) => F.qs.slice(0, F.qs.indexOf(q)).filter((x) => PICKS.includes(x.type));
+function condition(q, F, p = 'c') {
+  const from = sources(q, F), s = F.qs.find((x) => x.id === q.when?.q);
+  if (!from.length) return '<p class="ui-help">Add a choice or yes-or-no question before this one first. A condition depends on its answer.</p>';
+  return `<div class="cond" data-cond="${q.id}"><div class="cond__row"><span class="ui-select"><select data-when="q" id="${p}-q" aria-label="Question it depends on"><option value="">Choose a question</option>${from.map((x) => `<option value="${x.id}"${x === s ? ' selected' : ''}>${esc(nameOf(x))}</option>`).join('')}</select></span>
+    <span class="ui-select"><select data-when="op" id="${p}-op" aria-label="Is or is not"><option value="is"${q.when?.op === 'is' ? ' selected' : ''}>is</option><option value="not"${q.when?.op === 'not' ? ' selected' : ''}>is not</option></select></span>
+    <span class="ui-select"><select data-when="v" id="${p}-v" aria-label="Answer"${s ? '' : ' disabled'}>${s ? `${optsOf(s).includes(q.when.v) ? '' : `<option value="${esc(q.when.v)}" selected>${esc(q.when.v)} (gone)</option>`}${optsOf(s).map((v) => `<option${v === q.when.v ? ' selected' : ''}>${esc(v)}</option>`).join('')}` : '<option>Answer</option>'}</select></span></div></div>`;
+}
+function setWhen(q, F, box) {
+  const id = $('[data-when=q]', box).value, s = F.qs.find((x) => x.id === id); if (!s) { q.when = null; return; }
+  const v = $('[data-when=v]', box).value, o = optsOf(s); q.when = { q: id, op: $('[data-when=op]', box).value, v: q.when?.q === id ? v : o[0] ?? '' };
+}
+
+/* the preview is the real form: it checks answers, follows conditions and says thank you */
+function preview(F, at) {
+  const box = $('#pv-b'), qs = F.qs, start = () => {
+    box.innerHTML = `<form class="pv${$('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true' ? ' is-phone' : ''}" novalidate><div class="ui-stack ui-stack--sm"><h3>${esc(F.title)}</h3>${F.intro ? `<p class="ui-muted">${esc(F.intro)}</p>` : ''}</div>${qs.map((q) => (q.type === 'head' ? `<h4 data-q="${q.id}">${esc(q.label)}</h4>` : `<div class="ui-field" data-q="${q.id}"><label class="ui-label" ${['one', 'many', 'yes', 'file'].includes(q.type) ? '' : `for="pv-${q.id}"`}>${esc(nameOf(q))}${q.req ? '' : ' <span class="ui-label__hint">Optional</span>'}</label>${answer(q, 'pv', true)}${q.help ? `<p class="ui-help" id="pv-${q.id}-h">${esc(q.help)}</p>` : ''}<p class="ui-error" hidden></p></div>`)).join('')}${qs.length ? `<div><button class="ui-btn ui-btn--primary ui-btn--lg">${esc(F.button)}</button></div>` : '<p class="ui-muted">Nothing to fill in yet.</p>'}</form>`; ui.enhance(box); follow();
+  };
+  const value = (q) => { const el = $(`[data-q="${q.id}"]`, box); return ['one', 'yes', 'many'].includes(q.type) ? $$('input:checked', el).map((x) => x.value) : [$('input, select, textarea', el)?.value ?? ''].filter(Boolean); };
+  const follow = () => { const on = {}; qs.forEach((q) => { const s = q.when && qs.find((x) => x.id === q.when.q); on[q.id] = !q.when || !s || (on[s.id] && value(s).length > 0 && (value(s).includes(q.when.v) === (q.when.op !== 'not'))); $(`[data-q="${q.id}"]`, box).hidden = !on[q.id]; }); return on; };
+  const wrong = (q) => { const v = value(q)[0]; return !v ? (q.req ? (isList(q) || q.type === 'yes' ? 'Choose an answer.' : `Enter ${/^(your|the|an?)\b/i.test(q.label) ? '' : 'your '}${q.type === 'email' ? 'email address' : q.label.toLowerCase().replace(/\?$/, '')}.`) : '') : q.type === 'email' && !/^\S+@\S+\.\S+$/.test(v) ? 'Enter a full email address, such as name@company.example.' : ''; };
+  box.oninput = box.onchange = () => $('form', box) && follow();
+  box.onsubmit = (e) => { e.preventDefault(); const on = follow(); let first; qs.filter((q) => q.type !== 'head').forEach((q) => { const el = $(`[data-q="${q.id}"]`, box), m = on[q.id] ? wrong(q) : '', p = $('.ui-error', el); p.hidden = !m; p.innerHTML = m ? `${icon('alert', 'sm')}<span>${esc(m)}</span>` : ''; const f = $('input, select, textarea', el); f?.toggleAttribute('aria-invalid', false); if (m) { f.setAttribute('aria-invalid', 'true'); first ??= f; } });
+    if (first) return first.focus(); box.innerHTML = `<div class="ui-empty">${icon('check-circle')}<h3>${esc(F.thanks ?? 'Thank you, we have your enquiry')}</h3><p>This was a preview. Nothing was sent or saved.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="pv-again">Fill it in again</button></div></div>`; $('#pv-again').onclick = () => { start(); $('input', box)?.focus(); }; $('#pv-again').focus(); };
+  $('#pv-size').onclick = () => queueMicrotask(() => $('form', box)?.classList.toggle('is-phone', $('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true'));
+  start(); ui.open('preview', at);
+}
+
+/* dragging in a list: a line shows where it will land; Escape puts it back. The caller draws the result */
+function dragList(list, item, done, stage = null) {
+  let d = null; const line = document.createElement('div'); line.className = 'drop-line'; line.hidden = true; document.body.append(line);
+  const rows = () => $$(item, list), stop = (drop) => { if (!d) return; const { el, to, on } = d; el.classList.remove('is-moving'); line.hidden = true; d = null; if (drop && on) { const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true)); done(el.dataset.id, to); } };
+  const spot = (y) => { const r = rows(); let i = r.findIndex((x) => { const b = x.getBoundingClientRect(); return y < b.top + b.height / 2; }); if (i < 0) i = r.length; return i; };
+  const mark = (i) => { const r = rows(), b = (r[i] ?? r.at(-1) ?? list).getBoundingClientRect(); Object.assign(line.style, { left: `${b.left}px`, width: `${b.width}px`, top: `${(r[i] ? b.top - 2 : b.bottom) - 1}px` }); line.hidden = false; };
+  list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || !list.contains(g) || e.button) return; d = { el: g.closest(item), y: e.clientY, on: false, to: 0, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; if (!d.on && Math.abs(e.clientY - d.y) < 5) return; if (!d.on) { d.on = true; d.el.classList.add('is-moving'); } d.to = spot(e.clientY); mark(d.to); const s = stage ?? document.scrollingElement, b = stage ? stage.getBoundingClientRect() : { top: 0, bottom: innerHeight }; if (e.clientY < b.top + 48) s.scrollBy(0, -12); if (e.clientY > b.bottom - 48) s.scrollBy(0, 12); });
+  addEventListener('pointerup', () => stop(true)); addEventListener('pointercancel', () => stop(false)); addEventListener('keydown', (e) => e.key === 'Escape' && d && stop(false), true);
+  return { spot, mark, clear: () => { line.hidden = true; } };
+}
+const moveTo = (F, id, to) => { const i = F.qs.findIndex((q) => q.id === id), [q] = F.qs.splice(i, 1); F.qs.splice(to > i ? to - 1 : to, 0, q); return i !== F.qs.indexOf(q); };
+
+/* ---- one form being edited: undo, what is not published yet, publish. An option gives redraw() and goTo(id) ---- */
+let F, past = [], pub = '';
+const core = () => JSON.stringify([F.title, F.intro, F.button, F.qs, F.fixed, F.known, F.paths]);
+const keep = () => { past.push(JSON.stringify(F)); if (past.length > 80) past.shift(); };
+function bar() {
+  const bad = problems(F), diff = core() !== pub; $('#fname').textContent = F.title || 'Untitled form';
+  $('#saved').textContent = !F.live ? 'Draft, only you can see it' : diff ? `Live, ${F.answers} answers. Your changes are not published yet` : `Live, ${F.answers} answers`;
+  $('#pub').textContent = F.live ? 'Publish changes' : 'Publish'; $('#pub').disabled = F.live && !diff; $('#undo').disabled = !past.length;
+  $('#probs').hidden = !bad.length; $('#probs span').innerHTML = `${bad.length}<span class="wide-only"> to fix</span>`; $('#probs').setAttribute('aria-label', `${bad.length} to fix`); $('#problems').innerHTML = bad.map(([q, t]) => `<li><button data-fix="${q?.id ?? ''}">${esc(t)}<small>${q ? esc(nameOf(q)) : ''}</small></button></li>`).join('');
+}
+function load(form) { F = form; past = []; pub = F.live ? core() : ''; }
+const back = () => { if (!past.length) return; ui.toast.clear(); F = JSON.parse(past.pop()); redraw(); bar(); ui.say('Undone'); };
+$('#undo').onclick = back; addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea, select, dialog, [contenteditable]')) { e.preventDefault(); back(); } });
+$('#see').onclick = (e) => preview(F, e.currentTarget);
+$('#problems').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; ui.hide($('#problist')); goTo(b.dataset.fix); };
+$('#pub').onclick = () => { const bad = problems(F); if (bad.length) { ui.toast(`Fix ${bad.length === 1 ? 'one problem' : `${bad.length} problems`} first: ${bad[0][1].charAt(0).toLowerCase()}${bad[0][1].slice(1)}.`, { kind: 'warn' }); goTo(bad[0][0]?.id ?? ''); return; } const was = F.live; F.live = true; pub = core(); bar(); ui.toast(was ? 'Published. People see the new version from now on.' : 'Published. Share the link to start collecting answers.', { kind: 'good' }); $('#see').focus(); };
+const gone = (q) => ui.toast(`“${nameOf(q)}” removed.${q.n ? ` Its ${q.n} answers stay in your results.` : ''}`, { action: 'Undo', onAction: back, ms: 10000 });
+
+/* ---- this option: switch on the fields you already keep. Each answer goes into its own field on a new customer ---- */
+const FIELDS = [
+  ['name', 'Full name', 'short', { must: true }], ['email', 'Email', 'email', { ask: 'Work email' }], ['service', 'Service', 'one', { ask: 'What do you need help with?', opts: ['A new website', 'An online shop', 'Branding', 'Support for an existing site'] }], ['budget', 'Budget', 'drop', { ask: 'What is your budget?', opts: ['Under $5,000', '$5,000 to $20,000', 'Over $20,000', 'Not sure yet'] }],
+  ['start', 'Start date', 'date', { ask: 'When would you like to start?' }], ['notes', 'Project notes', 'long', { ask: 'Tell us about the project' }], ['company', 'Company', 'short'], ['phone', 'Phone', 'phone'], ['country', 'Country', 'drop', { must: true, ask: 'Which country are you in?', opts: ['Australia', 'New Zealand', 'Singapore', 'United Kingdom'] }], ['files', 'Files', 'file', { ask: 'Attach a brief' }],
+  ['source', 'Lead source', 'drop', { ask: 'How did you hear about us?', opts: ['Search', 'A friend', 'Social media', 'An event'] }], ['site', 'Website', 'short', { ask: 'Your website address' }], ['size', 'Team size', 'number', { ask: 'How many people work there?' }], ['news', 'Gets the newsletter', 'yes', { ask: 'Would you like our newsletter?' }], ['stage', 'Stage', 'one', { opts: ['Lead', 'Talking', 'Customer'], team: true }], ['owner', 'Owner', 'drop', { opts: ['Priya Raghunathan', 'Malik Osei', 'Imogen Kerr'], team: true }],
+].map(([id, name, type, o = {}]) => ({ id, name, type, opts: [], ask: name, ...o }));
+const NOT = [['Customer number', 'hash', 'Made automatically'], ['Total spent', 'cash', 'Worked out from invoices'], ['Credit limit', 'lock', 'Only your team may see it'], ['Internal notes', 'lock', 'Only your team may see it']];
+const field = (id) => FIELDS.concat(F.own ?? []).find((f) => f.id === id), all = () => FIELDS.concat(F.own ?? []), on = (id) => F.qs.find((q) => q.field === id), narrow = matchMedia('(max-width: 860px)');
+const ask = (f, o = {}) => Q(f.type, f.ask, { id: f.id, field: f.id, opts: [...f.opts], req: !!f.must, ...o });
+const make = () => ({ ...enquiry(), fixed: { stage: 'Lead' }, known: 'update', own: [], qs: ['name', 'email', 'service', 'budget', 'start', 'notes', 'company', 'country'].map((id) => ask(field0(id), { req: ['name', 'email', 'service', 'country'].includes(id), n: 214 })) }), field0 = (id) => FIELDS.find((f) => f.id === id);
+/* a field every customer must have, that is neither asked nor set */
+const missing = () => all().filter((f) => f.must && !on(f.id) && !F.fixed[f.id]), simple = problems; problems = (x) => [...missing().map((f) => [{ id: `must-${f.id}`, type: f.type, label: f.name }, 'Every customer needs this, and the form does not ask it']), ...simple(x).map(([q, t]) => [q, q ? t : 'No fields are switched on yet'])];
+
+let tab = 'form', fresh = null;
+function draw() {
+  const q = $('#seek').value.trim(), mis = missing(), show = all().filter((f) => ui.matches(`${f.name} ${f.ask}`, q));
+  $('#fl').innerHTML = show.map((f) => { const m = mis.includes(f), x = on(f.id); return `<li class="${m ? 'is-bad' : ''}"><label class="ui-choice">${T[f.type][1]}<span>${esc(f.name)}${m ? '<small>Needed for every customer</small>' : F.fixed[f.id] && !x ? `<small>Always “${esc(F.fixed[f.id])}”</small>` : ''}</span><input class="ui-switch" type="checkbox" role="switch" data-field="${f.id}" aria-label="Ask for ${esc(f.name)}"${x ? ' checked' : ''}></label></li>`; }).join('');
+  $('#none').hidden = !!show.length; $('#none').textContent = `No customer field called “${q}”.`; const no = NOT.filter(([n]) => ui.matches(n, q)); $('#no').hidden = !no.length; $('#no summary').textContent = `${no.length} fields nobody can fill in`; $('#no ul').innerHTML = no.map(([n, i, w]) => `<li>${icon(i)}<span>${n}<small>${w}</small></span></li>`).join('');
+}
+function form() {
+  if ($('#title').value !== F.title) $('#title').value = F.title; if ($('#intro').value !== F.intro) $('#intro').value = F.intro;
+  $('#qs').innerHTML = F.qs.map((q, i) => { const f = field(q.field); return `<li class="q${fresh === q.id ? ' is-new' : ''}" data-id="${q.id}"><div class="q__top"><textarea class="bare" rows="1" data-label aria-label="Question for ${esc(f.name)}">${esc(q.label)}</textarea><span class="q__acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-req aria-pressed="${q.req}" aria-label="Required: ${esc(f.name)}">${q.req ? 'Required' : 'Optional'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-mv="-1" aria-label="Move ${esc(f.name)} up"${i ? '' : ' disabled'}>${icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-mv="1" aria-label="Move ${esc(f.name)} down"${i < F.qs.length - 1 ? '' : ' disabled'}>${icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off aria-label="Take ${esc(f.name)} off the form">${icon('x', 'sm')}</button></span></div><div class="ans" inert>${answer(q)}</div><p class="q__to">${icon('arrow-right', 'sm')}Goes into ${esc(f.name)}</p></li>`; }).join('') || `<li class="ui-empty"><h3>No questions yet</h3><p>Switch on the fields you want to ask for.</p>${narrow.matches ? '<div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-choose>Choose fields</button></div>' : ''}</li>`; fresh = null;
+}
+function record() {
+  const mis = missing(), rows = all().filter((f) => on(f.id) || F.fixed[f.id] || f.must || f.team || f.id === setting);
+  $('#rec').innerHTML = `<h3>New customer</h3><p>What is filled in when somebody sends this form.</p><dl>${rows.map((f) => { const q = on(f.id), v = F.fixed[f.id], bad = mis.includes(f); return `<div class="r${bad ? ' is-bad' : ''}" data-r="${f.id}"><dt>${esc(f.name)}</dt><dd>${setting === f.id ? `<span class="ui-select"><select id="setv" aria-label="${esc(f.name)} is always"><option value="">Choose a value</option>${optsOf(f).map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>` : q ? `Their answer<small>${esc(q.label)}</small>` : v ? `${esc(v)}<small>Always the same</small>` : bad ? 'Nothing yet<small>Every customer needs this</small>' : '<span class="ui-muted">Stays empty</span>'}</dd>${q || setting === f.id ? '<span></span>' : `<span class="ui-row">${bad ? `<button class="ui-btn ui-btn--sm" data-ask="${f.id}">Ask for it</button>` : ''}${f.opts.length ? `<button class="ui-btn ui-btn--sm" data-set="${f.id}" aria-label="${v ? 'Change' : 'Set'} ${esc(f.name)}">${v ? 'Change' : 'Set a value'}</button>` : ''}</span>`}</div>`; }).join('')}</dl><div class="ui-field"><label class="ui-label" for="known">When the email belongs to a customer already</label><span class="ui-select"><select id="known"><option value="update"${F.known === 'update' ? ' selected' : ''}>Add the answers to that customer</option><option value="new"${F.known === 'new' ? ' selected' : ''}>Make a second customer</option></select></span><p class="ui-help">${F.known === 'update' ? 'Only empty fields are filled in. Nothing is overwritten.' : 'You may get the same customer twice.'}</p></div>`;
+}
+let setting = null; const redraw = () => { draw(); form(); record(); };
+const see = (v) => { $('#frame').dataset.see = v; $$('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); if (v !== 'fields') { tab = v; $(v === 'form' ? '#t-form' : '#t-rec').getAttribute('aria-selected') !== 'true' && $(v === 'form' ? '#t-form' : '#t-rec').click(); } };
+$('#way').addEventListener('ui:change', (e) => see(e.detail.value)); $('.stage .ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; if (!narrow.matches || $('#frame').dataset.see !== 'fields') { $('#frame').dataset.see = tab; $$('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tab)); } });
+const goTo = (id) => { if (id.startsWith?.('must-')) { see('record'); $(`[data-r="${id.slice(5)}"] button`)?.focus(); return; } if (!id) { see('fields'); $('#fl input').focus(); return; } see('form'); const t = $(`.q[data-id="${id}"] [data-label]`); t.focus(); t.closest('.q').scrollIntoView({ block: 'center' }); };
+/* where a field lands: in the order of the customer page, after the last one before it */
+function turn(id, yes) { ui.toast.clear(); keep(); const f = field(id); if (yes) { const order = all().map((x) => x.id), k = order.indexOf(id); let i = F.qs.findIndex((q) => order.indexOf(q.field) > k); if (i < 0) i = F.qs.length; F.qs.splice(i, 0, ask(f)); fresh = id; ui.say(`${f.name} is question ${i + 1}`); } else { const q = on(id); F.qs.splice(F.qs.indexOf(q), 1); if (f.must && !F.fixed[id]) ui.toast(`Every customer needs ${f.name.toLowerCase()}. Ask for it, or set a value.`, { kind: 'warn', action: 'Set a value', onAction: () => { see('record'); setting = f.opts.length ? id : null; record(); ($('#setv') ?? $(`[data-r="${id}"] button`))?.focus(); }, ms: 10000 }); else ui.toast(`${f.name} is off the form. The field and its answers stay on your customers.`, { action: 'Undo', onAction: back }); } redraw(); bar(); if (yes && !narrow.matches) { if (tab !== 'form') see('form'); $(`.q[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' }); } }
+$('#seek').oninput = draw; $('#fl').addEventListener('change', (e) => { const id = e.target.dataset.field; turn(id, e.target.checked); $(`[data-field="${id}"]`)?.focus({ preventScroll: true }); });
+document.addEventListener('focusin', (e) => { if (e.target.matches('textarea')) e.target.kept = false; }); const once = (el) => { if (!el.kept) { ui.toast.clear(); keep(); el.kept = true; } };
+for (const k of ['title', 'intro']) $(`#${k}`).oninput = (e) => { once(e.target); F[k] = e.target.value.replace(/\n/g, ' '); bar(); };
+$('#qs').addEventListener('input', (e) => { if (!('label' in e.target.dataset)) return; once(e.target); F.qs.find((q) => q.id === e.target.closest('.q').dataset.id).label = e.target.value.replace(/\n/g, ' '); record(); bar(); }); $('#qs').addEventListener('keydown', (e) => { if (e.key === 'Enter' && 'label' in e.target.dataset) { e.preventDefault(); e.target.blur(); } });
+$('#qs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('choose' in b.dataset) return see('fields'); const id = b.closest('.q').dataset.id, q = F.qs.find((x) => x.id === id), i = F.qs.indexOf(q); if ('off' in b.dataset) { turn(q.field, false); return ($$('.q [data-off]')[Math.min(i, F.qs.length - 1)] ?? $(`[data-field="${q.field}"]`))?.focus(); } if ('req' in b.dataset) { keep(); q.req = !q.req; b.textContent = q.req ? 'Required' : 'Optional'; b.setAttribute('aria-pressed', q.req); bar(); if (!q.req && field(q.field).must) ui.toast(`Every customer needs ${field(q.field).name.toLowerCase()}, so it stays required.`, { kind: 'info' }), q.req = true, past.pop(), form(), bar(), $(`.q[data-id="${id}"] [data-req]`).focus(); } if (b.dataset.mv) { const d = +b.dataset.mv; keep(); moveTo(F, id, d < 0 ? i - 1 : i + 2); form(); bar(); const li = $(`.q[data-id="${id}"]`), n = $(`[data-mv="${d}"]`, li); (n.disabled ? $(`[data-mv="${-d}"]`, li) : n).focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' }); ui.say(`Now question ${i + d + 1} of ${F.qs.length}`); } });
+$('#rec').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ask) { turn(b.dataset.ask, true); see('form'); $(`.q[data-id="${b.dataset.ask}"]`).scrollIntoView({ block: 'center' }); $(`.q[data-id="${b.dataset.ask}"] [data-label]`).focus(); } if (b.dataset.set) { setting = b.dataset.set; record(); $('#setv').focus(); } });
+$('#rec').addEventListener('change', (e) => { if (e.target.id === 'known') { keep(); F.known = e.target.value; record(); bar(); $('#known').focus(); } if (e.target.id === 'setv') { const id = setting; keep(); if (e.target.value) F.fixed[id] = e.target.value; else delete F.fixed[id]; setting = null; redraw(); bar(); $(`[data-set="${id}"]`)?.focus(); } });
+$('#rec').addEventListener('focusout', (e) => { if (e.target.id === 'setv') setTimeout(() => { if (setting && document.activeElement?.id !== 'setv') { setting = null; record(); } }); });
+
+$('#n-type').innerHTML = Object.entries(T).filter(([k]) => k !== 'head').map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); const kind = () => { $('#n-ow').hidden = !LISTS.includes($('#n-type').value); }; $('#n-type').onchange = () => { $('#n-type').mine = true; kind(); }; $('#n-name').oninput = (e) => { if (!$('#n-type').mine) { $('#n-type').value = guess(e.target.value); kind(); } $('#n-err').hidden = true; e.target.removeAttribute('aria-invalid'); };
+$('#newf').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#newform').reset(); $('#n-type').mine = false; $('#n-err').hidden = true; $('#n-name').removeAttribute('aria-invalid'); $('#n-name').value = $('#fl li') ? '' : $('#seek').value; kind(); });
+$('#newform').onsubmit = (e) => { e.preventDefault(); const name = $('#n-name').value.trim(), opts = $('#n-opts').value.split('\n').map((s) => s.trim()).filter(Boolean), same = all().find((f) => f.name.toLowerCase() === name.toLowerCase()), err = (m, el) => { $('#n-err').hidden = false; $('#n-err').innerHTML = `${icon('alert', 'sm')}<span>${esc(m)}</span>`; $('#n-name').setAttribute('aria-invalid', 'true'); el.focus(); }; if (!name) return err('Give the field a name.', $('#n-name')); if (same) return err(`Customers already have a field called “${same.name}”. ${on(same.id) ? 'It is on the form.' : 'Switch it on in the list.'}`, $('#n-name')); const type = $('#n-type').value; if (LISTS.includes(type) && opts.length < 2) return err('Write at least two options.', $('#n-opts')); keep(); const id = `own${++uid}`; F.own = [...(F.own ?? []), { id, name, type, opts: LISTS.includes(type) ? opts : [], ask: name }]; F.qs.push(ask(field(id))); fresh = id; ui.hide($('#newf')); $('#seek').value = ''; redraw(); bar(); see('form'); $(`.q[data-id="${id}"]`).scrollIntoView({ block: 'center' }); $(`.q[data-id="${id}"] [data-label]`).focus(); };
+
+const STATES = { default: () => load(make()), record: () => load(make()), 'missing-field': () => { load(make()); keep(); F.qs = F.qs.filter((q) => q.id !== 'country'); }, 'new-field': () => load(make()), empty: () => { load({ ...blankForm(), fixed: { stage: 'Lead' }, known: 'update', own: [] }); F.title = 'Project enquiry'; } };
+document.addEventListener('ui:state', () => { (STATES[ui.state] ?? STATES.default)(); setting = null; redraw(); bar(); queueMicrotask(() => { see(['record', 'missing-field'].includes(ui.state) ? 'record' : ui.state === 'new-field' && narrow.matches ? 'fields' : 'form'); if (ui.state === 'new-field') { ui.show($('#newf'), $('#add')); $('#n-name').value = 'Preferred meeting day'; $('#n-name').oninput({ target: $('#n-name') }); $('#n-name').focus(); } }); });
+</script>
+</body>
+</html>

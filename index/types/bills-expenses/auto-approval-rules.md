@@ -4,12 +4,12 @@
 Set a limit for a supplier and see which past bills it would have approved.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bills that repeat with small changes: water, phone, software, cleaning.
 - Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill.
 - Gains: Takes away yeses that were never in doubt; Shows what a limit does before it counts; Stops when something looks different
-- Costs: Slow price rises slip through below the limit; Somebody has to read the monthly list; Auditors may ask for a person anyway
+- Costs: Helps only with bills to come, not with those waiting now; Slow price rises slip through below the limit; Somebody has to read the monthly list; Auditors may ask for a person anyway
 - Seen in: ApprovalMax, Ramp Bill Pay
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/auto-approval-rules.html (add `?state=offer`, `?state=rules`, `?state=too-few`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new bank account stops the whole rule until somebody confirms the account
 - Fewer than five bills: no rule can be made, and it says so
 - Limits above 500.00 need the second person. Until she agrees the rule waits and the bills come to you
-- A limit below every past bill says that the rule would approve nothing
+- A limit below every past bill gives a warning that the rule would approve nothing. It can still be turned on
 - Rules end on a day, one year ahead unless changed, and then ask again
 - What a rule approved can be taken back until it is paid
 - Saying no to the offer is remembered for that supplier
@@ -85,3 +85,12 @@ Conditions first, then the trial with every second month named. The result of th
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - Alternative to [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+
+## Tested by agents, not by people
+
+- Feel: Seeing old bills pass or stop makes the limit easy to trust.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: Turned on with one press, the limit is already sensible; The trial follows while you type or move the line; A changed bank account stops the rule and says so
+- Hard: Does nothing for bills that wait now; A stopped rule sends you to the bill to solve it; Taking back an approval asks for no reason
+- Still open: The way to the stopped bill is only a note in the demo
+- Verdict: ship-with-caveats

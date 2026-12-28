@@ -4,7 +4,7 @@
 Every message sent to another system: open it, read the answer, send it again.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Developers and support staff who have to find out why something did not arrive.
 - Avoid when: Readers are not technical. Show them the records that failed and why.
@@ -92,3 +92,12 @@ First the list only, with nothing marked as open. A message opens in its place w
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+
+## Tested by agents, not by people
+
+- Feel: Everything a developer asks for in one place, and still a title in plain words.
+- Reached 4 of 12 goals, 0.8 presses on average, ease 3.2 of 7
+- Easy: Seeing why one message was refused, with the old and new value; Sending one or all again
+- Hard: Codes and fields mean little to office staff; Repairing the record happens on another page
+- Still open: Correct order 4302 only shows a message in the demo
+- Verdict: ship

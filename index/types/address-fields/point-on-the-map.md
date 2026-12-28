@@ -93,6 +93,8 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+- Alternative to [Location card with directions](https://mj1618.github.io/handfeel-ui-library/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
+- Alternative to [Service area editor](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
 
 ## Tested by agents, not by people
 

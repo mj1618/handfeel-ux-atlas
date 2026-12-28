@@ -82,6 +82,7 @@ The switch becomes a dark round-ended button at the bottom centre: "Map", then "
 - watch: The three nearest with distance and a direction arrow. Pressing one starts directions.
 - voice: "The nearest is 200 metres away, on School Avenue. Next one?".
 - tablet: There is room for both: show the split in landscape. See [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
+- Equivalent to [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 
 ## Also consider
 

@@ -97,3 +97,4 @@ Opens as the list, with settings in a sheet, where steps can be changed and link
 - [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
+- Alternative to [Form logic flowchart](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/logic-flowchart.md) in Form and field builders: The form drawn as boxes, with a line from each answer to what comes next.

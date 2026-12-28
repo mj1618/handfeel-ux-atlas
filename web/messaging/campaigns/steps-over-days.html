@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome series: drip sequence builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .sq { max-width: 1200px; margin-inline: auto; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 40px; align-items: start; }
+  .line { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 84px 24px minmax(0, 1fr); gap: 0 12px; }
+  .row__d { padding-top: 14px; text-align: right; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row__d b { display: block; color: var(--text); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .rail { position: relative; } .rail::before { content: ""; position: absolute; inset: 0 auto; left: 11.5px; width: 1px; background: var(--line-field); } .rail::after { content: ""; position: absolute; left: 6px; top: 18px; width: 12px; height: 12px; border: 2px solid var(--text); border-radius: 50%; background: var(--bg); } .row--wait .rail::after { display: none; } .row--first .rail::before { top: 18px; } .row--end .rail::before { bottom: auto; height: 18px; } .row--end .rail::after { background: var(--text); }
+  .msg { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; width: 100%; padding: 13px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .msg:hover { border-color: var(--text-muted); } .msg[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .msg__t { min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; } .msg__t b { font-weight: var(--fw-medium); } .msg__t small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; } .msg__bad { color: var(--bad) !important; }
+  .nums { display: grid; grid-template-columns: 52px 56px 64px; gap: 0 12px; font-variant-numeric: tabular-nums; text-align: right; } .nums span { display: grid; } .nums small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .wait { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 14px 0; min-width: 0; } .wait__n { display: inline-flex; align-items: center; gap: 8px; } .wait .ui-stepper { width: 112px; } .wait__r { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .wait__r .ui-link { padding: 3px 0; min-height: 26px; } .end { padding: 14px 0 0; } .end p { margin: 0; }
+  .side { position: sticky; top: 24px; display: grid; gap: 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .side h2, .side h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .side h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 8px; } .side textarea { min-height: 176px; }
+  .side__h { display: flex; gap: 4px; align-items: start; } .side__h > div { flex: 1; min-width: 0; } .side__h p { margin: 0; } #panel { display: grid; gap: 20px; }
+  .lab { display: flex; justify-content: space-between; align-items: center; min-height: 28px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .lockd { display: flex; gap: 8px; margin: 0; } .lockd .ui-icon { flex: none; margin-top: 2px; }
+  .ppl { margin: 0; padding: 0; list-style: none; } .ppl li { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); } .ppl .ui-two { flex: 1; } .stats { padding: 4px 0; }
+  .ui-pagehead__lead { padding-right: 0; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .side.is-step { display: none; } }
+  @media (max-width: 640px) {
+    .ui-pagehead__title { flex: 1 0 210px; } .ui-pagehead__actions { flex-wrap: wrap; }
+    .row { grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; } .row__d { grid-column: 2; grid-row: 1; text-align: left; padding: 0 0 6px; } .row__d b { display: inline; margin-right: 8px; } .rail { grid-column: 1; grid-row: 1 / span 2; } .rail::before { left: 8.5px; } .rail::after { left: 3px; top: 4px; } .row > :last-child { grid-column: 2; } .row--first .rail::before { top: 6px; } .row--end .rail::before { height: 6px; } .row--wait .row__d { display: none; }
+    .msg { grid-template-columns: minmax(0, 1fr); gap: 10px; } .nums { grid-template-columns: repeat(3, 1fr); text-align: left; padding-top: 10px; border-top: 1px solid var(--line); } .wait__r { margin-left: 0; flex-basis: 100%; } .wait .ui-stepper { width: 136px; } .wait { padding: 12px 0 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page sq">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#campaigns">Campaigns</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Welcome series</h1><span class="ui-badge" id="badge"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="pause">Pause</button><button class="ui-btn" id="discard" hidden>Discard</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+    <p class="ui-pagehead__lead" id="lead" role="status"></p>
+  </header>
+  <dl class="ui-stats stats" id="stats"></dl>
+  <div class="cols">
+    <section aria-label="Emails and waits"><ol class="line" id="line"></ol></section>
+    <aside class="side" id="side" aria-label="Settings"><div id="panel"></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="This email"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="sheet-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<dialog class="ui-dialog" id="who" aria-labelledby="who-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ppl" id="who-l"></ul></div></dialog>
+<dialog class="ui-dialog" id="publish"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make the changes live?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0" id="pub-p"></p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="People in it now"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="old" checked><span class="ui-choice__text"><span>They finish the old series</span><span class="ui-small ui-muted">The last email goes out by Mon 11 Jan</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="new"><span class="ui-choice__text"><span>They go on with the new one</span><span class="ui-small ui-muted">From where they are. Nobody gets the same email twice</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Make live</button></div></dialog>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move earlier</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move later</span></button><button class="ui-menu__item" data-act="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="del"><i data-ui-icon="trash"></i><span>Remove email</span></button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc, date } = ui, num = (n) => n.toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+  /* ---- 5,206 customers, so every number is counted, not written down ---- */
+  const FIRST = ['Hannah', 'Oliver', 'Mei', 'Priya', 'Tomas', 'Grace', 'Ahmed', 'Chloe', 'Luca', 'Ngaire', 'Samuel', 'Ines', 'Daniel', 'Freya', 'Kofi', 'Isabel', 'Wei', 'Amelia', 'Jonah'];
+  const LAST = ['Whitfield', 'Nguyen', 'Okafor', 'Barlow', 'Castellanos', 'Reid', 'Haddad', 'Lindqvist', 'Moretti', 'Te Rangi', 'Fitzgerald', 'Abernathy-Clarke', 'Sorensen', 'Patel', 'Mensah', 'Doyle', 'Zhang', 'Kowalski', 'Bright', 'Achterberg', 'Rowe', 'Santos', 'Ferguson'];
+  const person = (i) => { const a = FIRST[i % 19], b = LAST[i % 23]; return { name: `${a} ${b}`, mail: `${a}.${b}${i > 436 ? i % 90 : ''}@mail.example`.toLowerCase().replace(/ /g, '') }; };
+  const span = (a, n) => (i) => i >= a && i < a + n;
+  const LISTS = { news: ['Newsletter', span(0, 3412)], vip: ['VIP customers', span(540, 286)], month: ['Bought in the last 30 days', span(780, 640)], carts: ['Left something in the basket', span(1400, 148)], trade: ['Trade customers', span(360, 116)], all: ['All customers', span(0, 5206)] };
+  let k = 0; const E = (wait, subject, body, more = {}) => ({ id: `e${++k}`, wait, subject, body, ...more });
+  /* sent, opened, ordered: of this email. here: waiting before it. gone: left the series while waiting for it */
+  const series = () => [
+    E(0, 'Welcome to Marlow Home, {First name}', 'Hi {First name},\n\nThanks for joining. Here is 10% off your first order. It is already in your basket, so there is no code to type.\n\nThe team at Marlow Home', { sent: 1204, opened: 818, ordered: 118 }),
+    E(3, 'How to choose a lamp for a small room', 'Hi {First name},\n\nThree questions that help: where do you sit, what do you do there, and where is the socket?', { sent: 1023, opened: 552, ordered: 97, here: 41, gone: { ordered: 118, unsubscribed: 22 } }),
+    E(4, 'What other people put next to their sofa', 'Hi {First name},\n\nSix living rooms from people who shop with us, and what is in them.', { sent: 856, opened: 394, ordered: 64, here: 56, gone: { ordered: 97, unsubscribed: 14 } }),
+    E(7, 'Your 10% ends tomorrow', 'Hi {First name},\n\nA last reminder: the 10% off your first order ends tomorrow at midnight.', { sent: 695, opened: 361, ordered: 31, here: 88, gone: { ordered: 64, unsubscribed: 9 } }),
+  ];
+  let steps = series(), sel = null, mode = 'running', changed = 0, live = '', past = [];
+  const rules = { orders: true, replies: true, week: true, from: '9:00 am', to: '5:00 pm' };
+  const snap = () => JSON.stringify({ steps, rules }), keep = () => { ui.toast.clear(); past.push(snap()); if (past.length > 50) past.shift(); changed++; };
+  const load = (s) => { const d = JSON.parse(s); steps = d.steps; Object.assign(rules, d.rules); if (!steps.some((x) => x.id === sel)) sel = null; };
+  live = snap();
+
+  /* the dates somebody gets who joins today: a day on the weekend becomes the next Monday, and the next wait starts there */
+  function days() { let d = date.today(), n = 0; return steps.map((s) => { d = date.addDays(d, s.wait); let moved = ''; while (rules.week && [0, 6].includes(d.getDay())) { moved ||= date.DAYS[d.getDay()]; d = date.addDays(d, 1); } n = Math.round((d - date.today()) / 864e5); return { d, n, moved, text: `${date.DAYS[d.getDay()].slice(0, 3)} ${date.text(d, false)}` }; }); }
+  const lacks = (s) => (!s.subject.trim() ? 'Write a subject' : !s.body.trim() ? 'Write the email' : '');
+  const inIt = () => steps.reduce((a, s) => a + (s.here ?? 0), 0);
+
+  const card = (s) => { const bad = lacks(s); return `<span class="msg__t"><b>${esc(s.subject || 'New email')}</b><small${bad ? ' class="msg__bad"' : ''}>${bad || esc(s.body.replace(/^Hi \{First name\},\s*/, ''))}</small></span>${mode !== 'draft' && s.sent ? `<span class="nums"><span>${num(s.sent)}<small>sent</small></span><span>${pct(s.opened, s.sent)}<small>opened</small></span><span>${num(s.ordered)}<small>ordered</small></span></span>` : mode === 'draft' ? '' : `<span class="ui-small ui-muted">${s.live ? 'None sent yet' : 'Not live yet'}</span>`}`; };
+  const dayHtml = (x, i) => `<b>Day ${x.n + 1}</b> ${x.text}${x.moved ? `<br>not ${x.moved}` : ''}`;
+  const waitRow = (s, i) => { const before = steps[i - 1], g = s.gone && Object.entries(s.gone).filter(([w]) => w !== 'ordered' || rules.orders).map(([w, n]) => `${num(n)} ${w}`).join(', '); return `<li class="row row--wait" data-wait="${s.id}"><span class="row__d"></span><span class="rail"></span><div class="wait"><span class="wait__n">Wait<span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One day less">${icon('minus', 'sm')}</button><input class="ui-input" type="number" min="1" max="90" value="${s.wait}" aria-label="Days to wait after ${esc(before.subject || 'the new email')}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One day more">${icon('plus', 'sm')}</button></span><span data-days>${s.wait === 1 ? 'day' : 'days'}</span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${i}" aria-label="Add an email after ${esc(before.subject || 'the new email')}">${icon('plus', 'sm')}Email</button>${mode !== 'draft' && s.here ? `<span class="wait__r"><button class="ui-link" data-who="${s.id}">${num(s.here)} waiting here</button><span>Left: ${g}</span></span>` : ''}</div></li>`; };
+  function draw() {
+    const dd = days();
+    $('#line').innerHTML = steps.length ? steps.map((s, i) => `${i ? waitRow(s, i) : ''}<li class="row${i ? '' : ' row--first'}"><span class="row__d" data-day="${s.id}">${dayHtml(dd[i])}</span><span class="rail"></span><button class="msg" data-id="${s.id}"${s.id === sel ? ' aria-current="true"' : ''}>${card(s)}</button></li>`).join('') + `<li class="row row--wait"><span class="row__d"></span><span class="rail"></span><div class="wait"><button class="ui-btn ui-btn--sm" data-add="${steps.length}">${icon('plus', 'sm')}Add an email</button></div></li><li class="row row--end"><span class="row__d" style="padding-top:14px"></span><span class="rail"></span><div class="end"><p class="ui-strong">The series ends</p><p class="ui-small ui-muted" id="ends"></p></div></li>` : `<li class="ui-empty"><h3>No emails yet</h3><p>The first one goes out as soon as somebody joins the newsletter.</p><div class="ui-empty__actions"><button class="ui-btn" data-add="0">Write the first email</button></div></li>`;
+    head();
+  }
+  function dates() { days().forEach((x, i) => { const el = $(`[data-day="${steps[i].id}"]`), h = dayHtml(x, i); if (el && el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } }); head(); }
+  function head() {
+    const early = [rules.orders && 'order', rules.replies && 'reply', 'unsubscribe'].filter(Boolean), e = $('#ends'); if (e) e.textContent = `After the last email, or as soon as they ${early.slice(0, -1).join(', ')}${early.length > 1 ? ' or ' : ''}${early.at(-1)}.`;
+    const b = $('#badge'), ch = changed && mode !== 'draft'; b.textContent = { running: 'On', draft: 'Draft', paused: 'Paused' }[mode]; b.className = `ui-badge${mode === 'running' ? ' ui-badge--good' : mode === 'paused' ? ' ui-badge--warn' : ''}`;
+    $('#go').hidden = mode === 'running' && !ch; $('#go').textContent = mode === 'draft' ? 'Turn on' : ch ? 'Make changes live' : 'Go on'; $('#pause').hidden = mode !== 'running'; $('#discard').hidden = !ch;
+    const lead = ch ? 'Your changes are not live yet. People still get the old emails.' : mode === 'running' ? 'For everybody who joins the newsletter. The dates are for somebody who joins today.' : mode === 'draft' ? 'Nobody gets anything until you turn it on. The dates are for somebody who joins today.' : `Nothing goes out. ${inIt()} people stay where they are, and new ones wait at the start.`; if ($('#lead').textContent !== lead) $('#lead').textContent = lead;
+    $('#stats').hidden = mode === 'draft'; if (!$('#stats').children.length) $('#stats').innerHTML = `<div class="ui-stat"><dt>Joined in 90 days</dt><dd>1,204</dd></div><div class="ui-stat"><dt>In it now</dt><dd>${inIt()}</dd></div><div class="ui-stat"><dt>Ordered</dt><dd>310 <span class="ui-delta">26% of those who joined</span></dd></div><div class="ui-stat"><dt>Unsubscribed</dt><dd>45 <span class="ui-delta">4%</span></dd></div>`;
+  }
+
+  /* ---- the panel: rules of the whole series, or one email ---- */
+  const time = (id, v) => `<span class="ui-select"><select id="${id}" data-r="${id.slice(2)}">${(id === 'r-from' ? ['7:00 am', '8:00 am', '9:00 am', '10:00 am'] : ['3:00 pm', '5:00 pm', '7:00 pm', '9:00 pm']).map((t) => `<option${t === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+  const RULES = () => `<div><h2>Rules</h2></div><div><h3>Starts when somebody</h3><span class="ui-select"><select aria-label="Starts when somebody"><option>joins the newsletter</option><option>makes an account</option><option>places a first order</option></select></span></div>
+    <div><h3>Stops as soon as they</h3><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="orders"${rules.orders ? ' checked' : ''}><span>place an order</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="replies"${rules.replies ? ' checked' : ''}><span>reply to an email</span></label><p class="lockd ui-small ui-muted">${icon('lock', 'sm')}<span>unsubscribe. This always stops it</span></p></div></div>
+    <div class="ui-stack"><h3 style="margin:0">Sends only</h3><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="week"${rules.week ? ' checked' : ''}><span>on weekdays</span></label><div class="pair"><div class="ui-field"><label class="ui-label" for="r-from">From</label>${time('r-from', rules.from)}</div><div class="ui-field"><label class="ui-label" for="r-to">Until</label>${time('r-to', rules.to)}</div></div></div>`;
+  function panel() {
+    const s = steps.find((x) => x.id === sel), i = steps.indexOf(s), p = $('#panel'); $('#side').classList.toggle('is-step', !!s);
+    if (narrow.matches && s) $('#sheet-b').append(p); else $('#side').append(p);
+    p.innerHTML = s ? `<div class="side__h"><div><h2>Email ${i + 1} of ${steps.length}</h2><p class="ui-small ui-muted">${i ? `${s.wait} ${s.wait === 1 ? 'day' : 'days'} after the one before` : 'As soon as they join'}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this email">${icon('more')}</button>${narrow.matches ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-close aria-label="Close, show the rules">${icon('x')}</button>`}</div>
+      <div class="ui-field"><label class="ui-label" for="f-subject">Subject</label><input class="ui-input" id="f-subject" data-k="subject" value="${esc(s.subject)}" autocomplete="off"></div>
+      <div class="ui-field"><div class="lab"><label class="ui-label" for="f-body">Email</label><button class="ui-btn ui-btn--ghost ui-btn--sm" data-name>${icon('plus', 'sm')}First name</button></div><textarea class="ui-textarea" id="f-body" data-k="body">${esc(s.body)}</textarea></div>
+      <div><button class="ui-btn" data-test>Send me a test</button></div>` : RULES();
+  }
+  const narrow = matchMedia('(max-width: 1000px)'); narrow.addEventListener('change', () => { sel = null; draw(); panel(); });
+  function choose(id, focus) { sel = id; $$('.msg').forEach((b) => (b.dataset.id === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); panel(); if (id && narrow.matches) ui.open('sheet', $(`.msg[data-id="${id}"]`)); if (focus) setTimeout(() => $('#f-subject')?.focus(), 60); }
+  $('#sheet').addEventListener('close', () => { if (sel) { const id = sel; choose(null); $(`.msg[data-id="${id}"]`)?.focus(); } });
+  let held = ''; $('#panel').addEventListener('focusin', () => { held = ''; });
+  $('#panel').addEventListener('input', (e) => { const f = e.target.dataset.k, s = steps.find((x) => x.id === sel); if (!f || !s) return; if (held !== f) { keep(); held = f; } s[f] = e.target.value; $(`.msg[data-id="${sel}"]`).innerHTML = card(s); head(); });
+  $('#panel').addEventListener('change', (e) => { const r = e.target.dataset.r; if (!r) return; keep(); rules[r] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; dates(); });
+  $('#panel').addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) { const id = sel; choose(null); $(`.msg[data-id="${id}"]`).focus(); } if (e.target.closest('[data-name]')) { $('#f-body').focus(); document.execCommand('insertText', false, '{First name}'); }
+    if (e.target.closest('[data-test]')) { const s = steps.find((x) => x.id === sel); if (lacks(s)) { ui.toast(`${lacks(s)} first.`, { kind: 'warn' }); return; } ui.toast('Test sent to priya@marlowhome.example', { kind: 'good' }); }
+  });
+
+  /* ---- the line ---- */
+  $('#line').addEventListener('input', (e) => { const id = e.target.closest('[data-wait]')?.dataset.wait, n = parseInt(e.target.value, 10); if (!id || !(n > 0)) return; const s = steps.find((x) => x.id === id); if (s.wait === Math.min(90, n)) return; keep(); s.wait = Math.min(90, n); $('[data-days]', e.target.closest('.wait')).textContent = s.wait === 1 ? 'day' : 'days'; dates(); if (sel === id) panel(); });
+  $('#line').addEventListener('focusout', (e) => { const id = e.target.matches?.('input') && e.target.closest('[data-wait]')?.dataset.wait; if (id) e.target.value = steps.find((x) => x.id === id).wait; });
+  $('#line').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-add]'); if (a) { keep(); const i = +a.dataset.add, s = E(i ? 3 : 0, '', ''); steps.splice(i, 0, s); if (!i && steps[1]) steps[1].wait ||= 3; draw(); choose(s.id, true); ui.say('Email added'); return; }
+    const w = e.target.closest('[data-who]'); if (w) return waiting(w); const m = e.target.closest('.msg'); if (m) choose(m.dataset.id === sel && !narrow.matches ? null : m.dataset.id);
+  });
+  $('#line').addEventListener('keydown', (e) => { const m = e.target.closest('.msg'); if (!m || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); if (e.altKey) { sel = m.dataset.id; act(e.key === 'ArrowUp' ? 'up' : 'down'); return; } const l = $$('.msg'); l[l.indexOf(m) + (e.key === 'ArrowUp' ? -1 : 1)]?.focus(); });
+  const undo = () => { if (!past.length) return; load(past.pop()); changed = Math.max(0, changed - 1); draw(); panel(); };
+  function act(a) {
+    const i = steps.findIndex((x) => x.id === sel), s = steps[i]; if ((a === 'up' && !i) || (a === 'down' && i === steps.length - 1)) return ui.toast(a === 'up' ? 'It is already the first.' : 'It is already the last.', { kind: 'info' }); keep();
+    if (a === 'up' || a === 'down') { const j = i + (a === 'up' ? -1 : 1), w = [s.wait, steps[j].wait]; [steps[i], steps[j]] = [steps[j], steps[i]]; steps[i].wait = w[0]; steps[j].wait = w[1]; }
+    if (a === 'copy') { const c = E(3, s.subject, s.body); steps.splice(i + 1, 0, c); sel = c.id; }
+    if (a === 'del') { steps.splice(i, 1); if (!i && steps[0]) steps[0].wait = 0; sel = null; if ($('#sheet').open) ui.close('sheet'); ui.toast(`Removed “${s.subject || 'New email'}”${s.here ? `. ${s.here} people move on to the next one` : ''}`, { action: 'Undo', onAction: undo }); }
+    draw(); panel(); if (sel) $(`.msg[data-id="${sel}"]`)?.focus();
+  }
+  $('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a) setTimeout(() => act(a), 0); });
+  function waiting(btn) {
+    const s = steps.find((x) => x.id === btn.dataset.who), i = steps.indexOf(s);
+    const rows = () => { $('#who-t').textContent = `${num(s.here)} waiting for email ${i + 1}`; $('#who-l').innerHTML = Array.from({ length: Math.min(6, s.here) }, (_, j) => { const p = person(600 + i * 37 + j + (s.off ?? 0)); return `<li><span class="ui-two"><span>${p.name}</span><small>Gets it ${j < 2 ? 'today, after 9 am' : j < 4 ? 'tomorrow' : 'on Wed 30 Dec'}</small></span><button class="ui-btn ui-btn--sm" data-out="${p.name}">Take out</button></li>`; }).join('') + (s.here > 6 ? `<li class="ui-muted">and ${num(s.here - 6)} more</li>` : ''); };
+    rows(); $('#who-l').onclick = (e) => { const b = e.target.closest('[data-out]'); if (!b) return; s.here -= 1; s.off = (s.off ?? 0) + 1; rows(); btn.textContent = `${s.here} waiting here`; $('#stats').innerHTML = ''; head(); ui.toast(`${b.dataset.out} gets no more of this series`, { action: 'Undo', onAction: () => { s.here += 1; s.off -= 1; rows(); btn.textContent = `${s.here} waiting here`; $('#stats').innerHTML = ''; head(); } }); $('#who-l button')?.focus(); }; ui.open('who', btn);
+  }
+
+  $('#go').onclick = () => {
+    const bad = steps.find(lacks); if (!steps.length) return ui.toast('Write the first email first.', { kind: 'warn' }); if (bad) { choose(bad.id, true); ui.toast(`${lacks(bad)}: email ${steps.indexOf(bad) + 1}`, { kind: 'warn' }); return; }
+    if (mode === 'draft') { mode = 'running'; changed = 0; steps.forEach((s) => { ['sent', 'opened', 'ordered', 'here', 'gone'].forEach((x) => delete s[x]); s.live = true; }); $('#stats').innerHTML = '<div class="ui-stat"><dt>In it now</dt><dd>0</dd></div>'; live = snap(); draw(); $('#lead').textContent = 'It is on. It starts with the next person who joins the newsletter.'; return; }
+    if (changed) { $('#pub-p').textContent = `${inIt()} people are in the series now. Whoever joins from now on gets the new one.`; ui.open('publish', $('#go')); return; }
+    mode = 'running'; draw(); ui.toast(`On again. ${inIt()} people go on where they were.`, { kind: 'good' });
+  };
+  $('#publish').addEventListener('close', () => { if ($('#publish').returnValue !== 'yes') return; $('#publish').returnValue = ''; const old = $('[name=w]:checked').value === 'old'; changed = 0; past = []; steps.forEach((s) => { s.live = true; }); live = snap(); draw(); ui.toast(old ? 'Live for everybody who joins from now on' : `Live for everybody, also the ${inIt()} in it now`, { kind: 'good' }); });
+  $('#discard').onclick = () => { const mine = snap(), n = changed; load(live); changed = 0; past = []; draw(); panel(); ui.toast('Changes discarded', { action: 'Undo', onAction: () => { load(mine); changed = n; draw(); panel(); } }); };
+  $('#pause').onclick = () => { mode = 'paused'; draw(); ui.toast('Paused. Nothing goes out.', { action: 'Go on', onAction: () => { mode = 'running'; draw(); } }); };
+
+  document.addEventListener('ui:state', () => {
+    const st = ui.state; if (st === 'draft') mode = 'draft'; if (st === 'paused') mode = 'paused'; if (st === 'empty') { mode = 'draft'; steps = []; } draw(); panel();
+    if (st === 'email-open') choose(steps[1].id); if (st === 'changes-not-live') { keep(); steps[2].wait = 2; steps[2].subject = 'Six living rooms, and what is in them'; draw(); } if (st === 'who-is-waiting') $('[data-who]').click();
+  });
+  draw(); panel();
+})();
+</script>
+</body>
+</html>

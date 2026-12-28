@@ -18,7 +18,7 @@
 :root { --sky: color-mix(in oklab, var(--c1) 13%, var(--surface-2)); }
 .few .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .few .bar { padding-left: max(16px, min(32px, 100vw - 700px)); } .few :is(.bar nav ul, .bar__menu, .bar__search, .find, .foot nav:first-of-type) { display: none; }
 @media (max-width: 960px) { .sift { top: 56px; } }
-@media (max-width: 720px) { .intro { padding-top: 16px; } .intro h1 { font-size: 24px; line-height: 32px; } .sift .wrap { padding-inline: 0; padding-block: 8px; } .sift .pills { margin: 0; padding: 4px 16px; } .sift .ui-select { display: none; } .count { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; } .count .ui-select { width: 204px; flex: none; } .count-more { display: none; } .promo { min-height: 190px; } .promo > span { padding: 16px; } .promo .ui-muted { color: var(--text); } .promo b { font-size: 20px; line-height: 26px; } .promo .art { width: 58%; } .few .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .intro { padding-top: 16px; } .intro h1 { font-size: 24px; line-height: 32px; } .sift .wrap { padding-inline: 0; padding-block: 8px; } .sift .pills { margin: 0; padding: 4px 16px; } .sift .ui-select { display: none; } .count { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; } .count .ui-select { width: 204px; flex: none; } .count.is-sale { flex-wrap: wrap; } .count.is-sale #count-t { flex-basis: 100%; } .count .ui-select { margin-left: auto; } .count:not(.is-sale) .count-more { display: none; } .promo { min-height: 190px; } .promo > span { padding: 16px; } .promo .ui-muted { color: var(--text); } .promo b { font-size: 20px; line-height: 26px; } .promo .art { width: 58%; } .few .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 721px) { .count .ui-select { display: none; } }
 
 /* ==== Shared by all options of this type ==== */
@@ -327,7 +327,7 @@ CATS.forEach(function (c, ci) {
   m.list.forEach(function (row, mi) {
     var r = row.split('|');
     (m.colours || [r[6]]).forEach(function (colour, k, all) {
-      var g = { id: m.colours ? r[0] + '-' + colour : r[0], model: r[0], cat: c.id, name: r[1], price: +r[2], pic: r[3], tags: r[4], line: r[5], colour: colour, colours: m.colours || [], sizes: m.sizes || null, out: [], rank: mi * 10 + k * 13 + ci };
+      var g = { id: m.colours ? r[0] + '-' + colour : r[0], model: r[0], cat: c.id, name: r[1], price: +r[2], pic: r[3], tags: r[4], line: r[5], colour: colour, colours: m.colours || [], sizes: m.sizes || null, out: [], rank: ((k - mi) % all.length + all.length) % all.length * 1000 + mi * 10 + ci /* every kind once, each in another colour, then the next round */ };
       GOODS.push(g); BY[g.id] = g;
     });
   });
@@ -369,7 +369,9 @@ function shelf(title, link, list, o) {
 function syncShelf(row) {
   var b = $$('[data-move]', row.closest('.shelf')), room = row.scrollWidth - row.clientWidth;
   if (!b.length) return;
+  var at = b.indexOf(document.activeElement);
   b[0].disabled = row.scrollLeft < 4; b[1].disabled = row.scrollLeft > room - 4; b[0].parentElement.hidden = room < 8;
+  if (at >= 0 && b[at].disabled && !b[1 - at].disabled) b[1 - at].focus({ preventScroll: true }); /* the arrow that ends keeps nobody waiting: focus goes to the other one */
 }
 function wireShelves() { $$('.shelf__row').forEach(function (r) { if (!r.wired) { r.wired = true; r.addEventListener('scroll', function () { syncShelf(r); }, { passive: true }); } syncShelf(r); }); }
 addEventListener('resize', wireShelves);
@@ -446,22 +448,26 @@ function near(a, b) { /* one or two letters out */
   for (i = 1; i <= a.length; i++) { var last = p[0]; p[0] = i; for (j = 1; j <= b.length; j++) { var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1)); last = t; } }
   return p[b.length];
 }
-var SAME = { mac: 'rain', shell: 'rain', raincoat: 'rain coat', jacket: 'coat', jumper: 'jumper', leash: 'lead', basket: 'bed', food: 'treats', snack: 'treats', snacks: 'treats', torch: 'light', green: 'moss', blue: 'navy', red: 'brick', yellow: 'mustard', brown: 'chestnut', grey: 'charcoal', purple: 'plum', orange: 'rust' };
-function words(q) { return q.toLowerCase().trim().split(/\s+/).map(function (w) { return SAME[w] || w; }).join(' ').split(' ').filter(Boolean); }
+var SAME = { mac: 'rain', shell: 'rain', raincoat: 'rain coat', jacket: 'coat', jumper: 'jumper', leash: 'lead', basket: 'bed', food: 'treats', snack: 'treats', snacks: 'treats', torch: 'light', winter: 'warm', cold: 'warm', cosy: 'warm', wet: 'rain', dachshund: 'long coat', whippet: 'lean coat', greyhound: 'lean coat', terrier: 'sturdy coat', green: 'moss', blue: 'navy', red: 'brick', yellow: 'mustard', brown: 'chestnut', grey: 'charcoal', purple: 'plum', orange: 'rust' };
+/* Words that say nothing about the thing are skipped, unless nothing else was typed */
+var FILLER = /^(a|an|and|any|for|i|in|is|my|need|of|on|our|please|some|that|the|to|very|want|with|your|dogs?)$/;
+function words(q) { var all = q.toLowerCase().trim().split(/[\s,]+/).filter(Boolean), said = all.filter(function (w) { return !FILLER.test(w); }); return Array.from(new Set((said.length ? said : all).map(function (w) { return SAME[w] || w; }).join(' ').split(' '))).filter(Boolean); }
 function results(q) {
   var w = words(q); if (!w.length) return [];
   return GOODS.filter(function (g) { var t = (g.name + ' ' + (g.colours.length ? g.colour : '') + ' ' + g.cat + ' ' + g.tags).toLowerCase().split(/[^a-z0-9.]+/); return w.every(function (x) { x = x.replace(/s$/, ''); return t.some(function (y) { return y.indexOf(x) === 0; }); }); })
     .sort(function (a, b) { var n = function (g) { return g.name.toLowerCase().indexOf(w[0].replace(/s$/, '')) >= 0 ? 0 : 500; }; return n(a) + a.rank - n(b) - b.rank; });
 }
 var VOCAB; function guess(q) {
-  VOCAB = VOCAB || Array.from(new Set(GOODS.map(function (g) { return (g.name + ' ' + g.cat + ' ' + g.colour).toLowerCase().replace(/[^a-z ]/g, ''); }).join(' ').split(' ').concat(Object.keys(SAME)))).filter(function (x) { return x.length > 3; });
-  var w = words(q).map(function (x) { if (VOCAB.indexOf(x) >= 0) return x; var best = null, d = x.length > 5 ? 3 : 2; VOCAB.forEach(function (v) { var n = near(x, v); if (n < d) { d = n; best = v; } }); return best; });
-  var g = w.indexOf(null) < 0 && w.join(' '); return g && g !== q.toLowerCase() && results(g).length ? g : '';
+  VOCAB = VOCAB || Array.from(new Set(GOODS.map(function (g) { return (g.name + ' ' + g.cat + ' ' + g.colour + ' ' + g.tags).toLowerCase().replace(/[^a-z ]/g, ''); }).join(' ').split(' ').concat(Object.keys(SAME)))).filter(function (x) { return x.length > 3; });
+  var said = words(q), known = said.filter(function (x) { return VOCAB.indexOf(x) >= 0; }), w = said.map(function (x) { if (VOCAB.indexOf(x) >= 0) return x; var best = null, d = x.length > 5 ? 3 : 2; VOCAB.forEach(function (v) { var n = near(x, v); if (n < d) { d = n; best = v; } }); return best; });
+  if (w.indexOf(null) >= 0) w = known; /* words the shop does not know are left out of the offer */
+  while (w.length > 1 && !results(w.join(' ')).length) w.pop();
+  var g = w.join(' '); return g && g !== q.toLowerCase() && results(g).length ? g : '';
 }
 function oneEach(list) { var seen = {}; return list.filter(function (g) { return !seen[g.model] && (seen[g.model] = 1); }); }
 function suggest(q) {
   if (!q.trim()) return '<div class="ui-listbox__label" role="presentation">Often looked for</div>' + ['rain coat', 'rope lead', 'long line', 'round bed'].map(function (t) { return '<div class="ui-option" role="option" data-go="#/s/' + encodeURIComponent(t) + '">' + ui.icon('search', 'sm') + '<span class="ui-option__text">' + cap(t) + '</span><span class="ui-option__end">' + results(t).length + '</span></div>'; }).join('');
-  var all = results(q), aisles = []; CATS.forEach(function (c) { if (ui.matches(c.name, q)) aisles.push([c.name, '#/c/' + c.id, inCat(c.id).length]); c.subs.forEach(function (s) { if (ui.matches(s[0], q)) aisles.push([s[0] + ' in ' + c.name.toLowerCase(), '#/c/' + c.id + '/' + s[1], inSub(c.id, s[1]).length]); }); });
+  var all = results(q), aisles = []; CATS.forEach(function (c) { if (ui.matches(c.name, q)) aisles.push([c.name, '#/c/' + c.id, inCat(c.id).length]); c.subs.forEach(function (s) { if (ui.matches(s[0], q)) aisles.push([s[0].toLowerCase().indexOf(c.name.toLowerCase()) < 0 ? s[0] + ' in ' + c.name.toLowerCase() : s[0], '#/c/' + c.id + '/' + s[1], inSub(c.id, s[1]).length]); }); });
   if (!all.length) { var g = guess(q); return '<p class="ui-listbox__none">Nothing called “' + ui.escape(q) + '”.</p>' + (g ? '<div class="ui-option" role="option" data-go="#/s/' + encodeURIComponent(g) + '">' + ui.icon('search', 'sm') + '<span class="ui-option__text">Did you mean ' + ui.escape(g) + '?</span><span class="ui-option__end">' + results(g).length + '</span></div>' : ''); }
   return (aisles.length ? '<div class="ui-listbox__label" role="presentation">Categories</div>' + aisles.slice(0, 3).map(function (a) { return '<div class="ui-option" role="option" data-go="' + a[1] + '">' + ui.icon('folder', 'sm') + '<span class="ui-option__text">' + ui.mark(a[0], q) + '</span><span class="ui-option__end">' + a[2] + '</span></div>'; }).join('') : '')
     + '<div class="ui-listbox__label" role="presentation">Products</div>' + oneEach(all).slice(0, 5).map(function (g) { return '<div class="ui-option hit" role="option" data-go="#/p/' + g.id + '"><span class="hit__pic">' + pic(g) + '</span><span class="ui-two"><span>' + ui.mark(g.name, q) + '</span><small>' + (g.gone ? 'Sold out' : g.colours.length ? cap(g.colour) + ', ' + plural(g.colours.length, 'colour') : g.line) + '</small></span><span class="ui-option__end">' + gbp(g.price) + '</span></div>'; }).join('')
@@ -609,6 +615,7 @@ tone(); hf.on('theme', tone);
   function draw(quiet) {
     var l = list(), name = cat && CATS.find(function (c) { return c.id === cat; }).name.toLowerCase(), cards = l.slice(0, n).map(function (g) { return card(g); });
     if (!cat && !sale && sort === 'most' && !few) cards.splice(4, 0, promo());
+    $('.count').classList.toggle('is-sale', sale && !!l.length);
     $('#count-t').innerHTML = few || !l.length ? '' : plural(l.length, 'product') + (cat ? ' in ' + cap(name) : '') + (sale ? (cat ? ',' : '') + ' in the sale<span class="count-more">, until ' + SALE_END + '</span>' : cat ? '' : '<span class="count-more">, most of them in several colours</span>');
     $('#all').innerHTML = l.length ? '<ul class="grid">' + cards.join('') + '</ul>' + (few ? '' : '<div class="more"><p class="ui-muted ui-num">' + Math.min(n, l.length) + ' of ' + l.length + '</p>' + (l.length > n ? '<button class="ui-btn" type="button" id="morebtn">Show ' + Math.min(24, l.length - n) + ' more</button>' : '') + '</div>')
       : '<div class="ui-empty">' + ui.icon('tag') + '<h3>No ' + name + ' in the sale</h3><p>The winter sale has ' + oneEach(SALE).length + ' other products, until ' + SALE_END + '.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-sale>See all ' + name + '</button><button class="ui-btn" type="button" data-cat="">See the whole sale</button></div></div>';

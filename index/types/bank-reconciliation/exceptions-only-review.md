@@ -4,7 +4,7 @@
 Sure lines are done for you; you only see the few that need a decision.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Regular users with many lines, once the suggestions have proved right
 - Avoid when: The first weeks with a new customer, or when a wrong entry is hard to correct
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The first doubt is open. Read the question and the figures below it
 2. Choose an answer and press the button
 3. The answer is written in the same place with Undo and "Next: Riverside Refrigeration"
-4. If somebody else knows, "Ask Tom" sends the question. The line stays, marked "asked Tom today"
+4. If a bill is missing, "Ask them for the bill" opens the next line. The line itself stays open. If somebody else knows, "Ask Tom" sends the question. The line stays, marked "asked Tom today"
 5. Open "Done for you" to look through. Each line says what it became and why
 6. "Take back" moves a line to Needs you, where it can be put elsewhere or put back
 7. After the last answer the page says that bank and books agree, with the sum
@@ -43,14 +43,15 @@ Rebuild it with the product's own components. Not tested yet.
 - "Do the same from now on" is off until it is ticked
 - "Worth a glance" holds up to 5: the largest payment, and the ones with the least experience behind them, each with its reason
 - Changes to what is automatic count from the next line on. They never change what is done
-- The next line does not open by itself, and a second press right after saving is ignored
+- After an answer the next line does not open by itself, and a second press right after saving is ignored
+- "Next" passes over lines that wait for an answer. When only those are left it says how many, and never that the books agree
 
 ## States
 
 - Doubtful: list and question
 - Settled: groups of what was done
 - Taken back: the line is on top of the list with what it was before
-- Asked: waits for an answer
+- Asked: the line says who was asked and when, and still counts as open
 - No answer chosen: "Choose an answer first" beside the button
 - Nothing left: "Nothing needs you" and a way to look through the rest
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Arrow up and down in the list: open the line before or after
 - Tab: into the question
 - Arrow keys: choose an answer
-- Enter: save
+- Enter: save. The focus then stands on "Next", so Enter again goes on
 
 ## On a phone
 
@@ -94,3 +95,12 @@ The list first. A press opens the question on its own page with "All lines" to g
 - Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 - Alternative to [Reminder check before sending](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md) in Payments in and reminders: Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 - Alternative to [Batch invoicing](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/many-in-one-go.md) in Invoice editors: Bill all customers together: look at the few odd ones first, then send the rest.
+
+## Tested by agents, not by people
+
+- Feel: The least to read of all. Each doubt is a plain question with its figures, and it ends with a clear yes.
+- Reached 10 of 10 goals, 6.2 presses on average, ease 6.4 of 7
+- Easy: 54 lines were done before the page opened, each with its reason and "Take back"; The problem is the title: "Paid $6.00 short", "Two invoices fit"; "Next" goes on without the list, also with Enter
+- Hard: You have to trust the 54. Checking the school payment means opening "Done for you" and a group; Three presses for many doubts: open, choose, save
+- Still open: The end says that bank and books agree, but does not show both balances
+- Verdict: ship

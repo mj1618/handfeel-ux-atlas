@@ -3,7 +3,7 @@
 
 Let people find, look at, sort out and get back the files of a team.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: file browser, file explorer, documents page, files page, document library, folder view, shared drive, file picker, asset picker, trash, recycle bin, recently deleted, Miller columns, column view, photo grid, attachments page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Folder tree with file table (`folders-and-table`)
 
-Folders on the left, the files of the open folder in a table on the right. Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing. Avoid when: Most visits are to fetch one file somebody worked on this week. Then open with recent files and a search.
+Folders on the left, the files of the open folder in a table on the right. Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing. Avoid when: Most visits are to fetch one file somebody worked on this week. Then open with recent files and a search. In the test: Like the files on a computer. Heavy jobs are quick; finding one file depends on how well it was filed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/folders-and-table.html)
 
 ### 2. Recent files with search (`recent-and-search`)
 
-One search field and the files you are likely to want now, whatever folder they are in. Best for: The first page of Files when most visits are to fetch one file: people know a word, a person or a day, but not the folder. Avoid when: The visit is about order: moving, sharing or checking a whole folder. Then show the folders.
+One search field and the files you are likely to want now, whatever folder they are in. Best for: The first page of Files when most visits are to fetch one file: people know a word, a person or a day, but not the folder. Avoid when: The visit is about order: moving, sharing or checking a whole folder. Then show the folders. In the test: The file is often there on arrival, with a line that says why. Not a place for tidying up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/recent-and-search.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/recent-and-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/recent-and-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/recent-and-search.html)
 
 ### 3. Image grid library (`pictures-first`)
 
-Rows of whole pictures, as large as you like. Press one to see it big. Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites. Avoid when: Files are mostly documents, which all look the same as pictures. For rights, albums and print sizes, use a media library page.
+Rows of whole pictures, as large as you like. Press one to see it big. Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites. Avoid when: Files are mostly documents, which all look the same as pictures. For rights, albums and print sizes, use a media library page. In the test: The quickest way to a picture: you look, you press, it is large. Good for nothing but pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pictures-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pictures-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/pictures-first.html)
 
 ### 4. File picker dialog (`pick-one-for-here`)
 
-A dialog over your form that puts the files that fit this field first. Best for: Any field that takes a file already in the product: a banner, a product photo, a PDF to attach. Avoid when: Files are nearly always new, from the person's own computer. Then a file button with drop is enough.
+A dialog over your form that puts the files that fit this field first. Best for: Any field that takes a file already in the product: a banner, a product photo, a PDF to attach. Avoid when: Files are nearly always new, from the person's own computer. Then a file button with drop is enough. In the test: A short stop in a form. It shows first what will work, and says why the rest will not.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pick-one-for-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/pick-one-for-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/pick-one-for-here.html)
 
 ### 5. Trash with restore (`bin-with-days`)
 
-A list of deleted files with the days left, and Put back on every row. Best for: Every product where people delete files, records or pages that others may miss later. Avoid when: Something may not be kept after deleting, such as personal data somebody asked to have removed.
+A list of deleted files with the days left, and Put back on every row. Best for: Every product where people delete files, records or pages that others may miss later. Avoid when: Something may not be kept after deleting, such as personal data somebody asked to have removed. In the test: Calm. Every file says where it was and how long it stays, and one press brings it back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/bin-with-days-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/bin-with-days.html)
 
 ### 6. Column browser (`column-browser`)
 
-Each folder opens as a new column to the right, so the whole way stays in view. Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard. Avoid when: People compare dates and sizes, work on many files at once, or are mostly on small screens.
+Each folder opens as a new column to the right, so the whole way stays in view. Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard. Avoid when: People compare dates and sizes, work on many files at once, or are mostly on small screens. In the test: You always see the way you came, and the arrow keys fly through it. On a phone it is a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/column-browser.html)
 
 ## Pitfalls
@@ -70,6 +70,35 @@ Each folder opens as a new column to the right, so the whole way stays in view. 
 - Hiding a locked folder or showing it empty. Name it and say who can give access.
 - Select all that means only the rows loaded so far.
 - A picker that lets you choose a file the form then refuses.
+- A search that needs the exact word: "couch" finds nothing when the file says sofa. Add synonyms, and search the trash too.
+- Trash that can only be reached from the folder tree, which a phone does not show.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Keeping the files of a team in order: **Folder tree with file table**. The only option that reached all five goals. Three files were moved with five presses and could be put back.
+- Best for Fetching one file: **Recent files with search**. The contract was one press away here, and four or five presses away through folders.
+- Best for Choosing a picture by eye: **Image grid library**. One press to a very large picture, with the pages that use it beside it.
+- Best for Filling a field in a form: **File picker dialog**. Files that fit come first, a wrong shape can be cut there and then, and the form stays as it was.
+- Best for Getting something back: **Trash with restore**. One press, and it knows what to do when the folder is gone or the name is taken. Add it to any of the others.
+- Best for Browsing deep folders with the keyboard: **Column browser**. Every level stays in view. Offer it as a second view, since it handles one file at a time and has no search.
+
+Goals:
+1. See the wide shot of the blue couch from the top of the website, nice and large
+2. Find the signed deal with the pottery people, wherever it is kept, and see what it says
+3. Shift three things to a better place in one go
+4. Something was thrown out by mistake a while ago: get it back to where it was
+5. Get rid of the blue couch shot, but not if customers would notice. Find that out first
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Folder tree with file table | 5/5 | 2.8 | 4/5 | 6 | 5/5 | 3 | 5/5 | 5.6 | 1 |
+| Recent files with search | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.2 | 4/5 | 5 | 0 |
+| Image grid library | 2/5 | 0.6 | 2/5 | 3.4 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
+| File picker dialog | 1/5 | 0.8 | 2/5 | 2 | 1/5 | 0.8 | 2/5 | 2 | 0 |
+| Trash with restore | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
+| Column browser | 3/5 | 2.2 | 3/5 | 3.8 | 3/5 | 2.2 | 3/5 | 3.4 | 0 |
 
 ## Often used with it
 

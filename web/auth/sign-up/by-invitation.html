@@ -42,13 +42,17 @@
   .jobs { border-top: 1px solid var(--line); }
   .job { display: grid; grid-template-columns: minmax(0, 1fr) 96px 104px; gap: 2px var(--sp-4); align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .job small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .job b { font-weight: var(--fw-medium); } .job .sum { text-align: right; } .job > :last-child { justify-self: end; }
+  .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .confirm > .ui-icon { color: var(--text-muted); } .confirm > p { flex: 1 1 300px; overflow-wrap: anywhere; text-wrap: pretty; }
   @media (max-width: 760px) {
     .stagebox { padding: var(--sp-4); gap: var(--sp-4); }
     .invite { grid-template-columns: minmax(0, 1fr); margin-top: 0; } .invite > * { padding: var(--sp-5) var(--sp-4); }
     .letter { gap: var(--sp-4); } .side { border-left: 0; border-top: 1px solid var(--line); }
     .can { gap: 6px; }
+    /* The words under the password take one line or two here. Keep the button still */
+    #pw-h, #pw-e { min-height: 36px; }
   }
-  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .job { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; } .job .sum { grid-column: 1; grid-row: 2; text-align: left; } .job > :last-child { grid-column: 2; grid-row: 1 / span 2; } }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .confirm { padding: 12px 14px 8px; align-items: start; } .confirm > p { flex: 1 1 0; } .confirm > .ui-row { flex-basis: 100%; padding-left: 32px; gap: var(--sp-5); } .job { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; } .job .sum { grid-column: 1; grid-row: 2; text-align: left; } .job > :last-child { grid-column: 2; grid-row: 1 / span 2; } }
 </style>
 </head>
 <body>
@@ -62,7 +66,7 @@
       <div><h1 tabindex="-1">Join Brightside Studio</h1><p class="lead">The invoices and bills of a team of 6.</p></div>
       <p class="note">“Can you take over the bills from January? Everything you need is in here.”</p>
       <div class="ui-stack ui-stack--sm"><p class="ui-strong">As a bookkeeper you</p>
-        <ul class="can"><li><i data-ui-icon="check sm"></i><span>see and edit invoices and bills</span></li><li><i data-ui-icon="check sm"></i><span>match payments from the bank</span></li><li><i data-ui-icon="x sm"></i><span class="ui-muted">do not pay bills or change the plan</span></li></ul></div>
+        <ul class="can"><li><i data-ui-icon="check sm"></i><span>see and edit invoices and bills</span></li><li><i data-ui-icon="check sm"></i><span>match payments from the bank</span></li><li><i data-ui-icon="x sm"></i><span class="ui-muted">cannot pay bills or change the plan</span></li></ul></div>
       <p class="fine">Sent Thursday 24 December. Works until Thursday 31 December.</p>
     </div>
     <div class="side">
@@ -88,6 +92,13 @@
     <div class="ui-alert ui-alert--good" id="asked" hidden tabindex="-1"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Daniel has your request</p><p>If he sends a new invitation it goes to emma.walsh@<wbr>brightside.example. You can close this page.</p></div></div>
     <p class="fine">Joined already? <button class="ui-link linkish" id="exp-in">Sign in</button></p>
   </div></main>
+
+  <main class="invite one" id="v-signin" hidden><form id="signin" class="ui-stack ui-stack--lg" novalidate>
+    <div><h1 tabindex="-1">Sign in</h1><p class="lead">If you joined Brightside Studio before, it opens next.</p></div>
+    <div class="ui-field"><label class="ui-label" for="in-mail">Email</label><input class="ui-input" id="in-mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="in-mail-e"><p class="ui-error" id="in-mail-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="in-pw">Your password</label><div class="ui-control"><input class="ui-input" id="in-pw" type="password" autocomplete="current-password" aria-describedby="in-pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="in-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="in-pw-e" hidden></p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="in-go"><span>Sign in</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="in-back">Back</button></div>
+  </form></main>
 
   <main class="invite one" id="v-wrong" hidden><form id="which">
     <div class="ui-stack ui-stack--lg"><div><h1 tabindex="-1">Which account joins Brightside Studio?</h1><p class="lead">The invitation went to a different address than the one you are signed in with.</p></div>
@@ -116,7 +127,7 @@
   <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Plainbook</div><span class="ui-badge">Bookkeeper</span></header>
   <main class="ui-page ui-page--narrow">
     <div><h1 tabindex="-1" id="in-title">Brightside Studio</h1><p class="lead" id="in-lead"></p></div>
-    <div class="ui-alert ui-alert--info" id="confirm" hidden><i data-ui-icon="mail"></i><div class="ui-alert__body"><p>We sent a link to <b class="ui-strong" id="sent-to" style="overflow-wrap:anywhere"></b>. Open it by Monday 4 January to keep your account.</p></div><button class="ui-btn ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></div>
+    <div class="confirm" id="confirm" hidden><i data-ui-icon="mail"></i><p>We sent a link to <b class="ui-strong" id="sent-to"></b>. Open it by Monday 4 January to keep your account.</p><span class="ui-row"><button class="ui-btn ui-btn--link ui-btn--sm" id="again">Send again</button><button class="ui-btn ui-btn--link ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></span></div>
     <section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Waiting for you</h2></div><div class="jobs" id="jobs"></div></section>
   </main>
 </div>
@@ -126,7 +137,7 @@
 <script>
   const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
   const INVITED = 'emma.walsh@brightside.example', HERE = 'emma@walsh.example';
-  const VIEWS = ['v-valid', 'v-expired', 'v-wrong', 'v-in', 'v-no'];
+  const VIEWS = ['v-valid', 'v-expired', 'v-signin', 'v-wrong', 'v-in', 'v-no'];
   const asked = new URLSearchParams(location.search).get('state'), WHOLE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   let known = false, other = false, now = 'v-valid';
   /* Back in the browser goes back one view, not off the page. Once inside there is nothing to go back to */
@@ -134,7 +145,7 @@
   function view(v, focus = true, push = true) { if (push && v !== now) history[v === 'inside' ? 'replaceState' : 'pushState']({ v }, ''); now = v; const inside = v === 'inside'; id('outside').hidden = inside; id('inside').hidden = !inside; VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
   const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const set = (f, text) => { const i = id(f), e = id(`${f}-e`), h = id(`${f}-h`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; } else i.removeAttribute('aria-invalid'); if (h && f !== 'mail') h.hidden = !!text || known; return !text; };
-  for (const f of ['mail', 'who', 'pw', 'mail3']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && set(f, ''));
+  for (const f of ['mail', 'who', 'pw', 'mail3', 'in-mail', 'in-pw']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && set(f, ''));
 
   /* The same judgement as on the open sign-up page: what would somebody try first? */
   function easy(pw, mail) {
@@ -169,12 +180,18 @@
   id('back').addEventListener('click', () => { id('why-f').hidden = false; id('why-sent').hidden = true; history.back(); });
   id('why-f').addEventListener('submit', (e) => { e.preventDefault(); if (!id('why').value.trim()) return id('why').focus(); id('why-f').hidden = true; id('why-sent').hidden = false; hf.announce('Sent to Daniel'); });
   id('ask').addEventListener('click', () => busy(id('ask'), 700, () => { id('ask-box').hidden = true; id('asked').hidden = false; id('asked').focus(); }));
-  id('exp-in').addEventListener('click', () => enter(HERE, 'Welcome back. You have been a bookkeeper here since 21 December.'));
+  id('exp-in').addEventListener('click', () => { view('v-signin', false); id('in-mail').focus(); });
+  id('in-back').addEventListener('click', () => history.back());
+  id('signin').addEventListener('submit', (e) => { e.preventDefault(); const m = id('in-mail').value.trim(), pw = id('in-pw').value;
+    const a = set('in-mail', !m ? 'Type your email.' : WHOLE.test(m) ? '' : 'Type a whole address, such as name@company.example'), b = set('in-pw', !pw ? 'Type your password.' : pw.length < 8 ? 'That is not the password for this account.' : '');
+    if (!a) return id('in-mail').focus(); if (!b) return id('in-pw').focus();
+    busy(id('in-go'), 600, () => enter(m, 'Welcome back. You have been a bookkeeper here since 21 December.')); });
   const pick = () => { const here = $('[name=acc]:checked').value === 'here'; $('#which-go span').textContent = here ? 'Join with this account' : 'Continue with the other address'; id('which-say').textContent = here ? 'Daniel sees emma@walsh.example in the team.' : 'You are signed out here first. Your own invoices stay where they are.'; };
   id('which').addEventListener('change', pick);
   id('which').addEventListener('submit', (e) => { e.preventDefault(); busy(id('which-go'), 600, () => $('[name=acc]:checked').value === 'here' ? enter(HERE) : (view('v-valid'), hf.announce('Signed out. Choose a password for the new account.'))); });
   id('open-team').addEventListener('click', () => enter(HERE, 'You have been a bookkeeper here since 21 December.'));
 
+  id('again').addEventListener('click', () => ui.toast(`Sent again to ${id('sent-to').textContent}`));
   id('fixmail').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => id('mail3').select()); });
   id('fix').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail3').value.trim(); if (!set('mail3', !m ? 'Type your email.' : WHOLE.test(m) ? '' : 'Type a whole address, such as name@company.example')) return id('mail3').focus(); id('sent-to').textContent = m; id('in-lead').textContent = `You are in as a bookkeeper, with ${m}.`; ui.close(id('fixmail')); ui.toast(`Link sent to ${m}`); });
 

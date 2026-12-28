@@ -4,12 +4,12 @@
 Your question, then a written answer you can stop, retry, copy or ask differently.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: General questions, and as the base for every other option here
 - Avoid when: People must be able to prove what it says, or the answer is a list they want to work with
 - Gains: Needs no explaining; Fits any question, also ones you did not plan for; Earlier versions of questions and answers are kept
-- Costs: Nothing shows where a figure comes from; Long chats bury the one useful answer; Every small change writes a whole new answer
+- Costs: Nothing shows where a figure comes from; people can only ask for examples; Long chats bury the one useful answer; Every small change writes a whole new answer
 - Seen in: AI Elements (answer versions with previous and next, retry, copy), NotebookLM (Stop, then Keep generating)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/chat-answer.html (add `?state=new`, `?state=answering`, `?state=stopped`, `?state=failed`, `?state=versions`, `?state=long-chat`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The view follows the new text only while the person is at the end (within 48 px). Scrolled up, it stays still and “To the end” appears
 - A block appears when its first word does. Nothing above it moves
-- Stop keeps what is written and adds “You stopped it here. Carry on”, which goes on from the same word
+- Stop keeps what is written and adds “You stopped it here. Carry on”, scrolled into view. Carry on goes on from the same word
 - A press on Stop in the first 0.6 s after sending is ignored, so a double press on Send stops nothing
 - Everything that followed a question belongs to that version of it. Going back to version 1 brings its later questions back too
 - Try again adds a version; only a failed answer is replaced
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Failed: “The answer did not come through. The connection dropped. Your question is still here.” with Try again
 - Several answers: “2 of 2”
 - Changing the question: text field in place of the bubble
-- Does not know: “I do not know that”, why, and what it can answer
+- Does not know: “I do not know that”, why, and what can be asked instead
 
 ## Keyboard
 
@@ -98,3 +98,11 @@ The chat fills the screen, the box sits at the bottom. Enter makes a new line an
 - Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
 - Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. Every small question costs another sentence and pushes the first answer out of sight.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: Stop and Carry on lose no word; Shorter keeps the longer answer one press away; Copy is one press under each answer
+- Hard: No way to see where 31 comes from; After four questions the first answer is far up
+- Verdict: ship

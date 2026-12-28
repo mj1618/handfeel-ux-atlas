@@ -15,7 +15,9 @@
   "bank rec",
   "payment matching",
   "statement reconciliation",
-  "close the month"
+  "close the month",
+  "bank feed review",
+  "expense coding"
  ],
  "tags": [
   "bookkeeping",
@@ -31,12 +33,12 @@
   {
    "if": "The business sends invoices and gets bills, and someone reconciles every few days",
    "use": "suggested-matches",
-   "because": "Both sides and the reason are in view, so most lines take one press. Not sure? Start here."
+   "because": "Bank line, match and reason stand side by side. It handles every case and shows the balance. Not sure? Start here."
   },
   {
    "if": "Most lines are small card payments without a bill",
    "use": "spreadsheet-coding",
-   "because": "There is nothing to match. Sort by payee, write the account once and fill it down."
+   "because": "Sort by payee, write the account once and fill it down. It does not prove the balance: add another option for that."
   },
   {
    "if": "One payment often covers many invoices, or many lines make one entry",
@@ -46,17 +48,17 @@
   {
    "if": "Suggestions have been right for some months and volume is high",
    "use": "exceptions-only-review",
-   "because": "People see 9 lines instead of 63. They must be able to look through and take back the rest."
+   "because": "People see 9 lines instead of 63, each with its question. They must be able to look through and take back the rest."
   },
   {
    "if": "The person who knows the answer is an owner, not a bookkeeper",
    "use": "one-transaction-at-a-time",
-   "because": "It asks what the payment was, in plain words, and works on a phone. Use it beside another option."
+   "because": "It asks what the payment was, in plain words, and works on a phone. Only beside another option: it never reaches a balance."
   },
   {
    "if": "A month must be closed against the bank statement",
    "use": "statement-tick-off",
-   "because": "Matching lines does not prove the balance. This does, and it helps to find the last few dollars."
+   "because": "It ends at 0.00 and locks the month, and it finds the last few dollars. Entries must be in the books already."
   }
  ],
  "compare": {
@@ -70,52 +72,52 @@
   ],
   "rows": {
    "suggested-matches": [
-    "One press each, or in bulk",
-    "Yes, in a dialog",
-    "Shows the difference, no closing",
+    "23 presses, the first settles 54",
+    "Yes, suggested or in a dialog",
+    "Yes, but no closing",
     "Medium: accounts to choose",
     "Good: pairs stack",
     "Medium: matching rules"
    ],
    "spreadsheet-coding": [
-    "Fast for lines without a bill",
+    "26 presses, only 31 without documents",
     "No",
     "No",
     "Low: accounts and keys",
-    "Fair: becomes a payee list",
+    "Good: one field per payee",
     "High: a real grid"
    ],
-   "two-list-matching": [
-    "Slow: two ticks and a press",
-    "Yes, any number to any number",
-    "Shows what is left",
-    "Low: you do the thinking",
-    "Fair: one list at a time",
-    "Medium"
-   ],
    "exceptions-only-review": [
-    "Fastest: only 9 are shown",
-    "Done for you, or asked",
+    "25 presses, 54 done before",
+    "Done for you, when exact",
     "Yes, when nothing is left",
     "Good: each doubt is explained",
     "Good: list, then one line",
     "High: must rarely be wrong"
    ],
+   "two-list-matching": [
+    "66 presses, after 45 automatic pairs",
+    "Yes, any number to any number",
+    "Yes, when every line is matched",
+    "Low: you do the thinking",
+    "Fair: one list at a time",
+    "Medium"
+   ],
+   "statement-tick-off": [
+    "7 presses, if already in books",
+    "Only if entered as one",
+    "Yes, and it locks the month",
+    "Medium: one simple sum",
+    "Fair: long list",
+    "Low to medium"
+   ],
    "one-transaction-at-a-time": [
-    "Too slow: only for questions",
+    "7 presses, only the open questions",
     "No",
     "No",
     "High: plain questions",
     "Best: made for it",
     "Low, but wording takes care"
-   ],
-   "statement-tick-off": [
-    "Slow, but quick to check",
-    "Only if entered as one",
-    "Yes: that is its job",
-    "Medium: one simple sum",
-    "Fair: long list",
-    "Low to medium"
    ]
   }
  },
@@ -127,7 +129,8 @@
   "Tax beside the account, or taken from the account without showing it",
   "Tags, projects or places as one more field",
   "The coding grid grouped by payee with a sum for each",
-  "Keys for OK, next and undo"
+  "Keys for OK, next and undo",
+  "A plain review list: one row per line with the likely account or match in a column, opened for the details"
  ],
  "pitfalls": [
   "A suggestion without its reason. People then accept everything or nothing.",
@@ -139,7 +142,8 @@
   "Balancing the books with an adjustment nobody notices. Help to find the difference instead.",
   "Doing things automatically without a list of what was done, why, and a way to take it back.",
   "Saying \"reconciled\" when lines are only coded. The balance has to agree as well.",
-  "Importing the same line twice. Compare date, sum and bank text, and show what was left out."
+  "Importing the same line twice. Compare date, sum and bank text, and show what was left out.",
+  "Ending silently. After the last line, say that bank and books agree, with the sum, where the last press was."
  ],
  "usedIn": [
   "accounting-screen",
@@ -272,7 +276,7 @@
      "Matching, coding and transfers in one place"
     ],
     "costs": [
-     "Takes room: about five lines on a screen",
+     "Takes room: four or five lines on a screen, and the figures scroll away",
      "Tempts people to press OK without reading",
      "Only as good as its suggestions"
     ]
@@ -298,7 +302,7 @@
      "Tick one or several there. Bank line, ticked and difference are counted live, and Match works when the difference is 0.00 or explained",
      "If nothing was found, choose an account and write a note in the right half, then OK",
      "Go to \"Needs a choice\" for the few that have a question",
-     "When none is left, the page says that bank and books agree"
+     "After the last OK, \"Bank and books agree\" with the sum appears under that row, where the eye is"
     ],
     "behaviour": [
      "Oldest line first. Twelve rows, then 20 more at a time",
@@ -307,7 +311,7 @@
      "A known fee is shown as its own line: card sales 4,218.40, card fee −63.28, bank 4,155.12",
      "When two documents fit equally, none is chosen. Both are offered as a choice, and OK stays off until one is picked",
      "Short payment: leave the rest owing, or write it off. An exchange difference is shown as its own line, and OK accepts both",
-     "The accepted row keeps its height until the tab is changed, so nothing moves under the pointer",
+     "The accepted row keeps its height, so nothing moves under the pointer. After the last line all rows shrink to one line each",
      "The bulk button takes only lines without a question. One Undo brings them all back",
      "The difference is the bank balance less the opening balance and all accepted lines"
     ],
@@ -317,7 +321,8 @@
      "Nothing found: dashed half with account and note",
      "Accepted: one line with a check mark, what it became and Undo",
      "Dialog with a search that finds nothing: repeats the words",
-     "All done: \"Bank and books agree\", when the next lines come, and a way to look through them"
+     "Last line accepted: \"Bank and books agree\" and the sum under the row. Undo takes it away again",
+     "Opened with nothing to do: \"Bank and books agree\", when the next lines come, and a way to look through them"
     ],
     "keyboard": [
      "Tab: through OK and the links of each row",
@@ -410,7 +415,7 @@
      "Rules are made from work already done"
     ],
     "costs": [
-     "No room for proof or for matching documents",
+     "No matching of documents, and no balance: coded is not yet proved",
      "A wrong fill spreads quickly",
      "A good grid is a lot of work, and a phone needs another form"
     ]
@@ -444,7 +449,8 @@
      "A rule is offered once for each payee, from three lines on, when all have the same account. \"Not now\" is remembered",
      "Every fill is one step to undo, up to 50 steps",
      "Two or more cells selected: the bar shows how many and their sum",
-     "A name that is not an account is not taken: the list says so and the cell stays open"
+     "A name that is not an account is not taken: the list says so and the cell stays open",
+     "After a button that disappears, an offer or Reconcile, the focus goes back to the marked cell, so keys go on working"
     ],
     "states": [
      "Untouched: rules have filled what they know",
@@ -461,9 +467,9 @@
      "Cmd or Ctrl + D: fill down",
      "Cmd or Ctrl + C, V, Z: copy, paste, undo",
      "Delete: empty the selected cells",
-     "Tab outside editing: leave the grid"
+     "Tab outside editing: the next field of the line, account, tax, note. From the note it leaves the grid; with Shift the other way"
     ],
-    "phone": "No grid. One entry per payee with the number of lines, the sum and one account field that codes them all. The lines open below. The bar with the offer and the button stays at the bottom.",
+    "phone": "No grid. One entry per payee with the number of lines, the sum and one account field that codes them all. The lines open below. A choice changes only its own field; the list is not drawn again, so letters typed ahead are not lost. The bar with the offer and the button stays at the bottom.",
     "a11y": [
      "A grid with one tab stop. Each cell is named with column, payee, sum and value",
      "While writing, the cell is a combobox with a list of accounts",
@@ -521,129 +527,9 @@
    "previewPhone": "web/accounting/bank-reconciliation/previews/spreadsheet-coding-phone.jpg"
   },
   {
-   "id": "two-list-matching",
-   "name": "Two-list matching",
-   "usefulness": 50,
-   "idea": "Tick lines in the bank list and in the books list until the difference is zero.",
-   "bestFor": "Finance teams with payments that cover many invoices, and batches from card or payment providers",
-   "avoidWhen": "Nearly everything matches one to one, or owners do it themselves",
-   "tradeoffs": {
-    "gains": [
-     "Handles every case, also several to several",
-     "Shows what is missing on both sides",
-     "The sums at the bottom leave no doubt"
-    ],
-    "costs": [
-     "The person does the searching",
-     "Two ticks and a press for each match",
-     "Two long lists do not fit on a phone"
-    ]
-   },
-   "seenIn": [
-    "Oracle NetSuite",
-    "Microsoft Dynamics 365 Business Central"
-   ],
-   "spec": {
-    "anatomy": [
-     "Page head: Match bank and books, account and month, and how many exact pairs were matched already",
-     "Tabs: To match, Matched. At the right one filter for both lists",
-     "Left list: From the bank, with count and sorting. Each row: tick box, date, payee, bank text, sum",
-     "Right list: In your books, the same way. Each row: tick box, date, name, document, sum",
-     "Bar at the bottom: bank − books = difference, then help in words, then Clear, New entry and Match"
-    ],
-    "flow": [
-     "Tick a bank line. In the other list, entries of the same name and the same sum get a label",
-     "The bar names what fits: \"INV-1187 and INV-1191 add up to this. Tick both\"",
-     "Tick more on either side. The three sums follow each tick",
-     "At 0.00 the difference turns green, and \"Match 1 to 2\" is ready",
-     "With a difference, first say what it is: card fee, exchange difference, discount or rounding, or leave the rest open",
-     "A bank line without a partner: \"New entry\" asks for the account and matches it",
-     "After matching, the bar says what happened and offers Undo"
-    ],
-    "behaviour": [
-     "Exact pairs are matched before the page opens: same sum, one candidate only. They are listed under Matched as \"Matched for you\"",
-     "Each list scrolls alone. Date or sum sorts it; largest sum first",
-     "Rows never change their order because of a tick. The other list scrolls to the likely entry when it is out of view",
-     "Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent, the nearest day first",
-     "If several entries have the sum, it says how many and chooses none",
-     "\"Leave the rest open\" keeps the document in the list for the next payment",
-     "The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out",
-     "Undo brings back the match with its ticks. Any match can be taken apart under Matched"
-    ],
-    "states": [
-     "Nothing ticked: \"Tick what belongs together, in both lists\"",
-     "One side ticked: help, or \"No entry has this sum\"",
-     "Both sides: 0.00 and ready, or a difference to explain",
-     "Filter without hits: repeats the words",
-     "Bank list empty: \"Every bank line is matched\". What stays in the books is not paid yet"
-    ],
-    "keyboard": [
-     "Arrow up and down: move in a list",
-     "Space: tick",
-     "Arrow left and right: to the other list, at the first likely entry",
-     "Cmd or Ctrl + Enter: match"
-    ],
-    "phone": "One list at a time, with a switch \"Bank 18 / Books 20\". The bar stays at the bottom with all three sums, and after a tick its main button is \"Choose in books\". Labels go under the sum.",
-    "a11y": [
-     "Two named regions with a list of tick boxes each",
-     "The sums are a live region, read after each tick",
-     "Labels are words: \"Same sum\", \"Same name\"",
-     "Focus stays on the row that was ticked. After a match it goes to the first bank line"
-    ],
-    "copy": [
-     "\"Match 1 to 2\" says how many on each side",
-     "\"What is the $63.28?\" instead of \"Write-off type\"",
-     "\"No bank line has this sum. Perhaps it is not paid yet.\""
-    ]
-   },
-   "equivalents": [
-    {
-     "formFactor": "phone",
-     "ref": "",
-     "how": "Choose on one list, then on the other, with the sums always at the bottom"
-    },
-    {
-     "formFactor": "tablet",
-     "ref": "",
-     "how": "Both lists beside each other in landscape, rows at least 52 px high. In portrait use the switch"
-    }
-   ],
-   "alternatives": [
-    "suggested-matches",
-    "statement-tick-off"
-   ],
-   "states": [
-    "default",
-    "several-to-one",
-    "difference",
-    "done"
-   ],
-   "height": 900,
-   "width": "full",
-   "apps": [
-    "accounting",
-    "commerce",
-    "property"
-   ],
-   "linkedFrom": [
-    {
-     "ref": "getting-paid/allocate-payment-to-invoices",
-     "as": "alternative"
-    }
-   ],
-   "origin": "sourced",
-   "path": "web/accounting/bank-reconciliation/two-list-matching.html",
-   "preview": "web/accounting/bank-reconciliation/previews/two-list-matching.jpg",
-   "previewSize": [
-    867,
-    650
-   ],
-   "previewPhone": "web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg"
-  },
-  {
    "id": "exceptions-only-review",
    "name": "Exceptions-only review",
-   "usefulness": 47,
+   "usefulness": 52,
    "idea": "Sure lines are done for you; you only see the few that need a decision.",
    "bestFor": "Regular users with many lines, once the suggestions have proved right",
    "avoidWhen": "The first weeks with a new customer, or when a wrong entry is hard to correct",
@@ -675,7 +561,7 @@
      "The first doubt is open. Read the question and the figures below it",
      "Choose an answer and press the button",
      "The answer is written in the same place with Undo and \"Next: Riverside Refrigeration\"",
-     "If somebody else knows, \"Ask Tom\" sends the question. The line stays, marked \"asked Tom today\"",
+     "If a bill is missing, \"Ask them for the bill\" opens the next line. The line itself stays open. If somebody else knows, \"Ask Tom\" sends the question. The line stays, marked \"asked Tom today\"",
      "Open \"Done for you\" to look through. Each line says what it became and why",
      "\"Take back\" moves a line to Needs you, where it can be put elsewhere or put back",
      "After the last answer the page says that bank and books agree, with the sum"
@@ -689,13 +575,14 @@
      "\"Do the same from now on\" is off until it is ticked",
      "\"Worth a glance\" holds up to 5: the largest payment, and the ones with the least experience behind them, each with its reason",
      "Changes to what is automatic count from the next line on. They never change what is done",
-     "The next line does not open by itself, and a second press right after saving is ignored"
+     "After an answer the next line does not open by itself, and a second press right after saving is ignored",
+     "\"Next\" passes over lines that wait for an answer. When only those are left it says how many, and never that the books agree"
     ],
     "states": [
      "Doubtful: list and question",
      "Settled: groups of what was done",
      "Taken back: the line is on top of the list with what it was before",
-     "Asked: waits for an answer",
+     "Asked: the line says who was asked and when, and still counts as open",
      "No answer chosen: \"Choose an answer first\" beside the button",
      "Nothing left: \"Nothing needs you\" and a way to look through the rest"
     ],
@@ -703,7 +590,7 @@
      "Arrow up and down in the list: open the line before or after",
      "Tab: into the question",
      "Arrow keys: choose an answer",
-     "Enter: save"
+     "Enter: save. The focus then stands on \"Next\", so Enter again goes on"
     ],
     "phone": "The list first. A press opens the question on its own page with \"All lines\" to go back, and full-width buttons. \"Next\" goes on without the list.",
     "a11y": [
@@ -779,6 +666,262 @@
    "previewPhone": "web/accounting/bank-reconciliation/previews/exceptions-only-review-phone.jpg"
   },
   {
+   "id": "two-list-matching",
+   "name": "Two-list matching",
+   "usefulness": 50,
+   "idea": "Tick lines in the bank list and in the books list until the difference is zero.",
+   "bestFor": "Finance teams with payments that cover many invoices, and batches from card or payment providers",
+   "avoidWhen": "Nearly everything matches one to one, or owners do it themselves",
+   "tradeoffs": {
+    "gains": [
+     "Handles every case, also several to several",
+     "Shows what is missing on both sides",
+     "The sums at the bottom leave no doubt"
+    ],
+    "costs": [
+     "The person does the searching",
+     "Two to four presses for each match",
+     "Two long lists do not fit on a phone"
+    ]
+   },
+   "seenIn": [
+    "Oracle NetSuite",
+    "Microsoft Dynamics 365 Business Central"
+   ],
+   "spec": {
+    "anatomy": [
+     "Page head: Match bank and books, account and month, and how many exact pairs were matched already",
+     "Tabs: To match, Matched. At the right one filter for both lists",
+     "Left list: From the bank, with count and sorting. Each row: tick box, date, payee, bank text, sum",
+     "Right list: In your books, the same way. Each row: tick box, date, name, document, sum",
+     "Bar at the bottom: bank − books = difference, then help in words, then Clear, New entry and Match"
+    ],
+    "flow": [
+     "Tick a bank line. In the other list, entries of the same name and the same sum get a label",
+     "The bar names what fits: \"INV-1187 and INV-1191 add up to this. Tick both\"",
+     "Tick more on either side. The three sums follow each tick",
+     "At 0.00 the difference turns green, and \"Match 1 to 2\" is ready",
+     "With a difference, first say what it is: card fee, exchange difference, discount or rounding, or leave the rest open",
+     "A bank line without a partner: \"New entry\" asks for the account and matches it",
+     "After matching, the bar says what happened and offers Undo"
+    ],
+    "behaviour": [
+     "Exact pairs are matched before the page opens: same sum, one candidate only. They are listed under Matched as \"Matched for you\"",
+     "Each list scrolls alone. Date or sum sorts it; largest sum first",
+     "Rows never change their order because of a tick. The other list scrolls to the likely entry when it is out of view",
+     "Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent, the nearest day first",
+     "If several entries have the sum, it says how many and chooses none",
+     "\"Leave the rest open\" keeps the document in the list with the sum that is left: \"INV-1190, the rest\", 6.00",
+     "The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out",
+     "Undo brings back the match with its ticks. Any match can be taken apart under Matched",
+     "While the filter is used, each count says \"3 of 18\""
+    ],
+    "states": [
+     "Nothing ticked: \"Tick what belongs together, in both lists\"",
+     "One side ticked: help, or \"No entry has this sum\"",
+     "Both sides: 0.00 and ready, or a difference to explain",
+     "Filter without hits: repeats the words",
+     "Bank list empty: the bar shows both balances, difference 0.00, \"Bank and books agree. 4 entries are not at the bank yet\", and Undo"
+    ],
+    "keyboard": [
+     "Arrow up and down: move in a list",
+     "Space: tick",
+     "Arrow left and right: to the other list, at the first likely entry",
+     "Cmd or Ctrl + Enter: match"
+    ],
+    "phone": "One list at a time, with a switch \"Bank 18 / Books 20\". The bar stays at the bottom with all three sums, and after a tick its main button is \"Choose in books\". Labels go under the sum.",
+    "a11y": [
+     "Two named regions with a list of tick boxes each",
+     "The sums are a live region, read after each tick",
+     "Labels are words: \"Same sum\", \"Same name\"",
+     "Focus stays on the row that was ticked. After a match it goes to the first bank line, after the last one to Undo"
+    ],
+    "copy": [
+     "\"Match 1 to 2\" says how many on each side",
+     "\"What is the $63.28?\" instead of \"Write-off type\"",
+     "\"No bank line has this sum. Perhaps it is not paid yet.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Choose on one list, then on the other, with the sums always at the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Both lists beside each other in landscape, rows at least 52 px high. In portrait use the switch"
+    }
+   ],
+   "alternatives": [
+    "suggested-matches",
+    "statement-tick-off"
+   ],
+   "states": [
+    "default",
+    "several-to-one",
+    "difference",
+    "done"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "commerce",
+    "property"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "getting-paid/allocate-payment-to-invoices",
+     "as": "alternative"
+    }
+   ],
+   "origin": "sourced",
+   "path": "web/accounting/bank-reconciliation/two-list-matching.html",
+   "preview": "web/accounting/bank-reconciliation/previews/two-list-matching.jpg",
+   "previewSize": [
+    867,
+    650
+   ],
+   "previewPhone": "web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg"
+  },
+  {
+   "id": "statement-tick-off",
+   "name": "Statement tick-off",
+   "usefulness": 46,
+   "idea": "Tick every entry that is on the statement until the difference is 0.00, then close.",
+   "bestFor": "Closing a month, accounts without a bank feed, and auditors who need proof",
+   "avoidWhen": "Daily work with a bank feed: match first, and close with this at the end of the month",
+   "tradeoffs": {
+    "gains": [
+     "Proves the balance, not only the lines",
+     "Needs no bank feed and little explaining",
+     "Finds swapped digits and entries that are missing or doubled"
+    ],
+    "costs": [
+     "Long and dull without a head start",
+     "One wrong entry holds everything up",
+     "Says that something is wrong, not always where"
+    ]
+   },
+   "seenIn": [
+    "QuickBooks Online"
+   ],
+   "spec": {
+    "anatomy": [
+     "Page head: the statement by its month, the account, and \"Open statement\", which puts the statement between the list and the sum",
+     "Above the list: All 65 / Not ticked 7, \"Add an entry\", \"Tick all to 29 Nov\"",
+     "The entries of the books: tick box, date, name and document, out, in, a pencil to correct",
+     "At the right, always in view, the sum: starts at, plus ticked in, minus ticked out, your books say, statement ends at, difference",
+     "\"Close November\", and \"Find the $18.00\""
+    ],
+    "flow": [
+     "Start date, end date and closing balance come from the statement, or are typed once",
+     "Entries that came through the bank feed are already ticked",
+     "Open the statement beside the list, go down it and tick the rest. The sum follows each tick",
+     "If something is left over, press \"Find the $18.00\". It names up to three entries that would explain it, with the button that corrects each",
+     "At 0.00 the difference turns green and \"Close November\" is ready",
+     "Closing locks the ticked entries. What is not ticked waits for the next statement"
+    ],
+    "behaviour": [
+     "Difference = closing balance less opening balance less all ticked entries",
+     "The opening balance is the closing balance of the month before and cannot be changed here",
+     "A press anywhere in a row ticks it. Shift and a press tick everything between",
+     "\"Tick all to 29 Nov\" leaves the last day alone, because payments of that day are often not on the statement yet. It can be undone",
+     "The search tries, in this order: two digits swapped, one entry with exactly this sum that is not ticked, two that add up to it, a ticked entry that is not on the statement, half of the sum entered the wrong way round",
+     "If the statement is there as a file, every hint is checked against it and says so",
+     "If nothing explains it, it says that and points to the entries that are not ticked",
+     "In \"Not ticked\", a row that gets a tick stays until the view is changed",
+     "Closing with a difference is not offered. An adjustment is an entry somebody adds and names",
+     "A closed month can be opened again. Who closed it and when is on the page",
+     "\"Add an entry\" asks for name, sum, direction and account, and ticks it. The pencil changes sum, direction and account; a bill or invoice keeps its own account",
+     "From 1200 px the statement stands beside the list, so both can be read together. Narrower, it opens over the page"
+    ],
+    "states": [
+     "Open: some are ticked, the difference is large",
+     "Off by a little: the hint with its correction",
+     "Found: 0.00, and how many entries move to the next month",
+     "Closed: badge, locked ticks, Print report, Open again",
+     "No hint found",
+     "Everything ticked: the short list says so"
+    ],
+    "keyboard": [
+     "Arrow up and down: move between tick boxes",
+     "Space: tick",
+     "Shift and a press: tick everything between",
+     "Tab: to the pencil, then the next row",
+     "Escape: close the statement"
+    ],
+    "phone": "The balance and the hint come first, then the list with name, document and date in two lines. The difference and \"Close November\" stay at the bottom, and messages stand above them, never on the button. The statement opens over the full screen.",
+    "a11y": [
+     "A table with real tick boxes, each named with payee, date and sum",
+     "The new difference is announced after each tick",
+     "\"Show the entry\" scrolls to the row and puts the focus on its tick box",
+     "Entries not ticked are in stronger type, not only in another colour"
+    ],
+    "copy": [
+     "\"Find the $18.00\" names the sum",
+     "A hint is a fact and a way to correct it: \"286.40 in your books and 268.40 on the statement. Two digits are swapped. Correct to 268.40\"",
+     "\"2 entries not ticked move to December.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list of entries not ticked, with the difference fixed at the bottom. Better for checking than for a whole month"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The statement and the entries beside each other, ticked with a finger or pen"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "The printed statement with pencil ticks, and a report with opening, ticked, open and closing sums to file"
+    }
+   ],
+   "alternatives": [
+    "two-list-matching",
+    "transaction-history-pages/transaction-table-with-running-balance"
+   ],
+   "states": [
+    "default",
+    "off-by",
+    "found",
+    "closed"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "financial-reports/general-ledger-account-view",
+     "as": "alternative"
+    },
+    {
+     "ref": "financial-reports/period-close-checklist",
+     "as": "alternative"
+    },
+    {
+     "ref": "point-of-sale/cash-drawer-closing",
+     "as": "alternative"
+    }
+   ],
+   "origin": "sourced",
+   "path": "web/accounting/bank-reconciliation/statement-tick-off.html",
+   "preview": "web/accounting/bank-reconciliation/previews/statement-tick-off.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/accounting/bank-reconciliation/previews/statement-tick-off-phone.jpg"
+  },
+  {
    "id": "one-transaction-at-a-time",
    "name": "One transaction at a time",
    "usefulness": 44,
@@ -793,7 +936,7 @@
     ],
     "costs": [
      "Slow for many lines",
-     "No overview while answering",
+     "No overview, and no proof that the books agree",
      "Somebody has to choose the questions and answers well"
     ]
    },
@@ -826,7 +969,9 @@
      "Going back shows the chosen answer. After a change it goes on to the next open question",
      "Own words go to the bookkeeper as they are. Nobody is asked for an account",
      "\"Ask Tom\" sends him this one question, and it leaves the owner’s list",
-     "The order is by shop and card, so similar payments follow each other. The number of questions does not grow on the way"
+     "The order is by shop and card, so similar payments follow each other. The number of questions does not grow on the way",
+     "Words written under \"Something else\" are kept when the person goes back to the answers and returns",
+     "It ends with the answers, not with a balance. The bookkeeper still has to book them and prove the month"
     ],
     "states": [
      "Question",
@@ -917,138 +1062,6 @@
     720
    ],
    "previewPhone": "web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg"
-  },
-  {
-   "id": "statement-tick-off",
-   "name": "Statement tick-off",
-   "usefulness": 42,
-   "idea": "Tick every entry that is on the statement until the difference is 0.00, then close.",
-   "bestFor": "Closing a month, accounts without a bank feed, and auditors who need proof",
-   "avoidWhen": "Daily work with a bank feed: match first, and close with this at the end of the month",
-   "tradeoffs": {
-    "gains": [
-     "Proves the balance, not only the lines",
-     "Needs no bank feed and little explaining",
-     "Finds swapped digits and entries that are missing or doubled"
-    ],
-    "costs": [
-     "Long and dull without a head start",
-     "One wrong entry holds everything up",
-     "Says that something is wrong, not always where"
-    ]
-   },
-   "seenIn": [
-    "QuickBooks Online"
-   ],
-   "spec": {
-    "anatomy": [
-     "Page head: the statement by its month, the account, and \"Open statement\"",
-     "Above the list: All 65 / Not ticked 7, \"Add an entry\", \"Tick all to 29 Nov\"",
-     "The entries of the books: tick box, date, name and document, out, in, a pencil to correct",
-     "At the right, always in view, the sum: starts at, plus ticked in, minus ticked out, your books say, statement ends at, difference",
-     "\"Close November\", and \"Find the $18.00\""
-    ],
-    "flow": [
-     "Start date, end date and closing balance come from the statement, or are typed once",
-     "Entries that came through the bank feed are already ticked",
-     "Go down the statement and tick the rest. The sum follows each tick",
-     "If something is left over, press \"Find the $18.00\". It names up to three entries that would explain it, with the button that corrects each",
-     "At 0.00 the difference turns green and \"Close November\" is ready",
-     "Closing locks the ticked entries. What is not ticked waits for the next statement"
-    ],
-    "behaviour": [
-     "Difference = closing balance less opening balance less all ticked entries",
-     "The opening balance is the closing balance of the month before and cannot be changed here",
-     "A press anywhere in a row ticks it. Shift and a press tick everything between",
-     "\"Tick all to 29 Nov\" leaves the last day alone, because payments of that day are often not on the statement yet. It can be undone",
-     "The search tries, in this order: two digits swapped, one entry with exactly this sum that is not ticked, two that add up to it, a ticked entry that is not on the statement, half of the sum entered the wrong way round",
-     "If the statement is there as a file, every hint is checked against it and says so",
-     "If nothing explains it, it says that and points to the entries that are not ticked",
-     "In \"Not ticked\", a row that gets a tick stays until the view is changed",
-     "Closing with a difference is not offered. An adjustment is an entry somebody adds and names",
-     "A closed month can be opened again. Who closed it and when is on the page"
-    ],
-    "states": [
-     "Open: some are ticked, the difference is large",
-     "Off by a little: the hint with its correction",
-     "Found: 0.00, and how many entries move to the next month",
-     "Closed: badge, locked ticks, Print report, Open again",
-     "No hint found",
-     "Everything ticked: the short list says so"
-    ],
-    "keyboard": [
-     "Arrow up and down: move between tick boxes",
-     "Space: tick",
-     "Shift and a press: tick everything between",
-     "Tab: to the pencil, then the next row"
-    ],
-    "phone": "The balance and the hint come first, then the list with name, document and date in two lines. The difference and \"Close November\" stay at the bottom. The statement opens over the full screen.",
-    "a11y": [
-     "A table with real tick boxes, each named with payee, date and sum",
-     "The new difference is announced after each tick",
-     "\"Show the entry\" scrolls to the row and puts the focus on its tick box",
-     "Entries not ticked are in stronger type, not only in another colour"
-    ],
-    "copy": [
-     "\"Find the $18.00\" names the sum",
-     "A hint is a fact and a way to correct it: \"286.40 in your books and 268.40 on the statement. Two digits are swapped. Correct to 268.40\"",
-     "\"2 entries not ticked move to December.\""
-    ]
-   },
-   "equivalents": [
-    {
-     "formFactor": "phone",
-     "ref": "",
-     "how": "The list of entries not ticked, with the difference fixed at the bottom. Better for checking than for a whole month"
-    },
-    {
-     "formFactor": "tablet",
-     "ref": "",
-     "how": "The statement and the entries beside each other, ticked with a finger or pen"
-    },
-    {
-     "formFactor": "paper",
-     "ref": "",
-     "how": "The printed statement with pencil ticks, and a report with opening, ticked, open and closing sums to file"
-    }
-   ],
-   "alternatives": [
-    "two-list-matching",
-    "transaction-history-pages/transaction-table-with-running-balance"
-   ],
-   "states": [
-    "default",
-    "off-by",
-    "found",
-    "closed"
-   ],
-   "height": 900,
-   "width": "full",
-   "apps": [
-    "accounting"
-   ],
-   "linkedFrom": [
-    {
-     "ref": "financial-reports/general-ledger-account-view",
-     "as": "alternative"
-    },
-    {
-     "ref": "financial-reports/period-close-checklist",
-     "as": "alternative"
-    },
-    {
-     "ref": "point-of-sale/cash-drawer-closing",
-     "as": "alternative"
-    }
-   ],
-   "origin": "sourced",
-   "path": "web/accounting/bank-reconciliation/statement-tick-off.html",
-   "preview": "web/accounting/bank-reconciliation/previews/statement-tick-off.jpg",
-   "previewSize": [
-    1020,
-    765
-   ],
-   "previewPhone": "web/accounting/bank-reconciliation/previews/statement-tick-off-phone.jpg"
   }
  ],
  "created": "2026-12-28",
@@ -1061,5 +1074,384 @@
  "path": "web/accounting/bank-reconciliation",
  "doc": "index/types/bank-reconciliation.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. The 66 presses on two-list matching were sent to the real buttons by a script. On exceptions-only the last goal includes asking for a missing bill first and booking it afterwards. Goals not reached show the presses made until nothing more could be done.",
+  "date": "2026-12-28",
+  "tester": "Claude agent, did not build the demos",
+  "goals": [
+   "Clear away everything that is obviously right.",
+   "$132 went to a firm we never used before. Say what kind of cost it was.",
+   "Hard: a school sent one transfer for two of our bills. Tie it to both.",
+   "I just filed one wrongly. Take it back.",
+   "Finish the month and see it come out right to the cent."
+  ],
+  "options": {
+   "suggested-matches": {
+    "feel": "Calm and clear. The reason beside each match makes OK feel safe, but it is a long scroll and the figures leave the screen.",
+    "easy": [
+     "One press settles the 54 sure lines, and one Undo brings them back",
+     "Both invoices of the school payment were already suggested, with their sums",
+     "The last OK is followed by \"Bank and books agree\" right below it"
+    ],
+    "hard": [
+     "Finding one known payment: the bank lines have no search, so it takes scrolling and \"Show 20 more\"",
+     "The three figures are at the top and out of sight while you work"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "No search over the bank lines",
+     "On a phone the message after the bulk OK lies over the lower part of the list for some seconds and can take a tap meant for OK"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "spreadsheet-coding": {
+    "feel": "Very fast once your hands are on the keys. It codes; it does not match invoices or show that the month balances.",
+    "easy": [
+     "Eleven fuel lines took one account and one press on \"Fill all 10\"",
+     "Typing three letters and Enter was enough to find an account",
+     "On a phone one field codes all lines of a payee"
+    ],
+    "hard": [
+     "The school payment is not here at all: lines with documents are only counted in the head",
+     "It ends with \"Every line is coded\" and no balance"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Needs a second place for lines that match documents, and for the balance",
+     "\"Reconcile 17 lines\" can be read as proof, but the balance is not checked here"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 5.9,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 5.6,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 6.2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "exceptions-only-review": {
+    "feel": "The least to read of all. Each doubt is a plain question with its figures, and it ends with a clear yes.",
+    "easy": [
+     "54 lines were done before the page opened, each with its reason and \"Take back\"",
+     "The problem is the title: \"Paid $6.00 short\", \"Two invoices fit\"",
+     "\"Next\" goes on without the list, also with Enter"
+    ],
+    "hard": [
+     "You have to trust the 54. Checking the school payment means opening \"Done for you\" and a group",
+     "Three presses for many doubts: open, choose, save"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The end says that bank and books agree, but does not show both balances"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 6.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.6
+      }
+     }
+    }
+   },
+   "two-list-matching": {
+    "feel": "Exact and honest, and more work. The sum at the bottom and \"Tick both\" take most of the searching away.",
+    "easy": [
+     "The bar named both invoices for the school payment and ticked them",
+     "A difference must be explained before Match works",
+     "When the last bank line is matched the bar shows both balances and 0.00"
+    ],
+    "hard": [
+     "18 lines are left to a person and took three or four presses each",
+     "On a phone you see one list at a time, so you match by the bar and not by looking"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "When one invoice was paid in two halves, the help does not suggest ticking both bank lines"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 14.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 14.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 14.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "statement-tick-off": {
+    "feel": "One number to bring to zero. \"Find the $18.00\" named the swapped digits at once and felt like real help.",
+    "easy": [
+     "The difference follows every tick",
+     "It found 286.40 against 268.40 and offered the correction",
+     "Close November is ready only at 0.00, and says what moves to December"
+    ],
+    "hard": [
+     "The entries must be in the books first; it checks them more than it makes them",
+     "A payment for two invoices works only because it was entered as one"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The statement needs a wide screen to stand beside the list; on a phone it covers it"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "one-transaction-at-a-time": {
+    "feel": "Friendly and quick, best with a thumb. It collects answers for a bookkeeper and never shows the books.",
+    "easy": [
+     "One tap answers a question, and the next one comes by itself",
+     "\"I’m not sure\" leads to somebody who may know",
+     "The end lists every answer with \"Change\""
+    ],
+    "hard": [
+     "No way to match a payment to invoices",
+     "After seven answers it says thank you, but nothing shows that the month agrees"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Only useful together with a screen for the bookkeeper"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A business with bills and invoices, one screen for everything",
+    "option": "suggested-matches",
+    "why": "All five goals reached at both sizes; 54 lines went with the first press and the month was proved after 23"
+   },
+   {
+    "for": "Many lines, and suggestions that have been right for months",
+    "option": "exceptions-only-review",
+    "why": "All goals reached, only 9 of 63 lines to read, and each doubt explained itself"
+   },
+   {
+    "for": "Many small card payments without a bill, done by a bookkeeper",
+    "option": "spreadsheet-coding",
+    "why": "31 lines coded with 26 presses, eleven of them with one account. Needs a partner for matching and the balance"
+   },
+   {
+    "for": "Payments that cover several invoices, or batches",
+    "option": "two-list-matching",
+    "why": "Any number on both sides with a live difference; the pair for the school was named and ticked in one press"
+   },
+   {
+    "for": "Closing a month against the bank statement",
+    "option": "statement-tick-off",
+    "why": "Seven presses to 0.00 and closed, with the $18.00 found on the way"
+   },
+   {
+    "for": "Asking an owner on a phone what a payment was",
+    "option": "one-transaction-at-a-time",
+    "why": "One tap per question and no bookkeeping words. It does not match or balance"
+   }
+  ],
+  "fixed": [
+   {
+    "option": "statement-tick-off",
+    "severity": "blocker",
+    "what": "On a phone the message lay over \"Close November\"; the tap hit Undo and the difference came back",
+    "fix": "The bar stands at the bottom of the window and messages stand above it"
+   },
+   {
+    "option": "statement-tick-off",
+    "severity": "major",
+    "what": "The statement opened over the list that is ticked against it",
+    "fix": "It stands beside the list from 1200 px; narrower screens keep the drawer"
+   },
+   {
+    "option": "statement-tick-off",
+    "severity": "major",
+    "what": "A new entry had no account, so a cost could not be named",
+    "fix": "Account is asked for, and can be changed with the pencil"
+   },
+   {
+    "option": "suggested-matches",
+    "severity": "major",
+    "what": "After the last OK nothing near it said that the month was finished",
+    "fix": "\"Bank and books agree\" with the sum appears below the row and is announced; Undo removes it"
+   },
+   {
+    "option": "spreadsheet-coding",
+    "severity": "major",
+    "what": "On a phone the list was drawn again after each choice, so letters typed ahead were lost and the wrong account was chosen",
+    "fix": "Fields stay in place and only their values change"
+   },
+   {
+    "option": "spreadsheet-coding",
+    "severity": "major",
+    "what": "Tab left the grid after GST, and a note typed next pressed the button in the bar",
+    "fix": "Tab goes from account to GST to note, then leaves; Shift and Tab go back"
+   },
+   {
+    "option": "spreadsheet-coding",
+    "severity": "major",
+    "what": "After Reconcile or an offer the focus was lost, so undo and arrow keys did nothing",
+    "fix": "The focus returns to the marked cell"
+   },
+   {
+    "option": "two-list-matching",
+    "severity": "major",
+    "what": "With every bank line matched the bar still said \"Tick what belongs together\" and showed zeros",
+    "fix": "The bar shows both balances, difference 0.00, and how many entries wait for the bank"
+   },
+   {
+    "option": "two-list-matching",
+    "severity": "minor",
+    "what": "An invoice left partly open came back with its full sum",
+    "fix": "It comes back as \"the rest\" with the sum that is left"
+   },
+   {
+    "option": "exceptions-only-review",
+    "severity": "major",
+    "what": "After saving, the focus was on Undo, so a second Enter took the answer back",
+    "fix": "The focus goes to \"Next\""
+   },
+   {
+    "option": "exceptions-only-review",
+    "severity": "major",
+    "what": "Asking for a missing bill counted as settled, so the books could \"agree\" with a line still open",
+    "fix": "The line stays open and is counted; \"Next\" passes over it and the end says that one line waits"
+   },
+   {
+    "option": "one-transaction-at-a-time",
+    "severity": "minor",
+    "what": "Escape or \"Back to the answers\" threw away what was written",
+    "fix": "The words are kept until the question is answered"
+   },
+   {
+    "option": "two-list-matching",
+    "severity": "minor",
+    "what": "Counts ignored the filter, and the phone bar stood in the middle of short lists",
+    "fix": "\"3 of 18\" while filtering; the bar stays at the bottom, also in the spreadsheet option"
+   }
+  ]
+ }
 }

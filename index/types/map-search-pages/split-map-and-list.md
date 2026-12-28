@@ -91,6 +91,7 @@ The map takes the top 38% and stays there; the list scrolls under it, so the fin
 ## Also consider
 
 - [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
+- [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
 - Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.

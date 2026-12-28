@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill-down table: tree and pivot tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-4); }
+.ui-pagehead { row-gap: 0; }
+.ui-pagehead__lead { font-size: var(--fs-13); }
+.none { color: var(--text-muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+.billfacts { font-variant-numeric: tabular-nums; } .billfacts.ui-dl--rows > div { grid-template-columns: 104px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 8px 0; } .billfacts dd { overflow-wrap: anywhere; }
+.phone { display: none; }
+@media (max-width: 640px) { .phone { display: revert; } .desk { display: none !important; } }
+
+h1:focus-visible { outline: 0; } /* it takes the focus after each step, for screen readers */
+.trail { min-height: 32px; display: flex; align-items: center; margin-bottom: calc(var(--sp-2) * -1); }
+.trail .ui-crumbs { row-gap: 0; } .trail .ui-crumbs a { display: inline-block; padding: 4px 0; }
+.ui-pagehead h1 { overflow-wrap: anywhere; }
+.t { table-layout: fixed; }
+.t thead th:not(:first-child) { width: 116px; } .t thead th.is-sum { width: 128px; }
+.t thead th { height: 40px; } .t tbody tr > * { height: 48px; } .t tfoot tr > * { height: 48px; border-top: 1px solid var(--line-press); }
+.t tbody tr:hover { background: none; }
+.t :is(th, td):first-child { padding-left: 0; } .t :is(th, td):last-child { padding-right: 0; }
+/* The two things that can be pressed: a name goes one level down, a figure opens its bills */
+.down { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 32px; margin-left: -8px; padding: 0 6px 0 8px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; cursor: pointer; }
+.down > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .down .ui-icon { flex: none; color: var(--text-muted); } .down:hover { background: var(--wash-2); }
+.fig { min-height: 32px; margin-right: -8px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--line-field); text-decoration-thickness: 1px; text-underline-offset: 4px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.fig:hover { background: var(--wash-2); text-decoration-color: currentColor; }
+.is-sum .fig, tfoot .fig { font-weight: var(--fw-strong); }
+.t .none { padding-right: 0; }
+/* Where you came back from */
+.is-back, .is-back:hover { background: var(--wash-accent); }
+/* The bills */
+.sum { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.sum__n { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum p { margin: 0; }
+.walk { display: flex; align-items: center; gap: var(--sp-2); } .walk b { min-width: 88px; text-align: center; font-weight: var(--fw-medium); }
+.b { table-layout: auto; } .b thead th { height: 40px; } .b tbody tr { cursor: pointer; } .b :is(th, td):first-child { padding-left: 0; } .b :is(th, td):last-child { padding-right: 0; }
+.b tfoot tr > * { height: 48px; border-top: 1px solid var(--line-press); } .b tfoot small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .b tfoot .ui-icon { color: var(--good); vertical-align: -3px; }
+.b .no { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; } .b tr:hover .no { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+.b td { overflow-wrap: anywhere; } .b td.is-num, .b td:first-child { white-space: nowrap; }
+.more { display: flex; align-items: center; gap: var(--sp-3); }
+.t .ui-skel { width: 64px; margin-left: auto; } .t td:first-child .ui-skel { width: 45%; min-width: 120px; margin-left: 0; }
+.block { border-top: 1px solid var(--line); padding: var(--sp-8) 0; }
+.pick { display: none; }
+.brief { display: none; }
+@media (max-width: 640px) {
+  .brief { display: inline; }
+  .pick { display: block; } .pick .ui-segment { display: flex; } .pick .ui-segment > button { flex: 1; padding-inline: 4px; }
+  .t thead { display: none; } .t { table-layout: auto; } .t :is(th, td) { padding-inline: 0; } .t tbody tr > * { height: 56px; } .t tbody tr:first-child > * { border-top: 1px solid var(--line); }
+  .t td.is-num { width: 1%; padding-left: 12px; }
+  .down { width: 100%; min-height: 48px; } .down > span { white-space: normal; overflow-wrap: anywhere; } .fig { min-height: 44px; min-width: 44px; text-align: right; }
+  .back.phone { display: inline-flex; margin-left: -12px; max-width: 100%; } .trail:not(:has(.back)) { display: none; } .walk { width: 100%; justify-content: space-between; }
+  .sum__n { font-size: 28px; line-height: 36px; }
+  .b thead { display: none; } .b, .b tbody, .b tfoot { display: block; } .b tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .b tbody td { display: block; height: auto; padding: 0; border: 0; }
+  .b tbody td.is-wide { order: -2; font-weight: var(--fw-medium); } .b tbody td.is-num { order: -1; } .b tbody td.is-more { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } .b .no { min-height: 0; font-size: var(--fs-13); } .b tbody td.is-more + td.is-more ~ td.is-more, .b tbody td.is-more:first-child { display: none; }
+  .b tfoot tr { display: flex; justify-content: space-between; align-items: center; } .b tfoot tr > * { border: 0; padding: 0; height: 56px; display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .b tfoot td[data-gap] { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page"></main>
+
+<script>
+/* The same bills in every option of this type: what an invented chain of home stores paid its suppliers in 2025 and 2026.
+   Five levels: category, account, location, supplier, bill. Amounts are cents, without GST. */
+const BILLS = (() => {
+  let s = 20261228; // always the same numbers
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const L = { S: 'Sydney', M: 'Melbourne', B: 'Brisbane', P: 'Perth', O: 'Online store', H: 'Head office' };
+  /* place, supplier, how: m the same each month, v varies, q each quarter, y once a year, number = that many a year between two amounts; growth into 2026; from and to as months counted from January 2025 */
+  const PLAN = {
+    Premises: {
+      Rent: [['S', 'Harbourline Property', 'm', 14200, 1.04], ['M', 'Ellery and Voss Real Estate', 'm', 12600, 1.03], ['B', 'Kurrajong Commercial Leasing', 'm', 9800, 1.03], ['P', 'Swanbrook Property Group', 'm', 10400, 1, 16], ['H', 'Harbourline Property', 'm', 5200, 1.04]],
+      'Electricity and water': [['S', 'Brightwater Energy', 'v', 1480, 1.06], ['S', 'Eastern Bay Water', 'q', 620, 1.03], ['M', 'Brightwater Energy', 'v', 1320, 1.46], ['M', 'Southbank Water', 'q', 580, 1.02], ['B', 'Sunline Power', 'v', 1190, 1.05], ['P', 'Westgrid Utilities', 'v', 1260, 1, 16], ['H', 'Brightwater Energy', 'v', 410, 1.05]],
+      Cleaning: [['S', 'Clearview Cleaning', 'm', 1150, 1.05], ['M', 'Clearview Cleaning', 'm', 1080, 1.05], ['B', 'Queensland Commercial Cleaning and Property Maintenance Services', 'm', 980, 1.02], ['P', 'Tidewell Cleaning', 'm', 1050, 1, 16], ['H', 'Clearview Cleaning', 'm', 340, 1.05]],
+      'Repairs and maintenance': [['S', 'Dunmore Electrical', 5, [380, 1400], 1], ['S', 'Halden Plumbing', 3, [260, 1900], 1], ['M', 'Fitzgerald Shopfitters', 3, [900, 4200], 1.1], ['B', 'Halden Plumbing', 4, [240, 1700], 1], ['P', 'Fitzgerald Shopfitters', 8, [2900, 9800], 1, 16, 20]],
+      Security: [['S', 'Nightwatch Alarms', 'm', 245, 1], ['M', 'Nightwatch Alarms', 'm', 245, 1], ['B', 'Nightwatch Alarms', 'm', 225, 1], ['P', 'Nightwatch Alarms', 'm', 260, 1, 16]],
+    },
+    Marketing: {
+      'Online advertising': [['O', 'Searchlight Media', 'v', 8600, 1.38], ['O', 'Piper Social Agency', 'v', 4200, .93], ['P', 'Piper Social Agency', 'v', 2300, 1, 15]],
+      'Print and signage': [['S', 'Inkwell Print', 5, [420, 2100], 1], ['M', 'Inkwell Print', 4, [420, 1900], 1], ['B', 'Tableland Signs', 3, [380, 2400], 1], ['P', 'Tableland Signs', 6, [1200, 4100], 1, 15, 21]],
+      Photography: [['O', 'Larkin Studio', 8, [900, 2600], 1.08]],
+      'Events and sponsorship': [['H', 'Northside Community Events', 3, [1500, 6000], 1], ['P', 'Freshwater Festival', 'y', 4500, 1, 21]],
+    },
+    'Freight and packaging': {
+      'Courier and delivery': [['O', 'Swiftway Couriers', 'v', 13900, 1.02, 0, 14], ['O', 'Tallis Freight', 'v', 9700, 1, 15], ['S', 'Tallis Freight', 'v', 1650, 1.03], ['M', 'Tallis Freight', 'v', 1480, 1.03], ['B', 'Tallis Freight', 'v', 1240, 1.03], ['P', 'Cross Country Haulage', 'v', 2900, 1, 16]],
+      'Packaging materials': [['O', 'Boxwright Packaging', 'v', 3100, 1.12], ['S', 'Boxwright Packaging', 6, [180, 640], 1], ['M', 'Boxwright Packaging', 6, [180, 640], 1], ['B', 'Boxwright Packaging', 5, [180, 560], 1]],
+      'Warehouse storage': [['O', 'Keystone Storage', 'm', 6400, 1]],
+      'Customs and duties': [['H', 'Portside Customs Brokers', 9, [1200, 5400], 1.05]],
+    },
+    'IT and software': {
+      'Software subscriptions': [['O', 'Shopfront Cloud', 'm', 2100, 1.2], ['H', 'Deskwork Suite', 'm', 860, 1.1], ['H', 'Ledgerline', 'm', 189, 1], ['H', 'Rosterline', 'm', 420, 1.15]],
+      'Phone and internet': [['S', 'Telquay', 'm', 310, 1], ['M', 'Telquay', 'm', 295, 1], ['B', 'Telquay', 'm', 295, 1], ['P', 'Telquay', 'm', 330, 1, 16], ['H', 'Telquay', 'm', 540, 1]],
+      'Computers and equipment': [['S', 'Corewell Computers', 2, [1200, 4800], 1], ['M', 'Corewell Computers', 2, [900, 3200], 1], ['P', 'Corewell Computers', 3, [3500, 8200], 1, 15, 18], ['H', 'Corewell Computers', 5, [900, 4100], .8]],
+    },
+    'Finance and legal': {
+      'Payment processing': [['O', 'Paybridge', 'v', 4600, 1.1], ['S', 'Paybridge', 'v', 1420, 1.03], ['M', 'Paybridge', 'v', 1310, 1.03], ['B', 'Paybridge', 'v', 1090, 1.03], ['P', 'Paybridge', 'v', 940, 1, 16]],
+      Insurance: [['H', 'Calder Insurance Brokers', 'y', 28400, 1.11, 6]],
+      'Accounting and audit': [['H', 'Moreton Hale Accountants', 'q', 4200, 1.04]],
+      Legal: [['H', 'Ashby Rourke Lawyers', 6, [800, 5200], 1.1]],
+    },
+    'Staff and travel': {
+      'Flights and hotels': [['H', 'Compass Travel Desk', 14, [380, 2600], 1.2], ['P', 'Compass Travel Desk', 7, [900, 3100], 1, 14, 20]],
+      Recruitment: [['H', 'Hollis Recruitment', 3, [2400, 7800], .7], ['P', 'Hollis Recruitment', 3, [2600, 6900], 1, 14, 18]],
+      'Vehicles and fuel': [['S', 'Kestrel Fuel Card', 'v', 690, 1.05], ['M', 'Kestrel Fuel Card', 'v', 640, 1.05], ['B', 'Kestrel Fuel Card', 'v', 720, 1.05]],
+      Training: [['H', 'Brightpath Training', 4, [650, 2800], 1]],
+    },
+  };
+  const out = [];
+  for (const [cat, accounts] of Object.entries(PLAN)) for (const [acc, lines] of Object.entries(accounts)) for (const [place, sup, how, size, growth, from = 0, to = 23] of lines) {
+    const dayOf = 2 + Math.floor(rnd() * 24), year = (m) => (m > 11 ? growth : 1), series = 1000 + Math.floor(rnd() * 8000);
+    const busy = (m) => (place === 'O' ? [1, .92, .96, .97, 1, .98, .96, .98, 1.02, 1.08, 1.34, 1.46][m % 12] : 1);
+    const add = (m, d, dollars) => out.push({ cat, acc, loc: L[place], sup, y: 2025 + Math.floor(m / 12), m: m % 12, d, ex: Math.round(dollars * 100), series });
+    for (let m = from; m <= to; m++) {
+      if (how === 'm') add(m, dayOf, size * year(m));
+      if (how === 'v') add(m, dayOf, size * year(m) * busy(m) * (.88 + rnd() * .24));
+      if (how === 'q' && m % 3 === 1) add(m, dayOf, size * year(m) * (.92 + rnd() * .16));
+      if (how === 'y' && m % 12 === (from % 12 || 6)) add(m, dayOf, size * year(m));
+    }
+    if (typeof how === 'number') for (let y = Math.floor(from / 12); y <= Math.floor(to / 12); y++) for (let i = 0; i < how; i++) { const a = Math.max(from, y * 12), b = Math.min(to, y * 12 + 11); const m = a + Math.floor(rnd() * (b - a + 1)); add(m, 1 + Math.floor(rnd() * 27), (size[0] + rnd() * (size[1] - size[0])) * year(m)); }
+  }
+  out.push({ cat: 'Freight and packaging', acc: 'Courier and delivery', loc: 'Online store', sup: 'Swiftway Couriers', y: 2026, m: 3, d: 9, ex: -184260, credit: true });
+  out.push({ cat: 'Premises', acc: 'Security', loc: 'Brisbane', sup: 'Nightwatch Alarms', y: 2026, m: 7, d: 20, ex: -92500, credit: true });
+  out.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d || (a.sup < b.sup ? -1 : 1));
+  const next = {}; out.forEach((b, i) => { b.i = i; const k = b.sup; next[k] ??= b.series ?? 4100; next[k] += 1 + (i % 7); b.no = `${b.credit ? 'CN' : 'INV'}-${next[k]}`; b.q = Math.floor(b.m / 3); });
+  return out;
+})();
+const YEAR = BILLS.filter((b) => b.y === 2026);
+const MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+const LEVELS = ['cat', 'acc', 'loc', 'sup'], ONE = { cat: 'category', acc: 'account', loc: 'location', sup: 'supplier', bill: 'bill' }, MANY = { cat: 'categories', acc: 'accounts', loc: 'locations', sup: 'suppliers', bill: 'bills' };
+const count = (n, k) => `${n.toLocaleString('en-AU')} ${n === 1 ? ONE[k] : MANY[k]}`;
+const add = (list) => list.reduce((a, b) => a + b.ex, 0);
+const whole = (c) => { const n = Math.round(Math.abs(c) / 100); return `${c < 0 && n ? '−' : ''}${n.toLocaleString('en-AU')}`; }; // whole dollars, real minus
+const exact = (c, mark = '') => ui.money(c / 100, mark);
+const dollars = (c) => { const t = whole(c); return t[0] === '−' ? `−$${t.slice(1)}` : `$${t}`; };
+const NONE = '<span class="none" aria-hidden="true">–</span><span class="ui-sr">nothing</span>'; // no bills is a dash; a zero would say there were some
+const dateText = (b, year) => `${b.d} ${MON[b.m]}${year ? ` ${b.y}` : ''}`;
+const groupBy = (list, k) => { const g = new Map(); for (const b of list) { const v = b[k]; g.has(v) ? g.get(v).push(b) : g.set(v, [b]); } return g; };
+const esc = ui.escape, byId = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 640px)');
+
+/* One bill, at the side. The figures it belongs to stay in sight behind it. */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="bill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bill-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows billfacts" id="bill-f"></dl></div></dialog>`);
+function openBill(b, by) {
+  byId('bill-t').textContent = `${b.credit ? 'Credit note' : 'Bill'} ${b.no}`;
+  byId('bill-f').innerHTML = [['Supplier', esc(b.sup)], ['Date', dateText(b, true)], ['Category', b.cat], ['Account', b.acc], ['Location', b.loc], ['Amount', exact(b.ex, '$')], ['GST', exact(Math.round(b.ex / 10), '$')], ['Total', `<b>${exact(b.ex + Math.round(b.ex / 10), '$')}</b>`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  ui.open('bill', by);
+}
+</script>
+<script>
+const page = byId('page');
+const LONG = ['January to March', 'April to June', 'July to September', 'October to December'];
+/* Where you are: the names pressed so far, and, once a figure is pressed, its period. The address keeps both, so Back and a shared link work. */
+let here = { path: [], bills: false, q: null }, came = null, mode = '', sort = { by: 'sum', up: false }, order = { by: 'd', up: false }, shown = 50, phoneQ = null;
+
+const inside = (path) => YEAR.filter((b) => path.every((v, i) => b[LEVELS[i]] === v));
+const inQ = (list, q) => (q === null ? list : list.filter((b) => b.q === q));
+const place = (path) => (path.length ? path.at(-1) : 'All spend');
+/* "Electricity and water, Melbourne": the account first, because Melbourne alone says nothing */
+const titleOf = (path) => (path.length < 3 ? place(path) : path.length === 3 ? `${path[1]}, ${path[2]}` : `${path[3]}, ${path[2]}`);
+const when = (q) => (q === null ? '2026' : `Q${q + 1} 2026`);
+
+function trail() {
+  const steps = ['All spend', ...here.path], last = steps.length - 1;
+  const crumbs = steps.map((t, i) => (i === last && !here.bills ? `<li aria-current="page">${esc(t)}</li>` : `<li><a href="#up" data-up="${i}">${esc(t)}</a></li>`)).join('') + (here.bills ? `<li aria-current="page">Bills, ${when(here.q)}</li>` : '');
+  const up = here.bills ? last : last - 1;
+  return `<div class="trail"><nav class="desk" aria-label="Breadcrumb"><ol class="ui-crumbs">${crumbs}</ol></nav>${last || here.bills ? `<button class="ui-btn ui-btn--ghost back phone" data-up="${up}">${ui.icon('chevron-left')}<span class="ui-truncate">${esc(steps[up])}</span></button>` : ''}</div>`;
+}
+const head = (title, lead) => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(title)}</h1></div><p class="ui-pagehead__lead">${lead}</p></header>`;
+
+function drawLevel() {
+  const k = LEVELS[here.path.length], all = inside(here.path), cols = phone.matches ? [phoneQ] : [0, 1, 2, 3, null];
+  const kids = [...groupBy(all, k)].map(([name, l]) => ({ name, l, by: sort.by === 'sum' ? add(l) : add(inQ(l, sort.by)) })).filter((x) => !phone.matches || phoneQ === null || inQ(x.l, phoneQ).length);
+  kids.sort((a, b) => (sort.by === 'name' ? a.name.localeCompare(b.name) : (phone.matches ? add(inQ(a.l, phoneQ)) - add(inQ(b.l, phoneQ)) : a.by - b.by)) * (sort.up ? 1 : -1));
+  const fig = (l, q, name) => { const p = inQ(l, q); return p.length ? `<button class="fig" data-fig="${q ?? 'sum'}" data-name="${esc(name ?? '')}" aria-label="${dollars(add(p))}: ${count(p.length, 'bill')}, ${esc(name ?? 'all rows')}, ${when(q)}">${whole(add(p))}</button>` : NONE; };
+  const th = (id, text, c) => `<th scope="col" class="${c}" aria-sort="${sort.by === id ? (sort.up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${id}">${text}${ui.icon('arrow-down')}</button></th>`;
+  const cell = (l, name) => cols.map((q) => `<td class="is-num${q === null ? ' is-sum' : ''}">${fig(l, q, name)}</td>`).join('');
+  const what = ONE[k][0].toUpperCase() + ONE[k].slice(1);
+  page.innerHTML = trail() + head(here.path.length ? titleOf(here.path) : 'Supplier spend', here.path.length ? `${phone.matches ? '' : `Split by ${ONE[k]}. `}Whole dollars, no GST` : '1 Jan to 28 Dec 2026, whole dollars, no GST')
+    + `<div class="pick"><span class="ui-segment" role="group" aria-label="Period" id="period">${[['', 'Year'], ['0', 'Q1'], ['1', 'Q2'], ['2', 'Q3'], ['3', 'Q4']].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${String(phoneQ ?? '') === v}">${t}</button>`).join('')}</span></div>`
+    + (mode === 'loading' ? `<table class="ui-table t" aria-label="Loading"><thead><tr><th scope="col">${what}</th>${cols.map((q) => `<th scope="col" class="is-num${q === null ? ' is-sum' : ''}">${q === null ? '2026' : `Q${q + 1}`}</th>`).join('')}</tr></thead><tbody>${kids.map(() => `<tr><td><span class="ui-skel"></span></td>${cols.map(() => '<td class="is-num"><span class="ui-skel"></span></td>').join('')}</tr>`).join('')}</tbody></table>`
+      : `<p class="ui-small ui-muted" style="margin:0">Press a name to split it further, or a figure to see its bills.</p>
+    <table class="ui-table t"><caption class="ui-sr">${esc(titleOf(here.path))}, split by ${ONE[k]}</caption><thead><tr>${th('name', what, '')}${[0, 1, 2, 3].map((q) => th(q, `Q${q + 1}`, 'is-num')).join('')}${th('sum', '2026', 'is-num is-sum')}</tr></thead>
+    <tbody>${kids.map((x) => `<tr data-row="${esc(x.name)}"><td><button class="down" data-down="${esc(x.name)}" title="${esc(x.name)}"><span>${esc(x.name)}</span>${ui.icon('chevron-right', 'sm')}</button></td>${cell(x.l, x.name)}</tr>`).join('')}</tbody>
+    <tfoot><tr><th scope="row">${here.path.length ? 'Total' : 'All spend'}</th>${cell(all)}</tr></tfoot></table>`);
+}
+
+function drawBills() {
+  const all = inside(here.path), list = inQ(all, here.q), total = add(list);
+  const val = { d: (b) => b.m * 100 + b.d, sup: (b) => b.sup, ex: (b) => b.ex }[order.by];
+  const rows = [...list].sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : a.i - b.i) * (order.up ? 1 : -1); });
+  /* A column that would say the same in every row is left out: it is in the title already */
+  const cols = [['sup', 'Supplier'], ['acc', 'Account'], ['loc', 'Location']].filter(([k]) => k === 'sup' || new Set(list.map((b) => b[k])).size > 1);
+  const th = (id, text, c = '') => `<th scope="col" class="${c}" aria-sort="${order.by === id ? (order.up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-order="${id}">${text}${ui.icon('arrow-down')}</button></th>`;
+  const step = (q, icon, text) => { const off = here.q === null || q < 0 || q > 3 || !inQ(all, q).length; return `<button class="ui-btn ui-btn--icon" data-walk="${q}" aria-label="${text}"${off ? ' disabled' : ''}>${ui.icon(icon)}</button>`; };
+  let html = trail() + head(titleOf(here.path), `${here.q === null ? 'Bills from 1 Jan to 28 Dec 2026' : `Bills from ${LONG[here.q]} 2026`}, no GST`)
+    + `<div class="sum"><div><p class="sum__n">${exact(total, '$')}</p><p class="ui-muted">${count(list.length, 'bill')}</p></div>${here.q === null ? '' : `<div class="walk">${step(here.q - 1, 'chevron-left', 'Quarter before')}<b>${when(here.q)}</b>${step(here.q + 1, 'chevron-right', 'Next quarter')}</div>`}</div>`;
+  if (mode === 'no-access') html += `<div class="block ui-empty">${ui.icon('lock')}<h3>You can see this total, but not its bills</h3><p>Bills are open to the finance team. Priya Raghunathan can give you access.</p><div class="ui-empty__actions"><button class="ui-btn" data-ask>Ask for access</button></div></div>`;
+  else if (mode === 'failed') html += `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The bills could not be loaded</p><p>The total above is right. Only the list is missing.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div>`;
+  else html += `<table class="ui-table b"><caption class="ui-sr">Bills behind ${exact(total, '$')}</caption><thead><tr>${th('d', 'Date')}<th scope="col">Bill</th>${cols.map(([k, t]) => (k === 'sup' ? th('sup', t) : `<th scope="col">${t}</th>`)).join('')}${th('ex', 'Amount', 'is-num')}</tr></thead>
+    <tbody>${rows.slice(0, shown).map((b) => `<tr data-bill="${b.i}"><td class="is-more">${dateText(b)}</td><td class="is-more"><span class="brief">${dateText(b)}, </span><button class="no">${b.no}</button><span class="brief">${cols.slice(1).map(([k]) => `, ${esc(b[k])}`).join('')}</span>${b.credit ? ' <span class="ui-badge">Credit note</span>' : ''}</td>${cols.map(([k]) => `<td class="${k === 'sup' ? 'is-wide' : 'is-more'}">${esc(b[k])}</td>`).join('')}<td class="is-num">${exact(b.ex)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><th scope="row">${count(list.length, 'bill')}</th><td data-gap colspan="${cols.length + 1}"></td><td class="is-num">${exact(total)}</td></tr></tfoot></table>`
+    + (rows.length > shown ? `<div class="more"><button class="ui-btn" data-more>Show ${Math.min(50, rows.length - shown)} more</button><span class="ui-muted ui-small">${shown} of ${rows.length} shown. The total counts all of them.</span></div>` : '');
+  page.innerHTML = html;
+}
+function draw() { here.bills ? drawBills() : drawLevel(); }
+
+/* Going down starts at the top of the new page. Coming back marks and focuses the thing you pressed. */
+function go(to, { back = false, silent = false } = {}) {
+  const from = here; here = to; shown = 50; mode = '';
+  if (!silent && window.top === window) history.pushState(to, '', '#' + [...to.path, ...(to.bills ? [`bills-${to.q === null ? '2026' : `q${to.q + 1}`}`] : [])].map(encodeURIComponent).join('/'));
+  draw();
+  const up = !to.bills && from.path.length + (from.bills ? 1 : 0) > to.path.length && to.path.every((v, i) => from.path[i] === v);
+  if (up || back) {
+    const name = from.path[to.path.length], onFigure = name === undefined || (came?.name === name && came?.level === to.path.length);
+    const el = onFigure && came ? page.querySelector(`[data-fig="${from.bills ? from.q ?? 'sum' : came.fig}"][data-name="${CSS.escape(came.name)}"]`) : page.querySelector(`[data-down="${CSS.escape(name ?? '')}"]`);
+    if (el) { el.classList.add('is-back'); el.focus({ preventScroll: false }); return; }
+  }
+  scrollTo(0, 0); page.querySelector('h1').focus({ preventScroll: true });
+}
+page.addEventListener('click', (e) => {
+  const t = (s) => e.target.closest(s); let x;
+  if ((x = t('[data-up]'))) { e.preventDefault(); go({ path: here.path.slice(0, +x.dataset.up), bills: false, q: null }, { back: true }); }
+  else if ((x = t('[data-down]'))) { const path = [...here.path, x.dataset.down]; came = null; go(path.length === 4 ? { path, bills: true, q: null } : { path, bills: false, q: null }); }
+  else if ((x = t('[data-fig]'))) { const name = x.dataset.name; came = { name, fig: x.dataset.fig, level: here.path.length }; go({ path: name ? [...here.path, name] : here.path, bills: true, q: x.dataset.fig === 'sum' ? null : +x.dataset.fig, above: here.path.length }); }
+  else if ((x = t('[data-walk]'))) { const w = +x.dataset.walk, dir = w > here.q ? 1 : 0; if (came) came.fig = String(w); go({ ...here, q: w }); (page.querySelectorAll('[data-walk]:not(:disabled)')[dir] ?? page.querySelector('[data-walk]:not(:disabled)'))?.focus(); ui.say(`${when(w)}, ${page.querySelector('.sum__n').textContent}`); }
+  else if ((x = t('[data-sort]'))) { const id = /^\d$/.test(x.dataset.sort) ? +x.dataset.sort : x.dataset.sort; sort = sort.by === id ? { by: id, up: !sort.up } : { by: id, up: id === 'name' }; draw(); page.querySelector(`[data-sort="${id}"]`).focus(); }
+  else if ((x = t('[data-order]'))) { const id = x.dataset.order; order = order.by === id ? { by: id, up: !order.up } : { by: id, up: id === 'sup' }; draw(); page.querySelector(`[data-order="${id}"]`).focus(); }
+  else if (t('[data-more]')) { const n = shown; shown += 50; draw(); page.querySelectorAll('.no')[n]?.focus(); }
+  else if (t('[data-again]')) { mode = ''; draw(); page.querySelector('h1').focus(); }
+  else if ((x = t('[data-ask]'))) { x.outerHTML = '<p class="ui-small" role="status">Priya has been asked. You get an email when she answers.</p>'; }
+  else if ((x = t('[data-bill]')) && !String(getSelection())) openBill(BILLS[+x.dataset.bill], x.querySelector('.no'));
+});
+page.addEventListener('ui:change', (e) => { if (!e.target.closest('#period')) return; phoneQ = e.detail.value === '' ? null : +e.detail.value; draw(); page.querySelector('#period [aria-pressed="true"]').focus(); });
+addEventListener('popstate', (e) => go(e.state ?? { path: [], bills: false, q: null }, { back: true, silent: true }));
+phone.addEventListener('change', draw);
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, P = ['Premises', 'Electricity and water', 'Melbourne'];
+  mode = { loading: 'loading', failed: 'failed', 'no-access': 'no-access' }[s] ?? ''; came = null; shown = 50;
+  here = { default: { path: [] }, inside: { path: P.slice(0, 1) }, bills: { path: P, bills: true, q: 1 }, 'many-bills': { path: ['Premises'], bills: true }, 'credit-note': { path: ['Freight and packaging', 'Courier and delivery', 'Online store'], bills: true, q: 1 }, 'came-back': { path: P.slice(0, 2) }, loading: { path: P.slice(0, 1) }, failed: { path: P, bills: true, q: 1 }, 'no-access': { path: P, bills: true, q: 1 } }[s] ?? { path: [] };
+  here = { bills: false, q: null, ...here };
+  if (s === 'came-back') { came = { name: 'Melbourne', fig: '1', level: 2 }; if (phone.matches) phoneQ = 1; here = { path: P, bills: true, q: 1 }; go({ path: P.slice(0, 2), bills: false, q: null }, { back: true, silent: true }); } else draw();
+});
+</script>
+</body>
+</html>

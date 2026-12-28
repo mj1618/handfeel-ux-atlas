@@ -39,9 +39,10 @@ Rebuild it with the product's own components.
 - Pointing at a field or an order status, or opening its address, tints its lines in the response
 - Opening the address of an error puts that error in the example at the right
 - The form leaves values that are the default out of the request, so the example stays short
-- Wrong input is answered as the API would: 400 with the name of the parameter for a bad value, 422 for more than 12 months. The status badge is red only then
+- Wrong input is answered as the API would: 400 with the name of the parameter for a bad value, 422 for more than 12 months. The status badge is red only then, and the message wraps so that all of it can be read
 - After Send the page scrolls just far enough to show the response, at every width
 - Long responses show the first three orders and "and 47 more"
+- Changing a value in the form takes the last response away, so an answer never stands under a request it does not belong to
 - A second press on Send while it is working does nothing
 - The list marks the part being read, and scrolls by itself to keep it in view
 - Language, version, search and addresses work as in three-column docs
@@ -97,9 +98,9 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 
 ## Tested by agents, not by people
 
-- Feel: Dense and fast for somebody who knows what they want. Nothing tells a newcomer where to start.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
-- Easy: One list for everything, so there is no doubt where to look; Sending a request with a wrong date shows the real error text next to the field; Text and matching example in one look
+- Feel: Dense and fast when you know what you want. Nothing says where to start.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.9 of 7
+- Easy: One list for everything, so there is no doubt where to look; A request can be changed and sent on the spot, and a wrong date comes back with how to write it; Text and matching example in one look
 - Hard: On a phone the pairing is gone and it is one very long column; Long parameter lists leave the right side empty while you read
-- Still open: The date in the copied example is today's date as text.
+- Still open: The date in the copied example is today's date as text.; On a phone every look-up goes through the drawer: 15 presses for the five goals, the most with the single-page manual.
 - Verdict: ship

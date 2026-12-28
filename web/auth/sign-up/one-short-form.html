@@ -159,6 +159,8 @@
   const mailHtml = (m) => ui.escape(m).replace('@', '<wbr>@');
   const busy = (b, ms, then) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const checkMail = (input, e) => { const w = mailWrong(input.value.trim()); if (w) fail(input, e, w); else clear(input, e); return !w; };
+  /* Leaving the email can add a line under it. Keep the button where it is until the press is over */
+  id('go').addEventListener('mousedown', (e) => e.preventDefault());
   for (const [i, e] of [['email', 'email-e'], ['mail2', 'mail2-e'], ['mail3', 'mail3-e'], ['old', 'old-e'], ['ex-in', 'ex-in-e'], ['name', 'name-e']]) {
     id(i).addEventListener('input', () => { if (id(i).getAttribute('aria-invalid')) clear(id(i), id(e)); });
     if (i === 'email') id(i).addEventListener('change', () => id(i).value.trim() && checkMail(id(i), id(e)));

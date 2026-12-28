@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - One offer at a time. It never moves by itself, and there are no dots or slides. A second campaign becomes a shelf
 - The card is one link to the product. Its button is separate: Add for things without a size, Size for the rest. Size opens the sizes, and picking one adds it. That is one or two presses without leaving the page
 - Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
-- A shelf holds 8 cards, best sellers first. The arrows are off at each end and gone when everything fits
+- A shelf holds 8 cards, best sellers first. The arrows are off at each end and gone when everything fits. When the pressed arrow goes off, the focus moves to the other one
 - Sold-out goods move to the end of their shelf and keep their place in the shop. Their button becomes Tell me, and one press turns it into We will write
 - When the sale ends today, it takes the hero and the first shelf until midnight. The date is written in words. No clock counts down
 - When the thing in the picture sells out, the picture stays, its caption says so with the date it is back, and the season offer keeps its button as long as other colours and coats are there
@@ -99,9 +99,9 @@ Picture on top at 230 px, words and a full-width button under it, all in the fir
 
 ## Tested by agents, not by people
 
-- Feel: A shop window: quick if you came for the offer, a scroll if you did not.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 5.3 of 7
-- Easy: The banner button leads to exactly the 18 rain coats it names; The ten metre leash was in the second row, so one press was enough
-- Hard: No price of a product in the first screen except the two names in the picture; On a phone all categories stand 2.2 screens down
-- Still open: The long leash was quick only because a row happened to show it. On a phone it is the third card and needs a swipe
+- Feel: A shop window: quick when it shows what you came for, a scroll or the menu when it does not.
+- Reached 12 of 12 goals, 1.6 presses on average, ease 5.3 of 7
+- Easy: The banner button opens exactly the 18 rain coats it names; Three presses from the banner to a coat in the right size in the basket; The dates of the sale stand beside its title, no press needed
+- Hard: All categories end 2.3 screens down, 2.2 on a phone; Treats are nowhere on the page: 3 presses through the header, 4 on a phone
+- Still open: The jacket for the short dog and the leash were quick only because a row happened to show them. On a phone both need a swipe
 - Verdict: ship

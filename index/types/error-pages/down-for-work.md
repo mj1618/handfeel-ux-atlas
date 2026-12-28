@@ -80,7 +80,7 @@ One column, the status box directly under the text with its button at full width
 
 ## The same job elsewhere
 
-- phone: The app stays open with the last copy, a line on top says until when, and new entries wait to be sent.
+- phone: The app stays open with the last copy, a line on top says until when, and new entries wait to be sent. See [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - web: The notice some days before, with the same time and the same words. See [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - kiosk: Full screen in large type: what is closed, until when, and the nearest machine that works.
 - tv: "Back at about 2:30 pm" over a still picture; it returns to the programme by itself.

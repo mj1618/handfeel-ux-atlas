@@ -4,12 +4,12 @@
 Order, delivery and bill are compared; only the line that differs is open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses.
 - Avoid when: Rent, fees and services: nothing is ordered or received by the piece.
 - Gains: You never pay for what did not come; Matching lines need no look; The way out and its cost stand beside the difference
-- Costs: Orders and deliveries must be in the system; Late bookings look like missing goods; Without a tolerance people drown in cents
+- Costs: One bill per screen, so a pile needs a list in front; Orders and deliveries must be in the system; Late bookings look like missing goods; Without a tolerance people drown in cents
 - Seen in: ServiceTitan, NetSuite, Microsoft Dynamics 365
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/three-way-match.html (add `?state=price-differs`, `?state=agrees`, `?state=not-delivered`, `?state=approved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match-phone.jpg)
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Corrected deliveries need a name. Overrides are kept with the bill
 - A bill that waits comes back when the delivery changes, or two days before it is due
 - Everything agrees: one press approves
+- Approving can be undone. Undo takes the place of Approve, so it ignores presses for 0.6 seconds
+- Waiting asks for no note. Add one if somebody else has to know why
 
 ## States
 
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: the three papers, the choices, the message, folded lines, Approve
-- Arrow keys: move between the choices
+- Arrow keys: move between the choices. A reason field opens but does not catch the focus half way. A pressed choice does move to it
 
 ## On a phone
 
@@ -82,3 +84,12 @@ The three papers are rows. Each line is a block with ordered, received and bille
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+
+## Tested by agents, not by people
+
+- Feel: It says what is wrong in one sentence, and the usual answer is already chosen.
+- Reached 6 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: The difference is solved with one press, and the amount on the button is the amount paid; Each choice says what follows from it; Order, delivery and bill open without leaving the page
+- Hard: One bill per screen, no list for a pile; Letting a bill wait asks for no word on why
+- Still open: Waiting has no field for a note; No way to go on to the next bill
+- Verdict: ship-with-caveats

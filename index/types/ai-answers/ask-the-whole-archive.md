@@ -4,44 +4,47 @@
 One question reads every document and shows how many say what. Press a number to read them.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers
 - Avoid when: The answer stands in one document, or the documents are of very different kinds
 - Gains: Numbers instead of impressions; Those that say nothing are counted as well; A wrong reading can be put right, and the numbers follow
-- Costs: Reading everything takes time and money for each question; One group for each document hides messages with two reasons; Groups look exact although some are guesses
+- Costs: Reading everything takes time and money for each question; One group for each document hides messages with two reasons; Groups look exact although some are guesses; An answer from half the documents can name the wrong main reason
 - Seen in: Gong (one question to all calls in the current filter), Dovetail (questions over all interviews, linked to the quote), Hebbia (one row per document, a cell opens the passage)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-the-whole-archive.html (add `?state=messages-open`, `?state=no-reason`, `?state=reading`, `?state=stopped`, `?state=not-mentioned`, `?state=another-question`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg)
 
 ## Anatomy
 
-1. Top: the question box, still holding the question. Below it what is read: “Return messages, December”, and a product
+1. Top: the question box, still holding the question. Below it what is read: “Reads return messages from” a period, “about” a product
 2. Left: one sentence with the largest group: “31 of 96 messages say so. 12 give no reason.”
 3. Then a row for each group: number, name, bar against all documents, one short quote
 4. Set apart at the end, in grey: those that do not say anything about it
 5. Below: Copy with numbers, Export messages
-6. Right, up to 460 px: the messages of the chosen group, name and number at the top. Each has writer, order, date, text with the deciding words marked, product, and “Wrong reason”
+6. Right, up to 460 px: the messages of the chosen group, name and number at the top. Each has writer, order, date, text with the deciding words marked, product, and “Change reason”
 
 ## Flow
 
 1. Ask. “Reading 39 of 96 messages” with a bar; the groups and numbers grow while it reads
 2. When it is done the sentence appears and the largest group is open at the right
 3. Press another group: its messages show at the right
-4. “Wrong reason” opens a list of the other groups. Pick one: the message leaves, both numbers change, the toast offers Undo
-5. Change the product: sentence, numbers and messages are counted again for that product
+4. “Change reason” opens a list of the other groups. Pick one: the message leaves, both numbers change, the toast offers Undo
+5. Change the period or the product: sentence, numbers and messages are counted again
 
 ## Behaviour
 
 - Every document is in exactly one group or in the rest, so the numbers add up to all that was read
+- The question decides the groups: “why” groups by reason, “which product” by product, “the packing” by complaint. A reason named in the question is open when the answer comes
+- “In the last few days” in the question sets the period control, so people see it and can change it
 - Groups by size, largest first; the rest is always last, however large
 - Bars show the share of all documents, not of the largest group
 - Unsure ones have “Not sure” and stand first in their group; the head says how many are a guess. The others follow, newest first
 - 10 messages at a time, then “Show 10 more of 21”
 - A correction is kept for this question and marked “Moved by you”
 - The quote in a row is a typical short one, never an unsure or corrected one
-- Stop gives an answer from what was read: “This answer rests on 42 of 96 messages” with Read the rest
+- Stop gives an answer from what was read: “This answer rests on 42 of 96 messages” with Read the rest. After that the largest group opens, unless the person had picked one
 - Only documents the person may open are read and counted
+- It does not compare two periods. Asked for that, it says so and points to the period control
 
 ## States
 
@@ -58,8 +61,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter in the question box: send. Shift+Enter: new line
 - Escape while an answer is on its way: stop
 - Tab: from group to group. Enter: show its messages
-- In the list of messages: Tab to each “Wrong reason”; after moving one the focus is on the next
+- In the list of messages: Tab to each “Change reason”; after moving one the focus is on the next
 - Arrow keys in the list: scroll
+- Escape in the messages on a small screen: back to the groups
 
 ## On a phone
 
@@ -92,3 +96,11 @@ The answer with its groups is the first screen. A group opens its messages as a 
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 - Alternative to [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
+
+## Tested by agents, not by people
+
+- Feel: The most convincing one: each number opens the messages behind it. Slow for a small question.
+- Reached 8 of 10 goals, 1.9 presses on average, ease 5.2 of 7
+- Easy: Reading the original words; Moving one message to another reason, with Undo; The 12 that say nothing are counted too
+- Hard: The old question has to be cleared first; No comparison with last week
+- Verdict: ship

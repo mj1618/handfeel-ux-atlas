@@ -22,7 +22,7 @@
   .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); font-size: var(--fs-13); color: var(--text-muted); }
   .is-warn.is-warn { color: var(--warn); } .is-bad.is-bad { color: var(--bad); } .is-good { color: var(--good); }
   .run { max-width: 480px; margin: 15vh auto 0; } .run h2 { margin-bottom: var(--sp-4); } .run p { color: var(--text-muted); }
-  .drop { max-width: 640px; } .drop .ui-drop { min-height: 220px; }
+  .drop { max-width: 640px; } .drop > header { margin-bottom: var(--sp-6); } .imp__foot .ui-btn--link { padding-inline: 0; vertical-align: baseline; } .drop .ui-drop { min-height: 220px; align-content: center; }
   @media (max-width: 639px) {
     .imp__head { flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); } .imp__head h1 { flex: 1; } .imp__head .ui-steps { order: 3; flex: 1 0 100%; margin: 0; } .imp__head .ui-steps > li:not([aria-current]) { flex: 0 1 40px !important; } .ui-toasts { bottom: 132px; }
     .imp__body { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
@@ -163,7 +163,20 @@ async function openOwn(file) {
 }
 
 /* ---------- The four steps ---------- */
-const STEPS = ['Upload', 'Match columns', 'Fix rows', 'Done'];
+/* A redraw waits until the press is over, and until somebody who picks with the keys has stopped. Otherwise a button or list vanishes while it is being used. */
+let down = false, keyAt = -1e4, wait = 0;
+addEventListener('pointerdown', () => { down = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { down = false; }, true);
+addEventListener('keydown', () => { keyAt = performance.now(); }, true);
+function calm(fn, keys) { clearTimeout(wait); const go = () => { if (down) wait = setTimeout(go, 30); else fn(); }; wait = setTimeout(go, keys && performance.now() - keyAt < 150 ? 700 : 0); }
+/* A field that was taken from another column goes back there when this column moves on to something else */
+let lent = null;
+function give(c, id) {
+  if (lent?.c === c && lent.m.to !== id && !job.map.some((m, i) => i !== c && m.to === lent.m.to)) job.map[lent.was] = lent.m; else if (lent?.c !== c) lent = null;
+  const was = id ? job.map.findIndex((m, i) => i !== c && m.to === id) : -1;
+  if (was >= 0) { lent = { c, was, m: job.map[was] }; job.map[was] = { to: '', how: 'out' }; } else if (lent && lent.m.to !== id) lent = null;
+  job.map[c] = { to: id, how: id ? 'you' : 'out' }; return was;
+}
+const STEPS = ['Upload', 'Match columns', 'Fix rows', 'Import'];
 let step = 1, job = openSample('customers-2026.csv'), list = [], first = null, error = '', timer = 0, done = null;
 const body = $('#body'), foot = $('#foot');
 function draw(focus) {
@@ -183,13 +196,13 @@ function upload() {
   foot.hidden = true;
 }
 /* 2. The columns */
-const SAME = { name: ['check', 'Same name'], values: ['bulb', 'Guessed from the values'], you: ['check', 'Your choice'], left: ['', 'Stays out'], none: ['alert', 'No match found'], out: ['', 'Stays out'] };
+const SAME = { name: ['check', 'Matched by name'], values: ['bulb', 'Guessed from the values'], you: ['check', 'Your choice'], left: ['', 'Stays out'], none: ['alert', 'No match found'], out: ['', 'Stays out'] };
 function match() {
-  const inn = job.map.filter((m) => m.to).length, name = job.map.some((m) => m.to === 'name');
+  const inn = job.map.filter((m) => m.to).length, lost = job.map.filter((m) => m.how === 'none').length, name = job.map.some((m) => m.to === 'name');
   body.innerHTML = `<header><h2 class="ui-title">Match your columns</h2><div class="file"><span><b>${esc(job.name)}</b>, ${count(job.rows.length, 'row')}</span><label class="ui-choice"><input class="ui-check" type="checkbox" id="heads" ${job.headings ? 'checked' : ''}><span>The first row has headings</span></label></div></header>
     <ul class="cols"><li class="cols__head" aria-hidden="true"><span>In your file</span><span>Goes into</span><span></span></li>${job.head.map(column).join('')}</ul>`;
   foot.hidden = false;
-  foot.innerHTML = `<p>${name ? `${inn} of ${job.head.length} columns go in. Nothing is saved yet.` : '<span class="is-bad">Choose which column holds the name. Every customer needs one.</span>'}</p><button class="ui-btn" type="button" data-go="0">Back</button><button class="ui-btn ui-btn--primary" type="button" id="next" ${name ? '' : 'disabled'}>Check ${count(job.rows.length, 'row')}</button>`;
+  foot.innerHTML = `<p>${name ? `${inn} of ${job.head.length} columns go in${lost ? `, <button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="lost">${lost} without a match</button>` : ''}. Nothing is saved yet.` : '<span class="is-bad">Choose which column holds the name. Every customer needs one.</span>'}</p><button class="ui-btn" type="button" data-go="0">Back</button><button class="ui-btn ui-btn--primary" type="button" id="next" ${name ? '' : 'disabled'}>Check ${count(job.rows.length, 'row')}</button>`;
 }
 function column(h, c) {
   const m = job.map[c], v = [...new Set(job.rows.slice(0, 60).map((r) => r[c]).filter(Boolean))].slice(0, 3), [icon, words] = SAME[m.how];
@@ -229,6 +242,7 @@ function bad(r, id) {
 }
 /* 4. Going in, and what came of it */
 function run() {
+  ui.toast.clear();
   const total = +foot.dataset.ready, t = tally(list); let n = 0; const left = list.filter((r) => ['bad', 'skip'].includes(r.state));
   done = { total, added: t.new, updated: total - t.new, left }; step = 3; foot.hidden = true; $('#leave').hidden = false;
   $('#steps').innerHTML = STEPS.map((s, i) => `<li ${i < 3 ? 'class="is-done"' : 'aria-current="step"'}>${s}</li>`).join('');
@@ -243,28 +257,30 @@ function result() {
 }
 
 /* ---------- What people press ---------- */
-document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+/* The next main button takes the place of this one: the second half of a double press must not press it. */
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b || (e.detail > 1 && b.matches('.ui-btn--primary'))) return;
   if (b.dataset.go) { e.preventDefault(); go(+b.dataset.go); }
   else if (b.dataset.file) { if (FILES[b.dataset.file]) { job = openSample(b.dataset.file); go(1); } else { error = `${b.dataset.file} is not a spreadsheet file this can read. Save it as CSV and choose it again.`; draw(); } }
   else if (b.id === 'blank') { download('customers-sample.csv', [FIELDS.map((f) => f.label), ['Amelia Hartley', 'Hartley Joinery', 'amelia@hartley.example', '(03) 5550 0142', 'Geelong', 'Trade', '03/04/2021', '25.00']]); ui.toast('customers-sample.csv downloaded'); }
   else if (b.id === 'next') { b.setAttribute('aria-busy', 'true'); setTimeout(() => go(2), job.rows.length > 5000 ? 60 : 0); }
-  else if (b.id === 'run') run();
+  else if (b.id === 'lost') { const s = $(`#c${job.map.findIndex((m) => m.how === 'none')}`); s.scrollIntoView({ block: 'center' }); s.focus({ preventScroll: true }); }
+  else if (b.id === 'run') { fix(); run(); }
   else if (b.dataset.skip) { const i = +b.dataset.skip; job.skip.has(i) ? job.skip.delete(i) : job.skip.add(i); fix(); $(`[data-skip="${i}"]`).focus(); }
   else if (b.dataset.blank) { job.blank.add(b.dataset.blank); fix(); ui.toast('They go in with that field empty', { action: 'Undo', onAction() { job.blank.delete(b.dataset.blank); fix(); } }); }
   else if (b.id === 'left') { download('customers-not-imported.csv', [[...job.head, 'What is wrong'], ...done.left.map((r) => [...job.rows[r.i], Object.values(r.bad)[0] ?? 'Skipped by you'])]); ui.toast('customers-not-imported.csv downloaded, with the reason in the last column'); }
-  else if (b.id === 'leave') ui.open('quit', b);
+  else if (b.id === 'leave') { $('#quit p').textContent = step ? 'Nothing has been saved. The file and your matches are kept for 7 days, so you can go on later.' : 'No file has been chosen, and nothing has changed.'; ui.open('quit', b); }
   else if (b.id === 'see') { const rows = list.filter((r) => !['bad', 'skip'].includes(r.state)); $('#list-b').innerHTML = `<ul class="ui-list ui-list--flush">${rows.slice(0, 30).map((r) => `<li><div class="ui-list__row"><span class="ui-two"><span>${esc(r.val.name)}</span><small>${esc(r.val.company || r.val.email)}</small></span><span class="ui-list__end ui-small ui-muted">${r.twin ? 'Updated' : 'New'}</span></div></li>`).join('')}</ul>${rows.length > 30 ? `<p class="ui-small ui-muted">The first 30 of ${n0(rows.length)}.</p>` : ''}`; ui.open('list', b); }
 });
 document.addEventListener('change', (e) => { const t = e.target, id = t.id;
-  if (t.dataset.c) { const c = +t.dataset.c, was = job.map.findIndex((m, i) => i !== c && m.to && m.to === t.value); if (was >= 0) { job.map[was] = { to: '', how: 'out' }; ui.toast(`${job.head[was]} is no longer imported`); } job.map[c] = { to: t.value, how: t.value ? 'you' : 'out' }; }
-  else if (id === 'heads') job = toJob(job.name, job.all, t.checked); else if (id === 'order') job.order = t.value; else if (t.dataset.code) job.codes[t.dataset.code] = t.value;
+  if (t.dataset.c) { const c = +t.dataset.c; give(c, t.value); calm(() => { if (step !== 1) return; const at = document.activeElement?.id; match(); document.getElementById(at)?.focus({ preventScroll: true }); if (lent?.c === c) ui.toast(`${job.head[lent.was]} is no longer imported`, { replace: 'lent' }); }, true); return; }
+  if (id === 'heads') job = toJob(job.name, job.all, t.checked); else if (id === 'order') { job.order = t.value; return; } else if (t.dataset.code) { job.codes[t.dataset.code] = t.value; return; }
   else if (t.name === 'twins') { job.twins = t.value; fix(); $(`[name=twins][value=${t.value}]`).focus(); return; }
-  else if (t.dataset.fix) { const i = +t.dataset.fix; job.edits.set(i, { ...job.edits.get(i), [t.dataset.f]: t.value.trim() }); const next = document.activeElement; setTimeout(() => { const f = document.activeElement?.id || next?.id; fix(); if (f) document.getElementById(f)?.focus(); }, 0); return; }
+  else if (t.dataset.fix) { const i = +t.dataset.fix; job.edits.set(i, { ...job.edits.get(i), [t.dataset.f]: t.value.trim() }); calm(() => { if (step !== 2) return; const f = document.activeElement?.id; fix(); if (f) document.getElementById(f)?.focus({ preventScroll: true }); }); return; }
   else return;
   match(); if (id) document.getElementById(id)?.focus(); });
 document.addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; try { job = await openOwn(f); go(1); } catch (x) { error = x.message; draw(); } });
 $('#undo').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { done.undone = true; draw(true); } e.target.returnValue = ''; });
-$('#quit').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { clearInterval(timer); step = 0; draw(true); ui.toast('Kept until 4 January', { action: 'Go on', onAction() { go(1); } }); } e.target.returnValue = ''; });
+$('#quit').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { clearInterval(timer); if (!step) { ui.toast('This goes back to your customers'); return; } step = 0; draw(true); ui.toast('Kept until 4 January', { action: 'Go on', onAction() { go(1); } }); } e.target.returnValue = ''; });
 /* ---------- Demo states ---------- */
 function start(state) { job = openSample('customers-2026.csv'); first = null; error = ''; step = { upload: 0, fix: 2, result: 3 }[state] ?? 1;
   if (state === 'no-headings') job = openSample('no-headings.csv'); if (step === 3) { list = check(job); done = { total: 628, added: 600, updated: 28, left: list.filter((r) => r.state === 'bad') }; } draw(); }

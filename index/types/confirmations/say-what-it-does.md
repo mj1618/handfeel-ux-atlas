@@ -3,7 +3,7 @@
 
 A dialog lists what will be lost and who is affected before you confirm.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Deleting something that takes other things or people with it, now and then.
@@ -87,6 +87,7 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 ## Also consider
 
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 - [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
@@ -98,7 +99,7 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 ## Tested by agents, not by people
 
 - Feel: Clear and complete. One interruption, and you know what you agree to.
-- Reached 8 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Reached 10 of 14 goals, 2.1 presses on average, ease 4.9 of 7
 - Easy: One look tells what is lost, who gets an email and what stays; Five at once are added up, named one by one, and the locked project is left out with the reason; A double-click on the bin or on the red button does nothing extra
 - Hard: Covers the row it is about; Once confirmed there is no way back
 - Verdict: ship

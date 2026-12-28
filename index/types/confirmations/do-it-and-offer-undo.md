@@ -3,7 +3,7 @@
 
 It is deleted at once, and the row offers Undo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
 Rebuild it with the product's own components. 
 
 - Best for: Things people remove often and that can be put back: rows, messages, drafts, files.
@@ -83,6 +83,8 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 
 ## Also consider
 
+- [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- [Confirm only when unusual](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 - [Trash with restore](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
@@ -94,7 +96,7 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 ## Tested by agents, not by people
 
 - Feel: The quickest, and the calmest too, because nothing is final.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Reached 10 of 14 goals, 1.4 presses on average, ease 5.6 of 7
 - Easy: One press to delete, one to take it back, and the list never moves; Cmd+Z or Ctrl+Z works as well; After the line has closed, Restore is in the drawer for 30 days
 - Hard: Says nothing about the people affected; With several deleted rows, each Undo stands at a different place because it follows the name; A long name is cut short in the line on a phone
 - Still open: The failed state is shown as it looks afterwards. The demo does not play the row going away and coming back.

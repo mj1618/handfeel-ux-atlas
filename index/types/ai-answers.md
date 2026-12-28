@@ -3,53 +3,53 @@
 
 Get an answer from an AI, see how far to trust it, and use it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: AI chat, chatbot, AI response, streaming response, message thread, citations, grounded answer, source links, generative UI, AI search, ask your documents, RAG answer, answer diff.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you need a general AI chat, or one answer format to start from: **AI chat answer** (`chat-answer`). Everybody knows it, and it fits any question. The other options build on it.
+- If you need a general AI chat, or one answer format to start from: **AI chat answer** (`chat-answer`). Everybody knows it, and it takes any follow-up. It cannot show where a figure comes from.
 - If people act on the answer or pass it on, and a wrong fact costs money or trust: **Answer with citations** (`stands-on-its-sources`). Every statement can be checked in one press, at the exact words it came from.
-- If the answer is records or figures that your product already holds: **Interactive answer** (`interactive-answer`). People can filter, sort and act right there, without a second question.
-- If the question is “what do they say, and how many say it?” over dozens of messages or calls: **Search across documents with AI** (`ask-the-whole-archive`). It counts every document, including those that say nothing, so one loud voice cannot mislead.
+- If the answer is records or figures that your product already holds: **Interactive answer** (`interactive-answer`). People filter, sort and act right there. One press where a chat needs a second question.
+- If the question is “what do they say, and how many say it?” over dozens of messages or calls: **Search across documents with AI** (`ask-the-whole-archive`). The original messages stand open beside the count, and those that say nothing are counted too.
 - If the same question is asked every week or month: **Answer that shows what changed** (`what-changed-since-last-time`). It shows what is different, so nobody compares two long answers by eye.
 
 ## Compare
 
 | Option | You get | How you check it | What you can do with it | Follow-up question | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| AI chat answer | Text, lists, a plain table | You cannot, only ask again | Copy it | Adds a new answer | Very good | Low |
+| AI chat answer | Text, lists, a plain table | Only by asking for examples | Copy it | Adds a new answer | Very good | Low |
 | Answer with citations | Text with source names in it | One press, at the exact words | Copy it with its sources | Adds a new answer | Good, source in a sheet | High: exact passages needed |
-| Interactive answer | One sentence and a live table | Open the rows behind it | Filter, sort, select, act | Changes the same table | Good, rows become cards | High: one component per topic |
+| Interactive answer | One sentence and a live table | Open the rows behind it | Filter, sort, copy, act | Changes the same table | Good, rows become cards | High: one component per topic |
 | Search across documents with AI | Counted groups with a quote | Read every message, correct it | Copy numbers, export messages | Starts a new count | Good, messages on own screen | High: reads every document |
-| Answer that shows what changed | Then, now and the difference | Compare with any earlier date | Copy, repeat every week | Compares if asked before | Good, a narrow table | Medium: store earlier figures |
+| Answer that shows what changed | Then, now and the difference | Not at all, only the earlier figures | Copy, repeat every week | Compares if asked before | Good, a narrow table | Medium: store earlier figures |
 
 ## Options
 
 ### 1. AI chat answer (`chat-answer`)
 
-Your question, then a written answer you can stop, retry, copy or ask differently. Best for: General questions, and as the base for every other option here. Avoid when: People must be able to prove what it says, or the answer is a list they want to work with.
+Your question, then a written answer you can stop, retry, copy or ask differently. Best for: General questions, and as the base for every other option here. Avoid when: People must be able to prove what it says, or the answer is a list they want to work with. In the test: Nothing to learn. Every small question costs another sentence and pushes the first answer out of sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/chat-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/chat-answer.html)
 
 ### 2. Answer with citations (`stands-on-its-sources`)
 
-Source names stand in the text. Press one to see the exact words it came from. Best for: Policies, contracts, support, research, health: facts that people act on or pass on. Avoid when: Ideas, drafts and small talk, where there is nothing to prove.
+Source names stand in the text. Press one to see the exact words it came from. Best for: Policies, contracts, support, research, health: facts that people act on or pass on. Avoid when: Ideas, drafts and small talk, where there is nothing to prove. In the test: Slower to read than plain chat, but a doubt is settled in one press, at the marked words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/stands-on-its-sources.html)
 
 ### 3. Interactive answer (`interactive-answer`)
 
-The answer is one sentence and a live table you can filter, sort and act on. Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings. Avoid when: The answer is an explanation or a text, or the figures are not in your own system.
+The answer is one sentence and a live table you can filter, sort and act on. Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings. Avoid when: The answer is an explanation or a text, or the figures are not in your own system. In the test: Quickest of the five for the next question about figures: press, and sentence and rows change together.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/interactive-answer.html)
 
 ### 4. Search across documents with AI (`ask-the-whole-archive`)
 
-One question reads every document and shows how many say what. Press a number to read them. Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers. Avoid when: The answer stands in one document, or the documents are of very different kinds.
+One question reads every document and shows how many say what. Press a number to read them. Best for: 20 to a few thousand alike texts: messages, reviews, calls, tickets, interviews, survey answers. Avoid when: The answer stands in one document, or the documents are of very different kinds. In the test: The most convincing one: each number opens the messages behind it. Slow for a small question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/ask-the-whole-archive-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/ask-the-whole-archive.html)
 
 ### 5. Answer that shows what changed (`what-changed-since-last-time`)
 
-New idea, not seen in a product yet. Ask the same question again and see then, now and the difference. Best for: Questions that come back every week: returns, sales, overdue invoices, open tickets, stock. Avoid when: Questions that are asked once, or answers without figures or a fixed list of points.
+New idea, not seen in a product yet. Ask the same question again and see then, now and the difference. Best for: Questions that come back every week: returns, sales, overdue invoices, open tickets, stock. Avoid when: Questions that are asked once, or answers without figures or a fixed list of points. In the test: The news is the first thing you read. For any other question it is an ordinary chat.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/what-changed-since-last-time.html)
 
 ## Pitfalls
@@ -60,10 +60,36 @@ New idea, not seen in a product yet. Ask the same question again and see then, n
 - A source link that opens the top of a 40-page file. Open it at the words and mark them.
 - Hiding a contradiction between two sources. Show both figures and say which one you used.
 - Sounding equally sure of everything. Mark what is a conclusion, an old source or a guess.
+- Saying “I do not know” about something that is in the data. Say it only when the data was really searched.
 - Making something up when nothing was found. Say what was searched and what can be asked instead.
 - Throwing the text away on Stop, or the question on an error. Keep both.
 - Charts or tables whose figures differ from the sentence above. Write both from the same data.
 - Reading every new word out to screen readers. Announce the start, the end and the first sentence.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Any question, and a first version: **AI chat answer**. All five goals reached, no wrong turn. The only one where Stop and Carry on lose nothing at ease 7.
+- Best for Facts that somebody else will check: **Answer with citations**. The marked words are one press away, the 31 against 12 conflict is shown, and Copy takes the sources along.
+- Best for Figures and records inside your product: **Interactive answer**. The worst item of the past days took 1 press. The others needed a new question, 2 or 3 presses.
+- Best for What many people say, with proof: **Search across documents with AI**. All 31 messages were open with 0 presses, 1 on a phone. The others showed three messages, and only when asked.
+- Best for A question that comes back every week: **Answer that shows what changed**. The original idea held up: what is new was the first sentence, 0 presses. Chat needed a question and did not know its earlier answer; the document count could not do it.
+
+Goals:
+1. Which single item gives us the most trouble, counting only the past few days?
+2. My boss does not believe the breakage figure. Show him what people really told us, in their own words.
+3. Take what it found with you, to paste into a note to a colleague.
+4. You looked at this a week ago. What is new since then?
+5. It takes too long. Cut it short, keep what is there, then get the rest.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| AI chat answer | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Answer with citations | 5/5 | 2 | 4/5 | 5.8 | 5/5 | 2.2 | 4/5 | 5.6 | 2 |
+| Interactive answer | 5/5 | 1.8 | 4/5 | 5 | 5/5 | 1.6 | 4/5 | 4.8 | 2 |
+| Search across documents with AI | 4/5 | 1.8 | 4/5 | 5.2 | 4/5 | 2 | 4/5 | 5.2 | 2 |
+| Answer that shows what changed | 5/5 | 1.4 | 5/5 | 5.2 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

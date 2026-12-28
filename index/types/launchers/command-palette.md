@@ -4,12 +4,12 @@
 Press Cmd+K, type a few letters, and open a page or start an action.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products people use all day, with more pages, records and actions than a sidebar can show.
 - Avoid when: People visit now and then, or records have many actions each: then a visible field or an action panel serves better.
-- Gains: One thing to learn for everything; Same few keys from every page; Teaches the direct shortcuts as people use it
-- Costs: Nobody finds it without a visible button; Actions on a record need a page change first; Ranking very different kinds of things in one list is hard to get right
+- Gains: One thing to learn for everything; An action and a person fit in one line: "book ondine"; Same few keys from every page; Teaches the direct shortcuts as people use it
+- Costs: Nobody finds it without a visible button; Only a few actions can be paired with a record. For many, use an action panel; Ranking very different kinds of things in one list is hard to get right
 - Seen in: GitHub, Intercom, Netlify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`, `?state=not-allowed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette-phone.jpg)
@@ -28,12 +28,14 @@ Rebuild it with the product's own components. Not tested yet.
 2. Before typing: what is likely now (check in the next patient), what was opened recently, then all actions
 3. Type two or three letters. The first row is marked at once
 4. Enter opens the record or page, or starts the action. The palette closes first
-5. The first time an action with its own key is run, a short note tells that key
+5. The first time an action with its own key is run, a short note tells that key. Not on a phone
 
 ## Behaviour
 
 - Matches the start of the name, then the start of any word, then initials, then synonyms. Recent things rank a little higher
 - At most 4 of one kind among the top 9, so forty invoices cannot push out "New invoice"
+- An action and a person can be typed together in either order. "book ondine" gives "New appointment for Ondine Marchetti", with the form already filled in
+- When nothing fits, names that look or sound close are offered first
 - Slow results are added in their own group below. Rows already shown never move
 - Choosing a record puts it first in "Recent"
 - Opening it again starts empty
@@ -43,8 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Before typing: Suggested, Recent, Actions
 - Typing: one ranked list, matched letters marked
-- Slow: first results stay, with "Looking in older records" at the end
-- Nothing found: says so and offers to add what was typed as a new patient
+- Slow: first results stay, with "Looking in older records" at the end. With no results yet, the foot line says "Looking"
+- Nothing found: says so, then "Did you mean" with close names. Something that can be a name can also be added as a new patient; a longer sentence cannot
 - Not allowed: the action is shown grey with who can do it, and cannot be marked
 
 ## Keyboard
@@ -90,3 +92,12 @@ Fills the screen with the field at the top and a close button. Rows are at least
 - Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
 - Alternative to [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
 - Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
+
+## Tested by agents, not by people
+
+- Feel: Quick and predictable: open, a few letters, Enter. The likely next action is waiting before anything is typed.
+- Reached 10 of 12 goals, 3 presses on average, ease 5.8 of 7
+- Easy: All five common goals in two to four presses, at both widths; An action and a person in one line opens the right form, filled in; The foot line says what Enter will do
+- Hard: Nothing on the screen says that an action and a name can be typed together; Changing many records at once is out of reach
+- Still open: The note that teaches a key can appear beside another note
+- Verdict: ship

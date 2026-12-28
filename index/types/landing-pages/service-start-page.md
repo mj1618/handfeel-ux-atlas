@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Applications, registrations, set-ups, public services and claims that people do once
 - Avoid when: Visitors are not sure yet whether they want it, or do it every week and need no introduction
 - Gains: People learn what to have ready before the first question, not in the middle; Fewer calls about time, cost and who may do it; Fast, cheap, easy to translate and to read aloud; A good place to resume, and to say that it is closed
-- Costs: Persuades nobody, and does not say what the product is or who is happy with it; One more page before the first question; Goes unread if it is longer than a screen and a half
+- Costs: Persuades nobody: one sentence says what the product is, and nothing says why or who is happy with it; One more page before the first question; Goes unread if it is longer than a screen and a half
 - Seen in: GOV.UK (start pages of services), NHS services (start page pattern)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/service-start-page.html (add `?state=closed`, `?state=resume`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/service-start-page-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Header: name and a phone number for help. No menu
 2. Heading: the task as a verb: "Set up your staff schedule"
-3. Two short paragraphs: what it is for and for whom; what you have at the end, and that nobody is told before you publish
+3. Two short paragraphs: what the product is, for whom, and what this service does; what you have at the end, and that nobody is told before you publish
 4. Facts, at the right on a computer: time, cost, who can do it, save and return
 5. "What you need": a list of up to five things, only what people do not know by heart, and only what the steps really ask for
 6. One line for those who do not have everything
@@ -40,10 +40,11 @@ Rebuild it with the product's own components.
 - The button starts the first question at once: no account, no terms page in between
 - Saved at the end of every step and kept for 14 days. The link by email opens the step where the person stopped
 - The browser’s Back goes one step back and keeps the answers
+- "Save and return later" keeps what is typed, complete or not. Cancel leads back to the same step
 - Give the time from real use, rounded up, and say the number of steps
 - Cost is said before the start, for every size that may use the service, also when it is nothing
 - Closed: the date and hour it opens and why stand on top, the button is gone (not grey), and the person can leave an address for a reminder. The rest of the page stays, so people can prepare
-- Who may use it is one line. If it is complicated, ask it as the first question instead
+- Who may use it is one line, and it tells the others where to go: "Employees get a link from their manager". If it is complicated, ask it as the first question instead
 - A wrong or missing answer keeps you on the step, with one line under the field
 
 ## States

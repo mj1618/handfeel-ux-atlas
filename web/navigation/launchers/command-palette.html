@@ -193,14 +193,14 @@ function show(slow = 500) {
     const end = () => {
       hits.querySelector('.looking')?.remove();
       if (old.length) hits.insertAdjacentHTML('beforeend', group('Older records', old, q)); // always below: the first row never changes under a finger that is about to press Enter
-      else if (!top.length) { const close = near([...PATIENTS, ...PLACES, ...DO.filter((d) => !d.off)], q); hits.insertAdjacentHTML('beforeend', `<p class="ui-listbox__none">No patient, page, letter or action called “${esc(q)}”.</p>` + group('Did you mean', close) + (close.length ? '<div class="ui-listbox__label">Or</div>' : '') + row({ ...DO[3], key: '', name: `Add “${q}” as a patient`, run: () => DO[3].run(q) }, '', shown.push({ ...DO[3], run: () => DO[3].run(q) }) - 1)); }
+      else if (!top.length) { const close = near([...PATIENTS, ...PLACES, ...DO.filter((d) => !d.off)], q), name = /^\D+$/.test(q) && q.split(/\s+/).length < 4; hits.insertAdjacentHTML('beforeend', `<p class="ui-listbox__none">No patient, page, letter or action called “${esc(q)}”.</p>` + group('Did you mean', close) + (name ? (close.length ? '<div class="ui-listbox__label">Or</div>' : '') + row({ ...DO[3], key: '', name: `Add “${q}” as a patient` }, '', shown.push({ ...DO[3], key: '', run: () => DO[3].run(q) }) - 1) : '')); } // offered only for something that can be a name
       if (!nav.active) nav.refresh(); say();
     };
     if (q.length > 2) { hits.insertAdjacentHTML('beforeend', '<div class="looking"><span class="ui-spinner"></span>Looking in older records</div>'); timer = setTimeout(end, slow); } else end();
   }
   nav.refresh(); say();
 }
-let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(hits.querySelector('.ui-listbox__none') ? shown.length > 1 ? `Nothing by that name. Did you mean ${shown[0].name}?` : `Nothing found. Enter adds ${box.value.trim()} as a patient` : shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
+let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(hits.querySelector('.ui-listbox__none') ? shown.length > 1 ? `Nothing by that name. Did you mean ${shown[0].name}?` : shown.length ? `Nothing found. Enter adds ${box.value.trim()} as a patient` : 'Nothing found' : shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
 hits.addEventListener('ui:active', (e) => { const t = shown[e.detail.option?.dataset.i]; $('#verb').textContent = !t ? (shown.length ? 'Not allowed' : hits.querySelector('.looking') ? 'Looking' : 'Nothing found') : t.kind === 'do' ? 'Run' : `Open ${KIND[t.kind].toLowerCase()}`; });
 function pick(t) {
   if (!t) return; clearTimeout(told); clearTimeout(timer); palette.close();

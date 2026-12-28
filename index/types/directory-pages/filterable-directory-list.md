@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: People who compare on price, place and date, and entries that all have those facts.
 - Avoid when: Entries share no facts, or half of the facts are missing or out of date.
-- Gains: The only layout that combines limits: from 1,800 to 9 with four filters; Facts line up in columns, so differences show; Counts beside each filter say what it will do; A filtered list has an address and can be sent to somebody
+- Gains: The only layout that combines limits: from 1,800 to 4 with five choices; Words from the search work together with the filters; Facts line up in columns, so differences show; Counts beside each filter say what it will do; A filtered list has an address and can be sent to somebody
 - Costs: People have to know which trade they need: a stain on the ceiling is not in the filters; Every entry needs complete, current facts; Dry: it gives no ideas and no opinion; On a phone everything takes two more presses: the filters hide in a sheet and the columns are gone
 - Seen in: Clutch
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/filterable-directory-list.html (add `?state=filtered`, `?state=no-match`)
@@ -33,6 +33,9 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Filters work at once, there is no Apply button on a wide screen. The page does not jump, and the focus stays on the filter
+- When the list gets short the page keeps its height, so the filters never slide away under the pointer. The empty space goes with the next page
+- "4.5+ stars, 5+ reviews" says both of its limits: one good review is not enough
+- Taking off a chip, or all, moves the focus to the number of results
 - Within one group the choice replaces the last one; between groups all must be true
 - A count says how many fit if you press it, with all other filters kept. A choice that would give 0 is switched off, but "Any" never is
 - Another trade clears the job, keeps everything else
@@ -40,7 +43,7 @@ Rebuild it with the product's own components.
 - Order: nearest first. Column heads choose distance, next free, call-out (lowest first) or reviews (best first, weighed by their number). Name is not sortable: that is the A to Z
 - At most one paid place on page 1. It has to fit the filters like any other, and says "Paid place"
 - Filters live in the address. A trade chosen in the header search opens this same table with that trade as the filter
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "Filter the list by “hot water”". That, or Enter without choosing, turns the words into one more filter: a chip, with all other filters kept. Emptying the field takes it off
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
@@ -49,6 +52,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Nobody fits: "Nobody fits all 4 filters", then each filter that helps when taken off, with how many that gives, best first and the trade last, and "Clear all filters"
+- Nobody has that name: says so, offers the trades that do such work or come closest, each as a filter, and "Clear the search"
 - One entry: the table with one row, no page buttons
 - No reviews: "None yet", never 0 stars
 - Booked up for over a month: "Full until 26 Feb" instead of a date far away
@@ -58,13 +62,14 @@ Rebuild it with the product's own components.
 
 - /: goes to the search field
 - Arrow keys: move inside a group of choices, and the table follows
+- Letters on a choice list: "plum" picks Plumbers, and the table waits for the last letter
 - Space: ticks a check box
 - Enter on a column head: sorts, and the focus stays there
 - Escape: closes the filter sheet on a phone
 
 ## On a phone
 
-A bar with "Filters 4" and the order stays on top while scrolling. Filters open in a sheet from the bottom, with "Show 15 businesses" always in reach and the number changing live. Each row becomes a block: name, line, then the four facts in two pairs with their labels.
+A bar with "Filters 4" and the order stays on top while scrolling. Filters open in a sheet from the bottom, with "Show 15 businesses" always in reach and the number changing live. Closing it with a new choice goes to the top of the list. Each row becomes a block: name, line, then the four facts in two pairs with their labels.
 
 ## Accessibility
 

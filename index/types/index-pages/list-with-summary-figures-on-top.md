@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Strip of five figures in one row between two lines. Each: name, sum without cents, number of orders. Open orders $129,940, 48 orders, 3 unpriced. Overdue. Waiting for stock. Ready to ship. Not paid $9,320, 14 orders. The pressed one is tinted and underlined.
 3. Toolbar: search, Filter, then count and chips in the same line.
 4. Table: tick box, customer with items, contact, state, ship-by date, person, total, owing. Money at the right with two decimals.
-5. Last line of the table: "Total of 14 orders", total, owing. With more pages: "All 48 orders, on 2 pages".
+5. Last line of the table: "Total of 14 orders", total, owing. With more pages: "All 48 orders, on 2 pages". While changed rows are still on the screen it adds up what is there: "Total of the 6 rows still here".
 
 ## Flow
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
-- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
+- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away. After "Tidy up" the focus is on the first row.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
@@ -75,7 +75,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The strip scrolls sideways, two and a half figures wide and about 90 px high; the pressed one moves to the middle. Rows are cards with the total and "Not paid" at the right. The total stands under the last card. The bar for ticked rows is at the bottom, in two lines: the sum, then the actions.
+The strip scrolls sideways, two and a half figures wide and about 90 px high; the pressed one moves to the middle. Rows are cards with the total and "Not paid" at the right. The total stands under the last card. The bar for ticked rows is at the bottom, in two lines: a tick for the whole page with the sum, then the actions.
 
 ## Accessibility
 

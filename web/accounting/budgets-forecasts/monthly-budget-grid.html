@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly budget grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  /* ---- this option ---- */
+  .grid { border-collapse: separate; border-spacing: 0; min-width: 1080px; width: 100%; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .grid :is(th, td) { height: 34px; padding: 0 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: inherit; white-space: nowrap; } .grid :is(th, td):first-child { text-align: left; position: sticky; left: 0; z-index: 2; background: var(--surface); }
+  .grid thead th { position: sticky; top: 0; z-index: 3; height: 36px; background: var(--surface); color: var(--text-muted); font-weight: var(--fw-medium); border-bottom-color: var(--line-press); } .grid thead th:first-child { z-index: 4; }
+  .past { color: var(--text-muted); background: var(--bg); } .grid thead .past { background: var(--bg); }
+  .grid td.edit { position: relative; cursor: cell; box-shadow: inset 1px 0 var(--line); } .grid td.edit:hover { background: var(--wash-1); } .grid td.year { box-shadow: inset 1px 0 var(--line-press); font-weight: var(--fw-medium); }
+  .grid td.is-in { background: var(--wash-accent); } .grid td.edit:focus { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; } .grid td.is-changed::after { content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .grid td input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 8px; border: 0; outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; text-align: right; }
+  .grid .sum :is(th, td) { font-weight: var(--fw-strong); } .grid .kind th { height: 40px; padding-top: 10px; font-weight: var(--fw-strong); } .grid .profit :is(th, td) { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 3px double var(--line-press); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .tools > p { flex: 1 1 240px; min-width: 0; } .tools .ui-error { margin: 0; }
+  .pct { width: 96px; } .starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); } .starts .ui-choice { align-items: flex-start; } .starts b { font-weight: var(--fw-strong); }
+  .hist { margin: 0; padding: 0; list-style: none; } .hist li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .phone { display: none; } .months { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  @media (max-width: 760px) { .wrap, .tools, .hint { display: none; } .phone { display: block; } .page { gap: var(--sp-4); } .ui-pagehead__title { flex: 1 0 100%; } .phone .ui-list__group { padding-inline: 0; background: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title">Budget 2026/27</h1></div>
+    <div class="ui-pagehead__actions" id="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn" data-ui-dialog="history"><i data-ui-icon="history"></i>Changes</button><button class="ui-btn" id="next">Plan 2027/28</button></div>
+    <p class="ui-pagehead__lead" id="lead" style="max-width:none;padding-right:0"></p></header>
+  <div id="sheet" class="ui-stack">
+    <p class="answer" id="answer"></p>
+    <div class="tools" id="tools"><p id="cellname"></p><span class="ui-row ui-row--wrap" id="ops"></span></div>
+    <div class="ui-tablewrap ui-tablewrap--scroll wrap"><table class="grid" role="grid" aria-label="Budget by month"><thead id="head"></thead><tbody id="body"></tbody></table></div>
+    <p class="ui-small ui-muted hint">Type to replace. Enter goes down, Tab goes right. Hold Shift with the arrows to fill several months at once. Type <b>+5%</b> or <b>−200</b> to change what is there.</p>
+    <div class="phone" id="phone"></div>
+  </div>
+  <form id="start" class="ui-stack ui-stack--lg" hidden style="max-width:900px">
+    <div><p class="answer">Where should the first figures come from?</p><p class="ui-muted">You can change every month afterwards.</p></div>
+    <div class="starts" role="radiogroup" aria-label="Starting point"></div>
+    <div class="ui-field" id="raise"><label class="ui-label" for="pct">Then change everything by</label><div class="ui-control" style="width:140px"><input class="ui-input ui-input--num" id="pct" value="0" inputmode="decimal"><span class="ui-control__affix">%</span></div></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary">Make the budget</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div>
+  </form>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="history"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Changes</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="hist" id="hist"></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="line"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lineTitle"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="lineBody"></div><div class="ui-dialog__foot"><b class="is-start" id="lineSum" style="align-self:center"></b><button class="ui-btn ui-btn--primary" id="lineSave">Save</button></div></dialog>
+<script>
+/* ---------- The scenario: the 2026/27 budget of one homewares shop, July to June, booked up to 24 December. ---------- */
+const MON = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const flat = (n, more = {}) => MON.map((m) => more[m] ?? n);
+/* kind: income or cost. fixed: paid on set dates, so the rest of the year follows the budget and not the pace. */
+const LINES = [
+  { id: 'online', name: 'Online shop', kind: 'income', plan: [86000, 88000, 92000, 98000, 112000, 128000, 78000, 80000, 84000, 88000, 92000, 94000], real: [88420, 91180, 93060, 101940, 109864, 117300] },
+  { id: 'shop', name: 'Fitzroy shop', kind: 'income', plan: [56000, 56000, 58000, 60000, 64000, 78000, 52000, 54000, 56000, 58000, 58000, 58000], real: [54110, 55240, 57380, 60610, 62482, 66900] },
+  { id: 'trade', name: 'Trade customers', kind: 'income', plan: [30000, 30000, 34000, 38000, 46000, 30000, 18000, 26000, 34000, 36000, 38000, 40000], real: [31200, 28400, 30650, 33120, 29332, 19400] },
+  { id: 'goods', name: 'Cost of goods sold', kind: 'cost', plan: [82560, 83520, 88320, 94080, 106560, 113280, 71040, 76800, 83520, 87360, 90240, 92160], real: [83100, 83900, 87200, 94700, 101426, 97500] },
+  { id: 'wages', name: 'Wages and super', kind: 'cost', plan: flat(43000, { Dec: 48000 }), real: [42850, 43100, 43000, 43260, 44437, 37900] },
+  { id: 'rent', name: 'Rent', kind: 'cost', fixed: true, plan: flat(8420), real: [8420, 8420, 8420, 8420, 8420, 8420] },
+  { id: 'ads', name: 'Advertising', kind: 'cost', plan: flat(8000, { Nov: 12000, Dec: 14000 }), real: [7980, 8210, 8074, 9120, 17353, 12640] },
+  { id: 'courier', name: 'Courier and delivery', kind: 'cost', plan: flat(5200, { Nov: 7000, Dec: 8400 }), real: [5480, 5610, 5790, 6210, 8560, 7920] },
+  { id: 'fees', name: 'Card and payment fees', kind: 'cost', plan: flat(2600, { Nov: 3200, Dec: 3400 }), real: [2590, 2620, 2710, 2850, 2606, 2510] },
+  { id: 'packaging', name: 'Packaging', kind: 'cost', plan: flat(1500, { Nov: 2000, Dec: 2200 }), real: [1210, 1190, 1240, 1310, 2176, 980] },
+  { id: 'software', name: 'Software and phone', kind: 'cost', fixed: true, plan: flat(1180), real: [1180, 1180, 1180, 1180, 1180, 1180] },
+  { id: 'repairs', name: 'Repairs and maintenance', kind: 'cost', plan: flat(500), real: [380, 240, 0, 610, 4460, 0] },
+  { id: 'insurance', name: 'Insurance', kind: 'cost', fixed: true, plan: flat(0, { Sep: 9600 }), real: [0, 0, 10140, 0, 0, 0] },
+  { id: 'travel', name: 'Travel and trade fairs', kind: 'cost', fixed: true, plan: flat(0, { Aug: 4000, Feb: 6500 }), real: [0, 3720, 0, 0, 0, 0] },
+  { id: 'training', name: 'Staff training', kind: 'cost', plan: flat(250), real: [0, 0, 400, 0, 0, 0] },
+];
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const whole = (n) => { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+const $ = (id) => document.getElementById(id), esc = ui.escape, clone = (o) => JSON.parse(JSON.stringify(o));
+const LAST = { online: 1064200, shop: 702400, trade: 431800, goods: 1048300, wages: 498600, rent: 98400, ads: 91300, courier: 60900, fees: 31100, packaging: 18800, software: 13200, repairs: 5100, insurance: 9060, travel: 9700, training: 1200 };
+let year = '2026/27', locked = 5, grid = {}, first = {}, sel = { r: 0, a: 6, b: 6 }, past = [], log = [];
+const rows = () => LINES, val = (l) => grid[l.id];
+function load(y, data, lock) { year = y; locked = lock; grid = data; first = clone(data); past = []; log = []; sel = { r: 0, a: lock + (lock ? 1 : 0), b: lock + (lock ? 1 : 0) }; build(); }
+const thisYear = () => Object.fromEntries(LINES.map((l) => [l.id, l.plan.map((p, i) => i < 5 ? l.real[i] : p)]));
+
+/* ---- drawing: the table is built once; after that only the words in the cells change ---- */
+function build() {
+  $('title').textContent = 'Budget ' + year; $('sheet').hidden = $('acts').hidden = false; $('start').hidden = true; $('next').hidden = year !== '2026/27';
+  $('lead').textContent = locked ? 'July to November show what really happened. December onwards is the budget. Whole dollars, saved as you type.' : 'July 2027 to June 2028. Whole dollars without GST, saved as you type.';
+  $('head').innerHTML = `<tr><th scope="col">Line</th>${MON.map((m, i) => `<th scope="col" class="${i < locked ? 'past' : ''}">${m}</th>`).join('')}<th scope="col">Year</th></tr>`;
+  const kind = (k, n) => `<tr class="kind"><th colspan="14">${n}</th></tr>` + LINES.map((l, r) => l.kind !== k ? '' : `<tr><th scope="row">${esc(l.name)}</th>${MON.map((_, i) => i < locked ? `<td class="past" data-r="${r}" data-c="${i}"></td>` : `<td class="edit" role="gridcell" tabindex="-1" data-r="${r}" data-c="${i}"></td>`).join('')}<td class="edit year" role="gridcell" tabindex="-1" data-r="${r}" data-c="12"></td></tr>`).join('')
+    + `<tr class="sum"><th scope="row">All ${n.toLowerCase()}</th>${[...MON, ''].map((_, i) => `<td data-sum="${k}" data-c="${i}" class="${i < locked ? 'past' : ''}"></td>`).join('')}</tr>`;
+  $('body').innerHTML = kind('income', 'Income') + kind('cost', 'Costs') + `<tr class="profit"><th scope="row">Profit</th>${[...MON, ''].map((_, i) => `<td data-sum="profit" data-c="${i}" class="${i < locked ? 'past' : ''}"></td>`).join('')}</tr>`;
+  paint(); mark();
+}
+const total = (k, c, g = grid) => sum(LINES.filter((l) => k === 'profit' || l.kind === k).map((l) => (k === 'profit' && l.kind === 'cost' ? -1 : 1) * (c === 12 ? sum(g[l.id]) : g[l.id][c])));
+function paint() {
+  document.querySelectorAll('.grid td[data-r]').forEach((td) => { if (td.querySelector('input')) return; const l = LINES[td.dataset.r], c = +td.dataset.c, v = c === 12 ? sum(val(l)) : val(l)[c]; td.textContent = v ? whole(v) : '–'; if (c < 12) td.classList.toggle('is-changed', v !== first[l.id][c]); });
+  document.querySelectorAll('.grid td[data-sum]').forEach((td) => { const v = total(td.dataset.sum, +td.dataset.c); td.textContent = whole(v); td.classList.toggle('bad', td.dataset.sum === 'profit' && v < 0); });
+  const p = total('profit', 12), was = total('profit', 12, first), loss = MON.map((m, i) => [m, total('profit', i)]).filter(([, v], i) => v < 0 && i >= locked);
+  $('answer').innerHTML = `Profit $${whole(p)}${p !== was ? `, <span>${whole(Math.abs(p - was))} ${p > was ? 'more' : 'less'} than before your changes</span>` : ''}${loss.length ? `. <span class="bad">${loss.map(([m]) => m).join(', ')} ${loss.length > 1 ? 'make' : 'makes'} a loss</span>` : ''}`;
+  $('undo').disabled = !past.length;
+  $('hist').innerHTML = log.length ? log.map((x) => `<li><span class="ui-two ui-two--wrap"><span>${esc(x.what)}</span><small>Imogen, today</small></span></li>`).join('') : '<li class="ui-muted">Nothing changed yet. Every change is listed here.</li>';
+  $('phone').innerHTML = ['income', 'cost'].map((k) => `<h3 class="ui-list__group"><b>${k === 'income' ? 'Income' : 'Costs'}</b> <span class="ui-num">${whole(total(k, 12))}</span></h3><ul class="ui-list ui-list--flush">${LINES.map((l, r) => l.kind !== k ? '' : `<li><button class="ui-list__row ui-list__row--link" data-line="${r}" style="width:100%"><span class="ui-list__main" style="text-align:left">${esc(l.name)}</span><span class="ui-list__end"><span class="ui-num">${whole(sum(val(l)))}</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul>`).join('');
+}
+const cell = (r, c) => document.querySelector(`td[data-r="${r}"][data-c="${c}"]`);
+function mark(focus) {
+  document.querySelectorAll('.grid td.is-in, .grid td[tabindex="0"]').forEach((t) => { t.classList.remove('is-in'); t.tabIndex = -1; });
+  const [a, b] = [Math.min(sel.a, sel.b), Math.max(sel.a, sel.b)]; for (let c = a; c <= b; c++) cell(sel.r, c)?.classList.toggle('is-in', a !== b);
+  const t = cell(sel.r, sel.b); if (t) { t.tabIndex = 0; if (focus) { t.focus({ preventScroll: true }); const w = t.closest('.wrap'), left = t.offsetLeft - w.querySelector('th').offsetWidth; if (left < w.scrollLeft) w.scrollLeft = left - 8; else if (t.offsetLeft + t.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = t.offsetLeft + t.offsetWidth - w.clientWidth + 8; } }
+  strip();
+}
+const FULL = ui.date.MONTHS, full = (c) => FULL[(c + 6) % 12];
+function strip(error) {
+  const l = LINES[sel.r], [a, b] = [Math.min(sel.a, sel.b), Math.max(sel.a, sel.b)], one = a === b;
+  const real = a < 12 && l.real && year === '2026/27' && a === 5 ? `. ${whole(l.real[5])} up to 24 December` : '';
+  $('cellname').innerHTML = error ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(error)}</span></span>` : a === 12 ? `<b>${esc(l.name)}</b>, whole year. A new total is shared out over ${locked ? 'December to June' : 'the months'} in their present proportions.` : `<b>${esc(l.name)}</b>, ${full(a)}${one ? '' : ' to ' + full(b)}: ${one ? whole(val(l)[a]) + real : whole(sum(val(l).slice(a, b + 1)))}${one && val(l)[a] !== first[l.id][a] ? `, was ${whole(first[l.id][a])}` : ''}`;
+  const ops = a === 12 ? '' : `${one && a < 11 ? `<button class="ui-btn ui-btn--sm" data-op="right">Copy to ${full(a + 1).slice(0, 3)}${a < 10 ? '–Jun' : ''}</button>` : ''}<button class="ui-btn ui-btn--sm" data-ui-popover="raiseby">Change by %</button><button class="ui-btn ui-btn--sm" data-op="last">Same as last year</button>`;
+  if ($('ops').dataset.k !== ops) { $('ops').dataset.k = ops; $('ops').innerHTML = ops; }
+}
+/* ---- changing ---- */
+function apply(what, fn) { past.push({ grid: clone(grid), log: clone(log) }); if (past.length > 100) past.shift(); fn(); LINES.forEach((l) => { grid[l.id] = grid[l.id].map((v) => Math.max(0, Math.round(v))); }); log.unshift({ what }); paint(); }
+function undo() { const p = past.pop(); if (!p) return; grid = p.grid; log = p.log; paint(); strip(); ui.say('Undone'); }
+/* 5200, 5.2k, +5%, -200 */
+function read(text, old) {
+  const t = text.trim().replace(/[\s,$]/g, '').replace('−', '-').toLowerCase(), m = t.match(/^([+-]?)(\d+(?:\.\d+)?)(k|%)?$/); if (!m) return null;
+  let n = +m[2]; if (m[3] === '%') return m[1] ? old * (1 + (m[1] === '-' ? -n : n) / 100) : null; if (m[3] === 'k') n *= 1000;
+  return m[1] ? old + (m[1] === '-' ? -n : n) : n;
+}
+function set(text) {
+  const l = LINES[sel.r], [a, b] = [Math.min(sel.a, sel.b), Math.max(sel.a, sel.b)];
+  const probe = read(text, 100); if (probe === null) return `“${text}” is not an amount. Type 5200, 5.2k or +5%.`;
+  if (a === 12) {
+    const v = val(l), done = sum(v.slice(0, locked)), rest = sum(v.slice(locked)), want = read(text, sum(v)) - done;
+    if (want < 0) return `${l.name} is already at ${whole(done)} for July to November.`;
+    apply(`${l.name}, year: ${whole(sum(v))} to ${whole(done + want)}`, () => { let left = Math.round(want); grid[l.id] = v.map((x, i) => { if (i < locked) return x; if (i === 11) return left; const y = Math.round(rest ? x / rest * want : want / (12 - locked)); left -= y; return y; }); });
+  } else {
+    const same = val(l).slice(a, b + 1).every((v) => Math.round(read(text, v)) === v); if (same) return '';
+    apply(`${l.name}, ${full(a)}${a === b ? '' : ' to ' + full(b)}: ${a === b ? whole(val(l)[a]) + ' to ' + whole(read(text, val(l)[a])) : text}`, () => { for (let c = a; c <= b; c++) grid[l.id][c] = read(text, grid[l.id][c]); });
+  }
+  return '';
+}
+function edit(key) {
+  const td = cell(sel.r, sel.b); if (!td || td.querySelector('input')) return; const l = LINES[sel.r], old = sel.b === 12 ? sum(val(l)) : val(l)[sel.b];
+  const input = Object.assign(document.createElement('input'), { value: key ?? String(old), inputMode: 'decimal' }); input.setAttribute('aria-label', `${l.name}, ${sel.b === 12 ? 'whole year' : full(sel.b)}`);
+  td.textContent = ''; td.append(input); input.focus(); if (key === undefined) input.select();
+  let over = false;
+  const done = (save, dr = 0, dc = 0) => {
+    if (over) return; if (save) { const err = input.value.trim() === String(old) && sel.a === sel.b ? '' : set(input.value); if (err) { strip(err); ui.say(err); input.setAttribute('aria-invalid', 'true'); input.focus(); input.select(); return; } }
+    over = true; input.remove(); paint(); if (dr || dc) move(dr, dc); else mark(save !== 'blur');
+  };
+  input.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); done(true, sel.a === sel.b ? (e.shiftKey ? -1 : 1) : 0); } if (e.key === 'Tab') { e.preventDefault(); done(true, 0, e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { e.preventDefault(); done(false); } });
+  input.addEventListener('blur', () => { if (over) return; if (read(input.value, 1) === null) { over = true; input.remove(); paint(); strip(); } else done('blur'); });
+}
+function move(dr, dc, stretch) { if (dr) sel.r = Math.max(0, Math.min(LINES.length - 1, sel.r + dr)); if (dc) sel.b = Math.max(locked, Math.min(stretch ? 11 : 12, sel.b + dc)); if (!stretch) sel.a = sel.b; mark(true); }
+$('body').addEventListener('mousedown', (e) => { const td = e.target.closest('td.edit'); if (!td || e.target.matches('input')) return; e.preventDefault(); document.activeElement?.matches('td input') && document.activeElement.blur(); const r = +td.dataset.r, c = +td.dataset.c; if (e.shiftKey && r === sel.r && c < 12 && sel.a < 12) sel.b = c; else sel = { r, a: c, b: c }; mark(true);
+  if (!e.shiftKey && c < 12) { const over = (m) => { const t = m.target.closest?.('td.edit'); if (t && +t.dataset.r === r && t.dataset.c < 12 && +t.dataset.c !== sel.b) { sel.b = +t.dataset.c; mark(true); } }; document.addEventListener('mousemove', over); document.addEventListener('mouseup', () => document.removeEventListener('mousemove', over), { once: true }); } });
+$('body').addEventListener('dblclick', (e) => { if (e.target.closest('td.edit')) edit(); });
+$('body').addEventListener('keydown', (e) => {
+  if (!e.target.matches('td.edit')) return; const k = e.key, go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[k];
+  if (go) { e.preventDefault(); if (e.shiftKey && go[1] && sel.a < 12) move(0, go[1], true); else move(...go); }
+  else if (k === 'Home' || k === 'End') { e.preventDefault(); sel.a = sel.b = k === 'Home' ? locked : 12; mark(true); }
+  else if (k === 'Enter' || k === 'F2') { e.preventDefault(); edit(); }
+  else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); if (sel.b < 12) { set('0'); strip(); } }
+  else if (k.length === 1 && /[\d+\-−.$]/.test(k) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); edit(k); }
+});
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('input')) { e.preventDefault(); undo(); } }); $('undo').onclick = undo;
+$('tools').addEventListener('click', (e) => {
+  const op = e.target.closest('[data-op]')?.dataset.op; if (!op) return; const l = LINES[sel.r], [a, b] = [Math.min(sel.a, sel.b), Math.max(sel.a, sel.b)];
+  if (op === 'right') apply(`${l.name}: ${full(a)} copied up to June`, () => { for (let c = a + 1; c < 12; c++) grid[l.id][c] = grid[l.id][a]; });
+  if (op === 'last') { const f = LAST[l.id] / sum(l.plan); apply(`${l.name}, ${full(a)}${a === b ? '' : ' to ' + full(b)}: same as last year`, () => { for (let c = a; c <= b; c++) grid[l.id][c] = l.plan[c] * f; }); }
+  mark(true);
+});
+/* ---- another year ---- */
+const WAYS = [{ id: 'actual', name: 'This year’s real figures', why: 'July to December as booked, the other months at the same pace.', get: () => LINES.map((l) => { const f = sum(l.real) / (sum(l.plan.slice(0, 5)) + l.plan[5] * 24 / 31); return l.plan.map((p, i) => (l.fixed ? p : i < 5 ? l.real[i] : p * f)); }) }, { id: 'budget', name: 'The budget of 2026/27', why: 'As it stands now, with your changes.', get: () => LINES.map((l) => thisGrid[l.id].slice()) }, { id: 'zero', name: 'Zero', why: 'Every line has to be argued for again.', get: () => LINES.map(() => Array(12).fill(0)) }];
+let thisGrid = {};
+function newYear() {
+  if (year === '2026/27') thisGrid = clone(grid);
+  $('sheet').hidden = $('acts').hidden = true; $('start').hidden = false; $('title').textContent = 'Budget 2027/28'; $('lead').textContent = 'July 2027 to June 2028';
+  document.querySelector('.starts').innerHTML = WAYS.map((w, i) => { const g = w.get(), p = sum(g.map((r, k) => (LINES[k].kind === 'cost' ? -1 : 1) * sum(r))); return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="${w.id}" ${i ? '' : 'checked'}><span class="ui-choice__text"><b>${w.name}</b><span class="ui-small ui-muted">${w.why}</span><span class="ui-small">Profit ${whole(p)}</span></span></label>`; }).join('');
+}
+$('next').onclick = () => { newYear(); document.querySelector('[name=way]').focus(); }; $('cancel').onclick = () => { const g = thisGrid; build(); grid = g; paint(); $('next').focus(); };
+document.querySelector('.starts').addEventListener('change', (e) => $('raise').hidden = e.target.value === 'zero');
+$('start').addEventListener('submit', (e) => { e.preventDefault(); const w = WAYS.find((x) => x.id === document.querySelector('[name=way]:checked').value), f = 1 + (parseFloat($('pct').value) || 0) / 100; const g = w.get(); load('2027/28', Object.fromEntries(LINES.map((l, i) => [l.id, g[i].map((v) => Math.round(v * (w.id === 'zero' ? 1 : f)))])), 0); mark(innerWidth > 760); ui.toast('Budget 2027/28 is made. Nobody else sees it yet.'); });
+/* ---- phone: one line at a time ---- */
+let lineAt = 0;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-line]'); if (!b) return; lineAt = +b.dataset.line; const l = LINES[lineAt]; $('lineTitle').textContent = l.name;
+  $('lineBody').innerHTML = `${locked ? `<p class="ui-small ui-muted">July to November really came to ${whole(sum(val(l).slice(0, locked)))}.</p>` : ''}<div class="months">${MON.map((m, i) => i < locked ? '' : `<div class="ui-field"><label class="ui-label" for="p${i}">${full(i)}</label><input class="ui-input ui-input--num" id="p${i}" data-m="${i}" inputmode="numeric" value="${whole(val(l)[i])}"></div>`).join('')}</div><button class="ui-btn" type="button" id="fillAll">Same as ${full(locked)} in every month</button>`;
+  lineSum(); ui.open('line', b); });
+const typed = () => [...$('lineBody').querySelectorAll('[data-m]')].map((i) => read(i.value || '0', val(LINES[lineAt])[i.dataset.m]));
+function lineSum() { const t = typed(); $('lineSum').textContent = t.includes(null) ? 'Not a number' : `Year ${whole(sum(val(LINES[lineAt]).slice(0, locked)) + sum(t))}`; }
+$('lineBody').addEventListener('input', lineSum); $('lineBody').addEventListener('click', (e) => { if (e.target.id !== 'fillAll') return; const f = $('lineBody').querySelectorAll('[data-m]'); f.forEach((x) => x.value = f[0].value); lineSum(); });
+$('lineSave').onclick = () => { const t = typed(); if (t.includes(null)) { [...$('lineBody').querySelectorAll('[data-m]')][t.indexOf(null)].focus(); return; } const l = LINES[lineAt]; if (t.some((v, i) => Math.round(v) !== val(l)[i + locked])) { apply(`${l.name}: months changed`, () => t.forEach((v, i) => grid[l.id][i + locked] = v)); ui.toast(`${l.name} saved`, { action: 'Undo', onAction: undo }); } ui.close('line'); };
+document.addEventListener('ui:state', () => {
+  load('2026/27', thisYear(), 5); const s = ui.state, set1 = (r, a, b) => { sel = { r, a, b }; };
+  if (s === 'months-selected') { set1(7, 6, 11); mark(true); }
+  if (s === 'changed') { set1(7, 6, 11); set('6300'); set1(6, 12, 12); set('112000'); set1(4, 7, 11); set('+4%'); set1(4, 7, 7); mark(true); }
+  if (s === 'loss-month') { LINES.forEach((l) => { if (l.kind === 'income') grid[l.id][6] = Math.round(grid[l.id][6] * .72); }); first = clone(grid); set1(4, 6, 6); paint(); mark(); }
+  if (s === 'new-year') newYear();
+});
+</script>
+<div class="ui-popover" id="raiseby" popover><form class="ui-field" id="raiseForm"><label class="ui-label" for="by">Change by</label><div class="ui-row"><div class="ui-control pct"><input class="ui-input ui-input--num" id="by" value="5" inputmode="decimal"><span class="ui-control__affix">%</span></div><button class="ui-btn ui-btn--lg">Apply</button></div><p class="ui-help">Use −5 to lower it.</p></form></div>
+<script>
+$('raiseForm').addEventListener('submit', (e) => { e.preventDefault(); const n = parseFloat($('by').value.replace('−', '-')); if (!n) { $('by').focus(); return; } ui.hide($('raiseby')); set((n > 0 ? '+' : '-') + Math.abs(n) + '%'); mark(true); });
+</script>
+</body>
+</html>

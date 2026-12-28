@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Two to about ten workspaces that people change a few times a day or less.
 - Avoid when: People have dozens. A list to scroll is slow, so add search. With only one workspace, show the name without an arrow.
 - Gains: The current name is always on screen; Two presses, or one press and a number; Invitations and new workspaces have a natural place
-- Costs: You cannot see that something is new elsewhere; Every workspace looks the same after the change
+- Costs: You cannot see what is waiting elsewhere without a visit to each; Every workspace looks the same after the change
 - Seen in: Shopify, with the store name in the sidebar, Clerk, as OrganizationSwitcher, Vercel, with the plan beside the team
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/short-list.html (add `?state=closed`, `?state=invited`, `?state=switched`, `?state=new-company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/short-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/short-list-phone.jpg)
@@ -97,7 +97,7 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 ## Tested by agents, not by people
 
 - Feel: The least surprising of all. The name says where you are, and the same page opens in the other company.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Reached 14 of 16 goals, 2.8 presses on average, ease 5.1 of 7
 - Easy: The company name is always there, and it is the thing to press; You stay on the same page; A draft stays behind, and one press leads back to it
-- Hard: Nothing shows that another company has news; A very long name is cut off on the button. The line above the title has it in full
+- Hard: What is late in all of them takes a visit to each, and adding up yourself; Nothing shows that another company has news; A very long name is cut off on the button. The line above the title has it in full
 - Verdict: ship

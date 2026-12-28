@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a payment, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* room for what is wrong with the day, so that it does not push the button away while it is pressed */
+  .ui-field:has(> #dayBox:not([hidden])):not(:has(.ui-error:not([hidden])))::after { content: ''; height: 18px; }
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-6); } .ui-navbar__brand { white-space: nowrap; }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .in { font-weight: var(--fw-strong); } .wait { color: var(--text-muted); }
+  .hid { letter-spacing: 1px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .plain { margin: 0; padding: 0; list-style: none; } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .ui-alert { align-items: flex-start; } .ui-alert p { margin: 0; } .ui-alert__body { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ui-field > .ui-segment { justify-self: start; }
+  [tabindex='-1']:focus { outline: 0; }
+  h1, h2, h3 { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .flow { width: 100%; max-width: 592px; margin-inline: auto; padding: var(--sp-8) var(--sp-4) var(--sp-16); display: grid; gap: var(--sp-8); align-content: start; } .flow > *, .step > * { min-width: 0; }
+  .step { display: grid; gap: var(--sp-5); } .step h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; } .step > p { margin: 0; }
+  .step h2 { padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  /* who */
+  .who { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover { background: var(--wash-1); box-shadow: -8px 0 var(--wash-1), 8px 0 var(--wash-1); } .who > .ui-two { flex: 1; min-width: 0; } .who > .last { text-align: right; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .who > .last.bad { color: var(--bad); } .who .sign { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); }
+  .who + .who { margin: 0; } .none { margin: 0; padding: var(--sp-4) 0; overflow-wrap: anywhere; }
+  /* the person already chosen */
+  .to { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 12px; border-radius: var(--r-lg); background: var(--surface-2); } .to > .ui-two { flex: 1; min-width: 0; }
+  .sumbox { display: flex; align-items: baseline; gap: 6px; padding: 8px 14px; border: 1px solid var(--line-field); border-radius: var(--r-lg); font-size: 40px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .sumbox:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; } .sumbox:has([aria-invalid]) { border-color: var(--bad); } .sumbox span { color: var(--text-muted); } .sumbox input { flex: 1; width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; } .sumbox input::placeholder { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 32px; margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--sp-4); } .pair > * { min-width: 0; }
+  /* does the name fit */
+  .names { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-4); margin: 0; } .names dt { color: var(--text-muted); } .names dd { margin: 0; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ui-alert__body { display: grid; gap: var(--sp-3); flex: 1; }
+  /* the last look */
+  .facts { margin: 0; } .facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: start; gap: var(--sp-3); padding: 12px 0; border-bottom: 1px solid var(--line); } .facts > div:first-child { border-top: 1px solid var(--line-press); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts dd small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .odd { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .odd b { display: block; font-weight: var(--fw-strong); }
+  .go { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .go .ui-btn--primary { min-width: 160px; }
+  .code { max-width: 200px; } .state { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); } .state.good { color: var(--good); background: color-mix(in oklab, var(--good) 12%, var(--surface)); } .state.bad { color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  @media (max-width: 860px) { .flow { padding: var(--sp-5) var(--sp-4) 160px; gap: var(--sp-6); } .step h1 { font-size: 22px; line-height: 28px; } }
+  @media (max-width: 640px) { html { --bar-bottom: 132px; } .go { position: fixed; inset: auto 0 56px; z-index: 4; flex-wrap: nowrap; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); } .go > .ui-btn { flex: 1 1 auto; min-width: 0; min-height: 44px; height: auto; white-space: normal; } .go .ui-btn--primary { flex: 2 1 auto; min-width: 0; } .pair { grid-template-columns: 1fr; } .facts > div { grid-template-columns: 76px minmax(0, 1fr) auto; } .who:hover { box-shadow: none; } .facts .ui-btn { margin-block: -8px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">T</span>Tollgate Bank</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Accounts</a><a class="ui-tab" href="#page" aria-current="page" data-home>Payments</a><a class="ui-tab" href="#x" data-away>Cards</a><a class="ui-tab" href="#x" data-away>Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">HR</span><span>Hannah</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">T</span><span class="ui-truncate">Tollgate Bank</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">HR</span></div>
+<main class="flow" id="page"><ol class="ui-steps" id="steps" aria-label="Steps"></ol><section class="step" id="step" aria-live="off"></section></main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#x" data-away><i data-ui-icon="bank"></i><span>Accounts</span></a><a href="#page" aria-current="page" data-home><i data-ui-icon="send"></i><span>Payments</span></a><a href="#x" data-away><i data-ui-icon="card"></i><span>Cards</span></a><a href="#x" data-away><i data-ui-icon="mail"></i><span>Messages</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: the bank of one household. Hannah Reyes, Monday 28 December 2026, 2:14 pm. All sums in cents. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, ISO = D.iso(D.today()), NOW = '14:14', plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const ACC = [
+  { id: 'every', name: 'Everyday account', no: '4471', bal: 328460 },
+  { id: 'joint', name: 'Joint bills account', no: '5208', bal: 194615, with: 'with Daniel' },
+  { id: 'save', name: 'Savings', no: '7730', bal: 1240000 },
+  { id: 'card', name: 'Credit card', no: '9016', bal: -64235, limit: 500000 }];
+const PENDING = { every: -7710, card: 0, joint: 0, save: 0 };
+/* What leaves the everyday account in the next days */
+const NEXT = [['2026-12-30', 'Harbour Energy', 18240], ['2027-01-01', 'Joint bills account', 115000], ['2027-01-04', 'Grace Okafor', 4500]];
+/* h: what went between you, newest first. Minus: you paid. */
+const PEOPLE = [
+  { id: 'priya', name: 'Priya Nair', what: 'Friend', bsb: '083-214', no: '20917734', bank: 'Harbour Bank', col: 4, h: [['2026-12-27', '19:12', -3850, 'Dinner at Basil and Rye'], ['2026-12-19', '10:05', 2200, 'Cinema tickets'], ['2026-12-05', '23:40', -1600, 'Taxi home'], ['2026-11-28', '12:30', 4500, 'Concert deposit']] },
+  { id: 'owen', name: 'Owen Reyes', what: 'Brother', bsb: '734-009', no: '61180455', bank: 'Harbour Bank', col: 6, closed: true, h: [['2026-12-27', '08:10', 8000, 'Came back, account closed'], ['2026-12-26', '11:48', -8000, 'Happy birthday']] },
+  { id: 'daniel', name: 'Daniel Reyes', what: 'Partner', bsb: '012-440', no: '33810062', bank: 'Tollgate Bank', col: 5, h: [['2026-12-24', '09:20', -6000, 'Half of the present for Mum'], ['2026-12-12', '18:02', 12000, 'Car service, my half']] },
+  { id: 'grace', name: 'Grace Okafor', what: 'Piano lessons', bsb: '063-118', no: '10442210', bank: 'Corner Bank', col: 2, h: [['2026-12-21', '16:32', -4500, 'Lesson 21 Dec'], ['2026-12-14', '16:35', -4500, 'Lesson 14 Dec'], ['2026-12-07', '16:31', -4500, 'Lesson 7 Dec'], ['2026-11-30', '16:40', -4500, 'Lesson 30 Nov']] },
+  { id: 'swim', name: 'Northside Swim Club', what: 'Club', bsb: '063-552', no: '44120873', bank: 'Corner Bank', col: 1, h: [['2026-12-02', '20:15', -12000, 'Term 4, Mia Reyes'], ['2026-09-08', '20:15', -12000, 'Term 3, Mia Reyes']] },
+  { id: 'inst', name: 'Regional Institute for Adult Education and Training', what: 'Evening course', bsb: '032-001', no: '70045519', bank: 'Westgate Bank', col: 3, h: [['2026-11-18', '21:04', -31000, 'Course 4417, H Reyes']] }];
+
+const money = (c, sign) => (sign && c > 0 ? '+' : '') + ui.money(c / 100);
+const acc = (id) => ACC.find((a) => a.id === id), usable = (a) => (a.limit ?? 0) + a.bal + PENDING[a.id];
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const day = (iso) => (iso === ISO ? 'today' : iso === plus(ISO, 1) ? 'tomorrow' : iso === plus(ISO, -1) ? 'yesterday' : `${wd(iso)} ${short(iso)}`), Up = (s) => s[0].toUpperCase() + s.slice(1);
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.col ?? 1}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* ---------- Paying, the same rules in every option ---------- */
+/* "1,200", "$45" and "45.5" are sums; anything else is null */
+const cents = (s) => { const t = String(s).replace(/[\s,$]/g, ''); return /^\d+(\.\d{1,2})?$|^\.\d{1,2}$/.test(t) ? Math.round(+t * 100) : null; };
+/* What the other bank answers when it is asked whose account this is */
+const HOLDER = { 55672190: 'Rowena Pike', 20917734: 'Priya Nair', 10442210: 'Grace Okafor', 44120873: 'Northside Swim Club' };
+function whoseAccount(name, no) {
+  const real = HOLDER[no], flat = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').trim();
+  if (!real) return { kind: 'unknown' };
+  if (flat(real) === flat(name)) return { kind: 'same', real };
+  return { kind: 'other', real };
+}
+const bankOf = (bsb) => ({ '012': 'Tollgate Bank', '032': 'Westgate Bank', '063': 'Corner Bank', '083': 'Harbour Bank' }[bsb.slice(0, 3)] ?? '');
+const paidSoFar = (p) => (p.h ?? []).filter((x) => x[2] < 0);
+/* Everything about this payment that is out of the ordinary, most important first */
+function unusual(p, sum, from, on = ISO) {
+  const out = [], old = paidSoFar(p), most = Math.max(0, ...old.map((x) => -x[2])), a = acc(from), left = usable(a) - sum;
+  if (p.closed) out.push(['The last payment came back', `${p.name} closed this account. ${money(8000)} came back on ${short('2026-12-27')}. Ask for the new account first.`]);
+  if (p.typed) out.push([`The account belongs to ${p.name}`, `You typed ${p.typed}. You chose to go on with this name.`]);
+  if (p.unknown) out.push(['Their bank could not confirm the name', 'Compare the number with one you got from them directly, not from an email.']);
+  if (p.fresh) out.push(['You have not paid this account before', 'If an email or a call asked you to pay, ring them on a number you already had.']);
+  else if (most && sum > most * 2) out.push([`More than you usually pay ${p.name}`, `The most until now was ${money(most)}.`]);
+  const twin = old.find((x) => -x[2] === sum && x[0] >= plus(ISO, -3) && !p.closed);
+  if (twin) out.push([`You paid ${p.name} ${money(sum)} ${day(twin[0])}`, `“${twin[3]}”, at ${clock(twin[1])}. Is this a second one?`]);
+  if (from === 'every' && left >= 0) { const soon = NEXT.filter((n) => n[0] <= '2027-01-01'), due = soon.reduce((n, x) => n + x[2], 0); if (left < due) out.push([`${money(left)} is not enough until Friday`, `${soon.map((n) => `${n[1]} takes ${money(n[2])} on ${wd(n[0])}`).join(', and ')}.`]); }
+  return out;
+}
+
+/* ---------- One question per step: who, how much, a last look. Then what happened. ---------- */
+let P = null, S = {}, at = 'who', timer = 0;
+const fresh = () => ({ from: 'every', sum: 0, msg: '', on: ISO }), STEPS = [['who', 'Who'], ['amount', 'How much'], ['check', 'Check']], CODE = '482913', H = () => $('#step');
+S = fresh();
+const own = (a) => ({ id: a.id, name: a.name, own: true, no: a.no });
+const tail = (p) => (p.own ? `Your account, ending ${p.no}` : `${p.bsb} ${p.no}${p.bank ? `, ${p.bank}` : ''}`);
+const badge = (p) => (p.own ? `<span class="sign">${I('bank')}</span>` : face(p));
+const oops = (id, m) => { const i = $(`#${id}`), e = $(`#${id}E`); if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); e.hidden = !m; e.innerHTML = m ? `${I('alert')}<span>${m}</span>` : ''; };
+/* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+  if (wrong || !typed || !box.closest('.ui-field')) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || (typed ? `Write it like ${box.matches('[data-ui-time]') ? '9:00 am' : '28 Dec 2026'}` : say)}</span>`; box.after(p);
+    i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+  i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+const err = (id) => `<p class="ui-error" id="${id}E" hidden></p>`;
+
+function go(to, { back } = {}) {
+  clearInterval(timer); at = to; const k = STEPS.findIndex((s) => s[0] === (to === 'new' ? 'who' : to));
+  $('#steps').hidden = k < 0; $('#steps').innerHTML = STEPS.map(([id, n], i) => `<li class="${i < k ? 'is-done' : ''}"${i === k ? ' aria-current="step"' : ''}>${i < k ? `<button type="button" data-go="${id}">${n}</button>` : n}</li>`).join('');
+  VIEW[to](); if (go.started) { scrollTo(0, 0); ($('[autofocus]', H()) ?? $('h1', H())).focus({ preventScroll: true }); } go.started = true;
+}
+const VIEW = {
+  /* 1 ---------- */
+  who() {
+    H().innerHTML = `<h1 tabindex="-1">Who do you want to pay?</h1>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a person or account" placeholder="Name or account number" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div><button type="button" class="who" data-go="new"><span class="sign">${I('plus')}</span><span class="ui-two"><span>Pay somebody new</span><small>With a BSB and account number</small></span>${I('chevron-right')}</button></div><div id="list" class="step"></div>`;
+    const draw = () => { const q = $('#find').value.trim(), ps = PEOPLE.filter((p) => ui.matches(`${p.name} ${p.no} ${p.what}`, q)), as = ACC.slice(1).filter((a) => ui.matches(`${a.name} ${a.no}`, q));
+      $('#list').innerHTML = (ps.length ? `<div><h2>People you have paid</h2>${ps.map((p) => { const l = paidSoFar(p)[0]; return `<button type="button" class="who" data-who="${p.id}">${face(p)}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${p.what}, ending ${p.no.slice(-4)}</small></span><span class="last${p.closed ? ' bad' : ''}">${p.closed ? 'Came back' : money(-l[2])}<br>${short(p.closed ? p.h[0][0] : l[0])}</span></button>`; }).join('')}</div>` : '')
+        + (as.length ? `<div><h2>Your accounts</h2>${as.map((a) => `<button type="button" class="who" data-who="${a.id}"><span class="sign">${I('bank')}</span><span class="ui-two"><span>${ui.mark(a.name, q)}</span><small>Ending ${a.no}</small></span><span class="last">${a.limit ? `${money(-a.bal)} owed` : money(usable(a))}</span></button>`).join('')}</div>` : '')
+        + (ps.length || as.length ? '' : `<p class="none">You have not paid “${esc(q)}” before. Use “Pay somebody new”.</p>`); };
+    draw(); $('#find').oninput = draw;
+  },
+  /* 1b ---------- */
+  new() {
+    const n = S.draft ?? {};
+    H().innerHTML = `<h1 tabindex="-1">Pay somebody new</h1><form class="step" id="newF" novalidate>
+      <div class="ui-field"><label class="ui-label" for="nName">Name on the account</label><input class="ui-input" id="nName" autocomplete="off" aria-describedby="nNameE" value="${esc(n.name ?? '')}" autofocus>${err('nName')}</div>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="nBsb">BSB</label><input class="ui-input" id="nBsb" inputmode="numeric" autocomplete="off" placeholder="000-000" aria-describedby="nBsbE" value="${esc(n.bsb ?? '')}">${err('nBsb')}</div>
+      <div class="ui-field"><label class="ui-label" for="nNo">Account number</label><input class="ui-input" id="nNo" inputmode="numeric" autocomplete="off" aria-describedby="nNoH nNoE" value="${esc(n.no ?? '')}"><p class="ui-help" id="nNoH">You can paste both numbers at once</p>${err('nNo')}</div></div>
+      <div id="answer"></div><div class="go"><button type="button" class="ui-btn ui-btn--lg" data-go="who">Back</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="ask">Check the name</button></div></form>`;
+    const f = $('#newF'), tidy = (s) => { const d = s.replace(/\D/g, ''); return d.length === 6 ? `${d.slice(0, 3)}-${d.slice(3)}` : s; };
+    f.addEventListener('paste', (e) => { if (e.target.id === 'nName') return; const d = (e.clipboardData?.getData('text') ?? '').replace(/\D/g, ''); if (d.length < 12) return; e.preventDefault(); $('#nBsb').value = tidy(d.slice(0, 6)); $('#nNo').value = d.slice(6, 15); oops('nBsb'); oops('nNo'); $('#nNo').focus(); });
+    f.addEventListener('input', (e) => { oops(e.target.id); if ($('#answer').innerHTML) { $('#answer').innerHTML = ''; $('#ask').hidden = false; } });
+    $('#nBsb').onblur = (e) => { e.target.value = tidy(e.target.value); };
+    f.onsubmit = (e) => { e.preventDefault(); const v = { name: $('#nName').value.trim(), bsb: tidy($('#nBsb').value), no: $('#nNo').value.replace(/\D/g, '') };
+      const bad = [['nName', !v.name && 'Type the name of the person or business'], ['nBsb', !/^\d{3}-\d{3}$/.test(v.bsb) && 'A BSB has 6 digits, such as 083-214'], ['nNo', (v.no.length < 5 || v.no.length > 9) && 'An account number has 5 to 9 digits']]; bad.forEach(([id, m]) => oops(id, m)); const first = bad.find((b) => b[1]); if (first) return $(`#${first[0]}`).focus();
+      S.draft = v; $('#ask').setAttribute('aria-busy', 'true'); ui.say('Asking their bank'); setTimeout(() => { if (at !== 'new') return; $('#ask').removeAttribute('aria-busy'); answer(); }, 700); };
+  },
+  /* 2 ---------- */
+  amount() {
+    const l = paidSoFar(P)[0], froms = ACC.slice(0, 3).filter((a) => a.id !== P.id); if (P.id === S.from) S.from = froms[0].id;
+    H().innerHTML = `<h1 tabindex="-1">How much?</h1><div class="to">${badge(P)}<span class="ui-two"><span>${esc(P.name)}</span><small>${tail(P)}</small></span><button type="button" class="ui-btn ui-btn--sm" data-go="who">Change</button></div>
+      <form class="step" id="amF" novalidate><div class="ui-field"><label class="ui-label" for="am">Amount</label><div class="sumbox"><span aria-hidden="true">$</span><input id="am" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="left amE" value="${S.sum ? (S.sum / 100).toFixed(2) : ''}" autofocus></div>${err('am')}
+        <p class="under"><span class="ui-muted" id="left"></span>${l && !P.closed ? `<button type="button" class="ui-btn ui-btn--sm" data-sum="${-l[2]}">${money(-l[2])} as last time</button>` : ''}</p></div>
+      <div class="ui-field"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from">${froms.map((a) => `<option value="${a.id}"${a.id === S.from ? ' selected' : ''}>${a.name}, ${money(usable(a))} available</option>`).join('')}</select></span></div>
+      <div class="ui-field"><label class="ui-label" for="msg">What for <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="msg" maxlength="40" autocomplete="off" placeholder="${P.fresh ? 'Invoice number' : 'They see this'}" value="${esc(S.msg)}"></div>
+      <div class="ui-field"><span class="ui-label" id="whenL">When</span><span class="ui-segment" role="group" aria-labelledby="whenL" id="when"><button type="button" aria-pressed="${S.on === ISO}" data-value="now">Now</button><button type="button" aria-pressed="${S.on !== ISO}" data-value="later">On another day</button></span>
+        <div id="dayBox"${S.on === ISO ? ' hidden' : ''} style="margin-top:8px;max-width:240px"><div class="ui-control" data-ui-date id="dayC"><input class="ui-input" id="day" aria-label="Day" data-min="${plus(ISO, 1)}" data-value="${S.on === ISO ? '2027-01-01' : S.on}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div class="go"><button type="button" class="ui-btn ui-btn--lg" data-go="who">Back</button><button class="ui-btn ui-btn--lg ui-btn--primary">Check payment</button></div></form>`;
+    const am = $('#am'), hint = () => { const c = cents(am.value) ?? 0, a = acc(S.from), r = usable(a) - c; $('#left').textContent = c && r >= 0 ? `Leaves ${money(r)} in ${a.name}` : `${money(usable(a))} available`; };
+    const save = () => { S.sum = cents(am.value) ?? 0; S.msg = $('#msg').value.trim(); }; hint();
+    am.oninput = () => { oops('am'); save(); hint(); }; $('#msg').oninput = save; $('#from').onchange = (e) => { S.from = e.target.value; oops('am'); hint(); };
+    $('[data-sum]')?.addEventListener('click', (e) => { am.value = (e.currentTarget.dataset.sum / 100).toFixed(2); am.oninput(); am.focus(); });
+    $('#when').addEventListener('ui:change', (e) => { const later = e.detail.value === 'later'; $('#dayBox').hidden = !later; S.on = later ? $('#dayC').uiValue : ISO; }); $('#dayC').addEventListener('ui:change', (e) => { S.on = e.detail.value; });
+    $('#amF').onsubmit = (e) => { e.preventDefault(); save(); const a = acc(S.from); if (!S.sum) { oops('am', am.value.trim() ? 'Type a sum in numbers, such as 45 or 45.50' : 'Type how much you want to pay'); return am.focus(); }
+      if (S.sum > usable(a)) { const b = ACC.slice(0, 3).find((x) => x.id !== a.id && x.id !== P.id && usable(x) >= S.sum); oops('am', `${a.name} has ${money(usable(a))} available.${b ? ` ${b.name} has enough.` : ''}`); return am.focus(); } if (S.on !== ISO && lacks($('#dayC'), 'Choose the day it leaves')) return; go('check'); };
+  },
+  /* 3 ---------- */
+  check() {
+    const a = acc(S.from), odd = P.own ? [] : unusual(P, S.sum, S.from, S.on), later = S.on !== ISO, edit = (to, w) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-go="${to}" aria-label="Change ${w}">Change</button>`;
+    H().innerHTML = `<h1 tabindex="-1">${P.own ? 'Move' : 'Pay'} ${money(S.sum)} to ${esc(P.name)}?</h1>
+      ${odd.length ? `<div class="ui-alert ui-alert--warn">${I('alert', '')}<div class="ui-alert__body"><p class="ui-alert__title">${odd.length === 1 ? 'One thing is unusual' : `${odd.length} things are unusual`}</p><ul class="odd">${odd.map(([t, w]) => `<li><b>${esc(t)}</b>${esc(w)}</li>`).join('')}</ul></div></div>` : ''}
+      <dl class="facts"><div><dt>To</dt><dd>${esc(P.name)}<small>${tail(P)}</small></dd>${edit('who', 'who')}</div><div><dt>From</dt><dd>${a.name}<small>Leaves ${money(usable(a) - S.sum)}</small></dd>${edit('amount', 'account')}</div>
+        <div><dt>Arrives</dt><dd>${P.own ? (later ? Up(day(S.on)) : 'At once') : P.fresh && !later ? `Tomorrow, 2:15 pm<small>We hold a first payment for 24 hours, so that you can stop it</small>` : later ? `${Up(day(S.on))}, in the morning<small>You can cancel until midnight before</small>` : 'Mostly within a minute<small>Some banks take until the next working day</small>'}</dd>${edit('amount', 'day')}</div>
+        <div><dt>What for</dt><dd>${S.msg ? esc(S.msg) : '<span class="ui-muted">Nothing written</span>'}</dd>${edit('amount', 'text')}</div></dl>
+      <form class="step" id="ckF" novalidate>${P.fresh ? `<div class="ui-field"><label class="ui-label" for="cd">Code from your phone</label><input class="ui-input ui-input--code code" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="cdH cdE"><p class="ui-help" id="cdH">Sent by text to the number ending 318. In this example it is ${CODE}.</p>${err('cd')}</div>` : ''}
+      <div class="go"><button type="button" class="ui-btn ui-btn--lg" data-go="amount">Back</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="pay">${P.own ? 'Move' : 'Pay'} ${money(S.sum)}</button></div></form>`;
+    if (P.fresh) $('#cd').oninput = () => oops('cd');
+    $('#ckF').onsubmit = (e) => { e.preventDefault(); if (P.fresh && $('#cd').value.replace(/\D/g, '') !== CODE) { oops('cd', $('#cd').value ? 'This is not the code in the last text. Look again.' : 'Type the 6 digits from the text'); return $('#cd').focus(); }
+      if ($('#pay').getAttribute('aria-busy')) return; $('#pay').setAttribute('aria-busy', 'true'); setTimeout(() => { S.at = '2:15 pm'; S.how = S.on !== ISO ? 'planned' : P.own ? 'done' : P.fresh ? 'held' : 'soon'; if (S.how === 'soon') S.secs = 10; go('sent'); }, 500); };
+  },
+  /* What happened ---------- */
+  sent() {
+    const a = acc(S.from), m = money(S.sum), n = esc(P.name), W = {
+      planned: ['clock', '', `${m} goes to ${n} on ${day(S.on)}`, `It leaves ${a.name} that morning. You can cancel until midnight before.`, 'Cancel this payment'],
+      done: ['check', 'good', `${m} is in ${n}`, `Moved from ${a.name} at ${S.at}.`],
+      soon: ['clock', '', `${m} goes to ${n} in <span id="secs">${S.secs}</span> seconds`, 'Until then you can still take it back.', 'Undo'],
+      way: ['send', '', `${m} is on its way to ${n}`, `It left ${a.name} at ${S.at}. We are waiting for their bank to confirm.`],
+      there: ['check', 'good', `${m} has arrived at ${n}`, 'Their bank confirmed it at 2:16 pm.'],
+      held: ['pause', '', `${m} is held until tomorrow, 2:15 pm`, `Then it goes to ${n}. Until then you can stop it, and the money stays yours.`, 'Stop this payment'],
+      back: ['x', 'bad', `${m} came back`, `${n}’s bank says the account is closed. The money is in ${a.name} again since 2:16 pm.`],
+      stopped: ['check', 'good', 'Payment stopped', `${m} is still in ${a.name}. Nothing went to ${n}.`] }[S.how];
+    const T = { soon: [['is-now', 'Waiting for you', 'You can undo'], ['is-next', `Leaves ${a.name}`], ['is-next', 'Arrives']], way: [['is-done', `Left ${a.name}`, S.at], ['is-now', `With ${P.bank}`, 'Mostly under a minute'], ['is-next', 'Arrived']], there: [['is-done', `Left ${a.name}`, S.at], ['is-done', `Arrived at ${P.bank}`, '2:16 pm']], held: [['is-done', 'You confirmed it', `Today, ${S.at}`], ['is-now', 'Held', 'Until tomorrow, 2:15 pm'], ['is-next', `Arrives at ${n}`, 'Tomorrow, mostly within a minute after']], back: [['is-done', `Left ${a.name}`, S.at], ['is-bad', `Refused by ${P.bank}: account closed`, '2:16 pm'], ['is-done', `Back in ${a.name}`, '2:16 pm']] }[S.how];
+    H().innerHTML = `<span class="state ${W[1]}">${I(W[0], '')}</span><div><h1 tabindex="-1">${W[2]}</h1><p class="ui-muted" style="margin:4px 0 0">${W[3]}</p></div>
+      ${T ? `<ol class="ui-timeline">${T.map(([c, t, w]) => `<li class="${c}"><span>${t}</span>${w ? `<time>${w}</time>` : ''}</li>`).join('')}</ol>` : ''}
+      ${S.how === 'back' ? `<div class="ui-alert">${I('info', '')}<div class="ui-alert__body"><p>Ask ${n.split(' ')[0]} for the new account number, then pay again. The amount and text are kept.</p></div></div>` : ''}
+      ${S.how === 'stopped' ? '' : `<dl class="ui-dl ui-dl--start"><dt>To</dt><dd>${tail(P)}</dd>${S.msg ? `<dt>What for</dt><dd>${esc(S.msg)}</dd>` : ''}<dt>Number</dt><dd>TB-2812-0417 <button type="button" class="ui-link" data-ui-copy="TB-2812-0417">Copy</button></dd></dl>`}
+      <div class="go">${W[4] ? `<button type="button" class="ui-btn ui-btn--lg" data-stop>${W[4]}</button>` : ''}${S.how === 'back' ? '<button type="button" class="ui-btn ui-btn--lg" data-new>Pay somebody else</button><button type="button" class="ui-btn ui-btn--lg ui-btn--primary" data-fix>Type the new account</button>' : S.how === 'stopped' ? '<button type="button" class="ui-btn ui-btn--lg" data-new>Pay somebody else</button><button type="button" class="ui-btn ui-btn--lg ui-btn--primary" data-go="check">Back to the payment</button>' : '<button type="button" class="ui-btn ui-btn--lg" data-new>Pay somebody else</button>'}</div>`;
+    if (S.how === 'soon') timer = setInterval(() => { S.secs--; if (S.secs > 0) $('#secs').textContent = S.secs; else next('way'); }, 1000);
+    if (S.how === 'way') timer = setInterval(() => next(P.closed ? 'back' : 'there'), 2600);
+  } };
+const next = (how) => { S.how = how; go('sent'); ui.say($('#step h1').textContent); };
+function answer() {
+  const v = S.draft, r = whoseAccount(v.name, v.no); if (r.kind === 'same') { P = { ...v, id: 'new', bank: bankOf(S.draft.bsb), fresh: true, col: 1 }; go('amount'); return ui.toast(`The bank confirms: this account belongs to ${r.real}`, { kind: 'good' }); }
+  $('#ask').hidden = true;
+  $('#answer').innerHTML = r.kind === 'other' ? `<div class="ui-alert ui-alert--warn">${I('alert', '')}<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="ansT">The name on this account is different</p><dl class="names"><dt>You typed</dt><dd>${esc(v.name)}</dd><dt>The bank has</dt><dd>${r.real}</dd></dl><p>A small business may use the owner’s name. Ring them on a number you already had and ask. If this is the wrong person, we may not get the money back.</p><div class="acts"><button type="button" class="ui-btn" data-edit>Change the details</button><button type="button" class="ui-btn" data-take="${r.real}">Go on with ${r.real}</button></div></div></div>`
+    : `<div class="ui-alert ui-alert--warn">${I('alert', '')}<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="ansT">Their bank cannot confirm the name</p><p>That does not mean something is wrong, some banks do not answer. Compare the number with one you got from ${esc(v.name)} directly.</p><div class="acts"><button type="button" class="ui-btn" data-edit>Change the details</button><button type="button" class="ui-btn" data-take="">Go on without the check</button></div></div></div>`;
+  if (answer.quiet) return; $('#ansT').focus({ preventScroll: true }); $('#answer').scrollIntoView({ block: 'center' });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, [data-home]'); if (!b) return; const d = b.dataset;
+  if (b.matches('[data-home]') || 'new' in d) { S = fresh(); P = null; go('who'); }
+  else if (d.go) go(d.go);
+  else if (d.who) { const p = PEOPLE.find((x) => x.id === d.who); P = p ?? own(acc(d.who)); go('amount'); }
+  else if ('edit' in d) { $('#answer').innerHTML = ''; $('#ask').hidden = false; $('#nName').focus(); $('#nName').select(); }
+  else if ('take' in d) { const v = S.draft; P = { ...v, id: 'new', name: d.take || v.name, typed: d.take ? v.name : '', unknown: !d.take, bank: bankOf(S.draft.bsb), fresh: true, col: 1 }; go('amount'); }
+  else if ('stop' in d) { S.how = 'stopped'; go('sent'); }
+  else if ('fix' in d) { S.draft = { name: P.name, bsb: '', no: '' }; go('new'); $('#nBsb').focus(); }
+});
+
+/* ---------- Start: ?state= opens a later moment ---------- */
+const pike = { name: 'Pike Plumbing', bsb: '083-214', no: '55672190' };
+const START = {
+  'name-differs'() { S.draft = pike; go('new'); answer.quiet = true; answer(); answer.quiet = false; },
+  amount() { P = PEOPLE.find((p) => p.id === 'grace'); go('amount'); },
+  'not-enough'() { P = PEOPLE.find((p) => p.id === 'swim'); S.sum = 450000; go('amount'); $('#amF').requestSubmit(); },
+  check() { P = { ...pike, name: 'Rowena Pike', typed: 'Pike Plumbing', id: 'new', bank: 'Harbour Bank', fresh: true, col: 1 }; S.sum = 48000; S.msg = 'Invoice 1173, kitchen tap'; go('check'); },
+  sent() { P = { ...pike, name: 'Rowena Pike', id: 'new', bank: 'Harbour Bank', fresh: true, col: 1 }; Object.assign(S, { sum: 48000, msg: 'Invoice 1173, kitchen tap', how: 'held', at: '2:15 pm' }); go('sent'); },
+  'came-back'() { P = PEOPLE.find((p) => p.id === 'owen'); Object.assign(S, { sum: 8000, msg: 'Happy birthday', how: 'back', at: '2:15 pm' }); go('sent'); } };
+(START[ui.state] ?? (() => go('who')))();
+</script>
+</body>
+</html>

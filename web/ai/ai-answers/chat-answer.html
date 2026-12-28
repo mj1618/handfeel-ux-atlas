@@ -25,7 +25,7 @@
   /* ---- this option ---- */
   .stage { max-width: 1080px; margin: 0 auto; padding: 40px 32px; display: grid; gap: 40px; }
   .chat { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; max-width: 760px; height: 548px; margin: 0 auto; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .scroll { overflow-y: auto; padding: var(--sp-6) var(--sp-6) var(--sp-4); overscroll-behavior: contain; } .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px 16px 0 0; }
+  .scroll { position: relative; overflow-y: auto; padding: var(--sp-6) var(--sp-6) var(--sp-4); overscroll-behavior: contain; } .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px 16px 0 0; }
   .dock { position: relative; padding: 0 var(--sp-4) var(--sp-4); }
   .thread, .turn { display: grid; gap: var(--sp-5); min-width: 0; align-content: start; } .thread { gap: var(--sp-8); }
   .mine { justify-self: end; display: grid; justify-items: end; gap: 4px; max-width: 88%; } .mine .said { max-width: 100%; }
@@ -43,7 +43,7 @@
 <body>
 <main class="stage">
   <section class="chat" aria-label="Chat"><div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Questions and answers"><div class="thread" id="thread"></div></div><div class="dock"><button class="ui-btn ui-btn--sm toend" id="toend" hidden><i data-ui-icon="arrow-down sm"></i>To the end</button><div id="ask"></div></div></section>
-  <div class="tiles" id="tiles" data-ui-when="default" aria-label="Other states"></div>
+  <div class="tiles" id="tiles" data-ui-when="default in-use" aria-label="Other states"></div>
 </main>
 <div class="ui-menu" id="again" popover aria-label="Try again"><button class="ui-menu__item" data-how="same"><i data-ui-icon="refresh"></i><span>Try again</span></button><button class="ui-menu__item" data-how="short"><i data-ui-icon="minus"></i><span>Shorter</span></button><button class="ui-menu__item" data-how="long"><i data-ui-icon="list"></i><span>With more detail</span></button></div>
 <div class="ui-popover report" id="report" popover role="dialog" aria-label="Report a mistake"><form><fieldset class="ui-choices"><legend>What is wrong with it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" checked><span>A number is wrong</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w"><span>It is made up</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w"><span>It does not answer my question</span></label></fieldset><button class="ui-btn">Report it</button></form></div>
@@ -84,6 +84,29 @@ const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason
 const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
 const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
 
+/* Follow-up questions that the returns themselves can answer. Gives { kind, html, proof } or null; whoever calls it says "I do not know". */
+const REASON_WORDS = [['broken', /brok|break|damag|smash|crack/i], ['size', /size|too (small|big)|\bfits?\b/i], ['late', /\blate\b/i], ['faulty', /fault|not work|defect/i], ['mind', /mind/i], ['none', /no reason/i]];
+const asksChange = (q) => /differ|chang(?!ed their)|compar|last week|week before|increas|trend/i.test(q);
+function fromData(q) {
+  if (/other shops|competitor|next (week|month|year)|forecast|weather|charge|postage|who pays/i.test(q)) return null;
+  const [from, when] = /today/i.test(q) ? [28, 'today'] : /week|days|lately|recent/i.test(q) ? [22, 'in the last 7 days'] : [1, 'since 1 December'], short = (p) => p.name.split(',')[0].toLowerCase(), cap = (t) => t[0].toUpperCase() + t.slice(1), keys = Object.keys(REASONS);
+  const reason = REASON_WORDS.find(([, re]) => re.test(q))?.[0], p = PRODUCTS.find((x) => new RegExp(`\\b${x.word.replace(/s$/, '')}s?\\b`, 'i').test(q)), all = RETURNS.filter((r) => r.day >= from), list = all.filter((r) => (!reason || r.reason === reason) && (!p || r.p === p));
+  const rank = PRODUCTS.map((x) => [x, list.filter((r) => r.p === x).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), why = keys.map((k) => [REASONS[k], count(k, list)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), line = (rows) => rows.map(([n, c]) => `${n} ${c}`).join(', '), items = (rows) => `<ul>${rows.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  if (asksChange(q)) {
+    const now = RETURNS.filter((r) => r.day >= 22), old = RETURNS.filter((r) => r.day >= 15 && r.day < 22), rows = keys.map((k) => [REASONS[k], count(k, old), count(k, now)]).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]));
+    return { kind: 'change', html: `<p><b>${now.length > old.length ? 'More comes back' : 'Less comes back'}: ${now.length} returns in the last 7 days, ${old.length} in the 7 days before.</b></p><p>These moved most:</p>${items(rows.slice(0, 3).map(([n, a, b]) => `${n}: ${b}, before that ${a}`))}`, proof: `15 to 21 December: ${old.length}. 22 to 28 December: ${now.length}. ${rows.map(([n, a, b]) => `${n} ${a}, then ${b}`).join('. ')}.` };
+  }
+  if (/\bwrote\b|what .*(say|said|write)|quote|messages?\b|proof|prove|evidence/i.test(q)) {
+    const k = reason ?? (p ? null : 'broken'), said = all.filter((r) => r.text && (!k || r.reason === k) && (!p || r.p === p)).reverse(), three = said.filter((r, i) => said.findIndex((x) => x.text === r.text) === i).slice(0, 3); if (!said.length) return null;
+    const rows = three.map((r) => [r.text.replace(/\[\[|\]\]/g, ''), r]);
+    return { kind: 'words', html: `<p><b>Here are 3 of the ${said.length} messages${k ? ` under “${REASONS[k].toLowerCase()}”` : ''}${p ? ` about the ${short(p)}` : ''}, newest first.</b></p>${items(rows.map(([t, r]) => `“${esc(t)}” ${esc(r.who)}, ${r.no}`))}`.replace('3 of the', `${three.length} of the`), proof: rows.map(([t, r]) => `${r.no}, ${r.who}: ${t}`).join(' ') };
+  }
+  if (p && !/why|wrong|box/i.test(q)) return { kind: 'product', html: `<p><b>The ${short(p)} came back ${list.length} ${list.length === 1 ? 'time' : 'times'} ${when}${reason ? `: ${REASONS[reason].toLowerCase()}` : ''}.</b></p>${reason || !why.length ? '' : `<p>The reasons:</p>${items(why.map(([n, c]) => `${n}: ${c}`))}`}`, proof: `${cap(short(p))}, ${when}: ${list.length}. ${line(why)}.` };
+  if (!/^why/i.test(q) && /product|item|thing|article|which|top|rank/i.test(q) && /most|worst|top|rank|often|which|biggest/i.test(q) && rank.length) return { kind: 'rank', html: `<p><b>The ${short(rank[0][0])}: ${rank[0][1]} of the ${list.length} returns ${when}${reason ? ` marked “${REASONS[reason].toLowerCase()}”` : ''}.</b></p><p>After that:</p>${items(rank.slice(1, 4).map(([x, c]) => `${cap(short(x))}: ${c}`))}`, proof: `By product, ${when}: ${line(rank.map(([x, c]) => [short(x), c]))}.` };
+  if (reason || /how (many|often)|number|count/i.test(q)) return { kind: 'count', html: `<p><b>${list.length}${reason ? ` of the ${all.length} returns ${when}: ${REASONS[reason].toLowerCase()}` : ` returns ${when}`}.</b>${rank.length ? ` ${rank[0][1]} of them ${rank[0][1] === 1 ? 'is' : 'are'} the ${short(rank[0][0])}.` : ''}</p>`, proof: `Returns ${when}: ${all.length}. ${line(keys.map((k) => [REASONS[k], count(k, all)]))}.` };
+  return null;
+}
+
 /* A menu that a script opens: the first item, or the chosen one, has the focus, so the arrow keys work. */
 const openMenu = (m, by, o) => { ui.show(m, by, o); ($('[aria-checked="true"]', m) ?? $('button:not(:disabled), input', m))?.focus({ preventScroll: true }); };
 
@@ -119,11 +142,13 @@ const ANSWERS = {
   mail: `<p>Here is a note you can send. I have not sent it.</p><p>Hello all, since 10 December 18 glass carafes came back broken. Please pack them in the old, larger box with padding again, starting today. Thank you.</p>`,
   carafeShort: `<p><b>Its box, most likely.</b> 18 came back broken since it moved to a smaller box on 10 December, 1 before that.</p>`,
   mailShort: `<p>Hello all, too many glass carafes arrive broken. Please pack them in the old, larger box again from today. Thank you.</p>`,
-  unknown: `<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p><p>I can tell you what came back, when, and what customers wrote.</p>`,
+  unknown: `<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p><p>You can ask what came back, how often, and what customers wrote.</p>`,
 };
-const kindOf = (q) => /other shops|charge|cost|weather/i.test(q) ? 'unknown' : /table|every reason|detail/i.test(q) ? 'long' : /short|brief/i.test(q) ? 'short' : /mail|note|write|tell the/i.test(q) ? 'mail' : /carafe|box|wrong with/i.test(q) ? 'carafe' : /why|return|back|reason/i.test(q) ? 'why' : 'unknown';
-
-const inWay = (kind, how) => how === 'same' ? kind : { why: how, short: how, long: how, carafe: how === 'short' ? 'carafeShort' : 'carafe', carafeShort: how === 'short' ? 'carafeShort' : 'carafe', mail: how === 'short' ? 'mailShort' : 'mail', mailShort: how === 'short' ? 'mailShort' : 'mail' }[kind] ?? kind;
+const known = (q) => /other shops|charge|cost|weather/i.test(q) ? 'unknown' : /table|every reason|detail/i.test(q) ? 'long' : /short|brief/i.test(q) ? 'short' : /mail|note|write|tell the/i.test(q) ? 'mail' : /carafe|box|wrong with/i.test(q) ? 'carafe' : /why|return|back|reason/i.test(q) ? 'why' : 'unknown';
+/* A follow-up about the figures is written from the returns; "Shorter" keeps its first sentence. */
+const kindOf = (q) => { const f = /^(why|write)\b/i.test(q) ? null : fromData(q); if (!f) return known(q); ANSWERS[`q:${q}`] = f.html; ANSWERS[`q:${q}:short`] = f.html.slice(0, f.html.indexOf('</p>') + 4); return `q:${q}`; };
+const inWay = (kind, how) => how === 'same' ? kind : kind.startsWith('q:') ? kind.replace(/:short$/, '') + (how === 'short' ? ':short' : '') : inOther(kind, how);
+const inOther = (kind, how) => how === 'same' ? kind : { why: how, short: how, long: how, carafe: how === 'short' ? 'carafeShort' : 'carafe', carafeShort: how === 'short' ? 'carafeShort' : 'carafe', mail: how === 'short' ? 'mailShort' : 'mail', mailShort: how === 'short' ? 'mailShort' : 'mail' }[kind] ?? kind;
 
 /* ---- one conversation. Every question can have several wordings, every wording several answers, and each keeps what followed it. ---- */
 const newTurn = (q, answers = [{ kind: kindOf(q), state: 'done' }]) => ({ v: 0, vs: [{ q, a: answers.length - 1, as: answers, next: null }] });
@@ -164,7 +189,7 @@ function Chat(host, root, o = {}) {
   chat.last = () => { let x = chat.root; while (x && cur(x).next) x = cur(x).next; return x; };
   chat.type = (t) => { const a = ans(t); chat.writing = t; if (!a.w) { a.w = write($('[data-text]', t.el), { hold: true }); } a.w.go(); clearInterval(chat.watch); chat.watch = setInterval(() => { o.grew?.(); if (a.w.share >= 1) { clearInterval(chat.watch); a.state = 'done'; a.share = null; a.w = null; chat.writing = null; const reply = t.el.lastElementChild; reply.insertAdjacentHTML('beforeend', end(a, cur(t))); o.grew?.(); o.busy?.(false); ui.say('The answer is ready.'); if (document.activeElement === document.body) $('[data-act="again"]', t.el).focus({ preventScroll: true }); } }, 60); };
   chat.answer = (t, kind) => { if (chat.writing) chat.stop(); const c = cur(t), a = { kind, state: 'waiting', share: 0 }; c.as.push(a); c.a = c.as.length - 1; chat.writing = t; o.busy?.(true); ui.say('Looking through your returns'); chat.render(t); o.grew?.(true); clearTimeout(chat.wait); chat.wait = setTimeout(() => { a.state = 'writing'; chat.render(t); chat.type(t); }, 1100); };
-  chat.stop = () => { const t = chat.writing; if (!t) return; const a = ans(t); clearTimeout(chat.wait); clearInterval(chat.watch); a.share = a.w?.share ?? 0; a.w?.stop(); a.w = null; a.state = 'stopped'; chat.writing = null; o.busy?.(false); chat.render(t); ui.say('Stopped. What was written is kept.'); };
+  chat.stop = () => { const t = chat.writing; if (!t) return; const a = ans(t); clearTimeout(chat.wait); clearInterval(chat.watch); a.share = a.w?.share ?? 0; a.w?.stop(); a.w = null; a.state = 'stopped'; chat.writing = null; o.busy?.(false); chat.render(t); o.grew?.(); ui.say('Stopped. What was written is kept.'); };
   chat.send = (q) => { const t = newTurn(q, []); const l = chat.last(); if (l) cur(l).next = t; else chat.root = t; host.append(t.el = document.createElement('article')); chat.answer(t, kindOf(q)); };
   if (root) chat.render(); return chat;
 }
@@ -179,7 +204,7 @@ scroll.onscroll = () => { follow = atEnd(); toend.hidden = follow; };
 toend.onclick = () => { scroll.scrollTo({ top: scroll.scrollHeight, behavior: calm.matches ? 'auto' : 'smooth' }); scroll.focus({ preventScroll: true }); };
 const grew = (force) => { if (force) follow = true; if (follow) scroll.scrollTop = scroll.scrollHeight; toend.hidden = atEnd(); };
 function start(state) {
-  const o = { busy: (on) => box.busy(on), grew }; thread.replaceChildren(); live?.writing && live.stop();
+  const o = { busy: (on) => box.busy(on), grew }; live?.writing && live.stop(); thread.replaceChildren(); /* stop first: stopping draws once more */
   box = askBox(document.getElementById('ask'), { label: 'Ask about your returns', placeholder: 'Ask about your returns', send: (q) => { $('.hello')?.remove(); live.send(q); }, stop: () => live.stop() });
   if (state === 'new') { live = Chat(thread, null, o); thread.hidden = true; scroll.insertAdjacentHTML('afterbegin', `<div class="hello"><h2 class="ui-title">What do you want to know?</h2><div>${[QUESTION, 'What is wrong with the carafe?', 'Show every reason in a table'].map((q) => `<button class="ui-btn">${q}</button>`).join('')}</div></div>`); $$('.hello button').forEach((b) => { b.onclick = () => { $('.hello').remove(); thread.hidden = false; live.send(b.textContent); box.input.focus({ preventScroll: true }); }; }); const s = live.send; live.send = (q) => { thread.hidden = false; s(q); }; return; }
   thread.hidden = false; $('.hello')?.remove();

@@ -4,12 +4,12 @@
 Tick the bills to pay and see what is left in the account before you send.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The weekly or monthly payment run of a business, with a second person who releases it.
 - Avoid when: One or two bills a month: a Pay button on the bill is quicker.
 - Gains: Shows whether the money is enough, wages included; Several bills to one supplier become one payment; Two people, so one mistake does not empty the account
-- Costs: Needs a link to the bank, or a file to upload there; The second person can hold everything up; One wrong tick is easy to miss among forty
+- Costs: Needs a link to the bank, or a file to upload there; The second person can hold everything up; One wrong tick is easy to miss among forty, and hard to call back after release
 - Seen in: QuickBooks Bill Pay, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/batch-bill-payment.html (add `?state=short`, `?state=check`, `?state=needs-second`, `?state=sent`, `?state=one-failed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment-phone.jpg)
@@ -33,14 +33,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- The whole row ticks the bill, not only the small box
 - Left after = balance, less wages, payments already set and other planned ones, less chosen bills, plus credit notes used
 - Below zero the button is off, and one press leaves out the bills that are not due yet, when that is enough
-- Bills on hold cannot be ticked and say why in the row
+- Bills on hold cannot be ticked and say why in the row. "See why" shows both accounts and the number to call. The hold ends with the name of who confirmed it, stays in the row, and can be undone
 - Bills to one supplier on one day are one payment. A credit note is taken off the largest of them
 - Overdue bills are paid today whatever the setting
 - Shift and a press ticks everything in between
-- Who prepares cannot release
+- Who prepares cannot release. The second person can send the payments back, with a reason that the first one sees above the list
 - A payment that comes back does not touch the others. Its bill goes back to unpaid
+- Until release, one press cancels everything. After release the demo has no way to call a payment back: say so, or offer it if your bank does
 
 ## States
 
@@ -88,4 +90,13 @@ Account and what is left on top, then the bills as cards, then the settings. The
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
-- Alternative to [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
+- Alternative to [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
+
+## Tested by agents, not by people
+
+- Feel: You always see what is left, so paying many at once does not feel risky.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.1 of 7
+- Easy: Seven payments asked for in two presses; A held bill shows both accounts and the number to call; The second person can send all back with a reason
+- Hard: After release there is no way to call a payment back; On a phone the bills due later are several screens down; One wrong tick among many is easy to miss
+- Verdict: ship

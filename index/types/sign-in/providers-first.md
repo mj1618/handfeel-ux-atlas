@@ -83,6 +83,7 @@ The same buttons over the full width. The provider often has its app on the phon
 - phone: The system sheet with the accounts of the phone, so no other site is opened.
 - desktop: The app opens the browser for the provider and comes back.
 - tv: Scan a code and choose the account on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 
 ## Also consider
 

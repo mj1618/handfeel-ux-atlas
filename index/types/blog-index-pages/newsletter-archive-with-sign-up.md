@@ -27,10 +27,10 @@ Rebuild it with the product's own components.
 
 1. Arrive and read. The sign-up box stays beside the text all the way down.
 2. Type an address and press Subscribe. The box changes to "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
-3. Nothing arrived: press "send it again" or "use another address" in the same box.
+3. Nothing arrived: press Send it again or Use another address in the same box.
 4. Press a past issue: it opens in the same place at its own address, the page goes to its title, and its row in the list is marked.
 5. Press a link in the issue: the longer post opens, and Back returns to the same line.
-6. Search "invoice": posts are listed, each with the number of the issue it was in.
+6. Search "invoice": posts are listed, each with the number of the issue it was in. When no post has every word, the closest are shown and the line above says so.
 
 ## Behaviour
 
@@ -51,7 +51,7 @@ Rebuild it with the product's own components.
 - Waiting for the link: "Check your inbox"
 - Bad address: "Write the whole address, such as anna@company.example" under the field, which keeps what was typed
 - Customers only: opening, then the box
-- Nothing found: names the words, and Show all issues
+- Nothing found, when not one of the words is in any post: names the words, and Show all issues
 - Error: "The newsletter did not load. All 58 issues are still there." and Try again
 
 ## Keyboard
@@ -97,8 +97,8 @@ The sign-up box moves above the issue, with field and button in one line, so the
 ## Tested by agents, not by people
 
 - Feel: Like opening the email itself. Poor for looking around.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
-- Easy: The latest issue is open on arrival, and it is a three-minute read; The sign-up box stays beside the text; mistakes, second sending and undo all work
-- Hard: There are no topics: everything on tax can only be guessed by searching, and one of the 42 results is not about tax; Links to posts are inside sentences, so scanning is slow; On a phone the past issues start about 1,800 px down; the button at the top is needed
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: The latest issue is open on arrival, and it is a three-minute read; The only page with the sign-up on the first screen: type, press, done; A bad address, sending again and another address all work in the same box
+- Hard: There are no topics, so every question is a guess in the search box; On a phone search is one press further away
 - Still open: No way to list issues or posts by topic
 - Verdict: ship

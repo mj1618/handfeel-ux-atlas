@@ -4,7 +4,7 @@
 One product per row, the same facts in columns. Tick a few to compare them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Technical goods, tools, appliances, flats and hotels: anything decided by figures.
 - Avoid when: Fashion, gifts and food, where the picture decides.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title and count
 2. One row of filters: a menu for each main fact, then on-off buttons for features
-3. Table: tick box, small picture, name with its features, then the facts in columns, price last
+3. Table: tick box, small picture, name with its features, then the facts in columns, price last. Every heading has a small double arrow, so that it looks like something to press
 4. Under a figure few people understand, what it means in plain words: "640 lm, to read by"
 5. Bar at the bottom as soon as one product is ticked: small pictures, Compare, Clear
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row becomes picture, name, price and three facts with small labels under it. The headings are gone, so sorting is a menu in the filter row. The comparison puts each fact name above its row of values, so three products fit.
+Each row becomes picture, name, price and three facts with small labels under it. The headings are gone, so sorting is a menu, the first thing in the filter row, which scrolls sideways. The comparison puts each fact name above its row of values, so three products fit. Back closes it.
 
 ## Accessibility
 
@@ -86,3 +86,11 @@ Each row becomes picture, name, price and three facts with small labels under it
 - Alternative to [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md) in Travel and availability results pages: Three tiles name the best, cheapest and fastest; press one to reorder the list.
 - Alternative to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 - Alternative to [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+
+## Tested by agents, not by people
+
+- Feel: Made for deciding by figures: sort once, tick two, and the answer is in words.
+- Reached 10 of 10 goals, 3.5 presses on average, ease 5.5 of 7
+- Easy: One press on Height put the lamps in order, so the ones under 32 cm are simply the first rows; The comparison writes Lowest and Brightest beside the figures; After Escape or Back the ticks and the bar are still there
+- Hard: No quantity in the list or the comparison: three of one took 9 presses with the basket; The Height menu has steps, and the 31 cm lamp is not in "Up to 30"; On a phone the features at the end of the filter row are out of view, and the tick boxes have no visible word
+- Verdict: ship

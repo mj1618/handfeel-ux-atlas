@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-week cash flow table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  /* ---- this option ---- */
+  .wk { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1040px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .wk :is(th, td) { height: 38px; padding: 0 6px; border-bottom: 1px solid var(--line); text-align: right; font-weight: inherit; white-space: nowrap; }
+  .wk :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; min-width: 158px; } .wk thead th { height: 48px; color: var(--text-muted); font-weight: var(--fw-medium); border-bottom-color: var(--line-press); line-height: 1.3; } .wk thead small { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); }
+  .wk .past { background: var(--bg); color: var(--text-muted); } .wk .sum :is(th, td) { font-weight: var(--fw-strong); } .wk .in :is(th, td) { color: var(--text); } .wk .end :is(th, td) { height: 48px; font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 3px double var(--line-press); }
+  .wk td.is-low { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .wk td.is-short { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .wk :is(.is-low, .is-short) { font-weight: var(--fw-strong); }
+  .wk td.hit { padding: 0; } .cellb { position: relative; width: 100%; height: 100%; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; cursor: pointer; } .cellb:hover { background: var(--wash-2); } .cellb:focus-visible, .cellb[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: -2px; } .is-moved .cellb::after { content: ''; position: absolute; top: 5px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .fold { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-left: -4px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { color: var(--text-muted); rotate: 90deg; } .fold[aria-expanded="false"] .ui-icon { rotate: 0deg; } .sub th { padding-left: 26px !important; }
+  .pay { width: 400px; } .pay ul { margin: 0; padding: 0; list-style: none; } .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); } .pay .amt { text-align: right; font-variant-numeric: tabular-nums; } .pay .ctl { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 4px; } .pay .ctl .ui-control { width: 168px; } .pay .is-out .amt, .pay .is-out .ui-two > span { text-decoration: line-through; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .try p { flex: 1 1 200px; }
+  .weeks { display: none; } .wkrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } .wkrow .end { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .wkrow small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .wkrow .ui-icon { color: var(--text-muted); } .wkrow[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .wkin { padding: 0 0 8px; border-bottom: 1px solid var(--line); } .wkin button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; align-items: center; padding: 0 0 0 12px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: left; }
+  @media (max-width: 760px) { .desk { display: none; } .weeks { display: block; } .ui-pagehead__title { flex: 1 0 100%; } .pay { width: auto; max-height: 80vh; } .bar .ui-toolbar__end { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>13-week cash flow</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button><button class="ui-btn" data-ui-dialog="add"><i data-ui-icon="plus"></i>Expected payment</button></div>
+    <p class="ui-pagehead__lead" style="max-width:none;padding-right:0">Counted when money moves, not when it is invoiced. Whole dollars. Press a figure to see what is in it, or to move a payment.</p></header>
+  <div class="ui-spread"><div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div><div class="try" id="try" hidden><p id="tryText" class="ui-small"></p><button class="ui-btn ui-btn--sm" id="reset">Put all back</button></div></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll desk" tabindex="0" role="region" aria-label="Cash flow by week"><table class="wk"><thead id="head"></thead><tbody id="body"></tbody></table></div>
+  <div class="weeks" id="weeks"></div>
+  <p class="ui-small ui-muted">Last week is what really happened. Shop takings from now on are a guess from the same weeks of last year.</p>
+</main>
+<div class="ui-popover ui-popover--sheet pay" id="pay" popover aria-label="Payments"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><button class="ui-sheet__grip" type="button"></button><form id="addForm"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Expected payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><fieldset class="ui-choices" style="grid-column:1/-1"><legend class="ui-sr">Direction</legend><span class="ui-row" style="gap:20px"><label class="ui-choice"><input class="ui-radio" type="radio" name="dir" value="-1" checked><span>Money out</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="dir" value="1"><span>Money in</span></label></span></fieldset>
+    <div class="ui-field"><label class="ui-label" for="aWho">What is it?</label><input class="ui-input" id="aWho" autofocus></div><div class="ui-field is-half is-keep"><label class="ui-label" for="aSum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="aSum" inputmode="numeric"></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="aDay">Day</label><div class="ui-control" data-ui-date id="aDate"><input class="ui-input" id="aDay" data-value="2027-01-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><p class="ui-error" id="aErr" hidden style="margin-top:12px"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to the forecast</button></div></form></dialog>
+<script>
+/* ---------- The scenario: the bank account of one homewares shop, 28 December 2026 to 28 March 2027. All cash options of this type use the same payments. ---------- */
+const TODAY = ui.date.today(), DAY = (iso) => ui.date.fromIso(iso), ISO = (d) => ui.date.iso(d), MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const START = 24380, KEEP = 5000, DAYS = 91;                       // bank balance this morning, what should always stay, 13 weeks
+const EVENTS = (() => {
+  const out = []; let id = 0;
+  const add = (day, who, amount, cat, kind, why) => out.push({ id: 'p' + (++id), day, who, amount, cat, kind, why });
+  const every = (first, step, n, fn) => { for (let i = 0; i < n; i++) fn(ISO(ui.date.addDays(DAY(first), i * step)), i); };
+  // money in: weekly takings follow the same weeks of last year; invoices follow how each customer pays
+  const online = [19400, 15900, 13200, 12800, 12300, 13100, 13500, 13200, 12900, 13900, 14300, 14700, 15200];
+  const shop = [11800, 10200, 9100, 8800, 8600, 9000, 9200, 9100, 8900, 9500, 9800, 10100, 10400];
+  every('2026-12-29', 7, 13, (d, i) => add(d, 'Online shop takings', online[i], 'online', 'estimate', 'From the same week last year'));
+  every('2026-12-28', 7, 13, (d, i) => add(d, 'Fitzroy shop takings', shop[i], 'shop', 'estimate', 'From the same week last year'));
+  add('2027-01-08', 'Bellbird Primary School', 4290, 'trade', 'invoice', 'INV-2039, usually pays 7 days late');
+  add('2027-01-19', 'Okafor and Daughters', 6850, 'trade', 'invoice', 'INV-2044, usually pays on time');
+  add('2027-02-16', 'Regent Street Hotel', 14200, 'trade', 'invoice', 'INV-2046, usually pays 4 days late');
+  // money out
+  every('2026-12-31', 14, 7, (d) => add(d, 'Wages and super', -19850, 'wages', 'fixed', 'Every second Thursday'));
+  ['2027-01-01', '2027-02-01', '2027-03-01'].forEach((d) => add(d, 'Rent, Fitzroy shop', -8420, 'rent', 'fixed', 'On the 1st of each month'));
+  add('2027-01-13', 'Lindqvist Ceramics', -16400, 'stock', 'bill', 'Bill due 13 Jan');
+  add('2027-01-22', 'Tasman Glassworks', -9750, 'stock', 'bill', 'Bill due 22 Jan');
+  add('2027-02-05', 'Lindqvist Ceramics', -19600, 'stock', 'bill', 'Bill due 5 Feb');
+  add('2027-02-22', 'Hearth and Loom, autumn order', -28600, 'stock', 'order', 'Ordered, not billed yet');
+  add('2027-03-17', 'Tasman Glassworks', -12300, 'stock', 'bill', 'Bill due 17 Mar');
+  ['2027-01-21', '2027-02-22', '2027-03-22'].forEach((d) => add(d, 'Tax on wages', -6310, 'tax', 'fixed', 'Due on the 21st, or the next working day'));
+  add('2027-03-01', 'GST for October to December', -22560, 'tax', 'fixed', 'Due 28 Feb, a Sunday, so 1 March');
+  ['2027-01-15', '2027-02-15', '2027-03-15'].forEach((d, i) => add(d, 'Swift Parcel', [-7200, -5100, -5300][i], 'running', i ? 'estimate' : 'bill', i ? 'About the same as last year' : 'Bill due 15 Jan'));
+  ['2027-01-05', '2027-02-05', '2027-03-05'].forEach((d, i) => add(d, 'Adreach advertising', [-9400, -6000, -6000][i], 'running', 'estimate', 'From your budget'));
+  ['2027-01-04', '2027-02-03', '2027-03-03'].forEach((d) => add(d, 'Software and phone', -1180, 'running', 'fixed', 'On the 3rd, or the next working day'));
+  return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : b.amount - a.amount);
+})();
+const inDays = (iso) => Math.round((DAY(iso) - TODAY) / 864e5);
+const byDay = (events) => { const v = Array(DAYS).fill(0); for (const e of events) { const i = inDays(e.day); if (i >= 0 && i < DAYS) v[i] += e.amount; } let b = START; return v.map((x) => (b += x)); };
+const lowest = (bal) => { let i = 0; bal.forEach((b, k) => { if (b < bal[i]) i = k; }); return { i, day: ISO(ui.date.addDays(TODAY, i)), value: bal[i] }; };
+const cash = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const dayText = (iso, wd = true) => { const d = DAY(iso); return `${wd ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MON[d.getMonth()]}`; };
+const $ = (id) => document.getElementById(id), esc = ui.escape, plain = (n) => n ? (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('en-AU') : '–';
+const ROWS = [['in', 'Money in', [['online', 'Online shop takings'], ['shop', 'Fitzroy shop takings'], ['trade', 'Trade invoices'], ['otherin', 'Other']]], ['out', 'Money out', [['stock', 'Stock'], ['wages', 'Wages and super'], ['rent', 'Rent'], ['tax', 'Tax and GST'], ['running', 'Running costs'], ['otherout', 'Other']]]];
+const PAST = { online: 21840, shop: 14120, trade: 0, stock: -18900, wages: 0, rent: 0, tax: -6310, running: -2170 }, OPEN0 = START - Object.values(PAST).reduce((a, b) => a + b, 0), GUESS0 = 26900;
+let edits = {}, added = [], shut = new Set(), openWeek = 9, now = null;                 // edits: id -> { day, out }
+const list = () => [...EVENTS, ...added].map((e) => ({ ...e, was: e.day, ...edits[e.id] })), week = (iso) => Math.floor(inDays(iso) / 7);
+function sums() {
+  const ev = list(), t = {}; ROWS.forEach(([, , subs]) => subs.forEach(([k]) => t[k] = Array(13).fill(0))); ev.forEach((e) => { const w = week(e.day); if (!e.out && w >= 0 && w < 13) t[e.cat][w] += e.amount; });
+  const net = Array.from({ length: 13 }, (_, w) => Object.values(t).reduce((s, a) => s + a[w], 0)); let b = START; const end = net.map((n) => (b += n)), open = end.map((e, w) => e - net[w]);
+  const bal = byDay(ev.filter((e) => !e.out)), lows = end.map((_, w) => Math.min(...bal.slice(w * 7, w * 7 + 7))); return { ev, t, net, end, open, bal, lows };
+}
+const start = (w) => ISO(ui.date.addDays(TODAY, w * 7)), span = (w) => `${dayText(start(w), false)} to ${dayText(ISO(ui.date.addDays(DAY(start(w)), 6)), false)}`;
+const group = (s, k) => ROWS.find((r) => r[0] === k)[2].reduce((a, [c]) => a.map((v, i) => v + s.t[c][i]), Array(13).fill(0)), pastSum = (k) => ROWS.find((r) => r[0] === k)[2].reduce((a, [c]) => a + (PAST[c] ?? 0), 0);
+function draw() {
+  const s = sums(), low = lowest(s.bal), n = Object.keys(edits).length + added.length;
+  $('answer').innerHTML = low.value < 0 ? `<span class="bad">Short by ${cash(-low.value)} in the week of ${dayText(start(week(low.day)), false)}</span>` : `Tightest in the week of ${dayText(start(week(low.day)), false)}: ${cash(low.value)}`;
+  $('why').textContent = `On ${dayText(low.day)}${s.end[week(low.day)] - low.value > 1 ? `, though the week ends with ${cash(s.end[week(low.day)])}` : ''}. You want to keep ${cash(KEEP)}.`;
+  $('try').hidden = !n; $('tryText').textContent = `${n} ${n === 1 ? 'change' : 'changes'} to the forecast. Your books stay as they are.`;
+  $('head').innerHTML = `<tr><th scope="col">Week from</th><th scope="col" class="past">21 Dec<small>real</small></th>${s.net.map((_, w) => { const d = dayText(start(w), false); return `<th scope="col">${d}${w ? '' : '<small>this week</small>'}</th>`; }).join('')}</tr>`;
+  const flat = (name, past, v, cls, f) => `<tr class="${cls}"><th scope="row">${name}</th><td class="past">${plain(past)}</td>${v.map((x, w) => `<td class="${f?.(w) ?? ''}">${plain(x)}</td>`).join('')}</tr>`;
+  $('body').innerHTML = flat('In the bank at the start', OPEN0, s.open, '') + ROWS.map(([k, name, subs]) => { const open = !shut.has(k); return `<tr class="sum"><th scope="row"><button class="fold" data-fold="${k}" aria-expanded="${open}">${ui.icon('chevron-right', 'sm')}${name}</button></th><td class="past">${plain(pastSum(k))}</td>${group(s, k).map((v) => `<td>${plain(v)}</td>`).join('')}</tr>` + (open ? subs.filter(([c]) => s.t[c].some(Boolean) || PAST[c]).map(([c, label]) => `<tr class="sub"><th scope="row">${label}</th><td class="past">${plain(PAST[c] ?? 0)}</td>${s.t[c].map((v, w) => { const any = s.ev.filter((e) => e.cat === c && week(e.day) === w), mv = any.some((e) => edits[e.id] || e.mine); return any.length ? `<td class="hit ${mv ? 'is-moved' : ''}"><button class="cellb" data-cell="${c}|${w}" aria-haspopup="dialog" aria-label="${label}, week from ${dayText(start(w), false)}: ${plain(v)}${mv ? ', changed' : ''}">${plain(v)}</button></td>` : '<td class="ui-muted">–</td>'; }).join('')}</tr>`).join('') : ''); }).join('')
+    + flat('In or out', pastSum('in') + pastSum('out'), s.net, 'sum') + flat('Lowest day of the week', 0, s.lows, '', (w) => s.lows[w] < 0 ? 'is-short' : s.lows[w] < KEEP * 2 ? 'is-low' : '') + flat('In the bank at the end', START, s.end, 'end', (w) => s.end[w] < 0 ? 'is-short' : '');
+  $('weeks').innerHTML = s.net.map((n, w) => `<div><button class="wkrow" data-week="${w}" aria-expanded="${openWeek === w}"><span>${span(w)}<small>${plain(group(s, 'in')[w])} in, ${plain(-group(s, 'out')[w])} out</small></span><span class="end ${s.lows[w] < 0 ? 'bad' : ''}">${cash(s.end[w])}${s.lows[w] < s.end[w] - 1 && s.lows[w] < KEEP * 2 ? `<small>lowest ${cash(s.lows[w])}</small>` : ''}</span>${ui.icon('chevron-down', 'sm')}</button>${openWeek === w ? `<div class="wkin">${ROWS.flatMap(([, , subs]) => subs).filter(([c]) => s.ev.some((e) => e.cat === c && week(e.day) === w)).map(([c, label]) => `<button data-cell="${c}|${w}"><span>${label}</span><span>${plain(s.t[c][w])}</span></button>`).join('')}</div>` : ''}</div>`).join('');
+}
+const again = (key) => [...document.querySelectorAll(`[data-cell="${key}"]`)].find((x) => x.offsetParent);
+function change(id, patch, text) { const old = edits[id]; edits[id] = { ...old, ...patch }; const e = [...EVENTS, ...added].find((x) => x.id === id); if (edits[id].day === e.day) delete edits[id].day; if (!edits[id].out) delete edits[id].out; if (!Object.keys(edits[id]).length) delete edits[id]; draw(); ui.toast(text, { action: 'Undo', onAction() { if (old) edits[id] = old; else delete edits[id]; draw(); } }); }
+function panel(key, by) {
+  const [c, w] = key.split('|'), rows = list().filter((e) => e.cat === c && week(e.day) === +w), label = ROWS.flatMap((r) => r[2]).find((x) => x[0] === c)[1], box = $('pay'); now = key;
+  box.innerHTML = `<b>${label}</b><p class="ui-small ui-muted" style="margin-bottom:12px">${span(+w)}</p><ul>${rows.map((e) => `<li class="${e.out ? 'is-out' : ''}" data-id="${e.id}"><span class="ui-two ui-two--wrap"><span>${esc(e.who)}</span><small>${e.day !== e.was ? `Moved from ${dayText(e.was)}` : esc(e.why)}</small></span><span class="amt">${plain(e.amount)}</span><span class="ctl">${e.kind === 'fixed' ? `<span class="ui-small ui-muted">${dayText(e.day)}, cannot be moved</span>` : `<span class="ui-control ui-control--sm" data-ui-date><input class="ui-input" aria-label="Day for ${esc(e.who)}" data-value="${e.day}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></span><button class="ui-btn ui-btn--sm" data-out="${e.id}">${e.out ? 'Count it' : 'Leave out'}</button>`}</span></li>`).join('')}</ul>`;
+  ui.show(box, by, { align: +w > 7 ? 'end' : 'start' });
+}
+$('pay').addEventListener('ui:change', (ev) => { const li = ev.target.closest('li'), day = ev.detail?.value; if (!li || !day) return; const e = list().find((x) => x.id === li.dataset.id); if (day === e.day) return; const key = `${e.cat}|${week(day)}`; ui.hide($('pay')); if (innerWidth < 760) openWeek = Math.min(12, week(day)); change(e.id, { day }, week(day) > 12 ? `${e.who} moved beyond the 13 weeks` : `${e.who} moved to ${dayText(day)}`); again(key)?.focus(); });
+$('pay').addEventListener('click', (ev) => { const b = ev.target.closest('[data-out]'); if (!b) return; const e = list().find((x) => x.id === b.dataset.out), key = now; ui.hide($('pay')); change(e.id, { out: !e.out }, e.out ? `${e.who} counts again` : `${e.who} is left out of the forecast`); again(key)?.focus(); });
+document.addEventListener('click', (ev) => {
+  const c = ev.target.closest('[data-cell]'); if (c) panel(c.dataset.cell, c);
+  const f = ev.target.closest('[data-fold]'); if (f) { const k = f.dataset.fold; shut.has(k) ? shut.delete(k) : shut.add(k); draw(); document.querySelector(`[data-fold="${k}"]`).focus(); }
+  const w = ev.target.closest('[data-week]'); if (w) { const n = +w.dataset.week; openWeek = openWeek === n ? -1 : n; draw(); document.querySelector(`[data-week="${n}"]`).focus(); }
+});
+/* arrow keys go from figure to figure */
+$('body').addEventListener('keydown', (e) => { if (!e.target.matches('.cellb')) return; const td = e.target.parentElement, tr = td.parentElement, i = td.cellIndex; let to; if (e.key === 'ArrowRight') { for (let n = td.nextElementSibling; n && !to; n = n.nextElementSibling) to = n.querySelector('.cellb'); } else if (e.key === 'ArrowLeft') { for (let n = td.previousElementSibling; n && !to; n = n.previousElementSibling) to = n.querySelector('.cellb'); } else if (e.key === 'ArrowDown') { for (let n = tr.nextElementSibling; n && !to; n = n.nextElementSibling) to = n.cells[i]?.querySelector('.cellb'); } else if (e.key === 'ArrowUp') { for (let n = tr.previousElementSibling; n && !to; n = n.previousElementSibling) to = n.cells[i]?.querySelector('.cellb'); } else return; e.preventDefault(); to?.focus(); });
+$('reset').onclick = () => { const a = edits, b = added; edits = {}; added = []; draw(); $('exp').focus(); ui.toast('Everything is back on its own day', { action: 'Undo', onAction() { edits = a; added = b; draw(); } }); };
+$('exp').onclick = () => ui.toast('Cash-flow-13-weeks.csv is ready');
+$('addForm').addEventListener('submit', (ev) => { ev.preventDefault(); const who = $('aWho').value.trim(), n = Number($('aSum').value.replace(/[\s,$]/g, '')), day = $('aDate').uiValue || '2027-01-11', err = !who ? ['aWho', 'Say what the payment is.'] : !(n > 0) ? ['aSum', 'Type an amount above zero.'] : null; $('aErr').hidden = !err; if (err) { $('aErr').textContent = err[1]; $(err[0]).focus(); return; }
+  const dir = +document.querySelector('[name=dir]:checked').value; added.push({ id: 'm' + Date.now(), day, who, amount: dir * n, cat: dir < 0 ? 'otherout' : 'otherin', kind: 'estimate', why: 'Added by you today', mine: true }); ui.close('add'); ev.target.reset(); openWeek = week(day); draw(); ui.toast(`${who} added on ${dayText(day)}`, { kind: 'good', action: 'Undo', onAction() { added.pop(); draw(); } }); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state, id = (w) => EVENTS.find((e) => e.who.startsWith(w)).id; edits = {}; added = []; shut = new Set(s === 'folded' ? ['in', 'out'] : []); openWeek = 9;
+  if (s === 'runs-short') edits[id('Regent')] = { day: '2027-03-02' }; if (s === 'moved') { edits[id('Regent')] = { day: '2027-03-02' }; edits[id('Hearth')] = { day: '2027-03-15' }; } draw();
+  if (s === 'figure-open') { openWeek = 8; draw(); setTimeout(() => { const b = again('stock|8'); b.scrollIntoView({ block: 'center', inline: 'center' }); panel('stock|8', b); }, 80); }
+});
+</script>
+</body>
+</html>

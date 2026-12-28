@@ -335,7 +335,7 @@
      "The button opens a window over the page: what they buy, name on the ticket, email, way to pay, and “Pay $190”",
      "A workshop ticket asks there which workshop",
      "After paying, the window closes and the box is the ticket: “You are going”, code, name, number of tickets, order number, “Show ticket” and “Add to calendar”",
-     "“Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount for the card and for an open invoice",
+     "“Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount for the card and for an open invoice. With several tickets of one kind it asks how many to give back",
      "“Buy more tickets” brings the choice back with “You have 1 x Day ticket. What you buy now is added to it.” and “Back to your ticket”. The payment window does not ask for a name again",
      "Sold out: the button becomes “Join the wait list”. After it the box says the place in the line and how long a free place is held"
     ],
@@ -512,7 +512,7 @@
      "Reminders: the day before and one hour before. A reminder for one talk comes 10 minutes before it",
      "Questions are sorted by votes; your own is added with your vote on it. One vote each, and it can be taken back",
      "“Send my link again” gives the same answer for every address, so nobody can find out who registered",
-     "Cancelling a registration works at once, with Undo",
+     "Cancelling a registration works at once, with Undo. Somebody else you registered keeps their link, and the message says so",
      "Registering while it is live goes straight to the stream",
      "The recording stays for 90 days and says until when"
     ],
@@ -647,7 +647,7 @@
      "“Get ticket” opens the choice right under that row. The other rows stay visible",
      "They choose, press “Continue, $190”, fill in name and email and pay",
      "The row says “You are going” with the number of tickets, and its button is “Show ticket” or “Show tickets”",
-     "Under the ticket they can move to another date for free, or cancel for a refund",
+     "Under the ticket they can buy more, move to another date for free, or cancel for a refund. “Buy more tickets” opens the row again with “You have 1 x Day ticket. What you buy now is added.”",
      "Sold out: “Join wait list” in the same place, then “You are number 7” and “Leave the list”",
      "Not yet on sale: “Remind me”, which turns into “Reminder on”"
     ],
@@ -660,7 +660,7 @@
      "Times are local to the city of the row",
      "When most dates are full, a line above the list names the next one with places",
      "A cancelled date stays, struck through, until its day has passed, because people with a ticket look for it",
-     "Moving keeps the order number and offers only dates with enough places. Undo is in the message",
+     "Moving takes all tickets of the order along, keeps the order number and offers only dates with enough places. Undo is in the message",
      "The filter for places also keeps the dates you are going to or waiting for",
      "Each row has an address of its own, which opens the page with that row open"
     ],
@@ -926,10 +926,11 @@
      "The plus marks a talk: the button is a filled tick and the talk gets a line around it",
      "A press on the talk itself opens it: time, room, seats, text, speaker, and what runs at the same time",
      "Marking a second talk at the same time is allowed. Both get a warning in words, and the bar counts them and offers “Choose one”",
-     "“My plan” shows only what is marked, as a list by time. Overlapping ones stand together with “Keep this one” on each, and Undo afterwards",
+     "“My plan” shows only what is marked, as a list by time. Overlapping ones stand together with start and end, “Keep this one” on each, and Undo afterwards",
      "The bar names the cheapest ticket that covers the plan. The payment window opens with it and asks how many, from 1 to 8; the line, the total and the button count along",
-     "After paying, the header says “You are going” with “Show ticket”, and the bar goes away. Below the ticket: “Cancel for a full refund”, which asks once and names the amount. The plan stays",
-     "If a workshop is added later, the bar comes back with “Add the workshop, $70”, for everybody on the order"
+     "After paying, the header says “You are going” with “Show ticket”, and the bar goes away. Under “Show ticket”: “Buy more tickets”, added to the same order, and “Cancel for a full refund”, which asks once and names the amount. The plan stays",
+     "If a workshop is added later, the bar comes back with “Add the workshop, $70”. With several tickets the window asks for how many people",
+     "Sold out: the button in the header and in the bar is “Join the wait list”. After joining, the header says “Number 7 on the wait list” with a way to leave"
     ],
     "behaviour": [
      "Marking needs no account. It is kept in the browser and moves to the account or the ticket mail when the person books",
@@ -948,9 +949,10 @@
     "states": [
      "Nothing marked (default)",
      "Marked (?state=marked): four talks",
-     "Overlap (?state=clash): two at the same time",
+     "Overlap (?state=clash): two talks that run into each other",
      "Second day (?state=friday): workshops of three hours, main hall closed",
      "On the day (?state=now): 1:20 pm, with a ticket",
+     "Sold out (?state=sold-out): wait list in place of the ticket; the programme and the plan still work",
      "Empty plan: how to add a talk",
      "No match for a topic on that day",
      "Programme not finished: show rooms and times with “To be announced”, and offer a message when it is"
@@ -966,11 +968,11 @@
      "Each plus is a toggle button named “In my plan: ” and the title",
      "Overlaps, “On now” and the time are words, not only colours or lines",
      "The order in the page is by time, so it makes sense without the grid",
-     "Marking is read out: “Added. Same time as Cash flow when your trade is seasonal”",
+     "Marking is read out: “Added. Overlaps Cash flow when your trade is seasonal”",
      "The list form is offered to everybody as “My plan”, not only on small screens"
     ],
     "copy": [
-     "“Same time as Room 2”, not “Conflict”",
+     "“Overlaps Room 2, 2:00 pm”, not “Conflict”: name the start, because the other talk may begin later",
      "“These overlap. Choose one, or keep both and leave early.”",
      "“A day ticket covers your plan.”",
      "“On now, until 1:45 pm”",
@@ -1005,7 +1007,8 @@
     "marked",
     "clash",
     "friday",
-    "now"
+    "now",
+    "sold-out"
    ],
    "height": 900,
    "width": "full",
@@ -1025,7 +1028,8 @@
   }
  ],
  "linkedFrom": [
-  "heroes"
+  "heroes",
+  "maps"
  ],
  "path": "web/calendar-booking/event-pages",
  "doc": "index/types/event-pages.md",
@@ -1033,69 +1037,29 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "fresh agent, not the builder",
+  "tester": "second fresh agent, not the builder and not the first tester",
   "goals": [
-   "Could I make it? Find out which day it is, when I get out, and what it would set me back.",
-   "Make sure a chair is mine, and see proof of it.",
-   "I will soon have my first worker on the payroll. Does anybody cover that, and at what hour?",
-   "Something came up: drop out, and be sure I am not left paying.",
-   "Hard: a colleague wants to join me. Sort it out for both of us."
+   "I never know what to ask for my work. Does anybody cover that, at what hour, and what would it set me back?",
+   "Count me in, and let me see proof of it.",
+   "My workmate wants to come along after all. Sort that out as well.",
+   "Something came up: get me out of it, owing nothing.",
+   "Hard: I left it too late, it is full or already over. Get me whatever I can still have."
   ],
   "options": {
    "event-details-with-ticket-box": {
-    "feel": "Calm and familiar. The box answers day, place and price, and turns into the ticket.",
+    "feel": "Calm and familiar. The box answers day, place and price, then turns into the ticket.",
     "easy": [
-     "Day, hours and price stand together in one box",
-     "Two people: one press on the number, and the button shows the total",
-     "When it is full, the same button puts you on the wait list"
+     "Day, hours, place and price stand together in one box",
+     "The box keeps its place: buy, wait list, ticket and refund all happen there",
+     "Giving back one of two tickets is one press on the number"
     ],
     "hard": [
-     "The programme starts a screen down; on a phone the hiring talk is 1,436 px from the top",
-     "Cancelling sits in a menu under the ticket"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 1.6,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.2,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.4
-      }
-     }
-    }
-   },
-   "webinar-registration-page": {
-    "feel": "Quick: two fields and done. It only answers for the seven streamed talks.",
-    "easy": [
-     "“Free” is in the heading of the form",
-     "Dropping out is one press, with Undo",
-     "Errors say what to add to the address"
-    ],
-    "hard": [
-     "The hiring talk is not streamed; you read all seven titles to find that out, then a line points to the hall",
-     "A colleague needs the whole form again: 7 presses for two people"
+     "The programme starts a screen down: the talk on prices is 1,061 px from the top, 1,571 px on a phone",
+     "Adding a workmate later is 4 presses, and it sits under “Change or cancel”"
     ],
     "verdict": "ship",
     "openIssues": [
-     "The strip under the video is light in dark themes, which makes it louder than the picture"
+     "An order with two kinds of ticket can only be cancelled as a whole"
     ],
     "tested": {
      "goals": 10,
@@ -1103,7 +1067,7 @@
      "presses": 2.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.6,
+     "ease": 5.7,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1119,7 +1083,47 @@
        "presses": 2.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.6
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "webinar-registration-page": {
+    "feel": "Quick: two fields and done. The same page later plays the recording.",
+    "easy": [
+     "“Free” is in the heading of the form",
+     "Dropping out is one press, with Undo",
+     "Coming too late costs nothing: an email, and the recording plays from any talk"
+    ],
+    "hard": [
+     "The list of talks starts below the first screen",
+     "A workmate has to be typed in with an address of their own"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
       }
      }
     }
@@ -1128,40 +1132,40 @@
     "feel": "Like a timetable: find your town, press its button. The why comes last.",
     "easy": [
      "Days, towns and places left compare at a glance",
-     "The choice opens in the row, and the other dates stay in sight",
+     "A full date is no dead end: the wait list is in its row, and the next date with places is named above",
      "A ticket moves to another date from the same window"
     ],
     "hard": [
-     "The programme is below all eight dates: 1,339 px down at 1280, 2,001 px on a phone",
+     "The programme is below all eight dates: 1,454 px down at 1280, 2,136 px on a phone",
      "One press more than the page with a single date"
     ],
     "verdict": "ship",
     "openIssues": [
-     "Somebody who has a ticket for a date cannot add another one to it from the page"
+     "Several tickets for one date can only be cancelled or moved together"
     ],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 2,
+     "presses": 2.4,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.5,
+     "ease": 5.7,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 2,
+       "presses": 2.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.4
+       "ease": 5.6
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 2,
+       "presses": 2.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.6
+       "ease": 5.8
       }
      }
     }
@@ -1182,7 +1186,7 @@
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1,
+     "presses": 1.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
      "ease": 6.6,
@@ -1190,7 +1194,7 @@
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 1,
+       "presses": 1.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.6
@@ -1198,7 +1202,7 @@
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1,
+       "presses": 1.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.6
@@ -1209,8 +1213,8 @@
    "schedule-first-event-page": {
     "feel": "The talks sell it: you see at once what is on and what you would miss.",
     "easy": [
-     "The hiring talk is on the first screen at both widths",
-     "Overlaps are named in words, and My plan lets you keep one",
+     "The talk on prices is on the first screen at 1280, one swipe down on a phone",
+     "Overlaps name the other room and its start, and My plan lets you keep one",
      "The bar names the ticket that fits your plan"
     ],
     "hard": [
@@ -1219,29 +1223,28 @@
     ],
     "verdict": "ship",
     "openIssues": [
-     "Somebody who has a ticket cannot add another one from the page",
-     "A workshop added later is bought for everybody on the order"
+     "Several tickets can only be cancelled together"
     ],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1.6,
+     "presses": 2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.3,
+     "ease": 6.2,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.6,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
+       "ease": 6
       },
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.6,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.4
@@ -1254,27 +1257,27 @@
    {
     "for": "One event on one date with paid tickets",
     "option": "event-details-with-ticket-box",
-    "why": "Day, price and button in one box: a place in 2 presses, two people in 3, and the same box carried sold out, moved and cancelled"
+    "why": "Day, price and button in one box: a place in 2 presses, and the same box carried sold out, moved, cancelled, the ticket and the refund"
    },
    {
     "for": "Guests you know, at no cost to them",
     "option": "event-invitation-page",
-    "why": "1 press to say yes and 1 to drop out, the fewest of all at both widths"
+    "why": "1 press to say yes, 1 to drop out, 1 for the wait list: the fewest of all at both widths"
    },
    {
     "for": "People who come for certain talks",
     "option": "schedule-first-event-page",
-    "why": "The only page with the wanted talk on the first screen (433 px down at 1280, 672 px on a phone; the others 946 px or more, folded, or not listed)"
+    "why": "The wanted talk was 562 px down at 1280 and 940 px on a phone; on the other pages 996 px or more, and 1,178 px or more on a phone"
    },
    {
     "for": "The same event in several places or weeks",
     "option": "dates-list-for-a-repeating-event",
-    "why": "Eight dates with places left side by side, and a free move to another date; it costs one press more (3)"
+    "why": "Eight dates with places left side by side, so a full one has a way out in the next row; it costs one press more (3)"
    },
    {
     "for": "A free online event",
     "option": "webinar-registration-page",
-    "why": "Two fields and one press, one press to cancel, and the same page later held the stream and the recording"
+    "why": "Two fields and one press, one press to cancel, and latecomers got the recording on the same page"
    },
    {
     "for": "Finding out what the event is about before anything else",
@@ -1336,6 +1339,66 @@
     "severity": "minor",
     "what": "Dropping out after a yes only said thank you; the faces always said +119; the wait-list button kept its old words after joining",
     "fix": "It says that the ticket is cancelled, the number follows the count, and the button reads “On the wait list”"
+   },
+   {
+    "option": "schedule-first-event-page",
+    "severity": "major",
+    "what": "No way to buy another ticket after the first one",
+    "fix": "“Buy more tickets” under the ticket adds to the same order"
+   },
+   {
+    "option": "dates-list-for-a-repeating-event",
+    "severity": "major",
+    "what": "No way to buy another ticket for a date you already go to",
+    "fix": "“Buy more tickets” under the ticket opens the row again, says what you have and adds to it"
+   },
+   {
+    "option": "schedule-first-event-page",
+    "severity": "major",
+    "what": "The page had no answer when the event is full",
+    "fix": "New state “sold-out”: wait list in the header and in the bar, the place in the line, and a way to leave"
+   },
+   {
+    "option": "schedule-first-event-page",
+    "severity": "major",
+    "what": "“Same time as Room 2” pointed at a talk that was not marked, and the list of overlaps left out that the second talk starts an hour later",
+    "fix": "“Overlaps Room 2, 2:00 pm”, and both talks show start and end"
+   },
+   {
+    "option": "schedule-first-event-page",
+    "severity": "minor",
+    "what": "A workshop added later was bought for everybody on the order",
+    "fix": "The window asks for how many people"
+   },
+   {
+    "option": "event-details-with-ticket-box",
+    "severity": "minor",
+    "what": "Two tickets could only be cancelled together",
+    "fix": "The question asks how many, and the amount follows the number"
+   },
+   {
+    "option": "webinar-registration-page",
+    "severity": "minor",
+    "what": "The position bar of the recording could not be seen on the dark strip; the strip turned light in dark themes; the join button sat on top of the drawing",
+    "fix": "Visible track, a strip that is dark in every theme, and a veil over the picture behind the button"
+   },
+   {
+    "option": "webinar-registration-page",
+    "severity": "minor",
+    "what": "Cancelling did not say what happens to the workmate you had registered",
+    "fix": "The message says that they keep their link"
+   },
+   {
+    "option": "event-invitation-page",
+    "severity": "minor",
+    "what": "After “Send me the link” the keyboard lost its place and nothing was read out",
+    "fix": "The button stays focused, turns into “Link sent” and is announced"
+   },
+   {
+    "option": "dates-list-for-a-repeating-event",
+    "severity": "minor",
+    "what": "“Join wait list” and “Leave the list” had other names for speech control than the words on the button",
+    "fix": "The name starts with the visible words"
    }
   ]
  }

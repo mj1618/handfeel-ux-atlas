@@ -55,11 +55,11 @@ const JOBS = {
   report: { name: 'Making the yearly report', done: 'Yearly report is ready', page: 'reports', total: 12, verb: 'months added up', real: 0.1, link: 'See it' },
   export: { name: 'Exporting customers', done: 'customers.csv is ready', page: 'customers', total: 2140, verb: 'exported', real: 30, link: 'Download' }
 };
-const FAST = 6, MOST = 2; let sentAll = false, page = 'invoices', jobs = [], id = 0;
+const FAST = 6, MOST = 2; let stoppedAt = -1e4, sentAll = false, page = 'invoices', jobs = [], id = 0;
 const add = (kind, more = {}) => { const j = { id: ++id, kind, ...JOBS[kind], n: 0, state: 'running', ...more }; jobs.unshift(j); return j; };
 const running = () => jobs.filter((j) => j.state === 'running');
 const left = (j) => { const s = (j.total - j.n) / j.real; return s < 50 ? 'less than a minute left' : s < 90 ? 'about a minute left' : `about ${Math.round(s / 60)} minutes left`; };
-const line = (j) => j.state === 'running' ? `${num(j.n)} of ${num(j.total)} ${j.verb}, ${left(j)}` : j.state === 'waiting' ? 'Starts when another task is done' : j.state === 'stopped' ? `Stopped at ${num(j.n)} of ${num(j.total)}` : j.state === 'failed' ? j.why : `${num(j.total)} ${j.verb}, finished at ${j.at ?? '2:36 pm'}`;
+const line = (j) => j.state === 'running' ? `${num(j.n)} of ${num(j.total)} ${j.verb}, ${left(j)}` : j.state === 'waiting' ? 'Starts when another task is done' : j.state === 'stopped' ? `${num(j.n)} ${j.verb}, ${num(j.total - Math.floor(j.n))} not` : j.state === 'failed' ? j.why : `${num(j.total)} ${j.verb}, finished at ${j.at ?? '2:36 pm'}`;
 
 const mark = (j) => ({ done: `<span class="mk is-good">${ui.icon('check-circle')}</span>`, failed: `<span class="mk is-bad">${ui.icon('x-circle')}</span>`, waiting: `<span class="mk">${ui.icon('clock')}</span>`, stopped: `<span class="mk">${ui.icon('stop')}</span>` }[j.state] ?? `<span class="mk">${ui.icon(PAGES[j.page].i)}</span>`);
 function row(j) {
@@ -71,8 +71,8 @@ function draw() {
   const had = $('#list').contains(document.activeElement) ? document.activeElement.dataset : null, at = $('#list').scrollTop;
   const group = (title, states) => { const l = jobs.filter((j) => states.includes(j.state)); return l.length ? `<h3>${title}</h3><ul>${l.map(row).join('')}</ul>` : ''; };
   $('#list').innerHTML = group('Needs you', ['failed']) + group('Running', ['running']) + group('Waiting', ['waiting']) + group('Stopped', ['stopped']) + group('Finished', ['done']) || '<p class="t__none">Nothing is running. Sending, importing and exporting show up here.</p>';
-  $('#list').scrollTop = at; $('#clear').hidden = !jobs.some((j) => ['done', 'stopped'].includes(j.state));
-  if (had?.id) ($(`[data-do="${had.do}"][data-id="${had.id}"]`, $('#list')) ?? $('#th')).focus({ preventScroll: true });
+  $('#list').scrollTop = at; $('#clear').hidden = !jobs.some((j) => j.state === 'done');
+  if (had?.id) ($(`[data-do="${had.do}"][data-id="${had.id}"]`, $('#list')) ?? $(`[data-do="page"][data-id="${had.id}"]`, $('#list')) ?? $('#th')).focus({ preventScroll: true });
   button(); strip();
 }
 function button() {
@@ -84,12 +84,13 @@ function button() {
 }
 /* The page where a task began shows it as well */
 function strip() {
-  const j = jobs.find((x) => x.page === page && ['running', 'waiting'].includes(x.state)), s = $('#strip'); s.hidden = !j; $('#act').hidden = !!j || (page === 'invoices' && sentAll); if (!j) { s.dataset.id = ''; return; }
-  if (s.dataset.id !== j.id + j.state) { s.dataset.id = j.id + j.state; s.innerHTML = `<div class="ui-spread"><b>${esc(j.name)}</b><span class="ui-small ui-muted" data-line></span></div>${j.state === 'running' ? `<progress class="ui-progress" max="${j.total}" aria-label="${esc(j.name)}, on this page"></progress>` : ''}`; }
-  $('[data-line]', s).textContent = line(j); if (j.state === 'running') $('progress', s).value = j.n;
+  const j = jobs.find((x) => x.page === page && ['running', 'waiting', 'stopped', 'failed'].includes(x.state)), s = $('#strip'), a = $('#act'), rest = j && ['stopped', 'failed'].includes(j.state); s.hidden = !j; a.hidden = (!!j && !rest) || (page === 'invoices' && sentAll);
+  const w = !rest || j.by ? PAGES[page].act : j.state === 'failed' ? 'Try again' : j.kind === 'send' ? `Send the other ${num(j.total - Math.floor(j.n))}` : 'Go on'; if (a.textContent !== w) a.textContent = w; if (!j) { s.dataset.id = ''; return; }
+  if (s.dataset.id !== j.id + j.state) { s.dataset.id = j.id + j.state; s.innerHTML = `<div class="ui-spread"><b>${esc(j.name)}</b><span class="ui-small ui-muted" data-line></span></div>${['running', 'stopped'].includes(j.state) ? `<progress class="ui-progress" max="${j.total}" value="${j.n}" aria-label="${esc(j.name)}, on this page"></progress>` : ''}`; }
+  $('[data-line]', s).textContent = j.state === 'stopped' ? `Stopped: ${line(j)}` : line(j); if (j.state === 'running') $('progress', s).value = j.n;
 }
 function go(to, focus) {
-  page = to; const p = PAGES[page]; $('#h').textContent = p.t; $('#act').textContent = p.act;
+  page = to; const p = PAGES[page]; $('#h').textContent = p.t; 
   for (const n of ['#nav', '#nav2']) $(n).innerHTML = Object.entries(PAGES).map(([k, x]) => `<li><a class="ui-nav__item" href="#${k}" data-page="${k}" ${k === page ? 'aria-current="page"' : ''}>${ui.icon(x.i)}<span>${x.t}</span></a></li>`).join('');
   $('#table').innerHTML = `<table class="ui-table ui-table--reflow"><thead><tr><th>${p.head[0]}</th><th>${p.head[1]}</th><th class="is-num">${p.head[2]}</th></tr></thead><tbody>${p.rows.map(([a, b, c, d]) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(a)}</span><small>${b}</small></span></td><td data-m="status">${c === 'Draft' && sentAll ? 'Sent' : c}</td><td class="is-num" data-m="end">${ui.money(d)}</td></tr>`).join('')}</tbody></table>`;
   strip(); if (focus) $('#h').focus({ preventScroll: true });
@@ -99,15 +100,17 @@ function next() { const w = jobs.filter((j) => j.state === 'waiting').pop(); if 
 const isOpen = () => $('#tasks').matches(':popover-open');
 function finish(j) { j.state = 'done'; j.n = j.total; j.seen = isOpen(); next(); if (j.kind === 'send') { sentAll = true; if (page === 'invoices') go(page); } draw(); if (!isOpen()) ui.toast(j.done, { kind: 'good', action: j.link, onAction: () => act('open', j) }); else ui.say(j.done); }
 function act(what, j) {
-  if (what === 'stop') { j.state = 'stopped'; next(); draw(); ui.say(line(j)); }
-  if (what === 'drop') { jobs = jobs.filter((x) => x !== j); draw(); $('#th').focus({ preventScroll: true }); }
+  if (what === 'stop' && performance.now() - stoppedAt < 600) return;
+  if (what === 'stop') { j.state = 'stopped'; stoppedAt = performance.now(); next(); draw(); ui.say(`Stopped. ${line(j)}.`); }
+  if (performance.now() - stoppedAt < 600) return; // the second press of a double press must not start it again, or stop the next one
+  if (what === 'drop') { if (j.n) j.state = 'stopped'; else jobs = jobs.filter((x) => x !== j); draw(); $('#th').focus({ preventScroll: true }); }
   if (what === 'retry') { j.state = running().length < MOST ? 'running' : 'waiting'; draw(); $('#th').focus({ preventScroll: true }); }
   if (what === 'open' || what === 'page') { if (what === 'open' && j.kind === 'export') { ui.toast('customers.csv downloaded', { kind: 'good' }); return; } $('#tasks').hidePopover(); go(j.page, true); }
 }
 $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act(b.dataset.do, jobs.find((j) => j.id === +b.dataset.id)); });
-$('#clear').onclick = () => { jobs = jobs.filter((j) => !['done', 'stopped'].includes(j.state)); draw(); $('#th').focus({ preventScroll: true }); };
+$('#clear').onclick = () => { jobs = jobs.filter((j) => j.state !== 'done'); draw(); $('#th').focus({ preventScroll: true }); };
 $('#tasks').addEventListener('toggle', (e) => { if (e.newState === 'open') { jobs.forEach((j) => { if (j.state === 'done') j.seen = true; }); button(); } });
-$('#act').onclick = () => { start(PAGES[page].job); $('#btn').focus({ preventScroll: true }); };
+$('#act').onclick = () => { const j = jobs.find((x) => x.page === page && !x.by && ['stopped', 'failed'].includes(x.state)); if (j) { act('retry', j); ui.toast('Going on from where it stopped.'); } else start(PAGES[page].job); $('#btn').focus({ preventScroll: true }); };
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-page]'); if (!a) return; e.preventDefault(); const drawer = $('#menu').open; if (drawer) ui.close('menu'); go(a.dataset.page, true); });
 
 let then = performance.now();

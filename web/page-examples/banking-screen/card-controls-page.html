@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card controls page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-6); } .ui-navbar__brand { white-space: nowrap; }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .in { font-weight: var(--fw-strong); } .wait { color: var(--text-muted); }
+  .hid { letter-spacing: 1px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .plain { margin: 0; padding: 0; list-style: none; } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .ui-alert { align-items: flex-start; } .ui-alert p { margin: 0; } .ui-alert__body { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ui-field > .ui-segment { justify-self: start; }
+  [tabindex='-1']:focus { outline: 0; }
+  h1, h2, h3 { margin: 0; } .page { width: 100%; max-width: 1040px; margin-inline: auto; } .page > * { min-width: 0; }
+  .desk { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; } .desk > * { min-width: 0; } .side { display: grid; gap: var(--sp-6); } .side > * { min-width: 0; } .main { display: grid; gap: var(--sp-8); } .main > * { min-width: 0; }
+  .plastic { position: relative; display: grid; grid-template-rows: auto 1fr auto; aspect-ratio: 1.586; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; } .plastic[data-k="card"] { background: var(--primary); color: var(--on-primary); } .plastic[data-k="second"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); } .plastic > div { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); } .plastic b { font-weight: var(--fw-strong); } .plastic .no { align-self: end; margin: 0 0 6px; font-size: var(--fs-16); line-height: 24px; letter-spacing: .06em; white-space: nowrap; } .plastic small { font-size: var(--fs-13); line-height: 18px; }
+  .plastic[data-off] { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-press); } .plastic .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .under { display: grid; gap: var(--sp-2); } .under p { margin: 4px 0 0; }
+  .side h2, .sec > h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .sec > p { margin: 8px 0 0; color: var(--text-muted); }
+  .cardrow { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .cardrow:hover { background: var(--wash-1); } .cardrow[aria-current] { background: var(--wash-accent); } .cardrow > .ui-two { flex: 1; } .chip { flex: none; width: 34px; height: 22px; border-radius: 4px; background: var(--strong); } .chip[data-k="card"] { background: var(--primary); } .chip[data-k="second"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-field); }
+  .set { display: flex; align-items: center; gap: var(--sp-4); min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .set > .ui-two { flex: 1; min-width: 0; } .set > .ui-icon { flex: none; color: var(--text-muted); } label.set { cursor: pointer; } .set .ui-two > * { white-space: normal; }
+  .lim { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lim__top { display: flex; align-items: center; gap: var(--sp-4); } .lim__top > .ui-two { flex: 1; min-width: 0; } .lim form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2); } .lim form .ui-control { width: 160px; } .lim .ui-error { flex: 1 0 100%; margin: 0; }
+  .ui-alert__body { display: grid; gap: var(--sp-2); flex: 1; } .stops { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); margin: 0; } .stops dt { font-weight: var(--fw-medium); } .stops dd { margin: 0; color: var(--text-muted); }
+  .why { display: grid; gap: var(--sp-5); } .why p { margin: 0; }
+  @media (max-width: 900px) { .desk { grid-template-columns: 280px minmax(0, 1fr); column-gap: var(--sp-8); } }
+  @media (max-width: 860px) { .page { padding-bottom: 96px; } }
+  @media (max-width: 720px) { .desk { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-6); } .side { display: contents; } .side > .top { order: 1; } .main { order: 2; } .side > .others { order: 3; } .plastic { width: 100%; max-width: 330px; margin-inline: auto; } .stops { grid-template-columns: 1fr; gap: 2px; } .stops dd + dt { margin-top: 8px; } .under .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">T</span>Tollgate Bank</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Accounts</a><a class="ui-tab" href="#x" data-away>Payments</a><a class="ui-tab" href="#page" aria-current="page" data-home>Cards</a><a class="ui-tab" href="#x" data-away>Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">HR</span><span>Hannah</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">T</span><span class="ui-truncate">Tollgate Bank</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">HR</span></div>
+<main class="ui-page page" id="page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cards</h1></div></header>
+  <div id="flag" hidden></div>
+  <div class="desk"><div class="side"><section class="top" id="top" aria-label="The chosen card"></section><section class="others" aria-label="Your cards"><h2>Your cards</h2><ul class="plain" id="others"></ul></section></div><div class="main" id="main"></div></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="lost" aria-labelledby="lostT" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lostT">Replace this card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="lostF" novalidate><div class="ui-dialog__body why"><fieldset class="ui-choices"><legend>What happened?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="lost" checked><span>I lost it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="stolen"><span>It was stolen, or somebody else used it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="broken"><span>It is damaged</span></label></fieldset><p id="lostW"></p><dl class="ui-dl ui-dl--start"><dt>New card to</dt><dd>12 Wattle Grove, Preston VIC 3072</dd><dt>Arrives</dt><dd>By Mon 4 Jan</dd><dt>Cost</dt><dd>Nothing</dd></dl></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep this card</button><button class="ui-btn ui-btn--danger" id="lostGo">Block and send a new one</button></div></form></dialog>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#x" data-away><i data-ui-icon="bank"></i><span>Accounts</span></a><a href="#x" data-away><i data-ui-icon="send"></i><span>Payments</span></a><a href="#page" aria-current="page" data-home><i data-ui-icon="card"></i><span>Cards</span></a><a href="#x" data-away><i data-ui-icon="mail"></i><span>Messages</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: the bank of one household. Hannah Reyes, Monday 28 December 2026, 2:14 pm. All sums in cents. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, ISO = D.iso(D.today()), NOW = '14:14', plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const ACC = [
+  { id: 'every', name: 'Everyday account', no: '4471', bal: 328460 },
+  { id: 'joint', name: 'Joint bills account', no: '5208', bal: 194615, with: 'with Daniel' },
+  { id: 'save', name: 'Savings', no: '7730', bal: 1240000 },
+  { id: 'card', name: 'Credit card', no: '9016', bal: -64235, limit: 500000 }];
+const PENDING = { every: -7710, card: 0, joint: 0, save: 0 };
+/* What leaves the everyday account in the next days */
+const NEXT = [['2026-12-30', 'Harbour Energy', 18240], ['2027-01-01', 'Joint bills account', 115000], ['2027-01-04', 'Grace Okafor', 4500]];
+/* h: what went between you, newest first. Minus: you paid. */
+const PEOPLE = [
+  { id: 'priya', name: 'Priya Nair', what: 'Friend', bsb: '083-214', no: '20917734', bank: 'Harbour Bank', col: 4, h: [['2026-12-27', '19:12', -3850, 'Dinner at Basil and Rye'], ['2026-12-19', '10:05', 2200, 'Cinema tickets'], ['2026-12-05', '23:40', -1600, 'Taxi home'], ['2026-11-28', '12:30', 4500, 'Concert deposit']] },
+  { id: 'owen', name: 'Owen Reyes', what: 'Brother', bsb: '734-009', no: '61180455', bank: 'Harbour Bank', col: 6, closed: true, h: [['2026-12-27', '08:10', 8000, 'Came back, account closed'], ['2026-12-26', '11:48', -8000, 'Happy birthday']] },
+  { id: 'daniel', name: 'Daniel Reyes', what: 'Partner', bsb: '012-440', no: '33810062', bank: 'Tollgate Bank', col: 5, h: [['2026-12-24', '09:20', -6000, 'Half of the present for Mum'], ['2026-12-12', '18:02', 12000, 'Car service, my half']] },
+  { id: 'grace', name: 'Grace Okafor', what: 'Piano lessons', bsb: '063-118', no: '10442210', bank: 'Corner Bank', col: 2, h: [['2026-12-21', '16:32', -4500, 'Lesson 21 Dec'], ['2026-12-14', '16:35', -4500, 'Lesson 14 Dec'], ['2026-12-07', '16:31', -4500, 'Lesson 7 Dec'], ['2026-11-30', '16:40', -4500, 'Lesson 30 Nov']] },
+  { id: 'swim', name: 'Northside Swim Club', what: 'Club', bsb: '063-552', no: '44120873', bank: 'Corner Bank', col: 1, h: [['2026-12-02', '20:15', -12000, 'Term 4, Mia Reyes'], ['2026-09-08', '20:15', -12000, 'Term 3, Mia Reyes']] },
+  { id: 'inst', name: 'Regional Institute for Adult Education and Training', what: 'Evening course', bsb: '032-001', no: '70045519', bank: 'Westgate Bank', col: 3, h: [['2026-11-18', '21:04', -31000, 'Course 4417, H Reyes']] }];
+
+const money = (c, sign) => (sign && c > 0 ? '+' : '') + ui.money(c / 100);
+const acc = (id) => ACC.find((a) => a.id === id), usable = (a) => (a.limit ?? 0) + a.bal + PENDING[a.id];
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const day = (iso) => (iso === ISO ? 'today' : iso === plus(ISO, 1) ? 'tomorrow' : iso === plus(ISO, -1) ? 'yesterday' : `${wd(iso)} ${short(iso)}`), Up = (s) => s[0].toUpperCase() + s.slice(1);
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.col ?? 1}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+
+/* ---------- One card in the middle, and everything it may do, as switches that work at once ---------- */
+const WAYS = [['web', 'globe', 'Pay online'], ['abroad', 'map-pin', 'Pay abroad'], ['tap', 'card', 'Tap to pay'], ['cash', 'cash', 'Cash machines']];
+const CARDS = [
+  { id: 'c1', k: 'every', name: 'Everyday card', no: '4471', full: '5350 0142 8830 4471', who: 'Hannah Reyes', exp: '08/29', acc: 'Everyday account', on: { web: 1, abroad: 0, tap: 1, cash: 1 }, last: { web: 'Pelican Bookshop, 22 Dec', abroad: 'Not used since 14 July', tap: 'Corner Press Cafe, today', cash: 'Smith Street, 11 Dec' }, day: 200000, spent: 7710, cash: 50000, out: 0,
+    saved: [['Streamhouse', 'Every month', 1699, 'Next on Sun 17 Jan'], ['Metro Transit', 'When the balance is low', 2000, 'Last on 21 Dec'], ['Pelican Bookshop', 'Saved for next time', 0, 'Last on 22 Dec']] },
+  { id: 'c2', k: 'card', name: 'Credit card', no: '9016', full: '4470 2205 1194 9016', who: 'Hannah Reyes', exp: '03/28', acc: '$4,357.65 left of $5,000.00', on: { web: 1, abroad: 1, tap: 1, cash: 0 }, last: { web: 'Skyhopper Air, 20 Dec', abroad: 'Never used', tap: 'Volt Electronics, 26 Dec', cash: 'Never used. Costs 3% each time' }, day: 300000, spent: 0, cash: 20000, out: 0, saved: [['Cloudshelf Storage', 'Every month', 435, 'Next on Mon 18 Jan'], ['Skyhopper Air', 'Saved for next time', 0, 'Last on 20 Dec']] },
+  { id: 'c3', k: 'second', name: 'Daniel’s card', no: '4489', full: '', who: 'Daniel Reyes', exp: '08/29', acc: 'Everyday account', on: { web: 1, abroad: 0, tap: 1, cash: 1 }, last: { web: 'Bluegum Pharmacy, 2 Dec', abroad: 'Never used', tap: 'Fieldway Grocers, 23 Dec', cash: 'Never used' }, day: 50000, spent: 0, cash: 20000, out: 0, saved: [] }];
+let cur = CARDS[0], edit = '', shown = 0, declined = null;
+const round = (c) => '$' + (c / 100).toLocaleString('en-AU');
+
+function drawTop() {
+  const c = cur, off = c.frozen || c.gone;
+  $('#top').innerHTML = `<div class="plastic" data-k="${c.k}"${off ? ' data-off' : ''}><div><b>Tollgate Bank</b>${off ? `<span class="tag">${I(c.gone ? 'x' : 'pause')}${c.gone ? 'Blocked' : 'Frozen'}</span>` : ''}</div><p class="no">${shown ? c.full : `<span aria-hidden="true">•••• •••• ••••</span> ${c.no}`}</p><div><small>${c.who}</small><small>${shown ? 'Code 318 &nbsp; ' : ''}${c.exp}</small></div></div>
+    <div class="under" style="margin-top:16px">${c.gone ? '' : `<button type="button" class="ui-btn ui-btn--lg ${c.frozen ? '' : 'ui-btn--primary'}" data-do="freeze">${I(c.frozen ? 'play' : 'pause', '')}${c.frozen ? 'Unfreeze card' : 'Freeze card'}</button>`}${off || !c.full ? '' : `<button type="button" class="ui-btn ui-btn--lg" data-do="number">${shown ? `<span>Hide number, <span id="left">${shown}</span> s</span>` : 'Show card number'}</button>`}${c.gone ? '' : '<button type="button" class="ui-btn ui-btn--lg" data-ui-dialog="lost">Lost, stolen or damaged</button>'}<p class="ui-small ui-muted">${c.name}, ${c.acc}</p></div>`;
+}
+const drawOthers = () => { $('#others').innerHTML = CARDS.map((c) => `<li><button type="button" class="cardrow" data-card="${c.id}"${c === cur ? ' aria-current="true"' : ''}><span class="chip" data-k="${c.k}"></span><span class="ui-two"><span>${c.name}</span><small>Ending ${c.no}</small></span>${c.gone ? '<span class="ui-badge">Blocked</span>' : c.frozen ? '<span class="ui-badge">Frozen</span>' : ''}</button></li>`).join(''); };
+const lim = (id, t, v, s) => `<div class="lim"><div class="lim__top"><span class="ui-two"><span>${t}</span><small>${s}</small></span>${edit === id ? '' : `<b class="ui-num">${round(v)}</b><button type="button" class="ui-btn ui-btn--sm" data-edit="${id}" aria-label="Change ${t.toLowerCase()}">Change</button>`}</div>${edit === id ? `<form data-lim="${id}" novalidate><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limIn" inputmode="numeric" autocomplete="off" aria-label="${t}" aria-describedby="limE" value="${v / 100}"></div><button class="ui-btn ui-btn--lg">Save</button><button type="button" class="ui-btn ui-btn--lg ui-btn--ghost" data-edit="">Cancel</button><p class="ui-error" id="limE" hidden></p></form>` : ''}</div>`;
+function drawMain() {
+  const c = cur, off = c.frozen || c.gone;
+  $('#flag').hidden = !(declined && c.id === 'c1' && !off); $('#flag').innerHTML = `${declined && c.id === 'c1' && !off ? `<div class="ui-alert ui-alert--warn">${I('alert', '')}<div class="ui-alert__body"><p class="ui-alert__title">We declined $89.00 at Hotel Miradouro, Lisbon</p><p>Today, 1:52 pm. The card may not be used abroad. Was this you?</p><div class="acts"><button type="button" class="ui-btn" data-do="mine">Yes, allow abroad for 14 days</button><button type="button" class="ui-btn" data-do="notme">No, freeze the card</button></div></div></div>` : ''}`;
+  $('#main').innerHTML = `${c.gone ? `<section class="sec"><h2>Your new card is on its way</h2><ol class="ui-timeline" style="margin-top:16px"><li class="is-done"><span>Card ending ${c.no} blocked</span><time>Today, 2:14 pm</time></li><li class="is-now"><span>New card is being made</span><time>Your phone wallet has it already, you can pay with it now</time></li><li class="is-next"><span>Arrives at 12 Wattle Grove</span><time>By Mon 4 Jan</time></li></ol></section>` : ''}
+    ${c.frozen && !c.gone ? `<div class="ui-alert ui-alert--info">${I('info', '')}<div class="ui-alert__body"><p class="ui-alert__title">Frozen today at 2:14 pm. Unfreeze it any time.</p><dl class="stops"><dt>Stopped</dt><dd>New payments in shops, online and at cash machines</dd><dt>Still goes on</dt><dd>${c.saved.filter((s) => s[1].startsWith('Every')).map((s) => s[0]).join(', ') || 'Subscriptions'}, direct debits and transfers</dd></dl></div></div>` : ''}
+    ${c.gone ? '' : `<section class="sec"><h2>Where it works</h2><div>${WAYS.map(([id, ic, t]) => `<label class="set">${I(ic, '')}<span class="ui-two"><span>${t}</span><small>${off ? 'Stopped while the card is frozen' : c.until && id === 'abroad' ? `On until ${c.until}, then off again` : `${/^(Never|Not)/.test(c.last[id]) ? '' : 'Last: '}${c.last[id]}`}</small></span><input class="ui-switch" type="checkbox" role="switch" data-way="${id}"${c.on[id] ? ' checked' : ''}${off ? ' disabled' : ''}></label>`).join('')}</div></section>
+    <section class="sec"><h2>Limits</h2>${lim('day', 'Payments a day', c.day, `${money(c.spent)} used today`)}${lim('cash', 'Cash a day', c.cash, 'Nothing taken out today')}</section>`}
+    <section class="sec"><h2>Shops that have this card</h2>${c.saved.length ? `<div>${c.saved.map(([n, h, s, w]) => `<div class="set"><span class="ui-two"><span>${n}</span><small>${h}. ${w}</small></span>${s ? `<span class="sum">${money(s)}</span>` : ''}</div>`).join('')}</div><p class="ui-small">${c.gone ? 'We gave them the new number. Check the ones you need.' : 'Freezing does not stop these. End a subscription with the shop itself.'}</p>` : '<p>No shop has saved it.</p>'}</section>`;
+}
+const draw = () => { drawTop(); drawOthers(); drawMain(); };
+function freeze(on, quiet) { cur.frozen = on; shown = 0; edit = ''; draw(); if (!quiet) { $('[data-do="freeze"]').focus(); ui.toast(on ? `Card ending ${cur.no} is frozen` : `Card ending ${cur.no} works again`, { kind: 'good', replace: true }); } }
+setInterval(() => { if (!shown) return; if (--shown) $('#left').textContent = shown; else { const had = document.activeElement?.dataset.do === 'number'; drawTop(); if (had) $('[data-do="number"]').focus(); } }, 1000);
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.card) { cur = CARDS.find((c) => c.id === d.card); shown = 0; edit = ''; draw(); $(`[data-card="${d.card}"]`).focus({ preventScroll: true }); if (innerWidth <= 720) scrollTo(0, 0); ui.say(`${cur.name}, ending ${cur.no}`); }
+  if (d.edit !== undefined) { const was = edit; edit = d.edit; drawMain(); if (edit) { $('#limIn').focus(); $('#limIn').select(); } else $(`[data-edit="${was}"]`).focus(); }
+  if (d.do === 'freeze') freeze(!cur.frozen);
+  if (d.do === 'number') { shown = shown ? 0 : 30; drawTop(); $('[data-do="number"]').focus(); ui.say(shown ? 'Card number shown for 30 seconds' : 'Card number hidden'); }
+  if (d.do === 'mine') { declined = null; cur.on.abroad = 1; cur.until = 'Mon 11 Jan'; drawMain(); $('[data-way="abroad"]').focus(); ui.toast('Works abroad until Mon 11 Jan. Pay again now.', { kind: 'good' }); }
+  if (d.do === 'notme') { declined = null; freeze(true); }
+});
+$('#main').addEventListener('change', (e) => { const w = e.target.dataset.way; if (!w) return; const c = cur, on = e.target.checked, t = WAYS.find((x) => x[0] === w)[2]; c.on[w] = +on; if (w === 'abroad' && c.until) { c.until = ''; drawMain(); $('[data-way="abroad"]').focus(); } ui.toast(`${t} is ${on ? 'on' : 'off'} for card ${c.no}`, { kind: 'good', replace: true }); });
+$('#main').addEventListener('input', (e) => { if (e.target.id === 'limIn') { e.target.removeAttribute('aria-invalid'); $('#limE').hidden = true; } });
+$('#main').addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) { e.preventDefault(); const was = edit; edit = ''; drawMain(); $(`[data-edit="${was}"]`).focus(); } });
+$('#main').addEventListener('submit', (e) => { e.preventDefault(); const id = edit, v = Number($('#limIn').value.replace(/[\s,$]/g, '')) * 100, top = { day: 500000, cash: 100000 }[id], bad = !Number.isInteger(v) || $('#limIn').value.trim() === '' ? 'Type whole dollars, such as 500' : v > top ? `The most is ${round(top)} a day. Ring us for more.` : '';
+  if (bad) { $('#limE').hidden = false; $('#limE').textContent = bad; $('#limIn').setAttribute('aria-invalid', 'true'); return $('#limIn').focus(); } const was = cur[id], c = cur; cur[id] = v; edit = ''; drawMain(); $(`[data-edit="${id}"]`).focus(); if (was !== v) ui.toast(`Now ${round(v)} a day`, { kind: 'good', action: 'Undo', onAction: () => { c[id] = was; drawMain(); } }); });
+const says = () => { const w = $('[name="w"]:checked').value; $('#lostT').textContent = `Replace card ending ${cur.no}`; $('#lostW').textContent = w === 'broken' ? 'The old card works until you use the new one.' : `The card is blocked for good, also if you find it again. ${w === 'stolen' ? 'Then look through the last payments and report those you do not know.' : 'Not sure? Freeze it first and look for it.'}`; $('#lostGo').textContent = w === 'broken' ? 'Send a new card' : 'Block and send a new one'; $('#lostGo').className = `ui-btn ${w === 'broken' ? 'ui-btn--primary' : 'ui-btn--danger'}`; };
+$('#lost').addEventListener('ui:open', says); $('#lostF').addEventListener('change', says);
+$('#lostF').addEventListener('submit', (e) => { e.preventDefault(); const w = $('[name="w"]:checked').value; ui.close('lost'); if (w === 'broken') return ui.toast('A new card arrives by Mon 4 Jan', { kind: 'good' }); cur.gone = true; cur.frozen = false; shown = 0; edit = ''; draw(); $('.sec h2').tabIndex = -1; $('.sec h2').focus(); scrollTo(0, 0); });
+
+/* ---------- Start ---------- */
+if (ui.state === 'declined-payment') declined = true; if (ui.state === 'card-replaced') cur.gone = true; if (ui.state === 'frozen') cur.frozen = true; if (ui.state === 'change-limit') edit = 'day';
+draw(); if (ui.state === 'lost-card') addEventListener('load', () => setTimeout(() => ui.open('lost'), 0));
+</script>
+</body>
+</html>

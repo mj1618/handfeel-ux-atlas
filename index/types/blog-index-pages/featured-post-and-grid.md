@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Page head: the name of the blog, one line on what it is about with the number of posts and the first year, and a search box on the right, 300 px
 2. Topic links in one line, each with its number of posts: All 240, Product updates 39, Getting paid 42 and so on
-3. Featured post: picture on the left over seven of twelve columns, 16 by 10. On the right topic, date and minutes; the title at 32 px; the summary
+3. Featured post: picture on the left over seven of twelve columns, 16 by 10. On the right the word Featured with topic, date and minutes; the title at 32 px; the summary
 4. Cards in three columns. Each has a picture 3 by 2, title at 16 px strong, summary, then topic, date and minutes
 5. Below the ninth card: Show 18 more posts, and "10 of 240"
 6. Footer with the sign-up field, RSS, and a link for guest writers
@@ -34,13 +34,14 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Featured post: the one an editor has chosen, for 30 days at most. Without a choice, the newest post that has a picture. It is not repeated among the cards.
+- The word Featured stands before the facts of a post that an editor has chosen, because the largest post is taken for the newest. On a topic page the large post is simply the newest with a picture, and has no label.
 - The cards are always newest first. A post from today that is not the featured one is the first card.
 - A card without a picture sets its title, at 20 px, in the place of the picture on a quiet ground, so the row keeps its line. When a whole line of three has no pictures, as with most old posts, the grey ground goes too: a rule, the title at 18 px and the facts.
 - When fewer than half of the posts have pictures, leave them all out: the text cards get a rule above them and the featured post is title and summary only.
 - Titles wrap, up to four lines. Summaries are never cut, so keep them under 110 characters. Older posts without a summary show none; the first words of the text are not used instead.
-- Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
+- Dates: Today, Yesterday, then "22 Dec". Posts from another year get the year too: "5 Sep 2025". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; a plural finds the singular ("taxes" finds "tax"). Posts with every word are shown, hits in the title first, then the newest. When no post has them all, those with the most of them are shown under "13 posts match part of “late payment”", never an empty page. The layout returns when the box is empty.
 - While there is a search, the number beside each topic counts the hits in it, so nobody presses "Tax 41" and finds nothing.
 - A post in another language says so in its facts ("In Spanish"), and title and summary carry the language code.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 - No pictures: text cards with a rule above each
 - A topic: its own address, that topic marked as current
 - The end: "That is all of them, back to 2019."
-- Nothing found: "Nothing about “parking fines”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
+- Nothing found, when not one of the words is in any post: "Nothing about “dividends”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
 ## Keyboard
@@ -101,9 +102,8 @@ One column. The featured picture goes across the page with topic, title and summ
 
 ## Tested by agents, not by people
 
-- Feel: Inviting. It says what to read, but the big post is not the newest one.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.3 of 7
-- Easy: The advice on slow payers was the big post: one press, nothing to compare; Pictures and short summaries make each card quick to judge; The number beside each topic follows the search
-- Hard: At 390 px the big post was pressed as the latest one; it was from yesterday, and today's post was a small row below it; At 1280 by 800 only one title is on the first screen; Seeing all 41 posts on tax takes three presses and a long scroll
-- Still open: Search needs the words of the title: "late payment" finds nothing, although a post about late payers exists
+- Feel: Inviting, and clear about what to read. Checking what is new takes a second look.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 4.5 of 7
+- Easy: A topic tab keeps the pictures, and the steps for a client who does not pay were in the second line of cards; Pictures and summaries make each card quick to judge
+- Hard: The large post was pressed as the newest at first; it is from yesterday. It now says Featured, and the second try went right, by a tester who knew by then; Today’s post is below the first screen at 1280 by 800; A half-remembered old post can only be searched for: the first words missed it
 - Verdict: ship

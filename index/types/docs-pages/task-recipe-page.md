@@ -100,9 +100,9 @@ The same column at full width. Title, answer, variations and the whole request f
 
 ## Tested by agents, not by people
 
-- Feel: The quickest page there is when it is your question. For any other question it is only a search box.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
-- Easy: Its own question, in either version, without scrolling; The same presses on a phone as at a desk: 11; Other periods are one press and change sentence, code and answer together
+- Feel: The quickest page there is when it is your question. For anything else it is a search box.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.7 of 7
+- Easy: Its own question, in either version, without scrolling at both widths; Other periods are one press and change sentence, code and answer together
 - Hard: Everything else sits in 11 folded rows far below, or behind the search
-- Still open: It depends on a search that understands plain words. With one that needs every word to match, goal 2 found nothing.
+- Still open: It depends on a search that knows the words people use. The first words I tried for the rest of the list put the wrong question on top.
 - Verdict: ship

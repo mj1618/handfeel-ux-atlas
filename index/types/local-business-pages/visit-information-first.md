@@ -87,6 +87,7 @@ One column: headline, first branch with Directions and the number side by side, 
 ## Also consider
 
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- [Location card with directions](https://mj1618.github.io/handfeel-ui-library/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md): Large photos of the place and the work, with a booking bar that stays in view.

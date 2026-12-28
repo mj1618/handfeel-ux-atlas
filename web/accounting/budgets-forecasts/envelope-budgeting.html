@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope budgeting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  /* ---- this option ---- */
+  .page { max-width: 1080px; } #note:empty { display: none; }
+  .pool { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-8); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pool > div:first-child { flex: 1 1 240px; }
+  .pool b.big { display: block; font-size: var(--fs-32); line-height: 1.15; font-variant-numeric: tabular-nums; } .pool.is-done { border-color: var(--line); } .pool.is-bad { border-color: var(--bad); }
+  .eqn { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .eqn b { color: var(--text); font-weight: var(--fw-medium); }
+  .env { display: grid; grid-template-columns: minmax(0, 1fr) 132px 100px 150px; align-items: center; column-gap: var(--sp-5); min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .ehead { min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom-color: var(--line-press); } .ehead span:not(:first-child), .env .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grp { margin: 0; padding: 24px 0 8px; font-size: var(--fs-14); border-bottom: 1px solid var(--line-press); }
+  .who { min-width: 0; } .who b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who small { color: var(--text-muted); font-size: var(--fs-13); } .goal { display: block; max-width: 220px; height: 4px; margin-top: 5px; border-radius: 2px; background: var(--surface-2); overflow: hidden; } .goal i { display: block; height: 100%; background: color-mix(in oklab, var(--text-muted) 75%, var(--surface)); }
+  .put .ui-input { text-align: right; } .left { justify-content: flex-end; width: 100%; font-variant-numeric: tabular-nums; } .left.zero { color: var(--text-muted); } .over { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); border-color: var(--bad); color: var(--bad); justify-content: space-between; }
+  .is-over .who small { color: var(--bad); } .is-new { animation: got 1.4s var(--ease-out); } @keyframes got { from { background: var(--wash-accent); } }
+  .cover { width: 340px; } .cover ul { max-height: 340px; margin: 0 -8px; padding: 0; overflow: auto; list-style: none; } .src { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .src:hover { background: var(--wash-1); } .src .ui-two { flex: 1; } .src > .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .cover form { display: grid; gap: var(--sp-3); }
+  @media (max-width: 640px) { .env { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; padding: 12px 0; } .ehead { display: none; } .env .c-spent { display: none; } .put { grid-column: 1; grid-row: 2; display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); } .put::before { content: 'Put in'; } .put .ui-control { width: 124px; } .leftcell { grid-column: 2; grid-row: 1 / span 2; align-self: start; } .left { width: auto; min-width: 104px; } .over { flex-direction: column; align-items: flex-end; gap: 0; height: auto; padding-block: 6px; } .cover { width: auto; } .page { padding-bottom: 40px; gap: var(--sp-3); } .ui-pagehead__title { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><h1 id="title">December 2026</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="add"><i data-ui-icon="plus"></i>New envelope</button></div></header>
+  <section class="pool" id="pool" aria-live="polite"></section>
+  <div id="note"></div>
+  <div id="list"></div>
+</main>
+<div class="ui-popover ui-popover--sheet cover" id="cover" popover aria-label="Move money"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="add"><form id="addForm"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New envelope</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="aName">Name</label><input class="ui-input" id="aName" autofocus required></div><div class="ui-field"><label class="ui-label" for="aGoal">Save up to <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="aGoal" inputmode="numeric"></div><p class="ui-help">For something bigger that comes later, such as a new sign.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add envelope</button></div></form></dialog>
+<script>
+/* ---------- The scenario: the shop's everyday account. Every dollar in it lies in a named envelope or waits to be shared out. ---------- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, whole = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const DEC = [
+  ['Every month', [['packaging', 'Packaging', 310, 1500, 1268], ['courier', 'Courier and delivery', 0, 8000, 8420], ['ads', 'Advertising', 120, 12500, 11640], ['clean', 'Cleaning and supplies', 64, 400, 371], ['software', 'Software and phone', 0, 1180, 1180], ['repairs', 'Repairs', 210, 500, 0]]],
+  ['Team', [['lunch', 'Team lunches', 85, 300, 342], ['training', 'Staff training', 1000, 250, 0]]],
+  ['Saving up for', [['fair', 'Trade fair in February', 3900, 1300, 0, 6500], ['till', 'New till', 900, 300, 0, 2400], ['insurance', 'Insurance in September', 2550, 850, 0, 10200], ['slow', 'Slow months', 1000, 500, 0]]]];
+const make = () => DEC.map(([name, rows]) => ({ name, rows: rows.map(([id, name, carry, put, spent, goal]) => ({ id, name, carry, put, spent, goal })) }));
+const TO_SHARE = 1200;
+let months, at = 0, newId = 0;                                       // months[0] December, months[1] January
+const M = () => months[at], envs = (m = M()) => m.groups.flatMap((g) => g.rows), left = (e) => e.carry + e.put - e.spent, find = (id) => envs().find((e) => e.id === id);
+const pool = (m = M()) => m.income - envs(m).reduce((s, e) => s + e.put, 0);
+function reset() { const groups = make(); months = [{ title: 'December 2026', groups, income: TO_SHARE + groups.flatMap((g) => g.rows).reduce((s, e) => s + e.put, 0) }]; at = 0; }
+/* January: what is left stays in its envelope, what is missing is taken from the money to share out */
+function january() {
+  const over = envs(months[0]).filter((e) => left(e) < 0);
+  months[1] = { title: 'January 2027', over, lost: over.reduce((s, e) => s - left(e), 0), kept: envs(months[0]).reduce((s, e) => s + Math.max(0, left(e)), 0), income: pool(months[0]) + 28200 - over.reduce((s, e) => s - left(e), 0), fresh: 28200, before: pool(months[0]),
+    groups: months[0].groups.map((g) => ({ name: g.name, rows: g.rows.map((e) => ({ id: e.id, name: e.name, goal: e.goal, was: e.put, carry: Math.max(0, left(e)), put: 0, spent: 0 })) })) };
+}
+/* ---- drawing: rows are drawn once per month; typing only changes the words around the field ---- */
+function row(e) {
+  return `<div class="env" data-id="${e.id}"><div class="who"><b>${esc(e.name)}</b><small></small>${e.goal ? '<span class="goal" aria-hidden="true"><i></i></span>' : ''}</div>
+    <div class="put"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="text" aria-label="Put into ${esc(e.name)}" value="${e.put.toLocaleString('en-AU')}"></div></div><span class="n c-spent"></span><div class="leftcell"><button class="ui-btn left" data-move="${e.id}" aria-haspopup="dialog"></button></div></div>`;
+}
+function draw() {
+  const m = M(); $('title').textContent = m.title; $('prev').disabled = !at; $('next').disabled = at === 1;
+  $('list').innerHTML = `<div class="env ehead" aria-hidden="true"><span>Envelope</span><span>Put in</span><span>Spent</span><span>Left</span></div>` + m.groups.map((g) => `<section><h2 class="grp">${esc(g.name)}</h2>${g.rows.map(row).join('')}</section>`).join('');
+  words();
+}
+function words() {
+  const m = M(), p = pool(), inside = envs().reduce((s, e) => s + left(e), 0), over = envs().filter((e) => left(e) < 0);
+  $('pool').className = 'pool' + (p < 0 ? ' is-bad' : p === 0 ? ' is-done' : '');
+  $('pool').innerHTML = `<div><span class="ui-muted">${p < 0 ? 'Shared out more than there is' : p === 0 ? 'Every dollar has a job' : 'Not in an envelope yet'}</span><b class="big ${p < 0 ? 'bad' : ''}">${whole(Math.abs(p))}</b></div><p class="eqn"><span>In the everyday account <b>${whole(inside + p)}</b></span><span>In envelopes <b>${whole(inside)}</b></span></p>${p < 0 ? '<span class="ui-small">Take it out of an envelope below.</span>' : p > 0 ? `<button class="ui-btn ${over.length ? '' : 'ui-btn--primary'}" data-ui-popover="cover" data-ui-align="end" data-share>Share out</button>` : ''}`;
+  $('note').innerHTML = at === 1 ? `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>${whole(m.kept)} left from December stayed in its envelopes.${m.over.length ? ` ${m.over.map((e) => esc(e.name)).join(', ')} was ${whole(m.lost)} over, so that came off what you can share out.` : ''}</p></div>${envs().every((e) => !e.put) ? '<button class="ui-btn ui-btn--sm" id="same">Put in the same as December</button>' : ''}</div>` : '';
+  envs().forEach((e) => {
+    const el = document.querySelector(`.env[data-id="${e.id}"]`), l = left(e), b = el.querySelector('.left');
+    el.classList.toggle('is-over', l < 0); el.querySelector('.c-spent').textContent = e.spent ? whole(e.spent) : '–';
+    el.querySelector('small').textContent = l < 0 ? `Spent ${whole(e.spent)}, ${whole(-l)} more than it held` : e.goal ? (l >= e.goal ? `All of ${whole(e.goal)} saved` : `${whole(l)} of ${whole(e.goal)}`) : e.carry ? `${whole(e.carry)} from ${at ? 'December' : 'November'}` : '';
+    if (e.goal) el.querySelector('.goal i').style.width = Math.max(0, Math.min(100, l / e.goal * 100)) + '%';
+    b.className = 'ui-btn left' + (l < 0 ? ' over' : l === 0 ? ' zero' : ''); b.innerHTML = l < 0 ? `<span>Cover</span><span>${whole(l)}</span>` : `<span>${whole(l)}</span>`;
+    b.setAttribute('aria-label', l < 0 ? `${e.name} is ${whole(-l)} over. Cover it` : `${e.name}, ${whole(l)} left. Move money`);
+  });
+}
+const flash = (...ids) => ids.forEach((id) => { const el = document.querySelector(`.env[data-id="${id}"]`); if (!el) return; el.classList.remove('is-new'); el.offsetWidth; el.classList.add('is-new'); });
+const field = (e) => { const i = document.querySelector(`.env[data-id="${e.id}"] input`); if (i) i.value = e.put.toLocaleString('en-AU'); };
+/* 1500, +200, -50 */
+function read(text, old) { const m = text.trim().replace(/[\s,$]/g, '').replace('−', '-').match(/^([+-]?)(\d+)(?:\.\d+)?$/); return !text.trim() ? 0 : !m ? null : Math.max(0, m[1] ? old + (m[1] === '-' ? -1 : 1) * m[2] : +m[2]); }
+$('list').addEventListener('focusin', (ev) => { if (ev.target.matches('input')) ev.target.select(); });
+$('list').addEventListener('input', (ev) => ev.target.removeAttribute('aria-invalid'));
+$('list').addEventListener('change', (ev) => { const e = find(ev.target.closest('.env').dataset.id), n = read(ev.target.value, e.put); if (n === null) { ev.target.setAttribute('aria-invalid', 'true'); ui.toast('Type an amount, such as 1500 or +200', { kind: 'bad' }); return; } e.put = n; field(e); words(); });
+$('list').addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || !ev.target.matches('input')) return; const all = [...$('list').querySelectorAll('input')], i = all.indexOf(ev.target); ev.target.dispatchEvent(new Event('change', { bubbles: true })); if (!ev.target.hasAttribute('aria-invalid')) (all[i + 1] ?? ev.target).focus(); });
+/* ---- moving ---- */
+const POOL = { id: 'pool', name: 'Not in an envelope yet' }, has = (x) => x.id === 'pool' ? pool() : left(x), give = (x, n) => { if (x.id !== 'pool') { x.put += n; field(x); } };
+function transfer(from, to, n) {
+  give(from, -n); give(to, n); words(); flash(from.id, to.id);
+  ui.toast(`${whole(n)} moved from ${from.id === 'pool' ? 'the money to share out' : from.name} to ${to.name}`, { kind: 'good', action: 'Undo', onAction() { give(to, -n); give(from, n); words(); flash(from.id, to.id); } });
+}
+const CARE = ['slow', 'insurance', 'software'];                      // offered last: meant for something that must be paid
+function sources(to) { const need = -left(to); return [POOL, ...envs()].filter((x) => x !== to && has(x) > 0).sort((a, b) => (b.id === 'pool') - (a.id === 'pool') || CARE.includes(a.id) - CARE.includes(b.id) || (has(b) >= need) - (has(a) >= need) || has(b) - has(a)); }
+function openCover(to, by) {
+  const need = -left(to), box = $('cover');
+  box.innerHTML = need > 0 ? `<div><b>Cover ${whole(need)} for ${esc(to.name)}</b><p class="ui-small ui-muted">Where should it come from?</p></div><ul>${sources(to).map((x) => `<li><button class="src" data-from="${x.id}"><span class="ui-two"><span>${esc(x.name)}</span><small>${has(x) >= need ? `${whole(has(x) - need)} stays` : 'Covers a part'}</small></span><span class="n">${whole(has(x))}</span></button></li>`).join('')}</ul>`
+    : `<form><b>Move money out of ${esc(to.name)}</b><div class="ui-field"><label class="ui-label" for="mvN">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="mvN" inputmode="numeric" value="${left(to)}" autofocus></div><p class="ui-error" hidden></p></div><div class="ui-field"><label class="ui-label" for="mvTo">To</label><span class="ui-select"><select id="mvTo"><option value="pool">Money to share out</option>${envs().filter((x) => x !== to).map((x) => `<option value="${x.id}">${esc(x.name)}, ${whole(left(x))}</option>`).join('')}</select></span></div><button class="ui-btn ui-btn--primary">Move</button></form>`;
+  box.onclick = (ev) => { const b = ev.target.closest('[data-from]'); if (!b) return; const from = b.dataset.from === 'pool' ? POOL : find(b.dataset.from); ui.hide(box); transfer(from, to, Math.min(need, has(from))); by.focus?.(); };
+  box.onsubmit = (ev) => { ev.preventDefault(); const n = read($('mvN').value, 0), err = box.querySelector('.ui-error'); if (!n || n > left(to)) { err.hidden = false; err.textContent = `Type an amount up to ${whole(left(to))}.`; $('mvN').setAttribute('aria-invalid', 'true'); $('mvN').focus(); return; } const t = $('mvTo').value === 'pool' ? POOL : find($('mvTo').value); ui.hide(box); if (t === POOL) { give(to, -n); words(); flash(to.id); ui.toast(`${whole(n)} taken out of ${to.name}`, { action: 'Undo', onAction() { give(to, n); words(); } }); } else transfer(to, t, n); };
+  if (box.matches(':popover-open')) ui.hide(box); ui.show(box, by, { align: 'end' }); setTimeout(() => $('mvN')?.select(), 30);
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-move]'); if (b) { const e = find(b.dataset.move); if (left(e) !== 0) openCover(e, b); else document.querySelector(`.env[data-id="${e.id}"] input`).focus(); }
+  if (ev.target.closest('#same')) { envs().forEach((e) => { e.put = e.goal ? Math.max(0, Math.min(e.was, e.goal - e.carry)) : e.was; field(e); }); words(); ui.toast('Same amounts as in December, but no more than a goal needs', { action: 'Undo', onAction() { envs().forEach((e) => { e.put = 0; field(e); }); words(); } }); }
+});
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-share]'); if (!b) return; const box = $('cover'), p = pool(); box.onsubmit = null;
+  const want = envs().filter((e) => left(e) < 0).concat(envs().filter((e) => left(e) >= 0 && e.goal && left(e) < e.goal), envs().filter((e) => left(e) >= 0 && !e.goal)).slice(0, 7);
+  box.innerHTML = `<div><b>Put ${whole(p)} into</b><p class="ui-small ui-muted">Overspent and unfinished ones first. All of it, or as much as is missing.</p></div><ul>${want.map((e) => { const n = left(e) < 0 ? Math.min(p, -left(e)) : e.goal ? Math.min(p, e.goal - left(e)) : p; return `<li><button class="src" data-to="${e.id}" data-n="${n}"><span class="ui-two"><span>${esc(e.name)}</span><small>${left(e) < 0 ? whole(-left(e)) + ' over' : e.goal ? whole(e.goal - left(e)) + ' to go' : whole(left(e)) + ' left'}</small></span><span class="n">+${whole(n)}</span></button></li>`; }).join('')}</ul>`;
+  box.onclick = (x) => { const t = x.target.closest('[data-to]'); if (!t) return; const e = find(t.dataset.to); ui.hide(box); transfer(POOL, e, +t.dataset.n); document.querySelector(`[data-move="${e.id}"]`).focus(); };
+}, true);
+$('next').onclick = () => { january(); at = 1; draw(); $('prev').focus(); }; $('prev').onclick = () => { at = 0; draw(); $('next').focus(); };
+$('addForm').addEventListener('submit', (ev) => { ev.preventDefault(); const e = { id: 'n' + ++newId, name: $('aName').value.trim(), carry: 0, put: 0, spent: 0, goal: read($('aGoal').value, 0) || undefined }; if (!e.name) return; M().groups[e.goal ? 2 : 0].rows.push(e); ui.close('add'); ev.target.reset(); draw(); const i = document.querySelector(`.env[data-id="${e.id}"] input`); i.scrollIntoView({ block: 'center' }); setTimeout(() => i.focus(), 60); });
+document.addEventListener('ui:state', () => {
+  reset(); const s = ui.state; draw();
+  if (s === 'covered') { find('ads').put -= 420; find('courier').put += 420; draw(); setTimeout(() => ui.toast('$420 moved from Advertising to Courier and delivery', { kind: 'good', action: 'Undo', ms: 0, onAction() { find('ads').put += 420; find('courier').put -= 420; draw(); } }), 60); }
+  if (s === 'cover-open') setTimeout(() => openCover(find('courier'), document.querySelector('[data-move="courier"]')), 80);
+  if (s === 'all-shared') { find('courier').put += 420; find('fair').put += 780; draw(); }
+  if (s === 'too-much-shared') { find('ads').put += 2000; draw(); }
+  if (s === 'new-month') { january(); at = 1; draw(); }
+});
+</script>
+</body>
+</html>

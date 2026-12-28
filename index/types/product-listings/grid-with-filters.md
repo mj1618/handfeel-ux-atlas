@@ -4,7 +4,7 @@
 Pictures in a grid. Tick filters at the side and the grid narrows at once.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most shops: anything that is chosen by eye, from 20 products to thousands.
 - Avoid when: People choose by numbers, or buy the same refills every month.
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns. Filters and Sort are two equal buttons in a bar that stays at the top. Filters fill the screen, with Clear all and "Show 8 products" fixed at the bottom, counting while you tick. Applied filters scroll sideways above the grid. Dots become "4 finishes".
+Two columns. Filters and Sort are two equal buttons in a bar that stays at the top. Filters fill the screen, with Clear all and "Show 8 products" fixed at the bottom, counting while you tick. Applied filters scroll sideways above the grid. Dots become "4 finishes". Back closes the filters and keeps what was ticked.
 
 ## Accessibility
 
@@ -90,3 +90,11 @@ Two columns. Filters and Sort are two equal buttons in a bar that stays at the t
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - Alternative to [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
 - Alternative to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: tick, look, open. Counts beside every filter mean it never leads into a dead end by surprise.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 4.5 of 7
+- Easy: One tick for Bedside took 48 lamps to 24, with all other counts following at once; After looking at a product, Back returned to the same card with the filters still on; When nothing fits, one press on "Without Desk: Show 1 product" gets going again
+- Hard: Which of two is brighter: the light is only on the product page, so 3 presses and a good memory; A gap of 32 cm falls inside the band "30 to 45 cm", so the heights on 28 cards still have to be read; Three of one product means pressing Add three times on its page
+- Verdict: ship

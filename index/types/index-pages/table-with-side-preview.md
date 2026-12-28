@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Checking many records one after another, on a wide screen
 - Avoid when: The record needs the full width, or most of the work happens on phones
 - Gains: Eight records checked with seven key presses and no page change; The place in the list is never lost; Small changes are made right there, with the facts beside them
-- Costs: About a third of the table is gone while it is open: four columns are left of seven; A record exists in two forms, pane and page, that have to agree; Under 900 px there is no pane: a press opens the page
+- Costs: About a third of the table is gone while it is open: four columns are left of seven; A record exists in two forms, pane and page, that have to agree; Under 900 px there is no pane: a press opens the page; No ticks here: records are changed one by one, unless you add them
 - Seen in: Notion databases (side peek), Recommended by Nielsen Norman Group for reading and editing one record of a table
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-with-side-preview.html (add `?state=closed`, `?state=item-gone`, `?state=no-prices`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-side-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-with-side-preview-phone.jpg)
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
-- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
+- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away. After "Tidy up" the focus is on the first row.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
@@ -64,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Up and down arrow: record before and next, from the row or from the pane
+- Up and down arrow: record before and next, from the row or from anywhere in the pane. On a menu button in the pane too: Enter or Space opens that menu
 - Enter on the marked row: opens the page
 - Escape: closes the pane, focus on the row
 - Arrow down in the search box: to the first row

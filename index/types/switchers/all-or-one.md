@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them.
 - Avoid when: The workspaces must stay apart, such as clients of different owners who may not see each other. Then nothing should ever show them together.
-- Gains: What waits anywhere is in one list, with no visits; Page, filter, search and sorting stay when the company changes; A shared link opens the same companies, filter and record
-- Costs: Acting on the wrong company is easier here than anywhere else in this list; One more question before anything is created; Pages that belong to one company need a list of companies first
+- Gains: What waits anywhere is in one list, with its total and no visits; Page, filter, search and sorting stay when the company changes; A shared link opens the same companies, filter and record
+- Costs: Records of several companies stand side by side, so each must name its company or people act in the wrong one; One more question before anything is created; Pages that belong to one company need a list of companies first
 - Seen in: Stripe Organisations, with payments of all accounts, filtered by account, Vercel, with projects as filters on the pages of the team, Shopify, with figures of all stores or chosen ones
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/all-or-one.html (add `?state=one-company`, `?state=record`, `?state=which-company`, `?state=new-invoice`, `?state=choose-first`, `?state=two-currencies`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Button at the top of the sidebar, as in the workspace dropdown. In All it shows a stack icon, All companies, and how many: 4 companies.
 2. Menu, 296 px wide: All companies first, with 4 companies together below it and the number 0. After a line, one row per company with picture, name, second line and its number from 1.
 3. Companies you no longer have access to: switched off at the end, with Access ended, not counted.
-4. Page head: All companies or the company name above the title. Below the title, what the figure covers: 8 overdue in 4 companies, $10,008.05.
+4. Page head: All companies or the company name above the title. Below the title, what the figure covers: 8 overdue across 4 companies, $10,008.05.
 5. List: the same search, status filter and columns as for one company, plus a Company column, second from the left, with name and town. It can be sorted.
 6. Record, opened from the list: back link, then a grey strip with picture and full name of its company, then the title. Beside the buttons, one line says who acts: The reminder goes out from Bright & Lane Interiors, Newcastle.
 7. Home in All: each kind of work once, with the total, and below it how many come from which company.
@@ -38,13 +38,15 @@ Rebuild it with the product's own components.
 - The company is a filter. The menu and the pages are the same with all and with one. Page, status filter, search words and sorting survive the change.
 - The choice changes only in the switcher, or with a button that says so, such as Search all companies. Opening, saving or going back never changes it.
 - Search covers what is chosen. Nothing found in one company, but something elsewhere: say how much, with Search all companies: 2 matches. Hidden by the status filter: Show 1 other invoice that matches.
-- Creating in All has no preselected company and no last used one. The focus is on the question, so Enter alone chooses nothing. Closing it creates nothing. Change in the form moves what was typed to another company.
+- Something found, but more hidden: a button below the list says so, Show 2 other invoices that match for the status filter, Search all companies: 1 more match for the other companies. One customer often buys from several.
+- Creating in All has no preselected company and no last used one. The focus is on the question, so Enter alone chooses nothing. Closing it creates nothing. Change in the form moves what was typed to another company. The second press of a double press is ignored.
 - With one company chosen, nothing is asked: that company is meant.
 - The new record stands marked on top of the list, even if the filter would hide it, until you search, filter or sort.
 - Different currencies are never added together. Show one total for each: A$10,008.05 and NZ$2,643.70, and say so. When sorting by amount, group by currency. If you offer a converted total, name the rate and its date.
 - Only companies the person may see are counted, for each page. One that is left out is named: Not listed: Harbour Hotel, Hobart. You have no access to payroll there.
 - One company did not load: show the others at once, name the missing one, count 3 of 4 companies, and offer Try again. Never show a total as if it were complete.
 - Page, companies, filter, search, sorting and open record are in the address. Somebody with fewer companies who opens the link sees their own part of it.
+- Another company, page or record is a step for the browser's Back. From a record it leads to the same row in the same list. Filter, search and sorting add no steps.
 - Picking another company while a record is open leaves the record and shows the list. Picking the company of that record, or All, keeps it open.
 - A draft belongs to its company. It stays in view in All. Going to another company keeps it, says where, and offers Go back.
 - Sorting by default: unpaid first by due date, then paid, so the most urgent of all companies is on top.
@@ -72,7 +74,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The name in the top bar shows All companies or the company, and opens a sheet with rows of 48 px. In the list each record is a card: customer and amount, then company and due date, then status. Sorting is behind a button beside the search. The question before creating is a sheet as well.
+The name in the top bar shows All companies or the company, and opens a sheet with rows of 48 px. In the list each record is a card: customer and amount, then company and due date, then status. Sorting is behind a button beside the search. The question before creating is a sheet as well. A press on the dimmed page closes the sheet and does nothing else.
 
 ## Accessibility
 
@@ -86,7 +88,7 @@ The name in the top bar shows All companies or the company, and opens a sheet wi
 ## Wording
 
 - All companies, or All stores, All locations: the word your product uses, never only All.
-- Always say how many: 8 overdue in 4 companies.
+- Always say how many are covered: 8 overdue across 4 companies. Not in 4 companies: some of them may have none.
 - Name the company in the message after every action: Reminder sent from Northside Cafe, Geelong.
 - Equal names need the town, everywhere the name appears.
 
@@ -109,8 +111,8 @@ The name in the top bar shows All companies or the company, and opens a sheet wi
 
 ## Tested by agents, not by people
 
-- Feel: One list answers what waits anywhere. It asks for the company at the moment it matters.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.4 of 7
-- Easy: Picking a company keeps page and filter; The question before a new invoice has no preselected answer; Every row, record and message names its company
+- Feel: One list and one total answer what waits anywhere. It asks for the company at the moment it matters.
+- Reached 14 of 16 goals, 1.5 presses on average, ease 6 of 7
+- Easy: The total of all companies is there without a press; A customer's name finds him in every company at once; Picking a company keeps page, filter and search, and Back undoes it; Every row, record, save button and message names its company
 - Hard: One more question before anything is created; Payroll and other pages per company start with a list of companies
 - Verdict: ship

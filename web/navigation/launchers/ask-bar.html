@@ -189,6 +189,7 @@ function understand(text) {
     if (people.length) return next(people[0].id) ? { does: 'move', who: people[0].id, to: to ?? WEEK[4] } : { lost: `${people[0].name} has nothing booked, so there is nothing to move.` };
   }
   const one = (plan) => people.length > 1 ? { which: people.map((p) => ({ name: p.name, sub: `Born ${p.born}. ${next(p.id) ? when(next(p.id)) : 'Nothing booked'}`, plan: plan(p) })), ask: `Which ${people[0].name}?` } : plan(people[0]);
+  if (/^(when|what|where|who is)\b/.test(t) && people.length) return one((p) => ({ open: p })); // a question never proposes a change
   if (/\b(book|schedule|appointment|visit)\b/.test(t) && !/\bcancel\b/.test(t)) {
     if (!people.length) return guess(text) ?? { lost: 'Who is the appointment for?' }; const day = dayIn(t); if (day === CLOSED) return { lost: 'The clinic is closed on Friday 1 January. Choose another day.' };
     const m = /\b(\d{1,2}(?:[:.]\d{2})? ?(?:am|pm)|\d{1,2}[:.]?\d{2})\b|\bat (\d{1,2})\b/.exec(t), at = m ? minutes(m[1] ?? m[2]) : /afternoon/.test(t) ? 780 : 540; return one((p) => ({ does: 'book', who: p.id, to: !day || day === WEEK[0] ? WEEK[1] : day, at }));

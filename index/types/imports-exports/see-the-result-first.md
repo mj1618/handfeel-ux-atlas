@@ -4,12 +4,12 @@
 See the finished list before saving, with new, changed and troubled rows marked.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who fear breaking the list they have, and files that update existing records.
 - Avoid when: Files with 30 or more columns, or codes that have to be translated one by one.
 - Gains: One screen, no steps; Old and new value side by side before anything changes; A wrong column is easy to see among real rows
-- Costs: Wide tables need room; A wrong guess fills the table with errors at first; The way to change a column is less obvious
+- Costs: Wide tables need room; A wrong guess fills the table with errors at first; On a phone, columns are behind a button, not at the headings
 - Seen in: Pipedrive, Twenty
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/see-the-result-first.html (add `?state=problems`, `?state=choose`, `?state=done`, `?state=same-file`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/see-the-result-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/see-the-result-first-phone.jpg)
@@ -34,8 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Matching works as in Column mapping import
-- A heading opens a small panel: which column, how dates are read, what each code means
-- Changing a column checks all rows again and clears repairs
+- A heading opens a menu with the columns of the file, each with a sample. A date column is offered day first and month first. "What T, R, W mean" opens a small panel
+- Changing a column checks all rows again. Repairs in other fields stay
+- Choosing the column of another field swaps the two. A message says so and offers Undo
+- A repair counts at once, also when Import is pressed straight from the field
 - A repaired row keeps its place and its filter and says "Fixed"
 - A changed row shows only the values that change in pairs
 - The first 25 rows are shown, then 50 more on request. Numbers always count the whole file
@@ -57,12 +59,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Arrow keys: between the four numbers
 - Tab: through the values to fix
-- Enter on a heading: open its panel
-- Escape: close the panel, focus back on the heading
+- Enter on a heading: open its menu; arrow keys and Enter choose
+- Escape: close the menu, focus back on the heading
 
 ## On a phone
 
-Rows become cards with name, company, email and phone; only wrong and changed values are added with their label. A Columns button opens the list of columns.
+Rows become cards: name, company, email and phone, then the rest on one line. Wrong and changed values come with a field or both values. A Columns button opens the list of columns.
 
 ## Accessibility
 
@@ -92,3 +94,11 @@ Rows become cards with name, company, email and phone; only wrong and changed va
 - Alternative to [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - Alternative to [Test run first](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md) in Progress and long jobs: Run 10 first, look at the results, then run the other 1,240 or change something.
+
+## Tested by agents, not by people
+
+- Feel: You look at your own list instead of at a form. It is plain what will be new, what will change and what is wrong.
+- Reached 12 of 12 goals, 2.3 presses on average, ease 6.6 of 7
+- Easy: Seeing exactly what will be overwritten; Repairing a value where it stands; Seeing that a column is in the wrong place
+- Hard: On a phone, changing several columns goes through a separate sheet; With store credit added the table is wider than a 1280 screen
+- Verdict: ship

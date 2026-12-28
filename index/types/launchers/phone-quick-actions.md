@@ -4,7 +4,7 @@
 On a phone, one button opens a sheet with the most likely actions.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phone use between other things: at a front desk, on the way, with one hand.
 - Avoid when: On a wide screen with a keyboard, or when you cannot tell what is likely next.
@@ -35,16 +35,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggested is worked out from the day: who is next, who is late, who is about to arrive and owes money
 - An action goes away once it no longer applies, and the next one moves up
 - Actions that need more than a tap open a screen, not a second sheet
-- A person’s sheet starts with check in and call. Cancelling is last and red
+- A person’s sheet starts with check in and call, then text, new appointment, move and open record. Cancelling is last and red
 - Opened from a row there is no way back to the general sheet, because nobody came from there
-- Search covers actions and people together
+- Search covers actions, people and pages together, and offers close names when nothing fits
 
 ## States
 
 - Usual: Suggested, New, Recent patients
 - One person: name and their actions, with a back arrow when it was reached from the sheet
 - Typing: up to seven matches in place of the groups
-- Nothing found: says so
+- Nothing found: says so, with close names to tap when there are any
 - Nothing likely: the Suggested group is left out
 
 ## Keyboard
@@ -69,6 +69,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 
 - Verb and name: "Check in Theo", "Call Wren"
 - Second line gives the reason: "10:30 am, in 5 minutes"
+- Search field: "Patient, page or action"
 - Never "More" or "Options" as the title of a sheet
 
 ## The same job elsewhere
@@ -87,3 +88,11 @@ This is the phone form. On a wide screen use the command palette or the action p
 - [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+
+## Tested by agents, not by people
+
+- Feel: The likely thing is one tap away and says why it is there. Anything else still works, a little slower.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.8 of 7
+- Easy: Check in took two taps and no typing; Each suggestion gives its reason; Checking in, taking a payment and cancelling can be undone
+- Hard: A record is always one step further, behind the actions of the person; Pages are found only by typing
+- Verdict: ship

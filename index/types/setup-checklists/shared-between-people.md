@@ -100,6 +100,7 @@ Each task is two lines: name and date, then the person, with the action below. A
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/send-to-helper.md) in Connecting and verifying domains, banks and email: Send a link that shows only these steps. You both see which ones are done.
 - Alternative to [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
 
 ## Tested by agents, not by people

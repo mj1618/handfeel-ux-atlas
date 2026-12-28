@@ -4,12 +4,12 @@
 A search field that is always visible and finds every kind of record.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products built around records that are looked up by name or number, and teams with new or occasional people.
 - Avoid when: The top bar has no room, or people mostly want to do things rather than find them.
 - Gains: Found without being told; Names, numbers and words inside documents all work; A results page takes over when there are many
-- Costs: Takes a permanent place in the top bar; Does not do anything, only opens; People expect it to search everything, so gaps feel like faults
+- Costs: Takes a permanent place in the top bar; Only opens things: to act, people press a button on the page it opens; People expect it to search everything, so gaps feel like faults
 - Seen in: Stripe, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html (add `?state=typing`, `?state=letters`, `?state=none`, `?state=results-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box-phone.jpg)
@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Pressing a kind shows up to 12 of that kind only, and typing on keeps it as long as it has results
 - A letter found by a word inside shows the line with that word
 - Phone and invoice numbers match with or without spaces. A patient found by phone shows that number in the second line
+- When nothing fits, names that look or sound close are offered: "ondeen" finds Ondine
+- The page it opens carries the usual actions, such as Check in and New appointment, because the field has none
 - A pin keeps a record in the panel. Pinning does not close it
 - Leaving the field closes the panel and keeps what was typed
 
@@ -44,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Before typing: Recent and Pinned
 - Typing: kinds with numbers, and grouped results. Kinds with none are grey
 - One kind chosen: a flat list of that kind
-- Nothing found: says what is searched, without the row of kinds
+- Nothing found: "Did you mean" with close names, or else what is searched. The row of kinds is left out
 - Results page: total, then every group in full
 
 ## Keyboard
@@ -89,3 +91,12 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
 - Alternative to [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - Alternative to [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: The one nobody has to be told about. Finding is as fast as in the palette; doing something always takes a page more.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.2 of 7
+- Easy: The field is in sight and says what can be typed; Kinds with numbers show at once what was found; Phone form keeps the field and the results on one screen
+- Hard: Every action costs one or two presses more than in the palette, because the page has to open first
+- Still open: On a phone the last kind in the row is cut off and has to be scrolled to
+- Verdict: ship

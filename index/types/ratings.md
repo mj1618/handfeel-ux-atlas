@@ -114,7 +114,7 @@ Goals:
 | Star rating | 3/5 | 1 | 4/5 | 4.8 | 3/5 | 1 | 4/5 | 4.8 | 0 |
 | Reviews with rating breakdown | 2/5 | 0.2 | 2/5 | 3.4 | 2/5 | 0.2 | 2/5 | 3.4 | 0 |
 | Star rating with follow-up | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.6 | 0 |
-| Write a review | 3/5 | 1.4 | 4/5 | 4.6 | 3/5 | 1.4 | 4/5 | 4.6 | 2 |
+| Write a review | 3/5 | 1.4 | 4/5 | 4.6 | 3/5 | 0.8 | 4/5 | 4.6 | 2 |
 | Was this helpful | 3/5 | 1 | 4/5 | 4.6 | 3/5 | 1 | 4/5 | 4.6 | 0 |
 | In-app survey card | 3/5 | 0.8 | 4/5 | 4.8 | 3/5 | 0.8 | 4/5 | 4.8 | 0 |
 | NPS survey in email | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.6 | 0 |

@@ -20,8 +20,8 @@ Rebuild it with the product's own components.
 2. Which version you agreed to and when, how many changes there are, and why you are asked
 3. Compare with: a version. At the right a switch: Old and new, or One marked text
 4. Group "Takes something away", then group "Everything else that changed"
-5. Each change: plain title, one sentence on what it means, number of the clause, then two boxes with old and new wording. Words that went are struck through, words that came are tinted
-6. "The other 44 clauses are the same as in version 7, word for word." Under it the whole text, folded. Opened, it starts with country and a contents list, and changed clauses are labelled
+5. Each change: plain title, one sentence on what it means, the number of the clause as a link into the whole text, then two boxes with old and new wording. Words that went are struck through, words that came are tinted
+6. "The other 44 clauses are the same as in version 7, word for word." Under it the whole text, folded. Opened, it starts with country and a contents list, and clauses are labelled "Changed in version 8" or "New in version 8"
 7. Every version, with date, the one you agreed to, and Compare
 8. Bar at the bottom that stays: "Please answer by 31 January 2027", I do not agree, Agree to version 8
 
@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 - Not answering is allowed until the date, and the page says which version applies until then
 - Agreeing is recorded with version and day, and a copy is emailed. Closing the account can be undone until the day
 - The notice is sent at least 30 days before the change starts
-- A link to a clause (#clause-11-2) unfolds the whole text before it goes there
+- A link to a clause (#clause-11-2, or "New clause 8.3" beside a change) unfolds the whole text before it goes there. Back returns to the change
 
 ## States
 
@@ -97,8 +97,8 @@ Old wording above new in one box. The switch takes the full width; one marked te
 
 ## Tested by agents, not by people
 
-- Feel: Direct and fair about bad news. Excellent for the one question it answers, slow for every other.
-- Reached 8 of 8 goals, 1.8 presses on average, ease 4 of 7
+- Feel: Direct and fair about bad news. Excellent for what changed, slow for the rest.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.2 of 7
 - Easy: The loss comes first, with old and new words together; Saying no is as visible as saying yes, and explains what happens
-- Hard: The whole text is folded at the end of a long page; It needs every earlier wording on file
+- Hard: The whole text and the country are folded away at the end of a long page; It needs every earlier wording on file
 - Verdict: ship

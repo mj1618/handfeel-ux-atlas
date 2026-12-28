@@ -83,6 +83,7 @@ Figures two by two, the sum below all of them. The count moves under the name, a
 ## Also consider
 
 - [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
+- [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
 - Alternative to [Expandable financial statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md) in Financial reports and ledgers: A profit and loss where every line opens in place, down to its entries and the document.
 - Alternative to [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.

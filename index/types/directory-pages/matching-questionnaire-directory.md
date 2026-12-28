@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Right: how many fit so far, in large figures, and the answers given, each with Change
 4. Under the first question: "Rather look yourself?" with every category and its count
 5. Result: "Three that fit, near Millbrook", from how many, and the four answers as small buttons to change them
-6. Three equal cards: name, town and distance, one line, three or four reasons with a tick, one thing to know after a line, and Call with the number
+6. Three equal cards: name, town, distance and call-out price, one line, three or four reasons with a tick, one thing to know after a line, and Call with the number
 7. Under them "All 91 plumbers for leaks and burst pipes" and how the three were chosen
 
 ## Flow
@@ -39,12 +39,12 @@ Rebuild it with the product's own components.
 - Hard limits: trade, job, free by that day, within 25 km. What matters most only sets the order
 - The order also weighs the stars by the number of reviews, so a cheap entry nobody has tried is not first
 - The first reason is always about what matters most. Reasons are facts of that entry, never praise
-- Every card has one drawback: dearer than the others, further away, few reviews, or a later day
+- Every card has one drawback, and it must be true next to the other two: more than 10 km further away, dearer, a little further, few reviews, a later day, or a small team. Give both figures: "22 km away, and the nearest of these is 2.0 km away"
 - No paid places, and no entry that was not checked this year or last
 - Change opens that one question and returns to the result. Another trade also asks for the job again
 - Nothing is stored and nobody is told. The answers are in the address, so a result can be shared
 - "Something else" opens the remaining trades as a second page of the same question. A trade with nobody in it is there too and leads to who comes closest
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work, or says that no trade fits all of the words and shows the closest
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
 - A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check

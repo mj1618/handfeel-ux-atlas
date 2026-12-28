@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: App shops, template shops and guides, where people want ideas and trust the publisher.
 - Avoid when: The list has to be neutral, or nobody will choose new picks after the first month.
 - Gains: Gives a start to people who cannot name what they need; A reason in words says more than stars; New entries get seen before they have reviews; Something new every week
-- Costs: Somebody has to choose, write and check every week; Shows about 25 of 1,800 entries. Everybody else scrolls down to the categories, about three screens on a phone; Everybody left out will ask why; Old picks look neglected very soon
+- Costs: Somebody has to choose, write and check every week; Shows about 25 of 1,800 entries. Everybody else scrolls down to the categories, about two screens on a phone; Everybody left out will ask why; Old picks look neglected very soon
 - Seen in: Shopify App Store, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/curated-collections-directory.html (add `?state=collection-open`, `?state=earlier-collections`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/directory-pages/previews/curated-collections-directory-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - A pick that closes leaves by itself, and the editor is told. Under 3 picks the collection is taken off the front page
 - A pick that is booked up stays, with "Full until 15 Feb"
 - Themes are situations ("For houses built before 1950") rather than categories
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work, or says that no trade fits all of the words and shows the closest
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown

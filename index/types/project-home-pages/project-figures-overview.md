@@ -91,6 +91,7 @@ The figures stand two by two across the full width. Tables lose their least impo
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 
 ## Tested by agents, not by people
 

@@ -241,6 +241,12 @@ function setCountry(key) {
 $('#country')?.addEventListener('change', (e) => setCountry(e.target.value));
 
 /* ---- this option ---- */
+/* The menu goes by the number of a section already; this adds the first letter of its name. */
+$('#go').addEventListener('keydown', (e) => {
+  if (!/^\p{L}$/u.test(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const all = $$('.ui-menu__item', $('#go')), i = all.indexOf(document.activeElement);
+  [...all.slice(i + 1), ...all.slice(0, i + 1)].find((b) => b.lastElementChild.textContent.toLowerCase().startsWith(e.key.toLowerCase()))?.focus();
+});
 /* A number in the summary tints the clause it comes from. If that is already in view, the page does not move. */
 document.addEventListener('click', (e) => {
   const ref = e.target.closest('.refs a'), item = e.target.closest('[data-go]');

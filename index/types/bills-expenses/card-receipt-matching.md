@@ -4,7 +4,7 @@
 The card lists every purchase; add receipts and each finds its own.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams with company cards: the purchase is known, only the proof is missing.
 - Avoid when: People pay with their own money: there is no purchase to match.
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No purchase: the receipt waits 14 days and is tried again when new purchases arrive. It can be placed by hand or turned into a claim
 - Purchases under 20.00 need nothing
 - No receipt: what was bought and what happened. The approver decides on that
-- Private: taken off the next wages, can be undone
+- Private: taken off the next wages, can be undone. Each finished purchase says why it counts as done, also when the amounts differ
 
 ## States
 
@@ -81,3 +81,11 @@ Adding opens the camera, which can take several in a row. The question fills the
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Expense report](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
+
+## Tested by agents, not by people
+
+- Feel: The list does the work, and you only answer when it is unsure.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.9 of 7
+- Easy: One press joins a receipt that differs by a tip; Four receipts at once: two placed, one question, one put aside; Every match can be undone from its own row
+- Hard: A purchase cannot be stopped, only marked as private or as without receipt; A page with an open question and all rows is long on a phone
+- Verdict: ship

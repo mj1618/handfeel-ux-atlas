@@ -86,4 +86,5 @@ The list is the default: each level a little further in, with a line at the left
 
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md): One search over all staff by name, job or topic, with who is working today in each row.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - [Relationship map](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/relationship-map.md) in Customer profiles and duplicates: A small chart of the customer’s people: who approves, who orders and who pays.

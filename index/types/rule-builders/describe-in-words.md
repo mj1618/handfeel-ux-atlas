@@ -89,8 +89,8 @@ The words of the person stand above each condition instead of at the left. The b
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
+- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
 - Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
-- Alternative to [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md) in Automation builders: Write what should happen in your own words, then answer questions about the drafted steps.
 
 ## Tested by agents, not by people
 

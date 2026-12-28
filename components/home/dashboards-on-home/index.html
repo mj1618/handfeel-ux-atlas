@@ -52,8 +52,8 @@
     const l = [];
     if (S.garage === 'open') l.push({ t: 'Garage door is open', s: 'Since 2:00 pm', go: 'Close it', run: close });
     if (S.garage === 'closing') l.push({ t: 'Garage door is closing', s: 'It beeps while it moves', go: 'Stop', run: stop });
+    if (S.back === 'silent' || S.back === 'asking') l.push({ t: 'Back door does not answer', s: 'Last seen closed at 1:10 pm. Its battery may be empty', go: S.back === 'asking' ? 'Asking' : 'Ask again', run: askDoor, off: S.back === 'asking' });
     if (S.wash === 0 && !S.seen) l.push({ t: 'The washing is done', s: `Finished at ${S.doneAt}`, go: 'OK', run: () => { S.seen = true; draw(); say('The washing is off the list'); } });
-    if (S.back === 'silent' || S.back === 'asking') l.push({ t: 'Back door does not answer', s: 'Last seen closed at 1:10 pm. Its battery may be empty.', go: S.back === 'asking' ? 'Asking' : 'Ask again', run: askDoor, off: S.back === 'asking' });
     return l;
   }
   function draw() {
@@ -79,7 +79,8 @@
   function askDoor() { S.back = 'asking'; draw(); setTimeout(() => { S.back = ++tries > 1 ? 'ok' : 'silent'; draw(); say(S.back === 'ok' ? 'Back door answers: closed' : 'Still no answer from the back door'); }, 1500); }
   function lights(on) { S.lights = on ? 3 : 0; draw(); say(on ? '3 lights are on again' : 'All lights are off'); }
   function heat(d) { S.aim = Math.max(15, Math.min(25, S.aim + d)); draw(); hf.announce(`Heating to ${S.aim} degrees`); }
-  let doneAt = 0; const press = (k) => { if (k === 'act') { if (performance.now() - doneAt < 500) return; doneAt = performance.now(); return needs()[0]?.run(); } ({ garage: () => S.garage === 'closing' ? stop() : close(), lights: () => lights(!S.lights), less: () => heat(-1), more: () => heat(1), back: () => S.back === 'silent' && askDoor() })[k]?.(); };
+  /* a double press counts once: the second one must not undo the first. Only the heating counts every press. */
+  let doneAt = 0, lastKey = ''; const press = (k) => { if (k !== 'less' && k !== 'more') { if (k === lastKey && performance.now() - doneAt < 500) return; doneAt = performance.now(); lastKey = k; } if (k === 'act') return needs()[0]?.run(); ({ garage: () => S.garage === 'closing' ? stop() : close(), lights: () => lights(!S.lights), less: () => heat(-1), more: () => heat(1), back: () => S.back === 'silent' && askDoor() })[k]?.(); };
   /* nobody near: the tiles go and the clock grows. The first touch only wakes it. */
   function wake(focus) { clearTimeout(idle); if (!hf.preview) idle = setTimeout(sleep, 25000); if (!rest) return false; rest = false; paint(); if (focus) root.querySelector('[data-k=act], .dho-tiles button')?.focus({ preventScroll: true }); return true; }
   function sleep() { rest = true; root.classList.remove('keys'); paint(); }
@@ -97,9 +98,10 @@
     t = t.toLowerCase(); wake(); const q = /^(is|are|what|did|how|when)/.test(t);
     if (/garage/.test(t)) return q ? say(`The garage door is ${S.garage}`) : S.garage === 'open' && /close|shut/.test(t) ? close() : S.garage === 'closing' && /stop/.test(t) ? stop() : /open/.test(t) ? say('Open the garage from your phone') : say(`The garage door is ${S.garage}`);
     if (/light/.test(t)) return q ? say(S.lights ? `${S.lights} lights are on` : 'All lights are off') : lights(!/off|out/.test(t));
-    if (/warmer|up/.test(t)) { heat(1); return say(`Heating to ${S.aim}°`); } if (/cooler|colder|down/.test(t)) { heat(-1); return say(`Heating to ${S.aim}°`); }
+    if (/\b(warmer|hotter)\b|\bheat(ing)? up\b|\bturn (it|the heating) up\b/.test(t)) { heat(1); return say(`Heating to ${S.aim}°`); } if (/\b(cooler|colder)\b|\bheat(ing)? down\b|\bturn (it|the heating) down\b/.test(t)) { heat(-1); return say(`Heating to ${S.aim}°`); }
     if (/warm|heat|temperature/.test(t)) return say(`It is ${S.heat}° inside`); if (/wash/.test(t)) return say(S.wash ? `The washing needs ${S.wash} more minutes` : 'The washing is done');
     if (/back/.test(t)) return say(S.back === 'ok' ? 'The back door is closed' : 'The back door does not answer'); if (/front|lock/.test(t)) return say('The front door is locked');
+    if (!/fine|okay|\bok\b|all right|everything|need|wrong|status|how is/.test(t)) return say('Not understood. Try: lights off, warmer');
     const l = needs(); say(l.length ? l.map((x) => x.t).join('. ') : 'Everything is fine');
   });
   let n = 0; setInterval(() => { if (hf.paused || hf.preview) return; if (++n % 5) return; mins++; if (S.wash) { S.wash--; if (!S.wash) S.doneAt = clock(); } if (S.heat !== S.aim && n % 10 === 0) S.heat += Math.sign(S.aim - S.heat); draw(); }, 1000);

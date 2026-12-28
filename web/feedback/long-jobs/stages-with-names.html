@@ -47,7 +47,7 @@ const gone = () => at < 2 ? 'No customer has been emailed.' : at === 2 ? `${num(
 function drawTop() {
   const V = {
     start: ['Send the December invoices', '1,250 invoices, four steps, about 8 minutes.', '', '<button class="ui-btn ui-btn--primary" type="button" data-do="start">Start sending</button>'],
-    running: ['Sending the December invoices', `Step ${at + 1} of 4, ${left()}`, '<button class="ui-btn" type="button" data-do="stop">Stop</button>', ''],
+    running: ['Sending the December invoices', `Step ${at + 1} of 4, ${left()}. You can leave this page.`, '<button class="ui-btn" type="button" data-do="stop">Stop</button>', ''],
     stuck: ['Step 2 needs an answer from you', 'Nothing is lost: 412 PDFs are ready. No customer has been emailed.', '<button class="ui-btn" type="button" data-do="stop">Stop</button>', ''],
     stopped: [`Stopped at step ${at + 1} of 4`, gone(), '', `<button class="ui-btn ui-btn--primary" type="button" data-do="on">Go on with step ${at + 1}</button>`],
     done: ['All 1,250 invoices sent and recorded', 'Finished at 2:39 pm, took 8 minutes.', '', '<a class="ui-btn" href="#sent">See the sent invoices</a>'] }[mode];
@@ -80,7 +80,7 @@ setInterval(() => {
   const now = performance.now(), dt = Math.min(now - then, 1000) / 1000; then = now; if (hf.paused || mode !== 'running') return;
   n = Math.min(TOTAL, n + dt * Math.min(STEPS[at].real * FAST, 260));
   if (n >= TOTAL) { const top = $('#top').contains(document.activeElement); if (at === 3) { show('done', top); ui.say('All 1,250 invoices sent and recorded'); return; } at += 1; n = 0; const stop = document.activeElement?.dataset?.do === 'stop'; show('running', top && !stop); if (stop) $('[data-do="stop"]').focus({ preventScroll: true }); ui.say(`Step ${at + 1} of 4: ${STEPS[at].name}`); return; }
-  $('#n').textContent = `${num(n)} of 1,250`; $('#st progress').value = n; const text = `Step ${at + 1} of 4, ${left()}`; if ($('#sub').textContent !== text) $('#sub').textContent = text;
+  $('#n').textContent = `${num(n)} of 1,250`; $('#st progress').value = n; const text = `Step ${at + 1} of 4, ${left()}. You can leave this page.`; if ($('#sub').textContent !== text) $('#sub').textContent = text;
 }, 200);
 
 const AT = { start: [0, 0, 'start'], emailing: [2, 340, 'running'], stuck: [1, 412, 'stuck'], stopped: [2, 340, 'stopped'], done: [3, TOTAL, 'done'] }[ui.state];

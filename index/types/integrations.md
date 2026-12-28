@@ -3,7 +3,7 @@
 
 Connect other systems, see that they work, and repair them when they do not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: app directory, connected apps, connections, connectors, app marketplace, API keys, webhooks, developer settings, data sync, sync errors, field mapping, sync status.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Connection status list (`health-of-connections`)
 
-One row per connection: working or not, what waits, and the button that repairs it. Best for: Products that exchange records with other systems by themselves, day and night. Avoid when: There is one connection only, or data moves only when somebody presses a button.
+One row per connection: working or not, what waits, and the button that repairs it. Best for: Products that exchange records with other systems by themselves, day and night. Avoid when: There is one connection only, or data moves only when somebody presses a button. In the test: Calm. The one thing that needs a person is on top, with the money it holds up and one button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/health-of-connections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/health-of-connections.html)
 
 ### 2. Integration directory (`directory-and-page`)
 
-Browse or search apps, read what each may read and change, then connect. Best for: Products with more than about ten partners, where people come with a job and not a name. Avoid when: There are three or four connections: put them on the status list with a Connect button each.
+Browse or search apps, read what each may read and change, then connect. Best for: Products with more than about ten partners, where people come with a job and not a name. Avoid when: There are three or four connections: put them on the status list with a Connect button each. In the test: Like a good shop page: found by the job, the rights in plain words, and nothing sent before the last button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/directory-and-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/directory-and-page.html)
 
 ### 3. Sync errors grouped by cause (`sync-errors-by-reason`)
 
-Records that did not arrive, grouped by cause. Fix the cause once and send them all. Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff. Avoid when: Developers need the raw messages, or failures are so rare that one message each is enough.
+Records that did not arrive, grouped by cause. Fix the cause once and send them all. Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff. Avoid when: Developers need the raw messages, or failures are so rare that one message each is enough. In the test: Nine failures read like four short questions, and each answer clears a group.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/sync-errors-by-reason-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/sync-errors-by-reason.html)
 
 ### 4. API key manager (`keys-shown-once`)
 
-Create a named key with limits, copy it once, and replace it without a gap. Best for: Products that developers and scripts talk to. Avoid when: Nobody who uses the product writes code: offer ready connections instead.
+Create a named key with limits, copy it once, and replace it without a gap. Best for: Products that developers and scripts talk to. Avoid when: Nobody who uses the product writes code: offer ready connections instead. In the test: Careful in the right places: small rights at first, a warning before the key is gone, and a last use for each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/keys-shown-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/keys-shown-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/keys-shown-once.html)
 
 ### 5. Field mapping (`match-the-fields`)
 
-Say which field goes where, and see a real record change as you choose. Best for: Connections where every company uses its fields differently, such as orders to invoices. Avoid when: Both sides are fixed: match them yourself and show nothing. For one file, use an import.
+Say which field goes where, and see a real record change as you choose. Best for: Connections where every company uses its fields differently, such as orders to invoices. Avoid when: Both sides are fixed: match them yourself and show nothing. For one file, use an import. In the test: Like filling in the invoice once, with a real order looking back at you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/match-the-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/match-the-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/match-the-fields.html)
 
 ### 6. Compare both systems (`compare-both-sides`)
 
-Put both systems side by side and see which records are missing or different. Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month. Avoid when: One side is only a copy that can be made again, or the other system cannot be read back.
+Put both systems side by side and see which records are missing or different. Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month. Avoid when: One side is only a copy that can be made again, or the other system cannot be read back. In the test: Like checking two lists with a ruler. The gaps show themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/compare-both-sides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/compare-both-sides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/compare-both-sides.html)
 
 ### 7. Webhook delivery log (`what-was-sent`)
 
-Every message sent to another system: open it, read the answer, send it again. Best for: Developers and support staff who have to find out why something did not arrive. Avoid when: Readers are not technical. Show them the records that failed and why.
+Every message sent to another system: open it, read the answer, send it again. Best for: Developers and support staff who have to find out why something did not arrive. Avoid when: Readers are not technical. Show them the records that failed and why. In the test: Everything a developer asks for in one place, and still a title in plain words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/previews/what-was-sent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/integrations/what-was-sent.html)
 
 ## Pitfalls
@@ -80,8 +80,38 @@ Every message sent to another system: open it, read the answer, send it again. B
 - One email per failed record. Send one per cause and day.
 - Trusting equal counts: a missing and a double record cancel each other out.
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Knowing at a glance that something stopped, and getting it going: **Connection status list**. The only one that named the broken connection, its cause and the money held up with no press, then repaired it in 3 presses.
+- Best for Connecting something new: **Integration directory**. The only one that let an app in with its rights in plain words, in 5 presses. A key does it too in 6, but only for people who write code.
+- Best for Records that the other system refuses: **Sync errors grouped by cause**. Eight refused orders went through in 9 presses, all on one page. The webhook log left one of three for another page.
+- Best for A sale that came out wrong and nobody noticed: **Compare both systems**. The only one of seven that found and corrected it: 1 press. Every other option either said all is well or could not show it.
+- Best for Cutting off access without breaking today's work: **API key manager**. 3 presses, and the question says when and from where the key was last used. The other three that can cut off do not say that.
+- Best for Getting the data right before the first order goes across: **Field mapping**. The only one that reached it: 8 presses with a real invoice in view. On a phone that invoice is out of sight, so ease drops from 6 to 4.
+- Best for A developer who has to know what was said: **Webhook delivery log**. Shows the message, the answer and every try. Weak for others: it did not finish the repair and could not show a wrong amount.
+
+Goals:
+1. Is anything broken right now, and what is held up by it?
+2. Get the broken thing going again and lose nothing.
+3. Let one more company's software in, knowing what it can see and touch.
+4. Shut out something we no longer trust, without stopping today's work.
+5. Hard: a customer's sale came out wrong on the other side, and nobody complained. Find it and put it right.
+6. Before it goes live: make sure every piece of information lands in the right place over there.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Connection status list | 3/6 | 1.3 | 4/6 | 4 | 3/6 | 1.3 | 4/6 | 4 | 2 |
+| Integration directory | 4/6 | 1.8 | 4/6 | 4.3 | 4/6 | 1.8 | 4/6 | 4.3 | 0 |
+| Sync errors grouped by cause | 2/6 | 1.5 | 2/6 | 3 | 2/6 | 1.5 | 2/6 | 2.8 | 0 |
+| API key manager | 2/6 | 1.5 | 2/6 | 3 | 2/6 | 1.5 | 2/6 | 3 | 0 |
+| Field mapping | 1/6 | 2.5 | 2/6 | 2.5 | 1/6 | 2.5 | 2/6 | 2.2 | 0 |
+| Compare both systems | 3/6 | 0.8 | 3/6 | 3.8 | 3/6 | 0.8 | 3/6 | 3.5 | 0 |
+| Webhook delivery log | 2/6 | 0.8 | 3/6 | 3.2 | 2/6 | 0.8 | 3/6 | 3.2 | 0 |
+
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md), [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=integrations. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.json

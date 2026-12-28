@@ -69,7 +69,7 @@ One column, the summary after the form. A bar at the bottom always shows the off
 ## Accessibility
 
 - Parts of the sentence are links that move the focus to the field
-- The error list takes the focus
+- The error list takes the focus. When only a date or a time is wrong, that field takes it
 - After a fix the focus goes to the heading of the checks, and the change is read out
 - A loss has words, not only a colour
 

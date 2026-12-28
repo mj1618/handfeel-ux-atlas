@@ -90,7 +90,7 @@ One column. The preview follows below the button, since stars and words are alre
 ## Tested by agents, not by people
 
 - Feel: A calm form that shows you the finished review while you write, name included.
-- Reached 6 of 10 goals, 1.4 presses on average, ease 4.6 of 7
+- Reached 6 of 10 goals, 1.1 presses on average, ease 4.6 of 7
 - Easy: The preview answers who will see what; Errors name the exact number or word to take out
 - Hard: Stars alone are refused at first; No way to ask the shop for help with the problem
 - Still open: A complaint about a faulty product ends in a public review, with no link to support

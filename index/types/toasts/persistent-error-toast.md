@@ -90,6 +90,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+- [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
 
 ## Tested by agents, not by people

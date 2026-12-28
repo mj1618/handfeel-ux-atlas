@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Working through a day: four to six clear states, each with one usual next step
 - Avoid when: People compare or sort across all records, or one state holds almost everything
 - Gains: The page reads as a list of what to do, from top to bottom; The usual step is one press, without opening anything; An empty section is news too: nothing waits for stock
-- Costs: Sorting works only inside a section: the largest order of all is hard to find; Late orders are spread over the sections, only counted in the heads; Long: about 30 rows before the last section; You decide the order of the sections for everybody
+- Costs: Sorting works only inside a section: the largest order of all is hard to find; Late orders are spread over the sections, only counted in the heads; Long: about 30 rows before the last section; You decide the order of the sections for everybody; No ticks here: a whole pile cannot be given to somebody else in one go
 - Seen in: Linear (issue lists grouped by status, with counts), Notion databases (grouped by a property)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/sections-by-status.html (add `?state=section-folded`, `?state=section-empty`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/sections-by-status-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Inside a section: late first, then by due date, those without a date last. Column heads sort inside each section. Shipped: latest first.
 - The page keeps still when an order moves up into an earlier section: it scrolls by the height that was added.
 - The lines of moved orders stay until you search, filter, sort or fold.
-- Up to 8 rows show at once. More: the first 6, then "Show all 12". Shipped shows 6, then the last 50; older ones are found by searching.
+- Up to 8 rows show at once. More: the first 6, then "Show all 12". Shipped shows 6, then "Show the last 50"; older ones are found by searching, and then the button says "Show all 17".
 - A search or filter hides sections without a hit and opens folded ones that have some.
 - Another step than the usual one: open the order and choose the state there.
 - Folded and unfolded sections are remembered for each person.

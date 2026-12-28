@@ -4,7 +4,7 @@
 Type a code and a quantity per line, paste a list, or load an earlier order.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Wholesale and trade customers who order often and know the codes.
 - Avoid when: Private shoppers, or a range without codes that people use.
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Type a code, or part of a name. A list of matches opens under the field
+1. Type a code, or part of a name. A list of matches opens under the field, with the first one marked
 2. Enter takes the match and goes to the quantity. Enter again goes to the next line
 3. Or paste two columns from a spreadsheet: into any code field, or into the box behind Paste a list
 4. Or choose an earlier order. Its lines are filled in at today’s prices, with a note where a price changed
@@ -41,6 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The same code twice becomes one line with both quantities
 - Pasted lines may be "code, 12", "code tab 12" or "12 x code"
 - Adding to the basket, removing a line and clearing the form can all be undone
+- A word that fits several products is a question, not an error: "12 products match “reading”: which one?" with the first four as buttons
+- Pasting adds to what is there. If a code was on the list already, the line shows the new sum and what was rounded: "Boxes of 10: 41 became 50"
+- The line total and the total at the bottom follow every digit
 
 ## States
 
@@ -58,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each line is a small block: code, quantity and remove in one row, the product and the sum under it. The bar at the bottom holds the total and a wide button. Where codes are printed on shelves, a scan button belongs beside the field.
+Each line is a small block, with the names "Code or name" and "Qty" inside the empty fields because the headings are gone: code, quantity and remove in one row, the product and the sum under it. The bar at the bottom holds the total and a wide button. Where codes are printed on shelves, a scan button belongs beside the field. The matches open where there is room, above the field if need be.
 
 ## Accessibility
 
@@ -89,3 +92,11 @@ Each line is a small block: code, quantity and remove in one row, the product an
 - [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
 - Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 - Alternative to [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md) in Storefront: finding and buying: Paste a list in your own words. Each line becomes a product; correct what is wrong.
+
+## Tested by agents, not by people
+
+- Feel: Hands stay on the keys: type, Enter, number, Enter. Errors are found per line and say what to do.
+- Reached 6 of 10 goals, 2 presses on average, ease 4.2 of 7
+- Easy: Two products and four pieces with 4 presses beside the typing, and the total follows every digit; "BL-240X" got "Did you mean BL-240-BR?" and one press put it right; Pasted lines are read with commas or spaces, and rounding to boxes is written on the line
+- Hard: No sizes and no light, so it helps nobody to choose; On a phone four lines already fill the screen
+- Verdict: ship

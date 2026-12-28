@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts
 - Avoid when: The text is half a page. Then one column with headings is enough
-- Gains: A known section is one press away; Find counts hits for each section, so you see where to look; Works with the text exactly as the lawyer wrote it; Prints as a complete document
+- Gains: A known section is one press away; Find takes a word or a clause number, and counts hits for each section; Works with the text exactly as the lawyer wrote it; Prints as a complete document
 - Costs: The wording stays hard to read; First-time readers do not know which section matters; On a phone the contents are behind a button
 - Seen in: Automattic (a menu of sections), Pinterest (contents on top)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-with-table-of-contents.html (add `?state=linked-clause`, `?state=finding`, `?state=print-version`)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components.
 - Jumps are instant, not animated, and stop 24 px below the top edge. 45% of a window is left after the last section, so every heading can reach the top
 - Every section and clause has an address (#section-6, #clause-6-3). Opening one tints the clause. The tint stays until you go to another
 - Find starts at 2 letters, 120 ms after the last one, ignores capitals, and matches from the beginning of a word: "lose" does not find "close". The current hit is inverted. After the last one it starts again. Sections without hits stay in the list, in grey
+- A clause number typed into find (8.3) goes to that clause: the field says "Press Enter for 8.3", and Enter tints it
 - Numbers in the text, such as "clause 13.1", are links
 - The country swaps the wording inside the clause. Numbers never change between countries. Finding starts again in the new wording
 - Print version shows the sheet first: title, version, contents in two columns, all clauses, the date of printing. No buttons, no colours
@@ -49,7 +50,7 @@ Rebuild it with the product's own components.
 - Normal: section being read is marked
 - Opened from a link: clause tinted, near the top
 - Finding: counts in the list, "2 of 5" and two arrows
-- Not found: "Not found", arrows off, the page does not move
+- Not found: "Not found", arrows off, the page does not move. On a phone Enter leaves the sheet open, so the word can be changed
 - Other country: a line with the clauses that differ
 - Print version: sheet with a bar, Back to the page and Print
 
@@ -100,8 +101,8 @@ One column. The contents move into a bar at the bottom that says "Contents, 5 of
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm. You always know where you are, but you read lawyer's sentences to get an answer.
-- Reached 8 of 8 goals, 1.6 presses on average, ease 5.5 of 7
-- Easy: Any section is one press away on a wide screen; Find counts the hits for each section; The bar on the phone says which section you are in
-- Hard: Your own word may not be in the text: "lose" finds nothing; Nothing tells a first-time reader which section matters
+- Feel: Quick and calm. You always know where you are, but the answer is in contract wording.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.8 of 7
+- Easy: Any section is one press away on a wide screen; Find takes a word or a clause number; The bar on the phone says which section you are in
+- Hard: Your own word may not be in the text, and then find has nothing; Nothing tells a first-time reader which section matters
 - Verdict: ship

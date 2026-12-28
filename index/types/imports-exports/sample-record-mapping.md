@@ -4,14 +4,14 @@
 Check three finished records and fix what is wrong; all rows follow.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Mapping asks people to think in columns. Here they correct one real record as it will look, and the whole column follows. The program picks the three records that reveal most mistakes. Closest: Pimcore and FileMaker Pro step through source records while mapping, but the matching itself happens in lists of fields. It could fail when an oddity is in none of the three; the count of problem rows and "Show another customer" are there for that.
 
 - Best for: People who know their customers but not columns and fields: small shops, clubs, clinics.
-- Avoid when: Experts with wide files, or fields that are filled in only a few rows.
+- Avoid when: Files that update many records, experts with wide files, or fields filled in only a few rows.
 - Gains: No talk of columns: one real person on the screen; Swapped names and wrong dates are obvious; Three yes answers instead of ten dropdowns
-- Costs: Three records cannot show every oddity; Slow with 30 fields; Unfamiliar, so the first screen must explain itself
+- Costs: Tells how many rows change or fail, not which; they are repaired outside, in a file; Three records cannot show every oddity; Slow with 30 fields
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/sample-record-mapping.html (add `?state=wrong-columns`, `?state=checked`, `?state=choose`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping-phone.jpg)
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. Mapping asks people to th
 1. Question as title: "Does this customer look right?" and one line: a change counts for all rows
 2. The record as it will look: face, name, company, then the fields with their value and, small, the column it came from
 3. Every value is a button with a dotted line under it
-4. Under the record: values of this row that are not used, each with its heading
+4. Under the record: values of this row that are not used, each with its heading. Press one and the empty fields are offered first
 5. Beside it: the three records to check, with why each was picked, and the counts for the whole file
 6. Foot: "1 of 3 checked" and "This one is right"; after the third, "Show another customer" and "Import 628 customers"
 
@@ -90,3 +90,12 @@ Made for it: one record fills the screen, the three are a row of numbers on top,
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
 - Alternative to [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
+
+## Tested by agents, not by people
+
+- Feel: Friendly. You check a customer, not a file. After the third one you still wonder about the other 637.
+- Reached 8 of 12 goals, 2.2 presses on average, ease 4.7 of 7
+- Easy: Seeing at once that name and company are swapped; Choosing the right date, written out; Using it with one thumb
+- Hard: Finding out what will be overwritten; Repairing a row
+- Still open: Bad rows cannot be repaired here, and changed records are only counted. Combine it with a list of both before using it for updates.
+- Verdict: ship-with-caveats

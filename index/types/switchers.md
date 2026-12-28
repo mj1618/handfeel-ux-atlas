@@ -26,7 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Workspace dropdown | The company name | Two to ten | Two | No | Name always on screen | Sheet from the bottom |
 | Mode banner (test or view-as) | A switch, then Leave | One special mode | One to leave, no company change | No | Strongest: band, edge and words | Band in two lines |
 | Searchable workspace switcher | The name, then letters | Ten to thousands | Two, or letters and Enter | Yes, when opened | Town beside equal names | Tall sheet with search |
-| Switcher with All workspaces | All, or one company | Two to dozens, same owner | Two | Yes, all in one list | Weaker: company named on every record | Company on every row |
+| Switcher with All workspaces | All, or one company | Two to dozens, same owner | Two | Yes, all in one list | Named on records, asked when creating | Company on every row |
 | Workspace picker page | A row on a full page | Two to about fifty | Two, lands on Home | No | Chosen on purpose every time | Same page, full width |
 | Workspace field in the form | A field in the form | Two to dozens | Two, per record | One list for all | Place named on the button | Save button names the place |
 | Workspace rail | A picture in the strip | Three to ten | One, on a phone two | Yes, always | Weak: two letters until hover | Drawer with names and counts |
@@ -55,7 +55,7 @@ Type two letters to find one of many companies, or pick a starred or recent one.
 
 ### 5. Switcher with All workspaces (`all-or-one`)
 
-Start with all companies in one list, or pick one to narrow the same page. Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them. Avoid when: The workspaces must stay apart, such as clients of different owners who may not see each other. Then nothing should ever show them together. In the test: One list answers what waits anywhere. It asks for the company at the moment it matters.
+Start with all companies in one list, or pick one to narrow the same page. Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them. Avoid when: The workspaces must stay apart, such as clients of different owners who may not see each other. Then nothing should ever show them together. In the test: One list and one total answer what waits anywhere. It asks for the company at the moment it matters.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/all-or-one.html)
 
 ### 6. Workspace picker page (`picker-page`)
@@ -92,7 +92,7 @@ All your companies stay in a strip at the left, with a count of what is new in e
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Two to ten companies, changed now and then: **Workspace dropdown**. Two presses to the right one of two equal names, on the same page, and a half typed invoice was one press away. The best start for most products.
-- Best for One owner of several companies who asks what waits in any of them: **Switcher with All workspaces**. Nothing to open one by one: 8 overdue in 4 companies in one list. Two presses narrow it, and page and filter stay.
+- Best for One owner of several companies who asks what waits in any of them: **Switcher with All workspaces**. The total of four companies took no press, against six and adding up in the dropdown. A customer of a forgotten company took one search, against four presses and a wrong visit.
 - Best for More than ten companies: **Searchable workspace switcher**. The same two presses with 64 companies. Typing northside and Enter opened the other one of two equal names.
 - Best for Entering many bills for several companies: **Workspace field in the form**. Two presses change the company and what was typed stays. The save button names the place, and a wrong one can be moved.
 - Best for Going back and forth all day, with news in all of them: **Workspace rail**. One press there and one back on a wide screen. On a phone it needs two, like the dropdown.
@@ -106,14 +106,17 @@ Goals:
 3. Take me back to where I was.
 4. I am halfway through typing something and it must end up with the right business, not lost.
 5. A colleague borrows my laptop. Make sure they cannot see my things.
+6. Hard: how much money is late, in every business I run, put together?
+7. Callum is on the phone about money that is late. I forget which business he bought from.
+8. Charge a guest of the hotel for something, and be sure it does not end up with a cafe.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Account menu | 4/5 | 1.2 | 4/5 | 4.8 | 4/5 | 1.2 | 4/5 | 4.8 | 2 |
-| Workspace dropdown | 4/5 | 1.6 | 4/5 | 5.8 | 4/5 | 1.6 | 4/5 | 5.8 | 2 |
+| Workspace dropdown | 7/8 | 2.8 | 6/8 | 5.1 | 7/8 | 2.8 | 6/8 | 5.1 | 4 |
 | Mode banner (test or view-as) | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 1 | 3/5 | 4.6 | 4 |
-| Searchable workspace switcher | 4/5 | 1.6 | 4/5 | 5.6 | 4/5 | 1.6 | 4/5 | 5.6 | 2 |
-| Switcher with All workspaces | 4/5 | 1.6 | 4/5 | 5.4 | 4/5 | 1.6 | 4/5 | 5.4 | 2 |
+| Searchable workspace switcher | 5/8 | 1.8 | 5/8 | 4.5 | 5/8 | 1.8 | 5/8 | 4.5 | 6 |
+| Switcher with All workspaces | 7/8 | 1.5 | 7/8 | 6 | 7/8 | 1.5 | 7/8 | 6 | 2 |
 | Workspace picker page | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
 | Workspace field in the form | 4/5 | 1.4 | 4/5 | 5.8 | 4/5 | 1.4 | 4/5 | 5.8 | 2 |
 | Workspace rail | 4/5 | 0.8 | 4/5 | 5.2 | 4/5 | 1.8 | 4/5 | 5.4 | 2 |

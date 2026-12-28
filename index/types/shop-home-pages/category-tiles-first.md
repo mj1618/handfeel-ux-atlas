@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 
 1. Find the picture that looks like what you want
 2. Press the tile for the whole category, or a link under it for one shelf
-3. The list opens with the same shelves as pills on top, so it is easy to widen or narrow
+3. The list opens with the same shelves as pills on top, so it is easy to widen or narrow. It shows every kind once before a second colour of the first one, so three coats look like three coats
 4. If you think in needs and not in goods, use the pills below
 
 ## Behaviour
@@ -93,9 +93,9 @@ Tiles become compact, two across and 92 px high, with the picture at the right e
 
 ## Tested by agents, not by people
 
-- Feel: A clear shop directory. You know at once what they have and where to press.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.9 of 7
-- Easy: All eight categories with number and lowest price in the first screen, at both widths; Rain coats, Fish and Long lines are one press from the front page on a desktop
-- Hard: The first product with a button is 2.0 screens down, 1.7 on a phone; On a phone the links to subcategories are gone, so the leash takes one press more
-- Still open: Rain under Shop by need shows 3 products, one card each, while Rain coats shows 18, one card for each colour
+- Feel: A clear directory. You see what they sell and where to press, but nothing to buy at once.
+- Reached 12 of 12 goals, 1.9 presses on average, ease 5.9 of 7
+- Easy: All eight categories with number and lowest price in the first screen at both widths; Never more than 3 presses for any goal, on a phone too; Warm coats, or Cold on a phone, leads straight to what a freezing dog needs
+- Hard: With a keyboard it takes 60 stops to the first Add or Size button; The yellow leash is 2.5 screens down in Long lines, 3.9 on a phone
+- Still open: Rain under Shop by need shows 3 products, one card each, while Rain coats shows 18, one card for each colour. The page says so, but the numbers differ
 - Verdict: ship

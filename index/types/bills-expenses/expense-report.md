@@ -4,7 +4,7 @@
 All costs of a trip in one table with one total, sent for approval together.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing.
 - Avoid when: People claim one taxi at a time: they would wait for weeks to fill a report.
@@ -34,12 +34,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - A line opens in a panel at the right that asks only what its kind needs
 - Company card lines count in the total and not in what is paid back
-- Receipt needed above 30.00. Without one, a reason is asked for
+- Receipt needed above 30.00. Without one, a reason is asked for, and the line cannot be closed with an empty one
 - Hotel limit is per night. Over it, a reason is needed, and it can still be sent
-- Allowance leaves out days with a meal claimed on its own
+- Allowance leaves out days with a meal claimed on its own, and days that are in the report already
 - Driving: kilometres, doubled for there and back, times the rate, which is shown
 - Lines are sorted by date
 - Removing a line can be undone. A sent report is locked and can be taken back until it is approved
+- Pressing send with open points: the heading turns red, "Not sent yet. Sort out these 2 first", and the focus goes to the first button
 
 ## States
 
@@ -83,3 +84,11 @@ Lines become cards with name and amount on top, date and way of payment below. T
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+
+## Tested by agents, not by people
+
+- Feel: A clear list of what is missing, and one button that sends the whole trip.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 5.2 of 7
+- Easy: Every open point has its reason and the button that solves it; Three receipts from two files became lines by themselves; A sent report can be taken back with one press
+- Hard: Seven presses to finish a report with two open points; Only the sender's side is here: the approver's page is a different screen; Taking a report back asks for no reason
+- Verdict: ship

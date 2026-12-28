@@ -83,6 +83,7 @@ Months stand below each other, each with its figure, bar and gap. A press opens 
 
 ## Also consider
 
+- [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.

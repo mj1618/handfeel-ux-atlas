@@ -4,12 +4,12 @@
 Type what you want in plain words, check the proposed changes, confirm.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes.
 - Avoid when: One record and one action: a button is faster. Also when a wrong guess cannot be undone or checked at a glance.
 - Gains: Replaces filters, ticks and a bulk menu with one sentence; Shows clashes and consequences before anything happens; Works with dictation
-- Costs: Its limits cannot be seen, so people try things it cannot do; Needs a language model, checks and real undo; Reading a proposal takes longer than pressing a known button
+- Costs: Its limits cannot be seen, so people try things it cannot do; Needs a language model, checks and real undo; Asks for a confirmation even for one small thing; Reading a proposal takes longer than pressing a known button
 - Seen in: Shopify Sidekick
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html (add `?state=unsure`, `?state=not-allowed`, `?state=lost`, `?state=done`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar-phone.jpg)
@@ -25,34 +25,35 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Type a sentence, or press an example
-2. Read the proposal. Change a day in its menu or untick somebody: the list, the number and the page follow
+2. Read the proposal. Change a day in its menu or untick somebody: the list, the number and the page follow. A request that only opens something opens it at once
 3. Press the button with the number in it
 4. The proposal turns into a result with Undo, in the same place
 
 ## Behaviour
 
-- Nothing is saved or sent before the button is pressed
-- If two people fit, it asks which one and shows what tells them apart. It never picks silently
+- Nothing is saved or sent before the button is pressed. A second Enter within half a second does not press it
+- If two people fit, it asks which one and shows what tells them apart. If nobody has the name, it offers a close one and carries on with the same request. It never picks silently
+- A question such as "when is Ondine next in" opens the record. It never proposes a change
 - If a time is taken it proposes the next free one and marks the row. A closed day, and today, cannot be chosen as the new day and say why
 - Messages wait until 5:00 pm, so Undo can also take them back
 - What it may not do, it refuses with the reason and who can
 - "Edit request" removes the proposal and marks the sentence, ready to be changed
-- The demo understands a few set sentences by rules. A real product needs a language model that returns the same kinds of answer
+- The demo understands opening, booking, moving, cancelling, checking in and reminders by rules. A real product needs a language model that returns the same kinds of answer
 
 ## States
 
 - Empty: field and examples
 - Proposal to check
-- Unsure: which person is meant
+- Unsure: which person is meant, or a close name
 - Not allowed: reason, nothing to press
-- Not understood: what it can do, and examples
+- Not understood: what it can do, and examples. The sentence is selected, so typing replaces it
 - Done: what happened, with Undo
 - Everybody unticked: the button is switched off
 
 ## Keyboard
 
 - Cmd or Ctrl + K: go to the field
-- Enter: work it out. Focus then goes to the confirm button
+- Enter: work it out. Focus then goes to the confirm button, or stays in the field when nothing was understood
 - Tab: back through ticks and menus
 - Escape: drop the proposal and return to the sentence
 
@@ -73,7 +74,7 @@ The same order in one column. The two buttons share the width, days are listed o
 - The button says it again, with the number. Never only "OK" or "Apply"
 - Not understood: say what it can do. No jokes and no apologies
 - Not allowed: give the reason and the person who can
-- Field: "Ask for a change", with whole examples right under it
+- Field: "Ask in your own words", with whole examples right under it
 
 ## The same job elsewhere
 
@@ -89,3 +90,12 @@ The same order in one column. The two buttons share the width, days are listed o
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - Alternative to [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md) in Prompt boxes: A chip in the box names the record you are looking at; remove it to ask about everything.
+
+## Tested by agents, not by people
+
+- Feel: The only one that moved a whole day, and it showed every clash first. For one small thing it feels like a detour.
+- Reached 12 of 13 goals, 3.6 presses on average, ease 5.5 of 7
+- Easy: Seven appointments moved in four presses, with Undo; The page underneath shows the change before it happens; A misunderstood sentence can be typed over at once
+- Hard: Nothing shows in advance which sentences work; Every change needs reading and a confirmation
+- Still open: The demo follows rules, not a language model. How well a real one understands was not tested
+- Verdict: ship-with-caveats

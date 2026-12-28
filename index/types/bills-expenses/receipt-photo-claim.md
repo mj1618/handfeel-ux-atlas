@@ -4,12 +4,12 @@
 Photograph a receipt, check what was read, and send the claim.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who pay for something now and then with their own money, mostly away from a desk.
 - Avoid when: A trip has ten receipts that belong together, or most things are paid with a company card.
 - Gains: Done while the receipt is still in the hand; Rules are explained before sending; Says when the money comes
-- Costs: One receipt at a time; Approvers get many small claims; Bad light and crumpled paper still need typing
+- Costs: A pile goes one by one, three presses each; Approvers get many small claims; Bad light and crumpled paper still need typing
 - Seen in: Expensify, Zoho Expense
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/receipt-photo-claim.html (add `?state=photo`, `?state=reading`, `?state=rule`, `?state=unreadable`, `?state=foreign-currency`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim-phone.jpg)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The category is guessed from the shop. Changing it changes the rule at once
-- Meal with customers: names are needed, and the price per person is worked out from their number
+- Meal with customers: names are needed, and the price per person is worked out from their number. Names typed or pasted with commas become one each, and the list closes after each so the send button stays free
 - Over the limit is allowed with a reason. The approver sees the reason and decides
 - Private part: typed as an amount, taken off, and the button shows the rest
 - Foreign money: converted with the rate of the day of purchase, which is shown. The amount can be replaced with what the bank charged
@@ -90,3 +90,11 @@ This is the main form. The photo fills the width at the top, the send button sta
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - Alternative to [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+
+## Tested by agents, not by people
+
+- Feel: One look and one press while the receipt is still in the hand.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 5 of 7
+- Easy: A read receipt is sent with one press; The limit per person is worked out while names are typed; It says who has the claim and which day the money comes
+- Hard: Every further receipt is three presses, one at a time; Only for the person who claims: nobody can refuse a claim here; On a phone the date and kind of cost are under the fold
+- Verdict: ship

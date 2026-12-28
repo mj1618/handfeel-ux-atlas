@@ -87,6 +87,7 @@ Areas become folding rows with their tasks right under them, one open at a time.
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
 
 ## Tested by agents, not by people
 

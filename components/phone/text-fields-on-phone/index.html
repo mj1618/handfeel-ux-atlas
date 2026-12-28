@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form fields with the right keyboard on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tfp { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); overflow: hidden; }
+  .tfp button { border: 0; background: none; color: inherit; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .tfp [hidden] { display: none !important; }
+  .tfp-nav { flex: none; display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; height: 60px; padding: 0 8px; }
+  .tfp-nav h1 { margin: 0; font-size: 17px; font-weight: 650; text-align: center; }
+  .tfp-nav button { height: 44px; padding: 0 8px; font-size: 17px; color: var(--accent); text-align: left; border-radius: 10px; } .tfp-nav #tfp-save { text-align: right; font-weight: 700; }
+  .tfp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 16px; }
+  .tfp-form { background: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--border); }
+  .tfp-row { position: relative; min-height: 66px; cursor: text; } .tfp-row + .tfp-row { border-top: 1px solid var(--border); }
+  .tfp-row label { position: absolute; left: 16px; top: 9px; pointer-events: none; font-size: 13px; line-height: 18px; color: var(--text-muted); } .tfp-row.is-on label { color: var(--accent); font-weight: 650; }
+  .tfp-row.is-on { box-shadow: inset 4px 0 0 var(--accent); } .tfp-row:first-child { border-radius: 14px 14px 0 0; } .tfp-row:last-child { border-radius: 0 0 14px 14px; }
+  .tfp textarea { display: block; width: 100%; padding: 30px 50px 11px 16px; margin: 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; font-size: 18px; line-height: 25px; height: 66px; overflow-wrap: anywhere; caret-color: var(--accent); }
+  .tfp-row p { display: flex; gap: 6px; margin: -5px 14px 0 16px; padding-bottom: 11px; font-size: 14px; line-height: 19px; color: var(--bad); font-weight: 600; } .tfp-row p svg { flex: none; margin-top: 2px; }
+  .tfp-row .tfp-x { position: absolute; right: 3px; top: 11px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-muted); border-radius: 22px; }
+  .tfp-msg { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); font-size: 15px; font-weight: 600; }
+  .tfp-back { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; padding: 2px 6px 2px 14px; min-height: 48px; border-radius: 12px; background: var(--surface-2); font-size: 15px; } .tfp .tfp-back button { min-height: 44px; padding: 0 10px; font-weight: 700; color: var(--accent); }
+
+  .tfp-kb { flex: none; background: var(--surface-2); border-top: 1px solid var(--border); padding-bottom: 14px; }
+  .tfp-bar { display: flex; align-items: center; height: 50px; padding: 0 4px 0 8px; touch-action: none; }
+  .tfp-sug { flex: 1; min-width: 0; display: flex; gap: 6px; } .tfp .tfp-sug button { min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; background: var(--surface); font-size: 15px; line-height: 18px; font-weight: 650; text-align: left; } .tfp-sug span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tfp-sug small { display: block; font-size: 12px; line-height: 15px; font-weight: 500; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tfp .tfp-hide { flex: none; width: 48px; height: 44px; display: grid; place-items: center; color: var(--text-muted); }
+  .tfp-keys { padding: 0 3px; } .tfp-line { display: flex; justify-content: center; }
+  /* The button is the whole cell, so there is no dead gap between two keys. */
+  .tfp .tfp-k { flex: 0 1 10%; height: 54px; padding: 5px 3px; } .tfp-k > span { display: grid; place-items: center; height: 100%; border-radius: 7px; background: var(--surface); box-shadow: 0 1px 0 color-mix(in oklab, var(--text) 28%, transparent); font-size: 23px; line-height: 1; }
+  .tfp-k.is-side { flex: 0 0 15%; } .tfp-k.is-side > span, .tfp-k.is-word > span { font-size: 16px; font-weight: 550; } .tfp-k.is-space { flex: 1 1 auto; } .tfp-k.is-go { flex: 0 0 25%; } .tfp-k.is-go > span { background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; }
+  .tfp-k.is-held > span, .tfp-k:active > span { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .tfp-k.is-go:active > span { background: color-mix(in oklab, var(--accent) 80%, var(--text)); } .tfp-k.is-lit > span { background: var(--text); color: var(--bg); }
+  .tfp-keys.is-num .tfp-k:not(.is-go):not(.is-side) { flex: 0 0 33.33%; } .tfp-keys.is-num .tfp-k > span { font-size: 26px; font-weight: 500; } .tfp-keys.is-num .tfp-k.is-go { flex: 1; } .tfp-keys.is-num .tfp-k.is-go > span { font-size: 17px; font-weight: 700; }
+
+  .tfp-done { text-align: center; padding: 60px 12px 24px; } .tfp-done svg { color: var(--good); } .tfp-done h2 { margin: 12px 0 6px; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; } .tfp-done p { margin: 0; color: var(--text-muted); font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+  .tfp-two { display: grid; gap: 10px; margin-top: 28px; } .tfp .tfp-two button { height: 52px; border-radius: 14px; font-size: 17px; font-weight: 700; background: var(--accent); color: var(--on-accent); } .tfp .tfp-two button + button { background: var(--surface-2); color: var(--text); }
+</style>
+
+<main class="tfp">
+  <div class="tfp-nav"><button type="button" id="tfp-cancel">Cancel</button><h1 id="tfp-title">New customer</h1><button type="button" id="tfp-save">Save</button></div>
+  <div class="tfp-body" id="tfp-body">
+    <div class="tfp-back" id="tfp-back" hidden><span></span><button type="button">Bring back</button></div>
+    <p class="tfp-msg" id="tfp-msg" role="alert" hidden></p>
+    <form class="tfp-form" id="tfp-form" autocomplete="on"></form>
+    <div class="tfp-done" id="tfp-done" hidden></div>
+  </div>
+  <div class="tfp-kb" id="tfp-kb"><div class="tfp-bar" id="tfp-bar"><div class="tfp-sug" id="tfp-sug"></div><button type="button" class="tfp-hide" id="tfp-hide" aria-label="Hide keyboard"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2" width="22" height="13" rx="3"/><path d="M8 7h.01M12 7h.01M16 7h.01M20 7h.01M9 11h10M11 20l3 3 3-3"/></svg></button></div><div class="tfp-keys" id="tfp-keys"></div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tfp-' + id), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  /* kb: which keyboard the field brings up. cap: when the next letter is a capital. */
+  const F = [
+    { k: 'name', label: 'Name (required)', kb: 'abc', cap: 'words', ac: 'name' },
+    { k: 'company', label: 'Company', kb: 'abc', cap: 'words', ac: 'organization' },
+    { k: 'email', label: 'Email', kb: 'mail', ac: 'email' },
+    { k: 'phone', label: 'Mobile', kb: 'num', ac: 'tel' },
+    { k: 'note', label: 'Note', kb: 'abc', cap: 'sentences', multi: true, ac: 'off' },
+  ];
+  const PEOPLE = [['Priya Raman', 'Northgate Dental', 'priya@northgatedental.example', '0412 555 019'], ['Marcus Oyelaran', 'Harlow & Webb Architects', 'marcus@harlowwebb.example', '0413 555 072'], ['Anna Keller', 'Keller Studio', 'anna@keller.example', '0491 555 106']];
+  const SITES = { 'Northgate Dental': 'northgatedental.example', 'Harlow & Webb Architects': 'harlowwebb.example', 'Keller Studio': 'keller.example' };
+  const X = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m7 7 6 6M13 7l-6 6" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const BAD = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M8 4v5M8 11.8v.1" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>';
+  const SHIFT = '<svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 2.5 10.5H7V17h8v-6.5h4.500z"/></svg>';
+  const DEL = '<svg width="25" height="20" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8zM13 8l6 6M19 8l-6 6"/></svg>';
+  $('form').innerHTML = F.map((f) => `<div class="tfp-row" data-k="${f.k}"><label for="tfp-${f.k}">${f.label}</label><textarea id="tfp-${f.k}" name="${f.k}" rows="1" inputmode="none" autocomplete="${f.ac}" spellcheck="false" autocapitalize="off" aria-describedby="tfp-e-${f.k}"></textarea><button type="button" class="tfp-x" tabindex="-1" aria-label="Clear ${f.label.split(' ')[0].toLowerCase()}" hidden>${X}</button><p id="tfp-e-${f.k}" hidden></p></div>`).join('');
+
+  const el = (k) => $(k), row = (k) => $('form').querySelector(`[data-k=${k}]`), at = (k) => F.findIndex((f) => f.k === k);
+  let on = null, shift = false, page = 'abc', errors = {}, busy = false, before = null, saved = false, guard = 0;
+
+  const RULES = {
+    name: (v) => v ? '' : 'Type a name, so that you can find this customer again.',
+    email: (v) => !v ? '' : !v.includes('@') ? 'The @ is missing, as in anna@keller.example.' : /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : `Check the part after the @. It should end in something like .com.`,
+    phone: (v) => { const n = v.replace(/\D/g, '').length; return !v ? '' : n < 8 ? `This number has only ${n} digit${n === 1 ? '' : 's'}. Check that none is missing.` : n > 15 ? 'This number is too long. Check it.' : ''; },
+  };
+  const tidy = { phone: (v) => { const d = v.replace(/[^\d+]/g, ''); return /^04\d{8}$/.test(d) ? d.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') : v.trim(); }, email: (v) => v.replace(/\s/g, ''), name: (v) => v.trim(), company: (v) => v.trim() };
+  function setError(k, text, speak) {
+    errors[k] = text; const p = $('e-' + k); p.hidden = !text; p.innerHTML = text ? BAD + `<span>${text}</span>` : ''; text ? el(k).setAttribute('aria-invalid', 'true') : el(k).removeAttribute('aria-invalid');
+    if (text && speak) hf.announce(text);
+  }
+  const check = (k, speak) => { if (RULES[k]) setError(k, RULES[k](el(k).value.trim()), speak); return !errors[k]; };
+  const fit = (k) => { const t = el(k); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  function put(k, v) { el(k).value = v; fit(k); if (errors[k]) check(k); }
+
+  /* ---- Keyboard ---- */
+  const key = (t, o = {}) => `<button type="button" tabindex="-1" class="tfp-k ${o.c || ''}" data-key="${esc(o.k || t)}"${o.l ? ` aria-label="${o.l}"` : ''}><span>${t}</span></button>`;
+  const line = (...x) => `<div class="tfp-line">${x.join('')}</div>`, letters = (s) => [...s].map((c) => key(esc(shift ? c.toUpperCase() : c), { k: c })).join('');
+  function drawKeys() {
+    if (!on) return; const f = F[at(on)], go = f.multi ? 'Return' : 'Next';
+    const goKey = key(go, { k: 'go', c: 'is-go' }), del = key(DEL, { k: 'del', c: 'is-side', l: 'Delete' });
+    $('keys').classList.toggle('is-num', f.kb === 'num');
+    if (f.kb === 'num') $('keys').innerHTML = ['123', '456', '789'].map((r) => line([...r].map((c) => key(c)).join(''))).join('') + line(key('+'), key('0'), key(DEL, { k: 'del', l: 'Delete' })) + line(goKey);
+    else {
+      const top = page === 'abc' ? line(letters('qwertyuiop')) + line(letters('asdfghjkl')) + line(f.cap ? key(SHIFT, { k: 'shift', c: 'is-side ' + (shift ? 'is-lit' : ''), l: shift ? 'Capitals on' : 'Capitals off' }) : key('_', { c: 'is-side' }), letters('zxcvbnm'), del)
+        : line(letters('1234567890')) + line(letters('-/:;()&@"')) + line(letters('.,?!\'+_#'), del);
+      $('keys').innerHTML = top + line(key(page === 'abc' ? '123' : 'abc', { k: 'page', c: 'is-side' }), f.kb === 'mail' ? key('@') : '', key('space', { k: 'space', c: 'is-space is-word' }), f.kb === 'mail' ? key('.') : '', goKey);
+    }
+  }
+  function autoShift() {
+    const f = F[at(on)], t = el(on), left = t.value.slice(0, t.selectionStart); const want = !!f.cap && (f.cap === 'words' ? /(^|[\s-])$/.test(left) : /(^|[.!?]\s+|\n)$/.test(left));
+    if (want !== shift) { shift = want; if (page === 'abc') drawKeys(); }
+  }
+  /* Above the keys: only what saves typing in this field. */
+  function drawSug() {
+    const chips = [], v = on && el(on).value.trim().toLowerCase();
+    if (before && before.why === 'fill' && on === 'name') chips.push(['undo', 'Undo filling in', '']);
+    else if (on === 'name' && v.length > 1) { const p = PEOPLE.find((x) => x[0].toLowerCase().startsWith(v)); if (p) chips.push(['fill:' + p[0], p[0], 'From your contacts, fills in all']); }
+    if (on === 'company' && v) Object.keys(SITES).filter((c) => c.toLowerCase().startsWith(v) && c.toLowerCase() !== v).slice(0, 2).forEach((c) => chips.push(['set:' + c, c, 'Customer already']));
+    if (on === 'email' && v) { const s = SITES[el('company').value.trim()], [a, b] = v.split('@'); if (s && a && s.startsWith(b || '') && b !== s) chips.push(['set:' + a + '@' + s, '@' + s, 'As others at this company']); }
+    $('sug').innerHTML = chips.map(([a, t, s]) => `<button type="button" tabindex="-1" data-a="${esc(a)}"><span>${esc(t)}</span>${s ? `<small>${s}</small>` : ''}</button>`).join('');
+  }
+  function show(k) {
+    if (on && on !== k) leave(on); on = k; page = 'abc'; shift = false; $('kb').hidden = false;
+    for (const f of F) row(f.k).classList.toggle('is-on', f.k === k); clears();
+    drawKeys(); autoShift(); drawSug(); row(k).scrollIntoView({ block: 'nearest' });
+  }
+  const clears = () => F.forEach((f) => { row(f.k).querySelector('.tfp-x').hidden = !(f.k === on && el(f.k).value); });
+  function leave(k) { if (tidy[k]) put(k, tidy[k](el(k).value)); if (k !== 'name') check(k, true); if (before && before.why === 'fill' && k === 'name') before = null; }
+  function hide() { if (!on) return; const k = on; leave(k); on = null; row(k).classList.remove('is-on'); clears(); $('kb').hidden = true; el(k).blur(); }
+  function changed() { const k = on; if (!k) return; fit(k); if (errors[k]) check(k); if (before && before.why === 'cancel') { before = null; $('back').hidden = true; } clears(); autoShift(); drawSug(); }
+  function insert(text) { const t = el(on); t.setRangeText(text, t.selectionStart, t.selectionEnd, 'end'); changed(); }
+  function erase() { const t = el(on); let a = t.selectionStart, b = t.selectionEnd; if (a === b) { if (!a) return; a -= [...t.value.slice(0, a)].pop().length; } t.setRangeText('', a, b, 'end'); changed(); }
+  function next() { const i = at(on); F[i + 1] && go(F[i + 1].k); }
+  function go(k) { if (hf.preview) return show(k); const t = el(k); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); if (on !== k) show(k); }
+  function press(k) {
+    if (k === 'go') return F[at(on)].multi ? insert('\n') : next(); if (k === 'del') return erase(); if (k === 'space') return insert(' ');
+    if (k === 'page') { page = page === 'abc' ? '123' : 'abc'; return drawKeys(); } if (k === 'shift') { shift = !shift; return drawKeys(); }
+    insert(shift && page === 'abc' ? k.toUpperCase() : k);
+  }
+  let hold; const stopHold = () => clearTimeout(hold);
+  $('kb').addEventListener('mousedown', (e) => e.preventDefault()); // the field keeps the focus and its caret
+  $('keys').addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b || e.button) return; const k = b.dataset.key; press(k); if (k === 'del') { const again = () => { erase(); hold = setTimeout(again, 70); }; hold = setTimeout(again, 450); } });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, stopHold);
+  $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && e.detail === 0) press(b.dataset.key); }); // a screen reader clicks without a pointer
+  $('sug').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const [a, v] = b.dataset.a.split(/:(.*)/s);
+    if (a === 'set') { put(on, v); el(on).setSelectionRange(v.length, v.length); return changed(); }
+    if (a === 'fill') { const p = PEOPLE.find((x) => x[0] === v); before = { why: 'fill', v: values() }; ['name', 'company', 'email', 'phone'].forEach((k, i) => put(k, p[i])); hf.announce(`Filled in ${v} from your contacts`); return changed(); }
+    if (a === 'undo') { F.forEach((f) => put(f.k, before.v[f.k])); before = null; hf.announce('Taken out again'); changed(); }
+  });
+  $('hide').onclick = hide; let y0 = null; $('bar').addEventListener('pointerdown', (e) => { y0 = e.clientY; }); addEventListener('pointerup', (e) => { if (y0 !== null && e.clientY - y0 > 36) hide(); y0 = null; });
+
+  /* ---- Fields ---- */
+  const values = () => Object.fromEntries(F.map((f) => [f.k, el(f.k).value]));
+  for (const f of F) {
+    const t = el(f.k); t.addEventListener('focus', () => { if (on !== f.k) show(f.k); }); t.addEventListener('click', () => { if (on !== f.k) show(f.k); });
+    t.addEventListener('input', () => { if (!f.multi && /\n/.test(t.value)) t.value = t.value.replace(/\s*\n\s*/g, ' '); on === f.k ? changed() : fit(f.k); });
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !f.multi) { e.preventDefault(); if (!e.isComposing) next(); } if (e.key === 'Escape') hide(); });
+  }
+  document.addEventListener('selectionchange', () => { if (on && document.activeElement === el(on)) autoShift(); });
+  $('form').addEventListener('click', (e) => { const r = e.target.closest('.tfp-row'); if (!r) return; if (e.target.closest('.tfp-x')) { put(r.dataset.k, ''); go(r.dataset.k); return changed(); } if (e.target.tagName !== 'TEXTAREA') go(r.dataset.k); });
+  $('form').addEventListener('mousedown', (e) => { if (e.target.closest('.tfp-x')) e.preventDefault(); });
+  $('form').onsubmit = (e) => e.preventDefault();
+
+  function save() {
+    if (busy || saved || performance.now() < guard) return; before = null; $('back').hidden = true; $('msg').hidden = true;
+    if (on && tidy[on]) put(on, tidy[on](el(on).value));
+    const wrong = F.filter((f) => !check(f.k)); if (wrong.length) { hf.announce(errors[wrong[0].k]); return go(wrong[0].k); }
+    busy = true; $('save').textContent = 'Saving…'; $('save').setAttribute('aria-disabled', 'true'); hide(); F.forEach((f) => { el(f.k).readOnly = true; });
+    setTimeout(() => {
+      busy = false; $('save').textContent = 'Save'; $('save').removeAttribute('aria-disabled'); F.forEach((f) => { el(f.k).readOnly = false; });
+      if (!navigator.onLine || /\boffline\b/i.test(el('note').value)) { $('msg').hidden = false; $('msg').textContent = 'You are offline, so this is not saved yet. Everything you typed is still here. Press Save to try again.'; $('body').scrollTop = 0; return; }
+      if (el('email').value.trim().toLowerCase() === 'anna@keller.example') { setError('email', 'Anna Keller already has this address. Use another one, or leave it empty.', true); return go('email'); }
+      finish();
+    }, 900);
+  }
+  function finish() {
+    saved = true; guard = performance.now() + 500; const v = values(); $('form').hidden = true; $('done').hidden = false; for (const b of ['save', 'cancel']) $(b).style.visibility = 'hidden'; $('title').textContent = '';
+    $('done').innerHTML = `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.500 3 3 6-6.500"/></svg><h2 tabindex="-1">${esc(v.name)} saved</h2><p>${['company', 'email', 'phone'].map((k) => v[k]).filter(Boolean).map(esc).join('<br>')}</p><div class="tfp-two"><button type="button" data-a="new">Add another customer</button><button type="button" data-a="edit">Change something</button></div>`;
+    $('done').querySelector('h2').focus({ preventScroll: true }); hf.announce(`${v.name} saved`);
+  }
+  function open(empty) { saved = false; $('form').hidden = false; $('done').hidden = true; for (const b of ['save', 'cancel']) $(b).style.visibility = ''; $('title').textContent = empty ? 'New customer' : 'Change customer'; if (empty) F.forEach((f) => { put(f.k, ''); setError(f.k, ''); }); go('name'); }
+  $('done').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && performance.now() > guard) open(b.dataset.a === 'new'); });
+  $('save').onclick = save;
+  $('cancel').onclick = () => {
+    if (busy) return; const v = values(); hide(); F.forEach((f) => { put(f.k, ''); setError(f.k, ''); }); $('msg').hidden = true;
+    if (Object.values(v).some(Boolean)) { before = { why: 'cancel', v }; $('back').hidden = false; $('back').firstChild.textContent = 'Not saved, and emptied'; hf.announce('Not saved. You can bring it back.'); }
+  };
+  $('back').querySelector('button').onclick = () => { F.forEach((f) => put(f.k, before.v[f.k])); before = null; $('back').hidden = true; go('name'); };
+
+  if (!hf.preview) go('name');
+  else {
+    put('name', 'Priya Raman'); put('company', 'Northgate Dental'); show('email');
+    const word = 'priya'; let i = 5, wait = 6; put('email', word); drawSug();
+    setInterval(() => { if (hf.paused || hf.reducedMotion) return; if (wait-- > 0) return; const full = 'priya@northgatedental.example', cur = el('email').value;
+      if (cur === full) { put('email', ''); i = 0; } else if (i < 5) { i++; put('email', word.slice(0, i)); const k = $('keys').querySelector(`[data-key="${word[i - 1]}"]`); k.classList.add('is-held'); setTimeout(() => k.classList.remove('is-held'), 180); if (i === 5) wait = 6; } else { put('email', full); wait = 7; }
+      drawSug(); }, 280);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

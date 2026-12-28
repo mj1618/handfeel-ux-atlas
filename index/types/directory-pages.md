@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people know what kind of thing they need, but no names, and there are more than about 60 entries: **Category directory** (`category-directory`). One press gives a list with a day and a price on every row, and an empty category still says who to ask. It is the safe default.
-- If people compare on facts such as price, place and date, and every entry has those facts: **Filterable directory list** (`filterable-directory-list`). In the test four filters turned 1,800 entries into 9, all near, cheap and well reviewed. No other layout can combine limits.
+- If people compare on facts such as price, place and date, and every entry has those facts: **Filterable directory list** (`filterable-directory-list`). In the test five choices turned 1,800 entries into 4, all near, cheap, free this week and well reviewed. No other layout can combine limits.
 - If people come for ideas, and somebody on your team can choose new picks every week: **Curated collections directory** (`curated-collections-directory`). When the theme is right, one press is enough. When it is not, people scroll past everything to the categories, so keep those on the page.
 - If the choice is costly or urgent, and most people make it once: **Matching questionnaire directory** (`matching-questionnaire-directory`). Four presses gave three names with a phone number, a reason and a drawback each. No list had to be read.
 - If people come with a name: members, clinics, suppliers, terms: **A to Z directory** (`a-to-z-directory`). It shows former names beside the new ones, and nobody has to learn your categories. Without a name it is guesswork: open one, go back, open the next.

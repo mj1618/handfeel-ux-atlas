@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Plainbook, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  body { background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .plainbtn { border: 0; background: none; padding: 2px 0; font: inherit; cursor: pointer; text-align: left; }
+
+  /* Left: the way ahead, with what was answered. Right: one question */
+  .flow { display: grid; grid-template-columns: minmax(280px, 34%) minmax(0, 1fr); min-height: 100dvh; }
+  .rail { display: flex; flex-direction: column; gap: var(--sp-10); padding: var(--sp-10) var(--sp-8); background: var(--bg); border-right: 1px solid var(--line); min-width: 0; }
+  .rail > .fine { margin-top: auto; max-width: 280px; }
+  .way { margin: 0; padding: 0; list-style: none; display: grid; }
+  .way li { position: relative; min-width: 0; color: var(--text-muted); }
+  .way li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 38px; bottom: -2px; width: 2px; background: var(--line); }
+  .way li.is-done:not(:last-child)::before { background: var(--primary); }
+  .way li > * { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; width: 100%; min-height: 76px; align-items: start; align-content: start; padding: 4px 0 20px; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
+  .way button { cursor: pointer; border-radius: var(--r-md); } .way button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .way b { display: block; line-height: 28px; font-weight: var(--fw-medium); } .way small { display: block; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; }
+  .dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-field); background: var(--surface); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .way [aria-current] b { color: var(--text); font-weight: var(--fw-strong); } .way [aria-current] .dot { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .way .is-done b { color: var(--text); } .way .is-done:not([aria-current]) .dot { border-color: var(--primary); color: var(--accent); }
+
+  .ask { width: min(400px, calc(100% - 40px)); margin: 0 auto; padding: max(48px, calc(50dvh - 280px)) 0 var(--sp-10); display: grid; align-content: start; min-width: 0; }
+  .ask form, .ask section { display: grid; gap: var(--sp-5); min-width: 0; }
+  .count { margin-bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; gap: var(--sp-2); padding-top: var(--sp-1); } .acts > .ui-btn--primary { flex: 1; }
+  .chosen { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 4px 6px 4px 12px; border-radius: var(--r-md); background: var(--bg); } .chosen > span { flex: 1; min-width: 0; } .chosen > .ui-icon { color: var(--good); }
+  .meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .meter i { height: 4px; border-radius: 2px; background: var(--surface-2); }
+  .meter[data-level="1"] i:nth-child(1) { background: var(--bad); } .meter[data-level="2"] i:nth-child(-n + 2), .meter[data-level="3"] i { background: var(--good); }
+  #pw-say b { color: var(--text); font-weight: var(--fw-medium); } #pw-say.is-bad, #pw-say.is-bad b { color: var(--bad); }
+  #pw-say.is-bad { display: flex; gap: 6px; } #pw-say .ui-icon { flex: none; margin-top: 1px; }
+  .plans .ui-choice { align-items: start; } .plans .ui-choice__text { flex: 1; min-width: 0; } .plans .price { flex: none; text-align: right; } .plans .price small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  [hidden] { display: none !important; }
+
+  /* Inside */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .confirm > .ui-icon { color: var(--text-muted); } .confirm > p { flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+  .tasks { border-top: 1px solid var(--line); }
+  .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .task small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .task b { font-weight: var(--fw-medium); } .task > :last-child { justify-self: end; text-align: right; }
+
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .rail { gap: var(--sp-5); padding: var(--sp-5) 20px 0; background: none; border: 0; } .rail > .fine { display: none; }
+    /* Three parts of one bar, each with its name: done, now, still to come */
+    .way { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+    .way li::before { display: none; } .way small, .dot { display: none; }
+    .way li > * { display: flex; align-items: start; min-height: 44px; padding: 8px 0; border-top: 3px solid var(--line); border-radius: 0; } .way li.is-done > * , .way [aria-current] > * { border-top-color: var(--primary); }
+    .way b { font-size: var(--fs-13); line-height: 20px; }
+    .ask { padding: var(--sp-6) 0 var(--sp-8); }
+    /* The words under the password go from two lines to one. Keep the button still */
+    #pw-say { min-height: 36px; }
+    .ask .ui-btn--ghost.foot { justify-self: start; }
+  }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } .confirm { padding: 12px 14px 8px; align-items: start; } .confirm > p { flex: 1 1 0; } .confirm > .ui-row { flex-basis: 100%; padding-left: 32px; gap: var(--sp-5); } .plainbtn { padding: 12px 0; margin: -10px 0; } }
+</style>
+</head>
+<body>
+<div class="flow" id="flow">
+  <div class="rail">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div>
+    <nav aria-label="Steps" id="nav"><ol class="way" id="way"></ol></nav>
+    <p class="fine" id="rail-note"></p>
+  </div>
+  <main class="ask">
+    <form data-step="0" novalidate hidden>
+      <header><p class="count">Step 1 of 3</p><h1 tabindex="-1" id="acc-t">Create your account</h1><p class="lead" id="acc-l">Send invoices and see who has paid. Free for 30 days, no card needed.</p></header>
+      <div class="ui-field"><label class="ui-label" for="email">Work email</label><input class="ui-input" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="ui-error" id="email-e" hidden></p></div>
+      <div class="ui-field" id="pw-new"><label class="ui-label" for="pw">Create a password</label>
+        <div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pw-say"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div>
+        <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i></div><p class="ui-help" id="pw-say"></p></div>
+      <div class="chosen" id="pw-old" hidden><i data-ui-icon="check"></i><span>Password chosen</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="pw-change">Change</button></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg"><span>Next: your company</span></button></div>
+      <p class="fine" data-new>By going on you agree to the <button class="plainbtn ui-link" type="button" data-ui-dialog="rules">terms</button>.</p>
+      <p class="fine" data-new>Already have an account? <button class="plainbtn ui-link" type="button" id="to-signin">Sign in</button></p>
+    </form>
+
+    <form data-step="1" novalidate hidden>
+      <header><p class="count">Step 2 of 3</p><h1 tabindex="-1">What is your company called?</h1><p class="lead">The name goes at the top of your invoices.</p></header>
+      <div class="ui-field"><label class="ui-label" for="company">Company name</label><input class="ui-input" id="company" autocomplete="organization" aria-describedby="company-h company-e"><p class="ui-help" id="company-h">Working for yourself? Your own name is fine.</p><p class="ui-error" id="company-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="country">Country</label><span class="ui-select"><select id="country" autocomplete="country-name" aria-describedby="country-h"></select></span><p class="ui-help" id="country-h"></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-prev>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg"><span>Next: choose a plan</span></button></div>
+      <p class="fine">Do colleagues use Plainbook already? Ask them for an invitation, so you share the same invoices.</p>
+    </form>
+
+    <form data-step="2" novalidate hidden>
+      <div class="ui-alert ui-alert--info" id="back-again" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Welcome back</p><p>We kept your answers. This is the last step.</p></div></div>
+      <header><p class="count">Step 3 of 3</p><h1 tabindex="-1" id="plan-t">Choose a plan</h1><p class="lead">You pay nothing until Wednesday 27 January, and you can change the plan at any time.</p></header>
+      <div class="ui-choices ui-choices--list plans" role="radiogroup" aria-labelledby="plan-t" id="plans"></div>
+      <div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-prev>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg"><span>Start free trial</span></button></div>
+      <p class="fine">No card now. If you do nothing, the account turns read-only on 27 January.</p>
+    </form>
+
+    <form id="signin" novalidate hidden>
+      <header><h1 tabindex="-1" id="si-t">You already have an account</h1><p class="lead">Sign in to get to your own invoices.</p></header>
+      <div class="ui-field"><label class="ui-label" for="si-mail">Email</label><input class="ui-input" id="si-mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="si-mail-e"><p class="ui-error" id="si-mail-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="old">Your password</label><div class="ui-control"><input class="ui-input" id="old" type="password" autocomplete="current-password" aria-describedby="old-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="old" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="old-e" hidden></p></div>
+      <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block"><span>Sign in</span></button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="send-link"><span>Email me a link instead</span></button><p class="fine" id="link-sent" role="status"></p></div>
+      <button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="si-back">Create a new account instead</button>
+    </form>
+  </main>
+</div>
+
+<div id="inside" hidden>
+  <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="me" data-ui-align="end" aria-label="Your account"><i data-ui-icon="user"></i></button></header>
+  <main class="ui-page ui-page--narrow">
+    <div class="confirm" id="confirm"><i data-ui-icon="mail"></i><p>We sent a link to <b id="sent-to"></b>. Open it by Monday 4 January to keep your account.</p><span class="ui-row"><button class="ui-btn ui-btn--link ui-btn--sm" id="again">Send again</button><button class="ui-btn ui-btn--link ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></span></div>
+    <div><h1 tabindex="-1" id="in-t"></h1><p class="lead" id="in-l"></p></div>
+    <div class="tasks" id="list"></div>
+  </main>
+</div>
+
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<div class="ui-popover" id="fixmail" popover aria-label="Change your email"><form class="ui-stack" id="fix" style="width:264px" novalidate><div class="ui-field"><label class="ui-label" for="mail3">Send it to</label><input class="ui-input" id="mail3" type="email" autocapitalize="none" spellcheck="false" aria-describedby="mail3-e"><p class="ui-error" id="mail3-e" hidden></p></div><button class="ui-btn ui-btn--primary">Send the link here</button></form></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="named" aria-labelledby="named-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="named-t">Who is your first customer?</h2></div>
+  <form id="nameform" novalidate><div class="ui-dialog__body"><p>A name is enough for now.</p><div class="ui-field"><label class="ui-label" for="cust">Customer name</label><input class="ui-input" id="cust" aria-describedby="cust-e"><p class="ui-error" id="cust-e" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Add customer</button></div></form></dialog>
+<dialog class="ui-dialog" id="rules" aria-labelledby="rules-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rules-t">Terms, in short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>The first 30 days are free. After that you pay for the plan you chose, or your account turns read-only. We never charge without asking.</p><p>Your books are yours. You can take them with you as a spreadsheet, or have them deleted, whenever you like.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Back to sign-up</button></div></dialog>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  const KNOWN = { 'emma@walsh.example': 'Emma', 'daniel@brightside.example': 'Daniel' };
+  const PLACES = {
+    'Australia': ['Invoices in Australian dollars, with 10% GST.', '$', 15, 35, 65], 'New Zealand': ['Invoices in New Zealand dollars, with 15% GST.', '$', 16, 38, 70],
+    'United Kingdom': ['Invoices in pounds, with 20% VAT.', '£', 8, 18, 34], 'United States': ['Invoices in US dollars. You add sales tax yourself.', '$', 10, 24, 45], 'Another country': ['Invoices in US dollars to begin with. Change it in the settings.', '$', 10, 24, 45] };
+  const PLANS = [['Solo', '1 person, 20 invoices a month'], ['Team', 'Up to 5 people, any number of invoices'], ['Business', 'Any number of people, approvals and several companies']];
+  const me = { email: '', company: '', country: 'Australia', plan: 'Solo', hasPw: false, made: false, reached: 0 };
+  let at = 0, view = 'steps', moved = -1e3;
+
+  /* ---- fields ---- */
+  const fail = (f, text) => { const e = id(`${f}-e`); id(f).setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>`; e.hidden = false; const h = id(`${f}-h`); if (h) h.hidden = true; return false; };
+  const clear = (f) => { id(f).removeAttribute('aria-invalid'); id(`${f}-e`).hidden = true; const h = id(`${f}-h`); if (h) h.hidden = false; return true; };
+  const mailWrong = (v) => !v ? 'Type your email.' : !v.includes('@') ? 'An email has an @ in it.' : !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
+  const checkMail = (f) => { const w = mailWrong(id(f).value.trim()); return w ? fail(f, w) : clear(f); };
+  const mailHtml = (m) => esc(m).replace('@', '<wbr>@');
+  const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+  for (const f of ['email', 'company', 'si-mail', 'old', 'mail3', 'cust']) id(f).addEventListener('input', () => { if (id(f).getAttribute('aria-invalid')) clear(f); });
+  /* Leaving the field can add a line under it. Keep the button where it is until the press is over */
+  document.querySelectorAll('[data-step] .ui-btn--primary').forEach((b) => b.addEventListener('mousedown', (e) => e.preventDefault()));
+  id('email').addEventListener('change', () => id('email').value.trim() && checkMail('email'));
+
+  /* The password is judged by what somebody would try first */
+  function judge(pw, mail) {
+    if (!pw) return { level: 0 }; let rest = pw.toLowerCase(); const found = [];
+    const take = (re, label) => { const next = rest.replace(re, ' '); if (next !== rest) { rest = next; found.push(label); } };
+    take(/plain\s?book|invoice/g, 'the name of this product');
+    for (const part of mail.toLowerCase().split(/[^a-z]+/).filter((p) => p.length > 3 && p !== 'example')) take(new RegExp(part, 'g'), 'your email address');
+    take(/passw[o0]rd|qwerty|letmein|welcome|iloveyou|abc123|12345\d*/g, 'a password everybody knows'); take(/(19|20)\d\d/g, 'a year');
+    const why = [...new Set(found)], left = rest.replace(/\s/g, '').length + why.length;
+    if (pw.length < 10) return { level: 1, short: 10 - pw.length };
+    if (new Set(rest.replace(/\s/g, '')).size < 4 && !why.length) return { level: 1, why: ['the same key over and over'] };
+    return left < 8 ? { level: 1, why } : { level: left < 15 ? 2 : 3 };
+  }
+  let sayTimer;
+  function paintPw(insist) {
+    const j = judge(id('pw').value, id('email').value), p = id('pw-say'), list = (w) => w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0];
+    id('meter').dataset.level = j.level;
+    const text = !j.level ? (insist ? 'Choose a password with at least 10 characters.' : 'At least 10 characters. Three or four words in a row work well.') : j.short ? `<b>${j.short} more ${j.short === 1 ? 'character' : 'characters'}.</b> Another word would do it.` : j.level === 1 ? `<b>Easy to guess.</b> Somebody trying to get in would start with ${list(j.why)}.` : j.level === 2 ? '<b>Good.</b> Hard to guess.' : '<b>Very good.</b> This would take years to guess.';
+    const bad = j.level === 1 && !j.short || !!insist && j.level < 2; p.classList.toggle('is-bad', bad); p.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text;
+    if (insist && bad) id('pw').setAttribute('aria-invalid', 'true'); else id('pw').removeAttribute('aria-invalid');
+    clearTimeout(sayTimer); if (id('pw').value) sayTimer = setTimeout(() => ui.say(p.textContent), 900);
+    return j.level >= 2;
+  }
+  id('pw').addEventListener('input', () => paintPw()); id('email').addEventListener('input', () => id('pw').value && paintPw());
+  const LEAD = id('acc-l').textContent;
+  function account() { id('acc-t').textContent = me.made ? 'Your account' : 'Create your account'; id('acc-l').textContent = me.made ? 'It is created. A new email gets a new link to confirm it.' : LEAD; document.querySelectorAll('[data-new]').forEach((p) => { p.hidden = me.made; }); }
+  const password = (kept) => { me.hasPw = kept; id('pw-new').hidden = kept; id('pw-old').hidden = !kept; };
+  id('pw-change').addEventListener('click', () => { password(false); id('pw').value = ''; paintPw(); id('pw').focus(); });
+
+  /* ---- company and plan ---- */
+  id('country').innerHTML = Object.keys(PLACES).map((c) => `<option>${c}</option>`).join('');
+  function place() { const p = PLACES[me.country]; id('country-h').textContent = p[0]; id('plans').innerHTML = PLANS.map(([n, d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${n}"${me.plan === n ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${d}</span></span><span class="price ui-num">${p[1]}${p[i + 2]}<small>a month</small></span></label>`).join(''); }
+  id('country').addEventListener('change', () => { me.country = id('country').value; place(); keep(); });
+  id('company').addEventListener('input', () => { me.company = id('company').value.trim(); if (!me.company) me.reached = Math.min(me.reached, 1); keep(); }); // without a name step 3 is out of reach again
+  id('plans').addEventListener('change', (e) => { me.plan = e.target.value; keep(); });
+  id('email').addEventListener('input', () => { if (!me.made) me.email = id('email').value.trim(); keep(); });
+
+  /* ---- the steps ---- */
+  const STEPS = [['Account', 'Email and password', () => me.email], ['Company', 'Name and country', () => `${me.company}, ${me.country}`], ['Plan', 'Free for 30 days', () => `${me.plan}, free until 27 January`]];
+  function rail() {
+    id('nav').hidden = view === 'signin';
+    id('way').innerHTML = STEPS.map(([t, what, said], i) => { const done = i < me.reached, now = i === at, text = `<span class="dot" aria-hidden="true">${done && !now ? ui.icon('check', 'sm') : i + 1}</span><span><b>${t}</b><small>${done && !now ? esc(said()) : what}</small></span>`;
+      return `<li class="${done ? 'is-done' : ''}"${now ? ' aria-current="step"' : ''}>${!now && i <= me.reached ? `<button type="button" data-go="${i}">${text}${done ? '<span class="ui-sr">, done. Change</span>' : ''}</button>` : `<div>${text}</div>`}</li>`; }).join('');
+    id('rail-note').textContent = view === 'signin' ? 'You need no second account. Everything is where you left it.' : me.made ? 'Stop whenever you like. Your account is saved, and signing in brings you back to this step.' : 'Three short steps. Your account is saved after the first one.';
+  }
+  const narrow = matchMedia('(max-width: 860px)');
+  function show(focusOn) {
+    document.querySelectorAll('[data-step]').forEach((f) => { f.hidden = view !== 'steps' || +f.dataset.step !== at; }); id('signin').hidden = view !== 'signin';
+    id('flow').hidden = view === 'inside'; id('inside').hidden = view !== 'inside'; account(); rail(); scrollTo(0, 0); keep(); moved = performance.now();
+    if (focusOn === null) { moved = -1e3; return; }
+    const form = view === 'steps' ? $(`[data-step="${at}"]`) : id('signin');
+    if (view === 'inside') id('in-t').focus(); else if (narrow.matches) $('h1', form).focus(); else { (view === 'signin' ? id(id('si-mail').value ? 'old' : 'si-mail') : [id('email'), id('company'), $('[name=plan]:checked')][at]).focus(); ui.say(`${view === 'steps' ? `Step ${at + 1} of 3. ` : ''}${$('h1', form).textContent}`); }
+  }
+  /* Every step is in the browser's history, so Back there does the same as Back here */
+  function go(n, how = 'pushState') { at = n; view = 'steps'; id('back-again').hidden = true; history[how]({ n }, ''); show(); }
+  addEventListener('popstate', (e) => { if (view === 'inside') return; const s = e.state ?? { n: 0 }; view = s.signin ? 'signin' : 'steps'; if (!s.signin) at = Math.min(s.n, me.reached); show(); });
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'); if (g) { const n = +g.dataset.go; if (n > at) { if (!check(at)) return; if (!at) { password(true); id('pw').value = ''; paintPw(); } } go(n); }
+    if (e.target.closest('[data-prev]')) go(at - 1);
+  });
+  function check(n) {
+    if (n === 0) { const okMail = checkMail('email'), okPw = me.hasPw || paintPw(true); const mail = id('email').value.trim().toLowerCase(); if (okMail && KNOWN[mail]) { signIn(mail, true); return false; } if (!okMail) id('email').focus(); else if (!okPw) id('pw').focus(); else me.email = mail; return okMail && okPw; }
+    if (n === 1 && !id('company').value.trim()) { fail('company', 'Type a company name, or your own.'); id('company').focus(); return false; }
+    return true;
+  }
+  document.querySelectorAll('[data-step]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault(); if (performance.now() - moved < 400) return; const b = $('.ui-btn--primary', f); if (b.getAttribute('aria-busy')) return;
+    const mail = id('email').value.trim().toLowerCase();
+    if (at === 0 && KNOWN[mail] && !mailWrong(mail)) return busy(b, 500, () => signIn(mail, true));
+    if (!check(at)) return;
+    if (at === 0) return busy(b, 600, () => { me.email = mail; me.made = true; password(true); id('pw').value = ''; paintPw(); me.reached = Math.max(1, me.reached); go(1); });
+    if (at === 1) { me.company = id('company').value.trim(); me.reached = Math.max(2, me.reached); return go(2); }
+    busy(b, 800, () => { me.reached = 3; enter(); });
+  }));
+
+  /* ---- the email has an account ---- */
+  function signIn(mail, found) { view = 'signin'; id('si-t').textContent = found ? 'You already have an account' : 'Sign in'; id('si-mail').value = mailWrong(mail) ? '' : mail; id('old').value = ''; clear('old'); clear('si-mail'); id('link-sent').textContent = ''; id('send-link').firstElementChild.textContent = 'Email me a link instead'; history.pushState({ signin: 1 }, ''); show(); }
+  id('to-signin').addEventListener('click', () => signIn(id('email').value.trim()));
+  id('si-back').addEventListener('click', () => { at = 0; go(0); id('email').focus(); id('email').select(); });
+  id('signin').addEventListener('submit', (e) => { e.preventDefault(); if (performance.now() - moved < 400) return; if (!checkMail('si-mail')) return id('si-mail').focus(); const v = id('old').value; if (v.length < 8) { fail('old', v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy($('.ui-btn--primary', id('signin')), 600, () => { me.email = id('si-mail').value.trim().toLowerCase(); enter(true); }); });
+  id('send-link').addEventListener('click', (e) => { if (!checkMail('si-mail')) return id('si-mail').focus(); busy(e.currentTarget, 600, () => { id('link-sent').textContent = `Sent to ${id('si-mail').value.trim()}. The link works once, for 30 minutes.`; id('send-link').firstElementChild.textContent = 'Send it again'; }); });
+
+  /* ---- inside ---- */
+  const MINE = [['Harbour Dental', 'INV-2046, paid', '$2,640.00'], ['Northside Cafe', 'INV-2045, sent', '$1,184.50'], ['Miller Construction', 'INV-2041, 6 days late', '$7,730.00']];
+  const TASKS = [{ name: 'Create an invoice', sub: () => `${me.company} is at the top already`, act: 'Create', done: 'INV-0001 created' }, { name: 'Add a customer', sub: () => 'Or import a list later', act: 'Add', done: 'Added' }, { name: 'Connect your bank', sub: () => 'Confirm your email first', locked: true }];
+  const draw = () => { id('list').innerHTML = me.back ? MINE.map(([n, s, a]) => `<div class="task"><div><b>${n}</b><small>${s}</small></div><span class="ui-num">${a}</span></div>`).join('') : TASKS.map((t, i) => `<div class="task"><div><b>${t.name}</b><small>${esc(t.value || t.sub())}</small></div>${t.value ? `<span class="ui-status ui-status--done ui-status--good">${t.done}</span>` : t.locked ? `<span class="ui-muted">${ui.icon('lock')}</span>` : `<button class="ui-btn ${i === TASKS.findIndex((x) => !x.value) ? 'ui-btn--primary' : ''}" data-t="${i}" aria-label="${t.act}: ${t.name}">${t.act}</button>`}</div>`).join(''); };
+  function enter(back, focusOn) {
+    view = 'inside'; me.back = !!back; me.inside = true; clearTimeout(sayTimer); id('confirm').hidden = me.back; id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; id('mail3').value = me.email;
+    id('in-t').textContent = me.back ? `Welcome back${KNOWN[me.email] ? `, ${KNOWN[me.email]}` : ''}` : `${me.company} is ready. Create your first invoice`; id('in-l').textContent = me.back ? 'Your latest invoices.' : `${me.plan} plan, free until Wednesday 27 January.`;
+    draw(); history.replaceState({ inside: 1 }, ''); show(focusOn);
+  }
+  const finish = (i, value, text) => { const t = TASKS[i]; t.value = value; draw(); ($('[data-t]') ?? id('in-t')).focus(); ui.toast(text, { action: 'Undo', onAction: () => { t.value = ''; draw(); $(`[data-t="${i}"]`)?.focus(); } }); };
+  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === '0') return finish(0, `From ${me.company}`, 'Invoice INV-0001 created'); id('cust').value = ''; clear('cust'); ui.open('named', b); id('cust').focus(); });
+  id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('cust').value.trim(); if (!v) { fail('cust', 'Type a name.'); return id('cust').focus(); } ui.close(id('named')); finish(1, v, `${v} added`); });
+  id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));
+  id('fixmail').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => id('mail3').select()); });
+  id('fix').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail('mail3')) return id('mail3').focus(); me.email = id('mail3').value.trim(); id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; keep(); ui.close(id('fixmail')); ui.toast(`Link sent to ${me.email}`); });
+  id('out').addEventListener('click', () => { Object.assign(me, { email: '', company: '', country: 'Australia', plan: 'Solo', made: false, reached: 0, back: false, inside: false }); TASKS.forEach((t) => { t.value = ''; }); fill(); password(false); clear('email'); clear('company'); paintPw(); at = 0; go(0, 'replaceState'); });
+
+  /* A quick second press lands on what the first one opened, or behind it. It must not close it again,
+     and after a change of step it must not take the focus out of the new field */
+  let opened = 0; document.addEventListener('ui:open', (e) => { if (e.target.matches('dialog')) opened = performance.now(); });
+  for (const t of ['pointerdown', 'mousedown', 'click']) window.addEventListener(t, (e) => { if ((e.detail || t === 'pointerdown') && (performance.now() - moved < 400 || performance.now() - opened < 400 && e.target.closest?.('dialog'))) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+  /* ---- start: a reload brings back the step and the answers, never the password ---- */
+  const STORE = 'plainbook-steps', state = new URLSearchParams(location.search).get('state') ?? 'company'; let ready = false;
+  function keep() { if (ready) try { sessionStorage.setItem(STORE, JSON.stringify({ me, at, view })); } catch { /* private window */ } }
+  function fill() { id('email').value = me.email; id('company').value = me.company; id('country').value = me.country; place(); }
+  document.addEventListener('DOMContentLoaded', () => {
+    let old; if (performance.getEntriesByType('navigation')[0]?.type === 'reload') try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
+    const EMMA = { email: 'emma.walsh@brightside.example', made: true, reached: 1 };
+    if (old) { Object.assign(me, old.me); at = old.at; }
+    else if (state !== 'account' && state !== 'exists') { Object.assign(me, EMMA); at = 1; if (state !== 'company') { Object.assign(me, { company: 'Brightside Studio', reached: 2 }); at = 2; } }
+    fill(); password(me.made); paintPw(); ready = true;
+    history.replaceState({ n: at }, '');
+    if (old?.view === 'inside' || !old && state === 'done') { me.reached = 3; return enter(old?.me.back, null); }
+    if (old?.view === 'signin' || !old && state === 'exists') { signIn(me.email || 'emma@walsh.example', true); id('old').blur(); return; }
+    show(null); id('back-again').hidden = !!old || state !== 'resume';
+  });
+</script>
+</body>
+</html>

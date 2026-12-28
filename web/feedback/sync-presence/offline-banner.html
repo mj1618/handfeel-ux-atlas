@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .bar { flex-wrap: nowrap; min-height: 64px; padding: 10px var(--sp-5); } .bar[hidden] { display: none; }
+  .bar .ui-alert__body { gap: 0; } .bar__next { flex: none; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .bar.is-asked { animation: asked .5s var(--ease-out); } @keyframes asked { 0%, 40% { background: color-mix(in oklab, var(--_c) 26%, var(--surface)); } }
+  .is-off .ui-check { cursor: not-allowed; }
+  .write { padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: 1px solid var(--line); } .write__end { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); margin-top: var(--sp-2); min-height: 32px; } .write__end p { flex: 1; margin: 0; }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--sp-5) var(--sp-5); margin: 0; padding: 0; list-style: none; } .forms > li { display: flex; flex-direction: column; } .forms .cap { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .forms .cap .ui-btn { margin-right: -10px; } .forms .ui-alert { flex: 1; }
+  @media (max-width: 640px) { .bar { flex-wrap: wrap; padding: 12px var(--sp-4); } .bar.ui-alert > .ui-alert__body { flex: 1 1 calc(100% - 40px) !important; } .bar__next { margin-left: 30px; flex: 1; } .bar > [aria-busy] { margin-left: auto; } .write { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win" id="win">
+    <section class="ui-alert ui-alert--banner bar" id="bar" aria-label="Connection" hidden><span id="b-icon" style="display:contents"></span><div class="ui-alert__body"><p class="ui-alert__title" id="b-title" tabindex="-1" style="outline:0"></p><p id="b-text"></p></div><span class="bar__next" id="b-next" aria-hidden="true"></span><button class="ui-btn ui-btn--sm" type="button" id="b-try">Try now</button></section>
+    <div class="win__head"><h1>Geelong store opening</h1><button class="ui-btn" type="button" id="add">Add task</button></div>
+    <ul class="ui-list tasks" id="list"></ul>
+    <div class="write"><label class="ui-label" for="note">Comment</label><textarea class="ui-textarea" id="note" rows="2">The sign writer needs the exact width of the window.</textarea><div class="write__end"><p class="ui-small ui-muted" id="note-say" role="status"></p><button class="ui-btn" type="button" id="post">Post comment</button></div></div>
+  </div>
+  <div class="try"><span id="try-l">Try it. Internet connection:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="net"><button type="button" aria-pressed="false" data-value="on">On</button><button type="button" aria-pressed="false" data-value="slow">Slow</button><button type="button" aria-pressed="true" data-value="off">Off</button></span></div>
+  <section aria-label="Other forms"><ul class="forms" id="forms"></ul></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const rows = TASKS.slice(1, 4), bar = $('#bar');
+$('#list').innerHTML = rows.map((t) => `<li class="ui-list__row"><input class="ui-check" type="checkbox" id="t-${t.id}" ${t.done ? 'checked' : ''} aria-label="Done: ${t.title}"><span class="ui-two ui-two--wrap"><span>${t.title}</span><small>Due ${t.due}</small></span><span class="ui-list__end"><span class="on-wide">${first(t.who)}</span>${face(t.who)}</span></li>`).join('');
+
+/* kind, icon, title, text, button. Every form says three things: what is wrong, what still works, how old the page is. */
+const FORMS = {
+  offline: () => ['warn', 'offline', 'You are offline', `You can read this page as it was at ${since}. Changes are off until you are back.`, 'Try now'],
+  trying: () => ['warn', 'spin', 'Connecting', `Page as it was at ${since}.`, ''],
+  hours: () => ['warn', 'offline', 'Offline since 9:12 am', 'This page is more than 5 hours old. Check dates and numbers again before you use them.', 'Try now'],
+  slow: () => ['warn', 'clock', 'Slow connection', 'Saving can take up to a minute. Wait for “Saved” before you close the page.', ''],
+  back: () => ['good', 'check-circle', 'You are back online', 'This page is up to date. Priya finished 1 task meanwhile.', ''],
+};
+let since = '2:41 pm', mode = 'on', tries = 0, tick = 0;
+const GAPS = [10, 30, 60];
+const picture = (i) => (i === 'spin' ? '<span class="ui-spinner" aria-hidden="true"></span>' : ui.icon(i));
+
+function show(form) {
+  mode = form ?? 'on'; clearInterval(tick);
+  const off = ['offline', 'trying', 'hours'].includes(mode), held = document.activeElement === $('#b-try');
+  bar.hidden = !form;
+  if (form) {
+    const [kind, icon, title, text, button] = FORMS[form]();
+    bar.className = `ui-alert ui-alert--banner bar ui-alert--${kind}`; $('#b-icon').innerHTML = picture(icon); $('#b-title').textContent = title; $('#b-text').textContent = text; $('#b-next').textContent = '';
+    /* While it tries, the button stays where it is and only shows that it works. */
+    const b = $('#b-try'); b.hidden = !button && form !== 'trying'; b.toggleAttribute('aria-busy', form === 'trying'); if (form === 'trying') b.setAttribute('aria-busy', 'true');
+    if (held && b.hidden) $('#b-title').focus();
+    ui.say(`${title}. ${text}`);
+  }
+  $('#win').classList.toggle('is-off', off);
+  $$('#list .ui-check').forEach((c) => c.setAttribute('aria-disabled', off)); for (const b of [$('#add'), $('#post')]) b.setAttribute('aria-disabled', off);
+  $('#note-say').textContent = off ? 'You can go on writing. Your text stays here.' : '';
+}
+function wait() {
+  let left = GAPS[Math.min(tries, GAPS.length - 1)]; const at = Date.now() + left * 1000, say = () => { $('#b-next').textContent = `Next try in ${left} s`; }; say();
+  tick = setInterval(() => { left = Math.max(0, Math.ceil((at - Date.now()) / 1000)); if (left) say(); else attempt(); }, 250);
+}
+const net = () => $('#net [aria-pressed="true"]').dataset.value, setNet = (v) => $$('#net button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+function goOff(form = 'offline') { show(form); wait(); }
+function attempt() {
+  show('trying'); later(() => { if (net() === 'off') { tries += 1; goOff(since === '9:12 am' ? 'hours' : 'offline'); } else { tries = 0; goBack(); } }, 1200);
+}
+function goBack() {
+  $('#t-shelving').checked = true; show('back');
+  const leave = () => { if (mode !== 'back') return; if (bar.matches(':hover, :focus-within')) later(leave, 1500); else show(net() === 'slow' ? 'slow' : null); }; later(leave, 6000);
+}
+$('#b-try').onclick = () => { if (mode !== 'trying') attempt(); };
+$('#net').addEventListener('ui:change', (e) => {
+  calm(); const v = e.detail.value, away = ['offline', 'trying', 'hours'].includes(mode);
+  if (v === 'off') { if (!away) { tries = 0; since = clock(); $('#t-shelving').checked = false; later(goOff, 2000); } } // two seconds of patience: a short gap is not news
+  else if (away) { clearInterval(tick); attempt(); } else show(v === 'slow' ? 'slow' : null);
+});
+/* A control that is off still answers when it is pressed. */
+const no = (what) => { bar.classList.remove('is-asked'); void bar.offsetWidth; bar.classList.add('is-asked'); ui.say(`${what} You are offline.`); };
+$('#list').addEventListener('click', (e) => { if (e.target.matches('[aria-disabled="true"]')) { e.preventDefault(); no('Not changed.'); } });
+$('#add').onclick = () => (['offline', 'trying', 'hours'].includes(mode) ? no('No task added.') : ui.toast('Here the form for a new task opens'));
+$('#post').onclick = () => {
+  if (['offline', 'trying', 'hours'].includes(mode)) { no('Not posted. Your text stays here.'); return; }
+  if (!$('#note').value.trim()) { $('#note-say').textContent = 'Write something first'; $('#note').focus(); return; }
+  const b = $('#post'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true');
+  later(() => { b.removeAttribute('aria-busy'); $('#note').value = ''; $('#note-say').textContent = `Posted ${clock()}`; }, mode === 'slow' ? 4000 : 500);
+};
+$('#forms').innerHTML = [['trying', 'Trying again'], ['back', 'Back online'], ['slow', 'Slow connection'], ['hours', 'Offline for hours']].map(([id, cap]) => { const [kind, icon, title, text] = FORMS[id](); return `<li><p class="cap">${cap}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-form="${id}" aria-label="Show “${cap}” at the top">Show at the top</button></p><div class="ui-alert ui-alert--${kind}">${picture(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div></li>`; }).join('');
+const START = {
+  offline: () => { since = '2:41 pm'; setNet('off'); goOff(); },
+  trying: () => { setNet('off'); show('trying'); later(() => goOff(), 6000); },
+  'back-online': () => { setNet('on'); $('#t-shelving').checked = true; show('back'); },
+  slow: () => { setNet('slow'); show('slow'); },
+  hours: () => { since = '9:12 am'; tries = 9; setNet('off'); goOff('hours'); },
+  online: () => { setNet('on'); show(null); },
+};
+$('#forms').onclick = (e) => { const f = e.target.closest('[data-form]')?.dataset.form; if (f) { calm(); clearInterval(tick); START[f === 'back' ? 'back-online' : f](); scrollTo({ top: 0, behavior: 'smooth' }); } };
+run(START);
+</script>
+</body>
+</html>

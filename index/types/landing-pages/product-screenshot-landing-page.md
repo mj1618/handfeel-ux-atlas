@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Nothing plays by itself. The visitor changes the moment, and may do so in any order
-- Only what is different changes: the week keeps its place, so the eye finds the change
+- Only what is different changes: the week keeps its place and the picture its height on a computer, so the eye finds the change and the page below does not move
 - Use invented but complete data: real-looking names, one long name, one reason why somebody cannot. Never "User 1"
 - Draw the picture with real text (HTML or SVG) where possible: sharp at every size, follows light and dark, can be translated. Otherwise two files, for 1x and 2x, with width and height set so that nothing jumps
 - On a computer the word "Larger" appears on the picture under the pointer or with focus. On touch it is a button below the picture and always there
@@ -51,7 +51,7 @@ Rebuild it with the product's own components.
 - First moment: one open shift
 - Second: asked, waiting for an answer
 - Third: filled
-- Picture open (?state=picture-open). The close-ups get larger; on a 1280 px screen the week gains little, on a phone it gains the whole week
+- Picture open (?state=picture-open). Every picture grows until it meets the window, text included. On a 1280 px screen the week gains about a tenth and the close-ups half; on a phone the day becomes the whole week
 - Picture not loaded (not in the demo): a quiet box of the same size with the sentence that describes it
 - Next page: empty, wrong, sending, sent
 
@@ -79,7 +79,7 @@ The text is left-aligned and the button takes the full width. The three moments 
 
 - Name the moments as events: "See the open shift", "Ask who is free", "Shift filled"
 - Under the picture: "Ines gets a text message. If she does not reply by 4 pm, the next person is asked."
-- Section titles name the feature: "Checks before you publish", "Hours ready for payroll"
+- Section titles name the feature: "Checks before you publish", "Hours ready for payroll". The text under them answers the next question: "Most payroll products can import it."
 - Picture title: "Weekly schedule", not "Feature 2"
 
 ## The same job elsewhere

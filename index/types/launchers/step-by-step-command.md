@@ -4,12 +4,12 @@
 Pick a command, and the same box asks for each detail in turn.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
-- Best for: Short forms filled in many times a day by the same people: book, move, take a payment.
+- Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in.
 - Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form.
-- Gains: No form opens and the hands never leave the keys; Each step only offers what is possible, such as free times; Everything chosen stays in sight
-- Costs: Slower than a form for a first try; Parts come in a fixed order; No room for notes or anything unusual
+- Gains: One typed line can answer every question at once; Each step only offers what is possible, such as free times; Everything chosen stays in sight
+- Costs: Not fewer presses than a short form with good defaults; Parts come in a fixed order; No room for notes or anything unusual; Runs commands only. Pages and records need another launcher
 - Seen in: Visual Studio Code, Todoist
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
@@ -24,15 +24,17 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Open and choose Book, Move or Take a payment
+1. Open and choose Book, Move, Take a payment or Check in
 2. Answer each question: choose from the list or type
 3. Times can be typed as said: "thu 1030", "tomorrow 2pm"
-4. Check the whole thing, press Enter
-5. The page shows the new entry, marked, with Undo
+4. Or type it in one line: "book ondine tomorrow 1030". The parts it understands become tokens, and only the rest is asked
+5. Check the whole thing, press Enter
+6. The page shows the new entry, marked, with Undo
 
 ## Behaviour
 
 - Each list depends on the answers before it
+- In a typed line, a name that fits two people is asked, and the rest of the line is kept
 - Before typing, a step offers the most likely answers: recent people, the next free times
 - A taken time is shown grey with who has it. The next free one is marked, so Enter still works
 - Closed days and hours say so
@@ -44,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Choose a command
 - Asking: heading, choices, count
 - Taken: grey with the reason, next free one marked
-- Nothing fits: repeats what can be typed
+- Nothing fits: close names, or else what can be typed
 - Review: every part written out
 
 ## Keyboard
@@ -70,6 +72,7 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 
 - Questions are one or two words: Who? When? What for?
 - Show the short way to type: "Such as thu 1030 or tomorrow 2pm"
+- Nothing fits: "Start with what to do: book, move, take a payment or check in."
 - The last row says the act: "Book it"
 
 ## The same job elsewhere
@@ -84,3 +87,12 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+
+## Tested by agents, not by people
+
+- Feel: Like dictating a booking: each question offers only what is free, and the whole line can be typed at once.
+- Reached 6 of 11 goals, 3.8 presses on average, ease 3.5 of 7
+- Easy: Taken and closed times are grey, with the reason; Everything chosen stays in sight and can be changed; Works without typing on a phone
+- Hard: Opens no page and no record; Not fewer presses than the palette with a filled-in form: 5 against 4
+- Still open: At 360 px the finished parts take three lines
+- Verdict: ship-with-caveats

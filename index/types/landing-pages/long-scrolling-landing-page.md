@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Header, 60 px, stays on top: name, links to 4 parts of this page (How it works, Customers, Pricing, Questions), Sign in, and the main button in its plain look
-2. First screen, two columns: left the headline (what you get, in the visitor’s words), one sentence with what it is, for whom and what it does, the main button, a quiet second link to "How it works", and under the buttons the cost of trying: no card, and the price afterwards. Right a small picture of the product doing the one job from the headline
+2. First screen, two columns: left the headline (what you get, in the visitor’s words), one sentence with what it is, for whom and what it does, the main button, a quiet second link to "How it works", and under the buttons the cost of trying: no card, and the price afterwards. Right a small picture of the product doing the one job from the headline. It leads to "How it works", because people press the buttons they see in it
 3. One line of proof: how many customers, and four of them by name
 4. Why: the problem as a short true story, here one evening with four times of day
 5. How: three numbered steps, each with a small drawing, a verb as title and two short sentences
@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 3. The main button opens a page with two fields (business name, work email) and one button. After it: "Check your email", the address that was used, and "Use another address". Back returns to the same place on the landing page, also after a header link was used.
 4. Coming from an advert: the headline and the sentence repeat the promise of the advert, the picture shows that very step, and the rest of the page is the same
 5. A customer who is signed in sees "Open my schedule" in place of every main button
+6. Sign in takes an email address or a mobile number, because employees often have only a number on file. The answer says "Check your phone" or "Check your email"
 
 ## Behaviour
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 - From an advert (?state=from-advert): "Fill a sick shift with one click", and the picture shows the text message already sent
 - Customer (?state=customer): buttons say "Open my schedule", Sign in is gone, the last part says what waits for them
 - No customers to name yet: leave the line and the quote out. Offer a phone call instead, never invent one
-- Next page: empty name, wrong address, sending, sent
+- Next page: empty name, wrong address, sending, sent. Sign in: email or mobile number, wrong, sent
 
 ## Keyboard
 

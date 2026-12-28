@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New version available prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .win { position: relative; display: flex; flex-direction: column; height: 560px; }
+  .top { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 0 var(--sp-3) 0 var(--sp-5); border-bottom: 1px solid var(--line); } .top .ui-tabs { flex: 1; min-width: 0; border: 0; background: none; } .top .ui-tab { height: 48px; } .top .ui-btn { flex: none; }
+  .must[hidden], .card[hidden], .veil[hidden] { display: none; } .must { flex: none; padding-inline: var(--sp-5); }
+  .page { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-5) var(--sp-5) 148px; display: grid; align-content: start; gap: var(--sp-5); } .page h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .page[hidden] { display: none; } .page .ui-list__row { padding-inline: 0; }
+  .write__end { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-2); } .write__end p { flex: 1; margin: 0; }
+  /* It stands in room that is kept free for it, so it never lies on a control. */
+  .card { position: absolute; right: 16px; bottom: 16px; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; width: min(380px, calc(100% - 32px)); padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge, var(--line-press)), var(--shadow); animation: up var(--dur-3) var(--ease-out); } @keyframes up { from { translate: 0 12px; opacity: 0; } }
+  .card > .ui-icon { color: var(--accent); } .card h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .card p { grid-column: 2; margin: 0; color: var(--text-muted); } .card__end { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: var(--sp-2); margin-top: 10px; }
+  .veil { position: absolute; inset: 0; z-index: 8; display: grid; align-content: start; gap: var(--sp-4); padding: 72px var(--sp-5); background: var(--surface); }
+  @media (max-width: 640px) { .win { height: 640px; } .top { padding-left: var(--sp-4); } .page { padding-inline: var(--sp-4); } .must { padding-inline: var(--sp-4); } .card { right: 8px; bottom: 8px; width: calc(100% - 16px); } .card__end .ui-btn { flex: 1; } .top .ui-btn .on-wide { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win" id="win">
+    <div class="top"><nav class="ui-tabs" aria-label="Project"><a class="ui-tab" href="#tasks" data-page="tasks" aria-current="page">Tasks</a><a class="ui-tab" href="#files" data-page="files">Files</a><a class="ui-tab" href="#team" data-page="team">Team</a></nav><button class="ui-btn ui-btn--sm" type="button" id="chip" hidden aria-label="Update ready. Reload"><i data-ui-icon="refresh sm"></i>Update<span class="on-wide"> ready</span></button></div>
+    <section class="ui-alert ui-alert--banner ui-alert--bad must" id="must" aria-labelledby="must-t" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="must-t">This page is too old to save</p><p>Reload to go on. It takes about 3 seconds and your comment stays.</p></div><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-reload>Reload</button></section>
+    <div class="page" id="tasks"><div><h1>Book the sign writer</h1><p class="ui-small ui-muted" style="margin:4px 0 0">Due Wed 20 Jan, Malik Osei</p></div>
+      <div class="ui-comment"><span class="ui-avatar ui-avatar--2" aria-hidden="true">MO</span><div class="ui-comment__head"><b>Malik Osei</b><time>11:20 am</time></div><p class="ui-comment__body">They can come on 20 January. How wide is the window?</p></div>
+      <div id="sent"></div>
+      <div><label class="ui-label" for="note">Your comment</label><textarea class="ui-textarea" id="note" rows="3"></textarea><div class="write__end"><p class="ui-small ui-muted" id="say" role="status"></p><button class="ui-btn" type="button" id="post">Post comment</button></div></div></div>
+    <div class="page" id="files" hidden><h1 tabindex="-1" style="outline:0">Files</h1><ul class="ui-list"><li class="ui-list__row"><i data-ui-icon="file"></i><span class="ui-two"><span>Lease, signed.pdf</span><small>Emma Clarke, 21 Dec</small></span><span class="ui-list__end ui-small ui-muted">1.2 MB</span></li><li class="ui-list__row"><i data-ui-icon="image"></i><span class="ui-two"><span>front-window.jpg</span><small>Sam Taylor, today</small></span><span class="ui-list__end ui-small ui-muted">3.1 MB</span></li></ul></div>
+    <div class="page" id="team" hidden><h1 tabindex="-1" style="outline:0">Team</h1><ul class="ui-list" id="people"></ul></div>
+    <section class="card" id="card" aria-labelledby="card-t" hidden><i data-ui-icon="refresh"></i><h2 id="card-t">A new version is available</h2><p id="card-p"></p><div class="card__end"><button class="ui-btn ui-btn--sm" type="button" id="later">Later</button><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-reload>Reload</button></div></section>
+    <div class="veil" id="veil" hidden><span class="ui-sr">Loading the new version</span><span class="ui-skel" style="width:42%;height:20px"></span><span class="ui-skel" style="width:24%"></span><span class="ui-skel" style="width:78%"></span><span class="ui-skel" style="width:60%"></span></div>
+  </div>
+  <div class="try"><span id="try-l">Try it. The update is:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="kind"><button type="button" aria-pressed="true" data-value="can">Optional</button><button type="button" aria-pressed="false" data-value="must">Required</button></span><span>Type in the comment, then reload.</span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const DRAFT = 'The window is 3.2 m wide and 1.9 m high. I will send a photo before', note = $('#note');
+$('#people').innerHTML = ['sam', 'priya', 'malik', 'emma'].map((id) => `<li class="ui-list__row">${face(id)}<span>${full(id)}</span></li>`).join('');
+let wait = 'can', fail = false, caret = null; // wait: '' nothing new, 'can' optional, 'must' required
+const setKind = (v) => $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+const words = () => (note.value.trim() ? 'Reloading takes about 3 seconds. Your unsaved comment stays.' : 'Reloading takes about 3 seconds.');
+function draw({ card = false, chip = false } = {}) {
+  $('#card').hidden = !card; $('#chip').hidden = !chip; $('#must').hidden = wait !== 'must'; $('#card-p').textContent = words();
+  $('#card-t').textContent = 'A new version is available'; $('#post').setAttribute('aria-disabled', wait === 'must');
+  if (card) ui.say('A new version is available. Reload when it suits you.'); if (wait === 'must') ui.say('This page is too old to save. Reload to go on.');
+}
+note.addEventListener('input', () => { if (!$('#card').hidden && $('#card-t').textContent[0] === 'A') $('#card-p').textContent = words(); $('#say').textContent = ''; });
+note.addEventListener('blur', () => { caret = [note.selectionStart, note.selectionEnd]; });
+
+function reload() {
+  const text = note.value, had = caret; $('#card').hidden = true; $('#chip').hidden = true; $('#veil').hidden = false; ui.say('Loading the new version');
+  later(() => {
+    $('#veil').hidden = true;
+    if (fail) { fail = false; draw({ card: wait === 'can' }); $('#card-t').textContent = 'The new version did not load'; $('#card-p').textContent = 'You can go on with this one. Nothing is lost.'; $('#card [data-reload]').focus(); return; }
+    wait = ''; draw(); note.value = text;
+    $('#say').textContent = text.trim() ? 'Updated. Your comment is still here.' : 'Updated to the new version.';
+    if (!$('#tasks').hidden) { note.focus({ preventScroll: true }); if (had) note.setSelectionRange(...had); }
+  }, 1400);
+}
+$('#win').addEventListener('click', (e) => { if (e.target.closest('[data-reload], #chip')) reload(); });
+$('#later').onclick = () => { draw({ chip: true }); $('#chip').focus(); };
+/* Going to another page loads it anyway: the new version comes with it, and nobody is asked. */
+$('.top nav').onclick = (e) => {
+  const a = e.target.closest('[data-page]'); if (!a) return; e.preventDefault(); $$('[data-page]').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page');
+  const go = () => { $$('.page').forEach((p) => { p.hidden = p.id !== a.dataset.page; }); $('#veil').hidden = true; };
+  if (wait) { wait = ''; draw(); $('#say').textContent = 'Updated. Your comment is still here.'; $('#veil').hidden = false; later(() => { go(); ui.say('Updated to the new version'); }, 700); } else go();
+};
+$('#post').onclick = () => {
+  if (wait === 'must') { $('#say').textContent = 'Not posted. Reload first, your text stays.'; $('#must [data-reload]').focus(); return; }
+  const text = note.value.trim(); if (!text) { $('#say').textContent = 'Write something first'; note.focus(); return; }
+  $('#sent').innerHTML += `<div class="ui-comment">${face('sam', 'md')}<div class="ui-comment__head"><b>Sam Taylor</b><time>${clock()}</time></div><p class="ui-comment__body">${esc(text)}</p></div>`; note.value = ''; $('#say').textContent = 'Posted'; $('#card-p').textContent = words();
+};
+$('#kind').addEventListener('ui:change', (e) => { calm(); $('#veil').hidden = true; wait = e.detail.value; draw({ card: wait === 'can' }); $('#say').textContent = ''; });
+function fresh(v) { wait = v; fail = false; caret = [DRAFT.length, DRAFT.length]; note.value = DRAFT; $('#sent').innerHTML = ''; $('#say').textContent = ''; $('#veil').hidden = true; setKind(v || 'can'); }
+run({
+  waiting: () => { fresh('can'); draw({ card: true }); },
+  later: () => { fresh('can'); draw({ chip: true }); },
+  updated: () => { fresh(''); draw(); $('#say').textContent = 'Updated. Your comment is still here.'; },
+  required: () => { fresh('must'); draw(); },
+  'did-not-load': () => { fresh('can'); draw({ card: true }); $('#card-t').textContent = 'The new version did not load'; $('#card-p').textContent = 'You can go on with this one. Nothing is lost.'; },
+});
+</script>
+</body>
+</html>

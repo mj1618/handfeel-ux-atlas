@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-pane account view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-6); } .ui-navbar__brand { white-space: nowrap; }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .in { font-weight: var(--fw-strong); } .wait { color: var(--text-muted); }
+  .hid { letter-spacing: 1px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .plain { margin: 0; padding: 0; list-style: none; } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .ui-alert { align-items: flex-start; } .ui-alert p { margin: 0; } .ui-alert__body { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ui-field > .ui-segment { justify-self: start; }
+  [tabindex='-1']:focus { outline: 0; }
+  @media (min-width: 861px) { html, body { height: 100%; } body { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; } .three { overflow: hidden; } .three > * { overflow-y: auto; } }
+  .three { display: grid; grid-template-columns: 264px minmax(0, 1fr) minmax(0, 408px); min-height: 0; } .three > * { min-width: 0; } .three > * + * { border-left: 1px solid var(--line); }
+  h1, h2, h3 { margin: 0; } :is(h1, h2):focus { outline: 0; }
+  /* accounts */
+  .left { padding: var(--sp-5) var(--sp-3) var(--sp-6); display: grid; gap: var(--sp-6); align-content: start; background: var(--bg); } .left > * { min-width: 0; }
+  .left__top { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; } .left__top h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .left h2 { padding: 0 12px 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pick { display: grid; gap: 0; width: 100%; padding: 9px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick[aria-current] { background: var(--wash-accent); } .pick b { font-weight: var(--fw-medium); } .pick[aria-current] b { font-weight: var(--fw-strong); } .pick__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-2); } .pick small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .soon li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: 7px 12px; } .soon small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  /* payments */
+  .mid__top { position: sticky; top: 0; z-index: 2; display: grid; gap: var(--sp-4); padding: var(--sp-5) var(--sp-6) var(--sp-3); background: var(--surface); } .mid__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); } .mid h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .big { margin: 0; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .mid__head p:not(.big) { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .rows { padding: 0 var(--sp-3) var(--sp-8); } .day { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) 12px 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .day span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .tx { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 52px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .tx:hover { background: var(--wash-1); } .tx[aria-current] { background: var(--wash-accent); } .tx:focus-visible, .pick:focus-visible { outline-offset: -2px; } .tx small.bad { color: var(--bad); }
+  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 12px; } .none p { margin: 0; overflow-wrap: anywhere; }
+  /* one payment */
+  .right { padding: var(--sp-5) var(--sp-6) var(--sp-8); } .one { display: grid; gap: var(--sp-5); } .one > * { min-width: 0; } .one__head { display: grid; gap: 2px; } .one__head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .one__head p { margin: 0; } .one .big { font-size: var(--fs-24); line-height: 32px; } .why { margin: 0; font-size: var(--fs-14); line-height: 22px; overflow-wrap: anywhere; }
+  .map { display: block; width: 100%; height: 132px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); } .map .road { stroke: var(--surface); fill: none; stroke-linecap: round; } .map .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .map .water { fill: color-mix(in oklab, var(--info) 16%, var(--surface-2)); } .map .pin { fill: var(--accent); } .map .hole { fill: var(--surface); } .place { margin: 6px 0 0; }
+  .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .one .ui-dl dd { overflow-wrap: anywhere; min-width: 0; } .one h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 4px; border-bottom: 1px solid var(--line-press); }
+  .same li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 7px 0; border-bottom: 1px solid var(--line); } .same li:last-child { border: 0; }
+  .ask { display: grid; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ask p { margin: 0; } .ask h3 { padding: 0; border: 0; font-size: var(--fs-14); } .ask h3:focus { outline: 0; } .ask ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .back { display: none; justify-self: start; margin-left: -10px; }
+  @media (max-width: 1100px) { .three { grid-template-columns: 224px minmax(0, 1fr) minmax(0, 340px); } .mid__top { padding-inline: var(--sp-4); } .rows { padding-inline: 4px; } .right { padding-inline: var(--sp-4); } }
+  @media (max-width: 860px) {
+    .three { display: block; padding-bottom: 72px; } .three > * + * { border-left: 0; } .three[data-show="acc"] > :not(.left), .three[data-show="list"] > :not(.mid), .three[data-show="one"] > :not(.right) { display: none; }
+    .left { background: none; padding: var(--sp-4) var(--sp-1) var(--sp-6); } .left__top h1 { font-size: 22px; line-height: 28px; } .pick { padding-block: 12px; } .pick[aria-current] { background: none; } .pick[aria-current] b { font-weight: var(--fw-medium); }
+    .back { display: inline-flex; } .mid__top { position: static; padding: var(--sp-2) var(--sp-4) var(--sp-2); } .mid__head > .ui-btn { flex: 1 0 100%; } .right { padding: var(--sp-2) var(--sp-4) var(--sp-6); } .tx { min-height: 60px; } .tx[aria-current] { background: none; }
+  }
+  .same button { min-height: 24px; } @media (max-width: 640px) { .same button { min-height: 44px; } .same li { align-items: center; padding: 0; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#page" data-home><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">T</span>Tollgate Bank</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#page" aria-current="page" data-home>Accounts</a><a class="ui-tab" href="#x" data-away>Payments</a><a class="ui-tab" href="#x" data-away>Cards</a><a class="ui-tab" href="#x" data-away>Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">HR</span><span>Hannah</span></span></div></header>
+<div class="ui-topbar"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" style="margin-inline:8px 6px">T</span><span class="ui-truncate">Tollgate Bank</span><span class="ui-avatar ui-avatar--sm ui-avatar--3" style="margin-right:8px">HR</span></div>
+<main class="three" id="page" data-show="acc">
+  <section class="left" id="left" aria-label="Accounts"></section>
+  <section class="mid" aria-label="Payments"><div class="mid__top"><button type="button" class="ui-btn ui-btn--ghost back" id="toAcc"><i data-ui-icon="arrow-left"></i>Accounts</button><div class="mid__head" id="head"></div>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Search this account" placeholder="Name, amount or bank text" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="rows" id="rows"></div></section>
+  <section class="right" id="right" aria-label="The chosen payment"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv" aria-labelledby="mvT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mvT">Pay or transfer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="mvF" novalidate><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="mvFrom">From</label><span class="ui-select"><select id="mvFrom"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="mvTo">To</label><span class="ui-select"><select id="mvTo"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="mvSum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="mvSum" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="mvH mvE"></div><p class="ui-help" id="mvH"></p><p class="ui-error" id="mvE" hidden></p></div>
+    <div class="ui-alert ui-alert--warn" id="mvW" hidden></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mvGo">Pay</button></div></form></dialog>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#page" aria-current="page" data-home><i data-ui-icon="bank"></i><span>Accounts</span></a><a href="#x" data-away><i data-ui-icon="send"></i><span>Payments</span></a><a href="#x" data-away><i data-ui-icon="card"></i><span>Cards</span></a><a href="#x" data-away><i data-ui-icon="mail"></i><span>Messages</span></a></nav>
+<script>
+/* ---------- The scenario, the same in every option: the bank of one household. Hannah Reyes, Monday 28 December 2026, 2:14 pm. All sums in cents. ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const D = ui.date, ISO = D.iso(D.today()), NOW = '14:14', plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const ACC = [
+  { id: 'every', name: 'Everyday account', no: '4471', bal: 328460 },
+  { id: 'joint', name: 'Joint bills account', no: '5208', bal: 194615, with: 'with Daniel' },
+  { id: 'save', name: 'Savings', no: '7730', bal: 1240000 },
+  { id: 'card', name: 'Credit card', no: '9016', bal: -64235, limit: 500000 }];
+const PENDING = { every: -7710, card: 0, joint: 0, save: 0 };
+/* What leaves the everyday account in the next days */
+const NEXT = [['2026-12-30', 'Harbour Energy', 18240], ['2027-01-01', 'Joint bills account', 115000], ['2027-01-04', 'Grace Okafor', 4500]];
+/* h: what went between you, newest first. Minus: you paid. */
+const PEOPLE = [
+  { id: 'priya', name: 'Priya Nair', what: 'Friend', bsb: '083-214', no: '20917734', bank: 'Harbour Bank', col: 4, h: [['2026-12-27', '19:12', -3850, 'Dinner at Basil and Rye'], ['2026-12-19', '10:05', 2200, 'Cinema tickets'], ['2026-12-05', '23:40', -1600, 'Taxi home'], ['2026-11-28', '12:30', 4500, 'Concert deposit']] },
+  { id: 'owen', name: 'Owen Reyes', what: 'Brother', bsb: '734-009', no: '61180455', bank: 'Harbour Bank', col: 6, closed: true, h: [['2026-12-27', '08:10', 8000, 'Came back, account closed'], ['2026-12-26', '11:48', -8000, 'Happy birthday']] },
+  { id: 'daniel', name: 'Daniel Reyes', what: 'Partner', bsb: '012-440', no: '33810062', bank: 'Tollgate Bank', col: 5, h: [['2026-12-24', '09:20', -6000, 'Half of the present for Mum'], ['2026-12-12', '18:02', 12000, 'Car service, my half']] },
+  { id: 'grace', name: 'Grace Okafor', what: 'Piano lessons', bsb: '063-118', no: '10442210', bank: 'Corner Bank', col: 2, h: [['2026-12-21', '16:32', -4500, 'Lesson 21 Dec'], ['2026-12-14', '16:35', -4500, 'Lesson 14 Dec'], ['2026-12-07', '16:31', -4500, 'Lesson 7 Dec'], ['2026-11-30', '16:40', -4500, 'Lesson 30 Nov']] },
+  { id: 'swim', name: 'Northside Swim Club', what: 'Club', bsb: '063-552', no: '44120873', bank: 'Corner Bank', col: 1, h: [['2026-12-02', '20:15', -12000, 'Term 4, Mia Reyes'], ['2026-09-08', '20:15', -12000, 'Term 3, Mia Reyes']] },
+  { id: 'inst', name: 'Regional Institute for Adult Education and Training', what: 'Evening course', bsb: '032-001', no: '70045519', bank: 'Westgate Bank', col: 3, h: [['2026-11-18', '21:04', -31000, 'Course 4417, H Reyes']] }];
+
+const money = (c, sign) => (sign && c > 0 ? '+' : '') + ui.money(c / 100);
+const acc = (id) => ACC.find((a) => a.id === id), usable = (a) => (a.limit ?? 0) + a.bal + PENDING[a.id];
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; }, wd = (iso) => D.DAYS[D.fromIso(iso).getDay()].slice(0, 3);
+const day = (iso) => (iso === ISO ? 'today' : iso === plus(ISO, 1) ? 'tomorrow' : iso === plus(ISO, -1) ? 'yesterday' : `${wd(iso)} ${short(iso)}`), Up = (s) => s[0].toUpperCase() + s.slice(1);
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const initials = (n) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 2);
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.col ?? 1}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+/* ---------- Paying, the same rules in every option ---------- */
+/* "1,200", "$45" and "45.5" are sums; anything else is null */
+const cents = (s) => { const t = String(s).replace(/[\s,$]/g, ''); return /^\d+(\.\d{1,2})?$|^\.\d{1,2}$/.test(t) ? Math.round(+t * 100) : null; };
+/* What the other bank answers when it is asked whose account this is */
+const HOLDER = { 55672190: 'Rowena Pike', 20917734: 'Priya Nair', 10442210: 'Grace Okafor', 44120873: 'Northside Swim Club' };
+function whoseAccount(name, no) {
+  const real = HOLDER[no], flat = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').trim();
+  if (!real) return { kind: 'unknown' };
+  if (flat(real) === flat(name)) return { kind: 'same', real };
+  return { kind: 'other', real };
+}
+const bankOf = (bsb) => ({ '012': 'Tollgate Bank', '032': 'Westgate Bank', '063': 'Corner Bank', '083': 'Harbour Bank' }[bsb.slice(0, 3)] ?? '');
+const paidSoFar = (p) => (p.h ?? []).filter((x) => x[2] < 0);
+/* Everything about this payment that is out of the ordinary, most important first */
+function unusual(p, sum, from, on = ISO) {
+  const out = [], old = paidSoFar(p), most = Math.max(0, ...old.map((x) => -x[2])), a = acc(from), left = usable(a) - sum;
+  if (p.closed) out.push(['The last payment came back', `${p.name} closed this account. ${money(8000)} came back on ${short('2026-12-27')}. Ask for the new account first.`]);
+  if (p.typed) out.push([`The account belongs to ${p.name}`, `You typed ${p.typed}. You chose to go on with this name.`]);
+  if (p.unknown) out.push(['Their bank could not confirm the name', 'Compare the number with one you got from them directly, not from an email.']);
+  if (p.fresh) out.push(['You have not paid this account before', 'If an email or a call asked you to pay, ring them on a number you already had.']);
+  else if (most && sum > most * 2) out.push([`More than you usually pay ${p.name}`, `The most until now was ${money(most)}.`]);
+  const twin = old.find((x) => -x[2] === sum && x[0] >= plus(ISO, -3) && !p.closed);
+  if (twin) out.push([`You paid ${p.name} ${money(sum)} ${day(twin[0])}`, `“${twin[3]}”, at ${clock(twin[1])}. Is this a second one?`]);
+  if (from === 'every' && left >= 0) { const soon = NEXT.filter((n) => n[0] <= '2027-01-01'), due = soon.reduce((n, x) => n + x[2], 0); if (left < due) out.push([`${money(left)} is not enough until Friday`, `${soon.map((n) => `${n[1]} takes ${money(n[2])} on ${wd(n[0])}`).join(', and ')}.`]); }
+  return out;
+}
+
+/* ---------- Lines. kind: card, web (card online), debit (taken by agreement), pay (salary), own (between own accounts), person ---------- */
+const TX = []; let N = 0;
+const put = (a, rows) => rows.trim().split('\n').forEach((r) => { const [d, time, name, amt, bank, kind, cat, place, more] = r.split('|'); TX.push({ id: `t${N++}`, acc: a, date: `2026-${d}`, time, name, amt: Math.round(amt * 100), bank, kind, cat, place, more }); });
+put('every', `12-28|12:40|Corner Press Cafe|-12.90|CORNER PRESS CAFE FITZROY|card|Eating out|88 Gertrude Street, Fitzroy|wait
+12-28|09:55|Fieldway Grocers|-64.20|FIELDWAY 0412 FITZROY|card|Groceries|210 Smith Street, Fitzroy|wait
+12-27|10:32|Tennyson Leisure Centre|-64.00|TLR 0098 MELBOURNE|card|Sport|5 Tennyson Road, Northcote|The centre charges under its company name, TL Recreation. That is why the bank text says TLR.
+12-24|06:00|Fernway Design Studio|2960.00|FERNWAY DESIGN PAYROLL|pay|Salary
+12-24|06:05|Savings|-800.00|TFR TO 7730|own|Transfers
+12-23|17:20|Fieldway Grocers|-142.35|FIELDWAY 0412 FITZROY|card|Groceries|210 Smith Street, Fitzroy
+12-22|21:14|Pelican Bookshop|-58.90|PELICAN BKS WEB ORDER 8841|web|Shopping
+12-21|07:48|Metro Transit|-20.00|METRO TRANSIT TOP UP|web|Travel
+12-19|11:05|Bluegum Pharmacy|-23.40|BLUEGUM PHARM 221 CARLTON|card|Health|14 Rathdowne Street, Carlton
+12-17|04:10|Streamhouse|-16.99|STREAMHOUSE.EXAMPLE SUBSCR|web|Subscriptions||Every month on the 17th.
+12-16|18:30|Fieldway Grocers|-97.10|FIELDWAY 0412 FITZROY|card|Groceries|210 Smith Street, Fitzroy
+12-13|10:28|Tennyson Leisure Centre|-64.00|TLR 0098 MELBOURNE|card|Sport|5 Tennyson Road, Northcote|The centre charges under its company name, TL Recreation. That is why the bank text says TLR.
+12-08|13:12|Corner Press Cafe|-18.50|CORNER PRESS CAFE FITZROY|card|Eating out|88 Gertrude Street, Fitzroy
+12-04|19:44|Basil and Rye Deli|-46.20|BASIL N RYE COLLINGWOOD|card|Eating out|31 Peel Street, Collingwood
+12-01|03:00|Joint bills account|-1150.00|TFR TO 5208|own|Transfers
+11-30|18:40|Joint bills account|-600.00|TFR TO 5208|own|Transfers
+11-30|03:15|Harbour Energy|-176.85|HARBOUR ENERGY RETAIL DD|debit|Bills||Taken around the 30th of each month. You agreed to it on 3 February 2025.
+11-29|10:30|Tennyson Leisure Centre|-64.00|TLR 0098 MELBOURNE|card|Sport|5 Tennyson Road, Northcote|The centre charges under its company name, TL Recreation. That is why the bank text says TLR.`);
+PEOPLE.forEach((p) => p.h.forEach(([date, time, amt, note]) => { if (date > '2026-11-28') TX.push({ id: `t${N++}`, acc: 'every', date, time, name: p.name, amt, bank: `${amt < 0 ? 'TFR TO' : 'TFR FROM'} ${p.no} ${initials(p.name)}`, kind: 'person', cat: p.id === 'grace' || p.id === 'swim' ? 'Children' : 'Friends and family', note, person: p.id, back: p.closed ? (amt < 0 ? 'sent' : 'returned') : '' }); }));
+put('joint', `12-22|03:20|Linden Street Property|-2150.00|LINDEN ST PROPERTY RENT|debit|Home||Rent, on the 22nd of each month.
+12-15|03:31|Deskline Phone and Internet|-89.00|DESKLINE TELECOM DD|debit|Bills||Taken on the 15th of each month.
+12-07|09:30|Creekside Council|-412.60|CREEKSIDE COUNCIL RATES Q2|debit|Home||Four times a year.
+12-01|03:00|Everyday account|1150.00|TFR FROM 4471|own|Transfers
+12-01|03:00|Daniel Reyes|1150.00|TFR FROM 33810062 DR|own|Transfers
+11-30|18:40|Everyday account|600.00|TFR FROM 4471|own|Transfers`);
+put('save', `12-24|06:05|Everyday account|800.00|TFR FROM 4471|own|Transfers
+11-30|23:59|Interest|38.75|INTEREST CREDIT|pay|Interest
+11-12|20:10|Everyday account|500.00|TFR FROM 4471|own|Transfers`);
+put('card', `12-26|15:02|Volt Electronics|-329.00|VOLT ELECTRONICS RICHMOND|card|Shopping|402 Bridge Road, Richmond
+12-20|20:41|Skyhopper Air|-268.00|SKYHOPPER AIR WEB BKG|web|Travel
+12-18|04:00|Cloudshelf Storage|-4.35|CLOUDSHELF 200GB|web|Subscriptions||Every month on the 18th.
+12-11|09:14|Bluegum Pharmacy|-41.00|BLUEGUM PHARM 221 CARLTON|card|Health|14 Rathdowne Street, Carlton`);
+TX.forEach((t) => { if (t.more === 'wait') { t.wait = true; t.more = ''; } });
+const NOTES = {}, REPORT = {}, CATS = ['Bills', 'Children', 'Eating out', 'Friends and family', 'Groceries', 'Health', 'Home', 'Interest', 'Salary', 'Shopping', 'Sport', 'Subscriptions', 'Transfers', 'Travel'];
+let cur = 'every', pick = '', HIDE = ui.state === 'hidden', asking = false;
+
+const DOTS = '<span class="hid"><span aria-hidden="true">•••••</span><span class="ui-sr">hidden</span></span>';
+const cash = (c, sign) => (HIDE ? DOTS : money(c, sign));
+const newest = (a, b) => (a.wait !== b.wait ? (a.wait ? -1 : 1) : a.date + a.time < b.date + b.time ? 1 : -1);
+const of = (a) => TX.filter((t) => t.acc === a).sort(newest);
+const after = (t) => { let b = acc(t.acc).bal; for (const x of of(t.acc)) { if (x.id === t.id) return b; if (!x.wait) b -= x.amt; } return b; };
+const HOW = { card: 'Card', web: 'Card, online', debit: 'Direct debit', pay: 'Paid in', own: 'Own accounts', person: 'Transfer' };
+const sub = (t) => (REPORT[t.id] ? 'You reported this' : t.back === 'sent' ? 'Came back, see 27 Dec' : t.back === 'returned' ? 'Money returned' : t.kind === 'person' ? t.note : t.kind === 'card' || t.kind === 'web' ? t.cat : HOW[t.kind]);
+
+/* ---------- Left: accounts and what is coming ---------- */
+function drawLeft() {
+  $('#left').innerHTML = `<div class="left__top"><h1 tabindex="-1">Accounts</h1><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="eye" aria-pressed="${HIDE}" aria-label="Hide amounts" data-ui-tip="${HIDE ? 'Show amounts' : 'Hide amounts'}">${I(HIDE ? 'eye-off' : 'eye', '')}</button></div>
+  ${[['Available now', ACC.slice(0, 3)], ['You owe', ACC.slice(3)]].map(([h, l]) => `<div><h2>${h}</h2><ul class="plain">${l.map((a) => `<li><button type="button" class="pick" data-acc="${a.id}"${a.id === cur ? ' aria-current="true"' : ''}><span class="pick__row"><b>${a.name}</b><span class="sum">${cash(a.limit ? -a.bal : usable(a))}</span></span><small>Ending ${a.no}${a.with ? `, ${a.with}` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}
+  <div><h2>Coming up from Everyday</h2><ul class="plain soon">${NEXT.map(([d, n, s]) => `<li><span class="ui-truncate">${n}</span><span class="sum">${cash(-s)}</span><small>${wd(d)} ${short(d)}</small></li>`).join('')}</ul></div>`;
+}
+/* ---------- Middle ---------- */
+function drawHead() {
+  const a = acc(cur), w = PENDING[cur];
+  $('#head').innerHTML = `<div><h2 tabindex="-1" id="accT">${a.name}</h2><p class="big">${cash(a.limit ? -a.bal : usable(a))}</p><p>${a.limit ? `Owed now. ${cash(usable(a))} left to spend` : w ? `Available now. ${cash(a.bal)} in the account, ${cash(-w)} pending` : 'Available now'}</p></div><button type="button" class="ui-btn ui-btn--primary" data-mv>Pay or transfer</button>`;
+  $('#find').setAttribute('aria-label', `Search ${a.name}`);
+}
+const hit = (t, q) => ui.matches(`${t.name} ${t.bank} ${t.cat} ${t.note ?? ''} ${(Math.abs(t.amt) / 100).toFixed(2)} ${short(t.date)}`, q);
+const row = (t) => `<button type="button" class="tx" data-tx="${t.id}"${t.id === pick ? ' aria-current="true"' : ''}><span class="ui-two"><span>${esc(t.name)}</span><small${REPORT[t.id] || t.back === 'sent' ? ' class="bad"' : ''}>${esc(sub(t))}</small></span><span class="sum${t.amt > 0 ? ' in' : ''}${t.wait ? ' wait' : ''}">${cash(t.amt, true)}</span></button>`;
+function drawRows() {
+  const q = $('#find').value.trim(), list = of(cur).filter((t) => !q || hit(t, q)); let last = '', html = '';
+  if (!list.length) { const else_ = TX.filter((t) => t.acc !== cur && hit(t, q)), where = [...new Set(else_.map((t) => t.acc))];
+    html = `<div class="none"><p>Nothing in ${acc(cur).name} matches “${esc(q)}”.</p>${where.map((id) => `<button type="button" class="ui-btn ui-btn--sm" data-acc="${id}" data-keep>${plural(else_.filter((t) => t.acc === id).length, 'match', 'matches')} in ${acc(id).name}</button>`).join('')}<button type="button" class="ui-btn ui-btn--sm" data-clear>Clear search</button></div>`; }
+  for (const t of list) { const h = t.wait ? 'w' : t.date; if (h !== last) { html += `${last ? '</div>' : ''}<h3 class="day">${t.wait ? 'Pending<span>The amount can still change</span>' : Up(t.date >= plus(ISO, -1) ? `${day(t.date)}, ${wd(t.date)} ${short(t.date)}` : day(t.date))}</h3><div>`; last = h; } html += row(t); }
+  $('#rows').innerHTML = html + (list.length ? '</div>' : '');
+  return list.length;
+}
+/* ---------- Right: what this payment was ---------- */
+const map = (t) => { const k = [...t.place].reduce((n, c) => n + c.charCodeAt(0), 0) % 30 - 15; return `<div><svg class="map" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: ${esc(t.place)}"><path class="water" d="M-10 ${108 + k / 2}C60 ${84 + k} 110 128 190 118S330 ${96 + k} 380 112V150H-10Z"/><rect class="park" x="${238 + k}" y="14" width="78" height="44" rx="6"/><g class="road"><path stroke-width="9" d="M-10 ${66 + k / 3}H370M${112 + k} -10L${128 + k} 142M${222 + k} -10V142"/><path stroke-width="4" d="M-10 28H${220 + k}M${50 + k} -10V100M170 -10V140M${330 + k} -10V140M${120 + k} 94H370"/></g><path class="pin" d="M180 ${70 + k / 3}c-9-11-14-17-14-25a14 14 0 0 1 28 0c0 8-5 14-14 25Z"/><circle class="hole" cx="180" cy="${45 + k / 3}" r="5"/></svg><p class="place ui-small ui-muted">${esc(t.place)}</p></div>`; };
+function why(t) {
+  if (t.back === 'sent') return `You sent Owen ${cash(8000)} for his birthday. His bank sent it back on 27 December because the account is closed. You have the money again.`;
+  if (t.back === 'returned') return `The ${cash(8000)} you sent Owen on 26 December came back. His bank says the account is closed.`;
+  if (t.wait) return `You paid by card. ${esc(t.name)} has asked for the money but not taken it yet. That mostly takes 1 to 3 days.`;
+  if (t.kind === 'person') return t.amt < 0 ? `You sent this to ${esc(t.name)}. You wrote: “${esc(t.note)}”.` : `${esc(t.name)} sent you this and wrote: “${esc(t.note)}”.`;
+  if (t.kind === 'own') return t.name === 'Daniel Reyes' ? 'Daniel’s share of the bills, on the 1st of each month.' : t.amt < 0 ? 'You move this on the 1st of each month to share the bills with Daniel. Next on Friday 1 January.' : 'You moved this between your own accounts.';
+  if (t.kind === 'pay') return t.cat === 'Salary' ? 'Your pay for December. The same sum as last month.' : 'Interest for November, paid on the last day of the month.';
+  if (t.kind === 'debit') return `${esc(t.name)} takes this from your account by agreement. ${esc(t.more ?? '')}`;
+  return `${t.kind === 'web' ? 'You paid online with your card.' : 'You paid by card, at the counter.'} ${esc(t.more ?? '')}`;
+}
+function drawOne() {
+  const t = TX.find((x) => x.id === pick), at = $('#right');
+  if (!t) { at.innerHTML = '<div class="ui-empty"><h3>No payment chosen</h3><p>Choose one to see what it was.</p></div>'; return; }
+  const card = t.kind === 'card' || t.kind === 'web', same = of(t.acc).filter((x) => x.name === t.name && x.id !== t.id && !x.wait && x.date + x.time < t.date + t.time), p = PEOPLE.find((x) => x.id === t.person), rep = REPORT[t.id];
+  at.innerHTML = `<div class="one"><button type="button" class="ui-btn ui-btn--ghost back" id="toList">${I('arrow-left', '')}${acc(cur).name}</button>
+  <div class="one__head"><h2 tabindex="-1" id="oneT">${esc(t.name)}</h2><p class="big">${cash(t.amt, true)}</p><p class="ui-muted">${t.wait ? 'Pending, ' : ''}${Up(day(t.date))}, ${clock(t.time)}</p></div>
+  ${rep ? `<div class="ui-alert ui-alert--info">${I('info', '')}<div class="ui-alert__body"><p class="ui-alert__title">You reported this payment</p><p>${card ? `We answer by Thu 7 Jan. Card ${t.acc === 'card' ? '9016' : '4471'} is frozen, and a new one arrives by Mon 4 Jan.` : 'We ask for the money back and answer by Thu 7 Jan.'}</p><div class="acts" style="margin-top:8px"><button type="button" class="ui-btn ui-btn--sm" data-unreport>I know it after all</button></div></div></div>` : ''}
+  <p class="why">${why(t)}</p>
+  ${asking ? askBox(t, same) : rep ? '' : `<div class="acts"${(p && t.amt < 0 && !p.closed) || card || t.kind === 'debit' ? '' : ' hidden'}>${p && t.amt < 0 && !p.closed ? '<button type="button" class="ui-btn" data-again>Pay again</button>' : ''}${card || t.kind === 'debit' ? `<button type="button" class="ui-btn" data-ask>${I('flag', '')}I do not know this</button>` : ''}</div>`}
+  ${t.place ? map(t) : ''}
+  <dl class="ui-dl ui-dl--start"><dt>Bank text</dt><dd class="mono">${esc(t.bank)}</dd>${card ? `<dt>Paid with</dt><dd>Card ${t.acc === 'card' ? '9016' : '4471'}</dd>` : p ? `<dt>Account</dt><dd>${p.bsb} ${p.no}, ${p.bank}</dd>` : ''}${t.wait ? '' : `<dt>Balance after</dt><dd class="ui-num">${cash(after(t))}</dd>`}</dl>
+  <div class="ui-field"><label class="ui-label" for="cat">Category</label><span class="ui-select"><select id="cat">${CATS.map((c) => `<option${c === t.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></span></div>
+  <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Only you see it</span></label><input class="ui-input" id="note" autocomplete="off" value="${esc(NOTES[t.id] ?? '')}"></div>
+  ${same.length ? `<div><h3>Before this one</h3><ul class="plain same">${same.slice(0, 3).map((x) => `<li><button type="button" class="ui-link" data-go="${x.id}">${Up(day(x.date))}</button><span class="sum">${cash(x.amt, true)}</span></li>`).join('')}</ul></div>` : ''}</div>`;
+}
+const askBox = (t, same) => (t.kind === 'debit'
+  ? `<div class="ask"><h3 tabindex="-1" id="askT">Before you report it</h3><ul><li>${esc(t.more)}</li><li>Reporting it asks for the money back. It does not end your contract.</li></ul><div class="acts"><button type="button" class="ui-btn" data-known>I remember it</button><button type="button" class="ui-btn ui-btn--danger-quiet" data-report>Report it</button></div></div>`
+  : `<div class="ask"><h3 tabindex="-1" id="askT">Before you report it</h3><ul><li>${t.kind === 'web' ? 'Paid online, without the card in hand' : `Paid with the card and its PIN, ${esc(t.place.split(', ').pop())}`}</li><li>${same.length ? `You paid here ${plural(same.length, 'time')} before, last on ${short(same[0].date)}` : 'You never paid here before'}</li><li>Daniel has a second card for this account</li></ul><div class="acts"><button type="button" class="ui-btn" data-known>I remember it</button><button type="button" class="ui-btn ui-btn--danger" data-report>Freeze card and report</button></div></div>`);
+
+const show = (v) => { $('#page').dataset.show = v; }, narrow = () => matchMedia('(max-width: 860px)').matches;
+function choose(id, { focus, move } = {}) {
+  pick = id; asking = false; $$('.tx').forEach((b) => b.toggleAttribute('aria-current', b.dataset.tx === id)); $$('.tx[aria-current]').forEach((b) => b.setAttribute('aria-current', 'true')); drawOne(); $('#right').scrollTop = 0;
+  if (narrow() && move) { show('one'); scrollTo(0, 0); $('#oneT').focus({ preventScroll: true }); } else if (focus) { const b = $(`[data-tx="${id}"]`); b?.focus(); b?.scrollIntoView({ block: 'nearest' }); }
+}
+function open(id, { keep } = {}) {
+  cur = id; if (!keep) $('#find').value = ''; $('#find').dispatchEvent(new Event('input')); drawLeft(); drawHead(); choose(($('.tx') ?? {}).dataset?.tx ?? ''); $('.mid').scrollTop = 0;
+}
+$('#find').addEventListener('input', () => { const n = drawRows(); clearTimeout(open.t); if ($('#find').value) open.t = setTimeout(() => ui.say(plural(n, 'payment')), 600); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, [data-home]'); if (!b) return; const d = b.dataset, t = TX.find((x) => x.id === pick);
+  if (b.matches('[data-home]')) { show('acc'); return; }
+  if (d.acc) { open(d.acc, { keep: 'keep' in d }); if (narrow()) { show('list'); scrollTo(0, 0); } if (narrow() || 'keep' in d) $('#accT').focus({ preventScroll: true }); else $(`.pick[data-acc="${d.acc}"]`).focus(); }
+  else if (d.tx) choose(d.tx, { move: true });
+  else if (d.go) { $('#find').value = ''; $('#find').dispatchEvent(new Event('input')); choose(d.go, { focus: true, move: true }); }
+  else if (b.id === 'eye') { HIDE = !HIDE; drawLeft(); drawHead(); drawRows(); drawOne(); $('#eye').focus(); ui.say(HIDE ? 'Amounts hidden' : 'Amounts shown'); }
+  else if (b.id === 'toAcc') { show('acc'); $(`.pick[data-acc="${cur}"]`).focus(); }
+  else if (b.id === 'toList') { show('list'); $(`[data-tx="${pick}"]`)?.focus(); }
+  else if ('clear' in d) { $('#find').value = ''; $('#find').dispatchEvent(new Event('input')); $('#find').focus(); }
+  else if ('ask' in d) { asking = true; drawOne(); $('#askT').focus(); }
+  else if ('known' in d) { asking = false; drawOne(); $('[data-ask]').focus(); }
+  else if ('report' in d) { REPORT[t.id] = 1; asking = false; drawRows(); drawOne(); $('[data-unreport]').focus(); ui.toast(t.kind === 'debit' ? 'Reported' : 'Card frozen, payment reported', { kind: 'good' }); }
+  else if ('unreport' in d) { delete REPORT[t.id]; drawRows(); drawOne(); $('[data-ask]').focus(); ui.toast(t.kind === 'debit' ? 'Report taken back' : 'Report taken back. Your card works again.', { kind: 'good' }); }
+  else if ('again' in d) pay(t.person, -t.amt);
+  else if ('mv' in d) pay();
+});
+$('#right').addEventListener('input', (e) => { if (e.target.id === 'note') NOTES[pick] = e.target.value; });
+$('#right').addEventListener('change', (e) => { if (e.target.id === 'cat') { const t = TX.find((x) => x.id === pick), was = t.cat; t.cat = e.target.value; const b = $(`[data-tx="${pick}"]`); if (b) b.outerHTML = row(t); ui.toast(`${t.name} is now in ${t.cat}`, { action: 'Undo', onAction: () => { t.cat = was; drawRows(); drawOne(); } }); } });
+$('#rows').addEventListener('keydown', (e) => { const l = $$('.tx'), i = l.indexOf(document.activeElement); if (i < 0) return; const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); if (l[to]) narrow() ? l[to].focus() : choose(l[to].dataset.tx, { focus: true }); });
+
+/* ---------- Pay or transfer: people and accounts already known ---------- */
+const from = $('#mvFrom'), to = $('#mvTo'), sum = $('#mvSum');
+function pay(who, amt) {
+  from.innerHTML = ACC.slice(0, 3).map((a) => `<option value="${a.id}">${a.name}, ${HIDE ? 'ending ' + a.no : money(usable(a)) + ' available'}</option>`).join(''); from.value = cur === 'card' ? 'every' : cur;
+  to.innerHTML = `<optgroup label="My accounts">${ACC.map((a) => `<option value="${a.id}">${a.name}, ending ${a.no}</option>`).join('')}</optgroup><optgroup label="People I have paid">${PEOPLE.filter((p) => !p.closed).map((p) => `<option value="${p.id}">${esc(p.name)}, ending ${p.no.slice(-4)}</option>`).join('')}</optgroup>`;
+  to.value = who ?? (cur === 'card' ? 'card' : cur === 'save' ? 'every' : 'save'); sum.value = amt ? (amt / 100).toFixed(2) : ''; say(''); ui.open('mv'); sum.focus(); sum.select(); hint();
+}
+const say = (m) => { $('#mvE').hidden = !m; $('#mvE').innerHTML = m ? `${I('alert')}<span>${m}</span>` : ''; sum.toggleAttribute('aria-invalid', !!m); if (m) sum.setAttribute('aria-invalid', 'true'); };
+function hint() {
+  const c = cents(sum.value), a = acc(from.value), p = PEOPLE.find((x) => x.id === to.value), left = usable(a) - (c ?? 0);
+  $('#mvH').innerHTML = c && left >= 0 ? `Leaves ${cash(left)} in ${a.name}` : `${cash(usable(a))} available`; $('#mvGo').textContent = `${p ? 'Pay' : 'Transfer'}${c ? ` ${money(c)}` : ''}`;
+  const o = p && c && left >= 0 ? unusual(p, c, a.id) : []; $('#mvW').hidden = !o.length; $('#mvW').innerHTML = o.length ? `${I('alert', '')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(o[0][0])}</p><p>${esc(o[0][1])}</p></div>` : '';
+}
+$('#mvF').addEventListener('input', () => { say(''); hint(); });
+$('#mvF').addEventListener('submit', (e) => { e.preventDefault(); const c = cents(sum.value), a = acc(from.value), mine = ACC.find((x) => x.id === to.value), p = PEOPLE.find((x) => x.id === to.value);
+  if (a === mine) return say('Choose two different accounts.'); if (!c) { say('Type an amount, such as 45 or 45.50'); return sum.focus(); } if (c > usable(a)) { say(`${a.name} has ${cash(usable(a))} available.`); return sum.focus(); }
+  const was = ACC.map((x) => x.bal), add = [{ id: `t${N++}`, acc: a.id, date: ISO, time: NOW, name: (mine ?? p).name, amt: -c, bank: `TFR TO ${(mine ?? p).no}`, kind: mine ? 'own' : 'person', cat: mine ? 'Transfers' : 'Friends and family', note: 'Paid from the account page', person: p?.id }]; a.bal -= c;
+  if (mine) { mine.bal += c; add.push({ ...add[0], id: `t${N++}`, acc: mine.id, name: a.name, amt: c, bank: `TFR FROM ${a.no}` }); }
+  TX.push(...add); ui.close('mv'); const back = pick; drawLeft(); drawHead(); drawRows(); if (a.id === cur) choose(add[0].id); else drawOne();
+  ui.toast(`${mine ? 'Moved' : 'Paid'} ${money(c)} to ${(mine ?? p).name}`, { kind: 'good', ms: 10000, action: 'Undo', onAction: () => { ACC.forEach((x, i) => { x.bal = was[i]; }); add.forEach((t) => TX.splice(TX.indexOf(t), 1)); drawLeft(); drawHead(); drawRows(); choose(back); } }); });
+
+/* ---------- Start ---------- */
+drawLeft(); drawHead();
+const byName = (n, d) => TX.find((t) => t.name === n && t.date === d).id;
+if (ui.state === 'search') $('#find').value = 'tlr';
+drawRows(); choose(ui.state === 'came-back' ? TX.find((t) => t.back === 'sent').id : byName('Tennyson Leisure Centre', '2026-12-27'));
+if (ui.state === 'do-not-know-this') { asking = true; drawOne(); } if (ui.state === 'reported') { REPORT[pick] = 1; drawRows(); drawOne(); }
+if (ui.state === 'search') { queueMicrotask(() => { $('#find + [data-ui-clear]').hidden = false; }); show('list'); } else if (['came-back', 'do-not-know-this', 'reported'].includes(ui.state)) show('one');
+</script>
+</body>
+</html>

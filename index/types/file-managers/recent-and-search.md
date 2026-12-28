@@ -4,12 +4,12 @@
 One search field and the files you are likely to want now, whatever folder they are in.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first page of Files when most visits are to fetch one file: people know a word, a person or a day, but not the folder
 - Avoid when: The visit is about order: moving, sharing or checking a whole folder. Then show the folders
 - Gains: The usual file is there before anything is typed; Works in a mess, because nobody has to know the folder; The same page works on a phone
-- Costs: It needs a search that reads inside files, and a record of who opened and changed what; You cannot see what a folder is missing; A list that follows your work never looks the same twice, so pinning is needed
+- Costs: It needs a search that reads inside files, and a record of who opened and changed what; You cannot see what a folder is missing, or move several files at once; A list that follows your work never looks the same twice, so people need a way to pin
 - Seen in: Google Drive, Dropbox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/recent-and-search.html (add `?state=searching`, `?state=filtered`, `?state=no-match`, `?state=preview`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/recent-and-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/recent-and-search-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Head: Files, with Upload
 2. One large search field, "Name, or words inside the file"
 3. Below it four small menus: Kind, From, Changed, In
-4. Before searching: Pinned, then Today, Last week and earlier
+4. Before searching: Pinned, then Today, Yesterday, Last week and earlier
 5. A row: small picture or icon, name, the reason it is here ("Malik changed it yesterday, after you"), the folder as a button, pin, menu
 
 ## Flow
@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing found: name the filters that are on, and offer to take each one away with the number of files that would give. If the file is in the trash, offer to put it back.
 - Pinned files stay on top in the order they were pinned.
 - The words and filters stay when you come back from a file.
+- Matches that are in the trash stand in a group of their own below the results, each with Put back.
+- Moving a file to the trash asks only if it is still used, and names the places.
 
 ## States
 
@@ -88,3 +90,12 @@ Nearly the same. Search and chips stay under the top bar while scrolling, and th
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+
+## Tested by agents, not by people
+
+- Feel: The file is often there on arrival, with a line that says why. Not a place for tidying up.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.1 of 7
+- Easy: One press to a file somebody worked on lately; Each row says why it is there; When nothing is found, it says which filter to take away and what that gives
+- Hard: Other words for the same thing: "couch" does not find a sofa; Getting back a deleted file whose name you forgot; Moving anything
+- Still open: The search has no synonyms.; Needs a trash page beside it.
+- Verdict: ship

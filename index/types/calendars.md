@@ -91,12 +91,11 @@ A month that marks the days nobody filled in; save one and the next opens. Best 
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Days made of appointments, on a wide screen: **Week time grid**. Two free hours were found and booked in 2 presses, against 3 to 8 elsewhere; moving a call took 1 drag, against 5 or 6 presses.
+- Best for Days made of appointments, on a wide screen: **Week time grid**. Two hours were booked in 2 presses and a visit moved to another day and hour in 1 drag, against 3 to 5 presses elsewhere.
 - Best for Whole-day things and an overview of the month: **Month view**. The busiest day opened in 1 press and an empty fortnight showed as two empty rows, at both sizes.
 - Best for Phones, side panels and half pages: **Month with day agenda**. All five shared goals took the same presses at 390 px as at 1280 px, with full names.
-- Best for Finding room for something, on any screen: **Agenda with free gaps**. It named the first free 2 hours after 1 press, at 390 px as at 1280 px. Whole free weeks took 10 presses.
+- Best for Finding room for something of a known length, above all on a phone: **Agenda with free gaps**. At 390 px three free hours took 4 presses, against 6 in the week and the day view and 8 in the plain agenda. At 1280 px the week needed only 2. Whole free weeks took 10 presses.
 - Best for Only what comes next, and looking something up: **Agenda list**. The day after tomorrow took 0 presses, and a past day 1 press and typing its date.
-- Best for Finding room for something of a known length, above all on a phone: **Agenda with free gaps**. At 390 px three free hours took 4 presses, against 6 in the week and the day view and 8 in the plain agenda. At 1280 px the week needed only 2.
 - Best for Fitting open tasks around fixed appointments: **Day view with unscheduled tasks**. A three-hour job that did not fit today was placed in 3 presses, 4 on a phone.
 - Best for Leave, projects and free weeks across a year: **Year planner**. The first empty fortnight took 2 presses, against 5 to 21. The four questions about single days had no answer.
 - Best for Finding and filling days without a record: **Calendar of missing entries**. Four open days were completed in 8 presses. It answered none of the planning goals.
@@ -118,7 +117,7 @@ Goals:
 | Week time grid | 7/7 | 4.3 | 7/7 | 6.1 | 7/7 | 6.1 | 7/7 | 4.7 | 0 |
 | Month with day agenda | 5/5 | 3.2 | 5/5 | 6 | 5/5 | 3.2 | 5/5 | 5.8 | 0 |
 | Agenda list | 7/7 | 3.9 | 7/7 | 4.9 | 7/7 | 4 | 7/7 | 4.7 | 0 |
-| Agenda with free gaps | 5/5 | 4.2 | 5/5 | 5.2 | 5/5 | 4.2 | 5/5 | 5.2 | 0 |
+| Agenda with free gaps | 7/7 | 4 | 7/7 | 5.6 | 7/7 | 4 | 7/7 | 5.6 | 0 |
 | Day view with unscheduled tasks | 7/8 | 3.4 | 7/8 | 4.9 | 7/8 | 3.6 | 7/8 | 4.9 | 0 |
 | Year planner | 1/5 | 0.4 | 1/5 | 2.2 | 1/5 | 0.6 | 1/5 | 2 | 0 |
 | Calendar of missing entries | 1/6 | 1.3 | 1/6 | 2 | 1/6 | 1.5 | 1/6 | 2 | 0 |

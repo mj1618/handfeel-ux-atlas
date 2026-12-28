@@ -92,6 +92,7 @@ The state goes under the name in its own line, and the main button takes the ful
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
 - Alternative to [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md) in File uploads: A list of the documents you need, each with its own upload button and status.
+- Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - Alternative to [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md) in Setup checklists: Areas on the left with their progress, the tasks of one area on the right.
 
 ## Tested by agents, not by people

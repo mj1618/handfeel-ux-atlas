@@ -4,7 +4,7 @@
 Scroll through one reason at a time. The price and buy button stay on top.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One to five products that are new, costly or hard to understand from a picture.
 - Avoid when: Known everyday goods, large catalogues, or people who come back to buy the same thing again.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The promise and the price are read without scrolling
 2. Scrolling lifts the desk from sitting to standing, with the height in large figures. Scrolling back lowers it
 3. A chapter in the bar jumps there, and the bar marks where you are
-4. Choose and buy opens a panel with size, top, frame and arrival day, on top of wherever you are
+4. Choose and buy opens a panel with a picture of the chosen version, size, top, frame and arrival day, on top of wherever you are
 5. After adding you are still at the same place in the story
 
 ## Behaviour
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One idea per chapter: a title, at most three lines, one picture
 - Every fact in the story is also in Details and price, as plain text
 - A material tried in the story is the one in the panel and at the end
+- The picture, price and arrival day in the panel follow each choice. The panel does not change its size after adding
 - The bar shows the price of the chosen version, not "from"
 - Four or five chapters. More belong on a page of their own
 - In a real product: pictures further down load when they come near, in a box of the right size, so nothing jumps
@@ -87,3 +88,11 @@ The bar keeps name, price and button; the chapters are left out. The moving pict
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
 - Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+
+## Tested by agents, not by people
+
+- Feel: Calm and persuasive. The desk rises as you scroll, and the button is never far away.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
+- Easy: It explains the height in one picture and one sentence; Choose and buy works from any place in the story, with a picture of the version chosen
+- Hard: A particular fact is somewhere down the page; One press more than the gallery for the same purchase
+- Verdict: ship

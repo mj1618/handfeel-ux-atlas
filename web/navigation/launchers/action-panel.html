@@ -185,7 +185,7 @@ document.addEventListener('click', (e) => {
 /* ---- This option ---- */
 const box = $('#ask'), hits = $('#hits'), finder = $('#finder'), panel = $('#panel'), which = $('#which'), acts = $('#acts');
 const KIND = { patient: 'Patient', invoice: 'Invoice', letter: 'Letter', place: 'Page' }, first = (p) => p.name.split(' ')[0], all = [...PATIENTS, ...INVOICES, ...LETTERS, ...PLACES];
-const did = (text, undo, key) => { list(); draw(); ui.toast(key && !direct && matchMedia('(min-width: 861px) and (hover: hover)').matches ? `${text}. ${ui.keyText(`alt+${key}`)} does it without the panel` : text, undo && { action: 'Undo', onAction() { undo(); list(); draw(); box.focus(); } }); };
+const did = (text, undo, key) => { did.at = performance.now(); list(); draw(); ui.toast(key && !direct && matchMedia('(min-width: 861px) and (hover: hover)').matches ? `${text}. ${ui.keyText(`alt+${key}`)} does it without the panel` : text, undo && { action: 'Undo', onAction() { undo(); list(); draw(); box.focus(); } }); };
 /* Take something away, and be able to put it back in the same place */
 const drop = (from, t, text, key) => { const i = from.indexOf(t), j = all.indexOf(t); from.splice(i, 1); all.splice(j, 1); did(text, () => { from.splice(i, 0, t); all.splice(j, 0, t); }, key); };
 const free = (from) => { const out = []; for (let d = 0; out.length < 4 && d < 9; d++) { const day = D.addDays(TODAY, d), iso = D.iso(day); if ([0, 6].includes(day.getDay()) || iso === '2027-01-01') continue; for (const at of d ? [600, 870] : [930]) if (iso !== from?.iso || at !== from.at) out.push({ iso, at }); } return out.slice(0, 5); };
@@ -208,7 +208,7 @@ function actions(t) {
 }
 
 /* ---- first layer: find the thing ---- */
-const nav = ui.listbox(box, hits, { pick(o, e) { if (e.target.closest?.('.tick')) return openPanel(); actions(chosen())[0].run(); } });
+const nav = ui.listbox(box, hits, { pick(o, e) { if (e.target.closest?.('.tick')) return openPanel(); if (performance.now() - did.at < 500) return; /* the second press of a double Enter */ actions(chosen())[0].run(); } });
 let shown = [], keep = null, direct = false; // direct: run by its key, so there is no need to tell that key
 const chosen = () => shown[nav.active?.dataset.i];
 function list() {

@@ -71,13 +71,14 @@ The map, 280 px high, comes right after the title, and the travel times below it
 
 ## The same job elsewhere
 
-- phone: Map on top, list below. "Directions" hands over to the map app.
-- tablet: Map fills the screen, the list lies over its left edge.
+- phone: Map on top, list below. "Directions" hands over to the map app. See [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- tablet: Map fills the screen, the list lies over its left edge. See [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - tv: Map on the right, places at the left, moved through with up and down.
 - voice: "How long to work from there?" is the most natural question of all.
 
 ## Also consider
 
+- [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
 

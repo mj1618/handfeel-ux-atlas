@@ -87,6 +87,7 @@ One column: time left, stops, map at 300 px high across the full width, driver, 
 ## Also consider
 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
+- [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - Alternative to [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md) in Booking pages and time slots: Pick a two-hour window for a visit or delivery, with the price of each one.
 

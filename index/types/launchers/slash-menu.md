@@ -4,7 +4,7 @@
 Type / while writing to insert a heading, a fact or saved text.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Letters, notes, replies and documents where the same blocks, facts or sentences are needed again and again.
 - Avoid when: The text is one short line, or people paste paths and code that are full of slashes.
@@ -82,3 +82,12 @@ A bar at the bottom, "Insert", opens the same menu, because / is two taps away o
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
 - Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
+- Alternative to [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md) in Form and field builders: Write the form like a page of text; type / to turn a line into a question.
+
+## Tested by agents, not by people
+
+- Feel: Perfect for its one job: the date lands in the sentence and writing goes on. It is no launcher for the rest of a product.
+- Reached 2 of 12 goals, 1.3 presses on average, ease 1.9 of 7
+- Easy: The value is shown in the menu before it is inserted; Undo removes the insert and brings the command back; Never opens inside "and/or" or "1/2"
+- Hard: Opens no page and no record, so it always comes beside another launcher
+- Verdict: ship

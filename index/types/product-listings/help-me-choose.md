@@ -4,7 +4,7 @@
 Three questions in plain words, then three products, each with its reasons.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Buyers who do not know the terms: lighting, mattresses, skin care, laptops, plans, insurance.
 - Avoid when: Most visitors are regulars, or your products hardly differ.
@@ -36,10 +36,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Ask about the person’s situation, never about specifications
 - Every reason repeats an answer and proves it with a fact of the product: "No drilling: stands by itself"
 - The three have different roles and different shapes, so that there is something to choose between
-- Always one honest drawback, such as "Does not dim"
+- Always one honest drawback, such as "Does not dim" or "Needs two screws in the wall"
 - Answers that would leave nothing are switched off and say so
 - Only products in stock are suggested. No email address is asked for
-- Going back keeps all answers, but a new place empties what was ruled out
+- Every question is a step in the browser history: Back goes one question back, from the result too. All answers are kept, but a new place empties what was ruled out
 
 ## States
 
@@ -88,3 +88,11 @@ Answers with pictures two in a row, or as rows with the picture at the left when
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
 - Alternative to [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
 - Alternative to [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+
+## Tested by agents, not by people
+
+- Feel: Like a good shop assistant: three questions, then three lamps with the reason and the catch of each.
+- Reached 8 of 10 goals, 4.4 presses on average, ease 4.6 of 7
+- Easy: From nothing to a fitting lamp in the basket in 5 presses, without knowing one figure; Each suggestion says what it is not good at: "Needs two screws in the wall"; Browser Back goes one question back with every answer kept
+- Hard: Only "under 40 cm" can be asked, not 32; Slow for somebody who knows what they want, and nothing to set a quantity with
+- Verdict: ship

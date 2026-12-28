@@ -62,7 +62,7 @@ section > .ui-heading { margin-bottom: 4px; }
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body drawer">
     <div class="ui-field"><label class="ui-label" for="reg">Registration number</label><input class="ui-input" id="reg" autocomplete="off" autofocus aria-describedby="reg-h reg-e"><p class="ui-help" id="reg-h">Printed on invoices to this country.</p><p class="ui-error" id="reg-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the number from your registration letter</span></p></div>
-    <div class="ui-field"><label class="ui-label" for="from">Start collecting on</label><div class="ui-control" data-ui-date id="from-c"><input class="ui-input" id="from" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="from">Start collecting on</label><div class="ui-control" data-ui-date id="from-c"><input class="ui-input" id="from" data-value="2026-12-28" data-min="2026-12-28" aria-describedby="from-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="from-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
     <p class="says" id="csays" aria-live="polite"></p>
   </div>
   <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="csave">Start collecting</button></div>
@@ -147,12 +147,16 @@ $('osave').onclick = () => {
 };
 const drop = (o) => { const back = snap(); over = over.filter((x) => x.id !== o.id); draw(); ui.toast(`Override removed. ${o.what} is back at the automatic ${pc(TAX[o.land].rows[o.where][2])}.`, { action: 'Undo', onAction: back }); };
 $('odel').onclick = () => { ui.close('od'); drop(cur); };
-function openStart(c) { land = c; $('cd-t').textContent = `Collect tax in ${c}`; $('reg').value = ''; $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); $('from-c').uiSet?.('2026-12-28'); sayStart('2026-12-28'); ui.open('cd', document.activeElement); }
+function openStart(c) { land = c; $('cd-t').textContent = `Collect tax in ${c}`; $('reg').value = ''; $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); $('from-c').uiSet?.('2026-12-28'); $('from-e').hidden = true; sayStart('2026-12-28'); ui.open('cd', document.activeElement); }
 const sayStart = (v) => { const t = TAX[land]?.rows, d = v && ui.date.text(ui.date.fromIso(v)); $('csays').textContent = t ? `${t[0][1]} of ${pc(t[0][2])} is added to orders sent there from ${d}. Orders before that day do not change.` : `Rates depend on ${land === 'United States' ? 'the state and the city' : 'the kind of product'}. They are looked up for each order from ${d}.`; };
-$('from-c').addEventListener('ui:change', (e) => { if (e.detail.value) sayStart(e.detail.value); }); $('reg').oninput = () => { $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); };
+/* No day, a day that cannot be read, or one that has passed: nothing is promised and nothing is saved. How to write it is said by the kit. */
+const dayFault = () => { const v = $('from-c').uiValue; return v >= '2026-12-28' ? '' : v ? 'Choose today or a later day' : $('from').value.trim() ? 'unread' : 'Choose the first day'; };
+const dayCheck = () => { const t = dayFault(); $('from-e').hidden = !t || t === 'unread'; $('from-e').lastElementChild.textContent = t; if (t) $('from').setAttribute('aria-invalid', 'true'); return !t; };
+$('from-c').addEventListener('ui:change', (e) => { if (dayCheck()) sayStart(e.detail.value); else $('csays').textContent = ''; }); $('reg').oninput = () => { $('reg-e').hidden = true; $('reg').removeAttribute('aria-invalid'); };
 $('csave').onclick = () => {
   const reg = $('reg').value.trim(); if (!reg) { $('reg-e').hidden = false; $('reg').setAttribute('aria-invalid', 'true'); $('reg').focus(); return; }
-  const back = snap(), v = $('from-c').uiValue || '2026-12-28', later = v > '2026-12-28'; TAX[land] ??= { tax: 'Sales tax' }; TAX[land].rows ??= [['Everything', 'Looked up for each address', null]];
+  if (!dayCheck()) { $('from').focus(); return; }
+  const back = snap(), v = $('from-c').uiValue, later = v > '2026-12-28'; TAX[land] ??= { tax: 'Sales tax' }; TAX[land].rows ??= [['Everything', 'Looked up for each address', null]];
   on[land] = { reg, from: later ? ui.date.text(ui.date.fromIso(v)) : '' }; shut.add(land); ui.close('cd'); draw(); ui.toast(later ? `${land} starts on ${on[land].from}` : `You now collect tax in ${land}`, { action: 'Undo', onAction: back });
 };
 document.addEventListener('click', (e) => {

@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Records with a state and a date that several roles plan with
 - Avoid when: The records have no real stages and no date, or everybody would use the table anyway
-- Gains: Each role sees its own shape of the same records: the office the table, the packers the board, the planner the calendar; Moving a card changes the state, moving it to a day changes the date; Records without a date are visible in one place
-- Costs: Three layouts to build, test and keep equal, and three more for the phone; Board and calendar show few facts and get full from about 20 a column or 3 a day On a phone one state shows at a time, so two records of one customer can sit in two tabs; Neither of them can sort or add up
+- Gains: Each role sees its own shape of the same records: the office the table, the packers the board, the planner the calendar; Moving a card changes the state, moving it to a day changes the date; Records without a date are visible in one place; The calendar shows at once which day is the fullest
+- Costs: Three layouts to build, test and keep equal, and three more for the phone; Board and calendar show few facts and get full from about 20 a column or 3 a day; On a phone one state shows at a time, so two records of one customer can sit in two tabs; Neither of them can sort, add up or change several records at once
 - Seen in: Notion databases (table, board, calendar and more), Linear (list and board), HubSpot index pages (table and board views)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/table-board-and-calendar-switcher.html (add `?state=table`, `?state=calendar`, `?state=no-date`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/index-pages/previews/table-board-and-calendar-switcher-phone.jpg)
@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title "Orders", and one filled button "New order" in the corner.
-2. One toolbar for all three: search, Filter, count and chips, and at the right end the switch Table, Board, Calendar, with icon and word.
+2. One toolbar for all three: search, Filter, count and chips, and at the right end the switch Table, Board, Calendar, with icon and word. The switch keeps its place however many chips there are; the chips wrap beside the search.
 3. Table: seven columns, sortable, 25 rows a page.
 4. Board: one column for each state the filter lets through, in the order of the work, with its count and "3 late" in the head. Card: customer, items, person, date, total, a three-dot menu. Each column scrolls alone. While only open records are shown, a narrow "Shipped" column at the right end is the place to drop finished ones. It lists names only, so the board keeps its width.
-5. Calendar: five weeks from Monday, starting two weeks before this one, so that late ones and the coming weeks are both on screen. Sunday is narrower. A day holds three names, or two and "2 more". Beside it "No date 3".
+5. Calendar: five weeks from Monday, starting two weeks before this one, so that late ones and the coming weeks are both on screen. Sunday is narrower. A day holds three names, or two and "All 6", which opens the whole day under "Today, 6 orders". Beside it "No date 3".
 
 ## Flow
 
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
-- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
+- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away. After "Tidy up" the focus is on the first row.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - A record is late from the day after its date until it has left, packed or not.

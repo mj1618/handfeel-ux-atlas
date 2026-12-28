@@ -3,7 +3,7 @@
 
 Get bills and receipts into the books, checked, approved and paid, with little typing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: accounts payable, AP automation, bill capture, invoice capture, invoice processing, OCR review, receipt scanning, receipt capture, expense claim, expense report, reimbursement, travel expenses, mileage, per diem, pay bills, payment run, batch payment, purchase order matching, 3-way match, missing receipts, corporate card, auto-approve.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,7 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If costs belong to a trip, with driving and allowance: **Expense report** (`expense-report`). One total, one approval, one payment.
 - If staff have company cards: **Receipt matching for card purchases** (`card-receipt-matching`). The purchase is known, so only the proof is missing.
 - If many approved bills are paid on one day: **Batch bill payment** (`batch-bill-payment`). It shows what is left in the account before anything goes.
-- If goods are ordered and booked in, or the same small bills keep coming: **Three-way match** (`three-way-match`). It stops only at differences. For bills that repeat without orders, add auto-approval rules.
+- If goods are ordered and booked in on arrival: **Three-way match** (`three-way-match`). It stops only at differences and says what each way out costs.
+- If the same small bills keep coming and nobody ever changes them: **Auto-approval rules** (`auto-approval-rules`). It takes away approvals, not checks. Use it on top of a way to enter bills.
 
 ## Compare
 
@@ -22,9 +23,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Bill capture with document view | Bookkeeper | A document | Only doubtful values | Reading many bills safely | Works, desk is better | High: reading, checks |
 | Receipt photo expense claim | Any employee | A photo | Almost none | One receipt, at once | Made for it | Medium, with a reading service |
-| Expense report | Any employee | A trip or month | A few reasons | Ten costs, one approval | Good, for collecting | Medium: limits, kinds |
-| Batch bill payment | Bookkeeper and a second person | Approved bills | None | Paying many, within balance | Good for releasing | High: bank, two people |
-| Receipt matching for card purchases | Card holders | Card purchases | None | Finding missing receipts | Very good, with camera | High: card feed, matching |
+| Expense report | Any employee | A trip or month | A few reasons | Ten costs, one approval | Good, table becomes cards | Medium: limits, kinds |
+| Batch bill payment | Bookkeeper and a second person | Approved bills | None, a name for holds | Paying many, within balance | Good for releasing | High: bank, two people |
+| Receipt matching for card purchases | Card holders | Card purchases | None | Finding missing receipts | Good, one long list | High: card feed, matching |
 | Three-way match | Bookkeeper or buyer | Order, delivery, bill | A reason at most | Catching wrong bills | Works, line by line | High: needs orders, deliveries |
 | Auto-approval rules | Approver | Past bills | One limit | Fewer routine approvals | Good | Medium, on top of approval |
 
@@ -32,42 +33,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Bill capture with document view (`bill-capture-beside-document`)
 
-The bill is on the left, the fields read from it are on the right, ready to check. Best for: Bills that arrive as PDF, scan or photo, checked one after another by whoever keeps the books. Avoid when: Suppliers send bills as data, or you get three bills a month: a plain form with an attachment is enough.
+The bill is on the left, the fields read from it are on the right, ready to check. Best for: Bills that arrive as PDF, scan or photo, checked one after another by whoever keeps the books. Avoid when: Suppliers send bills as data, or you get three bills a month: a plain form with an attachment is enough. In the test: Calm and quick: the paper answers every question, and nothing doubtful gets through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/bill-capture-beside-document.html)
 
 ### 2. Receipt photo expense claim (`receipt-photo-claim`)
 
-Photograph a receipt, check what was read, and send the claim. Best for: People who pay for something now and then with their own money, mostly away from a desk. Avoid when: A trip has ten receipts that belong together, or most things are paid with a company card.
+Photograph a receipt, check what was read, and send the claim. Best for: People who pay for something now and then with their own money, mostly away from a desk. Avoid when: A trip has ten receipts that belong together, or most things are paid with a company card. In the test: One look and one press while the receipt is still in the hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/receipt-photo-claim-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/receipt-photo-claim.html)
 
 ### 3. Expense report (`expense-report`)
 
-All costs of a trip in one table with one total, sent for approval together. Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing. Avoid when: People claim one taxi at a time: they would wait for weeks to fill a report.
+All costs of a trip in one table with one total, sent for approval together. Best for: Trips, events and months with several receipts, driving and daily allowance, approved as one thing. Avoid when: People claim one taxi at a time: they would wait for weeks to fill a report. In the test: A clear list of what is missing, and one button that sends the whole trip.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/expense-report.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/expense-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/expense-report.html)
 
 ### 4. Batch bill payment (`batch-bill-payment`)
 
-Tick the bills to pay and see what is left in the account before you send. Best for: The weekly or monthly payment run of a business, with a second person who releases it. Avoid when: One or two bills a month: a Pay button on the bill is quicker.
+Tick the bills to pay and see what is left in the account before you send. Best for: The weekly or monthly payment run of a business, with a second person who releases it. Avoid when: One or two bills a month: a Pay button on the bill is quicker. In the test: You always see what is left, so paying many at once does not feel risky.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/batch-bill-payment-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/batch-bill-payment.html)
 
 ### 5. Receipt matching for card purchases (`card-receipt-matching`)
 
-The card lists every purchase; add receipts and each finds its own. Best for: Teams with company cards: the purchase is known, only the proof is missing. Avoid when: People pay with their own money: there is no purchase to match.
+The card lists every purchase; add receipts and each finds its own. Best for: Teams with company cards: the purchase is known, only the proof is missing. Avoid when: People pay with their own money: there is no purchase to match. In the test: The list does the work, and you only answer when it is unsure.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/card-receipt-matching.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/card-receipt-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/card-receipt-matching-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/card-receipt-matching.html)
 
 ### 6. Three-way match (`three-way-match`)
 
-Order, delivery and bill are compared; only the line that differs is open. Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses. Avoid when: Rent, fees and services: nothing is ordered or received by the piece.
+Order, delivery and bill are compared; only the line that differs is open. Best for: Goods bought on purchase orders and booked in on arrival: shops, builders, warehouses. Avoid when: Rent, fees and services: nothing is ordered or received by the piece. In the test: It says what is wrong in one sentence, and the usual answer is already chosen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/three-way-match.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/three-way-match-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/three-way-match.html)
 
 ### 7. Auto-approval rules (`auto-approval-rules`)
 
-Set a limit for a supplier and see which past bills it would have approved. Best for: Bills that repeat with small changes: water, phone, software, cleaning. Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill.
+Set a limit for a supplier and see which past bills it would have approved. Best for: Bills that repeat with small changes: water, phone, software, cleaning. Avoid when: New suppliers, irregular amounts, or rules that demand a person for every bill. In the test: Seeing old bills pass or stop makes the limit easy to trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/auto-approval-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/auto-approval-rules.html)
 
 ## Pitfalls
 
 - Showing read values as certain. Mark what is doubtful and say why.
+- Refusing to save with a message that floats away. Say what is missing in red, beside the field.
 - Letting a changed bank account through. Hold the payment, and call a number you had before.
 - Finding a duplicate only after both are paid. Compare supplier, number, date and total when the bill comes in.
 - Telling people about a rule after they sent the claim. Work it out while they fill it in.
@@ -77,6 +79,35 @@ Set a limit for a supplier and see which past bills it would have approved. Best
 - Saying "Paid" when the bank has only received the order.
 - Stopping at every cent of difference. Set a tolerance, and show what it let pass.
 - Automatic approval that nobody reviews. Send a list, and let rules end.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Many different bills from paper or email: **Bill capture with document view**. Five bills with four different problems were cleared in seven presses, and a copy and a new bank account were caught.
+- Best for One receipt, right after paying: **Receipt photo expense claim**. One press at both widths, with the limit and the payday in view.
+- Best for A trip with several costs: **Expense report**. The only one with driving, allowance and receipts in one total. Three receipts were read and sent in three presses.
+- Best for Paying many bills on one day: **Batch bill payment**. Seven payments in two presses, with what is left in view, and the only one where a second person can refuse with a reason.
+- Best for Company cards: **Receipt matching for card purchases**. Four receipts were added at once and only one question came back.
+- Best for Goods that were ordered: **Three-way match**. The missing pieces were named in the heading and solved in one press. Not for a pile: it shows one bill.
+- Best for Small bills that never change: **Auto-approval rules**. One press to turn on, with a trial on 14 old bills. It adds to another option and does not replace one.
+
+Goals:
+1. The one on my screen is mine to do. Make sure it is right and get it off my desk.
+2. Something is off with one of these. Deal with it, properly.
+3. I have a whole pile. Get rid of all of it in one sitting.
+4. This must not go through. Prevent it, and leave a word on why.
+5. I pressed too soon. Make it as it was before.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Bill capture with document view | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.8 | 0 |
+| Receipt photo expense claim | 3/5 | 1.8 | 5/5 | 5 | 3/5 | 1.8 | 5/5 | 5 | 0 |
+| Expense report | 4/5 | 2.8 | 5/5 | 5.2 | 4/5 | 2.8 | 5/5 | 5.2 | 0 |
+| Batch bill payment | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
+| Receipt matching for card purchases | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| Three-way match | 3/5 | 1 | 4/5 | 5.4 | 3/5 | 1 | 4/5 | 5 | 0 |
+| Auto-approval rules | 2/5 | 1.2 | 5/5 | 4.4 | 2/5 | 1.2 | 5/5 | 4.4 | 0 |
 
 ## Often used with it
 

@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Header: name, version menu, and in place of the site search the field "Find in this manual" with its key, a counter and two arrows
+1. Header: name, version menu, and in place of the site search the field "Find in this manual" with its key, a cross to clear it, a counter and two arrows
 2. Contents, 272 px, that stay: 14 numbered parts on one level
 3. Text column of 720 px: title, one line, version and date, Print button at the right of the title
 4. All parts one after another with a hairline between and the same numbers in the headings
@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Finding starts 120 ms after the last letter and ignores capitals. It covers everything on the page, code included
+- Neither the focus nor typing moves the page. It moves only to show a hit, so finding always starts from the place you are reading
 - The current hit is inverted, the others are tinted. Next after the last one begins again at the first. A hit that is off the screen is brought to the middle
 - The browser's own search still works, because nothing is folded or loaded later
 - Parts without hits stay in the contents, in grey, so the list does not jump
@@ -51,7 +52,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- /: into the field. The browser's own key for finding is left alone
+- /: into the field, without moving the page. The browser's own key for finding is left alone
 - Enter: next hit. Shift Enter: the one before
 - Escape in the field: clears it and the marks
 - Tab: header, contents, text
@@ -91,9 +92,9 @@ The header has a second row that stays: a contents button and the find field ove
 
 ## Tested by agents, not by people
 
-- Feel: Like a good booklet: one numbered list, one text, and a finder that counts its hits.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
-- Easy: All parts in one list, nothing hidden; Typing "limit" shows 9 hits and how many are in each part; Printing shows the sheets first
-- Hard: The finder wants the exact words: "only getting 50" finds nothing, "next page" finds 4; Long to scroll on a phone
+- Feel: Like a good booklet: one numbered list, one text, a finder that counts its hits.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.9 of 7
+- Easy: All parts in one list, nothing hidden; Finding a word shows how many hits each part has; Printing shows the sheets first
+- Hard: The finder wants the exact words: "only getting 50" finds nothing; Long to scroll on a phone
 - Still open: The finder does not suggest a near match, unlike the search of the other options.
 - Verdict: ship

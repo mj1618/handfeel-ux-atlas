@@ -1,0 +1,150 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "on-call developer in a small window beside the logs",
+      "tasks": [
+        {
+          "task": "Say since when the shop is slower, and by how much",
+          "completed": true,
+          "steps": 0,
+          "note": "The second line says it: since 11:20 am, 271 ms, 143 ms before. In a window 480 px wide the end of it was cut off."
+        },
+        {
+          "task": "Read the average at 9 am",
+          "completed": true,
+          "steps": 2,
+          "note": "In the table, opened with t and scrolled down: 140 ms."
+        },
+        {
+          "task": "Find out what happened when it got slower",
+          "completed": true,
+          "steps": 0,
+          "note": "The note under the axis says new version online. n goes there on the second press."
+        },
+        {
+          "task": "See the numbers as a table",
+          "completed": true,
+          "steps": 1,
+          "note": "t opens it, but always at the newest row."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Dragging along the chart selected the text, and a blue block covered half of the lines.",
+          "fixed": true,
+          "fix": "Text selection is off inside the program, as in terminal programs that take the mouse."
+        },
+        {
+          "severity": "major",
+          "what": "With the cursor on 2:00 am, the table opened at 2:15 pm and nothing marked the row, so the place was lost.",
+          "fixed": true,
+          "fix": "The table opens and zooms around the row of the cursor and marks its time."
+        },
+        {
+          "severity": "major",
+          "what": "In a window of 640 x 400 the reading and the keys were printed on top of each other.",
+          "fixed": true,
+          "fix": "The chart gets fewer rows, and room for the reading is always kept."
+        },
+        {
+          "severity": "major",
+          "what": "In windows of 480 px and less the headline lost \"143 ms before\", the table lost its note, and at 360 px also the day before.",
+          "fixed": true,
+          "fix": "The headline wraps, the table has narrower columns, and a note becomes a mark next to its time."
+        },
+        {
+          "severity": "minor",
+          "what": "\"This is as close as it goes\" and the refresh messages replaced the reading.",
+          "fixed": true,
+          "fix": "Messages have their own line under it."
+        },
+        {
+          "severity": "minor",
+          "what": "In the table the key line still said left and right to read, and t for table.",
+          "fixed": true,
+          "fix": "It says up and down to scroll, and t for chart."
+        },
+        {
+          "severity": "minor",
+          "what": "The day before showed only a few dots, without saying that they are drawn only where they differ.",
+          "fixed": true,
+          "fix": "The legend says so."
+        },
+        {
+          "severity": "minor",
+          "what": "At 360 px the note under the axis has no room for its time and shows only its name.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "developer on call, keyboard only, checking a slow shop",
+    "feel": "The answer was in the second line before I pressed anything; the keys only confirmed it, and the cursor kept its place through zoom, table and refresh.",
+    "easy": [
+      "The headline says since when and by how much, and the note under the step in the line says what happened. Two of the four tasks need no key.",
+      "Every key is listed at the bottom, and the list changes with the view. The hints can also be clicked.",
+      "The cursor keeps its place from chart to table and while zooming, and its row is marked.",
+      "A failed refresh keeps the old figures, says how old they are and which key tries again."
+    ],
+    "hard": [
+      "The line moves in steps of about 25 ms, so 113 ms and 109 ms are both drawn at 100. In a window 400 px high, 350 ms is drawn at 400. The exact value needs the cursor or the table.",
+      "Reading 9 am took four presses with Shift+Left, and nothing on the screen mentions Shift or Page Up. With Left alone it is 22 presses.",
+      "n starts at the oldest note, so the new version, the one that matters, comes second.",
+      "Left and Right do nothing in the table, and no message says so."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Say since when the shop is slower, and by how much",
+        "completed": true,
+        "steps": 0,
+        "note": "Second line: since 11:20 am, 271 ms on average, 143 ms before."
+      },
+      {
+        "task": "Read the average at 9 am",
+        "completed": true,
+        "steps": 4,
+        "note": "Left, Shift+Left twice, Left: 140 ms from 9:00 to 9:15. A click near the place landed one column late, at 9:15."
+      },
+      {
+        "task": "Find out what happened when it got slower",
+        "completed": true,
+        "steps": 0,
+        "note": "The note under the step says new version online. n reaches it on the second press."
+      },
+      {
+        "task": "See the numbers as a table",
+        "completed": true,
+        "steps": 1,
+        "note": "t opens it around the cursor, with that row marked."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 22,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "At 360 px wide the note under the axis is cut at the front: '2:00 am nightly backup' reads '0 am nightly backup'.",
+      "At 640 px wide the reading breaks between the number and its unit: '297' on one line, 'ms' on the next.",
+      "After a refresh with the cursor on the chart, the view stays at 2:30 pm while the message says 'Up to date, 2:55 pm'. The newest columns are out of sight until Escape.",
+      "Only tried in a browser: how the line characters join depends on the font of the real terminal."
+    ],
+    "verdict": "ship"
+  }
+}

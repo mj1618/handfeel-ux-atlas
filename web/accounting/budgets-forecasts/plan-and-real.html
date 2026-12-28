@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget vs actual</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  /* ---- this option ---- */
+  .bva { min-width: 760px; } .bva :is(th, td) { height: 48px; } .bva thead th { height: 36px; }
+  .bva tbody.grp:not(:first-of-type) .ghead > * { padding-top: 24px; height: 64px !important; }
+  .ghead > * { height: 44px !important; font-weight: var(--fw-strong) !important; border-bottom-color: var(--line-press) !important; } .ghead span { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .bva tr.line { cursor: pointer; } .name { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .name .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .name[aria-expanded="true"] .ui-icon { rotate: 90deg; } .name[aria-expanded="true"] { font-weight: var(--fw-strong); }
+  .used { width: 210px; } .meter { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 10px; }
+  .track { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: color-mix(in oklab, var(--text-muted) 75%, var(--surface)); } .is-bad .fill { background: var(--bad); }
+  .now { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); } .key { display: inline-flex; align-items: center; gap: 6px; } .key::before { content: ''; width: 2px; height: 14px; background: var(--text); }
+  .end { width: 150px; } .is-bad .end { color: var(--bad); font-weight: var(--fw-medium); } .c-june small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 1.2; } .lead.lead { max-width: none; padding-right: 0; }
+  .more > td { padding: 4px 12px 24px 36px !important; height: auto !important; } .bva tbody tr.more:hover { background: none; }
+  .inside { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); } .inside h3 { margin: 0 0 8px; font-size: var(--fs-14); }
+  .inside .ui-choices { gap: 4px; } .own { max-width: 200px; margin: 4px 0 0 28px; } .inside .ui-row { margin-top: 12px; }
+  .foot td, .foot th { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+  .cards { display: none; }
+  @media (max-width: 860px) { .inside { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+  @media (max-width: 840px) {
+    .bva, .bva tbody, .bva tfoot { display: block; min-width: 0; } .bva thead { display: none; }
+    .bva tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .bva :is(td, th) { height: auto !important; padding: 0 !important; border: 0 !important; width: auto; } .bva .ghead { padding: 20px 0 8px; border-bottom-color: var(--line-press); } .bva .ghead > * { grid-column: 1 / -1; }
+    .name { min-height: 28px; } .line { position: relative; } .line .name::after { content: ''; position: absolute; inset: 0; }
+    .c-plan, .c-left, .c-june { display: none; } .c-real { grid-column: 1; grid-row: 2; text-align: left !important; color: var(--text-muted); font-size: var(--fs-13); } .c-real::after { content: ' of ' attr(data-of); } .c-real:not([data-of])::after { content: ' spent, no budget'; }
+    .used { grid-column: 1 / -1; grid-row: 3; } .end { grid-column: 2; grid-row: 1; }
+    .more { display: block !important; } .more[hidden] { display: none !important; } .bva .foot .c-real, .bva .foot .used { display: block; }
+    .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } .key { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Budget 2026/27</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="export"><i data-ui-icon="download"></i>Export</button></div>
+    <p class="ui-pagehead__lead lead" id="lead"></p></header>
+  <div id="sheet" class="ui-stack ui-stack--lg">
+    <div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+    <div class="ui-toolbar bar"><span class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="gap">Largest gap first</button><button aria-pressed="false" data-value="book">Income, then costs</button></span>
+      <span class="ui-select" style="width:auto"><select id="asof" aria-label="Up to"><option value="6">Up to 24 December</option><option value="5">Up to 30 November</option><option value="4">Up to 31 October</option><option value="3">Up to 30 September</option><option value="2">Up to 31 August</option><option value="1">Up to 31 July</option></select></span>
+      <span class="ui-toolbar__end ui-small ui-muted"><span class="key" id="key"></span></span></div>
+    <div><table class="ui-table bva"><thead><tr><th>Line</th><th class="is-num">Budget</th><th class="is-num">So far</th><th class="used">Used</th><th class="is-num">Left</th><th class="is-num c-june">By June</th><th class="is-num end">Against budget</th></tr></thead></table></div>
+  </div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No budget for 2026/27 yet</h3><p>You have spent $<span id="spent"></span> since July. Start from what you really earned and spent last year, then change what will be different.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="make">Start from last year</button><button class="ui-btn" id="blank">Start empty</button></div></div></div>
+</main>
+<script>
+/* ---------- The scenario: the 2026/27 budget of one homewares shop, July to June, booked up to 24 December. ---------- */
+const MON = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const flat = (n, more = {}) => MON.map((m) => more[m] ?? n);
+/* kind: income or cost. fixed: paid on set dates, so the rest of the year follows the budget and not the pace. */
+const LINES = [
+  { id: 'online', name: 'Online shop', kind: 'income', plan: [86000, 88000, 92000, 98000, 112000, 128000, 78000, 80000, 84000, 88000, 92000, 94000], real: [88420, 91180, 93060, 101940, 109864, 117300] },
+  { id: 'shop', name: 'Fitzroy shop', kind: 'income', plan: [56000, 56000, 58000, 60000, 64000, 78000, 52000, 54000, 56000, 58000, 58000, 58000], real: [54110, 55240, 57380, 60610, 62482, 66900] },
+  { id: 'trade', name: 'Trade customers', kind: 'income', plan: [30000, 30000, 34000, 38000, 46000, 30000, 18000, 26000, 34000, 36000, 38000, 40000], real: [31200, 28400, 30650, 33120, 29332, 19400] },
+  { id: 'goods', name: 'Cost of goods sold', kind: 'cost', plan: [82560, 83520, 88320, 94080, 106560, 113280, 71040, 76800, 83520, 87360, 90240, 92160], real: [83100, 83900, 87200, 94700, 101426, 97500] },
+  { id: 'wages', name: 'Wages and super', kind: 'cost', plan: flat(43000, { Dec: 48000 }), real: [42850, 43100, 43000, 43260, 44437, 37900] },
+  { id: 'rent', name: 'Rent', kind: 'cost', fixed: true, plan: flat(8420), real: [8420, 8420, 8420, 8420, 8420, 8420] },
+  { id: 'ads', name: 'Advertising', kind: 'cost', plan: flat(8000, { Nov: 12000, Dec: 14000 }), real: [7980, 8210, 8074, 9120, 17353, 12640] },
+  { id: 'courier', name: 'Courier and delivery', kind: 'cost', plan: flat(5200, { Nov: 7000, Dec: 8400 }), real: [5480, 5610, 5790, 6210, 8560, 7920] },
+  { id: 'fees', name: 'Card and payment fees', kind: 'cost', plan: flat(2600, { Nov: 3200, Dec: 3400 }), real: [2590, 2620, 2710, 2850, 2606, 2510] },
+  { id: 'packaging', name: 'Packaging', kind: 'cost', plan: flat(1500, { Nov: 2000, Dec: 2200 }), real: [1210, 1190, 1240, 1310, 2176, 980] },
+  { id: 'software', name: 'Software and phone', kind: 'cost', fixed: true, plan: flat(1180), real: [1180, 1180, 1180, 1180, 1180, 1180] },
+  { id: 'repairs', name: 'Repairs and maintenance', kind: 'cost', plan: flat(500), real: [380, 240, 0, 610, 4460, 0] },
+  { id: 'insurance', name: 'Insurance', kind: 'cost', fixed: true, plan: flat(0, { Sep: 9600 }), real: [0, 0, 10140, 0, 0, 0] },
+  { id: 'travel', name: 'Travel and trade fairs', kind: 'cost', fixed: true, plan: flat(0, { Aug: 4000, Feb: 6500 }), real: [0, 3720, 0, 0, 0, 0] },
+  { id: 'training', name: 'Staff training', kind: 'cost', plan: flat(250), real: [0, 0, 400, 0, 0, 0] },
+];
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const whole = (n) => { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+LINES.push({ id: 'contract', name: 'Contractors', kind: 'cost', plan: null, real: [0, 0, 0, 0, 1860, 0] });
+const REASONS = { trade: 'Regent Street Hotel ordered for 14,200 less than in the budget.', ads: 'Adreach: 16,113 in November, for the sale weekend.', courier: 'Swift Parcel charges 9.20 a parcel since October. The budget has 7.60.', repairs: 'Kestrel Doors: 3,960 for the new front door in November.', insurance: 'The yearly policy was 540 dearer than last year. Paid in September.' };
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let asof = 6, order = 'gap', open = '', own = {};                    // own: line id -> { how: 'plan' | 'own', sum }
+
+/* ---- every figure in the table comes from here ---- */
+function figures(l) {
+  const real = sum(l.real.slice(0, asof));
+  if (!l.plan) return { real, end: null, gap: -real, none: true };
+  const year = sum(l.plan), part = asof === 6 ? 24 / 31 : 1;
+  const due = sum(l.plan.slice(0, asof - 1)) + l.plan[asof - 1] * part;           // budget up to today
+  const rest = sum(l.plan.slice(asof)), o = own[l.id];
+  const early = asof < 2 && !l.fixed;
+  let end = l.fixed ? real + rest : early ? null : real / due * year;             // the pace follows the shape of the year in the budget
+  let how = l.fixed ? 'plan' : 'pace';
+  if (o) { how = o.how; end = o.how === 'plan' ? real + rest : o.sum; }
+  const gap = end === null ? 0 : l.kind === 'income' ? end - year : year - end;     // below zero is bad for profit
+  return { real, year, due, rest, end, gap, how, early, look: gap < -1000 && gap / year < -.03 || real > year && l.kind === 'cost' };
+}
+const words = (l, f) => f.none ? 'No budget' : f.early ? 'Too early to say' : Math.abs(f.gap) < Math.max(500, f.year * .01) ? 'On budget' : l.kind === 'income' ? `${whole(Math.abs(f.gap))} ${f.gap < 0 ? 'short' : 'more'}` : `${whole(Math.abs(f.gap))} ${f.gap < 0 ? 'over' : 'under'}`;
+
+function line(l) {
+  const f = figures(l), used = f.none ? null : f.real / f.year, at = f.none ? 0 : f.due / f.year, bad = f.look;
+  return `<tr class="line ${bad ? 'is-bad' : ''}" data-id="${l.id}"><th scope="row"><button class="name" aria-expanded="${open === l.id}" aria-controls="x-${l.id}">${ui.icon('chevron-right', 'sm')}<span>${esc(l.name)}</span></button></th>
+    <td class="is-num c-plan">${f.none ? '<span class="ui-muted">None</span>' : whole(f.year)}</td><td class="is-num c-real" ${f.none ? '' : `data-of="${whole(f.year)}"`}>${whole(f.real)}</td>
+    <td class="used">${f.none ? '' : `<div class="meter"><span class="track"><span class="fill" style="width:${Math.min(100, used * 100)}%"></span><span class="now" style="left:${at * 100}%"></span></span><span class="is-num">${Math.round(used * 100)}%</span></div>`}</td>
+    <td class="is-num c-left">${f.none ? '' : l.kind === 'income' ? '<span class="ui-muted">' + whole(f.year - f.real) + ' to go</span>' : whole(f.year - f.real)}</td>
+    <td class="is-num c-june">${f.end === null ? '' : whole(f.end)}${f.how === 'own' && !f.none ? '<small>your estimate</small>' : ''}</td><td class="is-num end">${words(l, f)}</td></tr>
+  <tr class="more" id="x-${l.id}" ${open === l.id ? '' : 'hidden'}><td colspan="7">${open === l.id ? inside(l, f) : ''}</td></tr>`;
+}
+function inside(l, f) {
+  if (f.none) return `<div class="inside"><div><h3>Where it went</h3><p>Pell and Rowe Electrical: 1,860 in November, for new shop lights.</p></div>
+    <form data-budget="${l.id}"><div class="ui-field"><label class="ui-label" for="b-${l.id}">Budget for the year</label><div class="ui-row"><div class="ui-control" style="flex:1"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="b-${l.id}" inputmode="numeric" placeholder="4,000"></div><button class="ui-btn ui-btn--lg">Set budget</button></div><p class="ui-help">Until then all of it counts as over.</p></div></form></div>`;
+  const how = f.how, r = (v, t, s) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how-${l.id}" value="${v}" ${how === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`;
+  const pace = f.real / f.due * f.year;
+  return `<div class="inside"><div><h3>Month by month</h3><figure class="ui-chart" data-line="${l.id}"></figure>${REASONS[l.id] ? `<p class="ui-small" style="margin-top:8px">${esc(REASONS[l.id])}</p>` : ''}</div>
+    <form data-how="${l.id}"><fieldset class="ui-choices"><legend>How will the rest of the year go?</legend>
+      ${l.fixed || f.early ? '' : r('pace', 'At the pace so far', 'Ends at ' + whole(pace))}${r('plan', 'As in the budget from here', 'Ends at ' + whole(f.real + f.rest))}${r('own', 'My own estimate', '')}</fieldset>
+      <div class="own" ${how === 'own' ? '' : 'hidden'}><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" aria-label="${esc(l.name)} at the end of June" inputmode="numeric" value="${how === 'own' ? whole(own[l.id].sum) : ''}"></div></div></form></div>`;
+}
+function draw() {
+  const all = LINES.map((l) => ({ l, f: figures(l) })).filter((x) => !x.f.none || x.f.real);
+  const planned = all.filter((x) => !x.f.none), early = asof < 2;
+  const profitPlan = planned.reduce((s, x) => s + (x.l.kind === 'income' ? 1 : -1) * x.f.year, 0);
+  const profit = profitPlan + all.reduce((s, x) => s + x.f.gap, 0);
+  const look = all.filter((x) => x.f.look || x.f.none), rest = all.filter((x) => !look.includes(x));
+  look.sort((a, b) => a.f.gap - b.f.gap); if (order === 'gap') rest.sort((a, b) => Math.abs(b.f.gap) - Math.abs(a.f.gap));
+  const groups = order === 'gap' ? [['Needs a look', look], [early ? 'So far' : 'On budget or better', rest]] : [['Income', all.filter((x) => x.l.kind === 'income')], ['Costs', all.filter((x) => x.l.kind === 'cost')]];
+  $('answer').innerHTML = !planned.length ? 'No line has a budget yet' : early ? 'One month is too short to say how the year ends' : `Profit will end near $${whole(profit)}, <span class="${profit < profitPlan ? 'bad' : ''}">$${whole(Math.abs(profit - profitPlan))} ${profit < profitPlan ? 'below' : 'above'} budget</span>`;
+  $('why').textContent = !planned.length ? 'Open a line to set one.' : early ? 'Estimates start after two months. Until then you see what is used.' : look.length ? `Mostly ${look.filter((x) => !x.f.none).slice(0, 3).map((x) => `${x.l.name.toLowerCase()} (${words(x.l, x.f)})`).join(', ')}.` : 'No line is far from its budget.';
+  $('lead').textContent = `Whole dollars without GST, booked up to ${$('asof').selectedOptions[0].text.slice(6)}. What comes after is an estimate.`;
+  $('key').textContent = 'Where the budget expects you to be by now';
+  document.querySelectorAll('.bva tbody, .bva tfoot').forEach((n) => n.remove());
+  document.querySelector('.bva').insertAdjacentHTML('beforeend', groups.filter((g) => g[1].length).map(([n, rows]) => `<tbody class="grp"><tr class="ghead"><th colspan="7" scope="rowgroup">${n}<span>${rows.length}</span></th></tr>${rows.map((x) => line(x.l)).join('')}</tbody>`).join('')
+    + `<tfoot><tr class="foot"><th scope="row">Profit</th><td class="is-num c-plan">${whole(profitPlan)}</td><td class="is-num c-real" data-of="${whole(profitPlan)}">${whole(all.reduce((s, x) => s + (x.l.kind === 'income' ? 1 : -1) * x.f.real, 0))}</td><td class="used"></td><td class="c-left"></td><td class="is-num c-june">${early ? '' : whole(profit)}</td><td class="is-num end">${early ? '' : `${whole(Math.abs(profit - profitPlan))} ${profit < profitPlan ? 'below' : 'above'}`}</td></tr></tfoot>`);
+  const fig = document.querySelector('[data-line]'); if (fig) { const l = LINES.find((x) => x.id === fig.dataset.line); ui.chart(fig, { type: 'bar', height: 170, labels: MON, series: [{ name: 'Real', values: MON.map((_, i) => i < asof ? l.real[i] : 0), colour: 1 }, { name: 'Budget', values: l.plan, colour: 0 }] }); }
+}
+const focusName = (id) => document.querySelector(`[data-id="${id}"] .name`)?.focus();
+document.addEventListener('click', (e) => {
+  const row = e.target.closest('tr.line'); if (!row) return;
+  const id = row.dataset.id; open = open === id ? '' : id; draw(); focusName(id);
+});
+document.addEventListener('change', (e) => {
+  const form = e.target.closest('[data-how]'); if (!form) return; const id = form.dataset.how, l = LINES.find((x) => x.id === id);
+  if (e.target.type === 'radio') {
+    if (e.target.value === 'own') { form.querySelector('.own').hidden = false; form.querySelector('.own input').focus(); return; }
+    if (e.target.value === 'plan' && !l.fixed) own[id] = { how: 'plan' }; else delete own[id];
+    draw(); document.querySelector(`[name="how-${id}"]:checked`)?.focus();
+  } else { const n = Number(e.target.value.replace(/[^\d.]/g, '')); if (!e.target.value.trim() || !(n >= 0)) return; own[id] = { how: 'own', sum: n }; draw(); document.querySelector(`[data-how="${id}"] .own input`)?.focus(); }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault(); const form = e.target;
+  if (form.dataset.budget) { const l = LINES.find((x) => x.id === form.dataset.budget), n = Number(form.querySelector('input').value.replace(/[^\d.]/g, '')); if (!n) { form.querySelector('input').focus(); return; }
+    l.plan = flat(n / 12); l.fixed = true; own[l.id] = { how: 'own', sum: sum(l.real) }; open = ''; draw(); focusName(l.id);
+    ui.toast(`Budget of $${whole(n)} set for ${l.name.toLowerCase()}`, { kind: 'good', action: 'Undo', onAction() { l.plan = null; delete own[l.id]; draw(); } }); }
+  else form.querySelector('.own input')?.dispatchEvent(new Event('change', { bubbles: true }));
+});
+$('order').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); });
+$('asof').addEventListener('change', () => { asof = +$('asof').value; draw(); });
+$('export').onclick = () => ui.toast('Budget-2026-27.csv is ready');
+$('spent').textContent = whole(sum(LINES.filter((l) => l.kind === 'cost').map((l) => sum(l.real))));
+const start = (text) => { $('none').hidden = true; $('sheet').hidden = false; $('export').hidden = false; draw(); ui.toast(text); };
+$('make').onclick = () => start('Budget made from last year. Change any line.'); $('blank').onclick = () => { LINES.forEach((l) => l.plan = null); start('Set a budget line by line'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; open = s === 'line-open' ? 'courier' : s === 'no-budget-line' ? 'contract' : ''; asof = s === 'early' ? 1 : 6; $('asof').value = asof;
+  $('sheet').hidden = $('export').hidden = s === 'no-budget-yet'; $('none').hidden = s !== 'no-budget-yet'; draw(); if (s === 'no-budget-yet') $('lead').textContent = 'July 2026 to June 2027';
+});
+</script>
+</body>
+</html>

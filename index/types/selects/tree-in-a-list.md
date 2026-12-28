@@ -101,6 +101,7 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
 - Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 

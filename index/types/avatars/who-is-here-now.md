@@ -79,15 +79,18 @@ One button with three small faces and "4 here". It opens a list from the bottom 
 
 ## The same job elsewhere
 
-- phone: One count in the header and a list with places; frames stay in the page.
+- phone: One count in the header and a list with places; frames stay in the page. See [Live cursors](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/pointers-and-people.md) in Offline, sync and live presence: Everybody’s pointer moves over the page with a name; press a face to follow it.
 - desktop: On a free canvas people are shown by their pointers, and can talk at them. See [Live Cursor Chat](https://mj1618.github.io/handfeel-ui-library/components/desktop/live-cursor-chat/component.json): Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/live-cursor-chat/)
 - desktop: Presence with voice: how near you stand decides who you hear. See [Proximity Audio Floor](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/component.json): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/)
 - tablet: Same as desktop. With a pencil, show the tip of the pencil as the place.
 
 ## Also consider
 
+- [Live cursors](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/pointers-and-people.md) in Offline, sync and live presence: Everybody’s pointer moves over the page with a name; press a face to follow it.
+- [Collision warning](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/colleague-is-on-it.md) in Offline, sync and live presence: “Priya is writing a reply” stands above your own reply, before you answer twice.
 - [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Edit lock with take over](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/edit-lock.md) in Offline, sync and live presence: One person edits; the others see the form as read-only and can ask or take over.
 
 ## Tested by agents, not by people
 

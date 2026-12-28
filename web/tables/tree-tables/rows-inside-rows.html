@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree table: tree and pivot tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-4); }
+.ui-pagehead { row-gap: 0; }
+.ui-pagehead__lead { font-size: var(--fs-13); }
+.none { color: var(--text-muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+.billfacts { font-variant-numeric: tabular-nums; } .billfacts.ui-dl--rows > div { grid-template-columns: 104px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 8px 0; } .billfacts dd { overflow-wrap: anywhere; }
+.phone { display: none; }
+@media (max-width: 640px) { .phone { display: revert; } .desk { display: none !important; } }
+
+html { --toast-bottom: 92px; } /* clear of the total row */
+/* On a desk the page fills the window and the table scrolls in its frame: head, first column and total stay */
+@media (min-width: 641px) { body { height: 100dvh; } .ui-page { height: 100dvh; min-height: 480px; } }
+.lv { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.frame { position: relative; flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.t { border-collapse: separate; border-spacing: 0; }
+.t thead th { position: sticky; top: 0; z-index: 3; height: 40px; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+.t :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+.t thead th:first-child { z-index: 5; }
+.t tfoot > tr > * { position: sticky; bottom: 0; z-index: 3; height: 44px; background: var(--surface); box-shadow: inset 0 1px var(--line-press); }
+.t tfoot > tr > :first-child { z-index: 4; padding-left: 40px; }
+.t tbody tr { cursor: pointer; }
+.t tbody tr > * { height: 40px; }
+.t tbody tr:last-child > * { border-bottom: 0; }
+.t tbody tr:hover > * { background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.t tbody tr:focus-visible { outline: 0; } /* drawn cell by cell, because the cells that stay in place would cover an outline */
+.t tbody tr:focus-visible > * { box-shadow: inset 0 2px var(--accent), inset 0 -2px var(--accent) !important; } .t tbody tr:focus-visible > :first-child { box-shadow: inset 2px 0 var(--accent), inset 0 2px var(--accent), inset 0 -2px var(--accent) !important; } .t tbody tr:focus-visible > :last-child { box-shadow: inset -2px 0 var(--accent), inset 0 2px var(--accent), inset 0 -2px var(--accent) !important; }
+.t tbody .is-sum { font-weight: var(--fw-medium); }
+.t tr[aria-level="1"] > * { font-weight: var(--fw-strong); }
+.t tr.is-bill, .t tr.is-bill > * { color: var(--text-muted); }
+.t :is(th, td):last-child { padding-right: 16px; }
+/* The name: a step in for each level, then the arrow, then the words */
+.nm { display: flex; align-items: center; gap: 6px; padding-left: calc((var(--l) - 1) * 20px); min-width: 0; }
+.nm > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nm small { flex: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.arrow { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-left: -4px; border: 0; padding: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; }
+.arrow:hover { background: var(--wash-2); color: var(--text); } .arrow .ui-icon { transition: rotate var(--dur-1); } tr[aria-expanded="true"] .arrow .ui-icon { rotate: 90deg; }
+.gap { flex: none; width: 20px; }
+@media (min-width: 641px) {
+  .t { table-layout: fixed; min-width: 760px; } .t th:first-child { width: auto; } .t thead th:not(:first-child) { width: 104px; } .t thead th.is-sum { width: 120px; }
+  .t.is-exact { min-width: 860px; } .t.is-exact thead th:not(:first-child) { width: 116px; } .t.is-exact thead th.is-sum { width: 132px; }
+  .t.is-months { min-width: 1180px; font-size: var(--fs-13); } .t.is-months thead th:first-child { width: auto; } .t.is-months thead th:not(:first-child) { width: 66px; } .t.is-months thead th.is-sum { width: 100px; } .t.is-months :is(th, td) { padding-inline: 6px; } .t.is-months :is(th, td):first-child { padding-left: 12px; }
+  .t.is-months.is-exact { min-width: 1600px; } .t.is-months.is-exact thead th:not(:first-child) { width: 92px; } .t.is-months.is-exact thead th.is-sum { width: 124px; }
+  .t.is-months .is-sum { position: sticky; right: 0; z-index: 2; background: var(--surface); padding-right: 16px; box-shadow: inset 1px 0 var(--line); } .t.is-months thead .is-sum { z-index: 5; box-shadow: inset 1px 0 var(--line), inset 0 -1px var(--line-press); } .t.is-months tfoot .is-sum { z-index: 4; box-shadow: inset 1px 0 var(--line), inset 0 1px var(--line-press); }
+}
+/* Deep in a long branch its parents have scrolled away: this line says where you are, and takes you back up */
+.where { position: absolute; top: 100%; left: 0; display: flex; align-items: center; gap: 4px; width: var(--w, 100%); height: 32px; padding: 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: var(--fs-13); white-space: nowrap; }
+.where[hidden] { display: none; } .where button { min-height: 28px; min-width: 24px; padding: 0 2px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; } .where button:hover { text-decoration: underline; } .where .ui-icon { flex: none; color: var(--text-muted); }
+.found { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-height: 32px; margin: -4px 0; font-size: var(--fs-13); }
+.found[hidden] { display: none; } .found p { margin: 0; }
+.wait td { cursor: default; } .wait .ui-skel { width: 160px; } .wait .ui-skel--n { width: 52px; } .t .wait:hover > * { background: var(--surface); }
+.wait .oops { display: flex; align-items: center; gap: var(--sp-3); }
+.nil > td { height: 220px !important; cursor: default; } .t .nil:hover > * { background: var(--surface); }
+@media (max-width: 640px) {
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; overflow: visible; flex: none; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); width: 100%; } .picks .ui-field { min-width: 0; }
+  .ui-toolbar .find { flex: 1; width: auto; min-width: 0; }
+  .ui-toolbar__end { margin-left: 0; }
+  .t :is(th, td) { padding-inline: 16px; } .t tbody tr > * { height: 48px; padding-block: 6px; }
+  .t tfoot > tr > :first-child { padding-left: 16px; }
+  .nm { padding-left: calc((var(--l) - 1) * 14px); } .nm > span { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 19px; } .nm small { display: none; }
+  .arrow { width: 28px; height: 36px; margin-left: -8px; }
+  .where { height: 36px; padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Supplier spend</h1></div>
+    <p class="ui-pagehead__lead">1 Jan to 28 Dec 2026, <span id="unit">whole dollars</span>, no GST</p></header>
+  <div class="ui-toolbar">
+    <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find in the table" placeholder="Account, supplier or bill" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="lv desk"><span class="ui-muted" id="lv-l">Open to</span><span class="ui-segment" role="group" aria-labelledby="lv-l" id="lv"><button type="button" data-value="1" aria-pressed="false">Category</button><button type="button" data-value="2" aria-pressed="false">Account</button><button type="button" data-value="3" aria-pressed="false">Location</button><button type="button" data-value="4" aria-pressed="false">Supplier</button><button type="button" data-value="5" aria-pressed="false">Bill</button></span></div>
+    <div class="ui-toolbar__end">
+      <button class="ui-btn desk" data-ui-menu="cols" data-ui-align="end">Columns<i data-ui-icon="chevron-down sm"></i></button>
+      <button class="ui-btn" data-ui-menu="out" data-ui-align="end">Export<i data-ui-icon="chevron-down sm"></i></button>
+    </div>
+    <div class="picks phone">
+      <div class="ui-field"><label class="ui-label" for="lv2">Open to</label><span class="ui-select"><select id="lv2"><option value="0" hidden>Some rows</option><option value="1">Category</option><option value="2">Account</option><option value="3">Location</option><option value="4">Supplier</option><option value="5">Bill</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="fig">Figure</label><span class="ui-select"><select id="fig"><option value="sum">All of 2026</option><option value="0">Q1</option><option value="1">Q2</option><option value="2">Q3</option><option value="3">Q4</option></select></span></div>
+    </div>
+  </div>
+  <div class="found" id="found" role="status" hidden></div>
+  <div class="frame" id="frame"><table class="ui-table t" id="t" role="treegrid" aria-label="Supplier spend"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+</main>
+<div class="ui-menu" id="cols" popover>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-cols="q"><i data-ui-icon="check"></i><span>Quarters</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-cols="m"><i data-ui-icon="check"></i><span>Months</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" id="cents"><i data-ui-icon="check"></i><span>Show cents</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet" id="out" popover>
+  <button class="ui-menu__item" data-out="seen"><i data-ui-icon="table"></i><span class="ui-two ui-two--wrap"><span>The rows as they are open now</span><small>CSV, with a column for the level</small></span></button>
+  <button class="ui-menu__item" data-out="all"><i data-ui-icon="list"></i><span class="ui-two ui-two--wrap"><span>Every bill</span><small>CSV, with a column for each level, ready for a pivot table</small></span></button>
+</div>
+
+<script>
+/* The same bills in every option of this type: what an invented chain of home stores paid its suppliers in 2025 and 2026.
+   Five levels: category, account, location, supplier, bill. Amounts are cents, without GST. */
+const BILLS = (() => {
+  let s = 20261228; // always the same numbers
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const L = { S: 'Sydney', M: 'Melbourne', B: 'Brisbane', P: 'Perth', O: 'Online store', H: 'Head office' };
+  /* place, supplier, how: m the same each month, v varies, q each quarter, y once a year, number = that many a year between two amounts; growth into 2026; from and to as months counted from January 2025 */
+  const PLAN = {
+    Premises: {
+      Rent: [['S', 'Harbourline Property', 'm', 14200, 1.04], ['M', 'Ellery and Voss Real Estate', 'm', 12600, 1.03], ['B', 'Kurrajong Commercial Leasing', 'm', 9800, 1.03], ['P', 'Swanbrook Property Group', 'm', 10400, 1, 16], ['H', 'Harbourline Property', 'm', 5200, 1.04]],
+      'Electricity and water': [['S', 'Brightwater Energy', 'v', 1480, 1.06], ['S', 'Eastern Bay Water', 'q', 620, 1.03], ['M', 'Brightwater Energy', 'v', 1320, 1.46], ['M', 'Southbank Water', 'q', 580, 1.02], ['B', 'Sunline Power', 'v', 1190, 1.05], ['P', 'Westgrid Utilities', 'v', 1260, 1, 16], ['H', 'Brightwater Energy', 'v', 410, 1.05]],
+      Cleaning: [['S', 'Clearview Cleaning', 'm', 1150, 1.05], ['M', 'Clearview Cleaning', 'm', 1080, 1.05], ['B', 'Queensland Commercial Cleaning and Property Maintenance Services', 'm', 980, 1.02], ['P', 'Tidewell Cleaning', 'm', 1050, 1, 16], ['H', 'Clearview Cleaning', 'm', 340, 1.05]],
+      'Repairs and maintenance': [['S', 'Dunmore Electrical', 5, [380, 1400], 1], ['S', 'Halden Plumbing', 3, [260, 1900], 1], ['M', 'Fitzgerald Shopfitters', 3, [900, 4200], 1.1], ['B', 'Halden Plumbing', 4, [240, 1700], 1], ['P', 'Fitzgerald Shopfitters', 8, [2900, 9800], 1, 16, 20]],
+      Security: [['S', 'Nightwatch Alarms', 'm', 245, 1], ['M', 'Nightwatch Alarms', 'm', 245, 1], ['B', 'Nightwatch Alarms', 'm', 225, 1], ['P', 'Nightwatch Alarms', 'm', 260, 1, 16]],
+    },
+    Marketing: {
+      'Online advertising': [['O', 'Searchlight Media', 'v', 8600, 1.38], ['O', 'Piper Social Agency', 'v', 4200, .93], ['P', 'Piper Social Agency', 'v', 2300, 1, 15]],
+      'Print and signage': [['S', 'Inkwell Print', 5, [420, 2100], 1], ['M', 'Inkwell Print', 4, [420, 1900], 1], ['B', 'Tableland Signs', 3, [380, 2400], 1], ['P', 'Tableland Signs', 6, [1200, 4100], 1, 15, 21]],
+      Photography: [['O', 'Larkin Studio', 8, [900, 2600], 1.08]],
+      'Events and sponsorship': [['H', 'Northside Community Events', 3, [1500, 6000], 1], ['P', 'Freshwater Festival', 'y', 4500, 1, 21]],
+    },
+    'Freight and packaging': {
+      'Courier and delivery': [['O', 'Swiftway Couriers', 'v', 13900, 1.02, 0, 14], ['O', 'Tallis Freight', 'v', 9700, 1, 15], ['S', 'Tallis Freight', 'v', 1650, 1.03], ['M', 'Tallis Freight', 'v', 1480, 1.03], ['B', 'Tallis Freight', 'v', 1240, 1.03], ['P', 'Cross Country Haulage', 'v', 2900, 1, 16]],
+      'Packaging materials': [['O', 'Boxwright Packaging', 'v', 3100, 1.12], ['S', 'Boxwright Packaging', 6, [180, 640], 1], ['M', 'Boxwright Packaging', 6, [180, 640], 1], ['B', 'Boxwright Packaging', 5, [180, 560], 1]],
+      'Warehouse storage': [['O', 'Keystone Storage', 'm', 6400, 1]],
+      'Customs and duties': [['H', 'Portside Customs Brokers', 9, [1200, 5400], 1.05]],
+    },
+    'IT and software': {
+      'Software subscriptions': [['O', 'Shopfront Cloud', 'm', 2100, 1.2], ['H', 'Deskwork Suite', 'm', 860, 1.1], ['H', 'Ledgerline', 'm', 189, 1], ['H', 'Rosterline', 'm', 420, 1.15]],
+      'Phone and internet': [['S', 'Telquay', 'm', 310, 1], ['M', 'Telquay', 'm', 295, 1], ['B', 'Telquay', 'm', 295, 1], ['P', 'Telquay', 'm', 330, 1, 16], ['H', 'Telquay', 'm', 540, 1]],
+      'Computers and equipment': [['S', 'Corewell Computers', 2, [1200, 4800], 1], ['M', 'Corewell Computers', 2, [900, 3200], 1], ['P', 'Corewell Computers', 3, [3500, 8200], 1, 15, 18], ['H', 'Corewell Computers', 5, [900, 4100], .8]],
+    },
+    'Finance and legal': {
+      'Payment processing': [['O', 'Paybridge', 'v', 4600, 1.1], ['S', 'Paybridge', 'v', 1420, 1.03], ['M', 'Paybridge', 'v', 1310, 1.03], ['B', 'Paybridge', 'v', 1090, 1.03], ['P', 'Paybridge', 'v', 940, 1, 16]],
+      Insurance: [['H', 'Calder Insurance Brokers', 'y', 28400, 1.11, 6]],
+      'Accounting and audit': [['H', 'Moreton Hale Accountants', 'q', 4200, 1.04]],
+      Legal: [['H', 'Ashby Rourke Lawyers', 6, [800, 5200], 1.1]],
+    },
+    'Staff and travel': {
+      'Flights and hotels': [['H', 'Compass Travel Desk', 14, [380, 2600], 1.2], ['P', 'Compass Travel Desk', 7, [900, 3100], 1, 14, 20]],
+      Recruitment: [['H', 'Hollis Recruitment', 3, [2400, 7800], .7], ['P', 'Hollis Recruitment', 3, [2600, 6900], 1, 14, 18]],
+      'Vehicles and fuel': [['S', 'Kestrel Fuel Card', 'v', 690, 1.05], ['M', 'Kestrel Fuel Card', 'v', 640, 1.05], ['B', 'Kestrel Fuel Card', 'v', 720, 1.05]],
+      Training: [['H', 'Brightpath Training', 4, [650, 2800], 1]],
+    },
+  };
+  const out = [];
+  for (const [cat, accounts] of Object.entries(PLAN)) for (const [acc, lines] of Object.entries(accounts)) for (const [place, sup, how, size, growth, from = 0, to = 23] of lines) {
+    const dayOf = 2 + Math.floor(rnd() * 24), year = (m) => (m > 11 ? growth : 1), series = 1000 + Math.floor(rnd() * 8000);
+    const busy = (m) => (place === 'O' ? [1, .92, .96, .97, 1, .98, .96, .98, 1.02, 1.08, 1.34, 1.46][m % 12] : 1);
+    const add = (m, d, dollars) => out.push({ cat, acc, loc: L[place], sup, y: 2025 + Math.floor(m / 12), m: m % 12, d, ex: Math.round(dollars * 100), series });
+    for (let m = from; m <= to; m++) {
+      if (how === 'm') add(m, dayOf, size * year(m));
+      if (how === 'v') add(m, dayOf, size * year(m) * busy(m) * (.88 + rnd() * .24));
+      if (how === 'q' && m % 3 === 1) add(m, dayOf, size * year(m) * (.92 + rnd() * .16));
+      if (how === 'y' && m % 12 === (from % 12 || 6)) add(m, dayOf, size * year(m));
+    }
+    if (typeof how === 'number') for (let y = Math.floor(from / 12); y <= Math.floor(to / 12); y++) for (let i = 0; i < how; i++) { const a = Math.max(from, y * 12), b = Math.min(to, y * 12 + 11); const m = a + Math.floor(rnd() * (b - a + 1)); add(m, 1 + Math.floor(rnd() * 27), (size[0] + rnd() * (size[1] - size[0])) * year(m)); }
+  }
+  out.push({ cat: 'Freight and packaging', acc: 'Courier and delivery', loc: 'Online store', sup: 'Swiftway Couriers', y: 2026, m: 3, d: 9, ex: -184260, credit: true });
+  out.push({ cat: 'Premises', acc: 'Security', loc: 'Brisbane', sup: 'Nightwatch Alarms', y: 2026, m: 7, d: 20, ex: -92500, credit: true });
+  out.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d || (a.sup < b.sup ? -1 : 1));
+  const next = {}; out.forEach((b, i) => { b.i = i; const k = b.sup; next[k] ??= b.series ?? 4100; next[k] += 1 + (i % 7); b.no = `${b.credit ? 'CN' : 'INV'}-${next[k]}`; b.q = Math.floor(b.m / 3); });
+  return out;
+})();
+const YEAR = BILLS.filter((b) => b.y === 2026);
+const MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+const LEVELS = ['cat', 'acc', 'loc', 'sup'], ONE = { cat: 'category', acc: 'account', loc: 'location', sup: 'supplier', bill: 'bill' }, MANY = { cat: 'categories', acc: 'accounts', loc: 'locations', sup: 'suppliers', bill: 'bills' };
+const count = (n, k) => `${n.toLocaleString('en-AU')} ${n === 1 ? ONE[k] : MANY[k]}`;
+const add = (list) => list.reduce((a, b) => a + b.ex, 0);
+const whole = (c) => { const n = Math.round(Math.abs(c) / 100); return `${c < 0 && n ? '−' : ''}${n.toLocaleString('en-AU')}`; }; // whole dollars, real minus
+const exact = (c, mark = '') => ui.money(c / 100, mark);
+const dollars = (c) => { const t = whole(c); return t[0] === '−' ? `−$${t.slice(1)}` : `$${t}`; };
+const NONE = '<span class="none" aria-hidden="true">–</span><span class="ui-sr">nothing</span>'; // no bills is a dash; a zero would say there were some
+const dateText = (b, year) => `${b.d} ${MON[b.m]}${year ? ` ${b.y}` : ''}`;
+const groupBy = (list, k) => { const g = new Map(); for (const b of list) { const v = b[k]; g.has(v) ? g.get(v).push(b) : g.set(v, [b]); } return g; };
+const esc = ui.escape, byId = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 640px)');
+
+/* One bill, at the side. The figures it belongs to stay in sight behind it. */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="bill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bill-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows billfacts" id="bill-f"></dl></div></dialog>`);
+function openBill(b, by) {
+  byId('bill-t').textContent = `${b.credit ? 'Credit note' : 'Bill'} ${b.no}`;
+  byId('bill-f').innerHTML = [['Supplier', esc(b.sup)], ['Date', dateText(b, true)], ['Category', b.cat], ['Account', b.acc], ['Location', b.loc], ['Amount', exact(b.ex, '$')], ['GST', exact(Math.round(b.ex / 10), '$')], ['Total', `<b>${exact(b.ex + Math.round(b.ex / 10), '$')}</b>`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  ui.open('bill', by);
+}
+</script>
+<script>
+const table = byId('t'), body = table.tBodies[0], frame = byId('frame'), q = byId('q');
+const KEYS = [...LEVELS, 'bill'], SEP = '|';
+const START = ['Premises', 'Premises|Electricity and water', 'Premises|Electricity and water|Melbourne'];
+let open = new Set(START), kept = null, level = 0, cols = 'q', cents = false, sort = { by: 'sum', up: false }, figure = 'sum', at = null, waiting = null;
+
+const show = (c) => (cents ? exact(c) : whole(c));
+const columns = () => {
+  const all = cols === 'm' && !phone.matches ? MON.map((t, i) => ({ id: `m${i}`, text: t, of: (b) => b.m === i })) : QUARTERS.map((t, i) => ({ id: `q${i}`, text: t, of: (b) => b.q === i }));
+  const sum = { id: 'sum', text: '2026', of: () => true, sum: true };
+  if (phone.matches) return [figure === 'sum' ? sum : all[+figure]];
+  return [...all, sum];
+};
+/* A bill matches at the first level whose names, from the top down to there, hold every word that was typed */
+const found = (b) => { let t = ''; for (let i = 0; i < 4; i++) { t += ` ${b[LEVELS[i]]}`; if (ui.matches(t, q.value)) return i + 1; } return ui.matches(`${t} ${b.no}`, q.value) ? 5 : 0; };
+const list = () => (q.value.trim() ? YEAR.filter(found) : YEAR);
+
+function rows(bills, cs) {
+  const out = [], sorter = cs.find((c) => c.id === sort.by) ?? cs[cs.length - 1];
+  (function walk(part, depth, path) {
+    if (depth === 4) { for (const b of part) out.push({ key: `${path}${SEP}${b.i}`, level: 5, bill: b, vals: cs.map((c) => (c.of(b) ? b.ex : null)) }); return; }
+    const kids = [...groupBy(part, KEYS[depth])].map(([name, l]) => ({ name, l, vals: cs.map((c) => { const p = l.filter(c.of); return p.length ? add(p) : null; }) }));
+    const by = cs.indexOf(sorter);
+    kids.sort((a, b) => (sort.by === 'name' ? a.name.localeCompare(b.name) : (a.vals[by] ?? 0) - (b.vals[by] ?? 0)) * (sort.up ? 1 : -1));
+    kids.forEach((k, i) => {
+      const key = path ? path + SEP + k.name : k.name, isOpen = open.has(key);
+      out.push({ key, level: depth + 1, name: k.name, l: k.l, vals: k.vals, open: isOpen, of: kids.length, nth: i + 1 });
+      if (isOpen && waiting?.key === key) out.push({ wait: waiting.kind, level: depth + 2, key }); else if (isOpen) walk(k.l, depth + 1, key);
+    });
+  })(bills, 0, '');
+  return out;
+}
+const kidsText = (r) => (r.level === 4 ? count(r.l.length, 'bill') : count(new Set(r.l.map((b) => b[KEYS[r.level]])).size, KEYS[r.level]));
+
+function draw({ focus } = {}) {
+  const cs = columns(), bills = list(), term = q.value.trim(), rs = bills.length ? rows(bills, cs) : [];
+  const typing = document.activeElement === q;
+  table.classList.toggle('is-months', cols === 'm' && !phone.matches); table.classList.toggle('is-exact', cents);
+  table.tHead.innerHTML = `<tr><th scope="col" aria-sort="${sort.by === 'name' ? (sort.up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="name">Spent on${ui.icon('arrow-down')}</button><div class="where" id="where" hidden></div></th>${cs.map((c) => `<th scope="col" class="is-num${c.sum ? ' is-sum' : ''}" aria-sort="${sort.by === c.id ? (sort.up ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${c.id}">${c.text}${ui.icon('arrow-down')}</button></th>`).join('')}</tr>`;
+  const name = (t) => (term ? ui.mark(t, term) : esc(t));
+  body.innerHTML = rs.map((r) => {
+    if (r.wait === 'loading') return [0, 1, 2].map((i) => `<tr class="wait"><td><div class="nm" style="--l:${r.level}"><span class="gap"></span><span class="ui-skel"></span></div>${i ? '' : '<span class="ui-sr">Loading the bills</span>'}</td>${cs.map(() => '<td class="is-num"><span class="ui-skel ui-skel--n"></span></td>').join('')}</tr>`).join('');
+    if (r.wait) return `<tr class="wait"><td colspan="${cs.length + 1}"><div class="nm" style="--l:${r.level}"><span class="gap"></span><div class="oops">The bills could not be loaded.<button class="ui-btn ui-btn--sm" data-again>Try again</button></div></div></td></tr>`;
+    const b = r.bill;
+    return `<tr role="row" tabindex="-1" data-key="${esc(r.key)}" aria-level="${r.level}"${b ? ' class="is-bill"' : ` aria-expanded="${r.open}" aria-posinset="${r.nth}" aria-setsize="${r.of}"`}><td role="rowheader"><div class="nm" style="--l:${r.level}">${b ? `<span class="gap"></span><span>${dateText(b)}, ${name(b.no)}${b.credit ? ', credit note' : ''}</span>` : `<button class="arrow" tabindex="-1" aria-label="${r.open ? 'Close' : 'Open'} ${esc(r.name)}">${ui.icon('chevron-right', 'sm')}</button><span title="${esc(r.name)}">${name(r.name)}</span>${r.open ? '' : `<small>${kidsText(r)}</small>`}`}</div></td>${r.vals.map((v, i) => `<td role="gridcell" class="is-num${cs[i].sum ? ' is-sum' : ''}">${v === null ? NONE : show(v)}</td>`).join('')}</tr>`;
+  }).join('') || `<tr class="nil"><td colspan="${cs.length + 1}"><div class="ui-empty"><h3>Nothing called “${esc(term)}”</h3><p>The search looks at categories, accounts, locations, suppliers and bill numbers in 2026.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear the search</button></div></div></td></tr>`;
+  table.tFoot.innerHTML = rs.length ? `<tr><th scope="row">${term ? 'Total of the matches' : 'All spend'}</th>${cs.map((c) => { const p = bills.filter(c.of); return `<td class="is-num${c.sum ? ' is-sum' : ''}">${p.length ? show(add(p)) : NONE}</td>`; }).join('')}</tr>` : '';
+  byId('lv').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.value === level))); byId('lv2').value = String(level);
+  byId('unit').textContent = cents ? 'dollars and cents' : 'whole dollars';
+  const box = byId('found'); box.hidden = !term || !rs.length;
+  if (term && rs.length) { const spots = new Set(bills.map((b) => { const n = found(b); return n === 5 ? b.i : LEVELS.slice(0, n).map((k) => b[k]).join(SEP); })).size;
+    box.innerHTML = `<p>Found in ${spots} ${spots === 1 ? 'place' : 'places'}. Figures count only what matches: <b>${dollars(add(bills))}</b> of ${dollars(add(YEAR))}.</p><button class="ui-btn ui-btn--link" data-clear>Show everything</button>`; }
+  const first = body.querySelector(`[data-key="${CSS.escape(focus ?? at ?? '')}"]`) ?? body.querySelector('[data-key]');
+  if (first) { first.tabIndex = 0; if (focus && !typing) go(first); }
+  where();
+}
+const line = (key) => body.querySelector(`[data-key="${CSS.escape(key)}"]`);
+function toggle(key, to = !open.has(key)) {
+  const holds = line(key)?.querySelector('small')?.textContent; // only a closed row shows what it holds
+  if (to) open.add(key); else open.delete(key);
+  if (waiting?.key === key) waiting = null;
+  level = 0; at = key; draw({ focus: key });
+  ui.say(`${key.split(SEP).pop()} ${to ? 'open' + (holds ? `, ${holds}` : '') : 'closed'}`);
+}
+function openTo(n) {
+  level = n; waiting = null; open = new Set();
+  for (const b of list()) { let k = ''; for (let i = 0; i < n - 1; i++) { k += (i ? SEP : '') + b[LEVELS[i]]; open.add(k); } }
+  if (!phone.matches) frame.scrollTop = 0; at = null; draw(); ui.say(`Open to ${ONE[KEYS[n - 1]]}, ${body.querySelectorAll('[data-key]').length} rows`);
+}
+const under = () => table.tHead.rows[0].cells[0].getBoundingClientRect().bottom; // the head sticks, so ask its cell
+/* Parents of the top row, once they are out of sight */
+function where() {
+  const el = byId('where'); if (!el) return;
+  const edge = under() + 2, top = [...body.children].find((r) => r.getBoundingClientRect().bottom > edge + (el.hidden ? 0 : 32));
+  const parts = top?.dataset.key?.split(SEP) ?? [], up = parts.slice(0, -1).map((_, i) => parts.slice(0, i + 1).join(SEP)).filter((k) => { const r = line(k); return r && r.getBoundingClientRect().top < edge - 8; });
+  if (el.dataset.is === up.join()) return; el.dataset.is = up.join(); el.hidden = !up.length; el.style.setProperty('--w', `${frame.clientWidth}px`);
+  el.innerHTML = up.map((k) => `<button type="button" data-up="${esc(k)}" tabindex="-1" aria-label="Back up to ${esc(k.split(SEP).pop())}">${esc(k.split(SEP).pop())}</button>`).join(ui.icon('chevron-right', 'sm'));
+}
+frame.addEventListener('scroll', where, { passive: true }); addEventListener('scroll', where, { passive: true });
+
+table.addEventListener('click', (e) => {
+  const up = e.target.closest('[data-up]'); if (up) { const r = line(up.dataset.up), box = phone.matches ? document.scrollingElement : frame; box.scrollTop += r.getBoundingClientRect().top - under() - (r.ariaLevel === '1' ? 0 : phone.matches ? 36 : 32); r.focus({ preventScroll: true }); return where(); }
+  const s = e.target.closest('[data-sort]'); if (s) { const by = s.dataset.sort; sort = sort.by === by ? { by, up: !sort.up } : { by, up: by === 'name' }; draw(); table.querySelector(`[data-sort="${by}"]`).focus(); return; }
+  if (e.target.closest('[data-clear]')) return clear();
+  if (e.target.closest('[data-again]')) { waiting.kind = 'loading'; draw(); setTimeout(() => { const k = waiting?.key; waiting = null; draw({ focus: k }); }, 700); return; }
+  const r = e.target.closest('[data-key]'); if (!r || String(getSelection()).length) return;
+  if (r.ariaExpanded !== null) toggle(r.dataset.key); else { go(r); openBill(BILLS[+r.dataset.key.split(SEP).pop()], r); }
+});
+function go(r) { if (!r) return; body.querySelectorAll('[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); r.tabIndex = 0; at = r.dataset.key; r.focus({ preventScroll: true });
+  const h = r.getBoundingClientRect(), hi = under() + 34, lo = (table.tFoot.rows[0]?.cells[0].getBoundingClientRect().top ?? innerHeight), box = phone.matches ? document.scrollingElement : frame;
+  if (h.top < hi) box.scrollTop -= hi - h.top; else if (h.bottom > lo) box.scrollTop += h.bottom - lo; }
+body.addEventListener('keydown', (e) => {
+  const r = e.target.closest('[data-key]'); if (!r || e.target !== r || e.metaKey || e.ctrlKey || e.altKey) return;
+  const all = [...body.querySelectorAll('[data-key]')], i = all.indexOf(r), key = r.dataset.key, isOpen = r.ariaExpanded;
+  const to = { ArrowDown: () => go(all[i + 1]), ArrowUp: () => go(all[i - 1]), Home: () => go(all[0]), End: () => go(all.at(-1)), PageDown: () => go(all[Math.min(i + 10, all.length - 1)]), PageUp: () => go(all[Math.max(i - 10, 0)]),
+    ArrowRight: () => (isOpen === 'false' ? toggle(key, true) : isOpen === 'true' && go(all[i + 1])), ArrowLeft: () => (isOpen === 'true' ? toggle(key, false) : go(line(key.split(SEP).slice(0, -1).join(SEP)))),
+    Enter: () => r.click(), ' ': () => r.click(),
+    '*': () => { const p = key.split(SEP).slice(0, -1).join(SEP); all.filter((x) => x.ariaExpanded !== null && x.dataset.key.split(SEP).slice(0, -1).join(SEP) === p).forEach((x) => open.add(x.dataset.key)); level = 0; draw({ focus: key }); } }[e.key];
+  if (to) { e.preventDefault(); to(); }
+});
+body.addEventListener('focusin', (e) => { const r = e.target.closest('[data-key]'); if (r && r.tabIndex !== 0) { body.querySelectorAll('[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); r.tabIndex = 0; } });
+
+/* Searching opens the way to each match and leaves your own open rows alone: they are back when you clear it */
+function search() {
+  const term = q.value.trim();
+  if (term) { kept ??= { open, level }; open = new Set(); level = 0; for (const b of list()) { const n = found(b); let k = ''; for (let i = 0; i < n - 1; i++) { k += (i ? SEP : '') + b[LEVELS[i]]; open.add(k); } } if (!phone.matches) frame.scrollTop = 0; }
+  else if (kept) { ({ open, level } = kept); kept = null; }
+  at = null; draw();
+}
+function clear() { q.value = ''; search(); q.focus(); }
+q.addEventListener('input', search);
+q.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); go(body.querySelector('[data-key]')); } if (e.key === 'Escape' && q.value) { e.preventDefault(); clear(); } });
+byId('found').addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) clear(); });
+
+byId('lv').addEventListener('ui:change', (e) => openTo(+e.detail.value));
+byId('lv2').addEventListener('change', (e) => openTo(+e.target.value));
+byId('fig').addEventListener('change', (e) => { figure = e.target.value; sort = { by: figure === 'sum' ? 'sum' : `q${figure}`, up: false }; draw(); });
+byId('cols').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cols) { cols = b.dataset.cols; if (/^[qm]\d/.test(sort.by)) sort = { by: 'sum', up: false }; } else cents = !cents; menus(); draw(); });
+const menus = () => { byId('cols').querySelectorAll('[data-cols]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cols === cols))); byId('cents').setAttribute('aria-checked', String(cents)); };
+byId('out').addEventListener('click', (e) => {
+  const kind = e.target.closest('button')?.dataset.out; if (!kind) return;
+  const cs = kind === 'all' ? [] : columns(), bills = list(), cell = (v) => `"${String(v).replace(/"/g, '""')}"`, num = (v) => (v === null ? '' : (v / 100).toFixed(2));
+  const lines = kind === 'all' ? [['Category', 'Account', 'Location', 'Supplier', 'Bill', 'Date', 'Amount'], ...bills.map((b) => [b.cat, b.acc, b.loc, b.sup, b.no, `${b.y}-${String(b.m + 1).padStart(2, '0')}-${String(b.d).padStart(2, '0')}`, num(b.ex)])]
+    : [['Level', 'Name', ...cs.map((c) => c.text)], ...rows(bills, cs).filter((r) => !r.wait).map((r) => [r.level, r.name ?? `${dateText(r.bill, true)}, ${r.bill.no}`, ...r.vals.map(num)])];
+  const a = Object.assign(document.createElement('a'), { download: `supplier-spend-2026-${kind === 'all' ? 'bills' : 'summary'}.csv`, href: URL.createObjectURL(new Blob([lines.map((l) => l.map(cell).join(',')).join('\n')], { type: 'text/csv' })) }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  ui.toast(`${(lines.length - 1).toLocaleString('en-AU')} rows exported to ${a.download}`);
+});
+phone.addEventListener('change', () => draw());
+
+const DEEP = 'Freight and packaging|Courier and delivery|Online store|Tallis Freight';
+document.addEventListener('ui:state', () => {
+  const s = ui.state; open = new Set(START); kept = null; level = 0; cols = 'q'; cents = false; waiting = null; q.value = { filtered: 'clearview', 'no-match': 'landscaping' }[s] ?? '';
+  if (s === 'closed') { open = new Set(); level = 1; } if (s === 'months') cols = 'm';
+  if (s === 'loading-rows' || s === 'failed-rows') { open = new Set(DEEP.split(SEP).map((_, i, a) => a.slice(0, i + 1).join(SEP))); waiting = { key: DEEP, kind: s === 'failed-rows' ? 'failed' : 'loading' }; }
+  menus(); if (s === 'all-five-levels') openTo(5); else if (q.value) search(); else draw();
+  if (q.value) q.dispatchEvent(new Event('change', { bubbles: true }));
+  if (s === 'all-five-levels') requestAnimationFrame(() => { (phone.matches ? document.scrollingElement : frame).scrollTop = 1300; where(); });
+});
+</script>
+</body>
+</html>

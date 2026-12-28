@@ -4,12 +4,12 @@
 Everything on one page in groups. A bar of group names stays on top and jumps.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Restaurants, cafes, services and small shops with up to about 60 things.
 - Avoid when: There are hundreds of products, or more than about nine groups.
 - Gains: The whole range without filters or pages; Scrolling is enough, so nothing has to be learned; The bar shows where you are and what else there is
-- Costs: A long page; No way to sort or filter; Depends on group names people understand
+- Costs: A long page; No way to sort or filter, and no figures to compare; Depends on group names people understand
 - Seen in: WooCommerce Restaurant Ordering, Food delivery apps
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/menu-with-sticky-categories.html (add `?state=empty`, `?state=jumped`, `?state=choosing`, `?state=sold-out`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - There is room under the last group, so that it can reach the top too
 - Sold-out products stay in their place, grey, with the date they return and no plus
 - The number on the plus counts all versions of that product
+- The basket bar takes no presses for its first half second, because it can come up under a thumb that is pressing plus twice
 
 ## States
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The bar of groups scrolls sideways and is cut off in the middle of a word, so it is clear that there is more. The box comes up from the bottom with the button under the thumb.
+One column. The bar of groups scrolls sideways and is cut off in the middle of a word, so it is clear that there is more. The box comes up from the bottom with the button under the thumb. Back closes the box and stays on the page.
 
 ## Accessibility
 
@@ -85,3 +86,11 @@ One column. The bar of groups scrolls sideways and is cut off in the middle of a
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - Alternative to [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
+
+## Tested by agents, not by people
+
+- Feel: One page and nothing hidden. The number on the plus says at once what is in the basket.
+- Reached 6 of 10 goals, 2.8 presses on average, ease 4.3 of 7
+- Easy: The line "Turns and tilts, so the light falls on the page" answered the first goal without a filter; Three of one and one of another in 6 presses, with the total in the bar; Jumping to a group and back marks the right name in the bar
+- Hard: No height and, for lamps, no lumens anywhere, so two of the five goals cannot be reached; Without sorting, the cheapest is found by reading
+- Verdict: ship

@@ -4,12 +4,12 @@
 Each folder opens as a new column to the right, so the whole way stays in view.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard
 - Avoid when: People compare dates and sizes, work on many files at once, or are mostly on small screens
 - Gains: You see every level, and can turn off at any of them; Very quick with the arrow keys; The preview comes without opening anything
-- Costs: Only names fit, so files cannot be compared by date or size; Needs width: after five levels the first column has scrolled away; Little known outside Mac users
+- Costs: Only names fit, so files cannot be compared by date or size; One file at a time: moving ten files is ten moves; Needs width: after five levels the first column has scrolled away; Little known outside Mac users
 - Seen in: Finder
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/column-browser.html (add `?state=deep`, `?state=folder-open`, `?state=no-access`, `?state=empty-folder`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/column-browser-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Top line: Files, the order, New folder
 2. Columns of 248 px over the full height, each with the content of one folder: icon or small picture, name, and an arrow on folders
 3. The way you took is marked in grey in every column. What you chose last is marked in the main colour
-4. Last column, taking the rest of the width: the preview, with Download, Copy link, Move to, and the facts
+4. Last column, taking the rest of the width: the preview, with Download, Move to, Copy link, Move to trash, and the facts
 5. Bottom line: the path as links, and the number of items
 
 ## Flow
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Large folders show 150 names, then Show more.
 - New folder makes it in the last open column, and names that folder in the question.
 - Rights as everywhere: a locked folder can be chosen, and its column says who decides.
+- Moving to the trash is done at once with Undo. It asks first only if a page still shows the file, or if the folder holds something.
 
 ## States
 
@@ -56,10 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Letters: jump to the name that starts with them
 - Home and End: first and last
 - On the line between columns: Left and Right change the width, Enter fits it
+- Delete: move to the trash, then the next name has the focus
 
 ## On a phone
 
-One column at a time over the full width, with the folder name and a back arrow on top. A file opens its preview as a page. That is a plain list with folders: columns have no advantage left there.
+One column at a time over the full width, with the folder name and a back arrow on top. A file opens its preview as a page, without the order and New folder. Back returns to the row you came from. That is a plain list with folders: columns have no advantage left there.
 
 ## Accessibility
 
@@ -89,3 +91,12 @@ One column at a time over the full width, with the folder name and a back arrow 
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - Alternative to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+
+## Tested by agents, not by people
+
+- Feel: You always see the way you came, and the arrow keys fly through it. On a phone it is a plain list.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 3.6 of 7
+- Easy: Going up and down deep folders; Looking at one file after another with the arrow keys; Dragging a file into a folder that is still in view
+- Hard: Doing something with several files; Finding a file without knowing the folder; Comparing dates and sizes
+- Still open: No search and no selecting of several files.; A folder can only be deleted with the Delete key.
+- Verdict: ship-with-caveats

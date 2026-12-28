@@ -4,12 +4,12 @@
 Pictures at the left. Price, choices and button stay in view at the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices.
 - Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks.
 - Gains: Known to everybody, no explaining; Price, version, arrival day and button are read in one look; Cheap to run: the same template for every product
-- Costs: Says little about why this one; Needs good pictures, at least four; Slow for ordering several versions
+- Costs: Does not say whether it suits this buyer: they work it out from measurements and reviews; Needs good pictures, at least four; Slow for ordering several versions
 - Seen in: Microsoft Dynamics 365 Commerce, Shopify themes
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/gallery-with-sticky-buy-box.html (add `?state=sold-out`, `?state=added`, `?state=no-pictures`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg)
@@ -31,17 +31,18 @@ Rebuild it with the product's own components. Not tested yet.
 2. Choosing a size, top or frame changes pictures, price, arrival day, details and web address at the same moment
 3. Add to basket turns into "Added" for a second and a half. Below it a line says how many are in the basket, with a link to see them
 4. The count in the header goes up. The page does not move or open anything
-5. Pressing the picture opens it large, with Before, Next and the arrow keys
+5. Pressing the picture opens it large, with Previous, Next and the arrow keys
 
 ## Behaviour
 
 - Every choice can be pressed, also what cannot be had. Struck through means sold out or not made
 - Whether a top is available is judged against the chosen size, a frame against size and top. The size is never struck because of the other two
-- Sold out: says when it is back, offers the nearest version in stock as one press, and replaces the button by "Tell me when it is back" with an email field
+- Sold out: says when it is back, offers the nearest version in stock as one press that moves the focus to Add to basket, and replaces the button by "Tell me when it is back" with an email field
 - Not made: says so, offers the nearest, and switches the button off. No choice is ever changed silently
 - The nearest version keeps the size, then the top, and changes the frame first
 - Made to order: a later arrival day and one line that says why
-- Quantity goes from 1 to 10, or to what is in stock
+- Quantity goes from 1 to 10, or to what is in stock less what is already in the basket. It stays when the version changes
+- When the basket holds all there are, the button is off and says so: "All 3 are in your basket"
 - Presses within 1.4 seconds of the first are ignored, so a double press adds one
 - All sizes are drawn or photographed at the same scale, so a larger one looks larger
 - "Only 3 left" from 3 down. Above that just "In stock"
@@ -60,12 +61,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: picture, arrows, small pictures, then size, top, frame, quantity, button
 - Arrow keys: move inside size, top and frame
-- Left and right in the large picture: before and next
+- Left and right in the large picture: previous and next
 - Escape: close the large picture
 
 ## On a phone
 
-One column: pictures to swipe from edge to edge with "1 of 6", name, price, choices, arrival day, button, then the sections, only the first one open. When the button is out of sight a slim bar at the bottom shows price, version and Add to basket.
+One column: pictures to swipe from edge to edge with "1 of 6", name, price, choices, arrival day, button, then the sections, only the first one open. When the button is out of sight a slim bar at the bottom shows price, arrival day or "sold out until", version and Add to basket. The space below the page stays the same when the bar comes and goes.
 
 ## Accessibility
 
@@ -101,3 +102,11 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
 - Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 - Alternative to [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+
+## Tested by agents, not by people
+
+- Feel: The page everybody expects. Price, version, day and button read as one block, and nothing moves when you add.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.7 of 7
+- Easy: Dark top and pale legs: three presses at both widths, with price and arrival day following each one; A sold out version says when it is back and offers the nearest one in stock in one press; On a phone the bar at the bottom keeps price, arrival day and version in view
+- Hard: Whether it suits you is left to you: measurements in one place, a tall buyer's review in another; Several versions need one round each, and the total is only in the basket
+- Verdict: ship

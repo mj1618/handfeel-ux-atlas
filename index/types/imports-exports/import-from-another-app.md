@@ -4,12 +4,12 @@
 Connect your old app and tick what should come over: customers, orders, notes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Winning customers from a few known competitors, where records belong together.
 - Avoid when: Your customers come from hundreds of different tools, or only from spreadsheets.
 - Gains: Orders keep their customer, notes their author; Nothing to export, match or clean; Can be repeated for the changes until the day of the switch
-- Costs: Each app has to be built and kept working; Depends on what the other app lets out; People must trust you with their account
+- Costs: Each app has to be built and kept working; Shows counts only: no single record can be checked or repaired before it comes over; People must trust you with their account
 - Seen in: Linear, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/import-from-another-app.html (add `?state=apps`, `?state=people`, `?state=moving`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Ticking orders ticks customers and products too; unticking customers unticks what needs them. A message says so
 - Order: customers, products, orders, notes, files, so links always find their target
 - The time is an estimate from the amounts and changes with them
-- Records already here are matched by email and updated
+- Records already here are matched by email and updated. Their number is told before the start
 - A record whose partner is missing is kept in a named place, and the result says how many
 - Bringing over changes skips what has not changed and never overwrites newer edits here
 - The connection ends after 30 days
@@ -88,4 +88,14 @@ Everything in one column. The time span goes under its kind, and progress bars u
 
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md): Prove that a domain, bank account or email address is yours, and get it working.
+- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
+
+## Tested by agents, not by people
+
+- Feel: The least work of all, if your old app is on the list. You decide about kinds and people, not about columns.
+- Reached 4 of 12 goals, 0.5 presses on average, ease 3.3 of 7
+- Easy: Moving orders and notes together with their customers; Seeing what does not come over, with the reason; Undoing the move
+- Hard: Checking single records; Anything that is not in one of the listed apps
+- Verdict: ship

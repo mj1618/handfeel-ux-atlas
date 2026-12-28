@@ -23,7 +23,7 @@
   #scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
   /* ---- this option ---- */
-  .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll > div, .dock > div { max-width: 800px; margin: 0 auto; } #thread { display: grid; gap: var(--sp-10); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
+  .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { position: relative; overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll > div, .dock > div { max-width: 800px; margin: 0 auto; } #thread { display: grid; gap: var(--sp-10); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
   .turn { display: grid; gap: var(--sp-5); min-width: 0; }
   .since { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); font-size: var(--fs-14); line-height: 20px; } .since .ui-segment { margin-left: auto; } .since .ui-segment button { white-space: nowrap; } .since__text { display: flex; align-items: center; gap: var(--sp-2); } .since .ui-icon { color: var(--text-muted); }
   .diff { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .diff th { padding: 6px 12px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; white-space: nowrap; } .diff th:first-child, .diff td:first-child { padding-left: 0; text-align: left; } .diff th:last-child, .diff td:last-child { padding-right: 0; }
@@ -77,6 +77,29 @@ const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason
 const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
 const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
 
+/* Follow-up questions that the returns themselves can answer. Gives { kind, html, proof } or null; whoever calls it says "I do not know". */
+const REASON_WORDS = [['broken', /brok|break|damag|smash|crack/i], ['size', /size|too (small|big)|\bfits?\b/i], ['late', /\blate\b/i], ['faulty', /fault|not work|defect/i], ['mind', /mind/i], ['none', /no reason/i]];
+const asksChange = (q) => /differ|chang(?!ed their)|compar|last week|week before|increas|trend/i.test(q);
+function fromData(q) {
+  if (/other shops|competitor|next (week|month|year)|forecast|weather|charge|postage|who pays/i.test(q)) return null;
+  const [from, when] = /today/i.test(q) ? [28, 'today'] : /week|days|lately|recent/i.test(q) ? [22, 'in the last 7 days'] : [1, 'since 1 December'], short = (p) => p.name.split(',')[0].toLowerCase(), cap = (t) => t[0].toUpperCase() + t.slice(1), keys = Object.keys(REASONS);
+  const reason = REASON_WORDS.find(([, re]) => re.test(q))?.[0], p = PRODUCTS.find((x) => new RegExp(`\\b${x.word.replace(/s$/, '')}s?\\b`, 'i').test(q)), all = RETURNS.filter((r) => r.day >= from), list = all.filter((r) => (!reason || r.reason === reason) && (!p || r.p === p));
+  const rank = PRODUCTS.map((x) => [x, list.filter((r) => r.p === x).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), why = keys.map((k) => [REASONS[k], count(k, list)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), line = (rows) => rows.map(([n, c]) => `${n} ${c}`).join(', '), items = (rows) => `<ul>${rows.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  if (asksChange(q)) {
+    const now = RETURNS.filter((r) => r.day >= 22), old = RETURNS.filter((r) => r.day >= 15 && r.day < 22), rows = keys.map((k) => [REASONS[k], count(k, old), count(k, now)]).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]));
+    return { kind: 'change', html: `<p><b>${now.length > old.length ? 'More comes back' : 'Less comes back'}: ${now.length} returns in the last 7 days, ${old.length} in the 7 days before.</b></p><p>These moved most:</p>${items(rows.slice(0, 3).map(([n, a, b]) => `${n}: ${b}, before that ${a}`))}`, proof: `15 to 21 December: ${old.length}. 22 to 28 December: ${now.length}. ${rows.map(([n, a, b]) => `${n} ${a}, then ${b}`).join('. ')}.` };
+  }
+  if (/\bwrote\b|what .*(say|said|write)|quote|messages?\b|proof|prove|evidence/i.test(q)) {
+    const k = reason ?? (p ? null : 'broken'), said = all.filter((r) => r.text && (!k || r.reason === k) && (!p || r.p === p)).reverse(), three = said.filter((r, i) => said.findIndex((x) => x.text === r.text) === i).slice(0, 3); if (!said.length) return null;
+    const rows = three.map((r) => [r.text.replace(/\[\[|\]\]/g, ''), r]);
+    return { kind: 'words', html: `<p><b>Here are 3 of the ${said.length} messages${k ? ` under “${REASONS[k].toLowerCase()}”` : ''}${p ? ` about the ${short(p)}` : ''}, newest first.</b></p>${items(rows.map(([t, r]) => `“${esc(t)}” ${esc(r.who)}, ${r.no}`))}`.replace('3 of the', `${three.length} of the`), proof: rows.map(([t, r]) => `${r.no}, ${r.who}: ${t}`).join(' ') };
+  }
+  if (p && !/why|wrong|box/i.test(q)) return { kind: 'product', html: `<p><b>The ${short(p)} came back ${list.length} ${list.length === 1 ? 'time' : 'times'} ${when}${reason ? `: ${REASONS[reason].toLowerCase()}` : ''}.</b></p>${reason || !why.length ? '' : `<p>The reasons:</p>${items(why.map(([n, c]) => `${n}: ${c}`))}`}`, proof: `${cap(short(p))}, ${when}: ${list.length}. ${line(why)}.` };
+  if (!/^why/i.test(q) && /product|item|thing|article|which|top|rank/i.test(q) && /most|worst|top|rank|often|which|biggest/i.test(q) && rank.length) return { kind: 'rank', html: `<p><b>The ${short(rank[0][0])}: ${rank[0][1]} of the ${list.length} returns ${when}${reason ? ` marked “${REASONS[reason].toLowerCase()}”` : ''}.</b></p><p>After that:</p>${items(rank.slice(1, 4).map(([x, c]) => `${cap(short(x))}: ${c}`))}`, proof: `By product, ${when}: ${line(rank.map(([x, c]) => [short(x), c]))}.` };
+  if (reason || /how (many|often)|number|count/i.test(q)) return { kind: 'count', html: `<p><b>${list.length}${reason ? ` of the ${all.length} returns ${when}: ${REASONS[reason].toLowerCase()}` : ` returns ${when}`}.</b>${rank.length ? ` ${rank[0][1]} of them ${rank[0][1] === 1 ? 'is' : 'are'} the ${short(rank[0][0])}.` : ''}</p>`, proof: `Returns ${when}: ${all.length}. ${line(keys.map((k) => [REASONS[k], count(k, all)]))}.` };
+  return null;
+}
+
 /* A menu that a script opens: the first item, or the chosen one, has the focus, so the arrow keys work. */
 const openMenu = (m, by, o) => { ui.show(m, by, o); ($('[aria-checked="true"]', m) ?? $('button:not(:disabled), input', m))?.focus({ preventScroll: true }); };
 
@@ -122,8 +145,8 @@ function changes(e) { const c = compare(e); if (!c.fresh.length) return `<p><b>N
 function whole(e) { const c = e && compare(e), n = (k) => { const b = count(k), a = c ? count(k, c.old) : b; return a === b ? `${b}` : `<ins>${b}</ins> <del>${a}</del>`; }, total = c?.fresh.length ? `<ins>${RETURNS.length}</ins> <del>${c.old.length}</del>` : RETURNS.length;
   return `<p><b>Mostly because things arrive broken.</b> That was the reason for ${n('broken')} of the ${total} returns since 1 December, and 19 of them were the glass carafe.</p><p>The other reasons:</p><ul><li>Wrong size: ${n('size')}, mostly the linen apron</li><li>Changed their mind: ${n('mind')}</li><li>Arrived too late: ${n('late')}</li><li>Does not work: ${n('faulty')}, half of them kettles</li></ul><p>${n('none')} customers gave no reason.</p>`; }
 const CARAFE = '<p><b>Its box, most likely.</b> The carafe moved to a smaller box without padding on 10 December. Before that, 1 came back broken. Since then it is 18.</p>';
-const plain = (q) => /carafe|box/i.test(q) ? CARAFE : isSame(q) ? whole() : '<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p>';
-const norm = (q) => q.toLowerCase().replace(/[^a-z ]/g, '').trim(), isSame = (q) => /why|reason/i.test(q) && /return|back|refund/i.test(q) && !/carafe/i.test(q);
+const plain = (q) => /carafe|box/i.test(q) ? CARAFE : isSame(q) ? whole() : fromData(q)?.html ?? '<p><b>I do not know that.</b> I can only see your orders and returns, and the answer is not in there.</p>';
+const norm = (q) => q.toLowerCase().replace(/[^a-z ]/g, '').trim(), isSame = (q) => (asksChange(q) && !PRODUCTS.some((p) => new RegExp(`\\b${p.word}`, 'i').test(q))) || /why|reason/i.test(q) && /return|back|refund/i.test(q) && !/carafe/i.test(q);
 const acts = `<div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy>${icon('copy')}Copy</button></div>`;
 
 function render(el, t) { // t: { q, e, view, first, like }
@@ -131,12 +154,12 @@ function render(el, t) { // t: { q, e, view, first, like }
   const none = !compare(e).fresh.length;
   reply.innerHTML = `<div class="since"><span class="since__text">${icon('history')}<span>${none ? `You asked this ${e.full}` : 'You asked this before. Compared with'}</span></span>${none ? '' : `<button class="ui-btn ui-btn--sm" data-when aria-haspopup="menu"><span>${e.name}</span>${icon('chevron-down', 'sm')}</button><span class="ui-segment" role="group" aria-label="Show"><button data-v="diff" aria-pressed="${t.view !== 'all'}">Changes</button><button data-v="all" aria-pressed="${t.view === 'all'}">Full answer</button></span>`}</div>
     ${t.like ? `<div class="ui-alert" style="font-size:var(--fs-14);line-height:20px">${icon('info')}<div class="ui-alert__body"><p>I took this for the question you asked on ${e.name}: “${QUESTION}”</p></div><button class="ui-btn ui-btn--sm" data-apart>Not the same</button></div>` : ''}
-    <div class="reply" data-text>${t.view === 'all' ? whole(e) : changes(e)}</div>${none ? `<div><button class="ui-btn" data-v="all">Show the full answer</button></div>` : ''}${acts}
-    <div class="every"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" ${t.every ? 'checked' : ''}><span class="ui-choice__text"><span>Ask this for me every Monday at 9 am</span><span class="ui-small ui-muted">${t.every ? 'Next on 4 January. You get an email only if something changed most.' : 'You hear from it only when something has changed'}</span></span></label></div>`; wire(el, t);
+    <div class="reply" data-text>${t.view === 'all' ? whole(e) : changes(e)}</div>${none && t.view !== 'all' ? `<div><button class="ui-btn" data-v="all">Show the full answer</button></div>` : ''}${acts}
+    <div class="every"><label class="ui-choice"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" ${t.every ? 'checked' : ''}><span class="ui-choice__text"><span>Ask this for me every Monday at 9 am</span><span class="ui-small ui-muted">${t.every ? 'Next on 4 January. You get an email only if something changed most.' : 'You hear from it only when something has changed'}</span></span></label></div>`; wire(el, t);
 }
 function wire(el, t) { const again = (focus) => { render(el, t); $(focus, el)?.focus({ preventScroll: true }); };
   $('.reply', el).onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.v) { t.view = d.v; again(`[data-v="${d.v}"]`); ui.say(d.v === 'all' ? 'Full answer, new figures are marked' : 'What changed'); }
+    if (d.v) { t.view = d.v; again(`[data-v="${d.v}"], [data-copy]`); ui.say(d.v === 'all' ? 'Full answer, new figures are marked' : 'What changed'); }
     else if ('apart' in d) { t.e = null; t.first = t.apart = true; again('[data-copy]'); ui.say('Answered as a new question'); }
     else if ('copy' in d) { navigator.clipboard?.writeText(($('[data-text]', el) ?? $('.reply', el)).innerText).catch(() => {}); ui.toast(t.view !== 'all' && t.e ? `Copied, with both dates` : 'Copied'); }
     else if ('when' in d) { when.innerHTML = `<div class="ui-menu__label">Your earlier answers</div>${EARLIER.map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === t.e}" data-id="${x.id}">${icon('check')}<span class="ui-two"><span>${x.full}</span><small>${RETURNS.filter((r) => r.day < x.day).length} returns, mostly ${REASONS[topOf(RETURNS.filter((r) => r.day < x.day))].toLowerCase()}</small></span></button>`).join('')}<button class="ui-menu__item" role="menuitemradio" aria-checked="false" disabled>${icon('check')}<span class="ui-two"><span>Monday 30 November</span><small>Was about November, cannot be compared</small></span></button>`;
@@ -144,10 +167,12 @@ function wire(el, t) { const again = (focus) => { render(el, t); $(focus, el)?.f
   const sw = $('.ui-switch', el); if (sw) sw.onchange = () => { t.every = sw.checked; again('.ui-switch'); }; }
 function add(t, slow) { const el = document.createElement('article'); el.className = 'turn'; el.innerHTML = `<div class="said">${esc(t.q)}</div><div class="reply"></div>`; thread.append(el); if (!slow) return render(el, t);
   const reply = $('.reply', el); reply.innerHTML = '<p class="doing"><span class="ui-spinner" aria-hidden="true"></span><span>Looking through your returns</span></p>'; box.busy(true); ui.say('Looking through your returns'); scroll.scrollTop = scroll.scrollHeight;
-  timer = setTimeout(() => { if (t.e) { $('.doing span:last-child', reply).textContent = `You asked this on ${t.e.name}. Comparing`; ui.say('Comparing with your last answer'); } timer = setTimeout(() => { box.busy(false); render(el, t); el.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); ui.say($('[data-text] p, .reply p', el).textContent); }, t.e ? 1000 : 300); }, 900); }
-function send(q) { if (!isSame(q)) return add({ q, first: true }, true); const e = asked ? { ...NOW, id: 'just', full: 'a moment ago' } : EARLIER[0]; add({ q, e, like: norm(q) !== norm(QUESTION) && !asked, view: 'diff' }, true); asked = true; }
+  timer = setTimeout(() => { if (t.e) { $('.doing span:last-child', reply).textContent = `You asked this on ${t.e.name}. Comparing`; ui.say('Comparing with your last answer'); } timer = setTimeout(() => { box.busy(false); render(el, t); scroll.scrollTo({ top: el.offsetTop - 16, behavior: calm.matches ? 'auto' : 'smooth' }); ui.say($('[data-text] p, .reply p', el).textContent); }, t.e ? 1000 : 300); }, 900); }
+function send(q) { if (!isSame(q)) return add({ q, first: true }, true); const e = asked && !asksChange(q) ? { ...NOW, id: 'just', full: 'a moment ago' } : EARLIER[0]; add({ q, e, like: norm(q) !== norm(QUESTION) && (!asked || asksChange(q)), view: 'diff' }, true); asked = true; }
+/* Stopped before anything was written: the question stays and can be asked again. */
+function stopped() { const el = thread.lastElementChild, d = $('.doing', el); if (!d) return; const q = $('.said', el).textContent; d.outerHTML = '<p class="ui-muted">You stopped it here. <button class="words">Ask again</button></p>'; scroll.scrollTop = scroll.scrollHeight; ui.say('Stopped'); $('.reply .words', el).onclick = () => { el.remove(); box.input.focus({ preventScroll: true }); send(q); }; }
 function start(state) { clearTimeout(timer); thread.replaceChildren(); asked = false;
-  box = askBox(document.getElementById('ask'), { label: 'Ask about your returns', placeholder: 'Ask about your returns', send, stop() { clearTimeout(timer); box.busy(false); $('.doing', thread.lastElementChild)?.replaceWith('Stopped.'); ui.say('Stopped'); } });
+  box = askBox(document.getElementById('ask'), { label: 'Ask about your returns', placeholder: 'Ask about your returns', send, stop() { clearTimeout(timer); box.busy(false); stopped(); } });
   if (state === 'answering') return send(QUESTION); asked = state !== 'first-time';
   add({ q: state === 'same-in-other-words' ? 'What are the reasons for returns in December?' : QUESTION, e: state === 'first-time' ? null : state === 'nothing-changed' ? NOW : EARLIER[0], first: state === 'first-time', like: state === 'same-in-other-words', view: state === 'full-answer' ? 'all' : 'diff' }); scroll.scrollTop = 0; }
 document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);

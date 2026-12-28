@@ -4,12 +4,12 @@
 Each bank line sits beside its likely match, and one press on OK accepts it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses with bills and invoices, reconciled every few days by one person
 - Avoid when: Most lines are small card payments without a bill: a grid is much faster
 - Gains: The proof is beside the decision; One press for the usual line; Matching, coding and transfers in one place
-- Costs: Takes room: about five lines on a screen; Tempts people to press OK without reading; Only as good as its suggestions
+- Costs: Takes room: four or five lines on a screen, and the figures scroll away; Tempts people to press OK without reading; Only as good as its suggestions
 - Seen in: Xero, Odoo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/suggested-matches.html (add `?state=several`, `?state=none`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Tick one or several there. Bank line, ticked and difference are counted live, and Match works when the difference is 0.00 or explained
 5. If nothing was found, choose an account and write a note in the right half, then OK
 6. Go to "Needs a choice" for the few that have a question
-7. When none is left, the page says that bank and books agree
+7. After the last OK, "Bank and books agree" with the sum appears under that row, where the eye is
 
 ## Behaviour
 
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A known fee is shown as its own line: card sales 4,218.40, card fee −63.28, bank 4,155.12
 - When two documents fit equally, none is chosen. Both are offered as a choice, and OK stays off until one is picked
 - Short payment: leave the rest owing, or write it off. An exchange difference is shown as its own line, and OK accepts both
-- The accepted row keeps its height until the tab is changed, so nothing moves under the pointer
+- The accepted row keeps its height, so nothing moves under the pointer. After the last line all rows shrink to one line each
 - The bulk button takes only lines without a question. One Undo brings them all back
 - The difference is the bank balance less the opening balance and all accepted lines
 
@@ -53,7 +53,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing found: dashed half with account and note
 - Accepted: one line with a check mark, what it became and Undo
 - Dialog with a search that finds nothing: repeats the words
-- All done: "Bank and books agree", when the next lines come, and a way to look through them
+- Last line accepted: "Bank and books agree" and the sum under the row. Undo takes it away again
+- Opened with nothing to do: "Bank and books agree", when the next lines come, and a way to look through them
 
 ## Keyboard
 
@@ -94,3 +95,12 @@ The halves stack in one card: bank line on a tinted top, match below, OK across 
 - Alternative to [Record a payment on an invoice](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/record-payment-on-invoice.md) in Payments in and reminders: A short form beside the invoice. The amount left is filled in; change it if they paid less or more.
 - Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
 - Alternative to [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md): Bank lines as a spreadsheet: type an account once and fill it down.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear. The reason beside each match makes OK feel safe, but it is a long scroll and the figures leave the screen.
+- Reached 10 of 10 goals, 6 presses on average, ease 6 of 7
+- Easy: One press settles the 54 sure lines, and one Undo brings them back; Both invoices of the school payment were already suggested, with their sums; The last OK is followed by "Bank and books agree" right below it
+- Hard: Finding one known payment: the bank lines have no search, so it takes scrolling and "Show 20 more"; The three figures are at the top and out of sight while you work
+- Still open: No search over the bank lines; On a phone the message after the bulk OK lies over the lower part of the list for some seconds and can take a tap meant for OK
+- Verdict: ship

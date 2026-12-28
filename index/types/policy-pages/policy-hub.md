@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title and one line on what the page holds
 2. Search field "Search inside all policies". Country at the right
 3. For: All, Account owners, Team members, Accountants, Developers, Website visitors
-4. Number of documents
+4. Number of documents. With another country, a line under it links the clauses that differ
 5. Table with three columns: Document, For, Last changed. Groups: Using Oakline, Your data and privacy, Partners and developers, The company
 6. Each row: name as a link, one sentence on what it is for, its readers, its date. Documents changed in the last 30 days have a bold date and "New this month"
 7. Page of a document: All policies to go back, name, version, date, readers, What changed when it has an earlier version to compare, contents when it is long, numbered clauses
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - A document that exists only in one country is listed only there. The number says so: 11, or 12 for the United Kingdom
 - A document for four or more kinds of reader says Everybody
 - The whole row can be pressed. Each document has its own address, and so has each clause in it: #terms/clause-11-2
-- Results start at 2 letters, follow every letter and match from the beginning of a word: "lose" does not find "close"
+- Results start at 2 letters, follow every letter and match from the beginning of a word: "lose" does not find "close". A single letter beside other words is ignored, and a clause number (8.3) finds that clause
 
 ## States
 
@@ -90,8 +90,8 @@ Search, country and reader one below the other, readers as a select. Each row be
 
 ## Tested by agents, not by people
 
-- Feel: Orderly and quick to scan. You pick a document first, which helps when the document is short.
-- Reached 8 of 8 goals, 2 presses on average, ease 5.5 of 7
-- Easy: One sentence tells what each document is for; Search opens the document at the clause; Coming back keeps the search and the place
-- Hard: You must guess which document holds the answer; A long document still needs a good page of its own
+- Feel: Orderly and quick to scan. Search reads like an answer list; without it you must pick the right document.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.6 of 7
+- Easy: Search shows the clause itself, so often nothing has to be opened; One sentence tells what each document is for; Coming back keeps the search and the place
+- Hard: A common word gives many places, and the right one can be far down; A long document still needs a good page of its own
 - Verdict: ship

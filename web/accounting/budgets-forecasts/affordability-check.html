@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we afford it?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { width: 100%; max-width: 1280px; margin-inline: auto; gap: var(--sp-5); }
+  .answer { margin: 0; font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin: 4px 0 0; }
+  .bad { color: var(--bad); } p { margin: 0; }
+  .bc { position: relative; margin: 0; min-width: 0; } .bc svg { display: block; max-width: 100%; touch-action: pan-y; border-radius: var(--r-sm); } .bc svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .bc .ui-chart__tip { max-width: 260px; pointer-events: none; }
+  .bc-floor { stroke: var(--text-muted); stroke-dasharray: 4 4; } .bc-was { stroke-dasharray: 2 4; } .bc-red { stroke: var(--bad); } .bc-short { fill: var(--bad); opacity: .14; } .bc-dot { fill: var(--surface); stroke: var(--c1); stroke-width: 2.5; } .bc-dot.is-short { stroke: var(--bad); }
+  .bc-low { fill: var(--text); font: 600 14px var(--font-ui); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .bc-now line { stroke: var(--text-muted); } .bc-now circle { fill: var(--text); }
+  .bc-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .bc-key li { display: inline-flex; align-items: center; gap: 7px; } .bc-key li::before { content: ''; width: 18px; border-top: 2px solid var(--c1); } .bc-key .k-floor::before { border-top: 1px dashed var(--text-muted); } .bc-key .k-was::before { border-top: 2px dotted var(--text-muted); }
+  /* ---- this option ---- */
+  .page { max-width: 1120px; } .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .ask { display: grid; gap: var(--sp-5); }
+  .say { margin: 0; font-size: var(--fs-32); line-height: 1.15; font-weight: var(--fw-strong); text-wrap: balance; } .say + p { margin-top: 8px; font-size: var(--fs-16); max-width: 60ch; }
+  .res { display: grid; gap: var(--sp-6); min-width: 0; } .res h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+  .ways { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .ways li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rests { margin: 0; padding: 0; list-style: none; } .rests .ui-choice { padding: 6px 0; } .opts { display: grid; gap: var(--sp-5); } .opts-btn { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .say { font-size: var(--fs-24); } }
+  @media (max-width: 640px) { .ask { gap: var(--sp-4); } .opts-btn { display: flex; height: auto; min-height: 44px; padding-block: 8px; white-space: normal; text-align: left; justify-content: space-between; } .opts:not(.is-open) { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Harrow Street Homewares</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top">Home</a><a class="ui-tab" href="#top">Sales</a><a class="ui-tab" href="#top">Bills</a><a class="ui-tab" href="#top">Bank</a><a class="ui-tab" href="#top">Reports</a><a class="ui-tab" href="#top" aria-current="page">Planning</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">IK</span><span>Imogen</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Street Homewares</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="cart"></i><span>Sales</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="receipt"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close><i data-ui-icon="chart"></i><span>Reports</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="trend-up"></i><span>Planning</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Can we afford it?</h1></div>
+    <p class="ui-pagehead__lead" style="max-width:none;padding-right:0">Checked against every bill, wage and invoice you expect until 28 March. $24,380 in the bank this morning.</p></header>
+  <div class="two">
+    <form class="ask" id="ask" novalidate>
+      <div class="ui-field"><label class="ui-label" for="what">What do you want to buy?</label><input class="ui-input" id="what" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="cost">What does it cost?</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off" aria-describedby="costE"></div><p class="ui-error" id="costE" hidden></p></div>
+      <button class="ui-btn opts-btn" type="button" id="optsBtn" aria-expanded="false" aria-controls="opts"></button>
+      <div class="opts" id="opts"><div class="ui-field"><label class="ui-label" for="when">When would you pay?</label><div class="ui-control" data-ui-date id="whenBox"><input class="ui-input" id="when" data-value="2026-12-28" data-min="2026-12-28" data-max="2027-03-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="parts">How?</label><span class="ui-select"><select id="parts"><option value="1">All at once</option><option value="2">2 monthly payments</option><option value="3">3 monthly payments</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="keep">Always keep at least</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="keep" inputmode="numeric" value="5,000"></div></div></div>
+    </form>
+    <div class="res" id="res">
+      <div id="verdict" aria-live="polite"><p class="say" id="say"></p><p class="ui-muted" id="why"></p></div>
+      <div id="actions" class="ui-row ui-row--wrap" hidden></div>
+      <section id="waysBox" hidden><h2>What would work</h2><ul class="ways" id="ways"></ul></section>
+      <div class="ui-stack ui-stack--sm" id="pic"><figure class="bc" id="chart"></figure><ul class="bc-key" id="key"><li id="kMain"></li><li class="k-was" id="kWas">Without it</li><li class="k-floor" id="kFloor"></li></ul></div>
+      <section id="restBox"><h2>The answer counts on this</h2><ul class="rests" id="rests"></ul></section>
+    </div>
+  </div>
+</main>
+<script>
+/* ---------- The scenario: the bank account of one homewares shop, 28 December 2026 to 28 March 2027. All cash options of this type use the same payments. ---------- */
+const TODAY = ui.date.today(), DAY = (iso) => ui.date.fromIso(iso), ISO = (d) => ui.date.iso(d), MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const START = 24380, KEEP = 5000, DAYS = 91;                       // bank balance this morning, what should always stay, 13 weeks
+const EVENTS = (() => {
+  const out = []; let id = 0;
+  const add = (day, who, amount, cat, kind, why) => out.push({ id: 'p' + (++id), day, who, amount, cat, kind, why });
+  const every = (first, step, n, fn) => { for (let i = 0; i < n; i++) fn(ISO(ui.date.addDays(DAY(first), i * step)), i); };
+  // money in: weekly takings follow the same weeks of last year; invoices follow how each customer pays
+  const online = [19400, 15900, 13200, 12800, 12300, 13100, 13500, 13200, 12900, 13900, 14300, 14700, 15200];
+  const shop = [11800, 10200, 9100, 8800, 8600, 9000, 9200, 9100, 8900, 9500, 9800, 10100, 10400];
+  every('2026-12-29', 7, 13, (d, i) => add(d, 'Online shop takings', online[i], 'online', 'estimate', 'From the same week last year'));
+  every('2026-12-28', 7, 13, (d, i) => add(d, 'Fitzroy shop takings', shop[i], 'shop', 'estimate', 'From the same week last year'));
+  add('2027-01-08', 'Bellbird Primary School', 4290, 'trade', 'invoice', 'INV-2039, usually pays 7 days late');
+  add('2027-01-19', 'Okafor and Daughters', 6850, 'trade', 'invoice', 'INV-2044, usually pays on time');
+  add('2027-02-16', 'Regent Street Hotel', 14200, 'trade', 'invoice', 'INV-2046, usually pays 4 days late');
+  // money out
+  every('2026-12-31', 14, 7, (d) => add(d, 'Wages and super', -19850, 'wages', 'fixed', 'Every second Thursday'));
+  ['2027-01-01', '2027-02-01', '2027-03-01'].forEach((d) => add(d, 'Rent, Fitzroy shop', -8420, 'rent', 'fixed', 'On the 1st of each month'));
+  add('2027-01-13', 'Lindqvist Ceramics', -16400, 'stock', 'bill', 'Bill due 13 Jan');
+  add('2027-01-22', 'Tasman Glassworks', -9750, 'stock', 'bill', 'Bill due 22 Jan');
+  add('2027-02-05', 'Lindqvist Ceramics', -19600, 'stock', 'bill', 'Bill due 5 Feb');
+  add('2027-02-22', 'Hearth and Loom, autumn order', -28600, 'stock', 'order', 'Ordered, not billed yet');
+  add('2027-03-17', 'Tasman Glassworks', -12300, 'stock', 'bill', 'Bill due 17 Mar');
+  ['2027-01-21', '2027-02-22', '2027-03-22'].forEach((d) => add(d, 'Tax on wages', -6310, 'tax', 'fixed', 'Due on the 21st, or the next working day'));
+  add('2027-03-01', 'GST for October to December', -22560, 'tax', 'fixed', 'Due 28 Feb, a Sunday, so 1 March');
+  ['2027-01-15', '2027-02-15', '2027-03-15'].forEach((d, i) => add(d, 'Swift Parcel', [-7200, -5100, -5300][i], 'running', i ? 'estimate' : 'bill', i ? 'About the same as last year' : 'Bill due 15 Jan'));
+  ['2027-01-05', '2027-02-05', '2027-03-05'].forEach((d, i) => add(d, 'Adreach advertising', [-9400, -6000, -6000][i], 'running', 'estimate', 'From your budget'));
+  ['2027-01-04', '2027-02-03', '2027-03-03'].forEach((d) => add(d, 'Software and phone', -1180, 'running', 'fixed', 'On the 3rd, or the next working day'));
+  return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : b.amount - a.amount);
+})();
+const inDays = (iso) => Math.round((DAY(iso) - TODAY) / 864e5);
+const byDay = (events) => { const v = Array(DAYS).fill(0); for (const e of events) { const i = inDays(e.day); if (i >= 0 && i < DAYS) v[i] += e.amount; } let b = START; return v.map((x) => (b += x)); };
+const lowest = (bal) => { let i = 0; bal.forEach((b, k) => { if (b < bal[i]) i = k; }); return { i, day: ISO(ui.date.addDays(TODAY, i)), value: bal[i] }; };
+const cash = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+const dayText = (iso, wd = true) => { const d = DAY(iso); return `${wd ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MON[d.getMonth()]}`; };
+/* ---- the balance per day as a stepped line. lines: [{ bal, kind: 'main' | 'was' }]; read(i) gives the words for a day ---- */
+function balanceChart(fig, lines, { height = 280, words, label, floor = KEEP, mark = true, picked, lowDay }) {
+  const W = Math.max(300, fig.clientWidth), phone = W < 560, L = phone ? 40 : 52, R = 8, T = 30, B = 26, all = lines.flatMap((l) => l.bal).concat(0, floor);
+  const lo = Math.floor(Math.min(...all) / 10000) * 10000, hi = Math.ceil(Math.max(...all) / 10000) * 10000, step = (hi - lo) / 10000 > 6 ? 20000 : 10000;
+  const x = (i) => L + i / (DAYS - 1) * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (height - T - B), main = lines.find((l) => l.kind === 'main') ?? lines[0], low = lowDay ?? lowest(main.bal);
+  const path = (bal) => bal.map((b, i) => (i ? `H${x(i).toFixed(1)}V${y(b).toFixed(1)}` : `M${x(0)} ${y(b).toFixed(1)}`)).join('');
+  let s = ''; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v < 0 ? '−' : ''}${Math.abs(v) / 1000}${v ? 'k' : ''}</text>`;
+  for (let i = 0; i < DAYS; i++) { const d = ui.date.addDays(TODAY, i); if (d.getDate() === 1) s += `<line class="ui-chart__grid" x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${height - B}"/><text class="ui-chart__tick" x="${x(i) + 4}" y="${height - 8}">${ui.date.MONTHS[d.getMonth()].slice(0, phone ? 3 : 20)}</text>`; }
+  const id = fig.id;
+  s += `<clipPath id="${id}-red"><rect x="0" y="${y(0)}" width="${W}" height="${height}"/></clipPath>`;
+  if (lo < 0) s += `<path d="${path(main.bal)}V${y(0)}H${x(0)}z" clip-path="url(#${id}-red)" class="bc-short"/>`;
+  s += `<line class="bc-floor" x1="${L}" x2="${W - R}" y1="${y(floor)}" y2="${y(floor)}"/>`;
+  for (const l of lines) s += `<path class="ui-chart__line ${l.kind === 'main' ? 'ui-s1' : 'ui-s0 bc-was'}" d="${path(l.bal)}"/>`;
+  if (lo < 0) s += `<path class="ui-chart__line bc-red" d="${path(main.bal)}" clip-path="url(#${id}-red)"/>`;
+  if (mark) { const lx = x(low.i), left = lx > 130; s += `<circle class="bc-dot ${low.value < 0 ? 'is-short' : ''}" cx="${lx}" cy="${y(low.value)}" r="5"/><text class="bc-low" x="${lx + (left ? -12 : 12)}" y="${y(low.value) + (low.value < 0 ? 2 : -4)}" text-anchor="${left ? 'end' : 'start'}">${cash(low.value)}</text>`; }
+  fig.innerHTML = `<svg width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="${DAYS - 1}">${s}<g class="bc-now" hidden><line y1="${T}" y2="${height - B}"/><circle r="4"/></g></svg><div class="ui-chart__tip" hidden></div>`;
+  const svg = fig.querySelector('svg'), now = fig.querySelector('.bc-now'), tip = fig.querySelector('.ui-chart__tip'); let at = low.i;
+  const name = (i) => `${dayText(ISO(ui.date.addDays(TODAY, i)))}: ${cash(main.bal[i])}`;
+  const point = (i, show = true) => { at = Math.max(0, Math.min(DAYS - 1, i)); svg.setAttribute('aria-valuenow', at); svg.setAttribute('aria-valuetext', name(at)); if (!show) return; now.removeAttribute('hidden'); now.setAttribute('transform', `translate(${x(at)} 0)`); now.querySelector('circle').setAttribute('cy', y(main.bal[at])); tip.innerHTML = words(at); tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(0, x(at) + 14 + w > W ? x(at) - 14 - w : x(at) + 14) + 'px'; tip.style.top = T + 'px'; };
+  const out = () => { now.setAttribute('hidden', ''); tip.hidden = true; };
+  point(low.i, false);
+  svg.onpointermove = svg.onpointerdown = (e) => point(Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (DAYS - 1)));
+  svg.onpointerleave = svg.onblur = out;
+  svg.onclick = () => picked?.(at);
+  svg.onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 7, PageDown: -7 }[e.key]; if (d) { e.preventDefault(); point(at + d); } if (e.key === 'Home') { e.preventDefault(); point(0); } if (e.key === 'End') { e.preventDefault(); point(DAYS - 1); } if (e.key === 'Escape') out(); if (e.key === 'Enter') { e.preventDefault(); picked?.(at); } };
+}
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (t) => { const s = t.trim().replace(/[\s,$]/g, '').toLowerCase(), m = s.match(/^(\d+(?:\.\d+)?)(k?)$/); return m ? m[1] * (m[2] ? 1000 : 1) : null; };
+const add = (iso, n) => ISO(ui.date.addDays(DAY(iso), n)), month = (iso, n) => ISO(ui.date.addMonths(DAY(iso), n)), at = (i) => ISO(ui.date.addDays(TODAY, i));
+/* things the forecast counts on; untick one to see the answer without it */
+const RESTS = [
+  { id: 'regent', text: 'Regent Street Hotel pays $14,200 by 16 February', small: 'INV-2046. Usually pays 4 days late', on: true, fn: (e) => /^Regent/.test(e.who) ? null : e },
+  { id: 'takings', text: 'Both shops take as much as last year', small: 'Without it: 10% less every week', on: true, fn: (e) => /takings/.test(e.who) ? { ...e, amount: e.amount * .9 } : e }];
+const RULES = RESTS.length;                                        // from here on: payments moved to make room
+let ask = { what: '', cost: null, day: '2026-12-28', parts: 1, keep: KEEP }, planned = null;
+const events = () => RESTS.filter((r) => r.move ? r.on : !r.on).reduce((l, r) => l.map(r.fn).filter(Boolean), EVENTS), base = () => byDay(events());
+const pays = (cost, day, parts) => Array.from({ length: parts }, (_, i) => ({ day: month(day, i), amount: -cost / parts })).filter((p) => inDays(p.day) < DAYS);
+const withIt = (cost, day, parts, list = events()) => byDay([...list, ...pays(cost, day, parts)]), fits = (cost, day, parts, list) => { const from = inDays(day); return withIt(cost, day, parts, list).slice(from).every((b) => b >= ask.keep); };
+const firstDay = (cost, parts) => { for (let i = 0; i < DAYS; i++) { const last = inDays(month(at(i), parts - 1)); if (last >= DAYS) return null; if (fits(cost, at(i), parts)) return at(i); } return null; };
+const mostOn = (day) => Math.max(0, Math.floor((Math.min(...base().slice(inDays(day))) - ask.keep) / 10) * 10);
+/* one bill that is not due before the money is short, and would make room if it were paid a little later */
+function room(cost, day, parts, low) {
+  for (const e of events().filter((e) => (e.kind === 'bill' || e.kind === 'order') && e.amount < 0 && e.day <= low.day && !e.moved).sort((a, b) => a.amount - b.amount)) for (const n of [7, 14, 21]) {
+    const to = add(e.day, n); if (inDays(to) < DAYS && fits(cost, day, parts, events().map((x) => x.id === e.id ? { ...x, day: to } : x))) return { e, to, n };
+  }
+}
+const same = (day) => day === ISO(TODAY) ? 'today' : `on ${dayText(day)}`;
+/* the payments that pull the balance down in the days before the lowest one */
+function because(low) { return events().filter((e) => e.amount < -5000 && e.day <= low.day && inDays(e.day) > low.i - 8).sort((a, b) => a.amount - b.amount).slice(0, 2).map((e) => e.who.replace(/,.*| for .*/, '')).join(' and '); }
+function draw() {
+  $('optsBtn').innerHTML = `<span>Pay ${same(ask.day)}, ${ask.parts > 1 ? 'in ' + ask.parts + ' payments' : 'all at once'}. Keep ${cash(ask.keep)}</span>${ui.icon('chevron-down', 'sm')}`;
+  const { cost, day, parts, keep } = ask, has = cost > 0, thing = ask.what.trim() || 'it'; ['actions', 'waysBox', 'restBox', 'pic'].forEach((x) => $(x).hidden = !has && x !== 'pic');
+  if (RESTS.length > RULES) $('restBox').hidden = false;
+  $('kFloor').textContent = `The ${cash(keep)} you want to keep`; $('kWas').hidden = !has; $('kMain').textContent = has ? `Balance if you buy ${ask.what.trim() ? 'the ' + ask.what.trim().toLowerCase() : 'it'}` : 'Balance as expected';
+  if (!has) { const most = mostOn(ISO(TODAY)); $('say').textContent = most ? `You can spend up to ${cash(most)} today` : 'Better not to spend anything today'; $('why').textContent = 'Type what something costs to see when you can pay for it.'; picture([{ bal: base(), kind: 'main' }]); return; }
+  const bal = withIt(cost, day, parts), from = inDays(day), after = bal.map((b, i) => i < from ? Infinity : b), low = lowest(after), ok = low.value >= keep, first = firstDay(cost, parts), bad = lowest(base()).value < keep;
+  const how = parts > 1 ? ` in ${parts} payments of ${cash(cost / parts)}` : '';
+  $('say').textContent = ok ? `Yes, ${same(day)}` : first ? `Not ${same(day)}. From ${dayText(first)} you can` : parts > 1 ? `Not in ${parts} payments before April` : 'Not before April';
+  $('why').textContent = ok ? `Paying ${cash(cost)}${how} leaves at least ${cash(low.value)}. The tightest day is then ${dayText(low.day)}.` : `Paying ${cash(cost)}${how} ${same(day)} leaves ${low.value < 0 ? 'you ' + cash(-low.value) + ' short' : 'only ' + cash(low.value)} on ${dayText(low.day)}${because(low) ? `, after ${because(low)}` : ''}.`;
+  $('actions').hidden = !ok; $('actions').innerHTML = planned ? `<span class="ui-status ui-status--done">In the forecast for ${dayText(planned)}</span><button class="ui-btn ui-btn--sm" id="unplan">Take it out</button>` : `<button class="ui-btn ui-btn--primary" id="plan">Plan it for ${day === ISO(TODAY) ? 'today' : dayText(day)}</button>`;
+  /* ways: each one is tested against the same forecast before it is offered */
+  const ways = []; if (!ok) {
+    if (first) ways.push([`Wait until ${dayText(first)}`, `Then the lowest is ${cash(lowest(withIt(cost, first, parts).map((b, i) => i < inDays(first) ? Infinity : b)).value)}`, { day: first }]);
+    for (const n of [2, 3]) { if (n === parts) continue; const d = fits(cost, day, n) ? day : null, f = d ?? firstDay(cost, n); if (f && (!first || f < first)) { ways.push([`Pay in ${n} monthly payments from ${f === ISO(TODAY) ? 'today' : dayText(f)}`, `${cash(cost / n)} each, if the seller agrees`, { parts: n, day: f }]); break; } }
+    const mv = room(cost, day, parts, low), who = mv?.e.who.replace(/,.*/, ''); if (mv) ways.push([`Pay ${who} ${mv.n / 7} ${mv.n === 7 ? 'week' : 'weeks'} later`, `${cash(-mv.e.amount)} on ${dayText(mv.to)}, not ${dayText(mv.e.day)}. Ask them first`, { move: mv, who }]);
+    const most = mostOn(day); if (most >= 100) ways.push([`Spend no more than ${cash(most)}`, `The most you can pay ${same(day)}`, { cost: most }]);
+    if (!ways.length) { const b = lowest(base()); ways.push([`Sort out ${dayText(b.day)} first`, `Without this you already go down to ${cash(b.value)} that day`, null]); }
+  }
+  $('waysBox').hidden = ok; $('ways').innerHTML = ways.map(([t, s, p], i) => `<li><span class="ui-two ui-two--wrap"><span>${t}</span><small>${s}</small></span>${p ? `<button class="ui-btn" data-way="${i}">Try this</button>` : ''}</li>`).join(''); $('ways').ways = ways;
+  $('rests').innerHTML = RESTS.map((r) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-rest="${r.id}" ${r.on ? 'checked' : ''}><span class="ui-choice__text"><span>${r.text}</span><span class="ui-small ui-muted">${r.small}</span></span></label></li>`).join('');
+  picture([{ bal: base(), kind: 'was' }, { bal, kind: 'main' }], low);
+}
+let lines = [], lowAt;
+function picture(l, low) { lines = l; lowAt = low; balanceChart($('chart'), l, { lowDay: low, floor: ask.keep, height: innerWidth < 640 ? 200 : 240, label: 'Balance per day. Arrow keys move by a day', words: (i) => `<span>${dayText(at(i))}</span><b>${cash(l.at(-1).bal[i])}</b>${l.length > 1 && l[0].bal[i] !== l[1].bal[i] ? `<span>${cash(l[0].bal[i])} without it</span>` : ''}` }); }
+/* the answer follows while you type; a half-typed or wrong amount shows its error only when you leave the field */
+$('what').addEventListener('input', () => { ask.what = $('what').value; planned = null; $('kMain').textContent = ask.cost ? `Balance if you buy ${ask.what.trim() ? 'the ' + ask.what.trim().toLowerCase() : 'it'}` : 'Balance as expected'; });
+let t; $('cost').addEventListener('input', () => { clearTimeout(t); $('costE').hidden = true; $('cost').removeAttribute('aria-invalid'); t = setTimeout(() => { const n = num($('cost').value); if (n === null && $('cost').value.trim()) return; ask.cost = n; planned = null; draw(); }, 250); });
+$('cost').addEventListener('blur', () => { if ($('cost').value.trim() && num($('cost').value) === null) { ask.cost = null; draw(); $('costE').hidden = false; $('costE').textContent = 'Type an amount, such as 1200 or 12k.'; $('cost').setAttribute('aria-invalid', 'true'); } });
+$('keep').addEventListener('change', () => { const n = num($('keep').value); if (n === null) { $('keep').value = ask.keep.toLocaleString('en-AU'); return; } ask.keep = n; planned = null; draw(); });
+$('whenBox').addEventListener('ui:change', (e) => { if (e.detail?.value && e.detail.value !== ask.day) { ask.day = e.detail.value; planned = null; draw(); } });
+$('parts').addEventListener('change', () => { ask.parts = +$('parts').value; planned = null; draw(); }); $('ask').addEventListener('submit', (e) => e.preventDefault());
+$('rests').addEventListener('change', (e) => { const id = e.target.dataset.rest; RESTS.find((r) => r.id === id).on = e.target.checked; draw(); document.querySelector(`[data-rest="${id}"]`).focus(); });
+function fill() { $('what').value = ask.what; $('cost').value = ask.cost ? ask.cost.toLocaleString('en-AU') : ''; $('parts').value = ask.parts; $('keep').value = ask.keep.toLocaleString('en-AU'); $('whenBox').uiSet?.(ask.day); }
+document.addEventListener('click', (e) => {
+  const w = e.target.closest('[data-way]'); if (w) { const old = { ...ask }, p = $('ways').ways[w.dataset.way][2], had = RESTS.length; if (p.move) { const { e: ev, to } = p.move; RESTS.push({ id: 'mv' + had, move: true, on: true, text: `${p.who} waits for ${cash(-ev.amount)} until ${dayText(to)}`, small: `Now planned for ${dayText(ev.day)}. Ask them before you buy`, fn: (x) => x.id === ev.id ? { ...x, day: to, moved: true } : x }); } else Object.assign(ask, p); fill(); draw(); $('plan')?.focus(); ui.toast(p.move ? 'Counted with the later payment' : 'Tried that', { action: 'Undo', onAction() { ask = old; RESTS.length = had; fill(); draw(); } }); }
+  if (e.target.closest('#plan')) { planned = ask.day; draw(); $('unplan').focus(); ui.toast(`${ask.what.trim() || 'It'} is in the forecast. Nothing is paid or ordered.`, { kind: 'good', replace: true }); }
+  if (e.target.closest('#unplan')) { planned = null; draw(); $('plan').focus(); }
+});
+$('optsBtn').onclick = () => { const o = $('opts').classList.toggle('is-open'); $('optsBtn').setAttribute('aria-expanded', o); };
+let wide = 0; new ResizeObserver(() => { const n = $('chart').clientWidth; if (n && n !== wide) { wide = n; if (lines.length) picture(lines, lowAt); } }).observe($('chart'));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; planned = null; RESTS.length = RULES; RESTS.forEach((r) => r.on = true); ask = { what: 'Two new tills', cost: 12000, day: '2026-12-28', parts: 1, keep: KEEP };
+  if (s === 'yes') { ask.cost = 900; ask.what = 'Label printer'; } if (s === 'too-much') { ask.cost = 40000; ask.what = 'Delivery van'; } if (s === 'nothing-typed') { ask.cost = null; ask.what = ''; } if (s === 'planned') { ask.day = '2027-03-08'; planned = ask.day; }
+  if (s === 'counts-on-less') RESTS[0].on = false; draw(); queueMicrotask(fill); setTimeout(fill, 0);
+});
+</script>
+</body>
+</html>

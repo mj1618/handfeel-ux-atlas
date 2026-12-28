@@ -86,7 +86,7 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
 - Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
-- Alternative to [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
+- Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
 
 ## Tested by agents, not by people
 

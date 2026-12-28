@@ -4,7 +4,7 @@
 A furnished room with numbers on it. Buy one thing in it, or all of them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Furniture, lighting, clothes and gifts: things that sell better together.
 - Avoid when: Spare parts and other goods bought for a purpose, or when you cannot keep pictures current.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Point at a dot or at a line in the list. The other one lights up
 2. Press either one. A small card opens at the dot: size, finishes, See product, Add
 3. Choose another finish and the picture shows it
-4. Add one, or press "Add all 3"
+4. Add one, or press "Add all 3". Each line then shows its number with minus and plus, and the button says "All 3 in basket" and opens the basket
 
 ## Behaviour
 
@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A sold-out product stays, with the date it returns and the nearest one in stock. "Show it in the room" swaps it in the picture, with Undo
 - The sum and the button count only what is in stock: "Add the 2 in stock"
 - Two of the same thing in the picture are both added
+- "Add all" tops up and never doubles: with two of the three in the basket it says "Add the last one"
+- Going back from a product returns to the dot it was opened from
 
 ## States
 
@@ -81,3 +83,12 @@ The picture runs from edge to edge with the sides cut off, and the dots move wit
 - Alternative to [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
 - Alternative to [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
 - Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to look at and quick to buy from, as long as one of the rooms is yours.
+- Reached 6 of 10 goals, 3.5 presses on average, ease 4 of 7
+- Easy: All three lamps in the basket with one press, and pressing twice does not buy them twice; A sold-out lamp offers the nearest one, shown in the picture and in the sum; Numbers in the picture and in the list match, with no hunting for dots
+- Hard: A reading lamp under $150 is not in any of the rooms; Heights are shown one lamp at a time, so "what fits" cannot be asked
+- Still open: Needs a normal list beside it: only 8 lamps can be reached from here
+- Verdict: ship-with-caveats

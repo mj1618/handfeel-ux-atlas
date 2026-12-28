@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit lock with take over</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .demo { max-width: 760px; }
+  .lock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 72px; padding: 12px var(--sp-5); border-block: 1px solid var(--line); background: color-mix(in oklab, var(--_c) 8%, var(--surface)); --_c: var(--warn); } .lock.is-calm { --_c: var(--text-muted); } .lock.is-mine { --_c: var(--accent); } .lock.is-lost { --_c: var(--bad); }
+  .lock > div:not(.lock__acts) { flex: 1 1 240px; min-width: 0; } .lock p { margin: 0; text-wrap: pretty; } .lock b { font-weight: var(--fw-strong); } .lock__face { position: relative; display: inline-flex; flex: none; } .lock__face > .ui-icon { position: absolute; right: -6px; bottom: -4px; width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .lock__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .fields { padding: var(--sp-5); } .fields .ui-input[readonly], .fields .ui-textarea[readonly], .fields .ui-control:has([readonly]) { background: var(--bg); border-color: var(--line); box-shadow: none; } .fields .ui-control .ui-input[readonly] { background: none; } .fields .is-news { background: var(--wash-accent) !important; } .kept { margin: 6px 0 0; font-size: var(--fs-13); } .kept b { font-weight: var(--fw-strong); }
+  .end { display: flex; align-items: center; gap: var(--sp-2); min-height: 64px; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .end p { flex: 1; margin: 0; }
+  @media (max-width: 640px) { .lock, .fields, .end { padding-inline: var(--sp-4); } .lock > div:not(.lock__acts) { flex-basis: calc(100% - 52px); } .lock__acts { flex: 1 0 100%; } .lock__acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="win__head"><h1>Order shelving for the back wall</h1></div>
+    <section class="lock" id="lock" aria-label="Who can edit" tabindex="-1" style="outline:0"></section>
+    <form id="form" novalidate aria-label="Task"><div class="ui-fields fields">
+      <div class="ui-field is-half"><label class="ui-label" for="f-owner">Owner</label><input class="ui-input" id="f-owner" autocomplete="off"></div>
+      <div class="ui-field is-half"><label class="ui-label" for="f-supplier">Supplier</label><input class="ui-input" id="f-supplier" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="f-due">Due</label><input class="ui-input" id="f-due" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="f-quote">Quote</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-quote" inputmode="decimal" autocomplete="off"></div><p class="kept" data-kept="quote" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="f-notes">Notes</label><textarea class="ui-textarea" id="f-notes" rows="3"></textarea><p class="kept" data-kept="notes" hidden></p></div>
+    </div><div class="end" id="end"><p class="ui-small ui-muted" id="say" role="status"></p><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></form>
+  </div>
+  <div class="try"><span>Try it.</span><button class="ui-btn ui-btn--sm" type="button" id="ev"></button></div>
+</main>
+<dialog class="ui-dialog" id="take"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Take over from Malik?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p style="margin-top:0">He changed 2 things that are not saved yet:</p><dl class="ui-dl ui-dl--start"><dt>Quote</dt><dd class="ui-num">$3,950.00</dd><dt>Notes</dt><dd>Wall is 8.4 m. Ask for the longer rails.</dd></dl><p style="margin-bottom:0">They are kept for him to copy, but they will not be in the task. He is told at once.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep waiting</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Take over</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const BASE = { owner: 'Priya Raghunathan', supplier: 'Harbour Shelving', due: 'Wed 6 Jan 2027', quote: '4,180.00', notes: 'Six bays, white. Delivery to the back door.' };
+const HIS = { quote: '3,950.00', notes: 'Six bays, white. Delivery to the back door. Wall is 8.4 m. Ask for the longer rails.' };
+const box = (k) => document.getElementById(`f-${k}`);
+let saved, mode, mine = {}, asked = 0;
+const fill = (v, news = []) => Object.keys(BASE).forEach((k) => { box(k).value = v[k]; (box(k).closest('.ui-control') ?? box(k)).classList.toggle('is-news', news.includes(k)); });
+const badge = (id, icon) => `<span class="lock__face">${face(id, 'lg')}${ui.icon(icon, 'sm')}</span>`;
+/* title, detail, buttons for every moment. Reading is always possible. */
+const VIEW = {
+  locked: () => ['', badge('malik', 'lock'), 'Malik is editing this task', 'Since 2:36 pm. Last change 1 minute ago. You can read it, and see his changes when he saves.', [['ask', 'Ask to edit'], ['take', 'Take over']]],
+  asked: () => ['', badge('malik', 'clock'), 'You asked Malik to finish', `Asked at ${asked}. You get the task as soon as he saves.`, [['take', 'Take over']]],
+  free: () => ['is-calm', `<span class="lock__face">${face('sam', 'lg')}</span>`, 'Nobody is editing this task', 'While you edit, others can only read it.', [['edit', 'Edit']]],
+  handed: () => ['is-mine', badge('sam', 'edit'), 'Malik is finished. You are editing now', 'His last changes are in and marked. Others can only read it until you save.', []],
+  yours: () => ['is-mine', badge('sam', 'edit'), 'You are editing this task', 'Others can only read it. It is free again when you save, or after 10 minutes without a change.', []],
+  taken: () => ['is-mine', badge('sam', 'edit'), 'You took over from Malik', 'He was told. What he had not saved is kept for him.', []],
+  expired: () => ['is-calm', badge('malik', 'clock'), 'Malik left this open at 2:16 pm', 'No change for 25 minutes, and nothing unsaved. You can go ahead.', [['edit', 'Edit']]],
+  lost: () => ['is-lost', badge('emma', 'lock'), `Emma took over at ${asked}`, 'Your changes are not in the task. They are kept below, so you can copy them.', [['copy', 'Copy my changes'], ['ask-emma', 'Ask Emma']]],
+};
+const EDITING = ['handed', 'yours', 'taken'];
+const EVENT = { locked: ['Malik saves and leaves', () => set('free', { ...BASE, ...HIS }, ['quote', 'notes'], 'Malik saved. The task is free.')], asked: ['Malik saves and leaves', hand], handed: ['Emma takes over', lose], yours: ['Emma takes over', lose], taken: ['Emma takes over', lose] };
+function set(m, values, news = [], say = '') {
+  mode = m; if (values) saved = values; fill(saved, news); const [cls, pic, title, text, acts] = VIEW[m](), edit = EDITING.includes(m), l = $('#lock'), had = l.contains(document.activeElement) || $('#end').contains(document.activeElement);
+  l.className = `lock ${cls}`; l.innerHTML = `${pic}<div><p><b>${title}</b></p><p class="ui-small ui-muted">${text}</p></div>${acts.length ? `<div class="lock__acts">${acts.map(([d, w]) => `<button class="ui-btn" type="button" data-do="${d}">${w}</button>`).join('')}</div>` : ''}`;
+  Object.keys(BASE).forEach((k) => { box(k).readOnly = !edit; }); $('#end').hidden = !edit && !say; $('#cancel').hidden = $('#save').hidden = !edit; $('#end').style.display = $('#end').hidden ? 'none' : ''; $('#say').textContent = say;
+  $$('[data-kept]').forEach((p) => { const v = m === 'lost' && mine[p.dataset.kept]; p.hidden = !v; if (v) p.innerHTML = `<b>Yours, not saved:</b> ${esc(p.dataset.kept === 'quote' ? `$${v}` : v)}`; });
+  const ev = EVENT[m]; $('.try').hidden = !ev; $('.try').style.display = ev ? '' : 'none'; if (ev) $('#ev').textContent = ev[0];
+  if (had) (edit ? box('quote') : l).focus(); ui.say(`${title}. ${text}`);
+}
+function hand() { set('handed', { ...BASE, ...HIS }, ['quote', 'notes']); box('quote').focus(); }
+function lose() { mine = {}; for (const k of ['quote', 'notes']) if (box(k).value !== saved[k]) mine[k] = box(k).value; asked = clock(); set('lost'); }
+$('#ev').onclick = () => { calm(); EVENT[mode]?.[1](); if ($('.try').hidden) $('#lock').focus(); };
+$('#lock').onclick = (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'ask') { asked = clock(); set('asked'); later(hand, 5000); }
+  if (d === 'take') ui.open('take', e.target.closest('button'));
+  if (d === 'edit') { set('yours'); box('quote').focus(); }
+  if (d === 'copy') { const text = Object.values(mine).join('\n'); navigator.clipboard?.writeText(text).catch(() => {}); e.target.closest('button').textContent = 'Copied'; ui.say('Copied'); }
+  if (d === 'ask-emma') { const b = e.target.closest('button'); b.textContent = 'Emma was asked'; b.setAttribute('aria-disabled', 'true'); ui.say('Emma was asked'); }
+};
+$('#take').addEventListener('close', () => { if ($('#take').returnValue === 'yes' && ['locked', 'asked'].includes(mode)) { calm(); set('taken'); setTimeout(() => box('quote').focus()); } });
+$('#form').onsubmit = (e) => { e.preventDefault(); if (!EDITING.includes(mode)) return; set('free', Object.fromEntries(Object.keys(BASE).map((k) => [k, box(k).value])), [], `Saved ${clock()}. Others can edit again.`); };
+$('#cancel').onclick = () => set('free', null, [], 'Nothing was changed. Others can edit again.');
+const start = (m, v = BASE) => () => { mine = {}; asked = '2:41 pm'; if ($('#take').open) $('#take').close(''); set(m, { ...v }); };
+run({
+  locked: start('locked'), asked: start('asked'),
+  'take-over': () => { start('locked')(); setTimeout(() => ui.open('take'), 60); },
+  'you-are-editing': start('taken'),
+  'handed-over': () => { start('locked')(); set('handed', { ...BASE, ...HIS }, ['quote', 'notes']); },
+  'you-lost-it': () => { start('yours')(); mine = { quote: '3,900.00', notes: 'Six bays, white. Delivery to the front door before 10 am.' }; asked = '2:41 pm'; set('lost'); },
+  'left-open': start('expired'), free: start('free'),
+});
+</script>
+</body>
+</html>

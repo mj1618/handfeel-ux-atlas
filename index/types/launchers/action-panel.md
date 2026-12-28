@@ -4,7 +4,7 @@
 Find a record, then press Cmd+K again to see everything you can do to it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who handle many records an hour and do different things to each: check in, call, move, remind.
 - Avoid when: Records have only one or two actions, or people are new: the second layer is easy to miss.
@@ -32,10 +32,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The first action is always the one Enter does without the panel
+- Pages can be found too, with Open and Copy link as their actions
 - Actions are in groups: open and daily ones, changes, then what is risky, in red and last
 - Actions that make no sense now are left out: no Check in for somebody who is not booked
 - Filtering turns the groups into one flat list
-- Keys work with and without the panel. After an action chosen in the panel, the note names the key that does it directly
+- The small field says what it filters: "Find an action", then "Find a time"
+- Keys work with and without the panel. After an action chosen in the panel, the note names the key that does it directly. Not on a phone
+- After an action, a second Enter within half a second is ignored, so a double press does not open the record as well
 - Risky actions happen at once and can be undone. The record goes back to the same place
 
 ## States
@@ -43,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Panel open on the marked record
 - Further list: a back arrow and a title such as "Move today, 11:15 am to"
 - List only: panel closed
-- Nothing found: the Actions button is switched off
+- Nothing found: close names under "Did you mean". With none, the Actions button is switched off
 - No action with that name: said in the panel
 
 ## Keyboard
@@ -88,3 +91,11 @@ The launcher fills the screen. Each row has a dots button and the foot has a lar
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
 - Alternative to [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+
+## Tested by agents, not by people
+
+- Feel: Strong once the second Cmd+K is known. The record stays marked after each action, so the next one follows at once.
+- Reached 10 of 10 goals, 3.7 presses on average, ease 6.1 of 7
+- Easy: Acts on a record without leaving the page; Keys are shown beside every action; On a phone the dots on each row make the second layer visible
+- Hard: Without knowing the second shortcut, the Actions button in the foot is the only hint; Choosing a free time with the keys takes many presses
+- Verdict: ship

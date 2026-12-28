@@ -67,9 +67,14 @@
       "because": "It shows what is left in the account before anything goes."
     },
     {
-      "if": "Goods are ordered and booked in, or the same small bills keep coming",
+      "if": "Goods are ordered and booked in on arrival",
       "use": "three-way-match",
-      "because": "It stops only at differences. For bills that repeat without orders, add auto-approval rules."
+      "because": "It stops only at differences and says what each way out costs."
+    },
+    {
+      "if": "The same small bills keep coming and nobody ever changes them",
+      "use": "auto-approval-rules",
+      "because": "It takes away approvals, not checks. Use it on top of a way to enter bills."
     }
   ],
   "compare": {
@@ -103,13 +108,13 @@
         "A trip or month",
         "A few reasons",
         "Ten costs, one approval",
-        "Good, for collecting",
+        "Good, table becomes cards",
         "Medium: limits, kinds"
       ],
       "batch-bill-payment": [
         "Bookkeeper and a second person",
         "Approved bills",
-        "None",
+        "None, a name for holds",
         "Paying many, within balance",
         "Good for releasing",
         "High: bank, two people"
@@ -119,7 +124,7 @@
         "Card purchases",
         "None",
         "Finding missing receipts",
-        "Very good, with camera",
+        "Good, one long list",
         "High: card feed, matching"
       ],
       "three-way-match": [
@@ -152,6 +157,7 @@
   ],
   "pitfalls": [
     "Showing read values as certain. Mark what is doubtful and say why.",
+    "Refusing to save with a message that floats away. Say what is missing in red, beside the field.",
     "Letting a changed bank account through. Hold the payment, and call a number you had before.",
     "Finding a duplicate only after both are paid. Compare supplier, number, date and total when the bill comes in.",
     "Telling people about a rule after they sent the claim. Work it out while they fill it in.",
@@ -176,8 +182,7 @@
     "bank-reconciliation",
     "data-tables",
     "number-fields",
-    "attention-insights",
-    "pay-runs"
+    "attention-insights"
   ],
   "sources": [
     {
@@ -316,7 +321,7 @@
         "costs": [
           "Needs a wide screen to be comfortable",
           "Reading text from documents costs money and is never fully right",
-          "One bill at a time"
+          "One bill at a time, about two presses each"
         ]
       },
       "seenIn": [
@@ -340,13 +345,13 @@
           "Save and next sends the bill for approval, opens the next one, and offers Undo"
         ],
         "behaviour": [
-          "Pressing a value on the paper: when the field you are in takes the same kind (date, amount, text), the value goes in. Otherwise you are taken to the field it belongs to",
+          "Pressing a value on the paper: when the field you are in takes the same kind (date, amount, text), the value goes in. Otherwise you are taken to the field it belongs to. A smudged value is never taken from the paper",
           "Changing the bill date moves the due date by the supplier's terms. A due date set by hand stays until the bill date changes",
-          "Save is refused while a doubtful value is open or the sum does not match. The focus goes to the reason",
+          "Save is refused while a doubtful value is open or the sum does not match. The reason turns red where it stands, and the focus goes to the buttons or field that solve it",
           "Duplicate: same supplier and number, or same supplier, date and total. Both are compared, and the main button becomes \"Remove this copy\"",
           "New bank account: the payment is put on hold by default. Releasing it needs the name of the person who confirmed it by phone, on a number you had before",
           "The category starts with the one used for this supplier last time",
-          "After saving, the button ignores presses for 0.6 seconds, so a double press does not save the next bill unseen",
+          "After saving, the button ignores presses for 0.6 seconds, so a double press does not save the next bill unseen. The Undo note stands over the document, never over the next bill's fields",
           "Zoom 60 to 200%, remembered from bill to bill"
         ],
         "states": [
@@ -359,9 +364,10 @@
         ],
         "keyboard": [
           "Tab: through the fields from top to bottom",
-          "Ctrl or Cmd + Enter: save and next",
+          "Ctrl or Cmd + Enter: takes over what is being typed, then save and next",
           "Enter in a field: does nothing, so a bill is not saved by accident",
-          "After saving, the focus is on the doubtful value, or on Save and next"
+          "After saving, the focus is on the two likely values when one is doubtful, otherwise on Save and next. Save then leads to an empty total",
+          "Arrow keys: move through the choices about the bank account. The name field opens but does not catch the focus"
         ],
         "phone": "The document is a strip of 216 px that stays under the top bar and scrolls to the field you are in. A button opens it over the whole screen. The form is below, and the foot stays at the bottom.",
         "a11y": [
@@ -374,7 +380,8 @@
           "Doubt as a question: \"The second digit of the date is smudged. Which one is it?\"",
           "Duplicate: \"You already have this bill\", with \"Remove this copy\" and \"It is a different bill\"",
           "Bank: \"Call them on 03 5550 0142, the number you saved in March. Do not use a number from the bill or its email.\"",
-          "After saving: \"NT-88204 is with Priya for approval\", never only \"Saved\""
+          "After saving: \"NT-88204 is with Priya for approval\", never only \"Saved\"",
+          "Refused: \"Choose the date before you save. The second digit is smudged.\""
         ]
       },
       "equivalents": [
@@ -432,7 +439,7 @@
           "Says when the money comes"
         ],
         "costs": [
-          "One receipt at a time",
+          "A pile goes one by one, three presses each",
           "Approvers get many small claims",
           "Bad light and crumpled paper still need typing"
         ]
@@ -459,7 +466,7 @@
         ],
         "behaviour": [
           "The category is guessed from the shop. Changing it changes the rule at once",
-          "Meal with customers: names are needed, and the price per person is worked out from their number",
+          "Meal with customers: names are needed, and the price per person is worked out from their number. Names typed or pasted with commas become one each, and the list closes after each so the send button stays free",
           "Over the limit is allowed with a reason. The approver sees the reason and decides",
           "Private part: typed as an amount, taken off, and the button shows the rest",
           "Foreign money: converted with the rate of the day of purchase, which is shown. The amount can be replaced with what the bank charged",
@@ -576,12 +583,13 @@
         "behaviour": [
           "A line opens in a panel at the right that asks only what its kind needs",
           "Company card lines count in the total and not in what is paid back",
-          "Receipt needed above 30.00. Without one, a reason is asked for",
+          "Receipt needed above 30.00. Without one, a reason is asked for, and the line cannot be closed with an empty one",
           "Hotel limit is per night. Over it, a reason is needed, and it can still be sent",
-          "Allowance leaves out days with a meal claimed on its own",
+          "Allowance leaves out days with a meal claimed on its own, and days that are in the report already",
           "Driving: kilometres, doubled for there and back, times the rate, which is shown",
           "Lines are sorted by date",
-          "Removing a line can be undone. A sent report is locked and can be taken back until it is approved"
+          "Removing a line can be undone. A sent report is locked and can be taken back until it is approved",
+          "Pressing send with open points: the heading turns red, \"Not sent yet. Sort out these 2 first\", and the focus goes to the first button"
         ],
         "states": [
           "Default: two things to sort out",
@@ -662,7 +670,7 @@
         "costs": [
           "Needs a link to the bank, or a file to upload there",
           "The second person can hold everything up",
-          "One wrong tick is easy to miss among forty"
+          "One wrong tick is easy to miss among forty, and hard to call back after release"
         ]
       },
       "seenIn": [
@@ -686,14 +694,16 @@
           "Each payment then shows sent today, goes out on a day, or came back"
         ],
         "behaviour": [
+          "The whole row ticks the bill, not only the small box",
           "Left after = balance, less wages, payments already set and other planned ones, less chosen bills, plus credit notes used",
           "Below zero the button is off, and one press leaves out the bills that are not due yet, when that is enough",
-          "Bills on hold cannot be ticked and say why in the row",
+          "Bills on hold cannot be ticked and say why in the row. \"See why\" shows both accounts and the number to call. The hold ends with the name of who confirmed it, stays in the row, and can be undone",
           "Bills to one supplier on one day are one payment. A credit note is taken off the largest of them",
           "Overdue bills are paid today whatever the setting",
           "Shift and a press ticks everything in between",
-          "Who prepares cannot release",
-          "A payment that comes back does not touch the others. Its bill goes back to unpaid"
+          "Who prepares cannot release. The second person can send the payments back, with a reason that the first one sees above the list",
+          "A payment that comes back does not touch the others. Its bill goes back to unpaid",
+          "Until release, one press cancels everything. After release the demo has no way to call a payment back: say so, or offer it if your bank does"
         ],
         "states": [
           "Default: seven bills chosen, enough money",
@@ -743,7 +753,6 @@
       "alternatives": [
         "bulk-actions/bar-over-the-list",
         "bulk-actions/some-cannot",
-        "pay-runs",
         "billing-pages/several-to-pay"
       ],
       "states": [
@@ -809,7 +818,7 @@
           "No purchase: the receipt waits 14 days and is tried again when new purchases arrive. It can be placed by hand or turned into a claim",
           "Purchases under 20.00 need nothing",
           "No receipt: what was bought and what happened. The approver decides on that",
-          "Private: taken off the next wages, can be undone"
+          "Private: taken off the next wages, can be undone. Each finished purchase says why it counts as done, also when the amounts differ"
         ],
         "states": [
           "Default: five missing, one question",
@@ -886,6 +895,7 @@
           "The way out and its cost stand beside the difference"
         ],
         "costs": [
+          "One bill per screen, so a pile needs a list in front",
           "Orders and deliveries must be in the system",
           "Late bookings look like missing goods",
           "Without a tolerance people drown in cents"
@@ -920,7 +930,9 @@
           "Held back = missing pieces or price difference, with GST",
           "Corrected deliveries need a name. Overrides are kept with the bill",
           "A bill that waits comes back when the delivery changes, or two days before it is due",
-          "Everything agrees: one press approves"
+          "Everything agrees: one press approves",
+          "Approving can be undone. Undo takes the place of Approve, so it ignores presses for 0.6 seconds",
+          "Waiting asks for no note. Add one if somebody else has to know why"
         ],
         "states": [
           "Default: one quantity differs",
@@ -931,7 +943,7 @@
         ],
         "keyboard": [
           "Tab: the three papers, the choices, the message, folded lines, Approve",
-          "Arrow keys: move between the choices"
+          "Arrow keys: move between the choices. A reason field opens but does not catch the focus half way. A pressed choice does move to it"
         ],
         "phone": "The three papers are rows. Each line is a block with ordered, received and billed next to each other, prices below. The amount and Approve stay at the bottom.",
         "a11y": [
@@ -997,6 +1009,7 @@
           "Stops when something looks different"
         ],
         "costs": [
+          "Helps only with bills to come, not with those waiting now",
           "Slow price rises slip through below the limit",
           "Somebody has to read the monthly list",
           "Auditors may ask for a person anyway"
@@ -1026,7 +1039,7 @@
           "A new bank account stops the whole rule until somebody confirms the account",
           "Fewer than five bills: no rule can be made, and it says so",
           "Limits above 500.00 need the second person. Until she agrees the rule waits and the bills come to you",
-          "A limit below every past bill says that the rule would approve nothing",
+          "A limit below every past bill gives a warning that the rule would approve nothing. It can still be turned on",
           "Rules end on a day, one year ahead unless changed, and then ask again",
           "What a rule approved can be taken back until it is paid",
           "Saying no to the offer is remembered for that supplier"

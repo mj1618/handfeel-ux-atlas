@@ -97,7 +97,7 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
 - Alternative to [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
-- Alternative to [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
+- Alternative to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
 
 ## Tested by agents, not by people
 

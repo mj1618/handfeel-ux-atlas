@@ -4,25 +4,26 @@
 Each column of the file gets a dropdown for its field; then you fix the bad rows.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Files from other systems with their own headings, codes and leftovers, up to 100,000 rows.
 - Avoid when: The list has ten rows, or the same product always writes the file: then paste or connect.
 - Gains: Handles any file; Every match can be seen and changed; Bad rows are grouped by cause and fixed together
-- Costs: Four steps before anything happens; People must think in columns and fields; The finished records are never shown as a list
+- Costs: Four steps before anything happens; People must think in columns and fields; Says how many records will change, not which ones or how
 - Seen in: Attio, Pipedrive, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/match-check-import.html (add `?state=upload`, `?state=fix`, `?state=result`, `?state=no-headings`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/match-check-import.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/match-check-import-phone.jpg)
 
 ## Anatomy
 
-1. Head: title "Import customers", the steps Upload, Match columns, Fix rows, Done, and a cross to leave
+1. Head: title "Import customers", the steps Upload, Match columns, Fix rows, Import, and a cross to leave
 2. Upload: drop area with the limit, "Download an empty sample file"
 3. Match: file name, number of rows, checkbox "The first row has headings"
 4. One row per column of the file, in the order of the file: heading with three sample values, arrow, dropdown with the fields, and why it was matched
 5. Under a date column: how one doubtful date is read. Under a column of codes: a dropdown per code
 6. Fix: one question about records already here, then a group per cause with row number, who it is, the value in a field, the reason, Skip
 7. Foot, always visible: what is true now at the left; Back and one main button that carries a number
+8. In the foot of Match, "1 without a match" is a link that jumps to that column
 
 ## Flow
 
@@ -37,10 +38,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Match by heading first, through a list of synonyms (Tel no. = Phone), then by the values: emails, phone numbers, dates, known towns
 - A guess from the values says so. A column that fits nothing is left out and marked "No match found"; one like an old reference just "Stays out"
-- A field takes one column. Choosing it a second time frees the first column and says so
+- A field takes one column. Choosing it a second time frees the first column and says so. If the choice moves on to another field, the first column gets its field back
 - The dropdown shows which column a field has now
 - Dates: if any day is over 12, the order is known. Otherwise day first, with both readings written out to choose from
 - Checks run when a field loses focus. A repaired row stays where it is and says "Ready"
+- Redraw only after the pointer is up, so that a press on Import straight from a field still counts
+- The second half of a double press on a main button is ignored
 - Same email = same record. Update is the default; an empty cell never removes a value
 - The number on the button is what will really go in. Unfixed rows never block it
 - 50 rows of one cause are shown at most, with the number of others
@@ -60,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: from dropdown to dropdown
-- Letters in a dropdown: jump to the field
+- Letters in a dropdown: jump to the field. Nothing is redrawn until the typing stops
 - Tab out of a repaired value: checks it and goes on to Skip
 - Escape in a dialog: back, nothing changed
 
@@ -98,3 +101,11 @@ Each column becomes a block: heading and samples, below them the dropdown and th
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
 - Alternative to [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
 - Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md): Copy cells, paste them into a box, and see them as rows right below.
+
+## Tested by agents, not by people
+
+- Feel: Thorough and calm. Everything about the file is in one list, but you only see your customers again after the import.
+- Reached 10 of 12 goals, 1.9 presses on average, ease 5.3 of 7
+- Easy: Getting a messy file in without touching it first; Giving a leftover column a place; Repairing rows, grouped by what is wrong
+- Hard: Finding out which records will change; Noticing that two columns are swapped; On a phone, ten columns make a long scroll
+- Verdict: ship

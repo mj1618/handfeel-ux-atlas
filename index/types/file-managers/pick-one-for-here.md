@@ -4,7 +4,7 @@
 A dialog over your form that puts the files that fit this field first.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any field that takes a file already in the product: a banner, a product photo, a PDF to attach
 - Avoid when: Files are nearly always new, from the person's own computer. Then a file button with drop is enough
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - For documents the same dialog shows a list with name, date and size in place of pictures.
 - An uploaded file lands in the library too, already chosen, so it can be used again.
 - Opening the dialog again shows the file in use, already chosen.
+- If the words find nothing in the chosen folder, the dialog says how many files elsewhere would fit, with Look in all folders.
 
 ## States
 
@@ -91,3 +92,12 @@ The dialog fills the screen. Pictures stand two in a row, the button to use one 
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - Alternative to [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
+
+## Tested by agents, not by people
+
+- Feel: A short stop in a form. It shows first what will work, and says why the rest will not.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2 of 7
+- Easy: Using a file that is already there; Cutting a picture to the shape that fits; Seeing why a file is refused before it is in the form
+- Hard: Telling two documents apart: only name, size and folder are shown; Looking at a picture closely before using it
+- Still open: No larger view of a file inside the dialog.
+- Verdict: ship

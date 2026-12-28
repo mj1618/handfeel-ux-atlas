@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline queue indicator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .line { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px var(--sp-5); border: 0; border-block: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .line:hover { background: var(--wash-1); } .line:focus-visible { outline-offset: -2px; }
+  .line > :nth-child(2) { flex: 1; min-width: 0; } .line b { font-weight: var(--fw-strong); } .line .ui-icon { flex: none; } .line [data-chev] { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .line[aria-expanded="true"] [data-chev] { rotate: 180deg; }
+  .line.is-warn { background: color-mix(in oklab, var(--warn) 7%, var(--surface)); } .is-warn > :first-child { color: var(--warn); } .line.is-bad { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .is-bad > :first-child { color: var(--bad); } .is-good > :first-child { color: var(--good); } .line.is-quiet { color: var(--text-muted); }
+  .queue { border-bottom: 1px solid var(--line); background: var(--bg); } .queue[hidden] { display: none; } .queue ul { margin: 0; padding: 0; list-style: none; } .queue li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); min-height: 52px; padding: 7px var(--sp-5); border-bottom: 1px solid var(--line); }
+  .queue li > .ui-icon { flex: none; color: var(--text-muted); } .queue li > .ui-two { flex: 1 1 200px; } .queue__end { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .queue__end .ui-icon { color: var(--good); } .queue__end .ui-btn { margin-right: -8px; }
+  .queue .why { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 2px 0 6px 32px; } .queue .why p { flex: 1 1 260px; margin: 0; color: var(--bad); } .queue .foot { margin: 0; padding: 10px var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); }
+  .wait { display: inline-flex; align-items: center; gap: 4px; color: var(--warn); font-size: var(--fs-13); } .wait.is-bad { color: var(--bad); }
+  .more { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .more .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .line, .queue li, .queue .foot, .more { padding-inline: var(--sp-4); } .queue li > .ui-two { flex-basis: 150px; } .queue__end .on-wide { display: none; } .wait span { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="win__head"><h1>Geelong store opening</h1></div>
+    <button class="line" type="button" id="line" aria-expanded="false" aria-controls="queue"><span id="l-icon" style="display:contents"></span><span id="l-text"></span><i data-ui-icon="chevron-down sm" data-chev></i></button>
+    <section class="queue" id="queue" aria-label="Changes waiting to be sent" hidden><ul id="items"></ul><p class="foot" id="foot"></p></section>
+    <ul class="ui-list tasks" id="list"></ul>
+    <form class="more" id="more"><input class="ui-input" id="new" aria-label="New task" placeholder="Add a task" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>
+  </div>
+  <div class="try"><span id="try-l">Try it. Internet connection:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="net"><button type="button" aria-pressed="false" data-value="on">On</button><button type="button" aria-pressed="true" data-value="off">Off</button></span><span>Tick a task to add a change.</span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const ROWS = ['electrician', 'shelving', 'reader', 'sign', 'offers'].map((id) => TASKS.find((t) => t.id === id));
+const KEPT = () => [
+  { key: 'tick-electrician', task: 'electrician', icon: 'check', what: 'Marked as done', where: 'Confirm the electrician for the lighting', at: '10:20 am' },
+  { key: 'note-shelving', task: 'shelving', icon: 'chat', what: 'Comment: “The wall is 8.4 m, not 8.2”', where: 'Order shelving for the back wall', at: '10:34 am' },
+  { key: 'photo-sign', task: 'sign', icon: 'image', what: 'Photo: front-window.jpg, 3.1 MB', where: 'Book the sign writer', at: '10:52 am' },
+  { key: 'due-offers', task: 'offers', icon: 'calendar', what: 'Due date changed to Mon 25 Jan', where: 'Print the opening offers', at: '11:05 am' },
+];
+let queue = [], tasks = [], on = true, phase = 'idle', total = 0, sent = 0, refuse = false, lastSent = '9:58 am', made = 0;
+const many = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
+const waiting = () => queue.filter((q) => q.state !== 'sent' && q.state !== 'refused'), refused = () => queue.filter((q) => q.state === 'refused');
+
+function draw() {
+  const w = waiting(), bad = refused(); let kind, icon, text;
+  if (phase === 'connecting') [kind, icon, text] = ['', 'spin', `Connecting. <b>${many(w.length)}</b> waiting`];
+  else if (phase === 'sending') [kind, icon, text] = ['', 'spin', `Sending <b>${Math.min(sent + 1, total)} of ${total}</b>`];
+  else if (bad.length) [kind, icon, text] = ['is-bad', 'alert', `<b>${many(bad.length)} not accepted.</b> ${on ? 'Decide what to do with it' : `${w.length} more waiting`}`];
+  else if (!on) [kind, icon, text] = ['is-warn', 'offline', w.length ? `Offline. <b>${many(w.length)}</b> waiting since ${w[0].at}` : 'Offline. Nothing is waiting'];
+  else if (phase === 'done') [kind, icon, text] = ['is-good', 'check-circle', `<b>${total === 1 ? 'Your change was' : `All ${total} changes were`} sent</b> at ${lastSent}`];
+  else [kind, icon, text] = ['is-quiet', 'cloud', 'All changes saved'];
+  $('#line').className = `line ${kind}`; $('#l-icon').innerHTML = icon === 'spin' ? '<span class="ui-spinner" aria-hidden="true"></span>' : ui.icon(icon); $('#l-text').innerHTML = text;
+  const said = $('#l-text').textContent; if (draw.said !== said && draw.said && !/^Sending [^1]/.test(said)) ui.say(said); draw.said = said;
+
+  const at = document.activeElement?.closest('#items [data-act]'), back = at && [at.dataset.key, at.dataset.act];
+  $('#items').innerHTML = queue.map((q) => `<li>${ui.icon(q.icon)}<span class="ui-two ui-two--wrap"><span>${esc(q.what)}</span><small>${esc(q.where)}, ${q.at}</small></span><span class="queue__end">${q.state === 'sending' ? '<span class="ui-spinner" aria-hidden="true"></span>Sending' : q.state === 'sent' ? `${ui.icon('check', 'sm')}Sent` : q.state === 'refused' ? '' : `<span class="on-wide">Waiting</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-act="back" data-key="${q.key}" aria-label="Undo: ${esc(q.what)}">Undo</button>`}</span>${q.state === 'refused' ? `<div class="why"><p>Emma deleted this task at 11:30 am, so the date could not be changed.</p><button class="ui-btn ui-btn--sm" type="button" data-act="restore" data-key="${q.key}">Restore the task</button><button class="ui-btn ui-btn--sm" type="button" data-act="drop" data-key="${q.key}">Drop my change</button></div>` : ''}</li>`).join('');
+  $('#foot').textContent = queue.length ? 'Kept on this device, also when you close the browser. They are sent by themselves, oldest first.' : `Nothing is waiting. Last sent at ${lastSent}.`;
+  if (back) ($(`#items [data-key="${back[0]}"][data-act="${back[1]}"]`) ?? $('#items [data-act]') ?? $('#line')).focus();
+
+  for (const t of tasks) {
+    let li = $(`#list [data-id="${t.id}"]`);
+    if (!li) { $('#list').insertAdjacentHTML('beforeend', `<li class="ui-list__row" data-id="${t.id}"><input class="ui-check" type="checkbox" id="t-${t.id}" aria-label="Done: ${esc(t.title)}"><span class="ui-two ui-two--wrap"><span>${esc(t.title)}</span><small></small></span><span class="ui-list__end"><span class="wait" hidden></span>${face(t.who)}</span></li>`); li = $('#list').lastElementChild; }
+    const mine = queue.filter((q) => q.task === t.id && q.state !== 'sent'), isBad = mine.some((q) => q.state === 'refused'), mark = $('.wait', li);
+    $('input', li).checked = t.done; $('small', li).textContent = `Due ${t.due}`;
+    mark.hidden = !mine.length; mark.className = `wait ${isBad ? 'is-bad' : ''}`; const html = `${ui.icon(isBad ? 'alert' : 'clock', 'sm')}<span>${isBad ? 'Not accepted' : 'Not sent yet'}</span>`; if (mark.now !== html) { mark.innerHTML = mark.now = html; } mark.title = isBad ? 'Not accepted' : 'Not sent yet';
+  }
+  $$('#list li').forEach((li) => { if (!tasks.some((t) => t.id === li.dataset.id)) li.remove(); });
+}
+const open = (yes) => { $('#line').setAttribute('aria-expanded', yes); $('#queue').hidden = !yes; };
+$('#line').onclick = () => open($('#queue').hidden);
+
+function add(change) {
+  /* The same thing changed back before it was sent: both cancel out. */
+  const same = queue.find((q) => q.key === change.key && !['sent', 'sending', 'refused'].includes(q.state));
+  if (same) queue = queue.filter((q) => q !== same); else { queue = queue.filter((q) => q.state !== 'sent'); queue.push({ ...change, at: clock() }); }
+  if (on && phase !== 'sending' && phase !== 'connecting') send(); else { if (phase === 'sending') total = sent + waiting().length; draw(); }
+}
+function send() {
+  queue = queue.filter((q) => q.state !== 'sent'); total = waiting().length; sent = 0; if (!total) { phase = 'idle'; draw(); return; } phase = 'sending'; next();
+}
+function next() {
+  const q = waiting()[0];
+  if (!q) { phase = refused().length ? 'idle' : 'done'; lastSent = clock(); draw(); if (refused().length) { open(true); return; } later(() => { queue = []; phase = 'idle'; draw(); }, 4000); return; }
+  q.state = 'sending'; draw();
+  later(() => { if (!on) return; if (refuse && q.key === 'due-offers') { q.state = 'refused'; } else q.state = 'sent'; sent += 1; next(); }, total === 1 ? 600 : 1300);
+}
+$('#net').addEventListener('ui:change', (e) => {
+  on = e.detail.value === 'on'; calm();
+  if (on) { phase = 'connecting'; draw(); later(send, 900); } else { queue = queue.filter((q) => q.state !== 'sent'); queue.forEach((q) => { if (q.state === 'sending') q.state = ''; }); phase = 'idle'; draw(); }
+});
+$('#list').addEventListener('change', (e) => {
+  const t = tasks.find((x) => x.id === e.target.closest('li').dataset.id); t.done = e.target.checked;
+  add({ key: `tick-${t.id}`, task: t.id, icon: 'check', what: t.done ? 'Marked as done' : 'Marked as not done', where: t.title, undo: () => { t.done = !t.done; } });
+});
+$('#more').onsubmit = (e) => { e.preventDefault(); const title = $('#new').value.trim(); if (!title) { $('#new').focus(); return; } const id = `new-${made += 1}`; tasks.push({ id, title, who: 'sam', due: 'not set', done: false }); $('#new').value = ''; add({ key: id, task: id, icon: 'plus', what: 'New task', where: title, undo: () => { tasks = tasks.filter((t) => t.id !== id); queue = queue.filter((q) => q.task !== id); } }); };
+$('#items').onclick = (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const q = queue.find((x) => x.key === b.dataset.key), i = queue.indexOf(q);
+  if (b.dataset.act === 'restore') { q.state = ''; refuse = false; ui.say('Task restored'); if (on) send(); else draw(); return; }
+  const before = tasks.map((t) => ({ ...t })), kept = [...queue]; queue = queue.filter((x) => x !== q);
+  if (b.dataset.act === 'drop') tasks = tasks.filter((t) => t.id !== q.task); else if (q.undo) q.undo(); else if (q.key === 'tick-electrician') tasks[0].done = false; else if (q.key === 'due-offers') tasks.find((t) => t.id === 'offers').due = 'Fri 22 Jan';
+  draw(); const near = $$('#items [data-act]')[i]; if (!near && !$('#items [data-act]')) $('#line').focus();
+  ui.toast(b.dataset.act === 'drop' ? 'Your change was dropped. The task stays deleted.' : `Taken back: ${q.what}`, { action: 'Put it back', onAction() { queue = kept; tasks = before; draw(); } });
+};
+function fresh(net, kept) { on = net; phase = 'idle'; refuse = false; queue = kept ? KEPT() : []; tasks = ROWS.map((t) => ({ ...t, done: kept && t.id === 'electrician', due: kept && t.id === 'offers' ? 'Mon 25 Jan' : t.due })); $$('#net button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'on') === net)); }
+run({
+  offline: () => { fresh(false, true); refuse = true; draw(); open(true); },
+  sending: () => { fresh(true, true); queue[0].state = 'sent'; total = 4; sent = 1; phase = 'sending'; open(true); next(); },
+  'one-refused': () => { fresh(true, true); queue = queue.slice(3); queue[0].state = 'refused'; refuse = true; tasks[0].done = true; draw(); open(true); },
+  'all-sent': () => { fresh(true, true); queue.forEach((q) => { q.state = 'sent'; }); total = 4; phase = 'done'; lastSent = '2:41 pm'; draw(); open(false); },
+  online: () => { fresh(true, false); draw(); open(false); },
+  'nothing-waiting': () => { fresh(false, false); draw(); open(false); },
+});
+</script>
+</body>
+</html>

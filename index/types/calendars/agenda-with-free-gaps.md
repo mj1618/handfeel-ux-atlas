@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Small teams and people who book as they go: “when can I fit in an hour?”, on a phone, in a side panel, or with a screen reader.
 - Avoid when: Days are mostly whole-day entries, there are no working hours, or people move events around all day: use the week.
 - Gains: Free time is written out with its length, nothing to work out; Filling a gap needs no date and no start time, and cannot cause an overlap; Choose a length, and shorter gaps go away and the first match is named; Works the same on a phone and in a screen reader
-- Costs: Up to twice as many rows as a plain agenda: two days ahead is three swipes on a phone; All rows are the same height, so a long gap does not look long; Needs working hours, or the night counts as free; No moving by dragging; A day with a whole-day job or leave still says “10 h free”
+- Costs: Up to twice as many rows as a plain agenda: two days ahead is three to four swipes on a phone; All rows are the same height, so a long gap does not look long; Needs working hours, or the night counts as free; No moving by dragging; A day with a whole-day job or leave still says “10 h free”
 - Seen in: Structured
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/agenda-with-free-gaps.html (add `?state=two-hours`, `?state=filling`, `?state=crowded-day`, `?state=empty`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/agenda-with-free-gaps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/agenda-with-free-gaps-phone.jpg)
@@ -107,8 +107,8 @@ The same list. In each row the time stands above the name, and Add is 44 px high
 ## Tested by agents, not by people
 
 - Feel: The question “when can I fit this in?” is answered in words, on a phone as well as on a desk.
-- Reached 10 of 10 goals, 4.2 presses on average, ease 5.2 of 7
-- Easy: Choosing 2 h named the first match at once; Adding needed no date and no start time
-- Hard: Long: today alone fills a phone screen; Useless for whole weeks, because long jobs do not use up hours
-- Still open: After a long title is added, the message covers part of the next rows on a narrow window
+- Reached 14 of 14 goals, 4 presses on average, ease 5.6 of 7
+- Easy: Choosing 2 h named the first match at once; Adding needed no date and no start time; Three free hours were found and booked in 4 presses on both sizes, without looking through the days
+- Hard: Long: today alone fills a phone screen, and two days ahead is three to four swipes; Useless for whole weeks, because long jobs do not use up hours
+- Still open: After a long title is added, the message covers part of the next rows on a narrow window; A long gap is one row, as high as a short one: the length has to be read
 - Verdict: ship

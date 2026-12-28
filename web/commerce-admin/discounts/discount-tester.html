@@ -101,6 +101,7 @@ const lineIds = () => Object.keys(T.basket).filter((id) => T.basket[id] > 0), su
 const label = (o) => o.code || o.name;
 // Why an offer cannot count here, before it is compared with the others. Returns nothing when it can.
 function blocked(o) {
+  if (!T.on && (o.from || o.to)) return { t: 'Choose the day above to test this one.' };
   if (o.from && T.on < o.from) return { t: `Starts on ${day(o.from, 1)}. This test is on ${day(T.on, 1)}.`, b: `Test on ${day(o.from)}`, f: () => { T.on = o.from; } };
   if (o.to && T.on > o.to) return { t: `Ended on ${day(o.to, 1)}.`, b: `Test on ${day(o.to)}`, f: () => { T.on = o.to; } };
   if (o.fresh && T.who !== 'new') return { t: 'Only for a first order. This shopper has ordered before.', b: 'Test as a first order', f: () => { T.who = 'new'; } };
@@ -136,7 +137,7 @@ function draw(from) {
   const share = r.goods ? r.left / r.goods : 1, bad = ids.filter((id) => keep(r.unit[id] * share, id) < 0);
   by('loss').hidden = !bad.length; if (bad.length) { const l = bad.reduce((s, id) => s - keep(r.unit[id] * share, id) * T.basket[id], 0); by('loss-t').textContent = `You lose ${money(l)} on the ${bad.map((id) => GOODS[id].name.toLowerCase()).join(' and ')}`; by('loss-p').textContent = `After GST, less than you paid for ${bad.length === 1 && T.basket[bad[0]] === 1 ? 'it' : 'them'}.`; }
   const yes = say.filter((s) => s.yes).length; by('mini-t').innerHTML = ids.length ? `<b>${money(r.total)}</b>${yes} of ${some(say.length, 'offer')} used` : 'Basket is empty'; by('trial').hidden = !trial; by('nil').hidden = ids.length > 0;
-  if (from !== 'basket') drawLines(); if (from !== 'field') { by('who').value = T.who; by('c-on').uiSet(T.on); by('c-codes').uiSet(T.codes); }
+  if (from !== 'basket') drawLines(); if (from !== 'field') { by('who').value = T.who; if (T.on) { by('c-on').uiSet(T.on); lacks(by('c-on')); } by('c-codes').uiSet(T.codes); }
   const now = Object.keys(START).find((k) => JSON.stringify(START[k]) === JSON.stringify(T)); by('ex').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now)));
 }
 function drawLines() { by('lines').innerHTML = lineIds().map((id) => `<li data-id="${id}"><span class="item">${pic(id)}<span><b>${esc(GOODS[id].name)}</b><small>${money(GOODS[id].price)}</small></span></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="-1" aria-label="${T.basket[id] === 1 ? 'Remove' : 'One fewer'} ${esc(GOODS[id].name)}"><i data-ui-icon="${T.basket[id] === 1 ? 'trash' : 'minus'} sm"></i></button><input class="ui-input" inputmode="numeric" value="${T.basket[id]}" aria-label="Number of ${esc(GOODS[id].name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-by="1" aria-label="One more ${esc(GOODS[id].name)}"><i data-ui-icon="plus sm"></i></button></div></li>`).join(''); }
@@ -146,7 +147,12 @@ by('lines').addEventListener('focusout', (e) => { if (e.target.matches('input'))
 by('pick-l').innerHTML = Object.entries(GOODS).map(([k, g]) => `<button class="ui-menu__item" data-add="${k}"><span>${esc(g.name)}</span><span class="ui-menu__end">${money(g.price)}</span></button>`).join('');
 by('pick-l').onclick = (e) => { const b = e.target.closest('[data-add]'); if (b) { T.basket[b.dataset.add] = (T.basket[b.dataset.add] || 0) + 1; draw(); } };
 by('who').onchange = () => { T.who = by('who').value; draw('field'); };
-by('c-on').addEventListener('ui:change', (e) => { if (e.detail.value) { T.on = e.detail.value; draw('field'); } });
+/* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+  if (wrong || !typed || !box.closest('.ui-field')) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || (typed ? `Write it like ${box.matches('[data-ui-time]') ? '9:00 am' : '28 Dec 2026'}` : say)}</span>`; box.after(p);
+    i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+  i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+by('c-on').addEventListener('ui:change', (e) => { T.on = e.detail.value; draw('field'); lacks(by('c-on'), 'Choose a day', false); });
 by('c-codes').addEventListener('ui:change', (e) => { const up = [...new Set([].concat(e.detail.value ?? []).map((c) => c.trim().toUpperCase()))]; T.codes = up; draw('field'); });
 by('why').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; fixes[b.dataset.fix].f(); draw(); by('res').focus({ preventScroll: true }); ui.say(`Total ${by('bill').querySelector('.sum td:last-child')?.textContent}`); };
 by('keep').onclick = () => { const old = trial; pairs.add(trial); trial = ''; draw(); ui.toast('Changed. The two offers can now be used together, in the shop too', { action: 'Undo', onAction() { pairs.delete(old); draw(); } }); };

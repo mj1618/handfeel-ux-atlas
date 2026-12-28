@@ -4,12 +4,12 @@
 The bill is on the left, the fields read from it are on the right, ready to check.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bills that arrive as PDF, scan or photo, checked one after another by whoever keeps the books.
 - Avoid when: Suppliers send bills as data, or you get three bills a month: a plain form with an attachment is enough.
 - Gains: Checking replaces typing; Each value can be traced to its place on the paper; Duplicates and changed bank accounts are caught before approval
-- Costs: Needs a wide screen to be comfortable; Reading text from documents costs money and is never fully right; One bill at a time
+- Costs: Needs a wide screen to be comfortable; Reading text from documents costs money and is never fully right; One bill at a time, about two presses each
 - Seen in: Dext, Ramp Bill Pay, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/bill-capture-beside-document.html (add `?state=duplicate`, `?state=bank-changed`, `?state=unreadable`, `?state=reading`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bills-expenses/previews/bill-capture-beside-document-phone.jpg)
@@ -32,13 +32,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Pressing a value on the paper: when the field you are in takes the same kind (date, amount, text), the value goes in. Otherwise you are taken to the field it belongs to
+- Pressing a value on the paper: when the field you are in takes the same kind (date, amount, text), the value goes in. Otherwise you are taken to the field it belongs to. A smudged value is never taken from the paper
 - Changing the bill date moves the due date by the supplier's terms. A due date set by hand stays until the bill date changes
-- Save is refused while a doubtful value is open or the sum does not match. The focus goes to the reason
+- Save is refused while a doubtful value is open or the sum does not match. The reason turns red where it stands, and the focus goes to the buttons or field that solve it
 - Duplicate: same supplier and number, or same supplier, date and total. Both are compared, and the main button becomes "Remove this copy"
 - New bank account: the payment is put on hold by default. Releasing it needs the name of the person who confirmed it by phone, on a number you had before
 - The category starts with the one used for this supplier last time
-- After saving, the button ignores presses for 0.6 seconds, so a double press does not save the next bill unseen
+- After saving, the button ignores presses for 0.6 seconds, so a double press does not save the next bill unseen. The Undo note stands over the document, never over the next bill's fields
 - Zoom 60 to 200%, remembered from bill to bill
 
 ## States
@@ -53,9 +53,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: through the fields from top to bottom
-- Ctrl or Cmd + Enter: save and next
+- Ctrl or Cmd + Enter: takes over what is being typed, then save and next
 - Enter in a field: does nothing, so a bill is not saved by accident
-- After saving, the focus is on the doubtful value, or on Save and next
+- After saving, the focus is on the two likely values when one is doubtful, otherwise on Save and next. Save then leads to an empty total
+- Arrow keys: move through the choices about the bank account. The name field opens but does not catch the focus
 
 ## On a phone
 
@@ -74,6 +75,7 @@ The document is a strip of 216 px that stays under the top bar and scrolls to th
 - Duplicate: "You already have this bill", with "Remove this copy" and "It is a different bill"
 - Bank: "Call them on 03 5550 0142, the number you saved in March. Do not use a number from the bill or its email."
 - After saving: "NT-88204 is with Priya for approval", never only "Saved"
+- Refused: "Choose the date before you save. The second digit is smudged."
 
 ## The same job elsewhere
 
@@ -90,3 +92,11 @@ The document is a strip of 216 px that stays under the top bar and scrolls to th
 - Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 - Alternative to [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick: the paper answers every question, and nothing doubtful gets through.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.9 of 7
+- Easy: Two presses for a bill with one smudged date; Five bills with four different problems took seven presses; A copy, a new bank account and a missing total are each explained in place; Date typed by hand and saved with the keyboard alone
+- Hard: On a phone only the top of the bill shows, so the total needs a scroll or the full-screen button; On a phone a missing total is below the first screen until you press save; "Not a bill" offers three fixed reasons and no free words
+- Verdict: ship

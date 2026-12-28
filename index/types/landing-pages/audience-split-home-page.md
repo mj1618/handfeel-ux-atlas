@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. First screen: a headline that is true for all, one sentence with what it is that ends in the question "Which one are you?"
 3. Three equal choices in a row. Each: "I manage a team" as title, what they can do here, two facts they want to know first (price, what is needed), and where it leads: "For managers"
 4. "Something else?" with phone and email for everybody else
-5. The page of a group: headline, sentence, its own main action on the first screen, three or four points (for employees the first one is "Free for employees"), a picture made for them, three questions of that group
+5. The page of a group: headline, sentence, its own main action on the first screen, a picture made for them, three or four points for employees and payroll (the first one for employees is "Free for employees"), and the questions of that group. The picture for managers leads to the question "What if someone calls in sick?", which is open from the start
 6. Actions: managers "Start free for 30 days"; employees their mobile number and "Text me the link"; payroll "Download a sample file"
 
 ## Flow
@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 1. The visitor reads three titles and presses one. The whole box can be pressed
 2. The page of the group opens at the top. The switch appears in the header, with this group marked
 3. Wrong choice: press another in the switch. No way back is needed
-4. Next visit: the page of the last choice opens at once, with one line on top: "You are on the page for managers, like last time. Choose another"
+4. Next visit: the page of the last choice opens at once, with one line on top: "You are on the page for managers, like last time. Choose another". The demo keeps nothing: open it with ?state=return-visit
 5. A link in a letter or an advert leads straight to the page of the group, and the question is never seen
 
 ## Behaviour
@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 - First visit: the question
 - Chosen (?state=chosen): the page for employees
 - Return visit (?state=return-visit): last page with the line on top
-- Number wrong: one line under the field
+- Number wrong: one line under the field, gone as soon as the number is right
 - Number sent: message in the place of the form with "Other number"
 - Sample file downloaded: a short message
 

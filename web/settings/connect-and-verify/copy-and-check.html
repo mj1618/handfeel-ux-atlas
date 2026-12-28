@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS record verification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .bar p { flex: 1 1 280px; color: var(--text-muted); } .bar p b { color: var(--text); font-weight: var(--fw-medium); }
+.recs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rec { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; gap: 12px; } .rec.is-ok { padding: 12px 0; }
+.rec__head { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; } .rec__head h2 { margin: 0; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); } .is-ok .rec__head h2 { font-weight: var(--fw-regular); } .rec__head > .ui-muted { flex: 1; } .rec__state { width: 128px; order: -1; }
+.rec__in { display: grid; gap: 12px; padding-left: 140px; }
+.parts { display: grid; grid-template-columns: 84px minmax(0, 2fr) minmax(0, 4fr); gap: 8px 12px; margin: 0; } .parts > div { display: grid; gap: 4px; align-content: start; min-width: 0; } .parts dt { font-size: var(--fs-13); color: var(--text-muted); } .parts dd { margin: 0; min-width: 0; } .parts .val--plain { padding-right: 12px; }
+.rec .was { display: block; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .was mark, .val mark { background: color-mix(in oklab, var(--bad) 18%, var(--surface)); color: inherit; border-radius: 2px; } .val mark { background: color-mix(in oklab, var(--good) 22%, var(--surface)); }
+.zone { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .zone li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .zone small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .zone span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.zform { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px 12px; padding: 16px; background: var(--surface-2); border-radius: var(--r-lg); } .zform > .wide { grid-column: 1 / -1; }
+@media (max-width: 760px) { .rec__in { padding-left: 0; } .rec__state { order: 0; width: auto; } .rec__head > .ui-muted { flex: 1 1 auto; } .parts { grid-template-columns: 84px minmax(0, 1fr); } .parts > :last-child { grid-column: 1 / -1; } .bar .ui-btn { flex: 1; } .bar .acts { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Sending domain</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h">larkfieldsupplies.example</h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div id="alert" hidden></div>
+  <div class="bar"><p id="sum" role="status"></p><div class="acts"><button class="ui-btn" id="check">Check again</button><button class="ui-btn ui-btn--primary" id="go">Open Portside Domains<i data-ui-icon="external sm"></i></button></div></div>
+  <ol class="recs" id="recs"></ol>
+  <p class="ui-small ui-muted">Can’t change the domain yourself? <button class="ui-link" id="all">Copy all 3 records as text</button> and send them to the person who can.</p>
+</main>
+
+<dialog class="ui-dialog ui-dialog--lg win" id="win" data-ui-strict aria-label="Portside Domains, in its own window">
+  <div class="win__bar"><i data-ui-icon="lock sm"></i><span>portside.example/dns/larkfieldsupplies.example</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the window"><i data-ui-icon="x"></i></button></div>
+  <div class="win__body">
+    <div class="win__who"><b>Portside Domains</b><span class="ui-small ui-muted">Isobel Tan</span></div>
+    <div class="ui-spread"><h2 tabindex="-1" autofocus>DNS records</h2><button class="ui-btn" id="z-add"><i data-ui-icon="plus"></i>Add record</button></div>
+    <form class="zform" id="z-form" hidden novalidate>
+      <div class="ui-field"><label class="ui-label" for="z-type">Type</label><span class="ui-select"><select id="z-type"><option>TXT</option><option>CNAME</option><option>A</option><option>MX</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="z-name">Name</label><input class="ui-input" id="z-name" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field wide"><label class="ui-label" for="z-value">Value</label><input class="ui-input" id="z-value" autocomplete="off" spellcheck="false" aria-describedby="z-err"><p class="ui-error" id="z-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a value</span></p></div>
+      <div class="wide acts"><button class="ui-btn ui-btn--primary">Save record</button><button class="ui-btn" type="button" id="z-cancel">Cancel</button></div>
+    </form>
+    <ul class="zone" id="zone"></ul>
+    <div><button class="ui-btn" data-ui-close>Back to Bramble Books</button></div>
+  </div>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (letters, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${letters}</span>`;
+const RECS = [
+  { id: 'own', title: 'Proves the domain is yours', tag: '', type: 'TXT', name: '@', value: 'bramble-verify=8f41c07e2b' },
+  { id: 'dkim', title: 'Signs your emails', tag: 'DKIM', type: 'CNAME', name: 'bb1._domainkey', value: 'bb1.dkim.bramblebooks.example' },
+  { id: 'spf', title: 'Lets us send for you', tag: 'SPF', type: 'TXT', name: '@', value: 'v=spf1 include:_spf.bramblebooks.example ~all' }];
+const OURS = 'include:_spf.bramblebooks.example';
+const BASE = [['A', '@', '203.0.113.24'], ['CNAME', 'www', 'shop.shelfright.example'], ['MX', '@', '10 mail.portside.example']];
+const good = (id) => { const r = RECS.find((x) => x.id === id); return [r.type, r.name, r.value]; };
+const ZONES = {
+  default: [...BASE, good('own'), ['CNAME', 'bb1._domainkey', 'bb1.dkim.bramblebook.example']],
+  'nothing-added': BASE, 'record-to-extend': [...BASE, good('own'), good('dkim'), ['TXT', '@', 'v=spf1 include:mail.portside.example ~all']],
+  verified: [...BASE, ...RECS.map((r) => good(r.id))], 'record-removed': [...BASE, good('own'), good('spf')] };
+let zone = [], res = {}, was = false, open = new Set(), editing = -1, run = 0, when = '2 minutes ago', same = false;
+
+/* A host adds the domain to every name, so a full name typed there ends up doubled. */
+const full = (n) => { const s = n.trim().toLowerCase().replace(/\.$/, ''); return !s || s === '@' ? DOMAIN : n.trim().endsWith('.') ? s : `${s}.${DOMAIN}`; };
+function look(r) {
+  const at = zone.filter((z) => full(z[1]) === full(r.name)), twice = zone.find((z) => z[1] !== '@' && full(z[1]) === `${full(r.name)}.${DOMAIN}` && z[2].includes(r.value));
+  const clean = (v) => v.trim().replace(/^"|"$/g, '').replace(/\.$/, ''), same = (a, b) => (r.type === 'CNAME' ? a.toLowerCase() === b.toLowerCase() : a === b);
+  if (r.id === 'spf') {
+    const all = at.filter((z) => z[0] === 'TXT' && /^"?v=spf1/i.test(z[2]));
+    if (all.length > 1) return { s: 'two', found: all.map((z) => clean(z[2])), need: `v=spf1 ${[...new Set(all.flatMap((z) => clean(z[2]).split(/\s+/).slice(1).filter((p) => !/all$/.test(p))))].join(' ')} ~all` };
+    if (all.length && !all[0][2].includes(OURS)) { const v = clean(all[0][2]); return { s: 'extend', found: [v], need: / \S?all$/.test(v) ? v.replace(/ (\S?all)$/, ` ${OURS} $1`) : `${v} ${OURS}` }; }
+    if (all.length) return { s: 'ok' };
+  } else {
+    if (at.some((z) => z[0] === r.type && same(clean(z[2]), r.value))) return { s: 'ok' };
+    const near = r.type === 'CNAME' ? at[0] : at.find((z) => z[2].includes('bramble-verify'));
+    if (near) return near[0] !== r.type ? { s: 'type', found: [clean(near[2])], got: near[0] } : { s: 'value', found: [clean(near[2])] };
+  }
+  return twice ? { s: 'twice', found: [full(twice[1])] } : { s: 'none' };
+}
+/* marks only the parts between dots and spaces that differ */
+function diff(a, b) {
+  const cut = (v) => v.split(/([.\s:]+)/), x = cut(a), y = cut(b); let i = 0, j = 0;
+  while (i < x.length && x[i] === y[i]) i++; while (j < x.length - i && j < y.length - i && x.at(-1 - j) === y.at(-1 - j)) j++;
+  const part = (from, to) => esc(x.slice(from, to).join('')), m = part(i, x.length - j); return `${part(0, i)}${m ? `<mark>${m}</mark>` : ''}${part(x.length - j)}`;
+}
+const cell = (label, v, shown = esc(v)) => `<div><dt>${label}</dt><dd class="val"><code>${soft(shown)}</code><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${esc(v)}" aria-label="Copy the ${label.toLowerCase()}">Copy</button></dd></div>`;
+const STATE = { ok: ['ui-status--done', 'Found'], none: ['', 'Not found yet'], value: ['ui-status--stopped ui-status--bad', 'Wrong value'], type: ['ui-status--stopped ui-status--bad', 'Wrong type'], twice: ['ui-status--stopped ui-status--bad', 'Wrong name'], extend: ['ui-status--part ui-status--warn', 'Needs a change'], two: ['ui-status--stopped ui-status--bad', 'Two records'] };
+const SAY = {
+  none: () => 'Add this record.', value: () => 'The record is there, but the marked part is not what it should be.', type: (x) => `The record is there as ${x.got}. Delete it and add it again with the type below.`,
+  twice: () => 'Portside adds the domain to every name by itself, so it is in there twice. Enter only the short name below.',
+  extend: () => 'You have an SPF record already, for your mail at Portside. A domain may only have one, so change it. Do not add a second.',
+  two: () => 'There are two SPF records and a domain may only have one. Change one to the value below and delete the other.' };
+
+function draw() {
+  const ok = RECS.filter((r) => res[r.id].s === 'ok').length, bad = RECS.filter((r) => !['ok', 'none'].includes(res[r.id].s)).length, done = ok === 3, gone = was && !done;
+  $('lead').textContent = done ? `Your invoices come from accounts@${DOMAIN}.` : `Add these 3 records where you manage your domain. Then your invoices come from accounts@${DOMAIN}.`;
+  $('sum').innerHTML = `<b>${ok} of 3 found.</b> Checked ${when}. ${done ? 'We check once a day and email you if one goes missing.' : same ? 'Nothing has changed there yet. New records mostly show within an hour, at the latest after 48.' : 'We keep checking and email you when all 3 are there.'}`;
+  $('alert').innerHTML = done ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your domain is verified</p><p>Leave the 3 records where they are. They are needed for every email.</p></div><button class="ui-btn ui-btn--sm" data-test>Send me a test invoice</button></div>`
+    : gone ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">A record went missing on Saturday 26 December</p><p>Until it is back, your invoices come from larkfield@bramblebooks.example. They still arrive.</p></div></div>` : '';
+  $('alert').hidden = !$('alert').innerHTML; $('go').classList.toggle('ui-btn--primary', !done);
+  $('recs').innerHTML = RECS.map((r) => {
+    const x = res[r.id], isOk = x.s === 'ok', show = !isOk || open.has(r.id), [cls, word] = gone && x.s === 'none' ? ['ui-status--stopped ui-status--bad', 'Missing'] : STATE[x.s], need = x.need ?? r.value;
+    return `<li class="rec${isOk ? ' is-ok' : ''}"><div class="rec__head"><h2>${r.title}</h2><span class="ui-small ui-muted">${r.tag}</span><span class="ui-status ${cls} rec__state">${word}</span>${isOk ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-show="${r.id}" aria-expanded="${show}" aria-label="${show ? 'Hide' : 'Show'} the record: ${r.title}">${show ? 'Hide' : 'Show'}</button>` : ''}</div>
+      ${show ? `<div class="rec__in">${isOk ? '' : `<p>${SAY[x.s](x)}</p>`}${x.found ? `<div class="ui-stack ui-stack--sm"><span class="ui-small ui-muted">${x.found.length > 1 ? 'Found now, twice' : 'Found now'}</span>${x.found.map((f) => `<code class="was">${x.s === 'value' ? diff(f, need) : x.s === 'twice' ? `${esc(f.slice(0, -DOMAIN.length - 1))}<mark>.${DOMAIN}</mark>` : esc(f)}</code>`).join('')}</div>` : ''}
+      <dl class="parts"><div><dt>Type</dt><dd class="val val--plain"><code>${r.type}</code></dd></div>${cell('Name', r.name)}${cell(x.found && x.s !== 'twice' ? 'Change the value to' : 'Value', need, x.s === 'extend' ? diff(need, x.found[0]) : x.s === 'value' ? diff(need, x.found[0]) : esc(need))}</dl></div>` : ''}</li>`;
+  }).join('');
+}
+const scan = () => { res = Object.fromEntries(RECS.map((r) => [r.id, look(r)])); };
+async function check() {
+  const b = $('check'), mine = run; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true');
+  await wait(900); if (mine !== run) return; b.removeAttribute('aria-busy');
+  const before = JSON.stringify(res); scan(); same = before === JSON.stringify(res); when = 'just now'; if (RECS.every((r) => res[r.id].s === 'ok')) was = true; draw();
+}
+$('check').onclick = check;
+$('go').onclick = (e) => { form(-2); drawZone(); ui.open('win', e.currentTarget); };
+$('win').addEventListener('close', check);
+$('all').onclick = async () => {
+  const text = RECS.map((r) => `${r.title}\nType: ${r.type}\nName: ${r.name}\nValue: ${res[r.id].need ?? r.value}`).join('\n\n');
+  try { await navigator.clipboard.writeText(`DNS records for ${DOMAIN}\n\n${text}`); } catch { /* no clipboard here */ } ui.toast('Copied 3 records as text');
+};
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.show) { const id = t.dataset.show; open.has(id) ? open.delete(id) : open.add(id); draw(); document.querySelector(`[data-show="${id}"]`).focus(); }
+  if (t.matches('[data-test]')) ui.toast('Test invoice sent to isobel@larkfieldsupplies.example');
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); ui.toast('This goes back to all settings'); }
+  if (t.dataset.edit) form(+t.dataset.edit);
+  if (t.dataset.del) { const i = +t.dataset.del, gone = zone[i]; zone.splice(i, 1); form(-2); drawZone(); $('z-add').focus(); ui.toast(`${gone[0]} record deleted`, { action: 'Undo', onAction() { zone.splice(i, 0, gone); drawZone(); } }); }
+});
+/* the other site: a plain DNS table that can really be edited */
+function drawZone() { $('zone').innerHTML = zone.map((z, i) => `<li><b>${z[0]}</b><span>${esc(full(z[1]))}<small>${esc(z[2])}</small></span><div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${i}" aria-label="Edit ${z[0]} ${esc(full(z[1]))}, ${esc(z[2].slice(0, 24))}">${icon('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="Delete ${z[0]} ${esc(full(z[1]))}, ${esc(z[2].slice(0, 24))}">${icon('trash')}</button></div></li>`).join(''); }
+function form(i) { editing = i; const z = zone[i] ?? ['TXT', '', '']; $('z-form').hidden = i === -2; $('z-type').value = z[0]; $('z-name').value = z[1]; $('z-value').value = z[2]; bad(false); if (i > -2) $('z-name').focus(); }
+const bad = (on) => { $('z-err').hidden = !on; $('z-value').toggleAttribute('aria-invalid', on); if (on) $('z-value').setAttribute('aria-invalid', 'true'); };
+$('z-add').onclick = () => form(-1); $('z-cancel').onclick = () => { form(-2); $('z-add').focus(); };
+$('z-form').onsubmit = (e) => { e.preventDefault(); if (!$('z-value').value.trim()) { bad(true); $('z-value').focus(); return; } const z = [$('z-type').value, $('z-name').value.trim() || '@', $('z-value').value.trim()]; editing < 0 ? zone.push(z) : zone[editing] = z; form(-2); drawZone(); $('z-add').focus(); ui.say('Record saved'); };
+document.addEventListener('ui:state', (e) => {
+  run++; $('check').removeAttribute('aria-busy'); const s = e.detail.state; zone = (ZONES[s] ?? ZONES.default).map((z) => [...z]); was = ['verified', 'record-removed'].includes(s); open = new Set(); same = false; when = was ? 'today, 6:02 am' : '2 minutes ago'; scan(); draw();
+});
+</script>
+</body>
+</html>

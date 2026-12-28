@@ -4,12 +4,12 @@
 Tick lines in the bank list and in the books list until the difference is zero.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finance teams with payments that cover many invoices, and batches from card or payment providers
 - Avoid when: Nearly everything matches one to one, or owners do it themselves
 - Gains: Handles every case, also several to several; Shows what is missing on both sides; The sums at the bottom leave no doubt
-- Costs: The person does the searching; Two ticks and a press for each match; Two long lists do not fit on a phone
+- Costs: The person does the searching; Two to four presses for each match; Two long lists do not fit on a phone
 - Seen in: Oracle NetSuite, Microsoft Dynamics 365 Business Central
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/two-list-matching.html (add `?state=several-to-one`, `?state=difference`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg)
@@ -39,9 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows never change their order because of a tick. The other list scrolls to the likely entry when it is out of view
 - Help looks for one entry with the missing sum, then two of the same name that add up, then one of the same name within 2 percent, the nearest day first
 - If several entries have the sum, it says how many and chooses none
-- "Leave the rest open" keeps the document in the list for the next payment
+- "Leave the rest open" keeps the document in the list with the sum that is left: "INV-1190, the rest", 6.00
 - The filter looks in names, document numbers, bank text and sums, in both lists. Ticks stay when their rows are filtered out
 - Undo brings back the match with its ticks. Any match can be taken apart under Matched
+- While the filter is used, each count says "3 of 18"
 
 ## States
 
@@ -49,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One side ticked: help, or "No entry has this sum"
 - Both sides: 0.00 and ready, or a difference to explain
 - Filter without hits: repeats the words
-- Bank list empty: "Every bank line is matched". What stays in the books is not paid yet
+- Bank list empty: the bar shows both balances, difference 0.00, "Bank and books agree. 4 entries are not at the bank yet", and Undo
 
 ## Keyboard
 
@@ -67,7 +68,7 @@ One list at a time, with a switch "Bank 18 / Books 20". The bar stays at the bot
 - Two named regions with a list of tick boxes each
 - The sums are a live region, read after each tick
 - Labels are words: "Same sum", "Same name"
-- Focus stays on the row that was ticked. After a match it goes to the first bank line
+- Focus stays on the row that was ticked. After a match it goes to the first bank line, after the last one to Undo
 
 ## Wording
 
@@ -85,3 +86,12 @@ One list at a time, with a switch "Bank 18 / Books 20". The bar stays at the bot
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md): Tick every entry that is on the statement until the difference is 0.00, then close.
 - Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+
+## Tested by agents, not by people
+
+- Feel: Exact and honest, and more work. The sum at the bottom and "Tick both" take most of the searching away.
+- Reached 10 of 10 goals, 14.6 presses on average, ease 5.6 of 7
+- Easy: The bar named both invoices for the school payment and ticked them; A difference must be explained before Match works; When the last bank line is matched the bar shows both balances and 0.00
+- Hard: 18 lines are left to a person and took three or four presses each; On a phone you see one list at a time, so you match by the bar and not by looking
+- Still open: When one invoice was paid in two halves, the help does not suggest ticking both bank lines
+- Verdict: ship

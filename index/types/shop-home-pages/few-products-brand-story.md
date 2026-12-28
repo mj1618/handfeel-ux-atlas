@@ -93,8 +93,8 @@ Picture on top at 290 px, then name, price, colours, three sizes side by side an
 ## Tested by agents, not by people
 
 - Feel: Convincing about one coat, and a detour for everything else.
-- Reached 10 of 10 goals, 2 presses on average, ease 4.6 of 7
-- Easy: Each size shows its centimetres, so 48 cm was M without opening anything; After scrolling, the bar at the bottom keeps the chosen size and buys with one press
-- Hard: Prices of other goods start 3.5 screens down; On a phone the categories stand 4.8 screens down, or in the menu
-- Still open: The coat goal suits this page: the one product happens to be waterproof
+- Reached 12 of 12 goals, 2.3 presses on average, ease 4.6 of 7
+- Easy: Size and basket in 2 presses, with the centimetres on each size; The bar at the bottom says no size chosen, and leads back to the sizes
+- Hard: A first visitor sees one coat for £96 and must scroll 3.3 screens, 4.8 on a phone, to learn what else there is; 4 presses on a phone for three of the six goals
+- Still open: The coat goal suits this page, because the one product happens to keep rain out. Somebody with less than £96 has to leave it
 - Verdict: ship

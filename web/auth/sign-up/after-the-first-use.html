@@ -31,6 +31,7 @@
   .lines td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .lines .n { text-align: right; } .lines .n .ui-input { text-align: right; font-variant-numeric: tabular-nums; }
   .lines .sum { padding-right: 0; font-variant-numeric: tabular-nums; } .lines .bin { padding: 8px 0; text-align: right; } .lines th.sum { padding-right: 0; }
+  .barlink { border: 0; background: none; padding: 3px 0; margin-right: 12px; font: inherit; white-space: nowrap; cursor: pointer; }
   .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
   .tot { margin: 0; width: 264px; display: grid; gap: 6px; padding-right: 48px; box-sizing: content-box; } .tot > div { display: flex; justify-content: space-between; } .tot dt { color: var(--text-muted); } .tot dd { margin: 0; font-variant-numeric: tabular-nums; }
   .tot > :last-child { padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-16); font-weight: var(--fw-strong); } .tot > :last-child dt { color: var(--text); }
@@ -88,6 +89,8 @@
   const no = () => `INV-${String(s.no ?? 1).padStart(4, '0')}`;
   const recap = () => `Invoice for ${s.inv.cust || 'a customer'}, ${money(total())}`;
 
+  const LINKS = '<button class="ui-link barlink" type="button" data-bar="again">Send again</button> <button class="ui-link barlink" type="button" data-bar="change">Change address</button>';
+
   function draw() {
     id('cust').value = s.inv.cust; id('due').value = s.inv.due;
     id('lines').innerHTML = s.inv.lines.map((l, i) => `<tr><td><input class="ui-input" data-l="${i}" data-k="what" aria-label="Item, line ${i + 1}" placeholder="What did you sell?" value="${ui.escape(l.what)}"></td><td class="n"><input class="ui-input" inputmode="decimal" data-l="${i}" data-k="n" aria-label="Quantity, line ${i + 1}" value="${l.n}"></td><td class="n"><input class="ui-input" inputmode="decimal" data-l="${i}" data-k="p" aria-label="Price, line ${i + 1}" value="${l.p.toFixed(2)}"></td><td class="n sum">${money(l.n * l.p)}</td><td class="bin"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop="${i}" aria-label="Remove ${ui.escape(l.what) || `line ${i + 1}`}">${ui.icon('x', 'sm')}</button></td></tr>`).join('');
@@ -100,7 +103,7 @@
     id('signin').hidden = !!s.mail; id('acct').hidden = !s.mail; id('me-mail').textContent = s.mail; id('again').hidden = none; id('again').textContent = s.mail ? 'New invoice' : 'Start empty'; id('inv').setAttribute('aria-label', s.mail ? `Invoice ${no()}` : 'Invoice');
     const b = id('keep-btn'); b.hidden = !!s.mail || none; id('send').hidden = !net(); b.classList.toggle('ui-btn--primary', s.touched && !s.waiting);
     id('lead').textContent = s.mail ? s.sent ? `${no()} was sent to ${s.sent}.` : `${no()} is a draft until you send it.` : none || s.own ? 'Fill it in, and save it when you are ready. You do not need an account.' : 'Try it with this example, or start empty. You do not need an account.';
-    id('bar-text').innerHTML = s.mail ? `<b class="ui-strong">Saved.</b> We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January to keep your account.` : none ? 'There is nothing to save yet.' : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to save this invoice. Until then it is only in this browser.` : s.touched ? '<b class="ui-strong">Not saved yet.</b> This invoice is only in this browser.' : 'Change anything. Nothing is saved until you say so.';
+    id('bar-text').innerHTML = s.mail ? `<b class="ui-strong">Saved.</b> We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January to keep your account. ${LINKS}` : none ? 'There is nothing to save yet.' : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to save this invoice. Until then it is only in this browser. ${LINKS.slice(0, LINKS.indexOf("</button>") + 9)}` : s.touched ? '<b class="ui-strong">Not saved yet.</b> This invoice is only in this browser.' : 'Change anything. Nothing is saved until you say so.';
     store();
   }
   const undoable = (text, fn, focus) => { const before = JSON.stringify(s); fn(); s.touched = true; draw(); $(focus)?.focus(); ui.toast(text, { action: 'Undo', onAction: () => { const { mail } = s; s = { ...JSON.parse(before), mail }; draw(); } }); };
@@ -129,7 +132,9 @@
   id('keep-btn').addEventListener('click', (e) => offer('keep', e.currentTarget)); id('signin').addEventListener('click', (e) => offer('signin', e.currentTarget)); id('fix').addEventListener('click', () => setTimeout(() => offer('fix', id('acct'))));
   const sent = () => { s.sent = s.to; sums(); ui.toast(`Sent to ${s.to}`); };
   id('send').addEventListener('click', (e) => { offer(s.mail ? 'post' : 'send', e.currentTarget); });
-  id('resend').addEventListener('click', () => ui.toast(`Sent again to ${s.mail}`));
+  const resend = () => ui.toast(`Sent again to ${s.mail || s.waiting}`);
+  id('resend').addEventListener('click', resend);
+  id('bar-text').addEventListener('click', (e) => { const b = e.target.closest('[data-bar]'); if (b) b.dataset.bar === 'again' ? resend() : offer('fix', b); });
   id('keep-f').addEventListener('submit', (e) => { e.preventDefault(); const go = id('keep-go'), m = id('mail').value.trim(); if (go.getAttribute('aria-busy')) return;
     if (mode === 'send' || mode === 'post') { const to = id('to').value.trim(), ok = badTo(WHOLE.test(to) ? '' : to ? 'Type a whole address, such as name@company.example' : 'Type the email of your customer.'); s.to = to; if (!ok) { if (mode === 'send' && !WHOLE.test(m)) bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); return id('to').focus(); } }
     if (mode === 'post') { go.setAttribute('aria-busy', 'true'); return setTimeout(() => { go.removeAttribute('aria-busy'); ui.close(id('keep')); store(); sent(); }, 700); }

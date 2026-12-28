@@ -48,12 +48,12 @@
   const EVE = [{ at: 1065, name: 'Evening vinyasa', place: 'Hillside', who: 'Rosamund', n: 16, of: 18 }, { at: 1080, name: 'Evening stretch', place: 'Wharf Street', who: 'Wilhelmina', n: 16, of: 16, wait: 3 }, { at: 1155, name: 'Beginners', place: 'Old Bakery', who: 'Callum', n: 10, of: 12 }, { at: 1170, name: 'Yin yoga', place: 'Hillside', who: 'Theo', n: 12, of: 18 }];
   const DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'], NOW = [92, 81, 67, 47, 52, 30, 100], WAS = [104, 86, 80, 43, 54, 27, 102];
   const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} pm`;
-  let at = 0, mins = 1030, secs = 0, ran = 0, held = false, lost = '', alarm = '', handled = false, quiet, last = performance.now(), auto = true, okAt = 0, heldFor = 0;
+  let at = 0, mins = 1030, secs = 0, ran = 0, held = false, lost = '', alarm = '', handled = false, quiet, last = performance.now(), auto = true, okAt = 0, heldFor = 0, help = 0;
   const boards = [
     { name: 'Today', sub: 'Tuesday 16 March', cls: 'dtv-today', draw() {
       const c = EVE.find((x) => x.at > mins) || EVE[3], left = c.at - mins;
       return `<div class="dtv-next"><span>${left > 0 ? `Next, in ${left} ${left === 1 ? 'minute' : 'minutes'}` : 'Now'}</span><b>${c.name}</b><em>${clock(c.at)}, ${c.place}</em><em>${c.who ? `With ${c.who}` : '<span class="bad" style="font-size:30px">No teacher</span>'}</em></div>
-        <div class="dtv-eve">${EVE.map((x) => `<div><span>${clock(x.at)}</span><span><b>${x.name}</b><small class="${x.who ? 'dim' : 'bad'}">${x.who ? `${x.place}, ${x.who}` : 'No teacher'}</small></span><span>${x.n === x.of ? (x.wait ? `Full, ${x.wait} wait` : 'Full') : `${x.n} of ${x.of}`}<span class="dtv-fill"><i style="width:${x.n / x.of * 100}%"></i></span></span></div>`).join('')}</div>`; } },
+        <div class="dtv-eve">${EVE.map((x) => `<div><span>${clock(x.at)}</span><span><b>${x.name}</b><small class="${x.who ? 'dim' : 'bad'}">${x.who ? `${x.place}, ${x.who}` : `No teacher, ${x.place}`}</small></span><span>${x.n === x.of ? (x.wait ? `Full, ${x.wait} wait` : 'Full') : `${x.n} of ${x.of}`}<span class="dtv-fill"><i style="width:${x.n / x.of * 100}%"></i></span></span></div>`).join('')}</div>`; } },
     { name: 'Last 7 days', sub: 'compared with the week before', cls: 'dtv-week', draw: () => `<div class="dtv-figs"><div><span>Bookings</span><strong>469</strong>27 fewer</div><div><span>Income</span><strong>$9,038</strong>$511 less</div><div><span>Full classes</span><strong>3<small> of 40</small></strong><b class="bad">Worse:</b> 2 fewer</div><div><span>No-shows</span><strong>28</strong><b class="bad">Worse:</b> 10 more</div></div>
         <div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="dim">Bookings per day &nbsp; <span class="dtv-key"></span>the week before</div><div class="dtv-days">${DAYS.map((d, i) => `<div><i><u style="height:${NOW[i] / 104 * 100}%"></u><s style="bottom:calc(${WAS[i] / 104 * 100}% - 3px)"></s></i>${d} <b style="font-weight:650">${NOW[i]}</b></div>`).join('')}</div></div>` },
     { name: 'Studios', sub: 'last 7 days', cls: 'dtv-places', draw: () => [['Hillside', 215, '10 fewer', 8, 'Better:', '2 fewer', 75], ['Wharf Street', 158, '9 fewer', 13, 'Worse:', '6 more', 76], ['Old Bakery', 96, '8 fewer', 7, 'Worse:', '6 more', 73]].map((p) => `<div><h2>${p[0]}</h2><p><strong>${p[1]}</strong>bookings, ${p[2]}</p><p><b>${p[3]}</b> no-shows<br><span class="${p[4][0] === 'B' ? 'good' : 'bad'}">${p[4]}</span> ${p[5]}</p><p><b>${p[6]}%</b> of places filled<span class="dtv-fill"><i style="width:${p[6]}%"></i></span></p></div>`).join('') },
@@ -66,7 +66,7 @@
     $('time').textContent = clock(mins);
     [...$('stage').children].forEach((s, i) => { s.innerHTML = boards[i].draw(); s.classList.toggle('on', i === at); s.classList.toggle('gone', i < at); });
     tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === at); t.tabIndex = i === at ? 0 : -1; if (i !== at) t.querySelector('i').style.width = 0; });
-    root.classList.toggle('held', held); $('hint').textContent = held ? 'Stopped here. OK goes on' : root.classList.contains('nav') ? 'OK stops here' : '';
+    root.classList.toggle('held', held); $('hint').textContent = help > secs ? 'Say “today”, “studios” or “stop”' : held ? 'Stopped here. OK goes on' : root.classList.contains('nav') ? 'OK stops here' : '';
     $('alarm').hidden = !alarm; $('alarm').classList.toggle('ok', alarm === 'solved');
     const words = alarm === 'open' ? '<div><b>Beginners has no teacher</b><span>7:15 pm, Old Bakery. Callum called in ill. 10 people are booked.</span></div><span>Dimity is free: call her</span>' : alarm ? '<div><b>Beginners has a teacher again</b><span>7:15 pm, Old Bakery. Dimity said yes.</span></div>' : '';
     if ($('alarm').dataset.now !== alarm) { $('alarm').innerHTML = words; $('alarm').dataset.now = alarm; }
@@ -87,13 +87,14 @@
     if (k === 'c') { lost = lost ? '' : clock(mins); draw(); hf.announce(lost ? 'No connection' : 'Connected'); }
   });
   $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !e.detail) return; wake(); if (+b.dataset.i === at) hold(!held); else go(+b.dataset.i, true); });
-  hf.on('voice', (t) => { t = t.toLowerCase(); wake(); const i = [/today|tonight|class/, /week|days|booking|income/, /studio|place/].findIndex((r) => r.test(t)); if (/stop|hold|stay|pause/.test(t)) hold(true); else if (/go on|play|start|continue/.test(t)) hold(false); else if (/next/.test(t)) go(at + 1, true); else if (i >= 0) go(i, true); else { $('hint').textContent = 'Say today, last 7 days, studios or stop'; hf.announce('Say today, last 7 days, studios or stop'); } });
+  hf.on('voice', (t) => { t = t.toLowerCase(); wake(); const i = [/today|tonight|class/, /week|days|booking|income/, /studio|place/].findIndex((r) => r.test(t)); if (/stop|hold|stay|pause/.test(t)) hold(true); else if (/go on|play|start|continue/.test(t)) hold(false); else if (/next/.test(t)) go(at + 1, true); else if (i >= 0) go(i, true); else { help = secs + 5; draw(); hf.announce('Not understood. Say today, last 7 days, studios or stop'); } });
   /* one clock for everything: whose turn it is, the minute, and the evening's one surprise */
   setInterval(() => {
-    const now = performance.now(), dt = Math.min(500, now - last); last = now; if (hf.paused) return;
+    const now = performance.now(), dt = Math.min(500, now - last); last = now; if (hf.paused || (hf.preview && hf.reducedMotion)) return;
     const was = Math.floor(secs); secs += dt / 1000;
     if (!held) { ran += dt; if (ran >= TURN) { const f = document.activeElement?.closest?.('.dtv-foot'); go(at + 1); if (f) tabs[at].focus({ preventScroll: true }); } } else if ((heldFor += dt) > 180000) hold(false);
     tabs[at].querySelector('i').style.width = held ? '100%' : `${Math.min(100, ran / TURN * 100)}%`;
+    if (help && secs > help) { help = 0; draw(); }
     if (Math.floor(secs) !== was) {
       if (Math.floor(secs) % 30 === 0 && mins < 1060) { mins++; draw(); }
       if (!handled && !hf.preview && secs > 50) ring(true);

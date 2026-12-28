@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - The browser's Back works between the points and the full text, and your place is kept
 - Printing always gives the full text, whatever is open
 - A clause number copies the link to that clause where you are, underlined and with the tip "Copy the link". That link opens the full text at the clause
-- The country is chosen above the points and changes the explanations, the exact words and the full text together
+- The country is chosen above the points and changes the explanations, the exact words and the full text together. The page says at once which clauses differ, because the six points may look the same
 
 ## States
 
@@ -50,7 +50,7 @@ Rebuild it with the product's own components.
 - One open
 - Exact words shown
 - Full text, at the top or at a section
-- Other country: the wording changes in the points and in the full text, where a line lists the clauses that differ
+- Other country: the wording changes in the points and in the full text. A line under the select, in both, lists the clauses that differ; each opens the full text at that clause
 
 ## Keyboard
 
@@ -92,8 +92,8 @@ The same column with 16 px at the sides. All six points fit on about one screen.
 
 ## Tested by agents, not by people
 
-- Feel: The friendliest first screen: six answers, not six topics. Less sure-footed once your question is not one of them.
-- Reached 8 of 8 goals, 1.5 presses on average, ease 5.6 of 7
-- Easy: Common questions answered by the titles alone; All six points on one phone screen; Going back returns to the same row, still open
-- Hard: A question outside the six points needs scrolling and then the full text; Finding on the page does not reach folded text
+- Feel: The friendliest first screen: answers, not topics. Less sure-footed when you come with a clause number.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: Two questions answered without a press; All six points on one phone screen; Going back returns to the same row, still open
+- Hard: A quoted clause number has no obvious way in; Finding on the page does not reach folded text
 - Verdict: ship

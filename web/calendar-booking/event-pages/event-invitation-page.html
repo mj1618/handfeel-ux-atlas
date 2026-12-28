@@ -152,7 +152,7 @@
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.a) { const same = S.answer === b.dataset.a; if (same) return; S.was = S.answer; S.answer = b.dataset.a; draw(); document.querySelector('[data-a="' + S.answer + '"]').focus({ preventScroll: true }); ui.say(byId('after-t').textContent); byId('after').scrollIntoView({ block: 'nearest' }); }
     if (b.id === 'cal') toCalendar('Small Business Day 2027', 'Tannery Hall, 62 Weir Street, Brunswick');
-    if (b.id === 'stream') { b.disabled = true; b.textContent = 'Link sent to dana@reidjoinery.example'; }
+    if (b.id === 'stream') { if (b.getAttribute('aria-disabled')) return; b.setAttribute('aria-disabled', 'true'); b.className = 'ui-btn ui-btn--done'; b.innerHTML = ui.icon('check') + 'Link sent to dana@reidjoinery.example'; ui.say('Link sent to dana@reidjoinery.example'); }
     if (b.id === 'tk') { byId('show-b').innerHTML = code('SBD-2184 Dana Reid') + '<h3>Dana Reid' + (S.guest ? ' and ' + (esc(S.gname || '') || 'one guest') : '') + '</h3><p>Member ticket, SBD-2184<br>Thursday 18 February, doors 8:30 am<br>Tannery Hall, 62 Weir Street</p>'; ui.open('show'); }
   });
   document.addEventListener('change', (e) => { if (e.target.id === 'guest') { S.guest = e.target.checked; draw(); byId(S.guest ? 'gname' : 'guest').focus(); } if (e.target.id === 'gname') { S.gname = e.target.value.trim(); if (S.gname) byId('gname-s').textContent = 'Saved. ' + S.gname + ' is on the list.'; } if (e.target.id === 'msg') { S.note = e.target.value.trim(); byId('msg-s').textContent = S.note ? 'Saved. Helen and the kitchen see this.' : 'Helen and the kitchen see this.'; } });

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree opened to the biggest changes: tree and pivot tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-4); }
+.ui-pagehead { row-gap: 0; }
+.ui-pagehead__lead { font-size: var(--fs-13); }
+.none { color: var(--text-muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+.billfacts { font-variant-numeric: tabular-nums; } .billfacts.ui-dl--rows > div { grid-template-columns: 104px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 8px 0; } .billfacts dd { overflow-wrap: anywhere; }
+.phone { display: none; }
+@media (max-width: 640px) { .phone { display: revert; } .desk { display: none !important; } }
+
+.answer { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; max-width: none; text-wrap: pretty; } .answer b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-6); } .opts > div { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.frame { border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; overflow: clip; }
+.t { table-layout: fixed; } .t thead th { height: 40px; } .t thead th:nth-child(2), .t thead th:nth-child(3) { width: 104px; } .t thead th:nth-child(4) { width: 116px; } .t thead td { width: 26%; height: 40px; border-bottom-color: var(--line-press); }
+.t tbody tr:hover { background: none; } .t tbody tr[data-key] { cursor: pointer; } .t tbody tr[data-key]:hover > * { background: var(--wash-1); }
+.t tbody tr > * { height: 40px; } .t tbody tr.is-pick > * { height: 56px; }
+.t tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t :is(th, td):first-child { padding-left: 16px; } .t :is(th, td):last-child { padding-right: 16px; }
+.t tfoot tr > * { height: 48px; border-top: 1px solid var(--line-press); } .t tbody tr:last-child > * { border-bottom: 0; }
+.t tr.is-way > * { color: var(--text); } .t tr.is-rest > * { color: var(--text-muted); } 
+.t tr.is-pick td:nth-child(4), .t tr.is-pick .nm b { font-weight: var(--fw-strong); }
+.nm { display: flex; align-items: center; gap: 6px; padding-left: calc((var(--l) - 1) * 20px); min-width: 0; } .nm > span { min-width: 0; } .nm b { font-weight: inherit; } .nm small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.arrow { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-left: -4px; border: 0; padding: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .arrow:hover { background: var(--wash-2); color: var(--text); } tr[aria-expanded="true"] .arrow .ui-icon { rotate: 90deg; } .arrow .ui-icon { transition: rotate var(--dur-1); } .gap { flex: none; width: 20px; }
+/* Up goes to the right of the middle line, down to the left */
+.bar { position: relative; display: block; height: 14px; } .bar::before { content: ''; position: absolute; left: var(--zero); top: -13px; bottom: -13px; width: 1px; background: var(--line); }
+.bar i { position: absolute; top: 0; bottom: 0; left: var(--a); width: max(2px, var(--w)); border-radius: 2px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .is-pick .bar i { background: var(--accent); } .is-way .bar i { display: none; }
+.nil { padding: var(--sp-8) var(--sp-4); }
+@media (max-width: 640px) {
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .answer { font-size: 18px; line-height: 26px; }
+  .opts > div { width: 100%; } .opts .ui-muted { min-width: 56px; } .opts .ui-segment { flex: 1; } .opts .ui-segment > button { flex: 1; padding-inline: 4px; }
+  .t thead { display: none; } .t { table-layout: auto; } .t tr > :is(td:nth-child(2), td:nth-child(3), td:nth-child(5)) { display: none; }
+  .t tbody tr > * { height: 48px; padding-block: 6px; } .t tbody tr.is-pick > * { height: 64px; } .t td:nth-child(4) { width: 1%; padding-right: 16px; }
+  .nm { padding-left: calc((var(--l) - 1) * 14px); } .nm > span { overflow-wrap: anywhere; } .arrow { width: 28px; height: 36px; margin-left: -8px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Supplier spend</h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p></header>
+  <p class="answer" id="answer" role="status"></p>
+  <div class="opts">
+    <div><span class="ui-muted" id="cmp-l">Compare</span><span class="ui-segment" role="group" aria-labelledby="cmp-l" id="cmp"><button type="button" data-value="year" aria-pressed="true">2026 with 2025</button><button type="button" data-value="quarter" aria-pressed="false">Q4 with Q3</button></span></div>
+    <div><span class="ui-muted" id="num-l">Show</span><span class="ui-segment" role="group" aria-labelledby="num-l" id="num"><button type="button" data-value="3" aria-pressed="false">Top 3</button><button type="button" data-value="5" aria-pressed="true">Top 5</button><button type="button" data-value="10" aria-pressed="false">Top 10</button></span></div>
+  </div>
+  <div class="frame"><table class="ui-table t" id="t" role="treegrid" aria-label="What changed"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+</main>
+
+<script>
+/* The same bills in every option of this type: what an invented chain of home stores paid its suppliers in 2025 and 2026.
+   Five levels: category, account, location, supplier, bill. Amounts are cents, without GST. */
+const BILLS = (() => {
+  let s = 20261228; // always the same numbers
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const L = { S: 'Sydney', M: 'Melbourne', B: 'Brisbane', P: 'Perth', O: 'Online store', H: 'Head office' };
+  /* place, supplier, how: m the same each month, v varies, q each quarter, y once a year, number = that many a year between two amounts; growth into 2026; from and to as months counted from January 2025 */
+  const PLAN = {
+    Premises: {
+      Rent: [['S', 'Harbourline Property', 'm', 14200, 1.04], ['M', 'Ellery and Voss Real Estate', 'm', 12600, 1.03], ['B', 'Kurrajong Commercial Leasing', 'm', 9800, 1.03], ['P', 'Swanbrook Property Group', 'm', 10400, 1, 16], ['H', 'Harbourline Property', 'm', 5200, 1.04]],
+      'Electricity and water': [['S', 'Brightwater Energy', 'v', 1480, 1.06], ['S', 'Eastern Bay Water', 'q', 620, 1.03], ['M', 'Brightwater Energy', 'v', 1320, 1.46], ['M', 'Southbank Water', 'q', 580, 1.02], ['B', 'Sunline Power', 'v', 1190, 1.05], ['P', 'Westgrid Utilities', 'v', 1260, 1, 16], ['H', 'Brightwater Energy', 'v', 410, 1.05]],
+      Cleaning: [['S', 'Clearview Cleaning', 'm', 1150, 1.05], ['M', 'Clearview Cleaning', 'm', 1080, 1.05], ['B', 'Queensland Commercial Cleaning and Property Maintenance Services', 'm', 980, 1.02], ['P', 'Tidewell Cleaning', 'm', 1050, 1, 16], ['H', 'Clearview Cleaning', 'm', 340, 1.05]],
+      'Repairs and maintenance': [['S', 'Dunmore Electrical', 5, [380, 1400], 1], ['S', 'Halden Plumbing', 3, [260, 1900], 1], ['M', 'Fitzgerald Shopfitters', 3, [900, 4200], 1.1], ['B', 'Halden Plumbing', 4, [240, 1700], 1], ['P', 'Fitzgerald Shopfitters', 8, [2900, 9800], 1, 16, 20]],
+      Security: [['S', 'Nightwatch Alarms', 'm', 245, 1], ['M', 'Nightwatch Alarms', 'm', 245, 1], ['B', 'Nightwatch Alarms', 'm', 225, 1], ['P', 'Nightwatch Alarms', 'm', 260, 1, 16]],
+    },
+    Marketing: {
+      'Online advertising': [['O', 'Searchlight Media', 'v', 8600, 1.38], ['O', 'Piper Social Agency', 'v', 4200, .93], ['P', 'Piper Social Agency', 'v', 2300, 1, 15]],
+      'Print and signage': [['S', 'Inkwell Print', 5, [420, 2100], 1], ['M', 'Inkwell Print', 4, [420, 1900], 1], ['B', 'Tableland Signs', 3, [380, 2400], 1], ['P', 'Tableland Signs', 6, [1200, 4100], 1, 15, 21]],
+      Photography: [['O', 'Larkin Studio', 8, [900, 2600], 1.08]],
+      'Events and sponsorship': [['H', 'Northside Community Events', 3, [1500, 6000], 1], ['P', 'Freshwater Festival', 'y', 4500, 1, 21]],
+    },
+    'Freight and packaging': {
+      'Courier and delivery': [['O', 'Swiftway Couriers', 'v', 13900, 1.02, 0, 14], ['O', 'Tallis Freight', 'v', 9700, 1, 15], ['S', 'Tallis Freight', 'v', 1650, 1.03], ['M', 'Tallis Freight', 'v', 1480, 1.03], ['B', 'Tallis Freight', 'v', 1240, 1.03], ['P', 'Cross Country Haulage', 'v', 2900, 1, 16]],
+      'Packaging materials': [['O', 'Boxwright Packaging', 'v', 3100, 1.12], ['S', 'Boxwright Packaging', 6, [180, 640], 1], ['M', 'Boxwright Packaging', 6, [180, 640], 1], ['B', 'Boxwright Packaging', 5, [180, 560], 1]],
+      'Warehouse storage': [['O', 'Keystone Storage', 'm', 6400, 1]],
+      'Customs and duties': [['H', 'Portside Customs Brokers', 9, [1200, 5400], 1.05]],
+    },
+    'IT and software': {
+      'Software subscriptions': [['O', 'Shopfront Cloud', 'm', 2100, 1.2], ['H', 'Deskwork Suite', 'm', 860, 1.1], ['H', 'Ledgerline', 'm', 189, 1], ['H', 'Rosterline', 'm', 420, 1.15]],
+      'Phone and internet': [['S', 'Telquay', 'm', 310, 1], ['M', 'Telquay', 'm', 295, 1], ['B', 'Telquay', 'm', 295, 1], ['P', 'Telquay', 'm', 330, 1, 16], ['H', 'Telquay', 'm', 540, 1]],
+      'Computers and equipment': [['S', 'Corewell Computers', 2, [1200, 4800], 1], ['M', 'Corewell Computers', 2, [900, 3200], 1], ['P', 'Corewell Computers', 3, [3500, 8200], 1, 15, 18], ['H', 'Corewell Computers', 5, [900, 4100], .8]],
+    },
+    'Finance and legal': {
+      'Payment processing': [['O', 'Paybridge', 'v', 4600, 1.1], ['S', 'Paybridge', 'v', 1420, 1.03], ['M', 'Paybridge', 'v', 1310, 1.03], ['B', 'Paybridge', 'v', 1090, 1.03], ['P', 'Paybridge', 'v', 940, 1, 16]],
+      Insurance: [['H', 'Calder Insurance Brokers', 'y', 28400, 1.11, 6]],
+      'Accounting and audit': [['H', 'Moreton Hale Accountants', 'q', 4200, 1.04]],
+      Legal: [['H', 'Ashby Rourke Lawyers', 6, [800, 5200], 1.1]],
+    },
+    'Staff and travel': {
+      'Flights and hotels': [['H', 'Compass Travel Desk', 14, [380, 2600], 1.2], ['P', 'Compass Travel Desk', 7, [900, 3100], 1, 14, 20]],
+      Recruitment: [['H', 'Hollis Recruitment', 3, [2400, 7800], .7], ['P', 'Hollis Recruitment', 3, [2600, 6900], 1, 14, 18]],
+      'Vehicles and fuel': [['S', 'Kestrel Fuel Card', 'v', 690, 1.05], ['M', 'Kestrel Fuel Card', 'v', 640, 1.05], ['B', 'Kestrel Fuel Card', 'v', 720, 1.05]],
+      Training: [['H', 'Brightpath Training', 4, [650, 2800], 1]],
+    },
+  };
+  const out = [];
+  for (const [cat, accounts] of Object.entries(PLAN)) for (const [acc, lines] of Object.entries(accounts)) for (const [place, sup, how, size, growth, from = 0, to = 23] of lines) {
+    const dayOf = 2 + Math.floor(rnd() * 24), year = (m) => (m > 11 ? growth : 1), series = 1000 + Math.floor(rnd() * 8000);
+    const busy = (m) => (place === 'O' ? [1, .92, .96, .97, 1, .98, .96, .98, 1.02, 1.08, 1.34, 1.46][m % 12] : 1);
+    const add = (m, d, dollars) => out.push({ cat, acc, loc: L[place], sup, y: 2025 + Math.floor(m / 12), m: m % 12, d, ex: Math.round(dollars * 100), series });
+    for (let m = from; m <= to; m++) {
+      if (how === 'm') add(m, dayOf, size * year(m));
+      if (how === 'v') add(m, dayOf, size * year(m) * busy(m) * (.88 + rnd() * .24));
+      if (how === 'q' && m % 3 === 1) add(m, dayOf, size * year(m) * (.92 + rnd() * .16));
+      if (how === 'y' && m % 12 === (from % 12 || 6)) add(m, dayOf, size * year(m));
+    }
+    if (typeof how === 'number') for (let y = Math.floor(from / 12); y <= Math.floor(to / 12); y++) for (let i = 0; i < how; i++) { const a = Math.max(from, y * 12), b = Math.min(to, y * 12 + 11); const m = a + Math.floor(rnd() * (b - a + 1)); add(m, 1 + Math.floor(rnd() * 27), (size[0] + rnd() * (size[1] - size[0])) * year(m)); }
+  }
+  out.push({ cat: 'Freight and packaging', acc: 'Courier and delivery', loc: 'Online store', sup: 'Swiftway Couriers', y: 2026, m: 3, d: 9, ex: -184260, credit: true });
+  out.push({ cat: 'Premises', acc: 'Security', loc: 'Brisbane', sup: 'Nightwatch Alarms', y: 2026, m: 7, d: 20, ex: -92500, credit: true });
+  out.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d || (a.sup < b.sup ? -1 : 1));
+  const next = {}; out.forEach((b, i) => { b.i = i; const k = b.sup; next[k] ??= b.series ?? 4100; next[k] += 1 + (i % 7); b.no = `${b.credit ? 'CN' : 'INV'}-${next[k]}`; b.q = Math.floor(b.m / 3); });
+  return out;
+})();
+const YEAR = BILLS.filter((b) => b.y === 2026);
+const MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+const LEVELS = ['cat', 'acc', 'loc', 'sup'], ONE = { cat: 'category', acc: 'account', loc: 'location', sup: 'supplier', bill: 'bill' }, MANY = { cat: 'categories', acc: 'accounts', loc: 'locations', sup: 'suppliers', bill: 'bills' };
+const count = (n, k) => `${n.toLocaleString('en-AU')} ${n === 1 ? ONE[k] : MANY[k]}`;
+const add = (list) => list.reduce((a, b) => a + b.ex, 0);
+const whole = (c) => { const n = Math.round(Math.abs(c) / 100); return `${c < 0 && n ? '−' : ''}${n.toLocaleString('en-AU')}`; }; // whole dollars, real minus
+const exact = (c, mark = '') => ui.money(c / 100, mark);
+const dollars = (c) => { const t = whole(c); return t[0] === '−' ? `−$${t.slice(1)}` : `$${t}`; };
+const NONE = '<span class="none" aria-hidden="true">–</span><span class="ui-sr">nothing</span>'; // no bills is a dash; a zero would say there were some
+const dateText = (b, year) => `${b.d} ${MON[b.m]}${year ? ` ${b.y}` : ''}`;
+const groupBy = (list, k) => { const g = new Map(); for (const b of list) { const v = b[k]; g.has(v) ? g.get(v).push(b) : g.set(v, [b]); } return g; };
+const esc = ui.escape, byId = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 640px)');
+
+/* One bill, at the side. The figures it belongs to stay in sight behind it. */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="bill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bill-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows billfacts" id="bill-f"></dl></div></dialog>`);
+function openBill(b, by) {
+  byId('bill-t').textContent = `${b.credit ? 'Credit note' : 'Bill'} ${b.no}`;
+  byId('bill-f').innerHTML = [['Supplier', esc(b.sup)], ['Date', dateText(b, true)], ['Category', b.cat], ['Account', b.acc], ['Location', b.loc], ['Amount', exact(b.ex, '$')], ['GST', exact(Math.round(b.ex / 10), '$')], ['Total', `<b>${exact(b.ex + Math.round(b.ex / 10), '$')}</b>`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  ui.open('bill', by);
+}
+</script>
+<script>
+const table = byId('t'), body = table.tBodies[0], SEP = '|';
+let compare = 'year', top_ = 5, open = new Set(), at = null, even = false;
+
+const signed = (c) => (Math.round(Math.abs(c) / 100) === 0 ? '0' : c > 0 ? `+${whole(c)}` : whole(c)), signedD = (c) => (c > 0 ? `+${dollars(c)}` : dollars(c));
+const PERIODS = { year: { now: (b) => b.y === 2026, then: (b) => b.y === 2025, a: '2025', b: '2026', lead: 'Up to 28 December in both years, whole dollars, no GST', than: '2025' }, quarter: { now: (b) => b.y === 2026 && b.q === 3, then: (b) => b.y === 2026 && b.q === 2, a: 'Q3', b: 'Q4', lead: 'Q4 so far, up to 28 December 2026, whole dollars, no GST', than: 'Q3' } };
+
+/* The tree with both periods in every node */
+function build() {
+  const P = PERIODS[compare], now = even ? BILLS.filter((b) => b.y === 2026) : BILLS.filter(P.now), then = even ? now.map((b, i) => ({ ...b, y: 2025, ex: Math.round(b.ex * (.958 + ((b.i * 7) % 9) / 1000)) })) : BILLS.filter(P.then);
+  const node = (name, key, level, n, t) => { const x = { name, key, level, n, t, now: add(n), then: add(t) }; x.diff = x.now - x.then;
+    if (level < 4) { const k = LEVELS[level], gn = groupBy(n, k), gt = groupBy(t, k); x.kids = [...new Set([...gn.keys(), ...gt.keys()])].map((v) => node(v, key ? key + SEP + v : v, level + 1, gn.get(v) ?? [], gt.get(v) ?? [])).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff)); }
+    return x; };
+  return node('All spend', '', 0, now, then);
+}
+/* Go down a branch only while one part of it makes up at least half of its change. Where the change is shared out, stop: that line is the answer.
+   Stop too where the parts mostly cancel out, such as one courier taking over from another: the pair is one change, not two. */
+function pick(root, n) {
+  const deeper = (x) => x.kids?.length > 1 && Math.abs(x.kids[0].diff) >= Math.abs(x.diff) / 2 && x.kids.reduce((a, k) => a + Math.abs(k.diff), 0) <= Math.abs(x.diff) * 3.2;
+  const usual = root.diff / root.then, stands = (x) => !x.then || Math.abs(x.diff / x.then - usual) > .02; // it moved by another rate than everything else
+  let edge = [...root.kids];
+  for (let i = 0; i < edge.length;) { const x = edge[i]; if (deeper(x)) edge.splice(i, 1, ...x.kids); else i++; }
+  edge.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
+  return edge.filter((x) => stands(x) && Math.abs(x.diff) >= 50000).slice(0, n);
+}
+/* Why, as far as the bills can say it: new, stopped, more bills, or dearer bills */
+function why(x) {
+  const P = PERIODS[compare], a = x.t.length, b = x.n.length; if (!a) return `No bills in ${P.a}. First one ${dateText(x.n[0])}`; if (!b) return `No bills in ${P.b}. Last one ${dateText(x.t.at(-1), compare === 'year')}`;
+  const each = (x.now / b) / (x.then / a) - 1, pct = `${Math.abs(Math.round(each * 100))}%`;
+  if (Math.abs(b - a) <= Math.max(1, a * .1)) return `${b === a ? `${b} bills in both` : `${b} bills, ${a} in ${P.a}`}, ${pct} ${each > 0 ? 'higher' : 'lower'} on average`;
+  return `${count(b, 'bill')}, ${a} in ${P.a}`;
+}
+let root, picks;
+function rows() {
+  const out = [], keys = new Set(picks.map((p) => p.key)), leads = (x) => picks.some((p) => p.key.startsWith(x.key + SEP));
+  const plain = (list, depth) => { for (const x of list) { out.push({ x, l: depth, kind: 'more', open: x.kids ? open.has(x.key) : null }); if (x.kids && open.has(x.key)) plain(x.kids, depth + 1); } };
+  (function walk(parent, depth) {
+    const main = parent.kids.filter((x) => keys.has(x.key) || leads(x)), rest = parent.kids.filter((x) => !main.includes(x));
+    for (const x of main) { if (keys.has(x.key)) { out.push({ x, l: depth, kind: 'pick', open: x.kids ? open.has(x.key) : null }); if (x.kids && open.has(x.key)) plain(x.kids, depth + 1); } else { const shut = open.has(`shut:${x.key}`); out.push({ x, l: depth, kind: 'way', open: !shut }); if (!shut) walk(x, depth + 1); } }
+    if (rest.length === 1 && main.length) plain(rest, depth); // one line left over: its own name says more than "1 other"
+    else if (rest.length) { const key = `rest:${parent.key}`, k = LEVELS[parent.level], n = rest.flatMap((x) => x.n), t = rest.flatMap((x) => x.t), x = { key, name: main.length ? `${rest.length} other ${rest.length === 1 ? ONE[k] : MANY[k]}` : `All ${rest.length} ${MANY[k]}`, now: add(n), then: add(t) }; x.diff = x.now - x.then; out.push({ x, l: depth, kind: 'rest', open: open.has(key) }); if (open.has(key)) plain(rest, depth + 1); }
+  })(root, 1);
+  return out;
+}
+function draw(focus) {
+  const P = PERIODS[compare]; root = build(); picks = pick(root, top_);
+  const pct = Math.abs(Math.round((root.diff / root.then) * 100)), up = root.diff > 0, ups = picks.filter((x) => x.diff > 0), downs = picks.filter((x) => x.diff < 0);
+  const part = (l, word) => (l.length ? `${l.length} ${l.length === 1 ? 'line' : 'lines'} ${word} <b>${dollars(Math.abs(l.reduce((a, x) => a + x.diff, 0)))}</b>` : ''), said = [part(ups, 'up'), part(downs, 'down')]; if (!up) said.reverse();
+  byId('lead').textContent = P.lead;
+  const way = pct ? `Spend is <b>${dollars(Math.abs(root.diff))}</b> (${pct}%) ${up ? 'higher' : 'lower'} than in ${P.than}.` : `Spend is about the same as in ${P.than}.`;
+  byId('answer').innerHTML = `${way} ${picks.length ? `The biggest ${picks.length === 1 ? 'change' : 'changes'}: ${said.filter(Boolean).join(', ')}.` : `No line stands out: nearly all of them ${up ? 'rose' : 'fell'} by about ${pct}%.`}`;
+  const rs = rows(), mine = open; open = new Set(); const base = rows().filter((r) => r.kind !== 'way').map((r) => r.x.diff); open = mine; // the scale stays the same whatever is open
+  const hi = Math.max(0, ...base), lo = Math.min(0, ...base), span = hi - lo || 1, zero = (-lo / span) * 100;
+  table.tHead.innerHTML = `<tr><th scope="col">Spent on</th><th scope="col" class="is-num">${P.a}</th><th scope="col" class="is-num">${P.b}</th><th scope="col" class="is-num">Change</th><td aria-hidden="true"></td></tr>`;
+  body.innerHTML = rs.map(({ x, l, kind, open: o }) => { const w = Math.min((Math.abs(x.diff) / span) * 100, x.diff < 0 ? zero : 100 - zero); return `<tr role="row" class="is-${kind}" data-key="${esc(kind === 'way' ? `shut:${x.key}` : x.key)}" data-is="${kind}" tabindex="-1" aria-level="${l}"${o === null ? '' : ` aria-expanded="${o}"`}><td role="rowheader"><div class="nm" style="--l:${l}">${o === null ? '<span class="gap"></span>' : `<button class="arrow" tabindex="-1" aria-label="${o ? 'Close' : 'Open'} ${esc(x.name)}">${ui.icon('chevron-right', 'sm')}</button>`}<span><b>${esc(x.name)}</b>${kind === 'pick' ? `<small>${why(x)}</small>` : ''}</span></div></td><td role="gridcell" class="is-num">${x.then ? whole(x.then) : NONE}</td><td role="gridcell" class="is-num">${x.now ? whole(x.now) : NONE}</td><td role="gridcell" class="is-num">${signed(x.diff)}</td><td aria-hidden="true"><span class="bar" style="--zero:${zero.toFixed(2)}%"><i style="--a:${(x.diff < 0 ? zero - w : zero).toFixed(2)}%;--w:${w.toFixed(2)}%"></i></span></td></tr>`; }).join('');
+  table.tFoot.innerHTML = `<tr><th scope="row">All spend</th><td class="is-num">${whole(root.then)}</td><td class="is-num">${whole(root.now)}</td><td class="is-num">${signed(root.diff)}</td><td></td></tr>`;
+  const f = body.querySelector(`[data-key="${CSS.escape(focus ?? at ?? '')}"]`) ?? body.rows[0]; if (f) { f.tabIndex = 0; if (focus) f.focus({ preventScroll: true }); }
+}
+function toggle(r, to) { const key = r.dataset.key, way = r.dataset.is === 'way', isOpen = r.ariaExpanded === 'true'; if (r.ariaExpanded === null || to === isOpen) return; (way ? isOpen : !isOpen) ? open.add(key) : open.delete(key); at = key; draw(key); }
+const go = (r) => { if (!r) return; body.querySelectorAll('[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); r.tabIndex = 0; at = r.dataset.key; r.focus(); };
+body.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-key]'); if (!r || String(getSelection())) return;
+  if (r.ariaExpanded !== null) return toggle(r);
+  go(r); listBills(r.dataset.key, r);
+});
+body.addEventListener('keydown', (e) => {
+  const r = e.target.closest('[data-key]'); if (!r || e.target !== r || e.metaKey || e.ctrlKey || e.altKey) return; const all = [...body.rows], i = all.indexOf(r);
+  const parent = () => { for (let j = i - 1; j >= 0; j--) if (+all[j].ariaLevel < +r.ariaLevel) return all[j]; };
+  const to = { ArrowDown: () => go(all[i + 1]), ArrowUp: () => go(all[i - 1]), Home: () => go(all[0]), End: () => go(all.at(-1)), ArrowRight: () => (r.ariaExpanded === 'false' ? toggle(r, true) : r.ariaExpanded === 'true' && go(all[i + 1])), ArrowLeft: () => (r.ariaExpanded === 'true' ? toggle(r, false) : go(parent())), Enter: () => r.click(), ' ': () => r.click() }[e.key];
+  if (to) { e.preventDefault(); to(); }
+});
+/* The end of a branch is one supplier in one place: its bills in both periods, side by side with the reason */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="list"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="list-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="list-b"></div></dialog>`);
+function listBills(key, by) {
+  let x = root; for (const v of key.split(SEP)) x = x.kids.find((k) => k.name === v); const P = PERIODS[compare], [, acc, loc, sup] = key.split(SEP);
+  byId('list-t').textContent = sup;
+  const part = (t, l) => `<h3 class="ui-heading" style="display:flex;justify-content:space-between;margin:20px 0 4px"><span>${t}</span><span class="ui-num">${exact(add(l))}</span></h3>${l.length ? `<table class="ui-table ui-table--compact"><tbody>${[...l].reverse().map((b) => `<tr><td style="padding-left:0">${dateText(b)}</td><td>${b.no}</td><td class="is-num" style="padding-right:0">${exact(b.ex)}</td></tr>`).join('')}</tbody></table>` : '<p class="ui-muted">No bills</p>'}`;
+  byId('list-b').innerHTML = `<p class="ui-muted" style="margin:0">${esc(acc)}, ${esc(loc)}. ${why(x)}.</p>${part(P.b, x.n)}${part(P.a, x.t)}`; ui.open('list', by);
+}
+byId('cmp').addEventListener('ui:change', (e) => { compare = e.detail.value; open = new Set(); at = null; draw(); });
+byId('num').addEventListener('ui:change', (e) => { top_ = +e.detail.value; open = new Set(); at = null; draw(); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; compare = s === 'quarter' ? 'quarter' : 'year'; top_ = s === 'top-ten' ? 10 : 5; even = s === 'nothing-stands-out'; open = new Set(s === 'rest-open' ? ['rest:Premises'] : even ? ['rest:'] : []); at = null;
+  for (const [id, v] of [['cmp', compare], ['num', String(top_)]]) byId(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+  draw(); if (s === 'bills') queueMicrotask(() => { const key = 'Marketing|Online advertising|Online store|Searchlight Media'; listBills(key, body.querySelector(`[data-key="${CSS.escape(key)}"]`)); });
+});
+</script>
+</body>
+</html>

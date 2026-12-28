@@ -89,6 +89,7 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 - watch: Only for 1 to 3 questions with 2 or 3 answers each, one per screen. Anything typed is handed over to the phone.
 - tv: One question with a vertical list for the remote. Typed answers move to a phone with a code on the screen.
 - Equivalent to [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Equivalent to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
 - Equivalent to [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
 
 ## Also consider
@@ -96,7 +97,6 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
-- Alternative to [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md) in Repeating rows and line items: The same small form repeats for each item; “Add another” adds the next.
 
 ## Tested by agents, not by people
 

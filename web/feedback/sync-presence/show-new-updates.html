@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show new updates button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .win { display: flex; flex-direction: column; height: 580px; } .win__head { flex: none; }
+  /* The strip is always there, so the list never moves when something arrives. */
+  .strip { flex: none; display: flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: 4px var(--sp-5); border-block: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .strip p { margin: 0; } .strip.is-shown { justify-content: flex-start; background: var(--wash-accent); color: var(--text); } .strip.is-shown p { flex: 1; min-width: 0; }
+  .pill { gap: 8px; border-radius: 20px; padding-inline: 14px 8px; border-color: var(--accent); color: var(--accent); background: var(--surface); } .pill:not(:has(.ui-avatars)) { padding-inline: 12px; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
+  .tasks .ui-list__row { min-height: 56px; } .tasks .ui-two small.is-news { color: var(--text); } .tasks s { color: var(--text-muted); }
+  .hit { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -12px; flex: none; cursor: pointer; }
+  .is-marked { background: var(--wash-accent); } .is-gone .ui-check { visibility: hidden; } .is-here { box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (max-width: 640px) { .win { height: 640px; } .strip { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="win__head"><h1>Geelong store opening</h1><span class="ui-small ui-muted" id="n"></span></div>
+    <div class="strip" id="strip" role="region" aria-label="Updates"></div>
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Tasks"><ul class="ui-list tasks" id="list"></ul></div>
+  </div>
+  <div class="try"><span>Try it.</span><button class="ui-btn ui-btn--sm" type="button" id="arrive">Let another update arrive</button><span>Scroll or tick a task first: your place is kept.</span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const T = (id, title, who, due, done = false) => ({ id, title, who, due, done }), DAY = (n) => { const d = ui.date.addDays(ui.date.fromIso('2027-01-01'), n - 1); return `${d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '')}`; };
+const OLD = () => [T('van', 'Rent a van for the shelving', 'emma', 4), T('electrician', 'Confirm the electrician for the lighting', 'malik', 5), T('shelving', 'Order shelving for the back wall', 'priya', 6), T('lease', 'Send back the signed lease', 'emma', 7, true), T('alarm', 'Test the alarm with the landlord', 'sam', 12), T('hire', 'Hire two weekend sales assistants', 'priya', 15), T('reader', 'Set up the card reader and test a refund', 'sam', 18), T('sign', 'Book the sign writer', 'malik', 20), T('offers', 'Print the opening offers', 'emma', 22), T('stock', 'Count the first delivery', 'priya', 25), T('photos', 'Take photos for the website', 'sam', 27), T('rehearse', 'Walk through the opening day with everybody', 'priya', 29)];
+/* What others did while the list was open. Held back until somebody asks for it. */
+const NEWS = () => [
+  { by: 'priya', id: 'shelving', set: { done: true }, say: () => 'Priya marked it as done' },
+  { by: 'emma', id: 'van', gone: true, say: () => 'Emma deleted this task' },
+  { by: 'malik', add: T('tags', 'Order 400 price tags', 'malik', 8), say: () => 'Malik added this task' },
+  { by: 'priya', id: 'hire', set: { title: 'Hire three weekend sales assistants' }, say: () => 'Priya renamed it, was “Hire two weekend sales assistants”' },
+  { by: 'malik', id: 'sign', set: { who: 'emma' }, say: () => 'Malik gave it to Emma' },
+  { by: 'will', add: T('floor', 'Clean the shop floor', 'will', 21), say: () => 'Wilhelmina added this task' },
+  { by: 'emma', id: 'offers', set: { due: 26 }, say: () => 'Emma moved it, was due Fri 22 Jan' },
+];
+const LATE = () => [{ by: 'malik', id: 'electrician', set: { done: true }, say: () => 'Malik marked it as done' }, { by: 'priya', id: 'photos', set: { due: 28 }, say: () => 'Priya moved it, was due Wed 27 Jan' }, { by: 'emma', add: T('flowers', 'Order flowers for the counter', 'emma', 29), say: () => 'Emma added this task' }];
+let rows, news, more, marks, at, live;
+const strip = $('#strip'), scroll = $('#scroll'), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+function drawList() {
+  rows.sort((a, b) => a.due - b.due);
+  $('#list').innerHTML = rows.map((t) => { const m = marks.get(t.id), gone = m?.kind === 'deleted'; return `<li class="ui-list__row ${m ? 'is-marked' : ''} ${gone ? 'is-gone' : ''}" data-id="${t.id}"><label class="hit"><input class="ui-check" type="checkbox" id="t-${t.id}" ${t.done ? 'checked' : ''} ${gone ? 'disabled' : ''} aria-label="Done: ${esc(t.title)}"></label><span class="ui-two ui-two--wrap"><span>${gone ? `<s>${esc(t.title)}</s>` : esc(t.title)}</span><small class="${m ? 'is-news' : ''}">${m ? `${gone ? '' : `Due ${DAY(t.due)}. `}${esc(m.text)}` : `Due ${DAY(t.due)}`}</small></span><span class="ui-list__end">${m && !gone ? `<span class="ui-badge ui-badge--accent">${m.kind === 'new' ? 'New' : 'Changed'}</span>` : ''}${face(t.who)}</span></li>`; }).join('');
+  const n = rows.filter((t) => !t.done && marks.get(t.id)?.kind !== 'deleted').length; $('#n').textContent = `${n} open`;
+}
+function drawStrip() {
+  const had = strip.contains(document.activeElement); strip.className = `strip ${!news.length && marks.size ? 'is-shown' : ''}`;
+  if (!live) strip.innerHTML = '<p>Not live since 2:41 pm. Others may have changed something.</p><button class="ui-btn ui-btn--sm" type="button" data-do="check">Check now</button>';
+  else if (news.length) { const who = [...new Set(news.map((x) => x.by))]; strip.innerHTML = `<button class="ui-btn pill" type="button" data-do="show">Show ${plural(news.length, 'update')}<span class="ui-avatars">${who.slice(0, 3).map((x) => face(x, 'xs')).join('')}</span><span class="ui-sr"> by ${who.map(first).join(', ')}</span></button>`; }
+  else if (marks.size) { const c = { new: 0, changed: 0, deleted: 0 }; marks.forEach((m) => { c[m.kind] += 1; }); strip.innerHTML = `<p>${Object.entries(c).filter(([, n]) => n).map(([k, n]) => `${n} ${k}`).join(', ')}</p><button class="ui-btn ui-btn--sm" type="button" data-do="next">Next${ui.icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--sm" type="button" data-do="clear">Clear marks</button>`; }
+  else strip.innerHTML = `<p>Up to date at ${clock()}</p>`;
+  if (had) (strip.querySelector('button') ?? scroll).focus();
+}
+/* The row at the top of the view stays where it is, whatever is put in above it. */
+function keepPlace(change) {
+  const top = scroll.getBoundingClientRect().top, first = $$('#list li').find((li) => li.getBoundingClientRect().bottom > top + 8), y = first?.getBoundingClientRect().top;
+  change(); const now = first && $(`#list [data-id="${first.dataset.id}"]`); if (now && scroll.scrollTop > 0) scroll.scrollTop += now.getBoundingClientRect().top - y;
+}
+function show() {
+  keepPlace(() => {
+    rows = rows.filter((t) => marks.get(t.id)?.kind !== 'deleted'); marks = new Map(); at = -1;
+    for (const x of news) { if (x.add) rows.push({ ...x.add }); else if (x.set) Object.assign(rows.find((t) => t.id === x.id) ?? {}, x.set); marks.set(x.id ?? x.add.id, { kind: x.add ? 'new' : x.gone ? 'deleted' : 'changed', text: x.say() }); }
+    const n = news.length; news = []; drawList(); drawStrip(); ui.say(`${plural(n, 'update')} shown. ${$('p', strip).textContent}`);
+  });
+}
+strip.onclick = (e) => {
+  const what = e.target.closest('[data-do]')?.dataset.do;
+  if (what === 'show') show();
+  if (what === 'clear') keepPlace(() => { rows = rows.filter((t) => marks.get(t.id)?.kind !== 'deleted'); marks = new Map(); drawList(); drawStrip(); });
+  if (what === 'next') { const all = $$('#list .is-marked'); at = (at + 1) % all.length; $$('.is-here').forEach((x) => x.classList.remove('is-here')); all[at].classList.add('is-here'); const box = scroll.getBoundingClientRect(), r = all[at].getBoundingClientRect(); if (r.top < box.top || r.bottom > box.bottom) scroll.scrollBy({ top: r.top - box.top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(`${$('.ui-two', all[at]).innerText}`); }
+  if (what === 'check') { const b = e.target.closest('button'); b.setAttribute('aria-busy', 'true'); later(() => { live = true; news = NEWS(); drawStrip(); ui.say(`Live again. ${plural(news.length, 'update')} waiting`); }, 900); }
+};
+$('#list').addEventListener('change', (e) => { const t = rows.find((x) => x.id === e.target.closest('li').dataset.id); t.done = e.target.checked; $('#n').textContent = `${rows.filter((x) => !x.done && marks.get(x.id)?.kind !== 'deleted').length} open`; }); // your own change shows at once
+$('#arrive').onclick = () => { if (!live) return; if (!more.length) more = [{ by: 'emma', id: 'stock', set: { due: 25 }, say: () => 'Emma added a comment' }]; const x = more.shift(); if (news.some((n) => n.id && n.id === x.id)) news = news.filter((n) => n.id !== x.id); news.push(x); drawStrip(); if (news.length === 1) ui.say('1 update waiting'); };
+function fresh(n) { rows = OLD(); news = n; more = LATE(); marks = new Map(); at = -1; live = true; }
+const both = () => { drawList(); drawStrip(); };
+run({
+  waiting: () => { fresh(NEWS()); both(); },
+  shown: () => { fresh(NEWS()); both(); show(); },
+  one: () => { fresh([NEWS()[6]]); both(); },
+  'up-to-date': () => { fresh([]); both(); },
+  'not-live': () => { fresh([]); live = false; both(); },
+});
+</script>
+</body>
+</html>

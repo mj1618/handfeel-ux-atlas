@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Headline that says what you can do: "Make a staff schedule now". Two sentences: how, no account needed, and what the product is
 3. The tool in one frame. Left, the input: four name fields with "e.g. Asha", a button for days off beside each, below each a line kept free for the number of shifts, so nothing moves while typing; "Add a person"; people on each shift, 1 or 2; midday shift yes or no
 4. Right, the result: a verdict in words, one line why, the week as a table with a name in every shift, and at the foot "Save schedule" (the one filled button), "Copy as text" and a hint
-5. Below: three things that the whole product does on top
+5. Below: four things that the whole product does on top, payroll among them, because a visitor who likes the tool asks about it next
 6. Last: one quote, "Start free for 30 days" and the price
 7. Footer
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Rules, in this order: nobody twice a day, five shifts at most, no morning after an evening, days off; then as even as possible, weekends counted apart; then the same shift as the day before
 - The same input always gives the same week, so changing one thing does not shuffle everything
 - When it cannot work, say so with the number: "4 of 14 shifts are open. With one more person every shift is filled."
+- On a computer the week stays in view while a long list of names scrolls beside it
 - Up to 12 people, names up to 60 characters. A longer pasted list is cut there and the message says so. The table shows the first name, or the whole name if two share it
 - Everything runs in the browser. No request before "Save and send link"
 - Copying is free. Only keeping it on your server needs an address

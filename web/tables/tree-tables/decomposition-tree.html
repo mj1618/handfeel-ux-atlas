@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decomposition tree: tree and pivot tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-4); }
+.ui-pagehead { row-gap: 0; }
+.ui-pagehead__lead { font-size: var(--fs-13); }
+.none { color: var(--text-muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+.billfacts { font-variant-numeric: tabular-nums; } .billfacts.ui-dl--rows > div { grid-template-columns: 104px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 8px 0; } .billfacts dd { overflow-wrap: anywhere; }
+.phone { display: none; }
+@media (max-width: 640px) { .phone { display: revert; } .desk { display: none !important; } }
+
+@media (min-width: 641px) { body { height: 100dvh; } .ui-page { display: flex; flex-direction: column; height: 100dvh; min-height: 520px; } }
+/* Columns from left to right: each one splits what was chosen in the one before */
+.tree { position: relative; display: flex; align-items: stretch; flex: 1; min-height: 0; margin: 0 calc(var(--sp-8) * -1); padding: 4px var(--sp-8) var(--sp-2); overflow-x: auto; overflow-y: hidden; scroll-padding-inline: var(--sp-8); }
+.root { flex: none; width: 152px; padding-top: 54px; } .root p { margin: 0; } .root b { display: block; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; font-variant-numeric: tabular-nums; }
+.col { flex: 1 0 212px; max-width: 280px; min-width: 0; margin-left: 32px; display: flex; flex-direction: column; min-height: 0; }
+.col__head { display: flex; align-items: end; gap: 4px; margin-bottom: var(--sp-2); } .col__head .ui-select { flex: 1; min-width: 0; } .col__head .ui-select select { width: 100%; font-weight: var(--fw-medium); }
+.col ul { list-style: none; margin: 0; padding: 3px; overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 7px 10px 9px; border: 1px solid transparent; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
+.part:hover { background: var(--wash-1); } .part[aria-current="true"] { background: var(--wash-accent); } .part[aria-current="true"] .part__n { font-weight: var(--fw-strong); }
+.part:disabled { cursor: default; background: none; }
+.part__n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .part small { font-size: var(--fs-12); line-height: 20px; color: var(--text-muted); } .part__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.part__bar i { flex: 1; height: 6px; border-radius: 3px; background: var(--wash-2); overflow: hidden; } .part__bar i::before { content: ''; display: block; width: calc(var(--v) * 1%); min-width: 2px; height: 100%; border-radius: 3px; background: color-mix(in oklab, var(--text) 38%, var(--surface)); } .part[aria-current="true"] i::before { background: var(--accent); }
+.part__bar small { flex: none; min-width: 34px; text-align: right; line-height: 14px; }
+.rest { width: 100%; min-height: 32px; padding: 0 10px; border: 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text-muted); text-align: left; cursor: pointer; border-radius: var(--r-md); } .rest:hover { background: var(--wash-1); color: var(--text); }
+.wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; } .wires path { fill: none; stroke: var(--line-press); stroke-width: 1; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line-press); } .foot p { margin: 0; min-width: 0; overflow-wrap: anywhere; } .foot .ui-btn { flex: none; } .foot b { font-variant-numeric: tabular-nums; }
+.crumb { display: none; }
+#list .b { margin-top: var(--sp-2); } #list .b :is(th, td):first-child { padding-left: 0; } #list .b :is(th, td):last-child { padding-right: 0; } #list .b tfoot tr > * { border-top: 1px solid var(--line-press); height: 48px; } #list p { margin: 0; } #list .n { color: var(--text); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+/* On a phone the columns lie on top of each other: the way so far as one line each, then the split you are at */
+@media (max-width: 860px) { .tree { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
+@media (max-width: 640px) {
+  .ui-page { padding-bottom: 88px; }
+  .tree { display: block; margin: 0; padding: 0; overflow: visible; } .wires { display: none; }
+  .root { width: auto; padding: 0 0 12px; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .col { max-width: none; margin: 0; } .col.is-past { border-bottom: 1px solid var(--line); } .col.is-past > :not(.crumb) { display: none; } .col.is-past > .crumb { display: grid; }
+  .crumb { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 10px; width: 100%; min-height: 56px; padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; font-variant-numeric: tabular-nums; } .crumb .ui-icon { color: var(--text-muted); }
+  .col__head { margin: var(--sp-4) 0 var(--sp-1); align-items: center; } .col ul { margin-inline: -10px; overflow: visible; } .part { min-height: 60px; } .rest { min-height: 44px; }
+  .foot { position: fixed; inset: auto 0 0; z-index: 4; padding: 12px 16px; background: var(--surface); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Supplier spend</h1></div>
+    <p class="ui-pagehead__lead">1 Jan to 28 Dec 2026, whole dollars, no GST. Press a part to split it further.</p></header>
+  <div class="tree" id="tree" role="group" aria-label="Spend, split step by step"></div>
+  <div class="foot" id="foot" data-ui-foot></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="list"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="list-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="list-b"></div></dialog>
+
+<script>
+/* The same bills in every option of this type: what an invented chain of home stores paid its suppliers in 2025 and 2026.
+   Five levels: category, account, location, supplier, bill. Amounts are cents, without GST. */
+const BILLS = (() => {
+  let s = 20261228; // always the same numbers
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const L = { S: 'Sydney', M: 'Melbourne', B: 'Brisbane', P: 'Perth', O: 'Online store', H: 'Head office' };
+  /* place, supplier, how: m the same each month, v varies, q each quarter, y once a year, number = that many a year between two amounts; growth into 2026; from and to as months counted from January 2025 */
+  const PLAN = {
+    Premises: {
+      Rent: [['S', 'Harbourline Property', 'm', 14200, 1.04], ['M', 'Ellery and Voss Real Estate', 'm', 12600, 1.03], ['B', 'Kurrajong Commercial Leasing', 'm', 9800, 1.03], ['P', 'Swanbrook Property Group', 'm', 10400, 1, 16], ['H', 'Harbourline Property', 'm', 5200, 1.04]],
+      'Electricity and water': [['S', 'Brightwater Energy', 'v', 1480, 1.06], ['S', 'Eastern Bay Water', 'q', 620, 1.03], ['M', 'Brightwater Energy', 'v', 1320, 1.46], ['M', 'Southbank Water', 'q', 580, 1.02], ['B', 'Sunline Power', 'v', 1190, 1.05], ['P', 'Westgrid Utilities', 'v', 1260, 1, 16], ['H', 'Brightwater Energy', 'v', 410, 1.05]],
+      Cleaning: [['S', 'Clearview Cleaning', 'm', 1150, 1.05], ['M', 'Clearview Cleaning', 'm', 1080, 1.05], ['B', 'Queensland Commercial Cleaning and Property Maintenance Services', 'm', 980, 1.02], ['P', 'Tidewell Cleaning', 'm', 1050, 1, 16], ['H', 'Clearview Cleaning', 'm', 340, 1.05]],
+      'Repairs and maintenance': [['S', 'Dunmore Electrical', 5, [380, 1400], 1], ['S', 'Halden Plumbing', 3, [260, 1900], 1], ['M', 'Fitzgerald Shopfitters', 3, [900, 4200], 1.1], ['B', 'Halden Plumbing', 4, [240, 1700], 1], ['P', 'Fitzgerald Shopfitters', 8, [2900, 9800], 1, 16, 20]],
+      Security: [['S', 'Nightwatch Alarms', 'm', 245, 1], ['M', 'Nightwatch Alarms', 'm', 245, 1], ['B', 'Nightwatch Alarms', 'm', 225, 1], ['P', 'Nightwatch Alarms', 'm', 260, 1, 16]],
+    },
+    Marketing: {
+      'Online advertising': [['O', 'Searchlight Media', 'v', 8600, 1.38], ['O', 'Piper Social Agency', 'v', 4200, .93], ['P', 'Piper Social Agency', 'v', 2300, 1, 15]],
+      'Print and signage': [['S', 'Inkwell Print', 5, [420, 2100], 1], ['M', 'Inkwell Print', 4, [420, 1900], 1], ['B', 'Tableland Signs', 3, [380, 2400], 1], ['P', 'Tableland Signs', 6, [1200, 4100], 1, 15, 21]],
+      Photography: [['O', 'Larkin Studio', 8, [900, 2600], 1.08]],
+      'Events and sponsorship': [['H', 'Northside Community Events', 3, [1500, 6000], 1], ['P', 'Freshwater Festival', 'y', 4500, 1, 21]],
+    },
+    'Freight and packaging': {
+      'Courier and delivery': [['O', 'Swiftway Couriers', 'v', 13900, 1.02, 0, 14], ['O', 'Tallis Freight', 'v', 9700, 1, 15], ['S', 'Tallis Freight', 'v', 1650, 1.03], ['M', 'Tallis Freight', 'v', 1480, 1.03], ['B', 'Tallis Freight', 'v', 1240, 1.03], ['P', 'Cross Country Haulage', 'v', 2900, 1, 16]],
+      'Packaging materials': [['O', 'Boxwright Packaging', 'v', 3100, 1.12], ['S', 'Boxwright Packaging', 6, [180, 640], 1], ['M', 'Boxwright Packaging', 6, [180, 640], 1], ['B', 'Boxwright Packaging', 5, [180, 560], 1]],
+      'Warehouse storage': [['O', 'Keystone Storage', 'm', 6400, 1]],
+      'Customs and duties': [['H', 'Portside Customs Brokers', 9, [1200, 5400], 1.05]],
+    },
+    'IT and software': {
+      'Software subscriptions': [['O', 'Shopfront Cloud', 'm', 2100, 1.2], ['H', 'Deskwork Suite', 'm', 860, 1.1], ['H', 'Ledgerline', 'm', 189, 1], ['H', 'Rosterline', 'm', 420, 1.15]],
+      'Phone and internet': [['S', 'Telquay', 'm', 310, 1], ['M', 'Telquay', 'm', 295, 1], ['B', 'Telquay', 'm', 295, 1], ['P', 'Telquay', 'm', 330, 1, 16], ['H', 'Telquay', 'm', 540, 1]],
+      'Computers and equipment': [['S', 'Corewell Computers', 2, [1200, 4800], 1], ['M', 'Corewell Computers', 2, [900, 3200], 1], ['P', 'Corewell Computers', 3, [3500, 8200], 1, 15, 18], ['H', 'Corewell Computers', 5, [900, 4100], .8]],
+    },
+    'Finance and legal': {
+      'Payment processing': [['O', 'Paybridge', 'v', 4600, 1.1], ['S', 'Paybridge', 'v', 1420, 1.03], ['M', 'Paybridge', 'v', 1310, 1.03], ['B', 'Paybridge', 'v', 1090, 1.03], ['P', 'Paybridge', 'v', 940, 1, 16]],
+      Insurance: [['H', 'Calder Insurance Brokers', 'y', 28400, 1.11, 6]],
+      'Accounting and audit': [['H', 'Moreton Hale Accountants', 'q', 4200, 1.04]],
+      Legal: [['H', 'Ashby Rourke Lawyers', 6, [800, 5200], 1.1]],
+    },
+    'Staff and travel': {
+      'Flights and hotels': [['H', 'Compass Travel Desk', 14, [380, 2600], 1.2], ['P', 'Compass Travel Desk', 7, [900, 3100], 1, 14, 20]],
+      Recruitment: [['H', 'Hollis Recruitment', 3, [2400, 7800], .7], ['P', 'Hollis Recruitment', 3, [2600, 6900], 1, 14, 18]],
+      'Vehicles and fuel': [['S', 'Kestrel Fuel Card', 'v', 690, 1.05], ['M', 'Kestrel Fuel Card', 'v', 640, 1.05], ['B', 'Kestrel Fuel Card', 'v', 720, 1.05]],
+      Training: [['H', 'Brightpath Training', 4, [650, 2800], 1]],
+    },
+  };
+  const out = [];
+  for (const [cat, accounts] of Object.entries(PLAN)) for (const [acc, lines] of Object.entries(accounts)) for (const [place, sup, how, size, growth, from = 0, to = 23] of lines) {
+    const dayOf = 2 + Math.floor(rnd() * 24), year = (m) => (m > 11 ? growth : 1), series = 1000 + Math.floor(rnd() * 8000);
+    const busy = (m) => (place === 'O' ? [1, .92, .96, .97, 1, .98, .96, .98, 1.02, 1.08, 1.34, 1.46][m % 12] : 1);
+    const add = (m, d, dollars) => out.push({ cat, acc, loc: L[place], sup, y: 2025 + Math.floor(m / 12), m: m % 12, d, ex: Math.round(dollars * 100), series });
+    for (let m = from; m <= to; m++) {
+      if (how === 'm') add(m, dayOf, size * year(m));
+      if (how === 'v') add(m, dayOf, size * year(m) * busy(m) * (.88 + rnd() * .24));
+      if (how === 'q' && m % 3 === 1) add(m, dayOf, size * year(m) * (.92 + rnd() * .16));
+      if (how === 'y' && m % 12 === (from % 12 || 6)) add(m, dayOf, size * year(m));
+    }
+    if (typeof how === 'number') for (let y = Math.floor(from / 12); y <= Math.floor(to / 12); y++) for (let i = 0; i < how; i++) { const a = Math.max(from, y * 12), b = Math.min(to, y * 12 + 11); const m = a + Math.floor(rnd() * (b - a + 1)); add(m, 1 + Math.floor(rnd() * 27), (size[0] + rnd() * (size[1] - size[0])) * year(m)); }
+  }
+  out.push({ cat: 'Freight and packaging', acc: 'Courier and delivery', loc: 'Online store', sup: 'Swiftway Couriers', y: 2026, m: 3, d: 9, ex: -184260, credit: true });
+  out.push({ cat: 'Premises', acc: 'Security', loc: 'Brisbane', sup: 'Nightwatch Alarms', y: 2026, m: 7, d: 20, ex: -92500, credit: true });
+  out.sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d || (a.sup < b.sup ? -1 : 1));
+  const next = {}; out.forEach((b, i) => { b.i = i; const k = b.sup; next[k] ??= b.series ?? 4100; next[k] += 1 + (i % 7); b.no = `${b.credit ? 'CN' : 'INV'}-${next[k]}`; b.q = Math.floor(b.m / 3); });
+  return out;
+})();
+const YEAR = BILLS.filter((b) => b.y === 2026);
+const MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+const LEVELS = ['cat', 'acc', 'loc', 'sup'], ONE = { cat: 'category', acc: 'account', loc: 'location', sup: 'supplier', bill: 'bill' }, MANY = { cat: 'categories', acc: 'accounts', loc: 'locations', sup: 'suppliers', bill: 'bills' };
+const count = (n, k) => `${n.toLocaleString('en-AU')} ${n === 1 ? ONE[k] : MANY[k]}`;
+const add = (list) => list.reduce((a, b) => a + b.ex, 0);
+const whole = (c) => { const n = Math.round(Math.abs(c) / 100); return `${c < 0 && n ? '−' : ''}${n.toLocaleString('en-AU')}`; }; // whole dollars, real minus
+const exact = (c, mark = '') => ui.money(c / 100, mark);
+const dollars = (c) => { const t = whole(c); return t[0] === '−' ? `−$${t.slice(1)}` : `$${t}`; };
+const NONE = '<span class="none" aria-hidden="true">–</span><span class="ui-sr">nothing</span>'; // no bills is a dash; a zero would say there were some
+const dateText = (b, year) => `${b.d} ${MON[b.m]}${year ? ` ${b.y}` : ''}`;
+const groupBy = (list, k) => { const g = new Map(); for (const b of list) { const v = b[k]; g.has(v) ? g.get(v).push(b) : g.set(v, [b]); } return g; };
+const esc = ui.escape, byId = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 640px)');
+
+/* One bill, at the side. The figures it belongs to stay in sight behind it. */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="bill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bill-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows billfacts" id="bill-f"></dl></div></dialog>`);
+function openBill(b, by) {
+  byId('bill-t').textContent = `${b.credit ? 'Credit note' : 'Bill'} ${b.no}`;
+  byId('bill-f').innerHTML = [['Supplier', esc(b.sup)], ['Date', dateText(b, true)], ['Category', b.cat], ['Account', b.acc], ['Location', b.loc], ['Amount', exact(b.ex, '$')], ['GST', exact(Math.round(b.ex / 10), '$')], ['Total', `<b>${exact(b.ex + Math.round(b.ex / 10), '$')}</b>`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  ui.open('bill', by);
+}
+</script>
+<script>
+const tree = byId('tree'), SHOW = 7;
+const DIMS = { cat: 'Category', acc: 'Account', loc: 'Location', sup: 'Supplier', mon: 'Month' }, SEVERAL = { ...MANY, mon: 'months' };
+YEAR.forEach((b) => { b.mon = MON[b.m]; });
+let cols = [{ k: 'cat', v: null }]; // one entry for each column: what it splits by, which part is chosen
+
+const until = (n) => cols.slice(0, n).reduce((l, c) => l.filter((b) => b[c.k] === c.v), YEAR);
+const free = (n) => Object.keys(DIMS).filter((k) => !cols.slice(0, n).some((c) => c.k === k));
+const share = (a, b) => { const p = (a / b) * 100; return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`; };
+function parts(n) {
+  const c = cols[n], l = until(n), g = [...groupBy(l, c.k)].map(([v, list]) => ({ v, list, sum: add(list) }));
+  return c.k === 'mon' ? g.sort((a, b) => MON.indexOf(a.v) - MON.indexOf(b.v)) : g.sort((a, b) => b.sum - a.sum);
+}
+function draw(focus) {
+  const all = add(YEAR), left = tree.scrollLeft, tops = [...tree.querySelectorAll('.col ul')].map((u) => u.scrollTop);
+  tree.innerHTML = `<div class="root"><p class="ui-small ui-muted">All spend</p><b>${dollars(all)}</b></div>` + cols.map((c, n) => {
+    const ps = parts(n), base = ps.reduce((a, p) => a + p.sum, 0), months = c.k === 'mon', at = ps.findIndex((p) => p.v === c.v);
+    const cut = !months && !c.all && ps.length > SHOW + 1, seen = cut ? ps.filter((p, i) => i < SHOW || i === at) : ps, rest = ps.filter((p) => !seen.includes(p));
+    const chosen = ps[at], past = c.v !== null && n < cols.length - 1;
+    return `<section class="col${past ? ' is-past' : ''}" data-n="${n}" aria-label="Split ${n + 1}, by ${DIMS[c.k].toLowerCase()}">
+      ${chosen ? `<button class="crumb" data-back="${n}" aria-label="${esc(chosen.v)}, ${dollars(chosen.sum)}. Go back to ${SEVERAL[c.k]}"><span class="ui-two"><span>${esc(chosen.v)}</span><small>${DIMS[c.k]}</small></span><b>${whole(chosen.sum)}</b>${ui.icon('x', 'sm')}</button>` : ''}
+      <div class="col__head"><span class="ui-select ui-select--sm"><select data-by="${n}" aria-label="Split ${n + 1} by">${free(n).map((k) => `<option value="${k}"${k === c.k ? ' selected' : ''}>By ${DIMS[k].toLowerCase()}</option>`).join('')}</select></span>${n && !phone.matches ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-drop="${n}" aria-label="Remove the split by ${DIMS[c.k].toLowerCase()}">${ui.icon('x', 'sm')}</button>` : ''}</div>
+      <ul>${seen.map((p) => `<li><button class="part" data-n="${n}" data-v="${esc(p.v)}"${p.v === c.v ? ' aria-current="true"' : ''} tabindex="${p.v === c.v || (at < 0 && p === seen[0]) ? 0 : -1}" title="${esc(p.v)}"><span class="part__n">${esc(p.v)}</span><span>${whole(p.sum)}</span><span class="part__bar"><i style="--v:${Math.max(0, (p.sum / base) * 100).toFixed(1)}"></i><small>${share(p.sum, base)}</small></span></button></li>`).join('')}</ul>
+      ${rest.length ? `<button class="rest" data-all="${n}">${rest.length} more, ${whole(rest.reduce((a, p) => a + p.sum, 0))}</button>` : c.all && ps.length > SHOW + 1 ? `<button class="rest" data-few="${n}">Show fewer</button>` : ''}
+    </section>`;
+  }).join('') + '<svg class="wires" aria-hidden="true"></svg>';
+  tree.querySelectorAll('.col ul').forEach((u, i) => { u.scrollTop = tops[i] ?? 0; u.addEventListener('scroll', wires, { passive: true }); }); tree.scrollLeft = left;
+  const way = cols.filter((c) => c.v !== null), l = until(way.length);
+  byId('foot').innerHTML = `<p>${way.length ? `<span class="desk">${way.map((c) => esc(c.v)).join(', ')}: </span>` : ''}<b>${dollars(add(l))}</b>${way.length ? `<span class="ui-muted"> or ${share(add(l), all)} of all spend</span>` : ''}</p><button class="ui-btn" id="see">See ${count(l.length, 'bill')}</button>`;
+  if (focus) tree.querySelector(focus)?.focus({ preventScroll: true });
+  requestAnimationFrame(wires);
+}
+/* A line from the chosen part to everything it splits into */
+function wires() {
+  const svg = tree.querySelector('.wires'); if (!svg || phone.matches) return; const o = tree.getBoundingClientRect(), X = (x) => x - o.left + tree.scrollLeft, Y = (y) => Math.round(y - o.top) + .5; let d = '';
+  svg.setAttribute('width', 1); svg.setAttribute('height', 1);
+  tree.querySelectorAll('.col').forEach((c, n) => {
+    const from = n ? tree.querySelector(`.col[data-n="${n - 1}"] [aria-current]`) : tree.querySelector('.root b'), ul = c.querySelector('ul'), box = ul.getBoundingClientRect(), f = from?.getBoundingClientRect(); if (!f) return;
+    const clip = n ? from.closest('ul').getBoundingClientRect() : f, y = Y(Math.min(Math.max(f.top + f.height / 2, clip.top + 8), clip.bottom - 8)), x1 = X(n ? f.right : f.right + 6), x = Math.round(X(box.left) - 12) + .5;
+    const mids = [...ul.children].map((li) => li.getBoundingClientRect()).filter((r) => r.top + 20 > box.top && r.top + 20 < box.bottom).map((r) => Y(r.top + 19)); if (!mids.length) return;
+    d += `M${x1} ${y}H${x}M${x} ${Math.min(y, ...mids)}V${Math.max(y, ...mids)}` + mids.map((m) => `M${x} ${m}h10`).join('');
+  });
+  svg.innerHTML = `<path d="${d}"/>`;
+}
+function choose(n, v) {
+  const same = cols[n].v === v; if (same && n < cols.length - 1) { wires(); return; }
+  cols[n].v = v;
+  /* The splits further right stay as they are, and so does the part chosen in them if it still exists here */
+  for (let i = n + 1; i < cols.length; i++) if (cols[i].v !== null && !until(i).some((b) => b[cols[i].k] === cols[i].v)) { cols[i].v = null; cols.length = i + 1; }
+  if (n === cols.length - 1 && free(n + 1).length) cols.push({ k: free(n + 1)[0], v: null });
+  draw(`.part[data-n="${n}"][data-v="${CSS.escape(v)}"]`); show();
+  const next = cols[n + 1]; ui.say(`${v}, ${dollars(add(until(n + 1)))}${next ? `, split by ${DIMS[next.k].toLowerCase()}` : ''}`);
+}
+const show = () => { if (phone.matches) { const c = tree.querySelector('.col:last-of-type'); if (cols.length > 1) c?.scrollIntoView({ block: 'nearest' }); } else tree.scrollTo({ left: 9999, behavior: 'smooth' }); };
+tree.addEventListener('click', (e) => {
+  const t = (s) => e.target.closest(s); let x;
+  if ((x = t('.part'))) choose(+x.dataset.n, x.dataset.v);
+  else if ((x = t('[data-all]'))) { cols[+x.dataset.all].all = true; draw(`.col[data-n="${x.dataset.all}"] li:nth-child(${SHOW + 1}) .part`); }
+  else if ((x = t('[data-few]'))) { cols[+x.dataset.few].all = false; draw(`[data-all="${x.dataset.few}"]`); }
+  else if ((x = t('[data-drop]'))) { const n = +x.dataset.drop; cols.length = n; cols[n - 1].v = null; draw(`.col[data-n="${n - 1}"] .part`); }
+  else if ((x = t('[data-back]'))) { const n = +x.dataset.back; cols.length = n + 1; cols[n].v = null; draw(`.col[data-n="${n}"] .part`); }
+});
+tree.addEventListener('change', (e) => { const n = +e.target.dataset.by; if (Number.isNaN(n)) return; cols.length = n + 1; cols[n] = { k: e.target.value, v: null }; draw(`[data-by="${n}"]`); });
+tree.addEventListener('keydown', (e) => {
+  const p = e.target.closest('.part'); if (!p) return; const n = +p.dataset.n, all = [...tree.querySelectorAll(`.part[data-n="${n}"]`)], i = all.indexOf(p);
+  const to = { ArrowDown: all[i + 1], ArrowUp: all[i - 1], Home: all[0], End: all.at(-1), ArrowLeft: tree.querySelector(`.col[data-n="${n - 1}"] [aria-current]`) }[e.key];
+  if (e.key === 'ArrowRight') { e.preventDefault(); if (cols[n].v !== p.dataset.v) choose(n, p.dataset.v); (tree.querySelector(`.col[data-n="${n + 1}"] [aria-current]`) ?? tree.querySelector(`.col[data-n="${n + 1}"] .part`))?.focus(); return; }
+  if (to) { e.preventDefault(); all.forEach((x) => { x.tabIndex = -1; }); to.tabIndex = 0; to.focus(); }
+});
+tree.addEventListener('scroll', wires, { passive: true }); addEventListener('resize', wires); phone.addEventListener('change', () => draw());
+byId('foot').addEventListener('click', (e) => { if (e.target.closest('#see')) bills(); });
+function bills() {
+  const way = cols.filter((c) => c.v !== null), list = [...until(way.length)].sort((a, b) => b.ex - a.ex);
+  byId('list-t').textContent = way.length ? way.map((c) => c.v).join(', ') : 'All spend';
+  byId('list-b').innerHTML = `<p class="n">${exact(add(list), '$')}</p><p class="ui-muted">${count(list.length, 'bill')}, largest first</p><table class="ui-table b"><thead><tr><th scope="col">Bill</th><th scope="col" class="is-num">Amount</th></tr></thead><tbody>${list.slice(0, 100).map((b) => `<tr><td><span class="ui-two ui-two--wrap"><span>${esc(b.sup)}</span><small>${dateText(b)}, ${b.no}</small></span></td><td class="is-num">${exact(b.ex)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">${list.length > 100 ? `All ${list.length} bills` : 'Total'}</th><td class="is-num">${exact(add(list))}</td></tr></tfoot></table>${list.length > 100 ? '<p class="ui-small ui-muted">The 100 largest are listed.</p>' : ''}`;
+  ui.open('list', byId('see'));
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state, C = (...a) => a.map(([k, v = null, all]) => ({ k, v, all }));
+  cols = { start: C(['cat']), 'location-first': C(['loc', 'Perth'], ['cat', 'Premises'], ['acc']), 'five-splits': C(['cat', 'Freight and packaging'], ['acc', 'Courier and delivery'], ['loc', 'Online store'], ['sup', 'Tallis Freight'], ['mon']), 'long-list': C(['sup', null, true]), 'one-part': C(['acc', 'Warehouse storage'], ['loc', 'Online store'], ['sup']), bills: C(['cat', 'Premises'], ['acc', 'Electricity and water'], ['loc', 'Melbourne'], ['sup']) }[s] ?? C(['cat', 'Premises'], ['acc', 'Electricity and water'], ['loc']);
+  draw(); if (s === 'bills') queueMicrotask(bills); if (s === 'five-splits' && !phone.matches) requestAnimationFrame(() => { tree.scrollLeft = 9999; });
+});
+</script>
+</body>
+</html>

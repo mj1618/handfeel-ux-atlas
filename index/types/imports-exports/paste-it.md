@@ -4,7 +4,7 @@
 Copy cells, paste them into a box, and see them as rows right below.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email.
 - Avoid when: Thousands of rows, dozens of columns, or people on a phone.
@@ -16,11 +16,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. A large box: "Copy the cells in your spreadsheet, then paste them here", with the keys
+1. A large box: "Copy the cells in your spreadsheet, then paste them here", with the keys, or on a phone "Press here for a moment, then Paste"
 2. Below, once something is there: "24 customers found" and how the first row was read
 3. The rows as a grid. Each column has a dropdown with its field
 4. A cross at the end of each row
-5. Foot: what stays behind at the left, "Add 22 customers" at the right
+5. Under a value that will change: "replaces (03) 5550 2004"
+6. Foot: how many rows stay behind and how many records are updated, each with a "Show" link to them, and "Add 22 customers"
 
 ## Flow
 
@@ -28,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press Cmd or Ctrl with V, in the box or anywhere on the page
 3. Rows and guessed fields appear at once
 4. Correct a field or a value, remove rows
-5. Press Add. A message counts them and offers Undo; rows with a problem stay in the grid
+5. Press Add. A lasting line counts them and offers Undo; rows with a problem stay in the grid
 
 ## Behaviour
 
@@ -39,7 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Unused columns stay visible, crossed out
 - 500 rows at most. Above that it suggests the file import
 - Added rows leave the grid; the box empties when all are in
-- Removing a row, clearing and adding can all be undone
+- All rows are drawn, up to the limit, so that every bad one can be reached
+- Removing a row, clearing and adding can all be undone. Undo for adding stays on the page, not in a message that goes away
 
 ## States
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The box stays. Fields come first as a short list, then each row is a card. Offer the file import beside it.
+The box stays. Fields come first as a short list, then each row is a card. The foot with the counts, "Show" and Add stays in view. Offer the file import beside it.
 
 ## Accessibility
 
@@ -89,5 +91,13 @@ The box stays. Fields come first as a short list, then each row is a card. Offer
 - [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - Alternative to [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
+- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
 - Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md) in First-run questions and templates: Type your next few jobs, one per line; clients, services and team come from them.
-- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md) in Report builders: Paste the table you make by hand; its figures show which live report it is.
+
+## Tested by agents, not by people
+
+- Feel: Light and immediate. Paste, glance, add. It stays honest about the rows that did not go in.
+- Reached 12 of 12 goals, 1.3 presses on average, ease 6.3 of 7
+- Easy: Adding a short list that is open already; Jumping to the bad rows; Taking it all back
+- Hard: Copying cells on a phone; Whole customer lists: it stops at 500 rows
+- Verdict: ship

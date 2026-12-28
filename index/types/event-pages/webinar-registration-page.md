@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 - Reminders: the day before and one hour before. A reminder for one talk comes 10 minutes before it
 - Questions are sorted by votes; your own is added with your vote on it. One vote each, and it can be taken back
 - “Send my link again” gives the same answer for every address, so nobody can find out who registered
-- Cancelling a registration works at once, with Undo
+- Cancelling a registration works at once, with Undo. Somebody else you registered keeps their link, and the message says so
 - Registering while it is live goes straight to the stream
 - The recording stays for 90 days and says until when
 
@@ -104,9 +104,8 @@ Title, date and city first, then the form; the still picture is left out, becaus
 
 ## Tested by agents, not by people
 
-- Feel: Quick: two fields and done. It only answers for the seven streamed talks.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.6 of 7
-- Easy: “Free” is in the heading of the form; Dropping out is one press, with Undo; Errors say what to add to the address
-- Hard: The hiring talk is not streamed; you read all seven titles to find that out, then a line points to the hall; A colleague needs the whole form again: 7 presses for two people
-- Still open: The strip under the video is light in dark themes, which makes it louder than the picture
+- Feel: Quick: two fields and done. The same page later plays the recording.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.1 of 7
+- Easy: “Free” is in the heading of the form; Dropping out is one press, with Undo; Coming too late costs nothing: an email, and the recording plays from any talk
+- Hard: The list of talks starts below the first screen; A workmate has to be typed in with an address of their own
 - Verdict: ship

@@ -9,23 +9,23 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If a team asks the same few questions of a long list every day: **Table with saved view tabs** (`table-with-saved-view-tabs`). The question is one press away and has its count on it. It is the safest choice for an admin, a CRM or a shop.
+- If a team asks the same few questions of a long list every day: **Table with saved view tabs** (`table-with-saved-view-tabs`). The question is one press away and has its count on it, and ticks change many at once. It is the safest choice for an admin, a CRM or a shop.
 - If the list is short, the product is young, or people come rarely: **Simple list with search and filters** (`simple-list-with-search-and-filters`). Nothing to learn, and nearly the same page on a phone. Not sure? Start here: the filter people set again and again becomes the first tab.
 - If people go through record after record: checking, approving, answering: **Table with side preview** (`table-with-side-preview`). The next record is one arrow key away and the place in the list is never lost.
-- If records have stages and dates, and office, packers and planner all use the page: **Table, board and calendar switcher** (`table-board-and-calendar-switcher`). One filter serves three shapes. Build it only if somebody will really live in the board or the calendar.
+- If records have stages and dates, and office, packers and planner all use the page: **Table, board and calendar switcher** (`table-board-and-calendar-switcher`). One filter serves three shapes, and the calendar shows the fullest day at once. Build it only if somebody will really live in the board or the calendar.
 - If the first question is "how much", as with invoices, stock or rent: **List with summary figures on top** (`list-with-summary-figures-on-top`). The sum answers it, and pressing the sum shows the rows it is made of.
 - If the page is a day's work, and each state has one usual next step: **Sections by status** (`sections-by-status`). It reads like a to-do list and moves a record on with one press. The other lists need two, or a menu.
 
 ## Compare
 
-| Option | See only late ones | Check eight in a row | Change one status | Compare across the list | Know the sum of money | On a phone | Work to build |
+| Option | See only late ones | Check eight in a row | Change status, one or many | Compare across the list | Know the sum of money | On a phone | Work to build |
 |---|---|---|---|---|---|---|---|
-| Table with saved view tabs | 1 press, count on the tab | Open one, then page arrows | 2 presses, or many at once | Sort any column | Add up the Total column | Tabs scroll, sheet lists all | High: views, sharing, counts |
-| Simple list with search and filters | 3 presses through Filter | Open one, then page arrows | 2 presses in the row | Four fixed orders | Add up by hand | Nearly the same page | Low |
-| Table with side preview | 3 presses through Filter | 1 press, then 7 arrow keys | 1 press in the pane | Four columns while open | Add up the Total column | No pane, opens a page | Medium: pane and page |
-| Table, board and calendar switcher | 3 presses through Filter | Open one, then page arrows | Drag it, or 2 presses | Only in the table | Add up by hand | One column or day at once | Highest: three layouts |
-| List with summary figures on top | 1 press on the sum | Open one, then page arrows | 2 presses, or many at once | Sort, with totals at the foot | On the page, no press | Figures scroll, rows start lower | Medium: sums must be right |
-| Sections by status | Counted per section, or Filter | Open one, then page arrows | 1 press in the row | Sorts inside a section only | Add up inside a section | Jump line, one button per row | Medium: rows move between sections |
+| Table with saved view tabs | 1 press, count on the tab | Open one, then page arrows | 2 presses, or all at once | Sort any column | Add up the Total column | Tabs scroll, sheet lists all | High: views, sharing, counts |
+| Simple list with search and filters | 3 presses through Filter | Open one, then page arrows | 2 presses, one by one | Four fixed orders | Add up by hand | Nearly the same page | Low |
+| Table with side preview | 3 presses through Filter | 1 press, then 7 arrow keys | 1 press, one by one | Four columns while open | Add up the Total column | No pane, opens a page | Medium: pane and page |
+| Table, board and calendar switcher | 3 presses through Filter | Open one, then page arrows | Drag it, one by one | By day, or in the table | Add up by hand | One column or day at once | Highest: three layouts |
+| List with summary figures on top | 1 press on the sum | Open one, then page arrows | 2 presses, or all at once | Sort, with totals at the foot | On the page, no press | Figures scroll, rows start lower | Medium: sums must be right |
+| Sections by status | Counted per section, or Filter | Open one, then page arrows | 1 press, one by one | Sorts inside a section only | Add up inside a section | Jump line, one button per row | Medium: rows move between sections |
 
 ## Options
 

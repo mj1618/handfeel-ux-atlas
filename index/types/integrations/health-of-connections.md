@@ -4,7 +4,7 @@
 One row per connection: working or not, what waits, and the button that repairs it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that exchange records with other systems by themselves, day and night.
 - Avoid when: There is one connection only, or data moves only when somebody presses a button.
@@ -90,4 +90,14 @@ Each row is a card: name and account with the menu at the right edge, then state
 - [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
 - [Cards with actions](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+- Alternative to [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
+
+## Tested by agents, not by people
+
+- Feel: Calm. The one thing that needs a person is on top, with the money it holds up and one button.
+- Reached 6 of 12 goals, 1.3 presses on average, ease 4 of 7
+- Easy: Knowing what stopped, since when and what waits; Repairing it in three presses, with the waiting invoices sent
+- Hard: A row that says Working can still hide a sale that came out wrong
+- Still open: Add a connection shows a message in the demo and does not open the directory
+- Verdict: ship

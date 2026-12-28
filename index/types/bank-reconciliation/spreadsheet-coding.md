@@ -4,12 +4,12 @@
 Bank lines as a spreadsheet: type an account once and fill it down.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers with many small payments that have no bill
 - Avoid when: Lines mostly belong to invoices and bills, or the person does this once a month
 - Gains: By far the fastest for lines that repeat; Eighteen lines on a screen, and hands stay on the keys; Rules are made from work already done
-- Costs: No room for proof or for matching documents; A wrong fill spreads quickly; A good grid is a lot of work, and a phone needs another form
+- Costs: No matching of documents, and no balance: coded is not yet proved; A wrong fill spreads quickly; A good grid is a lot of work, and a phone needs another form
 - Seen in: Xero cash coding
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/spreadsheet-coding.html (add `?state=filled-down`, `?state=rule-offered`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding-phone.jpg)
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Every fill is one step to undo, up to 50 steps
 - Two or more cells selected: the bar shows how many and their sum
 - A name that is not an account is not taken: the list says so and the cell stays open
+- After a button that disappears, an offer or Reconcile, the focus goes back to the marked cell, so keys go on working
 
 ## States
 
@@ -61,11 +62,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Cmd or Ctrl + D: fill down
 - Cmd or Ctrl + C, V, Z: copy, paste, undo
 - Delete: empty the selected cells
-- Tab outside editing: leave the grid
+- Tab outside editing: the next field of the line, account, tax, note. From the note it leaves the grid; with Shift the other way
 
 ## On a phone
 
-No grid. One entry per payee with the number of lines, the sum and one account field that codes them all. The lines open below. The bar with the offer and the button stays at the bottom.
+No grid. One entry per payee with the number of lines, the sum and one account field that codes them all. The lines open below. A choice changes only its own field; the list is not drawn again, so letters typed ahead are not lost. The bar with the offer and the button stays at the bottom.
 
 ## Accessibility
 
@@ -92,3 +93,12 @@ No grid. One entry per payee with the number of lines, the sum and one account f
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 - Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+
+## Tested by agents, not by people
+
+- Feel: Very fast once your hands are on the keys. It codes; it does not match invoices or show that the month balances.
+- Reached 6 of 10 goals, 5.9 presses on average, ease 5.1 of 7
+- Easy: Eleven fuel lines took one account and one press on "Fill all 10"; Typing three letters and Enter was enough to find an account; On a phone one field codes all lines of a payee
+- Hard: The school payment is not here at all: lines with documents are only counted in the head; It ends with "Every line is coded" and no balance
+- Still open: Needs a second place for lines that match documents, and for the balance; "Reconcile 17 lines" can be read as proof, but the balance is not checked here
+- Verdict: ship-with-caveats

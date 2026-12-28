@@ -4,7 +4,7 @@
 Folders on the left, the files of the open folder in a table on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing
 - Avoid when: Most visits are to fetch one file somebody worked on this week. Then open with recent files and a search
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Large folders load 100 rows, then more while scrolling. Select all means every file in the folder, also the ones that are not loaded.
 - Rights: in a folder you may only look at, the actions for changing are missing, one line says who can change it, and dropping a file there says why it did not work.
 - Sorting is kept when you go to another folder. The selection is not.
+- The folder list in Move keeps its height while you type, so the field does not jump.
 
 ## States
 
@@ -71,7 +72,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The tree goes; the path and the folder rows do its work. Each file is two lines: name, then change and size. Details open as a sheet from the bottom. The menu with three dots holds everything that dragging does on a desk, and the bar for several uses icons.
+The tree goes; the path and the folder rows do its work, and Trash becomes a button beside Upload. Each file is two lines: name, then change and size. Details open as a sheet from the bottom. The menu with three dots holds everything that dragging does on a desk, and the bar for several uses icons.
 
 ## Accessibility
 
@@ -104,3 +105,12 @@ The tree goes; the path and the folder rows do its work. Each file is two lines:
 - Alternative to [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md): Rows of whole pictures, as large as you like. Press one to see it big.
 - Alternative to [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md) in File viewers, galleries and players: Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
+
+## Tested by agents, not by people
+
+- Feel: Like the files on a computer. Heavy jobs are quick; finding one file depends on how well it was filed.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.8 of 7
+- Easy: Moving three files at once, with Undo; Seeing where a file is used before deleting it; Trash is always in the tree, or one button on a phone
+- Hard: Finding a file when you do not know its folder: the search starts in the open folder; The picture in the details panel is small
+- Still open: On a wide screen a picture can only be seen about 280 px wide.
+- Verdict: ship

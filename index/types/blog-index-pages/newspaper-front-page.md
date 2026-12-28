@@ -42,9 +42,9 @@ Rebuild it with the product's own components.
 - Live is the only coloured label. It goes when nothing was added for six hours.
 - The page does not reorder itself while somebody reads. New live entries appear when the page is opened again.
 - Titles are broken evenly over their lines and are never cut. For the lead, an editor writes a short one of up to 60 characters.
-- Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
+- Dates: Today, Yesterday, then "22 Dec". Posts from another year get the year too: "5 Sep 2025". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; a plural finds the singular ("taxes" finds "tax"). Posts with every word are shown, hits in the title first, then the newest. When no post has them all, those with the most of them are shown under "13 posts match part of “late payment”", never an empty page. The layout returns when the box is empty.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
 ## States
@@ -53,7 +53,7 @@ Rebuild it with the product's own components.
 - Breaking: Live, "Updated 2:40 pm", three entries, a title at 44 px
 - Quiet day: "Nothing new today. The last post is from Sunday." and two equal stories
 - Phone order: what the editor sees, with the place of each story on a phone as a number
-- Nothing found: "Nothing about “parking fines”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
+- Nothing found, when not one of the words is in any post: "Nothing about “dividends”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
 ## Keyboard
@@ -101,8 +101,8 @@ One column in the order the editor has set, not column by column: lead, How to g
 ## Tested by agents, not by people
 
 - Feel: Lively and ranked. The eye knows where to start.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
-- Easy: The top story was also today's: one press; Eleven titles on a screen of 1280 by 900, with a clear first, second and third; On a phone the order still makes sense, because it is set and not column by column
-- Hard: The past is only reachable by search or topic; Three sizes compete for attention when somebody only wants the newest
-- Still open: Only the default day was used for the goals; the live and quiet templates were opened and looked at
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: The top story was also today’s: one press; In brief shows short posts with their minutes on the first screen of a desk; A topic opens as a plain list, quick to read down
+- Hard: The past is only reachable by search or topic; Three sizes compete for attention when somebody only wants a list
+- Still open: Only the normal day was used for the goals; the live and quiet templates were opened and looked at
 - Verdict: ship

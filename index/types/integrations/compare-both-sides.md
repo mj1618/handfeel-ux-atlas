@@ -4,7 +4,7 @@
 Put both systems side by side and see which records are missing or different.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Money, stock and orders kept in two systems that must agree, above all before closing a month.
 - Avoid when: One side is only a copy that can be made again, or the other system cannot be read back.
@@ -89,3 +89,12 @@ The two columns stay side by side, because that is the point. Each record takes 
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+
+## Tested by agents, not by people
+
+- Feel: Like checking two lists with a ruler. The gaps show themselves.
+- Reached 6 of 12 goals, 0.8 presses on average, ease 3.7 of 7
+- Easy: Finding a wrong amount that no error reported; Repairing it where it is seen
+- Hard: Many equal-looking rows when hundreds differ; Does not say why records are missing
+- Still open: Seven differences were tested. There is no demo of hundreds
+- Verdict: ship

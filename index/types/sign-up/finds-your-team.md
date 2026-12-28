@@ -3,7 +3,7 @@
 
 After you confirm your work email, it lists the teams you can join.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Work products where several people from one company sign up on their own
@@ -91,13 +91,14 @@ One column. The button for a new workspace goes under its text too. Buttons go u
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md): Shows who invited you and to what. You only choose a password.
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
 - Alternative to [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
 
 ## Tested by agents, not by people
 
 - Feel: The code slows you down for a moment. Then the list answers what other sign-ups never ask: is my team here?
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.6 of 7
+- Reached 14 of 14 goals, 3.3 presses on average, ease 6.6 of 7
 - Easy: Accept, Join and Ask to join say how you get in; New and returning people do the same thing; A new name that resembles an existing team is pointed out
 - Hard: Nothing to see until the code has arrived; On a phone the button for a new workspace is below three teams
 - Verdict: ship

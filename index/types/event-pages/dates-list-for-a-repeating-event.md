@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. “Get ticket” opens the choice right under that row. The other rows stay visible
 3. They choose, press “Continue, $190”, fill in name and email and pay
 4. The row says “You are going” with the number of tickets, and its button is “Show ticket” or “Show tickets”
-5. Under the ticket they can move to another date for free, or cancel for a refund
+5. Under the ticket they can buy more, move to another date for free, or cancel for a refund. “Buy more tickets” opens the row again with “You have 1 x Day ticket. What you buy now is added.”
 6. Sold out: “Join wait list” in the same place, then “You are number 7” and “Leave the list”
 7. Not yet on sale: “Remind me”, which turns into “Reminder on”
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - Times are local to the city of the row
 - When most dates are full, a line above the list names the next one with places
 - A cancelled date stays, struck through, until its day has passed, because people with a ticket look for it
-- Moving keeps the order number and offers only dates with enough places. Undo is in the message
+- Moving takes all tickets of the order along, keeps the order number and offers only dates with enough places. Undo is in the message
 - The filter for places also keeps the dates you are going to or waiting for
 - Each row has an address of its own, which opens the page with that row open
 
@@ -100,8 +100,8 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 ## Tested by agents, not by people
 
 - Feel: Like a timetable: find your town, press its button. The why comes last.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
-- Easy: Days, towns and places left compare at a glance; The choice opens in the row, and the other dates stay in sight; A ticket moves to another date from the same window
-- Hard: The programme is below all eight dates: 1,339 px down at 1280, 2,001 px on a phone; One press more than the page with a single date
-- Still open: Somebody who has a ticket for a date cannot add another one to it from the page
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: Days, towns and places left compare at a glance; A full date is no dead end: the wait list is in its row, and the next date with places is named above; A ticket moves to another date from the same window
+- Hard: The programme is below all eight dates: 1,454 px down at 1280, 2,136 px on a phone; One press more than the page with a single date
+- Still open: Several tickets for one date can only be cancelled or moved together
 - Verdict: ship

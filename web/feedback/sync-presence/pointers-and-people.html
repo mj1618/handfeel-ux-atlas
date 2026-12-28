@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live cursors on a floor plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  body { background: var(--surface); height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 480px; }
+  .p1 { --c: var(--c1); } .p2 { --c: var(--c2); } .p3 { --c: var(--c3); } .p4 { --c: var(--c4); } .p5 { --c: var(--c5); } .p6 { --c: var(--c6); } .p1, .p2, .p3, .p4, .p5, .p6 { --ink: color-mix(in oklab, var(--c) 66%, var(--text)); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); } .bar h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .faces { display: flex; align-items: center; gap: 4px; } .f { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--c); border-radius: 50%; background: none; cursor: pointer; } .f:hover { box-shadow: 0 0 0 1px var(--c); } .f[aria-pressed="true"] { background: var(--c); } .f.is-idle { border: 2px dashed var(--line-field); } .f.is-idle .ui-avatar { background: var(--surface-2); color: var(--text-muted); }
+  .stage { position: relative; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; cursor: default; } .stage.is-panning { cursor: grabbing; }
+  .world { position: absolute; left: 0; top: 0; width: 1120px; height: 660px; transform-origin: 0 0; } .world > svg { position: absolute; inset: 0; } .wall { fill: var(--surface); stroke: var(--text); stroke-width: 5; } .inner { fill: none; stroke: var(--text); stroke-width: 4; } .gap { stroke: var(--surface); stroke-width: 7; } .glass { stroke: var(--accent); stroke-width: 3; } .world text { fill: var(--text-muted); font: 500 14px var(--font-ui); }
+  .it { position: absolute; display: grid; place-items: center; padding: 2px 6px; border: 1.5px solid var(--line-field); border-radius: 4px; background: var(--surface-2); color: var(--text); font: 500 15px/18px var(--font-ui); cursor: grab; touch-action: none; } .it:hover { border-color: var(--text); } .it.is-mine { cursor: grabbing; border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); } .it.is-held { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); cursor: not-allowed; }
+  .over { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .cur { position: absolute; left: 0; top: 0; will-change: transform; } .cur[hidden], .edge[hidden] { display: none; } .cur svg { display: block; width: 20px; height: 22px; fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; } .cur b { position: absolute; left: 14px; top: 18px; padding: 1px 7px; border-radius: 4px 10px 10px 10px; background: var(--ink); color: var(--surface); font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: 18px; white-space: nowrap; } .cur b[hidden] { display: none; }
+  .cur.is-idle svg { fill: var(--surface); stroke: var(--text-muted); } .cur.is-idle b { background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 1px var(--line-field); }
+  .say { position: absolute; left: 14px; top: 18px; width: max-content; max-width: 220px; padding: 6px 10px; border-radius: 4px 14px 14px 14px; background: var(--ink, var(--accent)); color: var(--surface); font-size: var(--fs-14); line-height: 20px; } .cur:has(.say) b { display: none; }
+  .me { position: absolute; left: 0; top: 0; pointer-events: auto; } .me .say { background: var(--primary); color: var(--on-primary); } .me input { width: 200px; height: 36px; padding: 0 12px; border: 0; border-radius: 4px 18px 18px 18px; background: var(--primary); color: var(--on-primary); font: inherit; outline: 2px solid var(--surface); box-shadow: var(--shadow); } .me input::placeholder { color: inherit; opacity: .85; }
+  .edge { position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; display: grid; place-items: center; } .edge .ui-avatar { box-shadow: 0 0 0 2px var(--c); background: color-mix(in oklab, var(--c) 16%, var(--surface)); } .edge i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -5px 0 0 -4px; border: 5px solid transparent; border-left: 7px solid var(--c); border-right: 0; transform: rotate(var(--a)) translateX(21px); }
+  .lead { position: absolute; inset: 0; pointer-events: none; border: 3px solid var(--ink); } .lead[hidden] { display: none; } .lead div { position: absolute; top: 0; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: var(--sp-3); padding: 4px 6px 6px 14px; border-radius: 0 0 var(--r-md) var(--r-md); background: var(--ink); color: var(--surface); white-space: nowrap; pointer-events: auto; } .lead .ui-btn { background: transparent; border-color: currentColor; color: inherit; }
+  .tools { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; gap: var(--sp-2); pointer-events: none; } .tools > * { pointer-events: auto; } .tools .ui-btn { background: var(--surface); }
+  .cut { position: absolute; left: 50%; top: 12px; translate: -50% 0; width: min(520px, calc(100% - 24px)); background: var(--surface) !important; } .cut[hidden] { display: none; }
+  .try { padding: 10px var(--sp-5); border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .bar { padding: 0 var(--sp-3); gap: var(--sp-2); } .bar h1 { font-size: var(--fs-14); } .f { width: 44px; height: 44px; } .faces { gap: 0; } .f + .f { margin-left: -6px; } .f { border: 0; } .f .ui-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--c); } .f[aria-pressed="true"] { background: none; } .f.is-idle { border: 0; } .f.is-idle .ui-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); } .try { padding: 8px var(--sp-3); } .try .on-wide { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Floor plan, Geelong store</h1><div class="faces" id="faces" role="group" aria-label="Here now. Press to follow"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="eye" aria-pressed="false" aria-label="Hide pointers" data-ui-tip="Hide pointers"><i data-ui-icon="eye"></i></button></header>
+<main class="stage" id="stage" aria-label="Floor plan">
+  <div class="world" id="world"><svg viewBox="0 0 1120 660" aria-hidden="true"><path class="wall" d="M40 40H1080V620H40Z"/><path class="inner" d="M790 40V160M790 210V250H1080"/><path class="gap" d="M130 620H250"/><path class="glass" d="M320 620H760"/><text x="150" y="646">Entrance</text><text x="490" y="646">Front window</text><text x="900" y="236">Stock room</text><text x="380" y="30">Back wall, 8.4 m</text></svg></div>
+  <div class="over" id="over"></div>
+  <div class="lead" id="lead" hidden><div><span id="lead-t"></span><button class="ui-btn ui-btn--sm" type="button" id="stop">Stop</button></div></div>
+  <div class="ui-alert ui-alert--warn cut" id="cut" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">Not live since 2:41 pm</p><p>You cannot see the others now. Your own changes are kept.</p></div></div>
+  <div class="tools"><span class="ui-btn-group" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--icon" type="button" id="out" aria-label="Smaller"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" type="button" id="in" aria-label="Larger"><i data-ui-icon="plus"></i></button><button class="ui-btn" type="button" id="fit">Fit</button></span><button class="ui-btn" type="button" id="speak"><i data-ui-icon="chat"></i>Say something<kbd class="ui-kbd">/</kbd></button></div>
+</main>
+<div class="try"><span id="try-l">Try it. People here:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="crowd"><button type="button" data-value="3" aria-pressed="true">3</button><button type="button" data-value="9" aria-pressed="false">9</button></span><span class="on-wide">Press a face to follow. Drag the furniture.</span></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const W = 1120, H = 660, stage = $('#stage'), world = $('#world'), over = $('#over'), calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const ITEMS = () => ({ a: ['Shelving A', 90, 56, 200, 46], b: ['Shelving B', 310, 56, 200, 46], c: ['Shelving C', 530, 56, 200, 46], fit: ['Fitting rooms', 56, 220, 100, 160], table: ['Display table', 290, 250, 160, 90], sale: ['Sale table', 540, 330, 130, 90], counter: ['Counter', 810, 400, 210, 60], gift: ['Gift cards', 880, 520, 110, 50], poster: ['Poster stand', 190, 480, 110, 50], stock: ['Stock shelves', 830, 66, 210, 50] });
+/* What each colleague does: go there, wait, sometimes carry something along. */
+const WALK = {
+  priya: [[645, 402, 900], [645, 262, 1500, 'sale'], [420, 210, 700], [410, 324, 1600], [645, 262, 700], [645, 402, 2200, 'sale'], [700, 480, 900]],
+  malik: [[960, 478, 1500], [870, 330, 1100], [968, 560, 700], [768, 560, 2000, 'gift'], [860, 478, 900], [768, 560, 500], [968, 560, 1200, 'gift']],
+  emma: [[250, 170, 1700], [190, 120, 900], [410, 150, 1500], [480, 540, 1000], [280, 520, 700], [435, 520, 1900, 'poster'], [280, 520, 1100, 'poster']],
+  will: [[640, 130, 1800], [720, 200, 2400]], jonas: [[100, 430, 2600], [200, 400, 1800]], aiko: [[950, 160, 2000], [890, 190, 2600]], tom: [[560, 560, 2300], [450, 580, 1500]], rosa: [[1010, 330, 2200], [960, 300, 2000]], omar: [[330, 420, 2500], [280, 390, 2100]],
+};
+let items, folk = [], live = true, hidden = false, follow = null, view = { x: 0, y: 0, k: 1 }, aim = null, me = { x: 560, y: 300, on: false }, drag = null, pan = null;
+const fingers = new Map(), S = () => stage.getBoundingClientRect(), toScreen = (x, y) => [x * view.k + view.x, y * view.k + view.y], toWorld = (x, y) => [(x - view.x) / view.k, (y - view.y) / view.k];
+
+/* ---------- Plan ---------- */
+function drawItems() {
+  $$('.it').forEach((x) => x.remove()); items = {};
+  for (const [id, [name, x, y, w, h]] of Object.entries(ITEMS())) { const el = document.createElement('button'); el.type = 'button'; el.className = 'it'; el.dataset.id = id; el.textContent = name; el.style.width = `${w}px`; el.style.height = `${h}px`; world.append(el); items[id] = { id, name, x, y, w, h, el, by: null }; place(items[id]); }
+}
+function place(t) { t.el.style.left = `${t.x}px`; t.el.style.top = `${t.y}px`; }
+function hold(t, by) { t.by = by; t.el.className = `it ${by === 'me' ? 'is-mine' : by ? `is-held p${PEOPLE[by][1]}` : ''}`; t.el.setAttribute('aria-label', by && by !== 'me' ? `${t.name}, ${first(by)} is moving it` : t.name); }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), move = (t, x, y) => { t.x = clamp(x, 44, 1076 - t.w); t.y = clamp(y, 44, 616 - t.h); place(t); };
+function drawView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; }
+function fit() { const s = S(), k = Math.min(s.width / W, s.height / H), small = s.width < 640; view.k = small ? Math.max(k, .8) : k; view.x = small ? s.width / 2 - 330 * view.k : (s.width - W * view.k) / 2; view.y = small ? Math.max(12, (s.height - H * view.k) / 2) : (s.height - H * view.k) / 2; aim = null; drawView(); }
+function zoom(f, cx, cy) { const s = S(); cx ??= s.width / 2; cy ??= s.height / 2; const k = clamp(view.k * f, .4, 2.5), r = k / view.k; view.x = cx - (cx - view.x) * r; view.y = cy - (cy - view.y) * r; view.k = k; aim = null; drawView(); }
+const keep = (v, room, size) => (size + 96 <= room ? (room - size) / 2 : clamp(v, room - size - 48, 48)); // no empty space beyond the walls
+const centreOn = (x, y, k = view.k) => { const s = S(); return { x: keep(s.width / 2 - x * k, s.width, W * k), y: keep(s.height / 2 - y * k, s.height, H * k), k }; };
+
+/* ---------- People ---------- */
+const ARROW = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2l15 8.200-6.700 1.700-3.200 6.400z"/></svg>';
+function people(ids, idle = []) {
+  folk.forEach((p) => { if (p.has) hold(items[p.has], null); p.el.remove(); p.edge.remove(); });
+  folk = ids.map((id, i) => {
+    const [x, y] = WALK[id][0], n = PEOPLE[id][1]; over.insertAdjacentHTML('beforeend', `<div class="cur p${n} ${idle.includes(id) ? 'is-idle' : ''}" aria-hidden="true">${ARROW}<b>${first(id)}${idle.includes(id) ? ', idle 4 min' : ''}</b></div>`); const el = over.lastElementChild;
+    over.insertAdjacentHTML('beforeend', `<button class="edge p${n}" type="button" hidden aria-label="Go to ${first(id)}">${face(id)}<i></i></button>`); const edge = over.lastElementChild;
+    edge.onclick = () => { unfollow(); aim = centreOn(p.x, p.y); };
+    const p = { id, x, y, i: 0, from: [x, y], t: 0, rest: 500 + i * 700, el, edge, idle: idle.includes(id), still: 0, has: null }; return p;
+  });
+  $('#faces').innerHTML = folk.slice(0, S().width < 640 ? 3 : 5).map((p) => `<button class="f p${PEOPLE[p.id][1]} ${p.idle ? 'is-idle' : ''}" type="button" data-id="${p.id}" aria-pressed="false" aria-label="Follow ${full(p.id)}${p.idle ? ', idle' : ''}" data-ui-tip="${full(p.id)}${p.idle ? ', idle for 4 min' : ''}">${face(p.id, 'md')}</button>`).join('') + (folk.length > (S().width < 640 ? 3 : 5) ? `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="rest" data-ui-align="end" aria-label="${folk.length - (S().width < 640 ? 3 : 5)} more people">+${folk.length - (S().width < 640 ? 3 : 5)}</button>` : '');
+  $('#rest')?.remove(); if (folk.length > 5 || (S().width < 640 && folk.length > 3)) { document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="rest" popover><div class="ui-menu__label">Follow</div>${folk.slice(S().width < 640 ? 3 : 5).map((p) => `<button class="ui-menu__item" data-id="${p.id}">${face(p.id)}<span>${full(p.id)}</span></button>`).join('')}</div>`); $('#rest').onclick = (e) => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) start(id); }; }
+}
+function step(p, dt) {
+  if (p.idle) return; if (p.rest > 0) { p.rest -= dt; p.still += dt; if (p.rest <= 0) { p.i = (p.i + 1) % WALK[p.id].length; const thing = WALK[p.id][p.i][3]; p.from = [p.x, p.y]; p.t = 0; if (thing && !items[thing].by && Math.hypot(items[thing].x + items[thing].w / 2 - p.x, items[thing].y + items[thing].h / 2 - p.y) < 60) { p.has = thing; hold(items[thing], p.id); p.off = [items[thing].x - p.x, items[thing].y - p.y]; } } return; }
+  const [x, y, rest] = WALK[p.id][p.i], far = Math.hypot(x - p.from[0], y - p.from[1]) || 1; p.still = 0; p.t = Math.min(1, p.t + dt / (far * (p.has ? 6.500 : 3.800) + 250)); const e = p.t < .5 ? 4 * p.t ** 3 : 1 - (-2 * p.t + 2) ** 3 / 2, bow = Math.sin(e * Math.PI) * far * .07;
+  p.x = p.from[0] + (x - p.from[0]) * e + ((y - p.from[1]) / far) * bow; p.y = p.from[1] + (y - p.from[1]) * e - ((x - p.from[0]) / far) * bow;
+  if (p.has) move(items[p.has], p.x + p.off[0], p.y + p.off[1]);
+  if (p.t >= 1) { p.rest = rest; if (p.has) { hold(items[p.has], null); p.has = null; } }
+}
+function paint() {
+  const s = S(), [mx, my] = toScreen(me.x, me.y), few = folk.length <= 4, taken = [];
+  for (const p of folk) {
+    const [x, y] = toScreen(p.x, p.y), out = x < 0 || y < 0 || x > s.width - 8 || y > s.height - 8, see = live && !hidden;
+    p.el.hidden = !see || out; p.edge.hidden = !see || !out || p.id === follow; p.el.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
+    /* Names step aside: never under your own pointer, and in a crowd only for those who move or are close to you. */
+    const near = me.on && Math.hypot(x + 34 - mx, y + 26 - my), label = $('b', p.el); label.hidden = (me.on && near < 34) || (!few && p.still > 2000 && !(me.on && near < 130) && p.id !== follow);
+    if (out) { const ex = clamp(x, 34, s.width - 34); let ey = clamp(y, 34, s.height - 84); while (taken.some(([a, b]) => Math.abs(a - ex) < 34 && Math.abs(b - ey) < 34) && ey < s.height - 84) ey += 6; taken.push([ex, ey]); p.edge.style.transform = `translate(${ex - 22}px, ${ey - 22}px)`; p.edge.style.setProperty('--a', `${Math.atan2(y - ey, x - ex)}rad`); }
+  }
+  const mine = $('.me', over); if (mine) mine.style.transform = `translate(${mx}px, ${my}px)`;
+}
+/* ---------- Following: your view goes where theirs goes. It changes nothing for them. ---------- */
+function start(id) {
+  if (follow === id) { unfollow(); return; } follow = id; $$('.f').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id)); $('#lead').hidden = false; $('#lead').className = `lead p${PEOPLE[id][1]}`; $('#lead-t').textContent = `Following ${first(id)}`; ui.say(`Following ${first(id)}. Escape stops`);
+}
+function unfollow() { if (!follow) return; const had = $('#lead').contains(document.activeElement), id = follow; follow = null; aim = null; $('#lead').hidden = true; $$('.f').forEach((b) => b.setAttribute('aria-pressed', 'false')); if (had) ($(`.f[data-id="${id}"]`) ?? $('#fit')).focus(); ui.say('Stopped following'); }
+$('#faces').onclick = (e) => { const id = e.target.closest('.f')?.dataset.id; if (id) start(id); };
+$('#stop').onclick = unfollow;
+let last = 0, slow = 0;
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(60, now - last); last = now; if (!items || (window.hf && hf.paused)) return;
+  if (live) folk.forEach((p) => step(p, dt));
+  if (calmMotion.matches) { slow += dt; if (slow < 1000) return; slow = 0; } // no gliding: one new picture a second
+  const p = follow && folk.find((f) => f.id === follow), to = p ? centreOn(p.x, p.y, Math.max(1.150, S().width < 640 ? 1 : 1.250)) : aim;
+  if (to) { const r = calmMotion.matches ? 1 : 1 - .994 ** dt; for (const k of ['x', 'y', 'k']) view[k] += (to[k] - view[k]) * r; if (!p && Math.abs(to.x - view.x) + Math.abs(to.y - view.y) < .5) aim = null; drawView(); }
+  paint();
+}
+requestAnimationFrame(frame);
+
+/* ---------- Your own hands ---------- */
+stage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.tools, .lead div, .edge, .me, .cut') || e.button) return; const s = S(), at = [e.clientX - s.left, e.clientY - s.top]; fingers.set(e.pointerId, at); [me.x, me.y] = toWorld(...at); unfollow(); aim = null;
+  const t = items[e.target.closest('.it')?.dataset.id]; stage.setPointerCapture(e.pointerId);
+  if (t && t.by && t.by !== 'me') { ui.toast(`${first(t.by)} is moving the ${t.name.toLowerCase()} right now`, { replace: true, ms: 3000 }); return; }
+  if (t) { hold(t, 'me'); drag = { t, dx: t.x - me.x, dy: t.y - me.y }; t.el.focus({ preventScroll: true }); } else { pan = [at[0] - view.x, at[1] - view.y]; stage.classList.add('is-panning'); }
+});
+stage.addEventListener('pointermove', (e) => {
+  const s = S(), at = [e.clientX - s.left, e.clientY - s.top]; me.on = e.pointerType === 'mouse';
+  if (fingers.size === 2 && fingers.has(e.pointerId)) { const other = [...fingers].find(([id]) => id !== e.pointerId)[1], was = fingers.get(e.pointerId), d = (a) => Math.hypot(a[0] - other[0], a[1] - other[1]); if (drag) { hold(drag.t, null); drag = null; } pan = null; zoom(d(at) / (d(was) || 1), other[0], other[1]); fingers.set(e.pointerId, at); return; }
+  if (!$('.me input')) [me.x, me.y] = toWorld(...at); if (drag) move(drag.t, me.x + drag.dx, me.y + drag.dy); else if (pan && fingers.has(e.pointerId)) { view.x = at[0] - pan[0]; view.y = at[1] - pan[1]; drawView(); }
+});
+const lift = (e) => { fingers.delete(e.pointerId); if (drag) { hold(drag.t, null); drag = null; } pan = null; stage.classList.remove('is-panning'); }; stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift); stage.addEventListener('pointerleave', () => { me.on = false; });
+stage.addEventListener('wheel', (e) => { e.preventDefault(); unfollow(); const s = S(); if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY / 200), e.clientX - s.left, e.clientY - s.top); else { view.x -= e.deltaX; view.y -= e.deltaY; aim = null; drawView(); } }, { passive: false });
+$('#in').onclick = () => { unfollow(); zoom(1.250); }; $('#out').onclick = () => { unfollow(); zoom(.8); }; $('#fit').onclick = () => { unfollow(); fit(); };
+$('#eye').onclick = () => { setHidden(!hidden); }; function setHidden(v) { hidden = v; const b = $('#eye'), t = v ? 'Show pointers' : 'Hide pointers'; b.setAttribute('aria-pressed', v); b.setAttribute('aria-label', t); b.dataset.uiTip = t; b.innerHTML = ui.icon(v ? 'eye-off' : 'eye'); ui.say(v ? 'Pointers hidden for you' : 'Pointers shown'); }
+world.addEventListener('keydown', (e) => {
+  const t = items[e.target.dataset?.id], d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!t || !d) return; e.preventDefault(); if (t.by) { ui.say(`${first(t.by)} is moving it`); return; }
+  const n = e.shiftKey ? 40 : 10; move(t, t.x + d[0] * n, t.y + d[1] * n); [me.x, me.y] = [t.x + t.w / 2, t.y + t.h / 2]; ui.say(`${t.name} moved`);
+});
+/* ---------- A few words at the pointer. They fade and are kept nowhere. ---------- */
+function bubble(p, text) { $('.say', p.el)?.remove(); const b = document.createElement('div'); b.className = 'say'; b.textContent = text; p.el.append(b); ui.say(`${first(p.id)}: ${text}`); later(() => b.remove(), 5000); }
+function speak() {
+  $('.me', over)?.remove(); const s = S(); let [x, y] = toScreen(me.x, me.y); if (!me.on || x < 0 || y < 0 || x > s.width - 230 || y > s.height - 110) [me.x, me.y] = toWorld(clamp(x, 20, s.width - 230), clamp(y, 60, s.height - 120));
+  over.insertAdjacentHTML('beforeend', '<div class="me"><input maxlength="60" aria-label="Say something. It fades after 5 seconds" placeholder="Say something" autocomplete="off"></div>'); const box = over.lastElementChild, i = $('input', box); paint(); i.focus({ preventScroll: true });
+  i.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape') { box.remove(); $('#speak').focus(); } if (e.key === 'Enter') e.preventDefault(); /* or it presses the button that gets the focus */ if (e.key === 'Enter' && i.value.trim()) { const text = i.value.trim(); box.innerHTML = `<div class="say">${esc(text)}</div>`; $('#speak').focus(); later(() => box.remove(), 5000); const p = folk.find((f) => !f.idle); if (p && live) later(() => bubble(p, 'Yes, better there'), 1800); } };
+  i.onblur = () => { if (i.isConnected && !i.value.trim()) box.remove(); };
+}
+$('#speak').onclick = speak;
+document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.matches('input, textarea')) { e.preventDefault(); speak(); } if (e.key === 'Escape') unfollow(); });
+addEventListener('resize', () => { if (!follow) fit(); });
+
+const setCrowd = (n) => $$('#crowd button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(n))), THREE = ['priya', 'malik', 'emma'];
+$('#crowd').addEventListener('ui:change', (e) => { unfollow(); people(e.detail.value === '9' ? Object.keys(WALK) : THREE); });
+function fresh(ids, idle) { follow = null; $('#lead').hidden = true; folk.forEach((p) => { p.el.remove(); p.edge.remove(); }); folk = []; drawItems(); live = true; if (hidden) setHidden(false); $('#cut').hidden = true; people(ids, idle); setCrowd(ids.length); fit(); paint(); }
+run({
+  few: () => { fresh(THREE); later(() => bubble(folk[2], 'Can the posters go left?'), 700); },
+  many: () => fresh(Object.keys(WALK)),
+  following: () => { fresh(THREE); start('priya'); },
+  idle: () => fresh(THREE, ['emma']),
+  'pointers-hidden': () => { fresh(THREE); setHidden(true); },
+  'not-live': () => { fresh(THREE); live = false; $('#cut').hidden = false; $('#faces').innerHTML = ''; paint(); },
+});
+</script>
+</body>
+</html>

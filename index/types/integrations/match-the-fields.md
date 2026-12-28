@@ -4,7 +4,7 @@
 Say which field goes where, and see a real record change as you choose.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Connections where every company uses its fields differently, such as orders to invoices.
 - Avoid when: Both sides are fixed: match them yourself and show nothing. For one file, use an import.
@@ -88,3 +88,12 @@ The receiving field comes first as a label, with the select and the value below 
 - [Sample record mapping](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md) in Imports and exports: Check three finished records and fix what is wrong; all rows follow.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+
+## Tested by agents, not by people
+
+- Feel: Like filling in the invoice once, with a real order looking back at you.
+- Reached 2 of 12 goals, 2.5 presses on average, ease 2.3 of 7
+- Easy: Seeing a wrong choice at once on a real order; Finding the one odd order with the test
+- Hard: It takes somebody who knows both systems; On a phone the result is out of sight while choosing
+- Still open: On a phone the finished record is below all fields. One field per step would suit long lists better
+- Verdict: ship-with-caveats

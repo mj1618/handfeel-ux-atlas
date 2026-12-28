@@ -197,6 +197,12 @@ document.addEventListener('ui:state', () => setTimeout(() => {
   if (ui.state === 'wrong-company') type('Loom and Field Fabrics', '940.00', '');
   if (ui.state === 'saved') $('#save').click();
 }));
+/* On a phone the menu is a sheet: a press on the dimmed page closes it and does nothing else */
+let dimmed = false;
+for (const type of ['pointerdown', 'mousedown', 'click']) document.addEventListener(type, (e) => {
+  if (type === 'pointerdown') dimmed = matchMedia('(max-width: 640px)').matches && !!document.querySelector('.ui-menu--sheet:popover-open') && !e.target.closest('.ui-menu--sheet');
+  else if (dimmed && e.detail) { e.preventDefault(); if (type === 'click') { dimmed = false; e.stopPropagation(); } }
+}, true);
 </script>
 </body>
 </html>

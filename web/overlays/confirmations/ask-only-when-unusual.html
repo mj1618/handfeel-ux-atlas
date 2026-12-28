@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm only when unusual</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .page__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .projects { table-layout: fixed; }
+  .projects .c-check { width: 40px; } .projects .c-due { width: 25%; } .projects .c-tasks { width: 116px; } .projects .c-act { width: 56px; }
+  .projects td:last-child { text-align: right; padding-right: 8px; }
+  .projects td[data-m="title"] { padding-block: 7px; }
+  .projects .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .projects td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .projects .also { display: inline; } .ui-table--reflow.projects td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.projects tbody tr { padding-inline: 0; min-height: 68px; }
+    .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
+  /* The bar takes the place of the table's head. On a phone it floats above the thumb. */
+  .list { position: relative; }
+  .list > .ui-bulk { position: absolute; inset: -6px 0 auto; z-index: 3; }
+  .list > .ui-bulk p { margin: 0; flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .list > .ui-bulk { position: fixed; inset: auto 12px 12px; height: auto; min-height: 56px; padding-block: 6px; box-shadow: var(--shadow); } .page { padding-bottom: 88px; } }
+  /* The deleted row keeps its place and says so, so nothing slides under the pointer. */
+  .projects tr.is-gone > td { height: 0; padding: 0; }
+  .gone { display: flex; align-items: center; gap: var(--sp-3); height: var(--was, 52px); padding: 0 var(--sp-3) 0 52px; overflow: hidden; background: var(--bg); color: var(--text-muted); transition: height var(--dur-2) var(--ease-out); }
+  .gone p { margin: 0; min-width: 0; } .gone b { color: var(--text); font-weight: var(--fw-medium); }
+  .gone.is-closing { height: 0; }
+  .ui-table.projects tr.is-back { background: var(--wash-accent); } .projects tr { transition: background-color var(--dur-3); }
+  .projects .ui-error { margin-top: 2px; }
+  .bin .ui-list__row { align-items: flex-start; padding-block: 12px; } .bin .ui-list__end { min-height: 36px; }
+  @container ui-table (max-width: 640px) { .ui-table--reflow.projects tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.projects tr.is-gone > td { display: block; height: auto; } .gone { padding-left: 34px; } }
+  .page__end { display: flex; gap: var(--sp-2); align-items: center; }
+  /* The odd fact and the usual one, side by side: the comparison is the question. */
+  .odd { width: 100%; border-collapse: collapse; table-layout: fixed; border-block: 1px solid var(--line); }
+  .odd th { padding: 10px var(--sp-4) 0 0; text-align: left; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); vertical-align: top; }
+  .odd td { padding: 2px var(--sp-4) 12px 0; vertical-align: top; overflow-wrap: break-word; }
+  .odd th + th, .odd td + td { padding: 10px 0 0 var(--sp-4); border-left: 1px solid var(--line); } .odd td + td { padding-block: 2px 12px; }
+  .odd tr + tr td { border-top: 1px solid var(--line); padding-top: 10px; }
+  .odd b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .odd td + td b { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .odd small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .stays { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); color: var(--text-muted); }
+  .ui-dialog__body > .stays, .ui-dialog__body > .back { margin: 0; } .back { color: var(--text-muted); }
+  .back .ui-link { position: relative; display: inline-block; padding-block: 2px; } @media (max-width: 640px) { .back .ui-link::after { content: ''; position: absolute; inset: -10px 0; } }
+  .rules { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+  .rules li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-4); padding: 10px 0; } .rules li + li { border-top: 1px solid var(--line); }
+  .rules label.ui-choice { flex: 1 1 230px; min-width: 0; } .rules .ui-select { flex: 0 1 190px; min-width: 0; }
+  .replay { margin: 0; } .replay b { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="page__head"><h1 tabindex="-1">Projects</h1><div class="page__end"><button type="button" class="ui-btn" data-ui-dialog="bin">Deleted projects <span class="ui-count" id="binCount"></span></button><button type="button" class="ui-btn ui-btn--icon" id="openRules" data-ui-tip="When to ask" aria-label="When to ask before deleting"><i data-ui-icon="settings"></i></button></div></div>
+  <div class="list">
+  <div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every project"><b data-ui-count></b><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" id="deletePicked">Delete</button></div>
+  <div class="ui-bulk" id="told" hidden></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow projects" data-ui-select="bulk">
+    <thead><tr><th class="c-check is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every project"></th><th class="c-name">Project</th><th class="c-due">Due</th><th class="c-tasks is-num">Tasks</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Head office can delete this project.</p><p>They share it with 14 teams.</p></div>
+<dialog class="ui-dialog ui-dialog--drawer bin" id="bin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Deleted projects</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p>Kept for 30 days with all their tasks.</p><ul class="ui-list ui-list--flush" id="binList"></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-describedby="lead"></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rules"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">When to ask before deleting</h2></div>
+  <div class="ui-dialog__body"><p>Projects are deleted at once and can be restored for 30 days. Ask first only when:</p>
+    <ul class="rules">
+      <li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-on="active"><span>Somebody changed it recently</span></label><span class="ui-select"><select data-limit="active" aria-label="Changed within"><option value="1">In the last day</option><option value="3" selected>In the last 3 days</option><option value="7">In the last 7 days</option><option value="14">In the last 14 days</option></select></span></li>
+      <li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-on="size"><span>It is larger than usual</span></label><span class="ui-select"><select data-limit="size" aria-label="Larger than"><option value="65">Over 65 tasks</option><option value="90" selected>Over 90 tasks</option><option value="180">Over 180 tasks</option><option value="360">Over 360 tasks</option></select></span></li>
+      <li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-on="many"><span>Many are deleted at once</span></label><span class="ui-select"><select data-limit="many" aria-label="More than"><option value="1">More than 1</option><option value="3" selected>More than 3</option><option value="10">More than 10</option></select></span></li>
+    </ul>
+    <p class="replay" id="replay"></p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<script>
+  /* ---- A team's projects. The same list and the same job in every option of this type: delete a project. ---- */
+  const PROJECTS = [
+    { id: 'catalogue', name: 'Autumn catalogue', by: 'Daniel Petrie', due: '30 January', tasks: 67, open: 34, people: 6, files: 3, hours: 118, meeting: { day: '30 December', guests: [] }, quiet: 12, changed: '12 days ago', who: 'Daniel Petrie' },
+    { id: 'brand', name: 'Brand guidelines', by: 'Head office', due: 'No end date', tasks: 208, locked: true },
+    { id: 'survey', name: 'Customer survey', by: 'Bettina Okonkwo', due: '14 March', tasks: 312, open: 78, people: 19, files: 6, hours: 402, meeting: { day: '6 January', guests: ['Thomas Wren'] }, quiet: 9, changed: '9 days ago', who: 'Bettina Okonkwo' },
+    { id: 'app', name: 'Mobile app', by: 'James Fairweather', due: '27 March', tasks: 41, open: 12, people: 8, files: 12, hours: 64, meeting: { day: '5 January', guests: ['Maya Cohen', 'Samir Haddad'] }, quiet: 0, changed: '20 minutes ago', who: 'Lucas Moreau' },
+    { id: 'office', name: 'Office move', by: 'James Fairweather', due: 'No date yet', tasks: 0, open: 0, people: 0, files: 0, hours: 0, quiet: 64, changed: '2 months ago', who: 'James Fairweather' },
+    { id: 'translation', name: 'Translation of the help centre into French, German and Spanish', code: 'help-centre', by: 'Philippa Vandersteen-Achebe', due: '8 May', tasks: 19, open: 9, people: 4, files: 2, hours: 31, meeting: { day: '8 January', guests: [] }, quiet: 23, changed: '3 weeks ago', who: 'Philippa Vandersteen-Achebe' },
+  ];
+  const project = (id) => PROJECTS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  /* A row. A project that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, due, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${due ?? `${/^\d/.test(s.due) ? '<span class="also">Due </span>' : ''}${s.due}<span class="also">, ${count(s.tasks, 'task')}</span>`}</td><td class="is-num">${s.tasks.toLocaleString('en-AU')}</td>
+    <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
+
+  /* ---- Is anything unusual? Three plain checks against what this team has deleted before. ---- */
+  const BEFORE = [[29, 25, 1], [12, 40, 1], [45, 21, 1], [38, 2, 1], [60, 30, 1], [51, 14, 1], [22, 60, 2], [70, 21, 2], [44, 12, 1], [48, 35, 1], [130, 18, 1], [33, 21, 1], [57, 45, 1], [46, 20, 1], [80, 28, 1], [18, 6, 3], [52, 22, 3], [41, 9, 3]]; // tasks, days without a change, how many at once
+  const USUAL = 45, limits = { active: 3, size: 90, many: 3 }, on = { active: true, size: true, many: true };
+  const isActive = (days) => on.active && days < limits.active, isLarge = (tasks) => on.size && tasks > limits.size, isMany = (n) => on.many && n > limits.many;
+  let first = state === 'first', blind = state === 'unchecked';
+  /* The reasons, worst first: somebody is at work in it, it is large, there are many. The question shows two at most; the number is in its title anyway. */
+  function oddities(list) {
+    const out = [], several = list.length > 1, it = several ? 'one of them' : 'it', live = list.filter((s) => isActive(s.quiet)).sort((a, b) => a.quiet - b.quiet), large = list.filter((s) => isLarge(s.tasks)).sort((a, b) => b.tasks - a.tasks);
+    const which = (g) => (several ? `${esc(g[0].name)}${g.length > 1 ? `, and ${g.length - 1} more like it` : ''}. ` : '');
+    if (live.length) out.push({ lead: live[0].quiet ? `Somebody changed ${it} only recently.` : `Somebody worked in ${it} today.`, now: live[0].changed.replace(/^./, (c) => c.toUpperCase()), note: `${which(live)}Last change, by ${esc(live[0].who)}.`, usual: '3 weeks ago' });
+    if (large.length) out.push({ lead: `${several ? 'One of them' : 'It'} is ${large[0].tasks >= USUAL * 3 ? 'much ' : ''}larger than the projects you usually delete.`, now: count(large[0].tasks, 'task'), note: `${which(large)}${large[0].open} still open.`, usual: `About ${USUAL} tasks` });
+    if (isMany(list.length)) out.push({ lead: 'That is more than you usually delete at once.', now: `${list.length} projects`, note: `${count(list.reduce((n, s) => n + s.tasks, 0), 'task')} in all.`, usual: '1 project' });
+    return out;
+  }
+
+  /* ---- The question, only when there is a reason ---- */
+  const box = $('#ask'); let going = [], openedAt = 0, asker = null;
+  const settled = () => performance.now() - openedAt > 400;
+  function ask(ids, by, odd) {
+    const list = ids.map(project), stays = list.some((s) => s.locked), many = ids.length - stays > 1, s = list.find((x) => !x.locked); going = ids; asker = by;
+    const lead = blind ? 'We could not check whether anything is unusual, so we ask.' : first ? 'This is the first project deleted here. Later ones go at once, unless something is unusual.' : odd.length > 2 ? 'Three things are unusual. These two matter most.' : odd.length > 1 ? 'Two things are unusual.' : odd[0].lead;
+    box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${many ? `Delete ${ids.length - stays} projects?` : `Delete ${esc(s.name)}?`}</h2></div>
+      <div class="ui-dialog__body"><p id="lead">${lead}</p>
+      ${odd.length ? `<table class="odd"><thead><tr><th scope="col">${many ? 'This time' : 'This project'}</th><th scope="col">Usually</th></tr></thead><tbody>${odd.slice(0, 2).map((o) => `<tr><td><b>${o.now}</b><small>${o.note}</small></td><td><b>${o.usual}</b></td></tr>`).join('')}</tbody></table>` : ''}
+      ${stays ? `<p class="stays">${ui.icon('lock')}<span>Brand guidelines stays. Only Head office can delete it.</span></p>` : ''}
+      <p class="back">You can restore ${many ? 'them' : 'it'} for 30 days.${blind || first ? '' : ' <button type="button" class="ui-link" id="whyAsk">Change when to ask</button>'}</p></div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>${many ? 'Keep them' : 'Keep the project'}</button><button type="button" class="ui-btn ui-btn--danger" id="go">${many ? `Delete ${ids.length - stays} projects` : 'Delete project'}</button></div>`;
+    box.dataset.uiStrict = ''; ui.open(box, by); openedAt = performance.now();
+    setTimeout(() => delete box.dataset.uiStrict, 500); // the second half of a double-click neither closes it nor answers it
+  }
+  box.addEventListener('mousedown', (e) => { if (!settled()) e.preventDefault(); });
+  /* Every deletion comes through here. No reason to ask: it happens at once. */
+  function wish(ids, by, byKey) {
+    const list = ids.map(project).filter((s) => !s.locked), odd = blind || first ? [] : oddities(list);
+    if (list.length && (blind || first || odd.length)) ask(ids, by, odd); else remove(ids, byKey);
+  }
+
+  /* ---- The checks in settings, in the same words, tried on what was deleted before ---- */
+  function paintRules() {
+    $$('[data-on]').forEach((c) => { $(`[data-limit="${c.dataset.on}"]`).disabled = !c.checked; });
+    const asked = BEFORE.filter(([tasks, quiet, n]) => isActive(quiet) || isLarge(tasks) || isMany(n)).length, none = !Object.values(on).some(Boolean);
+    $('#replay').innerHTML = none ? 'It never asks. Every project is deleted at once.' : first ? 'Nothing has been deleted here yet, so the first one is asked about.' : `The last ${BEFORE.length} projects deleted here: <b>${asked ? `it would have asked about ${asked}` : 'it would not have asked'}</b>.${asked > BEFORE.length / 4 ? ' That is often. People stop reading a question they see every day.' : ''}`;
+  }
+  $('#rules').addEventListener('change', (e) => { const t = e.target; if (t.dataset.on) on[t.dataset.on] = t.checked; if (t.dataset.limit) limits[t.dataset.limit] = +t.value; paintRules(); ui.say($('#replay').textContent); });
+
+  /* ---- Do it, offer undo ---- */
+  const STAY = 10000, GUARD = 400; // how long the line stays, and how long Undo ignores a second press
+  const EARLIER = { id: 'fair', name: 'Trade fair stand', by: 'Bettina Okonkwo', due: 'Finished', tasks: 29 };
+  const bin = [{ s: EARLIER, when: '19 December by Bettina', until: '18 January' }];
+  const rows = $('#rows'), told = $('#told'), bulk = $('#bulk'), rowOf = (id) => $(`tr[data-id="${id}"]`, rows);
+  let failNext = false, clock = 0, busy = false, last = null;
+
+  const live = (s) => cells(s, { pick: true });
+  rows.innerHTML = PROJECTS.map((s) => `<tr data-id="${s.id}">${live(s)}</tr>`).join('');
+
+  /* Lines close together, 10 seconds after the pointer and the focus have left the list. */
+  const inUse = () => $('.list').matches(':hover:not(.by-touch)') || $('.gone', rows)?.closest('table').contains(document.activeElement) && document.activeElement !== document.body || told.contains(document.activeElement);
+  function startClock() { clearTimeout(clock); if ($('.gone', rows)) clock = setTimeout(() => (inUse() || document.hidden ? startClock() : closeLines()), STAY); }
+  async function closeLines() {
+    const lines = $$('.gone', rows); lines.forEach((l) => l.classList.add('is-closing')); told.hidden = true; $('thead').style.visibility = '';
+    await wait(200); lines.forEach((l) => { if (l.isConnected) l.closest('tr').hidden = true; });
+  }
+  document.addEventListener('pointerdown', (e) => $('.list').classList.toggle('by-touch', e.pointerType !== 'mouse'), true);
+  $('.list').addEventListener('pointerleave', startClock);
+
+  function paintBin() {
+    $('#binCount').textContent = bin.filter((b) => !b.back).length;
+    $('#binList').innerHTML = bin.map((b, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(b.s.name)}</span><small>${count(b.s.tasks, 'task')}. Deleted ${b.when}, erased on ${b.until}.</small></span><span class="ui-list__end">${b.back ? '<span class="ui-muted">Back in Projects</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-restore="${i}" aria-label="Restore ${esc(b.s.name)}">Restore</button>`}</span></li>`).join('') || '<li class="ui-muted">Nothing here.</li>';
+  }
+  function paintLine(s) {
+    const tr = rowOf(s.id), was = tr.offsetHeight;
+    tr.className = 'is-gone'; tr.hidden = false; tr.removeAttribute('aria-selected');
+    tr.innerHTML = `<td colspan="5"><div class="gone" style="--was:${was}px"><p class="ui-truncate"><b>${esc(s.name)}</b> deleted</p><button type="button" class="ui-btn ui-btn--sm" data-undo="${s.id}" aria-label="Undo deleting ${esc(s.name)}">Undo</button></div></td>`;
+  }
+  function paintBack(s, error) {
+    const tr = rowOf(s.id); tr.hidden = false; tr.className = 'is-back'; tr.innerHTML = live(s);
+    if (error) $('.ui-two', tr).insertAdjacentHTML('beforeend', `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Not deleted. We could not reach the server.</span></span>`);
+    setTimeout(() => tr.classList.remove('is-back'), 1200);
+  }
+
+  function remove(ids, byKey) {
+    const going = ids.map(project).filter((s) => !s.locked), staying = ids.map(project).filter((s) => s.locked), at = performance.now();
+    if (!going.length) { say2(`${staying[0].name} stays: only Head office can delete it.`); return; }
+    going.forEach((s) => { paintLine(s); bin.unshift({ s, when: 'just now by you', until: '27 January' }); });
+    last = { ids: going.map((s) => s.id), at }; paintBin(); clearPicks();
+    if (ids.length > 1) say2(`<b>${count(going.length, 'project')} deleted.</b>${staying.length ? ' Brand guidelines stays: it is run by Head office.' : ''}`, going.length > 1 ? 'Undo all' : 'Undo');
+    else told.hidden = true;
+    ui.say(`${going.length > 1 ? `${going.length} projects` : going[0].name} deleted. Undo is available.`);
+    if (byKey) $(ids.length > 1 ? '#told .ui-btn' : `[data-undo="${going[0].id}"]`)?.focus();
+    startClock();
+    if (failNext) { failNext = false; wait(900).then(() => { going.forEach((s) => { if (rowOf(s.id).matches('.is-gone')) { drop(s.id); paintBack(s, true); } }); told.hidden = true; $('thead').style.visibility = ''; paintBin(); ui.say(`${going[0].name} was not deleted. We could not reach the server.`); }); }
+  }
+  const drop = (id) => { const i = bin.findIndex((b) => b.s.id === id && !b.back); if (i >= 0) bin.splice(i, 1); };
+  function undo(ids, byKey) {
+    ids.forEach((id) => { if (rowOf(id).matches('.is-gone')) { drop(id); paintBack(project(id)); } });
+    if (!$('.gone', rows)) told.hidden = true;
+    if (told.hidden) $('thead').style.visibility = '';
+    paintBin(); last = null; ui.say(`${ids.length > 1 ? `${ids.length} projects are` : `${project(ids[0]).name} is`} back.`);
+    if (byKey) $('[data-delete]', rowOf(ids[0]))?.focus();
+  }
+  function say2(html, action) {
+    told.innerHTML = `<p>${html}</p>${action ? `<button type="button" class="ui-btn ui-btn--sm" id="undoAll">${ui.icon('undo')}${action}</button>` : ''}`;
+    told.hidden = false; if (innerWidth > 700) $('thead').style.visibility = 'hidden';
+  }
+  function clearPicks() { bulk.hidden = true; $('thead').style.visibility = ''; $$('.ui-check').forEach((c) => { c.checked = c.indeterminate = false; c.closest('tr')?.removeAttribute('aria-selected'); }); }
+
+  document.addEventListener('ui:select', (e) => { if (e.detail.rows.length) told.hidden = true; });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const key = e.detail === 0, fresh = last && performance.now() - last.at < GUARD;
+    if (b.dataset.delete) wish([b.dataset.delete], b, key);
+    else if (b.id === 'go') { if (!settled()) return; first = false; ui.close(box); remove(going, true); }
+    else if (b.id === 'whyAsk') { ui.close(box); ui.open('rules', asker); }
+    else if (b.id === 'openRules') ui.open('rules', b);
+    else if (b.id === 'deletePicked') wish($$('#rows .ui-check:checked').map((c) => c.value), b, key);
+    else if (b.dataset.undo && !fresh) undo([b.dataset.undo], key);
+    else if (b.id === 'undoAll' && !fresh) undo(last?.ids ?? $$('.is-gone', rows).map((r) => r.dataset.id), key);
+    else if (b.dataset.restore) {
+      const it = bin[b.dataset.restore]; it.back = true; paintBin(); $('#bin [data-ui-close]').focus({ focusVisible: false });
+      if (!rowOf(it.s.id)) { PROJECTS.push(it.s); rowOf('translation').insertAdjacentHTML('beforebegin', `<tr data-id="${it.s.id}"></tr>`); }
+      paintBack(it.s); ui.say(`${it.s.name} is back in Projects.`);
+    }
+  });
+  document.addEventListener('mousedown', (e) => { if (last && performance.now() - last.at < GUARD) e.preventDefault(); }); // the second half of a double-click selects no words
+  document.addEventListener('keydown', (e) => { if (last && ui.isKey(e, 'mod+z') && !e.target.matches('input:not([type=checkbox]), textarea')) { e.preventDefault(); undo(last.ids.filter((id) => rowOf(id).matches('.is-gone')), true); } });
+
+  /* ---- States ---- */
+  const binOf = (id) => $(`[data-delete="${id}"]`);
+  function gone(id) { paintLine(project(id)); bin.unshift({ s: project(id), when: 'just now by you', until: '27 January' }); last = { ids: [id], at: -1e4 }; ['pointermove', 'keydown'].forEach((t) => addEventListener(t, startClock, { once: true })); }
+  paintRules();
+  if (state === 'default' || state === 'asks') { gone('catalogue'); wish(['survey'], binOf('survey')); }
+  if (state === 'straight-through') gone('catalogue');
+  if (state === 'active') wish(['app'], binOf('app'));
+  if (state === 'two-reasons') wish(PROJECTS.map((s) => s.id), binOf('app'));
+  if (state === 'first') { bin.length = 0; wish(['catalogue'], binOf('catalogue')); }
+  if (state === 'unchecked') wish(['app'], binOf('app'));
+  if (state === 'limits') ui.open('rules', $('#openRules'));
+  if (state === 'failed') { failNext = true; remove(['catalogue']); }
+  paintBin();
+</script>
+</body>
+</html>

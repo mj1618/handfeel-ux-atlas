@@ -4,12 +4,12 @@
 Build it from parts. The picture and price change with every choice.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts.
 - Avoid when: Up to three simple choices: swatches in a buy box are quicker. Also when you cannot show the choices in a picture.
 - Gains: People see what they will get before paying; Impossible orders cannot be placed, and the reason is clear; A saved design can be sent to whoever decides
-- Costs: A picture or drawing for every part, in every colour; The rules between parts have to be written and kept; Choosing takes minutes, and some give up
+- Costs: A picture or drawing for every part, in every colour; The rules between parts have to be written and kept; Choosing takes minutes, and some give up; A second one that differs a little means changing the parts and adding again
 - Seen in: Oakywood, Mini USA
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/product-configurator.html (add `?state=does-not-go-together`, `?state=saved`, `?state=price-in-detail`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator-phone.jpg)
@@ -23,12 +23,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Starts from a complete, sensible product that could be bought as it is
+1. Starts from a complete, sensible build that could be bought as it is, and says so: "This is the build most people choose"
 2. Each choice changes the picture, the price and the day it is ready at once
 3. Tops show the difference to the current choice: +$120, −$60, or Chosen
 4. A part that cannot be added is greyed out with the reason below it, and a button that makes it possible: "Make it 130 cm and add the drawer, +$120"
 5. "What is in the price" lists every part with its price
 6. Save or send gives a link, and keeps designs to open again
+7. Add to basket keeps the design on the screen. A line below says how many are in the basket, with a link to see them
 
 ## Behaviour
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - While choices clash, the button is off and says so, with "Show me" that goes to the place
 - Width: 110 to 200 cm in steps of 5. A typed number is rounded and a message says so
 - Undo goes back 50 steps. One drag or one typed name is one step
-- Start again can be undone
+- Start again goes back to the plain product and can be undone. The focus goes to Undo
 - The picture always has the same scale, so 200 cm looks wider than 110
 - In a real product: the link holds the design. Changing an opened link never changes the sender's design
 - In a real product: saved automatically on this device, so a reload loses nothing
@@ -92,3 +93,11 @@ The picture stays at the top, about a third of the screen, and the choices scrol
 - [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
 - Alternative to [Build your own box](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/build-your-own-box.md) in Storefront: finding and buying: Choose a box size and fill its places. The price is fixed from the start.
+
+## Tested by agents, not by people
+
+- Feel: Playful and safe: the picture answers every press, and a choice that cannot work explains itself.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 5.2 of 7
+- Easy: The picture, price and day follow each choice at once; Parts that do not go together give the reason and two ways out; Undo and Start again never lose anything
+- Hard: It opens with extras in the price, so somebody who wants the plain one has to take them out or start again; Long to go through on a phone
+- Verdict: ship

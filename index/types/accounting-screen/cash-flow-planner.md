@@ -83,9 +83,12 @@ The line stays on top, small. Under it the weeks follow each other as lists, eac
 - phone: The lowest day and a list per week. Dates are changed in a sheet. See [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - tablet: Three weeks at a time, swiped sideways. Press and hold an entry to drag it.
 - watch: Only a warning: "Short on Fri 15 Jan if nothing changes".
+- Equivalent to [Cash flow forecast](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Equivalent to [13-week cash flow table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
 
 ## Also consider
 
 - [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
 - [Business owner dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
+- Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.

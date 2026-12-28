@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New campaign: checklist setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the email itself: always light, like paper. The same in every option of this type */
+  .mail { --ink: var(--text); --page: var(--surface); container-type: inline-size; max-width: 600px; width: 100%; padding: 0; overflow: hidden; font-size: 16px; line-height: 25px; overflow-wrap: anywhere; }
+  .mail__in { background: var(--surface); color: var(--text); } .mail__in.is-dark { color-scheme: dark; --surface: var(--ink); --text: var(--page); --text-muted: color-mix(in oklab, var(--page) 72%, var(--ink)); --line: color-mix(in oklab, var(--page) 20%, var(--ink)); --surface-2: color-mix(in oklab, var(--page) 12%, var(--ink)); }
+  .mb { position: relative; padding: 10px 40px; } .mb > * { margin: 0; }
+  .mb--logo { padding: 26px 40px 18px; font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; text-align: center; }
+  .mb--picture { padding: 0; } .mb--picture > svg { display: block; width: 100%; height: auto; }
+  .mb--heading { padding-top: 28px; } .mb--heading > div { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .mb--button { padding-block: 16px; } .mb.is-center { text-align: center; }
+  .mail__btn { display: inline-block; padding: 11px 24px; border-radius: 6px; background: var(--text); color: var(--surface); font-weight: 600; text-decoration: none; }
+  .goods { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; padding-block: 12px; } .goods > div > svg { display: block; width: 100%; height: auto; border-radius: 4px; } .goods > div:not(.tools) { min-width: 0; font-size: 14px; line-height: 20px; } .goods b { display: block; margin-top: 8px; font-weight: 600; } .goods s { color: var(--text-muted); }
+  .mb hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+  .mb--footer { margin-top: 20px; padding-block: 20px 26px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--text-muted); text-align: center; } .mb--footer u { color: var(--text); }
+  .nopic { display: grid; place-items: center; min-height: 72px; padding: 14px; border: 1px solid var(--line-field); background: var(--surface-2); color: var(--text); font-size: 14px; line-height: 20px; text-align: center; }
+  @container (max-width: 460px) { .mb { padding-inline: 22px; } .mb--picture { padding: 0; } .mb--heading > div { font-size: 24px; line-height: 30px; } .goods { grid-template-columns: minmax(0, 1fr); gap: 14px; } .goods > div:not(.tools) { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; align-content: center; } .goods > div > svg, .goods .nopic { grid-row: 1 / span 2; } .goods b { margin: 0; align-self: end; } }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 16%, var(--page)); } .p-floor { fill: color-mix(in oklab, var(--c2) 26%, var(--page)); } .p-wood { fill: color-mix(in oklab, var(--c2) 58%, var(--page)); } .p-dark { fill: color-mix(in oklab, var(--ink) 88%, var(--page)); } .p-light { fill: var(--page); } .p-sea { fill: color-mix(in oklab, var(--c1) 62%, var(--page)); } .p-pale { fill: color-mix(in oklab, var(--c1) 22%, var(--page)); } .p-sun { fill: color-mix(in oklab, var(--c4) 58%, var(--page)); } .p-leaf { fill: color-mix(in oklab, var(--c6) 70%, var(--page)); } .p-rose { fill: color-mix(in oklab, var(--c5) 40%, var(--page)); }
+  .p-stem { fill: none; stroke: color-mix(in oklab, var(--c6) 70%, color-mix(in oklab, var(--ink) 88%, var(--page))); stroke-width: 3; stroke-linecap: round; }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 40px; align-items: start; }
+  .name { min-width: 0; flex: 0 1 auto; }
+  .parts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .part { border-bottom: 1px solid var(--line); }
+  .part__h { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 14px; align-items: start; padding: 18px 0; }
+  .part__m { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid var(--line-field); border-radius: 50%; color: var(--on-primary); }
+  .part.is-done .part__m { background: var(--text); border-color: var(--text); color: var(--surface); } .part:not(.is-done) .part__m .ui-icon { display: none; }
+  .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .part__t { min-width: 0; overflow-wrap: anywhere; } .part__s { margin: 2px 0 0; } .part__s small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .part__w { display: flex; gap: 6px; margin: 6px 0 0; color: var(--warn); font-size: var(--fs-13); line-height: 20px; } .part__w .ui-icon { flex: none; margin-top: 2px; }
+  .part__b { display: grid; gap: 20px; padding: 2px 0 24px 38px; }
+  .sum { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .sum th, .sum td { padding: 7px 0; font-weight: 400; text-align: left; vertical-align: top; } .sum td { text-align: right; white-space: nowrap; } .sum tr + tr > * { border-top: 1px solid var(--line); } .sum tfoot > tr > * { border-top: 1px solid var(--text) !important; font-weight: var(--fw-strong); font-size: var(--fs-16); padding-top: 10px; }
+  .when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .look { position: sticky; top: 24px; display: grid; gap: 12px; } .look__box { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); }
+  .inbox { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .inbox p { margin: 0; } .inbox time { font-size: var(--fs-13); color: var(--text-muted); } .inbox .ui-two small { white-space: normal; }
+  .look__mail { height: 520px; overflow: auto; padding: 16px; } .look__mail .mail { font-size: 15px; line-height: 23px; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .warns { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; } .names { margin: 0; padding: 0; list-style: none; } .names li { padding: 9px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 1000px) { .set { grid-template-columns: minmax(0, 1fr); } .look { position: static; } }
+  @media (max-width: 640px) {
+    .ui-pagehead__actions { position: fixed; z-index: 3; inset: auto 0 0; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .ui-pagehead__actions .ui-btn--primary { flex: 1; } .ui-page { padding-bottom: 96px; } html { --bar-bottom: 72px; }
+    .part__h { gap: 2px 10px; } .part__b { padding-left: 0; } .when { grid-template-columns: minmax(0, 1fr); } .look__mail { height: 420px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1160px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#campaigns">Campaigns</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 class="name">New Year sale</h1><span class="ui-badge" id="badge">Draft</span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="test" data-ui-popover="testbox" data-ui-align="end">Send a test</button><button class="ui-btn ui-btn--primary" id="go">Review and schedule</button></div>
+    <p class="ui-pagehead__lead" id="lead" role="status"></p>
+  </header>
+  <div class="set">
+    <ol class="parts" id="parts">
+      <li class="part" data-part="to"><div class="part__h"><span class="part__m"><i data-ui-icon="check sm"></i></span><div class="part__t"><h2>To</h2><div class="part__s"></div></div><button class="ui-btn ui-btn--sm" data-open>Edit</button></div>
+        <div class="part__b" hidden>
+          <div class="ui-field"><label class="ui-label" for="to-in">Send to</label><div class="ui-combo" data-ui-combo data-ui-multi id="to"><div class="ui-control"><input class="ui-input" id="to-in" placeholder="Add a list"></div><div class="ui-listbox" role="listbox" aria-label="Lists"></div></div></div>
+          <div class="ui-field"><label class="ui-label" for="not-in">Leave out <span class="ui-label__hint">Optional</span></label><div class="ui-combo" data-ui-combo data-ui-multi id="not"><div class="ui-control"><input class="ui-input" id="not-in" placeholder="Add a list"></div><div class="ui-listbox" role="listbox" aria-label="Lists to leave out"></div></div></div>
+          <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="recent" checked><span class="ui-choice__text"><span>Skip people who got an email from us in the last 2 days</span></span></label>
+          <table class="sum" aria-label="Who gets it"><tbody id="sum"></tbody><tfoot><tr><th scope="row">Will get it</th><td id="total"></td></tr></tfoot></table>
+          <div><button class="ui-btn" data-done>Done</button></div>
+        </div></li>
+      <li class="part" data-part="from"><div class="part__h"><span class="part__m"><i data-ui-icon="check sm"></i></span><div class="part__t"><h2>From</h2><div class="part__s"></div></div><button class="ui-btn ui-btn--sm" data-open>Edit</button></div>
+        <div class="part__b" hidden>
+          <div class="ui-field"><label class="ui-label" for="from-n">Name people see</label><input class="ui-input" id="from-n" value="Marlow Home" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="from-a">Address</label><span class="ui-select"><select id="from-a"><option>hello@marlowhome.example</option><option>news@marlowhome.example</option></select></span><p class="ui-help">Replies go to the shared inbox.</p></div>
+          <div><button class="ui-btn" data-done>Done</button></div>
+        </div></li>
+      <li class="part" data-part="subject"><div class="part__h"><span class="part__m"><i data-ui-icon="check sm"></i></span><div class="part__t"><h2>Subject</h2><div class="part__s"></div></div><button class="ui-btn ui-btn--sm" data-open>Edit</button></div>
+        <div class="part__b" hidden>
+          <div class="ui-field"><label class="ui-label" for="sub">Subject <span class="ui-label__hint" id="sub-n"></span></label><input class="ui-input" id="sub" autocomplete="off" aria-describedby="sub-h"><p class="ui-help" id="sub-h">Phones show about the first 40 characters.</p></div>
+          <div><button class="ui-btn ui-btn--sm" id="first"><i data-ui-icon="plus sm"></i>First name</button></div>
+          <div class="ui-field" id="fall" hidden><label class="ui-label" for="fb">For the <span id="fb-n"></span> people without a first name, write</label><input class="ui-input" id="fb" value="there" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="pre">Preview text <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="pre" value="Lamps, vases and throws. The lower price is already in the basket." autocomplete="off"><p class="ui-help">The grey line after the subject in the inbox.</p></div>
+          <div><button class="ui-btn" data-done>Done</button></div>
+        </div></li>
+      <li class="part" data-part="design"><div class="part__h"><span class="part__m"><i data-ui-icon="check sm"></i></span><div class="part__t"><h2>Email</h2><div class="part__s"></div></div><button class="ui-btn ui-btn--sm" data-open>Edit</button></div>
+        <div class="part__b" hidden>
+          <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Design"><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="sale" checked><span class="ui-choice__text"><span>New Year sale</span><span class="ui-small ui-muted">Picture, button and three products. Changed today by Priya</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="plain"><span class="ui-choice__text"><span>Short letter</span><span class="ui-small ui-muted">Text and one button, no pictures</span></span></label></div>
+          <div class="ui-row ui-row--wrap"><button class="ui-btn" data-done>Done</button><button class="ui-btn ui-btn--ghost" id="editor">Open in the email editor<i data-ui-icon="arrow-right sm"></i></button></div>
+        </div></li>
+      <li class="part" data-part="when"><div class="part__h"><span class="part__m"><i data-ui-icon="check sm"></i></span><div class="part__t"><h2>Send time</h2><div class="part__s"></div></div><button class="ui-btn ui-btn--sm" data-open>Edit</button></div>
+        <div class="part__b" hidden>
+          <div class="ui-choices" role="radiogroup" aria-label="Send time"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="at"><span>At a set time</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now"><span>As soon as I confirm</span></label></div>
+          <div class="ui-stack" id="at" hidden>
+            <div class="when"><div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="dayb"><input class="ui-input" id="day" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+            <div class="ui-field"><label class="ui-label" for="hour">Time in Melbourne</label><div class="ui-combo" data-ui-time="30" id="hourb"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="hour" data-value="9:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" id="local"><span class="ui-choice__text"><span>Use this time where each person lives</span><span class="ui-small ui-muted" id="local-h"></span></span></label>
+          </div>
+          <div><button class="ui-btn" data-done>Done</button></div>
+        </div></li>
+    </ol>
+    <aside class="look" aria-label="Preview"><div class="look__box"><div class="inbox"><span class="ui-avatar ui-avatar--mark">M</span><span class="ui-two ui-two--wrap"><b id="p-from"></b><span id="p-sub"></span><small id="p-pre"></small></span><time id="p-at"></time></div><div class="look__mail" tabindex="0" role="region" aria-label="The email"><div class="ui-paper mail"><div class="mail__in" id="letter"></div></div></div></div><p class="ui-small ui-muted" style="margin:0">As Hannah Whitfield gets it on a phone</p></aside>
+  </div>
+</main>
+
+<div class="ui-popover ui-popover--sheet" id="testbox" popover aria-label="Send a test"><form class="ui-stack" id="testform"><div class="ui-field"><label class="ui-label" for="t-to">Send a test to</label><input class="ui-input" id="t-to" type="email" value="priya@marlowhome.example"></div><p class="ui-help" style="margin:0">Only this address gets it. The subject starts with “Test”.</p><button class="ui-btn">Send test</button></form></div>
+<dialog class="ui-dialog" id="who" aria-labelledby="who-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="who-why" style="margin-top:0"></p><ul class="names" id="who-l"></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="review" aria-labelledby="rev-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rev-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="warns" id="warns"></ul><dl class="facts" id="facts"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="yes"></button></div></dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, num = (n) => n.toLocaleString('en-AU');
+  /* ---- the email: blocks and pictures ---- */
+  const leaf = (x, y, r) => `<ellipse class="p-leaf" cx="${x}" cy="${y}" rx="15" ry="6.5" transform="rotate(${r} ${x} ${y})"/>`;
+  const PIC = {
+    room: `<rect class="p-wall" width="600" height="270"/><rect class="p-floor" y="222" width="600" height="48"/>
+      <rect class="p-light" x="56" y="36" width="126" height="126" rx="3"/><rect class="p-pale" x="64" y="44" width="52" height="110"/><rect class="p-pale" x="122" y="44" width="52" height="110"/><circle class="p-sun" cx="146" cy="78" r="13"/>
+      <path class="p-light" d="M420 96l-46 126h178l-46-126z" opacity=".55"/><path class="p-sun" d="M432 44h62l24 54H408z"/><rect class="p-dark" x="460" y="98" width="6" height="72"/><rect class="p-dark" x="440" y="168" width="46" height="6" rx="3"/>
+      <rect class="p-wood" x="216" y="174" width="330" height="12" rx="3"/><path class="p-wood" d="M238 186h12l-5 66h-7zM512 186h12v66h-7z"/>
+      <path class="p-stem" d="M296 128c-2-30-10-48-24-66M296 128c2-34 10-50 22-62M296 128c0-26 0-50-2-76"/>${leaf(270, 58, 52)}${leaf(281, 82, 28)}${leaf(320, 62, -44)}${leaf(311, 88, -22)}${leaf(294, 46, 88)}
+      <path class="p-sea" d="M282 122h28c0 14 14 18 14 34 0 12-8 18-14 18h-28c-6 0-14-6-14-18 0-16 14-20 14-34z"/>
+      <path class="p-rose" d="M348 154h52c0 12-10 20-18 20h-16c-8 0-18-8-18-20z"/><path class="p-light" d="M354 142h40c0 6-3 12-6 12h-28c-3 0-6-6-6-12z"/>
+      <path class="p-pale" d="M80 214h112c10 0 14 6 14 14v18H66v-18c0-8 4-14 14-14z"/><path class="p-sea" d="M76 190h120c6 0 8 4 8 10v14H68v-14c0-6 2-10 8-10z"/>`,
+    lamp: '<rect class="p-wall" width="180" height="150"/><path class="p-sun" d="M66 28h48l22 46H44z"/><rect class="p-dark" x="87" y="74" width="6" height="48"/><rect class="p-dark" x="66" y="120" width="48" height="7" rx="3"/>',
+    vase: `<rect class="p-pale" width="180" height="150"/><path class="p-stem" d="M90 72c-2-20-8-32-18-42M90 72c2-22 8-32 18-40"/>${leaf(72, 30, 50)}${leaf(80, 48, 24)}${leaf(110, 32, -46)}<path class="p-sea" d="M76 66h28c0 14 16 20 16 38 0 14-8 22-16 22H76c-8 0-16-8-16-22 0-18 16-24 16-38z"/>`,
+    throw: '<rect class="p-floor" width="180" height="150"/><path class="p-rose" d="M38 60h104c6 0 10 4 10 10v44c0 6-4 10-10 10H38c-6 0-10-4-10-10V70c0-6 4-10 10-10z"/><path class="p-light" d="M28 78h124v7H28zM28 94h124v7H28z"/><path class="p-wood" d="M44 44h92c5 0 8 3 8 8v8H36v-8c0-5 3-8 8-8z"/>',
+  };
+  const pic = (k, alt, off, w = 180, h = 150) => (off ? `<span class="nopic">${alt ? ui.escape(alt) : 'Empty space: this picture has no description'}</span>` : `<svg viewBox="0 0 ${w} ${h}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${PIC[k]}</svg>`);
+  const GOODS = [['lamp', 'Alba table lamp', '$89.00', '$71.20'], ['vase', 'Tide stoneware vase', '$54.00', '$43.20'], ['throw', 'Merino throw, rose stripe', '$160.00', '$128.00']];
+  const TOKEN = '<span class="tok" contenteditable="false">First name</span>';
+  const named = (html, who) => (who == null ? html : html.replace(/<span class="tok"[^>]*>First name<\/span>/g, ui.escape(who)));
+  const SALE = () => [
+    { t: 'logo' }, { t: 'picture', k: 'room', alt: 'A table with a lamp, a blue vase and two bowls', link: 'marlowhome.example/sale' },
+    { t: 'heading', html: '20% off everything until Sunday 10 January' },
+    { t: 'text', html: `Hi ${TOKEN},<br><br>A new year, and a good moment for the lamp you have been thinking about. The price in the basket is already the lower one, so there is no code to type.` },
+    { t: 'button', label: 'Shop the sale', link: 'marlowhome.example/sale', center: false },
+    { t: 'products', n: 3 }, { t: 'text', html: 'Delivery is free over $75. You can send things back until the end of January.' }, { t: 'footer' }];
+  const block = (b, v = {}) => ({
+    logo: () => '<div>Marlow Home</div>', picture: () => pic(b.k, b.alt, v.nopics, 600, 270),
+    heading: () => `<div>${named(b.html, v.who)}</div>`, text: () => `<div>${named(b.html, v.who)}</div>`,
+    button: () => `<span class="mail__btn">${ui.escape(b.label || 'Button')}</span>`, divider: () => '<hr>', space: () => `<div style="height:${b.h || 24}px"></div>`,
+    products: () => GOODS.slice(0, b.n).map(([k, n, was, now]) => `<div>${pic(k, n, v.nopics)}<b>${n}</b><span><s>${was}</s> ${now}</span></div>`).join(''),
+    footer: () => '<div>Marlow Home, 14 Quarry Lane, Fitzroy VIC 3065<br>You get this because you joined our newsletter.<br><u>Unsubscribe</u> &nbsp; <u>Choose what you get</u></div>',
+  })[b.t]();
+  const cls = (b) => `mb mb--${b.t}${b.center ? ' is-center' : ''}${b.t === 'products' ? ' goods' : ''}`;
+  const letter = (blocks, v = {}) => blocks.map((b) => `<div class="${cls(b)}"${b.t === 'products' ? ` style="--n:${b.n}"` : ''}>${block(b, v)}</div>`).join('');
+  /* ---- 5,206 customers, so every number is counted, not written down ---- */
+  const FIRST = ['Hannah', 'Oliver', 'Mei', 'Priya', 'Tomas', 'Grace', 'Ahmed', 'Chloe', 'Luca', 'Ngaire', 'Samuel', 'Ines', 'Daniel', 'Freya', 'Kofi', 'Isabel', 'Wei', 'Amelia', 'Jonah'];
+  const LAST = ['Whitfield', 'Nguyen', 'Okafor', 'Barlow', 'Castellanos', 'Reid', 'Haddad', 'Lindqvist', 'Moretti', 'Te Rangi', 'Fitzgerald', 'Abernathy-Clarke', 'Sorensen', 'Patel', 'Mensah', 'Doyle', 'Zhang', 'Kowalski', 'Bright', 'Achterberg', 'Rowe', 'Santos', 'Ferguson'];
+  const person = (i) => { const a = FIRST[i % 19], b = LAST[i % 23]; return { name: `${a} ${b}`, mail: `${a}.${b}${i > 436 ? i % 90 : ''}@mail.example`.toLowerCase().replace(/ /g, '') }; };
+  const span = (a, n) => (i) => i >= a && i < a + n;
+  const LISTS = { news: ['Newsletter', span(0, 3412)], vip: ['VIP customers', span(540, 286)], month: ['Bought in the last 30 days', span(780, 640)], carts: ['Left something in the basket', span(1400, 148)], trade: ['Trade customers', span(360, 116)], all: ['All customers', span(0, 5206)] };
+  const NAMELESS = (i) => i % 13 === 5, WEST = (i) => i % 14 === 3;
+  const S = { to: ['news'], not: ['trade'], recent: true, name: 'Marlow Home', addr: 'hello@marlowhome.example', sub: '', pre: $('#pre').value, fb: 'there', design: 'sale', how: '', day: '2027-01-01', hour: '9:00 am', local: false, test: '', sent: false };
+  const options = (skip) => Object.entries(LISTS).filter(([k]) => k !== skip).map(([k, [n, f]]) => { let c = 0; for (let i = 0; i < 5206; i++) if (f(i)) c++; return `<div class="ui-option" role="option" data-value="${k}" data-label="${n}"${S[skip ? 'not' : 'to'].includes(k) ? ' aria-selected="true"' : ''}><span class="ui-option__text">${n}</span><span class="ui-option__end">${num(c)}</span></div>`; }).join('');
+  $('#to .ui-listbox').innerHTML = options(); $('#not .ui-listbox').innerHTML = options('all');
+
+  /* ---- who gets it: each person is counted once, under the first reason that fits ---- */
+  const REASONS = [
+    ['never', 'Never agreed to marketing email', 'They bought something but did not ask for news. The law says they have to agree first.', (i) => i >= 3412 && i < 5206, true],
+    ['unsub', 'Unsubscribed', 'They asked for no more marketing email. They are always left out, whatever lists they are on.', span(0, 312), true],
+    ['bounce', 'Address no longer works', 'Our last emails came back. They get email again once the address is corrected.', span(312, 48), true],
+    ['out', '', 'They are on a list that you leave out.', (i) => S.not.some((k) => LISTS[k][1](i))],
+    ['late', 'Got an email since Saturday', 'Turn off the switch above to send to them as well.', (i) => S.recent && span(476, 96)(i)],
+  ];
+  function count() {
+    const r = { on: 0, get: [], nameless: 0, west: 0, why: Object.fromEntries(REASONS.map(([k]) => [k, []])) };
+    for (let i = 0; i < 5206; i++) { if (!S.to.some((k) => LISTS[k][1](i))) continue; r.on++; const no = REASONS.find((x) => x[3](i)); if (no) r.why[no[0]].push(i); else { r.get.push(i); if (NAMELESS(i)) r.nameless++; if (WEST(i)) r.west++; } }
+    return r;
+  }
+  const names = (l) => l.map((k) => LISTS[k][0]), and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  const minutes = () => { const m = /(\d+):(\d+) ([ap])m/.exec(S.hour); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'p' ? 720 : 0) : 540; };
+  const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const dayText = () => { const d = ui.date.fromIso(S.day); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+  const late = (m) => { m = (m + 1440) % 1440; return m < 420 || m >= 1260; };
+  let R = count();
+  const people = (n) => `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+  /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+  const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+    if (wrong || !typed || !box.closest('.ui-field')) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || (typed ? `Write it like ${box.matches('[data-ui-time]') ? '9:00 am' : '28 Dec 2026'}` : say)}</span>`; box.after(p);
+      i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+    i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+  const ready = () => ({ to: R.get.length > 0, from: !!S.name.trim(), subject: !!S.sub.trim(), design: true, when: !!S.how && (S.how === 'now' || !!(S.day && S.hour)) });
+  const ORDER = ['to', 'from', 'subject', 'design', 'when'], TITLE = { to: 'To', from: 'From', subject: 'Subject', design: 'Email', when: 'Send time' };
+  const west = () => (S.how === 'at' && S.hour && !S.local && R.west && (late(minutes() - 180) || late(minutes())) ? (late(minutes()) ? `${clock(minutes())} is night in Melbourne` : `That is ${clock(minutes() - 180)} for ${people(R.west)} in Western Australia`) : '');
+
+  function draw() {
+    R = count(); const ok = ready(), left = ORDER.filter((k) => !ok[k]), says = {
+      to: R.get.length ? `${people(R.get.length)}<small>${esc(and(names(S.to)))}${S.not.length ? `, without ${esc(and(names(S.not)))}` : ''}. ${num(R.on - R.get.length)} will not get it</small>` : `Nobody yet<small>${S.to.length ? 'Everybody on these lists is left out' : 'Add at least one list'}</small>`,
+      from: S.name.trim() ? `${esc(S.name)}<small>${S.addr}</small>` : 'Add a name<small>People open email from names they know</small>',
+      subject: S.sub.trim() ? `${esc(S.sub)}<small>${esc(S.pre)}</small>` : 'Not written yet',
+      design: S.design === 'sale' ? 'New Year sale<small>6 links, all working. Unsubscribe link is in the footer</small>' : 'Short letter<small>2 links, all working. Unsubscribe link is in the footer</small>',
+      when: S.how === 'now' ? 'As soon as you confirm' : ready().when ? `${dayText()}, ${S.hour}<small>${S.local ? 'Where each person lives' : 'Melbourne time, for everybody at once'}</small>` : 'Not chosen yet',
+    };
+    for (const k of ORDER) { const p = $(`[data-part="${k}"]`), s = $('.part__s', p), w = k === 'when' && west(), h = says[k] + (w ? `<p class="part__w">${icon('alert', 'sm')}<span>${w}</span></p>` : ''); p.classList.toggle('is-done', ok[k]); if (s.dataset.h !== h) { s.dataset.h = h; s.innerHTML = h; } $('.part__m', p).setAttribute('role', 'img'); $('.part__m', p).setAttribute('aria-label', ok[k] ? 'Ready' : 'To do'); const b = $('[data-open]', p); b.hidden = S.sent || !$('.part__b', p).hidden; b.textContent = ok[k] ? 'Edit' : { subject: 'Write', when: 'Choose', from: 'Add', to: 'Choose' }[k]; b.setAttribute('aria-label', `${b.textContent}: ${TITLE[k]}`); }
+    $('#sum').innerHTML = [`<tr><th scope="row">On ${S.to.length === 1 ? 'the list' : 'these lists'}, each person once</th><td>${num(R.on)}</td></tr>`, ...REASONS.filter(([k]) => R.why[k].length).map(([k, t]) => `<tr><th scope="row"><button class="ui-link" data-who="${k}">${k === 'out' ? `On ${esc(and(names(S.not)))}` : t}</button></th><td>−${num(R.why[k].length)}</td></tr>`)].join('');
+    $('#total').textContent = people(R.get.length);
+    $('#sub-n').textContent = S.sub ? `${S.sub.length} characters` : ''; $('#fall').hidden = !S.sub.includes('{First name}'); $('#fb-n').textContent = num(R.nameless);
+    $('#at').hidden = S.how !== 'at'; $('label[for=hour]').textContent = S.local ? 'Time' : 'Time in Melbourne'; $('#local-h').textContent = west() ? `Without this: ${west().replace(/^That is /, '')}` : 'Goes out in up to three rounds, east to west';
+    const b = $('#badge'); b.textContent = S.sent ? (S.how === 'now' ? 'Sending' : 'Scheduled') : 'Draft'; b.className = `ui-badge${S.sent ? ' ui-badge--info' : ''}`;
+    $('#go').textContent = S.sent ? 'Pause and edit' : S.how === 'now' ? 'Review and send' : 'Review and schedule'; $('#go').classList.toggle('ui-btn--primary', !S.sent); $('#test').hidden = S.sent;
+    const lead = S.sent ? (S.how === 'now' ? `Going out to ${people(R.get.length)} now.` : `Goes out ${dayText()} at ${S.hour} to ${people(R.get.length)}. You can pause it until 5 minutes before.`) : left.length ? `${left.length === 1 ? 'One thing' : `${['', '', 'Two', 'Three', 'Four', 'Five'][left.length]} things`} left: ${and(left.map((k) => TITLE[k].toLowerCase())).replace(/^to\b/, 'who gets it')}.` : 'Everything is ready to review.';
+    if ($('#lead').textContent !== lead) $('#lead').textContent = lead;
+    $('#p-from').textContent = S.name || 'No name'; $('#p-sub').textContent = S.sub ? S.sub.replaceAll('{First name}', 'Hannah') : 'No subject yet'; $('#p-sub').className = S.sub ? '' : 'ui-muted'; $('#p-pre').textContent = S.pre; $('#p-at').textContent = S.how === 'at' ? S.hour || 'Not set' : 'now';
+  }
+  const mail = () => { $('#letter').innerHTML = letter(S.design === 'sale' ? SALE() : SALE().filter((b) => !['picture', 'products'].includes(b.t)), { who: 'Hannah' }); };
+
+  /* ---- one part open at a time ---- */
+  function open(k, focus = true) {
+    $$('.part').forEach((p) => { $('.part__b', p).hidden = p.dataset.part !== k; p.classList.toggle('is-open', p.dataset.part === k); }); draw();
+    if (k && focus) { const f = $(`[data-part="${k}"] .part__b :is(input:not([type=radio]), input:checked, input)`); f.focus(); f.closest('.part').scrollIntoView({ block: 'nearest' }); }
+  }
+  $('#parts').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]'); if (b) return open(b.closest('.part').dataset.part);
+    const d = e.target.closest('[data-done]'); if (d) { const k = d.closest('.part').dataset.part, ok = ready(), next = ORDER.find((x) => !ok[x] && x !== k); open(null); ($(next ? `[data-part="${next}"] [data-open]` : '#go')).focus(); return; }
+    const w = e.target.closest('[data-who]'); if (w) { const [k, t, why] = REASONS.find((x) => x[0] === w.dataset.who), l = R.why[k]; $('#who-t').textContent = `${k === 'out' ? w.textContent : t}: ${num(l.length)}`; $('#who-why').textContent = why; $('#who-l').innerHTML = l.slice(0, 8).map((i) => { const p = person(i); return `<li><span class="ui-two"><span>${p.name}</span><small>${p.mail}</small></span></li>`; }).join('') + (l.length > 8 ? `<li class="ui-muted">and ${num(l.length - 8)} more</li>` : ''); ui.open('who', w); }
+  });
+  $('#to').addEventListener('ui:change', (e) => { S.to = e.detail.chosen.map((c) => c.value); draw(); }); $('#not').addEventListener('ui:change', (e) => { S.not = e.detail.chosen.map((c) => c.value); draw(); });
+  $('#dayb').addEventListener('ui:change', (e) => { S.day = e.detail.value; draw(); }); $('#hourb').addEventListener('ui:change', (e) => { const v = e.detail.chosen?.[0]?.label || e.detail.value || ''; S.hour = /\d+:\d+ [ap]m/.test(v) ? v : ''; draw(); });
+  const bind = (id, k, prop = 'value', ev = 'input') => $(id).addEventListener(ev, (e) => { S[k] = e.target[prop]; draw(); });
+  bind('#recent', 'recent', 'checked', 'change'); bind('#local', 'local', 'checked', 'change'); bind('#from-n', 'name'); bind('#from-a', 'addr', 'value', 'change'); bind('#sub', 'sub'); bind('#pre', 'pre'); bind('#fb', 'fb');
+  $$('[name=d]').forEach((r) => { r.onchange = () => { S.design = r.value; mail(); draw(); }; }); $$('[name=w]').forEach((r) => { r.onchange = () => { S.how = r.value; draw(); }; });
+  $('#editor').onclick = () => ui.toast('Opens the block email editor with this design. Done brings you back here.', { kind: 'info' });
+  $('#first').onclick = () => { const f = $('#sub'); f.focus(); document.execCommand('insertText', false, '{First name}'); };
+  $('#testform').onsubmit = (e) => { e.preventDefault(); const f = $('#t-to'); if (!/^\S+@\S+\.\S+$/.test(f.value)) { f.setAttribute('aria-invalid', 'true'); f.focus(); return; } f.removeAttribute('aria-invalid'); S.test = f.value; ui.hide($('#testbox')); ui.toast(`Test sent to ${f.value}`, { kind: 'good' }); };
+
+  /* ---- the last look ---- */
+  function review() {
+    const left = ORDER.find((k) => !ready()[k]); if (left) { open(left); if (left === 'when' && S.how && (lacks($('#dayb'), 'Choose a day') || lacks($('#hourb'), 'Choose a time'))) return; ui.say(`Still to do: ${TITLE[left]}`); return; }
+    const n = R.get.length, now = S.how === 'now', w = [];
+    if (west()) w.push(['alert', `${west()}.`, 'when']); if (!S.test) w.push(['mail', 'Nobody has looked at a test yet.', 'test']);
+    $('#rev-t').textContent = now ? `Send to ${people(n)} now?` : `Schedule for ${people(n)}?`;
+    $('#warns').innerHTML = w.map(([i, t, k]) => `<li class="ui-alert ui-alert--warn">${icon(i)}<div class="ui-alert__body"><p>${t}</p></div><button class="ui-btn ui-btn--sm" data-fix="${k}">${k === 'test' ? 'Send a test' : 'Change'}</button></li>`).join('');
+    const sub = esc(S.sub), rows = [['to', `<b>${people(n)}</b><br><span class="ui-small ui-muted">${num(R.on - n)} on these lists will not get it</span>`], ['from', `${esc(S.name)}`], ['subject', sub + (S.sub.includes('{First name}') ? `<br><span class="ui-small ui-muted">${num(R.nameless)} read “${esc(S.fb)}” in place of a name</span>` : '')], ['when', now ? 'Now. What has gone out cannot be called back' : `${dayText()}, ${S.hour}${S.local ? ', where each person lives' : ''}`]];
+    $('#facts').innerHTML = rows.map(([k, v]) => `<div><dt>${k === 'when' ? 'Time' : TITLE[k]}</dt><dd>${v}</dd><button class="ui-btn ui-btn--link" data-fix="${k}" aria-label="Edit ${TITLE[k].toLowerCase()}">Edit</button></div>`).join('');
+    $('#yes').textContent = now ? `Send to ${num(n)} now` : `Schedule for ${dayText()}`; ui.open('review', $('#go'));
+  }
+  $('#review').addEventListener('click', (e) => { const k = e.target.closest('[data-fix]')?.dataset.fix; if (!k) return; ui.close('review'); setTimeout(() => (k === 'test' ? $('#test').click() : open(k)), 60); });
+  $('#review').addEventListener('close', () => { if ($('#review').returnValue !== 'go') return; $('#review').returnValue = ''; S.sent = true; open(null); scrollTo(0, 0); });
+  $('#go').onclick = () => { if (S.sent) { S.sent = false; draw(); ui.toast('Paused. Nothing goes out until you schedule it again.', { kind: 'info' }); } else review(); };
+
+  document.addEventListener('ui:state', (e) => {
+    const st = e.detail?.value ?? ui.state; if (st !== 'default') { S.sub = '20% off for you, {First name}'; $('#sub').value = S.sub; }
+    if (['review', 'scheduled'].includes(st)) { S.how = 'at'; $('[name=w][value=at]').checked = true; }
+    if (st === 'recipients-open') open('to', false); if (st === 'send-time-open') { S.how = 'at'; $('[name=w][value=at]').checked = true; open('when', false); }
+    if (st === 'nobody-left') { S.to = ['trade']; queueMicrotask(() => $('#to').uiSet(['trade'])); open('to', false); }
+    if (st === 'scheduled') { S.local = true; S.test = 'x'; S.sent = true; } draw(); if (st === 'review') review();
+  });
+  mail(); draw();
+})();
+</script>
+</body>
+</html>

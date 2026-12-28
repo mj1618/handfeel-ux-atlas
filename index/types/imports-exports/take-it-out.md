@@ -4,7 +4,7 @@
 Choose which rows, columns and file type, and see the first lines of the file.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any list or report that people take into a spreadsheet, print or hand to somebody.
 - Avoid when: Handing over a whole account for good, or the same file every week.
@@ -64,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The dialog is a sheet from the bottom. The preview scrolls sideways inside its frame. After Export the share menu of the phone opens.
+The dialog is a sheet from the bottom that scrolls under a solid foot. With "Choose" open the preview is further down. It scrolls sideways inside its frame. After Export the share menu of the phone opens.
 
 ## Accessibility
 
@@ -94,3 +94,11 @@ The dialog is a sheet from the bottom. The preview scrolls sideways inside its f
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - Alternative to [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md) in Report builders: Tick the columns you want and group the rows; every record stays visible with subtotals.
+
+## Tested by agents, not by people
+
+- Feel: Quick and reassuring. The number on the button and the first rows of the file remove the doubt.
+- Reached 4 of 6 goals, 3.7 presses on average, ease 4.8 of 7
+- Easy: Taking out only the filtered list; Leaving a column out; Exporting at once with the small arrow
+- Hard: Finding a way to repeat it: there is none here; On a phone the first rows are below the columns
+- Verdict: ship

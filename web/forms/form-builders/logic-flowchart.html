@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form logic as a flowchart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The frame every option shares: name and state at the left, preview and publish at the right */
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 11px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar__name { flex: 1 1 180px; min-width: 0; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .probs { width: 340px; max-width: calc(100vw - 16px); margin: 0; padding: 4px; list-style: none; } .probs button { display: grid; gap: 1px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { background: var(--wash-1); } .probs small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  /* An answer field as people see it. In the builder it is inert: a picture of the field, not a field */
+  .ans { display: block; min-width: 0; } .ans .ui-choices { gap: 10px; margin: 0; } .ans[inert] .ui-input { color: var(--text-muted); } .ans .ui-choice > span { min-width: 0; overflow-wrap: anywhere; }
+  .cond { display: grid; gap: 8px; } .cond__row { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .grip { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:hover { background: var(--wash-2); color: var(--text); } .grip:active { cursor: grabbing; }
+  .drop-line { position: fixed; z-index: 40; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+  .is-moving { outline: 2px dashed var(--line-field); outline-offset: -2px; border-radius: var(--r-lg); }
+  .pv { width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 0 12px; display: grid; gap: 24px; } .pv.is-phone { max-width: 340px; } .pv h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .pv h4 { margin: 8px 0 -8px; font-size: var(--fs-16); line-height: 24px; } .pv p { margin: 0; } .pv [hidden] { display: none !important; }
+  .pv-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .ui-menu__item > .pic { flex: none; display: flex; color: var(--text-muted); }
+  @media (max-width: 860px) { .bar { padding: 10px 16px; } }
+  @media (max-width: 480px) { .wide-only, #see .ui-icon { display: none; } }
+  @media (max-width: 640px) { .grip { width: 40px; height: 44px; } .pv-size { display: none !important; } }
+  .frame { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+  .stage { position: relative; min-height: 0; overflow: hidden; background: var(--bg); }
+  .view { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; } .view.is-pan { cursor: grabbing; }
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; } .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .wires .on { stroke: var(--accent); stroke-width: 2.5; } .wires .pull { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 4; }
+  .node { position: absolute; width: 212px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .node:hover { border-color: var(--text-muted); } .node.is-bad { border-color: var(--bad); } .node.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node.is-target { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+  .head { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; width: 100%; height: 56px; align-content: center; align-items: center; padding: 6px 12px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .head > .ui-icon { color: var(--text-muted); } .head span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .node--end { background: var(--surface-2); } .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rows li { display: flex; align-items: center; height: 30px; padding: 0 20px 0 12px; font-size: var(--fs-13); } .rows li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rows li.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .rows li.lit { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .port { position: absolute; right: -12px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: crosshair; touch-action: none; } .port::before { content: ""; width: 9px; height: 9px; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); } .port:hover::before { border-color: var(--accent); background: var(--accent); } .port.is-free { border: 1.5px solid var(--bad); border-radius: 50%; background: var(--surface); color: var(--bad); } .port.is-free::before { display: none; }
+  .note { position: absolute; padding: 0 4px; margin-left: -4px; background: var(--bg); font-size: var(--fs-13); line-height: 18px; color: var(--bad); white-space: nowrap; }
+  .tools { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; align-items: center; padding: 3px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .tools output { min-width: 46px; text-align: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .has-side .tools { left: calc(50% - 170px); }
+  .is-trying .node:not(.lit) { border-color: var(--line); } .is-trying .node:not(.lit) > * { color: var(--text-muted); } .is-trying .node.lit { border-color: var(--accent); }
+  .side { position: absolute; right: 0; top: 0; bottom: 0; width: 340px; overflow: auto; border-left: 1px solid var(--line); background: var(--surface); padding: 16px 20px 32px; }
+  .set { display: grid; gap: 20px; } .set__h { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .set__h h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .set .ui-textarea { field-sizing: content; min-height: 0; resize: none; } .goes { display: grid; gap: 14px; } .goes .ui-label { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+  .set ul.plain { margin: 0; padding: 0; list-style: none; } .set ul.plain li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .trail { margin: 0; padding: 0; list-style: none; } .trail li { display: grid; gap: 1px; padding: 8px 0; border-bottom: 1px solid var(--line); } .trail small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .list { position: absolute; inset: 0; overflow: auto; padding: 20px 24px 64px; background: var(--surface); } .has-side .list { right: 340px; } .list ol { max-width: 720px; margin: 0; padding: 0; list-style: none; } .list ol > li { padding: 4px 0 12px; } .list ol > li + li { border-top: 1px solid var(--line); padding-top: 12px; }
+  .li { display: grid; grid-template-columns: 24px 20px minmax(0, 1fr); gap: 8px; align-items: center; width: calc(100% + 16px); min-height: 40px; margin: 0 -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .li:hover { background: var(--wash-1); } .li[aria-pressed=true] { background: var(--wash-accent); } .li .n { color: var(--text-muted); font-weight: var(--fw-regular); text-align: right; font-variant-numeric: tabular-nums; } .li .ui-icon { color: var(--text-muted); }
+  .to { margin: 0; padding: 0 0 0 60px; list-style: none; } .to li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.3fr); gap: 8px; align-items: center; padding: 4px 0; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .to .ui-icon { color: var(--text-muted); } .to .bad { color: var(--bad); }
+  @media (max-width: 860px) { .side { display: none; } .has-side .tools { left: 50%; } .has-side .list { right: 0; } .bar__acts { width: 100%; } .bar__acts .ui-segment { flex: 1 1 100%; } .bar__acts .ui-segment button { flex: 1; } .list { padding: 8px 16px 64px; } .li { min-height: 48px; } .to { padding-left: 32px; } .to li { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="bar"><div class="bar__name"><h1 id="fname"></h1><p id="saved" role="status"></p></div>
+    <div class="bar__acts"><span class="ui-segment" role="group" aria-label="Show as" id="as"><button data-value="map" aria-pressed="true">Map</button><button data-value="list" aria-pressed="false">List</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="probs" data-ui-popover="problist" data-ui-align="end" hidden><i data-ui-icon="alert"></i><span></span></button><button class="ui-btn" id="see"><i data-ui-icon="play"></i>Try it</button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></div></header>
+  <div class="stage" id="stage">
+    <section class="view" id="view" aria-label="Map of the form. Arrow keys go from question to question."><div class="world" id="world"></div></section>
+    <div class="tools" id="tools" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-z="-1" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><output id="pct"></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-z="1" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost" data-z="fit">Fit</button></div>
+    <section class="list" id="list" aria-label="The form as a list" hidden></section>
+    <aside class="side" id="side" aria-label="Details" hidden><div id="panel"></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Details"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="sheet-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Done</button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="next" popover aria-label="Where it goes next"></div>
+<div class="ui-popover ui-popover--flush" id="problist" popover aria-label="To fix"><ul class="probs" id="problems"></ul></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="preview" aria-labelledby="pv-t"><div class="ui-dialog__head pv-head"><h2 class="ui-dialog__title" id="pv-t">Preview</h2><span class="ui-segment pv-size" role="group" aria-label="Screen size" id="pv-size"><button type="button" aria-pressed="true" data-value="wide">Computer</button><button type="button" aria-pressed="false" data-value="phone">Phone</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close preview"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pv-b"></div></dialog>
+<script>
+/* ---- The same form in every option: questions, answer fields, conditions, problems, preview ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const T = {
+  short: ['Short answer', svg('<path d="M3 8h14M3 12h8"/>')], long: ['Long answer', svg('<path d="M3 5h14M3 8.5h14M3 12h14M3 15.5h8"/>')],
+  one: ['Single choice', svg('<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/>')], many: ['Checkboxes', svg('<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 10.2l2.1 2.1L13.2 8"/>')], drop: ['Dropdown', svg('<rect x="2.5" y="5" width="15" height="10" rx="2.5"/><path d="M11 9l1.8 1.8L14.6 9"/>')], yes: ['Yes or no', svg('<rect x="2.5" y="6" width="15" height="8" rx="4"/><circle cx="13.5" cy="10" r="2" fill="currentColor"/>')],
+  email: ['Email', icon('mail')], phone: ['Phone number', icon('phone')], number: ['Number', icon('hash')], date: ['Date', icon('calendar')], file: ['File upload', icon('paperclip')], head: ['Heading', icon('heading')],
+};
+const LISTS = ['one', 'many', 'drop'], PICKS = ['one', 'drop', 'yes', 'many'], isList = (q) => LISTS.includes(q.type), optsOf = (q) => (q.type === 'yes' ? ['Yes', 'No'] : q.opts);
+let uid = 0; const Q = (type, label, o = {}) => ({ id: o.id ?? `q${++uid}`, type, label, help: '', req: false, opts: LISTS.includes(type) ? ['Option 1', 'Option 2'] : [], when: null, half: false, n: 0, ...o });
+const enquiry = () => ({ title: 'Project enquiry', intro: 'Tell us what you need and we will reply within one working day.', button: 'Send enquiry', live: true, answers: 214, qs: [
+  Q('short', 'Full name', { id: 'name', req: true, n: 214, half: true }), Q('email', 'Work email', { id: 'email', req: true, n: 214, half: true }),
+  Q('one', 'What do you need help with?', { id: 'need', req: true, n: 214, opts: ['A new website', 'An online shop', 'Branding', 'Support for an existing site'] }),
+  Q('drop', 'What is your budget?', { id: 'budget', n: 169, opts: ['Under $5,000', '$5,000 to $20,000', 'Over $20,000', 'Not sure yet'], when: { q: 'need', op: 'not', v: 'Support for an existing site' } }),
+  Q('date', 'When would you like to start?', { id: 'start', n: 151 }), Q('long', 'Tell us about the project', { id: 'about', n: 203 }), Q('short', 'Company', { id: 'company', n: 187, half: true }), Q('phone', 'Phone', { id: 'phone', n: 142, half: true }), Q('file', 'Attach a brief', { id: 'brief', n: 38, help: 'PDF or Word, up to 20 MB.' })] });
+const blankForm = () => ({ title: 'Untitled form', intro: '', button: 'Send', live: false, answers: 0, qs: [] });
+const nameOf = (q) => q.label.trim() || `${T[q.type][0]} without a question`;
+
+/* what a question looks like to the person who answers it */
+function answer(q, p = 'x', live = false) {
+  const id = `${p}-${q.id}`, lab = live ? `id="${id}"${q.help ? ` aria-describedby="${id}-h"` : ''}` : `aria-label="${esc(nameOf(q))}"`, o = optsOf(q);
+  const box = { short: `<input class="ui-input" ${lab} autocomplete="off">`, long: `<textarea class="ui-textarea" ${lab} rows="3"></textarea>`, email: `<input class="ui-input" type="email" ${lab} placeholder="you@company.example" autocomplete="off">`, phone: `<input class="ui-input" type="tel" ${lab} autocomplete="off">`, number: `<input class="ui-input" inputmode="decimal" ${lab} autocomplete="off">`,
+    date: live ? `<div class="ui-control" data-ui-date><input class="ui-input" ${lab}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div>` : `<div class="ui-control"><input class="ui-input" ${lab} placeholder="Day, month, year"><span class="ui-control__affix">${icon('calendar')}</span></div>`,
+    file: `<label class="ui-drop ui-drop--sm">${icon('upload')}<b>Choose a file</b><input type="file" aria-label="${esc(nameOf(q))}"></label>`, drop: `<span class="ui-select"><select ${lab}><option value="">Choose one</option>${o.map((v) => `<option>${esc(v)}</option>`).join('')}</select></span>` }[q.type];
+  if (box) return box; if (q.type === 'head') return '';
+  const kind = q.type === 'many' ? 'check' : 'radio'; return `<div class="ui-choices" role="${kind === 'radio' ? 'radiogroup' : 'group'}" aria-label="${esc(nameOf(q))}">${o.map((v) => `<label class="ui-choice"><input class="ui-${kind}" type="${kind === 'check' ? 'checkbox' : 'radio'}" name="${id}" value="${esc(v)}"><span>${esc(v) || '<span class="ui-muted">Empty option</span>'}</span></label>`).join('')}</div>`;
+}
+const shownWhen = (q, qs) => { const s = q.when && qs.find((x) => x.id === q.when.q); return !q.when ? '' : !s ? 'Depends on a question that is gone' : `Shown when “${nameOf(s)}” ${q.when.op === 'not' ? 'is not' : 'is'} “${q.when.v}”`; };
+
+/* a first guess at the kind of answer, from the words of the question */
+function guess(label) {
+  const s = label.toLowerCase(); for (const [re, t] of [[/^when\b/, 'date'], [/e-?mail/, 'email'], [/phone|mobile|call you/, 'phone'], [/\b(date|when|birthday|start|deadline|day)\b/, 'date'], [/attach|upload|file|photo|brief\b|\bcv\b|resume/, 'file'], [/how many|how much|number of|quantity|amount/, 'number'], [/tell us|describe|details|comments?|message|anything else|notes?\b|why\b/, 'long'], [/^(are|is|do|does|have|has|can|could|will|would|did|may) (you|your|we|this|there)\b/, 'yes'], [/which of|select all|all that apply/, 'many'], [/^(which|what kind|what type|choose)/, 'one']]) if (re.test(s)) return t; return 'short';
+}
+/* what would go wrong for somebody who fills it in */
+function problems(F) {
+  const out = []; F.qs.forEach((q, i) => {
+    if (!q.label.trim()) out.push([q, 'Question has no text']);
+    if (isList(q)) { const o = q.opts.map((x) => x.trim()), full = o.filter(Boolean); if (full.length < 2) out.push([q, 'Needs at least two options']); else if (full.length < o.length) out.push([q, 'One option is empty']); const twice = full.find((x, k) => full.indexOf(x) !== k); if (twice) out.push([q, `“${twice}” is there twice`]); }
+    if (q.when) { const k = F.qs.findIndex((x) => x.id === q.when.q), s = F.qs[k]; if (!s) out.push([q, 'Depends on a question that is gone']); else if (k > i) out.push([q, `Depends on “${nameOf(s)}”, which comes later`]); else if (!optsOf(s).includes(q.when.v)) out.push([q, `Depends on “${q.when.v}”, which is no longer an answer`]); }
+  }); if (!F.qs.some((q) => q.type !== 'head')) out.push([null, 'The form has no questions yet']); return out;
+}
+/* changing the kind of a question that people have answered */
+const TEXTY = ['short', 'long', 'email', 'phone', 'number'];
+const clash = (q, from) => (!q.n || from === q.type || (['short', 'long'].includes(q.type) && from !== 'file') || (['one', 'drop'].includes(from) && LISTS.includes(q.type)) || (from === 'many' && q.type === 'many') ? '' : TEXTY.includes(from) ? `${q.n} people already typed an answer here. Those stay in your results as text.` : `${q.n} people already answered with “${T[from][0].toLowerCase()}”. Those answers stay in your results as they were.`);
+
+/* the condition editor: a question before this one, is or is not, one of its answers */
+const sources = (q, F) => F.qs.slice(0, F.qs.indexOf(q)).filter((x) => PICKS.includes(x.type));
+function condition(q, F, p = 'c') {
+  const from = sources(q, F), s = F.qs.find((x) => x.id === q.when?.q);
+  if (!from.length) return '<p class="ui-help">Add a choice or yes-or-no question before this one first. A condition depends on its answer.</p>';
+  return `<div class="cond" data-cond="${q.id}"><div class="cond__row"><span class="ui-select"><select data-when="q" id="${p}-q" aria-label="Question it depends on"><option value="">Choose a question</option>${from.map((x) => `<option value="${x.id}"${x === s ? ' selected' : ''}>${esc(nameOf(x))}</option>`).join('')}</select></span>
+    <span class="ui-select"><select data-when="op" id="${p}-op" aria-label="Is or is not"><option value="is"${q.when?.op === 'is' ? ' selected' : ''}>is</option><option value="not"${q.when?.op === 'not' ? ' selected' : ''}>is not</option></select></span>
+    <span class="ui-select"><select data-when="v" id="${p}-v" aria-label="Answer"${s ? '' : ' disabled'}>${s ? `${optsOf(s).includes(q.when.v) ? '' : `<option value="${esc(q.when.v)}" selected>${esc(q.when.v)} (gone)</option>`}${optsOf(s).map((v) => `<option${v === q.when.v ? ' selected' : ''}>${esc(v)}</option>`).join('')}` : '<option>Answer</option>'}</select></span></div></div>`;
+}
+function setWhen(q, F, box) {
+  const id = $('[data-when=q]', box).value, s = F.qs.find((x) => x.id === id); if (!s) { q.when = null; return; }
+  const v = $('[data-when=v]', box).value, o = optsOf(s); q.when = { q: id, op: $('[data-when=op]', box).value, v: q.when?.q === id ? v : o[0] ?? '' };
+}
+
+/* the preview is the real form: it checks answers, follows conditions and says thank you */
+function preview(F, at) {
+  const box = $('#pv-b'), qs = F.qs, start = () => {
+    box.innerHTML = `<form class="pv${$('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true' ? ' is-phone' : ''}" novalidate><div class="ui-stack ui-stack--sm"><h3>${esc(F.title)}</h3>${F.intro ? `<p class="ui-muted">${esc(F.intro)}</p>` : ''}</div>${qs.map((q) => (q.type === 'head' ? `<h4 data-q="${q.id}">${esc(q.label)}</h4>` : `<div class="ui-field" data-q="${q.id}"><label class="ui-label" ${['one', 'many', 'yes', 'file'].includes(q.type) ? '' : `for="pv-${q.id}"`}>${esc(nameOf(q))}${q.req ? '' : ' <span class="ui-label__hint">Optional</span>'}</label>${answer(q, 'pv', true)}${q.help ? `<p class="ui-help" id="pv-${q.id}-h">${esc(q.help)}</p>` : ''}<p class="ui-error" hidden></p></div>`)).join('')}${qs.length ? `<div><button class="ui-btn ui-btn--primary ui-btn--lg">${esc(F.button)}</button></div>` : '<p class="ui-muted">Nothing to fill in yet.</p>'}</form>`; ui.enhance(box); follow();
+  };
+  const value = (q) => { const el = $(`[data-q="${q.id}"]`, box); return ['one', 'yes', 'many'].includes(q.type) ? $$('input:checked', el).map((x) => x.value) : [$('input, select, textarea', el)?.value ?? ''].filter(Boolean); };
+  const follow = () => { const on = {}; qs.forEach((q) => { const s = q.when && qs.find((x) => x.id === q.when.q); on[q.id] = !q.when || !s || (on[s.id] && value(s).length > 0 && (value(s).includes(q.when.v) === (q.when.op !== 'not'))); $(`[data-q="${q.id}"]`, box).hidden = !on[q.id]; }); return on; };
+  const wrong = (q) => { const v = value(q)[0]; return !v ? (q.req ? (isList(q) || q.type === 'yes' ? 'Choose an answer.' : `Enter ${/^(your|the|an?)\b/i.test(q.label) ? '' : 'your '}${q.type === 'email' ? 'email address' : q.label.toLowerCase().replace(/\?$/, '')}.`) : '') : q.type === 'email' && !/^\S+@\S+\.\S+$/.test(v) ? 'Enter a full email address, such as name@company.example.' : ''; };
+  box.oninput = box.onchange = () => $('form', box) && follow();
+  box.onsubmit = (e) => { e.preventDefault(); const on = follow(); let first; qs.filter((q) => q.type !== 'head').forEach((q) => { const el = $(`[data-q="${q.id}"]`, box), m = on[q.id] ? wrong(q) : '', p = $('.ui-error', el); p.hidden = !m; p.innerHTML = m ? `${icon('alert', 'sm')}<span>${esc(m)}</span>` : ''; const f = $('input, select, textarea', el); f?.toggleAttribute('aria-invalid', false); if (m) { f.setAttribute('aria-invalid', 'true'); first ??= f; } });
+    if (first) return first.focus(); box.innerHTML = `<div class="ui-empty">${icon('check-circle')}<h3>${esc(F.thanks ?? 'Thank you, we have your enquiry')}</h3><p>This was a preview. Nothing was sent or saved.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="pv-again">Fill it in again</button></div></div>`; $('#pv-again').onclick = () => { start(); $('input', box)?.focus(); }; $('#pv-again').focus(); };
+  $('#pv-size').onclick = () => queueMicrotask(() => $('form', box)?.classList.toggle('is-phone', $('#pv-size [data-value=phone]').getAttribute('aria-pressed') === 'true'));
+  start(); ui.open('preview', at);
+}
+
+/* dragging in a list: a line shows where it will land; Escape puts it back. The caller draws the result */
+function dragList(list, item, done, stage = null) {
+  let d = null; const line = document.createElement('div'); line.className = 'drop-line'; line.hidden = true; document.body.append(line);
+  const rows = () => $$(item, list), stop = (drop) => { if (!d) return; const { el, to, on } = d; el.classList.remove('is-moving'); line.hidden = true; d = null; if (drop && on) { const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true)); done(el.dataset.id, to); } };
+  const spot = (y) => { const r = rows(); let i = r.findIndex((x) => { const b = x.getBoundingClientRect(); return y < b.top + b.height / 2; }); if (i < 0) i = r.length; return i; };
+  const mark = (i) => { const r = rows(), b = (r[i] ?? r.at(-1) ?? list).getBoundingClientRect(); Object.assign(line.style, { left: `${b.left}px`, width: `${b.width}px`, top: `${(r[i] ? b.top - 2 : b.bottom) - 1}px` }); line.hidden = false; };
+  list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || !list.contains(g) || e.button) return; d = { el: g.closest(item), y: e.clientY, on: false, to: 0, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; if (!d.on && Math.abs(e.clientY - d.y) < 5) return; if (!d.on) { d.on = true; d.el.classList.add('is-moving'); } d.to = spot(e.clientY); mark(d.to); const s = stage ?? document.scrollingElement, b = stage ? stage.getBoundingClientRect() : { top: 0, bottom: innerHeight }; if (e.clientY < b.top + 48) s.scrollBy(0, -12); if (e.clientY > b.bottom - 48) s.scrollBy(0, 12); });
+  addEventListener('pointerup', () => stop(true)); addEventListener('pointercancel', () => stop(false)); addEventListener('keydown', (e) => e.key === 'Escape' && d && stop(false), true);
+  return { spot, mark, clear: () => { line.hidden = true; } };
+}
+const moveTo = (F, id, to) => { const i = F.qs.findIndex((q) => q.id === id), [q] = F.qs.splice(i, 1); F.qs.splice(to > i ? to - 1 : to, 0, q); return i !== F.qs.indexOf(q); };
+
+/* ---- one form being edited: undo, what is not published yet, publish. An option gives redraw() and goTo(id) ---- */
+let F, past = [], pub = '';
+const core = () => JSON.stringify([F.title, F.intro, F.button, F.qs, F.fixed, F.known, F.paths]);
+const keep = () => { past.push(JSON.stringify(F)); if (past.length > 80) past.shift(); };
+function bar() {
+  const bad = problems(F), diff = core() !== pub; $('#fname').textContent = F.title || 'Untitled form';
+  $('#saved').textContent = !F.live ? 'Draft, only you can see it' : diff ? `Live, ${F.answers} answers. Your changes are not published yet` : `Live, ${F.answers} answers`;
+  $('#pub').textContent = F.live ? 'Publish changes' : 'Publish'; $('#pub').disabled = F.live && !diff; $('#undo').disabled = !past.length;
+  $('#probs').hidden = !bad.length; $('#probs span').innerHTML = `${bad.length}<span class="wide-only"> to fix</span>`; $('#probs').setAttribute('aria-label', `${bad.length} to fix`); $('#problems').innerHTML = bad.map(([q, t]) => `<li><button data-fix="${q?.id ?? ''}">${esc(t)}<small>${q ? esc(nameOf(q)) : ''}</small></button></li>`).join('');
+}
+function load(form) { F = form; past = []; pub = F.live ? core() : ''; }
+const back = () => { if (!past.length) return; ui.toast.clear(); F = JSON.parse(past.pop()); redraw(); bar(); ui.say('Undone'); };
+$('#undo').onclick = back; addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea, select, dialog, [contenteditable]')) { e.preventDefault(); back(); } });
+$('#see').onclick = (e) => preview(F, e.currentTarget);
+$('#problems').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; ui.hide($('#problist')); goTo(b.dataset.fix); };
+$('#pub').onclick = () => { const bad = problems(F); if (bad.length) { ui.toast(`Fix ${bad.length === 1 ? 'one problem' : `${bad.length} problems`} first: ${bad[0][1].charAt(0).toLowerCase()}${bad[0][1].slice(1)}.`, { kind: 'warn' }); goTo(bad[0][0]?.id ?? ''); return; } const was = F.live; F.live = true; pub = core(); bar(); ui.toast(was ? 'Published. People see the new version from now on.' : 'Published. Share the link to start collecting answers.', { kind: 'good' }); $('#see').focus(); };
+const gone = (q) => ui.toast(`“${nameOf(q)}” removed.${q.n ? ` Its ${q.n} answers stay in your results.` : ''}`, { action: 'Undo', onAction: back, ms: 10000 });
+
+/* ---- this option: every question is a box with its answers, and a line from each answer to what comes next. The layout is always worked out, never dragged ---- */
+Object.assign(T, { page: ['Contact details', icon('user')], end: ['Ending', icon('check-circle')] });
+const W = 212, HEAD = 56, ROW = 30, GX = 64, GY = 24, narrow = matchMedia('(max-width: 860px)');
+const N = (id, type, label, o = {}) => ({ id, type, label, req: true, opts: [], fields: [], split: false, to: {}, n: 0, when: null, help: '', ...o });
+const nodes = () => [
+  N('need', 'one', 'What do you need help with?', { split: true, opts: ['A new website', 'An online shop', 'Branding', 'Support'], to: { 'A new website': 'budget', 'An online shop': 'budget', Branding: 'logo', Support: 'down' } }),
+  N('budget', 'drop', 'What is your budget?', { split: true, opts: ['Under $5,000', '$5,000 to $20,000', 'Over $20,000'], to: { 'Under $5,000': 'small', '$5,000 to $20,000': 'start', 'Over $20,000': 'start' } }),
+  N('logo', 'yes', 'Do you have a logo already?', { to: { '': 'start' } }), N('down', 'yes', 'Is your site down right now?', { split: true, to: { Yes: 'call', No: 'reach' } }),
+  N('start', 'date', 'When would you like to start?', { to: { '': 'reach' } }), N('reach', 'page', 'How can we reach you?', { fields: ['Full name', 'Work email', 'Company', 'Phone'], to: { '': 'thanks' } }),
+  N('small', 'end', 'See our fixed-price packages'), N('call', 'end', 'Call our 24-hour support line'), N('thanks', 'end', 'Thank you, we will reply within one day'),
+];
+const form = (ns) => ({ title: 'Project enquiry', intro: '', button: '', live: true, answers: 214, qs: ns });
+const get = (id) => F.qs.find((n) => n.id === id), optsN = (n) => (n.type === 'yes' ? ['Yes', 'No'] : n.opts), can = (n) => ['one', 'drop', 'yes'].includes(n.type), outs = (n) => (n.type === 'end' ? [] : n.split ? optsN(n) : ['']);
+const into = (id) => F.qs.filter((n) => outs(n).some((o) => n.to[o] === id));
+const reach = () => { const s = new Set(), go = (id) => { const n = get(id); if (!n || s.has(id)) return; s.add(id); outs(n).forEach((o) => go(n.to[o])); }; go(F.qs[0]?.id); return s; };
+problems = () => { const seen = reach(); return F.qs.flatMap((n) => [...(!n.label.trim() ? [[n, 'Has no text']] : []), ...(!seen.has(n.id) ? [[n, 'Nobody can get here']] : []), ...outs(n).filter((o) => !get(n.to[o])).map((o) => [n, o ? `“${o}” leads nowhere` : 'Leads nowhere'])]); };
+let sel = null, as = 'map', cam = { x: 0, y: 0, k: 1 }, P = {}, walk = null;
+
+/* ---- the layout: columns by the longest way from the start. A line that skips a column gets a gap to run through ---- */
+function lay() {
+  const col = {}, deep = (id, c, path) => { const n = get(id); if (!n || path.includes(id) || (col[id] ?? -1) >= c) return; col[id] = c; outs(n).forEach((o) => deep(n.to[o], c + 1, [...path, id])); }; if (F.qs[0]) deep(F.qs[0].id, 0, []);
+  let last = Math.max(0, ...Object.values(col)); const lost = F.qs.filter((n) => col[n.id] == null); lost.forEach((n) => { col[n.id] = 0; });
+  const cols = Array.from({ length: last + 1 }, () => []), tall = (n) => (n.gap ? 14 : HEAD + (n.split ? optsN(n).length * ROW + 1 : 0) + 2); F.qs.forEach((n) => { if (!lost.includes(n)) cols[col[n.id]].push({ id: n.id, h: tall(n) }); });
+  const ups = {}; F.qs.forEach((n) => outs(n).forEach((o, i) => { const t = n.to[o]; if (!get(t) || col[t] <= col[n.id]) return; let from = [n.id, i / 10]; for (let c = col[n.id] + 1; c < col[t]; c++) { const g = `${t}~${c}`; if (!cols[c].some((x) => x.id === g)) cols[c].push({ id: g, h: 14 }); (ups[g] ??= []).push(from); from = [g, 0]; } (ups[t] ??= []).push(from); }));
+  const y = {}; cols.forEach((c, i) => { if (i) c.sort((a, b) => { const m = (x) => { const u = ups[x.id] ?? []; return u.reduce((s, [p, k]) => s + (y[p] ?? 0) + k * 300, 0) / (u.length || 1); }; return m(a) - m(b); }); const h = c.reduce((s, x) => s + x.h, 0) + GY * (c.length - 1); let at = -h / 2; c.forEach((x) => { y[x.id] = at; at += x.h + GY; }); });
+  P = {}; F.qs.forEach((n) => { P[n.id] = { x: col[n.id] * (W + GX), y: y[n.id] ?? 0, h: tall(n), c: col[n.id] }; }); Object.keys(y).filter((k) => k.includes('~')).forEach((k) => { P[k] = { x: +k.split('~')[1] * (W + GX), y: y[k], h: 14 }; });
+  const low = Math.max(0, ...F.qs.filter((n) => !lost.includes(n)).map((n) => P[n.id].y + P[n.id].h)); let lx = 0; lost.forEach((n) => { P[n.id].x = lx; P[n.id].y = low + 56; lx += W + GX; });
+}
+const from = (n, i) => ({ x: P[n.id].x + W, y: P[n.id].y + 1 + (n.split ? HEAD + 1 + ROW * (i + .5) : HEAD / 2) }), curve = (a, b) => { const d = Math.max(20, (b.x - a.x) / 2); return `C${a.x + d} ${a.y} ${b.x - d} ${b.y} ${b.x} ${b.y}`; };
+function wire(n, i, t) { let a = from(n, i), d = `M${a.x} ${a.y}`; for (let c = P[n.id].c + 1; c < P[t.id].c; c++) { const g = P[`${t.id}~${c}`]; if (!g) break; const b = { x: g.x, y: g.y + 7 }; d += `${curve(a, b)}L${g.x + W} ${b.y}`; a = { x: g.x + W, y: b.y }; } return d + curve(a, { x: P[t.id].x, y: P[t.id].y + 1 + HEAD / 2 }); }
+
+function draw() {
+  lay(); const bad = problems(), lit = new Set(walk?.path.map((s) => s.id)), took = (n, o) => walk && walk.path.some((s) => s.id === n.id && s.done && (n.split ? s.answer === o : true)); $('#stage').classList.toggle('is-trying', !!walk);
+  const wires = F.qs.flatMap((n) => outs(n).map((o, i) => { const t = get(n.to[o]); if (!t) return ''; const on = walk ? took(n, o) : sel && (n.id === sel || t.id === sel); return `<path class="${on ? 'on' : ''}" d="${wire(n, i, t)}"/>`; })).sort((a, b) => a.includes('class="on"') - b.includes('class="on"')).join('');
+  $('#world').innerHTML = `<svg class="wires" aria-hidden="true">${wires}<path class="pull" id="pull"/></svg>${[...F.qs].sort((a, b) => P[a.id].c - P[b.id].c || P[a.id].y - P[b.id].y).map((n) => { const p = P[n.id], b = bad.filter((x) => x[0] === n), lost = b.some((x) => x[1] === 'Nobody can get here'); return `<div class="node${n.type === 'end' ? ' node--end' : ''}${b.length ? ' is-bad' : ''}${sel === n.id && !walk ? ' on' : ''}${lit.has(n.id) ? ' lit' : ''}" data-id="${n.id}" style="left:${p.x}px;top:${p.y}px"><button class="head" data-pick aria-pressed="${sel === n.id}">${T[n.type][1]}<span>${esc(n.label || 'New question')}</span></button>${n.split ? `<ul class="rows">${optsN(n).map((o) => `<li class="${get(n.to[o]) ? '' : 'is-bad'}${took(n, o) ? ' lit' : ''}"><span>${esc(o)}</span></li>`).join('')}</ul>` : ''}${outs(n).map((o, i) => { const free = !get(n.to[o]); return `<button class="port${free ? ' is-free' : ''}" data-o="${esc(o)}" style="top:${(n.split ? HEAD + 1 + ROW * (i + .5) : HEAD / 2) - 12}px" tabindex="${free ? 0 : -1}" aria-label="${free ? 'Choose' : 'Change'} what comes after ${esc(o || n.label)}">${free ? icon('plus', 'sm') : ''}</button>${free ? `<span class="note" style="left:${W + 18}px;top:${(n.split ? HEAD + 1 + ROW * (i + .5) : HEAD / 2) - 9}px">Leads nowhere</span>` : ''}`; }).join('')}${lost ? `<span class="note" style="left:2px;top:-22px">Nobody can get here</span>` : ''}</div>`; }).join('')}`;
+  list(bad); bar(); look();
+}
+/* the same as a list: what a screen reader, a keyboard and a phone need */
+function order() { const out = [], seen = new Set(), go = (id) => { const n = get(id); if (!n || seen.has(id) || n.type === 'end') return; seen.add(id); out.push(n); outs(n).forEach((o) => go(n.to[o])); }; go(F.qs[0]?.id); const c = (n) => P[n.id].c; return [...out.sort((a, b) => c(a) - c(b)), ...F.qs.filter((n) => n.type !== 'end' && !seen.has(n.id)), ...F.qs.filter((n) => n.type === 'end')]; }
+function list(bad) { const y = $('#list').scrollTop, all = order(), num = (n) => all.indexOf(n) + 1; $('#list').innerHTML = `<ol>${all.map((n) => `<li><button class="li" data-pick data-li="${n.id}" aria-pressed="${sel === n.id}"><span class="n">${n.type === 'end' ? '' : num(n)}</span>${T[n.type][1]}<span>${esc(n.label || 'New question')}</span></button>${n.type === 'end' ? '' : `<ul class="to">${outs(n).map((o) => { const t = get(n.to[o]); return `<li><span>${o ? esc(o) : 'Then'}</span>${icon('arrow-right', 'sm')}<span class="${t ? '' : 'bad'}">${t ? `${t.type === 'end' ? 'End: ' : `${num(t)}. `}${esc(t.label)}` : 'Leads nowhere'}</span></li>`; }).join('')}</ul>`}${bad.some((b) => b[0] === n && b[1] === 'Nobody can get here') ? '<ul class="to"><li><span class="bad">Nobody can get here</span></li></ul>' : ''}</li>`).join('')}</ol>`; $('#list').scrollTop = y; }
+
+/* ---- moving the view ---- */
+const box = () => { const ps = F.qs.map((n) => P[n.id]), x = Math.min(...ps.map((p) => p.x)), y = Math.min(...ps.map((p) => p.y)); return { x, y, w: Math.max(...ps.map((p) => p.x)) + W - x, h: Math.max(...ps.map((p) => p.y + p.h)) - y }; }, room = () => ({ w: $('#view').clientWidth - ($('#side').hidden || narrow.matches ? 0 : 340), h: $('#view').clientHeight - 64 });
+function look() { $('#world').style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`; $('#pct').textContent = `${Math.round(cam.k * 100)}%`; }
+function fit() { const b = box(), r = room(); cam.k = Math.max(.3, Math.min(1, (r.w - 48) / b.w, (r.h - 48) / b.h)); cam.x = (r.w - b.w * cam.k) / 2 - b.x * cam.k; cam.y = (r.h - b.h * cam.k) / 2 - b.y * cam.k + 8; look(); }
+/* the first look: everything if it can be read, otherwise the start of the form */
+function home() { fit(); if (cam.k >= .7) return; const b = box(), r = room(); cam.k = .85; cam.x = 16 - b.x * cam.k; cam.y = r.h / 2 - (P[F.qs[0].id].y + P[F.qs[0].id].h / 2) * cam.k; look(); }
+const zoom = (k, x = room().w / 2, y = room().h / 2) => { k = Math.min(1.6, Math.max(.3, k)); cam.x = x - (x - cam.x) * k / cam.k; cam.y = y - (y - cam.y) * k / cam.k; cam.k = k; look(); };
+function show(id) { const p = P[id], r = room(); if (!p) return; const x = p.x * cam.k + cam.x, y = p.y * cam.k + cam.y, w = W * cam.k, h = p.h * cam.k; if (x < 16) cam.x += 16 - x; if (x + w > r.w - 40) cam.x -= x + w - r.w + 40; if (y < 24) cam.y += 24 - y; if (y + h > r.h) cam.y -= y + h - r.h; look(); }
+$('#tools').onclick = (e) => { const z = e.target.closest('[data-z]')?.dataset.z; if (z === 'fit') fit(); else if (z) zoom(cam.k + .15 * z); };
+$('#view').addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || e.metaKey) zoom(cam.k * Math.exp(-e.deltaY / 200), e.offsetX, e.offsetY); else { cam.x -= e.deltaX; cam.y -= e.deltaY; look(); } }, { passive: false });
+let d = null; const at = (e) => { const r = $('#view').getBoundingClientRect(); return { x: (e.clientX - r.left - cam.x) / cam.k, y: (e.clientY - r.top - cam.y) / cam.k }; };
+$('#view').addEventListener('pointerdown', (e) => { if (e.button) return; const port = e.target.closest('.port'), n = e.target.closest('.node'); d = port ? { port, id: n.dataset.id, o: port.dataset.o, x: e.clientX, y: e.clientY } : { pan: !n, x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; if (d.pan) { $('#view').setPointerCapture(e.pointerId); $('#view').classList.add('is-pan'); } });
+addEventListener('pointermove', (e) => { if (!d) return; if (!d.port && !d.pan && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) { d.pan = true; const eat = (c) => { c.preventDefault(); c.stopPropagation(); }; $('#view').addEventListener('click', eat, { capture: true, once: true }); addEventListener('pointerup', () => setTimeout(() => $('#view').removeEventListener('click', eat, true), 0), { once: true }); } if (d.pan) { cam.x = d.cx + e.clientX - d.x; cam.y = d.cy + e.clientY - d.y; return look(); } if (!d.port || (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5)) return; d.on = true; const n = get(d.id), a = from(n, Math.max(0, outs(n).indexOf(d.o))), b = at(e); $('#pull').setAttribute('d', `M${a.x} ${a.y}${curve(a, b)}`); const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.node'); $$('.is-target').forEach((x) => x !== t && x.classList.remove('is-target')); d.t = t && t.dataset.id !== d.id ? t.dataset.id : null; if (d.t) t.classList.add('is-target'); });
+addEventListener('pointerup', () => { const x = d; d = null; $('#view').classList.remove('is-pan'); if (!x?.on) return; $('#pull')?.setAttribute('d', ''); $$('.is-target').forEach((el) => el.classList.remove('is-target')); const eat = (e) => { e.stopPropagation(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true)); if (x.t) link(x.id, x.o, x.t); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.on) { d = null; $('#pull').setAttribute('d', ''); $$('.is-target').forEach((el) => el.classList.remove('is-target')); } }, true);
+
+/* ---- changing where things go ---- */
+const circle = (a, b) => { const seen = new Set(), go = (id) => { if (id === a) return true; if (!id || seen.has(id)) return false; seen.add(id); const n = get(id); return n ? outs(n).some((o) => go(n.to[o])) : false; }; return go(b); };
+function link(a, o, b) { const n = get(a), t = get(b); if (circle(a, b)) { ui.toast(`“${t.label}” comes before this one. Going back would lead people round in a circle.`, { kind: 'warn' }); return false; } ui.toast.clear(); keep(); n.to[o] = b; draw(); panel(); ui.say(`${o || n.label} now goes to ${t.label}`); return true; }
+function fresh(a, o, kind) { ui.toast.clear(); keep(); const n = get(a), id = `x${++uid}`, was = n.to[o]; const q = kind === 'end' ? N(id, 'end', 'Thank you') : N(id, 'one', 'New question', { opts: ['Option 1', 'Option 2'], to: { '': get(was) ? was : null } }); F.qs.push(q); n.to[o] = id; pick(id); const t = $('#s-label'); t?.focus(); t?.select(); }
+function pick(id, o = {}) { sel = id; walk = null; panel(); draw(); if (id && as === 'map') show(id); if (narrow.matches && id && !o.quiet) ui.open('sheet', $(as === 'map' ? `.node[data-id="${id}"] .head` : `[data-li="${id}"]`)); }
+const goTo = (id) => { pick(id); if (!narrow.matches) ($('#panel select[aria-invalid]') ?? $('#s-label'))?.focus(); };
+const targets = (n, o) => { const t = n.to[o], others = F.qs.filter((x) => x !== n); return `<option value=""${get(t) ? '' : ' selected'}>Choose what comes next</option><optgroup label="Questions">${others.filter((x) => x.type !== 'end').map((x) => `<option value="${x.id}"${x.id === t ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}<option value="+q">Add a new question...</option></optgroup><optgroup label="Endings">${others.filter((x) => x.type === 'end').map((x) => `<option value="${x.id}"${x.id === t ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}<option value="+end">Add a new ending...</option></optgroup>`; };
+const place = () => (narrow.matches ? $('#sheet-b') : $('#side')).append($('#panel')); narrow.addEventListener('change', () => { if (!F) return; place(); panel(); draw(); });
+function panel() {
+  const n = get(sel), el = $('#panel'), open = !!(n || walk); $('#side').hidden = !open; $('#stage').classList.toggle('has-side', open); if (walk) return tryIt(); if (!n) { el.innerHTML = ''; return; } const p = into(n.id), dep = can(n);
+  el.innerHTML = `<div class="set"><div class="set__h"><h2>${T[n.type][0]}</h2>${narrow.matches ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-shut aria-label="Close">${icon('x')}</button>`}</div><div class="ui-field"><label class="ui-label" for="s-label">${n.type === 'end' ? 'Message' : 'Question'}</label><textarea class="ui-textarea" id="s-label" rows="1">${esc(n.label)}</textarea></div>
+    ${n.fields.length ? `<div><p class="ui-strong" style="margin:0 0 4px">Asks for</p><ul class="plain">${n.fields.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}${LISTS.includes(n.type) ? `<div class="ui-field"><label class="ui-label" for="s-opts">Answers</label><textarea class="ui-textarea" id="s-opts" rows="3">${esc(n.opts.join('\n'))}</textarea><p class="ui-help">One on each line.</p></div>` : ''}
+    ${n.type === 'end' ? `<p class="ui-muted" style="margin:0">${p.length ? `People get here from ${p.map((x) => `“${esc(x.label)}”`).join(' and ')}.` : 'Nothing leads here yet.'}</p>` : `${dep ? `<fieldset class="ui-choices"><legend>What comes next</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="split" value="" ${n.split ? '' : 'checked'}><span>The same for every answer</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="split" value="1" ${n.split ? 'checked' : ''}><span>It depends on the answer</span></label></fieldset>` : ''}<div class="goes">${outs(n).map((o, i) => `<div class="ui-field"><label class="ui-label" for="g${i}">${o ? esc(o) : dep ? 'Every answer goes to' : 'What comes next'}</label><span class="ui-select"><select id="g${i}" data-go="${esc(o)}"${get(n.to[o]) ? '' : ' aria-invalid="true"'}>${targets(n, o)}</select></span></div>`).join('')}</div>`}
+    ${n === F.qs[0] ? '<p class="ui-small ui-muted" style="margin:0">The form starts here.</p>' : `<div><button class="ui-btn ui-btn--danger-quiet" data-del>Delete ${n.type === 'end' ? 'ending' : 'question'}</button></div>`}</div>`;
+}
+const pan = $('#panel'); pan.addEventListener('focusin', (e) => { e.target.kept = false; }); const once = (el) => { if (!el.kept) { ui.toast.clear(); keep(); el.kept = true; } };
+pan.addEventListener('input', (e) => { const n = get(sel); if (walk || !n) return; if (e.target.id === 's-label') { once(e.target); n.label = e.target.value.replace(/\n/g, ' '); draw(); } if (e.target.id === 's-opts') { once(e.target); const was = [...n.opts], now = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean); now.forEach((v, i) => { if (!(v in n.to) && was[i] && !now.includes(was[i])) n.to[v] = n.to[was[i]]; }); n.opts = now; draw(); } });
+/* an answer that is renamed keeps its line; the selects below are drawn when the field is left */
+pan.addEventListener('focusout', (e) => { if (e.target.id === 's-opts') { const to = e.relatedTarget?.id; setTimeout(() => { panel(); if (to) document.getElementById(to)?.focus(); }); } });
+pan.addEventListener('change', (e) => { const n = get(sel), el = e.target; if (walk || !n) return; if (el.name === 'split') { keep(); n.split = !!el.value; if (n.split) optsN(n).forEach((o) => { n.to[o] ??= n.to['']; }); else n.to[''] ??= Object.values(n.to).find(get); draw(); panel(); $('[name=split]:checked').focus(); } if (el.dataset.go != null) { const o = el.dataset.go, id = el.id; if (el.value[0] === '+') return fresh(n.id, o, el.value === '+end' ? 'end' : 'q'); if (el.value) { if (!link(n.id, o, el.value)) panel(); } else { keep(); n.to[o] = null; draw(); panel(); } document.getElementById(id)?.focus(); } });
+pan.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || walk) return; if ('shut' in b.dataset) { const id = sel; pick(null); $(as === 'map' ? `.node[data-id="${id}"] .head` : `[data-li="${id}"]`)?.focus({ preventScroll: true }); } if ('del' in b.dataset) { const n = get(sel), after = n.split ? null : n.to[''], back1 = into(n.id); keep(); F.qs.splice(F.qs.indexOf(n), 1); back1.forEach((p) => outs(p).forEach((o) => { if (p.to[o] === n.id) p.to[o] = after ?? null; })); if ($('#sheet').open) ui.close('sheet'); pick(null); const left = problems().length; ui.toast(`“${n.label}” deleted.${after ? ' The questions around it are joined up.' : left ? ` ${left} to fix.` : ''}`, { action: 'Undo', onAction: back, ms: 10000 }); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) { const id = b.dataset.li ?? b.closest('.node').dataset.id, li = !!b.dataset.li; pick(id); if (!narrow.matches) $(li ? `[data-li="${id}"]` : `.node[data-id="${id}"] .head`)?.focus({ preventScroll: true }); } const p = e.target.closest('.port'); if (p) { on = { id: p.closest('.node').dataset.id, o: p.dataset.o }; const n = get(on.id); $('#next').innerHTML = `<div class="ui-menu__label">${esc(on.o || n.label)} goes to</div>${F.qs.filter((x) => x !== n && !circle(n.id, x.id)).map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n.to[on.o] === x.id}" data-t="${x.id}">${icon('check')}<span class="pic">${T[x.type][1]}</span><span>${esc(x.label)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-t="+q">${icon('plus')}<span>New question</span></button><button class="ui-menu__item" data-t="+end">${icon('plus')}<span>New ending</span></button>`; ui.show($('#next'), p); $('#next .ui-menu__item').focus({ focusVisible: false }); } });
+let on = null; $('#next').addEventListener('click', (e) => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return; const { id, o } = on; setTimeout(() => { if (t[0] === '+') return fresh(id, o, t === '+end' ? 'end' : 'q'); link(id, o, t); $(`.node[data-id="${id}"] .head`)?.focus({ preventScroll: true }); }); });
+$('#world').addEventListener('keydown', (e) => { const h = e.target.closest('.head'); if (!h || !e.key.startsWith('Arrow') || walk) return; const n = get(h.closest('.node').dataset.id), same = F.qs.filter((x) => P[x.id].c === P[n.id].c).sort((a, b) => P[a.id].y - P[b.id].y), i = same.indexOf(n), t = { ArrowRight: get(outs(n).map((o) => n.to[o]).find(get)), ArrowLeft: into(n.id)[0], ArrowUp: same[i - 1], ArrowDown: same[i + 1] }[e.key]; e.preventDefault(); if (!t) return; if (sel && !narrow.matches) pick(t.id); show(t.id); $(`.node[data-id="${t.id}"] .head`).focus({ preventScroll: true }); });
+
+/* ---- try it: answer like a customer, and the way you take is lit on the map ---- */
+function tryIt() {
+  const s = walk.path.at(-1), n = get(s.id), el = $('#panel'), past = walk.path.slice(0, -1), end = !n || n.type === 'end';
+  el.innerHTML = `<div class="set"><div class="set__h"><h2>Try it</h2>${narrow.matches ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" id="w-x" aria-label="Stop trying">${icon('x')}</button>`}</div>${past.length ? `<ol class="trail">${past.map((p) => `<li><small>${esc(get(p.id).label)}</small><span>${esc(p.answer || 'Answered')}</span></li>`).join('')}</ol>` : ''}
+    ${!n ? `<div class="ui-alert ui-alert--bad" id="w-end" tabindex="-1">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">People get stuck here</p><p>Nothing comes after “${esc(past.at(-1).answer || get(past.at(-1).id).label)}”.</p></div></div>` : n.type === 'end' ? `<div class="ui-alert ui-alert--good" id="w-end" tabindex="-1">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(n.label)}</p><p>The form ends here, after ${past.length} question${past.length === 1 ? '' : 's'}.</p></div></div>` : `<form id="w-f" class="ui-field"><span class="ui-label">${esc(n.label)}</span>${can(n) ? `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="${esc(n.label)}">${optsN(n).map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>` : n.fields.length ? `<p class="ui-muted" style="margin:0">${esc(n.fields.join(', '))}</p>` : `<div class="ans" inert>${answer(n)}</div>`}<div style="margin-top:12px"><button class="ui-btn ui-btn--primary" id="w-go"${can(n) ? ' disabled' : ''}>Next</button></div></form>`}
+    <div class="ui-row">${past.length ? '<button class="ui-btn" id="w-back">Back one</button>' : ''}${end ? `${!n ? '<button class="ui-btn" id="w-fix">Fix it</button>' : ''}<button class="ui-btn" id="w-again">Start again</button>` : ''}</div></div>`;
+  $('#w-f')?.addEventListener('change', () => { $('#w-go').disabled = false; }); $('#w-f')?.addEventListener('submit', (e) => { e.preventDefault(); const a = $('[name=w]:checked')?.value ?? ''; s.answer = a; s.done = true; walk.path.push({ id: n.to[n.split ? a : ''] }); go(); });
+  $('#w-back')?.addEventListener('click', () => { walk.path.pop(); walk.path.at(-1).done = false; go(); }); $('#w-again')?.addEventListener('click', start); $('#w-x')?.addEventListener('click', () => { walk = null; panel(); draw(); $('#see').focus(); }); $('#w-fix')?.addEventListener('click', () => { const id = past.at(-1).id; if ($('#sheet').open) ui.close('sheet'); setTimeout(() => goTo(id)); });
+}
+const go = () => { panel(); draw(); const s = walk.path.at(-1); if (get(s.id) && as === 'map') show(s.id); ($('#w-end') ?? $('#w-f input') ?? $('#w-go'))?.focus(); };
+function start() { sel = null; walk = { path: [{ id: F.qs[0].id }] }; go(); if (narrow.matches && !$('#sheet').open) ui.open('sheet', $('#see')); }
+$('#see').onclick = start; $('#sheet').addEventListener('close', () => { if (narrow.matches && walk) { walk = null; draw(); } });
+
+const mode = (v) => { as = v; $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('#view').hidden = $('#tools').hidden = v !== 'map'; $('#list').hidden = v !== 'list'; if (v === 'map') sel ? show(sel) : home(); }; $('#as').addEventListener('ui:change', (e) => mode(e.detail.value));
+const redraw = () => { if (!get(sel)) sel = null; walk = null; panel(); draw(); };
+const STATES = {
+  default: () => load(form(nodes())), selected: () => { load(form(nodes())); sel = 'down'; },
+  'dead-end': () => { load(form(nodes())); keep(); get('down').to.Yes = null; },
+  path: () => load(form(nodes())), 'one-path': () => { const n = nodes().filter((x) => ['need', 'budget', 'start', 'reach', 'thanks'].includes(x.id)); n.forEach((x, i) => { x.split = false; x.to = n[i + 1] ? { '': n[i + 1].id } : {}; }); load(form(n)); },
+};
+document.addEventListener('ui:state', () => { place(); sel = null; walk = null; (STATES[ui.state] ?? STATES.default)(); panel(); draw(); const run = () => { const keepSel = sel; sel = null; if (!narrow.matches) { $('#side').hidden = true; } mode(narrow.matches ? 'list' : 'map'); sel = keepSel; panel(); if (sel) { show(sel); if (narrow.matches) ui.open('sheet', $(`[data-li="${sel}"]`)); } if (ui.state === 'path') { walk = { path: [{ id: 'need', answer: 'An online shop', done: true }, { id: 'budget', answer: '$5,000 to $20,000', done: true }, { id: 'start' }] }; panel(); draw(); if (!narrow.matches) show('start'); else ui.open('sheet', $('#see')); } if (ui.state === 'dead-end' && !narrow.matches) ui.show($('#problist'), $('#probs'), { align: 'end' }); }; queueMicrotask(run); });
+addEventListener('resize', () => { if (F && as === 'map' && !sel && !walk) home(); });
+</script>
+</body>
+</html>

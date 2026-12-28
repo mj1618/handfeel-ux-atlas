@@ -34,7 +34,7 @@
   .stays { margin-top: var(--sp-8); } .stays ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .stays li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 var(--sp-4); padding: 6px 0; } .stays li span:last-child { color: var(--text-muted); }
   .who { margin: 0; padding: 0; list-style: none; } .who li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 300px); align-items: center; gap: var(--sp-4); min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
   .go > li { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 220px) 130px; } .go .ui-num { font-weight: var(--fw-regular); } .go .ui-progress { width: 100%; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); } .app-in { display: flex; align-items: center; gap: var(--sp-3); }
-  @media (max-width: 639px) { .imp__head { padding-top: var(--sp-3); } .kinds:not(.go) > li > span:empty { display: none; } .kinds > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .kinds > li > .ui-select { grid-column: 2; grid-row: 2; margin-top: 6px; } .stays li { grid-template-columns: 1fr; } .who li { grid-template-columns: 16px minmax(0, 1fr); padding: var(--sp-3) 0; } .who li > .ui-two { grid-column: 1 / -1; } .go > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .go .ui-progress { grid-column: 2 / -1; grid-row: 2; } }
+  @media (max-width: 639px) { .imp__head { padding-top: var(--sp-3); } .kinds:not(.go) > li > span:empty, .go > li > .ui-two + span:empty { display: none; } .kinds > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .kinds > li > .ui-select { grid-column: 2; grid-row: 2; margin-top: 6px; } .stays li { grid-template-columns: 1fr; } .who li { grid-template-columns: 16px minmax(0, 1fr); padding: var(--sp-3) 0; } .who li > .ui-two { grid-column: 1 / -1; } .go > li { grid-template-columns: 20px minmax(0, 1fr) auto; } .go .ui-progress { grid-column: 2 / -1; grid-row: 2; } }
 </style>
 </head>
 <body>
@@ -49,7 +49,7 @@ const n0 = (n) => new Intl.NumberFormat('en-AU').format(n), count = (n, one, man
 const STEPS = ['App', 'What to bring', 'People', 'Import'];
 const APPS = [['tradebook', 'Tradebook', ['customers', 'products', 'orders', 'notes', 'files'], 1], ['clientshelf', 'Clientshelf', ['customers', 'notes', 'files'], 4], ['orderpile', 'Orderpile', ['customers', 'products', 'orders'], 3], ['listwell', 'Listwell Mail', ['customers', 'notes'], 6], ['ledgerlane', 'Ledgerlane', ['customers', 'products'], 5], ['deskhand', 'Deskhand', ['customers', 'files'], 2]];
 /* What the other app holds. needs: comes along by itself, because the kind makes no sense without it. */
-const KINDS = [{ id: 'customers', name: 'Customers', n: 640, note: '28 are here already and will be updated', on: true }, { id: 'products', name: 'Products', n: 184, note: 'With prices, without stock counts', on: true },
+const KINDS = [{ id: 'customers', name: 'Customers', n: 640, note: 'With addresses and store credit. 28 are here already and will be updated', on: true }, { id: 'products', name: 'Products', n: 184, note: 'With prices, without stock counts', on: true },
   { id: 'orders', name: 'Orders', n: 2315, note: 'Needs customers and products', needs: ['customers', 'products'], on: true, span: { all: ['All years', 9870], two: ['Last 2 years', 2315], open: ['Open orders only', 41] }, pick: 'two' }, { id: 'notes', name: 'Notes', n: 1120, note: 'Needs customers. Keeps author and date', needs: ['customers'], on: true }, { id: 'files', name: 'Files', n: 412, note: '1.8 GB. Adds about 40 minutes', needs: ['customers'], on: false }];
 const STAYS = [['Saved cards', 'Card data may not leave Tradebook. Customers enter it again'], ['7 automations', 'They work differently here. We email you the list'], ['Passwords', 'Everybody gets an invitation instead']];
 const TEAM = ['Priya Raghunathan', 'Marcus Webb', 'Hannah Fischer', 'Omar Haddad'];
@@ -59,7 +59,7 @@ const body = $('#body'), foot = $('#foot'), held = () => KINDS.filter((k) => app
 const mark = (a) => `<span class="ui-avatar ui-avatar--square ui-avatar--${a[3]}" aria-hidden="true">${a[1][0]}</span>`;
 const minutes = () => Math.max(1, Math.round(chosen().reduce((n, k) => n + size(k) * (k.id === 'files' ? 0.1 : 0.002), 0)));
 function draw(focus) {
-  $('#steps').innerHTML = STEPS.map((s, i) => `<li ${i < step || (step === 3 && phase === 'done') ? 'class="is-done"' : i === step ? 'aria-current="step"' : ''}>${i < step && step < 3 ? `<a href="#${i}" data-go="${i}">${s}</a>` : s}</li>`).join('');
+  $('#steps').innerHTML = STEPS.map((s, i) => `<li ${i < step ? 'class="is-done"' : i === step ? 'aria-current="step"' : ''}>${i < step && step < 3 ? `<a href="#${i}" data-go="${i}">${s}</a>` : s}</li>`).join('');
   [apps, what, people, going][step](); if (focus) { scrollTo(0, 0); $('h2', body).tabIndex = -1; $('h2', body).focus({ preventScroll: true }); }
 }
 function apps() {
@@ -82,7 +82,7 @@ function people() {
   body.innerHTML = `<header><h2 class="ui-title">Who is who?</h2><p class="imp__lead">So that notes and orders keep their owner. Same emails were matched for you.</p></header>
     <ul class="who">${PEOPLE.map(([n, m], i) => `<li><span class="ui-two"><span>${esc(n)}</span><small>${esc(m)}</small></span>${ui.icon('arrow-right', 'sm')}<span class="ui-select"><select id="w${i}" data-who="${i}" aria-label="${esc(n)} is">${TEAM.map((t) => `<option ${who[i] === t ? 'selected' : ''}>${t}</option>`).join('')}${m.includes('@') ? `<option value="invite" ${who[i] === 'invite' ? 'selected' : ''}>Invite ${esc(m)}</option>` : ''}<option value="" ${who[i] ? '' : 'selected'}>Nobody, only keep the name</option></select></span></li>`).join('')}</ul>`;
   const inv = who.filter((w) => w === 'invite').length;
-  foot.hidden = false; foot.innerHTML = `<p>${open ? `${count(open, 'person', 'people')} stay as a name only.` : 'Everybody has a match.'}${inv ? ` ${count(inv, 'invitation')} sent when the import starts.` : ''}</p><button class="ui-btn" type="button" data-go="1">Back</button><button class="ui-btn ui-btn--primary" type="button" id="start">Import ${n0(chosen().reduce((n, k) => n + size(k), 0))} records</button>`;
+  foot.hidden = false; foot.innerHTML = `<p>${open ? `${count(open, 'person', 'people')} ${open === 1 ? 'stays' : 'stay'} as a name only.` : 'Everybody has a match.'}${inv ? ` ${count(inv, 'invitation')} sent when the import starts.` : ''}</p><button class="ui-btn" type="button" data-go="1">Back</button><button class="ui-btn ui-btn--primary" type="button" id="start">Import ${n0(chosen().reduce((n, k) => n + size(k), 0))} records</button>`;
 }
 function going() {
   foot.hidden = true; const list = chosen(), all = list.reduce((n, k) => n + size(k), 0), sum = list.reduce((n, k) => n + (moved[k.id] ?? 0), 0), done = phase === 'done';
@@ -98,7 +98,8 @@ function run() {
 }
 /* ---------- What people press ---------- */
 let wanted = APPS[0];
-document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+/* The next main button takes the place of this one: the second half of a double press must not press it. */
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b || (e.detail > 1 && b.matches('.ui-btn--primary'))) return;
   if (b.dataset.go) { e.preventDefault(); step = +b.dataset.go; phase = 'going'; draw(true); }
   else if (b.dataset.app) { wanted = APPS.find((a) => a[0] === b.dataset.app); $('#ask-t').textContent = `Connect ${wanted[1]}`; $('#ask-w').textContent = `Read ${holds(wanted).toLowerCase()}`; $('#allow span').textContent = `Sign in to ${wanted[1]}`; ui.open('ask', b); }
   else if (b.dataset.file != null) ui.toast('This opens the file import, with a guide for exporting from your app');

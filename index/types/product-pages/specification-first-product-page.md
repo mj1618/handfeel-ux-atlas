@@ -4,12 +4,12 @@
 Measurements, a fit check and documents come first. The picture is small.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard.
 - Avoid when: Goods chosen by eye, or when your data is incomplete: a specification with gaps costs more trust than none.
 - Gains: Answers "does it fit" before buying, which saves returns; Figures can be searched, copied and handed on; Quantity prices are open, no need to ask for a quote
-- Costs: Dry: does not make anybody want it; Every product needs complete and correct data; Long on a phone
+- Costs: Dry: does not make anybody want it; Every product needs complete and correct data; Long on a phone, and one version at a time
 - Seen in: McMaster-Carr, Web Shop Manager
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/specification-first-product-page.html (add `?state=does-not-fit`, `?state=files`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Only what was filled in is checked. Nothing is required
 - What does not fit is listed first
+- A version that does not fit can still be bought. The line above the button says why not: "Check the fit: 10 cm too wide for your 130 cm"
 - The offered version is the largest that still fits. If none does, it says how small the smallest is
 - Standing height is taken as 62% of body height and sitting height as 40%, and both are called "about"
 - Search shows only matching rows, with the hit marked and the group title kept. It knows other words: "weight" also finds what the desk carries
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Name with a small picture, version, item number, prices and button, then the fit check, drawings, specification and documents. Verdicts move under the figure they belong to. A bar at the bottom keeps the total and button.
+Name with a small picture, version and item number, then the fit check, prices and button, drawings, specification and documents. Verdicts move under the figure they belong to. A bar at the bottom keeps the total, arrival day and button, and says "Does not fit what you entered" when that is so.
 
 ## Accessibility
 
@@ -96,3 +97,11 @@ Name with a small picture, version, item number, prices and button, then the fit
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 - Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md) in Related products and add-ons: Lists what the product cannot run without; for each, add one that fits or say you have it.
+
+## Tested by agents, not by people
+
+- Feel: Like asking somebody at the counter who knows the figures. Dry, and it settles the question.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.8 of 7
+- Easy: The only option that answers "does it suit me" directly, with the reason and the size that does; The warning is repeated above the button and in the phone bar; Find in the specification, copy the item number, switch to inches
+- Hard: Ordering two versions takes two rounds and loses the price for the larger number; Little to look at for somebody who buys by eye
+- Verdict: ship

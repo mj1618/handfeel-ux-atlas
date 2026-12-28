@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email code verification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; }
+.lead { color: var(--text-muted); margin-top: 4px; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+.code .ui-input { max-width: 280px; }
+.box { background: var(--surface-2); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 12px; } .box > * { min-width: 0; } .box > h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); overflow-wrap: anywhere; }
+.mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; display: grid; gap: 12px; } .mail header { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); } .mail h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .mail--old { padding-block: 10px; color: var(--text-muted); font-size: var(--fs-13); }
+.big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: .04em; }
+.foot { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line); justify-items: start; }
+.sender { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 16px 0; border-block: 1px solid var(--line); } .sender .ui-two { flex: 1 1 220px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .code .ui-input { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="two" id="two">
+    <div class="ui-stack ui-stack--lg" id="view"></div>
+    <aside class="box" id="box" aria-label="The mailbox"><h2 id="box-t"></h2><div class="ui-stack ui-stack--sm" id="mails"></div></aside>
+  </div>
+</main>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (letters, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${letters}</span>`;
+/* Two ways through one email: type the code here, or press the button in it on any device. The codes are made up in order. */
+const CODES = ['482913', '730558', '159264', '604827'];
+const nice = (c) => `${c.slice(0, 3)} ${c.slice(3)}`;
+let to = '', sent = 0, tries = 5, left = 30, timer, run = 0, how = '';
+const now = () => CODES[(sent - 1) % CODES.length];
+
+function mails() {
+  $('box').hidden = !sent; $('two').style.gridTemplateColumns = sent ? '' : 'minmax(0, 440px)'; if (!sent) return;
+  $('box-t').textContent = `In the mailbox of ${to}`;
+  $('mails').innerHTML = `<article class="mail"><header><b>Bramble Books</b><span class="ui-muted">2:${40 + sent} pm</span></header><h3>${nice(now())} is your code</h3><p>Isobel Tan wants to send Larkfield Supplies invoices from this address. Type this code in Bramble Books:</p><p class="big ui-num">${nice(now())}</p><p>Or confirm it from here, on any device:</p><div><button class="ui-btn" id="link">Yes, use this address</button></div><p class="ui-small ui-muted">Works for 30 minutes. Not expecting this? Do nothing, and the address is not used.</p></article>${sent > 1 ? `<article class="mail mail--old"><header><span>${nice(CODES[(sent - 2) % CODES.length])} is your code</span><span>2:${39 + sent} pm</span></header></article>` : ''}`;
+}
+function ask(focus = true) {
+  sent = 0; clearInterval(timer); mails();
+  $('view').innerHTML = `<div><h1 class="ui-title">Send invoices from your own address</h1><p class="lead">We email a code there to be sure it is yours.</p></div>
+    <form class="ui-stack ui-stack--lg" id="f-to" novalidate><div class="ui-field"><label class="ui-label" for="to">Email address</label><input class="ui-input" id="to" type="email" autocomplete="email" value="${esc(to)}" aria-describedby="to-h to-e"><p class="ui-help" id="to-h">Customers see it as the sender, and their replies go there.</p><p class="ui-error" id="to-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Email me a code</button></div></form>`;
+  if (focus) $('to').focus();
+}
+const err = (input, box, html) => { $(box).hidden = !html; $(box).innerHTML = html ? `${icon('alert', 'sm')}<span>${html}</span>` : ''; if (html) $(input).setAttribute('aria-invalid', 'true'); else $(input).removeAttribute('aria-invalid'); };
+/* one or two letters off the company's own domain is nearly always a slip */
+const off = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const k = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = k; } } return d[b.length]; };
+function send() { sent++; tries = 5; left = 30; how = ''; mails(); code(); ui.say(`Code sent to ${to}`); clearInterval(timer); timer = setInterval(() => { left--; again(); if (left <= 0) clearInterval(timer); }, 1000); }
+function again() { const b = $('again'); if (!b) return; b.disabled = left > 0; b.textContent = left > 0 ? `Email a new code in ${left} s` : 'Email a new code'; }
+function code(focus = true) {
+  $('view').innerHTML = `<div><h1 class="ui-title">Enter the code from the email</h1><p class="lead">We sent it to <b>${esc(to)}</b>. It can take a minute.</p></div>
+    <form class="ui-stack ui-stack--lg" id="f-code" novalidate><div class="ui-field code"><label class="ui-label" for="code">6-digit code</label><input class="ui-input ui-input--xl ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="code-e"><p class="ui-error" id="code-e" role="alert" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="ok">Confirm address</button></div></form>
+    <div class="foot"><p class="ui-small ui-muted" style="margin-bottom:4px">Does somebody else read this mailbox? They can press the button in the email, and this page moves on by itself.</p><button class="ui-btn ui-btn--link" id="again"></button><button class="ui-btn ui-btn--link" id="change">Change the address</button></div>`;
+  again(); if (focus) $('code').focus();
+}
+async function test() {
+  const v = $('code').value.replace(/\D/g, ''), b = $('ok'), mine = run; if (b.getAttribute('aria-busy')) return;
+  if (v.length < 6) { err('code', 'code-e', `Enter all 6 digits. You have ${v.length}.`); $('code').focus(); return; }
+  b.setAttribute('aria-busy', 'true'); await wait(600); if (mine !== run || !$('ok')) return; b.removeAttribute('aria-busy');
+  if (v === now()) { how = 'code'; return done(); }
+  if (sent > 1 && CODES.slice(0, sent - 1).includes(v)) { err('code', 'code-e', 'That code is from an older email. Use the newest one.'); $('code').select(); return; }
+  tries--; if (tries <= 0) return used(); err('code', 'code-e', `That is not the code in the email. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`); $('code').select();
+}
+function used(focus = true) {
+  clearInterval(timer); $('view').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">That was wrong 5 times, so this code is off</p><p>We can email a new one to ${esc(to)}.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary" id="again2">Email a new code</button><button class="ui-btn" id="change">Change the address</button></div>`; if (focus) land($('view'));
+}
+function done(focus = true) {
+  clearInterval(timer); sent = 0; mails(); $('two').style.gridTemplateColumns = 'minmax(0, 624px)';
+  $('view').innerHTML = `<div><h1 class="ui-title" tabindex="-1">Your address is confirmed</h1><p class="lead">Invoices now come from it, and replies go there.</p></div><div class="sender"><span class="ui-two"><span>${esc(to)}</span><small>${how === 'link' ? 'Confirmed from the email, just now' : 'Confirmed just now'}</small></span><button class="ui-btn" id="test">Send me a test invoice</button></div><p>Sending more than a few emails a day? Verify the whole domain as well, so they stay out of junk folders. <button class="ui-link" id="dom">Verify ${esc(to.split('@')[1])}</button></p><div><button class="ui-btn ui-btn--link" id="change">Use another address</button></div>`;
+  if (focus) $('view').querySelector('h1').focus();
+}
+document.addEventListener('submit', async (e) => {
+  e.preventDefault(); if (e.target.id === 'f-code') return test();
+  const v = $('to').value.trim(), dom = v.split('@')[1] ?? '', mine = run;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err('to', 'to-e', v ? 'Write the whole address, such as accounts@larkfieldsupplies.example.' : 'Enter an email address.'); $('to').focus(); return; }
+  const slip = dom !== DOMAIN && off(dom, DOMAIN) <= 2; if (slip && $('to').dataset.sure !== v) { $('to').dataset.sure = v; err('to', 'to-e', `Did you mean <button class="ui-link" type="button" id="fix">${esc(v.split('@')[0])}@${DOMAIN}</button>? If yours is right, press the button again.`); $('to').focus(); return; }
+  to = v; const b = e.target.querySelector('.ui-btn--primary'); b.setAttribute('aria-busy', 'true'); await wait(600); if (mine === run) send();
+});
+document.addEventListener('input', (e) => { const i = e.target; if (i.id === 'to') err('to', 'to-e', ''); if (i.id === 'code') { err('code', 'code-e', ''); if (/[^\d ]/.test(i.value)) i.value = i.value.replace(/[^\d ]/g, ''); if (i.value.replace(/\D/g, '').length === 6 && e.inputType !== 'deleteContentBackward') test(); } });
+/* a code copied from the mail brings spaces and words along */
+document.addEventListener('paste', (e) => { if (e.target.id !== 'code') return; const d = (e.clipboardData.getData('text').match(/\d/g) ?? []).join('').slice(0, 6); if (!d) return; e.preventDefault(); e.target.select(); if (!document.execCommand('insertText', false, d)) { e.target.value = d; test(); } });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'link') { how = 'link'; done(); } if (t.id === 'again' || t.id === 'again2') send(); if (t.id === 'change') ask();
+  if (t.id === 'fix') { $('to').value = `${$('to').value.split('@')[0]}@${DOMAIN}`; err('to', 'to-e', ''); $('to').focus(); }
+  if (t.id === 'test') ui.toast('Test invoice sent to isobel@larkfieldsupplies.example'); if (t.id === 'dom') ui.toast('This opens the domain set-up');
+});
+document.addEventListener('ui:state', (e) => {
+  run++; clearInterval(timer); const s = e.detail.state; to = s === 'enter-address' ? '' : `accounts@${DOMAIN}`; how = 'code'; sent = 1; tries = 5; left = 30;
+  if (s === 'enter-address') return ask(false); if (s === 'confirmed') return done(false);
+  mails(); if (s === 'too-many-tries') return used(false); code(false); timer = setInterval(() => { left--; again(); if (left <= 0) clearInterval(timer); }, 1000);
+  if (s === 'wrong-code') { tries = 4; $('code').value = '482 931'; err('code', 'code-e', 'That is not the code in the email. 4 tries left.'); }
+});
+</script>
+</body>
+</html>

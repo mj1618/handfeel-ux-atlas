@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Resource centres, guides and research with 100 posts and more, where people come with a question
 - Avoid when: There are fewer than about 60 posts, or most readers only want to know what is new
-- Gains: Combines what people know: tax, freelancer, under five minutes; Old posts are as easy to reach as new ones; The numbers beside the filters show at a glance what the blog is about
+- Gains: Combines what people know: 2023 and Getting paid leave six posts, under five minutes leaves 93; Old posts are as easy to reach as new ones; The numbers beside the filters show at a glance what the blog is about
 - Costs: Feels like a tool. Nothing says "read this"; Every post needs correct labels for topic, type of business and language, for ever; The filters take the place where the first posts could be, and on a phone they are out of sight
 - Seen in: GOV.UK news and communications, Nielsen Norman Group articles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/library-with-filters.html (add `?state=filtered`, `?state=nothing-found`, `?state=error`)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Page head: name and one line with the number of posts
-2. On the left, 224 px: filter groups with tick boxes, each value with the number of posts it would show. Topic, Type of business, Time to read (under 5, 5 to 7, 8 min or more), Year (four and Show all 8), Language
+2. On the left, 224 px: filter groups with tick boxes, each value with the number of posts it would show. Topic, Type of business, Time to read (under 5, 5 to 7, 8 min or more), Year (four and Show all 8), Language. The column stays in view and scrolls by itself when it is taller than the window
 3. Search box across the list: "Search 240 posts"
 4. What is on, as tokens with a cross, and Clear all
 5. Number of posts as a heading, and Sort on the right: Newest, Oldest, Shortest, and Best match while there is a search
@@ -38,11 +38,11 @@ Rebuild it with the product's own components.
 - Values in one group add up (Getting paid or Tax). Groups narrow each other (and Freelancers).
 - The number beside a value counts what it would show with the other groups as they are. A value with 0 is switched off, unless it is ticked.
 - The order of the values never changes while people tick. Types of business are sorted by number of posts, topics by the order an editor gave them.
-- Every tick works at once at a desk. On a phone it does too, behind the sheet, and the button in the sheet carries the live number.
-- Best match: every word has to be there; hits in the title first, then the newest. Any other sorting that is chosen by hand stays.
+- Every tick works at once at a desk, and the page goes back to the first result when that was scrolled out of sight; the box that was ticked stays in view. On a phone it works at once too, behind the sheet, and the button in the sheet carries the live number.
+- Best match: posts with every word, hits in the title first, then the newest. When no post has them all, those with the most of them, under "13 posts match part of “late payment”". Any other sorting that is chosen by hand stays.
 - A post without a type of business is for everybody. It is left out when a type is ticked, so give the type only where it matters. No filter for author unless readers know the names.
 - When nothing fits, the page works out which group is in the way and offers to take that one off.
-- Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
+- Dates: Today, Yesterday, then "22 Dec". Posts from another year get the year too: "5 Sep 2025". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
@@ -63,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The column goes away. A Filters button stands beside the search box and says how many are on: "Filters, 3 on". It opens a sheet from the bottom with the same groups, 44 px rows, Clear all at the top and one wide button at the foot, "Show 5 posts". Tokens stay above the list.
+The column goes away. A Filters button stands beside the search box and says how many are on: "Filters, 3 on". It opens a sheet from the bottom with the same groups, 44 px rows, Clear all at the top and one wide button at the foot, "Show 5 posts". Tokens stay above the list. For the first 0.4 seconds the sheet ignores presses, so a double press on Filters ticks nothing.
 
 ## Accessibility
 
@@ -98,8 +98,7 @@ The column goes away. A Filters button stands beside the search box and says how
 ## Tested by agents, not by people
 
 - Feel: A precise tool. Best with a question in mind, a little cold without one.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
-- Easy: Getting paid and 2023 cut 240 posts to six; The only page where short posts can be asked for: Under 5 min; The number of posts is right beside each box, so there are no dead ends
-- Hard: On a phone every question starts with Filters and ends with Show posts: four to five presses; Year is below the first screen at 1280 by 800, and ticking it down there leaves the first results above the window
-- Still open: On a very fast double press on Filters the second press can tick a box in the sheet that opens; Search needs the words of the title: "late payment" finds nothing
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.7 of 7
+- Easy: 2023 and Getting paid left six posts, and the right one was among them; The only page where short posts can be asked for: Under 5 min; The filters stay beside the results while the list moves
+- Hard: The large search box invites typing first; "late payment" gave 13 posts and not the best one, a second try did; On a phone every question starts with Filters and ends with Show posts: four to five presses
 - Verdict: ship

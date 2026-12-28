@@ -20,6 +20,7 @@
   .nfa footer { grid-column: 1 / 3; display: flex; align-items: center; gap: 16px; } .nfa footer button { height: 84px; border-radius: 42px; background: var(--surface); font-size: 22px; font-weight: 650; } .nfa-mic { width: 84px; flex: none; display: grid; place-items: center; } .nfa-mic svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .nfa footer .nfa-mic.is-live { background: var(--accent); color: var(--on-accent); }
   .nfa footer p { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 30px; } .nfa footer #nfa-undo { padding: 0 32px; color: var(--accent); } .nfa footer #nfa-both { padding: 0 32px; flex: none; } .nfa footer #nfa-both[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
   .nfa [hidden] { display: none !important; }
+  @media (max-height: 520px) { .nfa-side { grid-template-rows: auto 1fr 116px; } }
   @media (prefers-reduced-motion: reduce) { .nfa * { animation: none !important; } }
 </style>
 
@@ -37,7 +38,7 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById('nfa-' + id), LOW = 16, HIGH = 28, STEP = .5, WHO = ['Driver', 'Passenger'];
-  const t = [21.5, 20]; let on = 0, both = false, before = null, talk = 0;
+  const t = [21.5, 20]; let on = 0, both = false, before = null, offer = false, live = false, talk = 0; // offer: the line in the footer is about the change that Undo takes back
   const sides = [...document.querySelectorAll('.nfa-side')], deg = (n) => String(n) + '°', near = (n) => Math.round(n / STEP) * STEP;
   sides.forEach((el, i) => { el.innerHTML = `<h2>${WHO[i]}</h2><div role="spinbutton" tabindex="0" aria-label="${WHO[i]} temperature" aria-valuemin="${LOW}" aria-valuemax="${HIGH}"></div><button type="button" data-d="-1" aria-label="${WHO[i]} cooler"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h30"/></svg></button><button type="button" data-d="1" aria-label="${WHO[i]} warmer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h30M24 9v30"/></svg></button>`; });
   function draw() {
@@ -45,37 +46,54 @@
       el.classList.toggle('is-on', both || i === on); const n = el.children[1]; n.innerHTML = `${t[i]}<small>°</small>`; n.setAttribute('aria-valuenow', t[i]); n.setAttribute('aria-valuetext', `${t[i]} degrees`);
       el.children[2].classList.toggle('is-end', t[i] <= LOW); el.children[3].classList.toggle('is-end', t[i] >= HIGH);
     });
-    $('both').setAttribute('aria-pressed', both); $('undo').hidden = !before;
+    $('both').setAttribute('aria-pressed', both); $('undo').hidden = !before || !offer || live; $('mic').classList.toggle('is-live', live);
   }
-  const tell = (m, aloud = true) => { $('msg').textContent = m; if (aloud) hf.announce(m); };
   let sayT;
-  function step(i, d) {
-    before = null; on = i; const was = t[i], to = Math.max(LOW, Math.min(HIGH, was + d * STEP));
-    if (both) t[0] = t[1] = to; else t[i] = to;
-    if (to === was) { const n = sides[i].children[1]; n.classList.remove('is-stop'); void n.offsetWidth; n.classList.add('is-stop'); tell(d > 0 ? `${HIGH}° is the warmest` : `${LOW}° is the coolest`); } else { tell('', false); clearTimeout(sayT); sayT = setTimeout(() => hf.announce(`${both ? 'Both' : WHO[i]} ${to} degrees`), 500); }
-    draw();
+  const tell = (m, aloud = true) => { offer = false; $('msg').textContent = m; if (aloud) { clearTimeout(sayT); hf.announce(m); } draw(); };
+  /* The last spoken or linked change, with the old numbers next to its Undo. It stays right when + or − goes on from there. */
+  function changed(aloud = true, note = '') {
+    const [p, q] = before.t, w = before.who, was = w < 0 ? (p === q ? `it was ${deg(p)}` : `they were ${deg(p)} and ${deg(q)}`) : `it was ${deg(before.t[w])}`;
+    tell(`${w < 0 ? 'Both' : WHO[w]} ${deg(t[Math.max(0, w)])}${note ? `, ${note}. ${was[0].toUpperCase()}${was.slice(1)}` : t.every((n, k) => n === before.t[k]) ? '' : ', ' + was}`, aloud); offer = true; draw();
   }
-  function keep() { before = { t: [...t], both, on }; }
-  function undo() { if (!before) return; [t[0], t[1]] = before.t; both = before.both; on = before.on; before = null; draw(); tell(both ? `Both back to ${deg(t[0])}` : `Back to ${deg(t[0])} and ${deg(t[1])}`); if (!hf.preview) $('both').focus({ preventScroll: true }); }
-  function same() { keep(); if (both) { both = false; before = null; tell('Each side on its own'); } else { both = true; t[0] = t[1] = t[on]; tell(`Both ${deg(t[0])}`); } draw(); }
+  function step(i, d) {
+    on = i; const was = t[i], to = Math.max(LOW, Math.min(HIGH, was + d * STEP));
+    if (both) t[0] = t[1] = to; else t[i] = to;
+    if (to === was) { const n = sides[i].children[1]; n.classList.remove('is-stop'); void n.offsetWidth; n.classList.add('is-stop'); tell(d > 0 ? `${HIGH}° is the warmest` : `${LOW}° is the coolest`); } else {
+      if (before && (before.link || before.who !== (both ? -1 : i) || (before.both === both && before.t.every((n, k) => n === t[k])))) before = null;
+      if (live) draw(); else if (before) changed(false); else tell('', false);
+      clearTimeout(sayT); sayT = setTimeout(() => hf.announce(`${both ? 'Both' : WHO[i]} ${to} degrees`), 500);
+    }
+  }
+  function keep(who, link = false) { before = { t: [...t], both, on, who, link }; }
+  function undo() { if (!before) return; [t[0], t[1]] = before.t; both = before.both; on = before.on; before = null; const held = document.activeElement === $('undo'); tell(both ? `Both back to ${deg(t[0])}` : `Back to ${deg(t[0])} and ${deg(t[1])}`); if (held) $('both').focus({ preventScroll: true }); }
+  /* Pressed again straight away, it gives each side its own number back. After an adjustment it only parts them. */
+  function same() {
+    if (!both) { keep(-1); both = true; t[0] = t[1] = before.now = t[on]; return changed(); }
+    if (before && !before.both && before.now === t[0]) return undo();
+    keep(-1, true); both = false; tell('Each side on its own'); offer = true; draw();
+  }
 
   /* Voice. It answers with what it did, and does nothing when it is not sure. */
   const W = { sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, thirty: 30, fifteen: 15, ten: 10 };
   function hear(raw) {
-    clearTimeout(talk); $('mic').classList.remove('is-live');
+    clearTimeout(talk); live = false; draw();
     const s = raw.toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/\b(twenty|thirty)[ -](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => W[a] + W[b]).replace(/\b[a-z]+\b/g, (w) => W[w] ?? w).replace(/(\d+) (?:point 5|and a half)/g, '$1.5');
     if (/\bundo\b|put it back/.test(s)) return before ? undo() : tell('There is nothing to undo');
+    if (/\b(same|match|link)\b/.test(s) && !/\d/.test(s)) return both ? tell(`Both are at ${deg(t[0])} already`) : same();
     const all = /\bboth\b|everyone|everybody|whole car/.test(s), who = /passenger/.test(s) ? 1 : /driver|\bmy\b|\bme\b/.test(s) ? 0 : both || all ? -1 : 0, name = who < 0 ? 'Both' : WHO[who];
     const m = s.match(/(?:minus |-)?\d+(?:\.\d+)?/), by = /(\d+(?:\.\d+)?) degrees? (?:warmer|cooler|colder|hotter|up|down)|(?:up|down|by) (?:by )?(\d+(?:\.\d+)?) degrees?/.exec(s), up = /warmer|hotter|\bup\b|i'?m (?:too )?(?:cold|freezing)|too cold/.test(s), down = /cooler|colder|\bdown\b|i'?m (?:too )?(?:hot|warm)|too (?:hot|warm)/.test(s);
-    const now = t[Math.max(0, who)]; let to;
+    const now = t[Math.max(0, who)]; let to, note = '';
     if (by && (up || down)) to = now + (up ? 1 : -1) * +(by[1] || by[2]); else if (m) to = +m[0].replace('minus ', '-'); else if (up !== down) to = now + (up ? 1 : -1);
     else return tell(/temperature|warm|degrees|how/.test(s) ? `${name === 'Both' ? 'Both are' : name + ' is'} at ${deg(now)}. Say the one you want.` : 'Say “22 degrees” or “warmer”');
-    to = near(to); if (to < LOW || to > HIGH) return tell(m && !by ? `${deg(to)} is not possible. It goes from ${LOW}° to ${HIGH}°.` : up ? `${HIGH}° is the warmest` : `${LOW}° is the coolest`);
-    keep(); if (who < 0) { both = true; t[0] = t[1] = to; } else { if (both) both = false; t[who] = to; on = who; } draw(); tell(`${name} ${deg(to)}, it was ${deg(who < 0 ? before.t[0] : before.t[who])}`);
+    if (m && !by) { if (to < LOW || to > HIGH) return tell(`${deg(to)} is not possible. It goes from ${LOW}° to ${HIGH}°.`); if (near(to) !== to) note = `the nearest to ${deg(to)}`; }
+    /* "Warmer" goes as far as it can. */
+    to = near(to); if (to >= HIGH && up) { to = HIGH; note = 'the warmest'; } if (to <= LOW && down) { to = LOW; note = 'the coolest'; }
+    if (who < 0 ? both && t[0] === to : t[who] === to) { on = Math.max(0, who); return tell(`${who < 0 ? 'Both are' : name + ' is'} at ${deg(to)} already${note ? ', ' + note : ''}`); }
+    keep(who); if (who < 0) { both = true; t[0] = t[1] = to; } else { if (both) both = false; t[who] = to; on = who; } changed(true, note);
   }
   hf.on('voice', hear);
   const SAY = ['Set it to 22 degrees', 'Passenger warmer', 'Both 21']; let line = 0;
-  $('mic').onclick = () => { if ($('mic').classList.contains('is-live')) { clearTimeout(talk); $('mic').classList.remove('is-live'); return tell('Stopped listening'); } $('mic').classList.add('is-live'); before = null; draw(); tell('Listening…'); talk = setTimeout(() => hear(SAY[line++ % SAY.length]), 1400); };
+  $('mic').onclick = () => { if (live) { clearTimeout(talk); live = false; return before && !before.link ? changed() : tell('Stopped listening'); } live = true; tell('Listening…'); talk = setTimeout(() => hear(SAY[line++ % SAY.length]), 1400); };
   $('undo').onclick = undo; $('both').onclick = same;
 
   let rep; const stop = () => { clearTimeout(rep); clearInterval(rep); };

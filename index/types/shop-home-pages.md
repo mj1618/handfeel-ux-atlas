@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Hero banner with product rows (`campaign-hero-with-product-shelves`)
 
-One big offer on top, then rows of products you can add straight away. Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan. Avoid when: Nobody has time to change the offer. A banner about last season is worse than none. In the test: A shop window: quick if you came for the offer, a scroll if you did not.
+One big offer on top, then rows of products you can add straight away. Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan. Avoid when: Nobody has time to change the offer. A banner about last season is worse than none. In the test: A shop window: quick when it shows what you came for, a scroll or the menu when it does not.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/campaign-hero-with-product-shelves.html)
 
 ### 2. Shop by category tiles (`category-tiles-first`)
 
-A picture tile for each category, with links to its subcategories. Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one. Avoid when: There are fewer than four categories, or people come for news. In the test: A clear shop directory. You know at once what they have and where to press.
+A picture tile for each category, with links to its subcategories. Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one. Avoid when: There are fewer than four categories, or people come for news. In the test: A clear directory. You see what they sell and where to press, but nothing to buy at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/category-tiles-first.html)
 
 ### 3. All products grid (`all-products-on-the-front-page`)
@@ -72,34 +72,37 @@ A large search box and a size finder take the place of the banner. Best for: Par
 - Coming back from a product to the top of the page instead of the place you left.
 - A message about the basket that lies over the next button. In the test it swallowed two presses. Show one at a time, and take it away when the page changes.
 - Add both next to single Add buttons, when it adds what is already in the basket a second time.
+- A list with one card per colour that starts with six colours of the same coat. The visitor sees two products where there are three. Show every kind once first.
+- A search that needs every word to match. People type warm coat for my dachshund: skip the small words and offer the rest.
 - Two ways to the same category that give different lists and different counts.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for First visits to a wide range: **Shop by category tiles**. The only page with all eight categories and a lowest price for each in the first screen at both widths. On a phone the others need 1.4 to 4.8 screens, a swipe or the menu.
-- Best for A small shop, up to about 100 products: **All products grid**. Fewest presses over all five goals: 7 at both widths. The personal page took 7 and 8, the others 8 to 13. Products with prices and buttons are in the first screen.
-- Best for Customers who buy the same things again: **Personalised home with Buy again**. One press for the usual fish, with the reason beside it, and one for a coat in the right size. The grid also needed one for the fish, but only because it is a best seller.
-- Best for A season or a sale to announce: **Hero banner with product rows**. The banner button opened exactly the 18 coats it names, and the leash from another category was one press away in a row below.
-- Best for One product that needs explaining: **Single-product home page**. Size and basket in 2 presses with the measurements in view. It was the worst page for everything else: 3 to 4 presses for the leash.
-- Best for Goods that must fit, or shoppers who know the name: **Search and product finder**. It found the leash from three loose words and set the coat size from 48 cm. It costs typing and the most presses, so not for people who only look around.
+- Best for First visits to a wide range: **Shop by category tiles**. The only page with all eight categories and a lowest price for each in the first screen at both widths. The others needed a swipe or up to 4.8 screens on a phone. No goal took more than 3 presses.
+- Best for A small shop, up to about 100 products: **All products grid**. No goal took more than 2 presses, and all six together took 9 at both widths. On a phone the others took 10 to 17.
+- Best for Customers who buy the same things again: **Personalised home with Buy again**. The usual fish came first with the reason beside it, and a coat in the right size took one press. For something new it was slow: 3 presses for the leash, 4 on a phone.
+- Best for A season or a sale to announce: **Hero banner with product rows**. The banner button opened exactly the 18 coats it names, and the end of the sale was readable without a press. Goods in no row, such as the fish, took 3 presses, 4 on a phone.
+- Best for One product that needs explaining: **Single-product home page**. Size and basket in 2 presses with the measurements in view. It was the worst page for everything else: 16 presses for the six goals on a phone.
+- Best for Goods that must fit, or shoppers who know the name: **Search and product finder**. It alone said which 11 coats fit a dachshund of 36 cm and set the size. That cost 7 presses, where the others took 2 to 4 and left the fit to the buyer.
 
 Goals:
-1. My skinny dog gets soaked on walks. His spine is 48 cm. Get him something waterproof in his size.
-2. I have never been here. Which kinds of goods do they stock, and what do three of them cost?
-3. We ran out of those little dried fish. Get another bag.
-4. I want a ten metre leash in yellow, for under £30.
-5. Hard case: I need a muzzle. Do they sell one, and if not, where do I go next?
+1. My dog comes home soaked. Get him something against that, middle size, ready to pay.
+2. First time here. What sort of things do they have, and is it dear or cheap?
+3. We are nearly out of the fish snacks he always gets. Two bags, please.
+4. Is anything cheaper than usual, and how long does that last?
+5. Hard case: my sausage dog freezes in winter. He is 36 cm along the back. Buy one that fits.
+6. I want a ten metre leash in yellow.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Hero banner with product rows | 5/5 | 1.6 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5 | 0 |
-| Shop by category tiles | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2 | 5/5 | 5.8 | 0 |
-| All products grid | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6 | 0 |
-| Single-product home page | 5/5 | 1.8 | 5/5 | 4.8 | 5/5 | 2.2 | 5/5 | 4.4 | 0 |
-| Personalised home with Buy again | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
-| Search and product finder | 5/5 | 2.6 | 5/5 | 5.4 | 5/5 | 2.6 | 5/5 | 5 | 0 |
+| Hero banner with product rows | 6/6 | 1.5 | 6/6 | 5.5 | 6/6 | 1.7 | 6/6 | 5 | 0 |
+| Shop by category tiles | 6/6 | 1.8 | 6/6 | 6 | 6/6 | 2 | 6/6 | 5.8 | 0 |
+| All products grid | 6/6 | 1.5 | 6/6 | 6.3 | 6/6 | 1.5 | 6/6 | 5.5 | 0 |
+| Single-product home page | 6/6 | 2 | 6/6 | 5 | 6/6 | 2.7 | 6/6 | 4.2 | 0 |
+| Personalised home with Buy again | 6/6 | 1.5 | 6/6 | 5.2 | 6/6 | 1.7 | 6/6 | 4.8 | 0 |
+| Search and product finder | 6/6 | 2.8 | 6/6 | 5.3 | 6/6 | 2.8 | 6/6 | 5.2 | 0 |
 
 ## Often used with it
 

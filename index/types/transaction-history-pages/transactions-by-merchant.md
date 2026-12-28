@@ -112,6 +112,7 @@ A line has the name, the sum of the year, and one quiet line: "Monthly, $129.00"
 - [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md): Categories with sum and bar, largest first. Each opens to show its payments.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Payments by person](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 
 ## Tested by agents, not by people
 

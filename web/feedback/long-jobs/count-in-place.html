@@ -57,7 +57,7 @@ const left = () => { const s = (TOTAL - n) / REAL; return s < 50 ? 'Less than a 
 const VIEWS = {
   start: () => `<div class="job__top"><h1 id="t" tabindex="-1">Send the December invoices</h1></div><p class="ui-muted">1,250 customers get their invoice by email. It takes about 5 minutes.</p>
     <div class="job__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="send">Send 1,250 invoices</button></div>`,
-  unknown: () => `<div class="job__top"><h1 id="t" tabindex="-1">Finding the invoices to send</h1><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div><progress class="ui-progress ui-progress--thick" aria-labelledby="t"></progress><div class="line"><span><b id="n">${num(found)}</b> found so far</span></div><p class="note">Nothing has been sent yet. The count starts when all are found.</p>`,
+  unknown: () => `<div class="job__top"><h1 id="t" tabindex="-1">Finding the invoices to send</h1><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div><progress class="ui-progress ui-progress--thick" aria-labelledby="t"></progress><div class="line"><span><b id="n">${num(found)}</b> found so far</span></div><p class="note">Nothing has been sent yet. You can leave this page. Sending starts by itself.</p>`,
   running: () => `<div class="job__top"><h1 id="t" tabindex="-1">Sending the December invoices</h1><button class="ui-btn" type="button" data-do="stop">Stop</button></div><progress class="ui-progress ui-progress--thick" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><div class="line"><span><b id="n">${num(n)}</b> of 1,250 sent</span><span class="ui-muted" id="left">${left()}</span></div><p class="note">You can leave this page or close it. Sending goes on.</p>`,
   stuck: () => `<div class="job__top"><h1 id="t" tabindex="-1">Waiting for the mail server</h1><button class="ui-btn" type="button" data-do="stop">Stop</button></div><progress class="ui-progress ui-progress--thick ui-progress--warn" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><div class="line"><span><b>${num(n)}</b> of 1,250 sent</span><span class="warn">Not moving since 2:31 pm</span></div><p class="note">We try again every minute, and go on by ourselves when it answers. No customer gets the invoice twice.</p>
     <div class="job__acts"><button class="ui-btn" type="button" data-do="now">Try now</button></div>`,
@@ -67,9 +67,9 @@ const VIEWS = {
   done: () => `<div class="job__top"><i class="ok" aria-hidden="true">${ui.icon('check-circle')}</i><h1 id="t" tabindex="-1">All 1,250 invoices sent</h1></div><p class="ui-muted">Finished at 2:36 pm, took 5 minutes.</p><div class="job__acts"><a class="ui-btn" href="#sent">See the sent invoices</a></div>`
 };
 function show(next, move) {
-  mode = next; $('#job').innerHTML = VIEWS[mode](); quarter = Math.floor(n / TOTAL * 4);
+  const had = $('#job').contains(document.activeElement); mode = next; $('#job').innerHTML = VIEWS[mode](); quarter = Math.floor(n / TOTAL * 4);
   $('#cut').hidden = !['running', 'stuck'].includes(mode); $('#cut').textContent = mode === 'stuck' ? 'Bring the mail server back' : 'Cut off the mail server';
-  if (move) $('#t').focus({ preventScroll: true });
+  if (move || had) $('#t').focus({ preventScroll: true });
   keep();
 }
 /* The job lives on the server: a reload finds it further along */
@@ -93,7 +93,7 @@ setInterval(() => {
   if (mode === 'unknown') { found = Math.min(TOTAL, found + dt * 120); $('#n').textContent = num(found); if (found >= TOTAL) show('running'); }
   if (mode === 'running') {
     n = Math.min(TOTAL, n + dt * REAL * FAST);
-    if (n >= TOTAL) { const had = $('#job').contains(document.activeElement); show('done', had); ui.say('All 1,250 invoices sent'); return; }
+    if (n >= TOTAL) { show('done'); ui.say('All 1,250 invoices sent'); return; }
     $('#n').textContent = num(n); $('#job progress').value = n; if ($('#left').textContent !== left()) $('#left').textContent = left();
     const q = Math.floor(n / TOTAL * 4); if (q > quarter) { quarter = q; ui.say(`${num(n)} of 1,250 sent. ${left()}.`); }
     keep();

@@ -3,66 +3,67 @@
 
 Bring a list of records in, or take it out, without damage or surprises.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: CSV import, import wizard, data import, column mapping, field mapping, bulk upload, spreadsheet import, import preview, paste from Excel, data migration, switch from another tool, export dialog, CSV export, download data, scheduled export, recurring report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If customers bring spreadsheets with their own column names: **Column mapping import** (`match-check-import`). It copes with any file, and every match is visible before rows are checked.
-- If people mostly fear damaging the list they already have: **Import preview** (`see-the-result-first`). They see new, changed and troubled rows before anything is saved.
+- If customers bring spreadsheets with their own column names: **Column mapping import** (`match-check-import`). It copes with any file, and codes, dates and leftovers are settled in one list.
+- If people mostly fear damaging the list they already have: **Import preview** (`see-the-result-first`). It shows the old and the new value of every record that changes, before saving.
 - If the list is short and already open in a spreadsheet: **Paste from spreadsheet** (`paste-it`). Copy and paste skips saving a file, choosing it and matching steps.
 - If people move from a known product with linked records: **Import from another app** (`import-from-another-app`). Orders stay with their customers, which one flat file cannot do.
 - If people want a list or report out, now: **Export dialog** (`take-it-out`). One dialog settles rows, columns and file, and shows what comes out.
 - If somebody exports the same file every week: **Scheduled export** (`scheduled-export`). It is set up once and says when a file did not arrive.
+- If people know their customers but not columns, often on a phone: **Sample record mapping** (`sample-record-mapping`). A swapped name or wrong date stands out on one finished record.
 
 ## Compare
 
 | Option | Direction | How much | What people check | Steps | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Column mapping import | In, from a file | 10 to 100,000 rows | Columns first, then bad rows | Four | Works, but long | High |
+| Column mapping import | In, from a file | 10 to 100,000 rows | Columns first, then bad rows | Four | Works, but a long scroll | High |
 | Export dialog | Out, right now | Any; large ones by email | Rows, columns, first lines | One dialog | Good, as a sheet | Medium |
 | Import preview | In, from a file | 10 to 100,000 rows | The finished list | One screen | Good, rows become cards | High |
 | Paste from spreadsheet | In, from the clipboard | 1 to 500 rows | Rows under the pasted text | One screen | Weak: copying cells is hard | Medium |
 | Import from another app | In, from another account | Everything, with links between records | Kinds, amounts and people | Four, few decisions | Good | Very high: one per app |
 | Scheduled export | Out, again and again | Any | The sentence and next dates | One form, once | Good | High: jobs, delivery, failures |
-| Sample record mapping | In, from a file | 10 to 100,000 rows | Three finished records | Three yes answers | Good, one record at a time | High |
+| Sample record mapping | In, from a file | 10 to 100,000 rows | Three finished records, and counts | Three yes answers, then Import | Good, one record at a time | High |
 
 ## Options
 
 ### 1. Column mapping import (`match-check-import`)
 
-Each column of the file gets a dropdown for its field; then you fix the bad rows. Best for: Files from other systems with their own headings, codes and leftovers, up to 100,000 rows. Avoid when: The list has ten rows, or the same product always writes the file: then paste or connect.
+Each column of the file gets a dropdown for its field; then you fix the bad rows. Best for: Files from other systems with their own headings, codes and leftovers, up to 100,000 rows. Avoid when: The list has ten rows, or the same product always writes the file: then paste or connect. In the test: Thorough and calm. Everything about the file is in one list, but you only see your customers again after the import.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/match-check-import.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/match-check-import-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/match-check-import.html)
 
 ### 2. Export dialog (`take-it-out`)
 
-Choose which rows, columns and file type, and see the first lines of the file. Best for: Any list or report that people take into a spreadsheet, print or hand to somebody. Avoid when: Handing over a whole account for good, or the same file every week.
+Choose which rows, columns and file type, and see the first lines of the file. Best for: Any list or report that people take into a spreadsheet, print or hand to somebody. Avoid when: Handing over a whole account for good, or the same file every week. In the test: Quick and reassuring. The number on the button and the first rows of the file remove the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/take-it-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/take-it-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/take-it-out.html)
 
 ### 3. Import preview (`see-the-result-first`)
 
-See the finished list before saving, with new, changed and troubled rows marked. Best for: People who fear breaking the list they have, and files that update existing records. Avoid when: Files with 30 or more columns, or codes that have to be translated one by one.
+See the finished list before saving, with new, changed and troubled rows marked. Best for: People who fear breaking the list they have, and files that update existing records. Avoid when: Files with 30 or more columns, or codes that have to be translated one by one. In the test: You look at your own list instead of at a form. It is plain what will be new, what will change and what is wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/see-the-result-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/see-the-result-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/see-the-result-first.html)
 
 ### 4. Paste from spreadsheet (`paste-it`)
 
-Copy cells, paste them into a box, and see them as rows right below. Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email. Avoid when: Thousands of rows, dozens of columns, or people on a phone.
+Copy cells, paste them into a box, and see them as rows right below. Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email. Avoid when: Thousands of rows, dozens of columns, or people on a phone. In the test: Light and immediate. Paste, glance, add. It stays honest about the rows that did not go in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/paste-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/paste-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/paste-it.html)
 
 ### 5. Import from another app (`import-from-another-app`)
 
-Connect your old app and tick what should come over: customers, orders, notes. Best for: Winning customers from a few known competitors, where records belong together. Avoid when: Your customers come from hundreds of different tools, or only from spreadsheets.
+Connect your old app and tick what should come over: customers, orders, notes. Best for: Winning customers from a few known competitors, where records belong together. Avoid when: Your customers come from hundreds of different tools, or only from spreadsheets. In the test: The least work of all, if your old app is on the list. You decide about kinds and people, not about columns.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/import-from-another-app.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/import-from-another-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/import-from-another-app.html)
 
 ### 6. Scheduled export (`scheduled-export`)
 
-Set the days, time and people once; the file is sent by itself. Best for: The same file for a bookkeeper, supplier or other system, every week or month. Avoid when: People need it once, or the other system can be connected directly.
+Set the days, time and people once; the file is sent by itself. Best for: The same file for a bookkeeper, supplier or other system, every week or month. Avoid when: People need it once, or the other system can be connected directly. In the test: Trustworthy. One sentence says what will happen, and the dates beside it leave no doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/scheduled-export.html)
 
 ### 7. Sample record mapping (`sample-record-mapping`)
 
-New idea, not seen in a product yet. Check three finished records and fix what is wrong; all rows follow. Best for: People who know their customers but not columns and fields: small shops, clubs, clinics. Avoid when: Experts with wide files, or fields that are filled in only a few rows.
+New idea, not seen in a product yet. Check three finished records and fix what is wrong; all rows follow. Best for: People who know their customers but not columns and fields: small shops, clubs, clinics. Avoid when: Files that update many records, experts with wide files, or fields filled in only a few rows. In the test: Friendly. You check a customer, not a file. After the third one you still wonder about the other 637.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/sample-record-mapping-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/sample-record-mapping.html)
 
 ## Pitfalls
@@ -71,6 +72,8 @@ New idea, not seen in a product yet. Check three finished records and fix what i
 - Refusing 640 rows because 12 are wrong. Let the good ones in and give the others back with the reason.
 - "Error in row 214" with no way to fix it there. Show the value, the reason and a field.
 - Guessing 03/04/2021 silently. Show the date written out, and offer the other reading.
+- The main button of the next step in the place of the last one: a double press skips a step. Ignore the second half.
+- Redrawing the list when a field loses focus. The press on Import that caused it is lost.
 - Letting an empty cell wipe a value that is already stored.
 - Importing the same file twice makes everybody double. Match on email or number and say "already here".
 - No undo. Keep the import as one thing that can be taken back for 30 days, updates included.
@@ -79,8 +82,41 @@ New idea, not seen in a product yet. Check three finished records and fix what i
 - Sending personal data as an attachment. Send a link that needs a sign-in and expires.
 - Matching names of columns only. Look at the values as well, for files without headings.
 
+## Test results
+
+agent-driven browser session. The type holds two opposite jobs, so goals 1 to 6 were tried on the five ways in, and goals 7 to 9 on the two ways out, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most products that take in spreadsheets: **Column mapping import**. It coped with every file tried, and gave codes, dates and leftover columns a clear place. It took 3 presses, and 12 bad rows did not hold up 628 good ones.
+- Best for Files that update records you already have: **Import preview**. The only file import that showed what would be overwritten: old and new value side by side, one press away. It also took the fewest presses.
+- Best for A short list that is already open: **Paste from spreadsheet**. No file at all. Paste and add, and the changed value says what it replaces. Choose something else above 500 rows.
+- Best for Moving over from a known product: **Import from another app**. Customers, orders and notes came over together in 4 presses. It pays only when many customers come from the same few apps.
+- Best for Taking a list out once: **Export dialog**. The filtered list was chosen already, and the first rows showed what the bookkeeper would see. Two presses with the small arrow.
+- Best for The same file again and again: **Scheduled export**. Two presses for every month, with the next dates in view. Put the choice of columns in the saved list, because it is not here.
+- Best for People who do not think in columns: **Sample record mapping**. A swapped name was the first thing to see, and choosing the right one repaired all rows. It cannot show what will be overwritten or repair a bad row, so keep it for first imports.
+
+Goals:
+1. I kept my clients in an old spreadsheet. Get them all in here, and let the broken lines wait.
+2. Some of these people we already have. Tell me exactly what will be overwritten, before it happens.
+3. The money we owe people was in the old file. Make sure it comes along.
+4. Repair one of the broken lines here, without going back to Excel.
+5. Wrong file. Put everything back as it was.
+6. Hard: the names and the firms got mixed up, and the join dates are wrong. Put it right.
+7. Give my bookkeeper only the trade clients in Geelong, just how to reach them.
+8. From now on she should get it every month without me.
+9. Leave out the phone numbers, and check what she will really see before it leaves.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Column mapping import | 5/6 | 1.8 | 5/6 | 5.3 | 5/6 | 2 | 5/6 | 5.2 | 0 |
+| Export dialog | 2/3 | 3.7 | 2/3 | 5 | 2/3 | 3.7 | 2/3 | 4.7 | 0 |
+| Import preview | 6/6 | 2.2 | 6/6 | 6.7 | 6/6 | 2.3 | 6/6 | 6.5 | 0 |
+| Paste from spreadsheet | 6/6 | 1.2 | 6/6 | 6.3 | 6/6 | 1.3 | 6/6 | 6.3 | 0 |
+| Import from another app | 2/6 | 0.5 | 2/6 | 3.3 | 2/6 | 0.5 | 2/6 | 3.3 | 0 |
+| Scheduled export | 1/3 | 1 | 1/3 | 4 | 1/3 | 1 | 1/3 | 4 | 0 |
+| Sample record mapping | 4/6 | 2.2 | 4/6 | 4.7 | 4/6 | 2.2 | 4/6 | 4.7 | 0 |
+
 ## Often used with it
 
-[First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Report library pages](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md)
+[First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Report library pages](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=imports-exports. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.json

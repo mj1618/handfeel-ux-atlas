@@ -86,3 +86,4 @@ The list of fields and dragging go away. The four boxes stand two by two, and th
 - [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.

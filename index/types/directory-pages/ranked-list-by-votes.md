@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- One vote for each entry from each customer, for this period. A second press takes it back, but the second half of a double press is ignored
+- One vote for each entry from each customer, once a job is finished, for this period. A second press takes it back, but the second half of a double press is ignored
 - The number changes at once, but the row does not move while you look. The new order comes with the next visit
 - Equal numbers share a place: "=6", "=6", then 8. Shared places are ordered by name
 - Month and year start again at nought. Last 7 days moves along, today included
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - Closed entries drop out, and those below move up
 - The paid place needs 4 stars, moves nobody, takes no votes here, and is never one that is on the page already
 - Protect it: only people with a finished job may vote, hide the numbers for the first hours of a new period, and look at sudden jumps
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. It knows everyday words as well: "tap" offers Plumbers, "ceiling" offers Plumbers, Painters and Roofers, "flue" offers Chimney sweeps. Enter without choosing opens the full results. If nobody has that name, the page offers the trades that do such work, or says that no trade fits all of the words and shows the closest
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
 - A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby, with those booked up for over a month last. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check

@@ -4,14 +4,14 @@
 Ask the same question again and see then, now and the difference.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Chats answer a repeated question from scratch in new words, so people compare two texts by eye. Closest: scheduled prompts that keep a list of runs, and metric digests that compare periods, not answers. This keeps the figures behind each answer and shows the difference and any correction. It fails if a different question is matched to the old one, so it names the match and can be told “Not the same”.
 
 - Best for: Questions that come back every week: returns, sales, overdue invoices, open tickets, stock
 - Avoid when: Questions that are asked once, or answers without figures or a fixed list of points
 - Gains: The news is on top, not hidden in a rewritten answer; A changed main reason cannot be missed; Admits when an earlier answer was wrong
-- Costs: Earlier figures have to be stored, not only the text; It may take a new question for an old one; Somebody else who never saw the first answer needs the full one
+- Costs: Earlier figures have to be stored, not only the text; It may take a new question for an old one; Somebody else who never saw the first answer needs the full one; A main reason has no proof behind it: the messages are not a press away
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/what-changed-since-last-time.html (add `?state=full-answer`, `?state=nothing-changed`, `?state=first-time`, `?state=same-in-other-words`, `?state=answering`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/what-changed-since-last-time-phone.jpg)
 
@@ -40,9 +40,11 @@ A new idea of this library, not seen in a product yet. Chats answer a repeated q
 - What is behind it: a product that is new in the group, or the one with most new cases. Under 3 cases: “Spread over several products”
 - Compared with the last answer from an earlier day; the choice of date stays for this question
 - A question in other words is matched by meaning and says so: “I took this for the question you asked on 21 December”, with “Not the same”, which answers it as a new one
+- “What is different from last week?” counts as the same question, with the same note
 - Answers over another period are listed but cannot be chosen, with the reason
 - Nothing new: one sentence and a button for the full answer, no table of zeros
 - If an earlier figure was wrong, the table uses the right one with a star and explains it below
+- Stopped while it looks: “You stopped it here. Ask again”
 
 ## States
 
@@ -90,3 +92,11 @@ The same table with narrow number columns; the line about what is behind a chang
 - [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
 - [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+
+## Tested by agents, not by people
+
+- Feel: The news is the first thing you read. For any other question it is an ordinary chat.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: A changed main reason is said in words; Comparing with 14 or 7 December in two presses; It owns up to an earlier wrong figure
+- Hard: No way from a row to the returns behind it; Pays off only for questions that come back
+- Verdict: ship

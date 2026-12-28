@@ -4,12 +4,12 @@
 Press the nine-dot button and pick an app from a grid of icons.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.
 - Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press.
 - Gains: Nothing to type or remember; Apps keep their place, so the hand learns it; Takes one small button in every app
-- Costs: Two presses for every change of app; Opens apps only, never a record or an action; Past about 20 tiles it takes too long to scan
+- Costs: Two presses for every change of app; Opens apps only: a record is one more press, in a list that has to be read; Past about 20 tiles it takes too long to scan
 - Seen in: Google Workspace, Microsoft 365, Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/app-launcher.html (add `?state=edit`, `?state=locked`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/app-launcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/app-launcher-phone.jpg)
@@ -89,3 +89,11 @@ The same button opens the panel as a sheet from the bottom, as wide as the scree
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
+
+## Tested by agents, not by people
+
+- Feel: Calm and obvious for changing apps. For a record or an action it is only the first step of the way.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5 of 7
+- Easy: The fewest presses of all to reach another app, with nothing to type; A locked app says who can open it; Editing favourites is plain, and the tenth is refused with a reason
+- Hard: No search for records: with thousands of patients the hard goal would fail; Actions wait on the page behind the app
+- Verdict: ship

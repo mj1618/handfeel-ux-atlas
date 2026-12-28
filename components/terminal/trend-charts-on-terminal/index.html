@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
 <style>
   body { overflow: hidden; }
-  .tcm { position: fixed; inset: 0; padding: 14px 18px; background: var(--bg); color: var(--text); font: 16px/22px var(--font-mono); font-variant-ligatures: none; overflow: hidden; }
+  .tcm { position: fixed; inset: 0; padding: 14px 18px; background: var(--bg); color: var(--text); font: 16px/22px var(--font-mono); font-variant-ligatures: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
   .tcm pre { margin: 0; font: inherit; white-space: pre; outline: none; cursor: crosshair; }
   .tcm .m { color: var(--text-muted); } .tcm .a { color: var(--accent); } .tcm .r { color: var(--bad); } .tcm .w { color: var(--warn); } .tcm b { font-weight: 700; } .tcm .o { color: var(--text-muted); }
-  #tcm-chart { line-height: 19px; margin: 12px 0 8px; } .tcm .i { background: var(--text); color: var(--bg); padding: 2px 0; }
+  #tcm-head, #tcm-info { white-space: pre-wrap; } #tcm-chart { line-height: 19px; margin: 12px 0 8px; } .tcm .i { background: var(--text); color: var(--bg); padding: 2px 0; }
   .tcm-keys { display: flex; flex-wrap: wrap; column-gap: 2ch; position: absolute; left: 18px; right: 18px; bottom: 12px; }
   .tcm-keys button { all: unset; cursor: pointer; white-space: pre; } .tcm-keys button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .tcm-keys b { background: var(--surface-2); padding: 0 .5ch; margin-right: .6ch; }
   .tcm-probe { position: absolute; visibility: hidden; white-space: pre; }
@@ -33,7 +33,8 @@
   const noise = (t) => { const x = Math.sin(t * 12.9898) * 43758.5453; return x - Math.floor(x); };
   const val = (t) => { if (t >= 215 && t < 262) return null; const d = ((t % 1440) + 1440) % 1440; let v = 118 + 22 * Math.sin((d - 480) / 1440 * 6.283) + noise(t) * 22 + 6; if (d >= 120 && d < 152) v += 190 + 60 * Math.sin((d - 120) / 10); if (t >= 680) v += 116; return v; };
   const NOTE = [{ t: 120, s: 'nightly backup' }, { t: 680, s: 'new version online' }];
-  const ZOOM = [15, 5, 1], TOP = 400, LIMIT = 300, ROWS = 16, PER = TOP / ROWS;
+  const ZOOM = [15, 5, 1], TOP = 400, LIMIT = 300;
+  let ROWS = 16, PER = TOP / ROWS;
   let now = 880, z = 0, at = null, end = 870, other = false, table = false, top = 0, msg = '', tries = 0, quit = false, cols = 80, cw = 9.6, busy = false;
   const clock = (t, day) => { const d = ((t % 1440) + 1440) % 1440, h = Math.floor(d / 60); return `${(h + 11) % 12 + 1}:${String(d % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}${day && t < 0 ? ' yesterday' : ''}`; };
   /* Only finished columns are drawn: the last one ends at or before now. */
@@ -44,11 +45,11 @@
   const put = (line, x, s, k) => { [...s].forEach((ch, i) => { if (x + i >= 0 && x + i < line.length) line[x + i] = [ch, k]; }); };
   /* Neighbouring cells of one kind become one span. */
   const html = (line) => { let out = '', k = '', s = ''; const flush = () => { if (s) out += k ? `<span class="${k}">${esc(s)}</span>` : esc(s); s = ''; }; line.forEach(([ch, c]) => { if (c !== k) { flush(); k = c; } s += ch; }); flush(); return out; };
-  const span = () => { const h = cols * slice() / 60; return h >= 1.5 ? `last ${Math.round(h)} hours` : 'last hour and a half'; };
+  const span = () => { const m = cols * slice(), len = m < 100 ? `${m} minutes` : `${Math.round(m / 60)} hours`; return end < full() ? `${len} up to ${clock(end, true)}` : `last ${len}`; };
   function chart() {
     const g = [...Array(ROWS + 1)].map(() => [...Array(cols + 7)].map(() => [' ', '']));   // g[0] is the top
     const cell = (c, r, ch, k) => { g[ROWS - r][c + 7] = [ch, k]; };
-    for (let r = 0; r <= ROWS; r++) { const v = Math.round(r * PER); if (r % 4 === 0) put(g[ROWS - r], 0, String(v).padStart(4), 'm'); g[ROWS - r][5] = [r % 4 === 0 ? '┤' : '│', 'm']; }
+    for (let r = 0; r <= ROWS; r++) { const v = Math.round(r * PER); if (r % (ROWS / 4) === 0) put(g[ROWS - r], 0, String(v).padStart(4), 'm'); g[ROWS - r][5] = [r % (ROWS / 4) === 0 ? '┤' : '│', 'm']; }
     for (let c = 0; c < cols; c++) cell(c, row(LIMIT), '┄', 'w');
     if (other) for (let c = 0; c < cols; c++) { const v = avg(slot(c) - 1440); if (v) cell(c, row(v.v), '•', 'o'); }
     let prev = null;
@@ -68,12 +69,17 @@
   }
   function list() {
     const n = ROWS + 1, all = [...Array(cols).keys()].reverse(), max = Math.max(0, cols - n); top = Math.max(0, Math.min(max, top));
-    return `<b>${'Time'.padEnd(14)}${'Average'.padStart(10)}${'Highest'.padStart(10)}${'Yesterday'.padStart(12)}</b>\n` + all.slice(top, top + n).map((c) => { const t = slot(c), v = avg(t), y = avg(t - 1440), m = NOTE.find((q) => q.t >= t && q.t < t + slice()); return `${clock(t).padEnd(14)}${v ? `<span class="${v.v > LIMIT ? 'r' : ''}">${`${v.v} ms`.padStart(10)}</span>${`${v.hi} ms`.padStart(10)}` : 'no data'.padStart(10) + ' '.repeat(10)}<span class="m">${(y ? `${y.v} ms` : '–').padStart(12)}</span>${m ? `   ▲ ${m.s}` : ''}`; }).join('\n') + `\n<span class="m">Rows ${top + 1} to ${Math.min(cols, top + n)} of ${cols}, newest first</span>\n\n\n`;
+    /* A narrow window gets narrower columns, and a note is only a mark next to its time. */
+    const w = cols + 7, tight = w < 46, long = w >= 70, [p0, p1, p2] = tight ? [9, 8, 8] : [14, 10, 12], here = at === null ? -1 : col(at);
+    return `<b>${'Time'.padEnd(p0)}${'Average'.padStart(p1)}${(tight ? 'High' : 'Highest').padStart(p1)}${(tight ? 'Before' : 'Day before').padStart(p2)}</b>\n` + all.slice(top, top + n).map((c) => { const t = slot(c), v = avg(t), y = avg(t - 1440), m = NOTE.find((q) => q.t >= t && q.t < t + slice()); const time = clock(t) + (m && !long ? (tight ? '▲' : ' ▲') : ''); return `${c === here ? `<span class="i">${time}</span>${' '.repeat(p0 - time.length)}` : time.padEnd(p0)}${v ? `<span class="${v.v > LIMIT ? 'r' : ''}">${`${v.v} ms`.padStart(p1)}</span>${`${v.hi} ms`.padStart(p1)}` : 'no data'.padStart(p1) + ' '.repeat(p1)}<span class="m">${(y ? `${y.v} ms` : '–').padStart(p2)}</span>${m && long ? `   ▲ ${m.s}` : ''}`; }).join('\n') + `\n<span class="m">Rows ${top + 1} to ${Math.min(cols, top + n)} of ${cols}, newest first</span>\n\n\n`;
   }
+  const col = (t) => Math.floor((t - first()) / slice());
+  /* The table opens, and zooms, around the row the cursor is on. */
+  const seek = () => { top = at === null ? 0 : cols - 1 - col(at) - (ROWS >> 1); };
   const reading = () => { const t = first() + Math.floor((at - first()) / slice()) * slice(), v = avg(t), y = avg(t - 1440), m = NOTE.find((q) => q.t >= t && q.t < t + slice()); return { when: `${clock(t)} to ${clock(t + slice())}${t < 0 ? ' yesterday' : ''}`, v, y, m }; };
   const told = () => { if (at === null) return finding(); const q = reading(); return `${q.when}: ${q.v ? `${q.v.v} ms on average, highest ${q.v.hi} ms` : 'no data'}${q.y ? `, a day earlier ${q.y.v} ms` : ''}${q.m ? `. ${q.m.s}` : ''}`; };
   const finding = () => { const a = avg(680, now - 680).v, b = avg(440, 240).v; return `Slower since 11:20 am: ${a} ms on average, ${b} ms before`; };
-  const KEYS = [['←→', 'read', 'ArrowLeft'], ['+', 'closer', '+'], ['-', 'further', '-'], ['n', 'next note', 'n'], ['y', 'yesterday', 'y'], ['t', 'table', 't'], ['r', 'refresh', 'r'], ['q', 'quit', 'q']];
+  const KEYS = [['←→', 'read', 'ArrowLeft'], ['+', 'closer', '+'], ['-', 'further', '-'], ['n', 'next note', 'n'], ['y', 'day before', 'y'], ['t', 'table', 't'], ['r', 'refresh', 'r'], ['q', 'quit', 'q']];
   function draw() {
     cw = $('probe').getBoundingClientRect().width / 10; cols = Math.max(24, Math.floor((root.clientWidth - 36) / cw) - 7);
     if (at !== null) { if (at < first()) end = at - (at % slice()) + cols * slice(); if (at >= end) end = Math.min(full(), at - (at % slice()) + slice()); }
@@ -82,11 +88,14 @@
       $('chart').setAttribute('aria-valuetext', 'Closed. Press Enter to run it again'); return;
     }
     $('keys').style.display = '';
-    const l = 'Response time of the web shop', w = cols + 7, rt = `${span()}, one column is ${slice()} min`; 
+    const l = 'Response time of the web shop', w = cols + 7, rt = `${span()}, one ${table ? 'row' : 'column'} is ${slice()} min`;
     $('head').innerHTML = `<b>${l}</b>${w >= l.length + rt.length + 2 ? ' '.repeat(w - l.length - rt.length) : '\n'}<span class="m">${rt}</span>\n${finding()}\n`;
+    const room = root.clientHeight - 58 - $('head').offsetHeight - (w < 62 ? 66 : 44) - $('keys').offsetHeight - 5 * 19;
+    ROWS = room >= 16 * 19 ? 16 : room >= 12 * 19 ? 12 : room >= 8 * 19 ? 8 : 4; PER = TOP / ROWS;
     $('chart').innerHTML = table ? list() : chart();
     const q = at === null ? null : reading();
-    $('info').innerHTML = (msg ? `<span class="${/^No/.test(msg) ? 'w' : ''}">${msg}</span>` : table ? `<span class="m">↑↓ scroll, t back to the chart</span>` : q ? `<span class="i"> ${q.when} </span>  ${q.v ? `<b>${q.v.v} ms</b>  <span class="m">highest</span> ${q.v.hi} ms` : 'no data'}  <span class="m">yesterday</span> ${q.y ? `${q.y.v} ms` : '–'}` : `<span class="a">──</span> <span class="m">ms, average</span>   <span class="w">┄┄</span> <span class="m">limit ${LIMIT} ms</span>${other ? '   <span class="o">••</span> <span class="m">yesterday</span>' : ''}   <span class="m">updated ${clock(now)}</span>`);
+    $('info').innerHTML = (q ? `<span class="i"> ${q.when} </span>  ${q.v ? `<b>${q.v.v} ms</b>  <span class="m">highest</span> ${q.v.hi} ms` : 'no data'}  <span class="m">day before</span> ${q.y ? `${q.y.v} ms` : '–'}` : table ? `<span class="m">updated ${clock(now)}</span>` : `<span class="a">──</span> <span class="m">ms, average</span>   <span class="w">┄┄</span> <span class="m">limit ${LIMIT} ms</span>${other ? '   <span class="o">••</span> <span class="m">day before, where it differs</span>' : ''}   <span class="m">updated ${clock(now)}</span>`) + (msg ? `\n<span class="${/^No/.test(msg) ? 'w' : ''}">${msg}</span>` : '');
+    const [k0, , , , , k5] = $('keys').children; k0.innerHTML = table ? '<b>↑↓</b>scroll' : '<b>←→</b>read'; k0.dataset.k = table ? 'ArrowDown' : 'ArrowLeft'; k5.innerHTML = `<b>t</b>${table ? 'chart' : 'table'}`;
     const c = $('chart'); c.setAttribute('aria-valuemin', 0); c.setAttribute('aria-valuemax', cols); c.setAttribute('aria-valuenow', at === null ? cols : Math.floor((at - first()) / slice())); c.setAttribute('aria-valuetext', msg || told());
   }
   $('keys').innerHTML = KEYS.map(([k, s, v]) => `<button type="button" data-k="${v}"><b>${k}</b>${s}</button>`).join('');
@@ -97,9 +106,9 @@
     if (table && /^(Arrow(Up|Down)|Page|Home|End|j$|k$)/.test(k)) { top = k === 'Home' ? 0 : k === 'End' ? 999 : top + ({ ArrowUp: -1, k: -1, ArrowDown: 1, j: 1, PageUp: -ROWS, PageDown: ROWS }[k] || 0); }
     else if (move && !table) { at = at === null ? end - slice() : Math.max(-1440 + slice(), Math.min(full() - slice(), at + move * n * slice())); }
     else if (k === 'Home' && !table) at = first(); else if (k === 'End' && !table) { at = null; end = full(); }
-    else if ((k === '+' || k === '=' || k === '-' || k === '_')) { const nz = Math.max(0, Math.min(2, z + (k === '+' || k === '=' ? 1 : -1))); if (nz === z) { msg = nz ? 'This is as close as it goes' : 'This is as far as it goes'; } else { z = nz; const c = at ?? full(); end = at === null ? full() : Math.min(full(), Math.ceil((c + cols * slice() / 2) / slice()) * slice()); if (at !== null) at = Math.floor(at / slice()) * slice(); if (z === 0) end = full(); } }
+    else if ((k === '+' || k === '=' || k === '-' || k === '_')) { const nz = Math.max(0, Math.min(2, z + (k === '+' || k === '=' ? 1 : -1))); if (nz === z) { msg = nz ? 'This is as close as it goes' : 'This is as far as it goes'; } else { z = nz; const c = at ?? full(); end = at === null ? full() : Math.min(full(), Math.ceil((c + cols * slice() / 2) / slice()) * slice()); if (at !== null) at = Math.floor(at / slice()) * slice(); if (z === 0) end = full(); seek(); } }
     else if (k === 'n') { const vis = NOTE.map((q) => q.t), from = at === null ? -Infinity : at + slice() - 1; table = false; const t = vis.find((q) => q > from) ?? vis[0]; at = t; if (t < first() || t >= end) end = Math.min(full(), Math.ceil((t + cols * slice() / 2) / slice()) * slice()); }
-    else if (k === 'y') other = !other; else if (k === 't') { table = !table; top = 0; }
+    else if (k === 'y') other = !other; else if (k === 't') { table = !table; seek(); }
     else if (k === 'q') quit = true;
     else if (k === 'Escape') { if (table) table = false; else { at = null; end = full(); } }
     else if (k === 'r') { if (busy) return true; busy = true; msg = 'Asking for newer figures'; setTimeout(() => { busy = false; if (quit) return; if (tries++) { now += 15; if (at === null) end = full(); msg = `Up to date, ${clock(now)}`; } else msg = `No answer from the server. Figures from ${clock(now)}. Press r to try again`; draw(); hf.announce(msg); }, 700); }
@@ -107,7 +116,7 @@
     draw(); return true;
   }
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) { if (e.ctrlKey && e.key === 'c' && !quit) { press('q'); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) { if (e.ctrlKey && e.key === 'c' && !quit) { press('q'); $('chart').focus(); } return; }
     const a = document.activeElement; if ($('keys').contains(a) && /^(Enter| )$/.test(e.key)) return;
     if (press(e.shiftKey && /^Arrow(L|R)/.test(e.key) ? e.key : e.key, e.shiftKey ? 10 : 1)) { e.preventDefault(); if (quit) $('chart').focus(); else if (a !== $('chart')) hf.announce(msg || told()); }
   });

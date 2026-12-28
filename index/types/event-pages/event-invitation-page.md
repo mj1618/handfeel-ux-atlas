@@ -102,7 +102,7 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 ## Tested by agents, not by people
 
 - Feel: A question from a person, answered with one press. Changing your mind is as easy.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.6 of 7
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.6 of 7
 - Easy: Yes is one press, and the ticket is there at once; Dropping out is the button beside it; Bringing somebody is one tick and a name that saves itself
 - Hard: The programme is folded away near the end of the page; It only works for guests who pay nothing and need no choice
 - Verdict: ship

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing a name and an email at a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tfk { height: 100%; min-height: 1080px; padding: 44px 24px 28px; display: grid; grid-template-rows: auto 1fr 88px; gap: 20px; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tfk button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; } .tfk button:focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; } .tfk button:active { filter: brightness(.87); }
+  .tfk [hidden] { display: none !important; }
+  .tfk header { padding: 0 16px; } .tfk h1 { margin: 0; font-size: 50px; line-height: 58px; letter-spacing: -.025em; } .tfk header p { margin: 8px 0 0; font-size: 27px; line-height: 36px; color: var(--text-muted); }
+  .tfk-body { display: flex; flex-direction: column; min-height: 0; }
+  .tfk-in { width: 100%; height: 116px; padding: 0 26px; border: 0; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 50px; font-weight: 650; outline: 0; caret-color: var(--accent); text-overflow: ellipsis; user-select: text; -webkit-user-select: text; } .tfk-in.is-small { font-size: 34px; } .tfk-in.is-bad { box-shadow: inset 0 0 0 5px var(--bad); }
+  .tfk-help { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 96px; padding: 8px 8px 8px 16px; font-size: 25px; line-height: 32px; color: var(--text-muted); } .tfk-help.is-bad { color: var(--bad); font-weight: 650; } .tfk .tfk-help button { flex: none; min-height: 72px; padding: 0 26px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); color: var(--text); font-weight: 700; }
+  .tfk-kb { margin-top: auto; } .tfk-line { display: flex; justify-content: center; } .tfk .tfk-k { flex: 0 0 10%; height: 90px; padding: 4px 3px; } .tfk-k span { display: grid; place-items: center; height: 100%; border-radius: 13px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 36px; font-weight: 600; } .tfk .tfk-k:active { filter: none; } .tfk-k:active span, .tfk-k.is-held span { background: var(--accent); color: var(--on-accent); }
+  .tfk .is-w15 { flex-basis: 15%; } .tfk .is-w2 { flex-basis: 20%; } .tfk .is-w5 { flex: 1; } .tfk .is-t span { font-size: 25px; } .tfk-k.is-lit span { background: var(--text); color: var(--bg); }
+  .tfk .tfk-go { flex: none; margin: 18px 3px 0; height: 116px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 36px; font-weight: 700; } .tfk .tfk-go[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); }
+  .tfk .tfk-ways { flex: 1; display: grid; grid-template-rows: 1fr 1fr 170px; gap: 18px; padding: 24px 3px 0; } .tfk .tfk-ways button { display: flex; align-items: center; gap: 34px; padding: 0 44px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--border); font-size: 42px; font-weight: 700; text-align: left; } .tfk-ways svg { flex: none; color: var(--accent); }
+  .tfk-end { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; font-size: 30px; line-height: 40px; padding-bottom: 60px; } .tfk-end svg { color: var(--good); } .tfk-end b { font-size: 170px; line-height: 180px; letter-spacing: -.04em; } .tfk-end p { margin: 0; max-width: 580px; }
+  .tfk footer { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; padding: 0 3px; } .tfk .tfk-foot { border-radius: 18px; font-size: 27px; font-weight: 650; box-shadow: inset 0 0 0 3px var(--border); }
+  .tfk-idle { position: fixed; inset: 0; z-index: 3; display: grid; place-content: center; gap: 28px; padding: 60px; text-align: center; background: var(--bg); font-size: 32px; } .tfk-idle strong { font-size: 60px; } .tfk .tfk-idle button { height: 130px; padding: 0 60px; border-radius: 20px; font-size: 38px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+</style>
+
+<main class="tfk">
+  <header><h1 id="tfk-h"></h1><p id="tfk-p"></p></header>
+  <div class="tfk-body" id="tfk-body"></div>
+  <footer id="tfk-foot"></footer>
+  <div class="tfk-idle" id="tfk-idle" role="alertdialog" aria-label="Still there?" hidden><strong>Still there?</strong><span id="tfk-left"></span><button type="button">Yes, carry on</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tfk-' + id), body = $('body'), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ORDER = 84, LONG = 20, val = { name: '', email: '' }; let step = 'name', shift = true, bad = null, how = '', guard = 0;
+  const ic = (d, w = 72) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const DEL = ic('<path d="M9 5h11v14H9l-6-7zM12.500 9.500l4.500 5M17 9.500l-4.500 5"/>', 42), SHIFT = ic('<path d="M12 4 4 12.500h4.500V20h7v-7.500H20z"/>', 38), MAIL = ic('<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'), PRINT = ic('<path d="M7 9V4h10v5M7 17H4.500V9h15v8H17M7 14h10v6H7z"/>'), NONE = ic('<circle cx="12" cy="12" r="8.500"/><path d="m6 6 12 12"/>'), OK = ic('<circle cx="12" cy="12" r="9.500"/><path d="m7.600 12.400 3 3 6-6.600"/>', 130);
+  const typing = () => step === 'name' || step === 'email', first = () => val.name.trim().split(/\s+/)[0];
+
+  /* What is wrong, and the fix that one touch can make. */
+  function problem(final) {
+    const v = val[step].trim();
+    if (step === 'name') { const n = [...v].length; return n > LONG ? [`The ticket has room for ${LONG} letters. Take ${n - LONG} away.`] : final && !v ? ['Type a name first, or use your order number.'] : null; }
+    const slip = v.match(/^(.+@.+)\.(con|cmo|vom|ocm|comm|co,)$/i); if (slip) return [`Ends in .${slip[2]}. Is that right?`, 'Change to .com', slip[1] + '.com', true];
+    if (!final) return null; if (!v) return ['Type your email address first.'];
+    if (!v.includes('@')) return ['The @ is missing.']; if (!/^[^\s@]+@[^\s@]+$/.test(v)) return ['Something around the @ is missing.']; if (!/\.[^\s@.]{2,}$/.test(v)) return ['The end is missing, such as .com']; return null;
+  }
+  const k = (t, o = {}) => `<button type="button" tabindex="-1" class="tfk-k ${o.c || ''}" data-key="${esc(o.k || t)}"${o.l ? ` aria-label="${o.l}"` : ''}><span>${t}</span></button>`, line = (...x) => `<div class="tfk-line">${x.join('')}</div>`, set = (s) => [...s].map((c) => k(shift ? c.toUpperCase() : c, { k: c })).join('');
+  function keys() {
+    const del = k(DEL, { k: 'del', c: 'is-w15', l: 'Delete' });
+    $('kb').innerHTML = step === 'name' ? line(set('qwertyuiop')) + line(set('asdfghjkl')) + line(k(SHIFT, { k: 'shift', c: 'is-w15 ' + (shift ? 'is-lit' : ''), l: shift ? 'Capitals on' : 'Capitals off' }), set('zxcvbnm'), del) + line(k('-'), k('Space', { k: 'space', c: 'is-w5 is-t' }), k("'"))
+      : line(set('1234567890')) + line(set('qwertyuiop')) + line(set('asdfghjkl')) + line(k('_', { c: 'is-w15' }), set('zxcvbnm'), del) + line(k('@', { c: 'is-w2' }), k('.', { c: 'is-w15' }), k('-', { c: 'is-w15' }), k('.com', { c: 'is-w2 is-t' }), k('.net', { c: 'is-w15 is-t' }), k('.org', { c: 'is-w15 is-t' }));
+  }
+  function help() {
+    const h = $('help'), t = bad || problem(false), v = val[step].trim(), i = $('in'); h.classList.toggle('is-bad', !!t); i.classList.toggle('is-bad', !!t); i.setAttribute('aria-invalid', !!t); i.classList.toggle('is-small', i.value.length > (step === 'name' ? 24 : 22));
+    h.innerHTML = t ? `<span>${esc(t[0])}</span>${t[1] ? `<button type="button" data-a="fix">${t[1]}</button>` : ''}` : `<span>${step === 'name' ? (v ? `We will call “${esc(v)}”` : 'A first name is enough') : 'Only for this receipt. It is not kept here.'}</span>`;
+    const off = !v || !!t && !t[3]; $('go').setAttribute('aria-disabled', off); $('go').textContent = step === 'name' ? 'Use this name' : t && t[3] ? 'It is right, send it' : 'Send the receipt';
+  }
+  function draw() {
+    const foot = (a) => { $('foot').innerHTML = a.map(([d, t]) => `<button type="button" class="tfk-foot" data-a="${d}">${t}</button>`).join(''); };
+    if (step === 'name') { $('h').textContent = 'What name shall we call?'; $('p').textContent = `Paid. Order ${ORDER} is on its way to the kitchen.`; }
+    if (step === 'email') { $('h').textContent = 'Where shall we send it?'; $('p').textContent = `Receipt for order ${ORDER}, $23.50`; }
+    if (typing()) {
+      body.innerHTML = `<input class="tfk-in" id="tfk-in" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="tfk-h" aria-describedby="tfk-help"><div class="tfk-help" id="tfk-help"></div><div class="tfk-kb" id="tfk-kb"></div><button type="button" class="tfk-go" id="tfk-go" data-a="go"></button>`;
+      $('in').value = val[step]; shift = step === 'name' && !val.name; keys(); help(); foot(step === 'name' ? [['number', `No name, call ${ORDER}`]] : [['back', 'Back']]);
+      const n = val[step].length; if (!hf.preview) { $('in').focus({ preventScroll: true }); $('in').setSelectionRange(n, n); } return;
+    }
+    if (step === 'way') { $('h').textContent = first() ? `Thank you, ${val.name.trim()}` : `We will call ${ORDER}`; $('p').textContent = 'Do you want a receipt?'; body.innerHTML = `<div class="tfk-ways"><button type="button" data-a="email">${MAIL}Email it</button><button type="button" data-a="print">${PRINT}Print it</button><button type="button" data-a="none">${NONE}No receipt</button></div>`; foot([['back', 'Change the name']]); }
+    if (step === 'end') { $('h').textContent = 'All done'; $('p').textContent = first() ? `We call “${val.name.trim()}” when it is ready.` : 'We call your number when it is ready.'; body.innerHTML = `<div class="tfk-end">${OK}<span>Your order number</span><b>${ORDER}</b><p>${{ email: `The receipt goes to ${how === 'email' ? esc(mask(val.email.trim())) : ''}`, print: 'Your receipt comes out below.', none: '' }[how]}</p></div>`; foot([...(how === 'email' ? [['email', 'Wrong address']] : []), ['finish', 'Finish']]); }
+    const f = body.querySelector('button') || $('foot').lastChild; if (!hf.preview) f.focus({ preventScroll: true });
+  }
+  /* People behind can read the last screen, so it shows only enough to recognise. */
+  const mask = (m) => { const [a, b] = m.split('@'); return a[0] + '•••@' + b[0] + '•••' + b.slice(b.lastIndexOf('.')); };
+  function go(s) { step = s; bad = null; guard = performance.now() + 450; draw(); hf.announce(`${$('h').textContent}. ${$('p').textContent}`); }
+  function changed() { const v = $('in').value; val[step] = v; bad = null; const s = step === 'name' && /(^|[\s-])$/.test(v.slice(0, $('in').selectionStart)); if (s !== shift) { shift = s; keys(); } help(); }
+  function press(key) {
+    const i = $('in'); if (!hf.preview && document.activeElement !== i) i.focus({ preventScroll: true }); let a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a;
+    if (key === 'shift') { shift = !shift; return keys(); }
+    if (key === 'del') { if (a === b) { if (!a) return; a -= [...i.value.slice(0, a)].pop().length; } i.setRangeText('', a, b, 'end'); }
+    else { if (i.value.length >= 60) return; if (/^\.\w/.test(key) && i.value[a - 1] === '.') a--; i.setRangeText(key === 'space' ? ' ' : shift ? key.toUpperCase() : key, a, b, 'end'); }
+    i.scrollLeft = 9999; changed();
+  }
+  function submit() { bad = problem(true); if (bad && !(bad[3] && $('go').textContent.startsWith('It is'))) { help(); $('in').focus({ preventScroll: true }); return hf.announce(bad[0]); } if (step === 'name') return go('way'); how = 'email'; go('end'); }
+  function clear() { val.name = val.email = ''; how = ''; go('name'); }
+  function act(a) {
+    if (a === 'go') return submit(); if (a === 'fix') { val[step] = $('in').value = problem(false)[2]; changed(); $('in').focus({ preventScroll: true }); return hf.announce(val[step]); }
+    if (a === 'number') { val.name = ''; return go('way'); } if (a === 'back') return go(step === 'email' ? 'way' : 'name'); if (a === 'email') return go('email');
+    if (a === 'print' || a === 'none') { how = a; return go('end'); } if (a === 'finish') return clear();
+  }
+  let hold; const stopHold = () => clearTimeout(hold);
+  body.addEventListener('mousedown', (e) => { if (e.target.closest('.tfk-kb, .tfk-help')) e.preventDefault(); }); // the box keeps its mark, so a letter can be put in the middle
+  body.addEventListener('pointerdown', (e) => { const b = e.target.closest('.tfk-k'); if (!b || e.button || performance.now() < guard) return; press(b.dataset.key); if (b.dataset.key === 'del') { const again = () => { press('del'); hold = setTimeout(again, 80); }; hold = setTimeout(again, 500); } });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, stopHold);
+  document.querySelector('.tfk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.key) { if (e.detail === 0) press(b.dataset.key); return; } if (b.dataset.a && performance.now() > guard) act(b.dataset.a); });
+  body.addEventListener('input', changed);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); if (!$('idle').hidden) return;
+    if (e.key === 'Enter' && document.activeElement === $('in')) { e.preventDefault(); if (performance.now() > guard) submit(); } if (e.key === 'Escape' && $('foot').querySelector('[data-a=back]')) act('back');
+    if (!typing() && /^Arrow/.test(e.key)) { e.preventDefault(); const all = [...document.querySelectorAll('.tfk-body button, .tfk-foot')], i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i + (/Down|Right/.test(e.key) ? 1 : -1)))].focus({ preventScroll: true }); }
+  });
+  /* Somebody walked away: ask, then clear the screen for the next person. */
+  let idle, count; const watch = () => { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(() => {
+    if (step === 'end') return clear(); if (step === 'name' && !val.name) return watch();
+    let left = 15; const tell = () => { $('left').textContent = `This screen clears in ${left} second${left === 1 ? '' : 's'}`; }; $('idle').hidden = false; tell(); $('idle').querySelector('button').focus();
+    count = setInterval(() => { if (--left) return tell(); clearInterval(count); $('idle').hidden = true; clear(); }, 1000);
+  }, step === 'end' ? 12000 : 45000); };
+  $('idle').querySelector('button').onclick = () => { clearInterval(count); $('idle').hidden = true; watch(); (typing() ? $('in') : body.querySelector('button')).focus({ preventScroll: true }); };
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => setTimeout(watch), true);
+  hf.on('pause', () => clearTimeout(idle));
+  draw();
+  if (hf.preview) { const w = 'Priya'; let i = 3; const show = () => { val.name = $('in').value = w.slice(0, i); shift = !i; keys(); help(); if (i) { const b = $('kb').querySelector(`[data-key="${w[i - 1].toLowerCase()}"]`); b.classList.add('is-held'); setTimeout(() => b.classList.remove('is-held'), 220); } }; show(); let rest = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; if (i === 5 && rest++ < 5) return; rest = 0; i = i === 5 ? 0 : i + 1; show(); }, 520); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

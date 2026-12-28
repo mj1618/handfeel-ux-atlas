@@ -4,7 +4,7 @@
 Rows of whole pictures, as large as you like. Press one to see it big.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites
 - Avoid when: Files are mostly documents, which all look the same as pictures. For rights, albums and print sizes, use a media library page
@@ -63,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Three to five pictures in a row, 4 px apart, and no slider. A Select button turns on the check boxes, because there is no pointing. Search and filters are one line that scrolls sideways. The large view fills the screen, with the facts below.
+One to three pictures in a row, 4 px apart, and no slider. A Select button turns on the check boxes, because there is no pointing. Search and filters are one line that scrolls sideways. The large view fills the screen, with the facts below.
 
 ## Accessibility
 
@@ -91,3 +91,12 @@ Three to five pictures in a row, 4 px apart, and no slider. A Select button turn
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to a picture: you look, you press, it is large. Good for nothing but pictures.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.3 of 7
+- Easy: Finding a picture by eye; Going on with the arrows; Writing missing descriptions one after another
+- Hard: Names and dates are hidden until you point or press; Putting pictures into another folder
+- Still open: No way to move pictures to another folder.; Needs a trash page beside it.
+- Verdict: ship

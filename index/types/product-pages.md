@@ -3,7 +3,7 @@
 
 See whether this is the right thing, choose the version, and buy it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: PDP, product detail page, product details, item page, buy box, add to cart page, product gallery, variant picker, technical product page, quick order list, bulk order form, product builder, customiser, product landing page, quick view, quick shop.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Gallery with sticky buy box (`gallery-with-sticky-buy-box`)
 
-Pictures at the left. Price, choices and button stay in view at the right. Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices. Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks.
+Pictures at the left. Price, choices and button stay in view at the right. Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices. Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks. In the test: The page everybody expects. Price, version, day and button read as one block, and nothing moves when you add.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/gallery-with-sticky-buy-box.html)
 
 ### 2. Variant order table (`variant-order-table`)
 
-Every size and colour is a row. Type how many of each, then add all at once. Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product. Avoid when: Private shoppers who buy one, or a product with more than about 100 versions: then ask for item numbers.
+Every size and colour is a row. Type how many of each, then add all at once. Best for: Wholesale, uniforms, office fit-outs and restaurants: buyers who order several versions and know the product. Avoid when: Private shoppers who buy one, or a product with more than about 100 versions: then ask for item numbers. In the test: A small spreadsheet that already knows the prices. Quick for an order of several, cold for a first purchase.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/variant-order-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/variant-order-table.html)
 
 ### 3. Specification-first product page (`specification-first-product-page`)
 
-Measurements, a fit check and documents come first. The picture is small. Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard. Avoid when: Goods chosen by eye, or when your data is incomplete: a specification with gaps costs more trust than none.
+Measurements, a fit check and documents come first. The picture is small. Best for: Parts, tools, equipment and anything a buyer has to justify: it must fit, carry, connect or meet a standard. Avoid when: Goods chosen by eye, or when your data is incomplete: a specification with gaps costs more trust than none. In the test: Like asking somebody at the counter who knows the figures. Dry, and it settles the question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/specification-first-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/specification-first-product-page.html)
 
 ### 4. Quick view over the list (`quick-view`)
 
-A dialog over the product list shows enough to choose and buy, then closes. Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit. Avoid when: Technical goods, short lists, or when better facts on the cards would make it unnecessary.
+A dialog over the product list shows enough to choose and buy, then closes. Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit. Avoid when: Technical goods, short lists, or when better facts on the cards would make it unnecessary. In the test: A quick look and back again. Next stays under the pointer while the desks change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quick-view.html)
 
 ### 5. Product configurator (`product-configurator`)
 
-Build it from parts. The picture and price change with every choice. Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts. Avoid when: Up to three simple choices: swatches in a buy box are quicker. Also when you cannot show the choices in a picture.
+Build it from parts. The picture and price change with every choice. Best for: Made to order goods: furniture, bikes, kitchens, computers, signs, engraved gifts. Avoid when: Up to three simple choices: swatches in a buy box are quicker. Also when you cannot show the choices in a picture. In the test: Playful and safe: the picture answers every press, and a choice that cannot work explains itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/product-configurator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/product-configurator.html)
 
 ### 6. Scrolling story product page (`scrolling-story-product-page`)
 
-Scroll through one reason at a time. The price and buy button stay on top. Best for: One to five products that are new, costly or hard to understand from a picture. Avoid when: Known everyday goods, large catalogues, or people who come back to buy the same thing again.
+Scroll through one reason at a time. The price and buy button stay on top. Best for: One to five products that are new, costly or hard to understand from a picture. Avoid when: Known everyday goods, large catalogues, or people who come back to buy the same thing again. In the test: Calm and persuasive. The desk rises as you scroll, and the button is never far away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/scrolling-story-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/scrolling-story-product-page.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ Scroll through one reason at a time. The price and buy button stay on top. Best 
 - No picture that shows the real size. Include one with a person or a known object, and the measurements in words.
 - Reviews, offers and similar products between the name and the button.
 - A chosen version that is not in the address, so a shared link opens another colour.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An ordinary shop, one thing at a time: **Gallery with sticky buy box**. Three presses to a chosen version at both widths, with price, arrival day and button in one block. Nothing had to be learnt.
+- Best for Several versions in one order: **Variant order table**. The only one that showed both versions, the discount for five and one total before adding. Every other option needed a round per version.
+- Best for It has to fit, carry or meet a standard: **Specification-first product page**. The only one that answered "will it suit me" directly: what is too wide, by how much, and the size that fits, in one press.
+- Best for Made to order from parts: **Product configurator**. The picture, price and ready day followed every press, and parts that do not go together said why.
+- Best for Something new that needs explaining: **Scrolling story product page**. The height question was answered in one sentence beside one picture. It cost one press more than the gallery to buy.
+- Best for Looking through a long list by eye: **Quick view over the list**. Chosen and added without leaving the list. Only on top of a full page: it could not answer whether the product suits.
+
+Goals:
+1. What will it cost me, and how soon would I have it?
+2. I am 195 cm tall and there are 130 cm between the window and the door. Will it suit me?
+3. I want the dark wood with pale legs, not the one shown first.
+4. The light wood with pale legs has run out. What now?
+5. Five for the office: three in one colour, two in another.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Gallery with sticky buy box | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.4 | 0 |
+| Variant order table | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 4.6 | 0 |
+| Specification-first product page | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| Quick view over the list | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 2.4 | 4/5 | 4.8 | 0 |
+| Product configurator | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 2.4 | 4/5 | 5 | 0 |
+| Scrolling story product page | 5/5 | 3 | 5/5 | 5.6 | 5/5 | 3 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

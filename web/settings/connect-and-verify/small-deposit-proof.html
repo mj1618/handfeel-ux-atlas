@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-deposit verification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.page { max-width: 688px; }
+.lead { color: var(--text-muted); margin-top: 4px; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+.stmt { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin: 0; } .stmt figcaption { padding: 8px 16px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line); } .stmt ul { list-style: none; margin: 0; padding: 0; } .stmt li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; color: var(--text-muted); font-size: var(--fs-13); } .stmt li + li { border-top: 1px solid var(--line); } .stmt .us { color: var(--text); font-size: var(--fs-14); background: var(--wash-accent); }
+.stmt .us b { display: inline-block; padding: 0 6px; border: 1px solid var(--accent); border-radius: var(--r-sm); font-family: var(--font-mono); letter-spacing: .1em; }
+.code .ui-input { max-width: 220px; text-transform: uppercase; }
+.foot { padding-top: 16px; border-top: 1px solid var(--line); } .foot summary { cursor: pointer; font-weight: var(--fw-medium); width: fit-content; } .foot details[open] summary { margin-bottom: 12px; }
+.half { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 16px; }
+.lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .lines span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .acts > .ui-btn { flex: 1 1 100%; } .foot summary { min-height: 44px; align-content: center; } .code .ui-input { max-width: none; } .half { grid-template-columns: 112px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><div class="flow ui-stack ui-stack--lg" id="view"></div></main>
+
+<dialog class="ui-dialog win" id="win" aria-label="Kestrel Bank, in its own window">
+  <div class="win__bar"><i data-ui-icon="lock sm"></i><span>secure.kestrelbank.example</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the window"><i data-ui-icon="x"></i></button></div>
+  <div class="win__body">
+    <div class="win__who"><b>Kestrel Bank</b><span class="ui-small ui-muted">Isobel Tan</span></div>
+    <div><h2 tabindex="-1" autofocus>Business Everyday</h2><p class="lead" id="acc"></p></div>
+    <ul class="lines" id="lines"></ul>
+    <div><button class="ui-btn" data-ui-close>Back to Bramble Books</button></div>
+  </div>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (letters, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${letters}</span>`;
+const CODE = 'K7RQ';
+let view = '', bsb = '980-214', no = '20384471', holder = 'Larkfield Supplies Pty Ltd', tries = 3, again = false, run = 0;
+const h1 = (t) => `<h1 class="ui-title" tabindex="-1">${t}</h1>`;
+const btn = (act, words, kind = '') => `<button class="ui-btn${kind && ` ui-btn--${kind}`}" data-act="${act}">${words}</button>`;
+const end = () => `ending ${no.slice(-4)}`;
+const meanwhile = 'You can send invoices already. Paying bills from this account starts once it is confirmed.';
+const VIEWS = {
+  details: () => `<div>${h1('Add a bank account')}<p class="lead">We send 1 cent to it with a short code in the description. Tell us the code, and we know the account is yours.</p></div>
+    <form class="ui-stack ui-stack--lg" id="f-acc" novalidate><div class="ui-field"><label class="ui-label" for="holder">Account name</label><input class="ui-input" id="holder" autocomplete="off" value="${esc(holder)}"></div>
+    <div class="half"><div class="ui-field"><label class="ui-label" for="bsb">BSB</label><input class="ui-input" id="bsb" inputmode="numeric" autocomplete="off" maxlength="7" value="${bsb}" aria-describedby="bsb-h bsb-e"><p class="ui-help" id="bsb-h"></p><p class="ui-error" id="bsb-e" hidden>${icon('alert', 'sm')}<span>A BSB has 6 digits</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="no">Account number</label><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" maxlength="12" value="${no}" aria-describedby="no-e"><p class="ui-error" id="no-e" hidden>${icon('alert', 'sm')}<span>An account number has 5 to 9 digits</span></p></div></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary">Send 1 cent</button></div></form>`,
+  sent: () => `<div>${h1('1 cent is on its way')}<p class="lead">To ${esc(holder)}, account <b>${end()}</b>. It arrives by <b>Thursday 31 December</b>, and we email you that morning.</p></div>${line()}
+    <p>${meanwhile}</p><div class="acts">${btn('enter', 'I have the code')}${btn('details', 'Change the account')}</div>`,
+  enter: () => `<div>${h1('Enter the code from your bank statement')}<p class="lead">We sent 1 cent to your account <b>${end()}</b> on Tuesday 22 December. The code is in its description.</p></div>${line()}
+    <form class="ui-stack ui-stack--lg" id="f-code" novalidate><div class="ui-field code"><label class="ui-label" for="code">Code after BRAMBLE</label><input class="ui-input ui-input--xl ui-input--code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-describedby="code-h code-e"><p class="ui-help" id="code-h">4 letters or numbers</p><p class="ui-error" id="code-e" role="alert" hidden></p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="ok">Confirm account</button><button class="ui-btn" type="button" data-act="bank">Open Kestrel Bank${icon('external', 'sm')}</button></div></form>
+    <div class="foot"><details><summary>I can’t find it</summary><div class="ui-stack"><p>Look for 1 cent in the account ${end()}, not in a card account. Some banks show the description only when you open the payment.</p><div class="acts">${again ? '<span class="ui-muted">A second cent was sent today. It arrives by Thursday 31 December.</span>' : btn('again', 'Send 1 cent again')}${btn('details', 'Change the account')}</div></div></details></div>`,
+  locked: () => `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The account ${end()} could not be confirmed</p><p>The code was wrong 3 times. This protects account holders whose number somebody else typed in.</p></div></div><div><h1 class="ui-title">Confirm it another way</h1><p class="lead">You cannot use a code for this account again.</p></div><div class="acts">${btn('link', 'Sign in at your bank', 'primary')}${btn('statement', 'Send us a statement')}${btn('details', 'Use another account')}</div>`,
+  done: () => `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your account is confirmed</p><p>You can now pay bills from it. The cent is yours to keep.</p></div></div><dl class="ui-dl ui-dl--rows"><div><dt>Account name</dt><dd>${esc(holder)}</dd></div><div><dt>Bank</dt><dd>Kestrel Bank, Fitzroy</dd></div><div><dt>Account</dt><dd class="ui-num">${bsb}, ${end()}</dd></div></dl><div class="acts">${btn('pay', 'Pay a bill', 'primary')}${btn('other', 'Add another account')}</div>` };
+const line = () => `<figure class="stmt"><figcaption>It looks like this on your statement</figcaption><ul>${view === 'sent' ? '' : '<li><span>24 Dec</span><span>Card purchase</span><span class="ui-num">−36.40</span></li>'}<li class="us"><span>${view === 'sent' ? '31 Dec' : '24 Dec'}</span><span>BRAMBLE <b><span aria-hidden="true">????</span><span class="ui-sr">and the code</span></b></span><span class="ui-num">+0.01</span></li><li><span>${view === 'sent' ? '30 Dec' : '23 Dec'}</span><span>Transfer</span><span class="ui-num">−500.00</span></li></ul></figure>`;
+function show(v, focus = true) { view = v; $('view').innerHTML = VIEWS[v](); if (v === 'details') bank(); if (!focus) return; if (v === 'enter') $('code').focus(); else if (v === 'details') $('holder').focus(); else land($('view')); }
+const err = (id, on, words) => { $(`${id}-e`).hidden = !on; if (words) $(`${id}-e`).innerHTML = `${icon('alert', 'sm')}<span>${words}</span>`; if (on) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); };
+const bank = () => { const d = $('bsb').value.replace(/\D/g, ''); $('bsb-h').textContent = d.length === 6 ? d.startsWith('980') ? 'Kestrel Bank, Fitzroy' : 'Bank not known' : ''; };
+const checks = { bsb: () => $('bsb').value.replace(/\D/g, '').length === 6, no: () => /^\d{5,9}$/.test($('no').value.replace(/\s/g, '')) };
+async function test() {
+  /* people copy the whole line: take what follows BRAMBLE; O and I are never in a code */
+  const v = $('code').value.toUpperCase().replace(/^\s*BRAMBLE\s*/, '').replace(/[^A-Z0-9]/g, ''), b = $('ok'), mine = run; if (b.getAttribute('aria-busy')) return;
+  if (v.length !== 4) { err('code', true, v ? 'The code has 4 letters or numbers.' : 'Enter the code from the statement.'); $('code').focus(); return; }
+  b.setAttribute('aria-busy', 'true'); await wait(700); if (mine !== run || !$('ok')) return; b.removeAttribute('aria-busy');
+  if (v === CODE) return show('done'); tries--; if (!tries) return show('locked');
+  err('code', true, `That is not the code we sent. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`); $('code').select();
+}
+document.addEventListener('submit', async (e) => {
+  e.preventDefault(); if (e.target.id === 'f-code') return test(); const bad = ['bsb', 'no'].filter((id) => { const x = !checks[id](); err(id, x); return x; }); if (bad.length) { $(bad[0]).focus(); return; }
+  bsb = $('bsb').value.replace(/\D/g, '').replace(/(\d{3})/, '$1-'); no = $('no').value.replace(/\s/g, ''); holder = $('holder').value.trim() || holder; const mine = run, b = e.target.querySelector('.ui-btn--primary'); b.setAttribute('aria-busy', 'true'); await wait(900); if (mine !== run) return; tries = 3; again = false; show('sent');
+});
+document.addEventListener('input', (e) => { const id = e.target.id; if (['bsb', 'no', 'code'].includes(id)) err(id, false); if (id === 'bsb') bank(); });
+document.addEventListener('focusout', (e) => { const id = e.target.id; if (checks[id] && e.target.value) { if (id === 'bsb' && checks.bsb()) e.target.value = e.target.value.replace(/\D/g, '').replace(/(\d{3})/, '$1-'); err(id, !checks[id]()); } });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'enter') show('enter'); if (a === 'details') show('details'); if (a === 'other') { bsb = ''; no = ''; show('details'); }
+  if (a === 'again') { again = true; show('enter', false); $('view').querySelector('details').open = true; $('view').querySelector('summary').focus(); ui.toast('Another cent is on its way. The first code still works'); }
+  if (a === 'bank') { $('acc').textContent = `${bsb}, account ${end()}`; $('lines').innerHTML = [['24 Dec', 'Pen & Paper Wholesale, card', '−36.40'], ['24 Dec', `BRAMBLE ${CODE}`, '+0.01'], ['23 Dec', 'Transfer to Tax Savings', '−500.00'], ['22 Dec', 'Harbour Café, invoice 2041', '+318.40']].map(([d, w, m]) => `<li><span class="ui-muted">${d}</span><span>${w}</span><span class="ui-num">${m}</span></li>`).join(''); ui.open('win', t); }
+  if (a === 'link') ui.toast('This opens the connection to your bank'); if (a === 'statement') ui.toast('This opens the statement upload'); if (a === 'pay') ui.toast('This opens your bills');
+});
+document.addEventListener('ui:state', (e) => {
+  run++; if ($('win').open) ui.close('win'); const s = e.detail.state; bsb = s === 'account-details' ? '' : '980-214'; no = s === 'account-details' ? '' : '20384471'; tries = 3; again = false;
+  show({ 'account-details': 'details', 'on-its-way': 'sent', 'too-many-tries': 'locked', confirmed: 'done' }[s] ?? 'enter', false);
+  if (s === 'wrong-code') { tries = 2; $('code').value = 'K7PQ'; err('code', true, 'That is not the code we sent. 2 tries left.'); }
+});
+</script>
+</body>
+</html>

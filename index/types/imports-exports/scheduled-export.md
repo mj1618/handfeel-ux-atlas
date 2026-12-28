@@ -4,12 +4,12 @@
 Set the days, time and people once; the file is sent by itself.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The same file for a bookkeeper, supplier or other system, every week or month.
 - Avoid when: People need it once, or the other system can be connected directly.
 - Gains: Nobody has to remember; The next dates are shown before saving; A file that did not arrive is reported
-- Costs: Goes on when nobody reads it any more; Personal data leaves without anybody looking; Needs time zones, retries and a history
+- Costs: Goes on when nobody reads it any more; Personal data leaves without anybody looking at it first; Needs time zones, retries and a history; Columns come from the saved list and cannot be chosen here
 - Seen in: Files.com, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/scheduled-export.html (add `?state=monthly`, `?state=failed`, `?state=paused`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/imports-exports/previews/scheduled-export-phone.jpg)
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column with the days as seven equal buttons. Save stays at the bottom; the sentence and dates follow the form.
+One column with the days as seven equal buttons. Save stays at the bottom with one line above it: the next date and how many people get it. The full sentence and dates follow the form.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ One column with the days as seven equal buttons. Save stays at the bottom; the s
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email on set days, or only when a figure crosses a limit.
+
+## Tested by agents, not by people
+
+- Feel: Trustworthy. One sentence says what will happen, and the dates beside it leave no doubt.
+- Reached 2 of 6 goals, 1 presses on average, ease 4 of 7
+- Easy: Changing the rhythm; Reading back what will be sent, when and to whom; Seeing that a file did not arrive
+- Hard: Leaving a column out; Checking the content before it is sent
+- Verdict: ship

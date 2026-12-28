@@ -31,7 +31,7 @@
   .dph-do b { display: block; font-size: 17px; line-height: 22px; font-weight: 650; }
   .dph-do p { margin: 3px 0 11px; font-size: 15px; line-height: 20px; color: var(--text-muted); }
   .dph-do div { display: flex; gap: 8px; }
-  .dph-do.done div { justify-content: flex-end; margin-top: -4px; } .dph-do.done p { margin-bottom: 4px; }
+  .dph-do.done div { justify-content: flex-end; } .dph-do.done p { margin-bottom: 8px; }
   .dph .dph-go { min-height: 46px; padding: 0 18px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
   .dph .dph-alt { min-height: 46px; padding: 0 16px; border-radius: 23px; background: var(--surface-2); font-weight: 600; }
   .dph-none { padding: 16px; border-radius: 16px; background: var(--surface-2); font-size: 15px; } .dph-none b { display: block; font-size: 17px; }
@@ -50,6 +50,7 @@
   .dph-bar i { display: inline-block; min-width: 20px; height: 20px; margin-left: 5px; padding: 0 5px; border-radius: 10px; background: var(--bad); color: var(--bg); font: 700 13px/20px var(--font-ui); }
   .dph-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .45); transition: opacity var(--dur-2); } .dph-shade.shut { opacity: 0; pointer-events: none; }
   .dph-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; padding: 0 18px 34px; border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: var(--shadow); transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); scrollbar-width: none; outline: none; }
+  .dph .dph-sheet:focus-visible { outline: none; }
   .dph-sheet.shut { transform: translateY(102%); visibility: hidden; } .dph-sheet:not(.shut) { transition: transform var(--dur-3) var(--ease-out); } .dph-sheet.pulling { transition: none; }
   .dph-grab { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 22px 0 4px; background: var(--surface); touch-action: none; cursor: grab; }
   .dph-grab::before { content: ''; position: absolute; left: 50%; top: 9px; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: var(--border); }
@@ -107,7 +108,7 @@
     { at: 0, title: 'Answer Theo’s leave request', why: 'By Monday. 29 March to 4 April, 8 classes. Somebody is free for 6 of them.', go: 'Approve leave', said: 'Approved. 2 classes still need a teacher.' },
   ];
   const TODAY = [['12:15 pm', 'Lunchtime yoga', 2, '11 of 16'], ['5:45 pm', 'Evening vinyasa', 1, '16 of 18', 0], ['6:00 pm', 'Evening stretch', 2, 'Full'], ['7:15 pm', 'Beginners', 3, '10 of 12', 1], ['7:30 pm', 'Yin yoga', 1, '12 of 18']];
-  let page = 0, all = false, clock = 550, checks = 0, fail = false, busy = false, day = 6, open = null, from = null, stamp = 0;
+  let page = 0, all = false, clock = 550, checks = 0, fail = false, busy = false, day = 6, open = null, from = null, stamp = 0, goal = -1, openedAt = 0;
   const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')} am`;
   const mine = (p) => T.map((t, i) => [t, i]).filter(([t]) => p === 0 || t.at === p), left = (p) => mine(p).filter(([t]) => !t.done).length;
 
@@ -123,7 +124,7 @@
   function body(p) {
     const list = mine(p), cut = p === 0 && !all && list.length > 2, vis = cut ? list.slice(0, 2) : list, n = left(p);
     return `<div class="dph-in"><div class="dph-pull" aria-hidden="true"><span>Pull down to check again</span></div><header class="dph-head"><h1>${P[p].name}</h1><button type="button" class="dph-fresh ${busy ? 'on' : ''}" data-fresh aria-label="Updated ${time()}. Check again">${busy ? 'Checking' : time()}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.8-4.3L15 6.4M15 2.6v3.8h-3.8"/></svg></button></header>
-      ${list.length ? `<h2 style="margin-top:0">${n ? `${n} to do` : 'All done'}</h2>${vis.map(card).join('')}${cut ? `<button type="button" class="dph-more" data-all>Show ${list.length - 2} more, due this week</button>` : ''}` : `<div class="dph-none"><b>Nothing to do here</b>All of today’s classes have a teacher.</div>`}
+      ${list.length ? `<h2 style="margin-top:0">${n ? `${n} to do` : list.some(([t]) => t.people) ? 'Waiting for an answer' : 'All done'}</h2>${vis.map(card).join('')}${cut ? `<button type="button" class="dph-more" data-all>Show ${list.length - 2} more, due this week</button>` : ''}` : `<div class="dph-none"><b>Nothing to do here</b>All of today’s classes have a teacher.</div>`}
       <h2>Last 7 days <small>against the week before</small></h2><div class="dph-figs">${[0, 3, 1, 2].map((m) => fig(p, m)).join('')}</div>
       <h2>Still to come today</h2><div class="dph-list">${TODAY.filter((c) => p === 0 || c[2] === p).map(([t, c, at, b, need]) => `<div class="dph-row"><time>${t}</time><span>${c}<small class="${need !== undefined && !T[need].done ? 'down' : ''}">${need === undefined ? P[at].name : T[need].done ? `Asked ${T[need].who}, no answer yet` : 'No teacher yet'}</small></span><em>${b}</em></div>`).join('')}</div></div>`;
   }
@@ -137,19 +138,20 @@
     tabs();
   }
   function mark(i) { if (i === page) return; const f = $('bar').contains(document.activeElement); page = i; [...$('pager').children].forEach((c, k) => { c.inert = k !== i; }); tabs(); if (f) $('t' + i).focus({ preventScroll: true }); if (!hf.preview) hf.announce(P[i].name); }
-  function go(i, soft = true) { i = Math.max(0, Math.min(3, i)); mark(i); $('pager').scrollTo({ left: i * $('pager').clientWidth, behavior: soft && !hf.reducedMotion ? 'smooth' : 'auto' }); }
+  function go(i, soft = true) { i = Math.max(0, Math.min(3, i)); goal = i; mark(i); $('pager').scrollTo({ left: i * $('pager').clientWidth, behavior: soft && !hf.reducedMotion ? 'smooth' : 'auto' }); }
 
   function settle(i, words, who) { T[i].done = words; T[i].who = who; stamp = performance.now(); draw(); hf.announce(words); $('p' + page).querySelector(`[data-undo="${i}"], [data-card="${i}"]:not(:has([data-undo]))`)?.focus({ preventScroll: true }); }
   const ask = (i, who) => settle(i, `Asked ${who} at ${time()}. No answer yet.`, who.split(' ')[0]);
   function check() {
-    if (busy) return; busy = true; checks++; draw(); hf.announce('Checking');
-    setTimeout(() => { busy = false; clock += 2; fail = checks % 2 === 0; draw(); hf.announce(fail ? 'Income could not be checked. The figure is from 6:00 am.' : `Up to date, ${time()}`); if (open?.fig !== undefined) sheetFig(open.fig); }, 900);
+    if (busy) return; const key = document.activeElement?.closest?.('[data-fresh]') ? '[data-fresh]' : document.activeElement?.closest?.('[data-fig]') ? '[data-fig="1"]' : '', back = () => { if (key && !open) $('p' + page).querySelector(key)?.focus({ preventScroll: true }); };
+    busy = true; checks++; draw(); back(); hf.announce('Checking');
+    setTimeout(() => { busy = false; clock += 2; fail = checks % 2 === 0; const same = key && (document.activeElement === document.body || document.activeElement?.closest?.(key)); draw(); if (same) back(); hf.announce(fail ? 'Income could not be checked. The figure is from 6:00 am.' : `Up to date, ${time()}`); if (open?.fig !== undefined) sheetFig(open.fig); }, 900);
   }
 
   /* ---- the sheet: a figure day by day, or the people who are free ---- */
   const top = (t) => `<div class="dph-grab"><h3>${t}</h3><button type="button" data-shut>Close</button></div>`;
   function sheet(html, name, what) {
-    if (!open) from = document.activeElement; open = what; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').scrollTop = 0; $('sheet').style.transform = '';
+    if (!open) { from = document.activeElement; openedAt = performance.now(); } open = what; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').scrollTop = 0; $('sheet').style.transform = '';
     $('sheet').classList.remove('shut'); $('shade').classList.remove('shut'); $('sheet').inert = false; $('pager').inert = $('bar').inert = true; if (!hf.preview) $('sheet').focus({ preventScroll: true });
   }
   function shut() { if (!open) return; const key = open.fig !== undefined ? `[data-fig="${open.fig}"]` : `[data-who="${open.who}"]`; open = null; $('sheet').style.transform = ''; $('sheet').classList.add('shut'); $('shade').classList.add('shut'); $('sheet').inert = true; $('pager').inert = $('bar').inert = false; if (!hf.preview) (from?.isConnected ? from : $('p' + page).querySelector(key))?.focus({ preventScroll: true }); }
@@ -166,7 +168,7 @@
   function sheetWho(i) { sheet(`${top('Who can teach?')}<p class="dph-read" style="min-height:0;margin:0 0 10px;color:var(--text-muted)">${T[i].title.replace('Find a teacher for ', '')}. ${T[i].why.split('.')[0]}.</p>${T[i].people.map(([n, w]) => `<button type="button" class="dph-ask" data-ask="${n}"><span><b>${n}</b><small>${w}</small></span><em>Ask</em></button>`).join('')}`, 'Who can teach?', { who: i }); }
 
   root.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (e.target === $('shade')) return shut(); if (!b || moved) return; const d = b.dataset;
+    const b = e.target.closest('button'); if (e.target === $('shade')) { if (performance.now() - openedAt > 450) shut(); return; } /* the second press of a double press is not a wish to close */ if (!b || moved) return; const d = b.dataset;
     if ('page' in d) return go(+d.page); if ('fresh' in d) return check(); if ('shut' in d) return shut();
     if ('all' in d) { all = true; draw(); $('p0').querySelector('[data-card="2"] button')?.focus({ preventScroll: true }); return; }
     if ('go' in d) { const t = T[d.go]; return t.people ? ask(+d.go, t.people[0][0]) : settle(+d.go, t.said); }
@@ -182,7 +184,13 @@
     if (step && !open && (e.target.closest?.('[role=tab]') || e.target === document.body)) { e.preventDefault(); go(page + step); }
   });
   /* the page under the finger decides which tab is on */
-  $('pager').addEventListener('scroll', () => { const w = $('pager').clientWidth, i = Math.round($('pager').scrollLeft / w); if (!aim && Math.abs($('pager').scrollLeft - i * w) < 3) mark(i); });
+  $('pager').addEventListener('scroll', () => {
+    const w = $('pager').clientWidth, i = Math.round($('pager').scrollLeft / w), there = Math.abs($('pager').scrollLeft - i * w) < 3;
+    if (goal >= 0) { if (there && i === goal) goal = -1; return; } /* on its way to a tab that was pressed: pages in between do not count */
+    [...$('bar').children].forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    if (!aim && there) mark(i);
+  });
+  $('pager').addEventListener('touchstart', () => { goal = -1; }, { passive: true }); $('pager').addEventListener('wheel', () => { goal = -1; }, { passive: true });
   addEventListener('resize', () => go(page, false));
   let aim = 0, moved = false, m0 = null;
   /* a mouse can drag the page sideways too */

@@ -37,7 +37,8 @@ Rebuild it with the product's own components.
 
 - The field does not take the focus on arrival. On a phone that would open the keyboard over the page
 - Suggestions: categories first, then one line for each kind of thing whatever its colours. Name matches before matches in material or use
-- Common other words are known (leash, raincoat, blue). One or two wrong letters give Did you mean, never a silent swap
+- Common other words are known (leash, raincoat, blue, winter, dachshund), and words such as for, my and dog are skipped: jacket for my dog finds coats. One or two wrong letters give Did you mean, never a silent swap
+- When part of a sentence is unknown, the known words are offered with their number: winter coat for my poodle gives Did you mean warm coat, 24
 - A back length that was typed is kept when the breed changes. One that was filled in is replaced
 - Every question may stay empty. The count never needs the button
 - Sizes that are gone are not counted
@@ -100,8 +101,8 @@ The field spans the page and the list below it is at most 300 px high, so it sta
 ## Tested by agents, not by people
 
 - Feel: Fast in the head, more work for the hands: you type, then press through.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.2 of 7
-- Easy: It understood yellow long leash and put the right one first; The finder leaves 18 coats that fit, and each button already says Add M; Nothing called muzzle appears while typing, before any search is sent
-- Hard: Most presses for the coat: length, weather, show, add; A suggestion opens the product page. It cannot be added from the list
-- Still open: On a phone the sale row shows only two kinds of goods with a price before a swipe
+- Reached 12 of 12 goals, 2.8 presses on average, ease 5.3 of 7
+- Easy: The only page that proves the fit: 11 coats for a dachshund of 36 cm in the cold, each with Add S; It found the yellow leash and the fish snacks from loose words
+- Hard: Most presses of all: 17 for the six goals; A suggestion opens the product. It cannot be added from the list
+- Still open: First price 1.4 screens down, 1.9 on a phone; jacket for my dog also lists Coat wax, because its name has the word coat
 - Verdict: ship

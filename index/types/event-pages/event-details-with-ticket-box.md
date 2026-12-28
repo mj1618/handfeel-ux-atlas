@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 4. The button opens a window over the page: what they buy, name on the ticket, email, way to pay, and “Pay $190”
 5. A workshop ticket asks there which workshop
 6. After paying, the window closes and the box is the ticket: “You are going”, code, name, number of tickets, order number, “Show ticket” and “Add to calendar”
-7. “Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount for the card and for an open invoice
+7. “Change or cancel” holds: change the name, buy more tickets, cancel for a full refund. Cancelling asks once and names the amount for the card and for an open invoice. With several tickets of one kind it asks how many to give back
 8. “Buy more tickets” brings the choice back with “You have 1 x Day ticket. What you buy now is added to it.” and “Back to your ticket”. The payment window does not ask for a name again
 9. Sold out: the button becomes “Join the wait list”. After it the box says the place in the line and how long a free place is held
 
@@ -117,8 +117,9 @@ One column: a lower picture, title and lead, then the box at full width, then th
 
 ## Tested by agents, not by people
 
-- Feel: Calm and familiar. The box answers day, place and price, and turns into the ticket.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
-- Easy: Day, hours and price stand together in one box; Two people: one press on the number, and the button shows the total; When it is full, the same button puts you on the wait list
-- Hard: The programme starts a screen down; on a phone the hiring talk is 1,436 px from the top; Cancelling sits in a menu under the ticket
+- Feel: Calm and familiar. The box answers day, place and price, then turns into the ticket.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.7 of 7
+- Easy: Day, hours, place and price stand together in one box; The box keeps its place: buy, wait list, ticket and refund all happen there; Giving back one of two tickets is one press on the number
+- Hard: The programme starts a screen down: the talk on prices is 1,061 px from the top, 1,571 px on a phone; Adding a workmate later is 4 presses, and it sits under “Change or cancel”
+- Still open: An order with two kinds of ticket can only be cancelled as a whole
 - Verdict: ship

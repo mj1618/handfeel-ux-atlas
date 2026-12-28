@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collision warning in a shared inbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .demo { max-width: 1040px; }
+  .win { display: grid; grid-template-columns: 312px minmax(0, 1fr); height: 640px; }
+  .box { border-right: 1px solid var(--line); overflow-y: auto; min-width: 0; } .box h2 { margin: 0; padding: var(--sp-4) var(--sp-4) var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); border-bottom: 1px solid var(--line); }
+  .box .ui-list__row { align-items: center; min-height: 64px; } .box .ui-two > :first-child { font-weight: var(--fw-medium); }
+  .mark { position: relative; flex: none; display: inline-flex; } .mark .ui-icon { position: absolute; right: -7px; bottom: -5px; width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); color: var(--text); } .mark.is-writing .ui-icon { background: var(--warn); color: var(--surface); box-shadow: 0 0 0 1.5px var(--surface); }
+  .conv { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .conv__head { display: flex; align-items: center; gap: var(--sp-3); min-height: 57px; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); } .conv__head h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .conv__head .ui-btn { display: none; margin-left: -8px; }
+  .look { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  .thread { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-5); } .ui-comment__body { white-space: pre-line; } .ui-comment.is-new { margin: -8px; padding: 8px; border-radius: var(--r-md); background: var(--wash-accent); } .ui-comment__head small { color: var(--text-muted); font-size: var(--fs-13); }
+  .reply { flex: none; padding: 0 var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-3); }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 10px 14px; border: 1px solid color-mix(in oklab, var(--_c) 34%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--_c) 8%, var(--surface)); --_c: var(--warn); } .who[hidden] { display: none; } .who.is-calm { --_c: var(--text-muted); } .who.is-stop { --_c: var(--bad); }
+  .who > div:first-of-type { flex: 1 1 220px; min-width: 0; } .who p { margin: 0; } .who b { font-weight: var(--fw-strong); } .who__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .who__draft { flex: 1 0 100%; height: 72px; overflow-y: auto; margin: 0; padding: 8px 0 2px; border-top: 1px solid color-mix(in oklab, var(--_c) 24%, var(--surface)); color: var(--text); } .who__draft::after { content: ""; display: inline-block; width: 1.5px; height: 15px; margin-left: 2px; vertical-align: -2px; background: var(--c5); }
+  .send { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; margin-top: var(--sp-2); } .send p { flex: 1; margin: 0; }
+  @media (max-width: 760px) { .win { grid-template-columns: minmax(0, 1fr); height: 680px; } .win:not(.is-list) .box, .win.is-list .conv { display: none; } .conv__head { padding-inline: var(--sp-4); } .conv__head .ui-btn { display: inline-flex; } .look span:not([class]) { display: none; } .thread { padding: var(--sp-4); } .reply { padding: 0 var(--sp-4) var(--sp-4); } .box { border: 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win" id="win">
+    <section class="box" aria-labelledby="box-h"><h2 id="box-h">Shared inbox</h2><ul class="ui-list" id="mails"></ul></section>
+    <section class="conv" aria-labelledby="subject"><header class="conv__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to the inbox"><i data-ui-icon="arrow-left"></i></button><h1 id="subject" tabindex="-1" style="outline:0"></h1><div class="look" id="look"></div></header>
+      <div class="thread" id="thread" tabindex="0" role="region" aria-label="Messages"></div>
+      <div class="reply"><div class="who" id="who" role="group" aria-label="Who else is on it" tabindex="-1" style="outline:0" hidden></div>
+        <div><label class="ui-label" for="text" id="text-l">Your reply</label><textarea class="ui-textarea" id="text" rows="3"></textarea><div class="send"><p class="ui-small ui-muted" id="say" role="status"></p><button class="ui-btn ui-btn--primary" type="button" id="send">Send</button></div></div></div></section>
+  </div>
+  <div class="try"><span id="try-l">Try it. Priya is:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="priya"><button type="button" data-value="away" aria-pressed="false">Away</button><button type="button" data-value="viewing" aria-pressed="false">Reading</button><button type="button" data-value="replying" aria-pressed="true">Writing</button><button type="button" data-value="sent" aria-pressed="false">Sending first</button></span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const HERS = 'Hi Jo, Friday 8 January works for us. Please come to the back door before 10 am, the front is blocked by the sign writer.';
+const MAILS = () => [
+  { id: 'harbour', from: 'Harbour Shelving', who: 'Jo Lindner', subject: 'Delivery on 8 January instead?', at: '2:12 pm', text: 'Hi, we can only deliver your shelving on Friday 8 January, not on the 6th. Is that all right? And which door should the driver use?\n\nJo', by: 'priya', kind: 'replying', since: '2:38 pm', mine: 'Hi Jo, the 8th is fine for us.' },
+  { id: 'bright', from: 'Bright Electrical', who: 'Dan Avery', subject: 'Start time on Tuesday', at: '1:47 pm', text: 'Can we start at 7 am on Tuesday? Somebody has to let us in.', by: 'malik', kind: 'viewing' },
+  { id: 'print', from: 'City Print', who: 'Lena Hart', subject: 'Proof for the opening offers', at: '11:30 am', text: 'The proof is ready. Please say yes by Wednesday so we can print this week.' },
+  { id: 'floor', from: 'Riverside Cleaning', who: 'Ana Costa', subject: 'Quote for the shop floor', at: '10:05 am', text: 'We can clean the floor on 21 January for $340.', by: 'emma', kind: 'idle', since: '11:20 am' },
+  { id: 'permit', from: 'Geelong City Council', who: 'Permits', subject: 'Sign permit: one more form', at: 'Yesterday', text: 'We still need the form about the size of your sign.' },
+];
+let mails, open, typing = 0, shown = false;
+const cur = () => mails.find((m) => m.id === open);
+const mark = (m) => (!m.by || m.kind === 'sent' ? '' : `<span class="mark ${m.kind === 'replying' ? 'is-writing' : ''}">${face(m.by)}${ui.icon(m.kind === 'viewing' ? 'eye' : 'edit', 'sm')}</span><span class="ui-sr">${first(m.by)} ${m.kind === 'viewing' ? 'is reading this' : m.kind === 'idle' ? 'has started a reply' : 'is writing a reply'}</span>`);
+function drawList() { const had = document.activeElement?.dataset?.mail; $('#mails').innerHTML = mails.map((m) => `<li><button class="ui-list__row" type="button" data-mail="${m.id}" ${m.id === open ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(m.from)}</span><small>${esc(m.subject)}</small></span><span class="ui-list__end">${mark(m) || `<span class="ui-small ui-muted">${m.at}</span>`}</span></button></li>`).join(''); if (had) $(`[data-mail="${had}"]`)?.focus(); }
+const msg = (name, at, text, cls = '', note = '', by = '') => `<div class="ui-comment ${cls}">${by ? face(by, 'md') : `<span class="ui-avatar" aria-hidden="true">${esc(name.split(' ').map((w) => w[0]).join('').slice(0, 2))}</span>`}<div class="ui-comment__head"><b>${esc(name)}</b><time>${at}</time>${note ? `<small>${note}</small>` : ''}</div><p class="ui-comment__body">${esc(text)}</p></div>`;
+function drawThread() {
+  const m = cur(); $('#subject').textContent = m.subject;
+  $('#thread').innerHTML = msg(`${m.who}, ${m.from}`, m.at, m.text) + (m.after ?? []).map((a) => msg(full(a.by), a.at, a.text, a.fresh ? 'is-new' : '', a.note, a.by)).join('');
+  $('#thread').scrollTop = 1e6;
+}
+/* One place says who else is on it. It stands between the message and your own words, where you look before you send. */
+function drawWho() {
+  const m = cur(), w = $('#who'), n = m.by && first(m.by), had = w.contains(document.activeElement) && document.activeElement !== w;
+  $('#look').innerHTML = m.by && m.kind !== 'sent' && m.kind !== 'idle' ? `<span>${n} is here</span>${mark(m).replace(/<span class="ui-sr">.*$/, '')}` : '';
+  let cls = '', html = '';
+  if (m.kind === 'replying') html = `${face(m.by, 'md')}<div><p><b>${n} is writing a reply</b></p><p class="ui-small ui-muted">Since ${m.since}</p></div><div class="who__acts"><button class="ui-btn ui-btn--sm" type="button" data-do="draft" aria-expanded="${shown}">${shown ? 'Hide' : 'See'} draft</button><button class="ui-btn ui-btn--sm" type="button" data-do="mine">Ask to take over</button></div>${shown ? `<p class="who__draft" id="hers" tabindex="0" aria-label="Draft by ${n}">${HERS.slice(0, typing)}</p>` : ''}`;
+  if (m.kind === 'asked') html = `${face(m.by, 'md')}<div><p><b>You asked ${n} to let you answer</b></p><p class="ui-small ui-muted">You can write already. ${n} sees that too.</p></div>`;
+  if (m.kind === 'viewing') [cls, html] = ['is-calm', `${face(m.by, 'md')}<div><p><b>${n} is reading this too</b></p><p class="ui-small ui-muted">Start to write, and ${n} sees that you answer.</p></div>`];
+  if (m.kind === 'idle') [cls, html] = ['is-calm', `${face(m.by, 'md')}<div><p><b>${n} started a reply at ${m.since}</b></p><p class="ui-small ui-muted">Nothing typed for 3 hours. The draft is kept for ${n}.</p></div>`];
+  if (m.kind === 'left') [cls, html] = ['is-calm', `${face(m.by, 'md')}<div><p><b>${n} leaves it to you</b></p><p class="ui-small ui-muted">What ${n} had written so far is kept.</p></div><div class="who__acts"><button class="ui-btn ui-btn--sm" type="button" data-do="use">Use that draft</button></div>`];
+  if (m.kind === 'sent') [cls, html] = ['is-stop', `${face(m.by, 'md')}<div><p><b>${n} answered at ${m.since}</b></p><p class="ui-small">Yours is not sent. Read the reply above first.</p></div><div class="who__acts"><button class="ui-btn ui-btn--sm" type="button" data-do="note">Keep as team note</button><button class="ui-btn ui-btn--sm" type="button" data-do="drop">Delete mine</button><button class="ui-btn ui-btn--sm" type="button" data-do="both">Send anyway</button></div>`];
+  w.className = `who ${cls}`; w.innerHTML = html; w.hidden = !html; $('#send').hidden = m.kind === 'sent'; if (had) (w.hidden ? $('#text') : w.querySelector('button') ?? w).focus();
+}
+function go(id) { const was = cur(); if (was) was.mine = $('#text').value; open = id; shown = false; $('#text').value = cur().mine ?? ''; $('#say').textContent = ''; drawList(); drawThread(); drawWho(); }
+$('#mails').onclick = (e) => { const id = e.target.closest('[data-mail]')?.dataset.mail; if (!id) return; go(id); $('#win').classList.remove('is-list'); if (matchMedia('(max-width: 760px)').matches) $('#subject').focus(); };
+$('#back').onclick = () => { $('#win').classList.add('is-list'); $(`[data-mail="${open}"]`).focus(); };
+
+function sentFirst() { const m = cur(); m.kind = 'sent'; m.since = clock(); m.after = [...(m.after ?? []), { by: m.by, at: m.since, text: m.id === 'harbour' ? HERS : 'Thanks, that is fine.', fresh: true }]; shown = false; drawList(); drawThread(); if ($('#text').value.trim()) { drawWho(); ui.say(`${first(m.by)} answered while you were writing. Yours is not sent.`); } else { m.by = m.kind = null; drawWho(); ui.say('Priya answered'); } setPriya('sent'); }
+function done(text) { $('#text').value = ''; cur().mine = ''; $('#say').textContent = text; drawList(); drawThread(); drawWho(); $('#text').focus({ preventScroll: true }); }
+function post(note) { const m = cur(); (m.after ??= []).forEach((a) => { a.fresh = false; }); m.after.push({ by: 'sam', at: clock(), text: $('#text').value.trim(), note }); }
+$('#send').onclick = () => {
+  const m = cur(); if (!$('#text').value.trim()) { $('#say').textContent = 'Write something first'; $('#text').focus(); return; }
+  const other = ['replying', 'asked'].includes(m.kind) && first(m.by); post(); if (m.by) m.by = m.kind = null; if (m.id === 'harbour') setPriya('away'); done(other ? `Sent. ${other} was told that you answered.` : `Sent ${clock()}`);
+};
+$('#who').onclick = (e) => {
+  const what = e.target.closest('[data-do]')?.dataset.do, m = cur(); if (!what) return;
+  if (what === 'draft') { shown = !shown; drawWho(); $('[data-do="draft"]').focus(); }
+  if (what === 'mine') { m.kind = 'asked'; shown = false; drawWho(); $('#text').focus(); ui.say('Priya was asked'); later(() => { if (m.kind !== 'asked') return; m.kind = 'left'; drawList(); drawWho(); ui.say(`${first(m.by)} leaves it to you`); }, 2500); }
+  if (what === 'use') { const old = $('#text').value; $('#text').value = HERS.slice(0, Math.max(typing, 60)); $('#text').focus(); ui.toast('Your text was replaced by Priya’s draft', { action: 'Undo', onAction() { $('#text').value = old; } }); }
+  if (what === 'note') { post('Team note'); m.by = m.kind = null; done('Kept as a note. Only your team sees it.'); }
+  if (what === 'drop') { const old = $('#text').value; m.by = m.kind = null; done(''); ui.toast('Your reply was deleted', { action: 'Undo', onAction() { $('#text').value = old; } }); }
+  if (what === 'both') { post(); m.by = m.kind = null; done(`Sent ${clock()}`); }
+};
+/* Her words grow while she types. Only the text changes, the buttons stay. */
+setInterval(() => { if (!mails || cur()?.id !== 'harbour' || cur().kind !== 'replying' || typing >= HERS.length) return; typing += 2; const h = $('#hers'); if (h) { h.textContent = HERS.slice(0, typing); h.scrollTop = 999; } }, 260);
+const setPriya = (v) => $$('#priya button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+$('#priya').addEventListener('ui:change', (e) => {
+  const v = e.detail.value; calm(); if (open !== 'harbour') go('harbour'); const m = cur(); $('#say').textContent = '';
+  if (v === 'sent') { m.by = 'priya'; sentFirst(); return; }
+  m.after = []; m.by = v === 'away' ? null : 'priya'; m.kind = v === 'away' ? null : v; m.since = clock(); drawList(); drawThread(); drawWho(); ui.say(v === 'away' ? 'Nobody else is here' : v === 'viewing' ? 'Priya is reading this too' : 'Priya is writing a reply');
+});
+function fresh(kind) { mails = MAILS(); open = null; typing = 58; go('harbour'); const m = cur(); if (!kind) m.by = m.kind = null; else m.kind = kind; setPriya(kind === 'viewing' || kind === 'replying' ? kind : 'away'); drawList(); drawWho(); }
+run({
+  replying: () => fresh('replying'),
+  viewing: () => fresh('viewing'),
+  'draft-open': () => { fresh('replying'); shown = true; drawWho(); },
+  'left-to-you': () => fresh('left'),
+  'sent-meanwhile': () => { fresh('replying'); $('#text').value = 'Hi Jo, the 8th is fine for us. Please use the front door.'; sentFirst(); },
+  'old-draft': () => { fresh('replying'); go('floor'); },
+  'nobody-else': () => fresh(null),
+});
+</script>
+</body>
+</html>

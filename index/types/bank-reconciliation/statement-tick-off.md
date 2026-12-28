@@ -4,7 +4,7 @@
 Tick every entry that is on the statement until the difference is 0.00, then close.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Closing a month, accounts without a bank feed, and auditors who need proof
 - Avoid when: Daily work with a bank feed: match first, and close with this at the end of the month
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Page head: the statement by its month, the account, and "Open statement"
+1. Page head: the statement by its month, the account, and "Open statement", which puts the statement between the list and the sum
 2. Above the list: All 65 / Not ticked 7, "Add an entry", "Tick all to 29 Nov"
 3. The entries of the books: tick box, date, name and document, out, in, a pencil to correct
 4. At the right, always in view, the sum: starts at, plus ticked in, minus ticked out, your books say, statement ends at, difference
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Start date, end date and closing balance come from the statement, or are typed once
 2. Entries that came through the bank feed are already ticked
-3. Go down the statement and tick the rest. The sum follows each tick
+3. Open the statement beside the list, go down it and tick the rest. The sum follows each tick
 4. If something is left over, press "Find the $18.00". It names up to three entries that would explain it, with the button that corrects each
 5. At 0.00 the difference turns green and "Close November" is ready
 6. Closing locks the ticked entries. What is not ticked waits for the next statement
@@ -43,6 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - In "Not ticked", a row that gets a tick stays until the view is changed
 - Closing with a difference is not offered. An adjustment is an entry somebody adds and names
 - A closed month can be opened again. Who closed it and when is on the page
+- "Add an entry" asks for name, sum, direction and account, and ticks it. The pencil changes sum, direction and account; a bill or invoice keeps its own account
+- From 1200 px the statement stands beside the list, so both can be read together. Narrower, it opens over the page
 
 ## States
 
@@ -59,10 +61,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Space: tick
 - Shift and a press: tick everything between
 - Tab: to the pencil, then the next row
+- Escape: close the statement
 
 ## On a phone
 
-The balance and the hint come first, then the list with name, document and date in two lines. The difference and "Close November" stay at the bottom. The statement opens over the full screen.
+The balance and the hint come first, then the list with name, document and date in two lines. The difference and "Close November" stay at the bottom, and messages stand above them, never on the button. The statement opens over the full screen.
 
 ## Accessibility
 
@@ -90,3 +93,12 @@ The balance and the hint come first, then the list with name, document and date 
 - Alternative to [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
+
+## Tested by agents, not by people
+
+- Feel: One number to bring to zero. "Find the $18.00" named the swapped digits at once and felt like real help.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
+- Easy: The difference follows every tick; It found 286.40 against 268.40 and offered the correction; Close November is ready only at 0.00, and says what moves to December
+- Hard: The entries must be in the books first; it checks them more than it makes them; A payment for two invoices works only because it was entered as one
+- Still open: The statement needs a wide screen to stand beside the list; on a phone it covers it
+- Verdict: ship

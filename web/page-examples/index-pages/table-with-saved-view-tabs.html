@@ -52,6 +52,7 @@
   /* one order as a page */
   .rec__top { display: flex; align-items: center; gap: 4px; } .rec__top > .ui-small { margin-left: auto; margin-right: 4px; }
   .rec__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+  .rec__grid { margin-top: var(--sp-2); }
   .rec__part { display: grid; gap: var(--sp-2); } .rec__part > h2, .rec__part > h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rec__part > p { margin: 0; max-width: 68ch; text-wrap: pretty; }
   .bill { width: 100%; border-collapse: collapse; } .bill td { padding: 9px 0; border-bottom: 1px solid var(--line); } .bill td:last-child { text-align: right; } .bill tr:last-child td { border: 0; font-weight: var(--fw-strong); }
   .facts dd { overflow-wrap: anywhere; } .facts.ui-dl--rows > div { grid-template-columns: 92px minmax(0, 1fr); }
@@ -84,7 +85,7 @@
   .tablebox { position: relative; }
   #bulk { position: sticky; top: 0; z-index: 4; height: 36px; margin-bottom: -36px; padding-left: 12px; } #bulk .ui-btn { --_h: 28px; } #bulkNone { margin-left: auto; }
   #bulkN { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  @media (max-width: 640px) { #bulk { position: fixed; inset: auto 8px 8px; height: 60px; margin: 0; padding: 0 8px 0 14px; box-shadow: var(--shadow); gap: 4px; } #bulk .ui-btn { --_h: 44px; padding-inline: 8px; } #bulk .ui-btn > .ui-icon { display: none; } #bulk #bulkNone > .ui-icon { display: block; } #bulkAll, #bulk .ui-bulk__sep, #bulkMore { display: none; } #list:has(#bulk:not([hidden])) { padding-bottom: 88px; } }
+  @media (max-width: 640px) { #bulk { position: fixed; inset: auto 8px 8px; height: 60px; margin: 0; padding: 0 8px 0 14px; box-shadow: var(--shadow); gap: 4px; } #bulk .ui-btn { --_h: 44px; padding-inline: 8px; } #bulk .ui-btn > .ui-icon { display: none; } #bulk #bulkNone > .ui-icon { display: block; } #bulk #bulkAll { margin-right: 6px; } #bulk .ui-bulk__sep, #bulkMore { display: none; } #list:has(#bulk:not([hidden])) { padding-bottom: 88px; } }
   /* ---- this layout ---- */
   .viewbar { display: flex; align-items: center; gap: 4px; background: linear-gradient(var(--line), var(--line)) bottom/100% 1px no-repeat; } .viewbar .ui-tabs { flex: 0 1 auto; min-width: 0; background: none; } #allViews { display: none; } .viewbar.is-over #allViews { display: inline-flex; margin-left: auto; }
   .ui-tab__n { font-size: var(--fs-13); } .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); } .ui-tab > .ui-icon { color: var(--text-muted); }
@@ -347,7 +348,7 @@ const nextStep = (j) => ({ new: 'Start packing', hold: 'Customer said yes', stoc
 function orderPage(id) {
   const j = byId.get(id), at = $('#order'), i = order.indexOf(id);
   if (!j) { at.innerHTML = `<div class="rec__top"><a class="ui-btn ui-btn--ghost" href="#orders" data-back>${ui.icon('arrow-left')}Orders</a></div><div class="ui-empty"><h3>${App.gone?.(id) ? `${esc(App.gone(id).customer)} was deleted` : `There is no order ${id}`}</h3><p>${App.gone?.(id) ? `${App.gone(id).who} deleted order ${id} ${App.gone(id).when}.` : 'It may have been deleted, or the number has a slip in it.'}</p></div>`; return; }
-  at.innerHTML = `<div class="rec__top"><a class="ui-btn ui-btn--ghost" href="#orders" data-back data-k="back" style="margin-left:-12px">${ui.icon('arrow-left')}Orders</a>${i >= 0 ? `<span class="ui-small ui-muted ui-num">${i + 1} of ${order.length}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" data-k="up" aria-label="Order before"${i ? '' : ' disabled'}>${ui.icon('chevron-up')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" data-k="down" aria-label="Next order"${i < order.length - 1 ? '' : ' disabled'}>${ui.icon('chevron-down')}</button>` : ''}</div>
+  at.innerHTML = `<div class="rec__top"><a class="ui-btn ui-btn--ghost" href="#orders" data-back data-k="back" style="margin-left:-12px">${ui.icon('arrow-left')}Orders</a>${i >= 0 ? `<span class="ui-small ui-muted ui-num">${i + 1} of ${order.length.toLocaleString('en-AU')}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" data-k="up" aria-label="Order before"${i ? '' : ' disabled'}>${ui.icon('chevron-up')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" data-k="down" aria-label="Next order"${i < order.length - 1 ? '' : ' disabled'}>${ui.icon('chevron-down')}</button>` : ''}</div>
   <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" style="outline:0">${esc(j.customer)}</h1></div><div class="ui-pagehead__actions">${stateBtn(j, 'state--on')}${nextStep(j) ? `<button type="button" class="ui-btn ui-btn--primary" data-next="${j.id}" data-k="next">${nextStep(j)}</button>` : ''}</div><p class="ui-pagehead__lead">Order ${j.id}. ${esc(j.items)}</p></header>
   <div class="rec__grid"><section class="rec__part rec__facts"><h2>Facts</h2>${facts(j)}</section><div class="ui-stack ui-stack--lg"><section class="rec__part"><h2>Note</h2>${noteHtml(j)}</section><section class="rec__part"><h2>What it costs</h2>${bill(j)}</section><section class="rec__part"><h2>So far</h2>${history_(j)}</section></div></div>`;
 }
@@ -384,7 +385,7 @@ document.addEventListener('click', (e) => {
   if ((b = t('[data-sort]'))) { const s = b.dataset.sort; return ask({ sort: s, dir: S.sort === s ? -S.dir : ['price', 'owing', 'id'].includes(s) ? -1 : 1 }); }
   if ((b = t('[data-page]'))) { ask({ page: +b.dataset.page }, true); ($('#say') ?? $('#rows')).scrollIntoView({ block: 'nearest' }); return; }
   if ((b = t('[data-drop-filter]'))) { ask({ [b.dataset.dropFilter]: Array.isArray(NONE[b.dataset.dropFilter]) ? [] : '' }); return $('#filterBtn')?.focus(); }
-  if (t('[data-tidy]')) { ask({}, true); return ui.say('Rows that no longer fit are gone'); }
+  if (t('[data-tidy]')) { ask({}, true); ($('#list .rowlink') ?? $('#filterBtn'))?.focus({ preventScroll: true }); return ui.say('Rows that no longer fit are gone'); }
   if (t('[data-retry]')) { load = 'loading'; draw(); return setTimeout(() => { load = ''; draw(); ui.say('Orders loaded'); }, 900); }
   if ((b = t('[data-ask-access]'))) { b.disabled = true; b.textContent = 'Asked just now'; return ui.say('Rosa has been asked'); }
   if ((b = t('[data-pick]'))) { const p = b.dataset.pick, q = $('#q'); if (p === 'open') return ask({ state: [...OPEN] }); if (p === 'any') return ask({ state: [] }); if (p === 'reset') { q.value = ''; const had = S.q; ask(had ? { q: '' } : { ...structuredClone(DEF) }); return q.focus(); } ask({ state: [], who: [], due: '', pay: '' }); if (!b.isConnected) q?.focus({ preventScroll: true }); return; }

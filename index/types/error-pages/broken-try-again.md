@@ -83,7 +83,7 @@ One column. Try again and Leave it for later take the full width, one under the 
 
 ## The same job elsewhere
 
-- phone: Apps skip the page: the item goes into the list marked as waiting, and a slim line counts what has not gone out.
+- phone: Apps skip the page: the item goes into the list marked as waiting, and a slim line counts what has not gone out. See [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - watch: One line "Not sent. Kept." and a buzz when it has gone. The full text is on the phone.
 - car: Spoken once: "Not sent yet. I will keep trying." Nothing to press while driving.
 - terminal: The error, the path of the kept file and the command that tries again, with a non-zero exit code.
@@ -93,7 +93,9 @@ One column. Try again and Leave it for later take the full width, one under the 
 - [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md): One heading, one line of help and a button back to the dashboard.
 - [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
+- [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Offline banner](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
 - Alternative to [Status page with connection check](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/status-page-with-connection-check.md) in Service status pages: Tests your connection and puts it beside the service status: is it you or them?
 
 ## Tested by agents, not by people

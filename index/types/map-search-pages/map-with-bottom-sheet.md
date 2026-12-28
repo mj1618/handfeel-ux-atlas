@@ -92,7 +92,7 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
-- Alternative to [Full-screen map with floating cards](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/full-screen-map-with-floating-cards.md): The map is the page. Press a price and one home opens as a card beside it.
+- Alternative to [Split list and map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 
 ## Tested by agents, not by people
 

@@ -8,15 +8,15 @@ Rebuild it with the product's own components.
 
 - Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures
 - Avoid when: People have to be tempted by how something looks, as with travel, food or fashion
-- Gains: Eight posts on the first screen with summaries, 15 with titles only, and more once you scroll; Any year is one press away; Works the same with one post and with a thousand, and needs no upkeep
-- Costs: Plain: nothing on the page says which post is the good one; Titles have to be good, because nothing helps them; A newcomer sees the newest posts and not the best
+- Gains: Eight posts on the first screen with summaries, 15 with titles only, and more once you scroll; Any year is one press away, so a post can be found by when it was, without knowing its words; Works the same with one post and with a thousand, and needs no upkeep
+- Costs: Plain: nothing on the page says which post is the good one; Titles have to be good, because nothing helps them; A newcomer sees the newest posts and not the best; A very long page: 11,500 px with 240 posts, 19,000 on a phone. The sign-up at its end needs a link at the top
 - Seen in: Dan Luu, JavaScript Weekly archive, Smashing Magazine articles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/dated-text-list.html (add `?state=by-year`, `?state=filtered`, `?state=one-a-year`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list-phone.jpg)
 
 ## Anatomy
 
-1. Page head: name, one line with the number of posts and the first year, search box
+1. Page head: name with the link Get it by email beside it, one line with the number of posts and the first year, search box
 2. Topic links with the number of posts in each
 3. On the left, 104 px wide and staying in view: the years, each with its number of posts. The year being read is marked
 4. Above the list: "Newest first" or what is being shown, and on the right With summaries or Titles only
@@ -31,13 +31,14 @@ Rebuild it with the product's own components.
 4. Press Tax: the list shows 41 posts, and the years at the side count only those.
 5. Type "invoice": the same list narrows in place, still under its years, with the letters that match marked.
 6. Press Titles only: the summaries go and the rows close up to about 35 px.
+7. Press Get it by email: the page jumps to the sign-up field in the footer, which is some 10,000 px further down, and the cursor is in it.
 
 ## Behaviour
 
 - All posts are on the page, without paging. 240 titles and summaries are about 10 KB of text, less than one photo. From about 1,000 posts, load the older years when they are reached.
 - Newest first, always. Search keeps this order here, because the year headings would make no sense otherwise.
 - The date shows day and month only; the year is in the heading. Today and Yesterday are written as words.
-- Topic and search add up: Tax and "receipt" shows posts that are both. While there is a search, the number beside each topic counts the hits in it. A year with nothing left disappears from the side and from the list.
+- Topic and search add up: Tax and "receipt" shows posts that are both. When no post has every word, those with the most of them are shown, and the line above says "13 posts match part of “late payment”". While there is a search, the number beside each topic counts the hits in it. A year with nothing left disappears from the side and from the list.
 - Posts without a summary take one short line of 35 px. Most posts from before 2025 are like that.
 - With an average of less than three posts a year, leave the year headings and the side column out and write the full date in each row.
 - Titles only stays as chosen until the page is left. Keep it for longer if you have somewhere to keep it.
@@ -51,12 +52,12 @@ Rebuild it with the product's own components.
 - By year: opened at 2021, by its own address
 - Filtered: 41 posts in Tax, years counted again
 - One a year: five rows with full dates, no headings, no search, no topics
-- Nothing found: "Nothing about “parking fines”", what to try, and Show all posts
+- Nothing found, when not one of the words is in any post: "Nothing about “dividends”", what to try, and Show all posts
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
 ## Keyboard
 
-- Tab: search, topics, years, the summary switch, then the titles
+- Tab: Get it by email, search, topics, years, the summary switch, then the titles
 - Enter on a year: jumps to it; the next Tab goes to its first title
 - Enter on a title: opens the post
 - /: puts the cursor in the search box
@@ -98,9 +99,8 @@ The years become a strip that stays under the site header and scrolls sideways t
 
 ## Tested by agents, not by people
 
-- Feel: Fast and plain. Everything is where the date says it is.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
-- Easy: Today's post is the first line; One press on Tax shows all 41 posts, with no further button; One press on 2023 goes to that year, and the year names stay in view
-- Hard: Nothing says which post is the good one; On a phone 240 rows make a page of about 19,000 px; the strip of years is what makes it bearable
-- Still open: Search needs the words of the title: "late payment" finds nothing, although a post about late payers exists
+- Feel: Fast and plain. When you know roughly when, you are there.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.1 of 7
+- Easy: Today’s post is the first line; 2023 at the side and a short scroll found the old post without guessing its words; Minutes stand in one column, so a short read is quick to pick
+- Hard: Nothing says which post is the good one; On a phone the way from the top of 2023 to its February is about 2,000 px
 - Verdict: ship

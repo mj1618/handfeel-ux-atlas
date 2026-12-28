@@ -92,11 +92,13 @@ The map stays at the top, 290 px high, and the lists scroll under it. Vans are o
 ## The same job elsewhere
 
 - car: For the driver: the next stop, the drive time, and whether it will be late. See [Calendar in a car](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/component.json): The next stop with its drive time, and whether you will be late. Navigate or tell them with one press. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/)
-- phone: For the driver outside the van: my stops in order, one open at a time.
-- tv: On the wall of the office: vans and late visits only.
+- phone: For the driver outside the van: my stops in order, one open at a time. See [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- tv: On the wall of the office: vans and late visits only. See [Live team map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - watch: The next address and “I have arrived”, without taking the phone out.
 
 ## Also consider
 
 - [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md): A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+- [Live team map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md): Choose a job and get a short ranked list: this person, at this time, for these reasons.

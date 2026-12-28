@@ -47,6 +47,7 @@ Rebuild it with the product's own components.
 - The line of code that the text is about is tinted
 - Yes under the question is answered with thanks. No opens one field: what were you looking for?
 - Changing the language makes all examples longer or shorter. The page moves so that the example you pressed stays where it was
+- The room for the header is a margin on headings and rows, not padding on the page. Focus in the header or in the lists that stay never moves the text
 
 ## States
 
@@ -66,7 +67,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column. The tree goes behind the menu button at the top left and opens as a drawer with rows of 44 px. The page list becomes a bar of 48 px under the header with the name of the current part and "3 of 8". It opens a sheet from below. The bar already replaces the right column under 1,120 px. Search is an icon and fills the screen. In parameter lists the name stands above its meaning. Code scrolls sideways inside its box.
+One column. The tree goes behind the menu button at the top left and opens as a drawer with rows of 44 px. The page list becomes a bar of 48 px under the header with the name of the current part and "3 of 8". It opens a sheet from below. The bar already replaces the right column under 1,120 px. Search is an icon and fills the screen. In parameter lists the name stands above its meaning. Code is 12 px and scrolls sideways inside its box. Error messages wrap, so they can be read to the end.
 
 ## Accessibility
 
@@ -103,9 +104,9 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and familiar. You always see where you are and what else there is.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.9 of 7
-- Easy: Fewest presses at a desk: 9 for the five goals; Neighbours of the answer stay in sight
-- Hard: Two lists on a desk and two menus on a phone: one holds the parts, the other the pages; Code lines run out of room at 1280 px once both lists are there
-- Still open: The date in the copied example is today's date as text, so a saved script asks for the wrong day tomorrow. Only the tutorial computes it.
+- Feel: Calm and familiar. You see where you are and what else there is.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.9 of 7
+- Easy: Fewest presses at a desk: 8 for the five goals; No more presses on a phone than the how-to page: 11
+- Hard: Two lists at a desk and two menus on a phone: one holds the parts, the other the pages; Between 860 and 1,120 px the right list is already a bar
+- Still open: The date in the copied example is today's date as text. The page now says to work it out each day, but the example does not show how.
 - Verdict: ship

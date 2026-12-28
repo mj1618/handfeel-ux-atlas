@@ -85,9 +85,9 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - [Planned maintenance calendar](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
+- Alternative to [New version available prompt](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
 - Alternative to [Timed switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
 - Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
-- Alternative to [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
 
 ## Tested by agents, not by people
 

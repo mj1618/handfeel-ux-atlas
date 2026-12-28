@@ -10,7 +10,7 @@
 <!-- handfeel:component:start -->
 <style>
   .nfx { height: 100%; min-height: 560px; padding: 20px 24px; overflow: hidden; background: var(--bg); color: var(--text); font: 18px/27px var(--font-mono); font-variant-ligatures: none; cursor: text; }
-  .nfx pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .nfx em { font-style: normal; color: var(--text-muted); } .nfx i { font-style: normal; color: var(--accent); } .nfx .ok { color: var(--good); } .nfx .bad { color: var(--bad); } .nfx .ask { color: var(--warn); }
+  .nfx pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .nfx em { font-style: normal; color: var(--text-muted); } .nfx i { font-style: normal; color: var(--accent); } .nfx .ok { color: var(--good); } .nfx .bad { color: var(--bad); } .nfx .ask { color: var(--warn); } .nfx .is-hit .bad { background: var(--bad); color: var(--bg); }
   .nfx label { display: flex; } .nfx label > span { color: var(--accent); font-weight: 700; white-space: pre; }
   .nfx-in { position: relative; flex: 1; min-width: 0; display: flex; } .nfx input { flex: 1; min-width: 0; height: 27px; padding: 0; border: 0; outline: 0; background: none; font: inherit; caret-color: transparent; } .nfx input::placeholder { color: var(--text-muted); opacity: 1; }
   .nfx-in::after { content: ""; position: absolute; left: calc(var(--at, 0) * 1ch); top: 2px; width: 1ch; height: 23px; background: color-mix(in oklab, var(--text) 50%, transparent); }
@@ -27,9 +27,10 @@
 (() => {
   const $ = (id) => document.getElementById('nfx-' + id), input = $('in'), esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   const now = { memory: 1024, copies: 2, limit: 60 }, PRICE = 12; // memory in MB, dollars per GB and copy in a month
-  let draft, step = 'shell', log = '', undo = null, typed = 0;
+  let draft, step = 'shell', undo = null, rest = '', restAt = 0;
   const size = (mb) => mb < 1024 ? `${mb} MB` : `${+(mb / 1024).toFixed(2)} GB`, usd = (n) => '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')), cost = (d) => d.memory / 1024 * d.copies * PRICE;
   const plain = (s) => s.trim().toLowerCase().replace(/(\d),(?=\d{3}(\D|$))/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+  const stopDay = (limit) => limit < cost(draft) ? Math.max(1, Math.floor(limit / cost(draft) * 30)) : 0;
   /* Each field: read(text) gives { value, note } or { error, near }. "near" is the closest number that is allowed. */
   const F = {
     memory: {
@@ -37,7 +38,7 @@
       read(s) {
         const m = plain(s).match(/^(-?\d*\.?\d+|\d+\.)\s*(mb|mib|m|gb|gib|g|tb|tib|t)?$/); if (!m) return { error: 'Type a size, such as 512 mb or 2 gb' };
         const n = +m[1], u = m[2] ? m[2][0] : n <= 64 ? 'g' : 'm', mb = n * { m: 1, g: 1024, t: 1048576 }[u];
-        if (mb > this.most) return { error: `${size(mb)} is more than the most, 64 GB`, near: this.most }; if (mb < this.least) return { error: `${size(+mb.toFixed(2))} is less than the least, 256 MB`, near: this.least };
+        if (mb > this.most) return { error: `${size(mb)} is more than the most, 64 GB`, near: this.most }; if (n < 0) return { error: `${s.trim()} is less than the least, 256 MB`, near: this.least }; if (mb < this.least) return { error: `${size(+mb.toFixed(2))} is less than the least, 256 MB`, near: this.least };
         if (mb % 256) return { error: `${size(+mb.toFixed(2))} does not fit: sizes go in steps of 256 MB`, near: Math.round(mb / 256) * 256 };
         return { value: mb };
       },
@@ -51,12 +52,13 @@
     },
     limit: {
       label: 'Stop at', show: (v) => usd(v) + ' a month', flag: String, least: 5, most: 5000,
-      read(s) { const m = plain(s).replace(/^\$\s*/, '').match(/^(\d+(?:\.\d+)?)\s*(k)?$/); if (!m) return { error: 'Type dollars, such as 80' }; const n = Math.round(m[1] * (m[2] ? 1e5 : 100)) / 100; if (n > 5000) return { error: `${usd(n)} is more than the most, $5,000`, near: 5000 }; if (n < 5) return { error: `${usd(n)} is less than the least, $5`, near: 5 }; const c = cost(draft); return { value: n, warn: n < c ? `Less than the ${usd(c)} it costs: it would stop around day ${Math.max(1, Math.floor(n / c * 30))}` : '' }; },
+      read(s) { const m = plain(s).replace(/^\$\s*/, '').match(/^(\d+(?:\.\d+)?)\s*(k)?$/); if (!m) return { error: 'Type dollars, such as 80' }; const n = Math.round(m[1] * (m[2] ? 1e5 : 100)) / 100; if (n > 5000) return { error: `${usd(n)} is more than the most, $5,000`, near: 5000 }; if (n < 5) return { error: `${usd(n)} is less than the least, $5`, near: 5 }; const day = stopDay(n); return { value: n, warn: day ? `Less than the ${usd(cost(draft))} it costs: it would stop around day ${day}` : '' }; },
       move: (v, d) => Math.max(5, Math.min(5000, d > 0 ? Math.floor(v / 10) * 10 + 10 : Math.ceil(v / 10) * 10 - 10)), tell: (d) => `it costs about ${usd(cost(d))}`, ends: ['$5', '$5,000'], at: (v) => Math.log(v / 5) / Math.log(1000),
     },
   }, ORDER = ['memory', 'copies', 'limit'];
 
-  const say = (t) => { log += t + '\n'; const lines = log.split('\n'); if (lines.length > 13) log = lines.slice(-13).join('\n'); $('log').innerHTML = log; };
+  /* One element per line, so that a screen reader hears only what is new. */
+  const say = (t) => { for (const l of t.split('\n')) $('log').insertAdjacentHTML('beforeend', `<div>${l || ' '}</div>`); while ($('log').children.length > 14) $('log').firstChild.remove(); };
   const PS = '<em>~/shop</em> <i>$</i> ', pad = (s) => (s + ' '.repeat(10)).slice(0, 10);
   const bar = (f, v) => { const w = 30, x = Math.round(f.at(v) * (w - 1)); return `<em>${f.ends[0]}</em> <i>${'━'.repeat(x)}●</i><em>${'─'.repeat(w - 1 - x)} ${f.ends[1]}</em>`; };
   const keys = (...k) => { $('keys').innerHTML = '\n' + k.map(([a, b]) => `<i>${a}</i> <em>${b}</em>`).join('   '); };
@@ -64,13 +66,13 @@
   function draw() {
     const f = F[step]; let read = '';
     if (f) {
-      const v = input.value, r = v.trim() ? f.read(v) : { value: draft[step], keep: true };
-      if (r.error) { read = `          <span class="bad">${r.error}</span>\n` + (r.near !== undefined ? `          <i>tab</i> <em>takes</em> ${f.show(r.near)}` : ' '); }
-      else { const d = { ...draft, [step]: r.value }; read = `          ${r.keep ? `<em>empty keeps</em> ${f.show(r.value)}` : `<b>${f.show(r.value)}</b>`}<em>  ${f.tell(d)}</em>\n          ${r.warn ? `<span class="ask">${r.warn}</span>` : bar(f, r.value)}`; }
+      const v = input.value, r = v.trim() ? f.read(v) : { ...(step === 'limit' ? f.read(String(draft.limit)) : {}), value: draft[step], keep: true };
+      if (r.error) { read = `            <span class="bad">${r.error}</span>\n` + (r.near !== undefined ? `            <i>tab</i> <em>takes</em> ${f.show(r.near)}` : ' '); }
+      else { const d = { ...draft, [step]: r.value }; read = `            ${r.keep ? `<em>empty keeps</em> ${f.show(r.value)}` : `<b>${f.show(r.value)}</b>`}<em>  ${f.tell(d)}</em>\n            ${r.warn ? `<span class="ask">${r.warn}</span>` : bar(f, r.value)}`; }
       keys(['enter', r.error ? 'not yet' : r.keep ? 'keep' : 'accept'], ['↑ ↓', 'step'], ['esc', 'stop, change nothing']);
     } else if (step === 'yes') { read = ' '; keys(['y', 'apply'], ['n', 'change nothing']); }
-    else { keys(['enter', undo ? 'resize again' : 'run'], ...(undo ? [['cloud undo', 'puts it back']] : [])); read = ''; }
-    $('read').innerHTML = read; cursor();
+    else { keys(['cloud resize web', 'asks again'], ...(undo ? [['cloud undo', 'puts it back']] : [])); read = ''; }
+    $('read').classList.remove('is-hit'); $('read').innerHTML = read; cursor();
   }
   function ask(s, value = '') { step = s; $('ps').textContent = '  ' + pad(F[s].label); input.setAttribute('aria-label', F[s].label); input.placeholder = F[s].show(draft[s]).replace(' a month', ''); input.value = value; draw(); }
   function shell(v = '') { step = 'shell'; $('ps').innerHTML = PS; input.setAttribute('aria-label', 'Command'); input.placeholder = ''; input.value = v; draw(); }
@@ -78,12 +80,12 @@
   function next() { const s = todo.shift(); if (!s) return check(); ask(s, given[s] ?? ''); }
   function check() {
     const same = ORDER.every((k) => draft[k] === now[k]); if (same) { say('  Nothing to change.\n'); return shell(); }
-    say(`\n  web gets ${size(draft.memory)} and ${draft.copies} ${draft.copies === 1 ? 'copy' : 'copies'}, ${usd(cost(draft))} a month. It stops at ${usd(draft.limit)}.`);
+    say(`\n  web gets ${size(draft.memory)} and ${draft.copies} ${draft.copies === 1 ? 'copy' : 'copies'}, ${usd(cost(draft))} a month. ${stopDay(draft.limit) ? `<span class="ask">It stops at ${usd(draft.limit)}, around day ${stopDay(draft.limit)}.</span>` : `It stops at ${usd(draft.limit)}.`}`);
     step = 'yes'; $('ps').textContent = '  Apply? y/n '; input.setAttribute('aria-label', 'Apply? y or n'); input.placeholder = ''; input.value = ''; draw();
   }
   function run(line) {
     say(PS + esc(line)); const s = line.trim(); if (!s) return shell();
-    if (/^(clear|cls)$/.test(s)) { log = ''; $('log').innerHTML = ''; return shell(); }
+    if (/^(clear|cls)$/.test(s)) { $('log').textContent = ''; return shell(); }
     if (/^cloud undo$/.test(s)) { if (undo) { Object.assign(now, undo); undo = null; say(`  <span class="ok">✓</span> web is back to ${size(now.memory)}, ${now.copies} ${now.copies === 1 ? 'copy' : 'copies'}, stops at ${usd(now.limit)}\n`); } else say('  Nothing to undo.\n'); return shell(); }
     if (!/^cloud resize web\b/.test(s)) { say(`  Not found. Try <i>cloud resize web</i>\n`); return shell(); }
     draft = { ...now }; given = {}; todo = [...ORDER];
@@ -95,27 +97,37 @@
   function enter() {
     const f = F[step], v = input.value;
     if (step === 'shell') return run(v);
-    if (step === 'yes') return /^y(es)?$/i.test(v.trim()) ? apply() : /^no?$/i.test(v.trim()) ? stop() : ($('read').innerHTML = '  <span class="ask">Type y or n</span>');
-    const r = v.trim() ? f.read(v) : { value: draft[step] }; if (r.error) return hf.announce(r.error + (r.near !== undefined ? `. Tab takes ${f.show(r.near)}` : ''));
+    if (step === 'yes') return answer();
+    const r = v.trim() ? f.read(v) : { value: draft[step] }; if (r.error) return $('read').classList.add('is-hit'), hf.announce(r.error + (r.near !== undefined ? `. Tab takes ${f.show(r.near)}` : ''));
     draft[step] = r.value; say(`  <em>${pad(f.label)}</em>${f.show(r.value)}${r.value !== now[step] ? `  <em>was ${f.show(now[step])}</em>` : ''}`); next();
+  }
+  /* One key is enough. Any other key is dropped, so that y still works after a slip; the rest of "yes" or "no" does not land on the next line. */
+  function answer() {
+    const v = input.value.trim().toLowerCase();
+    if (/^y(es)?$/.test(v)) { apply(); if (v === 'y') rest = 'es'; } else if (/^no?$/.test(v)) { stop(); if (v === 'n') rest = 'o'; } else { input.value = ''; draw(); $('read').innerHTML = '  <span class="ask">Type y or n</span>'; return; }
+    restAt = performance.now();
   }
   function apply() { say('  Apply? y'); undo = { ...now }; Object.assign(now, draft); say(`  <span class="ok">✓ web resized</span>\n  <em>The same in one line:</em>\n  cloud resize web ${ORDER.map((k) => `--${k} ${F[k].flag(now[k])}`).join(' ')}\n`); hf.announce('web resized'); shell(); }
   function stop() { say('  Stopped. Nothing changed.\n'); hf.announce('Stopped. Nothing changed.'); shell(); }
-  input.addEventListener('input', () => { if (step === 'yes') { const v = input.value.trim().toLowerCase(); if (v === 'y') return apply(); if (v === 'n') return stop(); } draw(); });
+  input.addEventListener('input', () => { if (step === 'yes') return answer(); draw(); });
   input.addEventListener('keydown', (e) => {
     const f = F[step];
+    if (rest && e.key === rest[0] && performance.now() - restAt < 800) { e.preventDefault(); rest = rest.slice(1); restAt = performance.now(); return; } rest = '';
     if (e.key === 'Enter') { e.preventDefault(); return enter(); }
     if (e.key === 'Escape' || e.ctrlKey && e.key === 'c') { e.preventDefault(); return step === 'shell' ? shell() : stop(); }
+    if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) e.preventDefault(); // Tab never drops a half-typed line. On an empty one it leaves, as everywhere on the web
     if (!f) return setTimeout(cursor);
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const r = input.value.trim() ? f.read(input.value) : { value: draft[step] }, d = e.key === 'ArrowUp' ? 1 : -1; const v = f.move(r.value ?? r.near ?? draft[step], d); input.value = step === 'limit' ? String(v) : f.show(v).toLowerCase(); return draw(); }
-    if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) { const r = f.read(input.value); if (r.near !== undefined) { e.preventDefault(); input.value = step === 'limit' ? String(r.near) : f.show(r.near).toLowerCase(); return draw(); } }
+    if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) { const r = f.read(input.value); if (r.near !== undefined) { input.value = step === 'limit' ? String(r.near) : f.show(r.near).toLowerCase(); return draw(); } }
     setTimeout(cursor);
   });
   for (const t of ['keyup', 'click', 'select']) input.addEventListener(t, cursor);
   $('log').parentNode.addEventListener('click', () => { if (!String(getSelection())) input.focus({ preventScroll: true }); });
+  /* Typing belongs to the terminal, also when nothing has focus. */
+  document.addEventListener('keydown', (e) => { if (document.activeElement !== input && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) input.focus({ preventScroll: true }); });
   run('cloud resize web');
   if (hf.preview) {
-    draft.memory = 1536; log = ''; say(PS + 'cloud resize web'); say('  <em>' + pad('Memory') + '</em>1.5 GB  <em>was 1 GB</em>'); ask('copies', '3');
+    draft.memory = 1536; say('  <em>' + pad('Memory') + '</em>1.5 GB  <em>was 1 GB</em>'); ask('copies', '3');
     const seq = ['3', '3', '3', '', '9', '99', '99', '99', '99', '20', '20', '20', '']; let i = 0;
     setInterval(() => { if (hf.paused || hf.reducedMotion) return; input.value = seq[++i % seq.length]; input.setSelectionRange(9, 9); draw(); }, 550);
   } else input.focus({ preventScroll: true });

@@ -21,9 +21,9 @@
   .cause h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .cause h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .cause > p { margin: 2px 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
   .rows { margin: 0; padding: 0; list-style: none; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) 36px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) 52px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); }
   .row .ui-field { min-width: 0; margin: 0; } .row .ui-error, .row .ui-help { margin: 4px 0 0; } .row .ui-control { width: 100%; }
-  .row__end { display: flex; justify-content: center; }
+  .row__end { display: flex; justify-content: flex-end; }
   .said { display: flex; align-items: center; gap: 6px; min-height: 36px; min-width: 0; color: var(--text-muted); outline: 0; } .said > span:last-child { min-width: 0; overflow-wrap: anywhere; } .said .ui-icon { flex: none; } .said .ok { display: flex; color: var(--good); }
   .plain { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .plain > :first-child { min-width: 0; } .plain > :last-child { flex: none; max-width: 45%; text-align: right; }
   .panel > .rows { margin-top: var(--sp-2); } .panel > .rows > :first-child { border-top: 0; }
@@ -33,7 +33,7 @@
   .more { margin: 4px 0 4px -10px; }
   @media (max-width: 639px) { main .ui-btn { min-height: 44px; } main .ui-btn--icon { min-width: 44px; }
     .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top, .panel { padding-left: var(--sp-4); padding-right: var(--sp-4); } .top h1 { font-size: 22px; line-height: 28px; }
-    .row { grid-template-columns: minmax(0, 1fr) 44px; gap: 6px var(--sp-2); padding: 12px 0; } .row > .ui-two { grid-column: 1 / -1; } .row.is-over > .slot { grid-column: 1 / -1; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-2); padding: 12px 0; } .row > .ui-two { grid-area: 1 / 1; } .row > .row__end { grid-area: 1 / 2; } .row > .slot { grid-column: 1 / -1; }
     .ui-fig { flex-basis: 96px; padding-left: var(--sp-4); } .foot { padding-left: var(--sp-4); padding-right: var(--sp-4); } .foot__acts { width: 100%; } .foot__acts .ui-btn--primary { flex: 1; }
   }
 </style>
@@ -67,7 +67,7 @@ const okRows = [['Abbott Street Florist', 'INV-3001', 148], ['Acacia Aged Care',
 /* One element per row for good: only the part that changed is touched, so typing and undo keep working */
 fails.forEach((r, i) => {
   const li = r.el = document.createElement('li'); li.className = 'row'; r.value = r.old;
-  li.innerHTML = `<span class="ui-two"><span>${esc(r.name)}</span><small>INV-${r.inv}, ${ui.money(r.amt)}</small></span><div class="slot"><div class="ui-field"><input class="ui-input" id="m${i}" type="email" autocomplete="off" aria-label="Email for ${esc(r.name)}" aria-describedby="e${i}" value="${esc(r.old)}" ${r.old ? '' : 'placeholder="name@company.com"'}><p class="ui-error" id="e${i}" hidden></p></div><div class="said" tabindex="-1" hidden></div></div><div class="row__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Leave out" aria-label="Leave out ${esc(r.name)}"><i data-ui-icon="x sm"></i></button></div>`;
+  li.innerHTML = `<span class="ui-two"><span>${esc(r.name)}</span><small>INV-${r.inv}, ${ui.money(r.amt)}</small></span><div class="slot"><div class="ui-field"><input class="ui-input" id="m${i}" type="email" autocomplete="off" aria-label="Email for ${esc(r.name)}" aria-describedby="e${i}" value="${esc(r.old)}" ${r.old ? '' : 'placeholder="name@company.com"'}><p class="ui-error" id="e${i}" hidden></p></div><div class="said" tabindex="-1" hidden></div></div><div class="row__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" aria-label="Skip ${esc(r.name)}">Skip</button></div>`;
   $(`#g-${r.group} .rows`).append(li);
   const input = $('input', li);
   input.addEventListener('input', () => { r.value = input.value; if (isReady(r)) trouble(r, ''); count(); });
@@ -85,9 +85,9 @@ function paint(r) {
 }
 const open = () => fails.filter((r) => r.state === 'bad');
 function count() {
-  const bad = open().length + fails.filter((r) => r.state === 'sending').length, ready = fails.filter(isReady).length, skip = skipped.length;
+  const going = fails.filter((r) => r.state === 'sending').length, bad = open().length + going, ready = fails.filter(isReady).length, skip = skipped.length;
   $('#t').textContent = bad ? `${num(sent)} of ${num(TOTAL)} invoices sent` : `All ${num(TOTAL - skip)} invoices sent`;
-  $('#sub').textContent = bad ? `${bad} could not be sent. ${skip} were skipped.` : `${skip} were skipped. Finished at 2:41 pm.`;
+  $('#sub').textContent = bad ? `${going ? `${going} ${going === 1 ? 'is' : 'are'} being sent again. ` : ''}${bad - going ? `${bad - going} could not be sent. ` : ''}${skip} were skipped.` : `${skip} were skipped. Finished at 2:41 pm.`;
   $('#c-sent').textContent = num(sent); $('#c-bad').textContent = bad; $('#c-skip').textContent = skip; $('#tab-bad').classList.toggle('ui-fig--bad', bad > 0);
   for (const g of ['none', 'gone']) {
     const all = fails.filter((r) => r.group === g && r.state !== 'out'), n = all.filter((r) => r.state === 'bad').length; $(`#g-${g}`).hidden = !all.length; $(`#g-${g} h2 span`).textContent = n || '';
@@ -104,9 +104,9 @@ function lists() {
   $('#p-skip').innerHTML = `<ul class="rows">${skipped.map(([n, i, why]) => `<li class="plain"><span class="ui-two"><span>${esc(n)}</span><small>${i}</small></span><span class="ui-muted">${why}</span></li>`).join('')}</ul>`;
 }
 function leaveOut(r) {
-  r.state = 'out'; const entry = [r.name, `INV-${r.inv}`, 'Left out by you']; skipped.push(entry); paint(r); count(); lists(); r.el.hidden = true; const list = open().filter((x) => !x.el.hidden), next = list.find((x) => fails.indexOf(x) > fails.indexOf(r)) ?? list.at(-1);
+  r.state = 'out'; const entry = [r.name, `INV-${r.inv}`, 'Skipped by you']; skipped.push(entry); paint(r); count(); lists(); r.el.hidden = true; const list = open().filter((x) => !x.el.hidden), next = list.find((x) => fails.indexOf(x) > fails.indexOf(r)) ?? list.at(-1);
   (next ? $('.row__end button', next.el) : $('#t')).focus({ preventScroll: true });
-  ui.toast(`${r.name} left out`, { action: 'Undo', onAction() { r.state = 'bad'; skipped.splice(skipped.indexOf(entry), 1); paint(r); count(); lists(); $('input', r.el).focus(); } });
+  ui.toast(`${r.name} skipped`, { action: 'Undo', onAction() { r.state = 'bad'; skipped.splice(skipped.indexOf(entry), 1); paint(r); count(); lists(); $('input', r.el).focus(); } });
 }
 $('#g-none .more').onclick = () => { folded = false; count(); $('input', fails.filter((r) => r.group === 'none' && r.state !== 'out')[4]?.el)?.focus(); };
 $('#csv').onclick = () => ui.toast('not-sent-invoices.csv downloaded', { kind: 'good' });

@@ -4,13 +4,14 @@
 Delete something without losing the wrong thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: delete dialog, delete confirmation, are you sure, destructive action, confirm dialog, confirmation modal, undo delete, undo toast, trash, popconfirm, inline confirm, type to confirm, typed confirmation, danger zone, soft delete, reassign and delete, transfer ownership, grace period, scheduled deletion, pending deletion.
+7 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: delete dialog, delete confirmation, are you sure, destructive action, confirm dialog, confirmation modal, undo delete, undo toast, trash, popconfirm, inline confirm, type to confirm, typed confirmation, danger zone, soft delete, reassign and delete, transfer ownership, grace period, scheduled deletion, pending deletion, smart confirmation, conditional confirmation, unusual activity warning, outlier warning, confirm large amounts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If it can be put back, and people do it often: **Undo instead of confirm** (`do-it-and-offer-undo`). One press, and a slip took one more press to repair.
 - If it cannot be undone, or it affects other people: **Confirm dialog with consequences** (`say-what-it-does`). Tasks, guests and members were listed before anything happened, with what each is told.
+- If it is done often, mostly harmless, and a few cases are not: **Confirm only when unusual** (`ask-only-when-unusual`). Three ordinary ones took three presses, and both odd ones were stopped with the reason.
 - If it cannot be undone, but one sentence says it all: **Popover confirm** (`ask-beside-the-button`). Two presses close together, and the row stays in view.
 - If a whole project or account is erased for good: **Type to confirm** (`type-its-name`). The name cannot be typed by habit. A wrong letter kept the button locked.
 - If the things inside are still needed: **Reassign before delete** (`move-things-first`). The 41 tasks end up in another project instead of being lost.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Confirm dialog with consequences | 2 | None | Yes, line by line | Yes, with totals | Counts of what is affected |
 | Undo instead of confirm | 1 | Undo, then 30 days | No | Yes, one Undo for all | Restore, trash list, clean-up |
+| Confirm only when unusual | 1, or 2 when unusual | Undo, then 30 days | Only the odd fact | Yes, asks above your limit | Checks, usual values, restore |
 | Popover confirm | 2, close together | None | One sentence | No | Small |
 | Type to confirm | 2, plus typing the name | None, offers a copy | One short paragraph | No | Small |
 | Reassign before delete | 4 to 10 | Contents live on | Yes, part by part | No | Large: moving that can resume |
@@ -39,22 +41,27 @@ A dialog lists what will be lost and who is affected before you confirm. Best fo
 It is deleted at once, and the row offers Undo. Best for: Things people remove often and that can be put back: rows, messages, drafts, files. Avoid when: The act leaves the building and cannot be recalled: money paid, an email delivered, a record erased by law. In the test: The quickest, and the calmest too, because nothing is final.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html)
 
-### 3. Popover confirm (`ask-beside-the-button`)
+### 3. Confirm only when unusual (`ask-only-when-unusual`)
+
+Ordinary deletions go at once. It asks only when something is unusual, and shows what. Best for: Acts people do often that are nearly always harmless: deleting, paying regular bills, sending to a list, changing prices. Avoid when: The act is final and serious every time, or you have no history and no sensible limit to compare with. In the test: Out of the way until it matters. When it does ask, one look at the two figures is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-only-when-unusual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-only-when-unusual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-only-when-unusual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-only-when-unusual.html)
+
+### 4. Popover confirm (`ask-beside-the-button`)
 
 A small question opens right at the delete button. Best for: Medium risk in rows, cards and toolbars, where one sentence is enough. Avoid when: The loss needs a list to explain, or a single slip would hurt for months. In the test: Light and quick. The question is where you are looking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html)
 
-### 4. Type to confirm (`type-its-name`)
+### 5. Type to confirm (`type-its-name`)
 
 The delete button stays locked until you type the name. Best for: Whole projects, workspaces and accounts: rare, large and impossible to repair. Avoid when: It is done weekly, or there is a way back. Then the typing becomes a habit and protects nobody. In the test: Slow on purpose. You have read the name before the button turns red.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/type-its-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/type-its-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/type-its-name.html)
 
-### 5. Reassign before delete (`move-things-first`)
+### 6. Reassign before delete (`move-things-first`)
 
 You choose where the contents go, then it is deleted. Best for: Folders, teams, categories and people who leave, with contents still in use. Avoid when: The container is empty, or its contents are worthless without it. In the test: A small job instead of a question, and the work inside survives.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/move-things-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/move-things-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/move-things-first.html)
 
-### 6. Scheduled deletion with grace period (`wait-then-gone`)
+### 7. Scheduled deletion with grace period (`wait-then-gone`)
 
 It is erased on a set date, and anyone can stop it until then. Best for: Accounts, workspaces and large archives that belong to several people. Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting. In the test: Unhurried. The date is everywhere and one press stops it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/wait-then-gone.html)
@@ -63,6 +70,7 @@ It is erased on a set date, and anyone can stop it until then. Best for: Account
 
 - "Are you sure?" with Yes and No. After a week nobody reads it. Name the thing and put the verb on the button.
 - Asking although there is a way back. Offer undo and skip the question.
+- Asking about large and small alike. When 1 in 20 is unusual, the other 19 teach people to press Delete unread.
 - The next row slides up and its delete button lands under the pointer: a double-click then deletes two.
 - The red button has the first focus, so Enter deletes.
 - A toast with Undo for 3 seconds as the only way back. Keep a list as well.
@@ -76,8 +84,9 @@ It is erased on a set date, and anyone can stop it until then. Best for: Account
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Everyday deleting of things that can be put back: **Undo instead of confirm**. 1 press where the others need 2 to 4, and 1 press to get it back after it was done. Only this and the scheduled deletion could do that at all.
+- Best for Everyday deleting of things that can be put back: **Undo instead of confirm**. 1 press every time, where a question makes it 2 to 4, and 1 press to get it back after it was done. Confirm only when unusual matched it on ordinary projects, but it needs limits to be set.
 - Best for Deleting something other people depend on: **Confirm dialog with consequences**. 1 press showed tasks, meeting and members and what each is told, the easiest of all to read (7 of 7). It also adds up several projects in one dialog.
+- Best for Frequent deleting where a few cases are risky: **Confirm only when unusual**. 3 presses for three ordinary ones, where the dialog that always asks took 6. It was the only one of the three compared that said a colleague had just been working in the project.
 - Best for A quick check in a table row or card: **Popover confirm**. 2 presses close together with the row in view. It said nothing about people, so use it when one sentence is the whole story.
 - Best for Erasing a whole project or account for good: **Type to confirm**. One missing letter kept the button locked. It is too heavy for anything small: an empty project still wanted its name typed.
 - Best for Removing a container whose contents are still needed: **Reassign before delete**. 4 presses moved 67 tasks, 3 files, a meeting and 6 members to another project. After a stop halfway, one press moved the rest.
@@ -89,11 +98,14 @@ Goals:
 3. Throw out the one with nothing in it, as fast as you can.
 4. Before the language work goes, find out what you would lose and who would notice.
 5. Hard case: only after it is done do you see that it was the wrong one. Get it back.
+6. Three old ones can go. Clear them out quickly, one after another.
+7. You slip onto the one a colleague is busy in today. Find that out before it goes.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Confirm dialog with consequences | 4/5 | 1.4 | 4/5 | 5.4 | 4/5 | 1.4 | 4/5 | 5.4 | 0 |
-| Undo instead of confirm | 4/5 | 1.2 | 4/5 | 6 | 4/5 | 1.2 | 4/5 | 6 | 2 |
+| Confirm dialog with consequences | 5/7 | 2.1 | 6/7 | 4.9 | 5/7 | 2.1 | 6/7 | 4.9 | 0 |
+| Undo instead of confirm | 5/7 | 1.4 | 5/7 | 5.6 | 5/7 | 1.4 | 5/7 | 5.6 | 2 |
+| Confirm only when unusual | 6/7 | 1.6 | 6/7 | 6.3 | 6/7 | 1.6 | 6/7 | 6.3 | 2 |
 | Popover confirm | 3/5 | 1.4 | 4/5 | 5 | 3/5 | 1.4 | 4/5 | 5 | 0 |
 | Type to confirm | 4/5 | 1.4 | 4/5 | 4.2 | 4/5 | 1.8 | 4/5 | 4 | 0 |
 | Reassign before delete | 4/5 | 1.8 | 4/5 | 5.4 | 4/5 | 1.8 | 4/5 | 5.4 | 0 |

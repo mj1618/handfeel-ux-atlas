@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Adverts, guides, waiting lists, webinars and events, where an address is the goal
 - Avoid when: People come to look around, or arrive from search with a question about the product
 - Gains: One thing to do, visible on the first screen of every device; Easy to measure: visitors against addresses; Built in a day, and one page per advert is affordable
-- Costs: No answers for the careful, who leave; You get addresses, not customers: somebody has to follow up; A weak offer or a broken promise costs trust that is hard to win back; Not a page that people find by search
+- Costs: No answers for the careful, who leave; You get addresses, not customers: the next step has to be offered on the thanks and in the mail; A weak offer or a broken promise costs trust that is hard to win back; Not a page that people find by search
 - Seen in: Mailchimp (landing page templates with a sign-up form), Common for guides and webinars in business software
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/lead-capture-page.html (add `?state=invalid`, `?state=sent`, `?state=full`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/lead-capture-page-phone.jpg)
@@ -29,12 +29,13 @@ Rebuild it with the product's own components.
 2. The button shows that it is working and does not take a second press
 3. The card changes in place: "We sent it", the address in bold, what to do if it is not there in five minutes, and "Open it now", so nobody has to wait for the mail
 4. "Change it" brings the field back with the address in it, selected
-5. Full event: the headline says it first, the card offers the next date and how many places are left
+5. Below that, and only now, one step further: "Rushlight checks all 10 for you", the price, and a plain button "Start free for 30 days". It asks for the business name only, because the address is known. Back returns to "We sent it"
+6. Full event: the headline says it first, the card offers the next date and how many places are left
 
 ## Behaviour
 
 - One field. Every further question goes into the first email or the next step. If sales insists on more, two fields at most and say why
-- The address is checked when the field is left and when it is sent, never while typing. An error goes away as soon as it is fixed
+- The address is checked when the field is left and when it is sent, never while typing. An error goes away as soon as it is fixed. Two @ signs, a missing ending and a space each get their own sentence
 - Likely slips (.con, .cmo, .vom) get a repair in one press: "Did you mean ...com? Use it". The same address pressed twice goes through: the guess may be wrong
 - An address that is on the list already gets the same answer and the same mail. Do not say that it is known
 - The thing goes out at once. The promise under the button is kept to the letter: one mail, then one a month, a link to stop in each
@@ -47,7 +48,7 @@ Rebuild it with the product's own components.
 - Normal
 - Wrong address (?state=invalid): the field with one line on how to fix it
 - Sending: button busy
-- Sent (?state=sent)
+- Sent (?state=sent), then the trial: business name, busy, "Your account is ready"
 - Full (?state=full): "This webinar is full. Next one: 28 January", 23 of 40 places left, "Save my place"
 - Not sent, no connection (not in the demo): the address stays, "That did not go out. Try again."
 

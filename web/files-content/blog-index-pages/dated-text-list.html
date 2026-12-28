@@ -20,7 +20,7 @@
   .intro h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); letter-spacing: -.022em; }
   .intro p { margin: var(--sp-1) 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
   .intro .ui-control { width: 300px; }
-  .topics { margin-top: var(--sp-6); }
+  .topics { margin-top: var(--sp-6); } .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-4); } #tomail { padding: 4px 0; }
   .t { color: inherit; text-decoration: none; text-wrap: pretty; } .t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .is-read .t { color: var(--text-muted); }
   time { white-space: nowrap; }
@@ -71,7 +71,7 @@
   .year h2 { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--sp-3); margin: 0; padding: var(--sp-2) 0; background: var(--surface); border-bottom: 1px solid var(--line-press); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; outline: 0; } .year h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
   .year .rows { border: 0; } .year .row { grid-template-columns: 76px minmax(0, 1fr) 128px 48px; padding: 9px 0; } .year .row.is-short { padding: 5px 0; }
   .is-flat .row { grid-template-columns: 104px minmax(0, 1fr) 128px 48px; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); justify-content: space-between; margin-bottom: var(--sp-2); min-height: var(--h-md); } .bar p { margin: 0; color: var(--text-muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); justify-content: space-between; margin-bottom: var(--sp-2); min-height: var(--h-md); } .bar p { flex: 1 1 110px; margin: 0; color: var(--text-muted); }
   @media (max-width: 860px) {
     .book { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin-top: var(--sp-2); }
     #years { top: 56px; z-index: 3; margin-inline: calc(var(--sp-4) * -1); background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } #years ul { display: flex; margin: 0; padding: 0 var(--sp-2); } #years a { align-items: center; min-height: 44px; } #years a span { display: none; }
@@ -88,7 +88,7 @@
 <dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/" data-ui-close><span>Product</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close aria-current="page"><span>Blog</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Pricing</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Help</span></a></li></ul></div></dialog>
 <main>
 <div class="wrap" id="index">
-<header class="intro"><div><h1>Plainbook blog</h1><p>Practical advice on invoices, tax and running a small business. <span id="howmany">240 posts since 2019.</span></p></div><div id="searchbox"></div></header>
+<header class="intro"><div><div class="name"><h1>Plainbook blog</h1><a class="ui-link" id="tomail" href="#/">Get it by email</a></div><p>Practical advice on invoices, tax and running a small business. <span id="howmany">240 posts since 2019.</span></p></div><div id="searchbox"></div></header>
 <div id="tabs"></div>
 <div class="book"><nav id="years" aria-label="Years"></nav><div id="page"></div></div>
 </div>
@@ -403,7 +403,7 @@ function dateText(p, full) {
   const id = p.id.slice(0, 10), d = ui.date.fromIso(id), m = ui.date.MONTHS[d.getMonth()];
   if (full) return `${d.getDate()} ${m} ${p.year}`;
   if (id === TODAY) return 'Today'; if (id === '2026-12-27') return 'Yesterday';
-  return `${d.getDate()} ${m.slice(0, 3)}` + (p.id > '2026-06-28' ? '' : ' ' + p.year);
+  return `${d.getDate()} ${m.slice(0, 3)}` + (p.year === TODAY.slice(0, 4) ? '' : ' ' + p.year);
 }
 const time = (p, full) => `<time datetime="${p.id.slice(0, 10)}">${dateText(p, full)}</time>`;
 const lng = p => p.lang ? ` lang="${p.lang}"` : '';
@@ -416,21 +416,29 @@ const row = (p, o = {}) => `<li class="row${seen(p)}" data-id="${p.id}"><span cl
 const searchBox = (label = 'Search the blog') => `<div class="ui-control" role="search"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="${label}" placeholder="${label}" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>`;
 const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Topics"><a class="ui-tab" href="#/"${now ? '' : ' aria-current="page"'}>All <span class="ui-tab__n">${set.length}</span></a>${Object.keys(TOPIC).map(t => { const n = set.filter(p => p.topic === t).length; return `<a class="ui-tab" href="#/topic/${t}"${now === t ? ' aria-current="page"' : ''}>${TOPIC[t].name} <span class="ui-tab__n">${n}</span></a>`; }).join('')}</nav>`;
 
-/* Every word has to be somewhere in the post. A hit in the title comes first, then the newest. */
-function find(q, topic, set = P) {
-  const inTopic = topic ? set.filter(p => p.topic === topic) : set;
-  if (!q.trim()) return inTopic;
-  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
-  const inTitle = p => ui.matches(p.title, one);
-  return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
+/* Every word has to be somewhere in the post. A hit in the title comes first, then the newest.
+   When no post has every word, the posts with the most of them are shown, and the page says so. */
+const SMALL = new Set('a an and are as at be by can do does for from how i if in is it me my not of on or that the this to we what when which who why with you your'.split(' '));
+const root = w => w.length > 4 ? w.replace(/ies$|(?<=[sxz]|[cs]h)es$|s$/i, '') : w;   /* taxes finds tax */
+const text = p => [p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' ');
+function search(q, set) {
+  const typed = q.trim().split(/\s+/).map(root), one = typed.join(' '), first = (list, test) => list.filter(test).concat(list.filter(p => !test(p)));
+  const all = set.filter(p => ui.matches(text(p), one));
+  if (all.length) return { part: false, list: first(all, p => ui.matches(p.title, one)) };
+  const words = typed.map(w => w.toLowerCase()).filter(w => w.length > 1 && !SMALL.has(w));
+  const has = (s, w) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.startsWith(w)), n = p => words.filter(w => has(text(p), w)).length;
+  const most = Math.max(0, ...set.map(n));
+  const rank = p => words.reduce((s, w) => s + (new RegExp(`(^|[^\\p{L}])${w.replace(/\W/g, '.')}s?([^\\p{L}]|$)`, 'iu').test(p.title) ? 10 : has(p.title, w) ? 1 : 0), 0);   /* pay before payroll */
+  return { part: true, list: most ? set.filter(p => n(p) === most).sort((a, b) => rank(b) - rank(a)) : [] };
 }
+function find(q, topic, set = P) { const list = q.trim() ? search(q, set).list : set; return topic ? list.filter(p => p.topic === topic) : list.slice(); }
+const about = (n, q) => !n ? `Nothing about “${q.trim()}”` : search(q, P).part ? `${plural(n, 'post')} ${n === 1 ? 'matches' : 'match'} part of “${q.trim()}”` : `${plural(n, 'post')} about “${q.trim()}”`;
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
 let shownRows = 20;
 function results(q, topic) {
   const hit = find(q, topic), where = topic ? ` in ${TOPIC[topic].name}` : '';
   if (!hit.length) return nothing(q, topic);
-  return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
+  return `<div class="found"><h2>${q.trim() ? esc(about(hit.length, q)) : plural(hit.length, 'post')}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
 /* The last step takes what is left: never a button for one more post */
 const step = n => n - shownRows <= 30 ? n - shownRows : 20;
@@ -515,6 +523,7 @@ function render(r) {
   const s = ui.state, single = s === 'one-a-year';
   $('#searchbox').hidden = $('#tabs').hidden = single || s === 'error'; $('#howmany').textContent = single || s === 'error' ? '' : '240 posts since 2019.';
   $('.book').classList.toggle('is-single', single || s === 'error'); $('#years').hidden = single || s === 'error';
+  $('#tomail').hidden = single || s === 'error';
   if (s === 'error') { $('#page').innerHTML = broken(); return; }
   if (single) { $('#page').innerHTML = `<ol class="rows is-flat">${ONE.map(id => row(get(id))).join('')}</ol>`; return; }
   const q = $('#q').value.trim(); $('#tabs').innerHTML = topicTabs(r.topic, q ? find(q) : P); showTopic();
@@ -526,7 +535,7 @@ function draw(topic) {
   const years = all.map(y => [y, list.filter(p => p.year === y)]);
   $('#years').innerHTML = `<ul>${years.filter(([, l]) => l.length).map(([y, l]) => `<li><a href="#/year/${y}" data-year="${y}">${y}<span>${l.length}</span></a></li>`).join('')}</ul>`;
   if (!list.length) { $('#page').innerHTML = nothing(q, topic); return; }
-  const what = q || topic ? `${plural(list.length, 'post')}${q ? ` about “${esc(q)}”` : ''}${topic ? ` in ${TOPIC[topic].name}` : ''}` : 'Newest first';
+  const what = q || topic ? `${q ? esc(about(list.length, q)) : plural(list.length, 'post')}${topic ? ` in ${TOPIC[topic].name}` : ''}` : 'Newest first';
   $('#page').innerHTML = `<div class="bar"><p>${what}</p><span class="ui-segment" role="group" aria-label="How much to show"><button type="button" value="full" aria-pressed="${!brief}">With summaries</button><button type="button" value="brief" aria-pressed="${brief}">Titles only</button></span></div>` +
     years.filter(([, l]) => l.length).map(([y, l]) => `<section class="year" id="y${y}"><h2 tabindex="-1">${y} <small>${plural(l.length, 'post')}</small></h2><ol class="rows">${l.map(p => row(brief ? { ...p, line: '' } : p, { q }).replace('class="row', `class="row${brief || !p.line ? ' is-short' : ''}${brief ? ' is-brief' : ''}`).replace(/ (20\d\d)<\/time>/, '</time>')).join('')}</ol></section>`).join('');
   follow();
@@ -539,8 +548,10 @@ function follow(y) {
 addEventListener('scroll', () => { if (!$('#index').hidden) follow(); }, { passive: true });
 /* A year is a place on this page, not another page: the topic and the search stay as they are. */
 $('#years').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); jump(a.dataset.year); });
-$('#q').addEventListener('input', () => { again(); const q = $('#q').value.trim(); if (q) ui.say(plural(find(q, parse(lastIndex).topic).length, 'post')); });
+$('#q').addEventListener('input', () => { again(); const q = $('#q').value.trim(); if (q) ui.say(about(find(q, parse(lastIndex).topic).length, q)); });
 $('#page').addEventListener('ui:change', e => { if (!e.target.closest('.ui-segment')) return; brief = e.detail.value === 'brief'; const y = scrollY; again(); window.scrollTo(0, y); $('.ui-segment [aria-pressed="true"]').focus({ preventScroll: true }); });
+/* The sign-up is below 240 rows: this goes there */
+$('#tomail').addEventListener('click', e => { e.preventDefault(); const i = $('#mail') || $('#foot-done'); i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); });
 landed = r => { if (r.topic) $('.topics [aria-current]')?.focus({ preventScroll: true }); else if (!r.year) window.scrollTo(0, 0); };
 if (!location.hash && START[ui.state]) start();
 route();

@@ -11,45 +11,45 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you have one long legal text and nothing else decided: **Policy with table of contents** (`policy-with-table-of-contents`). A clause was one press away on a wide screen and two on a phone, with the text as the lawyer wrote it.
 - If the text is for the public and somebody will keep a second, plain version right: **Plain summary beside legal text** (`plain-summary-beside-legal-text`). People read the easy sentence and check it against the exact words beside it, for every section.
-- If most people read on a phone and ask the same five or six things: **Layered policy page** (`layered-policy-page`). All six answers fit on one phone screen, and one press gives the detail. The exact words are two presses away.
-- If people already agreed and you changed the text: **Policy changes page** (`policy-changes-page`). It is the only one that shows old and new wording together, puts the loss first and takes the answer there.
-- If you have more than about five documents, or several kinds of reader: **Policy hub** (`policy-hub`). One address and one search for them all. A short policy of its own answered fastest; long ones still need a page above.
+- If most people read on a phone and ask the same five or six things: **Layered policy page** (`layered-policy-page`). Two of five test questions were answered by the titles alone, before any press. The exact words are two presses away.
+- If people already agreed and you changed the text: **Policy changes page** (`policy-changes-page`). It is the only one that shows old and new wording together, puts the loss first and takes the answer there. No press was needed.
+- If you have more than about five documents, or several kinds of reader: **Policy hub** (`policy-hub`). One address and one search for them all, also by clause number. Most things in a long document took a press more.
 
 ## Compare
 
 | Option | First thing you see | Finding one clause | Getting the gist | Seeing what changed | On a phone | Upkeep |
 |---|---|---|---|---|---|---|
-| Policy with table of contents | Contents list and section 1 | Best: one or two presses | Fair: legal wording only | Short list, links to clauses | Contents in a sheet below | Lowest: one text |
+| Policy with table of contents | Contents list and section 1 | Best: contents, or type its number | Fair: legal wording only | Short list, links to clauses | Contents in a sheet below | Lowest: one text |
 | Plain summary beside legal text | Everyday sentence beside each section | Good: section menu, two presses | Best: covers every section | Short list, links to clauses | Longest page: summary, then text | High: two texts in step |
 | Layered policy page | Six points, one line each | Fair: key points, or full text | Fastest, but only six points | Short list, links to clauses | Best: fits on one screen | Medium: points and links |
-| Policy changes page | What changed, and from when | Slow: unfold whole text first | Good, for the changes | Best: old beside new | Good: old above new | High: every version kept |
+| Policy changes page | What changed, and from when | Slow, unless that clause changed | Good, for the changes | Best: old beside new | Good: old above new | High: every version kept |
 | Policy hub | List of all documents | Good: search across all documents | One line about each document | Date, then list in document | Good: plain list | Medium: dates and audiences |
 
 ## Options
 
 ### 1. Policy with table of contents (`policy-with-table-of-contents`)
 
-The full text in numbered clauses, with a contents list that stays beside it. Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts. Avoid when: The text is half a page. Then one column with headings is enough. In the test: Quick and calm. You always know where you are, but you read lawyer's sentences to get an answer.
+The full text in numbered clauses, with a contents list that stays beside it. Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts. Avoid when: The text is half a page. Then one column with headings is enough. In the test: Quick and calm. You always know where you are, but the answer is in contract wording.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-with-table-of-contents.html)
 
 ### 2. Plain summary beside legal text (`plain-summary-beside-legal-text`)
 
-Each section has a short everyday summary next to the exact words. Best for: Products for the public, and terms that people should understand before they agree. Avoid when: Nobody will check the summary again each time a clause changes. In the test: Reassuring: the easy sentence and the exact one sit side by side, so nothing has to be taken on trust.
+Each section has a short everyday summary next to the exact words. Best for: Products for the public, and terms that people should understand before they agree. Avoid when: Nobody will check the summary again each time a clause changes. In the test: Reassuring: the easy sentence and the exact one side by side, so nothing has to be taken on trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/plain-summary-beside-legal-text.html)
 
 ### 3. Layered policy page (`layered-policy-page`)
 
-Six key points that open to more, then to the exact clauses, then the full text. Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes. Avoid when: Readers must work through all of it, such as lawyers, buyers and auditors. In the test: The friendliest first screen: six answers, not six topics. Less sure-footed once your question is not one of them.
+Six key points that open to more, then to the exact clauses, then the full text. Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes. Avoid when: Readers must work through all of it, such as lawyers, buyers and auditors. In the test: The friendliest first screen: answers, not topics. Less sure-footed when you come with a clause number.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/layered-policy-page.html)
 
 ### 4. Policy changes page (`policy-changes-page`)
 
-Shows only what changed, old wording beside new, and asks you to agree. Best for: Existing customers when terms change, above all when a change needs a new yes. Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept. In the test: Direct and fair about bad news. Excellent for the one question it answers, slow for every other.
+Shows only what changed, old wording beside new, and asks you to agree. Best for: Existing customers when terms change, above all when a change needs a new yes. Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept. In the test: Direct and fair about bad news. Excellent for what changed, slow for the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-changes-page.html)
 
 ### 5. Policy hub (`policy-hub`)
 
-One page lists every policy with its purpose, its readers and its date. Best for: Companies with more than about five documents, or with customers, partners and developers to serve. Avoid when: There are only terms and a privacy policy. Two links in the footer do it. In the test: Orderly and quick to scan. You pick a document first, which helps when the document is short.
+One page lists every policy with its purpose, its readers and its date. Best for: Companies with more than about five documents, or with customers, partners and developers to serve. Avoid when: There are only terms and a privacy policy. Two links in the footer do it. In the test: Orderly and quick to scan. Search reads like an answer list; without it you must pick the right document.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-hub.html)
 
 ## Pitfalls
@@ -65,30 +65,32 @@ One page lists every policy with its purpose, its readers and its date. Best for
 - An Agree button with no way to say no, or no word on what happens then.
 - One page for all countries with "if you live in..." in every clause. Let people choose the country and show the clauses that differ.
 - Clause numbers that copy a link but look like plain text. Underline them, or nobody finds it.
+- A find field that does not know clause numbers, although people quote them: "8.3" must go to clause 8.3.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One long legal text and people who look for a certain clause: **Policy with table of contents**. One press to a section on a wide screen and two on a phone, two to three to copy a clause. No option was quicker at both.
-- Best for The public must understand all of it before agreeing: **Plain summary beside legal text**. The only one with a plain sentence for every section, including the hard question about courts, which the six points leave out.
-- Best for Phone readers with the usual questions: **Layered policy page**. One press and ease 7 for money back at both widths, the best result on that goal. For a question outside the points it fell to 5.
-- Best for Existing customers when the terms change: **Policy changes page**. No press at all to see what changed and what is worse, ease 7. The others needed one or two presses and showed no old wording. It was the weakest at everything else, ease 3.
-- Best for More than about five documents or several kinds of reader: **Policy hub**. Search went straight to the clause about courts in two presses, and a short policy of its own answered the money question in one.
+- Best for One long legal text and people who look for a certain clause: **Policy with table of contents**. Two presses to copy a quoted clause on a wide screen. The others took three, unless the clause had just changed. Ease 5 to 6 on every goal.
+- Best for The public must understand all of it before agreeing: **Plain summary beside legal text**. Every section has its plain sentence. It made the hard question clear at ease 7, and never fell below 6 on any goal.
+- Best for Phone readers with the usual questions: **Layered policy page**. Two of five questions answered on the first phone screen without a press, ease 7. For a quoted clause or another country it fell to 5.
+- Best for Existing customers when the terms change: **Policy changes page**. No press at all to see what changed and what is worse, ease 7. For things that did not change it was the weakest, ease 3.
+- Best for More than about five documents or several kinds of reader: **Policy hub**. One search over all documents showed the clause itself after one press and a few letters. Seeing what changed took a press more than elsewhere.
 
 Goals:
-1. I stop halfway through a month. Do I get anything back?
-2. My lawyer wants the precise sentence on the most they would owe me if they mess up. Send her straight to it.
-3. What is different from what I said yes to last time, and is any of it worse for me?
-4. Hard one: if we fall out, which place's judges would hear it?
+1. If I stop paying, how long do I have to get my stuff out?
+2. What is different from what I said yes to last time, and is any of it worse for me?
+3. Somebody quoted 8.3 at me. Read it word for word, then send a colleague straight to it.
+4. We are based across the Tasman. Does anything differ for us?
+5. Hard one: the person who does our books made a mess of them. Who has to wear it?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Policy with table of contents | 4/4 | 1.3 | 4/4 | 5.8 | 4/4 | 2 | 4/4 | 5.3 | 0 |
-| Plain summary beside legal text | 4/4 | 2 | 4/4 | 5.8 | 4/4 | 2 | 4/4 | 5.3 | 0 |
-| Layered policy page | 4/4 | 1.5 | 4/4 | 5.8 | 4/4 | 1.5 | 4/4 | 5.5 | 0 |
-| Policy changes page | 4/4 | 1.8 | 4/4 | 4 | 4/4 | 1.8 | 4/4 | 4 | 0 |
-| Policy hub | 4/4 | 2 | 4/4 | 5.5 | 4/4 | 2 | 4/4 | 5.5 | 0 |
+| Policy with table of contents | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Plain summary beside legal text | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
+| Layered policy page | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| Policy changes page | 5/5 | 1.6 | 5/5 | 5.2 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Policy hub | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

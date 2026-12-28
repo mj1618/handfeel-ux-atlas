@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years
 - Avoid when: There is one subject, or the news of the day is what counts
 - Gains: A good post from 2020 is on the front page; A newcomer sees within seconds what the blog covers; Each topic gets a page and an address of its own that others can link to
-- Costs: A long page: the last topic is more than two screens down at a desk; New posts get only three lines at the top; Somebody has to choose three posts per topic and look at them again now and then
+- Costs: A long page: the last topic is more than two screens down at a desk; A post that was not picked takes three presses by topic, or a search; New posts get only three lines at the top; Somebody has to choose three posts per topic and look at them again now and then
 - Seen in: The A11Y Project, Stripe blog, ProPublica
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/sections-by-topic.html (add `?state=topic-open`, `?state=empty-topic`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic-phone.jpg)
@@ -39,9 +39,9 @@ Rebuild it with the product's own components.
 - With one or two choices, the places on the right stay empty. They are not filled up with other posts.
 - A post belongs to one topic. The same post may be in Latest and in its band.
 - Where no choice was made, take the three most read of the last twelve months.
-- Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
+- Dates: Today, Yesterday, then "22 Dec". Posts from another year get the year too: "5 Sep 2025". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; a plural finds the singular ("taxes" finds "tax"). Posts with every word are shown, hits in the title first, then the newest. When no post has them all, those with the most of them are shown under "13 posts match part of “late payment”", never an empty page. The layout returns when the box is empty.
 - A post in another language says so in its facts ("In Spanish"), and title and summary carry the language code.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
@@ -50,7 +50,7 @@ Rebuild it with the product's own components.
 - Default: Latest and six bands
 - Topic open: Tax with its three and all 41
 - Empty topic: "Webinars. Nothing here yet. The first webinar is on 11 February. We will put the recording here." and a way to another topic
-- Nothing found: "Nothing about “parking fines”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
+- Nothing found, when not one of the words is in any post: "Nothing about “dividends”. Try one word, such as invoice, GST or hiring." and Show all posts. Inside a topic both say so: "Show all posts in Tax".
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
 ## Keyboard
@@ -97,8 +97,8 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 ## Tested by agents, not by people
 
 - Feel: A good host. It shows what there is, and old posts get their place.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
-- Easy: The post from 2023 was on the page itself: one press, no search; Latest answers what is new at the top in three lines; The topic page has the best three and then everything
-- Hard: A topic button at the top goes to the band and not to all posts, so everything on tax takes three presses; A short read took a long scroll to the last topic; the page is 4,300 px on a phone
-- Still open: An old post was found this fast because an editor had picked it. A post that is not picked needs search or its topic page
+- Reached 10 of 10 goals, 1.8 presses on average, ease 4.5 of 7
+- Easy: Latest answers what is new at the top in three lines; A topic button lands on the band, with its heading and All posts in view
+- Hard: The post with the steps was not one of the three picks: three presses by way of All 42 posts; A three-minute read was in the last band, more than 2,400 px down, 3,600 on a phone
+- Still open: What is not picked needs search or its topic page
 - Verdict: ship

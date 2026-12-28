@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year sale: approve and send</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the email itself: always light, like paper. The same in every option of this type */
+  .mail { --ink: var(--text); --page: var(--surface); container-type: inline-size; max-width: 600px; width: 100%; padding: 0; overflow: hidden; font-size: 16px; line-height: 25px; overflow-wrap: anywhere; }
+  .mail__in { background: var(--surface); color: var(--text); } .mail__in.is-dark { color-scheme: dark; --surface: var(--ink); --text: var(--page); --text-muted: color-mix(in oklab, var(--page) 72%, var(--ink)); --line: color-mix(in oklab, var(--page) 20%, var(--ink)); --surface-2: color-mix(in oklab, var(--page) 12%, var(--ink)); }
+  .mb { position: relative; padding: 10px 40px; } .mb > * { margin: 0; }
+  .mb--logo { padding: 26px 40px 18px; font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; text-align: center; }
+  .mb--picture { padding: 0; } .mb--picture > svg { display: block; width: 100%; height: auto; }
+  .mb--heading { padding-top: 28px; } .mb--heading > div { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .mb--button { padding-block: 16px; } .mb.is-center { text-align: center; }
+  .mail__btn { display: inline-block; padding: 11px 24px; border-radius: 6px; background: var(--text); color: var(--surface); font-weight: 600; text-decoration: none; }
+  .goods { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; padding-block: 12px; } .goods > div > svg { display: block; width: 100%; height: auto; border-radius: 4px; } .goods > div:not(.tools) { min-width: 0; font-size: 14px; line-height: 20px; } .goods b { display: block; margin-top: 8px; font-weight: 600; } .goods s { color: var(--text-muted); }
+  .mb hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+  .mb--footer { margin-top: 20px; padding-block: 20px 26px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--text-muted); text-align: center; } .mb--footer u { color: var(--text); }
+  .nopic { display: grid; place-items: center; min-height: 72px; padding: 14px; border: 1px solid var(--line-field); background: var(--surface-2); color: var(--text); font-size: 14px; line-height: 20px; text-align: center; }
+  @container (max-width: 460px) { .mb { padding-inline: 22px; } .mb--picture { padding: 0; } .mb--heading > div { font-size: 24px; line-height: 30px; } .goods { grid-template-columns: minmax(0, 1fr); gap: 14px; } .goods > div:not(.tools) { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; align-content: center; } .goods > div > svg, .goods .nopic { grid-row: 1 / span 2; } .goods b { margin: 0; align-self: end; } }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 16%, var(--page)); } .p-floor { fill: color-mix(in oklab, var(--c2) 26%, var(--page)); } .p-wood { fill: color-mix(in oklab, var(--c2) 58%, var(--page)); } .p-dark { fill: color-mix(in oklab, var(--ink) 88%, var(--page)); } .p-light { fill: var(--page); } .p-sea { fill: color-mix(in oklab, var(--c1) 62%, var(--page)); } .p-pale { fill: color-mix(in oklab, var(--c1) 22%, var(--page)); } .p-sun { fill: color-mix(in oklab, var(--c4) 58%, var(--page)); } .p-leaf { fill: color-mix(in oklab, var(--c6) 70%, var(--page)); } .p-rose { fill: color-mix(in oklab, var(--c5) 40%, var(--page)); }
+  .p-stem { fill: none; stroke: color-mix(in oklab, var(--c6) 70%, color-mix(in oklab, var(--ink) 88%, var(--page))); stroke-width: 3; stroke-linecap: round; }
+  .go { max-width: 1160px; margin-inline: auto; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: start; }
+  .look { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); } .look__h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); } .look__m { height: 600px; overflow: auto; padding: 20px; } .look__m.is-phone .mail { max-width: 375px; }
+  .act { display: grid; gap: 20px; } .act h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .act p { margin: 0; } .act__h { display: grid; gap: 4px; }
+  .big { display: block; font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .facts { display: grid; margin: 0; border-bottom: 1px solid var(--line); } .facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .facts del { color: var(--text-muted); }
+  .checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .checks li { display: flex; gap: 8px; } .checks .ui-icon { flex: none; margin-top: 2px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; } .btns .ui-btn { flex: 0 1 auto; } .btns--col { display: grid; gap: 8px; } .way { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .way:hover { border-color: var(--text-muted); background: var(--wash-1); } .way b { font-weight: var(--fw-medium); } .way small { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .way .ui-icon { grid-row: 1 / span 2; grid-column: 2; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .split span { display: block; color: var(--text-muted); }
+  .stop { width: 100%; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; } }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .act { order: -1; } .look__m { height: 480px; padding: 14px; } .btns .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page go">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#campaigns">Campaigns</a></li></ol></nav><div class="ui-pagehead__title"><h1>New Year sale</h1><span class="ui-badge" id="badge"></span></div></header>
+  <ol class="ui-steps" id="steps" aria-label="Way to sending"></ol>
+  <div class="cols">
+    <section class="look" aria-label="The email"><div class="look__h"><button class="ui-btn ui-btn--sm" data-ui-menu="as">As <span data-ui-label id="as-l">Hannah Whitfield</span><i data-ui-icon="chevron-down sm"></i></button><span class="ui-segment" role="group" aria-label="Width" id="wide"><button aria-pressed="true" data-value="desktop">Computer</button><button aria-pressed="false" data-value="phone">Phone</button></span></div><div class="look__m" id="look" tabindex="0" role="region" aria-label="Email preview"><div class="ui-paper mail"><div class="mail__in" id="letter"></div></div></div></section>
+    <section class="act" id="act" aria-label="Decision" tabindex="-1"></section>
+  </div>
+</main>
+<div class="ui-menu" id="as" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-as="Hannah"><i data-ui-icon="check"></i><span>Hannah Whitfield</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-as="Ngaire"><i data-ui-icon="check"></i><span>Ngaire Abernathy-Clarke</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-as="there"><i data-ui-icon="check"></i><span>Somebody without a name</span></button></div>
+<dialog class="ui-dialog" id="not" aria-labelledby="not-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="not-t">572 will not get it</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-totals"><dt>On the list Newsletter</dt><dd>3,412</dd><dt>Unsubscribed</dt><dd>−312</dd><dt>Trade customers, left out by Priya</dt><dd>−116</dd><dt>Got an email since Saturday</dt><dd>−96</dd><dt>Address no longer works</dt><dd>−48</dd><div class="ui-totals__sum"><dt>Will get it</dt><dd>2,840</dd></div></dl></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask Priya for a change</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">What should change?</label><textarea class="ui-textarea" id="why" rows="4" autofocus></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Say what to change, so Priya can do it</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ask-go">Send to Priya</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" data-ui-strict aria-labelledby="edit-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t">Change the subject</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" autocomplete="off" autofocus><p class="ui-help" id="edit-h"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="edit-go">Save subject</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, num = (n) => n.toLocaleString('en-AU');
+  /* ---- the email: blocks and pictures ---- */
+  const leaf = (x, y, r) => `<ellipse class="p-leaf" cx="${x}" cy="${y}" rx="15" ry="6.5" transform="rotate(${r} ${x} ${y})"/>`;
+  const PIC = {
+    room: `<rect class="p-wall" width="600" height="270"/><rect class="p-floor" y="222" width="600" height="48"/>
+      <rect class="p-light" x="56" y="36" width="126" height="126" rx="3"/><rect class="p-pale" x="64" y="44" width="52" height="110"/><rect class="p-pale" x="122" y="44" width="52" height="110"/><circle class="p-sun" cx="146" cy="78" r="13"/>
+      <path class="p-light" d="M420 96l-46 126h178l-46-126z" opacity=".55"/><path class="p-sun" d="M432 44h62l24 54H408z"/><rect class="p-dark" x="460" y="98" width="6" height="72"/><rect class="p-dark" x="440" y="168" width="46" height="6" rx="3"/>
+      <rect class="p-wood" x="216" y="174" width="330" height="12" rx="3"/><path class="p-wood" d="M238 186h12l-5 66h-7zM512 186h12v66h-7z"/>
+      <path class="p-stem" d="M296 128c-2-30-10-48-24-66M296 128c2-34 10-50 22-62M296 128c0-26 0-50-2-76"/>${leaf(270, 58, 52)}${leaf(281, 82, 28)}${leaf(320, 62, -44)}${leaf(311, 88, -22)}${leaf(294, 46, 88)}
+      <path class="p-sea" d="M282 122h28c0 14 14 18 14 34 0 12-8 18-14 18h-28c-6 0-14-6-14-18 0-16 14-20 14-34z"/>
+      <path class="p-rose" d="M348 154h52c0 12-10 20-18 20h-16c-8 0-18-8-18-20z"/><path class="p-light" d="M354 142h40c0 6-3 12-6 12h-28c-3 0-6-6-6-12z"/>
+      <path class="p-pale" d="M80 214h112c10 0 14 6 14 14v18H66v-18c0-8 4-14 14-14z"/><path class="p-sea" d="M76 190h120c6 0 8 4 8 10v14H68v-14c0-6 2-10 8-10z"/>`,
+    lamp: '<rect class="p-wall" width="180" height="150"/><path class="p-sun" d="M66 28h48l22 46H44z"/><rect class="p-dark" x="87" y="74" width="6" height="48"/><rect class="p-dark" x="66" y="120" width="48" height="7" rx="3"/>',
+    vase: `<rect class="p-pale" width="180" height="150"/><path class="p-stem" d="M90 72c-2-20-8-32-18-42M90 72c2-22 8-32 18-40"/>${leaf(72, 30, 50)}${leaf(80, 48, 24)}${leaf(110, 32, -46)}<path class="p-sea" d="M76 66h28c0 14 16 20 16 38 0 14-8 22-16 22H76c-8 0-16-8-16-22 0-18 16-24 16-38z"/>`,
+    throw: '<rect class="p-floor" width="180" height="150"/><path class="p-rose" d="M38 60h104c6 0 10 4 10 10v44c0 6-4 10-10 10H38c-6 0-10-4-10-10V70c0-6 4-10 10-10z"/><path class="p-light" d="M28 78h124v7H28zM28 94h124v7H28z"/><path class="p-wood" d="M44 44h92c5 0 8 3 8 8v8H36v-8c0-5 3-8 8-8z"/>',
+  };
+  const pic = (k, alt, off, w = 180, h = 150) => (off ? `<span class="nopic">${alt ? ui.escape(alt) : 'Empty space: this picture has no description'}</span>` : `<svg viewBox="0 0 ${w} ${h}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${PIC[k]}</svg>`);
+  const GOODS = [['lamp', 'Alba table lamp', '$89.00', '$71.20'], ['vase', 'Tide stoneware vase', '$54.00', '$43.20'], ['throw', 'Merino throw, rose stripe', '$160.00', '$128.00']];
+  const TOKEN = '<span class="tok" contenteditable="false">First name</span>';
+  const named = (html, who) => (who == null ? html : html.replace(/<span class="tok"[^>]*>First name<\/span>/g, ui.escape(who)));
+  const SALE = () => [
+    { t: 'logo' }, { t: 'picture', k: 'room', alt: 'A table with a lamp, a blue vase and two bowls', link: 'marlowhome.example/sale' },
+    { t: 'heading', html: '20% off everything until Sunday 10 January' },
+    { t: 'text', html: `Hi ${TOKEN},<br><br>A new year, and a good moment for the lamp you have been thinking about. The price in the basket is already the lower one, so there is no code to type.` },
+    { t: 'button', label: 'Shop the sale', link: 'marlowhome.example/sale', center: false },
+    { t: 'products', n: 3 }, { t: 'text', html: 'Delivery is free over $75. You can send things back until the end of January.' }, { t: 'footer' }];
+  const block = (b, v = {}) => ({
+    logo: () => '<div>Marlow Home</div>', picture: () => pic(b.k, b.alt, v.nopics, 600, 270),
+    heading: () => `<div>${named(b.html, v.who)}</div>`, text: () => `<div>${named(b.html, v.who)}</div>`,
+    button: () => `<span class="mail__btn">${ui.escape(b.label || 'Button')}</span>`, divider: () => '<hr>', space: () => `<div style="height:${b.h || 24}px"></div>`,
+    products: () => GOODS.slice(0, b.n).map(([k, n, was, now]) => `<div>${pic(k, n, v.nopics)}<b>${n}</b><span><s>${was}</s> ${now}</span></div>`).join(''),
+    footer: () => '<div>Marlow Home, 14 Quarry Lane, Fitzroy VIC 3065<br>You get this because you joined our newsletter.<br><u>Unsubscribe</u> &nbsp; <u>Choose what you get</u></div>',
+  })[b.t]();
+  const cls = (b) => `mb mb--${b.t}${b.center ? ' is-center' : ''}${b.t === 'products' ? ' goods' : ''}`;
+  const letter = (blocks, v = {}) => blocks.map((b) => `<div class="${cls(b)}"${b.t === 'products' ? ` style="--n:${b.n}"` : ''}>${block(b, v)}</div>`).join('');
+  const ALL = 2840, SLOW = 4, FAST = 150; /* a second. Slow for the first minute, so that a stop is worth something */
+  let mode = 'ready', out = 0, secs = 0, subject = 'New Year sale: 20% off everything', before = '', why = '', since = 0, who = 'Hannah';
+  const rest = () => ALL - out, people = (n) => `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+  const facts = (o = {}) => `<dl class="facts"><div><dt>To</dt><dd><b>${people(rest())}</b><small>${out ? `The ${num(out)} who got it are left out` : 'Newsletter, without trade customers'}</small></dd>${out ? '' : '<button class="ui-btn ui-btn--link" data-do="not">Who will not</button>'}</div><div><dt>From</dt><dd>Marlow Home<small>hello@marlowhome.example</small></dd></div><div><dt>Subject</dt><dd>${o.was ? `<del>${esc(o.was)}</del><br>` : ''}${esc(subject)}</dd><button class="ui-btn ui-btn--link" data-do="edit" aria-label="Change the subject">Change</button></div></dl>`;
+  const CHECKS = `<ul class="checks">${['All 6 links open the right page', 'The unsubscribe link and address are in the footer', 'Prices are the same as in the shop', 'Priya read a test at 1:52 pm'].map((t) => `<li>${icon('check', 'sm')}<span>${t}</span></li>`).join('')}</ul>`;
+  const VIEW = {
+    ready: () => `<div class="act__h"><h2>Is this right to send?</h2><p class="ui-muted">Priya Nair asked you at 2:05 pm. Approving sends nothing yet.</p></div>${facts()}${CHECKS}<div class="btns"><button class="ui-btn ui-btn--primary" data-do="approve">Approve</button><button class="ui-btn" data-do="ask">Ask for a change</button></div>`,
+    asked: () => `<div class="act__h"><h2>Back with Priya</h2><p class="ui-muted">She has your note and asks you again when it is changed.</p></div><blockquote class="ui-comment" style="margin:0"><span class="ui-avatar ui-avatar--2">MO</span><div class="ui-comment__head"><b>You</b><time>just now</time></div><p class="ui-comment__body">${esc(why)}</p></blockquote><div class="btns"><button class="ui-btn" data-do="unask">Take it back</button></div>`,
+    standby: () => `<div class="act__h"><p><span class="big" id="n">${num(rest())}</span><span class="ui-strong">people standing by</span></p><p class="ui-muted">You approved it at 2:14 pm. Nothing has gone out.</p></div>${facts()}<div class="btns btns--col"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="send">Send to ${people(rest())}</button><button class="ui-btn ui-btn--ghost" data-do="unapprove">Take the approval back</button></div><p class="ui-small ui-muted">It starts slowly for one minute. You can stop it then with little harm.</p>`,
+    changed: () => `<div class="act__h"><h2>Approve the change</h2><p class="ui-muted">${out ? 'The email changed after you stopped it.' : 'The email changed after your approval, so the approval ended.'} Nobody gets it until you approve again.</p></div>${facts({ was: before })}<div class="btns"><button class="ui-btn ui-btn--primary" data-do="approve">Approve the change</button><button class="ui-btn" data-do="ask">Ask for a change</button></div>`,
+    sending: () => `<div class="act__h"><p><span class="big" id="n">${num(out)}</span><span>of ${num(ALL)} sent</span></p></div><progress class="ui-progress ui-progress--thick" max="${ALL}" value="${out}" id="bar" aria-label="Sending"></progress><p class="ui-muted" id="pace"></p><button class="ui-btn ui-btn--danger ui-btn--xl stop" data-do="stop">Stop sending</button>`,
+    stopped: () => `<div class="act__h"><h2>Stopped</h2><p class="ui-muted">4 more were already on their way and are counted as sent. They cannot be called back.</p></div><div class="split"><p><b class="big">${num(out)}</b><span>got it</span></p><p><b class="big">${num(rest())}</b><span>did not</span></p></div><div class="btns--col"><button class="way" data-do="edit"><b>Change it for the others</b><small>You approve it again, then it goes to ${people(rest())}</small>${icon('chevron-right', 'sm')}</button><button class="way" data-do="resume"><b>Go on as it is</b><small>To the ${num(rest())} who did not get it</small>${icon('chevron-right', 'sm')}</button><button class="way" data-do="sorry"><b>Write to those who got it</b><small>A new email with only these ${people(out)} on it</small>${icon('chevron-right', 'sm')}</button><button class="way" data-do="end"><b>Leave it at that</b><small>The others never get it</small>${icon('chevron-right', 'sm')}</button></div>`,
+    sent: () => `<div class="act__h"><h2>${out < ALL ? 'Ended' : 'Sent'}</h2><p class="ui-muted">${out < ALL ? `${people(out)} got it, ${num(rest())} did not.` : `To ${people(ALL)}, finished at 2:19 pm.`}</p></div><dl class="ui-dl"><dt>Accepted by the mail servers</dt><dd class="ui-num">${num(out < ALL ? out : ALL - 3)}</dd><dt>Came back</dt><dd class="ui-num">${out < ALL ? 0 : 3}</dd><dt>Opened</dt><dd class="ui-muted">First figures in an hour</dd></dl>`,
+  };
+  const STEP = { ready: 0, asked: 0, changed: 0, standby: 1, sending: 2, stopped: 2, sent: 3 }, BADGE = { ready: ['Waiting for you'], asked: ['Change asked'], changed: ['Waiting for you'], standby: ['Approved'], sending: ['Sending', 'info'], stopped: ['Stopped', 'warn'], sent: ['Sent', 'good'] };
+  function draw(focus) {
+    $('#act').innerHTML = VIEW[mode](); const s = STEP[mode], b = $('#badge'); b.textContent = mode === 'sent' && out < ALL ? 'Partly sent' : BADGE[mode][0]; b.className = `ui-badge${BADGE[mode][1] && !(mode === 'sent' && out < ALL) ? ` ui-badge--${BADGE[mode][1]}` : ''}`;
+    $('#steps').innerHTML = ['Approve', 'Standing by', 'Send'].map((t, i) => `<li${i < s ? ' class="is-done"' : i === s ? ' aria-current="step"' : ''}>${t}</li>`).join('');
+    if (mode === 'sending') tick(); if (focus) $('#act').focus({ preventScroll: true }); since = performance.now();
+  }
+  const set = (m, say) => { mode = m; draw(true); if (say) ui.say(say); };
+  const DO = {
+    not: (b) => ui.open('not', b), ask: (b) => { $('#why').value = ''; $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); ui.open('ask', b); }, unask: () => set('ready'),
+    approve: () => { before = ''; set('standby', `Approved. ${people(rest())} standing by. Nothing has gone out.`); }, unapprove: () => { set('ready'); ui.toast('Approval taken back', { kind: 'info' }); },
+    send: () => { secs = 0; set('sending', 'Sending has started'); }, resume: () => { secs = 60; set('sending', 'Sending goes on'); },
+    stop: () => { out = Math.min(ALL, out + 4); set(out < ALL ? 'stopped' : 'sent', `Stopped. ${people(out)} got it.`); }, end: () => set('sent'),
+    sorry: () => ui.toast(`Draft made: “About our last email”, for ${people(out)}`, { kind: 'good' }),
+    edit: (b) => { $('#sub').value = subject; $('#edit-h').textContent = mode === 'standby' ? 'Your approval ends when you save. You are asked to approve again.' : mode === 'stopped' ? `Only the ${num(rest())} who have not got it see this.` : ''; ui.open('edit', b); },
+  };
+  /* a double click on Approve must not press Send: a new button waits a moment */
+  $('#act').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || (performance.now() - since < 700 && b.dataset.do !== 'stop')) return; DO[b.dataset.do](b); });
+  $('#ask-go').onclick = () => { why = $('#why').value.trim(); if (!why) { $('#why-e').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').setAttribute('aria-describedby', 'why-e'); $('#why').focus(); return; } ui.close('ask'); setTimeout(() => set('asked', 'Sent to Priya'), 40); };
+  $('#edit-go').onclick = () => { const v = $('#sub').value.trim(); if (!v || v === subject) return ui.close('edit'); if (!before) before = subject; subject = v; ui.close('edit'); setTimeout(() => (mode === 'ready' ? draw(true) : set('changed', 'Changed. It needs approval again.')), 40); };
+  $('#sub').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#edit-go').click(); } });
+
+  function tick() { const n = $('#n'), left = Math.max(0, 60 - Math.floor(secs)); if (!n || mode !== 'sending') return; n.textContent = num(Math.floor(out)); $('#bar').value = out; const p = left ? `Slow start: 4 a second for ${left > 1 ? `${left} more seconds` : 'a moment'}. Then the rest goes in under half a minute.` : 'The rest is going out now.'; if ($('#pace').textContent !== p) $('#pace').textContent = p; }
+  let then = performance.now(), part = 0;
+  setInterval(() => { const t = performance.now(), dt = Math.min(1, (t - then) / 1000); then = t; if (mode !== 'sending' || hf.paused) return; secs += dt; part += dt * (secs < 60 ? SLOW : FAST); const add = Math.floor(part); part -= add; out = Math.min(ALL, out + add); if (out >= ALL) set('sent', `Sent to ${people(ALL)}`); else tick(); }, 200);
+
+  const mail = () => { $('#letter').innerHTML = letter(SALE(), { who }); }; mail();
+  $('#as').addEventListener('click', (e) => { const a = e.target.closest('[data-as]'); if (a) { who = a.dataset.as; mail(); } }); $('#wide').addEventListener('ui:change', (e) => $('#look').classList.toggle('is-phone', e.detail.value === 'phone'));
+  document.addEventListener('ui:state', () => { const st = ui.state; if (st === 'standing-by') mode = 'standby'; if (st === 'changed') { mode = 'changed'; before = subject; subject = 'New Year sale: 20% off until 10 January'; } if (st === 'sending') { mode = 'sending'; out = 168; secs = 42; } if (st === 'stopped') { mode = 'stopped'; out = 212; } if (st === 'sent') { mode = 'sent'; out = ALL; } draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

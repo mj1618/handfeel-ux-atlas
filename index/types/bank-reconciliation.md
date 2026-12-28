@@ -3,61 +3,61 @@
 
 Say what each bank line was, and prove that the books and the bank agree.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: bank matching, reconcile, bank feed, transaction categorisation, match transactions, cash coding, bank rec, payment matching, statement reconciliation, close the month.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: bank matching, reconcile, bank feed, transaction categorisation, match transactions, cash coding, bank rec, payment matching, statement reconciliation, close the month, bank feed review, expense coding.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the business sends invoices and gets bills, and someone reconciles every few days: **Suggested matches side by side** (`suggested-matches`). Both sides and the reason are in view, so most lines take one press. Not sure? Start here.
-- If most lines are small card payments without a bill: **Spreadsheet coding view** (`spreadsheet-coding`). There is nothing to match. Sort by payee, write the account once and fill it down.
+- If the business sends invoices and gets bills, and someone reconciles every few days: **Suggested matches side by side** (`suggested-matches`). Bank line, match and reason stand side by side. It handles every case and shows the balance. Not sure? Start here.
+- If most lines are small card payments without a bill: **Spreadsheet coding view** (`spreadsheet-coding`). Sort by payee, write the account once and fill it down. It does not prove the balance: add another option for that.
 - If one payment often covers many invoices, or many lines make one entry: **Two-list matching** (`two-list-matching`). It is the only one where you tick any number on both sides and watch the difference.
-- If suggestions have been right for some months and volume is high: **Exceptions-only review** (`exceptions-only-review`). People see 9 lines instead of 63. They must be able to look through and take back the rest.
-- If the person who knows the answer is an owner, not a bookkeeper: **One transaction at a time** (`one-transaction-at-a-time`). It asks what the payment was, in plain words, and works on a phone. Use it beside another option.
-- If a month must be closed against the bank statement: **Statement tick-off** (`statement-tick-off`). Matching lines does not prove the balance. This does, and it helps to find the last few dollars.
+- If suggestions have been right for some months and volume is high: **Exceptions-only review** (`exceptions-only-review`). People see 9 lines instead of 63, each with its question. They must be able to look through and take back the rest.
+- If the person who knows the answer is an owner, not a bookkeeper: **One transaction at a time** (`one-transaction-at-a-time`). It asks what the payment was, in plain words, and works on a phone. Only beside another option: it never reaches a balance.
+- If a month must be closed against the bank statement: **Statement tick-off** (`statement-tick-off`). It ends at 0.00 and locks the month, and it finds the last few dollars. Entries must be in the books already.
 
 ## Compare
 
 | Option | 63 mixed lines take | One payment, several bills | Proves the balance | Without bookkeeping knowledge | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Suggested matches side by side | One press each, or in bulk | Yes, in a dialog | Shows the difference, no closing | Medium: accounts to choose | Good: pairs stack | Medium: matching rules |
-| Spreadsheet coding view | Fast for lines without a bill | No | No | Low: accounts and keys | Fair: becomes a payee list | High: a real grid |
-| Two-list matching | Slow: two ticks and a press | Yes, any number to any number | Shows what is left | Low: you do the thinking | Fair: one list at a time | Medium |
-| Exceptions-only review | Fastest: only 9 are shown | Done for you, or asked | Yes, when nothing is left | Good: each doubt is explained | Good: list, then one line | High: must rarely be wrong |
-| One transaction at a time | Too slow: only for questions | No | No | High: plain questions | Best: made for it | Low, but wording takes care |
-| Statement tick-off | Slow, but quick to check | Only if entered as one | Yes: that is its job | Medium: one simple sum | Fair: long list | Low to medium |
+| Suggested matches side by side | 23 presses, the first settles 54 | Yes, suggested or in a dialog | Yes, but no closing | Medium: accounts to choose | Good: pairs stack | Medium: matching rules |
+| Spreadsheet coding view | 26 presses, only 31 without documents | No | No | Low: accounts and keys | Good: one field per payee | High: a real grid |
+| Exceptions-only review | 25 presses, 54 done before | Done for you, when exact | Yes, when nothing is left | Good: each doubt is explained | Good: list, then one line | High: must rarely be wrong |
+| Two-list matching | 66 presses, after 45 automatic pairs | Yes, any number to any number | Yes, when every line is matched | Low: you do the thinking | Fair: one list at a time | Medium |
+| Statement tick-off | 7 presses, if already in books | Only if entered as one | Yes, and it locks the month | Medium: one simple sum | Fair: long list | Low to medium |
+| One transaction at a time | 7 presses, only the open questions | No | No | High: plain questions | Best: made for it | Low, but wording takes care |
 
 ## Options
 
 ### 1. Suggested matches side by side (`suggested-matches`)
 
-Each bank line sits beside its likely match, and one press on OK accepts it. Best for: Businesses with bills and invoices, reconciled every few days by one person. Avoid when: Most lines are small card payments without a bill: a grid is much faster.
+Each bank line sits beside its likely match, and one press on OK accepts it. Best for: Businesses with bills and invoices, reconciled every few days by one person. Avoid when: Most lines are small card payments without a bill: a grid is much faster. In the test: Calm and clear. The reason beside each match makes OK feel safe, but it is a long scroll and the figures leave the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/suggested-matches.html)
 
 ### 2. Spreadsheet coding view (`spreadsheet-coding`)
 
-Bank lines as a spreadsheet: type an account once and fill it down. Best for: Bookkeepers with many small payments that have no bill. Avoid when: Lines mostly belong to invoices and bills, or the person does this once a month.
+Bank lines as a spreadsheet: type an account once and fill it down. Best for: Bookkeepers with many small payments that have no bill. Avoid when: Lines mostly belong to invoices and bills, or the person does this once a month. In the test: Very fast once your hands are on the keys. It codes; it does not match invoices or show that the month balances.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/spreadsheet-coding-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/spreadsheet-coding.html)
 
-### 3. Two-list matching (`two-list-matching`)
+### 3. Exceptions-only review (`exceptions-only-review`)
 
-Tick lines in the bank list and in the books list until the difference is zero. Best for: Finance teams with payments that cover many invoices, and batches from card or payment providers. Avoid when: Nearly everything matches one to one, or owners do it themselves.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/two-list-matching.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/two-list-matching.html)
-
-### 4. Exceptions-only review (`exceptions-only-review`)
-
-Sure lines are done for you; you only see the few that need a decision. Best for: Regular users with many lines, once the suggestions have proved right. Avoid when: The first weeks with a new customer, or when a wrong entry is hard to correct.
+Sure lines are done for you; you only see the few that need a decision. Best for: Regular users with many lines, once the suggestions have proved right. Avoid when: The first weeks with a new customer, or when a wrong entry is hard to correct. In the test: The least to read of all. Each doubt is a plain question with its figures, and it ends with a clear yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/exceptions-only-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/exceptions-only-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/exceptions-only-review.html)
 
-### 5. One transaction at a time (`one-transaction-at-a-time`)
+### 4. Two-list matching (`two-list-matching`)
 
-One payment fills the screen: what was this? Tap an answer and the next one comes. Best for: Owners and card holders who know what was bought but not where it is booked. Avoid when: There are more than about 15 lines, or the person is a bookkeeper.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/one-transaction-at-a-time.html)
+Tick lines in the bank list and in the books list until the difference is zero. Best for: Finance teams with payments that cover many invoices, and batches from card or payment providers. Avoid when: Nearly everything matches one to one, or owners do it themselves. In the test: Exact and honest, and more work. The sum at the bottom and "Tick both" take most of the searching away.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/two-list-matching.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/two-list-matching-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/two-list-matching.html)
 
-### 6. Statement tick-off (`statement-tick-off`)
+### 5. Statement tick-off (`statement-tick-off`)
 
-Tick every entry that is on the statement until the difference is 0.00, then close. Best for: Closing a month, accounts without a bank feed, and auditors who need proof. Avoid when: Daily work with a bank feed: match first, and close with this at the end of the month.
+Tick every entry that is on the statement until the difference is 0.00, then close. Best for: Closing a month, accounts without a bank feed, and auditors who need proof. Avoid when: Daily work with a bank feed: match first, and close with this at the end of the month. In the test: One number to bring to zero. "Find the $18.00" named the swapped digits at once and felt like real help.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/statement-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/statement-tick-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/statement-tick-off.html)
+
+### 6. One transaction at a time (`one-transaction-at-a-time`)
+
+One payment fills the screen: what was this? Tap an answer and the next one comes. Best for: Owners and card holders who know what was bought but not where it is booked. Avoid when: There are more than about 15 lines, or the person is a bookkeeper. In the test: Friendly and quick, best with a thumb. It collects answers for a bookkeeper and never shows the books.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/one-transaction-at-a-time.html)
 
 ## Pitfalls
 
@@ -71,6 +71,34 @@ Tick every entry that is on the statement until the difference is 0.00, then clo
 - Doing things automatically without a list of what was done, why, and a way to take it back.
 - Saying "reconciled" when lines are only coded. The balance has to agree as well.
 - Importing the same line twice. Compare date, sum and bank text, and show what was left out.
+- Ending silently. After the last line, say that bank and books agree, with the sum, where the last press was.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. The 66 presses on two-list matching were sent to the real buttons by a script. On exceptions-only the last goal includes asking for a missing bill first and booking it afterwards. Goals not reached show the presses made until nothing more could be done., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A business with bills and invoices, one screen for everything: **Suggested matches side by side**. All five goals reached at both sizes; 54 lines went with the first press and the month was proved after 23
+- Best for Many lines, and suggestions that have been right for months: **Exceptions-only review**. All goals reached, only 9 of 63 lines to read, and each doubt explained itself
+- Best for Many small card payments without a bill, done by a bookkeeper: **Spreadsheet coding view**. 31 lines coded with 26 presses, eleven of them with one account. Needs a partner for matching and the balance
+- Best for Payments that cover several invoices, or batches: **Two-list matching**. Any number on both sides with a live difference; the pair for the school was named and ticked in one press
+- Best for Closing a month against the bank statement: **Statement tick-off**. Seven presses to 0.00 and closed, with the $18.00 found on the way
+- Best for Asking an owner on a phone what a payment was: **One transaction at a time**. One tap per question and no bookkeeping words. It does not match or balance
+
+Goals:
+1. Clear away everything that is obviously right.
+2. $132 went to a firm we never used before. Say what kind of cost it was.
+3. Hard: a school sent one transfer for two of our bills. Tie it to both.
+4. I just filed one wrongly. Take it back.
+5. Finish the month and see it come out right to the cent.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Suggested matches side by side | 5/5 | 6 | 5/5 | 6.2 | 5/5 | 6 | 5/5 | 5.8 | 0 |
+| Spreadsheet coding view | 3/5 | 6.2 | 4/5 | 5.2 | 3/5 | 5.6 | 4/5 | 5 | 0 |
+| Exceptions-only review | 5/5 | 6 | 5/5 | 6.6 | 5/5 | 6.4 | 5/5 | 6.2 | 0 |
+| Two-list matching | 5/5 | 14.6 | 5/5 | 6 | 5/5 | 14.6 | 5/5 | 5.2 | 0 |
+| Statement tick-off | 5/5 | 2.6 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| One transaction at a time | 3/5 | 1.8 | 4/5 | 4.8 | 3/5 | 1.8 | 4/5 | 4.8 | 0 |
 
 ## Often used with it
 

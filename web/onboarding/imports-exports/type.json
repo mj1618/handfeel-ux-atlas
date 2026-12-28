@@ -36,12 +36,12 @@
     {
       "if": "Customers bring spreadsheets with their own column names",
       "use": "match-check-import",
-      "because": "It copes with any file, and every match is visible before rows are checked."
+      "because": "It copes with any file, and codes, dates and leftovers are settled in one list."
     },
     {
       "if": "People mostly fear damaging the list they already have",
       "use": "see-the-result-first",
-      "because": "They see new, changed and troubled rows before anything is saved."
+      "because": "It shows the old and the new value of every record that changes, before saving."
     },
     {
       "if": "The list is short and already open in a spreadsheet",
@@ -62,6 +62,11 @@
       "if": "Somebody exports the same file every week",
       "use": "scheduled-export",
       "because": "It is set up once and says when a file did not arrive."
+    },
+    {
+      "if": "People know their customers but not columns, often on a phone",
+      "use": "sample-record-mapping",
+      "because": "A swapped name or wrong date stands out on one finished record."
     }
   ],
   "compare": {
@@ -79,7 +84,7 @@
         "10 to 100,000 rows",
         "Columns first, then bad rows",
         "Four",
-        "Works, but long",
+        "Works, but a long scroll",
         "High"
       ],
       "take-it-out": [
@@ -125,8 +130,8 @@
       "sample-record-mapping": [
         "In, from a file",
         "10 to 100,000 rows",
-        "Three finished records",
-        "Three yes answers",
+        "Three finished records, and counts",
+        "Three yes answers, then Import",
         "Good, one record at a time",
         "High"
       ]
@@ -147,6 +152,8 @@
     "Refusing 640 rows because 12 are wrong. Let the good ones in and give the others back with the reason.",
     "\"Error in row 214\" with no way to fix it there. Show the value, the reason and a field.",
     "Guessing 03/04/2021 silently. Show the date written out, and offer the other reading.",
+    "The main button of the next step in the place of the last one: a double press skips a step. Ignore the second half.",
+    "Redrawing the list when a field loses focus. The press on Import that caused it is lost.",
     "Letting an empty cell wipe a value that is already stored.",
     "Importing the same file twice makes everybody double. Match on email or number and say \"already here\".",
     "No undo. Keep the import as one thing that can be taken back for 30 days, updates included.",
@@ -314,7 +321,7 @@
         "costs": [
           "Four steps before anything happens",
           "People must think in columns and fields",
-          "The finished records are never shown as a list"
+          "Says how many records will change, not which ones or how"
         ]
       },
       "seenIn": [
@@ -325,13 +332,14 @@
       "origin": "sourced",
       "spec": {
         "anatomy": [
-          "Head: title \"Import customers\", the steps Upload, Match columns, Fix rows, Done, and a cross to leave",
+          "Head: title \"Import customers\", the steps Upload, Match columns, Fix rows, Import, and a cross to leave",
           "Upload: drop area with the limit, \"Download an empty sample file\"",
           "Match: file name, number of rows, checkbox \"The first row has headings\"",
           "One row per column of the file, in the order of the file: heading with three sample values, arrow, dropdown with the fields, and why it was matched",
           "Under a date column: how one doubtful date is read. Under a column of codes: a dropdown per code",
           "Fix: one question about records already here, then a group per cause with row number, who it is, the value in a field, the reason, Skip",
-          "Foot, always visible: what is true now at the left; Back and one main button that carries a number"
+          "Foot, always visible: what is true now at the left; Back and one main button that carries a number",
+          "In the foot of Match, \"1 without a match\" is a link that jumps to that column"
         ],
         "flow": [
           "Choose a file. It is read at once and the columns are matched",
@@ -344,10 +352,12 @@
         "behaviour": [
           "Match by heading first, through a list of synonyms (Tel no. = Phone), then by the values: emails, phone numbers, dates, known towns",
           "A guess from the values says so. A column that fits nothing is left out and marked \"No match found\"; one like an old reference just \"Stays out\"",
-          "A field takes one column. Choosing it a second time frees the first column and says so",
+          "A field takes one column. Choosing it a second time frees the first column and says so. If the choice moves on to another field, the first column gets its field back",
           "The dropdown shows which column a field has now",
           "Dates: if any day is over 12, the order is known. Otherwise day first, with both readings written out to choose from",
           "Checks run when a field loses focus. A repaired row stays where it is and says \"Ready\"",
+          "Redraw only after the pointer is up, so that a press on Import straight from a field still counts",
+          "The second half of a double press on a main button is ignored",
           "Same email = same record. Update is the default; an empty cell never removes a value",
           "The number on the button is what will really go in. Unfixed rows never block it",
           "50 rows of one cause are shown at most, with the number of others",
@@ -365,7 +375,7 @@
         ],
         "keyboard": [
           "Tab: from dropdown to dropdown",
-          "Letters in a dropdown: jump to the field",
+          "Letters in a dropdown: jump to the field. Nothing is redrawn until the typing stops",
           "Tab out of a repaired value: checks it and goes on to Skip",
           "Escape in a dialog: back, nothing changed"
         ],
@@ -492,7 +502,7 @@
           "Space: tick a column",
           "Escape: close, nothing exported"
         ],
-        "phone": "The dialog is a sheet from the bottom. The preview scrolls sideways inside its frame. After Export the share menu of the phone opens.",
+        "phone": "The dialog is a sheet from the bottom that scrolls under a solid foot. With \"Choose\" open the preview is further down. It scrolls sideways inside its frame. After Export the share menu of the phone opens.",
         "a11y": [
           "Each question is a fieldset with its legend",
           "Focus starts on the chosen answer to the first question and returns to the Export button",
@@ -561,7 +571,7 @@
         "costs": [
           "Wide tables need room",
           "A wrong guess fills the table with errors at first",
-          "The way to change a column is less obvious"
+          "On a phone, columns are behind a button, not at the headings"
         ]
       },
       "seenIn": [
@@ -587,8 +597,10 @@
         ],
         "behaviour": [
           "Matching works as in Column mapping import",
-          "A heading opens a small panel: which column, how dates are read, what each code means",
-          "Changing a column checks all rows again and clears repairs",
+          "A heading opens a menu with the columns of the file, each with a sample. A date column is offered day first and month first. \"What T, R, W mean\" opens a small panel",
+          "Changing a column checks all rows again. Repairs in other fields stay",
+          "Choosing the column of another field swaps the two. A message says so and offers Undo",
+          "A repair counts at once, also when Import is pressed straight from the field",
           "A repaired row keeps its place and its filter and says \"Fixed\"",
           "A changed row shows only the values that change in pairs",
           "The first 25 rows are shown, then 50 more on request. Numbers always count the whole file",
@@ -608,10 +620,10 @@
         "keyboard": [
           "Arrow keys: between the four numbers",
           "Tab: through the values to fix",
-          "Enter on a heading: open its panel",
-          "Escape: close the panel, focus back on the heading"
+          "Enter on a heading: open its menu; arrow keys and Enter choose",
+          "Escape: close the menu, focus back on the heading"
         ],
-        "phone": "Rows become cards with name, company, email and phone; only wrong and changed values are added with their label. A Columns button opens the list of columns.",
+        "phone": "Rows become cards: name, company, email and phone, then the rest on one line. Wrong and changed values come with a field or both values. A Columns button opens the list of columns.",
         "a11y": [
           "The numbers are tabs with names",
           "A changed value is read as \"was\", old, new",
@@ -689,18 +701,19 @@
       "origin": "sourced",
       "spec": {
         "anatomy": [
-          "A large box: \"Copy the cells in your spreadsheet, then paste them here\", with the keys",
+          "A large box: \"Copy the cells in your spreadsheet, then paste them here\", with the keys, or on a phone \"Press here for a moment, then Paste\"",
           "Below, once something is there: \"24 customers found\" and how the first row was read",
           "The rows as a grid. Each column has a dropdown with its field",
           "A cross at the end of each row",
-          "Foot: what stays behind at the left, \"Add 22 customers\" at the right"
+          "Under a value that will change: \"replaces (03) 5550 2004\"",
+          "Foot: how many rows stay behind and how many records are updated, each with a \"Show\" link to them, and \"Add 22 customers\""
         ],
         "flow": [
           "Copy the cells",
           "Press Cmd or Ctrl with V, in the box or anywhere on the page",
           "Rows and guessed fields appear at once",
           "Correct a field or a value, remove rows",
-          "Press Add. A message counts them and offers Undo; rows with a problem stay in the grid"
+          "Press Add. A lasting line counts them and offers Undo; rows with a problem stay in the grid"
         ],
         "behaviour": [
           "Reads tabs from spreadsheets, commas and semicolons, quotes, and \"Name <email>, Name <email>\"",
@@ -710,7 +723,8 @@
           "Unused columns stay visible, crossed out",
           "500 rows at most. Above that it suggests the file import",
           "Added rows leave the grid; the box empties when all are in",
-          "Removing a row, clearing and adding can all be undone"
+          "All rows are drawn, up to the limit, so that every bad one can be reached",
+          "Removing a row, clearing and adding can all be undone. Undo for adding stays on the page, not in a message that goes away"
         ],
         "states": [
           "Empty: box with the explanation",
@@ -727,7 +741,7 @@
           "Tab: next cell",
           "Cmd or Ctrl + Z in the box: undo typing"
         ],
-        "phone": "The box stays. Fields come first as a short list, then each row is a card. Offer the file import beside it.",
+        "phone": "The box stays. Fields come first as a short list, then each row is a card. The foot with the counts, \"Show\" and Add stays in view. Offer the file import beside it.",
         "a11y": [
           "The box is a labelled textarea, so paste works with every tool",
           "The number found is announced after a paste",
@@ -795,7 +809,7 @@
         ],
         "costs": [
           "Each app has to be built and kept working",
-          "Depends on what the other app lets out",
+          "Shows counts only: no single record can be checked or repaired before it comes over",
           "People must trust you with their account"
         ]
       },
@@ -826,7 +840,7 @@
           "Ticking orders ticks customers and products too; unticking customers unticks what needs them. A message says so",
           "Order: customers, products, orders, notes, files, so links always find their target",
           "The time is an estimate from the amounts and changes with them",
-          "Records already here are matched by email and updated",
+          "Records already here are matched by email and updated. Their number is told before the start",
           "A record whose partner is missing is kept in a named place, and the result says how many",
           "Bringing over changes skips what has not changed and never overwrites newer edits here",
           "The connection ends after 30 days",
@@ -914,8 +928,9 @@
         ],
         "costs": [
           "Goes on when nobody reads it any more",
-          "Personal data leaves without anybody looking",
-          "Needs time zones, retries and a history"
+          "Personal data leaves without anybody looking at it first",
+          "Needs time zones, retries and a history",
+          "Columns come from the saved list and cannot be chosen here"
         ]
       },
       "seenIn": [
@@ -963,7 +978,7 @@
           "Enter in the address field: add the address",
           "Backspace in the empty address field: remove the last one"
         ],
-        "phone": "One column with the days as seven equal buttons. Save stays at the bottom; the sentence and dates follow the form.",
+        "phone": "One column with the days as seven equal buttons. Save stays at the bottom with one line above it: the next date and how many people get it. The full sentence and dates follow the form.",
         "a11y": [
           "The days are checkboxes with full names in one group",
           "The sentence is a live region, so changes are read out",
@@ -1017,10 +1032,10 @@
     {
       "id": "sample-record-mapping",
       "name": "Sample record mapping",
-      "usefulness": 40,
+      "usefulness": 36,
       "idea": "Check three finished records and fix what is wrong; all rows follow.",
       "bestFor": "People who know their customers but not columns and fields: small shops, clubs, clinics.",
-      "avoidWhen": "Experts with wide files, or fields that are filled in only a few rows.",
+      "avoidWhen": "Files that update many records, experts with wide files, or fields filled in only a few rows.",
       "tradeoffs": {
         "gains": [
           "No talk of columns: one real person on the screen",
@@ -1028,9 +1043,9 @@
           "Three yes answers instead of ten dropdowns"
         ],
         "costs": [
+          "Tells how many rows change or fail, not which; they are repaired outside, in a file",
           "Three records cannot show every oddity",
-          "Slow with 30 fields",
-          "Unfamiliar, so the first screen must explain itself"
+          "Slow with 30 fields"
         ]
       },
       "seenIn": [],
@@ -1041,7 +1056,7 @@
           "Question as title: \"Does this customer look right?\" and one line: a change counts for all rows",
           "The record as it will look: face, name, company, then the fields with their value and, small, the column it came from",
           "Every value is a button with a dotted line under it",
-          "Under the record: values of this row that are not used, each with its heading",
+          "Under the record: values of this row that are not used, each with its heading. Press one and the empty fields are offered first",
           "Beside it: the three records to check, with why each was picked, and the counts for the whole file",
           "Foot: \"1 of 3 checked\" and \"This one is right\"; after the third, \"Show another customer\" and \"Import 628 customers\""
         ],

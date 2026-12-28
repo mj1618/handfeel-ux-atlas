@@ -4,7 +4,7 @@
 Choose version, pack and quantity on the card. The basket stays open beside it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Groceries, refills, parts and anything people buy several of and already know.
 - Avoid when: The product needs explaining, or costs enough to think about.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Choose. The card turns into its choices, in the same place: light colour, then pack size with the price per piece
 2. The most likely choice is already made, so one more press adds it: "Add for $17"
 3. The card goes back, now with minus, number and plus, and says which version it is
-4. "Another" beside the version opens the choices again for a second kind
+4. "Add another kind" beside the version opens the choices again
 5. Minus at one becomes a bin. Taking the last one out offers Undo
 
 ## Behaviour
@@ -37,6 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Plus stops at what is in stock, counted over all packs of that product
 - Nothing opens over the list when something is added. The basket column and the card are the answer
 - Sold-out cards are last and offer "Email me" in place of the button
+- A second quick press after Add never takes the product out again: the bin does not come up under the finger
+- On a phone the basket bar comes up under the thumb the first time, so it takes no presses for its first half second
 
 ## States
 
@@ -56,14 +58,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Cards become rows: picture left, name, price and button right. The choices open under the row and push the others down. The basket is a bar at the bottom with items, "See basket" and the total.
+Cards become rows: picture left, name, price and button right. The choices open under the row, without repeating its name, and push the others down. The basket is a bar at the bottom with items, "See basket" and the total.
 
 ## Accessibility
 
 - Choices are radio buttons in named groups
 - Every button names its product: "Choose Candle bulb"
 - What was added is announced, with its version
-- The focus returns to the same card after adding
+- After adding, the focus is on plus in the same card, so Enter adds one more and never takes one out
 
 ## Wording
 
@@ -88,3 +90,11 @@ Cards become rows: picture left, name, price and button right. The choices open 
 - Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 - Alternative to [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
 - Alternative to [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm: four pieces in the basket in 5 presses, with the total always in view.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5 of 7
+- Easy: Three of one and one of another in 5 presses, the fewest of the options with pictures; Light and price of two bulbs stand on the cards, no press needed; The next Choose already offers the light colour and pack of the last one
+- Hard: No sizes on the cards, so what fits a gap cannot be found out; On a phone "Sold out" is at the end of a list of two and a half screens; Pressing twice on Add for a second piece does not always count as two
+- Verdict: ship

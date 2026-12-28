@@ -3,20 +3,20 @@
 
 Let someone open any page or record, or start an action, without going through menus.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 8 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you need one launcher for a product people use all day: **Command palette** (`command-palette`). Pages, records and actions are in one list, one shortcut away.
+- If you need one launcher for a product people use all day: **Command palette** (`command-palette`). Pages, records and actions are in one list, and "book ondine" does two steps in one.
 - If people mostly look up records, or many of them are new: **Global search in the top bar** (`jump-box`). A visible search field needs no shortcut and no explaining.
 - If each record has five or more actions: **Command palette with action panel** (`action-panel`). Finding and doing are two short lists instead of one long one.
 - If people are writing text: **Slash menu** (`slash-menu`). It opens at the cursor, so the hands stay on the keys.
 - If people use it on a phone, with one hand: **Quick actions sheet** (`phone-quick-actions`). Typing is slow there, so it offers likely actions to tap.
 - If the product is a set of separate apps: **App launcher grid** (`app-launcher`). People pick from what they see, in the same place each time.
 - If one request often changes many records: **AI command bar** (`ask-bar`). One sentence replaces selecting rows, and every change is shown first.
-- If the same short form is filled in many times a day: **Multi-step command palette** (`step-by-step-command`). Each answer is one line in the palette, so no form opens.
+- If the same short form is filled in many times a day: **Multi-step command palette** (`step-by-step-command`). Each question offers only what is possible, and one typed line can answer them all.
 
 ## Compare
 
@@ -35,55 +35,91 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Command palette (`command-palette`)
 
-Press Cmd+K, type a few letters, and open a page or start an action. Best for: Products people use all day, with more pages, records and actions than a sidebar can show. Avoid when: People visit now and then, or records have many actions each: then a visible field or an action panel serves better.
+Press Cmd+K, type a few letters, and open a page or start an action. Best for: Products people use all day, with more pages, records and actions than a sidebar can show. Avoid when: People visit now and then, or records have many actions each: then a visible field or an action panel serves better. In the test: Quick and predictable: open, a few letters, Enter. The likely next action is waiting before anything is typed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html)
 
 ### 2. Global search in the top bar (`jump-box`)
 
-A search field that is always visible and finds every kind of record. Best for: Products built around records that are looked up by name or number, and teams with new or occasional people. Avoid when: The top bar has no room, or people mostly want to do things rather than find them.
+A search field that is always visible and finds every kind of record. Best for: Products built around records that are looked up by name or number, and teams with new or occasional people. Avoid when: The top bar has no room, or people mostly want to do things rather than find them. In the test: The one nobody has to be told about. Finding is as fast as in the palette; doing something always takes a page more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html)
 
 ### 3. Command palette with action panel (`action-panel`)
 
-Find a record, then press Cmd+K again to see everything you can do to it. Best for: People who handle many records an hour and do different things to each: check in, call, move, remind. Avoid when: Records have only one or two actions, or people are new: the second layer is easy to miss.
+Find a record, then press Cmd+K again to see everything you can do to it. Best for: People who handle many records an hour and do different things to each: check in, call, move, remind. Avoid when: Records have only one or two actions, or people are new: the second layer is easy to miss. In the test: Strong once the second Cmd+K is known. The record stays marked after each action, so the next one follows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html)
 
 ### 4. Slash menu (`slash-menu`)
 
-Type / while writing to insert a heading, a fact or saved text. Best for: Letters, notes, replies and documents where the same blocks, facts or sentences are needed again and again. Avoid when: The text is one short line, or people paste paths and code that are full of slashes.
+Type / while writing to insert a heading, a fact or saved text. Best for: Letters, notes, replies and documents where the same blocks, facts or sentences are needed again and again. Avoid when: The text is one short line, or people paste paths and code that are full of slashes. In the test: Perfect for its one job: the date lands in the sentence and writing goes on. It is no launcher for the rest of a product.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/slash-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/slash-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/slash-menu.html)
 
 ### 5. Quick actions sheet (`phone-quick-actions`)
 
-On a phone, one button opens a sheet with the most likely actions. Best for: Phone use between other things: at a front desk, on the way, with one hand. Avoid when: On a wide screen with a keyboard, or when you cannot tell what is likely next.
+On a phone, one button opens a sheet with the most likely actions. Best for: Phone use between other things: at a front desk, on the way, with one hand. Avoid when: On a wide screen with a keyboard, or when you cannot tell what is likely next. In the test: The likely thing is one tap away and says why it is there. Anything else still works, a little slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/phone-quick-actions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/phone-quick-actions.html)
 
 ### 6. App launcher grid (`app-launcher`)
 
-Press the nine-dot button and pick an app from a grid of icons. Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar. Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press.
+Press the nine-dot button and pick an app from a grid of icons. Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar. Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press. In the test: Calm and obvious for changing apps. For a record or an action it is only the first step of the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/app-launcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/app-launcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/app-launcher.html)
 
 ### 7. AI command bar (`ask-bar`)
 
-Type what you want in plain words, check the proposed changes, confirm. Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes. Avoid when: One record and one action: a button is faster. Also when a wrong guess cannot be undone or checked at a glance.
+Type what you want in plain words, check the proposed changes, confirm. Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes. Avoid when: One record and one action: a button is faster. Also when a wrong guess cannot be undone or checked at a glance. In the test: The only one that moved a whole day, and it showed every clash first. For one small thing it feels like a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html)
 
 ### 8. Multi-step command palette (`step-by-step-command`)
 
-Pick a command, and the same box asks for each detail in turn. Best for: Short forms filled in many times a day by the same people: book, move, take a payment. Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form.
+Pick a command, and the same box asks for each detail in turn. Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in. Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form. In the test: Like dictating a booking: each question offers only what is free, and the whole line can be typed at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/step-by-step-command.html)
 
 ## Pitfalls
 
 - Actions that exist only in the launcher. Everything in it also needs a visible place in the product.
+- Finding nothing after one wrong letter. People type names they only heard, so offer names that look or sound close.
+- Pages that only answer to their exact name. "Staff" and "people" should both find Team.
 - A list that reorders when slow results arrive, so Enter opens the wrong thing. Add late results below.
 - An empty box on opening. Show what was last opened and what is likely now.
 - Forgetting other names. People type bill, charge and invoice for the same thing: store synonyms.
 - Leaving out what somebody may not do without a word. Show it switched off with the reason, or be sure they never need it.
 - Two people with the same name shown as identical rows. Always add what tells them apart.
+- A double Enter that also confirms, or opens, whatever appears next. Ignore the second press for half a second.
 - Taking a browser or screen reader shortcut, or acting on single letters while somebody types in a field.
 - Deleting or sending from a list on the first Enter, with no undo.
 - A launcher with no visible button, which touch users and newcomers never find.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Counted from the closed launcher: opening it, typing a phrase, and each key or tap are one press each. The numbers are from the final version, after the fixes below, so the way was already known. Goals 5 and 6 belong to one option each and were tried on it and its nearest neighbours., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for one launcher for a product people use all day: **Command palette**. Every common goal in two to four presses, at both widths, including an action with a name in it.
+- Best for finding records, with new or occasional people: **Global search in the top bar**. As fast as the palette for finding (three presses), and always in sight. Acting takes one or two presses more.
+- Best for doing several things to one record after another: **Command palette with action panel**. Checked somebody in with three presses without leaving the page, and the record stays marked for the next action.
+- Best for the next likely thing, on a phone: **Quick actions sheet**. Check in took two taps, no typing, and the reason was written beside it.
+- Best for changing between separate apps: **App launcher grid**. Two presses and nothing to type. The slowest way to an action, with four or five.
+- Best for putting facts and saved text into what is being written: **Slash menu**. The date was in the sentence after "/next" and Enter. No other option can do that, and it can do nothing else.
+- Best for one change to many records: **AI command bar**. Moved seven appointments with one sentence and one confirmation, and showed two clashes first.
+- Best for the same short booking or payment, again and again: **Multi-step command palette**. One typed line filled in who and when, and only free times were offered.
+
+Goals:
+1. Pull up the woman with the long double surname
+2. Set up a visit for Ondine tomorrow morning
+3. See who works here
+4. The half past ten man has just walked in: mark it
+5. Hard: find somebody whose name you only heard, and spell it wrong
+6. Put her next visit into the letter, in the middle of a sentence
+7. Shift all of Friday to Monday
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Command palette | 5/7 | 3 | 5/7 | 5.4 | 5/5 | 3 | 5/5 | 6.4 | 2 |
+| Global search in the top bar | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 6.2 | 0 |
+| Command palette with action panel | 5/5 | 3.8 | 5/5 | 6 | 5/5 | 3.6 | 5/5 | 6.2 | 0 |
+| Slash menu | 1/6 | 1.2 | 1/6 | 2 | 1/6 | 1.3 | 1/6 | 1.8 | 10 |
+| Quick actions sheet | 5/5 | 3.6 | 5/5 | 5.8 | 5/5 | 3.6 | 5/5 | 5.8 | 0 |
+| App launcher grid | 5/5 | 3.4 | 5/5 | 5 | 5/5 | 3.4 | 5/5 | 5 | 0 |
+| AI command bar | 6/7 | 3.6 | 6/7 | 5.3 | 6/6 | 3.7 | 6/6 | 5.8 | 1 |
+| Multi-step command palette | 3/6 | 3.7 | 3/6 | 3.3 | 3/5 | 4 | 3/5 | 3.8 | 5 |
 
 ## Often used with it
 

@@ -86,6 +86,7 @@ A bar above the keyboard has buttons for level in, level out, up and down. Each 
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
 
 ## Tested by agents, not by people

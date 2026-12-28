@@ -46,6 +46,7 @@ Rebuild it with the product's own components.
 - The card is one link to the product. Its button is separate: Add for things without a size, Size for the rest. Size opens the sizes, and picking one adds it. That is one or two presses without leaving the page
 - Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
 - Coming back from a product or a list restores the same scroll position and the same filters. The logo starts afresh: top of the page, nothing filtered
+- With In the sale on, the line above the grid gives the number and the last day, on a phone too
 
 ## States
 
@@ -98,8 +99,8 @@ Two cards across. The filter row stays under the header and scrolls sideways, cu
 ## Tested by agents, not by people
 
 - Feel: The most direct: look, press Add, done. Nobody tells you what is special.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.1 of 7
-- Easy: Fewest presses over all goals: 7 at both widths; Categories in the header and in the filter row do the same thing
-- Hard: Within Leads there is nothing narrower, only 26 cards and an order; On a phone four of the eight categories are hidden until the row is swiped
-- Still open: The fish and the coat were quick because they are best sellers in the first rows; With a keyboard it takes 29 stops to the first product, past the header and the filter row
+- Reached 12 of 12 goals, 1.5 presses on average, ease 5.9 of 7
+- Easy: Never more than 2 presses for any goal, 9 for all six at both widths; The coat and the fish are in the first row on a desktop
+- Hard: On a phone everything needs a scroll of 1 to 2 screens first, and four of eight categories hide behind a swipe; Within Leads there is nothing narrower, only 26 cards and an order
+- Still open: The coat and the fish were quick because they are best sellers; All and In the sale can both look pressed. That is right, but it takes a moment
 - Verdict: ship

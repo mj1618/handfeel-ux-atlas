@@ -36,6 +36,8 @@ Rebuild it with the product's own components.
 - Names that begin with a number come after Z
 - Columns read downwards. Parts have at most about 42 names, so a column is never longer than a screen
 - The field matches any part of the name, from the first letter typed, without Enter. It does not look at trades or towns: the trade choice does that
+- The second half of a double press on a letter is ignored, because a name is now under the pointer
+- Another trade starts at the top of the list again, not at the last letter
 - The filled letter follows the scrolling
 - A former or second name is a line of its own that leads to the same business, and is not counted
 - Closed businesses stay for a year, with "Closed Jun 2026" in place of the trade

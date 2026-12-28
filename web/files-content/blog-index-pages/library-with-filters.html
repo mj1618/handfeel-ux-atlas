@@ -64,6 +64,7 @@
   /* This layout */
   .lib { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--sp-12); align-items: start; margin-top: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); }
   .lib.is-off { display: block; }
+  #side { position: sticky; top: 0; max-height: 100vh; margin: calc(var(--sp-5) * -1) calc(var(--sp-3) * -1) 0 -6px; padding: var(--sp-5) var(--sp-3) 0 6px; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
   #filters fieldset { margin: 0; padding: 0 0 var(--sp-6); border: 0; min-width: 0; } #filters legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
   #filters label { display: flex; align-items: center; gap: var(--sp-2); min-height: 30px; cursor: pointer; } #filters label span:last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } #filters label.is-none { color: var(--text-muted); cursor: default; }
   .top { display: flex; gap: var(--sp-2); } .top > div { flex: 1; } .top .ui-control { width: 100%; } #open { display: none; }
@@ -396,7 +397,7 @@ function dateText(p, full) {
   const id = p.id.slice(0, 10), d = ui.date.fromIso(id), m = ui.date.MONTHS[d.getMonth()];
   if (full) return `${d.getDate()} ${m} ${p.year}`;
   if (id === TODAY) return 'Today'; if (id === '2026-12-27') return 'Yesterday';
-  return `${d.getDate()} ${m.slice(0, 3)}` + (p.id > '2026-06-28' ? '' : ' ' + p.year);
+  return `${d.getDate()} ${m.slice(0, 3)}` + (p.year === TODAY.slice(0, 4) ? '' : ' ' + p.year);
 }
 const time = (p, full) => `<time datetime="${p.id.slice(0, 10)}">${dateText(p, full)}</time>`;
 const lng = p => p.lang ? ` lang="${p.lang}"` : '';
@@ -409,21 +410,29 @@ const row = (p, o = {}) => `<li class="row${seen(p)}" data-id="${p.id}"><span cl
 const searchBox = (label = 'Search the blog') => `<div class="ui-control" role="search"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="${label}" placeholder="${label}" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>`;
 const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Topics"><a class="ui-tab" href="#/"${now ? '' : ' aria-current="page"'}>All <span class="ui-tab__n">${set.length}</span></a>${Object.keys(TOPIC).map(t => { const n = set.filter(p => p.topic === t).length; return `<a class="ui-tab" href="#/topic/${t}"${now === t ? ' aria-current="page"' : ''}>${TOPIC[t].name} <span class="ui-tab__n">${n}</span></a>`; }).join('')}</nav>`;
 
-/* Every word has to be somewhere in the post. A hit in the title comes first, then the newest. */
-function find(q, topic, set = P) {
-  const inTopic = topic ? set.filter(p => p.topic === topic) : set;
-  if (!q.trim()) return inTopic;
-  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
-  const inTitle = p => ui.matches(p.title, one);
-  return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
+/* Every word has to be somewhere in the post. A hit in the title comes first, then the newest.
+   When no post has every word, the posts with the most of them are shown, and the page says so. */
+const SMALL = new Set('a an and are as at be by can do does for from how i if in is it me my not of on or that the this to we what when which who why with you your'.split(' '));
+const root = w => w.length > 4 ? w.replace(/ies$|(?<=[sxz]|[cs]h)es$|s$/i, '') : w;   /* taxes finds tax */
+const text = p => [p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' ');
+function search(q, set) {
+  const typed = q.trim().split(/\s+/).map(root), one = typed.join(' '), first = (list, test) => list.filter(test).concat(list.filter(p => !test(p)));
+  const all = set.filter(p => ui.matches(text(p), one));
+  if (all.length) return { part: false, list: first(all, p => ui.matches(p.title, one)) };
+  const words = typed.map(w => w.toLowerCase()).filter(w => w.length > 1 && !SMALL.has(w));
+  const has = (s, w) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.startsWith(w)), n = p => words.filter(w => has(text(p), w)).length;
+  const most = Math.max(0, ...set.map(n));
+  const rank = p => words.reduce((s, w) => s + (new RegExp(`(^|[^\\p{L}])${w.replace(/\W/g, '.')}s?([^\\p{L}]|$)`, 'iu').test(p.title) ? 10 : has(p.title, w) ? 1 : 0), 0);   /* pay before payroll */
+  return { part: true, list: most ? set.filter(p => n(p) === most).sort((a, b) => rank(b) - rank(a)) : [] };
 }
+function find(q, topic, set = P) { const list = q.trim() ? search(q, set).list : set; return topic ? list.filter(p => p.topic === topic) : list.slice(); }
+const about = (n, q) => !n ? `Nothing about “${q.trim()}”` : search(q, P).part ? `${plural(n, 'post')} ${n === 1 ? 'matches' : 'match'} part of “${q.trim()}”` : `${plural(n, 'post')} about “${q.trim()}”`;
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
 let shownRows = 20;
 function results(q, topic) {
   const hit = find(q, topic), where = topic ? ` in ${TOPIC[topic].name}` : '';
   if (!hit.length) return nothing(q, topic);
-  return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
+  return `<div class="found"><h2>${q.trim() ? esc(about(hit.length, q)) : plural(hit.length, 'post')}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
 /* The last step takes what is left: never a button for one more post */
 const step = n => n - shownRows <= 30 ? n - shownRows : 20;
@@ -526,7 +535,7 @@ function draw(keep) {
     const names = g => [...on[g.id]].length < 3 ? [...on[g.id]].map(g.label).join(' and ') : `the ${g.name.toLowerCase()} filter`;
     const without = GROUPS.filter(g => on[g.id].size).map(g => [g, found.filter(p => pass(p, g.id)).length]).filter(([, n]) => n).sort((a, b) => a[1] - b[1])[0];
     $('#page').innerHTML = `<div class="ui-empty"><i data-ui-icon="search"></i><h3>${q ? `Nothing about “${esc(q)}”${any() ? ' with these filters' : ''}` : 'No post fits all of these'}</h3><p>${without ? `Without ${names(without[0])} there ${without[1] === 1 ? 'is 1' : 'are ' + without[1]}.` : 'Try one word, such as invoice, GST or hiring.'}</p><div class="ui-empty__actions">${without ? `<button class="ui-btn" type="button" data-drop="${without[0].id}">Remove ${names(without[0])}</button>` : ''}<button class="ui-btn" type="button" data-everything>Show all posts</button></div></div>`;
-  } else $('#page').innerHTML = `<div class="sum"><h2>${plural(list.length, 'post')}${q ? ` about “${esc(q)}”` : ''}</h2><label>Sort<span class="ui-select ui-select--sm"><select id="sort">${[...(q ? [['best', 'Best match']] : []), ['new', 'Newest'], ['old', 'Oldest'], ['short', 'Shortest']].map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label></div>
+  } else $('#page').innerHTML = `<div class="sum"><h2>${q ? esc(about(list.length, q)) : plural(list.length, 'post')}</h2><label>Sort<span class="ui-select ui-select--sm"><select id="sort">${[...(q ? [['best', 'Best match']] : []), ['new', 'Newest'], ['old', 'Oldest'], ['short', 'Shortest']].map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label></div>
     <ol class="rows">${list.slice(0, shownRows).map(p => `<li class="item${seen(p)}" data-id="${p.id}"><h3>${link(p, q)}</h3>${line(p, q)}${meta(p)}</li>`).join('')}</ol>${moreRows(list.length)}`;
   if (keep) { const a = $(keep); if (a) a.focus({ preventScroll: true }); }
   return list.length;
@@ -540,7 +549,11 @@ function render(r) {
   if (s === 'error') { $('#page').innerHTML = broken(); return; }
   draw();
 }
-const change = keep => { shownRows = 20; ui.say(plural(draw(keep), 'post')); };
+const change = keep => {
+  shownRows = 20; const n = draw(keep), q = $('#q').value.trim(); ui.say(q ? about(n, q) : plural(n, 'post'));
+  /* The filters stay in sight, so the page can go back to the first result */
+  const top = $('.top').getBoundingClientRect().top; if (!narrow.matches && top < 0) window.scrollTo(0, top + scrollY - 24);
+};
 document.addEventListener('change', e => {
   if (e.target.id === 'sort') { sort = e.target.value; shownRows = 20; draw('#sort'); }
   const g = e.target.dataset?.g; if (g) { on[g][e.target.checked ? 'add' : 'delete'](e.target.value); change(`[data-g="${g}"][value="${e.target.value}"]`); }
@@ -555,6 +568,8 @@ document.addEventListener('click', e => {
 });
 $('#q').addEventListener('input', () => { const q = $('#q').value.trim(); if (q && sort === 'new' && !draw.typed) sort = 'best'; if (!q && sort === 'best') sort = 'new'; draw.typed = !!q; change(); });
 /* One set of filters: beside the list at a desk, in a sheet on a phone. */
+/* The second half of a double press must not tick a box in the sheet that has just opened */
+$('#open').addEventListener('click', () => { const s = $('#sheetbody'); s.style.pointerEvents = 'none'; setTimeout(() => { s.style.pointerEvents = ''; }, 400); });
 const narrow = matchMedia('(max-width: 860px)'), fit = () => { (narrow.matches ? $('#sheetbody') : $('#side')).append($('#filters')); if (!narrow.matches && $('#sheet').open) $('#sheet').close(); };
 narrow.addEventListener('change', fit); fit();
 if (!location.hash && START[ui.state]) start();

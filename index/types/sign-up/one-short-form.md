@@ -3,7 +3,7 @@
 
 Email, password and one button. Everything else is asked later.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products that anybody may join
@@ -94,6 +94,8 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 
 ## Also consider
 
+- [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md): One question per screen: account, company, then plan, with Back and what is left.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
@@ -105,7 +107,7 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 ## Tested by agents, not by people
 
 - Feel: Fast and familiar. The line under the password says why a weak one is weak, and a known email simply becomes sign-in.
-- Reached 8 of 10 goals, 2.6 presses on average, ease 5.4 of 7
+- Reached 14 of 16 goals, 3.4 presses on average, ease 5.5 of 7
 - Easy: Two fields, everything fits one phone screen; A wrong address or password is explained in words, beside the field; A known email leads to sign-in with the address filled in
 - Hard: Colleagues: the page can only say to ask them for an invitation; A password with the product's name is refused, which surprises before the reason is read
 - Still open: The demo accepts any password of 8 characters or more for an existing account

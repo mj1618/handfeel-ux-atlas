@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: The reason to go is the first thing you see; What overlaps is visible at a glance; The plan tells people which ticket they need; The same page is of use on the day itself; A ticket is still only two presses away, without marking anything
 - Costs: Says little to people who do not know the event; A grid does not fit a phone: it needs a second form, a list by time; More than about five rooms no longer fit side by side; The programme must be finished, and be kept right
 - Seen in: PyCon US (days, start times and rooms), FOSDEM (days, rooms and what is on now), pretalx (starred talks, own calendar file), EventMobi (warning when two sessions overlap)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html (add `?state=marked`, `?state=clash`, `?state=friday`, `?state=now`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/schedule-first-event-page.html (add `?state=marked`, `?state=clash`, `?state=friday`, `?state=now`, `?state=sold-out`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-pages/previews/schedule-first-event-page-phone.jpg)
 
 ## Anatomy
@@ -31,10 +31,11 @@ Rebuild it with the product's own components.
 2. The plus marks a talk: the button is a filled tick and the talk gets a line around it
 3. A press on the talk itself opens it: time, room, seats, text, speaker, and what runs at the same time
 4. Marking a second talk at the same time is allowed. Both get a warning in words, and the bar counts them and offers “Choose one”
-5. “My plan” shows only what is marked, as a list by time. Overlapping ones stand together with “Keep this one” on each, and Undo afterwards
+5. “My plan” shows only what is marked, as a list by time. Overlapping ones stand together with start and end, “Keep this one” on each, and Undo afterwards
 6. The bar names the cheapest ticket that covers the plan. The payment window opens with it and asks how many, from 1 to 8; the line, the total and the button count along
-7. After paying, the header says “You are going” with “Show ticket”, and the bar goes away. Below the ticket: “Cancel for a full refund”, which asks once and names the amount. The plan stays
-8. If a workshop is added later, the bar comes back with “Add the workshop, $70”, for everybody on the order
+7. After paying, the header says “You are going” with “Show ticket”, and the bar goes away. Under “Show ticket”: “Buy more tickets”, added to the same order, and “Cancel for a full refund”, which asks once and names the amount. The plan stays
+8. If a workshop is added later, the bar comes back with “Add the workshop, $70”. With several tickets the window asks for how many people
+9. Sold out: the button in the header and in the bar is “Join the wait list”. After joining, the header says “Number 7 on the wait list” with a way to leave
 
 ## Behaviour
 
@@ -55,9 +56,10 @@ Rebuild it with the product's own components.
 
 - Nothing marked (default)
 - Marked (?state=marked): four talks
-- Overlap (?state=clash): two at the same time
+- Overlap (?state=clash): two talks that run into each other
 - Second day (?state=friday): workshops of three hours, main hall closed
 - On the day (?state=now): 1:20 pm, with a ticket
+- Sold out (?state=sold-out): wait list in place of the ticket; the programme and the plan still work
 - Empty plan: how to add a talk
 - No match for a topic on that day
 - Programme not finished: show rooms and times with “To be announced”, and offer a message when it is
@@ -78,12 +80,12 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 - Each plus is a toggle button named “In my plan: ” and the title
 - Overlaps, “On now” and the time are words, not only colours or lines
 - The order in the page is by time, so it makes sense without the grid
-- Marking is read out: “Added. Same time as Cash flow when your trade is seasonal”
+- Marking is read out: “Added. Overlaps Cash flow when your trade is seasonal”
 - The list form is offered to everybody as “My plan”, not only on small screens
 
 ## Wording
 
-- “Same time as Room 2”, not “Conflict”
+- “Overlaps Room 2, 2:00 pm”, not “Conflict”: name the start, because the other talk may begin later
 - “These overlap. Choose one, or keep both and leave early.”
 - “A day ticket covers your plan.”
 - “On now, until 1:45 pm”
@@ -105,8 +107,8 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 ## Tested by agents, not by people
 
 - Feel: The talks sell it: you see at once what is on and what you would miss.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
-- Easy: The hiring talk is on the first screen at both widths; Overlaps are named in words, and My plan lets you keep one; The bar names the ticket that fits your plan
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: The talk on prices is on the first screen at 1280, one swipe down on a phone; Overlaps name the other room and its start, and My plan lets you keep one; The bar names the ticket that fits your plan
 - Hard: Nothing on the first screen says what the day is about; On a phone the rooms become one list, so what overlaps has to be read
-- Still open: Somebody who has a ticket cannot add another one from the page; A workshop added later is bought for everybody on the order
+- Still open: Several tickets can only be cancelled together
 - Verdict: ship

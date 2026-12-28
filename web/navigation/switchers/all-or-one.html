@@ -54,6 +54,7 @@
   .open-row { cursor: pointer; } .open-row:hover { background: var(--wash-1); } .open-row.is-new { background: var(--wash-accent); }
   .open-row button.nm { min-height: 24px; margin: -3px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .open-row button.nm:hover { text-decoration: underline; }
   .none { display: grid; justify-items: start; gap: 12px; padding: 20px 0; } .none p { margin: 0; }
+  .more { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
   .draft { flex-wrap: wrap; align-items: flex-start; } .draft__co { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; } .draft__co > .ui-two { flex: 1; } .draft__co > .ui-avatar { flex: none; }
   .draft__end { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; } .draft__end .ui-btn { height: auto; min-height: var(--h-md); white-space: normal; }
   .back { justify-self: start; margin-left: -8px; }
@@ -131,7 +132,7 @@ const two = (id) => `<span class="ui-two"><span>${esc(CO[id].name)}</span><small
 
 function top_(h, lead, button = '') { return `<div class="pg__top"><div><p class="pg__where">${esc(named(app.co))}</p><h1 tabindex="-1">${h}</h1><p>${lead}</p></div>${button}</div>${missing()}`; }
 const missing = () => { const out = (ALL() ? mine : [app.co]).filter((id) => failed.has(id)); return out.length ? `<div class="ui-alert ui-alert--warn" role="status">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(full(out[0]))} did not load.${ALL() ? ' It is missing from this page and its totals.' : ''}</p></div><button class="ui-btn ui-btn--sm" type="button" data-retry>Try again</button></div>` : ''; };
-const across = () => (ALL() ? ` in ${failed.size ? `${reach().length} of ${size()}` : size()}` : '');
+const across = () => (ALL() ? ` across ${failed.size ? `${reach().length} of ${size()}` : size()}` : '');
 
 function listed(kind) {
   const by = { who: (x) => x.who.toLowerCase(), co: (x) => full(x.co).toLowerCase(), due: (x) => day(x.due), sum: (x) => x.sum }[app.sort === 'co' && !ALL() ? '' : app.sort], sign = app.down ? -1 : 1;
@@ -150,8 +151,12 @@ function rowsHtml(kind) {
     if (!reach().length) return '';
     return `<div class="none"><p>No ${K.none[f] || `${K.one}s`} ${ALL() ? `in ${size()}` : `in ${at}`}.</p>${f === 'all' ? '' : `<button class="ui-btn" type="button" data-show="all">Show all ${K.one}s</button>`}</div>`;
   }
+  // Something matches as well, but the filter or the company hides it: say so, or one of two invoices of the same customer is missed
+  const near = app.q && f !== 'all' ? rowsOf(kind, reach()).filter((x) => x.st !== f && fits(x) && !isNew(x)).length : 0;
+  const far = app.q && !ALL() ? rowsOf(kind, reach('all')).filter((x) => x.co !== app.co && (f === 'all' || x.st === f) && fits(x)).length : 0;
+  const more = `${near ? `<button class="ui-btn ui-btn--sm" type="button" data-show="all">Show ${count(near, `other ${K.one}`)} that ${near === 1 ? 'matches' : 'match'}</button>` : ''}${far ? `<button class="ui-btn ui-btn--sm" type="button" data-wide="">Search all companies: ${count(far, 'more match', 'more matches')}</button>` : ''}`;
   const th = (key, text, num) => `<th${num ? ' class="is-num"' : ''} aria-sort="${app.sort === key ? (app.down ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" type="button" data-sort="${key}">${text}${ui.icon('arrow-down')}</button></th>`;
-  return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${th('who', K.who)}${ALL() ? th('co', 'Company') : ''}${th('due', 'Due')}${th('sum', 'Amount', 1)}<th>Status</th></tr></thead><tbody>${rows.map((x) => `<tr class="open-row${isNew(x) ? ' is-new' : ''}" data-rec="${x.co}/${x.no}"><td data-m="title"><span class="ui-two"><button class="nm" type="button" aria-label="Open ${x.no}, ${esc(x.who)}${ALL() ? `, ${esc(full(x.co))}` : ''}">${ui.mark(x.who, app.q)}</button><small>${ui.mark(x.no, app.q)}</small></span></td>${ALL() ? `<td data-m="meta">${two(x.co)}</td><td data-m="meta-end">${x.due}</td>` : `<td data-m="meta">${x.due}</td>`}<td class="is-num" data-m="end">${money(x)}</td><td data-m="status">${K.st[x.st]}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${th('who', K.who)}${ALL() ? th('co', 'Company') : ''}${th('due', 'Due')}${th('sum', 'Amount', 1)}<th>Status</th></tr></thead><tbody>${rows.map((x) => `<tr class="open-row${isNew(x) ? ' is-new' : ''}" data-rec="${x.co}/${x.no}"><td data-m="title"><span class="ui-two"><button class="nm" type="button" aria-label="Open ${x.no}, ${esc(x.who)}${ALL() ? `, ${esc(full(x.co))}` : ''}">${ui.mark(x.who, app.q)}</button><small>${ui.mark(x.no, app.q)}</small></span></td>${ALL() ? `<td data-m="meta">${two(x.co)}</td><td data-m="meta-end">${x.due}</td>` : `<td data-m="meta">${x.due}</td>`}<td class="is-num" data-m="end">${money(x)}</td><td data-m="status">${K.st[x.st]}</td></tr>`).join('')}</tbody></table></div>${more ? `<div class="more">${more}</div>` : ''}`;
 }
 const formCo = () => (ALL() ? (drafts[app.form] ? app.form : '') : drafts[app.co] ? app.co : '');
 function formHtml(id) {
@@ -206,7 +211,10 @@ function draw() {
   $('.pg').innerHTML = record() ? recordPage() : app.page === 'home' ? homePage() : app.page === 'payroll' ? payrollPage() : listPage(app.page);
   document.title = `${record() ? app.rec.no : PAGES[app.page][0]}, ${named(app.co)}`; keep();
 }
-const keep = () => { try { history.replaceState(null, '', address(app.co)); } catch { /* a frame without its own address */ } };
+/* Another company, page or record is a step the browser's Back can undo. Filter, search and sorting only change the address. */
+let used = false; for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { used = true; }, { capture: true, once: true });
+const spot = (search) => { const p = new URLSearchParams(search); return ['c', 'page', 'open', 'of'].map((k) => p.get(k)).join(); };
+const keep = () => { const to = address(app.co); try { history[used && spot(to) !== spot(location.search) ? 'pushState' : 'replaceState'](null, '', to); } catch { /* a frame without its own address */ } };
 const rows = () => { $('#rows').innerHTML = rowsHtml(app.page); menus(); keep(); };
 const scroller = () => ($('#sw-side').offsetParent ? $('.body') : document.scrollingElement);
 const head = () => $('.pg h1').focus({ preventScroll: true });
@@ -227,12 +235,14 @@ function page(p, hot) { clean(); if (hot) app.show[p] = KIND[p].hot; if (p !== a
 function begin(id) { drafts[id] ??= { who: '', sum: '' }; app.form = id; app.fresh = ''; draw(); scroller().scrollTop = 0; $('#d-who').focus(); }
 function which(change = '') { const d = $('#which'); d.dataset.was = change; $('#which-list').innerHTML = mine.filter((id) => !failed.has(id)).map((id) => `<li><button class="ui-list__row" type="button" data-for="${id}">${face(id, 'md')}${two(id).replace('ui-two', 'ui-two ui-two--wrap ui-list__main')}<span class="ui-list__end">${id === change ? '<span class="ui-muted">Now</span>' : typed(id) ? '<span class="ui-muted">Draft waiting</span>' : ''}${ui.icon('chevron-right', 'sm')}</span></button></li>`).join(''); ui.open('which', $(change ? '[data-change]' : '[data-new]')); }
 
+/* The second press of a double press would land on the page and take the cursor out of the new form */
+let chosen = -1000; for (const type of ['mousedown', 'click']) addEventListener(type, (e) => { if (e.detail > 1 && performance.now() - chosen < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
 const from = () => ($('#sw-side').offsetParent ? $('#sw-side') : $('#sw-bar'));
 document.addEventListener('click', (e) => {
   const hit = (s) => e.target.closest(s); let t;
   if ((t = hit('#companies [data-co]'))) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (t.dataset.co === app.co) from().focus({ focusVisible: false }); else scope(t.dataset.co); return; }
   if ((t = hit('[data-page]'))) { e.preventDefault(); $('dialog[open]')?.close(); return page(t.dataset.page, 'hot' in t.dataset); }
-  if ((t = hit('[data-for]'))) { const id = t.dataset.for, old = $("#which").dataset.was; ui.close('which'); if (old && old !== id && !typed(id)) { drafts[id] = drafts[old]; delete drafts[old]; } return setTimeout(() => begin(id)); }
+  if ((t = hit('[data-for]'))) { const id = t.dataset.for, old = $("#which").dataset.was; ui.close('which'); if (old && old !== id && !typed(id)) { drafts[id] = drafts[old]; delete drafts[old]; } chosen = performance.now(); return setTimeout(() => begin(id)); }
   if (hit('[data-new]')) return ALL() ? which() : begin(app.co);
   if (hit('[data-change]')) return which(formCo());
   if (hit('[data-drop]')) { const id = formCo(), d = drafts[id], had = typed(id); delete drafts[id]; draw(); $('[data-new]').focus(); if (had) ui.toast('Draft discarded', { action: 'Undo', onAction() { drafts[id] = d; begin(id); } }); return; }
@@ -264,10 +274,23 @@ document.addEventListener('submit', (e) => {
 });
 
 /* ---- an address opens the same view again ---- */
-if (PAGES[q.get('page')]) app.page = q.get('page');
-if (mine.includes(q.get('c')) && !CO[q.get('c')].no?.includes(app.page)) app.co = q.get('c');
-if (KIND[app.page]) { if (KIND[app.page].show.some((x) => x[0] === q.get('show'))) app.show[app.page] = q.get('show'); app.q = q.get('q') || ''; const so = q.get('sort') || ''; if (SORT[so.replace('-', '')]) { app.sort = so.replace('-', ''); app.down = so[0] === '-' && !!app.sort; } const [co, no] = (q.get('open') || '').split('/'); if (mine.includes(co) && (ALL() || co === app.co)) app.rec = { co, no }; }
-if (ALL() && app.page === 'payroll' && mine.includes(q.get('of')) && !CO[q.get('of')].no) app.of = q.get('of');
+function read(q) {
+  Object.assign(app, { co: 'all', page: PAGES[q.get('page')] ? q.get('page') : 'invoices', rec: null, of: '', fresh: '', q: '', sort: '', down: false });
+  if (mine.includes(q.get('c')) && !CO[q.get('c')].no?.includes(app.page)) app.co = q.get('c');
+  const K = KIND[app.page];
+  if (K) {
+    app.show[app.page] = K.show.some((x) => x[0] === q.get('show')) ? q.get('show') : 'all'; app.q = q.get('q') || '';
+    const so = q.get('sort') || '', key = so.replace('-', ''); if (SORT[key]) { app.sort = key; app.down = so[0] === '-' && !!key; }
+    const [co, no] = (q.get('open') || '').split('/'); if (mine.includes(co) && (ALL() || co === app.co)) app.rec = { co, no };
+  }
+  if (ALL() && app.page === 'payroll' && mine.includes(q.get('of')) && !CO[q.get('of')].no) app.of = q.get('of');
+}
+read(q);
+addEventListener('popstate', () => {
+  const r = app.rec; $$('dialog[open]').forEach((d) => d.close()); clean(); read(new URLSearchParams(location.search)); draw();
+  const row = r && !app.rec && $(`[data-rec="${r.co}/${r.no}"] .nm`); scroller().scrollTop = row ? place : 0;
+  if (row) row.focus({ preventScroll: true, focusVisible: false }); else head();
+});
 draw();
 document.addEventListener('ui:state', () => setTimeout(() => {
   $$('dialog[open]').forEach((d) => d.close()); if (q.get('c')) return;
@@ -281,6 +304,12 @@ document.addEventListener('ui:state', () => setTimeout(() => {
   if (ui.state === 'two-currencies') { mine.push('queenstown'); app.show.invoices = 'late'; app.sort = 'sum'; draw(); }
   if (ui.state === 'not-loaded') { failed.add('hotel'); draw(); }
 }));
+/* On a phone the menu is a sheet: a press on the dimmed page closes it and does nothing else */
+let dimmed = false;
+for (const type of ['pointerdown', 'mousedown', 'click']) document.addEventListener(type, (e) => {
+  if (type === 'pointerdown') dimmed = matchMedia('(max-width: 640px)').matches && !!document.querySelector('.ui-menu--sheet:popover-open') && !e.target.closest('.ui-menu--sheet');
+  else if (dimmed && e.detail) { e.preventDefault(); if (type === 'click') { dimmed = false; e.stopPropagation(); } }
+}, true);
 </script>
 </body>
 </html>

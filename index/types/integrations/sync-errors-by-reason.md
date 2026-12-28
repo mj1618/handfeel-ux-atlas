@@ -4,7 +4,7 @@
 Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff.
 - Avoid when: Developers need the raw messages, or failures are so rare that one message each is enough.
@@ -91,3 +91,11 @@ Boxes stand below each other. The field and the button are full width. Each orde
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+
+## Tested by agents, not by people
+
+- Feel: Nine failures read like four short questions, and each answer clears a group.
+- Reached 4 of 12 goals, 1.5 presses on average, ease 2.9 of 7
+- Easy: Sending five orders with one choice; Seeing which cause needs nobody
+- Hard: Telling two near-identical customers apart, although the last invoice helps; The small cross for leaving out has a name only on hover
+- Verdict: ship

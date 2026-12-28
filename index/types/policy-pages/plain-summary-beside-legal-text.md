@@ -53,7 +53,7 @@ Rebuild it with the product's own components.
 
 - Tab goes through a section in reading order: summary links, then clause numbers
 - Enter on a clause number in the summary: focus moves to the clause
-- Go to section: arrow keys, first letter, Enter, Escape
+- Go to section: arrow keys, the number of the section or the first letter of its name, Enter, Escape
 
 ## On a phone
 
@@ -89,8 +89,8 @@ One column. In each section: heading, box with the summary, then the clauses in 
 
 ## Tested by agents, not by people
 
-- Feel: Reassuring: the easy sentence and the exact one sit side by side, so nothing has to be taken on trust.
-- Reached 8 of 8 goals, 2 presses on average, ease 5.5 of 7
-- Easy: The answer in everyday words for every section; A number after the sentence tints the clause beside it
-- Hard: No contents in view and no find field; On a phone each section is read twice, so the page is long
+- Feel: Reassuring: the easy sentence and the exact one side by side, so nothing has to be taken on trust.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.2 of 7
+- Easy: The clearest answer to the hard question of all five; A number after the sentence tints the clause beside it
+- Hard: No contents in view and no find field: each jump goes through the menu; On a phone each section is read twice, so the page is long
 - Verdict: ship

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAuth connection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.page { max-width: 688px; }
+.pair { display: flex; align-items: center; gap: 12px; color: var(--text-muted); }
+.may { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; } .may h2 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; } .may ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .may li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .may .ui-icon { margin-top: 0; }
+.lead { color: var(--text-muted); margin-top: 4px; }
+.accs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .accs > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .accs .ui-two { flex: 1 1 200px; } .accs .ui-select { flex: 0 1 260px; }
+.waiting { display: flex; gap: 12px; align-items: center; }
+.pick { border: 0; margin: 0; padding: 0; min-width: 0; } .pick legend { padding: 0; font-weight: var(--fw-strong); margin-bottom: 8px; } .pick .ui-choice { width: 100%; padding: 12px 0; border-top: 1px solid var(--line); } .pick .ui-choice:last-of-type { border-bottom: 1px solid var(--line); } .pick .ui-choice__text { flex: 1; min-width: 0; } .pick .ui-num { margin-left: auto; }
+.bank { width: 100%; font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+@media (max-width: 640px) { .may { grid-template-columns: minmax(0, 1fr); } .acts > .ui-btn { flex: 1 1 100%; } .accs .ui-select { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="flow ui-stack ui-stack--lg">
+    <ol class="ui-steps" id="steps"></ol>
+    <div class="ui-stack ui-stack--lg" id="view"></div>
+  </div>
+</main>
+
+<dialog class="ui-dialog win" id="win" data-ui-strict aria-label="Kestrel Bank, in its own window">
+  <div class="win__bar"><i data-ui-icon="lock sm"></i><span>secure.kestrelbank.example</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the window"><i data-ui-icon="x"></i></button></div>
+  <form class="win__body" id="bank" novalidate>
+    <div class="win__who"><b>Kestrel Bank</b><span class="ui-small ui-muted">Signed in as Isobel Tan</span></div>
+    <div><h2 tabindex="-1" autofocus>Share accounts with Bramble Books?</h2><p class="lead">It can see balances and transactions of the accounts you tick, until <span data-until></span>. It cannot move money.</p></div>
+    <fieldset class="pick" id="pick"><legend>Accounts to share</legend></fieldset>
+    <p class="ui-error" id="pick-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Tick at least one account, or choose Don’t allow.</span></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary">Allow access</button><button class="ui-btn" type="button" id="deny">Don’t allow</button></div>
+  </form>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (letters, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${letters}</span>`;
+const BANKS = [['KB', 'Kestrel Bank', 'kestrelbank.example'], ['CF', 'Coastal & Farmers', 'coastalfarmers.example'], ['HM', 'Harbour Mutual', 'harbourmutual.example'], ['NB', 'Northgate Bank', 'northgate.example'], ['OC', 'Outer Counties Credit Union', 'outercounties.example'], ['PB', 'Pinnacle Business Bank', 'pinnaclebusiness.example'], ['TS', 'Tidewater Savings', 'tidewater.example'], ['WR', 'Westridge', 'westridge.example']];
+const ACCOUNTS = [{ id: 'ev', name: 'Business Everyday', no: 'ending 4471', sum: 48210.66, gap: 9, lines: 87, all: 399 }, { id: 'tx', name: 'Tax Savings', no: 'ending 8830', sum: 12904.1, gap: 0, lines: 4, all: 19 }, { id: 'jo', name: 'I and R Tan, joint', no: 'ending 2095', sum: 3318.75, gap: 3, lines: 41, all: 260 }];
+const UNTIL = '28 December 2027';
+let view = '', bank = BANKS[0], shared = [], renewing = false, from = 'dec', q = '', run = 0;
+const h1 = (t) => `<h1 class="ui-title" tabindex="-1">${t}</h1>`;
+const btn = (act, words, kind = '') => `<button class="ui-btn${kind && ` ui-btn--${kind}`}" data-act="${act}">${words}</button>`;
+const other = () => `<ul class="accs"><li><span class="ui-two ui-two--wrap"><span>Type in the account number</span><small>We send 1 cent to prove it is yours. Takes up to 2 working days</small></span>${btn('deposit', 'Use account number')}</li><li><span class="ui-two ui-two--wrap"><span>Upload a statement</span><small>CSV, OFX or PDF. You do this again each month</small></span>${btn('upload', 'Upload statement')}</li></ul>`;
+
+const came = (a) => ({ dec: a.lines, jul: a.all, gap: a.gap })[from] ?? 0;
+const VIEWS = {
+  choose: () => `<div>${h1('Choose your bank')}<p class="lead">Transactions then arrive in Bramble Books every morning.</p></div>
+    <div class="ui-field"><label class="ui-label" for="q">Bank name</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" value="${esc(q)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><p class="ui-sr" role="status" id="n"></p><div id="banks"></div>`,
+  consent: () => `<div class="pair">${mark('BB', 'lg')}${icon('arrow-left')}${mark(bank[0], 'lg')}</div><div>${h1(`Connect ${esc(bank[1])}`)}<p class="lead">You sign in at ${esc(bank[1])} and pick the accounts to share there.</p></div>
+    <div class="may"><section><h2>Bramble Books can</h2><ul><li>${icon('check')}See account names and balances</li><li>${icon('check')}See transactions, up to 2 years back</li></ul></section><section><h2>Bramble Books cannot</h2><ul><li>${icon('x')}Move money or pay anybody</li><li>${icon('x')}See your bank password</li></ul></section></div>
+    <p>Access lasts 12 months, until ${UNTIL}. We remind you before it ends, and you can stop it any day.</p>
+    <div class="acts"><button class="ui-btn ui-btn--primary" data-act="go">Continue to ${esc(bank[1])}${icon('external', 'sm')}</button>${btn('banks', 'Choose another bank')}</div>`,
+  away: () => `<div>${h1(`Finish at ${esc(bank[1])}`)}<p class="lead">It is open in another window. This page moves on by itself when you are done there.</p></div><p class="waiting"><span class="ui-spinner" role="img" aria-label="Waiting"></span>Waiting for ${esc(bank[1])}</p><div class="acts">${btn('go', 'Show the window')}${btn('cancel', 'Cancel')}</div>`,
+  closed: () => `<div>${h1('The bank window was closed')}<p class="lead">Nothing is connected yet, and nothing was shared.</p></div><div class="acts">${btn('go', `Open ${esc(bank[1])} again`, 'primary')}${btn('banks', 'Choose another bank')}</div>`,
+  refused: () => `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You did not allow access at ${esc(bank[1])}</p><p>Nothing was connected or shared. You can go back and share fewer accounts, or bring in transactions another way.</p></div></div><div class="acts">${btn('go', `Try ${esc(bank[1])} again`, 'primary')}</div><section class="ui-stack"><h2 class="ui-heading">Without a connection</h2>${other()}</section>`,
+  accounts: () => `<div>${h1(`${shared.length} ${shared.length === 1 ? 'account' : 'accounts'} shared by ${esc(bank[1])}`)}<p class="lead">Say where each one goes in your books.</p></div>
+    <ul class="accs">${shared.map((a) => `<li><span class="ui-two"><span>${esc(a.name)}</span><small class="ui-num">${a.no}, ${ui.money(a.sum)}</small></span><span class="ui-select"><select aria-label="${esc(a.name)} goes to">${a.id === 'ev' ? '<option>Everyday account in your books</option><option>A new account</option>' : '<option>A new account</option><option>Everyday account in your books</option>'}</select></span></li>`).join('')}</ul>
+    <div class="ui-field"><label class="ui-label" for="from">Bring in transactions from</label><span class="ui-select"><select id="from"><option value="dec">1 December 2026, where your last statement ended</option><option value="jul">1 July 2026, start of the financial year</option><option value="now">Today, only new ones</option></select></span><p class="ui-help" id="from-h" role="status"></p></div>
+    <div class="acts">${btn('import', '<span id="imp"></span>', 'primary')}${btn('go', 'Change accounts')}</div>`,
+  connected: () => `<div class="ui-row" style="gap:12px">${mark(bank[0], 'lg')}<div style="flex:1;min-width:0">${h1(esc(bank[1]))}<p class="lead" style="margin:0">Connected. Updates every morning at 6.</p></div></div>
+    <ul class="accs">${shared.map((a) => `<li><span class="ui-two"><span>${esc(a.name)}</span><small>${a.no}</small></span><span class="ui-num">${came(a) ? `${came(a)} transactions, just now` : 'No new transactions'}</span></li>`).join('')}</ul>
+    <p>Access ends on ${UNTIL}. We email you two weeks before.</p><div class="acts">${btn('match', 'Match transactions', 'primary')}${btn('go', 'Change accounts')}${btn('stop', 'Disconnect', 'danger-quiet')}</div>`,
+  ended: () => `<div class="ui-row" style="gap:12px">${mark('KB', 'lg')}<div style="flex:1;min-width:0">${h1('Kestrel Bank')}<p class="lead" style="margin:0">Last updated Wednesday 23 December, 6:00 am</p></div></div>
+    <div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Access ended on 23 December</p><p>Banks end it every 12 months, so that you decide again. The transactions since then come in as soon as you renew.</p></div></div>
+    <ul class="accs">${shared.map((a) => `<li><span class="ui-two"><span>${esc(a.name)}</span><small>${a.no}</small></span><span class="ui-muted">5 days missing</span></li>`).join('')}</ul>
+    <div class="acts"><button class="ui-btn ui-btn--primary" data-act="go">Renew at Kestrel Bank${icon('external', 'sm')}</button>${btn('upload', 'Upload a statement instead')}</div>` };
+const STEP = { choose: 0, consent: 1, away: 1, closed: 1, refused: 1, accounts: 2 };
+function show(v, focus = true) {
+  view = v; const at = STEP[v]; $('steps').hidden = at == null; $('steps').innerHTML = ['Bank', 'Allow access', 'Accounts'].map((w, i) => `<li${i < at ? ' class="is-done"' : i === at ? ' aria-current="step"' : ''}>${w}</li>`).join('');
+  $('view').innerHTML = VIEWS[v](); ui.enhance($('view')); if (v === 'choose') list(); if (v === 'accounts') { if (from === 'gap') from = 'now'; $('from').value = from; count(); }
+  if (focus) land($('view'));
+}
+function list() {
+  const hit = BANKS.filter((b) => ui.matches(b[1], q)); $('n').textContent = q ? `${hit.length} found` : '';
+  $('banks').innerHTML = hit.length ? `<ul class="ui-list ui-list--flush">${hit.map((b) => `<li><button class="bank ui-list__row ui-list__row--link" data-bank="${BANKS.indexOf(b)}">${mark(b[0])}<span class="ui-two"><span>${ui.mark(b[1], q)}</span><small>${b[2]}</small></span><span class="ui-list__end">${icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul>` : `<div class="ui-stack"><p><b>We cannot connect to “${esc(q)}” yet.</b> There are two other ways to bring in transactions.</p>${other()}</div>`;
+}
+function count() { const n = shared.reduce((s, a) => s + came(a), 0); $('imp').textContent = n ? `Bring in ${n} transactions` : 'Connect'; $('from-h').textContent = from === 'jul' ? 'You uploaded statements up to 30 November. We leave out transactions that are in your books already.' : from === 'dec' ? 'You uploaded statements up to 30 November, so nothing comes in twice.' : 'Transactions between 1 and 28 December will be missing.'; }
+
+/* the bank, in its own window */
+let answered = false;
+function openBank(by) {
+  answered = false; if (!renewing && view !== 'accounts' && view !== 'connected') show('away', false);
+  $('pick-e').hidden = true; $('pick').querySelectorAll('label').forEach((l) => l.remove());
+  $('pick').insertAdjacentHTML('beforeend', ACCOUNTS.map((a) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${a.id}" ${shared.includes(a) ? 'checked' : ''}><span class="ui-choice__text"><span>${esc(a.name)}</span><span class="ui-small ui-muted">${a.no}</span></span><span class="ui-num">${ui.money(a.sum)}</span></label>`).join(''));
+  ui.open('win', by);
+}
+$('pick').addEventListener('change', () => { $('pick-e').hidden = true; });
+$('bank').onsubmit = (e) => { e.preventDefault(); const on = [...$('pick').querySelectorAll(':checked')].map((x) => x.value); if (!on.length) { $('pick-e').hidden = false; $('pick').querySelector('input').focus(); return; } answered = true; shared = ACCOUNTS.filter((a) => on.includes(a.id)); ui.close('win'); const r = renewing; renewing = false; if (r) from = 'gap'; show(r ? 'connected' : 'accounts'); if (r) ui.toast('Renewed. The 5 missing days are in'); };
+$('deny').onclick = () => { answered = true; const keep = view === 'connected' || view === 'ended'; ui.close('win'); if (keep) ui.toast('Nothing was changed'); else { shared = []; show('refused'); } };
+$('win').addEventListener('close', () => { if (!answered && view === 'away') show('closed'); });
+document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim(); list(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'from') { from = e.target.value; count(); } });
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.bank) { bank = BANKS[+t.dataset.bank]; $('win').querySelector('.win__bar span').textContent = `secure.${bank[2]}`; $('win').querySelector('.win__who b').textContent = bank[1]; $('win').setAttribute('aria-label', `${bank[1]}, in its own window`); show('consent'); }
+  const a = t.dataset.act; if (!a) return;
+  if (a === 'go') { renewing = view === 'ended'; openBank(t); }
+  if (a === 'banks') { q = ''; show('choose'); }
+  if (a === 'cancel') show('consent');
+  if (a === 'deposit') ui.toast('This opens the check with 1 cent'); if (a === 'upload') ui.toast('This opens the statement upload'); if (a === 'match') ui.toast('This opens bank matching');
+  if (a === 'import') { const mine = run; t.setAttribute('aria-busy', 'true'); await wait(1200); if (mine === run) show('connected'); }
+  if (a === 'stop') { const was = shared; shared = []; q = ''; show('choose'); ui.toast(`${bank[1]} disconnected. Your transactions stay`, { action: 'Undo', ms: 10000, onAction() { shared = was; show('connected'); } }); }
+});
+document.addEventListener('ui:state', (e) => {
+  run++; answered = true; if ($('win').open) ui.close('win'); const s = e.detail.state, two = ACCOUNTS.slice(0, 2); bank = BANKS[0]; from = 'dec'; renewing = false; q = s === 'not-listed' ? 'Greenline' : '';
+  shared = ['choose-accounts', 'connected', 'access-ended'].includes(s) ? two : []; document.querySelectorAll('[data-until]').forEach((x) => { x.textContent = UNTIL; });
+  show({ 'choose-bank': 'choose', 'not-listed': 'choose', 'bank-window': 'consent', 'choose-accounts': 'accounts', connected: 'connected', refused: 'refused', 'access-ended': 'ended' }[s] ?? 'consent', false);
+  if (s === 'bank-window') queueMicrotask(() => openBank());
+});
+</script>
+</body>
+</html>

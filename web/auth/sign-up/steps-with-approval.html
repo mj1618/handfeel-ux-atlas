@@ -133,7 +133,7 @@
   document.querySelectorAll('[name=pay]').forEach((r) => r.addEventListener('change', () => { keep(); saveNote(); }));
   const forms = [...document.querySelectorAll('form.step')];
   function err(f, text, field = id(f)) { const e = id(`${f}-e`), h = id(`${f}-h`); e.hidden = !text; if (text) e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; if (field) { if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid'); } if (h) h.hidden = !!text; return !text; }
-  const STORE = 'plainbook-application', asked = new URLSearchParams(location.search).get('state');
+  const STORE = 'plainbook-application', named = new URLSearchParams(location.search).get('state'), asked = named === 'step' ? null : named; // step: the empty first part, as without a name
   const saveNote = () => { const any = data.full || data.mail || reached; id('saved').textContent = any ? 'Saved' : ''; if (!asked) try { sessionStorage.setItem(STORE, JSON.stringify({ data, at, reached, born: ['dd', 'mm', 'yy'].map((k) => id(k).value) })); } catch { /* private window */ } };
 
   /* ---- steps ---- */
@@ -225,7 +225,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const s = asked, fill = (born) => { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) id(k).value = data[k]; ['dd', 'mm', 'yy'].forEach((k, i) => { id(k).value = born[i]; }); id('later').checked = data.later; $(`[name=pay][value=${data.pay ?? 'one'}]`).checked = true; if (data.proof) { $(`[value=${data.proof}]`).checked = true; nest(); } if (data.file) take({ name: data.file, size: 1840000 }, id('filebox'), id('drop'), 'proof', (n) => { data.file = n; }); document.activeElement?.blur?.(); };
     if (s) { Object.assign(data, { full: 'Emma Walsh', mail: 'emma.walsh@brightside.example', dob: '14 March 1991', proof: 'paper', file: 'licence.jpg', who: 'Brightside Studio', rel: 'Company', tel: '0491 570 156', med: 'Websites and photos for small businesses' }); fill([14, 3, 1991]); }
-    let old; if (!s) try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
+    let old; if (!s && (!named || performance.getEntriesByType('navigation')[0]?.type === 'reload')) try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
     if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; have(); at = old.at; go(old.at, false); if (old.sent) after(old.sent, false); return; }
     go(0, false);
     if (s === 'check') { at = 3; go(3, false); } if (['in-review', 'more-needed', 'waiting-list', 'approved'].includes(s)) after(s, false);

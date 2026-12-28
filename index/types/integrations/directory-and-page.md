@@ -4,7 +4,7 @@
 Browse or search apps, read what each may read and change, then connect.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with more than about ten partners, where people come with a job and not a name.
 - Avoid when: There are three or four connections: put them on the status list with a Connect button each.
@@ -89,5 +89,15 @@ Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. 
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 - Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.
+
+## Tested by agents, not by people
+
+- Feel: Like a good shop page: found by the job, the rights in plain words, and nothing sent before the last button.
+- Reached 8 of 12 goals, 1.8 presses on average, ease 4.3 of 7
+- Easy: Finding couriers by typing "parcel"; Seeing exactly what an app reads and changes
+- Hard: Thirty similar cards say little without a search word; What waits elsewhere is only seen app by app
+- Still open: Guide, privacy and the test label only show a message in the demo
+- Verdict: ship

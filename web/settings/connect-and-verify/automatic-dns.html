@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic DNS setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 904px; margin-inline: auto; width: 100%; }
+.page h1 { margin: 0; overflow-wrap: anywhere; } .page [tabindex="-1"]:focus { outline: none; }
+p { margin: 0; text-wrap: pretty; }
+.mark { background: var(--surface-2); color: var(--text); }
+.val { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 36px; padding: 6px 4px 6px 12px; background: var(--surface-2); border-radius: var(--r-md); }
+.val code, .was { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+:is(.val code, .was) { padding: 0; background: none; border: 0; }
+.val .ui-btn { flex: none; margin-block: -4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the other site, in a window of its own */
+.win { overflow: hidden; } .win__bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .win__bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.win__body { padding: 20px 24px 24px; display: grid; gap: 20px; overflow-y: auto; } .win__body > * { min-width: 0; } .win__who { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .win__who b { font-size: var(--fs-16); }
+.win h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .win h2:focus { outline: none; }
+@media (max-width: 640px) { .win__body { padding: 16px; } .val { min-height: 44px; } .acts > .ui-btn { min-height: 44px; } }
+.page p .ui-link { display: inline-block; padding-block: 2px; } .page summary { min-height: 24px; align-content: center; }
+.page { max-width: 784px; }
+.lead { color: var(--text-muted); margin-top: 4px; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+.plan { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .plan > li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; } .plan b { font-weight: var(--fw-medium); } .plan p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.lines { grid-column: 2 / -1; display: grid; gap: 4px; margin-top: 4px; } .lines code { display: block; padding: 6px 12px; background: var(--surface-2); border: 0; border-radius: var(--r-sm); font: var(--fs-13)/20px var(--font-mono); overflow-wrap: anywhere; } .lines mark { background: color-mix(in oklab, var(--good) 22%, var(--surface)); color: inherit; border-radius: 2px; }
+.keep { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
+.other { padding-top: 16px; border-top: 1px solid var(--line); }
+.ask { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ask li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; } .ask code { background: none; padding: 0; border: 0; overflow-wrap: anywhere; font: var(--fs-13)/20px var(--font-mono); }
+@media (max-width: 640px) { .plan > li { grid-template-columns: minmax(0, 1fr) auto; } .plan > li > :first-child { grid-column: 1 / -1; } .lines { grid-column: 1 / -1; } .acts > .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><div class="flow ui-stack ui-stack--lg" id="view"></div></main>
+
+<dialog class="ui-dialog win" id="win" data-ui-strict aria-label="Portside Domains, in its own window">
+  <div class="win__bar"><i data-ui-icon="lock sm"></i><span>portside.example/connect</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the window"><i data-ui-icon="x"></i></button></div>
+  <div class="win__body">
+    <div class="win__who"><b>Portside Domains</b><span class="ui-small ui-muted">Signed in as Isobel Tan</span></div>
+    <div><h2 tabindex="-1" autofocus>Let Bramble Books change your DNS?</h2><p class="lead">Once, for <b>larkfieldsupplies.example</b>. It gets no further access.</p></div>
+    <ul class="ask" id="ask"></ul>
+    <div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Make 3 changes</button><button class="ui-btn" id="no">Cancel</button></div>
+  </div>
+</dialog>
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier, sets up its accounting in Bramble Books.
+   Its domain is managed at Portside Domains and its account is at Kestrel Bank. It is Monday 28 December, 2:40 pm. All names are invented.
+   What happens "elsewhere" is a dialog here, so that it can be tried. In a product it is another site in its own window. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const DOMAIN = 'larkfieldsupplies.example';
+const soft = (html) => html.replace(/\./g, '.<wbr>'); /* long names break after a dot */
+const land = (box) => { const t = box.querySelector('h1, .ui-alert__title'); t.tabIndex = -1; t.focus(); }; /* after a step the focus lands on the new title, never on a button that does something */
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (letters, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${letters}</span>`;
+const OURS = 'include:_spf.bramblebooks.example';
+const PLAN = [
+  { id: 'own', do: 'Add', title: 'Proves the domain is yours', type: 'TXT', name: '@', value: 'bramble-verify=8f41c07e2b' },
+  { id: 'dkim', do: 'Add', title: 'Signs your emails', type: 'CNAME', name: 'bb1._domainkey', value: 'bb1.dkim.bramblebooks.example' },
+  { id: 'spf', do: 'Change', title: 'Lets us send for you, next to Portside mail', type: 'TXT', name: '@', old: 'v=spf1 include:mail.portside.example ~all', value: `v=spf1 include:mail.portside.example ${OURS} ~all` }];
+let dom = DOMAIN, found = new Set(), view = '', run = 0, answered = true, lines = false;
+const h1 = (t) => `<h1 class="ui-title" tabindex="-1">${t}</h1>`;
+const btn = (act, words, kind = '') => `<button class="ui-btn${kind && ` ui-btn--${kind}`}" data-act="${act}">${words}</button>`;
+const record = (r) => `${r.type}  ${r.name}  `, rows = (r) => `<div class="lines">${r.old ? `<span class="ui-small ui-muted">Now</span><code>${esc(r.old)}</code><span class="ui-small ui-muted">After</span>` : ''}<code>${r.old ? '' : esc(record(r))}${esc(r.value).replace(r.old ? OURS : '\0', `<mark>${OURS}</mark>`)}</code></div>`;
+const manual = '<div class="other"><p class="ui-small ui-muted">Rather do it yourself? <button class="ui-link" data-act="manual">Show the records to copy</button> or <button class="ui-link" data-act="send">send them to somebody</button>.</p></div>';
+const plan = (state) => `<ul class="plan">${PLAN.map((r) => `<li>${state ? `<span class="ui-status ${found.has(r.id) ? 'ui-status--done' : 'ui-status--part'}">${found.has(r.id) ? 'Found' : 'Waiting'}</span>` : `<span>${r.do}</span>`}<div><b>${r.title}</b></div><span></span>${lines && !state ? rows(r) : ''}</li>`).join('')}</ul>`;
+const VIEWS = {
+  enter: () => `<div>${h1('Send invoices from your own domain')}<p class="lead">Customers then see your name as the sender, not ours.</p></div>
+    <form class="ui-stack ui-stack--lg" id="f" novalidate style="max-width:440px"><div class="ui-field"><label class="ui-label" for="d">Your domain</label><input class="ui-input" id="d" autocomplete="off" autocapitalize="none" spellcheck="false" value="" aria-describedby="d-h d-e"><p class="ui-help" id="d-h">The part after the @ in your email, such as larkfieldsupplies.example</p><p class="ui-error" id="d-e" hidden>${icon('alert', 'sm')}<span>Write only the domain, such as larkfieldsupplies.example</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Continue</button></div></form>`,
+  plan: () => `<div>${h1('Portside Domains can set this up for you')}<p class="lead"><b>${esc(dom)}</b> is managed there. Sign in, say yes to these 3 changes, and you are done. Nothing to copy.</p></div>
+    <div class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>What will change</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="lines" aria-expanded="${lines}">${lines ? 'Hide the records' : 'Show the records'}</button></div>${plan(false)}</div>
+    <p class="keep">${icon('shield')}<span>Your website and the mail you receive stay as they are.</span></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary" data-act="go">Set up at Portside Domains${icon('external', 'sm')}</button>${btn('other', 'Another domain')}</div>${manual}`,
+  away: () => `<div>${h1('Say yes at Portside Domains')}<p class="lead">It is open in another window. This page moves on by itself.</p></div><p class="ui-row" style="gap:12px"><span class="ui-spinner" role="img" aria-label="Waiting"></span>Waiting for Portside Domains</p><div class="acts">${btn('go', 'Show the window')}${btn('stop', 'Cancel')}</div>`,
+  refused: () => `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing was changed at Portside Domains</p><p>You cancelled there or closed the window. Invoices keep coming from larkfield@bramblebooks.example.</p></div></div><div class="acts">${btn('go', 'Try again', 'primary')}${btn('manual', 'Show the records to copy')}</div>`,
+  checking: () => `<div>${h1('Portside Domains made the changes')}<p class="lead" role="status">${found.size} of 3 can be seen from here. The rest mostly shows within minutes, sometimes after a few hours. You can leave this page: we email you.</p></div>${plan(true)}<div class="acts">${btn('check', 'Check again')}</div>`,
+  done: () => `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(dom)} is ready</p><p>Your invoices now come from accounts@${esc(dom)}.</p></div></div>${plan(true)}<p class="ui-small ui-muted">Leave these records at Portside Domains. We look at them once a day and tell you if one goes missing.</p><div class="acts">${btn('test', 'Send me a test invoice', 'primary')}${btn('other', 'Another domain')}</div>`,
+  manual: () => `<div>${h1(`${esc(dom)} has to be set up by hand`)}<p class="lead">It is managed at Oldfield Hosting, which does not let other services make changes. There are 3 records to add. It takes about 10 minutes.</p></div><div class="acts">${btn('manual', 'Show the records to copy', 'primary')}${btn('send', 'Send them to somebody')}${btn('other', 'Another domain')}</div>` };
+function show(v, focus = true) { view = v; $('view').innerHTML = VIEWS[v](); if (focus) land($('view')); }
+$('ask').innerHTML = PLAN.map((r) => `<li><span>${r.do}</span><span><b>${r.type}</b> ${esc(r.name)}<br><code>${soft(esc(r.value))}</code></span></li>`).join('');
+const go = (by) => { answered = false; show('away', false); ui.open('win', by); };
+async function arrive() { const mine = run; for (const r of PLAN.slice(1)) { await wait(1600); if (mine !== run || view !== 'checking') return; found.add(r.id); if (found.size === 3) { show('done'); ui.say('All 3 changes found'); } else show('checking', false); } }
+$('yes').onclick = async () => { const b = $('yes'), mine = run; b.setAttribute('aria-busy', 'true'); await wait(700); b.removeAttribute('aria-busy'); if (mine !== run || !$('win').open) return; answered = true; ui.close('win'); found = new Set(['own']); show('checking'); arrive(); };
+$('no').onclick = () => ui.close('win');
+$('win').addEventListener('close', () => { if (!answered) { answered = true; show('refused'); } });
+document.addEventListener('submit', async (e) => {
+  e.preventDefault(); const v = $('d').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/^.*@/, '').replace(/\/.*$/, ''), ok = /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(v), mine = run;
+  $('d-e').hidden = ok; if (!ok) { $('d').setAttribute('aria-invalid', 'true'); $('d').focus(); return; } dom = v;
+  const b = e.target.querySelector('.ui-btn--primary'); b.setAttribute('aria-busy', 'true'); await wait(900); if (mine === run) show(v === DOMAIN ? 'plan' : 'manual');
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'd') { $('d-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act, mine = run;
+  if (a === 'lines') { lines = !lines; show('plan', false); document.querySelector('[data-act=lines]').focus(); }
+  if (a === 'go') go(t); if (a === 'stop') show('plan'); if (a === 'other') { show('enter', false); $('d').focus(); }
+  if (a === 'manual') ui.toast('This opens the records with copy buttons'); if (a === 'send') ui.toast('This opens “Send the steps to somebody”'); if (a === 'test') ui.toast('Test invoice sent to isobel@larkfieldsupplies.example');
+  if (a === 'check') { t.setAttribute('aria-busy', 'true'); await wait(800); if (mine !== run || view !== 'checking') return; PLAN.forEach((r) => found.add(r.id)); show('done'); }
+});
+document.addEventListener('ui:state', (e) => {
+  run++; answered = true; if ($('win').open) ui.close('win'); const s = e.detail.state; dom = s === 'by-hand' ? 'larkfieldtrade.example' : DOMAIN; lines = false; found = new Set(s === 'done' ? ['own', 'dkim', 'spf'] : ['own']);
+  show({ 'enter-domain': 'enter', cancelled: 'refused', checking: 'checking', done: 'done', 'by-hand': 'manual' }[s] ?? 'plan', false);
+  if (s === 'approve-there') queueMicrotask(() => go());
+});
+</script>
+</body>
+</html>

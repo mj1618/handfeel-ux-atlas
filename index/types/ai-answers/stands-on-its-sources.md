@@ -4,12 +4,12 @@
 Source names stand in the text. Press one to see the exact words it came from.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Policies, contracts, support, research, health: facts that people act on or pass on
 - Avoid when: Ideas, drafts and small talk, where there is nothing to prove
 - Gains: A statement is checked in one press, without leaving the answer; Shows contradictions, old sources and its own conclusions openly; Copied text keeps its proof
-- Costs: Marks in the text slow down reading; People trust an answer more just because it has sources, even unread ones; Needs exact passages, not only file names
+- Costs: Marks in the text slow down reading; People trust an answer more just because it has sources, even unread ones; Needs exact passages, not only file names; A pill on a figure proves the count, not what people said. For their own words another question is needed
 - Seen in: NotebookLM (hover shows the quote, press goes to the place in the source), AI Elements (source mark with a card and the quoted words), Dovetail (links to the exact quote)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/stands-on-its-sources.html (add `?state=sources-disagree`, `?state=one-old-source`, `?state=nothing-found`, `?state=answering`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/stands-on-its-sources-phone.jpg)
@@ -39,9 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The chosen words are marked strongly, other used words in the same source faintly
 - Older than 2 years: a clock on the pill and a line in the panel
 - Only one source, or an old one: a box under the answer says so and what to check
-- Nothing found: no answer from general knowledge. It says how many sources it read, gives the closest passage and offers “Add a source”
+- Nothing found: no answer from general knowledge. It says how many sources it read, gives the closest passage if there is one, and offers “Add a source”
 - Only sources that the person may open are read and listed
-- Stopped halfway: the text stays without pills, with the line that it has not been matched with its sources
+- Stopped halfway: the text stays without pills, with the line that it has not been matched with its sources, and “Carry on”. The pills come when it is complete
+- While it is written the view follows the text, until the person scrolls up
 
 ## States
 
@@ -49,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - All sources: used and not used
 - Sources disagree: both figures in a box
 - One old source: a warning under the answer
-- Nothing found: the closest passage and Add a source
+- Nothing found: what was read, the closest passage if there is one, and Add a source
 - Answering: “Reading 4 sources”
 
 ## Keyboard
@@ -93,3 +94,12 @@ One column. A pill opens a sheet from the bottom with the statement, the marked 
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
 - Alternative to [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 - Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+
+## Tested by agents, not by people
+
+- Feel: Slower to read than plain chat, but a doubt is settled in one press, at the marked words.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.7 of 7
+- Easy: The 31 against 12 conflict is in plain sight; “My conclusion” shows what no source says; Copied text keeps numbered sources
+- Hard: Five pills in one paragraph on a phone make the lines ragged; Several pills with the same name look alike until pressed
+- Still open: Source pills are 28 px high on a phone, under the 44 px guideline, because they stand inside the text
+- Verdict: ship

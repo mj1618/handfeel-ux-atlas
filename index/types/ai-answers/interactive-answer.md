@@ -4,12 +4,12 @@
 The answer is one sentence and a live table you can filter, sort and act on.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Assistants inside a product: orders, invoices, tickets, stock, bookings
 - Avoid when: The answer is an explanation or a text, or the figures are not in your own system
 - Gains: The next three questions are answered by pressing, not by asking; People act on the answer where they read it; A follow-up changes the table instead of writing everything again
-- Costs: Each kind of answer needs its own built component; The table scrolls away in a long chat; More to look at when one sentence was enough
+- Costs: Each kind of answer needs its own built component; The table scrolls away in a long chat; More to look at when one sentence was enough; The words of customers and older periods are not in the table
 - Seen in: Shopify Sidekick (charts from shop figures, report export), AI SDK (a component for each tool result)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/interactive-answer.html (add `?state=answering`, `?state=chosen`, `?state=none-left`, `?state=new-returns`, `?state=no-permission`, `?state=table-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-answers/previews/interactive-answer-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A card with a stronger line: title, period (This month, Last 7 days, Today) and Reason at the right
 3. Table: check box, product with an arrow, Returned, Of those sold (small bar and percent), Main reason with its number
 4. The first 5 rows; “Show all 10 products” below
-5. Foot: “As of 9:05 am today”, Export, Open in Returns. With rows chosen it becomes: “1 chosen. Customers cannot order a paused product.”, Clear, Pause sales
+5. Foot: “As of 9:05 am today”, Copy, Export, Open in Returns. With rows chosen it becomes: “1 chosen. Customers cannot order a paused product.”, Clear, Pause sales
 6. Question box: “Ask, or say “only the broken ones””
 
 ## Flow
@@ -29,13 +29,16 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press a period, a reason or a column head: table and sentence change at once
 3. Press a product: a line opens with all its reasons and “See all 26 returns”
 4. Tick products and press Pause sales. The row shows “Paused”, a toast says so with Undo
-5. Type “only the wrong size”: no new table. The one above changes, the page scrolls to it, and the chat says “Done. The table above now shows only “wrong size”. Undo”
+5. Type “only the wrong size”: no new table. The one above changes, and the chat says “Done. The table above now shows only “wrong size”. Undo”. If both do not fit on the screen, the page goes to the table and the same line comes as a toast with Undo
 
 ## Behaviour
 
 - The sentence is made from the same data and filters as the table, so they never disagree
 - Most returned first. Pressing a column again turns the order round
-- A follow-up that only filters, sorts or changes the period changes the open table. A new question makes a new answer with its own table; the old one goes on working
+- A follow-up that only filters, sorts or changes the period changes the open table. “Which product …?” sorts it and names the first row. A “why” question makes a new answer with its own table; the old one goes on working
+- What the table cannot show (what customers wrote, this week against last week) is answered in words below it
+- Copy takes the sentence and the rows in view as text, with the time they are from
+- Stopped before anything is written: “You stopped it here. Ask again”. Stopped later, the sentence and the table are shown at once
 - Undo in the chat puts back every filter as it was before that follow-up
 - The figures stay as they were when asked. If records come in later the foot says “2 more returns came in since 9:05 am” with Update; nothing changes by itself
 - Actions that can be undone happen at once with Undo; others ask first, with the same dialog as in the product
@@ -91,3 +94,12 @@ Each row becomes a card: name and number on top, main reason and percent below. 
 - [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
 - Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
 - Alternative to [Answer that shows what changed](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md): Ask the same question again and see then, now and the difference.
+
+## Tested by agents, not by people
+
+- Feel: Quickest of the five for the next question about figures: press, and sentence and rows change together.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 4.9 of 7
+- Easy: Period and reason change the sentence as well; “Only the wrong size” changes the table, with Undo; Pause sales stands under the chosen row
+- Hard: The table is out of sight after two more questions; What customers wrote is not in it
+- Still open: After the Undo message is gone, a paused product can only be switched on again outside the answer
+- Verdict: ship

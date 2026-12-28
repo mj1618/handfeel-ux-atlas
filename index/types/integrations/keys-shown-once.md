@@ -4,7 +4,7 @@
 Create a named key with limits, copy it once, and replace it without a gap.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that developers and scripts talk to.
 - Avoid when: Nobody who uses the product writes code: offer ready connections instead.
@@ -85,7 +85,17 @@ Rows become cards with rights, last use and end below each other. The grid of ri
 
 ## Also consider
 
+- [OAuth connection](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
 - [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+
+## Tested by agents, not by people
+
+- Feel: Careful in the right places: small rights at first, a warning before the key is gone, and a last use for each.
+- Reached 4 of 12 goals, 1.5 presses on average, ease 3 of 7
+- Easy: Cutting off an old key without fear; Replacing a key while the old one still works
+- Hard: Rights for five kinds of records are five small choices; A key that was not copied is gone
+- Still open: The request log is only a message in the demo
+- Verdict: ship

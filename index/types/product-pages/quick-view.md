@@ -4,12 +4,12 @@
 A dialog over the product list shows enough to choose and buy, then closes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long lists of things chosen by eye: clothes, furniture, posters, gifts. Also for adding several things in one visit.
 - Avoid when: Technical goods, short lists, or when better facts on the cards would make it unnecessary.
-- Gains: The place in the list is never lost; Next and Before look through products without going back; Two presses from list to basket
-- Costs: No room for reviews and details, so many still open the full page; One more template to keep in step with the full page; Little gain on a phone, where a sheet is as large as a page
+- Gains: The place in the list is never lost; Next and Previous look through products without going back; Two presses from list to basket
+- Costs: No room for reviews and little for facts, so many still open the full page; One more template to keep in step with the full page; Little gain on a phone, where a sheet is as large as a page
 - Seen in: Microsoft Dynamics 365 Commerce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/quick-view.html (add `?state=sold-out`, `?state=added`, `?state=list-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/quick-view-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Under each picture in the list: name, one fact, price and a visible Quick view button
-2. Dialog, up to 980 px: Before, Next, "1 of 8" and close at the top
+2. Dialog, up to 980 px: Previous, Next, "1 of 8" and close at the top
 3. Left: picture with a small switch between views
 4. Right: name, price, three facts, choices, arrival day, Add to basket
 5. Link to the full page at the end
@@ -28,11 +28,12 @@ Rebuild it with the product's own components. Not tested yet.
 2. Choose a version, add it, and see "1 in your basket. Keep looking"
 3. Next shows the next product of the list, in the order it is sorted
 4. Close, and the list is where it was, with the focus on the product looked at last
-5. The card now says "1 in basket"
+5. The card now says "1 in basket" on its picture, so nothing in the list moves
 
 ## Behaviour
 
 - Adding does not close the dialog
+- The dialog keeps its top edge at the same height whatever is in it, so Next stays under the pointer
 - The browser's Back button closes it, and does not leave the list
 - Next after the last goes round to the first
 - Holds only what is needed to choose: never reviews, long text or other products
@@ -51,12 +52,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Enter on Quick view: open. Focus goes to the product name
-- Left and right arrow: product before and next, unless a choice has the focus
+- Left and right arrow: previous and next product, unless a choice has the focus
 - Escape: close, back to the button of that product
 
 ## On a phone
 
-A tall sheet with the button fixed at the bottom; pull it down to close. Consider leaving it out: opening the page is as quick, if Back returns to the same place in the list.
+A sheet of fixed height, nearly the whole screen: Previous, Next and close stay at the top, Add to basket at the bottom; pull it down to close. Consider leaving it out: opening the page is as quick, if Back returns to the same place in the list.
 
 ## Accessibility
 
@@ -85,3 +86,12 @@ A tall sheet with the button fixed at the bottom; pull it down to close. Conside
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+
+## Tested by agents, not by people
+
+- Feel: A quick look and back again. Next stays under the pointer while the desks change.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 5.1 of 7
+- Easy: Choose and add without leaving the list, then go on to the next product; Escape or Back closes it, and the focus is on the product seen last
+- Hard: Anything beyond three facts means opening the full page after all; On a phone it covers nearly the whole screen, so it saves little
+- Still open: It needs a full product page behind it. It cannot be the only one.
+- Verdict: ship-with-caveats

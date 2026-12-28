@@ -83,6 +83,9 @@ The map is 340 px high with the list below it at full length. Small blocks have 
 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+- [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
+- Alternative to [Decomposition tree](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/decomposition-tree.md) in Tree and pivot tables: Press a part and it splits into the next column. You choose the field for each split.
 
 ## Tested by agents, not by people
 

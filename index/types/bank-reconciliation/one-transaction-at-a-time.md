@@ -4,12 +4,12 @@
 One payment fills the screen: what was this? Tap an answer and the next one comes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and card holders who know what was bought but not where it is booked
 - Avoid when: There are more than about 15 lines, or the person is a bookkeeper
 - Gains: No bookkeeping words at all; Works with one thumb in a spare minute; "I’m not sure" is an answer too
-- Costs: Slow for many lines; No overview while answering; Somebody has to choose the questions and answers well
+- Costs: Slow for many lines; No overview, and no proof that the books agree; Somebody has to choose the questions and answers well
 - Seen in: Digits, Uplinq
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/one-transaction-at-a-time.html (add `?state=answered`, `?state=not-sure`, `?state=asked`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/one-transaction-at-a-time-phone.jpg)
@@ -42,6 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Own words go to the bookkeeper as they are. Nobody is asked for an account
 - "Ask Tom" sends him this one question, and it leaves the owner’s list
 - The order is by shop and card, so similar payments follow each other. The number of questions does not grow on the way
+- Words written under "Something else" are kept when the person goes back to the answers and returns
+- It ends with the answers, not with a balance. The bookkeeper still has to book them and prove the month
 
 ## States
 
@@ -91,3 +93,12 @@ The same page. Answers are full width and at least 56 px high, "Something else" 
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 - Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
+
+## Tested by agents, not by people
+
+- Feel: Friendly and quick, best with a thumb. It collects answers for a bookkeeper and never shows the books.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: One tap answers a question, and the next one comes by itself; "I’m not sure" leads to somebody who may know; The end lists every answer with "Change"
+- Hard: No way to match a payment to invoices; After seven answers it says thank you, but nothing shows that the month agrees
+- Still open: Only useful together with a screen for the bookkeeper
+- Verdict: ship-with-caveats

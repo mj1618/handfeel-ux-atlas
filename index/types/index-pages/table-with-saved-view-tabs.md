@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 - Filter panel: State and Assigned to as check boxes, Ship by as one choice, Not paid. Each choice shows how many it would give with the other filters on. It works at once. Foot: Clear, and "Show 11 orders", which only closes.
 - What is asked for (search, filters, order, page, and this layout's own setting) is kept in the address. Reload, Back and a sent link give the same list. Changing it replaces the address; opening a record adds a step, so Back returns to the list.
 - Coming back from a record restores scroll and page, and puts the focus on the row that was opened.
-- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away.
+- A changed row stays where it is, even when it no longer fits the filter. The count drops at once and a note says "1 row does not fit this list. Tidy up". The next search, filter or sort takes it away. After "Tidy up" the focus is on the first row.
 - The count says which it is: "48 of 1,240 orders" when anything narrows the list, "1,240 orders" when nothing does.
 - If the filters hide matches of the search, say so under the results: "17 more orders with “kestrel” outside these filters. Search all orders".
 - By date, open records come first, late ones on top, those without a date after them, and finished ones last, latest first. A missing price or date never sorts to the top.
@@ -74,7 +74,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Tabs stay in one line that scrolls and fades at the right edge; a button beside it opens all views with their counts in a sheet. Each row becomes a card: tick box, customer and items, total at the right, then contact and date, then state and person. Columns and the plus are gone. Reset and Save view get a line of their own. The bar for ticked rows sits at the bottom, by the thumb. "Waiting for stock" shows the missing item and "Arrives tomorrow" in place of contact and state.
+Tabs stay in one line that scrolls and fades at the right edge; a button beside it opens all views with their counts in a sheet. Each row becomes a card: tick box, customer and items, total at the right, then contact and date, then state and person. Columns and the plus are gone. Reset and Save view get a line of their own. The bar for ticked rows sits at the bottom, by the thumb, and starts with a tick for the whole page. "Waiting for stock" shows the missing item and "Arrives tomorrow" in place of contact and state.
 
 ## Accessibility
 
