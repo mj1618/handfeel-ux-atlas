@@ -248,7 +248,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - The first press in `ui-input--num`, a stepper or a date box marks what is in it, so typing replaces it; the second press puts the cursor. Do not add your own.
 - `data-min`, `data-max`, `data-disabled="2026-12-25 2027-01-01"` limit a calendar; on a date box they go on the `<input>`. With `data-min`, a date typed without a year is the first one from that day on.
 - **Text that cannot be read is no value.** A date or time box then has an empty `uiValue`, shows "Write it like ..." (in its `ui-field`, or hanging under the box when there is none and the page says nothing itself), keeps the text, and sends `ui:change` with `detail.bad`. Do not fall back to another day (`box.uiValue || today`) without looking: `aria-invalid="true"` on the input means stop. The kit holds back the submit of a form and puts the focus there; a plain button has to look itself.
-- Tidying what someone typed (`1250` to `$1,250.00`)? Use `ui.write(input, text)` in a `change` listener, not `input.value =`: Ctrl+Z then still brings back what they typed.
+- Tidying what someone typed (`1250` to `$1,250.00`)? Use `ui.write(input, text)`, not `input.value =`: Ctrl+Z and Ctrl+Shift+Z then still work. In a `change` listener for amounts and names; in an `input` listener for what is grouped at every key (card numbers, codes), in the same call as the event, and put the cursor back yourself after it. Undo sends `input` with `inputType: 'historyUndo'`: do not jump to the next field on that. Do not mix it with `execCommand('insertText')` in one field.
 - `data-text="{}%"` on an `<output for>` writes the slider's value. `ui-drop` sends `ui:files` with `detail.files`; `ui-drop--sm` is one row, `is-over` is the look while files hover, `is-bad` (or `aria-invalid` on the input) after a file that cannot be used.
 - `ui-token` outside a combobox: see [Labels](#labels-and-people). `ui-token--bad` for an address that is wrong.
 
@@ -625,7 +625,7 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 | `chart(figure, spec)` | |
 | `money(1234.5)`, `money(n, '')` | `$1,234.50`, with a real minus sign |
 | `date.today() .parse(text, from) .parseSpan(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
-| `write(input, text)` | sets a field and keeps the browser's undo |
+| `write(input, text)` | sets a field, on leaving it or at every key, and undo keeps working |
 | `say(text)` | read out by a screen reader |
 | `emit(el, type, detail)`, `enhance(el)` | your own event; set up markup outside the page body's reach (rarely needed) |
 | `state`, `setState(name)` | demo states |

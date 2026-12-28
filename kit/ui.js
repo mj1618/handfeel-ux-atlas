@@ -194,26 +194,62 @@
   const KEYS_LONG = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright' };
 
   /* ---- a value written back while someone types: Ctrl+Z still brings back what they typed ---- */
-  /* A script that sets input.value empties the browser's own undo, so the texts before and after are kept here. */
-  const past = new WeakMap(); // input -> { list: its texts, at: which one it shows, stale: put back and not read yet }
+  /* A script that sets input.value empties the browser's own undo. So the texts of a field are kept here from its first key on, and take
+     over once write() has been used on it. A run of typing or deleting is one step, as in the browser. */
+  const past = new WeakMap(); // input -> { list: [{ text, kind, before, after: where the cursor was }], at: the one it shows, on: write() was used, stale: put back and not read yet,
+  //                              live: its last key is still being handled, cut: the next key starts a new step, deep: input events inside each other }
   const paintField = (i) => { if (i.matches('.ui-control > input')) paintClear(i); };
-  /** Sets a field to a tidier form of what was typed. */
+  const cursor = (i) => { try { return i.selectionStart === null ? null : [i.selectionStart, i.selectionEnd]; } catch { return null; } };
+  const kept = (i) => past.get(i) ?? past.set(i, { list: [{ text: i.value }], at: 0, deep: 0 }).get(i);
+  const add = (h, step) => { h.list.length = h.at + 1; h.list.push(step); if (h.list.length > 60) h.list.shift(); h.at = h.list.length - 1; };
+  const restart = (h, text) => { h.list = [{ text }]; h.at = 0; };
+  /** Sets a field to a tidier form of what was typed: when it is left, or at every key. */
   function write(input, text) {
     text = String(text ?? ''); const was = input.value; if (was === text) return;
-    const h = past.get(input) ?? { list: [], at: -1 }; past.set(input, h);
-    if (h.list[h.at] !== was) { h.list.length = h.at + 1; h.list.push(was); } else h.list.length = h.at + 1;
-    h.list.push(text); if (h.list.length > 40) h.list.shift(); h.at = h.list.length - 1; h.stale = false;
+    const h = kept(input); if (h.list[h.at].text !== was) restart(h, was); h.on = true;
+    if (h.live) { // part of the key just pressed, no step of its own
+      h.list[h.at].text = text; if (h.at && h.at === h.list.length - 1 && !h.going && h.list[h.at - 1].text === text) { h.list.pop(); h.at--; h.cut = true; }
+    } else { add(h, { text }); h.stale = false; h.cut = true; }
     input.value = text; paintField(input);
   }
   /** The page has put something else there: nothing from before comes back. */
-  const fresh = (input) => past.set(input, { list: [input.value], at: 0 });
+  const fresh = (input) => { const h = kept(input); restart(h, input.value); h.stale = false; h.cut = true; };
+  /** One step back (-1) or forward (1), with the cursor where it was. */
+  function travel(i, h, way) {
+    const start = i.value, forth = way > 0; let to = h.at + way; if (!(to in h.list)) return;
+    for (; to in h.list; to = h.at + way) {
+      const spot = (forth ? h.list[to].after : h.list[h.at].before) ?? [1e6, 1e6], text = h.list[to].text, put = () => { try { i.setSelectionRange(...spot); } catch { /* a type without a cursor to set */ } };
+      h.at = to; h.stale = h.cut = h.going = true; i.value = text; paintField(i); put();
+      i.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: forth ? 'historyRedo' : 'historyUndo' })); h.going = false;
+      if (i.value === text && document.activeElement === i) put();
+      if (i.value !== start) return; // the page tidied it back to what it was: one more
+    }
+  }
+  const typable = (i) => i.matches?.('input, textarea');
+  addEventListener('beforeinput', (e) => {
+    const i = e.target; if (!typable(i)) return; const h = kept(i); if (h.deep) return;
+    h.live = false; if (h.list[h.at].text !== i.value) restart(h, i.value); h.before = cursor(i);
+    if (h.on && e.cancelable && /^history/.test(e.inputType)) { e.preventDefault(); travel(i, h, e.inputType === 'historyRedo' ? 1 : -1); } // from the Edit menu
+  }, true);
+  addEventListener('input', (e) => {
+    const i = e.target; if (!typable(i)) return; const h = kept(i), text = i.value, top = h.list[h.at]; h.live = true;
+    if (++h.deep === 1) setTimeout(() => { h.deep = 0; }); else { top.text = text; return; } // the page's own execCommand, inside the key
+    if (h.going || top.text === text) return; if (!e.isTrusted) return restart(h, text);
+    const kind = /^insert(Text|CompositionText)$/.test(e.inputType) && (e.data?.length ?? 1) < 2 ? 'type' : /^deleteContent/.test(e.inputType) ? 'del' : '', one = !h.before || h.before[0] === h.before[1];
+    if (kind && kind === top.kind && !h.cut && one && h.at === h.list.length - 1) top.text = text; else add(h, { text, kind, before: h.before });
+    h.cut = false; h.before = null;
+  }, true);
+  addEventListener('input', (e) => { const h = past.get(e.target); if (h?.deep) h.deep--; });
+  const settle = (i, cut) => { const h = past.get(i); if (!h) return; if (!h.cut && h.list[h.at].text === i.value) h.list[h.at].after = cursor(i); h.live = false; h.deep = 0; if (cut) h.cut = true; };
+  addEventListener('keydown', (e) => settle(e.target, /^(Arrow|Home|End|Page|Enter|Tab)/.test(e.key)), true);
+  addEventListener('pointerdown', () => settle(document.activeElement, true), true);
+  for (const type of ['change', 'blur']) addEventListener(type, (e) => settle(e.target, true), true);
   document.addEventListener('keydown', (e) => {
     const i = e.target, h = past.get(i); if (!h || e.isComposing) return;
     if (e.key === 'Enter' && h.stale) { h.stale = false; i.dispatchEvent(new Event('change', { bubbles: true })); return; }
     if (e.altKey || !(mac ? e.metaKey : e.ctrlKey) || !/^[zy]$/i.test(e.key) || i.readOnly || i.disabled) return;
-    const to = h.at + (e.shiftKey || e.key.toLowerCase() === 'y' ? 1 : -1); if (h.list[h.at] !== i.value || !(to in h.list)) return; // typed since: the browser's own undo comes first
-    e.preventDefault(); e.stopPropagation(); h.at = to; h.stale = true; i.value = h.list[to]; paintField(i);
-    i.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: e.shiftKey || /y/i.test(e.key) ? 'historyRedo' : 'historyUndo' }));
+    if (!h.on || h.list[h.at].text !== i.value) return; // never tidied: the browser's own undo is right
+    e.preventDefault(); e.stopPropagation(); travel(i, h, e.shiftKey || e.key.toLowerCase() === 'y' ? 1 : -1);
   }, true);
   document.addEventListener('change', (e) => { const h = past.get(e.target); if (h) h.stale = false; }, true);
   // The browser sends no change for a text that a script put there, but it has to be read.
