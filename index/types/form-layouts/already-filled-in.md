@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Read the first question: "Which type of project?" The email says "let people pay for a visit online"
 2. If the proposed answer is right, press "Looks right". The block folds into one line with a tick, and the next question has the focus
 3. If not, choose or type another. The button then says "Use this"
-4. Where two sources disagree, nothing is chosen beforehand: $4,980.00 from the quote, or $4,850.00 from her email
+4. Where two sources disagree, nothing is chosen beforehand: $4,980.00 from the quote, or $4,850.00 from her email. "Another price" opens a box for a third answer
 5. Open the sure ones if you like. Each shows its value and where it came from, with Change
 6. After the last question the heading says "All checked" and the focus is on Create project
 
@@ -38,11 +38,13 @@ Rebuild it with the product's own components.
 - Answered questions keep their order and place. "Change" opens one again with the answer still in it
 - Create project does not work past a doubt: it goes to the first one with "Check this one first"
 - Changing a sure answer replaces its source by "Changed by you". What a person typed is never overwritten by a later reading
-- "Not a project" sets it aside with Undo. The email stays where it is
+- "Not a project" and the back arrow end with an answer page too: "Marked as not a project" or "Kept for later", with "Check the next email" and Undo. The email stays in the inbox
 - If more than a third of the answers would be doubtful, or reading fails, open the ordinary form with what is sure and say so in one line
 - After creating: the record in one sentence, "Check the next email" and Undo
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
+- Words in "Another price" stay as typed and get "Enter the price, such as 4850"
+- After the last email: "No more emails to check", with a way back to the last one
 
 ## States
 

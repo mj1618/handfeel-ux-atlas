@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A team asks the same three to eight questions of a list every day: **Saved view tabs** (`views-as-tabs`). Each question is one press away and can be seen without opening anything.
+- If a team asks the same three to eight questions of a list every day: **Saved view tabs** (`views-as-tabs`). Each question is one press away and can be seen without opening anything.
 - If there are more than about ten views, made by several people: **Saved views dropdown** (`views-in-a-menu`). One button takes any number, and search finds a view by its name or its maker.
 - If the list is where people work all day, moving from queue to queue: **Saved views sidebar** (`views-in-the-sidebar`). All views and their counts stay in sight, so people see where work is waiting.
 - If the table has more than about ten columns to choose from: **Column chooser panel** (`pick-and-order-columns`). It shows all of them, and does choosing, ordering and fixing in one place. It combines with any of the view options.

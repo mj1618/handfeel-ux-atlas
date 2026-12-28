@@ -23,7 +23,7 @@
   .card__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .card__do .is-end { margin-left: auto; }
   .note { width: 100%; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); white-space: pre-line; }
-  .card--settled { background: var(--bg); align-content: center; grid-template-rows: none; }
+  .card--settled { background: var(--bg); align-content: start; grid-template-rows: none; }
   .settled { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; }
   .settled > .ui-icon { margin-top: 1px; color: var(--text-muted); }
   .settled h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .settled p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
@@ -101,11 +101,11 @@
     const left = items.length - shown; $('foot').hidden = left <= 0; $('more').textContent = `Show ${Math.min(STEP, left)} more of ${left}`;
     $('empty').hidden = items.length > 0; $('cards').hidden = !items.length; lead();
   }
-  /* Only the card that changed is drawn again. Its height is held for a second, so no button slides under the pointer. */
+  /* Only the card that changed is drawn again. Its height is held while the pointer is on it, and for a second at least, so no other button slides under the pointer. */
   function redraw(i, focus) {
     const el = document.querySelector(`[data-id="${i.id}"]`), was = el.offsetHeight, top = items.find((x) => x.is !== 'settled');
     el.classList.toggle('card--settled', i.is === 'settled'); el.innerHTML = body(i, i === top);
-    clearTimeout(el.hold); el.style.minHeight = `${was}px`; el.hold = setTimeout(() => { el.style.minHeight = ''; }, 1000);
+    clearTimeout(el.hold); el.style.minHeight = `${was}px`; const free = () => { el.style.minHeight = ''; }; el.hold = setTimeout(() => { if (el.matches(':hover') && matchMedia('(hover: hover)').matches) el.addEventListener('pointerleave', free, { once: true }); else free(); }, 1000);
     document.querySelectorAll('.card').forEach((c) => c.querySelector('.is-main')?.classList.toggle('ui-btn--primary', c.dataset.id === top?.id));
     (focus && el.querySelector(focus) || el).focus({ preventScroll: true, focusVisible: false }); lead();
     if (i.is === 'settled') ui.say(`${i.shown.title}. ${i.shown.sub}`);

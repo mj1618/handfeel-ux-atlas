@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Done: tick, "80 reminders sent", View, close
 3. Partly: warning sign, "76 of 80 reminders sent", why 4 are missing, "Add 4 emails" and "View 76", close
 4. Stopped: red cross, "Stopped at 34 of 80 reminders", why, "Send the other 46", close
-5. The button that started it: "Send 80 reminders", then "Sending reminders" (off), then "View reminders"
+5. The button that started it: "Send 80 reminders", then "Sending reminders" (off), then "View reminders". After a cancel or a stop: "Send the other 46"
 
 ## Flow
 
@@ -41,7 +41,7 @@ Rebuild it with the product's own components.
 - A result with something to view or to solve has no clock. A plain one ("invoices.pdf downloaded") leaves after 5 seconds.
 - The toast that stays is nearest to the screen edge. Short ones appear above it, so its buttons never move.
 - The clock stands still while the toast is pointed at, focused from the keyboard or held with a finger, and while the browser tab is hidden. Afterwards at least 3 seconds are left. This counts for the short ones.
-- The result is also kept on the page: the button now says "View reminders".
+- The page keeps the result and the next step when the toast is gone: the button says "View reminders", or "Send the other 46" after a cancel or a stop. The list of a partly done job has "Add 4 emails" too.
 - The list has empty space at its end, as high as two toasts, so the last row can scroll clear of them.
 
 ## States

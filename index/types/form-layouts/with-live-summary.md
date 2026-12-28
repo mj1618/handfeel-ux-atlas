@@ -9,15 +9,16 @@ Rebuild it with the product's own components.
 - Best for: Orders, quotes and bookings, where people try answers until the outcome suits them
 - Avoid when: The answers have no visible result, or the result needs a slow calculation
 - Gains: Each answer shows at once what it costs and when it is ready; No separate step to check the order; People find a price that suits them by themselves
-- Costs: The rules for price and date must run in the page; Two things to look at. The summary has to stay calm; On a phone most of it is hidden in a sheet; The date is worked out, so a day somebody asked for needs its own field
+- Costs: The rules for price and date must run in the page; Two things to look at. The summary has to stay calm; On a phone most of it is hidden in a sheet; The ready date is worked out. A deadline somebody asked for can only be reached by trying answers and the start date
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/with-live-summary.html (add `?state=partial`, `?state=empty`, `?state=too-many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/with-live-summary-phone.jpg)
 
 ## Anatomy
 
-1. Left, up to 560 px: type, size (pages and languages), support, extras, and last the customer. Choices are lists with the price of each at the right
+1. Left, up to 560 px: type, size (pages and languages), support, extras, an optional start date, and last the customer. Choices are lists with the price of each at the right
 2. Right, 400 px, stays in view: a card with the schedule as three bars (design, build, check) over week lines, the name ("Website, 12 pages"), the lines, tax, the total under a double rule, the ready date, and "Create project"
 3. Under the button, while something is missing: "Still needed: support, customer."
+4. After creating, form and summary give way to the answer: "P-1064 is on the project list", what it is and for whom, start, ready and total, with "Add another project" and "Change this one"
 
 ## Flow
 
@@ -26,6 +27,7 @@ Rebuild it with the product's own components.
 3. Choose the support. All parts are known now, so "So far, before tax" becomes "Total with tax"
 4. Change any answer. The amounts change, and beside each changed one its difference shows for 4 seconds: "+$1,800"
 5. Press Create project at any time. If something is missing, the page goes to it
+6. The answer page shows start, ready date and total. "Change this one" opens the same form with the answers in it and "Save changes" on the button
 
 ## Behaviour
 
@@ -35,11 +37,12 @@ Rebuild it with the product's own components.
 - Ready: 10, 15 or 25 working days for the type, one more for every 3 pages, 3 for each extra language, without weekends and the holiday on 26 January. Apps start on 1 February, when the team is free, and the summary says so
 - More than 60 pages gets its message at once, and the amounts that depend on it become dashes
 - Lines keep their order: type, pages, languages, support, extras as listed in the form, tax, total
-- After creating: a message with the total, and Undo
+- A start date moves the schedule and the ready date. Empty means as soon as the team is free. A weekend or holiday becomes the next working day, and a day before the team is free is refused: "The team is free from Mon 11 Jan"
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 - The card keeps its height while a number is typed: a line without an amount shows a dash, tax too. So Create project stays where the pointer is
-- The message after creating appears at the bottom left, away from the card and its button
+- Cancel and the back arrow never ask. What was typed can be brought back for 30 seconds, and leaving a change goes back to the saved project
 - A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
+- A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 
 ## States
 
@@ -47,6 +50,7 @@ Rebuild it with the product's own components.
 - partial: type and size known, "So far, before tax", ready date
 - complete: total, tax and ready date
 - too-many: message at the pages, their amount back to a dash
+- created: the answer in short, with the next one and this one a press away
 
 ## Keyboard
 
@@ -64,6 +68,7 @@ The summary leaves the page. A bar at the bottom shows the amount, "so far, befo
 - The schedule has a text: "Schedule: design, build and check, from 11 Jan to 4 Feb"
 - The difference is text with a sign, not only a colour
 - The order on the page and the Tab order are the same
+- After creating, focus goes to the heading of the answer. After "Change this one" it goes to the first list
 
 ## Wording
 

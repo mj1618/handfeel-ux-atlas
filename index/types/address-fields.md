@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new customers enter an address, and speed matters: **Address autocomplete** (`search-then-check`). A few letters fill in all the fields, and everything stays editable.
 - If people sign in and order again: **Saved address picker** (`saved-first`). The usual address is already selected. Open the form only for a new one.
 - If your customers are in the United Kingdom or the Netherlands: **Postcode lookup** (`postcode-lookup`). The postcode leads to a few houses, and people there know the steps.
-- If A wrong address costs you a parcel: **Address verification** (`suggested-correction`). It checks what was entered in any way, and asks only when something differs.
+- If a wrong address costs you a parcel: **Address verification** (`suggested-correction`). It checks what was entered in any way, and asks only when something differs.
 - If staff copy addresses, or the place has no address: **Paste an address** (`paste-and-split`). Pasting saves staff the typing. For a gate, a field or a site use the map pin picker.
 
 ## Compare

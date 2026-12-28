@@ -56,10 +56,10 @@
   function fix(w) {
     const t = w.test, left = t.odd.filter((_, k) => !w.fixed.includes(k)), rest = w.id === 'receipts' ? t.all - t.same : left.length, all = t.same + rest;
     const verdict = rest ? `${t.same} of ${all} ${t.noun}: ${t.did}. ${w.id !== 'receipts' ? `${rest} would have been wrong.` : left.length ? `It could not read the other ${rest}.` : `It asks about the other ${rest}.`}` : `All ${all} ${t.noun}: ${t.did}.`;
-    return `<div class="fix" id="f-${w.id}"><div><h3>Suggested rule</h3><dl class="rule"><dt>When</dt><dd>${esc(w.when)}</dd><dt>Do</dt><dd>${esc(w.then)}</dd>${w.fixed.map((k) => `<dt>But</dt><dd>${esc(t.odd[k][2])}</dd>`).join('')}</dl></div>
+    return `<div class="fix" id="f-${w.id}"><div><h3>Suggested rule</h3><dl class="rule"><dt>When</dt><dd>${esc(w.when)}</dd><dt>Do</dt><dd>${esc(w.then)}</dd>${w.fixed.map((k) => `<dt>But</dt><dd>${esc(t.odd[k][2])} <button class="ui-link ui-small" data-unfix="${k}">Remove<span class="ui-sr">: ${esc(t.odd[k][2])}</span></button></dd>`).join('')}</dl></div>
       <div class="test"><div><h3>Tried on last week, without sending or changing anything</h3><p>${verdict}</p></div>
         <div class="test__bar" role="img" aria-label="${rest ? `${t.same} right, ${rest} not` : 'All right'}"><span style="--v:${t.same}"></span>${rest ? `<span style="--v:${rest}"></span>` : ''}</div>
-        ${left.length ? `<ul class="odd">${t.odd.map(([n, y, f], k) => w.fixed.includes(k) ? '' : `<li><div>${esc(n)}<small>${esc(y)}</small></div><button class="ui-btn ui-btn--sm" data-fix="${k}">${esc(f)}</button></li>`).join('')}</ul>` : ''}</div>
+        ${t.odd.length ? `<ul class="odd">${t.odd.map(([n, y, f], k) => `<li><div>${esc(n)}<small>${esc(y)}</small></div>${w.fixed.includes(k) ? `<button class="ui-btn ui-btn--sm ui-btn--done" aria-disabled="true">${ui.icon('check', 'sm')}Added</button>` : `<button class="ui-btn ui-btn--sm" data-fix="${k}">${esc(f)}</button>`}</li>`).join('')}</ul>` : ''}</div>
       <fieldset class="ui-choices"><legend>To begin with</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="ask"${w.alone ? '' : ' checked'}><span class="ui-choice__text"><span>Ask me each time</span><span class="ui-small ui-muted">${w.first}</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="alone"${w.alone ? ' checked' : ''}><span class="ui-choice__text"><span>Do it alone</span><span class="ui-small ui-muted">You find a list of what it did every evening</span></span></label></fieldset>
       <div class="do"><button class="ui-btn ui-btn--primary" data-do="on">Turn on, saves ${hm(w.mins - w.keep)} a week</button><button class="ui-btn" data-do="hide">Keep doing it by hand</button></div></div>`;
   }
@@ -70,8 +70,9 @@
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
   }
   $('piles').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do], [data-fix]'); if (!b) return; const w = W.find((x) => x.id === b.closest('[data-id]').dataset.id), at = `[data-id="${w.id}"]`, d = b.dataset.do;
+    const b = e.target.closest('[data-do], [data-fix], [data-unfix]'); if (!b) return; const w = W.find((x) => x.id === b.closest('[data-id]').dataset.id), at = `[data-id="${w.id}"]`, d = b.dataset.do;
     if (b.dataset.fix) { w.fixed.push(+b.dataset.fix); draw(`${at} [data-fix], ${at} [name="how"]`); ui.say('Added to the rule, and tried again'); }
+    if (b.dataset.unfix) { w.fixed = w.fixed.filter((k) => k !== +b.dataset.unfix); draw(`${at} [data-fix="${b.dataset.unfix}"]`); ui.say('Removed from the rule, and tried again'); }
     if (d === 'open') { open = open === w.id ? '' : w.id; draw(`${at} [data-do="open"]`); }
     if (d === 'on') { w.on = true; open = ''; draw(at); ui.say(`${w.name}: turned on`); }
     if (d === 'off') { w.on = false; draw(`${at} [data-do="open"]`); ui.toast(`Off again: ${w.name}`); }

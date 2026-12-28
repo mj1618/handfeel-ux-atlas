@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. The finished row, same place and height: name, second line "INV-2047, paid 2:41 pm", amount
 2. At its end: Undo first, then a tick with "Paid" exactly where "Mark paid" was
-3. From three finished rows on, a line at the bottom of the list, where it moves no row: "3 just marked as paid", "Hide them"
+3. A line at the bottom of the list, always there so it never comes up over a row: "3 just marked as paid", "Hide them". With nothing finished it holds the total: "Total unpaid $28,718.01"
 4. A button without a row changes its own words at the same width: "Copy link" to a tick and "Copied"
 5. The tab: its count changes at once; "1 not saved" in red when a row failed, on a phone the red number alone
 
@@ -54,7 +54,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. Nothing appears at the bottom, so the tab bar and the last rows stay free.
+The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. No message comes up at the bottom, so the last rows stay free.
 
 ## Accessibility
 
@@ -67,7 +67,7 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 
 - The second line is the record: "INV-2047, paid 2:41 pm"
 - The button answers with its own verb: "Copy link" becomes "Copied"
-- "Hide them", not "Clear", which sounds like deleting
+- "Hide them" ("Hide it" for one), not "Clear", which sounds like deleting
 
 ## The same job elsewhere
 

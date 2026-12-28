@@ -15,6 +15,7 @@
   .cov button:focus, .cov button:focus-visible { outline: 0; }
   .cov-page { position: absolute; inset: 0; padding: 46px 64px 0; }
   .cov-page h1 { margin: 0 0 20px; font-size: 44px; line-height: 52px; font-weight: 700; }
+  .cov-said { position: absolute; right: 64px; top: 48px; max-width: 760px; padding: 9px 24px; border-radius: 26px; background: var(--surface-2); font-size: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cov-rows { height: 582px; margin: 0 -24px; padding: 8px 24px 40px; overflow: hidden; display: grid; gap: 12px; align-content: start; list-style: none; scroll-padding: 10px 0 50px; }
   .cov-row { width: 100%; height: 100px; display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 0 28px 0 10px !important; border-radius: 16px; text-align: left; background: var(--surface) !important; }
   .cov-pic { width: 128px; height: 80px; border-radius: 9px; overflow: hidden; display: block; }
@@ -35,7 +36,7 @@
   @media (prefers-reduced-motion: reduce) { .cov-act { transition: none; } }
 </style>
 <main class="cov" id="cov">
-  <section class="cov-page" id="cov-page"><h1 id="cov-title"></h1><div class="cov-rows" id="cov-rows" role="group" aria-labelledby="cov-title"></div></section>
+  <section class="cov-page" id="cov-page"><h1 id="cov-title"></h1><div class="cov-rows" id="cov-rows" role="group" aria-labelledby="cov-title"></div><div class="cov-said" id="cov-said" hidden></div></section>
   <section class="cov-ask" id="cov-ask" role="alertdialog" aria-modal="true" aria-labelledby="cov-h" aria-describedby="cov-p" hidden></section>
 </main>
 <script>
@@ -53,17 +54,19 @@
     { id: 3, name: 'Mountain Railways', n: 12, seen: 12, art: pic('#2f6b52', 1) }, { id: 4, name: 'Cup Final', n: 1, art: pic('#256b2c', 3) },
     { id: 5, name: 'The House at the End of Marsh Lane, Part One', n: 1, art: pic('#5a3b7a', 4) }].map((o) => ({ ...o, s: 'here' }));
   let bin = [], view = 'list', at = 0, choice = 0, acts = [], menuFor = null;
+  function say(t) { const s = $('said'); s.textContent = t; s.hidden = false; hf.announce(t); clearTimeout(say.t); say.t = setTimeout(() => { s.hidden = true; }, 5000); }
   const eps = (n) => n === 1 ? '1 recording' : `${n} episodes`;
 
   function data() {
-    if (view === 'bin') return [...bin.map((o) => ({ o, name: o.name, sub: eps(o.n), act: 'OK to bring back', art: o.art, go: () => { bin = bin.filter((b) => b !== o); bringBack(o); draw(); } })),
+    if (view === 'bin') return [...bin.map((o) => ({ o, name: o.name, sub: eps(o.n), act: 'OK to bring back', art: o.art, go: () => { bin = bin.filter((b) => b !== o); bringBack(o); draw(); say(o.name + ' is back in Recordings'); } })),
       ...(bin.length ? [{ name: 'Erase all for good', sub: 'Frees the space now', act: '', art: '', go: eraseAll }] : [{ name: 'Nothing here', sub: 'Press Back to see your recordings', act: '', art: '', go: () => leave() }])];
-    return [...items.map((o) => o.s === 'gone' ? { o, gone: 1, name: o.name + ' deleted', act: 'Undo', go: () => { if (performance.now() - o.t > 400) { bin = bin.filter((b) => b !== o.binned); bringBack(o.binned); hf.announce(o.name + ' is back'); draw(); } } }
-      : { o, name: o.name, sub: o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recording', act: '', art: o.art, go: () => menu(o) }),
-      { name: 'Recently deleted', sub: bin.length ? 'Kept until the box is full' : 'Empty', act: String(bin.length), art: '', go: () => { items = items.filter((o) => o.s === 'here'); view = 'bin'; at = 0; draw(); } }];
+    return [...items.flatMap((o) => { const row = one(o); return o.s === 'here' && o.part ? [row, { o, gone: 1, t: o.part.t, name: `${o.name}, ${o.part.n} watched deleted`, act: 'Undo', go: () => { const b = o.part; if (performance.now() - b.t > 400) { at--; bin = bin.filter((x) => x !== b); bringBack(b); hf.announce(o.name + ' has all its episodes again'); draw(); } } }] : [row]; }),
+      { name: 'Recently deleted', sub: bin.length ? 'Kept until the box is full' : 'Empty', act: String(bin.length), art: '', go: () => { items = items.filter((o) => o.s === 'here'); items.forEach((o) => { o.part = null; }); view = 'bin'; at = 0; draw(); } }];
   }
+  function one(o) { return o.s === 'gone' ? { o, gone: 1, t: o.t, name: o.name + ' deleted', act: 'Undo', go: () => { if (performance.now() - o.t > 400) { bin = bin.filter((b) => b !== o.binned); bringBack(o.binned); hf.announce(o.name + ' is back'); draw(); } } }
+      : { o, name: o.name, sub: o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recording', act: '', art: o.art, go: () => menu(o) }; }
   function draw() {
-    $('title').textContent = view === 'bin' ? 'Recently deleted' : 'Recordings';
+    $('title').textContent = view === 'bin' ? 'Recently deleted' : items.length ? 'Recordings' : 'No recordings left';
     const d = data(); at = Math.max(0, Math.min(d.length - 1, at)); rows.innerHTML = '';
     d.forEach((r, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cov-row' + (r.gone ? ' is-gone' : '');
@@ -83,8 +86,8 @@
     const top = b.offsetTop - rows.offsetTop, lim = rows.clientHeight - 150;
     if (top - rows.scrollTop > lim) rows.scrollTop = top - lim; else if (top - 10 < rows.scrollTop) rows.scrollTop = Math.max(0, top - 10);
   }
-  const leave = () => { view = 'list'; at = items.length; draw(); };
-  function bringBack(b) { const o = items.find((x) => x.id === b.id); if (o) { if (o.s === 'gone') { o.s = 'here'; o.n = b.all; o.seen = b.wasSeen; } else { o.n += b.n; o.seen += b.seen; } } else { items.push({ ...b, s: 'here' }); items.sort((x, y) => x.id - y.id); } }
+  const leave = () => { view = 'list'; at = Infinity; draw(); };
+  function bringBack(b) { const o = items.find((x) => x.id === b.id); if (o) { if (o.part === b) o.part = null; if (o.s === 'gone') { o.s = 'here'; o.n = b.all; o.seen = b.wasSeen; } else { o.n += b.n; o.seen += b.seen; } } else { items.push({ ...b, s: 'here' }); items.sort((x, y) => x.id - y.id); } }
 
   function screen(art, title, text, list, start = 0) {
     acts = list; choice = start;
@@ -96,30 +99,32 @@
   function mark() { [...ask.lastChild.children].forEach((b, i) => { b.classList.toggle('is-on', i === choice); b.tabIndex = i === choice ? 0 : -1; }); if (!hf.preview) ask.lastChild.children[choice].focus({ preventScroll: true }); }
   function close() { ask.hidden = true; page.inert = false; draw(); }
 
-  function menu(o) { screen(o.art, o.name, o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recorded on Tuesday', [['Play', '', close], ['Delete', o.n > 1 ? 'Choose what goes' : '', () => (o.n > 1 ? series(o) : gone(o))], ['Back', '', close]]); }
+  function menu(o) { screen(o.art, o.name, o.n > 1 ? `${o.n} episodes, ${!o.seen ? 'none' : o.seen === o.n ? 'all' : o.seen} watched` : 'Recorded on Tuesday', [['Play', '', () => { close(); say('Playing ' + o.name); }], ['Delete', o.n > 1 ? 'Choose what goes' : '', () => (o.n > 1 ? series(o) : gone(o))], ['Back', '', close]]); }
   function series(o) {
     const left = o.n - o.seen, list = [[`Keep all ${o.n}`, '', close]];
     if (o.seen && left) list.push([`Delete the ${o.seen} watched`, `Keeps ${eps(left)}`, () => part(o)]);
     list.push([`Delete all ${o.n}`, left ? `${left} not watched yet` : 'You have watched them all', () => gone(o), true]);
     screen(o.art, `Delete ${o.name}?`, `${o.n} episodes for everyone on this TV.` + (left ? ` ${left} not watched yet.` : ''), list);
   }
-  function gone(o) { o.binned = { ...o, all: o.n, wasSeen: o.seen, seen: o.seen || 0 }; bin.unshift(o.binned); o.s = 'gone'; o.t = performance.now(); close(); hf.announce(`${o.name} deleted. Press OK to undo.`); }
-  function part(o) { bin.unshift({ ...o, n: o.seen, seen: o.seen, all: o.seen }); o.n -= o.seen; o.seen = 0; close(); hf.announce(`Watched episodes deleted. ${eps(o.n)} left.`); }
+  function gone(o) { o.part = null; o.binned = { ...o, all: o.n, wasSeen: o.seen, seen: o.seen || 0 }; bin.unshift(o.binned); o.s = 'gone'; o.t = performance.now(); close(); hf.announce(`${o.name} deleted. Press OK to undo.`); }
+  function part(o) { o.part = { ...o, n: o.seen, all: o.seen, part: null, t: performance.now() }; bin.unshift(o.part); o.n -= o.seen; o.seen = 0; at++; close(); hf.announce(`${o.part.n} watched episodes deleted, ${eps(o.n)} left. Press OK to undo.`); }
   function eraseAll() { screen('', bin.length === 1 ? `Erase ${bin[0].name} for good?` : 'Erase everything here for good?', 'After this nobody can bring them back.', [['Keep', '', close], ['Erase for good', '', () => { bin = []; close(); hf.announce('Erased'); }, true]]); }
 
+  ask.addEventListener('mousedown', (e) => { if (!e.target.closest('button')) e.preventDefault(); }); // a miss keeps the focus
   addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // holding OK is one press
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (d) { e.preventDefault(); if (ask.hidden) { at = Math.max(0, Math.min(rows.children.length - 1, at + d)); paint(); } else { choice = Math.max(0, Math.min(acts.length - 1, choice + d)); mark(); } }
     else if (e.key === 'Escape') { if (!ask.hidden) close(); else if (view === 'bin') leave(); }
     else if (e.key === 'Enter' && document.activeElement === document.body && !hf.preview) { e.preventDefault(); (ask.hidden ? rows.children[at] : ask.lastChild.children[choice]).click(); }
   });
-  addEventListener('wheel', (e) => { if (ask.hidden && e.deltaY) { at = Math.max(0, Math.min(rows.children.length - 1, at + Math.sign(e.deltaY))); paint(); } }, { passive: true });
-  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/undo|bring back/.test(w)) { const i = items.findIndex((o) => o.s === 'gone'); if (i >= 0) { at = i; rows.children[i].click(); } } else if (/keep|back|cancel/.test(w) && !ask.hidden) close(); });
+  addEventListener('wheel', (e) => { const d = Math.sign(e.deltaY); if (!d) return; if (ask.hidden) { at = Math.max(0, Math.min(rows.children.length - 1, at + d)); paint(); } else { choice = Math.max(0, Math.min(acts.length - 1, choice + d)); mark(); } }, { passive: true });
+  hf.on('voice', (t) => { const w = t.toLowerCase(); if (/undo|bring back/.test(w)) { if (!ask.hidden) return; const d = data(), last = d.filter((r) => r.gone).sort((a, b) => b.t - a.t)[0]; if (last) { at = d.indexOf(last); rows.children[at].click(); } else say('Nothing to undo here'); } else if (/keep|back|cancel/.test(w) && !ask.hidden) close(); });
   draw();
   if (hf.preview) {
     series(items[0]); let on = true, n = 0;
     hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
-    setInterval(() => { if (on) { choice = [1, 2, 1, 0][n++ % 4]; mark(); } }, 1800);
+    setInterval(() => { if (on && !hf.reducedMotion) { choice = [1, 2, 1, 0][n++ % 4]; mark(); } }, 1800);
   }
 })();
 </script>

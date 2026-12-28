@@ -9,11 +9,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A table, list or detail page says who owns, wrote or sent something: **Avatar with name and detail** (`person-line`). A written name needs no guessing. It is the base for all the others: start here, and add behaviour only where the job asks for it.
+- If a table, list or detail page says who owns, wrote or sent something: **Avatar with name and detail** (`person-line`). A written name needs no guessing. It is the base for all the others: start here, and add behaviour only where the job asks for it.
 - If people hand work to each other all day: **Assignee picker** (`assignee-picker`). The name is already where they look, so let them change it there. Opening an edit form to swap one name costs a page load each time.
 - If three or more people belong to one thing, such as a project, a meeting or a chat: **Avatar stack with list** (`stack-that-opens`). The row stays one line high for 3 people or 300, and one press gives every name and role.
 - If colleagues do not all know each other, and names turn up inside text: **Profile hover card** (`card-on-hover-or-press`). It is the only one that gives role, local time and a way to write without leaving the page.
-- If A team stands round one board and asks "what does Maya have?": **Avatar filter** (`faces-that-filter`). One press per person, and the numbers show who has much before anything is filtered. The first seven stand in the row, the rest wait under More.
+- If a team stands round one board and asks "what does Maya have?": **Avatar filter** (`faces-that-filter`). One press per person, and the numbers show who has much before anything is filtered. The first seven stand in the row, the rest wait under More.
 - If two people can change the same page at the same moment: **Live presence avatars** (`who-is-here-now`). They see each other before they collide. If your data is not live, leave it out: a stale face is worse than none.
 
 ## Compare

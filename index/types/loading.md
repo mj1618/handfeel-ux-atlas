@@ -9,8 +9,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A button, a field or a small area is waiting: **Spinner** (`spinner`). It fits in 16 pixels and works anywhere.
-- If A page, table or list opens for the first time: **Skeleton screen** (`shape-of-the-page`). The layout is there from the start, so nothing jumps.
+- If a button, a field or a small area is waiting: **Spinner** (`spinner`). It fits in 16 pixels and works anywhere.
+- If a page, table or list opens for the first time: **Skeleton screen** (`shape-of-the-page`). The layout is there from the start, so nothing jumps.
 - If somebody adds, ticks or changes something small that almost always works: **Optimistic update** (`optimistic-update`). It shows at once, so they can go straight on to the next one.
 - If somebody filters, sorts or refreshes what is already on the screen: **Stale content while refreshing** (`keep-the-old`). They can keep reading, and a failure takes nothing away.
 - If the page has several parts and some are slower: **Progressive loading** (`piece-by-piece`). The quick parts can be used first, and one failure stays in its own part.

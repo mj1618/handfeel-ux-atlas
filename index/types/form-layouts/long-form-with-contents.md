@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- State of a section: nothing, "1 of 3", a tick, or "2 to fix". Only needed answers count
+- State of a section: nothing, "1 of 3", a tick, or "2 to fix". Only needed answers count, and only when they can be right: "lots" in Photos does not count
 - A section with something to fix goes to its first problem when pressed. Any other goes to its heading
 - Missing answers are only called wrong after Send. An answer that cannot be right, such as content that arrives after work has started, is told when the person leaves that section
 - Where you are: the last section whose heading has passed the upper third of the window. At the very end it is the last section. A pressed section stays marked until you scroll yourself, so short last sections can be marked too
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Leaving is always allowed. The draft waits in the project list
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
 
 ## States
 

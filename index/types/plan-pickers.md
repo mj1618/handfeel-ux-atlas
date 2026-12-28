@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If you sell two to four plans with simple prices: **Pricing cards** (`three-cards`). The whole choice fits on one screen, with the button under the price.
-- If A paying customer wants to upgrade, downgrade or cancel: **Plan change with proration** (`change-with-the-sum`). They know the plans. They need the amount today and what they lose.
+- If a paying customer wants to upgrade, downgrade or cancel: **Plan change with proration** (`change-with-the-sum`). They know the plans. They need the amount today and what they lose.
 - If buyers check a list of needs before they decide: **Feature comparison table** (`everything-compared`). Only a full table answers "does it do this?". Link to it from the cards.
 - If the price depends on team size or use: **Pricing calculator** (`say-how-much-you-use`). Type a size and it names the cheapest plan and the full price.
 - If you ask for a card before a free trial: **Trial timeline** (`trial-as-a-line`). Clear dates remove the fear of a forgotten charge.

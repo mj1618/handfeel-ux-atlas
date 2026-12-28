@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 
 1. The person comes here from "Use another way", or right after the password when the usual method failed before.
 2. They press a row. It opens, the row that was open closes, and the caret is in the field.
-3. For a text, nothing is sent yet. "Send the text" sends it, then the field appears.
+3. For a text, nothing is sent yet. "Send the text" sends it, then the field appears with "Send a new code" next to "Sign in".
 4. The right code signs them in. After a printed code the account says how many are left and offers to connect another phone.
 5. With nothing at hand they press "I have none of these", read what happens and when, and start.
 6. The waiting page can be closed. If anything turns up in the meantime, signing in with it ends the request.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components.
 ## States
 
 - List: all rows closed
-- Text sent: "Sent at 9:12 am. It works for 10 minutes."
+- Text sent: "Sent at 9:12 am. It works for 10 minutes." After "Send a new code": "Sent again at 9:12 am. It can take a minute."
 - Printed code already used: the error says when
 - Branch open: two places with hours, one closed today
 - Nothing at hand: the recovery page
@@ -97,9 +97,9 @@ The same rows across the full width, at least 68 px high, with the field under t
 
 ## Tested by agents, not by people
 
-- Feel: Clear on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.9 of 7
-- Easy: The last way out was the first press right: I have none of these; Rows open in place, so a failed method leaves the others in sight; A printed code works in small letters without the dash, and a half-typed one costs no try
-- Hard: One press more than the code page when the usual method works; On a phone an open row pushes the lower links off the screen
-- Still open: On a phone the button Your codes is part of the demo, to look up a code. It accounts for two of the presses.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Feel: The page you want on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.6 of 7
+- Easy: Everything lost: the first press was right, and the page gives a date; A failed method leaves the other rows in sight; A crossed-out printed code says on which day it was used
+- Hard: One press more than the code page when the usual method works; On a phone an open row pushes the last links off the screen; The times at the right (Now, Today) are read after the name, so they are easy to miss
+- Still open: On a phone the button Your codes is part of the demo, to look up a code. Looking one up adds two presses that are not counted.; Connect a phone only shows a short message. The page behind it is the set-up option.; Typing a whole code counts as one press. The counts come from a last run on the final version, by an agent that knew the page by then, so they show the shortest way.
 - Verdict: ship

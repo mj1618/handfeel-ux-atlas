@@ -3,66 +3,66 @@
 
 Find the right report among many, and know that it can be trusted.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: reports page, report centre, report center, report gallery, reports home, report index, reports list, report catalogue, saved reports, standard reports.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: reports page, report centre, report center, report gallery, reports home, report index, reports list, report catalogue, saved reports, standard reports, report hub, all reports page, report library.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the product comes with a fixed set of 20 to 80 reports: **Reports by category** (`reports-by-category`). Everything is visible at once and keeps its place. Not sure? Start here and add stars.
+- If the product comes with a fixed set of 20 to 80 reports: **Reports by category** (`reports-by-category`). Everything stands in one place: every test goal took one press, at most two on a phone. Not sure? Start here and add stars.
 - If the same people look at the same few reports every week: **Pinned and recent reports** (`pinned-and-recent-reports`). The figure is already on the page. Keep the full list one press away for the first visit.
-- If customers or colleagues make reports, and there are hundreds: **Report table with owners** (`report-table-with-owners`). Only owner, readers and last opened show which ones to trust and which can go.
+- If customers or colleagues make reports, and there are hundreds: **Report table with owners** (`report-table-with-owners`). Owner, readers and last opened show which ones to trust, whom to ask and which can go, without opening one.
 - If people choose from reports they have never seen: **Report gallery with previews** (`report-gallery-with-previews`). A picture of their own data says more than a name. Good for templates and new teams.
-- If somebody goes through many reports in one sitting: **Report folders with preview pane** (`report-folders-with-preview-pane`). The next report is one arrow key away, and two alike can be told apart.
+- If somebody goes through many reports in one sitting: **Report folders with preview pane** (`report-folders-with-preview-pane`). The next report is one arrow key away, and for two alike the pane says how the figures differ.
 - If readers are owners or staff without training in figures: **Reports by question** (`reports-by-question`). They find it in their own words and get the answer as a sentence.
 
 ## Compare
 
-| Option | Your weekly report | One you never used | Two with the same name | Clearing out old ones | On a phone | With 300 reports |
-|---|---|---|---|---|---|---|
-| Reports by category | 1 press, if starred | Read under a heading | Both lines say what counts | No help | Headings fold, 1 press more | Too long, only search helps |
-| Pinned and recent reports | 0 presses, figure on tile | Search, or open full list | Clear in the results only | No help, old ones hide | Best: figures in one list | Same page, needs good search |
-| Report table with owners | Filter Starred, then open | Search or sort the rows | Owner and check in the row | Filter, tick, archive together | Cards with fewer facts | Made for it |
-| Report gallery with previews | 2 presses, preview first | Look at the pictures | Step from one to the other | No help | Two pictures on a screen | Too many pictures to look over |
-| Report folders with preview pane | Starred folder, then open | Try some with arrow keys | Pane says how they differ | Unused ones get a folder | Three steps, not one view | Fine, if folders are kept |
-| Reports by question | 1 press, answer in place | Ask in your own words | Two questions, linked | No help | Nearly the same page | Works only as a search |
+| Option | Your weekly report | One you never used | Two with the same name | Clearing out old ones | On a phone | Who made it? | With 300 reports |
+|---|---|---|---|---|---|---|---|
+| Reports by category | 1 press, if starred | Read under a heading | Both lines say what counts | No help | Headings fold, 1 press more | Only after opening it | Too long, only search helps |
+| Pinned and recent reports | 0 presses, figure on tile | Search, or open full list | Check mark on the tile | No help, old ones hide | Best: figures in one list | Open it to see | Same page, needs good search |
+| Report table with owners | 1 press, most read on top | Search or sort the rows | Owner and check in the row | Filter, tick, archive together | Cards, owner still in the row | In every row | Made for it |
+| Report gallery with previews | 1 press for the preview | Look at the pictures | Step from one to the other | No help | Two pictures on a screen | In the preview | Too many pictures to look over |
+| Report folders with preview pane | Starred folder, then open | Try some with arrow keys | Pane says how they differ | Unused ones get a folder | Three presses to another folder | In every row | Fine, if folders are kept |
+| Reports by question | 1 press, answer in place | Ask in your own words | Two questions, linked | No help | Nearly the same page | Under the answer | Works only as a search |
 
 ## Options
 
 ### 1. Reports by category (`reports-by-category`)
 
-Every report is a line of text under a heading such as Sales or Money. Best for: Accounting, shop, HR and booking products with a fixed set of 20 to 80 reports. Avoid when: Customers make reports themselves and there will be hundreds, with names nobody checks.
+Every report is a line of text under a heading such as Sales or Money. Best for: Accounting, shop, HR and booking products with a fixed set of 20 to 80 reports. Avoid when: Customers make reports themselves and there will be hundreds, with names nobody checks. In the test: Like a good table of contents: you read, press once and are there. It tells you little about a report until you open it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-category.html)
 
 ### 2. Pinned and recent reports (`pinned-and-recent-reports`)
 
-The few you use are tiles with their latest figure. The rest is behind search. Best for: People who look at the same three to ten reports every day or week. Avoid when: Most visits are first visits, or people come once a quarter: then the top of the page is empty or wrong.
+The few you use are tiles with their latest figure. The rest is behind search. Best for: People who look at the same three to ten reports every day or week. Avoid when: Most visits are first visits, or people come once a quarter: then the top of the page is empty or wrong. In the test: The quickest page for your own few reports. For anything else it is a search box, so the search has to be good.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/pinned-and-recent-reports.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/pinned-and-recent-reports.html)
 
 ### 3. Report table with owners (`report-table-with-owners`)
 
-A sortable table shows who owns each report, who reads it and when it is sent. Best for: Companies where many people make reports, and somebody has to keep the list in order. Avoid when: The set is fixed and comes with the product: owner, readers and dates say nothing then.
+A sortable table shows who owns each report, who reads it and when it is sent. Best for: Companies where many people make reports, and somebody has to keep the list in order. Avoid when: The set is fixed and comes with the product: owner, readers and dates say nothing then. In the test: A bit dry, but the row answers questions about the report itself: whose, how fresh, who reads it, who gets it by email.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-table-with-owners.html)
 
 ### 4. Report gallery with previews (`report-gallery-with-previews`)
 
-Each report is a card with a small picture of its result, from your own data. Best for: Choosing from reports you do not know yet: analytics, templates, a new team. Avoid when: People know the name, or most reports are plain lists that all look alike when small.
+Each report is a card with a small picture of its result, from your own data. Best for: Choosing from reports you do not know yet: analytics, templates, a new team. Avoid when: People know the name, or most reports are plain lists that all look alike when small. In the test: Pleasant to look around in, and the preview is often enough. When you know what you want, the pictures are in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-gallery-with-previews.html)
 
 ### 5. Report folders with preview pane (`report-folders-with-preview-pane`)
 
-Folders at the left, their reports in the middle, the chosen report at the right. Best for: Bookkeepers, analysts and managers who go through several reports in one sitting. Avoid when: People come for one report and leave, or mostly on a phone.
+Folders at the left, their reports in the middle, the chosen report at the right. Best for: Bookkeepers, analysts and managers who go through several reports in one sitting. Avoid when: People come for one report and leave, or mostly on a phone. In the test: Calm and quick at a desk: arrow down, look, arrow down. On a phone it is an ordinary list with one step more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-folders-with-preview-pane.html)
 
 ### 6. Reports by question (`reports-by-question`)
 
-Reports are listed as questions. Press one and the answer opens under it. Best for: Owners and staff who do not know accounting words, and who come with a question. Avoid when: Specialists use it: they look for "Aged receivables" and compare many figures.
+Reports are listed as questions. Press one and the answer opens under it. Best for: Owners and staff who do not know accounting words, and who come with a question. Avoid when: Specialists use it: they look for "Aged receivables" and compare many figures. In the test: The answer is there before you think about reports. Browsing is slow, since every line starts with What or How.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-question.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-question.html)
 
 ## Pitfalls
 
 - Two reports with the same name and different figures, and nothing says why. This is where trust in all reports ends. Say what each one counts.
-- Search that only knows the official name. People type "debtors", "who owes" and "receivabels".
+- Search that only knows the official name, or gives up because one word is unknown. People type "debtors", "web orders" and "who is slow to pay". Show the closest and say so.
 - Reports you may not see are hidden without a word. People build them again or think the product cannot do it.
 - Names only. "Sales detail 2" tells nobody what is in it.
 - Copies pile up, because changing a report means saving a copy. Offer changes for one view without saving.
@@ -71,6 +71,33 @@ Reports are listed as questions. Press one and the answer opens under it. Best f
 - Figures without a time. A tile from last Thursday looks like today.
 - Reports of people who left still go out by email, or fail every week and nobody hears of it.
 - Back from a report leads to the top of the list, with the search gone.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A fixed set of 20 to 80 reports, for everybody: **Reports by category**. One press for all five goals at 1280 and never more than two on a phone, with no search needed. The safe first choice.
+- Best for The same few reports every week: **Pinned and recent reports**. What customers owe and the official margin were on the page as figures before the first press. The web orders report was out of sight and needed a search.
+- Best for Many makers, hundreds of reports, somebody has to tidy up: **Report table with owners**. Whom to ask, and that he has left, was in the row at both widths. Nothing had to be opened.
+- Best for Telling two similar reports apart, or going through many at a desk: **Report folders with preview pane**. The only one that puts both figures and the reason side by side. On a phone other folders take three presses, against one or two elsewhere.
+- Best for People who do not know the names of reports: **Reports by question**. Every goal was answered on the page itself, in a sentence. Browsing was slower than reading names.
+- Best for Looking around in reports you have never seen: **Report gallery with previews**. One press shows the whole result and the arrow keys go on to the next. On a phone every goal but one needed scrolling.
+
+Goals:
+1. Check who is behind on paying us.
+2. Hard: get the markup we make on each item, in the official version and not a colleague's own.
+3. See which items have been sitting on the shelves for months.
+4. Keep that one close at hand for next week.
+5. Find out who to ask about web orders by region, and whether they still work here.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Reports by category | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
+| Pinned and recent reports | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
+| Report table with owners | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
+| Report gallery with previews | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 5.6 | 0 |
+| Report folders with preview pane | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6 | 0 |
+| Reports by question | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

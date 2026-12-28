@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If two to five people exchange short messages (or you are not sure): **Chat bubbles** (`chat-bubbles`). Everybody knows it from their phone, and who said what needs no reading.
-- If A team shares one room and reads a lot: **Channel message list** (`channel-message-list`). Rows on one edge read faster than bubbles on two, and names stay in view. Add side threads when talks start to cross.
+- If a team shares one room and reads a lot: **Channel message list** (`channel-message-list`). Rows on one edge read faster than bubbles on two, and names stay in view. Add side threads when talks start to cross.
 - If customers write long emails about one matter: **Collapsed email thread** (`collapsed-email-thread`). Old emails fold to a line, so the newest is what you read. Quoted text stays out of the way.
 - If several talks run at once in the same room: **Thread side panel** (`thread-side-panel`). Replies leave the main list. If every message belongs to an order or a case, take topics-in-a-channel instead.
 - If questions get lost, and somebody pays for it: **Chat with open questions on top** (`open-questions`). What waits for you stays on top until you answer. Add it to a chat you already have.

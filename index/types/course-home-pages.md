@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you do not know yet how people will use the course, or it mixes lessons, classes and tasks: **Course modules list** (`course-modules-list`). Everything is in one list, in order, with one button to carry on. It is the safe default.
 - If people learn alone, in short sittings, often on a phone: **Continue where you left off** (`continue-where-you-left-off`). The next lesson is the page. Nobody has to read an outline to start.
-- If A group moves together and meets on fixed days: **Week-by-week course plan** (`week-by-week-course-plan`). It answers "what do I do before Tuesday?" and shows what to bring.
+- If a group moves together and meets on fixed days: **Week-by-week course plan** (`week-by-week-course-plan`). It answers "what do I do before Tuesday?" and shows what to bring.
 - If the course is marked, and missing a date has a cost: **Assignments and due dates page** (`assignments-and-due-dates-page`). What is late or due next is on top, with the lessons needed for it.
 - If the teacher writes every few days and plans change: **Class announcements stream** (`class-announcements-stream`). News and questions are read first. Without a teacher who writes, it is an empty page.
 - If skills build on each other and are practised in small bites: **Skill path with levels** (`skill-path-with-levels`). One open stop at a time, a gate at the end of each level, and extra practice after a miss.

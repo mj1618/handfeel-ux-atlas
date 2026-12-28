@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sellers call and write all day: **Deal list by next activity** (`list-by-next-step`). It answers what to do now and does not let a deal go without a next step.
 - If reports are wrong because deals move on with half the details: **Required fields per stage** (`asks-at-the-door`). Each stage asks for its own two or three details, on the deal itself.
 - If somebody has to say what will come in, month by month: **Forecast by close date** (`what-will-come-in`). It holds dated deals against a goal, and a new date changes the sum at once.
-- If A team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). It shows what moved since last time, and which deals did not.
+- If a team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). It shows what moved since last time, and which deals did not.
 
 ## Compare
 

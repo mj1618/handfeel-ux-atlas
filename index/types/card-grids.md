@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If each thing has a state and one usual next step: **Cards with actions** (`cards-with-work`). What needs doing is seen without a press, and done on the card.
 - If some people browse and others look up a name or a figure: **Grid and list toggle** (`grid-or-list`). The list sorts figures with one press on a heading; the grid keeps the pictures.
 - If people often do the same thing to many items: **Selectable cards** (`select-several`). Ticking pictures is quicker and safer than ticking names.
-- If A few different things of unequal importance share one page: **Bento grid** (`planned-mosaic`). Size says what matters before anybody reads. It is no place to look one item up.
+- If a few different things of unequal importance share one page: **Bento grid** (`planned-mosaic`). Size says what matters before anybody reads. It is no place to look one item up.
 - If pictures have many shapes and must not be cropped: **Masonry grid** (`masonry-columns`). Each keeps its shape, and no gaps are left under the short ones.
 
 ## Compare

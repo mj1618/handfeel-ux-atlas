@@ -204,7 +204,7 @@ const drop = () => { if (draft) { cards.get(draft.id)?.remove(); cards.delete(dr
 /* Cards stand level with their words. The open one always does; the others make room above and below it. */
 function place() {
   if (small.matches) return; const l = visible(), top = margin.getBoundingClientRect().top, hs = l.map((t) => cards.get(t.id).offsetHeight), want = l.map((t) => { const m = $(`.hl[data-t="${t.id}"]`, doc) ?? $(`.blk[data-b="${t.on[0].block}"]`, doc); return m.getBoundingClientRect().top - top - 8; }), y = [], i = Math.max(0, l.findIndex((t) => t === sel || t === draft));
-  if (l.length) { y[i] = Math.max(0, want[i]); for (let j = i + 1; j < l.length; j++) y[j] = Math.max(want[j], y[j - 1] + hs[j - 1] + 10); for (let j = i - 1; j >= 0; j--) y[j] = Math.min(want[j], y[j + 1] - hs[j] - 10); if (y[0] < -64) { const by = -64 - y[0]; for (let j = 0; j <= i; j++) y[j] += by; for (let j = i + 1; j < l.length; j++) y[j] = Math.max(y[j], y[j - 1] + hs[j - 1] + 10); } l.forEach((t, j) => { cards.get(t.id).style.top = `${y[j]}px`; }); }
+  if (l.length) { y[i] = Math.max(0, want[i]); for (let j = i + 1; j < l.length; j++) y[j] = Math.max(want[j], y[j - 1] + hs[j - 1] + 10); for (let j = i - 1; j >= 0; j--) y[j] = Math.min(want[j], y[j + 1] - hs[j] - 10); if (y[0] < -8) { const by = -8 - y[0]; for (let j = 0; j <= i; j++) y[j] += by; for (let j = i + 1; j < l.length; j++) y[j] = Math.max(y[j], y[j - 1] + hs[j - 1] + 10); } l.forEach((t, j) => { cards.get(t.id).style.top = `${y[j]}px`; }); }
   margin.style.minHeight = l.length ? `${y.at(-1) + hs.at(-1) + 20}px` : '';
 }
 function draw() {

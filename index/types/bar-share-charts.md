@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several totals each have the same parts: **Grouped and stacked columns** (`parts-of-several-totals`). It is the only one that compares totals and parts together.
 - If every thing has its own plan, budget or goal: **Bar chart with targets** (`against-the-plan`). The gap to the plan is drawn, written and sorted on.
 - If people ask why a total changed: **Waterfall chart** (`how-it-got-here`). It lines up the causes and adds them to the new total.
-- If A few very large orders can decide the ranking: **Bars with one-off orders marked** (`one-off-orders-apart`). People see the lucky order before they act on the order of the bars.
+- If a few very large orders can decide the ranking: **Bars with one-off orders marked** (`one-off-orders-apart`). People see the lucky order before they act on the order of the bars.
 
 ## Compare
 

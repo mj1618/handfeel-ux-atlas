@@ -39,6 +39,7 @@ A new idea of this library, not seen in a product yet. Suggestion lists make peo
 - Over $1,000, a kind of action that is new, or more than 50 people at once: always needs a yes
 - Nobody opened the list: nothing runs, everything moves to the next day, and a note says so. A reminder comes at 3:00 pm
 - Who opened it and who stopped what is kept
+- The second press of a double-click is ignored, so Stop cannot turn into Put back by accident
 - New customers of the product start with Next best action cards. This is offered after 20 approvals in a row without a change
 
 ## States

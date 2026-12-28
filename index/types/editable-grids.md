@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one value per row has to be typed for a whole list: a count, a price, a mark, hours: **Always-open input column** (`one-column-open`). The fields are already open, so it is type, Enter, type, Enter. It also shows what is still missing.
 - If people would otherwise export to a spreadsheet, or paste from one: **Spreadsheet grid** (`like-a-spreadsheet`). Ranges, paste and fill are why they leave. Anything less sends them back to the export button.
 - If values in a row must be right together, such as price, sale price and cost: **Row edit mode** (`one-row-at-a-time`). The row is checked and saved as one, so it is never half right.
-- If A wrong figure is expensive, or all changes must go live at the same moment: **Batch edits with review** (`change-now-apply-later`). Nothing is live until somebody has seen old and new next to each other.
+- If a wrong figure is expensive, or all changes must go live at the same moment: **Batch edits with review** (`change-now-apply-later`). Nothing is live until somebody has seen old and new next to each other.
 - If the same change often belongs to variants or items at the same price: **Apply edit to similar rows** (`same-for-similar-rows`). Add it to inline cell editing. One press replaces five more edits, and it can be ignored.
 
 ## Compare

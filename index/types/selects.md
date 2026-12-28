@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people compare a price, a date or a limit before choosing: **Select with descriptions** (`rich-rows`). The fact that decides stands beside the name, so nobody has to try options one by one
 - If one value on a details page changes now and then, such as a status or an owner: **Inline select** (`quiet-in-the-sentence`). The page stays easy to read, with no edit mode and no Save button
 - If there are three or more levels and only the last one counts, such as a product type: **Cascading select** (`column-by-column`). People see everything beside each step, so a wrong turn is corrected in one press
-- If A whole branch is an answer too, such as all of Clothing: **Tree select** (`tree-in-a-list`). Each open branch starts with a row for the whole of it, All in Clothing, and the number shows what it covers
+- If a whole branch is an answer too, such as all of Clothing: **Tree select** (`tree-in-a-list`). Each open branch starts with a row for the whole of it, All in Clothing, and the number shows what it covers
 - If there are more than about fifteen options, or people know the name: **Autocomplete combobox** (`comboboxes/filter-as-you-type`). Typing three letters is faster than scrolling. With four options or fewer, show radio buttons instead
 
 ## Compare

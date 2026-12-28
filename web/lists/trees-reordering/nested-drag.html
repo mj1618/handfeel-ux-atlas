@@ -120,7 +120,7 @@ function done(n, from, focus = '.grab') {
   clearTimeout(fade); fade = setTimeout(() => { moved = null; lineOf(n)?.classList.remove('is-moved'); }, 2500);
   const next = now.parent.kids[now.at + 1], prev = now.parent.kids[now.at - 1];
   const said = `${n.name} is now ${where(n)}, ${prev ? `after ${prev.name}` : next ? `before ${next.name}` : 'as the only one'}`;
-  ui.toast(said, { action: 'Undo', onAction() { put(n, from); moved = n; draw(); lineOf(n)?.scrollIntoView({ block: 'nearest' }); } });
+  ui.toast(said, { action: 'Undo', onAction() { put(n, from); moved = n; draw(); lineOf(n)?.querySelector('.grab').focus({ preventScroll: true }); lineOf(n)?.scrollIntoView({ block: 'nearest' }); } });
 }
 
 /* Dragging. up and down pick the gap; left and right pick the level, as far as the rows around the gap allow. */
@@ -195,7 +195,7 @@ $('list').addEventListener('click', (e) => {
   const { parent, at } = seat(mine), up = parent.kids[at - 1];
   $('move-name').textContent = mine.name;
   $('move').querySelectorAll('[data-to]').forEach((x) => { x.disabled = !step(mine, x.dataset.to); });
-  $('in-word').textContent = !up ? 'Put inside another' : depth(up) + tall(mine) > DEPTH ? `Put inside: ${DEPTH} levels at most` : `Put inside ${up.name}`;
+  $('in-word').textContent = !up ? 'Put inside: nothing above it' : depth(up) + tall(mine) > DEPTH ? `Put inside: ${DEPTH} levels at most` : `Put inside ${up.name}`;
   $('out-word').textContent = parent === root ? 'Take out' : `Take out of ${parent.name}`;
 }, true);
 $('move').addEventListener('click', (e) => { const way = e.target.closest('[data-to]')?.dataset.to; if (way) setTimeout(() => { const from = seat(mine); put(mine, step(mine, way)); done(mine, from, '.dots'); }, 30); });

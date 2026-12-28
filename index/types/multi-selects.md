@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people read through the options, as in a filter or a setting: **Checkbox dropdown** (`ticks-with-a-count`). One line high however many are ticked, and a search plus one press takes a whole team. Under eight options, show the checkboxes on the page.
 - If people know the names and pick up to about ten: **Multi-select with chips** (`chips-in-the-field`). Three letters and Enter adds one, and every choice stays readable. For whole teams use the checkbox dropdown.
 - If each pick needs its own role, quantity or date: **Search and add to a list** (`rows-under-the-search`). A row has room for the detail and for a long name.
-- If A team shares the labels and may add new ones: **Tag picker** (`shared-tags`). It shows a near match before it makes a duplicate, and tags several records at once.
+- If a team shares the labels and may add new ones: **Tag picker** (`shared-tags`). It shows a near match before it makes a duplicate, and tags several records at once.
 - If the names arrive as text from an email or a spreadsheet: **Paste a list of emails** (`paste-a-messy-list`). One paste adds everybody and holds back only the entries that are wrong.
 - If the order counts, or people must check what is left out: **Transfer list** (`two-lists`). Both sides stay on screen, and the chosen side is numbered.
 

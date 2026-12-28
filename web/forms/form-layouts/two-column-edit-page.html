@@ -32,7 +32,7 @@
 </head>
 <body>
 <header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
-<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title">Website redesign</span></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title" tabindex="-1" style="outline:0">Website redesign</span></header>
 <div class="change" id="change" hidden><p id="say">Unsaved changes</p><p class="ui-error" id="left" hidden><i data-ui-icon="alert sm"></i><button type="button" class="ui-link" id="next"></button></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary" id="save" form="form">Save</button></div>
 <main class="ui-page"><form class="two" id="form" novalidate aria-labelledby="heading">
 <div class="ui-pagehead topped"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects" data-leave>Projects</a></li><li aria-current="page" id="crumb">P-1064</li></ol></nav><div class="ui-pagehead__title"><h1 id="heading" tabindex="-1" style="outline:0">Website redesign</h1><span class="ui-badge" id="badge"></span></div><div class="ui-pagehead__actions" id="more" hidden><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add another</button></div></div>
@@ -71,7 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
   const IDS = ['name', 'who', 'note', 'price', 'deposit', 'status', 'start', 'due', 'type', 'owner'], fresh = ui.state === 'new';
@@ -82,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const v = all(), out = {};
     if (!v.name) out.name = 'Give the project a name';
     if (!v.who) out.who = 'Choose the customer, or type a new name';
-    if (v.price && !/^[\d,.\s$]+$/.test(v.price)) out.price = 'Use numbers only, such as 4850';
+    if (v.price && !/^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(v.price)) out.price = 'Use numbers only, such as 4850';
     for (const id of ['start', 'due']) if (strayDate(id)) out[id] = 'Write it like 28 Dec 2026';
     if (!out.start && !out.due && v.start && v.due && v.due < v.start) out.due = 'This is before the start';
     return out;
@@ -96,18 +97,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   /* The title and the badge show what is saved, not what is being typed */
   const head = () => { by('heading').textContent = $('.ui-topbar .ui-truncate').textContent = isNew ? 'New project' : saved.name; by('crumb').textContent = isNew ? 'New project' : no; by('badge').textContent = saved.status; by('badge').className = 'ui-badge' + KIND[saved.status]; by('by').hidden = isNew; };
+  /* The title that is on the screen: the heading, or the bar at the top of a phone */
+  const title = () => (by('heading').offsetParent ? by('heading') : $('.ui-topbar .ui-truncate'));
   const jump = () => { const id = Object.keys(problems())[0]; if (id) { by(id).closest('.ui-field').scrollIntoView({ block: 'nearest' }); by(id).focus({ preventScroll: true }); } };
   const load = (v) => { put(v); first = JSON.stringify(all()); tried = false; paint(); };
   for (const k of ['input', 'change', 'ui:change']) by('form').addEventListener(k, () => setTimeout(paint));
   by('next').onclick = jump;
   by('form').addEventListener('submit', (e) => {
     e.preventDefault(); if (!isNew && !dirty()) return; tried = true; if (paint()) return jump();
-    const made = isNew, onBar = by('change').contains(document.activeElement); isNew = false; saved = all(); load(saved); head(); if (onBar) by('heading').focus({ focusVisible: false, preventScroll: true });
-    if (made) by('more').hidden = false; ui.toast(made ? no + ' created' : 'Saved');
+    const made = isNew, onBar = by('change').contains(document.activeElement); isNew = false; saved = all(); load(saved); head(); if (onBar) title().focus({ focusVisible: false, preventScroll: true });
+    if (made) by('more').hidden = false; ui.toast(made ? no + ' created' : 'Saved', { replace: true });
   });
   /* Only after creating one: the next one is a press away, and stays there */
   by('add').onclick = () => { by('more').hidden = isNew = true; no = 'P-' + (+no.slice(2) + 1); saved = { deposit: 'No deposit', status: 'Draft' }; load(saved); head(); scrollTo(0, 0); by('name').focus({ preventScroll: true }); };
-  by('discard').onclick = () => { const v = all(); if (isNew && !dirty()) return ui.toast('Nothing to discard', { kind: 'info', ms: 3000 }); load(saved); by('name').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', action: 'Undo', ms: 10000, onAction: () => { put(v); paint(); } }); };
+  by('discard').onclick = () => { const v = all(); if (isNew && !dirty()) return ui.toast('Nothing to discard', { kind: 'info', ms: 3000 }); load(saved); by('name').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', action: 'Undo', ms: 10000, replace: true, onAction: () => { put(v); paint(); } }); };
   document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && ['s', 'Enter'].includes(e.key)) { e.preventDefault(); by('form').requestSubmit(); } });
   $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); if (dirty()) { ui.toast('Save or discard your changes first', { kind: 'info' }); by('save').focus(); } else ui.toast('Back to the project list', { kind: 'info', ms: 3000 }); }));
 

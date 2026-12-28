@@ -25,6 +25,7 @@
   .has-tip > .ui-tooltip::before { content: ""; position: absolute; inset: -7px 0; z-index: -1; }
   .ui-tooltip.is-two { display: block; } .ui-tooltip.is-two span { display: block; }
   .ui-tooltip kbd { opacity: 1; color: color-mix(in oklab, var(--on-strong) 82%, var(--strong)); white-space: nowrap; }
+  @media (hover: none) and (pointer: coarse) { .ui-tooltip kbd { display: none; } } /* no keyboard, no shortcut */
   .ui-btn[aria-disabled="true"] { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); cursor: not-allowed; box-shadow: none; }
   .cell { min-width: 0; display: flex; align-items: center; gap: 16px; width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
   .cell .has-tip { flex: 1; } .cell a { display: block; line-height: 24px; } .cell a.ui-truncate { min-width: 0; }
@@ -44,7 +45,7 @@
   <section class="spec"><h2 class="cap">On a cut-off name: all of it</h2><div class="stage">
     <div class="cell"><span class="has-tip"><a class="ui-link ui-truncate" href="#customer" id="long">Kowalczyk, Brennan and Partners Architects</a><span class="ui-tooltip" role="tooltip" id="tip-long" aria-hidden="true">Kowalczyk, Brennan and Partners Architects</span></span><span class="ui-num">$12,480.00</span></div></div></section>
   <section class="spec"><h2 class="cap">At the edge of the window: moves inwards</h2><div class="stage">
-    <div class="window" data-edge><b>Invoices</b><span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Keyboard shortcuts"><i data-ui-icon="help"></i></button><span class="ui-tooltip" role="tooltip" aria-hidden="true">Keyboard shortcuts<kbd>?</kbd></span></span></div></div></section>
+    <div class="window" data-edge><b>Invoices</b><span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-key="?" aria-label="Keyboard shortcuts"><i data-ui-icon="help"></i></button><span class="ui-tooltip" role="tooltip" aria-hidden="true">Keyboard shortcuts<kbd>?</kbd></span></span></div></div></section>
 </main>
 <script>
 (() => {
@@ -52,7 +53,7 @@
   const WARM = 400, COOL = 600, LEAVE = 120, HOLD = 500;
   let n = 0;
   $$('.bar').forEach((bar) => { bar.innerHTML = JSON.parse(bar.dataset.tips).map(([icon, name, key, more], i) => { const id = `tip-${n++}`;
-    return `<span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"${more ? ` aria-describedby="${id}"` : ''} tabindex="${i ? -1 : 0}">${ui.icon(icon)}</button><span class="ui-tooltip${more ? ' is-two' : ''}" role="tooltip"${i === +bar.dataset.open ? '' : ' hidden'}${more ? '' : ' aria-hidden="true"'}>${more ? `<b>${name}</b><span id="${id}">${more}</span>` : name}${key ? `<kbd>${ui.keyText(key)}</kbd>` : ''}</span></span>`; }).join(''); });
+    return `<span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"${key ? ` data-key="${key}"` : ''}${more ? ` aria-describedby="${id}"` : ''} tabindex="${i ? -1 : 0}">${ui.icon(icon)}</button><span class="ui-tooltip${more ? ' is-two' : ''}" role="tooltip"${i === +bar.dataset.open ? '' : ' hidden'}${more ? '' : ' aria-hidden="true"'}>${more ? `<b>${name}</b><span id="${id}">${more}</span>` : name}${key ? `<kbd>${ui.keyText(key)}</kbd>` : ''}</span></span>`; }).join(''); });
 
   const wraps = $$('.has-tip'), tipOf = (w) => $('.ui-tooltip', w), ctl = (w) => $('button, a', w);
   /* Above the control and centred. No room above: below. Too close to a side: move in until 8 px are left. */
@@ -84,6 +85,8 @@
     const all = $$('button', bar), i = all.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to === undefined) return;
     e.preventDefault(); const b = all[(to + all.length) % all.length]; all.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ focusVisible: true });
   });
+  /* The shortcuts in the tooltips work. */
+  document.addEventListener('keydown', (e) => { const b = $$('[data-key]').find((x) => (x.dataset.key === 'mod+shift+8' ? (e.metaKey || e.ctrlKey) && e.shiftKey && e.code === 'Digit8' : x.dataset.key === '?' ? e.key === '?' : ui.isKey(e, x.dataset.key))); if (b && !e.repeat) { e.preventDefault(); b.click(); } });
   /* A finger: a tap does the thing, holding shows the name and does nothing. */
   let held = false, holdTimer = 0, start = null;
   document.addEventListener('pointerdown', (e) => { const w = e.target.closest('.has-tip'); held = false;
@@ -96,7 +99,7 @@
     const c = e.target.closest('.has-tip > button, .has-tip > a'); if (!c) return; if (c.matches('a')) e.preventDefault(); if (held) { held = false; return; }
     if (c.getAttribute('aria-disabled') === 'true') { show(c.closest('.has-tip')); return; } // pressed all the same: say why at once
     hide(); lastHidden = -1e9; const name = c.getAttribute('aria-label') ?? c.textContent;
-    ui.toast({ Edit: 'INV-2046 is open for editing', Duplicate: 'Copied to INV-2054', 'Download PDF': 'INV-2046.pdf is downloading', Print: 'INV-2046 sent to the printer', Archive: 'INV-2046 archived', 'Send reminder': 'Reminder emailed to Harbour Bakery', 'Pause reminders': 'Reminders paused', 'Lock invoice': 'INV-2046 locked', 'Keyboard shortcuts': 'The list of shortcuts opens' }[name] ?? `${name} pressed`);
+    ui.toast({ Edit: 'INV-2046 is open for editing', Duplicate: 'Copied to INV-2054', 'Download PDF': 'INV-2046.pdf is downloading', Print: 'INV-2046 sent to the printer', Archive: 'INV-2046 archived', 'Send reminder': 'Reminder emailed to Harbour Bakery', 'Pause reminders': 'Reminders paused', 'Lock invoice': 'INV-2046 locked', 'Keyboard shortcuts': 'The list of shortcuts opens', Bold: 'Bold is on', Italic: 'Italic is on', 'Add link': 'Add a link to the text', 'Bullet list': 'Bullet list started', Undo: 'Last change undone' }[name] ?? `The page of ${name} opens`);
   });
   const pose = () => { posed = true; wraps.forEach((w) => { if (!tipOf(w).hidden) place(w); }); };
   pose(); addEventListener('resize', () => posed ? pose() : now && place(now));

@@ -41,10 +41,11 @@ Rebuild it with the product's own components.
 - The deposit shows its amount as soon as there is a price
 - Without permission to change a section, its text stays and the fields become plain facts, with a line that says who can change them
 - After creating, the form gives way to the answer: "P-1064 is on the project list", with "Add another project" and "Change this one"
-- Cancel does not ask. What was typed can be brought back for 10 seconds. Cancelling a change goes back to the saved record
+- Cancel does not ask. What was typed can be brought back for 30 seconds. Cancelling a change goes back to the saved record
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 - Messages appear above the bar, so they never cover its buttons
+- Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
 
 ## States
 

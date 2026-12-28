@@ -89,8 +89,8 @@ The basket becomes one line on top: the total and how long it is held. The code 
 
 ## Tested by agents, not by people
 
-- Feel: Quick and in one place. The total never leaves the screen while you fix the password.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
-- Easy: Nothing to find again afterwards: payment opens on the same page; A code with a space in it works; Five wrong codes switch it off and put focus on Send again
+- Feel: Quick and in one place. You fix the password without losing sight of the total.
+- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
+- Easy: Payment opens on the same page; A code pasted with other words and a space works; Pressing Save twice with the same wrong code costs one try, not two
 - Hard: Six digits to read in one place and type in another; Ten minutes go by quickly if the email is slow
 - Verdict: ship

@@ -94,9 +94,9 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 
 ## Tested by agents, not by people
 
-- Feel: Natural on a phone: the map stays alive above the list, and the sheet follows the finger to the next height. Good for one-tap jobs, not for forms.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
-- Easy: Who, where and when can be read without a press; Flicks and slow drags both end at a clear height, and the map fits itself to the space that is left; The arrow button and the keys do everything the handle does
-- Hard: From one stop to the next always leads through the list, or a pin that may be out of view; At half height the last lines of a stop are cut off until the sheet is raised; Only one kind of change fits here
+- Feel: Natural on a phone: the map stays alive above the list and the sheet settles at a clear height. Good for one-tap jobs, not for forms.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.3 of 7
+- Easy: Who, where and when can be read without a press; Slow drags to the top and the bottom both ended at a clear height, and the map fitted itself to the space left; Ticking one off takes two presses, and Undo sits just above the sheet
+- Hard: From one stop to the next leads through the list; At half height the total of an order is cut off until the sheet is raised; Only one kind of change fits here
 - Still open: No previous and next between stops.
 - Verdict: ship

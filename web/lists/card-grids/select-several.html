@@ -14,7 +14,7 @@
   .nopic, .nopic.pic { display: grid; place-content: center; justify-items: center; gap: 4px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-12); }
   /* The product that opened */
   .one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .one > :first-child { width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); object-fit: cover; }
-  .one h1 { margin: 0 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } .one .price { margin: 0 0 var(--sp-5); font-size: var(--fs-20); } .back { justify-self: start; margin-left: -10px; }
+  .one h1 { margin: 0 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } .one .price { margin: 0 0 var(--sp-5); font-size: var(--fs-20); } .one .price b { font-weight: var(--fw-regular); } .one .price s { color: var(--text-muted); font-size: var(--fs-14); } .back { justify-self: start; margin-left: -10px; }
   @media (max-width: 640px) { .one { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .one > :first-child { aspect-ratio: 5 / 4; } }
   html { scroll-padding-bottom: 104px; }
   .ui-page { padding-bottom: 112px; } .ui-toolbar .ui-select { width: 176px; }
@@ -49,7 +49,7 @@
 <main class="ui-page ui-page--wide" id="one" hidden></main>
 <div class="ui-bulk does" id="does" role="region" aria-label="Selected products" hidden><b class="ui-num" id="n"></b><span class="ui-bulk__sep"></span><span class="acts"><button class="ui-btn" data-ui-popover="sale" data-ui-align="end">Discount</button><button class="ui-btn" data-ui-menu="move">Move to</button><button class="ui-btn" id="archive">Archive</button></span><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--icon" id="none" aria-label="Clear selection" data-ui-tip="Clear selection" data-ui-tip-key="escape"><i data-ui-icon="x"></i></button></div>
 <div class="ui-menu ui-menu--sheet" id="move" popover><div class="ui-menu__label">Move to category</div><button class="ui-menu__item"><span>Kitchen</span></button><button class="ui-menu__item"><span>Decor</span></button><button class="ui-menu__item"><span>Lighting</span></button><button class="ui-menu__item"><span>Furniture</span></button><button class="ui-menu__item"><span>Textiles</span></button></div>
-<div class="ui-popover" id="sale" popover><div class="ui-stack"><div class="ui-field"><span class="ui-label" id="off-l">Discount</span><span class="ui-segment" id="off" role="group" aria-labelledby="off-l"><button type="button" aria-pressed="false" data-value="0">None</button><button type="button" aria-pressed="false" data-value="10">10%</button><button type="button" aria-pressed="true" data-value="20">20%</button><button type="button" aria-pressed="false" data-value="30">30%</button></span></div><button class="ui-btn ui-btn--primary ui-btn--block" id="cut"></button></div></div>
+<div class="ui-popover" id="sale" popover><div class="ui-stack"><div class="ui-field"><span class="ui-label" id="off-l">Discount</span><span class="ui-segment" id="off" role="group" aria-labelledby="off-l"><button type="button" aria-pressed="false" data-value="0">None</button><button type="button" aria-pressed="false" data-value="10">10%</button><button type="button" aria-pressed="true" data-value="20" autofocus>20%</button><button type="button" aria-pressed="false" data-value="30">30%</button></span></div><button class="ui-btn ui-btn--primary ui-btn--block" id="cut"></button></div></div>
 
 <script>
   /* ---- pictures: this shop has no photographer, so its products are drawn here. A colour is hue, saturation, lightness ---- */
@@ -169,22 +169,25 @@
   $('#body').addEventListener('pointermove', (e) => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) letGo(); });
   for (const end of ['pointerup', 'pointercancel']) $('#body').addEventListener(end, letGo);
   $('#body').addEventListener('contextmenu', (e) => { if (held || e.pointerType === 'touch') e.preventDefault(); });
+  /* The bar goes away after an action. The second press of a double press must not open the card that was under it, or close the message with Undo */
+  let quiet = 0; const settle = () => { quiet = performance.now() + 500; };
+  for (const type of ['mousedown', 'click']) document.addEventListener(type, (e) => { if (performance.now() < quiet) { e.preventDefault(); e.stopPropagation(); } }, true);
   $('#body').addEventListener('click', (e) => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
   $('#body').addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
   const clear = () => { on.clear(); last = null; tell(); speak(); };
-  $('#none').onclick = () => { clear(); $('.name')?.focus({ preventScroll: true }); };
+  $('#none').onclick = () => { settle(); clear(); $('.name')?.focus({ preventScroll: true }); };
   $('#every').onclick = () => { const list = seen(), whole = list.every((p) => on.has(p.id)); list.forEach((p) => whole ? on.delete(p.id) : on.add(p.id)); tell(); speak(); };
   addEventListener('keydown', (e) => {
     if (openId !== null || /^(select|input)$/i.test(e.target.tagName) && e.target.type !== 'checkbox') return;
     if (e.key === 'Escape' && on.size && !$(':popover-open:not(.ui-toasts, .ui-tip)')) clear();
     if (ui.isKey(e, 'mod+a')) { e.preventDefault(); seen().forEach((p) => on.add(p.id)); tell(); speak(); }
   });
-  $('#cat').onchange = draw; $('#off').addEventListener('click', () => setTimeout(() => { $('#cut').textContent = label(); }));
+  $('#cat').onchange = draw; $('#off').addEventListener('click', () => setTimeout(() => { $$('#off button').forEach((b) => b.toggleAttribute('autofocus', b.getAttribute('aria-pressed') === 'true')); $('#cut').textContent = label(); }));
 
   /* Every action works on all that is selected, ends the selection, and can be undone in one step */
   function act(change, text) {
     const ids = [...on], before = ids.map((id) => ({ ...P[id - 1] })), was = new Set(gone);
-    ids.forEach((id) => change(P[id - 1])); on.clear(); last = null; const y = scrollY; draw(); scrollTo(0, y); $('.name')?.focus({ preventScroll: true });
+    settle(); ids.forEach((id) => change(P[id - 1])); on.clear(); last = null; const y = scrollY; draw(); scrollTo(0, y); $('.name')?.focus({ preventScroll: true });
     note(text(ids.length), { action: 'Undo', onAction: () => { before.forEach((p) => Object.assign(P[p.id - 1], { off: undefined }, p)); gone = was; ids.forEach((id) => on.add(id)); draw(); ($(`[data-id="${ids[0]}"] .ui-check`) || $('.name'))?.focus({ preventScroll: true }); } });
   }
   $('#cut').onclick = () => { const by = off(); ui.hide($('#sale')); act((p) => { p.off = by; }, (n) => by ? `${by}% off ${things(n)}` : `Discount removed from ${things(n)}`); };
@@ -200,7 +203,7 @@
     const m = /^#product-(\d+)$/.exec(location.hash), p = m && P.find((x) => x.id === +m[1]);
     if (p) {
       if (openId === null) place = scrollY; openId = p.id;
-      onePage.innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Products</button><article class="one">${picture(p)}<div><h1 tabindex="-1">${ui.escape(p.name)}</h1><p class="price ui-num">${money(p.price)}</p><dl class="ui-dl ui-dl--rows"><div><dt>Category</dt><dd>${p.category}</dd></div><div><dt>Stock</dt><dd>${stockOf(p)}</dd></div><div><dt>Sold in 30 days</dt><dd class="ui-num">${p.sold}</dd></div></dl></div></article>`;
+      onePage.innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Products</button><article class="one">${picture(p)}<div><h1 tabindex="-1">${ui.escape(p.name)}</h1><p class="price ui-num">${price(p)}</p><dl class="ui-dl ui-dl--rows"><div><dt>Category</dt><dd>${p.category}</dd></div><div><dt>Stock</dt><dd>${stockOf(p)}</dd></div><div><dt>Sold in 30 days</dt><dd class="ui-num">${p.sold}</dd></div></dl></div></article>`;
       listPage.hidden = true; onePage.hidden = false; scrollTo(0, 0); $('h1', onePage).focus({ preventScroll: true });
       $('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
     } else if (openId !== null) {

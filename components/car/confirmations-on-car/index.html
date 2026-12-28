@@ -26,7 +26,7 @@
   .coc-x { height: 74px; min-width: 168px; padding: 0 22px !important; border-radius: 37px; background: var(--surface-2) !important; font-weight: 600; }
   .coc-list li.is-off { background: none; }
   .coc-list li.is-off .coc-who b { text-decoration: line-through; } .coc-list .is-off time { color: var(--text-muted); }
-  .coc-list .is-undo { background: var(--accent) !important; color: var(--on-accent); }
+  .coc-list .is-undo { position: relative; overflow: hidden; background: var(--accent) !important; color: var(--on-accent); } .coc-list .is-undo .coc-left { left: 42px; bottom: 13px; width: calc(100% - 84px); height: 5px; border-radius: 3px; background: var(--on-accent); }
   .coc-none { margin-top: 90px; text-align: center; font-size: 30px; }
 
   /* One question on the whole screen. Read at a glance, answered with a thumb, a knob or a word. */
@@ -53,10 +53,10 @@
   const MIC = '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.250"/></svg>';
   const ANSWER = 10000, HOLD = 10000; // time to answer; time the text message waits, so that Undo is true
   let visits = [{ t: '1:00', name: 'Harbour Bakery', first: 'Harbour Bakery', far: '4 km' }, { t: '2:30', name: 'Priya Shah', first: 'Priya', far: '12 km' }, { t: '4:15', name: 'Lindqvist and Daughters Joinery', first: 'Lindqvist', far: '21 km' }].map((v) => ({ ...v, s: 'on' }));
-  let now = null, paused = hf.paused, t0, left, raf;
+  let now = null, paused = hf.paused, t0, left, raf, knob = false; // knob: the last act came from the knob or keys, so the ring must show
   hf.on('pause', () => { paused = true; }); hf.on('resume', () => { paused = false; });
-  const focus = (el, ring) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: !!ring }); };
-  function toast(text) { heard.textContent = text; heard.hidden = false; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { heard.hidden = true; }, 4000); }
+  const focus = (el, ring) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: ring ?? knob }); };
+  function toast(text, ms = 4000) { heard.textContent = text; heard.hidden = false; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { heard.hidden = true; }, ms); }
 
   function draw() {
     list.innerHTML = '';
@@ -69,6 +69,7 @@
         const b = document.createElement('button'); b.type = 'button'; b.className = 'coc-x' + (v.s === 'held' ? ' is-undo' : '');
         b.textContent = v.s === 'on' ? 'Cancel visit' : 'Undo'; b.setAttribute('aria-label', (v.s === 'on' ? 'Cancel visit, ' : 'Undo, keep ') + v.t + ' ' + v.name);
         b.onclick = () => { if (v.s === 'on') question(v); else if (performance.now() - v.at > 400) undo(v); }; li.append(b); v.b = b;
+        if (v.s === 'held') { b.insertAdjacentHTML('beforeend', '<i class="coc-left"></i>'); b.lastChild.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: HOLD, fill: 'forwards' }).currentTime = performance.now() - v.at; }
       }
       list.append(li);
     });
@@ -87,7 +88,7 @@
     if (ask.hidden) return;
     if (!paused && !hf.preview) left -= Math.min(100, t - t0); t0 = t;
     const bar = ask.querySelector('.coc-left'); if (bar) bar.style.transform = `scaleX(${Math.max(0, hf.preview ? .6 : left / ANSWER)})`;
-    if (left <= 0) { const v = now; close(); if (v) toast(`No answer. ${v.name} stays at ${v.t}`); return; }
+    if (left <= 0) { const v = now; close(); if (v) toast(`No answer. ${v.name} stays at ${v.t}`, 8000); return; } // the driver was looking at the road: give them time to find out
     raf = requestAnimationFrame(tick);
   }
   function question(v) {
@@ -97,25 +98,37 @@
   function close() { const v = now; now = null; ask.hidden = true; $('main').inert = false; focus(v?.b ?? $('mic')); }
   function cancel(v) {
     v.s = 'held'; v.at = performance.now(); close(); draw(); focus(v.b); hf.announce(`${v.t} cancelled. Say undo to keep it.`);
-    v.timer = setTimeout(() => { const had = v.b === document.activeElement; v.s = 'sent'; draw(); if (had) focus($('mic')); hf.announce(`Text sent to ${v.first}.`); }, HOLD);
+    v.timer = setTimeout(() => { const on = visits.find((x) => x.b === document.activeElement), ring = !!on && on.b.matches(':focus-visible'); v.s = 'sent'; draw(); if (on) focus(on === v ? $('mic') : on.b, ring); hf.announce(`Text sent to ${v.first}.`); }, HOLD);
   }
   function undo(v) { clearTimeout(v.timer); v.s = 'on'; draw(); focus(v.b); toast(`${v.t} with ${v.name} is back. No text was sent`); }
 
+  /* A visit is named by its time or by any longer word of its name. */
+  const ALL = /\ball\b|every/, TIMES = { '1:00': /\bone o|\bat one\b|\b1\b(?!:)/, '2:30': /two.?thirty|half past two|\b230\b/, '4:15': /four.?fifteen|quarter past four|\b415\b/ };
+  const named = (v, w) => w.includes(v.t) || TIMES[v.t].test(w) || v.name.toLowerCase().split(' ').some((p) => p.length > 3 && w.includes(p));
+  const ask1 = (v) => v.s === 'on' ? question(v) : toast(`${v.t} is already cancelled`);
+  const park = () => { now = null; screen('Do that when you park', 'Cancelling all visits needs a proper look.', [['OK', close]]); };
+
   hf.on('voice', (said) => {
-    const w = said.toLowerCase();
+    knob = false; const w = said.toLowerCase();
     if (now) {
-      if (/\b(keep|no|don.?t|leave|stop)\b/.test(w)) { const v = now; close(); toast(`Kept. ${v.t} with ${v.name}`); }
+      const other = visits.filter((v) => v !== now && named(v, w));
+      if (/\b(keep|no|don.?t|leave|stop|never ?mind|wait)\b/.test(w)) { const v = now; close(); toast(`Kept. ${v.t} with ${v.name}`); }
+      else if (/cancel/.test(w) && ALL.test(w)) park();
+      else if (other.length && !named(now, w)) ask1(other[0]); // another visit was named: that is a new request, never a yes to this one
       else if (/\b(cancel|yes|do it)\b/.test(w)) cancel(now);
       else { left = ANSWER; toast('Say “keep” or “cancel it”'); }
       return;
     }
     if (!ask.hidden) return close();
-    if (/undo|bring back/.test(w)) { const v = visits.findLast((x) => x.s === 'held'); return v ? undo(v) : toast('Nothing to undo'); }
-    if (/cancel/.test(w) && /\ball\b|every/.test(w)) return screen('Do that when you park', 'Cancelling all visits needs a proper look.', [['OK', close]]);
+    if (/undo|bring back/.test(w)) {
+      const held = visits.filter((x) => x.s === 'held').sort((a, b) => b.at - a.at), v = held.find((x) => named(x, w)) ?? held[0];
+      return v ? undo(v) : toast('Nothing to undo');
+    }
+    if (/cancel/.test(w) && ALL.test(w)) return park();
     if (/cancel/.test(w)) {
       const open = visits.filter((v) => v.s === 'on');
-      const v = open.find((x) => w.includes(x.t) || w.includes(x.first.toLowerCase()) || w.includes(x.name.toLowerCase()) || ({ '1:00': /\bone\b|\b1\b/, '2:30': /two.?thirty|half past two|\b230\b/, '4:15': /four.?fifteen|quarter past four|\b415\b/ })[x.t].test(w));
-      return v ? question(v) : toast(open.length ? 'Which visit? Say the time or the name' : 'No visits left');
+      const v = open.find((x) => named(x, w)) ?? visits.find((x) => named(x, w));
+      return v ? ask1(v) : toast(open.length ? 'Which visit? Say the time or the name' : 'No visits left');
     }
     toast('Try “cancel my 2:30”');
   });
@@ -123,8 +136,11 @@
 
   const stops = () => [...(ask.hidden ? $('main') : ask).querySelectorAll('button')];
   function move(d) { const all = stops(), i = all.indexOf(document.activeElement); focus(all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))], true); left = ANSWER; }
-  addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });
+  addEventListener('pointerdown', () => { knob = false; }, true);
+  $('main').parentElement.addEventListener('mousedown', (e) => { if (!e.target.closest('button')) e.preventDefault(); }); // a miss must not take the focus away from the knob
+  addEventListener('wheel', (e) => { e.preventDefault(); knob = true; if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });
   addEventListener('keydown', (e) => {
+    knob = true; if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // holding is one press
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape' && !ask.hidden) close();
   });

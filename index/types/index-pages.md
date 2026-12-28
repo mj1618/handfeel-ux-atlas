@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A team asks the same few questions of a long list every day: **Table with saved view tabs** (`table-with-saved-view-tabs`). The question is one press away and has its count on it. It is the safest choice for an admin, a CRM or a shop.
+- If a team asks the same few questions of a long list every day: **Table with saved view tabs** (`table-with-saved-view-tabs`). The question is one press away and has its count on it. It is the safest choice for an admin, a CRM or a shop.
 - If the list is short, the product is young, or people come rarely: **Simple list with search and filters** (`simple-list-with-search-and-filters`). Nothing to learn, and nearly the same page on a phone. Not sure? Start here: the filter people set again and again becomes the first tab.
 - If people go through record after record: checking, approving, answering: **Table with side preview** (`table-with-side-preview`). The next record is one arrow key away and the place in the list is never lost.
 - If records have stages and dates, and office, packers and planner all use the page: **Table, board and calendar switcher** (`table-board-and-calendar-switcher`). One filter serves three shapes. Build it only if somebody will really live in the board or the calendar.

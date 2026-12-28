@@ -89,8 +89,8 @@ Nothing changes on a phone without a keyboard, and the line about Alt is left ou
 ## Tested by agents, not by people
 
 - Feel: Once you know about Alt, the whole page works without a mouse and without learning anything.
-- Reached 4 of 10 goals, 1 presses on average, ease 3.1 of 7
-- Easy: Look, press the letter, done: 2 presses for any control; Goes one level deeper into the menu and back again; Nothing on the page moves when the letters come and go
+- Reached 1 of 10 goals, 0.8 presses on average, ease 2 of 7
+- Easy: Look, press the letter, done: 2 presses for any control; Goes one level deeper into a menu and back again; Nothing on the page moves when the letters come and go
 - Hard: Without the line at the bottom nobody would find it; Many dark boxes at once; A letter that belongs to nothing gives no visible answer
 - Still open: Tested in Chromium only. Alt has its own jobs in other browsers and on Windows.
 - Verdict: ship-with-caveats

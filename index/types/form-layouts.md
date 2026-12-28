@@ -10,11 +10,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If you have no special reason to do otherwise, and there are up to about 15 fields: **Single-column form** (`one-column`). People read down one line and skip nothing. It is also the phone layout.
-- If A record is opened and edited often, and has a status, dates and an owner: **Two-column edit page** (`two-column-edit-page`). The content gets the wide column. What people check and change most stays in sight beside it.
+- If a record is opened and edited often, and has a status, dates and an owner: **Two-column edit page** (`two-column-edit-page`). The content gets the wide column. What people check and change most stays in sight beside it.
 - If people meet the form once or twice a year, as in settings and set-up: **Form with section descriptions** (`explained-sections`). The text beside each group says what it is for and what will happen.
-- If A record is started in the middle of other work, and two answers are enough: **Quick-create dialog** (`quick-then-more`). They are back at work in seconds. The rest can be added later.
+- If a record is started in the middle of other work, and two answers are enough: **Quick-create dialog** (`quick-then-more`). They are back at work in seconds. The rest can be added later.
 - If the answers add up to a price or a date: **Form with live summary** (`with-live-summary`). People change answers until the outcome suits them, so it has to be in sight.
 - If somebody corrects one record after another: **Edit form in side panel** (`beside-the-list`). Save and next opens the next record without a trip back to the list.
+- If the record has 30 fields or more, and is filled in over several visits: **Long form with section navigation** (`long-form-with-contents`). Any order, a draft that saves itself, and a menu that shows which sections are unfinished.
+- If an email, a file or an earlier record already holds most of the answers: **Prefilled form to check** (`already-filled-in`). People judge the few doubtful answers and do not type the rest.
+- If trained people type in dozens of records a day on a computer: **Dense data entry** (`dense-entry`). Enter goes through every field and saves, and the next record is ready.
 
 ## Compare
 
@@ -59,7 +62,7 @@ A summary beside the form shows price and date changing as you answer. Best for:
 
 ### 6. Edit form in side panel (`beside-the-list`)
 
-The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there. In the test: Made for going through records. Fix, Save and next, fix, without leaving the list.
+The form opens in a panel on the right while the list stays in view. Best for: Working through records: filling gaps, checking, updating. Avoid when: The form is long, or new records come in all day. A new one fits, but the panel is made for changing what is there. In the test: Made for going through records. Fix, Save and next, fix, without leaving the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html)
 
 ### 7. Long form with section navigation (`long-form-with-contents`)
@@ -90,6 +93,7 @@ The whole record on one screen, filled with the keyboard only. Enter moves on. B
 - A section menu without states. If it does not show what is done and what is wrong, it only takes space.
 - A save bar that pushes the page down when it appears. The next press lands on the wrong field. Let it cover something that does not matter just then.
 - A date without a year read as this year. In December, "19 feb" then becomes a day that passed ten months ago, and is saved like that.
+- Tidying a number that is not one. "about 5k" silently becomes 0.00 and is saved like that. Rewrite only what reads as a number, and leave the rest with a message.
 
 ## Test results
 

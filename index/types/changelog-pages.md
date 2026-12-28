@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people install your software, or build on it, and ask which version did what: **Version list by change type** (`version-list-with-change-types`). Number first, then Added, Changed, Going away, Removed, Fixed. It answers an exact question without reading.
 - If something will stop working and people must act before a day: **Upcoming changes by deadline** (`upcoming-changes-by-deadline`). It sorts by the day that matters to them, not by the day you announced it. Keep it beside the changelog.
 - If customers keep asking whether something is coming: **Public roadmap with shipped items** (`public-roadmap-with-shipped-items`). One link answers them, and a vote replaces the tenth email. Only if somebody updates it every month.
-- If A release changes how people work, once or twice a year: **Release story page** (`release-story-page`). Reasons, pictures and things to try need room that a list does not give. The list still holds every small change.
+- If a release changes how people work, once or twice a year: **Release story page** (`release-story-page`). Reasons, pictures and things to try need room that a list does not give. The list still holds every small change.
 - If people skip versions and update from different places: **Upgrade guide between versions** (`upgrade-guide-between-versions`). Nobody has to read seven pages of notes and work out which steps still apply.
 
 ## Compare

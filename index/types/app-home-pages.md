@@ -15,7 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the account is new and does not work yet: **Set-up guide as home** (`set-up-guide-as-home`). The next step is open and says what to do. Hand over to another layout as soon as it is done, because on a phone daily work is far below the steps.
 - If there are thousands of records and people know the name: **Search-first home** (`search-first-home`). People type at once and pick. It is the weakest place to see what is late or what others changed.
 - If it is a suite of apps and most people use one or two: **App launcher tiles** (`app-launcher-tiles`). A name, a line of plain words and a count are enough for somebody who comes rarely.
-- If A small team works at different hours and must know what the others decided: **Team activity feed** (`team-activity-feed`). It is the only layout where a question from a colleague is answered on the home page itself, with one press.
+- If a small team works at different hours and must know what the others decided: **Team activity feed** (`team-activity-feed`). It is the only layout where a question from a colleague is answered on the home page itself, with one press.
 
 ## Compare
 

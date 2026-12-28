@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - The account is fixed: this work belongs to one person, so there is no way to change it in the dialog.
 - A press outside does not close the dialog. Escape and "Not now" do. The page stays editable, the bar stays, and the next save asks again.
 - The code route works in the same dialog: six digits, 10 minutes, five tries, a new one after 30 seconds. The sixth right digit signs in without a press.
-- After signing in say so once, in a place that does not cover the page's own button. Do not reload the page.
+- A wrong password is selected, so that typing replaces it. After signing in say so once, in a place that does not cover the page's own button. Do not reload the page.
 
 ## States
 
@@ -84,9 +84,9 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 
 ## Tested by agents, not by people
 
-- Feel: Hardly an interruption. The page never moves, and the press you made still counts.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
-- Easy: One field, because the account is known; Not now and Escape are safe: the page and the text stay; A code by email is one press away
-- Hard: Leaving for good is three presses, and the page can be read all that time
+- Feel: Hardly an interruption. The page stays, and the press you made still counts.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.6 of 7
+- Easy: One field, because the account is known; Not now and Escape are safe: page and text stay; Pay never goes through by itself after signing in
+- Hard: The page can be read by anybody while signed out
 - Still open: The page stays readable while signed out. On shared computers use the session timeout warning, which hides it
 - Verdict: ship-with-caveats

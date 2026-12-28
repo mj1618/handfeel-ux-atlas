@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is a short form, a dialog, or you are not sure: **Save and Cancel buttons** (`save-button`). Everybody knows Save and Cancel, and both are always in sight.
 - If the page is long, such as settings or a product, and Save would be off the screen: **Unsaved changes bar** (`bar-when-changed`). The bar comes up with the first change and says how many are waiting.
 - If people write for a long time: notes, documents, descriptions: **Autosave with a status line** (`saves-itself`). Nobody loses work because of a button they did not press.
-- If A record is mostly read, and one thing is corrected now and then: **Edit one section at a time** (`section-by-section`). The page stays easy to read, and a slip only touches the open section.
+- If a record is mostly read, and one thing is corrected now and then: **Edit one section at a time** (`section-by-section`). The page stays easy to read, and a slip only touches the open section.
 - If customers or the public see the result: **Draft and publish** (`draft-and-publish`). Work can stay half finished while the live version does not change.
 - If two people can have the same record open. Add this to any of the others: **Edit conflict: compare and choose** (`someone-else-changed-it`). Without it, the second person to save overwrites the first without knowing.
 

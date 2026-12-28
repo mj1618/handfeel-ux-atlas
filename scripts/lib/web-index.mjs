@@ -122,7 +122,7 @@ export function typePages(t, { refs }) {
 
   const decide = arr(m.decide).filter((d) => d?.use && refs(d.use, t)).map((d) => {
     const hit = refs(d.use, t), name = hit.kind === 'web' ? hit.item.meta?.name ?? hit.item.variant : hit.item.meta?.name ?? hit.id;
-    return `- If ${line(d.if).replace(/^if\s+/i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}: **${line(name)}** (\`${d.use}\`).${d.because ? ` ${line(d.because)}` : ''}`;
+    return `- If ${line(d.if).replace(/^if\s+/i, '').replace(/^[A-Z](?=[a-z]|(?<=A) )/, (c) => c.toLowerCase())}: **${line(name)}** (\`${d.use}\`).${d.because ? ` ${line(d.because)}` : ''}`;
   }).join('\n');
   const criteria = strings(m.compare?.criteria), rows = obj(m.compare?.rows);
   const compare = criteria.length ? [`| Option | ${criteria.map(cell).join(' | ')} |`, `|---|${criteria.map(() => '---|').join('')}`,

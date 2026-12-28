@@ -4,7 +4,7 @@
 Each report is a card with a small picture of its result, from your own data.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Choosing from reports you do not know yet: analytics, templates, a new team
 - Avoid when: People know the name, or most reports are plain lists that all look alike when small
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Look over the pictures. Press an area or a kind of chart to have fewer.
 2. Press a card: the preview.
 3. Right arrow: the next one, in the order of the cards.
-4. "Open report" opens the full page. Escape goes back to the card you are on now, not the one you started from.
+4. "Open report" opens the full page. Escape, the cross or the browser's Back closes the preview, on the card you are on now, not the one you started from.
 
 ## Behaviour
 
@@ -35,19 +35,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Area and kind of chart work together and with the search.
 - Text in a picture is at least 12 px. What does not fit is left out, not shrunk.
 - Pictures are stored after each nightly run and load after the names, from the top down.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. All words must match, small words such as "the" and "report" are ignored, and word endings do not matter.
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
 - When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open has a dashed card with a lock in place of the picture. Its figures appear nowhere. The preview says who decides and offers to ask.
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening the preview adds one step to the browser history, and "Open report" takes its place, so Back from the report returns to the cards. Searching adds none.
 
 ## States
 
 - Loading: names and stars at once, grey bars in the shape of a chart for the pictures.
 - No figures yet: a dashed card says "No figures yet". The preview says what is missing and has the button that connects it.
 - Filtered to nothing: "Nothing in Staff is drawn like this" and "Look in all areas and charts".
-- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, "Show all reports" and "Make a new one".
+- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, or the part of the words that is known, "Show all reports" and "Make a new one".
 - No permission: dashed card, lock, "You cannot see this one".
 
 ## Keyboard
@@ -67,6 +67,7 @@ One card in a row, so about two pictures on a screen. The chips scroll sideways 
 - The preview is a dialog named after the report. Stepping reads "Low stock, 3 of 58".
 - The chips are toggle buttons in a group called Area.
 - The large chart has a table or a sentence for screen readers.
+- When nothing matches, that is read out about a second after the last key.
 
 ## Wording
 
@@ -85,3 +86,11 @@ One card in a row, so about two pictures on a screen. The chips scroll sideways 
 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to look around in, and the preview is often enough. When you know what you want, the pictures are in the way.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Easy: The arrow keys step through previews without closing; Escape and Back both return to the card
+- Hard: About two cards on a phone screen; Small bar charts look much the same
+- Verdict: ship

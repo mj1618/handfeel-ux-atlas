@@ -54,7 +54,7 @@ Rebuild it with the product's own components.
 - Code by text: the field in the same dialog, tries left when wrong, a new text and a way back to the passkey
 - Passed: strip on top, row changed, other rows free
 - Ran out while typing: the dialog opens with one line about it
-- Not possible: "The most you can set here is $20,000. A branch can set more." comes before any check
+- Not possible: "The most you can set here is $20,000. A branch can set more." comes before any check, right under the field
 - Too many tries: "5 wrong codes. Codes work again at 9:17 am. Your passkey still works."
 
 ## Keyboard
@@ -99,7 +99,7 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 
 - Feel: The lightest of the five. The question shows the exact change, and two presses later it is done.
 - Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
-- Easy: Two presses, and the change is made without pressing Save again; Closing changes nothing and keeps what was typed; A text code can be sent again or swapped for the passkey in the same dialog
-- Hard: Help for somebody with no passkey and no phone only shows after choosing the text; For 10 minutes other risky rows go through without a question
-- Still open: The passkey window is drawn by the demo. A real one belongs to the system and looks different.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Easy: Two presses, and the change is made without pressing Save again; Closing changes nothing and keeps what was typed; The page says for how long it will not ask again, with a button to end that early
+- Hard: Help for somebody with no passkey and no phone only shows after choosing the text; For 10 minutes other risky rows go through without a question; At 1280 px the short message after closing covers part of the last row for a moment
+- Still open: The passkey window is drawn by the demo. A real one belongs to the system and looks different.; Typing a whole code counts as one press. The counts come from a last run on the final version, by an agent that knew the page by then, so they show the shortest way.
 - Verdict: ship

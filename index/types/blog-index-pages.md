@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A company blog where most posts have a picture: **Featured post with card grid** (`featured-post-and-grid`). One post is clearly the one to read, and the page looks full with only ten posts.
+- If a company blog where most posts have a picture: **Featured post with card grid** (`featured-post-and-grid`). One post is clearly the one to read, and the page looks full with only ten posts.
 - If posts have no pictures, or readers scan titles: engineering, essays, notices: **Blog list by year** (`dated-text-list`). It shows the most titles on a screen, any year is one click away, and it needs no upkeep. Also the safe start with three posts.
 - If there are 100 posts or more and people come with a question: **Resource library with filters** (`library-with-filters`). Two ticks cut 240 posts to six. No other layout here can combine topic, type of business and reading time.
 - If different readers want different topics, and your best posts are old: **Blog with category sections** (`sections-by-topic`). Each topic keeps its best three in view, whatever was published last.

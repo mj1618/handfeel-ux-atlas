@@ -22,7 +22,7 @@
   .p .end { text-align: right; font-variant-numeric: tabular-nums; }
   .track { display: block; width: 100%; height: 26px; overflow: visible; } .track line { stroke: var(--line-press); stroke-width: 1; } .track .is-gap { stroke: var(--warn); stroke-width: 2; } .track .is-v { fill: var(--text-muted); } .track .is-miss { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; } 
   .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 8px; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key span { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); } .key .is-miss { background: none; border: 1.5px solid var(--warn); }
-  .msg { position: sticky; top: 24px; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .msg h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg p { margin: 0; }
+  .msg { position: sticky; top: 24px; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .msg:focus { outline: 0; } .msg h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg p { margin: 0; }
   .msg .ui-textarea { min-height: 236px; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
   .settled { display: flex; align-items: center; gap: 12px; padding: 14px 12px; background: var(--bg); } .settled div { flex: 1; min-width: 0; } .settled p { margin: 0; } .settled .ui-icon { flex: none; color: var(--text-muted); }
   .p:focus { outline: 0; } .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
@@ -93,7 +93,7 @@
     const li = e.target.closest('[data-id]'); if (!li) return; const p = P.find((k) => k.id === li.dataset.id);
     if (e.target.closest('[data-undo]')) { clearTimeout(p.timer); if (p.was) [p.every, p.was] = [p.was, 0]; p.is = ''; sel = p.id; draw(`[data-id="${p.id}"] button`); if (!narrow()) message($('side')); return; }
     if (p.is) return; sel = p.id; $('list').querySelectorAll('[aria-current]').forEach((b) => b.removeAttribute('aria-current')); li.querySelector('button').setAttribute('aria-current', 'true');
-    if (narrow()) { message($('phone-b')); ui.open('phone', li.querySelector('button')); } else message($('side'));
+    if (narrow()) { message($('phone-b')); const m = $('phone-b').querySelector('.msg'); m.tabIndex = -1; m.setAttribute('autofocus', ''); ui.open('phone', li.querySelector('button')); m.focus({ focusVisible: false }); /* not the text box: the keyboard would cover it */ } else message($('side'));
   });
   document.addEventListener('click', (e) => {
     const id = e.target.closest('button')?.id, p = P.find((k) => k.id === sel);

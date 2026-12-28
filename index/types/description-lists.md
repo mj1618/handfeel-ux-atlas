@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people mostly read the record: **Grouped description list** (`facts-in-groups`). It fits the most details in one look. One Edit button covers the rare change.
 - If people correct single values many times a day: **Click-to-edit values** (`press-a-value`). One click opens the field, Enter saves, and the rest stays in view.
 - If some values are only right together, such as an address: **Section edit mode** (`edit-the-group`). One Save checks them against each other, and names the one that does not fit.
-- If A change costs money or affects other people: **Change link on each row** (`change-each-row`). The dialog has room to say what will happen, and from which day.
+- If a change costs money or affects other people: **Change link on each row** (`change-each-row`). The dialog has room to say what will happen, and from which day.
 - If people paste the values somewhere else, or some must stay hidden: **Copy and reveal fields** (`copy-and-reveal`). Copying by hand loses digits. A button copies exactly, even a hidden key.
 - If the record has more than about 25 details: **Key details with show all** (`few-then-all`). Five answer most visits. For the rest, search is faster than scrolling.
 

@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If anyone can join and needs an account to start: **Single-page sign-up** (`one-short-form`). Two or three presses to the first screen. Everybody knows it. Build this first.
-- If A colleague already invited this person: **Invitation sign-up** (`by-invitation`). Two presses, and they land in the team. Only a password is missing.
+- If a colleague already invited this person: **Invitation sign-up** (`by-invitation`). Two presses, and they land in the team. Only a password is missing.
 - If visitors can make something useful within a minute: **Try first, sign up later** (`after-the-first-use`). You ask when there is something to save, so the reason is obvious.
 - If colleagues sign up alone and create duplicate workspaces: **Sign-up with team discovery** (`finds-your-team`). In the tests only this and an invitation led people to their colleagues.
 - If someone must approve the account, or you need documents: **Application with approval** (`steps-with-approval`). People wait for days. They need to see who checks it and by when.
@@ -94,6 +94,6 @@ Goals:
 
 ## Often used with it
 
-[Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+[Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-up. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.json

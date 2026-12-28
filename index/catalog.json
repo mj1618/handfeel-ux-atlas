@@ -3681,7 +3681,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Delete a recording and press OK again to undo, or choose how much of a series goes, with the remote only.",
-   "description": "After one recording is deleted its row stays in place as Undo, with the focus already on it, because nobody chases a toast with a remote. A series asks, since there is a real choice: keep all, delete the watched episodes, or delete everything. The question fills the screen, picture and facts on the left, answers on the right, and the focus starts on keeping. Deleted things wait in Recently deleted.",
+   "description": "After one recording is deleted its row stays in place as Undo, with the focus already on it, because nobody chases a toast with a remote. A series asks, since there is a real choice: keep all, delete the watched episodes, or delete everything. Deleting only the watched episodes leaves an Undo row under the series. The question fills the screen, picture and facts on the left, answers on the right, and the focus starts on keeping. Deleted things wait in Recently deleted.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 52,
@@ -3746,7 +3746,7 @@
     "Anything that needs typing, such as a name: send it to the phone",
     "Closing the app: leave without asking"
    ],
-   "a11y": "One element has the focus at any time and it is inverted, not only outlined. The question is an alertdialog with a title and description and the list behind it is inert. Text is 24px or larger. Deleting is announced, and saying undo or keep works. Known gaps: moving the focus is not announced beyond the button name, and the pictures have no description.",
+   "a11y": "One element has the focus at any time and it is inverted, not only outlined. The question is an alertdialog with a title and description and the list behind it is inert. Text is 24px or larger. Holding OK counts as one press. Deleting is announced, and saying undo or keep works. Known gaps: moving the focus is not announced beyond the button name, and the pictures have no description.",
    "controls": [
     {
      "input": "Up, Down, OK",
@@ -3758,7 +3758,7 @@
     },
     {
      "input": "OK on a series, Delete",
-     "does": "Asks how much goes"
+     "does": "Asks how much goes. Deleting the watched episodes adds an Undo row under the series"
     },
     {
      "input": "Back",
@@ -3766,18 +3766,18 @@
     },
     {
      "input": "Recently deleted",
-     "does": "OK brings one back. Erase all for good asks first. Empty until something is deleted"
+     "does": "OK brings one back and says so. Erase all for good asks first. Empty until something is deleted"
     },
     {
      "input": "Voice: undo / keep",
-     "does": "The same by voice"
+     "does": "Undo takes back the last thing deleted. Keep closes the question"
     },
     {
      "input": "Wheel, mouse, touch",
      "does": "Also move and press"
     }
    ],
-   "simulates": "Remote keys are arrow keys, Enter and Escape.",
+   "simulates": "Remote keys are arrow keys, Enter and Escape. Play only says what would play.",
    "portingNotes": "tvOS: an alert with a cancel and a destructive button, preferredAction left empty, and @FocusState to put the focus on the Undo row. Android TV: a full-screen dialog in Compose for TV with FocusRequester on the first, safe action.",
    "tasks": [
     "Delete Evening News, Tuesday, then undo it at once",
@@ -3798,8 +3798,48 @@
    "demo": "components/tv/confirmations-on-tv/index.html",
    "preview": "components/tv/confirmations-on-tv/preview.jpg",
    "meta": "components/tv/confirmations-on-tv/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tv/confirmations-on-tv/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "After Delete my thumb was already on Undo, so a mistake cost one press. Finding something deleted earlier meant going down past the whole list.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Undo takes the place of the deleted row and keeps the focus. It was still there after 15 seconds.",
+     "The series question starts on Keep all 8 and says what each choice leaves: “Keeps 3 episodes”, “3 not watched yet”.",
+     "A quick double OK or a held OK on Delete deletes once and does not run on into Undo.",
+     "The focused row is fully inverted, so it is never in doubt where a press will go."
+    ],
+    "hard": [
+     "Recently deleted is the last row and starts below the edge of the screen. With a long list it needs a shortcut or a place at the top.",
+     "A single recording goes without a question and a series asks first. Only the small line “Choose what goes” under Delete announces the difference.",
+     "After Erase for good the screen only says “Nothing here”. That it was erased is announced to screen readers but not shown."
+    ],
+    "openIssues": [
+     "No blind test result was supplied for this everyday component, so it cannot be a plain ship yet.",
+     "With a mouse, a double click on Delete for a series also presses “Delete the 5 watched”, which appears in the same place. Undo is offered. A double OK on the remote was not affected where it was tried.",
+     "An old message can stay up to 5 seconds and contradict the list: “Nothing to undo here” stood beside a new Undo row and stayed after that undo had worked.",
+     "Viewing distance and a real remote were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 100,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.53
+    },
+    "tester": "viewer on the sofa freeing space on the recorder, remote only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 7
+   }
   },
   {
    "id": "settings-pages-on-kiosk",
@@ -5891,7 +5931,7 @@
    "name": "Inbox on a tablet",
    "origin": "sourced",
    "summary": "Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile.",
-   "description": "The list stands beside the open message, and both hands do the sorting. Hold a message to lift it, tap others with a second finger to add them to the pile, and the reading area turns into large tiles: archive, bin, later today, tomorrow, or a folder. Two fingers down the list select a run of messages. The Select button opens the same tiles for people who prefer to tap. The reply opens under the message. In portrait the list slides over the message.",
+   "description": "The list stands beside the open message, and both hands do the sorting. Hold a message to lift it, tap others with a second finger to add them to the pile, and the reading area turns into large tiles: archive, bin, later today, tomorrow, or a folder. Two fingers down the list select a run of messages. The Select button opens the same tiles for people who prefer to tap. The reply opens under the message and stays there once it is sent. In portrait the list slides over the message.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 47,
@@ -5970,7 +6010,7 @@
     "The tablet mostly has a keyboard and trackpad: use the web three-pane form",
     "The product has only notifications to dismiss: a plain list is enough"
    ],
-   "a11y": "Everything the drag does is also in Select, with check boxes and the same tiles as buttons, so no hold, drag or second finger is needed. Rows take arrow keys, X selects, Escape cancels. Moves are announced and can be undone for eight seconds, or for as long as the message has focus. Targets are at least 44 px.",
+   "a11y": "Everything the drag does is also in Select, with check boxes and the same tiles as buttons, so no hold, drag or second finger is needed. The list is one stop for Tab: arrow keys move inside it, X selects, Tab goes on to the tiles, Escape cancels. Moves are announced and can be undone for eight seconds, or for as long as the message has focus. Targets are at least 44 px.",
    "portingNotes": "iPadOS: UISplitViewController, UITableView with dragDelegate (itemsForAddingTo adds the second finger) and shouldBeginMultipleSelectionInteractionAt for two-finger selection. The tiles are views with UIDropInteraction. Android: ListDetailPaneScaffold with a custom multi-pointer drag, since the platform drag carries one gesture.",
    "tasks": [
     "Archive three messages in one go",
@@ -6015,7 +6055,7 @@
     },
     {
      "input": "Refresh button",
-     "does": "Check for new shows loading, then a failure with Try again, then one new message, and after that nothing new"
+     "does": "Checks for new messages while the list stays readable: first a failure with Try again above the list, then one new message, and after that nothing new"
     }
    ],
    "created": "2026-12-28",
@@ -6027,8 +6067,49 @@
    "demo": "components/tablet/mail-inbox-on-tablet/index.html",
    "preview": "components/tablet/mail-inbox-on-tablet/preview.jpg",
    "meta": "components/tablet/mail-inbox-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/mail-inbox-on-tablet/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "Holding one message and tapping two more built a pile I could count, and the archive tile was too big to miss.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "The pile shows its count, picked rows fade and the tile under it fills with colour, so it is clear what moves and where.",
+     "Letting go outside a tile puts one message back. Letting go of a pile of two kept them ticked, ready for a tile.",
+     "Undo brought three archived messages back to their old places.",
+     "The suggested answer lands in the reply box as editable text."
+    ],
+    "hard": [
+     "Nothing on the normal screen says a message can be lifted. The hint appears only after pressing Select.",
+     "With the keyboard, Undo is five Tabs away after a move, behind Archive, Tomorrow, the message and Reply, and the usual undo shortcut does nothing.",
+     "A two-hand pile needs the tablet to rest on something. Held in one hand, only Select is practical."
+    ],
+    "openIssues": [
+     "No blind first-use test yet.",
+     "The lift gesture has no hint on the normal screen.",
+     "No keyboard shortcut for Undo.",
+     "The on-screen keyboard is not drawn, so whether it covers the reply box at the bottom was not seen.",
+     "Reach and weight with two hands cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.63
+    },
+    "tester": "office manager on the sofa, tablet on the knees, both hands free",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "agent-filmstrip-scrubber",
@@ -8338,7 +8419,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Hold a button while colour fills the save slot to delete it, or tap the button and answer a plain question.",
-   "description": "Holding X pours red across the very slot that will be lost, and letting go early keeps it. A short tap opens an ordinary question instead, so nobody has to hold a button. Saving over an old game compares what you lose with what you save, in hours played. A deleted slot can be brought back with Y until you leave the screen.",
+   "description": "Holding X pours red across the very slot that will be lost, and letting go early keeps it. A short tap opens an ordinary question instead, so nobody has to hold a button. Saving over an old game compares what you lose with what you save, in hours played. Every deleted slot can be brought back with Y until you leave the screen, and the leave button says what stays deleted.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 41,
@@ -8403,7 +8484,7 @@
     "Acts in the middle of play that must be quick",
     "Harmless acts, where holding only wastes time"
    ],
-   "a11y": "Every act works without holding: a tap on X opens an alertdialog with focus on Keep it. Slots are buttons that name place, chapter and hours. Saving, deleting and bringing back are announced. Known gaps: the pour is not announced while it runs, and the time to hold is fixed at 1.5 seconds. With reduced motion the fill moves in four steps.",
+   "a11y": "Every act works without holding: a tap on X opens an alertdialog with focus on Keep it. Slots are buttons that name place, chapter and hours. Holding A counts as one press. Saving, deleting and bringing back are announced. Known gaps: the pour is not announced while it runs, and the time to hold is fixed at 1.5 seconds. With reduced motion the fill moves in four steps.",
    "controls": [
     {
      "input": "X held for 1.5 seconds",
@@ -8415,7 +8496,7 @@
     },
     {
      "input": "Y",
-     "does": "Brings the deleted slot back until you leave or save over it"
+     "does": "Brings a deleted slot back, the one you are on or else the last, until you leave or save over it"
     },
     {
      "input": "A / Enter on a used slot",
@@ -8427,7 +8508,7 @@
     },
     {
      "input": "B / Escape",
-     "does": "Closes the question, or goes back to the game and gives up the deleted slot"
+     "does": "Closes the question, or goes back to the game and gives up every deleted slot"
     },
     {
      "input": "Button names at the bottom",
@@ -8455,8 +8536,48 @@
    "demo": "components/console/confirmations-on-console/index.html",
    "preview": "components/console/confirmations-on-console/preview.jpg",
    "meta": "components/console/confirmations-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/confirmations-on-console/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Holding X felt deliberate: red poured over the save and letting go stopped it. A quick tap asked instead, so I never had to hold.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "The colour starts at once and the words “Keep holding to delete” follow, so it is clear that letting go still helps.",
+     "The save question puts “You lose 12:40” beside “You save 14:05”, so the loss is one glance.",
+     "Y brought back two deleted slots one after the other, and B says “Leave, slot 2 stays deleted” before it is pressed."
+    ],
+    "hard": [
+     "The answers are stacked, so Right did nothing and A then chose Keep it. It was safe, but I had to start again. Let Left and Right move too.",
+     "The bar at the bottom says only “Hold to delete”. That a tap opens a question has to be found by accident.",
+     "A deleted slot says it can come back “until you leave this screen”, but A saves over it without asking and ends that. The message comes only afterwards."
+    ],
+    "openIssues": [
+     "Major with touch: a double tap in the middle of a used slot 4 opened the question and pressed Replace it unread. Replacing has no undo. A double press of A was safe.",
+     "No blind test result was supplied for this everyday component, so it cannot be a plain ship yet.",
+     "An old message can contradict the slot: “Slot 2 is back” was still showing while slot 2 already read “Slot 2 deleted”.",
+     "Small text is 17px, which may be hard to read on a television across the room. Not tested at that distance.",
+     "How a 1.5 second hold feels on a real controller, and vibration, were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 46,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "player clearing old saves before bed, gamepad",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "stat-tiles-on-tablet",
@@ -8787,7 +8908,7 @@
    "name": "Inbox on a watch",
    "origin": "sourced",
    "summary": "One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice.",
-   "description": "The watch does not show the inbox as a list. Each unread message is one screen with the sender and the first lines, and the crown goes from one to the next. Tapping shows the whole text. Reply offers a few short answers that fit this message, or speech. The answer waits five seconds with Undo before it goes. Done puts the message away. The last screen says how things stand and checks for new mail.",
+   "description": "The watch does not show the inbox as a list. Each unread message is one screen with the sender and the first lines, and the crown goes from one to the next. Tapping shows the whole text. Reply offers a few short answers that fit this message, or speech. The answer waits five seconds with Undo before it goes, and neither the crown nor Back sends it sooner. Done puts the message away. The last screen says how things stand and checks for new mail.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 40,
@@ -8856,7 +8977,7 @@
     "Messages need attachments, long answers or filing: hand over to the phone",
     "Only the alert matters: a notification is enough"
    ],
-   "a11y": "Every action is a button of at least 38 px, and the crown, a swipe and the arrow keys do the same paging. Escape goes back. A new screen is announced. Undo does not time out while it has keyboard focus. Known gap: the web has no crown haptics, so the change of page is only seen and announced.",
+   "a11y": "Every action is a button of at least 38 px, and the crown, a swipe and the arrow keys do the same paging. Escape goes back. A new screen is announced. Undo does not time out while it has keyboard focus. A second press within 0.4 seconds is ignored, so a double press never sends or undoes. Known gap: the web has no crown haptics, so the change of page is only seen and announced.",
    "simulates": "The crown is a wheel event. Speech comes from the voice event of the kit, and without one the demo hears a sample sentence.",
    "portingNotes": "watchOS: a vertical TabView gives one message per page with the crown. Use a TextField link for dictation and a notification category with text input for replies. Wear OS: VerticalPager with rotaryScrollable, and RemoteInput with choices for the ready answers. Keep the send delay on the server or in a background task.",
    "tasks": [
@@ -8875,7 +8996,7 @@
     },
     {
      "input": "Tap the message, Enter",
-     "does": "Shows the whole text"
+     "does": "Shows the whole text. Enter does the main thing on every screen but the answers and the check before sending"
     },
     {
      "input": "Reply",
@@ -8887,7 +9008,7 @@
     },
     {
      "input": "Undo",
-     "does": "Stops the reply for five seconds after sending"
+     "does": "Stops the reply for five seconds after sending. A spoken reply comes back to be sent again"
     },
     {
      "input": "Done",
@@ -8895,7 +9016,7 @@
     },
     {
      "input": "Escape",
-     "does": "Back"
+     "does": "Back. During the five seconds it is Undo"
     },
     {
      "input": "Last screen, Check for new",
@@ -8911,8 +9032,47 @@
    "demo": "components/watch/mail-inbox-on-watch/index.html",
    "preview": "components/watch/mail-inbox-on-watch/preview.jpg",
    "meta": "components/watch/mail-inbox-on-watch/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/watch/mail-inbox-on-watch/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "One question fills the face, and the answer I needed was among the first phrases, so a reply took a crown click and two taps.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The two-line summary with its deadline was enough to decide. I opened the full text only to check it.",
+     "Undo is a wide button that drains for five seconds, and Escape does the same.",
+     "A failed check says Phone out of reach and offers Try again in the same place."
+    ],
+    "hard": [
+     "One crown click after Done closes the five second Undo at once, so turning on to the next message gives up the chance to bring the last one back.",
+     "In a longer message Reply and Done sit half below the edge or lower until you scroll, although they were in reach before opening it.",
+     "The very long surname is cut on the message screen. The full name shows only after opening it."
+    ],
+    "openIssues": [
+     "No blind first-use test yet.",
+     "Turning the crown during the Undo time after Done ends it early. During a reply the crown is ignored, so the two behave differently.",
+     "With reduced motion the time left for Undo is not shown (from round 1, not retried).",
+     "Crown feel, haptics and tapping with a glove cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "tradesperson between two jobs, one hand free for the watch",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 9
+   }
   },
   {
    "id": "settings-pages-on-home",
@@ -12889,7 +13049,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "One short question with two large answers, by voice, knob or touch; no answer means nothing changes.",
-   "description": "Saying cancel my 2:30 brings up one sentence with the time and the name, so a mishearing is caught before it matters. The driver says keep or cancel it, turns the knob or presses a large button. A bar runs down on the safe answer: if the road needs attention, the visit stays. After a cancellation the text message waits 10 seconds, so Undo really stops it.",
+   "description": "Saying cancel my 2:30 brings up one sentence with the time and the name, so a mishearing is caught before it matters. The driver says keep or cancel it, turns the knob or presses a large button. A bar runs down on the safe answer: if the road needs attention, the visit stays. Naming another visit asks about that one and never counts as a yes. After a cancellation the text message waits 10 seconds, shown as a bar in Undo, so Undo really stops it.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 34,
@@ -12955,7 +13115,7 @@
     "Accounts, payments or deletions of files",
     "Small changes in the car itself, such as volume: just do them"
    ],
-   "a11y": "The question is an alertdialog, focus starts on Keep visit, and the page behind is inert. Results are announced and shown in words. Text is 22px or larger and buttons are at least 60px high. Known gaps: the demo does not speak, the running time is shown only as a bar, and the 10 seconds cannot be made longer except by turning the knob, which starts them again.",
+   "a11y": "The question is an alertdialog, focus starts on Keep visit, and the page behind is inert. With the knob or keys the focus ring shows on the question from the start. Results are announced and shown in words. Text is 22px or larger and buttons are at least 60px high. Known gaps: the demo does not speak, the running time is shown only as a bar, and the 10 seconds cannot be made longer except by turning the knob, which starts them again.",
    "controls": [
     {
      "input": "Voice: cancel my 2:30",
@@ -12963,7 +13123,11 @@
     },
     {
      "input": "Voice: keep / cancel it / undo",
-     "does": "Answers, or takes the cancellation back"
+     "does": "Answers, or takes the cancellation back. Undo takes the last one, or the visit you name"
+    },
+    {
+     "input": "Voice: another visit during the question",
+     "does": "Asks about that one instead"
     },
     {
      "input": "Voice: cancel all my visits",
@@ -13007,8 +13171,47 @@
    "demo": "components/car/confirmations-on-car/index.html",
    "preview": "components/car/confirmations-on-car/preview.jpg",
    "meta": "components/car/confirmations-on-car/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/car/confirmations-on-car/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "I said the time, read one line and answered; saying nothing was safe. But tapping the 4:15 button twice cancelled it before I had read the question.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Two short sentences cancel a visit, and one word brings it back. The message adds that no text was sent.",
+     "“Don’t cancel it”, “no don’t” and “never mind” all kept the visit, although the first one contains “cancel it”.",
+     "Naming another visit during the question switches to that visit instead of cancelling the wrong one.",
+     "A bar runs down in Keep visit and in Undo, so I could see what would happen by itself and when."
+    ],
+    "hard": [
+     "The red Cancel visit opens over the place of the 4:15 button. A double tap there cancels the visit unread. Ignore answers for the first half second, or move the red button.",
+     "Row buttons and the red answer have the same words, Cancel visit, so only the size and colour tell asking from doing.",
+     "Turning the knob starts the 10 seconds again. The only sign is the bar jumping back to full."
+    ],
+    "openIssues": [
+     "Major: a double tap or double click on Cancel visit in the 4:15 row also presses the red Cancel visit in the question, even with about half a second between the taps. Undo is there for 10 seconds. The 1:00 and 2:30 rows are not affected.",
+     "The demo does not speak the question or the result, so a driver has to look. A real version needs speech.",
+     "Glare, reach and road noise were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "heating engineer driving between calls, one hand free",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "kanban-on-tv",
@@ -16047,7 +16250,7 @@
    "equivalentOf": "sign-in",
    "origin": "sourced",
    "summary": "Pick your picture, press your four buttons, play. Children and guests go straight in.",
-   "description": "Whoever holds the controller picks a picture, and the controller is theirs from then on. A grown-up profile can be locked with four buttons in a row, pressed blind on the same controller, instead of letters on a drawn keyboard. Child and guest profiles open at once and say what is different. A new person joins with a phone.",
+   "description": "Whoever holds the controller picks a picture, and the controller is theirs from then on. A grown-up profile can be locked with four buttons in a row, pressed blind on the same controller, instead of letters on a drawn keyboard. The screen shows only dots, never which button was pressed. Five wrong tries lock that one profile for a minute. Child and guest profiles open at once and say what is different. A new person joins with a phone.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 28,
@@ -16086,7 +16289,7 @@
      "url": "https://www.playstation.com/en-us/support/account/prevent-parental-control-change/",
      "product": "PlayStation 5",
      "publisher": "PlayStation Support",
-     "howUsed": "Every person on a shared console can set a login passcode of four digits, entered with the matching buttons of the controller. Guest login and new people can be switched off by the family manager.",
+     "howUsed": "Every person with an account on a shared console is told to set a login passcode of four digits. A separate restriction passcode is entered with the matching buttons of the controller. The family manager can switch off guest login and new users.",
      "accessed": "2026-12-28",
      "verified": true
     },
@@ -16137,7 +16340,11 @@
     },
     {
      "input": "Add, then the code (tap)",
-     "does": "Plays a phone adding a new person"
+     "does": "Plays a phone adding a new person. Add stays there for the next one"
+    },
+    {
+     "input": "Five wrong sequences",
+     "does": "Locks that profile for a minute and says so. The others stay open"
     }
    ],
    "simulates": "Controller: arrow keys, Enter for A, Escape for B, x, y, q for the left and e for the right shoulder. Pressing the code stands for the phone.",
@@ -16160,8 +16367,48 @@
    "demo": "components/console/sign-in-on-console/index.html",
    "preview": "components/console/sign-in-on-console/preview.jpg",
    "meta": "components/console/sign-in-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/sign-in-on-console/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "Four presses and I was in. The dots fill without giving the buttons away, but one slip in the middle means going back or using up a try.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Anna was in after five presses, and the picture used last is chosen when you come back to switch player.",
+     "A wrong code empties itself, says so in words and takes the next press at once.",
+     "Guest says “Nothing is saved” under the picture and again on the first page, where every game reads “New game”.",
+     "A locked profile leaves the others open: the reason stands under the title and the guest is already chosen."
+    ],
+    "hard": [
+     "There is no way to take back one button. After a slip you press B and choose the picture again, or finish the code and lose a try.",
+     "When the minute of the lock is over, the picture still says “Locked for now” and the red message stays. Choosing Anna does work, but nothing tells you.",
+     "The first warning about the lock comes at “One try left”. The first three errors do not say that tries are counted."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this version, so first presses by somebody who has not read the controls are untested.",
+     "The lock text and message do not clear by themselves after a minute (still there after 64 s). They go when you leave the page or choose the profile.",
+     "A newly added person has no button code, and the page never suggests setting one. Mia also starts with “Continue, match 12”, which does not fit a new account.",
+     "People in the room can see or hear which buttons are pressed on the controller. A browser cannot show how easy that is."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.64
+    },
+    "tester": "older sister on the couch, controller in hand, brother watching",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "stat-tiles-on-panel",
@@ -17892,7 +18139,7 @@
    "equivalentOf": "sign-in",
    "origin": "sourced",
    "summary": "Ask in your own voice and your day opens for 30 seconds. An unknown voice gets nothing personal.",
-   "description": "The kitchen screen belongs to everybody and never asks for an account by itself. A known voice is both the question and the proof. An unknown voice gets the three names and a PIN, never a hint of what is inside. Touch works the same way: press your picture, then four digits, or say yes on your phone. Your own page shows how long it stays and closes by itself.",
+   "description": "The kitchen screen belongs to everybody and never asks for an account by itself. A known voice is both the question and the proof. An unknown voice gets the three names and a PIN, never a hint of what is inside. Touch works the same way: press your picture, then four digits, or say yes on your phone. A child’s page needs a PIN too, or a yes on a parent’s phone. Your own page shows how long it stays and closes by itself.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 26,
@@ -17956,19 +18203,19 @@
     "A speaker without a screen: answer quietly or send it to the phone",
     "Payments and door locks: a voice alone is not enough proof"
    ],
-   "a11y": "Everything said can also be pressed, and the other way round. Keys are 92 px high. What was heard is written, and who was recognised is announced. Any touch gives the page its 30 seconds back. Gap: people who need longer than 30 seconds must touch the screen, a setting should make it longer.",
+   "a11y": "Everything said can also be pressed, and the other way round. Keys are 92 px high. What was heard is written, and who was recognised is announced. Any touch gives the page its 30 seconds back, and the page says so. Escape stops a question before it is answered. Gap: people who need longer than 30 seconds must touch the screen, a setting should make it longer.",
    "controls": [
     {
      "input": "Microphone, then a phrase",
      "does": "Plays Anna or a visitor speaking"
     },
     {
-     "input": "Voice “what is on my calendar”",
+     "input": "Voice “show my day”",
      "does": "Anna. Add “Ben” or “Leo” for the others, “visitor” for an unknown voice"
     },
     {
      "input": "A picture, then a PIN",
-     "does": "Anna 1234, Ben 2580. Leo is a child and has none"
+     "does": "Anna 1234, Ben 2580, Leo 3690. The fourth wrong one turns the PIN off until the phone says yes"
     },
     {
      "input": "Use phone",
@@ -17981,6 +18228,10 @@
     {
      "input": "Dial (wheel)",
      "does": "Moves between people"
+    },
+    {
+     "input": "Touch your own page",
+     "does": "Starts its 30 seconds again"
     }
    ],
    "simulates": "No sound is recorded. The words decide who spoke. The dial is the wheel.",
@@ -18004,8 +18255,48 @@
    "demo": "components/home/sign-in-on-home/index.html",
    "preview": "components/home/sign-in-on-home/preview.jpg",
    "meta": "components/home/sign-in-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/sign-in-on-home/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "I said one phrase and my day was there, with the seconds counting down next to it. The visitor got a polite no and nothing of mine.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "One phrase opens the right day, and the ring and the words say how long it stays.",
+     "An unknown voice gets no personal line at all, only the pictures with a PIN behind each and “Somebody else”.",
+     "Close now, Escape and “close” all went back to the shared screen in one step.",
+     "After four wrong PINs it explains itself and stays closed, also after Cancel."
+    ],
+    "hard": [
+     "A wrong PIN only says “Try again”. Nothing warns that the fourth one turns the PIN off, so the last try comes as a surprise.",
+     "While it listens, the bar covers the pictures and the microphone. A tap beside it does not close it and there is no close button, only Escape or waiting.",
+     "“Touch to keep it open” means a tap: a swipe on the page did not start the 30 seconds again."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this version, so first presses by somebody who has not read the controls are untested.",
+     "The PIN page does not count down the tries before it turns the PIN off.",
+     "The listening bar cannot be closed by touch.",
+     "The voice is played by the words chosen. How often real speaker recognition takes one person for another was not tested, and it decides whether this is safe enough."
+    ],
+    "measured": {
+     "minTargetPx": 68,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "parent at the kitchen display, a guest standing next to them",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 8,
+    "fixed": 8
+   }
   },
   {
    "id": "kanban-on-watch",
@@ -21865,7 +22156,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "The window steps back and the question comes forward; look at an answer and pinch, or say it.",
-   "description": "Deleting something only you can see leaves its dashed outline in the room, with Undo inside it. Something shared opens a question that floats nearer than everything else, says how many people lose it, and keeps the two answers far apart. An answer lights up when you look at it, and a second pinch right after the first is ignored, so a restless hand cannot confirm.",
+   "description": "Deleting something only you can see leaves its dashed outline in the room, with Undo inside it. Something shared opens a question that floats nearer than everything else, says how many people lose it, and keeps the two answers far apart. An answer lights up when you look at it, and a second pinch right after the first is ignored, so a restless hand cannot confirm. By voice, naming another item asks about that one and never counts as a yes.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 21,
@@ -21928,7 +22219,7 @@
     "Closing a window or leaving the app: do not ask",
     "A list of consequences: people do not read long text in the air"
    ],
-   "a11y": "The question is an alertdialog with a title and description, the window behind it is inert, and focus starts on Keep it. Voice, arrow keys and Enter do everything that gaze and pinch do. Reduced motion removes the movement in depth. Known gap: the 0.6 second pause after opening is not announced.",
+   "a11y": "The question is an alertdialog with a title and description, the window behind it is inert, and focus starts on Keep it, with a visible ring after a key. Voice, arrow keys and Enter do everything that gaze and pinch do. Reduced motion removes the movement in depth. Known gaps: the 0.6 second pause after opening is not announced, and the 10 seconds for Undo are written but not counted down.",
    "controls": [
     {
      "input": "Hover",
@@ -21949,6 +22240,10 @@
     {
      "input": "Voice: delete the quote / keep it / delete for all / undo",
      "does": "The same by voice"
+    },
+    {
+     "input": "Voice: another item during the question",
+     "does": "Asks about that one instead"
     },
     {
      "input": "Escape",
@@ -21976,8 +22271,47 @@
    "demo": "components/spatial/confirmations-on-spatial/index.html",
    "preview": "components/spatial/confirmations-on-spatial/preview.jpg",
    "meta": "components/spatial/confirmations-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/confirmations-on-spatial/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship",
+    "feel": "My own sketch went at once and left Undo in its place; the shared model made me stop, because the question said all 4 people would lose it.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The difference between mine and shared is written on every card, and only shared things ask.",
+     "A quick double pinch on Delete opened the question and did not answer it.",
+     "“Don’t delete it” kept the model, and naming the quote during the question about the model asked about the quote.",
+     "Undo stands where the sketch was, so there is no need to look for it."
+    ],
+    "hard": [
+     "Undo says “Within 10 seconds” but shows no time running, so I could not tell how much was left. A shrinking ring or bar would do.",
+     "“Yes” or “delete now” is enough to remove a shared item for everyone with no way back. In a room with talk, asking for “delete for all” would be safer.",
+     "Old messages stay beside a new state: “My sketch is back” was still up while the sketch was deleted again, and under the next question."
+    ],
+    "openIssues": [
+     "The time left for Undo is not shown while it runs.",
+     "A message for the last act can stay about 3 seconds and contradict what is on the board.",
+     "Real eye tracking, pinch errors, depth and other voices in the room were not tested. The pointer stands in for the gaze."
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "project lead in a shared headset meeting, looking and pinching",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 9
+   }
   },
   {
    "id": "sign-in-on-eink",
@@ -21985,7 +22319,7 @@
    "equivalentOf": "sign-in",
    "origin": "sourced",
    "summary": "The code stays on the page while you enter it elsewhere. No countdown, no blinking, just a time.",
-   "description": "E-paper is slow to redraw and keeps its picture without power, so the page is still. The code says until when it works instead of counting down, and it is there when the cover opens again. The reader looks for the answer by itself, and a button asks at once and notes the time. Without a phone, a large plain keyboard takes the address and six digits from the mail. Books on the device open without an account.",
+   "description": "E-paper is slow to redraw and keeps its picture without power, so the page is still. The code says until when it works instead of counting down, and it is there when the cover opens again. The reader looks for the answer by itself, and a button asks at once and notes the time. Without a phone, a large plain keyboard takes the address and six digits from the mail. Books on the device open without an account. A second tap in the first half second after a page change is ignored, because people press a slow screen twice.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 20,
@@ -22062,8 +22396,12 @@
      "does": "Shows the page without a connection"
     },
     {
-     "input": "Type it on this reader",
-     "does": "Address, then the digits 481902"
+     "input": "Use email instead",
+     "does": "Address, Enter or the button, then the digits 481902"
+    },
+    {
+     "input": "A book marked Ready or with a page",
+     "does": "Opens it. Books still arriving do not open"
     },
     {
      "input": "Page keys (arrows) and Enter",
@@ -22095,8 +22433,48 @@
    "demo": "components/eink/sign-in-on-eink/index.html",
    "preview": "components/eink/sign-in-on-eink/preview.jpg",
    "meta": "components/eink/sign-in-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/sign-in-on-eink/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "The page just sits there until the phone is done, then my books are there. No clock pushes me, though typing an address on it is slow.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 3,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "With a phone there is nothing to press on the reader: the library came up by itself about three seconds later.",
+     "Checking too early answers “Not yet” with the time, and the code stays the same.",
+     "The email way asks for no password, and the two address endings on the keyboard save most of the typing.",
+     "Reading without an account works in two presses, also with the Wi-Fi off."
+    ],
+    "hard": [
+     "Without a phone it took 13 presses for a four-letter name, one page refresh between the two parts included. There is no key that clears the whole address.",
+     "Pressing a book that is still arriving does nothing and says nothing.",
+     "After “Not yet” the page does not say what to do next, for example to look at the phone again."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this version, so first presses by somebody who has not read the controls are untested.",
+     "Books marked “Arriving” still said so after more than 30 seconds, although the page promises that they arrive while you read.",
+     "A press on an arriving book gives no answer.",
+     "Ghosting, the real speed of a refresh and how the code scans from e-ink in dim light cannot be judged in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.64
+    },
+    "tester": "new reader owner on the sofa, first with a phone, then without",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "lamp-stacking-colour-wheel",
@@ -23535,7 +23913,7 @@
    "equivalentOf": "sign-in",
    "origin": "sourced",
    "summary": "Look at the mark for a second and your eyes sign you in. Look away and it waits.",
-   "description": "The window shows whose account it is. After one pinch a ring fills while the gaze rests on the eye mark, and drains when it wanders off, so a glance elsewhere is no failure. After three slips it suggests the PIN. The keypad has large keys with room between them, because gaze and pinch are less exact than a finger. Somebody else wearing the headset gets a guest space.",
+   "description": "The window shows whose account it is. After one pinch a ring fills while the gaze rests on the eye mark, and drains when it wanders off, so a glance elsewhere is no failure. After three slips it suggests the PIN. The keypad has large keys with room between them, because gaze and pinch are less exact than a finger. Five wrong PINs lock the keypad until the eyes have signed in. Somebody else wearing the headset gets a guest space.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 18,
@@ -23610,7 +23988,7 @@
     },
     {
      "input": "2468",
-     "does": "The right PIN. Any other shows the error"
+     "does": "The right PIN. Any other shows the error, and the fifth locks the keypad"
     },
     {
      "input": "Voice",
@@ -23638,8 +24016,48 @@
    "demo": "components/spatial/sign-in-on-spatial/index.html",
    "preview": "components/spatial/sign-in-on-spatial/preview.jpg",
    "meta": "components/spatial/sign-in-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/sign-in-on-spatial/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "A pinch, a second on the mark and I was in. First I stared at the words “Keep looking here” and nothing moved: the mark is above them.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Once the eyes are on the mark the ring fills at once, turns green and says Hello, Anna.",
+     "Looking away costs nothing: the ring drains slowly, says “Look back at the mark”, and the third time offers the PIN.",
+     "The PIN counts the tries left and takes the next digits without clearing anything.",
+     "Sign out hides all projects, and a double pinch on it no longer opens the next page."
+    ],
+    "hard": [
+     "After the pinch the gaze rests on the heading “Keep looking here”, which is not the mark. Ten seconds there gave no hint. The page should say “Look at the eye” or accept the heading too.",
+     "The next person still sees Anna’s name and part of her address before choosing “I am not Anna”.",
+     "Escape works on the other pages but does nothing on the guest’s page, only Leave does."
+    ],
+    "openIssues": [
+     "No blind first-use result exists for this version, so first presses by somebody who has not read the controls are untested.",
+     "A gaze that stays on the heading gets no feedback, however long it lasts (watched for 10 s).",
+     "Gaze is a mouse pointer here. Jitter, tired eyes and the comfort of a one-second look were not tested.",
+     "Taking the headset off is meant to sign out, but the demo cannot show it."
+    ],
+    "measured": {
+     "minTargetPx": 64,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 6.8
+    },
+    "tester": "consultant with a shared headset, then a client who puts it on",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 5
+   }
   },
   {
    "id": "flick-kana-keyboard",

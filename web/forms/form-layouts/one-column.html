@@ -81,7 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   /* Leaving a field can add or remove a line above the button. So the field is left only once the press on the button is complete, and the press always counts. */
   document.addEventListener('mousedown', (e) => { if (e.target.closest('button')?.type === 'submit') e.preventDefault(); });
   document.addEventListener('click', (e) => { if (e.detail && e.target.closest('button')?.type === 'submit') document.activeElement?.blur(); }, true);
@@ -103,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!v.type) out.type = 'Choose a type, or “Not decided yet”';
     for (const id of ['start', 'due']) if (strayDate(id)) out[id] = 'Write it like 28 Dec 2026'; else if (!v[id]) out[id] = id === 'start' ? 'Say when work starts' : 'Say when it is due';
     if (!out.start && !out.due && v.due < v.start) out.due = 'This is before the start, ' + dateWords(v.start);
-    if (!v.price) out.price = 'Enter the price you agreed'; else if (!/^[\d,.\s$]+$/.test(v.price)) out.price = 'Use numbers only, such as 4850';
+    if (!v.price) out.price = 'Enter the price you agreed'; else if (!/^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(v.price)) out.price = 'Use numbers only, such as 4850';
     if (v.hours && !/^[\d,.]+$/.test(v.hours)) out.hours = 'Use numbers only';
     return out;
   };
@@ -143,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault(); if (!by('done').hidden) return start(null);
     const v = all(), mode = editing, changed = JSON.stringify(v) !== before; start(null); scrollTo(0, 0);
     if (mode && by('done-list').children.length) { by('form').hidden = true; $('.topped').hidden = true; by('done').hidden = false; by('back-title').textContent = mode; by('done-h').focus({ focusVisible: false }); if (!changed) return; }
-    if (changed) ui.toast(mode ? 'Your changes were not saved' : 'This project was not saved', { kind: 'info', action: 'Bring it back', ms: 10000, onAction: () => { const b4 = before; start(mode, v); before = b4; } });
+    if (changed) ui.toast(mode ? 'Your changes were not saved' : 'This project was not saved', { kind: 'info', action: 'Bring it back', ms: 30000, onAction: () => { const b4 = before; start(mode, v); before = b4; } });
     else ui.toast('Nothing to save', { kind: 'info', ms: 3000 });
   }));
 

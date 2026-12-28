@@ -120,13 +120,13 @@
   /* What each needs: low or out of stock is ordered again, a draft is published, the rest needs nothing */
   const pick = (id, more) => ({ ...P.find((p) => p.id === id), live: true, full: 120, busy: '', wrong: '', done: '', ...more });
   let C = [
-    pick(7, { again: 40, full: 40, lasts: 'since Tue 22 Dec', fails: 1 }), pick(4, { again: 50, full: 50, lasts: 'about 2 days' }), pick(18, { again: 40, full: 40, lasts: 'about 4 days' }),
+    pick(7, { again: 40, full: 40, lasts: 'since Tue 22 Dec' }), pick(4, { again: 50, full: 50, lasts: 'about 2 days' }), pick(18, { again: 40, full: 40, lasts: 'about 4 days', fails: 1 }),
     pick(34 - 1, { again: 30, full: 40, lasts: 'about 5 days' }), pick(10, { draft: true, live: false, full: 8 }), pick(15, { draft: true, live: false, full: 20 }),
     pick(1, { full: 150 }), pick(5, { full: 40 }), pick(3, { full: 40 }), pick(8), pick(13, { live: false, full: 20 }), pick(19, { full: 80 }),
   ];
   const NO_ORDER = 'Not ordered, no reply';
   if (ui.state === 'nothing-to-do') C = C.slice(6);
-  if (ui.state === 'failed') { C[0].fails = 0; C[0].wrong = NO_ORDER; C[7].wrong = 'Not saved, still in shop'; }
+  if (ui.state === 'failed') { C[2].fails = 0; C[0].wrong = NO_ORDER; C[7].wrong = 'Not saved, still in shop'; }
   if (ui.state === 'ordered') { C[1].coming = C[1].again; C[1].done = `Ordered ${C[1].again}`; C[4].draft = false; C[4].live = true; C[4].done = 'Published'; }
   if (ui.state === 'working') { C[1].busy = 'main'; C[4].busy = 'main'; }
 
@@ -146,6 +146,9 @@
   function redraw(c, focus) { const el = cardOf(c); if (!el) return; el.innerHTML = inner(c); ui.enhance(el); count(); if (focus) $(focus, el)?.focus({ preventScroll: true }); }
   const from = (e) => { const el = e.target.closest('[data-id]'); return el && C.find((c) => c.id === +el.dataset.id); };
   let menuOf = null;
+  /* The menu goes away after a press. The second press of a double press must not order or open what was under it */
+  let quiet = 0; const settle = () => { quiet = performance.now() + 500; };
+  for (const type of ['mousedown', 'click']) document.addEventListener(type, (e) => { if (performance.now() < quiet) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   $('#grid').addEventListener('click', (e) => {
     const c = from(e); if (!c) return;
@@ -169,13 +172,13 @@
     ui.say(`${c.name}: ${c.live ? 'in the shop' : 'hidden from the shop'}`);
   });
   $('#menu').addEventListener('click', (e) => {
-    const what = e.target.closest('[data-do]')?.dataset.do, c = menuOf; if (!what || !c) return;
+    const what = e.target.closest('[data-do]')?.dataset.do, c = menuOf; if (!what || !c) return; settle();
     if (what === 'open') location.hash = `product-${c.id}`;
     if (what === 'price') { $('#price-of').textContent = c.name; $('#amount').value = c.price; $('#price-e').hidden = true; $('#amount').removeAttribute('aria-invalid'); ui.open('price', $('[data-more]', cardOf(c))); $('#amount').select(); }
     if (what === 'archive') { const at = C.indexOf(c), next = C[at + 1] || C[at - 1]; C.splice(at, 1); draw(); if (next) $('.name', cardOf(next)).focus({ preventScroll: true }); note(`Archived: ${c.name}`, { action: 'Undo', onAction: () => { C.splice(at, 0, c); draw(); $('.name', cardOf(c)).focus(); } }); }
   });
   $('#price-form').addEventListener('submit', (e) => {
-    const n = parseFloat($('#amount').value.replace(/[$,\s]/g, ''));
+    const typed = $('#amount').value.replace(/[$,\s]/g, ''), n = /^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(typed) ? +typed : 0; /* 61abc is not a price */
     if (!(n > 0)) { e.preventDefault(); $('#price-e').hidden = false; $('#amount').setAttribute('aria-invalid', 'true'); $('#amount').setAttribute('aria-describedby', 'price-e'); $('#amount').focus(); return; }
     const c = menuOf, before = c.price; c.price = n; const real = P.find((p) => p.id === c.id); real.price = n; setTimeout(() => redraw(c, '[data-more]'));
     note(`${c.name} is now ${money(n)}`, { action: 'Undo', onAction: () => { c.price = real.price = before; redraw(c, '[data-more]'); } });

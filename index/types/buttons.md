@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one action has two to five versions, and most people want the same one: **Split button** (`split-with-default`). The usual version stays one press. The others are behind the arrow.
 - If the button cannot work yet, and people may not know why: **Disabled button with reason** (`says-why-not-ready`). A plain grey button leaves them guessing. This one gives the reason and the way on.
 - If it switches something on for one person: follow, save, star, notify me: **Toggle button (Follow, Following)** (`stays-on`). The button shows what is on, and the same press takes it back.
-- If A small delete, repeated down a list, that cannot be undone: **Two-press confirm button** (`press-again-to-confirm`). Faster than a dialog for each row. If it can be undone, do it at once and offer Undo.
+- If a small delete, repeated down a list, that cannot be undone: **Two-press confirm button** (`press-again-to-confirm`). Faster than a dialog for each row. If it can be undone, do it at once and offer Undo.
 
 ## Compare
 

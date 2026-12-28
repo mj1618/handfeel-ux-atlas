@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If the job is one kind of work, takes up to a few minutes, and people watch it: **Inline progress bar with count** (`count-in-place`). Done, total and time left stand where they pressed the button.
-- If A batch of more than about 20 can fail in part: **Partial success result** (`partly-done`). It shows the few that failed, by cause, and sends only those again. Use it as the end of any other option.
+- If a batch of more than about 20 can fail in part: **Partial success result** (`partly-done`). It shows the few that failed, by cause, and sends only those again. Use it as the end of any other option.
 - If people start jobs on several pages and go on working: **Background task tray** (`goes-to-the-tray`). One button on every page shows what runs, what waits and what failed.
 - If it takes ten minutes to hours and ends in a file or a report: **Notify when ready** (`ready-later`). Nobody needs to watch. A message brings them back, and the file is kept in a list.
 - If the job goes through different kinds of work, and one of them cannot be undone: **Staged progress steps** (`stages-with-names`). People see which step is running, what is still safe to stop, and where it got stuck.

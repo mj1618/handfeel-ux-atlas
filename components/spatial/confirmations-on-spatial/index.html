@@ -20,16 +20,17 @@
   .cos-win { position: absolute; left: 100px; right: 100px; top: 84px; height: 560px; padding: 30px 36px; border-radius: 44px; background: var(--surface); box-shadow: 0 40px 90px color-mix(in srgb, #000 30%, transparent), inset 0 0 0 1px var(--border); transition: transform 320ms var(--ease-out); }
   .cos-win h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; } .cos-win > p { margin: 2px 0 22px; color: var(--text-muted); }
   .cos.is-asking .cos-win { transform: translateZ(-190px); }
-  .cos.is-asking .cos-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--text) 38%, transparent); }
+  .cos.is-asking .cos-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(0 0 0 / .45); }
   .cos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
   .cos-item { position: relative; height: 372px; border-radius: 30px; background: var(--surface-2); padding: 18px; display: flex; flex-direction: column; }
   .cos-item .pic { flex: 1; min-height: 0; border-radius: 18px; width: 100%; background: var(--bg); display: block; }
-  .cos-item b { margin-top: 14px; font-size: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cos-item small { font-size: 18px; color: var(--text-muted); }
+  .cos-item b { margin-top: 14px; font-size: 22px; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .cos-item small { font-size: 18px; color: var(--text-muted); }
   .cos-del { margin-top: 12px !important; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; background: var(--surface) !important; }
   /* Looking at something lights it. That is the only pointer there is. */
   .cos-look { transition: box-shadow 160ms, transform 160ms var(--ease-out); } .cos-look:hover, .cos-look:focus-visible { box-shadow: inset 0 0 0 3px var(--accent), 0 0 30px color-mix(in srgb, var(--accent) 35%, transparent); transform: scale(1.03); }
   .cos-ghost { background: none; border: 3px dashed var(--text-muted); align-items: center; justify-content: center; gap: 18px; text-align: center; }
   .cos-ghost button { height: 72px; min-width: 190px; border-radius: 36px; font-size: 24px; font-weight: 700; background: var(--accent) !important; color: var(--on-accent); }
+  .cos-none { grid-column: 1 / -1; margin: 150px 0 0; text-align: center; font-size: 26px; color: var(--text-muted); }
   .cos-gap { border: 3px dashed var(--border); background: none; }
 
   /* The question comes nearer than anything else, and its two answers are far apart. */
@@ -39,7 +40,7 @@
   .cos-two { display: grid; grid-template-columns: 270px 270px; justify-content: space-between; }
   .cos-two button { height: 88px; border-radius: 44px; font-size: 25px; font-weight: 700; background: var(--surface-2); } .cos-two .is-bad { background: var(--bad); color: var(--bg); }
   .cos-hint { margin-top: 24px; font-size: 19px; color: var(--text-muted); display: flex; justify-content: center; gap: 10px; align-items: center; }
-  .cos-said { position: absolute; z-index: 4; left: 50%; bottom: 38px; transform: translateX(-50%); padding: 14px 28px; border-radius: 30px; background: var(--text); color: var(--bg); font-size: 22px; font-weight: 600; }
+  .cos-said { width: max-content; max-width: 900px; position: absolute; z-index: 4; left: 50%; bottom: 38px; transform: translateX(-50%); padding: 14px 28px; border-radius: 30px; background: var(--text); color: var(--bg); font-size: 22px; font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .cos * { animation: none !important; transition: none !important; } }
 </style>
 <main class="cos" id="cos">
@@ -55,25 +56,30 @@
   const line = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const art = [`<path ${line} d="M40 30h120v90H40zM100 30v40M40 80h36M100 90v30M124 70h36"/>`, `<path ${line} d="M44 62 100 34l56 28v46l-56 28-56-28zM44 62l56 28 56-28M100 90v46"/>`, `<path ${line} d="M62 24h58l22 22v82H62zM118 24v24h24M78 66h46M78 84h46M78 102h28"/>`];
   let things = [{ name: 'My sketch', note: 'Only you can see it', art: 0 }, { name: 'Desk layout model', note: 'Shared, 4 people', art: 1, shared: 4 }, { name: 'Removal quote, final version from Harbour Movers', note: 'Shared, 4 people', art: 2, shared: 4 }].map((o) => ({ ...o, s: 'here' }));
-  let now = null, opened = 0;
-  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  let now = null, opened = 0, keys = false; // keys: the last act came from the keyboard, so the ring must show
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: keys }); };
   function say(t) { const s = $('said'); s.textContent = t; s.hidden = false; hf.announce(t); clearTimeout(say.t); say.t = setTimeout(() => { s.hidden = true; }, 3200); }
   function draw() {
+    const had = things.find((o) => o.el?.contains(document.activeElement)), ring = !!had && document.activeElement.matches(':focus-visible');
     grid.innerHTML = '';
     things.forEach((o) => {
       const d = document.createElement('div'); o.el = d;
       if (o.s === 'out') { d.className = 'cos-item cos-gap'; d.setAttribute('aria-hidden', 'true'); }
       else if (o.s === 'gone') {
-        d.className = 'cos-item cos-ghost'; d.innerHTML = '<span>Deleted</span><button type="button" class="cos-look">Undo</button>';
-        d.lastChild.setAttribute('aria-label', 'Undo, bring back ' + o.name); d.lastChild.onclick = () => { if (performance.now() - o.t > 500) { clearTimeout(o.timer); o.s = 'here'; draw(); focus(o.el.querySelector('button')); say(o.name + ' is back'); } };
+        d.className = 'cos-item cos-ghost'; d.innerHTML = '<span></span><button type="button" class="cos-look">Undo</button><small>Within 10 seconds</small>';
+        d.firstChild.textContent = o.name + ' deleted';
+        const b = d.querySelector('button'); b.setAttribute('aria-label', 'Undo, bring back ' + o.name); b.onclick = () => { if (performance.now() - o.t > 500) { clearTimeout(o.timer); o.s = 'here'; draw(); focus(o.el.querySelector('button')); say(o.name + ' is back'); } };
       } else {
         d.className = 'cos-item'; d.innerHTML = `<svg class="pic" viewBox="0 0 200 150" aria-hidden="true">${art[o.art]}</svg><b></b><small></small><button type="button" class="cos-del cos-look">${BIN}Delete</button>`;
         d.querySelector('b').textContent = o.name; d.querySelector('b').title = o.name; d.querySelector('small').textContent = o.note;
-        d.lastChild.setAttribute('aria-label', 'Delete ' + o.name); d.lastChild.onclick = () => (o.shared ? question(o) : gone(o));
+        d.lastChild.setAttribute('aria-label', 'Delete ' + o.name); d.lastChild.onclick = () => start(o);
       }
       grid.append(d);
     });
+    if (things.every((o) => o.s === 'out')) grid.innerHTML = '<p class="cos-none">Nothing left on this board</p>';
+    if (had && !hf.preview) (had.el.querySelector('button') ?? grid.querySelector('button'))?.focus({ preventScroll: true, focusVisible: ring }); // the outline can go while you are on another item
   }
+  const start = (o) => (o.shared ? question(o) : gone(o));
   /* Yours alone: it goes at once and leaves its outline where it stood, with Undo inside. */
   function gone(o) { o.s = 'gone'; o.t = performance.now(); draw(); focus(o.el.querySelector('button')); hf.announce(o.name + ' deleted. Undo.'); const wait = () => { o.timer = setTimeout(() => { if (o.s !== 'gone') return; if (o.el.matches(':hover, :focus-within:has(:focus-visible)')) return wait(); o.s = 'out'; draw(); }, 10000); }; wait(); }
   /* Shared: the window steps back, the question steps forward. */
@@ -89,12 +95,24 @@
   function erase() { const o = now; close(); o.s = 'out'; draw(); focus(grid.querySelector('button')); say(`${o.name} is gone for everyone`); }
 
   hf.on('voice', (t) => {
-    const w = t.toLowerCase();
-    if (now) { if (/keep|no|cancel|don.?t/.test(w)) close(); else if (/delete|yes/.test(w)) erase(); else say('Say “keep it” or “delete for all”'); return; }
-    if (/undo|bring back/.test(w)) return grid.querySelector('.cos-ghost button')?.click();
-    if (/delete/.test(w)) { const o = things.find((x) => x.s === 'here' && x.name.toLowerCase().split(' ').some((p) => p.length > 3 && w.includes(p))); if (o) o.shared ? question(o) : gone(o); else say('Delete what? Say its name'); }
+    keys = false; const w = t.toLowerCase();
+    const named = (o) => o.name.toLowerCase().match(/[a-z]{4,}/g).some((p) => w.includes(p));
+    if (now) {
+      const other = !named(now) && things.find((o) => o !== now && o.s === 'here' && named(o));
+      if (/\b(keep|no|cancel|don.?t|never ?mind|wait)\b/.test(w)) { const o = now; close(); say(`${o.name} stays`); }
+      else if (other) { close(); start(other); } // another item was named: that is a new request, never a yes to this one
+      else if (/\b(delete|yes)\b/.test(w)) erase();
+      else say('Say “keep it” or “delete for all”');
+      return;
+    }
+    if (/undo|bring back/.test(w)) { const b = grid.querySelector('.cos-ghost button'); return b ? b.click() : say('Nothing to bring back'); }
+    if (/delete/.test(w)) { const o = things.find((x) => x.s === 'here' && named(x)) ?? things.find(named); if (!o) say('Delete what? Say its name'); else if (o.s !== 'here') say(o.name + ' is already deleted'); else start(o); }
   });
+  document.getElementById('cos').addEventListener('mousedown', (e) => { if (!e.target.closest('button')) e.preventDefault(); }); // a pinch beside the answers keeps the focus
+  addEventListener('pointerdown', () => { keys = false; }, true);
+  addEventListener('keydown', () => { keys = true; }, true);
   addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // holding is one press
     if (e.key === 'Escape') return close();
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
     e.preventDefault(); const all = [...(ask.hidden ? grid : ask).querySelectorAll('button')], i = all.indexOf(document.activeElement);

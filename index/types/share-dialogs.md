@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people share work with colleagues and clients they can name: **Invite people with roles** (`people-and-roles`). It is the share dialog everybody expects. Start here and add the others when needed.
-- If A whole company, or anyone with the link, may open it: **General access selector** (`audience-first`). It says in one sentence who can open it, and what changes before you save. It fits above the list of people.
+- If a whole company, or anyone with the link, may open it: **General access selector** (`audience-first`). It says in one sentence who can open it, and what changes before you save. It fits above the list of people.
 - If it goes to people without an account, for a limited time: **Share link with expiry and password** (`link-with-limits`). The link ends by itself, can ask for a password and can be switched off.
 - If links get passed on to people who cannot open them: **Request access** (`ask-to-get-in`). The person asks once and the owner answers in two presses. Add it to every private space.
 - If your product has messages, comments or email in it: **Access check in a message** (`check-before-you-send`). It finds out who cannot open the document before the message leaves.

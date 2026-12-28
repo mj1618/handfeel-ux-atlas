@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If you need tasks in a product that is about something else: **Quick-add to-do list** (`type-and-tick`). One line and a tick is enough, and nobody has to learn it.
-- If A team changes status, priority and person all day: **Grouped issue list** (`issue-list`). Status, priority, person and date change in the row, for one task or twenty.
+- If a team changes status, priority and person all day: **Grouped issue list** (`issue-list`). Status, priority, person and date change in the row, for one task or twenty.
 - If people ask what they have to do today, across projects: **Tasks grouped by due date** (`by-when`). Late and today come first, wherever the task belongs.
 - If tasks need a discussion, files or approval: **Task detail page** (`a-page-for-a-task`). Add it to any list. The list stays short, the page holds the rest.
 - If several people work through the same steps right now: **Live shared checklist** (`shared-list-that-holds-still`). Each tick shows who, and rows stay under the finger.

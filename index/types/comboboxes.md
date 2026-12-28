@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is who can take the work: **Assignee picker with availability** (`who-is-free`). Names alone hide who is available, who is full and who is away.
 - If people know a city, a postcode or a date but not the name: **Table lookup dialog** (`table-lookup`). Columns and filters find it, and look-alikes sit side by side.
 - If the thing has a barcode, or people type its exact code: **Barcode and code lookup field** (`paste-or-scan-to-find`). A code has one answer, so there is no list to read.
-- If A form asks for a company’s legal name, number and address: **Company lookup that fills the form** (`company-lookup`). A public register already holds them, so one choice fills what people would look up and retype.
+- If a form asks for a company’s legal name, number and address: **Company lookup that fills the form** (`company-lookup`). A public register already holds them, so one choice fills what people would look up and retype.
 
 ## Compare
 

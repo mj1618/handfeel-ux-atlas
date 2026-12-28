@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people pick a period for a report, a list or a dashboard: **Date range picker with presets** (`presets-then-calendar`). A named period took two presses in testing, odd dates four.
-- If A form needs a start and an end, such as leave, a project or an offer: **Start and end date fields** (`start-and-end-fields`). People know both dates, so typing is quickest, and the end may stay open.
+- If a form needs a start and an end, such as leave, a project or an offer: **Start and end date fields** (`start-and-end-fields`). People know both dates, so typing is quickest, and the end may stay open.
 - If people read one week or month after the other: **Previous and next period stepper** (`step-through-periods`). The period before is one press away, and nothing has to open.
 - If the question is whether things got better: **Period comparison picker** (`against-another-period`). It shows both sets of dates and says when they are not a fair match.
 - If nights are sold, with prices and shortest stays: **Check-in and check-out picker** (`stay-with-rules`). After check-in it marks the days somebody can leave, and says why not.

@@ -63,10 +63,12 @@ Several toasts pile up; open the pile to undo any one of them. Best for: Clearin
 
 - An error that disappears after a few seconds and is said nowhere else on the page
 - The next row slides under the pointer, so a double-click pays two invoices
+- A bar that comes up after some presses, right where the next row's button was
 - The toast covers the button people press next, or the tab bar on a phone
 - A clock that keeps running while somebody reads, tabs to Undo, or looks at another tab
 - Moving the focus into the toast, or giving no key to reach it
 - "Success" or "Done" without saying what: name the thing and its number
+- After a cancel or a failure, a button that starts again from zero and sends some things twice
 - Undo in the toast as the only way back: keep a slower one too, such as a Paid tab or a bin
 - A toast for what the page already shows, such as a switch that has visibly moved
 - Three toasts for one job: started, working, finished

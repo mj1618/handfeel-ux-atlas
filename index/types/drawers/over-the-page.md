@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Editing or creating one record from a list, filters with an Apply button, a quick look at details
 - Avoid when: People need the page behind while they work, go through many records in a row, or only have to answer yes or no
 - Gains: One clear task: nothing else can be pressed by mistake; Long forms fit, with Save always in view; Same behaviour from phone to wide screen; The list, its scroll and its filters are untouched underneath
-- Costs: The page behind cannot be used, so looking something up means closing; Going through ten records costs twenty presses, and nothing in the list marks where you were; Needs a proper answer for unsaved changes
+- Costs: The page behind cannot be used, so looking something up means closing, and a half-made change has to be saved or dropped first; Going through ten records costs twenty presses, and nothing in the list marks where you were; Needs a proper answer for unsaved changes
 - Seen in: Fluent 2 (overlay drawer), Base UI (drawer)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
@@ -35,8 +35,8 @@ Rebuild it with the product's own components.
 - A double click on a row opens it once. The second click does not count as a press on the dimmed page
 - Setting a field back to its old value no longer counts as a change
 - The question appears in the footer, never as a dialog on top. Typing in a field takes it away again
-- Keep editing has the focus and sits where Cancel was, so a double click loses nothing. Discard is at the far left
-- Fields are checked on Save. The first wrong field gets the focus and an error; the drawer stays open
+- Keep editing has the focus and sits where Cancel was, so a double click loses nothing. It goes back to the field where the typing stopped. Discard is at the far left
+- Fields are checked on Save: a name, a full email address, at least one item. Every wrong field gets its message, the first gets the focus, and the drawer stays open. A message goes away as soon as its field is right
 - A quantity of 0 removes the item when the order is saved. Undo in the toast brings it back
 - The address of the page ends in the order number (#4192). That link opens the drawer. The browser Back button closes it, and asks first if there are changes
 - The page behind keeps its scroll position
@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 - Loading: title and date at once, grey placeholders for the fields, Save off, close works
 - Error: "This order did not load" with Try again
 - Unsaved: the footer asks
-- View only: plain text instead of fields, and the footer says who can make changes
+- View only: plain text instead of fields, and the footer says "You can view orders, not change them"
 - On hold: a warning on top says what is missing
 
 ## Keyboard
@@ -93,9 +93,9 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and safe. One thing on the screen, one Save button, and it asks before anything is lost. Slow as soon as there is a second record.
-- Reached 8 of 10 goals, 4.2 presses on average, ease 4.6 of 7
-- Easy: Save turns on after the first change and says how many there are; Leaving with a change asks in the footer, and a double press on Close loses nothing; The list is where it was afterwards, with the changed row in focus and Undo beside it
-- Hard: Three records took six presses, twice as many as in the panel beside the page; While it is open the list cannot be read, only seen through the dimming; Undo from one save is covered as soon as the next drawer opens
-- Still open: Setting every quantity to 0 saves an order without items. Undo brings it back, but nothing warns.
+- Feel: Calm and safe. One form, one Save button, and it asks before anything is lost. A question about another record breaks the work.
+- Reached 8 of 10 goals, 3.6 presses on average, ease 4.1 of 7
+- Easy: Save turns on with the first change and says how many there are; Leaving with a change asks in the footer, and Keep editing returns to the same field; All mistakes are shown at once, each beside its field
+- Hard: Answering a question about another record meant saving a half-finished change; Three records took five presses, against three in the panel beside the page; The note is below the fold at 1280 by 800 and has to be scrolled to
+- Still open: After closing with the mouse, nothing in the list marks the row that was open.
 - Verdict: ship

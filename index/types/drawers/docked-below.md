@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Tab, height and fold stay the same from row to row
 - Height goes from 180 px up to what leaves 220 px of table. Dragged under 110 px it folds. Double-click on the edge resets it
 - Folding keeps the order open; closing lets go of it
-- Quantity saves 0.7 seconds after the last change, the note after 1.2, status and tick boxes at once
+- Quantity saves 0.7 seconds after the last change, the note after 1.2, status and tick boxes at once. The lowest quantity is 1
 - Undo goes back to the value before the first of several quick changes
 - A product with less stock than ordered shows "Only 1 left"
 - The table gives up the email column first when the window is under about 1250 px
@@ -88,9 +88,9 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 
 ## Tested by agents, not by people
 
-- Feel: A workbench. All columns stay, and the lines of the order get a proper table. Short orders leave a lot of empty white below.
-- Reached 8 of 10 goals, 3.6 presses on average, ease 4.5 of 7
-- Easy: Ten columns above and eight below, all readable at 1280 px; The tab stays the same from order to order, so comparing is quick; Folding it shows the whole list and keeps the order
-- Hard: About eight rows of the list are in view, so later ones need a scroll first; Status, address and note are one tab away; On a phone it is just a page with tabs: the idea is gone there
-- Still open: A quantity of 0 stays as a line with 0, while the modal drawer removes it.
+- Feel: A workbench. All columns stay, and the lines of the order get a proper table. Short orders leave a lot of white below.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 4.3 of 7
+- Easy: Ten columns above and nine below, all readable at 1280 px; The tab stays the same from order to order, so comparing is quick; Folding it shows the whole list and keeps the order
+- Hard: About eight rows of the list are in view, so later ones need a scroll; Status, address and note are one tab away; On a phone it is a page with tabs: the idea is gone there
+- Still open: Leaving the tab on Items means one more press for every look at the address.
 - Verdict: ship

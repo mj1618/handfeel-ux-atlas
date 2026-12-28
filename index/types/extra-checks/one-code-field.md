@@ -46,6 +46,7 @@ Rebuild it with the product's own components.
 - At most 3 codes are sent. Then the page suggests another way instead.
 - 5 wrong codes stop the field for 5 minutes, with the clock time when it works again. Other people's guesses must not stop payments or cards.
 - For an app code the second mistake mentions the clock of the phone, the usual cause.
+- Any printed code that was not used works, in small letters and without the dash. One that was used says when, and one that is too short is answered. Neither costs a try.
 - The text itself says: "480 216 is your code to sign in. Nobody from Pebblecroft will ever ask you for it."
 - An answer that is still being checked does not count once the person has cancelled or chosen another way.
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components.
 - Ran out: says at what time, and that a new code was just sent
 - Resend: "Send a new code" in place of the countdown
 - Too many tries: field and button off, the time they come back, and a phone number for "this was not me"
-- No other phone at hand: printed code in one plain wide field
+- No phone at hand: printed code in one plain wide field. If it was used before: "That code was used on 19 November. Each works once, so take the next one."
 - Nothing at hand: the branch and the call, with a way back to the code
 - Left: "You are not signed in"
 
@@ -109,9 +110,9 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 
 ## Tested by agents, not by people
 
-- Feel: Quick and forgiving. A wrong digit costs one press to select and one key to replace, and the phone form needs a single press.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
-- Easy: One entry signs in on a computer, one press on Fill it in on a phone; After a mistake the digits stay, so one of them can be replaced; A whole sentence with the code in it gives the right six digits, also with 400 more digits behind it; 5 wrong codes give a clock time and a number to call
-- Hard: A corrected code waits for Sign in, while a first one is sent by itself. The hint has to say so; The other ways sit in a menu and are not seen until it is opened
-- Still open: Paste was tested with a made-up paste event and with inserted text, because the test browser has an empty clipboard.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Feel: Over before you think about it: six digits and you are in. After a mistake the digits are selected, so you just type again.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
+- Easy: One entry on a computer, one press on Fill it in on a phone; After a wrong code, typing starts over at once, or one press picks out the single wrong digit; A sentence with the code in it can be pasted whole; A code that ran out is answered with a new one, without asking for it
+- Hard: The other ways are behind a link and are not seen until it is pressed; A repaired digit waits for Sign in, while a first code is sent by itself; After five wrong codes the only way on is to wait or to call
+- Still open: Paste was tested with a made-up paste event, because the test browser has an empty clipboard.; Typing a whole code counts as one press. The counts come from a last run on the final version, by an agent that knew the page by then, so they show the shortest way.
 - Verdict: ship

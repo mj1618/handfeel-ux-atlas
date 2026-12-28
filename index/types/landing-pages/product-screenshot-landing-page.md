@@ -92,6 +92,7 @@ The text is left-aligned and the button takes the full width. The three moments 
 
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md): The first screen is a working tool you can use without an account.
+- [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
 
 ## Tested by agents, not by people

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country, language and currency dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
+  /* The shop page the picker belongs to: small, only so that a change can be seen */
+  .shop { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .shop__url { padding: 7px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; direction: ltr; overflow-wrap: anywhere; }
+  .shop__url b { color: var(--text); font-weight: var(--fw-medium); }
+  .shop__bar { display: flex; align-items: center; gap: 8px 20px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+  .shop__bar > b { white-space: nowrap; } .shop__bar nav { display: flex; gap: 16px; color: var(--text-muted); min-width: 0; } .shop__end { display: flex; margin-inline-start: auto; min-width: 0; }
+  .shop__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: center; padding: 24px; }
+  .shop__pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .shop__pic svg { width: 62%; }
+  .shop__info { display: grid; gap: 8px; justify-items: start; min-width: 0; } .shop__info > * { margin: 0; } .shop__price { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .shop__info .ui-btn { margin-top: 8px; }
+  [dir="rtl"] .shop__bar { padding: 10px 20px 10px 12px; }
+  @media (max-width: 640px) { .shop__bar nav { display: none; } .shop__bar { padding-inline-start: 16px; } .shop__body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; } .shop__pic { aspect-ratio: 16 / 9; } .shop__pic svg { width: auto; height: 78%; } .shop__info .ui-btn { width: 100%; } }
+  .shop__body { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); padding: 32px; gap: 40px; }
+  #by { min-width: 0; } #by > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #region { text-align: start; }
+  #d-title { outline: 0; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .fields { display: grid; gap: 20px; }
+  .note { margin: 6px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .note:empty { display: none; }
+  /* What the choice means, on one real product */
+  .see { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); }
+  .see h3 { margin: 0 0 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: 18px; }
+  .see dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; margin: 0; } .see dd { margin: 0; text-align: end; } .see dt { color: var(--text-muted); }
+  .ui-dialog .ui-alert { margin: 0; }
+  @media (max-width: 860px) { .shop__body { padding: 20px; gap: 24px; } }
+  @media (max-width: 640px) { .stage { padding: 16px 16px 40px; } .shop__body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } #by .wide { display: none; } }
+  @media (max-width: 420px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="shop" id="shop">
+    <header class="shop__bar"><b>Harrow Goods</b><nav id="nav" aria-label="Shop"></nav>
+      <div class="shop__end"><button class="ui-btn ui-btn--ghost" id="by" data-ui-dialog="region"><i data-ui-icon="globe"></i><span id="now"></span></button></div></header>
+    <div class="shop__body"><div class="shop__pic"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M40 40V24a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16"/><path d="M20 38h80a8 8 0 0 1 8 7l3 34a7 7 0 0 1-7 8H16a7 7 0 0 1-7-8l3-34a8 8 0 0 1 8-7Z" fill="var(--surface)"/><path d="M12 54h96M34 38v49M86 38v49"/><path d="M52 50h16v9H52z" fill="var(--surface)"/></svg></div>
+      <div class="shop__info"><h1 class="ui-title" id="title"></h1><p class="shop__price ui-num" id="price"></p><p id="text"></p><p class="ui-small ui-muted" id="when"></p><button class="ui-btn ui-btn--primary" id="add"></button></div></div>
+  </article>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="region" aria-labelledby="d-title">
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-title" tabindex="-1" autofocus></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close id="d-x"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body fields" id="form">
+    <div class="ui-field"><label class="ui-label" for="country" id="l-country"></label>
+      <div class="ui-combo" data-ui-combo data-ui-remote id="combo"><div class="ui-control"><input class="ui-input" id="country" aria-describedby="n-country"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" id="arrow"><i data-ui-icon="up-down sm"></i></button></div>
+        <div class="ui-listbox" role="listbox" id="list"></div></div>
+      <div id="n-country" role="status"></div></div>
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="lang" id="l-lang"></label><span class="ui-select"><select id="lang" aria-describedby="n-lang"></select></span><p class="note" id="n-lang"></p></div>
+      <div class="ui-field"><label class="ui-label" for="cur" id="l-cur"></label><span class="ui-select"><select id="cur" aria-describedby="n-cur"></select></span><p class="note" id="n-cur"></p></div>
+    </div>
+    <section class="see" aria-labelledby="see-h"><h3 id="see-h"></h3><dl id="see"></dl></section>
+  </form>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close id="cancel"></button><button class="ui-btn ui-btn--primary" type="submit" form="form" id="save"></button></div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), esc = ui.escape;
+  /* The shop's words. One entry per language; `back` is what someone reads who wants this language again. */
+  const WORDS = {
+    en: { name: 'English', nav: ['Bags', 'Luggage', 'Sale'], title: 'Weekender bag', text: 'Waxed cotton with leather handles. Fits under an aeroplane seat.', by: 'Arrives by {}', add: 'Add to basket', now: 'The shop is now in English', back: 'Back to English' },
+    de: { name: 'Deutsch', nav: ['Taschen', 'Koffer', 'Angebote'], title: 'Reisetasche Weekender', text: 'Gewachste Baumwolle mit Ledergriffen. Passt unter den Flugzeugsitz.', by: 'Lieferung bis {}', add: 'In den Warenkorb', now: 'Der Shop ist jetzt auf Deutsch', back: 'Zurück zu Deutsch' },
+    es: { name: 'Español', nav: ['Bolsos', 'Maletas', 'Ofertas'], title: 'Bolsa de fin de semana', text: 'Algodón encerado con asas de piel. Cabe bajo el asiento del avión.', by: 'Llega antes del {}', add: 'Añadir a la cesta', now: 'La tienda está ahora en español', back: 'Volver al español' },
+    fr: { name: 'Français', nav: ['Sacs', 'Valises', 'Promotions'], title: 'Sac week-end', text: 'Coton ciré et poignées en cuir. Se glisse sous le siège de l’avion.', by: 'Livré d’ici le {}', add: 'Ajouter au panier', now: 'La boutique est maintenant en français', back: 'Revenir au français' },
+    it: { name: 'Italiano', nav: ['Borse', 'Valigie', 'Offerte'], title: 'Borsa da weekend', text: 'Cotone cerato con manici in pelle. Entra sotto il sedile dell’aereo.', by: 'Consegna entro {}', add: 'Aggiungi al carrello', now: 'Il negozio è ora in italiano', back: 'Torna all’italiano' },
+    'pt-BR': { name: 'Português (Brasil)', nav: ['Bolsas', 'Malas', 'Ofertas'], title: 'Bolsa de fim de semana', text: 'Algodão encerado com alças de couro. Cabe embaixo do assento do avião.', by: 'Chega até {}', add: 'Adicionar ao carrinho', now: 'A loja agora está em português', back: 'Voltar ao português' },
+    ar: { name: 'العربية', nav: ['حقائب', 'حقائب سفر', 'تخفيضات'], title: 'حقيبة نهاية الأسبوع', text: 'قطن مشمّع ومقابض جلدية. تتسع أسفل مقعد الطائرة.', by: 'تصل بحلول {}', add: 'أضف إلى السلة', now: 'المتجر الآن بالعربية', back: 'العودة إلى العربية' },
+    ja: { name: '日本語', nav: ['バッグ', 'スーツケース', 'セール'], title: 'ウィークエンダーバッグ', text: 'ワックスコットンとレザーハンドル。機内の座席下に収まります。', by: '{}までにお届け', add: 'カートに入れる', now: '日本語で表示しています', back: '日本語に戻す' },
+  };
+  /* The dialog's words. It stays in the language that was on until the choice is saved. */
+  const FORM = {
+    en: ['Country, language and currency', 'Deliver to', 'Language', 'Currency', 'What you will see', 'Delivery', 'Free', 'Save', 'Cancel', 'Suggested', 'All countries', 'Changed to match {}', 'We do not deliver to {} yet. You can still look around.', 'The travel candle in your basket cannot be sent to {}. We will save it for later.', 'No country by that name', 'Close', 'Arrives by', 'Undo', 'Show in English'],
+    de: ['Land, Sprache und Währung', 'Lieferung nach', 'Sprache', 'Währung', 'So sieht es aus', 'Versand', 'Kostenlos', 'Speichern', 'Abbrechen', 'Vorschläge', 'Alle Länder', 'Passend zu {} geändert', 'Wir liefern noch nicht nach {}. Sie können sich trotzdem umsehen.', 'Die Reisekerze im Warenkorb kann nicht nach {} geschickt werden. Wir merken sie für später.', 'Kein Land mit diesem Namen', 'Schließen', 'Lieferung bis', 'Rückgängig', 'Auf Deutsch anzeigen'],
+    es: ['País, idioma y moneda', 'Enviar a', 'Idioma', 'Moneda', 'Lo que verá', 'Envío', 'Gratis', 'Guardar', 'Cancelar', 'Sugerencias', 'Todos los países', 'Cambiado según el país: {}', 'Todavía no enviamos a {}. Puede seguir mirando.', 'La vela de viaje de su cesta no se puede enviar a {}. La guardaremos para más tarde.', 'Ningún país con ese nombre', 'Cerrar', 'Llega antes del', 'Deshacer', 'Ver en español'],
+    fr: ['Pays, langue et devise', 'Livrer vers', 'Langue', 'Devise', 'Ce que vous verrez', 'Livraison', 'Gratuite', 'Enregistrer', 'Annuler', 'Suggestions', 'Tous les pays', 'Adapté au pays : {}', 'Pas encore de livraison vers ce pays : {}. Vous pouvez continuer à regarder.', 'La bougie de voyage de votre panier ne peut pas être livrée vers ce pays : {}. Nous la gardons pour plus tard.', 'Aucun pays de ce nom', 'Fermer', 'Livré d’ici le', 'Rétablir', 'Afficher en français'],
+    it: ['Paese, lingua e valuta', 'Consegna in', 'Lingua', 'Valuta', 'Che cosa vedrà', 'Consegna', 'Gratuita', 'Salva', 'Annulla', 'Suggeriti', 'Tutti i paesi', 'Adattata al paese: {}', 'Non consegniamo ancora in questo paese: {}. Può comunque guardare.', 'La candela da viaggio nel carrello non può essere spedita in questo paese: {}. La teniamo per dopo.', 'Nessun paese con questo nome', 'Chiudi', 'Consegna entro', 'Ripristina', 'Mostra in italiano'],
+    'pt-BR': ['País, idioma e moeda', 'Entregar em', 'Idioma', 'Moeda', 'O que você verá', 'Entrega', 'Grátis', 'Salvar', 'Cancelar', 'Sugestões', 'Todos os países', 'Alterada conforme o país: {}', 'Ainda não entregamos neste país: {}. Você pode continuar olhando.', 'A vela de viagem do carrinho não pode ser enviada para este país: {}. Vamos guardá-la para depois.', 'Nenhum país com esse nome', 'Fechar', 'Chega até', 'Desfazer', 'Ver em português'],
+    ar: ['البلد واللغة والعملة', 'التوصيل إلى', 'اللغة', 'العملة', 'ما ستراه', 'التوصيل', 'مجاني', 'حفظ', 'إلغاء', 'مقترحة', 'كل البلدان', 'تغيّرت لتناسب {}', 'لا نوصل إلى {} بعد. يمكنك متابعة التصفح.', 'لا يمكن إرسال شمعة السفر الموجودة في سلتك إلى {}. سنحفظها لوقت لاحق.', 'لا يوجد بلد بهذا الاسم', 'إغلاق', 'تصل بحلول', 'تراجع', 'عرض بالعربية'],
+    ja: ['国、言語、通貨', 'お届け先', '言語', '通貨', '表示の例', '送料', '無料', '保存', 'キャンセル', '候補', 'すべての国', '{}に合わせて変更しました', '{}へのお届けはまだ行っていません。商品はご覧いただけます。', 'カートの旅行用キャンドルは{}へ送れません。あとで買うリストに残します。', 'その名前の国はありません', '閉じる', 'お届け予定', '元に戻す', '日本語で表示'],
+  };
+  /* Every country and territory with an address, by code. Names come from the browser, in any language. */
+  const CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  /* What people type that is in no official name */
+  const ALSO = { GB: 'uk britain england scotland wales', US: 'usa america states', NL: 'holland', AE: 'uae emirates dubai', KR: 'south korea', CZ: 'czech republic', TR: 'turkey', CI: 'ivory coast', CD: 'drc', VA: 'vatican', MM: 'burma', CV: 'cape verde', SZ: 'swaziland', DE: 'deutschland', AT: 'oesterreich österreich', CH: 'schweiz suisse svizzera', ES: 'españa', JP: '日本 nippon', IT: 'italia', BR: 'brasil', FR: 'france', BE: 'belgië belgique', SE: 'sverige', DK: 'danmark', NO: 'norge', FI: 'suomi', PL: 'polska', GR: 'ellada ελλάδα', EG: 'مصر', SA: 'السعودية', MA: 'maroc المغرب', MX: 'méxico' };
+  const ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt-BR', 'ar', 'ja'];
+  const SPOKEN = { de: 'DE AT CH LI', es: 'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ', fr: 'FR BE LU MC SN CI ML NE BF BJ TG GA CG CM MG GP MQ RE GF NC PF', it: 'IT SM VA', 'pt-BR': 'BR PT AO MZ CV', ar: 'AE SA EG JO KW QA BH OM MA TN DZ LB IQ YE LY SD SY PS', ja: 'JP' };
+  /* Prices are set for each currency, not converted. A country without its own gets US dollars. */
+  const PRICE = { AUD: [189, 20], CAD: [175, 20], CHF: [125, 15], EUR: [119, 14], GBP: [99, 12], HKD: [980, 110], JPY: [19800, 2200], NZD: [209, 12], SEK: [1290, 160], SGD: [169, 18], USD: [129, 15] };
+  const PAYS = { AUD: 'AU KI NR TV NF CX CC', CAD: 'CA', CHF: 'CH LI', EUR: 'DE AT FR BE LU MC NL ES PT IT SM VA IE FI EE LV LT SK SI HR GR CY MT AD ME XK GP MQ RE GF YT MF BL PM AX', GBP: 'GB GG JE IM', HKD: 'HK', JPY: 'JP', NZD: 'NZ CK NU TK PN', SEK: 'SE', SGD: 'SG' };
+  const NOT_YET = 'BR AR CL VE'.split(' '), NO_CANDLE = 'JP SG AE'.split(' ');
+  const inMap = (map, c, other) => Object.keys(map).find((k) => map[k].split(' ').includes(c)) ?? other;
+  const speaks = (c) => inMap(SPOKEN, c, 'en'), pays = (c) => inMap(PAYS, c, 'USD');
+  const names = {}, nameOf = (c, l) => (names[l] ??= new Intl.DisplayNames([l], { type: 'region' })).of(c);
+  const locale = (l, c) => (l === 'ar' ? 'ar-u-nu-latn' : l === 'pt-BR' ? l : `${l}-${c}`);
+  const money = (n, s) => new Intl.NumberFormat(locale(s.lang, s.country), { style: 'currency', currency: s.cur, maximumFractionDigits: s.cur === 'JPY' ? 0 : 2 }).format(n);
+  const date = (s) => new Intl.DateTimeFormat(s.lang === 'en' ? (s.country === 'US' ? 'en-US' : 'en-AU') : locale(s.lang, s.country), { weekday: 'long', day: 'numeric', month: 'long' }).format(ui.date.addDays(ui.date.today(), s.country === 'AU' ? 7 : 11));
+  const curName = (k, l) => new Intl.DisplayNames([l], { type: 'currency' }).of(k);
+
+  let set = { country: 'AU', lang: 'en', cur: 'AUD' }, draft = { ...set }, byHand = false; // byHand: the currency was chosen by the person, so a new country leaves it alone
+  const combo = at('combo'), list = at('list'), say = (i, x) => FORM[set.lang][i].replace('{}', x);
+
+  /* ---------- The page ---------- */
+  const paint = () => {
+    const w = WORDS[set.lang], c = set.country, shop = at('shop'), rtl = set.lang === 'ar' ? 'rtl' : 'ltr';
+    for (const el of [shop, at('region')]) { el.lang = set.lang; el.dir = rtl; }
+    at('nav').innerHTML = w.nav.map((x) => `<span>${esc(x)}</span>`).join('');
+    at('title').textContent = w.title; at('text').textContent = w.text; at('add').textContent = w.add;
+    at('price').textContent = money(PRICE[set.cur][0], set); at('price').dir = rtl === 'rtl' ? 'ltr' : '';
+    at('when').textContent = NOT_YET.includes(c) ? say(12, nameOf(c, set.lang)) : w.by.replace('{}', date(set));
+    at('add').disabled = NOT_YET.includes(c);
+    at('now').innerHTML = `${esc(nameOf(c, set.lang))}<span class="wide">, ${esc(w.name)}</span>, ${set.cur}`;
+    at('by').setAttribute('aria-label', `${say(0)}: ${nameOf(c, set.lang)}, ${w.name}, ${set.cur}`);
+  };
+
+  /* ---------- The dialog ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const option = (c) => `<div class="ui-option" role="option" data-value="${c}"><span class="ui-option__text">${esc(nameOf(c, set.lang))}</span></div>`;
+  /** Best match first: the start of a name or of a word people use for it, then the start of any word, then anywhere. */
+  const search = (text) => {
+    const q = fold(text.trim());
+    if (!q) return `<div class="ui-listbox__label">${esc(say(9))}</div>${[...new Set([draft.country, 'AU', 'DE', 'GB', 'JP'])].slice(0, 4).map(option).join('')}<div class="ui-listbox__label">${esc(say(10))}</div>${sorted().map(option).join('')}`;
+    const score = (c) => { const ns = [fold(nameOf(c, set.lang)), fold(nameOf(c, 'en'))], also = fold(ALSO[c] ?? '').split(' ').filter(Boolean);
+      if (c.toLowerCase() === q || also.includes(q) || ns.includes(q)) return 0; if (ns.some((n) => n.startsWith(q))) return 1; if (also.some((a) => a.startsWith(q))) return 2; if (ns.some((n) => n.includes(` ${q}`))) return 3; return q.length > 2 && ns.some((n) => n.includes(q)) ? 4 : 9; };
+    return sorted().map((c) => [score(c), c]).filter(([n]) => n < 9).sort((a, b) => a[0] - b[0]).map(([, c]) => option(c)).join('');
+  };
+  const sorts = {}, sorted = () => (sorts[set.lang] ??= [...CODES].sort((a, b) => nameOf(a, set.lang).localeCompare(nameOf(b, set.lang), set.lang)));
+  const fill = (text = '') => { const none = list.querySelector('.ui-listbox__none'); list.innerHTML = search(text); if (none) { none.textContent = say(14); list.append(none); } }; // the kit shows and hides this line
+  const see = () => {
+    const c = draft.country, off = NOT_YET.includes(c), l = draft.lang;
+    at('see').lang = l; at('see').innerHTML = `<dt>${esc(WORDS[l].title)}</dt><dd class="ui-num" dir="${l === 'ar' ? 'ltr' : 'auto'}">${esc(money(PRICE[draft.cur][0], draft))}</dd>${off ? '' : `<dt>${esc(FORM[l][5])}</dt><dd class="ui-num" dir="${l === 'ar' ? 'ltr' : 'auto'}">${c === 'AU' ? esc(FORM[l][6]) : esc(money(PRICE[draft.cur][1], draft))}</dd><dt>${esc(FORM[l][16])}</dt><dd>${esc(date(draft))}</dd>`}`;
+    const name = nameOf(c, set.lang), warn = off ? say(12, name) : NO_CANDLE.includes(c) ? say(13, name) : '';
+    at('n-country').innerHTML = warn ? `<div class="ui-alert ui-alert--warn" style="margin-top:8px">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(warn)}</p></div></div>` : '';
+    const own = speaks(c); // only an offer: a new country never changes the words somebody is reading
+    at('n-lang').innerHTML = own !== draft.lang ? `<button class="ui-link" type="button" id="own" lang="${own}">${esc(FORM[own][18])}</button>` : '';
+  };
+  const pickCountry = (c) => {
+    draft.country = c; const to = pays(c);
+    if (!byHand && to !== draft.cur) { draft.cur = to; at('cur').value = to; at('n-cur').textContent = c === set.country ? '' : say(11, nameOf(c, set.lang)); }
+    see();
+  };
+  const start = () => {
+    draft = { ...set }; byHand = false;
+    [['d-title', 0], ['l-country', 1], ['l-lang', 2], ['l-cur', 3], ['see-h', 4], ['save', 7], ['cancel', 8]].forEach(([id, i]) => { at(id).textContent = say(i); });
+    at('d-x').setAttribute('aria-label', say(15)); at('arrow').setAttribute('aria-label', say(10)); list.setAttribute('aria-label', say(10));
+    at('lang').innerHTML = ORDER.map((l) => `<option value="${l}" lang="${l}">${esc(WORDS[l].name)}</option>`).join('');
+    at('cur').innerHTML = Object.keys(PRICE).map((k) => `<option value="${k}">${k}, ${esc(curName(k, set.lang))}</option>`).join('');
+    at('lang').value = set.lang; at('cur').value = set.cur; at('n-cur').textContent = '';
+    fill(); combo.uiSet(set.country); see();
+  };
+  at('region').addEventListener('ui:open', start);
+  combo.addEventListener('ui:query', (e) => fill(e.detail.text));
+  combo.addEventListener('ui:change', (e) => { if (e.detail.value) pickCountry(e.detail.value); });
+  at('country').addEventListener('blur', () => setTimeout(() => { fill(); if (!combo.uiValue) combo.uiSet(draft.country); }));
+  at('lang').addEventListener('change', (e) => { draft.lang = e.target.value; see(); });
+  at('cur').addEventListener('change', (e) => { draft.cur = e.target.value; byHand = true; at('n-cur').textContent = ''; see(); });
+  at('n-lang').addEventListener('click', (e) => { if (!e.target.closest('#own')) return; draft.lang = speaks(draft.country); at('lang').value = draft.lang; at('lang').focus(); see(); });
+  at('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const was = { ...set }; ui.close('region'); at('by').focus({ focusVisible: false });
+    if (Object.keys(was).every((k) => was[k] === draft[k])) return;
+    set = { ...draft }; paint();
+    const t = ui.toast(`${nameOf(set.country, set.lang)}, ${WORDS[set.lang].name}, ${set.cur}`, { action: was.lang === set.lang ? FORM[was.lang][17] : WORDS[was.lang].back, ms: 10000, onAction: () => { set = was; paint(); } });
+    t.lang = set.lang; const b = t.querySelector('button'); if (b) b.lang = was.lang;
+  });
+
+  /* ---------- States ---------- */
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; set = { country: 'AU', lang: 'en', cur: 'AUD' }; paint(); if (s === 'closed') return;
+    if (s === 'saved') { ui.open('region'); draft = { country: 'DE', lang: 'de', cur: 'EUR' }; requestAnimationFrame(() => at('form').requestSubmit()); return; }
+    requestAnimationFrame(() => { ui.open('region'); const c = { changed: 'DE', 'not-delivered': 'BR', 'basket-item': 'JP' }[s]; if (c) { combo.uiSet(c); pickCountry(c); } });
+  }));
+})();
+</script>
+</body>
+</html>

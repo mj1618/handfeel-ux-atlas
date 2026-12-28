@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have two or more accounts and come for different ones: **Accounts list page** (`accounts-list-page`). All balances stand on one calm page, and one press opens an account. Not sure? Start here.
 - If people work in it on a wide screen and go from account to account: **Accounts beside transactions** (`accounts-beside-transactions`). Balances and payments are both in sight, so checking the next account costs one press and no way back.
 - If nearly everything happens in one account, mostly on a phone: **Single account feed** (`single-account-feed`). Balance and newest payments answer "did it arrive?" without a press.
-- If A business must know weeks ahead if wages and rent are covered: **Cash flow overview** (`business-cash-overview`). It shows the lowest day and lets people try a client who pays late. Needs invoices and bills.
+- If a business must know weeks ahead if wages and rent are covered: **Cash flow overview** (`business-cash-overview`). It shows the lowest day and lets people try a client who pays late. Needs invoices and bills.
 - If the question is "can I buy this?", from one payday to the next: **Safe to spend overview** (`safe-to-spend-overview`). The balance is too high as an answer. This takes off the bills that are sure to come and shows the sum.
 - If money sits in several banks, loans and things, and people look monthly: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
 

@@ -16,7 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one long record or product page has three to seven parts and one main action: **Sticky section navigation** (`sticky-section-navigation`). The parts fit in one row, and the main button travels along.
 - If people leave a long form to set up or look up something on another page: **Return to draft bar** (`return-to-draft-bar`). One press leads back to the field they left, with the draft intact.
 - If people check the same page for one customer or project after another: **Breadcrumbs with dropdowns** (`breadcrumb-dropdowns`). Two presses change the customer and keep the page. Plain breadcrumbs take three.
-- If A long guide is read in order, or search brings people straight to one part: **Guide split into pages** (`guide-in-pages`). Short pages, and the next part is named where the text ends.
+- If a long guide is read in order, or search brings people straight to one part: **Guide split into pages** (`guide-in-pages`). Short pages, and the next part is named where the text ends.
 
 ## Compare
 

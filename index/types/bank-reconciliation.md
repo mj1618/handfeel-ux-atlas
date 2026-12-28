@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one payment often covers many invoices, or many lines make one entry: **Two-list matching** (`two-list-matching`). It is the only one where you tick any number on both sides and watch the difference.
 - If suggestions have been right for some months and volume is high: **Exceptions-only review** (`exceptions-only-review`). People see 9 lines instead of 63. They must be able to look through and take back the rest.
 - If the person who knows the answer is an owner, not a bookkeeper: **One transaction at a time** (`one-transaction-at-a-time`). It asks what the payment was, in plain words, and works on a phone. Use it beside another option.
-- If A month must be closed against the bank statement: **Statement tick-off** (`statement-tick-off`). Matching lines does not prove the balance. This does, and it helps to find the last few dollars.
+- If a month must be closed against the bank statement: **Statement tick-off** (`statement-tick-off`). Matching lines does not prove the balance. This does, and it helps to find the last few dollars.
 
 ## Compare
 

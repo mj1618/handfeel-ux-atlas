@@ -16,7 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people keep the same record up to date: **Changes since your last visit** (`changes-since-last-visit`). The page itself shows what is new. Nobody has to think of opening a history.
 - If your product has imports, bulk edits or automatic rules: **Undo an import or bulk change** (`undo-bulk-change`). One bad file changes hundreds of records. Nobody can repair them one by one.
 - If people compare terms, prices or set-ups on several dates: **Compare versions side by side** (`compare-versions`). Versions stand side by side, so a value is followed by looking along a row.
-- If A figure was already approved, sent or signed: **Visible corrections** (`visible-corrections`). The first figure stays readable next to the new one, with the reason.
+- If a figure was already approved, sent or signed: **Visible corrections** (`visible-corrections`). The first figure stays readable next to the new one, with the reason.
 
 ## Compare
 

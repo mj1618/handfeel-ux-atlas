@@ -13,9 +13,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is always why one main figure moved: **Metric tree** (`metric-tree`). It ranks the causes in dollars and opens on the biggest one, without a press.
 - If many people have to quote the same figures every week: **Report menu with standard reports** (`report-menu`). Each question has one named report, so two people open the same table.
 - If marketers or analysts bring their own questions: **Metric explorer** (`metric-explorer`). Any measure, split and limit can be combined in four controls.
-- If A team meets weekly about targets: **Goals scorecard** (`goals-scorecard`). Late goals come first, and an opened goal names the part that cost it most.
+- If a team meets weekly about targets: **Goals scorecard** (`goals-scorecard`). Late goals come first, and an opened goal names the part that cost it most.
 - If somebody has to explain a result to others: **Analysis notebook** (`analysis-notebook`). It keeps the reasoning with the charts. Somebody has to find the reason first, with one of the others.
-- If A launch or a sale is being watched as it happens: **Live view** (`live-view`). The last minutes and today are there without a press. It does not explain anything.
+- If a launch or a sale is being watched as it happens: **Live view** (`live-view`). The last minutes and today are there without a press. It does not explain anything.
 
 ## Compare
 

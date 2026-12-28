@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If templates look different from each other and people choose by eye: **Template grid with filters** (`template-grid-with-filters`). Many filled-in pictures at once. Works for 12 and for thousands. Start here.
 - If people know their task but not which template fits it: **Template categories sidebar** (`template-categories-sidebar`). Purposes narrow it down, and one line per template says when to use it.
-- If A template has a lot inside, or people regret their choice afterwards: **Template preview and use** (`template-preview-and-use`). They see it with their own name, dates and parts before anything is made.
+- If a template has a lot inside, or people regret their choice afterwards: **Template preview and use** (`template-preview-and-use`). They see it with their own name, dates and parts before anything is made.
 - If the same people start the same few things every week: **Template strip above recent files** (`template-strip-above-recent-files`). Their last five are on the page they open anyway, two presses from a new project. Keep a grid behind it.
 - If hundreds of templates by many makers, and visitors without a plan: **Editorial template collections** (`editorial-template-collections`). Sets give ideas and names give trust. Only with an editor who keeps it fresh.
 - If every case is different, or searches often find nothing: **Describe it to start** (`describe-it-to-start`). A sentence always gives a start. Keep the templates under it for when drafts miss.

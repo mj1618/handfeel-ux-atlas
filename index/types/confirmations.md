@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it can be put back, and people do it often: **Undo instead of confirm** (`do-it-and-offer-undo`). One press, and a slip took one more press to repair.
 - If it cannot be undone, or it affects other people: **Confirm dialog with consequences** (`say-what-it-does`). Tasks, guests and members were listed before anything happened, with what each is told.
 - If it cannot be undone, but one sentence says it all: **Popover confirm** (`ask-beside-the-button`). Two presses close together, and the row stays in view.
-- If A whole project or account is erased for good: **Type to confirm** (`type-its-name`). The name cannot be typed by habit. A wrong letter kept the button locked.
+- If a whole project or account is erased for good: **Type to confirm** (`type-its-name`). The name cannot be typed by habit. A wrong letter kept the button locked.
 - If the things inside are still needed: **Reassign before delete** (`move-things-first`). The 41 tasks end up in another project instead of being lost.
 - If it belongs to a team and only one person decides: **Scheduled deletion with grace period** (`wait-then-gone`). Everybody sees the date and can stop it with one press.
 

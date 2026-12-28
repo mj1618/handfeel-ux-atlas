@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If the message is about a whole page, form or list (or you are not sure): **Alert box** (`note-in-the-section`). The standard alert. Everybody knows it, and it has room for a reason and an action.
 - If it answers a button somebody has just pressed: **Message beside the button** (`at-the-control`). Their eyes are on that button. An answer elsewhere is missed, and people press again.
-- If A few rows in a list each need something: **Alert on the row** (`on-the-thing-itself`). The row says what is wrong, so nobody has to match a warning with a row further down.
+- If a few rows in a list each need something: **Alert on the row** (`on-the-thing-itself`). The row says what is wrong, so nobody has to match a warning with a row further down.
 - If one action touched many things and some of them failed: **Expandable alert** (`opens-to-the-list`). One line says how bad it is. Inside, each failure has its own reason and fix.
 - If all failures have the same cause, or most rows have the problem: **Alert box** (`note-in-the-section`). One cause needs one sentence and one button, not the same message in every row.
 

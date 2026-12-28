@@ -38,13 +38,14 @@ Rebuild it with the product's own components.
 - Closing the window keeps what was typed and says so: "What you typed is kept", with "Open it". The next time the window says "Kept from before" and offers "Start again"
 - Creating clears the window, so a finished project never comes back as a draft
 - The tick box keeps its setting while the page is open
-- Cancel on the full page goes back to the list and offers to bring back what was typed, for a new project and for a change
+- Cancel on the full page goes back to the list and offers for 30 seconds to bring back what was typed, for a new project and for a change
 - The full page has its own address, so it can be opened in a tab or sent to somebody
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
-- The name of a project in the list opens its full form
+- A press anywhere on a row of the list opens the full form of that project
 - The window keeps its height when the line in its head comes or goes, so a second press on Create never lands beside the button
 - A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
+- Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
 
 ## States
 

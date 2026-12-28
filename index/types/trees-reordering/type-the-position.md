@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Bar that stays on top: search and the number of products
 3. Row: checkbox, number in a field, picture, name, price
 4. While typing, under the row: "Between Arlo desk lamp, black and Arlo desk lamp, white", and a Move button
-5. In the old place after a move: "Juno LED desk lamp moved from 5 to 84", Show, Undo
+5. In the old place after a move: "Juno LED desk lamp moved from 5 to 84", or "3 products are now at 20 to 22", with Show and Undo
 6. With rows ticked the bar becomes: "3 selected", Move to position, a field, Move, Clear
 
 ## Flow

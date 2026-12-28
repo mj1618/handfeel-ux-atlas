@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Tools with more than about eight shortcuts, used daily: help desks, inboxes, accounting, project tools.
 - Avoid when: There are only a few shortcuts. Show them in tooltips and menus. Public sites do not need any.
 - Gains: Everything in one place; Many people already try the ? key; Little work when the shortcuts are kept in one list
-- Costs: Covers the page, and must be closed before the shortcut works; Has to be remembered after it is closed; Useless if people do not know ? opens it
+- Costs: Covers the page, and must be closed before the shortcut works; Has to be remembered after it is closed; A key cannot ask for an amount: R records all of it; Useless if people do not know ? opens it
 - Seen in: GitHub, Gmail
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/shortcut-sheet.html (add `?state=closed`, `?state=searched`, `?state=none`, `?state=turned-off`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet-phone.jpg)
@@ -39,6 +39,8 @@ Rebuild it with the product's own components.
 - Keys are written as on this computer: ⌘ on a Mac, Ctrl elsewhere.
 - Every action in the list also exists as a button or menu row.
 - Letters do nothing while somebody types in a field.
+- S and R work on all ticked invoices, or on the highlighted one when nothing is ticked.
+- Whatever a single letter changes can be taken back, one step at a time: Undo in the message, or the undo key. In a real product an email waits about 10 seconds before it goes out, otherwise Undo would be a lie.
 - After G there are 3 seconds for the second key. Any other key cancels it.
 - The switch turns off all shortcuts without Ctrl, ⌘, Enter or Escape, including ?. The letters are crossed out in the list, the button still opens it, and the choice is remembered for the account.
 
@@ -92,7 +94,7 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 ## Tested by agents, not by people
 
 - Feel: A good reference. You look the key up, close the list, and then do the thing.
-- Reached 4 of 10 goals, 1 presses on average, ease 2.8 of 7
-- Easy: Everything at one glance, this page first; Finds a key by meaning: remind finds Send reminder; Single letters can be switched off
-- Hard: An action that was found cannot be started from the list; The list must be closed before the key works; Nothing for people without a keyboard
+- Reached 1 of 10 goals, 0.9 presses on average, ease 1.8 of 7
+- Easy: Everything at one glance, this page first; Finds a key by meaning: money finds Record payment; Single letters can be switched off, and what they do can be undone
+- Hard: The list must be closed before the key works; Good for simple actions, not for anything that needs an amount; Nothing for people without a keyboard
 - Verdict: ship

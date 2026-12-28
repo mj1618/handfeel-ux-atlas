@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from row to row, then to the message
 - Enter: choose the customer. The message changes, the focus stays
-- Escape: closes the sheet on a phone and returns to the row
+- Escape: closes the sheet and returns to the row
 - After sending the focus is on the row that changed
 
 ## On a phone

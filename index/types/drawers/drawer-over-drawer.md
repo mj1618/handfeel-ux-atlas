@@ -35,9 +35,9 @@ Rebuild it with the product's own components.
 - One click, one level, also for a double click: back button, Cancel, Escape and a click outside close only the top drawer
 - Each drawer saves its own record. The product is saved at once; the changed order waits for Save order
 - The second drawer says how far a change reaches: "Changes here apply to every order with this product that has not been sent."
-- Each drawer asks about its own unsaved changes, in its own footer
+- Each drawer asks about its own unsaved changes, in its own footer. Keep editing goes back to the field where the typing stopped
 - The first drawer keeps scroll and field values. Focus returns to the item that was opened or added
-- Remove from this order goes back at once, with Undo
+- The lowest quantity is 1. Remove from this order takes an item out and goes back at once, with Undo
 - Two levels are the limit. From the second drawer, link to a page instead of opening a third
 
 ## States
@@ -85,8 +85,8 @@ The second drawer covers the first completely, so the back button must carry the
 ## Tested by agents, not by people
 
 - Feel: Clear about where you are: the first drawer waits at the edge with your half-done work. Two different Save buttons ask for some care.
-- Reached 10 of 10 goals, 6 presses on average, ease 4.8 of 7
-- Easy: The half-done change was still there after the detour; The corrected product is highlighted and has the focus on return; Escape, Cancel, the back button and a press outside each go back one level only
-- Hard: Getting all the way out takes two steps, three when something is unsaved; Save product counts at once and for every open order, Save order does not. One sentence at the top is the only warning; On a phone only the name on the back button says that a first drawer exists
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.1 of 7
+- Easy: The half-done change was still there after the detour; Focus returns to the corrected product, and the new price is already in the total; Escape and a press outside each go back one level only
+- Hard: It helps with a related record, not with another record of the same list; Save product counts at once and for every open order, Save order does not. One sentence at the top is the only warning; On a phone only the name on the back button says that a first drawer exists
 - Still open: On a phone the first drawer is completely hidden, so the two levels have to be remembered.
 - Verdict: ship-with-caveats

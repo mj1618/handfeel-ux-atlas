@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text-only hero</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: break-word; } p { text-wrap: pretty; }
+  h1 { font-size: 48px; line-height: 54px; letter-spacing: -.028em; } h1:focus, h2:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  a[href^="tel:"] { white-space: nowrap; }
+  .fine { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  #home:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - 61px); } .facts { flex: 1; }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 9; } .skip:focus { top: 12px; }
+  .site { position: sticky; top: 0; z-index: 6; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-6); height: 60px; }
+  .site a:not(.ui-btn) { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:not(.ui-btn):hover { color: var(--text); }
+  .site a.brand:not(.ui-btn) { font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); margin-right: var(--sp-2); } .brand svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+  .site nav { display: flex; gap: var(--sp-6); } .site__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .site__menu { display: none; }
+  .facts { border-top: 1px solid var(--line); background: var(--bg); scroll-margin-top: 60px; }
+  .facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); padding: var(--sp-8) 0 var(--sp-12); }
+  .facts dt { font-weight: var(--fw-strong); margin-bottom: 4px; } .facts dd { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .facts a { color: var(--text); }
+  .facts:focus { outline: 0; } .facts.is-hit { animation: hit 1.6s var(--ease-out); } @keyframes hit { from, 40% { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } }
+  .page { width: min(760px, 100% - 64px); margin: 0 auto; padding: var(--sp-6) 0 var(--sp-16); min-height: 70vh; }
+  .page h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .page > .fine { margin-top: 4px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .back:hover { color: var(--text); }
+  .rooms { margin-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .rooms > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .rooms h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; font-family: inherit; text-wrap: wrap; } .rooms .price { font-weight: var(--fw-strong); white-space: nowrap; }
+  .rooms .times { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); } .rooms .fine { grid-column: 1 / -1; }
+  .held { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+  .begin { max-width: 440px; } .begin .ui-stack { margin-top: var(--sp-5); }
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; line-height: 40px; } .lead { font-size: 17px; line-height: 26px; }
+    .wrap, .page { width: calc(100% - 32px); } .site .wrap { height: 56px; gap: var(--sp-2); } .site nav { display: none; } .site__menu { display: inline-flex; margin-right: -8px; }
+    .site__end .ui-btn--find:not(.ui-btn--primary) { display: none; }
+    .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) { .facts dl { grid-template-columns: 1fr; gap: var(--sp-5); } .rooms > li { column-gap: var(--sp-3); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .hero { padding: clamp(56px, 11vh, 120px) 0 clamp(64px, 13vh, 136px); }
+  .hero h1 { max-width: 15em; font-size: clamp(42px, 6.2vw, 76px); line-height: 1.04; letter-spacing: -.036em; } .hero h1.is-long { max-width: 24em; font-size: clamp(32px, 3.9vw, 48px); line-height: 1.14; letter-spacing: -.028em; }
+  .hero h1 { hyphens: auto; } .hero .lead { max-width: 34em; margin-top: var(--sp-6); font-size: 20px; line-height: 30px; } .hero .acts { gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-8); } .hero .fine { margin-top: var(--sp-4); }
+  .hero .ui-link { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 560px) { .hero h1.is-wide { font-size: 31px; line-height: 1.12; } }
+  @media (max-width: 860px) { .hero { padding: 48px 0 64px; } .hero .lead { margin-top: var(--sp-4); font-size: 18px; line-height: 28px; } .hero .acts { margin-top: var(--sp-6); } .hero .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to the page</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 20V5.5A2.5 2.5 0 0 1 5.5 3h11A2.5 2.5 0 0 1 19 5.5V20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 20V8.5l6-1.8V20z" fill="currentColor"/></svg>Larkmere</a>
+  <nav aria-label="Main"><a href="#rooms" data-rooms>Rooms</a><a href="#prices">Prices</a><a href="tel:+61355500142">03 5550 0142</a></nav>
+  <div class="site__end"><button class="ui-btn ui-btn--find" type="button" data-rooms>Find a room</button><button class="ui-btn ui-btn--ghost ui-btn--icon site__menu" type="button" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button></div>
+</div></header>
+<main id="main" tabindex="-1" style="outline:0">
+<div id="home">
+<section class="hero" aria-labelledby="h"><div class="wrap">
+  <h1 id="h">Meeting rooms by the hour</h1>
+  <p class="lead" id="lead">Book a quiet room in Melbourne for 4 to 24 people, from $18 an hour. You pay for the time you use, with no membership.</p>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-main data-rooms id="go">Find a room</button><a class="ui-link" href="#prices" id="more">What is included</a></div>
+  <p class="fine" id="fine">Free to cancel until 24 hours before.</p>
+</div></section>
+<section class="facts" id="prices" aria-label="Prices and practical facts"><div class="wrap"><dl>
+  <div><dt>Pay by the hour</dt><dd>$18 to $72, depending on the size. Eight hours cost the same as six.</dd></div>
+  <div><dt>Included</dt><dd>Wi-Fi, a screen or a whiteboard, and water. The price already has GST in it.</dd></div>
+  <div><dt>Plans change</dt><dd>Free to cancel until 24 hours before. After that you pay the first hour.</dd></div>
+  <div><dt>Open every day</dt><dd>7 am to 10 pm. Call <a href="tel:+61355500142">03 5550 0142</a> between 8 am and 8 pm.</dd></div>
+</dl></div></section>
+</div>
+<div class="page" id="next" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#rooms" data-rooms><span>Rooms</span></a></li><li><a class="ui-nav__item" href="#prices" data-ui-close><span>Prices</span></a></li><li><a class="ui-nav__item" href="tel:+61355500142"><span>Call 03 5550 0142</span></a></li></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ROOMS = [
+  { n: 'Wattle Room', a: 'Fitzroy', s: 4, p: 18, x: 'Screen, natural light' },
+  { n: 'Garden Room', a: 'Carlton', s: 5, p: 24, x: 'Whiteboard, step-free' },
+  { n: 'Collins Street Interview Room', a: 'City', s: 6, p: 28, x: 'Screen, waiting area' },
+  { n: 'Courtyard Room', a: 'Carlton', s: 8, p: 32, x: 'Screen, whiteboard, step-free' },
+  { n: 'Tram Stop Studio', a: 'Brunswick', s: 10, p: 36, x: 'Screen, two whiteboards' },
+  { n: 'Northcote Library and Community Centre, Upstairs Room', a: 'Northcote', s: 14, p: 45, x: 'Screen, kitchen, step-free' },
+  { n: 'Flinders Room', a: 'City', s: 14, p: 52, x: 'Screen, video calls, step-free' },
+  { n: 'Gertrude Street Workshop', a: 'Fitzroy', s: 16, p: 48, x: 'Projector, movable tables' },
+  { n: 'Dockside Boardroom', a: 'Docklands', s: 24, p: 72, x: 'Screen, video calls, kitchen, step-free' }];
+const AREAS = [...new Set(ROOMS.map((r) => r.a))].sort(), MOST = 24;
+const people = (n) => (n === 1 ? '1 person' : n + ' people'), plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const fits = (q = {}) => ROOMS.filter((r) => (!q.area || r.a === q.area) && r.s >= (q.people || 1));
+const dayText = (d) => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+const home = $('#home'), next = $('#next');
+let from = null, fromY = 0;
+
+/* The page after the hero: a real one, so that every way in can be followed to its end. */
+function show(html, { by, hash }) {
+  if (!home.hidden) { from = by ?? document.activeElement; fromY = scrollY; }
+  next.innerHTML = '<button class="back" type="button" data-back>' + ui.icon('arrow-left', 'sm') + 'Back</button>' + html;
+  home.hidden = true; next.hidden = false; scrollTo({ top: 0, behavior: 'instant' });
+  if (location.hash !== hash) history.pushState({ next: true }, '', hash);
+  const h = $('h1', next); h.tabIndex = -1; h.focus({ preventScroll: true });
+}
+function goHome() { if (next.hidden) return; next.hidden = true; next.innerHTML = ''; home.hidden = false; scrollTo({ top: fromY, behavior: 'instant' }); if (from?.isConnected) from.focus({ preventScroll: true }); }
+function goRooms(q = {}, by) {
+  const list = fits(q), when = q.day ? ui.date.fromIso(q.day) : null;
+  const title = plural(list.length, 'room') + (q.people > 1 ? ' for ' + people(q.people) : '') + (q.area ? ' in ' + q.area : '');
+  const sub = [when ? dayText(when) : 'Next free times', q.hours ? plural(q.hours, 'hour') : '', q.every && q.every !== 'once' ? 'every ' + q.every : ''].filter(Boolean).join(', ');
+  if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
+  show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
+    const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+  }).join('') + '</ul>', { by, hash: '#rooms' });
+}
+/* One field and one button: starting a company account or listing a room. */
+function goStart({ title, text, button, done }, by) {
+  show(`<div class="begin"><h1>${title}</h1><p class="lead" style="margin-top:8px">${text}</p><form class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="st-mail">Work email</label><input class="ui-input ui-input--xl" id="st-mail" type="email" autocomplete="email" aria-describedby="st-err"><p class="ui-error" id="st-err" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl">${button}</button></form></div>`, { by, hash: '#start' });
+  const f = $('form', next), i = $('input', f), e = $('.ui-error', f);
+  const test = () => { const bad = mailProblem(i.value); e.hidden = !bad; $('span', e).textContent = bad; if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return !bad; };
+  i.oninput = () => { if (i.hasAttribute('aria-invalid')) test(); };
+  f.onsubmit = (ev) => { ev.preventDefault(); if (!test()) { i.focus(); return; }
+    const box = $('.begin', next); box.innerHTML = `<h1 tabindex="-1">Check your email</h1><p class="lead" style="margin-top:8px">${done.replace('{}', '<b>' + ui.escape(i.value.trim()) + '</b>')}</p>`; $('h1', box).focus(); };
+}
+function mailProblem(v) { v = v.trim(); return !v ? 'Enter your email' : !v.includes('@') ? 'Add the @ and what comes after it' : !/^\S+@\S+\.\S{2,}$/.test(v) ? 'Add the ending, such as .com' : ''; }
+
+document.addEventListener('click', (e) => {
+  /* On a tall screen the facts are already in view, so a short tint shows where the link led. */
+  if (e.target.closest('a[href="#prices"]')) { e.preventDefault(); goHome(); const p = $('#prices'); p.scrollIntoView({ block: 'start' }); p.classList.remove('is-hit'); void p.offsetWidth; p.classList.add('is-hit'); p.tabIndex = -1; p.focus({ preventScroll: true }); return; }
+  const t = e.target.closest('[data-rooms], [data-back], [data-time], [data-free], a[href="#home"]'); if (!t) return;
+  if (t.matches('[data-back]')) return history.state?.next ? history.back() : goHome();
+  if (t.matches('a[href="#home"]')) { e.preventDefault(); goHome(); scrollTo({ top: 0 }); return; }
+  if (t.matches('[data-rooms]')) { e.preventDefault(); const d = t.closest('dialog'); if (d) ui.close(d.id); goRooms(JSON.parse(t.dataset.rooms || '{}'), d ? $('.site__menu') : t); return; }
+  const box = t.closest('.times'), room = ROOMS[box.dataset.room];
+  if (t.matches('[data-time]')) {
+    const open = $('.held', next); if (open) $('[data-free]', open).click();
+    box.uiWas = box.innerHTML; box.innerHTML = `<p class="held"><b>${t.dataset.time} is held for you for 10 minutes</b><button class="ui-btn ui-btn--sm" type="button" data-free>Let it go</button></p>`; ui.say(room.n + ', ' + t.dataset.time + ', held for 10 minutes'); $('[data-free]', box).focus();
+  } else { box.innerHTML = box.uiWas; $('button', box).focus(); }
+});
+addEventListener('popstate', () => { if (!['#rooms', '#start'].includes(location.hash)) goHome(); });
+
+/* The header button is filled only while the main button of the hero is out of sight. */
+const find = $('.ui-btn--find');
+const watch = new IntersectionObserver((es) => { const v = es.at(-1).isIntersecting; find.classList.toggle('ui-btn--primary', !v && !home.hidden); }, { rootMargin: '-60px 0px 0px' });
+const watchMain = (el) => { watch.disconnect(); if (el) watch.observe(el); };
+watchMain($('[data-main]'));
+
+const DE = {
+  h: 'Besprechungsräume stundenweise buchen', lead: 'Ruhige Räume in Melbourne für 4 bis 24 Personen, ab 18 $ pro Stunde. Sie zahlen nur die Zeit, die Sie nutzen, ganz ohne Mitgliedschaft.',
+  go: 'Raum finden', more: 'Was enthalten ist', fine: 'Kostenlos stornierbar bis 24 Stunden vorher.',
+  nav: ['Räume', 'Preise'], facts: [['Bezahlung pro Stunde', '18 $ bis 72 $, je nach Größe. Acht Stunden kosten so viel wie sechs.'], ['Inbegriffen', 'WLAN, Bildschirm oder Whiteboard und Wasser. Die Steuer ist im Preis enthalten.'], ['Wenn sich etwas ändert', 'Kostenlos stornierbar bis 24 Stunden vorher. Danach zahlen Sie die erste Stunde.'], ['Täglich geöffnet', '7 bis 22 Uhr. Telefon 03 5550 0142, 8 bis 20 Uhr.']] };
+const setTitle = (t) => { $('#h').textContent = t; $('#h').classList.toggle('is-long', t.length > 60); $('#h').classList.toggle('is-wide', t.split(/\s+/).some((w) => w.length > 13)); };
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'long-headline') setTitle('Meeting rooms by the hour for interviews, training days, workshops and every meeting that does not fit in your own office');
+  if (ui.state === 'german') {
+    document.documentElement.lang = 'de'; setTitle(DE.h);
+    for (const k of ['lead', 'go', 'more', 'fine']) $('#' + k).textContent = DE[k];
+    $$('.site nav a').slice(0, 2).forEach((a, i) => { a.textContent = DE.nav[i]; }); find.textContent = DE.go;
+    $$('.facts dl > div').forEach((d, i) => { $('dt', d).textContent = DE.facts[i][0]; $('dd', d).textContent = DE.facts[i][1]; });
+  }
+});
+
+</script>
+</body>
+</html>

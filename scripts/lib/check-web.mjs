@@ -207,9 +207,9 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(async () => { await __hfAudit.frames(4); await __hfAudit.settle(800); });
-    if (await structure(`${width}px`) && width === 360) {
+    if (await structure(`${width}px`) && width < 1000) {
       const wide = await page.evaluate(() => __hfAudit.wideText());
-      if (wide.x > 1) warn(`360px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
+      if (wide.x > 1) warn(`${width}px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
     }
     listen(`${width}px`);
   }

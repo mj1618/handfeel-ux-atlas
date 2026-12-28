@@ -26,6 +26,7 @@
   @media (max-width: 860px) { .topped { display: none; } }
   @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-left: 16px !important; } .ui-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; } .ui-table--reflow [data-m="title"], .ui-table--reflow [data-m="meta"], .ui-table--reflow [data-m="status"] { grid-column: 1; } .ui-table--reflow [data-m="end"], .ui-table--reflow [data-m="meta-end"], .ui-table--reflow [data-m="status-end"] { grid-column: 2; } #projects .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } #quick .ui-dialog__foot { flex-wrap: wrap; } #quick .ui-dialog__foot > .is-start { flex: 1 0 100%; min-height: 44px; align-items: center; } }
   #quick .kept { flex: 1; justify-content: flex-end; min-width: 0; min-height: 24px; height: 24px; } #quick .kept > span { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #quick .ui-dialog__title { white-space: nowrap; } #quick .ui-dialog__title:has(~ .kept:not([hidden])) { flex: none; }
+  #rows tr { cursor: pointer; }
   .name { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 3px; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
@@ -71,7 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   /* Leaving a field can add or remove a line above the button. So the field is left only once the press on the button is complete, and the press always counts. */
   document.addEventListener('mousedown', (e) => { if (e.target.closest('button')?.type === 'submit') e.preventDefault(); });
   document.addEventListener('click', (e) => { if (e.detail && e.target.closest('button')?.type === 'submit') document.activeElement?.blur(); }, true);
@@ -116,11 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
   by('full-form').addEventListener('submit', (e) => {
     e.preventDefault(); if (!need('name2', 'who2')) return;
     if (strayDate('due')) { fault('due', 'Write it like 28 Dec 2026'); return by('due').focus(); } fault('due');
-    if (read('price') && !/^[\d,.\s$]+$/.test(read('price'))) { fault('price', 'Use numbers only, such as 4850'); return by('price').focus(); } fault('price');
+    if (read('price') && !/^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(read('price'))) { fault('price', 'Use numbers only, such as 4850'); return by('price').focus(); } fault('price');
     const was = open; let j; if (open) { j = Object.assign(open, typed()); } else j = add(typed()); list(j.no); ui.toast(j.no + (was ? ' saved' : ' created')); $$('[data-new]').find((b) => b.offsetParent).focus({ focusVisible: false });
   });
-  $$('[data-list], #top-back').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); const v = typed(), was = open; list(); if (was ? Object.keys(v).some((k) => v[k] !== (was[k] ?? '')) : v.name || v.who) ui.toast(was ? 'Your changes were not saved' : 'This project was not created', { kind: 'info', action: 'Bring it back', ms: 10000, onAction: () => page(was ?? {}, v) }); }));
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-details]'); if (b) page(projects.find((j) => j.no === b.dataset.details)); });
+  $$('[data-list], #top-back').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); const v = typed(), was = open; list(); if (was ? Object.keys(v).some((k) => v[k] !== (was[k] ?? '')) : v.name || v.who) ui.toast(was ? 'Your changes were not saved' : 'This project was not created', { kind: 'info', action: 'Bring it back', ms: 30000, onAction: () => page(was ?? {}, v) }); }));
+  document.addEventListener('click', (e) => { const b = e.target.closest('#rows tr'); if (b && !String(getSelection())) page(projects.find((j) => j.no === b.dataset.no)); });
 
   listed();
   const EXAMPLE = { name: 'Website redesign', who: 'Maple Street Dental' }, st = ui.state;

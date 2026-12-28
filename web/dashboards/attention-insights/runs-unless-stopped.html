@@ -64,14 +64,15 @@
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
   }
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do]'); if (!b) return; const a = A.find((x) => x.id === b.closest('.a').dataset.id), d = b.dataset.do, at = `[data-id="${a.id}"]`;
+    const b = e.target.closest('[data-do]'); if (!b || e.detail > 1) return; // the second press of a double-click must not undo the first
+    const a = A.find((x) => x.id === b.closest('.a').dataset.id), d = b.dataset.do, at = `[data-id="${a.id}"]`;
     if (d === 'read') { a.read = !a.read; draw(`${at} [data-do="read"]`); }
     if (d === 'stop') { a.is = 'off'; a.read = false; draw(`${at} [data-do="back"]`); }
     if (d === 'no') { a.is = 'off'; draw(`${at} [data-do="back"]`); }
     if (d === 'back' || d === 'yes') { a.is = 'go'; draw(`${at} [data-do="stop"]`); }
     if (d === 'fix') ui.toast('The customer’s contact details open here. They are not part of this demo.', { kind: 'info' });
   });
-  $('all').onclick = () => { const run = A.filter((a) => a.is !== 'ask'), go = run.some((a) => a.is === 'go'); run.forEach((a) => { a.is = go ? 'off' : 'go'; a.read = false; }); draw(); $('all').focus({ focusVisible: false }); };
+  $('all').onclick = (e) => { if (e.detail > 1) return; const run = A.filter((a) => a.is !== 'ask'), go = run.some((a) => a.is === 'go'); run.forEach((a) => { a.is = go ? 'off' : 'go'; a.read = false; }); draw(); $('all').focus({ focusVisible: false }); };
   draw();
 </script>
 </body>

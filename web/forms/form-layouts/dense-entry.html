@@ -63,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* A day typed without its year is the next one coming, not one that has long passed. This runs before the date box reads it. */
   document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   /* Leaving a field can add or remove a line above the button. So the field is left only once the press on the button is complete, and the press always counts. */
   document.addEventListener('mousedown', (e) => { if (e.target.closest('button')?.type === 'submit') e.preventDefault(); });
   document.addEventListener('click', (e) => { if (e.detail && e.target.closest('button')?.type === 'submit') document.activeElement?.blur(); }, true);

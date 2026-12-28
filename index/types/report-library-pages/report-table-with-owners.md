@@ -4,12 +4,12 @@
 A sortable table shows who owns each report, who reads it and when it is sent.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies where many people make reports, and somebody has to keep the list in order
 - Avoid when: The set is fixed and comes with the product: owner, readers and dates say nothing then
-- Gains: Owner, check and readers side by side: you see which of two reports to trust; The only layout where you can clean up: unused, ownerless and failed ones are one press away; Holds hundreds: sort, filter, 25 a page, several at once
-- Costs: Reads like administration. Someone who wants one figure has six columns to ignore; A name in a row does not show what the report looks like; Readers and last opened have to be recorded before they can be shown
+- Gains: Owner, check and readers side by side: which of two to trust, and whom to ask, without opening either; The only layout where you can clean up: unused, ownerless and failed ones are one press away; Holds hundreds: sort, filter, 25 a page, several at once
+- Costs: Reads like administration. Someone who wants one figure has five more columns to ignore; A name in a row does not show what the report looks like; Readers and last opened have to be recorded before they can be shown
 - Seen in: Shopify reports list (filter by who created it, sort by most used, pin), Looker unused content (last used, inactive owner, move to trash), Datadog notebooks list (filter by author, team and type, sort by modified), Oracle Site Analyze (sort by modified, name, owner or type)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-table-with-owners.html (add `?state=unused`, `?state=selected`, `?state=failed-email`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-table-with-owners-phone.jpg)
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An owner whose account is closed keeps the name: "Colin Marsh, left in August". Nobody inherits reports without being asked.
 - "Not opened for a year" counts everybody, not only you, and a delivery by email counts as reading.
 - If the search finds nothing inside the filter but something outside it, the filter goes back to All reports.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. All words must match, small words such as "the" and "report" are ignored, and word endings do not matter.
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
 - When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
@@ -49,10 +49,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Unused: the eight oldest, readers "None".
-- Selected: the bar lies over the heads and stays at the top while you scroll. No row moves.
+- Selected: the bar lies over the heads and stays at the top while you scroll. It has the height of the heads, so no row moves and none is covered.
 - Failed email: red words in the row and the button "Fix this". Fixed: "No failed emails".
 - Many: 214 reports, half of them copies. This is what the filters are for.
-- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, "Show all reports" and "Make a new one".
+- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, or the part of the words that is known, "Show all reports" and "Make a new one".
 - No permission: "You cannot open “Wages by shop”", why, who decides, "Ask Priya for access".
 
 ## Keyboard
@@ -66,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row becomes a card: tick box, name and description, owner and last opened, the email plan, three dots. Area and readers are gone, the star is in the menu. The counts scroll sideways. Sorting is a button beside the search. The bar for ticked rows sits at the bottom, by the thumb.
+Each row becomes a card: tick box, name with "Checked" and a star if you starred it, description, then owner and last opened on one line, and the email plan only if there is one. Area and readers are gone, starring is in the three-dot menu. The counts scroll sideways. Sorting is a button beside the search. The bar for ticked rows sits at the bottom, by the thumb.
 
 ## Accessibility
 
@@ -74,6 +74,7 @@ Each row becomes a card: tick box, name and description, owner and last opened, 
 - Tick box, star and menu are named with report and owner, because names repeat.
 - The number of ticked rows and the number of matches are live regions.
 - A failed email is written in words, not only in red.
+- When nothing matches, that is read out about a second after the last key.
 
 ## Wording
 
@@ -94,3 +95,11 @@ Each row becomes a card: tick box, name and description, owner and last opened, 
 - [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+
+## Tested by agents, not by people
+
+- Feel: A bit dry, but the row answers questions about the report itself: whose, how fresh, who reads it, who gets it by email.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.1 of 7
+- Easy: The owner question was answered without opening anything; The seven counts take you to old, ownerless and failed ones in one press
+- Hard: More to read past when you only want one figure; On a phone about four cards fit on a screen
+- Verdict: ship

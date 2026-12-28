@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your own people write quotes with costs and discounts: **Quote builder with margin** (`lines-and-margin`). They see what they earn while they type, before the quote goes out.
 - If the job can be done at three levels, and extras sell: **Good, better, best packages** (`good-better-best`). The question becomes which one, not yes or no.
 - If quotes usually go back and forth before the yes: **Quote with change requests** (`ask-for-a-change`). Each wish is tied to a line, and the new version shows only what changed.
-- If A contract needs initials, answers and a signature in several places: **Guided contract signing** (`guided-contract-signing`). Next goes from place to place, so nothing is missed.
+- If a contract needs initials, answers and a signature in several places: **Guided contract signing** (`guided-contract-signing`). Next goes from place to place, so nothing is missed.
 - If visitors want a price before they talk to anybody: **Instant quote form** (`instant-quote-form`). A few answers give an honest range at any hour.
 - If customers say it is too expensive, or go quiet: **Quote that fits a budget** (`fit-to-budget`). They type what they can spend and see what they would give up.
 

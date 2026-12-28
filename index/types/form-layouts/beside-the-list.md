@@ -7,20 +7,21 @@ One of 9 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating
-- Avoid when: The form is long, or people mostly create new records. The panel is for changing what is there
+- Avoid when: The form is long, or new records come in all day. A new one fits, but the panel is made for changing what is there
 - Gains: Next record in one press, with saving included; You see where you are and what is left; The neighbours are there to compare with
 - Costs: The form is narrow; The list loses columns; Needs clear rules for unsaved changes
 - Seen in: Salesforce split view, Carbon Design System (side panel)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html (add `?state=unsaved`, `?state=asks`, `?state=next`, `?state=closed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/beside-the-list.html (add `?state=unsaved`, `?state=asks`, `?state=next`, `?state=closed`, `?state=new`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-layouts/previews/beside-the-list-phone.jpg)
 
 ## Anatomy
 
-1. Left: the list with project, type, due and price. A gap in a record is named in amber: "No date"
-2. Right, 420 px, full height: the panel
-3. Head of the panel: project number, "Juniper Café, 3 of 9", previous, next, close
-4. Body: project name, type and owner, due and price, progress, note
-5. Foot, always in view: a status at the left, then "Save" and the main button at the right
+1. Left: the list with project, type, due and price. A gap in a record is named in amber: "No date". Where the type column has no room, "No type" stands under the name
+2. "New project" at the top right of the list, on a phone in the top bar
+3. Right, 420 px, full height: the panel
+4. Head of the panel: project number, "Juniper Café, 3 of 9", previous, next, close
+5. Body: project name, type and owner, due and price, progress, note
+6. Foot, always in view: a status at the left, then "Save" and the main button at the right
 
 ## Flow
 
@@ -29,6 +30,7 @@ Rebuild it with the product's own components.
 3. Change something. The foot says "Not saved yet" and the main button turns from "Next" into "Save and next"
 4. Press it. The row shows the new values and a tick, the panel shows the next record, the foot says "P-1060 saved"
 5. At the last record the button says "Finish". The panel closes and a message sums up: "9 looked at, 3 changed"
+6. Press New project, or the N key: an empty row appears at the top of the list and the panel is empty, with a customer field as well. "Create project" gives the row its number, and the panel goes on with that project
 
 ## Behaviour
 
@@ -39,6 +41,8 @@ Rebuild it with the product's own components.
 - The two buttons stay where they are. Only their words change
 - If nothing is missing, focus goes to the title, so the record is read out and nothing is changed by accident
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
+- Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
+- A new project needs a name and a customer. Previous and next wait until it is created. Closing it untouched removes the row, and closing it with something typed asks "Create this project first?"
 
 ## States
 
@@ -47,9 +51,11 @@ Rebuild it with the product's own components.
 - asks: the question in place of the foot
 - next: the record after, with the tick on the one before
 - closed: only the list, at full width
+- new: an empty project, its row at the top of the list
 
 ## Keyboard
 
+- N: new project, when no field has the cursor
 - Up and down arrow in the list: move between records. Enter opens one
 - Ctrl or Cmd + Enter: save and next
 - Ctrl or Cmd + Shift + Enter: save and previous

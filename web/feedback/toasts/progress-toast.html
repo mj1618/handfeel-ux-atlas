@@ -54,7 +54,7 @@
   <div class="scroll" id="todo"></div><div class="scroll" id="paid" hidden></div>
 </main>
 <dialog class="ui-dialog" id="sent"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sent-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body"><ul class="sent" id="sent-l" tabindex="0" aria-label="Reminders sent"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+  <div class="ui-dialog__body"><ul class="sent" id="sent-l" tabindex="0" aria-label="Reminders sent"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" id="sent-more" hidden>Add 4 emails</button><button class="ui-btn" data-ui-close>Close</button></div></dialog>
 <dialog class="ui-dialog ui-dialog--sm" id="mails"><form method="dialog" id="mails-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title">4 customers have no email</h2></div>
   <div class="ui-dialog__body"><div class="mails" id="mails-l"></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Send 4 reminders</button></div></form></dialog>
@@ -217,7 +217,7 @@ const job = { done: 0, ends: 'done', timer: 0, toast: null, running: false, made
 const scene = ui.state;
 const label = (text) => { $('span', make).textContent = text; };
 function run(from = 0, to = ALL, wait = 0) {
-  Object.assign(job, { done: from, running: true }); label('Sending reminders'); make.setAttribute('aria-disabled', 'true');
+  Object.assign(job, { done: from, running: true, made: 0 }); label('Sending reminders'); make.setAttribute('aria-disabled', 'true');
   const face = { slot: 'job', stays: true, kind: 'plain', text: 'Sending reminders', of: ALL, ms: 0, close: false, actions: [{ label: 'Cancel', run: cancel }] };
   const paintIt = () => { const sub = `${job.done} of ${ALL}`; if (job.toast && live.has(job.toast.el)) { const { el } = job.toast; if (job.toast.running) { $('small', el).textContent = sub; $('progress', el).value = job.done; job.toast.sub = sub; } else job.toast.update({ ...face, sub, done: job.done, running: true }); } else job.toast = toast({ ...face, sub, done: job.done, running: true }); };
   paintIt(); ui.say(from ? `Sending the other ${ALL - from} reminders.` : `Sending ${ALL} reminders.`); clearInterval(job.timer);
@@ -226,21 +226,24 @@ function run(from = 0, to = ALL, wait = 0) {
     if (job.done >= to) finish('done');
   }, 110); }, wait);
 }
+/* After a stop the button on the page offers only what is left, so nobody gets a second reminder. */
+const labelRest = () => label(job.done ? `Send the other ${ALL - job.done}` : `Send ${ALL} reminders`);
 function finish(how) {
   clearInterval(job.timer); job.running = false; make.removeAttribute('aria-disabled'); const t = job.toast, base = { running: false, busy: false, of: 0, close: true };
   if (how === 'done') { job.made = ALL; label('View reminders'); t.update({ ...base, kind: 'good', text: `${ALL} reminders sent`, sub: `Today at ${now()}`, actions: [{ label: 'View', run: openSent }] }); ui.say(`${ALL} reminders sent. Press F6 to view them.`); }
   if (how === 'partly') { job.made = 76; label('View reminders'); t.update({ ...base, kind: 'warn', text: '76 of 80 reminders sent', sub: '4 customers have no email address.', actions: [{ label: 'Add 4 emails', run: () => ui.open('mails') }, { label: 'View 76', run: openSent }] }); shout('76 of 80 reminders sent. 4 customers have no email address.'); }
-  if (how === 'failed') { label('Send 80 reminders'); t.update({ ...base, kind: 'bad', text: `Stopped at ${job.done} of ${ALL} reminders`, sub: 'The mail service did not answer.', actions: [{ label: `Send the other ${ALL - job.done}`, run: () => run(job.done) }] }); t.el.classList.add('toast--two'); shout(`Stopped at ${job.done} of ${ALL} reminders. The mail service did not answer.`); }
+  if (how === 'failed') { labelRest(); t.update({ ...base, kind: 'bad', text: `Stopped at ${job.done} of ${ALL} reminders`, sub: 'The mail service did not answer.', actions: [{ label: `Send the other ${ALL - job.done}`, run: () => run(job.done) }] }); t.el.classList.add('toast--two'); shout(`Stopped at ${job.done} of ${ALL} reminders. The mail service did not answer.`); }
 }
-function cancel() { clearInterval(job.timer); job.running = false; make.removeAttribute('aria-disabled'); label('Send 80 reminders'); const n = job.done; job.toast.update({ running: false, of: 0, close: true, kind: 'plain', text: 'Sending cancelled', sub: `${n} of ${ALL} were already sent`, ms: LIFE, actions: [{ label: 'Go on', run: () => run(n) }] }); ui.say('Sending cancelled.'); }
+function cancel() { clearInterval(job.timer); job.running = false; make.removeAttribute('aria-disabled'); labelRest(); const n = job.done; job.toast.update({ running: false, of: 0, close: true, kind: 'plain', text: 'Sending cancelled', sub: n ? `${n} of ${ALL} were already sent` : 'None were sent', ms: LIFE, actions: [{ label: 'Go on', run: () => run(n) }] }); ui.say('Sending cancelled.'); }
 function openSent(t) {
   $('#sent-t').textContent = `${job.made} reminders sent`;
   $('#sent-l').innerHTML = Array.from({ length: job.made }, (_, i) => `<li><span class="ui-truncate">${ui.escape(NAMES[(i * 7) % 12])}</span><span class="ui-num ui-muted">INV-${1980 + i}</span></li>`).join('');
-  ui.open('sent', make); if (t && job.made === ALL) t.remove();
+  $('#sent-more').hidden = job.made === ALL; ui.open('sent', make); if (t && job.made === ALL) t.remove();
 }
 $('#mails-l').innerHTML = MISSING.map((n) => `<div class="ui-field"><label class="ui-label" for="k${n}">${ui.escape(NAMES[n])}</label><input class="ui-input" id="k${n}" type="email" required placeholder="name@company.example"></div>`).join('');
 $('#mails-f').addEventListener('submit', () => run(76));
-make.onclick = () => { if (job.running) return; if (job.made) openSent(job.toast && live.has(job.toast.el) ? job.toast : null); else run(); };
+$('#sent-more').onclick = () => { ui.close('sent'); ui.open('mails', make); };
+make.onclick = () => { if (job.running) return; if (job.made) openSent(job.toast && live.has(job.toast.el) ? job.toast : null); else run(job.done); };
 
 /* A short job without a count: nothing for the first 0.4 s, then a spinner, then the answer. */
 pdf.onclick = () => {

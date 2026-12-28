@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 
 - Up and Down on a row, or K and J anywhere: previous or next order, the panel follows
 - Enter on the open row: moves into the panel
-- Escape in the panel: back to the row. Escape in the list: closes the panel
+- Escape in the panel: back to the row. Escape in the search box: clears the search. Escape in the list: closes the panel
 - Left and Right on the handle: 20 px wider or narrower. Home and End: narrowest and widest
 
 ## On a phone
@@ -94,9 +94,9 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 
 ## Tested by agents, not by people
 
-- Feel: Fast and light. Rows and panel move together, and nothing has to be closed. A change counts at once, which takes a moment to trust.
-- Reached 8 of 10 goals, 3 presses on average, ease 5.1 of 7
-- Easy: The first press already lands on the record: nothing to close first; Arrow keys run through the list and the panel follows, up to a clear stop at the end; On a phone Previous and Next save the way back to the list
-- Hard: There is no way to try a change without saving it. Undo disappears after some seconds; After a change the toast covers the last rows of the list, where a press then missed the row; With two panels at 1280 px the list is reduced to cards
-- Still open: The toast still covers the bottom of the list on a wide screen until it goes away or is closed.; Escape in the search box closes the panel instead of clearing the search.
+- Feel: Fast and light. Rows and panel move together, and an interruption costs two presses. A change counts at once, which takes a moment to trust.
+- Reached 8 of 10 goals, 2.4 presses on average, ease 5.4 of 7
+- Easy: Another record in between: two presses, nothing lost; Arrow keys run through the list and the panel follows; On a phone Next and Previous save the way back to the list
+- Hard: No way to try a change without saving it. Undo goes away after some seconds; After a change the toast covers the names in the last two rows of the list; With two panels at 1280 px the list is reduced to cards
+- Still open: The toast covers the bottom of the list on a wide screen until it goes away or is closed.
 - Verdict: ship

@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 1. The person presses "Pay $420.00". The request goes to the phone and the screen shows the number.
 2. They open the notification, read the payment, and press the number that is on the screen.
 3. The screen changes by itself to "Paid $420.00 to Fennel Garage" with a receipt. The phone says "Approved".
-4. Nothing on the phone: "Send it again" ends the old request and shows a new number.
+4. Nothing on the phone: "Send it again" ends the old request, shows a new number and says "Sent again, with a new number".
 5. No signal: "Use a code from the app instead". The app makes a 6-digit code offline, good for this payment only.
 6. "This was not me" stops the payment, signs the computer out and locks online payments. The phone can unlock them if it was a mistake.
 
@@ -63,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Paying on the phone that has the app: the title is "Approve it in the Pebblecroft app" with one large button that opens it, no number. "The app is on another phone" brings the number back.
+Paying on the phone that has the app: the title is "Approve it in the Pebblecroft app" with one large button that opens it, no number. After the answer the app goes back to the browser by itself, and the focus is on the title there. After "This was not me" it stays open to unlock, with "Back to the browser", and the page has "Open the app". "Send it again" says "Sent again. Look for it in the app.", because no number changes. "The app is on another phone" brings the number back.
 
 ## Accessibility
 
@@ -98,7 +98,7 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 
 - Feel: Reassuring: the phone repeats amount and payee, and matching a number takes one look. A wrong number means starting over.
 - Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
-- Easy: Two presses on both widths, and nothing to type; This was not me stops the payment, signs out and locks online payments; The code from the app works without signal and has the same field as a sign-in code
-- Hard: After a wrong number the whole request starts again: five presses in all; Eyes go back and forth between two screens while time runs
-- Still open: Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Easy: Two presses at both widths, and nothing to type; This was not me stops the payment, signs out and locks online payments; When the time runs out it says nothing was paid, and one press sends a new request
+- Hard: After a wrong number the whole request starts again: five presses in all; Eyes go back and forth between two screens while time runs; With no phone at all the way on is one line at the bottom of the code page
+- Still open: Typing a whole code counts as one press. The counts come from a last run on the final version, by an agent that knew the page by then, so they show the shortest way.
 - Verdict: ship

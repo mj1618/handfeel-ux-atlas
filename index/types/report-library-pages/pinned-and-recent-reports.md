@@ -4,12 +4,12 @@
 The few you use are tiles with their latest figure. The rest is behind search.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who look at the same three to ten reports every day or week
 - Avoid when: Most visits are first visits, or people come once a quarter: then the top of the page is empty or wrong
 - Gains: The figure is on the tile, so often there is nothing to open; What you had open last week is one press away, without knowing its name; Stays the same size with 50 or 500 reports
-- Costs: What you have never opened is out of sight. "New to you" only softens that; Empty on day one, until something is pinned; Every tile runs a report when the page opens. Slow or failed ones need their own state
+- Costs: What you have never opened is out of sight, so search has to know people's own words. "New to you" only softens that; Empty on day one, until something is pinned; Every tile runs a report when the page opens. Slow or failed ones need their own state
 - Seen in: Metabase collections (pinned items as large cards on top), Power BI home (recent items, favorites and recommendations), Shopify reports list (several reports pinned at once), Datadog notebooks list ("Jump Back In")
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/pinned-and-recent-reports.html (add `?state=nothing-pinned`, `?state=searched`, `?state=old-figures`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/pinned-and-recent-reports-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title "Reports", button "New report".
 2. Search box, wide (560 px), with the number of reports in its placeholder: this is the way to everything else.
-3. Pinned: "Figures from today, 6:00 am", button "Pin another". Tiles of equal size, five in a row at 1280. A tile: name, figure, what it is compared with, a small chart without axis, and a three-dot menu.
+3. Pinned: "Figures from today, 6:00 am", button "Pin another". Tiles of equal size, five in a row at 1280. A tile: name, figure with a check mark if Finance checked the report, what it is compared with, a small chart without axis, and a three-dot menu.
 4. Below, left: Opened lately. Seven rows with name, description, day, pin.
 5. Below, right: New to you. Four reports you have not opened, each with the reason: "New. Priya Nair made it on Tue 22 Dec", "3 others opened it this month".
 6. At the end: "Show all 58 reports", which opens the full list by area in place.
@@ -33,14 +33,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Pins are private. New pins go to the end, so the others keep their places. Ten is the most, and the eleventh press says so.
+- Pins are private. The row you pinned stays in its list with a filled pin, and the page keeps it under the pointer, until you open a report or search. A double press pins once. New pins go to the end, so the others keep their places. Ten is the most, and the eleventh press says so.
 - "Opened lately" leaves out what is pinned, latest first.
 - "New to you" shows only reports this person may open and has never opened. The reason is always given.
 - All tiles come from one nightly run, and one line says when. A tile with another time says so itself.
 - A figure never stands alone: "$84,920 the week before". Without a comparison, say what it is.
 - A tile for a list shows its first two rows in place of a chart.
 - "Pin another" puts the cursor in the search box and changes the placeholder to "Find a report, then press its pin".
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. All words must match, small words such as "the" and "report" are ignored, and word endings do not matter.
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "Closest reports", with "No report has all those words" beside it.
 - When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing pinned: one sentence on what the pin does, and "Used most by others" in place of "Opened lately", so there is something to pin.
 - Old figures: the figure goes grey, and in place of the chart: "From Thu 24 Dec. The bank feed did not answer today." The other tiles are untouched.
 - Searched: rows with name, description, figure and pin.
-- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, "Show all reports" and "Make a new one".
+- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, or the part of the words that is known, "Show all reports" and "Make a new one".
 - Loading: tile and name at once, a grey bar for the figure. Each tile fills by itself.
 - No permission: "You cannot open “Wages by shop”", why, who decides, "Ask Priya for access".
 
@@ -72,6 +72,7 @@ Tiles become rows: name and comparison at the left, the figure large at the righ
 - Each pin is a toggle named with the report.
 - After a move the new place is read out: "Low stock, place 2 of 5".
 - The small chart is hidden from screen readers. The figure and the comparison say it.
+- When nothing matches, that is read out about a second after the last key.
 
 ## Wording
 
@@ -94,3 +95,11 @@ Tiles become rows: name and comparison at the left, the figure large at the righ
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+
+## Tested by agents, not by people
+
+- Feel: The quickest page for your own few reports. For anything else it is a search box, so the search has to be good.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
+- Easy: Two of the five goals were on the page as a figure before the first press; Pinning leaves the row in place, and Undo is offered
+- Hard: A report you never used is out of sight; The maker is not shown until you open the report
+- Verdict: ship

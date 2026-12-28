@@ -42,7 +42,7 @@
   <div class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#customers" id="up">Customers</a></li><li aria-current="page" id="crumb"></li></ol></nav>
     <div class="ui-row"><button class="ui-btn ui-btn--icon ui-btn--sm" id="prev" aria-label="Customer before"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--icon ui-btn--sm" id="next" aria-label="Next customer"><i data-ui-icon="chevron-right sm"></i></button></div></div>
   <header class="who"><span class="ui-avatar ui-avatar--lg" id="face"></span><div><h1 id="name" tabindex="-1"></h1><p class="ui-muted" id="since"></p></div><button class="ui-btn" id="new">New job</button></header>
-  <div id="tip" aria-live="polite"></div>
+  <div id="tip"></div>
   <div class="grid">
     <section aria-labelledby="jobs-h"><div class="ui-heading"><h2 id="jobs-h">Jobs</h2><span class="ui-small ui-muted" style="font-weight:400" id="jobs-n"></span></div>
       <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th>Job</th><th>Team</th><th class="is-num">Price</th></tr></thead><tbody id="jobs"></tbody></table></div></section>
@@ -75,7 +75,7 @@
 
   function tip(focus) {
     const c = D[at], t = c.tip, box = $('tip'); if (!t) { box.innerHTML = ''; box.hidden = true; return; } box.hidden = false;
-    if (c.step === 'over') box.innerHTML = `<section class="tip tip--line" aria-label="Suggestion, answered">${ui.icon(c.line[0])}<p>${esc(c.line[1])}</p>${c.line[2] ? `<div class="tip__do"><button class="ui-btn ui-btn--sm" id="undo">${c.line[2]}</button></div>` : ''}</section>`;
+    if (c.step === 'over') box.innerHTML = `<section class="tip tip--line" tabindex="-1" style="outline-offset:2px" aria-label="Suggestion, answered">${ui.icon(c.line[0])}<p>${esc(c.line[1])}</p>${c.line[2] ? `<div class="tip__do"><button class="ui-btn ui-btn--sm" id="undo">${c.line[2]}</button></div>` : ''}</section>`;
     else {
       const draft = c.step === 'draft';
       box.innerHTML = `<section class="tip" aria-labelledby="tip-h">${ui.icon('bulb')}<div class="tip__text"><h2 id="tip-h">${esc(t.title)}</h2><p>${esc(t.why)}</p><button class="ui-btn ui-btn--link" id="proof" aria-pressed="${marks}">${t.proof[+marks]}</button></div>
@@ -98,14 +98,14 @@
     $('jobs-n').textContent = `Last ${c.jobs.length}`; $('prev').disabled = at === 0; $('next').disabled = at === D.length - 1;
     tip(); jobs(); facts(); log();
   }
-  const over = (icon, line, undo, entry) => { const c = D[at]; Object.assign(c, { step: 'over', line: [icon, line, undo], entry }); c.log.unshift(entry); marks = false; tip(undo ? 'undo' : ''); jobs(); log(); };
+  const over = (icon, line, undo, entry) => { const c = D[at]; Object.assign(c, { step: 'over', line: [icon, line, undo], entry }); c.log.unshift(entry); marks = false; tip(undo ? 'undo' : ''); jobs(); log(); ui.say(line); };
   document.addEventListener('click', (e) => {
     const id = e.target.closest('button, a')?.id, c = D[at];
     if (id === 'prev' || id === 'next') { at += id === 'next' ? 1 : -1; marks = false; draw(); $('name').focus({ focusVisible: false }); ui.say(c.name); }
     if (id === 'proof') { marks = !marks; tip('proof'); jobs(); if (marks && innerWidth < 861) document.querySelector('#jobs .is-selected').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     if (id === 'go') { c.step = 'draft'; tip('msg'); }
     if (id === 'cancel') { c.text = $('msg').value; c.step = ''; tip('go'); }
-    if (id === 'send') { c.text = $('msg').value; over('send', `Offer to ${c.name.split(' ')[0]} goes out in 10 seconds`, 'Stop it', [`Offer for a fortnightly plan sent`, 'Today, 9:12 am, by Nora']); c.timer = setTimeout(() => { c.line = ['check', 'Offer sent to Amara at 9:12 am', '']; if (D[at] === c) tip(); }, 10000); }
+    if (id === 'send') { c.text = $('msg').value; over('send', `Offer to ${c.name.split(' ')[0]} goes out in 10 seconds`, 'Stop it', [`Offer for a fortnightly plan sent`, 'Today, 9:12 am, by Nora']); c.timer = setTimeout(() => { c.line = ['check', 'Offer sent to Amara at 9:12 am', '']; if (D[at] !== c) return; const had = $('tip').contains(document.activeElement); tip(); if (had) $('tip').firstElementChild.focus({ focusVisible: false }); ui.say(c.line[1]); }, 10000); }
     if (id === 'undo') { clearTimeout(c.timer); c.log = c.log.filter((x) => x !== c.entry); if (c.line[2] === 'Undo') c.step = ''; else c.step = 'draft'; tip(c.step ? 'send' : 'go'); jobs(); log(); }
     if (id === 'use') { c.old = c.mail; c.mail = 'accounts@wexford-street.example'; c.bounce = false; c.fixed = 'Changed. INV-2063 goes out again.'; facts(); $('unfix').focus({ focusVisible: false }); ui.say(c.fixed); }
     if (id === 'keep') { c.old = c.mail; c.bounce = false; c.fixed = 'We will not suggest that address again.'; facts(); $('unfix').focus({ focusVisible: false }); ui.say(c.fixed); }

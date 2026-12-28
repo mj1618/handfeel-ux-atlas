@@ -84,7 +84,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
   const IDS = ['who', 'email', 'phone', 'name', 'type', 'owner', 'start', 'due', 'note', 'price', 'deposit'];
@@ -100,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!v.type) out.type = 'Choose a type, or “Not decided yet”';
     for (const id of ['start', 'due']) if (strayDate(id)) out[id] = 'Write it like 28 Dec 2026'; else if (!v[id]) out[id] = id === 'start' ? 'Say when work starts' : 'Say when it is due';
     if (!out.start && !out.due && v.due < v.start) out.due = 'This is before the start';
-    if (office) { if (!v.price) out.price = 'Enter the price you agreed'; else if (!/^[\d,.\s$]+$/.test(v.price)) out.price = 'Use numbers only, such as 4850'; }
+    if (office) { if (!v.price) out.price = 'Enter the price you agreed'; else if (!/^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(v.price)) out.price = 'Use numbers only, such as 4850'; }
     return out;
   };
   const paint = (out) => { IDS.forEach((id) => fault(id, out[id])); const n = Object.keys(out).length; by('left').hidden = !n; by('say').hidden = n > 0; by('next').textContent = n === 1 ? '1 thing to fix' : n + ' things to fix'; return n; };
@@ -109,9 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const p = num(by('price').value), part = parseInt(by('deposit').value) || 0;
     by('dep').textContent = !part ? 'One invoice, at the end.' : p ? ui.money(p * 1.1 * part / 100) + ' with tax.' : 'Worked out from the price.';
     by('mails-say').textContent = by('mails').checked ? 'When it starts and when it is finished' : 'Off. You will have to tell them yourself';
-    const first = read('who') || 'the customer', d = dateWords(read('start'));
+    const first = read('who'), d = dateWords(read('start'));
     by('m-sub').textContent = 'We have started ' + (read('name') ? '“' + read('name') + '”' : 'your project');
-    by('m-body').textContent = 'Hello ' + first + ', we started on this ' + (d ? 'on ' + d : 'today') + '. ' + (read('due') ? 'It is due on ' + dateWords(read('due')) + '. ' : '') + 'We will write again when it is finished.';
+    by('m-body').textContent = 'Hello' + (first ? ' ' + first : '') + ', we started on this ' + (d ? 'on ' + d : 'today') + '. ' + (read('due') ? 'It is due on ' + dateWords(read('due')) + '. ' : '') + 'We will write again when it is finished.';
   };
   const recheck = () => { facts(); if (tried) paint(problems()); };
   by('form').addEventListener('input', recheck); by('form').addEventListener('change', () => setTimeout(recheck));
@@ -136,11 +137,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 500);
   });
   by('another').onclick = () => { view(null); by('who').focus(); };
-  by('again').onclick = () => { view(by('done').dataset.no, made); by('name').focus({ preventScroll: true }); };
+  by('again').onclick = () => { view(by('done').dataset.no, made); by('name').closest('.ui-field').scrollIntoView({ block: 'center' }); by('name').focus({ preventScroll: true }); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !by('form').hidden) { e.preventDefault(); by('form').requestSubmit(); } });
   $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault(); if (!by('done').hidden) return view(null); const v = all(), mode = editing, was = blank, dirty = JSON.stringify(v) !== was; view(null); if (mode) { by('form').hidden = true; by('done').hidden = false; by('back-title').textContent = mode; by('done-h').focus({ focusVisible: false }); if (!dirty) return; }
-    ui.toast(!dirty ? 'Nothing to save' : mode ? 'Your changes were not saved' : 'This project was not saved', { kind: 'info', ...(dirty && { action: 'Bring it back', ms: 10000, onAction: () => { view(mode, v); blank = was; } }) });
+    ui.toast(!dirty ? 'Nothing to save' : mode ? 'Your changes were not saved' : 'This project was not saved', { kind: 'info', ...(dirty && { action: 'Bring it back', ms: 30000, onAction: () => { view(mode, v); blank = was; } }) });
   }));
 
   put({}); blank = JSON.stringify(all());

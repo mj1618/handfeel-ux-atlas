@@ -31,9 +31,10 @@
   .pick { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; cursor: pointer; }
   .n { flex: none; min-width: 28px; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .rows > li.is-on { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
-  .rows > li.is-new { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent); }
+  .rows > li.is-new { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
   /* Placing: rows shrink to one line, and every gap between two rows is a button as tall as a row */
   .is-placing .rows > li { min-height: 44px; padding-block: 0; } .is-placing .rows small, .is-placing .thumb, .is-placing .rows .ui-check, .is-placing .price { display: none; }
+  .is-placing .rows { padding-block: 16px 22px; background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .is-placing .pick { pointer-events: none; } .is-placing .rows .what b { font-weight: var(--fw-regular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gaps { position: absolute; inset: 0; pointer-events: none; }
   .gap { position: absolute; inset-inline: 0; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; pointer-events: auto; }
@@ -42,7 +43,7 @@
   .gap:hover::before, .gap:focus-visible::before { border-top: 3px solid var(--accent); top: calc(50% - 1px); } .gap:hover span, .gap:focus-visible span { opacity: 1; } .gap:focus-visible { outline: 0; }
   .gaps:has(.gap:hover) .gap:not(:hover)::before { border-top: 1px dashed color-mix(in oklab, var(--accent) 70%, var(--surface)); top: 50%; } .gaps:has(.gap:hover) .gap:not(:hover) span { opacity: 0; }
   .gap.is-old span { opacity: 1; background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 1px var(--line); } .gap.is-old:hover span, .gap.is-old:focus-visible span { background: var(--primary); color: var(--on-primary); }
-  .hit { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+  .what b.hit { width: fit-content; border-radius: 2px; background: color-mix(in oklab, var(--accent) 22%, transparent); }
   @media (max-width: 640px) {
     .ui-page { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-4); } .rows > li { padding-inline: var(--sp-2); } .rows .price { display: none; }
     .bar .ui-control { flex: 1 1 100%; margin: 0; } .rows .ui-check { margin-inline: 4px; } .bar .ui-row { flex: 1; } .bar .ui-row .ui-btn { flex: 1; }
@@ -96,7 +97,7 @@ function draw() {
     const holder = document.createElement('li'); holder.className = 'gaps'; holder.style.cssText = 'display:block;padding:0;border:0;background:none;min-height:0'; holder.append(gaps); list.append(holder); seats();
   }
 }
-function seats() { const rows = [...list.children].slice(0, -1); [...gaps.children].forEach((g, i) => { const y = i < rows.length ? rows[i].offsetTop : rows.at(-1).offsetTop + rows.at(-1).offsetHeight; g.style.top = (i ? y - 22 : y) + 'px'; g.style.height = i ? '44px' : '26px'; }); }
+function seats() { const rows = [...list.children].slice(0, -1); [...gaps.children].forEach((g, i) => { const y = i < rows.length ? rows[i].offsetTop : rows.at(-1).offsetTop + rows.at(-1).offsetHeight; g.style.top = (i ? y - 22 : 0) + 'px'; g.style.height = i ? '44px' : '32px'; }); }
 addEventListener('resize', () => { if (placing) seats(); });
 
 function bar() {
@@ -106,7 +107,7 @@ function bar() {
     $('first').onclick = () => placeAt(0); $('final').onclick = () => placeAt(items.length - carried.length); $('cancel').onclick = () => stop();
     return;
   }
-  if (!$('find')) $('bar').innerHTML = `<b id="n" role="status"></b><button class="ui-btn ui-btn--primary" type="button" id="move">Move</button><button class="ui-btn ui-btn--ghost" type="button" id="none">Clear</button><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Go to a product" aria-label="Go to a product" autocomplete="off"></div>`;
+  if (!$('find')) $('bar').innerHTML = `<b id="n" role="status"></b><button class="ui-btn ui-btn--primary" type="button" id="move">Move</button><button class="ui-btn ui-btn--ghost" type="button" id="none">Clear</button><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Go to a product" aria-label="Go to a product" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>`;
   $('n').textContent = n ? `${n} selected` : 'Tick the products to move'; $('move').hidden = $('none').hidden = !n;
   $('move').onclick = start; $('none').onclick = () => { picked.clear(); draw(); bar(); list.querySelector('input').focus(); };
   $('find').value = lastFind; $('find').oninput = () => { lastFind = $('find').value; seek(0); }; $('find').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); seek(1); } };

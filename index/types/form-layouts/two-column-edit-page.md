@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 - The bar covers the navigation instead of pushing the page down. Nothing on the page moves when it comes or goes
+- Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
 
 ## States
 
@@ -66,7 +67,7 @@ One column: details, price, status, dates, organise. The saved status stays at t
 - Each card is a region named by its heading
 - Reading order is left column first, then right, the same as on a phone
 - The count is a button with words that goes to the first problem
-- After Save with the keyboard shortcut the focus stays where it was. After pressing the button, which goes away, it moves to the title. "Saved" is announced
+- After Save with the keyboard shortcut the focus stays where it was. After pressing the button, which goes away, it moves to the title, on a phone to the title in the top bar. "Saved" is announced
 
 ## Wording
 

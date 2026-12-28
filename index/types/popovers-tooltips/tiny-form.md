@@ -33,12 +33,15 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The fields are filled in with the most likely values, so the usual case takes two presses.
-- Escape or a press outside closes the popover. What was typed is kept and is there again when the same row is opened.
+- Escape or a press outside closes the popover. What was typed is kept and is there again when the same row is opened, with the note: Not saved yet.
 - Errors are checked on Save and are gone as soon as the person types.
 - A part payment is allowed: under the new amount the row says $500.00 recorded, and the rest can be recorded from the same row.
+- The date is checked as well: it must be readable, not empty and not in the future. Never save today in place of a date that could not be read.
+- Pressing the button of another row while a payment is being saved is fine: the payment is still recorded, and the form for the other row stays open.
+- The second half of a double-click leaves the form open.
 - Undo in the row takes the last payment back. It stays until the page is left.
 - Rows and columns keep their place after saving, so nothing jumps under the pointer.
-- If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row stays in view.
+- If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row and Save stay in view, also when an error makes the form taller.
 - Only one is open at a time.
 - Holding Enter counts as one press. Otherwise it would save, land on Undo and take the payment back.
 
@@ -46,7 +49,7 @@ Rebuild it with the product's own components.
 
 - Closed: a normal button.
 - Open: filled in, first field focused.
-- Error: Only $1,240.00 is left to pay, under the field, in red with an icon.
+- Error: Only $1,240.00 is left to pay, or This day has not come yet, under the field, in red with an icon.
 - Saving: spinner in the button, a second press does nothing.
 - Not saved: a message at the top of the popover, all values kept.
 - Saved: a tick, Paid in full and Undo. After a part payment: the amount left, $500.00 recorded under it, Undo and Record payment.
@@ -94,8 +97,7 @@ A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are
 ## Tested by agents, not by people
 
 - Feel: Fast and safe. The amount is ready, the row stays in sight, and Undo is right where you pressed.
-- Reached 6 of 10 goals, 1.5 presses on average, ease 5 of 7
-- Easy: 2 presses for a payment, on both screens; Closing by accident loses nothing; After a part payment the rest is recorded from the same row
-- Hard: It covers the rows below while it is open; An amount kept from last time comes back without a word about it
-- Still open: A kept draft is not marked as such when the form opens again.
+- Reached 4 of 10 goals, 1.1 presses on average, ease 4.2 of 7
+- Easy: A part payment in 2 presses plus the amount, on both screens; Closing by accident loses nothing, and the form says so when it opens again; Undo in the same row
+- Hard: It covers the rows below while it is open; On a phone the sheet is closed by a tap beside it; there is no cross
 - Verdict: ship

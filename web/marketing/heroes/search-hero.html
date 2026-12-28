@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search hero</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: break-word; } p { text-wrap: pretty; }
+  h1 { font-size: 48px; line-height: 54px; letter-spacing: -.028em; } h1:focus, h2:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  a[href^="tel:"] { white-space: nowrap; }
+  .fine { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  #home:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - 61px); } .facts { flex: 1; }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 9; } .skip:focus { top: 12px; }
+  .site { position: sticky; top: 0; z-index: 6; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-6); height: 60px; }
+  .site a:not(.ui-btn) { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:not(.ui-btn):hover { color: var(--text); }
+  .site a.brand:not(.ui-btn) { font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); margin-right: var(--sp-2); } .brand svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+  .site nav { display: flex; gap: var(--sp-6); } .site__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .site__menu { display: none; }
+  .facts { border-top: 1px solid var(--line); background: var(--bg); scroll-margin-top: 60px; }
+  .facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); padding: var(--sp-8) 0 var(--sp-12); }
+  .facts dt { font-weight: var(--fw-strong); margin-bottom: 4px; } .facts dd { font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .facts a { color: var(--text); }
+  .facts:focus { outline: 0; } .facts.is-hit { animation: hit 1.6s var(--ease-out); } @keyframes hit { from, 40% { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } }
+  .page { width: min(760px, 100% - 64px); margin: 0 auto; padding: var(--sp-6) 0 var(--sp-16); min-height: 70vh; }
+  .page h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .page > .fine { margin-top: 4px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .back:hover { color: var(--text); }
+  .rooms { margin-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .rooms > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+  .rooms h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; font-family: inherit; text-wrap: wrap; } .rooms .price { font-weight: var(--fw-strong); white-space: nowrap; }
+  .rooms .times { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); } .rooms .fine { grid-column: 1 / -1; }
+  .held { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+  .begin { max-width: 440px; } .begin .ui-stack { margin-top: var(--sp-5); }
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; line-height: 40px; } .lead { font-size: 17px; line-height: 26px; }
+    .wrap, .page { width: calc(100% - 32px); } .site .wrap { height: 56px; gap: var(--sp-2); } .site nav { display: none; } .site__menu { display: inline-flex; margin-right: -8px; }
+    .site__end .ui-btn--find:not(.ui-btn--primary) { display: none; }
+    .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) { .facts dl { grid-template-columns: 1fr; gap: var(--sp-5); } .rooms > li { column-gap: var(--sp-3); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .hero { padding: clamp(48px, 9vh, 88px) 0 clamp(56px, 11vh, 104px); text-align: center; } .hero .lead { max-width: 34em; margin: var(--sp-3) auto 0; }
+  .find { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 178px auto; align-items: end; gap: var(--sp-4); max-width: 980px; margin: var(--sp-8) auto 0; padding: var(--sp-5); text-align: left; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+  .find .ui-control, .find .ui-stepper, .find .ui-btn--primary { height: 44px; } .find .ui-stepper .ui-btn { height: 100%; } .find .ui-stepper .ui-input { flex: 1; width: 0; height: 100%; } .find .ui-btn--primary { min-width: 164px; padding-inline: var(--sp-5); font-size: var(--fs-16); }
+  .find .ui-help, .find .ui-error { display: none; }
+  .say { max-width: 980px; margin: var(--sp-4) auto 0; min-height: 44px; text-align: left; }
+  .say p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .say[data-kind="none"] p { padding: 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .popular { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); } .popular > span { color: var(--text-muted); } .popular button { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .again { margin-bottom: var(--sp-2); }
+  @media (max-width: 1000px) { .find { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .hero { padding: 32px 0 48px; text-align: left; } }
+  @media (max-width: 560px) { .find { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-6); padding: var(--sp-4); } .find .ui-btn--primary, .find .ui-stepper { width: 100%; } .find .ui-stepper .ui-input { flex: 1; } .popular { display: grid; justify-items: start; gap: 0; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to the page</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 20V5.5A2.5 2.5 0 0 1 5.5 3h11A2.5 2.5 0 0 1 19 5.5V20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 20V8.5l6-1.8V20z" fill="currentColor"/></svg>Larkmere</a>
+  <nav aria-label="Main"><a href="#rooms" data-rooms>Rooms</a><a href="#prices">Prices</a><a href="tel:+61355500142">03 5550 0142</a></nav>
+  <div class="site__end"><button class="ui-btn ui-btn--find" type="button" data-rooms>Find a room</button><button class="ui-btn ui-btn--ghost ui-btn--icon site__menu" type="button" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button></div>
+</div></header>
+<main id="main" tabindex="-1" style="outline:0">
+<div id="home">
+<section class="hero" aria-labelledby="h"><div class="wrap">
+  <h1 id="h">Find a meeting room by the hour</h1>
+  <p class="lead">Rooms for 4 to 24 people in six parts of Melbourne. Pay for the time you use, with no membership.</p>
+  <form class="find" id="find" role="search" aria-label="Find a room">
+    <div class="ui-field"><label class="ui-label" for="where">Where</label><div class="ui-combo" data-ui-combo id="area"><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="where" placeholder="Anywhere in Melbourne" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear where"><i data-ui-icon="x sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Areas"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="when">Day</label><div class="ui-control" data-ui-date id="day"><input class="ui-input" id="when" data-min="2026-12-28" placeholder="Any day"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="ppl">People</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ppl" type="number" inputmode="numeric" min="1" max="200" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>
+    <button class="ui-btn ui-btn--primary" data-main id="go">Show 9 rooms</button>
+  </form>
+  <div class="say" id="say">
+    <div class="popular again" id="again" hidden><span>Last time</span><button class="ui-link" type="button" data-q='{"area":"Carlton","people":8,"day":"2027-01-07"}'>Carlton, 8 people, Thursday 7 January</button></div>
+    <div class="popular" id="popular"><span>Often looked for</span><button class="ui-link" type="button" data-q='{"area":"City","people":4}'>Interviews in the City</button><button class="ui-link" type="button" data-q='{"people":14}'>Training for 14 people</button><button class="ui-link" type="button" data-q='{"area":"Carlton","people":5}'>Small meeting in Carlton</button></div>
+    <p id="none" hidden></p>
+  </div>
+</div></section>
+<section class="facts" id="prices" aria-label="Prices and practical facts"><div class="wrap"><dl>
+  <div><dt>Pay by the hour</dt><dd>$18 to $72, depending on the size. Eight hours cost the same as six.</dd></div>
+  <div><dt>Included</dt><dd>Wi-Fi, a screen or a whiteboard, and water. The price already has GST in it.</dd></div>
+  <div><dt>Plans change</dt><dd>Free to cancel until 24 hours before. After that you pay the first hour.</dd></div>
+  <div><dt>Open every day</dt><dd>7 am to 10 pm. Call <a href="tel:+61355500142">03 5550 0142</a> between 8 am and 8 pm.</dd></div>
+</dl></div></section>
+</div>
+<div class="page" id="next" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#rooms" data-rooms><span>Rooms</span></a></li><li><a class="ui-nav__item" href="#prices" data-ui-close><span>Prices</span></a></li><li><a class="ui-nav__item" href="tel:+61355500142"><span>Call 03 5550 0142</span></a></li></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ROOMS = [
+  { n: 'Wattle Room', a: 'Fitzroy', s: 4, p: 18, x: 'Screen, natural light' },
+  { n: 'Garden Room', a: 'Carlton', s: 5, p: 24, x: 'Whiteboard, step-free' },
+  { n: 'Collins Street Interview Room', a: 'City', s: 6, p: 28, x: 'Screen, waiting area' },
+  { n: 'Courtyard Room', a: 'Carlton', s: 8, p: 32, x: 'Screen, whiteboard, step-free' },
+  { n: 'Tram Stop Studio', a: 'Brunswick', s: 10, p: 36, x: 'Screen, two whiteboards' },
+  { n: 'Northcote Library and Community Centre, Upstairs Room', a: 'Northcote', s: 14, p: 45, x: 'Screen, kitchen, step-free' },
+  { n: 'Flinders Room', a: 'City', s: 14, p: 52, x: 'Screen, video calls, step-free' },
+  { n: 'Gertrude Street Workshop', a: 'Fitzroy', s: 16, p: 48, x: 'Projector, movable tables' },
+  { n: 'Dockside Boardroom', a: 'Docklands', s: 24, p: 72, x: 'Screen, video calls, kitchen, step-free' }];
+const AREAS = [...new Set(ROOMS.map((r) => r.a))].sort(), MOST = 24;
+const people = (n) => (n === 1 ? '1 person' : n + ' people'), plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const fits = (q = {}) => ROOMS.filter((r) => (!q.area || r.a === q.area) && r.s >= (q.people || 1));
+const dayText = (d) => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+const home = $('#home'), next = $('#next');
+let from = null, fromY = 0;
+
+/* The page after the hero: a real one, so that every way in can be followed to its end. */
+function show(html, { by, hash }) {
+  if (!home.hidden) { from = by ?? document.activeElement; fromY = scrollY; }
+  next.innerHTML = '<button class="back" type="button" data-back>' + ui.icon('arrow-left', 'sm') + 'Back</button>' + html;
+  home.hidden = true; next.hidden = false; scrollTo({ top: 0, behavior: 'instant' });
+  if (location.hash !== hash) history.pushState({ next: true }, '', hash);
+  const h = $('h1', next); h.tabIndex = -1; h.focus({ preventScroll: true });
+}
+function goHome() { if (next.hidden) return; next.hidden = true; next.innerHTML = ''; home.hidden = false; scrollTo({ top: fromY, behavior: 'instant' }); if (from?.isConnected) from.focus({ preventScroll: true }); }
+function goRooms(q = {}, by) {
+  const list = fits(q), when = q.day ? ui.date.fromIso(q.day) : null;
+  const title = plural(list.length, 'room') + (q.people > 1 ? ' for ' + people(q.people) : '') + (q.area ? ' in ' + q.area : '');
+  const sub = [when ? dayText(when) : 'Next free times', q.hours ? plural(q.hours, 'hour') : '', q.every && q.every !== 'once' ? 'every ' + q.every : ''].filter(Boolean).join(', ');
+  if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
+  show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
+    const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+  }).join('') + '</ul>', { by, hash: '#rooms' });
+}
+/* One field and one button: starting a company account or listing a room. */
+function goStart({ title, text, button, done }, by) {
+  show(`<div class="begin"><h1>${title}</h1><p class="lead" style="margin-top:8px">${text}</p><form class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="st-mail">Work email</label><input class="ui-input ui-input--xl" id="st-mail" type="email" autocomplete="email" aria-describedby="st-err"><p class="ui-error" id="st-err" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl">${button}</button></form></div>`, { by, hash: '#start' });
+  const f = $('form', next), i = $('input', f), e = $('.ui-error', f);
+  const test = () => { const bad = mailProblem(i.value); e.hidden = !bad; $('span', e).textContent = bad; if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return !bad; };
+  i.oninput = () => { if (i.hasAttribute('aria-invalid')) test(); };
+  f.onsubmit = (ev) => { ev.preventDefault(); if (!test()) { i.focus(); return; }
+    const box = $('.begin', next); box.innerHTML = `<h1 tabindex="-1">Check your email</h1><p class="lead" style="margin-top:8px">${done.replace('{}', '<b>' + ui.escape(i.value.trim()) + '</b>')}</p>`; $('h1', box).focus(); };
+}
+function mailProblem(v) { v = v.trim(); return !v ? 'Enter your email' : !v.includes('@') ? 'Add the @ and what comes after it' : !/^\S+@\S+\.\S{2,}$/.test(v) ? 'Add the ending, such as .com' : ''; }
+
+document.addEventListener('click', (e) => {
+  /* On a tall screen the facts are already in view, so a short tint shows where the link led. */
+  if (e.target.closest('a[href="#prices"]')) { e.preventDefault(); goHome(); const p = $('#prices'); p.scrollIntoView({ block: 'start' }); p.classList.remove('is-hit'); void p.offsetWidth; p.classList.add('is-hit'); p.tabIndex = -1; p.focus({ preventScroll: true }); return; }
+  const t = e.target.closest('[data-rooms], [data-back], [data-time], [data-free], a[href="#home"]'); if (!t) return;
+  if (t.matches('[data-back]')) return history.state?.next ? history.back() : goHome();
+  if (t.matches('a[href="#home"]')) { e.preventDefault(); goHome(); scrollTo({ top: 0 }); return; }
+  if (t.matches('[data-rooms]')) { e.preventDefault(); const d = t.closest('dialog'); if (d) ui.close(d.id); goRooms(JSON.parse(t.dataset.rooms || '{}'), d ? $('.site__menu') : t); return; }
+  const box = t.closest('.times'), room = ROOMS[box.dataset.room];
+  if (t.matches('[data-time]')) {
+    const open = $('.held', next); if (open) $('[data-free]', open).click();
+    box.uiWas = box.innerHTML; box.innerHTML = `<p class="held"><b>${t.dataset.time} is held for you for 10 minutes</b><button class="ui-btn ui-btn--sm" type="button" data-free>Let it go</button></p>`; ui.say(room.n + ', ' + t.dataset.time + ', held for 10 minutes'); $('[data-free]', box).focus();
+  } else { box.innerHTML = box.uiWas; $('button', box).focus(); }
+});
+addEventListener('popstate', () => { if (!['#rooms', '#start'].includes(location.hash)) goHome(); });
+
+/* The header button is filled only while the main button of the hero is out of sight. */
+const find = $('.ui-btn--find');
+const watch = new IntersectionObserver((es) => { const v = es.at(-1).isIntersecting; find.classList.toggle('ui-btn--primary', !v && !home.hidden); }, { rootMargin: '-60px 0px 0px' });
+const watchMain = (el) => { watch.disconnect(); if (el) watch.observe(el); };
+watchMain($('[data-main]'));
+
+const area = $('#area'), day = $('#day'), ppl = $('#ppl'), go = $('#go');
+$('.ui-listbox', area).innerHTML = AREAS.map((a) => `<div class="ui-option" role="option" data-value="${a}" data-label="${a}"><span class="ui-option__text">${a}</span><span class="ui-option__end">${plural(ROOMS.filter((r) => r.a === a).length, 'room')}</span></div>`).join('');
+const text = () => $('#where').value.trim();
+const query = () => ({ area: AREAS.includes(area.uiValue) && text() ? area.uiValue : '', people: Math.max(1, Math.min(999, Math.round(+ppl.value) || 1)), day: day.uiValue || '' });
+/* What to offer when nothing fits: the same area for fewer people, and the nearest size anywhere. */
+function closest(q) {
+  const big = [...ROOMS].sort((a, b) => b.s - a.s)[0];
+  if (q.people > MOST) return { say: `No single room seats ${q.people}. The largest is ${big.n} in ${big.a}, for ${big.s}.`, offers: [[`See ${big.n}`, { area: big.a, people: big.s, day: q.day }]] };
+  const other = fits({ people: q.people }).sort((a, b) => a.s - b.s), here = ROOMS.filter((r) => r.a === q.area).sort((a, b) => b.s - a.s)[0];
+  return { say: `No room in ${q.area} seats ${q.people}. The largest there is for ${here.s}.`, offers: [[`See ${plural(other.length, 'room')} for ${q.people} elsewhere`, { people: q.people, day: q.day }]] };
+}
+function count() {
+  const typed = text(), unknown = typed && !AREAS.some((a) => a.toLowerCase().startsWith(typed.toLowerCase())), q = query(), n = fits(q).length;
+  const none = $('#none'); let c = null;
+  if (unknown) c = { say: `We have no rooms in “${typed}” yet. All our rooms are in Melbourne: ${AREAS.slice(0, -1).join(', ')} and ${AREAS.at(-1)}.`, offers: [[`See rooms for ${people(q.people)}`, { people: q.people, day: q.day }]] };
+  else if (!n) c = closest(q);
+  go.textContent = c ? 'Show rooms' : 'Show ' + plural(n, 'room'); go.uiNone = c;
+  const html = c ? `<span>${ui.escape(c.say)}</span>` + c.offers.map(([t, o]) => `<button class="ui-btn" type="button" data-q='${JSON.stringify(o)}'>${ui.escape(t)}</button>`).join('') : '';
+  if (none.uiHtml !== html) { none.innerHTML = html; none.uiHtml = html; if (c) ui.say(c.say); }
+  none.hidden = !c; $('#popular').hidden = !!c; $('#say').dataset.kind = c ? 'none' : '';
+}
+/* The list puts the last choice back when somebody leaves it with an unknown word. Keep the word: the message under the bar is about it. */
+let typedPlace = '';
+$('#where').addEventListener('input', () => { typedPlace = text(); });
+area.addEventListener('focusout', () => { const t = typedPlace; typedPlace = ''; if (t && !AREAS.some((a) => a.toLowerCase() === t.toLowerCase()) && !area.matches(':has(.ui-listbox:hover)')) { const one = AREAS.filter((a) => a.toLowerCase().startsWith(t.toLowerCase())); area.uiSet(one.length === 1 ? one : []); if (one.length !== 1) $('#where').value = t; later(); } });
+let wait; const later = () => { clearTimeout(wait); wait = setTimeout(count, 200); };
+$('#find').addEventListener('input', later); $('#find').addEventListener('ui:change', later); ppl.addEventListener('change', later); $('#find').addEventListener('click', later);
+$('#find').onsubmit = (e) => { e.preventDefault(); count(); if (go.uiNone) { const b = $('#none button'); if (b) b.focus(); return; } goRooms(query(), go); };
+$('#say').onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const q = JSON.parse(b.dataset.q), back = $('#none').contains(b) ? go : b; area.uiSet(q.area || []); ppl.value = q.people; if (q.day) day.uiSet(q.day); count(); goRooms(q, back); };
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'choosing-area') { $('#where').focus(); $('#where').click(); }
+  if (ui.state === 'no-room-fits') { area.uiSet('Fitzroy'); ppl.value = 20; }
+  if (ui.state === 'returning') $('#again').hidden = false;
+  count();
+}));
+
+</script>
+</body>
+</html>

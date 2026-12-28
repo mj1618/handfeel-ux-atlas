@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Press "Mark paid" on INV-2052. The screen says it is done and you go on
 2. 4 seconds later the save fails: the error toast appears, the invoice is back in Unpaid with a red line, Messages counts it
-3. "Try again": "Saving INV-2052 again" with a spinner. If it works, the error goes and "INV-2052 marked as paid" shows for 5 seconds
+3. "Try again": "Saving INV-2052 again" with a spinner. If it works, the error goes and "INV-2052 marked as paid" shows for 8 seconds, with Undo
 4. If it fails again: "INV-2052 is still not saved. Tried 2 times, last at 2:43 pm."
 5. Close it: the red line and the count stay until it is solved
 6. Open Messages at any time: the same Undo and Try again are there
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Several failed: one toast, the first three numbers, "and 2 more"
 - Trying again: spinner, no buttons
 - Still not saved: number of tries and time
-- Solved: short good toast, count gone
+- Solved: good toast with Undo, count gone
 - List open, with an error on top
 
 ## Keyboard

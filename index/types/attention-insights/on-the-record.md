@@ -64,7 +64,7 @@ The box keeps its place under the name, with the two buttons side by side below 
 
 - The box is a named section, so it can be reached and skipped
 - Marked rows also say “counted for the suggestion” to screen readers
-- The change from box to line is announced politely
+- The result of an answer is announced, not the whole box
 - The link that marks rows is a toggle with aria-pressed
 
 ## Wording

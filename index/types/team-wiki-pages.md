@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A team writes and reorganises the pages together, or you are not sure: **Wiki page with page tree** (`wiki-page-with-page-tree`). Everybody knows it, a new page gets a place at once, and the other layouts can be added to it later.
+- If a team writes and reorganises the pages together, or you are not sure: **Wiki page with page tree** (`wiki-page-with-page-tree`). Everybody knows it, a new page gets a place at once, and the other layouts can be added to it later.
 - If most people only read, and come a few times a month or are new: **Wiki home by topic** (`handbook-home-by-topic`). They do not know the tree. Eight topics and a search field ask nothing of them.
 - If acting on an old page costs money or hurts somebody: prices, rules, health, support answers: **Verified pages with owners** (`verified-knowledge-pages`). It shows who checked the page and when, before the first line is read, and it brings old pages back to their owner.
 - If people come with a question and the pages are in good order: **Ask the wiki, with sources** (`ask-the-wiki-page`). It joins lines from several pages and shows them. With untidy pages it repeats the mistakes, so tidy first.

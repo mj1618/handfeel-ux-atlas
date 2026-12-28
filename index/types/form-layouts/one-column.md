@@ -38,8 +38,8 @@ Rebuild it with the product's own components.
 - After that press every change is checked again, so the count and the messages are always true
 - The count is a button: it goes to the first problem that is left
 - Dates take 28 Dec, 28/12, fri, +14 or the calendar. A due date before the start is refused with the start date in the message
-- The price is rewritten as 4,850.00 when the field is left, and the help below it shows the amount with tax
-- Cancel, the breadcrumb and the back arrow never ask. If something was typed, a message offers "Bring it back" for 10 seconds. Leaving a change goes back to the saved record, leaving a new one to an empty form
+- A number in the price is rewritten as 4,850.00 when the field is left. Words stay as typed and get "Use numbers only", and the help below it shows the amount with tax
+- Cancel, the breadcrumb and the back arrow never ask. If something was typed, a message offers "Bring it back" for 30 seconds. Leaving a change goes back to the saved record, leaving a new one to an empty form
 - Changing a record uses the same page with the answers filled in and "Save changes" on the button
 - An answer that can no longer change stays in its place, grey, with the reason below: "The deposit is already invoiced to them, so this cannot change."
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left

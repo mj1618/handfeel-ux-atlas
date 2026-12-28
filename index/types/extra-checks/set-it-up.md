@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Bar with the logo and "Cancel"
 2. Title, and one line: "Three steps, about two minutes. Nothing changes until the last one is done."
 3. Three numbered steps in one column, joined by a thin line. Only the current step is open. Finished ones shrink to one line with a tick, coming ones show their title
-4. Step 1: one sentence, the QR code (188 px, dark on white in every theme), the link "Cannot scan it? Type a key instead", the button "I have added it", and a line for people without an app
+4. Step 1: one sentence, the QR code (188 px, dark on white in every theme), the link "Cannot scan it? Type a key instead", the button "I have added it" and a line for people without an app
 5. The typed key: groups of four, a copy button, and what to choose in the app
 6. Step 2: a 6-digit code field, "Check the code", "Back to the QR code"
 7. Step 3: ten numbered codes in two columns, then Download, Print, Copy, and a box "I wrote them down". One line with room for two rows says that the codes are not saved yet, or how they were. Button "Turn on two-step sign-in"
@@ -67,7 +67,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Nobody can scan their own screen. Step 1 is a full-width button "Open my authenticator app" that hands the key over with a link. "My app is on another device" brings the QR code back. In step 2 "Open my app" goes there, and copying the code brings it along. The ten codes stay in two columns.
+Nobody can scan their own screen. Step 1 is a full-width button "Open my authenticator app" that hands the key over with a link. Under it "My app is on another device" and "Type a key instead". The first one brings the QR code and "I have added it", and takes the big button away. Without a QR code no text mentions one: step 2 has a plain "Back". In step 2 "Open my app" goes there, and copying the code brings it along. The ten codes stay in two columns.
 
 ## Accessibility
 
@@ -97,9 +97,9 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 
 ## Tested by agents, not by people
 
-- Feel: Slow but steady. One step open at a time, and it does not say it is on until a code was checked and the ten codes were saved.
-- Reached 10 of 10 goals, 4.9 presses on average, ease 4.5 of 7
-- Easy: Each finished step shrinks to one line that says what was achieved; Pressing the last button too early says what is missing and goes to Download; Stopping ends on a page that says two-step sign-in is off
-- Hard: Five actions on a computer and four on a phone, across two devices; On a phone with the app elsewhere, typing the key took seven actions; What to do when phone and codes are both gone is only said at the end
-- Still open: Printing opens the print window of the browser and was not tested on paper.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Feel: A calm chore. One step is open at a time, and nothing is on until a code was checked and the ten codes were saved.
+- Reached 10 of 10 goals, 4.8 presses on average, ease 4.7 of 7
+- Easy: Finished steps shrink to one line that says what was achieved; A code that had just changed on the phone was still accepted; Pressing the last button too early says what is missing and goes to Download; Changing phone and making new recovery codes use the same steps
+- Hard: Five presses on a computer and four on a phone, with two devices in hand; Seven presses on a phone when the app is on another device; What to do when phone and codes are both gone is only said on the last page
+- Still open: Printing opens the print window of the browser and was not tested on paper.; Typing a whole code counts as one press. The counts come from a last run on the final version, by an agent that knew the page by then, so they show the shortest way.
 - Verdict: ship

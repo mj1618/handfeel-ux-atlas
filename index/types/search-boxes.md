@@ -11,9 +11,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If one list on one page is being searched: **Live list filter** (`narrows-the-list`). The answer appears where people already look, and there is no second page to come back from.
 - If the search has to leave the page, and results are simple: **Search field** (`search-field`). Everybody knows a box and Enter. Offer a near spelling when nothing is found.
-- If A shop or help site has thousands of things and visitors do not know your words: **Search with autosuggest** (`suggests-as-you-type`). Suggestions teach the words you use and often end the search before a results page.
+- If a shop or help site has thousands of things and visitors do not know your words: **Search with autosuggest** (`suggests-as-you-type`). Suggestions teach the words you use and often end the search before a results page.
 - If dozens of results need comparing, filtering or sharing: **Search results page** (`results-page`). Filters, sorting, pages and an address need room. Pair it with a search field or autosuggest.
-- If A business tool holds customers, orders, items and more: **Grouped global search** (`everything-by-kind`). People remember a name, not where it is stored. Groups show which kind they meant.
+- If a business tool holds customers, orders, items and more: **Grouped global search** (`everything-by-kind`). People remember a name, not where it is stored. Groups show which kind they meant.
 - If staff ask the same precise questions all day: **Search with filter tokens** (`words-become-filters`). Conditions combine from the keyboard. To search inside one long document, use finds-in-place.
 
 ## Compare

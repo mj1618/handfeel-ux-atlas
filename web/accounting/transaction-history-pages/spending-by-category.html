@@ -365,9 +365,11 @@ Page.render = () => {
 Page.all = (t) => { ui.close('tx'); setQuery(nameOf(t)); }; Page.cleared = () => { full.clear(); };
 function move(t, to) { const from = t.cat; moved.set(t.id, { from, to, sum: t.amt }); t.cat = to; opened.add(from); draw(); $(`[data-back="${t.id}"]`)?.focus({ preventScroll: true }); ui.say(`${nameOf(t)} moved to ${CATS[to][0]}`); if (narrowed()) ui.toast(`${nameOf(t)} moved to ${CATS[to][0]}`, { action: 'Undo', onAction() { back(t); } }); }
 function back(t) { const m = moved.get(t.id); if (!m) return; t.cat = m.from; if (m.all) { m.all.forEach((x) => { x.cat = m.from; }); who(t).cat = m.from; } moved.delete(t.id); draw(); $(`[data-k="v${t.id}"]`)?.focus({ preventScroll: true }); }
+/* The menu is filled before it opens, so the first item can take the focus: with Enter, with a click and with the arrow keys */
+const fill = (e) => { const b = e.target.closest?.('[data-move]'); if (!b || (e.type === 'keydown' && !/^Arrow(Down|Up)$/.test(e.key))) return; moving = byId.get(+b.dataset.move); $('#moveMenu').innerHTML = `<div class="ui-menu__label">Move to</div>${Object.entries(CATS).filter(([k]) => k && k !== 'sales' && k !== moving.cat).map(([k, [n, i]]) => `<button type="button" class="ui-menu__item" data-to="${k}">${I(i, '')}<span>${n}</span></button>`).join('')}`; };
+document.addEventListener('click', fill, true); document.addEventListener('keydown', fill, true);
 document.addEventListener('click', (e) => { let b;
-  if ((b = e.target.closest('[data-move]'))) { moving = byId.get(+b.dataset.move); $('#moveMenu').innerHTML = `<div class="ui-menu__label">Move to</div>${Object.entries(CATS).filter(([k]) => k && k !== 'sales' && k !== moving.cat).map(([k, [n, i]]) => `<button type="button" class="ui-menu__item" data-to="${k}">${I(i, '')}<span>${n}</span></button>`).join('')}`; }
-  else if ((b = e.target.closest('[data-to]'))) { const to = b.dataset.to; ui.hide($('#moveMenu')); move(moving, to); }
+  if ((b = e.target.closest('[data-to]'))) { const to = b.dataset.to; ui.hide($('#moveMenu')); move(moving, to); }
   else if ((b = e.target.closest('[data-back]'))) back(byId.get(+b.dataset.back));
   else if ((b = e.target.closest('[data-also]'))) { const t = byId.get(+b.dataset.also), m = moved.get(t.id); m.all = ROWS.filter((x) => x.k === t.k && x.id !== t.id && x.cat === m.from && !x.parts); m.all.forEach((x) => { x.cat = m.to; }); who(t).cat = m.to; draw(); $(`[data-back="${t.id}"]`).focus({ preventScroll: true }); ui.say(`${plural(m.all.length, 'more payment')} moved`); }
   else if ((b = e.target.closest('[data-cat]'))) { const c = b.dataset.cat; opened.has(c) ? opened.delete(c) : opened.add(c); draw(); }

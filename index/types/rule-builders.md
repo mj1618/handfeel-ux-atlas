@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need one builder that can do nearly every rule or segment: **Condition rows with live count** (`condition-rows`). Everybody knows field, comparison and value, and the live count catches most mistakes.
 - If people set up a rule once or twice a year: **Sentence rule builder** (`sentence`). It reads as what it does, and there is nothing to learn.
 - If the wish for a rule comes up while looking at one record: **Create rule from example** (`from-example`). The values are already there, so people tick and never type.
-- If A wrong rule costs money or holds up customers: **Rule test on past records** (`test-on-past`). It shows good and bad outcomes, not only how many match. Add it to any builder.
+- If a wrong rule costs money or holds up customers: **Rule test on past records** (`test-on-past`). It shows good and bad outcomes, not only how many match. Add it to any builder.
 - If one rule truly needs both and and or: **Nested AND/OR groups** (`nested-groups`). Boxes show what belongs together, which one flat list cannot.
 - If many similar rules differ only in their values, and order matters: **Decision table** (`decision-table`). Overlaps and gaps are visible when the rules are in one table.
 

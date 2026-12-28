@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Two boxes and one calendar between them. The box with the accent ring is the one the next day goes into. */
   function dateSpan(host, { a = null, b = null, endless = false, open: endlessAllowed = false, disabled = false } = {}) {
-    const id = `span${++made}`; let turn = 'a', dayCount = a && b ? len(a, b) : 0, was = null;
+    const id = `span${++made}`; let turn = 'a', dayCount = a && b ? len(a, b) : 0, was = null, fresh = null;
     const field = (k, label) => `<div><label class="ui-label" for="${id}-${k}">${label}</label><div class="ui-control" data-box="${k}"><input class="ui-input" id="${id}-${k}" autocomplete="off" spellcheck="false" aria-describedby="${id}-say"${disabled ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Choose the ${label.toLowerCase()}" aria-haspopup="dialog" aria-expanded="false"${disabled ? ' disabled' : ''}>${icon('calendar')}</button></div></div>`;
     host.innerHTML = `<div class="pair" role="group" aria-label="Dates"><div class="pair__two">${field('a', 'Start date')}${field('b', 'End date')}</div><p class="pair__say" id="${id}-say" role="status"></p>${endlessAllowed ? `<label class="ui-choice"><input class="ui-check" type="checkbox"${endless ? ' checked' : ''}><span>No end date</span></label>` : ''}</div>`;
     const root = host.firstChild, box = { a: $('[data-box="a"]', root), b: $('[data-box="b"]', root) }, input = { a: $('input', box.a), b: $('input', box.b) }, btn = { a: $('button', box.a), b: $('button', box.b) }, note = $('.pair__say', root), never = $('.ui-check', root);
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function open(k, focus = true) {
       if (openOne && openOne !== me) openOne.shut(); openOne = me; turn = k === 'b' && !a ? 'a' : k; cal.set(a, b, !!a && !isOpen()); if (turn === 'a' ? a : b ?? a) cal.at(turn === 'a' ? a : b ?? a); if (!isOpen()) ui.show(pop, $('.pair__two', root), { manual: true }); mark(); if (focus) cal.focus();
     }
-    function shut(back) { if (!isOpen()) return; ui.hide(pop); mark(); openOne = null; if (back) input[turn].focus(); }
+    function shut(back) { if (!isOpen()) return; ui.hide(pop); mark(); openOne = null; if (back) { input[turn].focus(); fresh = turn; } }
     /* Reading what was typed. An end without a year is the first such day after the start; "2 weeks" counts from the start. */
     function read(k) {
       const t = input[k].value.trim().toLowerCase(), size = /^(\d{1,3})\s*(d|days?|w|weeks?|m|months?)$/.exec(t);
@@ -166,7 +166,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn[k].addEventListener('click', () => (isOpen() && turn === k ? shut(true) : open(k)));
       input[k].addEventListener('focus', () => { input[k].select(); if (isOpen()) { turn = k; mark(); } });
       input[k].addEventListener('change', () => settle(k));
-      input[k].addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(k); } if (e.key === 'Enter') { e.preventDefault(); if (settle(k)) { if (k === 'a' && !b && !endless) input.b.focus(); else { shut(); input[k].select(); } } } });
+      input[k].addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(k); } if (e.key === 'Enter') { e.preventDefault(); if (settle(k)) { if (k === 'a' && !b && !endless) input.b.focus(); else { shut(); input[k].select(); fresh = k; } } } });
+      /* Focus came back here by itself, so the first press still means "replace this date". The next one places the cursor. */
+      input[k].addEventListener('click', () => { if (fresh === k) input[k].select(); fresh = null; }); input[k].addEventListener('input', () => { fresh = null; }); input[k].addEventListener('blur', () => { fresh = null; });
     }
     /* The ringed box takes the next day, pressed or typed: a letter or digit typed in the months goes there. */
     pop.addEventListener('keydown', (e) => { if (/^[a-z0-9]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) input[turn].focus(); });

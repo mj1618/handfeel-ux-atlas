@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Cards in the order of the text. The open one always stands exactly at its words; the others are pushed up or down, 10 px apart, and slide in 180 ms.
+- Cards in the order of the text. The open one stands exactly at its words; the others are pushed up or down, 10 px apart, and slide in 180 ms. Only when too many cards stand above it to fit does it move down.
 - A comment is tied to a paragraph and to a start and an end in it, and moves along when text above it changes.
 - Two comments on the same words: a press opens the one with the shorter selection.
 - Spaces at the ends of a selection are cut off. A selection across paragraphs is one comment with several highlights.

@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people get a few notifications a day: **Notification bell dropdown** (`list-from-the-bell`). One press from any page, and everybody knows the bell. Start here.
 - If people get dozens a day and must deal with each one: **Notification inbox page** (`inbox-to-work-through`). Done and Later empty the list, and the next one opens by itself.
-- If A few busy tasks or threads make most of the noise: **Grouped notifications** (`grouped-by-thing`). Each one takes one row, and can be muted alone: 312 updates fit in 9 rows.
+- If a few busy tasks or threads make most of the noise: **Grouped notifications** (`grouped-by-thing`). Each one takes one row, and can be muted alone: 312 updates fit in 9 rows.
 - If many notifications ask for a yes or no: **Actionable notifications** (`answer-on-the-spot`). People approve or decline in the row, without opening anything.
 - If people come back after days or weeks: **While you were away summary** (`since-you-were-here`). What needs them is on top without a press. It cannot mute anything, so keep the bell.
 

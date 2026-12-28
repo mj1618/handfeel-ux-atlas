@@ -29,17 +29,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. One-time code input (`one-code-field`)
 
-Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved. In the test: Quick and forgiving. A wrong digit costs one press to select and one key to replace, and the phone form needs a single press.
+Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved. In the test: Over before you think about it: six digits and you are in. After a mistake the digits are selected, so you just type again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html)
 
 ### 2. Two-factor setup (`set-it-up`)
 
-Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up. In the test: Slow but steady. One step open at a time, and it does not say it is on until a code was checked and the ten codes were saved.
+Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up. In the test: A calm chore. One step is open at a time, and nothing is on until a code was checked and the ten codes were saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html)
 
 ### 3. Alternative verification methods (`choose-another-way`)
 
-A list of every way to sign in, with what you need and how long each takes. Best for: Everybody with more than one method, and the day the phone is gone. Avoid when: Only one method exists. Then add a second before you build this. In the test: Clear on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
+A list of every way to sign in, with what you need and how long each takes. Best for: Everybody with more than one method, and the day the phone is gone. Avoid when: Only one method exists. Then add a second before you build this. In the test: The page you want on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html)
 
 ### 4. Step-up authentication (`just-before-it-matters`)
@@ -72,24 +72,24 @@ The screen shows a number; press the same number in the app on your phone. Best 
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for The second step at every sign-in: **One-time code input**. One entry on a computer and one press on a phone, and a wrong digit was put right in four actions.
+- Best for The second step at every sign-in: **One-time code input**. One entry on a computer and one press on a phone. A wrong code was put right with one more entry.
 - Best for A few risky changes in a long session: **Step-up authentication**. Two presses, the change is shown before it is made, and closing left everything as it was.
 - Best for Payments, when people have your app: **Push approval with number matching**. Two presses and nothing typed, and the phone shows the amount and the payee.
-- Best for The usual method is gone: **Alternative verification methods**. The way back in after losing everything took one press. The others needed more, or only name a branch.
+- Best for The usual method is gone: **Alternative verification methods**. A printed code took three presses, against four from the code page. With everything lost, one press led to a page with dates.
 - Best for Turning it on, or moving to a new phone: **Two-factor setup**. The only one that checks a code and has the recovery codes saved before anything changes.
 
 Goals:
-1. Get past the check and finish what I was doing.
-2. I put in a wrong answer: correct it and still finish.
-3. Hard case: my usual method is not working right now, so finish by a different route.
-4. I did not mean to do this: get out, and be sure nothing happened.
-5. Hard case: I have lost everything I could use. Find out how I ever get back in.
+1. Show it is me with what I normally carry, and get on with my day.
+2. I fumbled it the first time: put it right and still get there.
+3. Hard case: my normal method is no use today. Get there by a different route.
+4. I changed my mind, or it was somebody else: stop it and be sure nothing happened.
+5. Hard case: everything I could prove it with is gone. Find out how I ever get back in.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| One-time code input | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |
-| Two-factor setup | 5/5 | 4.8 | 5/5 | 4.6 | 5/5 | 5 | 5/5 | 4.4 | 0 |
-| Alternative verification methods | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 5.6 | 0 |
+| One-time code input | 5/5 | 2 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 6.4 | 0 |
+| Two-factor setup | 5/5 | 4.8 | 5/5 | 4.8 | 5/5 | 4.8 | 5/5 | 4.6 | 0 |
+| Alternative verification methods | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.6 | 0 |
 | Step-up authentication | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
 | Push approval with number matching | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
 

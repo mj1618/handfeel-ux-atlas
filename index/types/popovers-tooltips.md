@@ -9,10 +9,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A button has only an icon: **Tooltip** (`name-of-the-icon`). It names the icon for a mouse and the keyboard. On a phone, print the name instead.
+- If a button has only an icon: **Tooltip** (`name-of-the-icon`). It names the icon for a mouse and the keyboard. On a phone, print the name instead.
 - If some people need a term, a rule or a total explained: **Help popover** (`press-for-help`). It opens on a press, so it also works on a phone, and it stays open while they read.
 - If one or two values change, and the page must stay in view: **Popover form** (`tiny-form`). The form opens at the row or value it changes, which is faster than a dialog.
-- If A text or table is full of links to records: **Link preview hover card** (`preview-the-link`). People check a figure and read on, without opening the page and coming back.
+- If a text or table is full of links to records: **Link preview hover card** (`preview-the-link`). People check a figure and read on, without opening the page and coming back.
 - If your product has more than about eight keyboard shortcuts: **Keyboard shortcut list** (`shortcut-sheet`). One key shows all of them. It is little work, and people expect it on the ? key.
 - If people work in one screen all day and avoid the mouse: **Key tips on the controls** (`keys-shown-in-place`). The letters sit on the buttons, so nothing has to be learned from a list first.
 
@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Tooltip (`name-of-the-icon`)
 
-Point at an icon or focus it, and a small label says its name and shortcut. Best for: Icon buttons in toolbars and tables, cut-off names, and disabled buttons that need a reason. Avoid when: The control already has a visible label, the text is needed to finish the task, or people are on a phone. In the test: With a mouse the answer is there before you ask for it. On a phone you press first and learn the name afterwards.
+Point at an icon or focus it, and a small label says its name and shortcut. Best for: Icon buttons in toolbars and tables, cut-off names, and disabled buttons that need a reason. Avoid when: The control already has a visible label, the text is needed to finish the task, or people are on a phone. In the test: With a mouse the answer is there before you press. On a phone the tap acts first and the name comes too late.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/name-of-the-icon.html)
 
 ### 2. Help popover (`press-for-help`)
 
-Press a small ? and a short explanation opens and stays until you close it. Best for: Terms, rules and totals that some people need explained, in forms, tables and reports. Avoid when: Most people need the explanation. Then print it under the field. In the test: You ask, you get two sentences, and they wait until you are done. The same on a phone.
+Press a small ? and a short explanation opens and stays until you close it. Best for: Terms, rules and totals that some people need explained, in forms, tables and reports. Avoid when: Most people need the explanation. Then print it under the field. In the test: You ask, you get two sentences or a small sum, and they wait until you are done. The same on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/press-for-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/press-for-help-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/press-for-help.html)
 
 ### 3. Popover form (`tiny-form`)
@@ -46,7 +46,7 @@ Press a button and one or two fields open right beside it. Save, and you carry o
 
 ### 4. Link preview hover card (`preview-the-link`)
 
-Rest on a link to a record and a small card shows its main facts. Best for: Notes, comments and tables full of links to invoices, orders, tickets or customers. Avoid when: Most people are on a phone, or the facts are needed by everybody. Print them next to the link. In the test: You keep reading and the figure comes to you. Nothing tells you that it will.
+Rest on a link to a record and a small card shows its main facts. Best for: Notes, comments and tables full of links to invoices, orders, tickets or customers. Avoid when: Most people are on a phone, or the facts are needed by everybody. Print them next to the link. In the test: You keep reading and the figures come to you. Nothing tells you that they will.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/preview-the-link.html)
 
 ### 5. Keyboard shortcut list (`shortcut-sheet`)
@@ -70,35 +70,35 @@ Hold Alt and every button shows its letter. Press the letter to use the button. 
 - A disabled button that cannot be focused, so nobody learns why it is disabled.
 - A press outside the popover form throws away what was typed.
 - A popover form with four or more fields. That is a dialog.
-- Single-letter shortcuts that cannot be turned off.
+- Single-letter shortcuts that cannot be turned off, or that send something with no way back.
 - Errors shown in a tooltip. Put them under the field.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Icon buttons on a computer: **Tooltip**. The meaning was clear with 0 presses, and the next icon answered at once. On a phone the first tap did the action before its name was seen, so print names there.
-- Best for Explaining a term, a rule or a total, on any device: **Help popover**. 1 press on both screens, 7 of 7 each time. It was the only option that reached all five goals at both sizes, and it stayed open while the field was filled in.
-- Best for A small change straight from a list: **Popover form**. 2 presses on both screens. Leaving halfway kept the typed amount, and Undo sits in the same row.
-- Best for Texts and tables full of links, mostly on a computer: **Link preview hover card**. Three facts with 0 presses and the text still in view. On a phone it takes 1 tap, and opening the record is one tap more.
-- Best for Teaching the shortcuts a product already has: **Keyboard shortcut list**. Searching for remind found the key at once. The job itself took 5 presses the first time, because the list has to be closed again.
-- Best for Working all day without a mouse: **Key tips on the controls**. 2 presses for the same kind of job that took 5 through the shortcut list, with nothing to remember.
+- Best for Icon buttons on a computer: **Tooltip**. The purpose was clear with 0 presses. On a phone the first tap acted before the name was seen, so print names there.
+- Best for Explaining a term, a rule or a total, on any device: **Help popover**. 1 press on both screens, 7 of 7. It was the only option that could say where a figure comes from.
+- Best for A small change straight from a list: **Popover form**. The only option that could record a part payment: 2 presses plus the amount on both screens, with Undo in the same row.
+- Best for Texts and tables full of links to records: **Link preview hover card**. The only option that gave amount, date and last reminder together: 0 presses on a computer, 1 tap on a phone.
+- Best for Teaching the shortcuts a product already has: **Keyboard shortcut list**. A first reminder without a mouse took 3 presses: look, close, press. Next time it is 1. Useless without a keyboard.
+- Best for Working all day without a mouse: **Key tips on the controls**. 2 presses for a job never done before, with no list to open and close first.
 
 Goals:
-1. Understand something unfamiliar.
-2. Look up the facts behind it without losing your spot.
-3. Do one small job and carry on.
-4. That was a slip. Carry on exactly from where you were.
-5. Hard: no mouse, stop halfway, and lose nothing.
+1. What is this here for? I want to know before I touch it.
+2. I do not get where that figure comes from. Clear it up without sending me elsewhere.
+3. How does the bakery stand: how much is open, since when, and did anybody chase them?
+4. They transferred 500 this morning. Put it on the books and let me go on.
+5. Hard: the mouse is dead, or I have one thumb. Do the main thing here and end up where I was.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Tooltip | 4/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1 | 3/5 | 3.4 | 3 |
-| Help popover | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 1.8 | 5/5 | 6.8 | 0 |
-| Popover form | 3/5 | 1.6 | 3/5 | 5 | 3/5 | 1.4 | 3/5 | 5 | 4 |
-| Link preview hover card | 4/5 | 0.6 | 4/5 | 5.6 | 4/5 | 1.2 | 4/5 | 5.4 | 2 |
-| Keyboard shortcut list | 4/5 | 2 | 4/5 | 4.6 | 0/5 | 0 | 0/5 | 1 | 2 |
-| Key tips on the controls | 4/5 | 2 | 4/5 | 5.2 | 0/5 | 0 | 0/5 | 1 | 1 |
+| Tooltip | 2/5 | 1 | 2/5 | 3.2 | 2/5 | 0.6 | 1/5 | 2 | 1 |
+| Help popover | 3/5 | 2 | 3/5 | 5 | 3/5 | 1.2 | 3/5 | 5.2 | 4 |
+| Popover form | 2/5 | 1.2 | 2/5 | 4.2 | 2/5 | 1 | 2/5 | 4.2 | 2 |
+| Link preview hover card | 3/5 | 0.4 | 3/5 | 4.8 | 3/5 | 1.2 | 3/5 | 4.6 | 3 |
+| Keyboard shortcut list | 1/5 | 1.8 | 1/5 | 2.6 | 0/5 | 0 | 0/5 | 1 | 3 |
+| Key tips on the controls | 1/5 | 1.4 | 1/5 | 2.8 | 0/5 | 0.2 | 0/5 | 1.2 | 5 |
 
 ## Often used with it
 

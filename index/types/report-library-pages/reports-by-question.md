@@ -4,12 +4,12 @@
 Reports are listed as questions. Press one and the answer opens under it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and staff who do not know accounting words, and who come with a question
 - Avoid when: Specialists use it: they look for "Aged receivables" and compare many figures
 - Gains: No jargon: "Who owes us money?" needs no training; The answer comes first, in one sentence with a small chart. The full report is often not needed; A search that fails tells you what people wanted to know
-- Costs: Somebody has to write a good question and a true sentence for every report; Questions are long and start alike, so they are slow to scan; Six topics with four questions each are shown. Specialists have to unfold the rest or type
+- Costs: Somebody has to write a good question and a true sentence for every report; Questions are long and start alike, so they are slow to scan. The topic links help; Six topics with four questions each are shown. Specialists have to unfold the rest or type
 - Seen in: Stripe docs, "How to select a report" (a table from the task to the report), Google Analytics search (questions in plain words, answers beside reports), QuickBooks Online (sections named "Who owes you" and "What you owe")
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-question.html (add `?state=answered`, `?state=typed`, `?state=no-match`, `?state=no-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-question-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Heading "What do you want to know?" and a plain button "New report".
 2. Large search box, "Such as: who owes us money". Under it links to the topics.
 3. One column of 760 px. Topics: Starred, Sales and profit, Products, Customers, Stock, Bills tax and cash, Team. Four questions each, then "5 more questions".
-4. An open question: the answer as a sentence (20 px), a small chart, then in small type the report’s name, what it counts, who made it, whether it was checked and how fresh it is. At the end a star and "Open the full report".
+4. An open question: the answer as a sentence (20 px), a small chart, then in small type the report’s name, what it counts, who made it and how fresh it is, with "Checked by Finance" on its own line, or "Not checked by Finance" for a report somebody made. At the end a star and "Open the full report".
 
 ## Flow
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The most asked questions stand first in a topic. A starred question also stands on top.
 - When two reports answer one question in different ways, each has its own wording, and each links to the other: "Tomas Ruiz answers it another way".
 - Small words such as "what", "do" and "we" are ignored unless there is nothing else, so "what do we owe" finds the bills.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. All words must match, small words such as "the" and "report" are ignored, and word endings do not matter.
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No question has all those words. These come closest."
 - In a search the report name stands at the right of each question, or the other word that was hit: "Also known as “debtors”".
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
 - Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
@@ -45,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Answered: as described. While it loads, a grey line for the sentence and a grey shape for the chart.
 - Typed: "4 questions we can answer".
-- Nothing matches: "No report answers “parking fines”", a near word if there is one, "Send it to Priya". Then "Sent to Priya Nair. You get a message when she answers."
+- Nothing matches: "No report answers “parking fines”", a near word or the known part of the words if there is one, "Send it to Priya". Then "Sent to Priya Nair. You get a message when she answers."
 - No figures yet: "No answer yet", and what is missing.
 - No permission: "You cannot open “Wages by shop”", why, who decides, "Ask Priya for access".
 
@@ -66,6 +66,7 @@ The same page, narrower. Questions are 56 px high and wrap to two lines, the top
 - The answer follows its question in reading order, sentence first, chart after.
 - The number of matching questions is a live region.
 - The lock is part of the name: "you cannot open it".
+- When nothing matches, that is read out about a second after the last key.
 
 ## Wording
 
@@ -85,3 +86,12 @@ The same page, narrower. Questions are 56 px high and wrap to two lines, the top
 
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+
+## Tested by agents, not by people
+
+- Feel: The answer is there before you think about reports. Browsing is slow, since every line starts with What or How.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
+- Easy: All five goals were answered without leaving the page; Nearly the same page on a phone
+- Hard: Lines start alike, so you read each one; Only four questions of a topic are shown at first
+- Still open: Loose sentences only work because each report has a list of other words. That list needs an owner.
+- Verdict: ship

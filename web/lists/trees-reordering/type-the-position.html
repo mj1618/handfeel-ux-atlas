@@ -111,11 +111,11 @@ function move(group, n, focus = true) {
   const all = [...list.children], old = lis.get(group[0]), top = old.isConnected ? old.getBoundingClientRect().top : null, next = shown().filter((x) => !group.includes(x)).find((x) => before.indexOf(x) > first);
   items = [...rest.slice(0, at), ...group, ...rest.slice(at)]; if (items.every((x, i) => x === before[i])) { draw(); return; }
   const li = document.createElement('li'); li.className = 'went'; const what = group.length > 1 ? `${group.length} products` : group[0].name, to = group.length > 1 ? `${at + 1} to ${at + group.length}` : at + 1;
-  li.innerHTML = `<span><b>${ui.escape(what)}</b> moved from ${first + 1} to ${to}</span><span class="ui-row" style="flex:none;min-width:0"><button class="ui-btn ui-btn--sm" type="button" data-do="show">Show</button><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button></span>`;
+  li.innerHTML = `<span><b>${ui.escape(what)}</b> ${group.length > 1 ? `are now at ${to}` : `moved from ${first + 1} to ${to}`}</span><span class="ui-row" style="flex:none;min-width:0"><button class="ui-btn ui-btn--sm" type="button" data-do="show">Show</button><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button></span>`;
   trace = { li, at: next ? items.indexOf(next) : items.length }; picked.clear(); many(); draw();
   if (top !== null && all.length) scrollBy(0, li.getBoundingClientRect().top - top);
   if (focus) (next ? lis.get(next).querySelector('.at') : li.querySelector('button')).focus({ preventScroll: true });
-  ui.say(`${what} moved to ${to}`);
+  ui.say(group.length > 1 ? `${what} are now at ${to}` : `${what} moved to ${to}`);
   li.onclick = (e) => {
     const go = e.target.closest('[data-do]')?.dataset.do; if (!go) return;
     if (go === 'undo') { items = before; trace = null; draw(); }
@@ -125,7 +125,7 @@ function move(group, n, focus = true) {
 }
 
 /* Several at once: tick, then one number for the first of them */
-function many() { const n = picked.size; $('many').hidden = !n; $('search').hidden = $('count').hidden = !!n; $('picked').textContent = `${n} selected`; if (!n) { $('many-at').value = ''; $('many-bad').hidden = true; } }
+function many() { const n = picked.size; $('many').hidden = !n; $('search').hidden = $('count').hidden = !!n; if (n) $('picked').textContent = `${n} selected`; else { $('many-at').value = ''; $('many-bad').hidden = true; } }
 list.addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const p = of(e.target); if (e.target.checked) picked.add(p); else picked.delete(p); e.target.closest('li').classList.toggle('is-on', e.target.checked); many(); });
 $('clear').onclick = () => { picked.clear(); many(); draw(); $('find').focus(); };
 $('many').onsubmit = (e) => { e.preventDefault(); const n = read($('many-at').value), wrong = bad(n); $('many-bad').hidden = !wrong; $('many-bad').textContent = wrong; $('many-at').setAttribute('aria-invalid', !!wrong); if (wrong) { $('many-at').focus(); return; } move(items.filter((p) => picked.has(p)), n); };

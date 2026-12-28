@@ -28,6 +28,7 @@
   .part .ui-label { min-height: 20px; }
   .ui-savebar { margin-top: calc(var(--sp-6) * -1); } .at { display: none; }
   #form[inert] .ui-input, #form[inert] .ui-control, #form[inert] .ui-textarea, #form[inert] select { background: var(--bg); border-color: var(--line); } #form[inert] .ui-control > .ui-btn, #form[inert] .ui-label__hint { visibility: hidden; }
+  #form[inert] .ui-select::after { display: none; }
   @media (max-width: 860px) { #sent { margin-top: var(--sp-4); } }
   @media (max-width: 1000px) { .lay { gap: 0 var(--sp-8); grid-template-columns: 200px minmax(0, 1fr); } }
   @media (max-width: 860px) {
@@ -84,7 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (v) { c.uiSet(v); c.dispatchEvent(new CustomEvent('ui:change', { bubbles: true, detail: { value: v } })); }
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
-  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Only a number is tidied. Words such as "about 5k" stay as typed, so the message can point at them. */
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && /^-?\$?\s*\d[\d,\s]*(\.\d*)?$/.test(e.target.value.trim())) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
   const PARTS = [["customer","Customer",["who","contact","email"]],["address","Billing address",["street","suburb","state","post"]],["project","Project",["name","kind","goal","pages","langs","forms"]],["content","Content",["writes","photos","from","arrives"]],["technical","Technical",["hosting"]],["design","Design",["style","rounds"]],["dates","Dates and team",["start","due","launch"]],["price-part","Price",["price","deposit","rest"]]];
@@ -97,17 +99,17 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const id of ['start', 'due', 'arrives']) if (strayDate(id)) w[id] = 'Write it like 28 Dec 2026';
     if (read('email') && !/^\S+@\S+\.\S+$/.test(read('email'))) w.email = 'Add the ending, such as .com';
     for (const id of ['pages', 'langs', 'forms', 'photos']) if (read(id) && !(num(read(id)) >= 0 && /^[\d,.\s]+$/.test(read(id)))) w[id] = 'Use numbers only';
-    if (read('price') && !/^[\d,.\s$]+$/.test(read('price'))) w.price = 'Use numbers only, such as 4850';
+    if (read('price') && !/^\$?\s*\d[\d,\s]*(\.\d*)?$/.test(read('price'))) w.price = 'Use numbers only, such as 4850';
     if (!w.start && !w.due && read('start') && read('due') && read('due') < read('start')) w.due = 'This is before the start';
     if (!w.start && !w.arrives && read('start') && read('arrives') > read('start')) w.arrives = 'Too late: work starts ' + dateWords(read('start'));
     return w;
   };
   const problems = () => { const w = wrong(), out = {}; for (const [part, , ids] of PARTS) for (const id of ids) { if (w[id] && (tried || left.has(part))) out[id] = w[id]; else if (tried && !read(id)) out[id] = SAY[id]; } return out; };
   function paint() {
-    const p = problems(); let full = 0, bad = 0;
+    const p = problems(), w = wrong(), ok = (id) => read(id) && !w[id]; let full = 0, bad = 0;
     NEED.forEach((id) => fault(id, p[id]));
     PARTS.forEach(([part, name, ids], i) => {
-      const n = ids.filter(read).length, b = ids.filter((id) => p[id]).length, a = $('[data-to="' + part + '"]'); full += n; bad += b; a.className = b ? 'is-bad' : '';
+      const n = ids.filter(ok).length, b = ids.filter((id) => p[id]).length, a = $('[data-to="' + part + '"]'); full += n; bad += b; a.className = b ? 'is-bad' : '';
       $('.how', a).innerHTML = b ? b + ' to fix' : n === ids.length ? ui.icon('check', 'sm') + '<span class="ui-sr">done</span>' : n ? n + ' of ' + ids.length : '';
     });
     by('bar').max = NEED.length; by('bar').value = full; by('tally').textContent = full + ' of ' + NEED.length + ' needed answers';

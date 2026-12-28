@@ -9,10 +9,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A team keeps files together, and somebody has to keep them in order: **Folder tree with file table** (`folders-and-table`). Folders give a place and rights to every file, and the table is made for moving and renaming.
+- If a team keeps files together, and somebody has to keep them in order: **Folder tree with file table** (`folders-and-table`). Folders give a place and rights to every file, and the table is made for moving and renaming.
 - If most visits are to fetch one file: **Recent files with search** (`recent-and-search`). It is often on the page already. Put the folders one press away.
 - If the files are mostly pictures: **Image grid library** (`pictures-first`). People choose by eye, and names say little.
-- If A field in a form needs a file: **File picker dialog** (`pick-one-for-here`). It keeps the form open, and files that would be refused are set apart.
+- If a field in a form needs a file: **File picker dialog** (`pick-one-for-here`). It keeps the form open, and files that would be refused are set apart.
 - If people can delete files: **Trash with restore** (`bin-with-days`). Add it to any of the others. It makes deleting safe without a question first.
 - If folders are deep, screens are wide and people browse all day: **Column browser** (`column-browser`). Every level stays in view. Offer it as a second view beside the table.
 

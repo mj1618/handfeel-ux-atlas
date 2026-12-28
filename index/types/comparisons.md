@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people compare on a phone, or two at a time: **Two-item comparison** (`two-with-a-swipe`). Two columns fit on every phone, and either side can be changed without losing the place.
 - If two records disagree and one value has to win: **Conflicting record comparison** (`which-one-is-right`). It asks one question for each fact that differs and saves an answer. The others only show.
 - If it is one thing at two moments: **Before and after comparison** (`before-and-after`). The eye finds a change in one picture faster than in two columns of text.
-- If A team must agree and be able to explain why: **Weighted scoring comparison** (`weighted-scoring`). It writes down what matters first, so the discussion is about that and not about favourites.
+- If a team must agree and be able to explain why: **Weighted scoring comparison** (`weighted-scoring`). It writes down what matters first, so the discussion is about that and not about favourites.
 
 ## Compare
 

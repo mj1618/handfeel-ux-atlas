@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Compared word by word. Changes with only a space between them count as one. More than two changes: "4 changes in this paragraph".
 - One open suggestion for each paragraph. Pressing such a paragraph takes you to its card.
 - Saving without a change does nothing. Changing a suggestion back to the old text removes it.
-- The owner and editors decide. People who may only comment see "Imogen decides", and on their own card Take back and Change it.
+- The owner and editors decide. People who may only comment see "Lena decides", and on their own card Take back and Change it.
 - The paragraph was changed after the suggestion: no Accept, but a note, "Put it in" and Decline. "Accept all" then says "Accept 3" and leaves it out.
 - Accept all has one Undo for all of them, for 10 seconds.
 - Decided lines stay until you leave the page, then go to the history.

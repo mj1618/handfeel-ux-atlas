@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If it is paid and people mainly need proof: a shop, a fee, a donation: **Receipt confirmation page** (`receipt-confirmation`). Number, items, tax and address stand on one sheet, and the first button prints it. The safe default.
 - If it takes days, or the customer still has something to do: **What happens next page** (`what-happens-next`). The heading says whether anything is asked of you. Each date says who acts, and what to do if it does not happen.
-- If A parcel travels and people will look again until it is there: **Confirmation that becomes order tracking** (`confirmation-that-becomes-tracking`). The heading always has the newest arrival day, at one address from the first minute until it is there.
+- If a parcel travels and people will look again until it is there: **Confirmation that becomes order tracking** (`confirmation-that-becomes-tracking`). The heading always has the newest arrival day, at one address from the first minute until it is there.
 - If they bought something to show or open: a class, an event, a trip, a file: **Confirmation with ticket or download** (`confirmation-with-ticket`). The ticket or file is on the page, so a late email no longer matters.
 - If the money is not certain yet: bank transfer, slow card check, approval: **Payment pending page** (`payment-pending-page`). It says that it is not finished and that nobody should pay twice. Show it first, then one of the other pages.
 - If one extra still fits the same order, or a guest should get an account: **Thank-you page with add-on offer** (`confirmation-with-one-next-offer`). The order is safe, so asking costs no sale. Leave it out when nothing really fits.

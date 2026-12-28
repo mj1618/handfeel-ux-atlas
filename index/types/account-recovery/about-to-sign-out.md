@@ -88,9 +88,9 @@ A sheet from the bottom with two wide buttons. Phones lock themselves, so many p
 
 ## Tested by agents, not by people
 
-- Feel: Polite but firm. You always know how long is left, and missing it costs one password.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
-- Easy: Staying takes one key; Nothing private is left on the screen after the time is up; The half-written note comes back, with the cursor in it
-- Hard: The countdown covers the page of somebody who is sitting and reading; A lost password means a trip through the email
+- Feel: Polite but firm. You see how long is left, and missing it costs one password.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
+- Easy: Staying takes one key; Nothing private is left on the screen, not even on the reset page; The half-written note comes back with the cursor in it
+- Hard: It covers the page of somebody who sits and reads; A lost password means the whole reset by email
 - Still open: In another tab only the page title counts down, so the warning is easy to miss
 - Verdict: ship

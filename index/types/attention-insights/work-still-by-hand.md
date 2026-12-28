@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read where the hours go, open the largest
 2. Read the rule and the result: 21 of 23 are what you did too
-3. Look at the 2 others. Press the exception under each. The rule gets a But line and the test is run again
+3. Look at the 2 others. Press the exception beside each. It says Added, the rule gets a But line with Remove, and the test is run again
 4. Keep Ask me each time, and turn it on
 5. The bar turns to hatching, says what it saves, and the total at the top goes down
 6. The switch in the row turns it off again at any time

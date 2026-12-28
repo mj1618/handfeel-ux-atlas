@@ -12,6 +12,7 @@
 <style>
   html, body { overflow: hidden; }
   .ti { position: relative; display: grid; grid-template-columns: 372px minmax(0, 1fr); width: 100%; height: 100%; background: var(--surface); font-size: 16px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .ti [hidden] { display: none !important; }
   .ti button { border: 0; background: none; cursor: pointer; text-align: left; color: inherit; }
   .ti .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .ti-side { display: flex; flex-direction: column; min-height: 0; background: var(--bg); border-right: 1px solid var(--border); }
@@ -25,11 +26,11 @@
   .ti-row .sub, .ti-row .pre { grid-column: 1 / -1; } .ti-row .pre { color: var(--text-muted); font-size: 15px; }
   .ti-row:not(.new) b { font-weight: 500; } .ti-row.new .sub { font-weight: 600; }
   .ti-row i { position: absolute; left: 11px; top: 17px; width: 9px; height: 9px; border-radius: 50%; } .ti-row.new i { background: var(--accent); }
-  .ti-row[aria-current="true"] { background: color-mix(in srgb, var(--accent) 13%, var(--bg)); }
+  .ti-row[aria-current="true"] { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
   .ti-row:focus-visible { outline-offset: -3px; }
   .ti.picking .ti-row { padding-left: 52px; } .ti.picking .ti-row[aria-current="true"] { background: none; }
   .ti.picking .ti-row i { left: 14px; top: 50%; translate: 0 -50%; width: 26px; height: 26px; border: 2px solid var(--text-muted); background: none; display: grid; place-items: center; overflow: visible; } .ti-row i .ic { display: none; width: 18px; height: 18px; stroke-width: 2.4; }
-  .ti.picking .ti-row.on { background: color-mix(in srgb, var(--accent) 13%, var(--bg)); } .ti.picking .ti-row.on i { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ti.picking .ti-row.on i .ic { display: block; }
+  .ti.picking .ti-row.on { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); } .ti.picking .ti-row.on i { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ti.picking .ti-row.on i .ic { display: block; }
   .ti-row.lifted { opacity: .3; }
 
   .ti-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); }
@@ -59,7 +60,11 @@
   .ti-hint { color: var(--text-muted); font-size: 16px; font-weight: 400; }
 
   .ti-toast { position: absolute; z-index: 5; left: 388px; top: 6px; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 6px 4px 20px; border-radius: 26px; background: var(--text); color: var(--bg); box-shadow: var(--shadow); white-space: nowrap; max-width: calc(100% - 32px); } .ti-toast[hidden] { display: none; } .ti-toast span { overflow: hidden; text-overflow: ellipsis; } .ti .ti-toast button { color: var(--bg); text-decoration: underline; text-underline-offset: 3px; }
+  .ti-toast:has(button[hidden]) { padding-right: 20px; } .ti:has(.ti-wall.show) .ti-toast { visibility: hidden; } /* it would cover the places */
   .ti-note { margin: auto; padding: 32px; text-align: center; max-width: 340px; } .ti-note .ic { width: 36px; height: 36px; color: var(--text-muted); } .ti-note h2 { margin: 8px 0 4px; font-size: 20px; } .ti-note p { margin: 0 0 16px; color: var(--text-muted); font-size: 16px; line-height: 23px; }
+  .ti-fail { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; margin: 0 4px 8px; padding: 10px 6px 10px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); } .ti-fail span { color: var(--text-muted); font-size: 15px; } .ti-fail button { grid-column: 2; grid-row: 1 / span 2; }
+  .ti-sent { max-width: 60ch; margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: var(--bg); } .ti-sent p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; } .ti-sent span { color: var(--text-muted); margin-left: 6px; }
+  #ti-refresh.busy .ic { animation: ti-turn 1s linear infinite; } @keyframes ti-turn { to { rotate: 1turn; } }
   .ti-sk { height: 82px; margin: 0 4px 8px; border-radius: 12px; background: linear-gradient(var(--surface-2) 0 0) 24px 14px / 40% 12px no-repeat, linear-gradient(var(--surface-2) 0 0) 24px 38px / 80% 12px no-repeat, linear-gradient(var(--surface-2) 0 0) 24px 62px / 65% 12px no-repeat; }
   /* standing up: the list slides over the message */
   @media (max-width: 859px) {
@@ -67,7 +72,7 @@
     .ti:not(.list) .ti-side { transform: translateX(-105%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); } .ti-bar .ti-open { display: inline-flex; }
     .ti-toast { left: 50%; top: 70px; translate: -50% 0; } .ti-read { padding-inline: 28px; } .ti-wall { padding-left: min(384px, 48vw); } .ti-tiles { grid-template-columns: 1fr; grid-template-rows: none; } .ti .ti-tile { grid-column: auto; padding: 10px 14px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; } .ti-tile .ic { margin-bottom: 0; } .ti-tile small { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .ti * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .ti * { transition: none !important; } #ti-refresh.busy .ic { animation: none; } }
 </style>
 <main class="ti" id="ti">
   <section class="ti-side" aria-label="Messages">
@@ -109,50 +114,57 @@
     ['Monday', 'Eastmere Council', 'Noise complaint about the workshop, reference 5530', 'We received a complaint about noise from your workshop before 7 am on 2 and 4 March. Please reply by Monday 23 March.', '9:00 am', 0],
     ['Monday', 'Quayside Fuel', 'Fuel receipt, pump 3, $112.75', 'Diesel, 58.4 litres. Paid by card ending 4410.', '7:12 am', 0],
   ];
-  let all = RAW.map(([day, who, sub, text, time, fresh, file, draft], id) => ({ id, day, who, sub, text: text.split('|'), time, fresh, file, draft }));
+  let all = RAW.map(([day, who, sub, text, time, fresh, file, draft], id) => ({ id, day, who, sub, text: text.split('|'), time, fresh, file, draft, order: id, sent: [] }));
   const PLACES = [['archive', 'Archive', 'Out of the inbox', 'wide', 'archived'], ['trash', 'Bin', 'Gone after 30 days', 'wide bin', 'moved to the bin'], ['clock', 'This afternoon', 'Back at 2 pm', '', 'come back at 2 pm'], ['sun', 'Tomorrow', 'Back Fri 8 am', '', 'come back tomorrow'], ['calendar', 'Next week', 'Back Mon 8 am', '', 'come back on Monday'], ['folder', 'Customers', '', '', 'moved to Customers'], ['folder', 'Suppliers', '', '', 'moved to Suppliers'], ['folder', 'Accounts', '', '', 'moved to Accounts']];
   const ti = $('#ti'), listEl = $('#ti-list'), wall = $('#ti-wall'), msgEl = $('#ti-msg'), toastEl = $('#ti-toast');
-  let open = all[0], picked = new Set(), picking = false, phase = 'ready', undo = null, checks = 0, drafts = {}, writing = false;
+  let open = all[0], picked = new Set(), picking = false, phase = 'ready', undo = null, checks = 0, drafts = {}, writing = false, cur = 0, calm = 0;
   const byId = (id) => all.find((m) => m.id === +id);
   const plural = (n) => `${n} message${n === 1 ? '' : 's'}`;
 
   function drawList() {
     const y = listEl.scrollTop; let day = '';
-    $('#ti-n').textContent = phase === 'ready' && all.length ? ` ${all.length}` : '';
-    $('#ti-pick').hidden = !all.length || phase !== 'ready'; $('#ti-pick').textContent = picking ? 'Cancel' : 'Select'; $('#ti-pick').setAttribute('aria-pressed', picking);
+    $('#ti-n').textContent = phase === 'loading' ? ' Checking…' : all.length ? ` ${all.length}` : ''; $('#ti-refresh').classList.toggle('busy', phase === 'loading');
+    if (!byId(cur)) cur = open?.id ?? all[0]?.id;
+    $('#ti-pick').hidden = !all.length; $('#ti-pick').textContent = picking ? 'Cancel' : 'Select'; $('#ti-pick').setAttribute('aria-pressed', picking);
     ti.classList.toggle('picking', picking);
-    listEl.innerHTML = phase === 'loading' ? `<li role="status" aria-label="Loading messages">${'<div class="ti-sk"></div>'.repeat(7)}</li>`
-      : phase === 'error' ? `<li class="ti-note" role="alert">${ic('offline')}<h2>New messages did not load</h2><p>There is no connection. The ${all.length} messages you had are kept.</p><button class="ti-txt ti-go" data-retry>Try again</button></li>`
-      : !all.length ? `<li class="ti-note">${ic('check')}<h2>All done</h2><p>New messages will appear here.</p></li>`
-      : all.map((m) => `${m.day !== day ? `<li class="ti-day">${day = m.day}</li>` : ''}<li><button class="ti-row${m.fresh ? ' new' : ''}${picked.has(m.id) ? ' on' : ''}" data-id="${m.id}" ${picking ? `role="checkbox" aria-checked="${picked.has(m.id)}"` : `aria-current="${m === open}"`}><i>${ic('check')}</i><b>${esc(m.who)}</b><time>${m.time}</time><span class="sub">${esc(m.sub)}</span><span class="pre">${esc(m.text[0])}</span></button></li>`).join('');
+    // Messages that are already here stay readable while new ones load, and when that fails
+    const fail = phase === 'error' ? `<li class="ti-fail" role="alert"><b>New messages did not load</b><span>There is no connection.</span><button class="ti-txt" data-retry>Try again</button></li>` : '';
+    listEl.innerHTML = phase === 'loading' && !all.length ? `<li role="status" aria-label="Loading messages">${'<div class="ti-sk"></div>'.repeat(7)}</li>`
+      : !all.length ? `${fail}<li class="ti-note">${ic('check')}<h2>All done</h2><p>New messages will appear here.</p></li>`
+      : fail + all.map((m) => `${m.day !== day ? `<li class="ti-day">${day = m.day}</li>` : ''}<li><button class="ti-row${m.fresh ? ' new' : ''}${picked.has(m.id) ? ' on' : ''}" data-id="${m.id}" tabindex="${m.id === cur ? 0 : -1}" ${picking ? `role="checkbox" aria-checked="${picked.has(m.id)}"` : `aria-current="${m === open}"`}><i>${ic('check')}</i><b>${esc(m.who)}</b><time>${m.time}</time><span class="sub">${esc(m.sub)}</span><span class="pre">${esc(m.text[0])}</span></button></li>`).join('');
     listEl.scrollTop = y;
   }
   function drawMsg() {
-    if (!open || !all.length) { msgEl.innerHTML = `<div class="ti-bar"><button class="ti-txt ti-open">${ic('sidebar')}Inbox</button></div><div class="ti-note">${ic('inbox')}<h2>Nothing open</h2><p>Pick a message on the left.</p></div>`; return; }
+    if (!open || !all.length) { msgEl.innerHTML = `<div class="ti-bar"><button class="ti-txt ti-open">${ic('sidebar')}Inbox</button></div><div class="ti-note">${ic('inbox')}<h2>Nothing left to read</h2></div>`; return; }
     const m = open;
     msgEl.innerHTML = `<div class="ti-bar"><button class="ti-txt ti-open">${ic('sidebar')}Inbox</button><button class="ti-txt" data-put="0">${ic('archive')}Archive</button><button class="ti-txt" data-put="3">${ic('sun')}Tomorrow</button></div>
-      <article class="ti-read" tabindex="0" aria-label="Message from ${esc(m.who)}"><h2>${esc(m.sub)}</h2><div class="ti-from"><b>${esc(m.who)}</b><span>${m.day}, ${m.time}</span></div>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${m.file ? `<span class="ti-file">${ic('paperclip')}${m.file}</span>` : ''}</article>
+      <article class="ti-read" tabindex="0" aria-label="Message from ${esc(m.who)}"><h2>${esc(m.sub)}</h2><div class="ti-from"><b>${esc(m.who)}</b><span>${m.day}, ${m.time}</span></div>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${m.file ? `<span class="ti-file">${ic('paperclip')}${m.file}</span>` : ''}${m.sent.map((t) => `<div class="ti-sent"><b>You</b><span>Today, 9:41 am</span><p>${esc(t)}</p></div>`).join('')}</article>
       <div class="ti-reply">${writing ? `<textarea aria-label="Reply to ${esc(m.who)}" placeholder="Reply to ${esc(m.who)}">${esc(drafts[m.id] || '')}</textarea><footer>${m.draft && !drafts[m.id] ? '<button class="ti-txt" data-draft style="margin-right:auto">Suggest an answer</button>' : ''}<button class="ti-txt" data-close>Close</button><button class="ti-txt ti-go" data-send ${drafts[m.id] ? '' : 'disabled'}>${ic('send')}Send</button></footer>` : `<button class="ti-start">${ic(drafts[m.id] ? 'edit' : 'reply')}${drafts[m.id] ? 'Continue your answer' : `Reply to ${esc(m.who)}`}</button>`}</div>`;
   }
   function drawWall(on, n = picked.size) {
-    if (!on) { wall.classList.remove('show'); return; }
+    msgEl.inert = on; if (!on) { wall.classList.remove('show'); return; }
     wall.innerHTML = `<h2><span>${n ? `Put ${plural(n)} in` : 'Tap the messages you want to put away'}</span></h2>${n ? `<div class="ti-tiles">${PLACES.map(([i, a, b, c], k) => `<button class="ti-tile ${c}" data-place="${k}">${ic(i)}${a}${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>` : `<div class="ti-note">${ic('inbox')}<p style="margin-top:12px">Or hold one until it lifts, and collect others with a second finger.</p></div>`}`;
     wall.classList.add('show');
   }
   function toast(text, back) { undo = back; toastEl.hidden = false; $('span', toastEl).textContent = text; $('button', toastEl).hidden = !back; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { if (!toastEl.contains(document.activeElement)) toastEl.hidden = true; }, 8000); }
   function put(ids, k) {
-    const before = all, wasOpen = open, list = ids.map(byId).filter(Boolean); if (!list.length) return;
+    const wasOpen = open, list = ids.map(byId).filter(Boolean); if (!list.length) return;
     const at = all.indexOf(open); all = all.filter((m) => !ids.includes(m.id));
     if (!all.includes(open)) open = all[Math.min(at, all.length - 1)];
     picked.clear(); picking = false; writing = false; drawWall(false); drawList(); drawMsg();
-    toast(`${list.length === 1 ? list[0].who : plural(list.length)} ${PLACES[k][4].replace('come back', list.length === 1 ? 'comes back' : 'come back')}`, () => { all = before; open = wasOpen; drawList(); drawMsg(); });
+    toast(`${list.length === 1 ? list[0].who : plural(list.length)} ${PLACES[k][4].replace('come back', list.length === 1 ? 'comes back' : 'come back')}`, () => { all = [...all, ...list].sort((a, b) => a.order - b.order); open = wasOpen; drawList(); drawMsg(); refocus(true); });
+    refocus(true);
   }
-  function setPicking(on) { picking = on; if (!on) picked.clear(); drawList(); drawWall(on); }
+  function refocus(always) { // a redraw takes the focus away: give it to the message that is open
+    if (hf.preview || (!always && document.activeElement && document.activeElement !== document.body)) return;
+    const r = $(`[data-id="${picking ? cur : open?.id}"]`, listEl); r?.focus({ preventScroll: true }); if (document.activeElement !== r) $('.ti-start', msgEl)?.focus();
+  }
+  function setPicking(on) { picking = on; if (!on) picked.clear(); drawList(); drawWall(on); refocus(); }
   function toggle(id, on = !picked.has(id)) { on ? picked.add(id) : picked.delete(id); const r = $(`[data-id="${id}"]`, listEl); r?.classList.toggle('on', on); r?.setAttribute('aria-checked', on); drawWall(true); }
-  function show(id) { const m = byId(id); if (!m) return; open = m; m.fresh = 0; writing = false; drawList(); drawMsg(); ti.classList.remove('list'); }
+  function show(id) { const m = byId(id); if (!m) return; open = m; cur = m.id; m.fresh = 0; writing = false; drawList(); drawMsg(); ti.classList.remove('list'); }
   function check() {
-    const n = ++checks; setPicking(false); phase = 'loading'; drawList(); hf.announce('Loading');
-    setTimeout(() => { phase = n === 1 ? 'error' : 'ready'; if (n === 2) all.unshift({ id: 99, day: 'Today', who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], time: '9:41 am', fresh: 1 }); drawList(); if (n > 1) hf.announce(n === 2 ? '1 new message' : 'Nothing new'); }, 1200);
+    const n = ++checks; setPicking(false); phase = 'loading'; drawList(); refocus(); listEl.scrollTop = 0; hf.announce('Loading');
+    setTimeout(() => { phase = n === 1 ? 'error' : 'ready'; if (n === 2) all.unshift({ id: 99, day: 'Today', who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], time: '9:41 am', fresh: 1, order: -1, sent: [] }); if (!open) { open = all[0]; drawMsg(); } drawList(); refocus(); if (n === 2) hf.announce('1 new message'); else if (n > 2) toast('Nothing new'); }, 1200);
   }
 
   /* ---- lifting a pile ---- */
@@ -206,16 +218,19 @@
     if (b.matches('.ti-row')) { picking ? toggle(+b.dataset.id) : show(b.dataset.id); $(`[data-id="${b.dataset.id}"]`, listEl)?.focus({ preventScroll: true }); }
     else if (b.id === 'ti-pick') setPicking(!picking);
     else if (b.id === 'ti-refresh' || 'retry' in b.dataset) check();
-    else if (b.dataset.place) put([...picked], +b.dataset.place);
-    else if (b.dataset.put) put([open.id], +b.dataset.put);
+    else if (b.dataset.place || b.dataset.put) {
+      if (e.timeStamp < calm) return; calm = e.timeStamp + 400; // a double press must not put the next message away too
+      b.dataset.place ? put([...picked], +b.dataset.place) : put([open.id], +b.dataset.put);
+    }
     else if (b.matches('.ti-open')) { ti.classList.add('list'); $('[aria-current="true"]', listEl)?.focus({ preventScroll: true }); }
     else if (b.matches('.ti-start')) { writing = true; drawMsg(); $('textarea', msgEl).focus(); }
     else if ('draft' in b.dataset) { drafts[open.id] = open.draft; drawMsg(); $('textarea', msgEl).focus(); }
     else if ('close' in b.dataset) { writing = false; drawMsg(); $('.ti-start', msgEl).focus(); }
-    else if ('send' in b.dataset) { const m = open, t = drafts[m.id]; delete drafts[m.id]; writing = false; drawMsg(); toast(`Sent to ${m.who}`, () => { drafts[m.id] = t; open = m; writing = true; drawList(); drawMsg(); }); }
+    else if ('send' in b.dataset) { const m = open, t = drafts[m.id]; delete drafts[m.id]; m.sent.push(t.trim()); writing = false; drawMsg(); $('.ti-read', msgEl).scrollTop = 1e6; $('.ti-start', msgEl).focus({ preventScroll: true }); toast(`Sent to ${m.who}`, () => { m.sent.pop(); drafts[m.id] = t; open = m; writing = true; drawList(); drawMsg(); $('textarea', msgEl).focus(); }); }
     else if (toastEl.contains(b)) { toastEl.hidden = true; const u = undo; undo = null; u?.(); hf.announce('Undone'); }
   });
   msgEl.addEventListener('input', (e) => { drafts[open.id] = e.target.value; $('[data-send]', msgEl).disabled = !e.target.value.trim(); });
+  listEl.addEventListener('focusin', (e) => { const r = e.target.closest('.ti-row'); if (r) { cur = +r.dataset.id; $$('.ti-row', listEl).forEach((x) => { x.tabIndex = x === r ? 0 : -1; }); } });
   addEventListener('keydown', (e) => {
     const r = e.target.closest?.('.ti-row');
     if (r && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const rows = $$('.ti-row', listEl), n = rows[rows.indexOf(r) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) { n.focus(); n.scrollIntoView({ block: 'nearest' }); if (!picking) { const id = n.dataset.id; show(id); $(`[data-id="${id}"]`, listEl).focus(); } } }

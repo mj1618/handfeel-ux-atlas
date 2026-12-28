@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If an ordinary list, settings or index page: **Title with primary action** (`title-and-action`). The lowest header, and nothing to learn. Start here.
 - If the page has two to six sections, each with its own main action: **Page header with tabs** (`title-with-tabs`). One title covers all sections, and the button follows the section you are in.
-- If A few counts decide what people do first: **Page header with key figures** (`title-with-figures`). The figure is also the filter: two presses from the count to the job done.
+- If a few counts decide what people do first: **Page header with key figures** (`title-with-figures`). The figure is also the filter: two presses from the count to the job done.
 - If people open the page every day with the same question: **Status headline header** (`title-answers`). The heading answers it, and one press settled it in the test.
 - If the list or form is long and the action is needed all the way down: **Sticky header that shrinks** (`shrinks-and-stays`). The only one where the action was there from row 40. It combines with the others.
 - If people look at one table by saved view and by period: **Title as view switcher** (`title-is-a-menu`). The heading names both and changes both, in the space of one line.

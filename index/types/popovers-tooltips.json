@@ -131,7 +131,7 @@
   "A disabled button that cannot be focused, so nobody learns why it is disabled.",
   "A press outside the popover form throws away what was typed.",
   "A popover form with four or more fields. That is a dialog.",
-  "Single-letter shortcuts that cannot be turned off.",
+  "Single-letter shortcuts that cannot be turned off, or that send something with no way back.",
   "Errors shown in a tooltip. Put them under the field."
  ],
  "usedIn": [
@@ -318,9 +318,10 @@
      "Tab: go to the toolbar; the name of the focused icon shows",
      "Left, Right, Home, End: move along the toolbar, and the label moves with it",
      "Escape: hide the label, focus stays",
-     "Enter or Space: do it, the label goes away"
+     "Enter or Space: do it, the label goes away",
+     "The shortcut in a label works from anywhere on the page"
     ],
-    "phone": "There is no hover. Print the name under the icon, or use a button with a word. Holding an icon for 500 ms may show the name as an extra, and letting go then does not press it. A tap on a disabled button shows the reason. Long names wrap to two lines instead of being cut off.",
+    "phone": "There is no hover, and a tap acts at once. So print the name under the icon, or use a button with a word. As an extra, holding an icon or a cut-off name for 500 ms shows the label; letting go then does not press it, and the label stays 1.5 seconds. A tap on a disabled button shows the reason. Shortcuts are left out of the label. Better than a label on a cut-off name: let the name wrap.",
     "a11y": [
      "The name is the accessible name of the button (aria-label or aria-labelledby). The tooltip itself is then hidden from screen readers, so it is not read twice.",
      "A second line or a reason is tied to the control with aria-describedby.",
@@ -546,19 +547,22 @@
     ],
     "behaviour": [
      "The fields are filled in with the most likely values, so the usual case takes two presses.",
-     "Escape or a press outside closes the popover. What was typed is kept and is there again when the same row is opened.",
+     "Escape or a press outside closes the popover. What was typed is kept and is there again when the same row is opened, with the note: Not saved yet.",
      "Errors are checked on Save and are gone as soon as the person types.",
      "A part payment is allowed: under the new amount the row says $500.00 recorded, and the rest can be recorded from the same row.",
+     "The date is checked as well: it must be readable, not empty and not in the future. Never save today in place of a date that could not be read.",
+     "Pressing the button of another row while a payment is being saved is fine: the payment is still recorded, and the form for the other row stays open.",
+     "The second half of a double-click leaves the form open.",
      "Undo in the row takes the last payment back. It stays until the page is left.",
      "Rows and columns keep their place after saving, so nothing jumps under the pointer.",
-     "If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row stays in view.",
+     "If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row and Save stay in view, also when an error makes the form taller.",
      "Only one is open at a time.",
      "Holding Enter counts as one press. Otherwise it would save, land on Undo and take the payment back."
     ],
     "states": [
      "Closed: a normal button.",
      "Open: filled in, first field focused.",
-     "Error: Only $1,240.00 is left to pay, under the field, in red with an icon.",
+     "Error: Only $1,240.00 is left to pay, or This day has not come yet, under the field, in red with an icon.",
      "Saving: spinner in the button, a second press does nothing.",
      "Not saved: a message at the top of the popover, all values kept.",
      "Saved: a tick, Paid in full and Undo. After a part payment: the amount left, $500.00 recorded under it, Undo and Record payment.",
@@ -634,7 +638,7 @@
    "preview": "web/overlays/popovers-tooltips/previews/tiny-form.jpg",
    "previewSize": [
     920,
-    432
+    448
    ],
    "previewPhone": "web/overlays/popovers-tooltips/previews/tiny-form-phone.jpg"
   },
@@ -779,6 +783,7 @@
     "costs": [
      "Covers the page, and must be closed before the shortcut works",
      "Has to be remembered after it is closed",
+     "A key cannot ask for an amount: R records all of it",
      "Useless if people do not know ? opens it"
     ]
    },
@@ -809,6 +814,8 @@
      "Keys are written as on this computer: ⌘ on a Mac, Ctrl elsewhere.",
      "Every action in the list also exists as a button or menu row.",
      "Letters do nothing while somebody types in a field.",
+     "S and R work on all ticked invoices, or on the highlighted one when nothing is ticked.",
+     "Whatever a single letter changes can be taken back, one step at a time: Undo in the message, or the undo key. In a real product an email waits about 10 seconds before it goes out, otherwise Undo would be a lie.",
      "After G there are 3 seconds for the second key. Any other key cancels it.",
      "The switch turns off all shortcuts without Ctrl, ⌘, Enter or Escape, including ?. The letters are crossed out in the list, the button still opens it, and the choice is remembered for the account."
     ],
@@ -1022,24 +1029,24 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "web test agent, not the builder",
+  "tester": "second web test agent, neither the builder nor the first tester",
   "goals": [
-   "Understand something unfamiliar.",
-   "Look up the facts behind it without losing your spot.",
-   "Do one small job and carry on.",
-   "That was a slip. Carry on exactly from where you were.",
-   "Hard: no mouse, stop halfway, and lose nothing."
+   "What is this here for? I want to know before I touch it.",
+   "I do not get where that figure comes from. Clear it up without sending me elsewhere.",
+   "How does the bakery stand: how much is open, since when, and did anybody chase them?",
+   "They transferred 500 this morning. Put it on the books and let me go on.",
+   "Hard: the mouse is dead, or I have one thumb. Do the main thing here and end up where I was."
   ],
   "options": {
    "name-of-the-icon": {
-    "feel": "With a mouse the answer is there before you ask for it. On a phone you press first and learn the name afterwards.",
+    "feel": "With a mouse the answer is there before you press. On a phone the tap acts first and the name comes too late.",
     "easy": [
      "No press at all: rest, read, move on",
      "A disabled button says what is missing, by pointer, focus or tap",
-     "Along a row of icons the names follow without a wait"
+     "The shortcut in the label works, so it is learned in passing"
     ],
     "hard": [
-     "On a phone the first tap does the action, unseen name or not",
+     "On a phone the first tap does the action before the name is seen",
      "Nothing shows that a label exists"
     ],
     "verdict": "ship-with-caveats",
@@ -1048,37 +1055,37 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 1.1,
-     "wrongTurns": 3,
-     "firstPressRight": 7,
-     "ease": 4.5,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 1,
+     "firstPressRight": 3,
+     "ease": 2.6,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1,
-       "wrongTurns": 2,
-       "firstPressRight": 3,
-       "ease": 3.4
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 1,
+       "firstPressRight": 1,
+       "ease": 2
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1.2,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 5.6
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.2
       }
      }
     }
    },
    "press-for-help": {
-    "feel": "You ask, you get two sentences, and they wait until you are done. The same on a phone.",
+    "feel": "You ask, you get two sentences or a small sum, and they wait until you are done. The same on a phone.",
     "easy": [
-     "Understood something new in 1 press on both screens",
+     "A figure was explained in 1 press on both screens",
      "Reading and filling in at the same time",
-     "Going straight from one explanation to the next in 1 press"
+     "Nothing on the page moves"
     ],
     "hard": [
      "The sign is small and easy to overlook",
@@ -1088,27 +1095,27 @@
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 1.9,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.8,
+     "reached": 6,
+     "presses": 1.6,
+     "wrongTurns": 4,
+     "firstPressRight": 6,
+     "ease": 5.1,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.8,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.8
+       "reached": 3,
+       "presses": 1.2,
+       "wrongTurns": 2,
+       "firstPressRight": 3,
+       "ease": 5.2
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
+       "reached": 3,
        "presses": 2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.8
+       "wrongTurns": 2,
+       "firstPressRight": 3,
+       "ease": 5
       }
      }
     }
@@ -1116,47 +1123,45 @@
    "tiny-form": {
     "feel": "Fast and safe. The amount is ready, the row stays in sight, and Undo is right where you pressed.",
     "easy": [
-     "2 presses for a payment, on both screens",
-     "Closing by accident loses nothing",
-     "After a part payment the rest is recorded from the same row"
+     "A part payment in 2 presses plus the amount, on both screens",
+     "Closing by accident loses nothing, and the form says so when it opens again",
+     "Undo in the same row"
     ],
     "hard": [
      "It covers the rows below while it is open",
-     "An amount kept from last time comes back without a word about it"
+     "On a phone the sheet is closed by a tap beside it; there is no cross"
     ],
     "verdict": "ship",
-    "openIssues": [
-     "A kept draft is not marked as such when the form opens again."
-    ],
+    "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1.5,
-     "wrongTurns": 4,
-     "firstPressRight": 6,
-     "ease": 5,
+     "reached": 4,
+     "presses": 1.1,
+     "wrongTurns": 2,
+     "firstPressRight": 4,
+     "ease": 4.2,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.4,
-       "wrongTurns": 2,
-       "firstPressRight": 3,
-       "ease": 5
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 4.2
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.6,
-       "wrongTurns": 2,
-       "firstPressRight": 3,
-       "ease": 5
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 4.2
       }
      }
     }
    },
    "preview-the-link": {
-    "feel": "You keep reading and the figure comes to you. Nothing tells you that it will.",
+    "feel": "You keep reading and the figures come to you. Nothing tells you that they will.",
     "easy": [
      "3 facts without a press and without leaving the text",
      "No access and deleted are said in the card, before anybody opens a dead page"
@@ -1169,27 +1174,27 @@
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 0.9,
-     "wrongTurns": 2,
-     "firstPressRight": 8,
-     "ease": 5.5,
+     "reached": 6,
+     "presses": 0.8,
+     "wrongTurns": 3,
+     "firstPressRight": 6,
+     "ease": 4.7,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
+       "reached": 3,
        "presses": 1.2,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 5.4
+       "wrongTurns": 2,
+       "firstPressRight": 3,
+       "ease": 4.6
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 0.6,
+       "reached": 3,
+       "presses": 0.4,
        "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 5.6
+       "firstPressRight": 3,
+       "ease": 4.8
       }
      }
     }
@@ -1198,23 +1203,23 @@
     "feel": "A good reference. You look the key up, close the list, and then do the thing.",
     "easy": [
      "Everything at one glance, this page first",
-     "Finds a key by meaning: remind finds Send reminder",
-     "Single letters can be switched off"
+     "Finds a key by meaning: money finds Record payment",
+     "Single letters can be switched off, and what they do can be undone"
     ],
     "hard": [
-     "An action that was found cannot be started from the list",
      "The list must be closed before the key works",
+     "Good for simple actions, not for anything that needs an amount",
      "Nothing for people without a keyboard"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 4,
-     "presses": 1,
-     "wrongTurns": 2,
-     "firstPressRight": 4,
-     "ease": 2.8,
+     "reached": 1,
+     "presses": 0.9,
+     "wrongTurns": 3,
+     "firstPressRight": 1,
+     "ease": 1.8,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1226,11 +1231,11 @@
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 2,
-       "wrongTurns": 2,
-       "firstPressRight": 4,
-       "ease": 4.6
+       "reached": 1,
+       "presses": 1.8,
+       "wrongTurns": 3,
+       "firstPressRight": 1,
+       "ease": 2.6
       }
      }
     }
@@ -1239,7 +1244,7 @@
     "feel": "Once you know about Alt, the whole page works without a mouse and without learning anything.",
     "easy": [
      "Look, press the letter, done: 2 presses for any control",
-     "Goes one level deeper into the menu and back again",
+     "Goes one level deeper into a menu and back again",
      "Nothing on the page moves when the letters come and go"
     ],
     "hard": [
@@ -1253,27 +1258,27 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 4,
-     "presses": 1,
-     "wrongTurns": 1,
-     "firstPressRight": 4,
-     "ease": 3.1,
+     "reached": 1,
+     "presses": 0.8,
+     "wrongTurns": 5,
+     "firstPressRight": 1,
+     "ease": 2,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 0,
-       "presses": 0,
-       "wrongTurns": 0,
+       "presses": 0.2,
+       "wrongTurns": 1,
        "firstPressRight": 0,
-       "ease": 1
+       "ease": 1.2
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 2,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 5.2
+       "reached": 1,
+       "presses": 1.4,
+       "wrongTurns": 4,
+       "firstPressRight": 1,
+       "ease": 2.8
       }
      }
     }
@@ -1283,35 +1288,95 @@
    {
     "for": "Icon buttons on a computer",
     "option": "name-of-the-icon",
-    "why": "The meaning was clear with 0 presses, and the next icon answered at once. On a phone the first tap did the action before its name was seen, so print names there."
+    "why": "The purpose was clear with 0 presses. On a phone the first tap acted before the name was seen, so print names there."
    },
    {
     "for": "Explaining a term, a rule or a total, on any device",
     "option": "press-for-help",
-    "why": "1 press on both screens, 7 of 7 each time. It was the only option that reached all five goals at both sizes, and it stayed open while the field was filled in."
+    "why": "1 press on both screens, 7 of 7. It was the only option that could say where a figure comes from."
    },
    {
     "for": "A small change straight from a list",
     "option": "tiny-form",
-    "why": "2 presses on both screens. Leaving halfway kept the typed amount, and Undo sits in the same row."
+    "why": "The only option that could record a part payment: 2 presses plus the amount on both screens, with Undo in the same row."
    },
    {
-    "for": "Texts and tables full of links, mostly on a computer",
+    "for": "Texts and tables full of links to records",
     "option": "preview-the-link",
-    "why": "Three facts with 0 presses and the text still in view. On a phone it takes 1 tap, and opening the record is one tap more."
+    "why": "The only option that gave amount, date and last reminder together: 0 presses on a computer, 1 tap on a phone."
    },
    {
     "for": "Teaching the shortcuts a product already has",
     "option": "shortcut-sheet",
-    "why": "Searching for remind found the key at once. The job itself took 5 presses the first time, because the list has to be closed again."
+    "why": "A first reminder without a mouse took 3 presses: look, close, press. Next time it is 1. Useless without a keyboard."
    },
    {
     "for": "Working all day without a mouse",
     "option": "keys-shown-in-place",
-    "why": "2 presses for the same kind of job that took 5 through the shortcut list, with nothing to remember."
+    "why": "2 presses for a job never done before, with no list to open and close first."
    }
   ],
   "fixed": [
+   {
+    "option": "tiny-form",
+    "severity": "major",
+    "what": "A date that could not be read, such as 99 foo, was ignored: Enter recorded the full amount with the old date.",
+    "fix": "Save stops at an unreadable, empty or future date and says what is wrong under the field."
+   },
+   {
+    "option": "tiny-form",
+    "severity": "major",
+    "what": "Pressing the button of another row while a payment was being saved dropped that payment without a word. Found in the code.",
+    "fix": "The payment is recorded on its own row, and the form for the other row stays open. Tried again: both worked."
+   },
+   {
+    "option": "tiny-form",
+    "severity": "major",
+    "what": "A double-click on Record payment opened the form and closed it again.",
+    "fix": "The second click leaves it open."
+   },
+   {
+    "option": "tiny-form",
+    "severity": "minor",
+    "what": "An amount kept from before came back without a word about it.",
+    "fix": "The line under the field adds: Not saved yet."
+   },
+   {
+    "option": "tiny-form",
+    "severity": "major",
+    "what": "In a window 620 px high the form of the last row was squeezed and Save was cut in half.",
+    "fix": "The form keeps its height and moves to the left of the button when it fits neither below nor above."
+   },
+   {
+    "option": "tiny-form",
+    "severity": "minor",
+    "what": "On a phone long customer names were cut off although there was room below.",
+    "fix": "Names wrap. The same in the lists of the two keyboard options."
+   },
+   {
+    "option": "shortcut-sheet",
+    "severity": "major",
+    "what": "The letters for reminder and payment ignored the ticked invoices and used only the highlighted one. Found in the code.",
+    "fix": "They work on all ticked invoices, or on the highlighted one when nothing is ticked. Tried with two ticked."
+   },
+   {
+    "option": "shortcut-sheet",
+    "severity": "major",
+    "what": "S sent a reminder to a customer with one key and offered no Undo.",
+    "fix": "Every change by a letter has Undo in its message, and the undo key goes back step by step."
+   },
+   {
+    "option": "shortcut-sheet",
+    "severity": "minor",
+    "what": "A new invoice started with $100.00 out of nowhere, and “already paid” had a green tick.",
+    "fix": "It starts at $0.00, and the message is neutral."
+   },
+   {
+    "option": "name-of-the-icon",
+    "severity": "minor",
+    "what": "The shortcuts in the labels did nothing, some icons answered with “Bold pressed”, and a phone was shown keys it does not have.",
+    "fix": "The shortcuts work, each action says what it did, and keys are left out on touch."
+   },
    {
     "option": "tiny-form",
     "severity": "blocker",

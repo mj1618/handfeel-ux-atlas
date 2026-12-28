@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the subject is rules, theory or policy, or people will come back to look something up: **Reading lesson page** (`reading-lesson-page`). It can be searched, skimmed, printed and corrected in minutes. Start here if you have no budget for film.
 - If the skill can be practised and checked on the screen: code, sums, spreadsheets, a language: **Split-screen lesson with exercise** (`split-screen-lesson-with-exercise`). They do it while they learn it, and every mistake gets its own answer.
 - If people have five minutes between two jobs, mostly on a phone: **Card-by-card lesson** (`card-by-card-lesson`). One small step fills the screen, stopping costs nothing, and missed questions come back.
-- If A group can meet at one time and will have questions you cannot foresee: **Live class page** (`live-class-page`). Questions are answered on the spot, and the same address holds the recording for the others.
+- If a group can meet at one time and will have questions you cannot foresee: **Live class page** (`live-class-page`). Questions are answered on the spot, and the same address holds the recording for the others.
 - If you want film and practice: **Video lesson with outline** (`video-lesson-with-outline`). Keep the film under about six minutes and end it on the exercise. Use the split screen when the exercise is longer than the film.
 
 ## Compare

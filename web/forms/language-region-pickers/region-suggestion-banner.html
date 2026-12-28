@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Region suggestion banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
+  /* The shop page the picker belongs to: small, only so that a change can be seen */
+  .shop { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .shop__url { padding: 7px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; direction: ltr; overflow-wrap: anywhere; }
+  .shop__url b { color: var(--text); font-weight: var(--fw-medium); }
+  .shop__bar { display: flex; align-items: center; gap: 8px 20px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+  .shop__bar > b { white-space: nowrap; } .shop__bar nav { display: flex; gap: 16px; color: var(--text-muted); min-width: 0; } .shop__end { display: flex; margin-inline-start: auto; min-width: 0; }
+  .shop__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: center; padding: 24px; }
+  .shop__pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .shop__pic svg { width: 62%; }
+  .shop__info { display: grid; gap: 8px; justify-items: start; min-width: 0; } .shop__info > * { margin: 0; } .shop__price { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .shop__info .ui-btn { margin-top: 8px; }
+  [dir="rtl"] .shop__bar { padding: 10px 20px 10px 12px; }
+  @media (max-width: 640px) { .shop__bar nav { display: none; } .shop__bar { padding-inline-start: 16px; } .shop__body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; } .shop__pic { aspect-ratio: 16 / 9; } .shop__pic svg { width: auto; height: 78%; } .shop__info .ui-btn { width: 100%; } }
+  .shop__body { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); padding: 32px; gap: 40px; }
+  /* The offer: a strip above the shop's own header. It comes with the page, so nothing jumps. */
+  .offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 12px 14px 20px; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--accent) 7%, var(--surface)); }
+  .offer__text { flex: 1 1 320px; min-width: 0; } .offer__text p { margin: 0; } .offer__text p + p { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .offer__do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .offer .ui-btn:not(.ui-btn--ghost) { background: var(--surface); }
+  .near { display: grid; gap: 16px; padding: 24px 20px; } .near h1, .near p { margin: 0; }
+  @media (max-width: 860px) { .shop__body { padding: 20px; gap: 24px; } }
+  @media (max-width: 640px) { .stage { padding: 16px 16px 40px; } .shop__body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; } .offer { padding: 16px; } .offer__text { flex-basis: 100%; } .offer__do { width: 100%; } .offer__do .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="shop" id="shop">
+    <div class="shop__url">harrow.example/<b id="path"></b></div>
+    <section class="offer" id="offer" hidden></section>
+    <header class="shop__bar"><b>Harrow Goods</b><nav id="nav" aria-label="Shop"></nav>
+      <div class="shop__end"><button class="ui-btn ui-btn--ghost" id="by" data-ui-menu="shops" data-ui-align="end"><i data-ui-icon="globe"></i><span id="now"></span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+    <div id="body"></div>
+  </article>
+</main>
+<div class="ui-menu ui-menu--sheet" id="shops" popover aria-label="Country"></div>
+
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), esc = ui.escape;
+  /* The shop's words. One entry per language; `back` is what someone reads who wants this language again. */
+  const WORDS = {
+    en: { name: 'English', nav: ['Bags', 'Luggage', 'Sale'], title: 'Weekender bag', text: 'Waxed cotton with leather handles. Fits under an aeroplane seat.', by: 'Arrives by {}', add: 'Add to basket', now: 'The shop is now in English', back: 'Back to English' },
+    de: { name: 'Deutsch', nav: ['Taschen', 'Koffer', 'Angebote'], title: 'Reisetasche Weekender', text: 'Gewachste Baumwolle mit Ledergriffen. Passt unter den Flugzeugsitz.', by: 'Lieferung bis {}', add: 'In den Warenkorb', now: 'Der Shop ist jetzt auf Deutsch', back: 'Zurück zu Deutsch' },
+    es: { name: 'Español', nav: ['Bolsos', 'Maletas', 'Ofertas'], title: 'Bolsa de fin de semana', text: 'Algodón encerado con asas de piel. Cabe bajo el asiento del avión.', by: 'Llega antes del {}', add: 'Añadir a la cesta', now: 'La tienda está ahora en español', back: 'Volver al español' },
+    fr: { name: 'Français', nav: ['Sacs', 'Valises', 'Promotions'], title: 'Sac week-end', text: 'Coton ciré et poignées en cuir. Se glisse sous le siège de l’avion.', by: 'Livré d’ici le {}', add: 'Ajouter au panier', now: 'La boutique est maintenant en français', back: 'Revenir au français' },
+    it: { name: 'Italiano', nav: ['Borse', 'Valigie', 'Offerte'], title: 'Borsa da weekend', text: 'Cotone cerato con manici in pelle. Entra sotto il sedile dell’aereo.', by: 'Consegna entro {}', add: 'Aggiungi al carrello', now: 'Il negozio è ora in italiano', back: 'Torna all’italiano' },
+    'pt-BR': { name: 'Português (Brasil)', nav: ['Bolsas', 'Malas', 'Ofertas'], title: 'Bolsa de fim de semana', text: 'Algodão encerado com alças de couro. Cabe embaixo do assento do avião.', by: 'Chega até {}', add: 'Adicionar ao carrinho', now: 'A loja agora está em português', back: 'Voltar ao português' },
+    ar: { name: 'العربية', nav: ['حقائب', 'حقائب سفر', 'تخفيضات'], title: 'حقيبة نهاية الأسبوع', text: 'قطن مشمّع ومقابض جلدية. تتسع أسفل مقعد الطائرة.', by: 'تصل بحلول {}', add: 'أضف إلى السلة', now: 'المتجر الآن بالعربية', back: 'العودة إلى العربية' },
+    ja: { name: '日本語', nav: ['バッグ', 'スーツケース', 'セール'], title: 'ウィークエンダーバッグ', text: 'ワックスコットンとレザーハンドル。機内の座席下に収まります。', by: '{}までにお届け', add: 'カートに入れる', now: '日本語で表示しています', back: '日本語に戻す' },
+  };
+  const SHOPS = {
+    au: { name: 'Australia', lang: 'en', locale: 'en-AU', cur: 'AUD', price: 189, days: 7 },
+    ca: { name: 'Canada', lang: 'en', locale: 'en-CA', cur: 'CAD', price: 175, days: 7 },
+    de: { name: 'Deutschland', lang: 'de', locale: 'de-DE', cur: 'EUR', price: 119, days: 4 },
+    uk: { name: 'United Kingdom', lang: 'en', locale: 'en-GB', cur: 'GBP', price: 99, days: 3 },
+  };
+  /* Each offer is written in the language of the visitor's browser, never in two at once. */
+  const OFFERS = {
+    uk: { lang: 'en', text: 'You seem to be in the United Kingdom.', more: 'Our UK shop has prices in pounds and delivers in 2 to 3 days.', go: 'Go to the UK shop', stay: 'Stay in the Australian shop', label: 'Suggested shop', here: 'You are in the UK shop' },
+    de: { lang: 'de', text: 'Sie scheinen in Deutschland zu sein.', more: 'Im deutschen Shop sehen Sie Preise in Euro. Lieferung in 3 bis 4 Tagen.', go: 'Zum deutschen Shop', stay: 'Im australischen Shop bleiben', label: 'Vorgeschlagener Shop', here: 'Sie sind jetzt im deutschen Shop' },
+  };
+  const money = (n, s) => new Intl.NumberFormat(s.locale, { style: 'currency', currency: s.cur }).format(n);
+  let shop = 'au', gone = false; // gone: this product is not sold in the shop we are in
+
+  const paint = () => {
+    const s = SHOPS[shop], w = WORDS[s.lang], el = at('shop'); el.lang = s.lang;
+    at('path').textContent = gone ? `${shop}/bags` : `${shop}/weekender-bag`;
+    at('nav').innerHTML = w.nav.map((x) => `<span>${esc(x)}</span>`).join(''); at('now').textContent = `${s.name}, ${s.cur}`;
+    at('body').innerHTML = gone
+      ? `<div class="near"><h1 class="ui-title">Bags</h1><div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>The Weekender bag is not sold in the United Kingdom. These are the closest.</p></div></div><ul class="ui-list ui-list--flush">${[['Overnight bag', 'Waxed cotton, 28 litres', 89], ['Holdall', 'Recycled nylon, 40 litres', 75], ['Cabin case', 'Hard shell, 36 litres', 145]].map(([n, d, p]) => `<li><div class="ui-list__row"><span class="ui-two"><span>${n}</span><small>${d}</small></span><span class="ui-list__end ui-num">${money(p, s)}</span></div></li>`).join('')}</ul></div>`
+      : `<div class="shop__body"><div class="shop__pic"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M40 40V24a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16"/><path d="M20 38h80a8 8 0 0 1 8 7l3 34a7 7 0 0 1-7 8H16a7 7 0 0 1-7-8l3-34a8 8 0 0 1 8-7Z" fill="var(--surface)"/><path d="M12 54h96M34 38v49M86 38v49"/><path d="M52 50h16v9H52z" fill="var(--surface)"/></svg></div><div class="shop__info"><h1 class="ui-title">${esc(w.title)}</h1><p class="shop__price ui-num">${money(s.price, s)}</p><p>${esc(w.text)}</p><p class="ui-small ui-muted">${esc(w.by.replace('{}', new Intl.DateTimeFormat(s.locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(ui.date.addDays(ui.date.today(), s.days))))}</p><button class="ui-btn ui-btn--primary">${esc(w.add)}</button></div></div>`;
+    at('shops').innerHTML = Object.entries(SHOPS).map(([k, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === shop}" data-shop="${k}">${ui.icon('check')}<span lang="${x.lang}">${esc(x.name)}</span><span class="ui-menu__end">${x.cur}</span></button>`).join('');
+  };
+  /** Both answers are final: the offer goes, and it does not come back for the same country. */
+  const answer = () => { at('offer').hidden = true; at('by').focus({ focusVisible: false }); };
+  const move = (to, here, notSold = false) => {
+    const was = shop, wasGone = gone; if (to === was) return; shop = to; gone = notSold; paint(); answer();
+    ui.toast(here ?? { au: 'You are in the Australia shop', ca: 'You are in the Canada shop', ...{ uk: OFFERS.uk.here, de: OFFERS.de.here } }[to], { action: was === 'de' ? 'Zurück zu Deutschland' : `Back to ${SHOPS[was].name}`, ms: 10000, onAction: () => { shop = was; gone = wasGone; paint(); } });
+  };
+  const suggest = (to, more, notSold) => {
+    const o = OFFERS[to], el = at('offer'); el.lang = o.lang; el.setAttribute('aria-label', o.label); el.hidden = false;
+    el.innerHTML = `<div class="offer__text"><p><b>${esc(o.text)}</b></p><p>${esc(more ?? o.more)}</p></div><div class="offer__do"><button class="ui-btn" id="go">${esc(notSold ? 'See bags in the UK shop' : o.go)}</button><button class="ui-btn ui-btn--ghost" id="stay">${esc(o.stay)}</button></div>`;
+    at('go').onclick = () => move(to, o.here, notSold); at('stay').onclick = answer;
+  };
+  at('shops').addEventListener('click', (e) => { const it = e.target.closest('[data-shop]'); if (it) move(it.dataset.shop); });
+
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; shop = 'au'; gone = false; paint();
+    if (s === 'other-language') suggest('de'); else if (s === 'basket') suggest('uk', '1 of the 2 things in your basket is not sold there. It stays in this shop’s basket.'); else if (s === 'not-sold') suggest('uk', 'The Weekender bag is not sold there, but similar bags are.', true); else if (s !== 'stayed') suggest('uk');
+    if (s === 'accepted') at('go').click();
+  }));
+})();
+</script>
+</body>
+</html>

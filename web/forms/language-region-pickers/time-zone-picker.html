@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time zone picker by city</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .sheet { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 340px); justify-content: center; gap: 32px 64px; max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+  .forms { display: grid; gap: 28px; align-content: start; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .try { min-height: 560px; }
+  /* The field: the place, and the time there now */
+  .tz { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--h-lg); padding: 6px 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+  .tz > .ui-icon { color: var(--text-muted); flex: none; } .tz__place { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tz:hover { background: var(--wash-1); }
+  .tz:focus-visible, .tz[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .tz:disabled { background: var(--surface-2); border-color: transparent; color: var(--text-muted); cursor: not-allowed; }
+  .effect { margin: 16px 0 0; } .effect dt { color: var(--text-muted); }
+  /* The list: a text box that is always there, the rows, and one line that explains */
+  #pick { padding: 0; display: flex; flex-direction: column; max-width: calc(100vw - 16px); overflow: hidden; } #pick:not(:popover-open) { display: none; }
+  .head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .head input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; } .head input::placeholder { color: var(--text-muted); opacity: 1; } .head input::-webkit-search-cancel-button { display: none; }
+  #list { max-height: 372px; background: var(--surface-float); } #list .ui-option { min-height: 48px; } #list .ui-option__end { color: var(--text); font-variant-numeric: tabular-nums; }
+  #list [aria-selected="true"] .ui-option__check { visibility: visible; }
+  #list .ui-two > * { white-space: normal; overflow: visible; }
+  .foot { margin: 0; padding: 10px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .foot:empty { display: none; }
+  .back { display: none; }
+  .inline { margin: 0; } .inline .ui-link { padding: 4px 0; margin: -4px 0; } .ui-alert { margin: 0; } .ask { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  @media (max-width: 960px) { .sheet { grid-template-columns: minmax(0, 520px); } }
+  @media (max-width: 640px) {
+    .sheet { padding: 16px 16px 40px; } .try { min-height: 0; }
+    /* A full screen: the keyboard takes the lower half, so the text box stays at the top */
+    #pick[popover] { inset: 0 !important; width: 100vw; min-width: 0 !important; height: 100dvh; max-width: none; max-height: none !important; border-radius: 0; box-shadow: none; }
+    .head { padding: 4px 12px 4px 4px; } .head > .ui-icon { display: none; } .head input { font-size: 16px; } .back { display: inline-flex; } #list { flex: 1; max-height: none; } #list .ui-option { min-height: 56px; padding-inline: 12px; } .foot { order: 1; border-top: 0; border-bottom: 1px solid var(--line); } #list { order: 2; } .foot:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <figure class="try"><figcaption>Try it</figcaption>
+    <div id="trip"></div>
+    <div class="ui-field"><span class="ui-label" id="l-main">Shop time zone</span>
+      <button class="tz" type="button" id="main" data-tz aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-main main" aria-describedby="h-main"></button>
+      <p class="ui-help" id="h-main"></p></div>
+    <dl class="ui-dl effect"><dt>Order 4182 was placed</dt><dd class="ui-num" id="order"></dd></dl>
+  </figure>
+  <div class="forms">
+    <figure><figcaption>Found from this computer</figcaption><div class="ui-field"><span class="ui-label" id="l-auto">Your time zone</span><button class="tz" type="button" id="auto" data-tz aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-auto auto" aria-describedby="h-auto"></button><p class="ui-help" id="h-auto">Taken from this computer</p></div></figure>
+    <figure><figcaption>In a sentence, above a list of times</figcaption><p class="inline">Times are shown in <button class="ui-link" type="button" id="word" data-tz aria-haspopup="dialog" aria-expanded="false"></button> time.</p></figure>
+    <figure><figcaption>Locked</figcaption><div class="ui-field"><span class="ui-label" id="l-off">Payroll time zone</span><button class="tz" type="button" id="off" disabled aria-labelledby="l-off off" aria-describedby="h-off"></button><p class="ui-help" id="h-off">Only the account owner can change this</p></div></figure>
+  </div>
+</main>
+
+<div class="ui-popover" id="pick" popover role="dialog" aria-label="Choose a time zone">
+  <div class="head"><button class="ui-btn ui-btn--ghost ui-btn--icon back" type="button" id="back" aria-label="Back without changing"><i data-ui-icon="arrow-left"></i></button><i data-ui-icon="search"></i><input type="search" id="find" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" autocomplete="off" aria-label="City, country or time zone" placeholder="City, country or time zone"></div>
+  <div class="ui-listbox" id="list" role="listbox" aria-label="Places"></div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), esc = ui.escape;
+  /* city, state when needed | country | zone | other names. Cities people live in, not only those that name a zone. */
+  const PLACES = `Abu Dhabi|AE|Asia/Dubai;Accra|GH|Africa/Accra;Adelaide|AU|Australia/Adelaide;Amsterdam|NL|Europe/Amsterdam;Anchorage, Alaska|US|America/Anchorage;Athens|GR|Europe/Athens;Atlanta, Georgia|US|America/New_York;Auckland|NZ|Pacific/Auckland;Austin, Texas|US|America/Chicago;Baghdad|IQ|Asia/Baghdad;Bangkok|TH|Asia/Bangkok|krung thep;Barcelona|ES|Europe/Madrid;Beijing|CN|Asia/Shanghai|peking;Beirut|LB|Asia/Beirut;Belgrade|RS|Europe/Belgrade;Bengaluru|IN|Asia/Kolkata|bangalore;Berlin|DE|Europe/Berlin;Bogotá|CO|America/Bogota;Boston, Massachusetts|US|America/New_York;Brisbane|AU|Australia/Brisbane;Brussels|BE|Europe/Brussels|bruxelles brussel;Bucharest|RO|Europe/Bucharest;Budapest|HU|Europe/Budapest;Buenos Aires|AR|America/Argentina/Buenos_Aires;Cairo|EG|Africa/Cairo;Calgary, Alberta|CA|America/Edmonton;Canberra|AU|Australia/Sydney;Cape Town|ZA|Africa/Johannesburg;Caracas|VE|America/Caracas;Casablanca|MA|Africa/Casablanca;Chicago, Illinois|US|America/Chicago;Christchurch|NZ|Pacific/Auckland;Cologne|DE|Europe/Berlin|köln koeln;Copenhagen|DK|Europe/Copenhagen|københavn;Dallas, Texas|US|America/Chicago;Darwin|AU|Australia/Darwin;Delhi|IN|Asia/Kolkata|new delhi;Denver, Colorado|US|America/Denver;Detroit, Michigan|US|America/Detroit;Dhaka|BD|Asia/Dhaka;Dubai|AE|Asia/Dubai;Dublin|IE|Europe/Dublin;Edinburgh|GB|Europe/London|scotland;Edmonton, Alberta|CA|America/Edmonton;Frankfurt|DE|Europe/Berlin;Geneva|CH|Europe/Zurich|genève;Glasgow|GB|Europe/London|scotland;Halifax, Nova Scotia|CA|America/Halifax;Hamburg|DE|Europe/Berlin;Hanoi|VN|Asia/Ho_Chi_Minh;Helsinki|FI|Europe/Helsinki;Ho Chi Minh City|VN|Asia/Ho_Chi_Minh|saigon;Hobart|AU|Australia/Hobart|tasmania;Hong Kong|HK|Asia/Hong_Kong;Honolulu, Hawaii|US|Pacific/Honolulu;Houston, Texas|US|America/Chicago;Istanbul|TR|Europe/Istanbul;Jakarta|ID|Asia/Jakarta;Jerusalem|IL|Asia/Jerusalem;Johannesburg|ZA|Africa/Johannesburg;Karachi|PK|Asia/Karachi;Kathmandu|NP|Asia/Kathmandu;Kolkata|IN|Asia/Kolkata|calcutta;Kuala Lumpur|MY|Asia/Kuala_Lumpur;Kuwait City|KW|Asia/Kuwait;Kyiv|UA|Europe/Kyiv|kiev;Lagos|NG|Africa/Lagos;Lima|PE|America/Lima;Lisbon|PT|Europe/Lisbon|lisboa;London|GB|Europe/London|england;London, Ontario|CA|America/Toronto;Los Angeles, California|US|America/Los_Angeles;Luxembourg|LU|Europe/Luxembourg;Madrid|ES|Europe/Madrid;Manchester|GB|Europe/London|england;Manila|PH|Asia/Manila;Marseille|FR|Europe/Paris;Melbourne|AU|Australia/Melbourne|victoria;Mexico City|MX|America/Mexico_City;Miami, Florida|US|America/New_York;Milan|IT|Europe/Rome|milano;Montréal, Quebec|CA|America/Toronto;Mumbai|IN|Asia/Kolkata|bombay;Munich|DE|Europe/Berlin|münchen muenchen;Nairobi|KE|Africa/Nairobi;New York, New York|US|America/New_York|nyc;Osaka|JP|Asia/Tokyo;Oslo|NO|Europe/Oslo;Ottawa, Ontario|CA|America/Toronto;Paris|FR|Europe/Paris;Perth|AU|Australia/Perth;Phoenix, Arizona|US|America/Phoenix;Portland, Maine|US|America/New_York;Portland, Oregon|US|America/Los_Angeles;Prague|CZ|Europe/Prague|praha;Reykjavík|IS|Atlantic/Reykjavik;Riga|LV|Europe/Riga;Riyadh|SA|Asia/Riyadh;Rome|IT|Europe/Rome|roma;San Francisco, California|US|America/Los_Angeles;Santiago|CL|America/Santiago;São Paulo|BR|America/Sao_Paulo;Seattle, Washington|US|America/Los_Angeles;Seoul|KR|Asia/Seoul;Shanghai|CN|Asia/Shanghai;Singapore|SG|Asia/Singapore;Sofia|BG|Europe/Sofia;St. John’s, Newfoundland|CA|America/St_Johns;Stockholm|SE|Europe/Stockholm;Suva|FJ|Pacific/Fiji;Sydney|AU|Australia/Sydney|new south wales nsw;Taipei|TW|Asia/Taipei;Tallinn|EE|Europe/Tallinn;Tel Aviv|IL|Asia/Jerusalem;Tokyo|JP|Asia/Tokyo;Toronto, Ontario|CA|America/Toronto;Vancouver, British Columbia|CA|America/Vancouver;Vienna|AT|Europe/Vienna|wien;Vilnius|LT|Europe/Vilnius;Warsaw|PL|Europe/Warsaw|warszawa;Washington, D.C.|US|America/New_York|dc;Wellington|NZ|Pacific/Auckland;Zurich|CH|Europe/Zurich|zürich`;
+  /* Short names people type. Some mean two places: that is why the answer is always a city. */
+  const SHORT = { 'America/New_York': 'est edt et', 'America/Toronto': 'est edt et', 'America/Detroit': 'est edt et', 'America/Chicago': 'cst cdt ct', 'America/Denver': 'mst mdt mt', 'America/Edmonton': 'mst mdt mt', 'America/Phoenix': 'mst', 'America/Los_Angeles': 'pst pdt pt', 'America/Halifax': 'ast adt', 'Europe/London': 'gmt bst', 'Europe/Dublin': 'gmt ist', 'Europe/Lisbon': 'wet west', 'Asia/Shanghai': 'cst', 'Asia/Taipei': 'cst', 'Asia/Kolkata': 'ist', 'Asia/Jerusalem': 'ist idt', 'Asia/Tokyo': 'jst', 'Asia/Seoul': 'kst', 'Asia/Singapore': 'sgt', 'Asia/Hong_Kong': 'hkt', 'Australia/Melbourne': 'aest aedt', 'Australia/Sydney': 'aest aedt', 'Australia/Hobart': 'aest aedt', 'Australia/Brisbane': 'aest', 'Australia/Adelaide': 'acst acdt', 'Australia/Darwin': 'acst', 'Australia/Perth': 'awst', 'Pacific/Auckland': 'nzst nzdt', 'Africa/Johannesburg': 'sast' };
+  const CET = 'Amsterdam Belgrade Berlin Brussels Budapest Copenhagen Luxembourg Madrid Oslo Paris Prague Rome Stockholm Vienna Warsaw Zurich'.split(' '), EET = 'Athens Bucharest Helsinki Kyiv Riga Sofia Tallinn Vilnius'.split(' ');
+  const land = new Intl.DisplayNames(['en'], { type: 'region' });
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  /* The demo's clock starts at 2:14 pm in Melbourne on 28 December 2026 and runs on from there. */
+  const START = Date.UTC(2026, 11, 28, 3, 14), now = () => START + performance.now();
+  const fmt = {}, part = (zone, o, t = now()) => (fmt[zone + JSON.stringify(o)] ??= new Intl.DateTimeFormat('en-AU', { timeZone: zone, ...o })).format(t);
+  const clock = (zone, t) => part(zone, { hour: 'numeric', minute: '2-digit', hour12: true }, t), day = (zone, t) => part(zone, { weekday: 'short' }, t);
+  const minutes = (zone, t = now()) => { const p = (fmt[`m${zone}`] ??= new Intl.DateTimeFormat('en-CA', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })).formatToParts(t).reduce((a, x) => ({ ...a, [x.type]: +x.value }), {}); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(t / 6e4) * 6e4) / 6e4); };
+  const offset = (m) => (m ? `GMT${m < 0 ? '−' : '+'}${Math.floor(Math.abs(m) / 60)}${m % 60 ? `:${String(Math.abs(m) % 60).padStart(2, '0')}` : ''}` : 'GMT');
+  /** The next time the clocks change there within a year: a warning nobody should have to look up. */
+  const change = (zone) => { const base = minutes(zone); let a = now(); for (let d = 1; d <= 366; d++) { const b = now() + d * 864e5, m = minutes(zone, b); if (m !== base) { let hi = b; a = b - 864e5; while (hi - a > 6e4) { const mid = (a + hi) / 2; if (minutes(zone, mid) === base) a = mid; else hi = mid; } const by = Math.abs(m - base); return `Clocks go ${m > base ? 'forward' : 'back'} ${by === 60 ? '1 hour' : `${by} minutes`} on ${part(zone, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, hi)}`; } } return 'No clock changes in the next 12 months'; };
+
+  const ALL = PLACES.split(';').map((s, id) => {
+    const [city, cc, zone, also = ''] = s.split('|'), country = land.of(cc), key = zone.split('/').pop(), m = minutes(zone);
+    const name = part(zone, { timeZoneName: 'longGeneric' }).replace(/^.*?, /, '');
+    return { id, city, country, zone, name, m, full: city === country || city === 'Luxembourg' ? city : `${city}, ${country}`, short: `${SHORT[zone] ?? ''}${zone.startsWith('Europe') && CET.includes(key) ? ' cet cest' : ''}${zone.startsWith('Europe') && EET.includes(key) ? ' eet eest' : ''}`.trim().split(' '), also: fold(also), alsoShow: also,
+      words: fold(`${city} ${country} ${also} ${{ US: 'usa united states america', GB: 'uk britain', AE: 'uae emirates', NL: 'holland' }[cc] ?? ''} ${name}`) };
+  }).sort((a, b) => a.city.localeCompare(b.city, 'en'));
+  const place = (text) => ALL.find((p) => p.full.startsWith(text));
+
+  /* ---------- Search: a city first, then a country, a time zone, a short name, an offset, or the time it is there now ---------- */
+  const find = (text) => {
+    const q = fold(text.trim()).replace(/[,.]+/g, ' ').replace(/\s+/g, ' '); let m;
+    if ((m = /^(?:gmt|utc)?\s*([+\-−])\s*(\d{1,2})(?::?([0-5]\d))?$/.exec(q))) { const want = (m[1] === '+' ? 1 : -1) * (m[2] * 60 + +(m[3] ?? 0)); return { plain: true, rows: ALL.filter((p) => p.m === want), foot: `Places that are ${offset(want)} today. This can change when clocks do.` }; }
+    if ((m = /^(\d{1,2})(?::([0-5]\d))?\s*([ap])\.?\s*m?$/.exec(q)) && +m[1] >= 1 && +m[1] <= 12) { const h = (m[1] % 12) + (m[3] === 'p' ? 12 : 0); const rows = ALL.filter((p) => { const t = new Date(now() + p.m * 6e4); return t.getUTCHours() === h && (m[2] === undefined || Math.abs(t.getUTCMinutes() - m[2]) <= 5); }); return { plain: true, rows, foot: rows.length ? `Places where it is about ${m[1]}${m[2] ? `:${m[2]}` : ''} ${m[3]}m now` : '' }; }
+    const short = ALL.filter((p) => p.short.includes(q));
+    const want = q.split(' ').filter((w) => w !== 'time'), score = (p) => { const c = fold(p.city); if (c === q) return 0; if (c.startsWith(q)) return 1; if (p.also.split(' ').some((a) => a.startsWith(q)) || p.also.startsWith(q)) return 2; if (fold(p.country).startsWith(q)) return 3; return want.length && want.every((w) => ` ${p.words.replace(/[,.]/g, ' ')}`.includes(` ${w}`)) ? 4 : 9; };
+    const rows = ALL.map((p) => [short.includes(p) ? 1.5 : score(p), p]).filter(([n]) => n < 9).sort((a, b) => a[0] - b[0]).map(([, p]) => p);
+    return { rows, foot: short.length && new Set(short.map((p) => p.m)).size > 1 ? `${q.toUpperCase()} is the short name of more than one time zone. Check the clock beside the city.` : '' };
+  };
+
+  /* ---------- The list ---------- */
+  const pick = at('pick'), input = at('find'), list = at('list');
+  let chosen = { main: place('Melbourne'), auto: place('Melbourne'), word: place('Melbourne'), off: place('Melbourne') }, by = null;
+  const when = (p) => { const home = chosen[by?.id ?? 'main'].zone; return `${day(p.zone) !== day(home) ? `${day(p.zone)} ` : ''}${clock(p.zone)}`; };
+  const row = (p, q = '') => { const alias = q && p.also && !fold(p.city).includes(fold(q)) && p.also.split(' ').some((a) => a.startsWith(fold(q))) ? ` (${p.alsoShow.split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')})` : ''; return `<div class="ui-option" role="option" data-id="${p.id}" aria-selected="${p === chosen[by?.id ?? 'main']}"><span class="ui-two"><span>${ui.mark(p.full, q)}${esc(alias)}</span><small>${esc(p.name)}, ${offset(p.m)}</small></span><span class="ui-option__end"><span data-clock="${p.id}">${when(p)}</span>${ui.icon('check', 'sm').replace('class="', 'class="ui-option__check ')}</span></div>`; };
+  const nav = ui.listbox(input, list, { first: true, pick: (o) => take(ALL.find((p) => p.id === +o.dataset.id)) });
+  const draw = () => {
+    const q = input.value.trim(); let foot = 'You can also type the time it is there now, such as 4 am.';
+    if (!q) {
+      const now1 = chosen[by?.id ?? 'main'], mine = [...new Set([now1, place('Melbourne')])], team = ['Berlin', 'Singapore', 'Toronto'].map(place).filter((p) => !mine.includes(p));
+      list.innerHTML = `<div class="ui-listbox__label">${mine.length > 1 ? 'Now, and this computer' : 'This computer'}</div>${mine.map((p) => row(p)).join('')}<div class="ui-listbox__label">Used by your team</div>${team.map((p) => row(p)).join('')}<div class="ui-listbox__label">All cities, A to Z</div>${ALL.map((p) => row(p)).join('')}`;
+    } else {
+      const r = find(q); foot = r.foot;
+      list.innerHTML = r.rows.map((p) => row(p, r.plain ? '' : q)).join('') || `<p class="ui-listbox__none">No match for “${esc(q)}”. Try the nearest large city, or the country.</p>`;
+      clearTimeout(draw.t); draw.t = setTimeout(() => ui.say(r.rows.length === 1 ? '1 place' : `${r.rows.length} places`), 500);
+    }
+    at('foot').textContent = foot; list.scrollTop = 0; nav.refresh(); if (!q) nav.set(null);
+  };
+  input.addEventListener('input', draw);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); e.stopPropagation(); input.value = ''; draw(); } });
+  const open = (from, focus = true, q = '') => { by = from; input.value = q; draw(); pick.style.width = matchMedia('(max-width: 640px)').matches ? '' : `${Math.max(from.classList.contains('tz') ? from.offsetWidth : 0, 340)}px`; ui.show(pick, from); if (focus) input.focus(); };
+  let shutAt = 0; pick.addEventListener('toggle', (e) => { if (e.newState === 'closed') { shutAt = performance.now(); by?.setAttribute('aria-expanded', false); if (pick.contains(document.activeElement) || document.activeElement === document.body) by?.focus(); } });
+  let was = null; document.addEventListener('pointerdown', () => { was = pick.matches(':popover-open') ? by : null; }, true);
+  document.querySelectorAll('[data-tz]').forEach((b) => { b.addEventListener('click', (e) => { if (e.detail && was === b) { was = null; ui.hide(pick); return; } ui.hide(pick); open(b); }); b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(b); } }); });
+  at('back').addEventListener('click', () => { ui.hide(pick); by?.focus(); });
+
+  /* ---------- Choosing ---------- */
+  const face = (p) => `${ui.icon('globe')}<span class="tz__place">${esc(p.full)}</span><span class="ui-num" data-clock="${p.id}" data-plain>${clock(p.zone)}</span>${ui.icon('chevron-down', 'sm')}`;
+  const paint = () => {
+    for (const id of ['main', 'auto', 'off']) at(id).innerHTML = face(chosen[id]); at('off').lastElementChild.outerHTML = ui.icon('lock', 'sm');
+    at('word').textContent = chosen.word.city.split(',')[0];
+    at('h-main').textContent = `${chosen.main.name}, ${offset(chosen.main.m)}. ${change(chosen.main.zone)}.`;
+    at('h-auto').textContent = chosen.auto === place('Melbourne') ? 'Taken from this computer' : 'Chosen by you. This computer is in Melbourne.';
+    at('order').textContent = part(chosen.main.zone, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }, START - 47 * 6e4).replace(',', '').replace(/ at /, ', ');
+  };
+  const take = (p, from = by) => {
+    const id = from.id, old = chosen[id]; ui.hide(pick); if (id === 'main') at('trip').innerHTML = ''; if (p === old) return;
+    chosen = { ...chosen, [id]: p }; paint(); from.focus();
+    ui.toast(`${{ main: 'The shop', auto: 'Your account', word: 'This page' }[id]} now uses ${p.city.split(',')[0]} time`, { action: 'Undo', onAction: () => { chosen = { ...chosen, [id]: old }; paint(); at(id).focus(); } });
+  };
+  /* Once a minute only the clocks are written again: rows, focus and what was typed stay as they are. */
+  let shown = Math.floor(now() / 6e4); setInterval(() => { const m = Math.floor(now() / 6e4); if (m === shown) return; shown = m; document.querySelectorAll('[data-clock]').forEach((el) => { const p = ALL.find((x) => x.id === +el.dataset.clock); el.textContent = 'plain' in el.dataset ? clock(p.zone) : when(p); }); }, 1000);
+
+  /* ---------- States ---------- */
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; paint();
+    if (s === 'travelling') {
+      const there = place('Singapore');
+      at('trip').innerHTML = `<div class="ui-alert ui-alert--info" style="margin-bottom:20px">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">This computer is now on Singapore time</p><p>It is ${clock(there.zone)} there and ${clock(chosen.main.zone)} in Melbourne. The shop stays on Melbourne time unless you change it.</p><div class="ask"><button class="ui-btn ui-btn--sm" id="keep">Keep Melbourne</button><button class="ui-btn ui-btn--sm" id="move">Change to Singapore</button></div></div></div>`;
+      at('keep').onclick = () => { at('trip').innerHTML = ''; at('main').focus(); }; at('move').onclick = () => take(there, at('main')); return;
+    }
+    if (s === 'closed') return;
+    requestAnimationFrame(() => open(at('main'), false, { search: 'lon', 'short-name': 'CST', 'by-the-clock': '4 am', 'no-match': 'Bendigo' }[s] ?? ''));
+  }));
+})();
+</script>
+</body>
+</html>

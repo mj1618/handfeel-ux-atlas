@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .sheet { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 280px); justify-content: center; gap: 32px 56px; max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+  .forms { display: grid; gap: 26px; align-content: start; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  /* The shop page the picker belongs to: small, only so that a change can be seen */
+  .shop { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .shop__url { padding: 7px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; direction: ltr; overflow-wrap: anywhere; }
+  .shop__url b { color: var(--text); font-weight: var(--fw-medium); }
+  .shop__bar { display: flex; align-items: center; gap: 8px 20px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+  .shop__bar > b { white-space: nowrap; } .shop__bar nav { display: flex; gap: 16px; color: var(--text-muted); min-width: 0; } .shop__end { display: flex; margin-inline-start: auto; min-width: 0; }
+  .shop__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: center; padding: 24px; }
+  .shop__pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .shop__pic svg { width: 62%; }
+  .shop__info { display: grid; gap: 8px; justify-items: start; min-width: 0; } .shop__info > * { margin: 0; } .shop__price { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .shop__info .ui-btn { margin-top: 8px; }
+  [dir="rtl"] .shop__bar { padding: 10px 20px 10px 12px; }
+  @media (max-width: 640px) { .shop__bar nav { display: none; } .shop__bar { padding-inline-start: 16px; } .shop__body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; } .shop__pic { aspect-ratio: 16 / 9; } .shop__pic svg { width: auto; height: 78%; } .shop__info .ui-btn { width: 100%; } }
+  .ui-menu .ui-menu__item { text-align: start; } .ui-menu .ui-menu__item > .ui-menu__end { margin-left: 0; margin-inline-start: auto; }
+  #langs { min-width: 220px; } #langs30 { width: 300px; }
+  /* Said in the page, in the language that was just asked for */
+  .shop .ui-alert { margin: 16px 16px 0; }
+  @media (max-width: 960px) { .sheet { grid-template-columns: minmax(0, 620px); } .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .sheet { padding: 16px 16px 40px; } .forms { grid-template-columns: minmax(0, 1fr); } #langs30[popover] { width: 100vw; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <figure><figcaption>In the top bar</figcaption>
+    <article class="shop" id="shop">
+      <div class="shop__url">harrow.example/<b id="path">en</b>/weekender-bag</div>
+      <header class="shop__bar"><b>Harrow Goods</b><nav id="nav" aria-label="Shop"></nav>
+        <div class="shop__end"><button class="ui-btn ui-btn--ghost" id="by" data-ui-menu="langs" data-ui-align="end"><i data-ui-icon="globe"></i><span class="ui-sr" id="word">Language:</span><span id="now"></span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+      <div id="note" role="status"></div>
+      <div class="shop__body" id="body"><div class="shop__pic"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M40 40V24a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16"/><path d="M20 38h80a8 8 0 0 1 8 7l3 34a7 7 0 0 1-7 8H16a7 7 0 0 1-7-8l3-34a8 8 0 0 1 8-7Z" fill="var(--surface)"/><path d="M12 54h96M34 38v49M86 38v49"/><path d="M52 50h16v9H52z" fill="var(--surface)"/></svg></div>
+        <div class="shop__info"><h1 class="ui-title" id="title"></h1><p class="shop__price ui-num" id="price"></p><p id="text"></p><p class="ui-small ui-muted" id="when"></p><button class="ui-btn ui-btn--primary" id="add"></button></div></div>
+    </article>
+  </figure>
+  <div class="forms">
+    <figure><figcaption>Short on space: the code</figcaption><button class="ui-btn" id="code-by" data-ui-menu="codes" aria-label="EN, language: English"><span id="code">EN</span><i data-ui-icon="chevron-down sm"></i></button></figure>
+    <figure><figcaption>Two languages: one link to the other</figcaption><a class="ui-btn ui-btn--link" id="other" href="#fr" lang="fr" hreflang="fr">Français</a></figure>
+    <figure><figcaption>More than ten: with search</figcaption><button class="ui-btn" id="many-by" data-ui-menu="langs30"><i data-ui-icon="globe"></i><span id="many-now">English</span><i data-ui-icon="chevron-down sm"></i></button></figure>
+    <figure><figcaption>In the footer or a settings form</figcaption><div class="ui-field"><label class="ui-label" for="foot">Language</label><span class="ui-select"><select id="foot"></select></span></div></figure>
+  </div>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="langs" popover aria-label="Language"></div>
+<div class="ui-menu ui-menu--sheet" id="codes" popover aria-label="Language"></div>
+<div class="ui-menu ui-menu--sheet" id="langs30" popover aria-label="Language"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a language" aria-label="Find a language"></label><div role="menu" aria-label="Languages" id="rows30"></div><p class="ui-menu__none" hidden>We do not have that language yet</p></div>
+
+<script>
+(() => {
+  'use strict';
+  const at = (id) => document.getElementById(id), esc = ui.escape;
+  /* The shop's words. One entry per language; `back` is what someone reads who wants this language again. */
+  const WORDS = {
+    en: { name: 'English', nav: ['Bags', 'Luggage', 'Sale'], title: 'Weekender bag', text: 'Waxed cotton with leather handles. Fits under an aeroplane seat.', by: 'Arrives by {}', add: 'Add to basket', now: 'The shop is now in English', back: 'Back to English' },
+    de: { name: 'Deutsch', nav: ['Taschen', 'Koffer', 'Angebote'], title: 'Reisetasche Weekender', text: 'Gewachste Baumwolle mit Ledergriffen. Passt unter den Flugzeugsitz.', by: 'Lieferung bis {}', add: 'In den Warenkorb', now: 'Der Shop ist jetzt auf Deutsch', back: 'Zurück zu Deutsch' },
+    es: { name: 'Español', nav: ['Bolsos', 'Maletas', 'Ofertas'], title: 'Bolsa de fin de semana', text: 'Algodón encerado con asas de piel. Cabe bajo el asiento del avión.', by: 'Llega antes del {}', add: 'Añadir a la cesta', now: 'La tienda está ahora en español', back: 'Volver al español' },
+    fr: { name: 'Français', nav: ['Sacs', 'Valises', 'Promotions'], title: 'Sac week-end', text: 'Coton ciré et poignées en cuir. Se glisse sous le siège de l’avion.', by: 'Livré d’ici le {}', add: 'Ajouter au panier', now: 'La boutique est maintenant en français', back: 'Revenir au français' },
+    it: { name: 'Italiano', nav: ['Borse', 'Valigie', 'Offerte'], title: 'Borsa da weekend', text: 'Cotone cerato con manici in pelle. Entra sotto il sedile dell’aereo.', by: 'Consegna entro {}', add: 'Aggiungi al carrello', now: 'Il negozio è ora in italiano', back: 'Torna all’italiano' },
+    'pt-BR': { name: 'Português (Brasil)', nav: ['Bolsas', 'Malas', 'Ofertas'], title: 'Bolsa de fim de semana', text: 'Algodão encerado com alças de couro. Cabe embaixo do assento do avião.', by: 'Chega até {}', add: 'Adicionar ao carrinho', now: 'A loja agora está em português', back: 'Voltar ao português' },
+    ar: { name: 'العربية', nav: ['حقائب', 'حقائب سفر', 'تخفيضات'], title: 'حقيبة نهاية الأسبوع', text: 'قطن مشمّع ومقابض جلدية. تتسع أسفل مقعد الطائرة.', by: 'تصل بحلول {}', add: 'أضف إلى السلة', now: 'المتجر الآن بالعربية', back: 'العودة إلى العربية' },
+    ja: { name: '日本語', nav: ['バッグ', 'スーツケース', 'セール'], title: 'ウィークエンダーバッグ', text: 'ワックスコットンとレザーハンドル。機内の座席下に収まります。', by: '{}までにお届け', add: 'カートに入れる', now: '日本語で表示しています', back: '日本語に戻す' },
+  };
+  /* Latin names by alphabet, then the other scripts. The order never depends on the language that is on. */
+  const ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt-BR', 'ar', 'ja'];
+  const dirOf = (l) => (l === 'ar' ? 'rtl' : 'ltr'), arrives = ui.date.addDays(ui.date.today(), 7);
+  const dateIn = (l) => new Intl.DateTimeFormat(l === 'ar' ? 'ar-u-nu-latn' : l === 'en' ? 'en-AU' : l, { weekday: 'long', day: 'numeric', month: 'long' }).format(arrives);
+  const priceIn = (l) => new Intl.NumberFormat(l === 'ar' ? 'ar-u-nu-latn' : l === 'en' ? 'en-AU' : l, { style: 'currency', currency: 'AUD' }).format(189);
+  const item = (l, name, on, end = '', words = '') => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-lang="${l}"${words ? ` data-words="${esc(words)}"` : ''}>${ui.icon('check')}<span lang="${l}">${esc(name)}</span>${end ? `<span class="ui-menu__end">${esc(end)}</span>` : ''}</button>`;
+  const SAY = { de: 'Sprache:', en: 'Language:', es: 'Idioma:', fr: 'Langue :', it: 'Lingua:', 'pt-BR': 'Idioma:', ar: 'اللغة:', ja: '言語:' };
+  let lang = 'en', offline = false;
+
+  /** Everything on the page in language l. `part` is a page that has no translation: the frame changes, the text stays English and a line says so. */
+  const paint = (l, part) => {
+    const w = WORDS[l], c = WORDS[part ? 'en' : l], shop = at('shop');
+    lang = l; shop.lang = l; shop.dir = dirOf(l); at('langs').dir = dirOf(l); at('body').lang = part ? 'en' : l; at('body').dir = dirOf(part ? 'en' : l);
+    at('path').textContent = l.toLowerCase(); at('now').textContent = w.name; at('word').textContent = SAY[l];
+    at('nav').innerHTML = w.nav.map((x) => `<span>${esc(x)}</span>`).join('');
+    at('title').textContent = c.title; at('text').textContent = c.text; at('add').textContent = c.add; at('price').textContent = priceIn(part ? 'en' : l); at('price').dir = l === 'ar' ? 'ltr' : '';
+    at('when').textContent = c.by.replace('{}', dateIn(part ? 'en' : l));
+    at('langs').innerHTML = ORDER.map((x) => item(x, WORDS[x].name, x === l)).join('');
+    at('note').innerHTML = part ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>Questa pagina non è ancora in italiano. La vedi in inglese.</p></div></div>` : '';
+  };
+  /** Asked for by the person: the same page, the same place, and a way back in the words they could read a moment ago. */
+  const change = (l, part) => {
+    const was = lang; if (l === was) return;
+    if (offline) {
+      at('note').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p><span lang="${l}">${esc(WORDS[l].name)}</span> did not load. The page is still in ${esc(WORDS[was].name)}.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
+      at('langs').innerHTML = ORDER.map((x) => item(x, WORDS[x].name, x === was)).join('');
+      at('again').onclick = () => { offline = false; change(l); at('by').focus(); }; return;
+    }
+    paint(l, part); at('by').focus({ focusVisible: false });
+    const t = ui.toast(WORDS[l].now, { action: WORDS[was].back, onAction: () => paint(was), ms: 10000 }), b = t.querySelector('button');
+    t.lang = l; if (b) { b.lang = was; b.dir = 'auto'; }
+  };
+  at('langs').addEventListener('click', (e) => { const it = e.target.closest('[data-lang]'); if (it) change(it.dataset.lang, ui.state === 'not-translated' && it.dataset.lang === 'it'); });
+
+  /* ---------- The other forms ---------- */
+  const THIRTY = 'id:Bahasa Indonesia,ms:Bahasa Melayu,ca:Català,cs:Čeština,da:Dansk,de:Deutsch,et:Eesti,en:English,es:Español,fr:Français,hr:Hrvatski,it:Italiano,lt:Lietuvių,hu:Magyar,nl:Nederlands,nb:Norsk bokmål,pl:Polski,pt-BR:Português (Brasil),pt-PT:Português (Portugal),ro:Română,sk:Slovenčina,fi:Suomi,sv:Svenska,vi:Tiếng Việt,tr:Türkçe,el:Ελληνικά,uk:Українська,he:עברית,ar:العربية,hi:हिन्दी,th:ไทย,ko:한국어,ja:日本語,zh-Hans:简体中文,zh-Hant:繁體中文'.split(',').map((x) => [x.slice(0, x.indexOf(':')), x.slice(x.indexOf(':') + 1)]);
+  const english = new Intl.DisplayNames('en', { type: 'language' });
+  at('rows30').innerHTML = THIRTY.map(([l, n]) => { const e = english.of(l).replace(/ \(.*/, ''); return item(l, n, l === 'en', n.startsWith(e) ? '' : { 'zh-Hans': 'Simplified Chinese', 'zh-Hant': 'Traditional Chinese', nb: 'Norwegian' }[l] ?? e, `${english.of(l)} ${l}`); }).join('');
+  at('rows30').addEventListener('click', (e) => { const it = e.target.closest('[data-lang]'); if (it) at('many-now').textContent = THIRTY.find(([l]) => l === it.dataset.lang)[1]; });
+  at('codes').innerHTML = ORDER.slice(0, 4).map((l) => item(l, WORDS[l].name, l === 'en', l.toUpperCase())).join('');
+  at('codes').addEventListener('click', (e) => { const it = e.target.closest('[data-lang]'); if (!it) return; const l = it.dataset.lang; at('code').textContent = l.toUpperCase(); at('code-by').setAttribute('aria-label', `${l.toUpperCase()}, language: ${WORDS[l].name}`); });
+  at('other').addEventListener('click', (e) => { e.preventDefault(); const o = e.currentTarget, to = o.lang === 'fr' ? 'en' : 'fr'; o.lang = o.hreflang = to; o.href = `#${to}`; o.textContent = WORDS[to].name; });
+  at('foot').innerHTML = ORDER.map((l) => `<option lang="${l}" value="${l}"${l === 'en' ? ' selected' : ''}>${esc(WORDS[l].name)}</option>`).join('');
+
+  /* ---------- States ---------- */
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; offline = s === 'failed'; paint('en');
+    if (s === 'switched') change('de'); else if (s === 'right-to-left') change('ar'); else if (s === 'not-translated') change('it', true); else if (s === 'failed') change('fr');
+    else requestAnimationFrame(() => {
+      const many = s === 'many' || s === 'no-match', by = at(many ? 'many-by' : 'by'), menu = at(many ? 'langs30' : 'langs');
+      if (s === 'closed') return; by.scrollIntoView({ block: 'nearest' }); ui.show(menu, by, { align: many ? 'start' : 'end' });
+      if (s === 'no-match') { const i = menu.querySelector('input'); i.value = 'Klingon'; i.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+  }));
+})();
+</script>
+</body>
+</html>

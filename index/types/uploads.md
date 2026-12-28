@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If A form needs one file, or two or three: **File upload button** (`file-upload-button`). It takes one line and works the same everywhere.
+- If a form needs one file, or two or three: **File upload button** (`file-upload-button`). It takes one line and works the same everywhere.
 - If people add several files to one record: **Dropzone with file list** (`dropzone-with-file-list`). They can drop them together, and each file reports for itself.
 - If you need specific papers and somebody checks them: **Document checklist** (`document-checklist`). It shows what is missing and sends back only the wrong one.
 - If you need a set of pictures in a fixed shape: **Image slots with crop** (`image-slots-with-crop`). Every place says which picture belongs there.

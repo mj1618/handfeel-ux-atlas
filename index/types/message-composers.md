@@ -11,11 +11,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people chat: short messages, quick answers: **Auto-growing chat input** (`line-that-grows`). One line and Enter. Build this first; mentions, files and drafts are part of it.
 - If people write new emails while looking at an order, deal or customer: **Email compose window** (`email-compose-window`). The page behind stays readable, and an email needs To, Subject and room.
-- If A team answers customers together: **Reply and internal note composer** (`reply-or-note`). Colleagues talk inside the case, and four signs say who will read it.
+- If a team answers customers together: **Reply and internal note composer** (`reply-or-note`). Colleagues talk inside the case, and four signs say who will read it.
 - If the same questions come in every day: **Saved replies** (`ready-texts`). Three keys give a checked answer. Add it to any other option here.
 - If answers follow from your records, and there are too many to write: **AI-drafted reply** (`draft-to-check`). Reading takes less than writing. Only with sources shown and a person who sends.
 - If customers are in other time zones, or mistakes are seen right after sending: **Send later and undo send** (`when-and-how`). It changes only the Send button. Undo alone is worth it for every email.
-- If A wrong date or amount in a reply costs money: **Reply with pre-send checks** (`checks-before-you-send`). It compares the text with the order while you write. A newer idea: try it on real replies first.
+- If a wrong date or amount in a reply costs money: **Reply with pre-send checks** (`checks-before-you-send`). It compares the text with the order while you write. A newer idea: try it on real replies first.
 
 ## Compare
 

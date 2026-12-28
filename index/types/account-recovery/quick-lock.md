@@ -93,8 +93,8 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 ## Tested by agents, not by people
 
 - Feel: The fastest of the five. Four digits and the half-done refund is there again.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.8 of 7
-- Easy: No Enter and no button after the last digit; Colleagues switch without closing each other's work; A forgotten PIN has its own way out from the start
-- Hard: Only fits a screen that several people share; Somebody who forgot both PIN and password has to go through the email
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6.4 of 7
+- Easy: No Enter after the last digit; Colleagues switch without closing each other's work; A forgotten PIN has its own way out
+- Hard: Only fits a screen that several people share; Forgetting PIN and password means the reset by email
 - Still open: Forgot your password? opens the reset demo of the online shop, not one for staff
 - Verdict: ship

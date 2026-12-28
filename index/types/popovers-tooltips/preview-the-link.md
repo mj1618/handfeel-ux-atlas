@@ -88,8 +88,8 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 
 ## Tested by agents, not by people
 
-- Feel: You keep reading and the figure comes to you. Nothing tells you that it will.
-- Reached 8 of 10 goals, 0.9 presses on average, ease 5.5 of 7
+- Feel: You keep reading and the figures come to you. Nothing tells you that they will.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.7 of 7
 - Easy: 3 facts without a press and without leaving the text; No access and deleted are said in the card, before anybody opens a dead page
 - Hard: The card covers the lines below the link; On a phone it is one tap more before the record
 - Verdict: ship

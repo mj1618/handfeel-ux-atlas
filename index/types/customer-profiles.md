@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people answer messages or calls and must not leave them to look things up: **Customer context panel** (`customer-context-panel`). It finds the customer by itself and puts facts into the reply.
 - If somebody noticed that two contacts are the same person: **Merge duplicate contacts** (`merge-duplicate-contacts`). They choose between the values that differ and see the result first.
 - If an import or years of web orders left dozens of duplicates: **Duplicate review list** (`duplicate-review-list`). Certain pairs go in one press, and doubtful ones take one press each.
-- If A sale depends on several people in one company: **Relationship map** (`relationship-map`). It shows who approves, who pays, and whom nobody has spoken to.
+- If a sale depends on several people in one company: **Relationship map** (`relationship-map`). It shows who approves, who pays, and whom nobody has spoken to.
 - If wrong addresses and old numbers keep costing you deliveries or payments: **Customer details to confirm** (`details-to-confirm`). It brings up the few old details that matter while the customer is there.
 
 ## Compare

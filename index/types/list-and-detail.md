@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people compare rows in a wide table and open only a few: **Table with side peek** (`peek-from-a-table`). The table keeps its columns, and the panel is there only while it is needed.
 - If items live in folders or queues and get moved between them: **Three-pane layout** (`three-panes`). Folders stay in sight with their counts, so moving and switching take one step.
 - If people work here all day and need another split for each job: **Resizable split panes** (`dividers-you-can-move`). They can give half the window to the calendar now and to the list later.
-- If A call or a half-written reply has to go on while people look things up: **Docked windows** (`docked-side-work`). The window stays open on every page, and nothing written is lost.
+- If a call or a half-written reply has to go on while people look things up: **Docked windows** (`docked-side-work`). The window stays open on every page, and nothing written is lost.
 - If you are not sure: **Master-detail** (`two-panes`). It is the best known, works from 720 px, and turns into two plain screens on a phone.
 
 ## Compare

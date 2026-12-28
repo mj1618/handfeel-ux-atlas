@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - On a computer the cursor stands in Customer when the page opens. On a phone it does not, because the keyboard would cover the form
 - The count, "2 fields to fix", goes down as each one is put right
 - A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
+- Words in the price stay as they were typed and are marked "Numbers only". They never turn into 0.00
 
 ## States
 

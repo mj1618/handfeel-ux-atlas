@@ -53,10 +53,11 @@ Rebuild it with the product's own components.
 - Left, Right, Home, End: move along the toolbar, and the label moves with it
 - Escape: hide the label, focus stays
 - Enter or Space: do it, the label goes away
+- The shortcut in a label works from anywhere on the page
 
 ## On a phone
 
-There is no hover. Print the name under the icon, or use a button with a word. Holding an icon for 500 ms may show the name as an extra, and letting go then does not press it. A tap on a disabled button shows the reason. Long names wrap to two lines instead of being cut off.
+There is no hover, and a tap acts at once. So print the name under the icon, or use a button with a word. As an extra, holding an icon or a cut-off name for 500 ms shows the label; letting go then does not press it, and the label stays 1.5 seconds. A tap on a disabled button shows the reason. Shortcuts are left out of the label. Better than a label on a cut-off name: let the name wrap.
 
 ## Accessibility
 
@@ -89,9 +90,9 @@ There is no hover. Print the name under the icon, or use a button with a word. H
 
 ## Tested by agents, not by people
 
-- Feel: With a mouse the answer is there before you ask for it. On a phone you press first and learn the name afterwards.
-- Reached 8 of 10 goals, 1.1 presses on average, ease 4.5 of 7
-- Easy: No press at all: rest, read, move on; A disabled button says what is missing, by pointer, focus or tap; Along a row of icons the names follow without a wait
-- Hard: On a phone the first tap does the action, unseen name or not; Nothing shows that a label exists
+- Feel: With a mouse the answer is there before you press. On a phone the tap acts first and the name comes too late.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 2.6 of 7
+- Easy: No press at all: rest, read, move on; A disabled button says what is missing, by pointer, focus or tap; The shortcut in the label works, so it is learned in passing
+- Hard: On a phone the first tap does the action before the name is seen; Nothing shows that a label exists
 - Still open: On a phone the name appears only after holding the icon. Print the names there, as the behaviour says.
 - Verdict: ship-with-caveats

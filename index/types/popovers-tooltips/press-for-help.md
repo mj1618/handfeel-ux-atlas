@@ -85,8 +85,8 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 
 ## Tested by agents, not by people
 
-- Feel: You ask, you get two sentences, and they wait until you are done. The same on a phone.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.8 of 7
-- Easy: Understood something new in 1 press on both screens; Reading and filling in at the same time; Going straight from one explanation to the next in 1 press
+- Feel: You ask, you get two sentences or a small sum, and they wait until you are done. The same on a phone.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: A figure was explained in 1 press on both screens; Reading and filling in at the same time; Nothing on the page moves
 - Hard: The sign is small and easy to overlook; It explains and does not act
 - Verdict: ship

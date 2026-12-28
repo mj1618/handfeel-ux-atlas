@@ -96,8 +96,8 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and known. One question per page, and the order is still there at the end.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
-- Easy: No screen asks for more than one thing; Old, used and lost links each have a page that says what to do next; After saving you are signed in and back on the order
-- Hard: The email interrupts: it was the most presses for the plain case, three; After an hour it takes a second email
+- Feel: Calm and familiar. One question per page, and the half-done order is there at the end.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.8 of 7
+- Easy: No screen asks for more than one thing; Old and used links lead to a page with one way on; After saving you are signed in and back on the order
+- Hard: Three presses and a trip to the mailbox, the longest way for the plain case; An old link costs a second email
 - Verdict: ship

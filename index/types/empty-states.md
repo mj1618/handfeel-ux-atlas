@@ -10,11 +10,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If nothing has been added yet: **First-use empty state** (`first-use-one-step`). One sentence and one button. Build this for every list first.
-- If A search or filter hides everything: **No results state** (`nothing-matches`). The filters are the cause, so help people change them.
+- If a search or filter hides everything: **No results state** (`nothing-matches`). The filters are the cause, so help people change them.
 - If the search may be right, but in the wrong place: **No results here, found elsewhere** (`found-elsewhere`). It names the archive, trash or other account that has the match.
 - If people start with a file, a template or nothing: **Empty state with starting options** (`pick-a-way-to-start`). Each group gets its own way in, with the time it takes.
 - If empty is the goal, as in an inbox or task list: **All caught up state** (`all-done`). It is good news. Say so and ask for nothing.
-- If A dashboard or report makes no sense when empty: **Sample data state** (`example-filled-in`). Marked sample data shows what the page is for.
+- If a dashboard or report makes no sense when empty: **Sample data state** (`example-filled-in`). Marked sample data shows what the page is for.
 - If something is connected, but its data is not here yet: **Waiting for data state** (`waiting-for-data`). It says when to expect data, and a test shows that it works.
 
 ## Compare

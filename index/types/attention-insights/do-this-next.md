@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Order: the earliest date first, then the larger amount
 - Four at a time. More are only added by the button, never by themselves
-- An answered card stays in its place until the page is opened again, so nothing jumps. Its height is held for one second, so a double-click hits nothing new
+- An answered card stays in its place until the page is opened again, so nothing jumps. Its height is held until the pointer leaves it, and for one second at least, so a second press hits nothing new
 - Before a card is shown, the server checks if it is still true. If a colleague did it meanwhile, the card says who and when
 - When the facts are unsure the title says Check, not Do: “Check if Northgate Physio has paid”, with the doubt in the reason
 - “Not for this customer” is kept for that customer and that kind of suggestion. “Wrong” goes to whoever looks after the rule

@@ -4,12 +4,12 @@
 Folders at the left, their reports in the middle, the chosen report at the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers, analysts and managers who go through several reports in one sitting
 - Avoid when: People come for one report and leave, or mostly on a phone
-- Gains: Look into report after report with the arrow keys, without leaving the list; The best place to tell two alike apart: the pane says how they differ; A report can lie in several folders: Money, Monday meeting, Tax
-- Costs: Three columns need 1000 px, and the report gets a little over half of it; Folders have to be made and kept. An unsorted "Shared" folder helps nobody; Nothing of the three columns is left on a phone
+- Gains: Look into report after report with the arrow keys, without leaving the list; The best place to tell two alike apart: the pane gives both figures and says how they differ; A report can lie in several folders: Money, Monday meeting, Tax
+- Costs: Three columns need 1000 px, and the report gets a little over half of it; Folders have to be made and kept. An unsorted "Shared" folder helps nobody; On a phone the columns become steps: three presses to a report in another folder
 - Seen in: Delinea Platform report library (a chosen report opens a preview panel with Run), Datadog notebooks (folders in a side panel), Metabase collections (folders of questions and dashboards)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-folders-with-preview-pane.html (add `?state=same-name`, `?state=searched`, `?state=no-access`, `?state=no-match`, `?state=old-folder`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-folders-with-preview-pane-phone.jpg)
@@ -36,18 +36,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Same name: the pane says "Another report has this name", who made it, what it counts, whether it was checked and both figures: "It says 46.2%, this one says 58.3%". "Show it" goes there.
 - Unstar in the Starred folder: the row stays until you leave the folder, so a slip can be undone.
 - If reports load slowly, wait 150 ms before loading while an arrow key is held, so the pane does not fetch every report on the way.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. All words must match, small words such as "the" and "report" are ignored, and word endings do not matter.
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "2 closest, none has every word".
 - When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Changing folder and opening a report each add a step to the browser history, so Back goes through the folders you were in. Moving in the list and searching add none.
 
 ## States
 
 - Same name: a grey note above the chart, as described.
 - No permission: the pane says why and has "Ask Priya for access". Folder and list stay usable.
 - Searched: "3 in all folders". The sort button is gone, because the best match is first.
-- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, "Show all reports" and "Make a new one". It stands in the pane.
+- Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, or the part of the words that is known, "Show all reports" and "Make a new one". It stands in the pane.
 - Empty folder: "Nothing in this folder" and how something gets there.
 - Slow report: name and facts at once, grey shape for the chart.
 
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column at a time. The folder is a button above the list ("Sales (14)") that opens all folders in a sheet. A row opens the preview as a page, with a way back named after the folder and "Open report" fixed at the bottom.
+One column at a time. The folder is a button above the list ("Sales (14)") that opens all folders in a sheet. A row opens the preview as a page, with a way back named after the folder and "Open report" fixed at the bottom. The browser's Back does the same as the way back on the page. In the folder sheet a check mark shows where you are, and no row is marked in the list.
 
 ## Accessibility
 
@@ -69,6 +69,7 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 - The pane is a region called Preview. It does not take the focus while you move through the list.
 - On a phone the focus goes to the report name, and back to the row.
 - Count and folder name are the heading of the list.
+- When nothing matches, that is read out about a second after the last key.
 
 ## Wording
 
@@ -89,3 +90,12 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md): Each report is a card with a small picture of its result, from your own data.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick at a desk: arrow down, look, arrow down. On a phone it is an ordinary list with one step more.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
+- Easy: Best of the six for two reports with one name; Maker and last opened in every row
+- Hard: Everything outside the open folder costs one more press, two on a phone; The report gets only about half of the width
+- Still open: The first folder is Sales. A real product should open the folder used last.
+- Verdict: ship
