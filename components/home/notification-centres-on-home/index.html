@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification centre on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hn-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="hn-i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="hn-i-mic" viewBox="0 0 20 20"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.25"/></symbol><symbol id="hn-i-bell" viewBox="0 0 20 20"><path d="M5 13.75V9a5 5 0 0 1 10 0v4.75l1.25 1H3.75z"/><path d="M8.25 17.25h3.5"/></symbol><symbol id="hn-i-moon" viewBox="0 0 20 20"><path d="M16.75 12A7 7 0 0 1 8 3.25 7 7 0 1 0 16.75 12z"/></symbol><symbol id="hn-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="hn-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="hn-i-undo" viewBox="0 0 20 20"><path d="M4 7.5h8a4 4 0 0 1 0 8H7.5M7.25 4 3.75 7.5l3.5 3.5"/></symbol><symbol id="hn-i-box" viewBox="0 0 20 20"><path d="M3.25 6.5 10 3l6.75 3.5v7L10 17l-6.75-3.5z"/><path d="M3.25 6.5 10 10l6.75-3.5M10 10v7"/></symbol><symbol id="hn-i-truck" viewBox="0 0 20 20"><path d="M2 5h9.5v9M11.5 8h3.25L18 11v3h-1.5M12.5 14h-5M3.5 14H2V5"/><circle cx="5.5" cy="14.5" r="1.9"/><circle cx="14.5" cy="14.5" r="1.9"/></symbol><symbol id="hn-i-trash" viewBox="0 0 20 20"><path d="M3.5 5.75h13M7.75 5.5V3.25h4.5V5.5M5 5.75l.75 11h8.5l.75-11M8.5 9v4.5M11.5 9v4.5"/></symbol><symbol id="hn-i-lock" viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M6.75 9V6.5a3.25 3.25 0 0 1 6.5 0V9"/></symbol><symbol id="hn-i-user" viewBox="0 0 20 20"><circle cx="10" cy="6.75" r="3.25"/><path d="M3.75 16.75c.5-3.25 3-5 6.25-5s5.75 1.75 6.25 5"/></symbol><symbol id="hn-i-play" viewBox="0 0 20 20"><path d="M6.5 4.25v11.5L16 10z"/></symbol><symbol id="hn-i-pause" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8.25 7.5v5M11.75 7.5v5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hn-i-wash" viewBox="0 0 20 20"><rect x="3.5" y="2.75" width="13" height="14.5" rx="2"/><circle cx="10" cy="11" r="3.75"/><path d="M6 5.25h2M6.75 11.25c1-.9 2.1-.9 3.25 0s2.25.9 3.25 0"/></symbol><symbol id="hn-i-battery" viewBox="0 0 20 20"><rect x="2.5" y="6" width="13" height="8" rx="1.75"/><path d="M17.5 8.75v2.5M5 8.5v3"/></symbol></svg>
+<style>
+  html, body { overflow: hidden; }
+  .hn { position: relative; width: 100%; height: 100%; color: var(--text); background: linear-gradient(165deg, color-mix(in srgb, var(--c2) 13%, var(--bg)), var(--bg) 65%); font-size: 18px; line-height: 24px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .hn button { border: 0; background: none; color: inherit; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .hn .ic { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hn-v { position: absolute; inset: 0; animation: hn-in var(--dur-3) var(--ease-out); } .hn-v.still { animation: none; } @keyframes hn-in { from { opacity: 0; translate: 0 10px; } }
+  .hn .hn-pill { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px; background: var(--surface); font-weight: 600; font-size: 18px; } .hn .hn-pill.go { background: var(--accent); color: var(--on-accent); }
+
+  /* at rest: the time, how many, and the one that matters. The light along the edge can be seen from the next room */
+  .hn-rest { padding: 24px 32px 34px; display: flex; flex-direction: column; } .hn-rest header { display: flex; justify-content: space-between; align-items: flex-start; } .hn-time { margin: 0 0 0 -6px; font-size: 136px; line-height: 124px; font-weight: 300; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .hn-date { margin: 8px 0 0; font-size: 23px; line-height: 30px; color: var(--text-muted); }
+  .hn .hn-first { display: flex; align-items: center; gap: 20px; width: 100%; margin-top: auto; min-height: 118px; padding: 16px 26px 16px 20px; border-radius: 32px; background: var(--surface); } .hn-first span:nth-child(2) { flex: 1; min-width: 0; } .hn-first b { display: block; font-size: 32px; line-height: 38px; font-weight: 650; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .hn-first small { font-size: 20px; line-height: 26px; color: var(--text-muted); }
+  .hn-light { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(90deg, transparent, var(--c4) 25% 75%, transparent); animation: hn-glow 3.2s ease-in-out infinite; } @keyframes hn-glow { 50% { opacity: .35; } }
+  .hn-ball { display: grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 26px; background: color-mix(in srgb, var(--h) 24%, var(--surface)); } .hn-ball .ic { width: 42px; height: 42px; }
+
+  /* asked: one tile per thing, big enough to read from the stove */
+  .hn-top { display: flex; align-items: center; gap: 10px; height: 84px; padding: 8px 20px 0 32px; } .hn-top h1 { flex: 1; margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.01em; }
+  .hn-tiles { position: relative; display: flex; gap: 12px; height: 304px; margin: 0; padding: 8px 24px; list-style: none; overflow-x: auto; scrollbar-width: none; } .hn-tile { display: flex; flex-direction: column; flex: 0 0 232px; padding: 16px 14px 14px; border-radius: 32px; background: var(--surface); transition: box-shadow var(--dur-2), transform var(--dur-2); } .hn-tile:only-child { flex-basis: 400px; } .hn-tile.now { box-shadow: 0 0 0 4px var(--accent); transform: translateY(-3px); }
+  .hn-tile .hn-ball { width: 60px; height: 60px; border-radius: 21px; } .hn-tile .hn-ball .ic { width: 34px; height: 34px; } .hn-tile h2 { margin: 12px 6px 2px; font-size: 24px; line-height: 28px; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .hn-tile p { margin: 0 6px; font-size: 18px; line-height: 23px; color: var(--text-muted); }
+  .hn .hn-tile .hn-b { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 60px; margin-top: auto; padding: 4px 10px; border-radius: 24px; background: var(--surface-2); font-size: 18px; line-height: 22px; font-weight: 600; text-align: center; } .hn-tile.did { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
+  .hn-foot { display: flex; align-items: center; gap: 12px; height: 84px; padding: 0 24px 8px; } .hn-foot p { flex: 1; margin: 0 0 0 4px; font-size: 20px; line-height: 26px; color: var(--text-muted); } .hn .hn-mic { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--on-accent); } .hn-mic .ic { width: 30px; height: 30px; }
+
+  .hn-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 60px; text-align: center; } .hn-c .hn-ball { width: 92px; height: 92px; border-radius: 34px; } .hn-c .hn-ball .ic { width: 48px; height: 48px; } .hn-c h1 { margin: 12px 0 0; font-size: 36px; line-height: 43px; letter-spacing: -.02em; text-wrap: balance; } .hn-c p { margin: 0 0 18px; font-size: 21px; line-height: 28px; color: var(--text-muted); } .hn-row { display: flex; gap: 12px; } .hn .hn-row .hn-pill { min-width: 176px; min-height: 68px; border-radius: 28px; font-size: 20px; }
+  .hn-ear { background: var(--accent) !important; color: var(--on-accent); animation: hn-ear 1.4s ease-in-out infinite; } @keyframes hn-ear { 50% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 24%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .hn *, .hn-v { animation: none !important; transition: none !important; } }
+</style>
+<main class="hn" id="hn" aria-label="Home display"></main>
+<script>
+(() => {
+  const root = document.getElementById('hn'), $ = (s) => root.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#hn-i-${n}"/></svg>`;
+  // What concerns everybody at home. Private things only say for whom they are.
+  let list = [
+    { id: 'wash', icon: 'wash', h: 'var(--c1)', title: 'Washing is finished', text: '25 minutes ago', aloud: 'The washing finished 25 minutes ago.', do: 'Remind at 11:10', did: 'Reminder at 11:10' },
+    { id: 'parcel', icon: 'truck', h: 'var(--c4)', title: 'Parcel at the front door', text: 'Delivered at 10:12', aloud: 'A parcel was left at the front door at 10:12.', do: 'Got it', did: 'Cleared' },
+    { id: 'smoke', icon: 'battery', h: 'var(--c2)', title: 'Smoke alarm battery is low', text: 'In the hall, 2 weeks left', aloud: 'The smoke alarm in the hall needs a new battery within 2 weeks.', do: 'Add to shopping', did: 'On the shopping list' },
+    { id: 'bins', icon: 'trash', h: 'var(--c6)', title: 'Paper bin goes out tonight', text: 'Collected Tuesday, 7\u00a0am', aloud: 'The paper bin is collected tomorrow at 7. Put it out tonight.', do: 'Remind at 7 pm', did: 'Reminder at 7 pm' },
+  ];
+  const extra = { id: 'next', icon: 'box', h: 'var(--c4)', title: 'Parcel for Alexandra Montgomery-Fitzgerald', text: 'Neighbour, no. 14', aloud: 'A parcel for Alexandra Montgomery-Fitzgerald is with the neighbour at number 14.', do: 'Got it', did: 'Cleared' };
+  let view = 'rest', kate = 1, quiet = false, reading = -1, t = 0, r = 0, idle = 0, checks = 0, line = '', wiped = null, answer = null;
+  // pick: the framed tile, the one a spoken word acts on. at: how far the reading got. last: what a spoken undo takes back
+  let pick = null, at = -1, last = null, down = false;
+  const live = () => list.filter((n) => !n.said), left = () => live().length;
+  const pill = (d, l, i = '', c = '') => `<button class="hn-pill ${c}" data-do="${d}">${i ? ic(i) : ''}${l}</button>`;
+  const ball = (i, h = 'var(--c1)', c = '') => `<span class="hn-ball ${c}" style="--h:${h}">${ic(i)}</span>`;
+  const mid = (b, h, p, acts) => `<section class="hn-v hn-c">${b}<h1>${h}</h1><p>${line || p}</p><div class="hn-row">${acts}</div></section>`;
+
+  function show(v = view, focusOn) {
+    clearTimeout(t); clearTimeout(idle); const had = root.contains(document.activeElement), still = v === view, x = $('.hn-tiles')?.scrollLeft || 0; view = v; const n = live()[0], a = document.activeElement, tile = a?.closest?.('[data-id]')?.dataset.id;
+    const kept = !still || !had ? '' : tile ? `[data-id="${tile}"] .hn-b` : a.matches('.hn-mic') ? '.hn-mic' : `[data-do="${a.dataset.do}"]`;
+    if (v !== 'all') { clearTimeout(r); reading = at = -1; pick = null; if (!still) line = ''; }
+    root.innerHTML = {
+      rest: () => `<section class="hn-v hn-rest ${still ? 'still' : ''}"><header><div><p class="hn-time">10:40</p><p class="hn-date">Monday 28 December</p></div>${pill('quiet', quiet ? 'Quiet until 7 am' : 'Sound on', quiet ? 'moon' : 'bell')}</header>
+        <button class="hn-first" data-do="${n || kate ? 'all' : 'check'}">${n ? ball(n.icon, n.h) : ball(kate ? 'lock' : 'check', 'var(--c6)')}<span><b>${n ? esc(n.title) : kate ? '1 for Kate' : 'Nothing new'}</b><small>${line ? line : n ? `${[left() > 1 ? `and ${left() - 1} more` : '', kate ? 'plus 1 for Kate' : ''].filter(Boolean).join(', ').replace(/^p/, 'P').replace(/$/, left() > 1 || kate ? '. ' : '')}Say “What’s new?”` : kate ? 'Private. Needs her voice' : 'Tap to check again'}</small></span>${n || kate ? '<span class="hn-pill go" aria-hidden="true" style="padding:0 24px">Show</span>' : ic('refresh')}</button>${n || kate ? '<i class="hn-light"></i>' : ''}</section>`,
+      all: () => `<section class="hn-v ${still ? 'still' : ''}"><header class="hn-top"><h1>${left() ? `${left()} new at home${kate ? ', 1 for Kate' : ''}` : kate ? 'Nothing else at home' : 'Nothing new at home'}</h1>${left() > 1 ? pill('clear', 'Clear all', 'check') : ''}${pill('rest', 'Close', 'x')}</header>
+        <ul class="hn-tiles">${list.map((m, i) => `<li class="hn-tile ${m === pick ? 'now' : ''} ${m.said ? 'did' : ''}" data-id="${m.id}">${ball(m.said ? 'check' : m.icon, m.h)}<h2>${esc(m.said || m.title)}</h2><p>${esc(m.said ? m.title : m.text)}</p><button class="hn-b" data-do="${m.said ? 'undo' : 'act'}">${m.said ? ic('undo') + 'Undo' : esc(m.do)}</button></li>`).join('')}
+        ${kate ? `<li class="hn-tile" data-id="kate">${ball('lock', 'var(--text-muted)')}<h2>1 for Kate</h2><p>Private. Needs her voice</p><button class="hn-b" data-do="listen">${ic('mic')}I am Kate</button></li>` : ''}</ul>
+        <footer class="hn-foot">${left() ? `<button class="hn-mic" data-do="${reading >= 0 ? 'stop' : 'play'}" aria-label="${reading >= 0 ? 'Stop reading' : 'Read them aloud'}">${ic(reading >= 0 ? 'pause' : 'play')}</button>` : ''}<p>${line || (pick ? 'Say “next”, “got it” or “remind me”.' : left() ? `Tap to hear ${left() > 1 ? 'them' : 'it'}. Then say “next”, “got it” or “remind me”.` : kate ? 'The light stays on until Kate has seen hers.' : 'That was the last one.')}</p>${wiped ? pill('unclear', 'Undo', 'undo') : ''}</footer></section>`,
+      listen: () => mid(ball('mic', 'var(--accent)', 'hn-ear'), 'Say “I am Kate”', 'Listening. It opens only for her voice.', pill('all', 'Cancel')),
+      wrong: () => mid(ball('lock', 'var(--c2)'), 'That did not sound like Kate', 'She can also read it on her phone.', pill('listen', 'Try again', '', 'go') + pill('all', 'Back')),
+      kate: () => mid(ball('user', 'var(--c5)'), 'Laura asks for leave, 4 to 8 January', 'Nobody else in your team is away.', pill('approve', 'Approve', 'check', 'go') + pill('phone', 'Decide on my phone') + pill('all', 'Hide')),
+      kdone: () => mid(ball('check', 'var(--c6)'), answer[0], answer[1], pill('kundo', 'Undo', 'undo') + pill('all', 'OK', '', 'go')),
+      none: () => mid(ball('check', 'var(--c6)'), 'Nothing new at home', wiped ? 'Everything is cleared.' : 'The light comes on when there is.', (wiped ? pill('unclear', 'Undo', 'undo') : pill('check', 'Check again', 'refresh')) + pill('rest', 'Close', '', 'go')),
+      wait: () => mid(ball('refresh'), 'Checking', 'Asking the washing machine, the doorbell and the alarms.', pill('rest', 'Cancel')),
+      error: () => mid(ball('offline', 'var(--c2)'), 'No internet', 'There may be something new that is not shown.', pill('check', 'Try again', 'refresh', 'go') + pill('rest', 'Close')),
+    }[v]();
+    if (v === 'all') $('.hn-tiles').scrollLeft = still ? x : 0;
+    if (had && !hf.preview) [focusOn, kept, 'button.go', '.hn-first', '.hn-mic', '.hn-b', 'button'].map((q) => q && $(q)).find(Boolean)?.focus({ preventScroll: true });
+    nap();
+  }
+  /* a minute without use, and the clock is back */
+  function nap() { clearTimeout(idle); if (view !== 'rest' && !hf.preview && reading < 0) idle = setTimeout(act.rest, 60000); }
+  const speak = (s) => { line = `“${esc(s)}”`; hf.announce(s); };
+  /* reading: one tile after another, and the tile that is being read stands out */
+  function read(i) {
+    clearTimeout(r); while (list[i]?.said) i++;
+    if (i >= list.length) { reading = at = -1; pick = null; speak(kate ? 'That is all. There is one more, for Kate.' : 'That is all.'); show('all'); return to($('[data-id="kate"]')); }
+    reading = at = i; pick = list[i]; speak(pick.aloud); show('all'); to(root.querySelectorAll('.hn-tile')[i]); then(1400 + pick.aloud.length * 55);
+  }
+  /* on to the next one, but never under a finger that is pressing a button */
+  function then(ms) { clearTimeout(r); r = setTimeout(() => { if (down) return then(200); if (view === 'all') read(at + 1); }, ms); }
+  function to(el) { const box = $('.hn-tiles'); if (el && box) box.scrollTo({ left: el.offsetLeft - 268, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); }
+  const act = {
+    all: () => { line = ''; wiped = answer = null; if (!list.length && !kate) return show('none'); show('all', '.hn-mic'); }, rest: () => { list = list.filter((n) => !n.said); line = ''; wiped = answer = last = null; show('rest'); },
+    play: () => read(pick ? at : 0), read: () => { if (left()) return read(0); speak(kate ? 'There is one, for Kate.' : 'Nothing new.'); show(kate ? 'all' : 'none'); }, stop: () => { clearTimeout(r); reading = -1; line = pick ? 'Stopped. Say “next”, “got it” or “remind me”.' : 'Stopped.'; show('all', '.hn-mic'); }, next: () => read(at + 1),
+    /* acting on the tile that is being read moves on to the next one; acting on another tile does not interrupt */
+    act: (n, did) => {
+      const mine = n === pick, go = mine && reading >= 0; wiped = null; last = n; n.said = did || n.did; hf.announce(`${n.title}. ${n.said}`);
+      if (mine) { pick = null; reading = -1; clearTimeout(r); } if (reading < 0) line = '';
+      show('all', `[data-id="${n.id}"] .hn-b`); if (go) then(1500);
+    },
+    undo: (n) => { n.said = ''; last = null; hf.announce('Undone'); if (reading < 0) { clearTimeout(r); pick = n; at = list.indexOf(n); line = ''; } show('all', `[data-id="${n.id}"] .hn-b`); to($(`[data-id="${n.id}"]`)); },
+    clear: () => { clearTimeout(r); reading = at = -1; pick = last = null; wiped = list; list = []; hf.announce('All cleared'); line = kate ? 'Cleared. The one for Kate stays.' : ''; show(kate ? 'all' : 'none', '[data-do="unclear"]'); }, unclear: () => { list = wiped; wiped = null; line = ''; hf.announce('Undone'); show('all'); },
+    listen: () => { show('listen'); t = setTimeout(act.kate, 2600); }, kate: () => { hf.announce('Hello Kate. Laura asks for leave, 4 to 8 January.'); show('kate'); },
+    approve: () => { kate = 0; answer = ['Leave approved', 'Laura is told when you press OK, or after a minute.']; hf.announce('Leave approved'); show('kdone', '[data-do="kundo"]'); }, phone: () => { kate = 0; answer = ['It waits on your phone', 'Laura asks for leave, 4 to 8 January.']; hf.announce(answer[0]); show('kdone', '[data-do="kundo"]'); }, kundo: () => { kate = 1; answer = null; show('kate'); },
+    quiet: () => { quiet = !quiet; line = ''; hf.announce(quiet ? 'Quiet until 7 am. The light still shows.' : 'Sound on'); show('rest', '[data-do="quiet"]'); },
+    check: () => { wiped = null; show('wait'); const k = ++checks; t = setTimeout(() => { if (k === 1) return show('error'); if (k === 2) { list = [extra]; hf.announce(`1 new. ${extra.aloud}`); return show('all', '.hn-mic'); } show('none'); }, 1300); },
+  };
+  let calm = 0;
+  addEventListener('pointerdown', () => { down = true; nap(); }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = false; nap(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || e.timeStamp < calm) return; calm = e.timeStamp + 350; act[b.dataset.do](list.find((n) => n.id === b.closest('[data-id]')?.dataset.id)); });
+  /* dial or arrow keys: from button to button. With the tiles open it goes from play to the first tile, and the top row comes last */
+  function dial(d) { nap(); const all = view === 'all' ? ['.hn-foot', '.hn-tiles', '.hn-top'].flatMap((q) => [...root.querySelectorAll(`${q} button`)]) : [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), b = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))]; b.focus({ focusVisible: true, preventScroll: true }); if (b.closest('.hn-tile')) to(b.closest('.hn-tile')); }
+  let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const b = $('.hn-tiles'); if (b) b.scrollLeft += e.deltaX; return; } turn += e.deltaY; if (Math.abs(turn) >= 40) { dial(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); dial(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); dial(-1); } else if (e.key === 'Escape' && view !== 'rest') (/all|none|error|wait/.test(view) ? act.rest : act.all)(); });
+  hf.on('voice', (x) => {
+    const w = x.toLowerCase().replace(/’/g, "'"), has = (re) => re.test(w), on = view === 'all', me = /(\bi am|\bi'm|\bit's|\bthis is|^) *kate\b/;
+    const back = has(/\b(close|cancel|back|hide)\b/), stop = has(/\b(stop|pause)\b/), no = has(/\b(not|no|never)\b|n't\b/), anew = has(/\b(show|open|new|miss|missed|read|notifications?)\b/);
+    const say = (s) => { speak(s); show(); if (view === 'rest') t = setTimeout(() => { line = ''; show(); }, 6000); };
+    if (view === 'wait') return back || stop ? act.rest() : hf.announce('Still checking.');
+    if (view === 'listen') return back || stop ? act.all() : has(me) ? act.kate() : (hf.announce('That did not sound like Kate'), show('wrong'));
+    if (view === 'kate') return back || stop ? act.all() : anew ? act.read() : has(/\b(approve|yes)\b/) && !no ? act.approve() : has(/\b(phone|later)\b/) ? act.phone() : say('Say approve, on my phone, or hide.');
+    if (has(/\bkate\b/)) return !kate ? say('Nothing is waiting for Kate.') : has(me) ? act.kate() : act.listen();
+    if (view === 'wrong') return has(/try again/) ? act.listen() : anew ? act.read() : back || stop ? act.all() : say('Say I am Kate, or back.');
+    if (view === 'error' && (anew || has(/again|check/))) return act.check();
+    if (has(/\bquiet\b|\bsound on\b/)) { const q = has(/\bquiet\b/); if (view !== 'rest') act.rest(); return q === quiet ? say(q ? 'It is quiet until 7 am.' : 'The sound is on.') : act.quiet(); }
+    if (has(/\bundo\b/)) return answer ? act.kundo() : wiped ? act.unclear() : last?.said ? act.undo(last) : say('Nothing to undo.');
+    if (has(/\bclear (all|everything)\b/)) return left() ? act.clear() : say('Nothing to clear.');
+    if (on && !no) {
+      const got = has(/\b(got it|done)\b/), later = has(/\bremind\b/), shop = has(/\b(add|shopping)\b/), cur = pick || (left() === 1 ? live()[0] : null);
+      if (shop) { const n = live().find((m) => /shopping/.test(m.do)); if (n) { act.act(n); return reading < 0 && to($(`[data-id="${n.id}"]`)); } return say('Nothing here is for the shopping list.'); }
+      if (got || later) return !cur ? say(left() ? 'Which one? Say next to hear them.' : 'Nothing is left.') : act.act(cur, got ? 'Cleared' : /remind/i.test(cur.do) ? cur.did : 'Reminder at 7 pm');
+      if (has(/\bnext\b/)) return act.next();
+    }
+    if (stop) return on ? act.stop() : act.rest(); if (back) return act.rest(); if (view === 'kdone' && has(/\bok(ay)?\b/)) return act.all(); if (anew) return act.read();
+    say(on ? 'Say next, got it, remind me or clear all.' : 'Say what’s new, or quiet.');
+  });
+
+  show('rest');
+  if (hf.preview) {
+    show('all'); const steps = [() => read(0), () => read(1), () => read(2), () => { act.stop(); act.rest(); }, () => act.all()];
+    let i = 0, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { steps[i](); clearTimeout(r); i = (i + 1) % steps.length; }, 2600); };
+    hf.on('pause', () => { clearInterval(loop); clearTimeout(r); }); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

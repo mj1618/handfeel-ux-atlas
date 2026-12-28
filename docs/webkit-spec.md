@@ -151,7 +151,7 @@ The owner opened the text fields page and wrote: "I honestly don't know what is 
 3. **Everyday content.** Use what every business app has: name, email, company, phone, invoice, order, customer, project, task, team member, plan. No quirky clubs, kilns, boats or trees. Whole pages use a familiar product: online shop admin, accounting, CRM, project tool, help desk, bookings. Data stays realistic, with long names and awkward cases, but the content must never need explaining.
 4. **Names people know.** "Floating label", "Input with prefix", "Inline edit", "Textarea with counter", "Split button". Suggested names are in `research/webkit-catalogue.json`.
 5. **One plain sentence.** `idea` has about 90 characters (the check stops at 140) and says what you see or do: "Looks like text; click it to edit in place." `job` is one short plain sentence: "Let someone type text, with help and clear errors." No riddles, no clever phrases, no semicolon chains.
-6. **Short tables.** `decide`: at most 6 lines, or one per option when a type has 7 or more. `compare`: 4 to 6 criteria (7 is tolerated), cells of at most 6 words.
+6. **Short tables.** `decide`: every option is the answer (`use`) to at least one line, however many options there are; an option nobody is ever told to choose does not belong here. No more than two lines above the number of options. `compare`: 4 to 6 criteria (7 is tolerated), cells of at most 6 words.
 
 Test it: look only at the preview pictures and the names for five seconds. If you cannot say what each one is, redo it.
 

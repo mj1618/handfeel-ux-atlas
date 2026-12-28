@@ -80,6 +80,9 @@ export function checkType(t, { types, componentIds, refs, fail, warn, broken }) 
   const look = (where, ref) => { const hit = refs(ref, t); if (!hit) broken(`${where}: "${ref}" does not exist`); return hit; };
   const refsOf = (v) => [...arr(v?.alternatives), ...arr(v?.equivalents).map((e) => e?.ref)].filter(Boolean);
   arr(m.decide).forEach((d, i) => { if (d?.use) look(`decide[${i}]`, d.use); });
+  const advised = new Set(arr(m.decide).map((d) => d?.use));
+  const unadvised = arr(m.variants).map((v) => v?.id).filter((id) => id && !advised.has(id));
+  if (unadvised.length) warn(`type.json decide: no line leads to ${unadvised.join(', ')}. Every option needs a line that says when to choose it`);
   arr(m.usedIn).forEach((r) => look('usedIn', r));
   const oneWay = [];
   for (const r of arr(m.goesWith)) {

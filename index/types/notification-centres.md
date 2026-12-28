@@ -94,7 +94,7 @@ Goals:
 
 ## On other devices
 
-[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/notification-centres-on-car/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/component.json)
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/notification-centres-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/notification-centres-on-car/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/notification-centres-on-home/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/notification-centres-on-panel/component.json)
 
 ## Often used with it
 
