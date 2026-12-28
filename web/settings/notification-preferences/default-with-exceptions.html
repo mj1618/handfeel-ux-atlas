@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per-project notification settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 720px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 60ch; }
+  .base { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .base b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .base p { margin: 0; color: var(--text-muted); }
+  .bar { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-10); } .bar h2 { margin: 0; font-size: var(--fs-16); line-height: 36px; font-weight: var(--fw-strong); } .bar .ui-control { width: 240px; }
+  .part { margin: var(--sp-5) 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rows .ui-two > span { font-weight: var(--fw-medium); } .rows mark { font-weight: inherit; }
+  .lvl { justify-content: space-between; min-width: 224px; } .lvl .ui-icon { color: var(--text-muted); } .lvl.is-same { border-color: transparent; background: none; color: var(--text-muted); font-weight: var(--fw-regular); } .lvl.is-same:hover { border-color: var(--line-press); }
+  .more { margin-top: var(--sp-4); } .calm { margin: var(--sp-4) 0 0; color: var(--text-muted); }
+  .levels { width: 320px; } .levels .ui-menu__item { align-items: flex-start; padding-block: 8px; } .levels .ui-menu__item > .ui-icon { margin-top: 1px; } .levels .ui-two--wrap > small { white-space: normal; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .base { padding: var(--sp-4); } .base .lvl, .bar .ui-control { width: 100%; } .rows li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } .rows .lvl { width: 100%; } .rows li:has(.is-same) { padding-bottom: 4px; } .rows .lvl.is-same { padding-inline: 0; } .levels { width: auto; } .more { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notifications</h1>
+  <p class="lead">Set one level for all projects, then change it for the few that differ.</p>
+  <section class="base" aria-label="Default level"><div><b>All projects</b><p id="covers"></p></div><button class="ui-btn lvl" type="button" id="base" data-of="*" aria-haspopup="menu"><span></span><i data-ui-icon="chevron-down sm"></i></button></section>
+  <div class="bar"><h2>By project</h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a project" aria-label="Find a project"></div></div>
+  <div id="view"></div>
+</main>
+<div class="ui-menu ui-menu--sheet levels" id="menu" popover role="menu"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const LEVELS = { all: ['Everything', 'All comments, changes and files'], mine: ['Only what involves you', 'Mentions, your tasks, due dates, approvals'], off: ['Nothing', 'No email or phone. It is still under the bell'] };
+  const ALL = [['Bright Dental website', 'Bright Dental'], ['Oakline Furniture online shop', 'Oakline Furniture'], ['Spring campaign', 'Marlow'], ['Price list 2027', 'Marlow'], ['Annual report 2026', 'Marlow'], ['Booking system', 'Bright Dental'], ['Brand guide', 'Oakline Furniture'], ['Café menus', 'Finch & Co.'], ['Customer survey 2027', 'Marlow'], ['Delivery tracking', 'Redgum Freight'], ['Driver app, second version with route planning and photo proof', 'Redgum Freight'], ['Email newsletter', 'Marlow'], ['Exhibition stand', 'Oakline Furniture'], ['Help pages', 'Hillside Energy'], ['Hiring page', 'Marlow'], ['Invoice templates', 'Hillside Energy'], ['Kitchen catalogue', 'Oakline Furniture'], ['Office move', 'Marlow'], ['Patient forms', 'Bright Dental'], ['Photo library', 'Finch & Co.'], ['Security review', 'Marlow'], ['Shop signs', 'Finch & Co.'], ['Website care', 'Hillside Energy'], ['Yearly planning', 'Marlow']].map(([name, who], i) => ({ id: `p${i}`, name, who }));
+  let base, own, open, words;
+  const btn = (p) => { const l = own.get(p.id); return `<button class="ui-btn lvl ${l ? '' : 'is-same'}" type="button" data-of="${p.id}" aria-haspopup="menu" aria-label="${esc(p.name)}: ${l ? LEVELS[l][0] : `same as all projects, ${LEVELS[base][0].toLowerCase()}`}"><span>${l ? LEVELS[l][0] : 'Same as all projects'}</span>${ui.icon('chevron-down', 'sm')}</button>`; };
+  const row = (p) => `<li><span class="ui-two ui-two--wrap"><span>${ui.mark(p.name, words)}</span><small>${ui.mark(p.who, words)}</small></span>${btn(p)}</li>`;
+  const list = (title, l) => `<h3 class="part">${title}</h3><ul class="rows">${l.map(row).join('')}</ul>`;
+  function draw(focus) {
+    const n = own.size, rest = ALL.filter((p) => !own.has(p.id)), diff = ALL.filter((p) => own.has(p.id));
+    $('base').firstElementChild.textContent = LEVELS[base][0]; $('base').setAttribute('aria-label', `All projects: ${LEVELS[base][0]}`);
+    $('covers').textContent = n ? `Applies to ${ALL.length - n} of ${ALL.length}. ${n} ${n === 1 ? 'has its' : 'have their'} own level.` : `Applies to all ${ALL.length}, and to every new one.`;
+    if (words) { const hit = ALL.filter((p) => ui.matches(`${p.name} ${p.who}`, words)); $('view').innerHTML = hit.length ? list(`${hit.length} found`, hit) : `<div class="ui-empty"><h3>No project matches “${esc(words)}”</h3><p>Search by project or by customer.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Clear search</button></div></div>`; }
+    else $('view').innerHTML = `${n ? list(`Own level (${n})`, diff) : '<p class="calm">No project has its own level yet. Find one, or show them all, to set it.</p>'}
+      ${open ? list(`Same as all projects (${rest.length})`, rest) : ''}<button class="ui-btn more" type="button" id="more" aria-expanded="${open}">${open ? 'Show fewer' : n ? `Show the other ${rest.length}` : `Show all ${rest.length}`}</button>`;
+    if (focus) document.querySelector(`[data-of="${focus}"]`)?.focus();
+  }
+  function menu(b) {
+    const id = b.dataset.of, p = ALL.find((x) => x.id === id), now = p ? own.get(id) : base;
+    const item = (v, name, sub, on) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${on}" data-level="${v}">${ui.icon('check')}<span class="ui-two ui-two--wrap"><span>${name}</span><small>${sub}</small></span></button>`;
+    $('menu').dataset.of = id; $('menu').setAttribute('aria-label', p ? `Level for ${p.name}` : 'Level for all projects');
+    $('menu').innerHTML = `<div class="ui-menu__label">${p ? esc(p.name) : 'All projects'}</div>${p ? `${item('', 'Same as all projects', `Now: ${LEVELS[base][0].toLowerCase()}`, !now)}<div class="ui-menu__sep"></div>` : ''}${Object.entries(LEVELS).map(([k, [n, s]]) => item(k, n, s, now === k)).join('')}`;
+    ui.show($('menu'), b, { align: 'end' }); ($('menu').querySelector('[aria-checked="true"]') || $('menu').querySelector('button')).focus();
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.of) return menu(b);
+    if (b.id === 'more') { open = !open; draw(); $('more').focus({ preventScroll: true }); }
+    if (b.id === 'clear') { words = $('find').value = ''; draw(); $('find').focus(); }
+    if (b.dataset.level !== undefined) {
+      const id = $('menu').dataset.of, v = b.dataset.level, old = [base, new Map(own), open]; ui.hide($('menu'));
+      if (id === '*') { if (v === base) return $('base').focus(); base = v; } else if ((own.get(id) || '') === v) return draw(id); else if (v) own.set(id, v); else own.delete(id);
+      draw(id); const p = ALL.find((x) => x.id === id);
+      if (!document.querySelector(`[data-of="${id}"]`)) $('more').focus({ preventScroll: true });
+      ui.toast(!p ? `${LEVELS[v][0]} for ${ALL.length - own.size} projects${own.size ? `. ${own.size} keep their own` : ''}` : v ? `${p.name}: ${LEVELS[v][0].toLowerCase()}` : `${p.name} follows all projects again`, { action: 'Undo', onAction() { [base, own, open] = old; draw(id); if (!document.querySelector(`[data-of="${id}"]`)) $('more')?.focus({ preventScroll: true }); } });
+    }
+  });
+  $('find').addEventListener('input', (e) => { words = e.target.value.trim(); draw(); });
+  const start = () => { const s = ui.state; base = 'mine'; open = s === 'all-projects'; words = $('find').value = s === 'searching' ? 'bright' : ''; own = new Map(s === 'none' ? [] : [['p0', 'all'], ['p1', 'all'], ['p17', 'off'], ['p10', 'off']]); draw(); if (s === 'choosing') requestAnimationFrame(() => requestAnimationFrame(() => menu(document.querySelector('[data-of="p0"]')))); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

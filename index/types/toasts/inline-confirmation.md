@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - There is no clock. Rows leave only when the person leaves the list or presses "Hide them".
-- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing. On a phone, where the tick is narrower and Undo is partly under the thumb, Undo ignores presses for the first 0.6 seconds.
+- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing. On a phone, where the tick is narrower and Undo is partly under the thumb, Undo ignores a second press on the same spot for the first 0.6 seconds. A press on Undo itself always works.
 - A save that fails (here 1.6 seconds later) turns the row back: "Not saved. The connection dropped." in red, with "Try again" where the button was.
 - "Copied" turns back into "Copy link" after 2.5 seconds; pressed again it starts anew.
 - "Mark unpaid" in the Paid tab moves the row at once; the counts are the answer.

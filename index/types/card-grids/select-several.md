@@ -4,12 +4,12 @@
 Tick several cards, then use one bar to change them all.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products, photos, files and templates that are sorted out in batches
 - Avoid when: People choose exactly one: use choice cards. For long names and figures use a table with ticks
 - Gains: Picking by picture is quick and hard to get wrong; One change for many items, with one undo; Works the same with a mouse and a finger
-- Costs: A press means two things: open, or select; The bar covers the lowest cards; Every card needs a visible box on its picture
+- Costs: A press means two things: open, or select; While something is selected, a press no longer opens an item; The bar covers the lowest cards; Every card needs a visible box on its picture
 - Seen in: Adobe React Spectrum, PatternFly, Cloudscape
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/select-several.html (add `?state=none`, `?state=all`, `?state=some-hidden`, `?state=discounted`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several-phone.jpg)
@@ -24,16 +24,17 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Nothing selected: a press on a card opens it, a press on its box selects it
-2. As soon as one is selected, a press anywhere on another card selects it too, so there is no small box to aim at
-3. Hold Shift and press: everything between the last one and this one is selected
-4. Press Discount, choose 20%, then "Take 20% off 3 products": the prices change, the old price is struck through, the selection ends, and a message offers Undo
-5. Move to asks for a category; Archive takes the cards away at once. Both can be undone
-6. Undo brings back the products and the selection
+2. With a finger, holding a card for half a second selects it too
+3. As soon as one is selected, a press anywhere on another card selects it too, so there is no small box to aim at
+4. Hold Shift and press: everything between the last one and this one is selected
+5. Press Discount, choose 20%, then "Take 20% off 3 products": the prices change, the old price is struck through, the selection ends, and a message offers Undo
+6. Move to asks for a category; Archive takes the cards away at once. Both can be undone
+7. Undo brings back the products and the selection
 
 ## Behaviour
 
 - The box has a 48 px target in the corner
-- Selecting changes only the marks. No card moves and nothing is loaded
+- Selecting changes only the marks. No card moves and nothing is loaded. Pressing the same card twice puts it back
 - The selection survives a change of filter. The bar then says "3 selected, 2 not shown", because the action includes them
 - Select all takes what the filter shows and turns into Select none
 - Shift gives the whole range the state of the card that was pressed
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns with the boxes always visible. The bar sits on the bottom edge across the full width: the count and the cross on the first line, the three actions on the second.
+Two columns with the boxes always visible; holding a card also starts a selection. The bar sits on the bottom edge across the full width: the count and the cross on the first line, the three actions on the second.
 
 ## Accessibility
 
@@ -68,7 +69,7 @@ Two columns with the boxes always visible. The bar sits on the bottom edge acros
 - The bar is a region named "Selected products"
 - The new count is announced after a short pause: "3 selected"
 - The old price is read as "was $145"
-- After an action the focus goes to the first card, never to nowhere
+- After an action the focus goes to the first card, after Undo to the first restored one, never to nowhere
 
 ## Wording
 
@@ -88,3 +89,11 @@ Two columns with the boxes always visible. The bar sits on the bottom edge acros
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+
+## Tested by agents, not by people
+
+- Feel: Sorting out a pile of pictures is quick. After the first tick every card is a large target.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 4.5 of 7
+- Easy: Changing three products at once, with one undo; Shift and a press takes a whole range; The bar says when a filter hides some of what is selected
+- Hard: With a selection open, a press on a card no longer opens it; No order control in this demo, so questions about figures mean reading every card
+- Verdict: ship

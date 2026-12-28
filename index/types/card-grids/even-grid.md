@@ -4,7 +4,7 @@
 Cards of one size, with picture, name and facts always in the same place.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products, projects, templates, courses and people that are chosen by sight
 - Avoid when: People compare three or more figures between items: use a table
@@ -36,7 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Order runs left to right, then down, the same as in the page source
 - The normal stock is quiet grey text. Only the exception has colour and words: "Only 3 left" below 6, "Out of stock" at 0
 - Pictures are cropped in the middle to one shape and have fixed space, so nothing jumps while they load
-- 24 cards first, then 24 more on request. Orders: newest, best selling, lowest stock, lowest price, name
+- 24 cards first, then 24 more on request. Orders: newest, best selling, lowest stock, lowest price, highest price, name
+- Coming back from an item keeps order, number of cards and place. Reloading the page starts again with the newest 24
 
 ## States
 
@@ -89,3 +90,12 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick to look over. Prices and stock sit on one line across a row, so exceptions stand out.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: Finding a thing by its look: one press; The whole card can be pressed; Coming back lands on the same card, also after Show 24 more
+- Hard: About eight cards on a screen, so 48 products are five screens; Comparing figures needs a change of order; Nothing can be done to a product from here
+- Still open: Reloading the page forgets the order and how many cards were shown
+- Verdict: ship

@@ -4,7 +4,7 @@
 Uncropped pictures of any height fill columns without gaps.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point
 - Avoid when: Order matters or facts are compared: rows do not line up
@@ -20,14 +20,14 @@ Rebuild it with the product's own components. Not tested yet.
 2. Columns of equal width, about 290 px, 20 px apart
 3. Each photo in its own shape with small round corners, and its name on one line under it
 4. Below: Show 6 more, and "18 of 24 photos"
-5. The photo in full: a dialog with name, "3 of 24", previous, next and close
+5. The photo in full: a dialog with the photo as large as it fits, name, "3 of 24", previous, next and close
 
 ## Flow
 
 1. Scroll and look
 2. Press a photo: it opens in full
-3. Go on with the arrows; after the last one comes the first
-4. Close: the wall scrolls to the photo that was seen last, which has the focus
+3. Go on with the arrows, or by swiping with a finger; after the last one comes the first
+4. Close, or go back in the browser: the wall shows the photo that was seen last, which has the focus
 5. Press Show 6 more: photos are added at the foot of the columns, and nothing above moves
 
 ## Behaviour
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Column number follows the width: about 300 px each, at least 2, at most 5
 - When the window changes size, the first photo in view keeps its place on the screen
 - The page order stays newest first. Avoid CSS columns, which run down the first column before the second
+- A photo in full has its own address, so it can be shared and the Back button closes it instead of leaving the page
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns, 12 px apart. The photo in full fills the screen, with previous and next below it.
+Two columns, 12 px apart. The photo in full fills the screen and stands in its middle; swipe left and right, or use previous and next at the bottom edge.
 
 ## Accessibility
 
@@ -81,3 +82,12 @@ Two columns, 12 px apart. The photo in full fills the screen, with previous and 
 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to wander through. The eye goes down a column and it is unclear what comes next.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3 of 7
+- Easy: Looking at a photo in full, then going on with arrows or a swipe; The Back button closes the photo and keeps the place
+- Hard: Making sure that every photo has been seen, because there are no rows; Any question that needs a fact
+- Still open: Placing needs a script; without it the photos would lie on top of each other
+- Verdict: ship

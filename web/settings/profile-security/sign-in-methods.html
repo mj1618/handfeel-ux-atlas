@@ -73,7 +73,7 @@
         ${editing ? `<form class="in" novalidate>${has('password') && w.sub !== 'new' ? pwField('old', 'Current password', 'current-password') : ''}${pwField('new', 'New password', 'new-password', '12 characters or more. Three or four plain words are easy to remember.')}${w.sub === 'new' ? '' : '<label class="ui-choice"><input class="ui-check" type="checkbox" id="others" checked><span>Sign out my 3 other devices</span></label>'}<div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save password</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>` : ''}
         ${last === w.id ? `<div class="ui-alert ui-alert--warn stop" role="alert">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This is your only way to sign in</p><p>Add another one first, then you can remove it.</p><div class="acts">${has('password') ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-add="password">Set a password</button>'}${here() ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-add="passkey">Add a passkey</button>'}</div></div></div>` : ''}</li>`;
     }).join('');
-    id('more').innerHTML = [['passkey', 'key', 'Passkey on this laptop', here()], ['password', 'lock', 'Password', has('password')], ['account', 'mail', 'Postbox Mail account', has('account')]].map(([k, i, t, off]) => `<button class="ui-menu__item" type="button" data-add="${k}"${off ? ' disabled' : ''}>${I(i)}<span class="ui-two"><span>${t}</span><small>${off ? 'Already added' : { passkey: 'Fingerprint, face or screen lock', password: 'Works on any device', account: 'Sign in with your mail account' }[k]}</small></span></button>`).join('');
+    id('more').innerHTML = [['passkey', 'key', 'Passkey on this device', here()], ['password', 'lock', 'Password', has('password')], ['account', 'mail', 'Postbox Mail account', has('account')]].map(([k, i, t, off]) => `<button class="ui-menu__item" type="button" data-add="${k}"${off ? ' disabled' : ''}>${I(i)}<span class="ui-two"><span>${t}</span><small>${off ? 'Already added' : { passkey: 'Fingerprint, face or screen lock', password: 'Works on any device', account: 'Sign in with your mail account' }[k]}</small></span></button>`).join('');
     id('two-off').hidden = !two;
     id('two').innerHTML = two ? `<ul class="ways">${[['mobile', 'Authenticator app', two.app, 'app', 'Replace'], ['chat', 'Text message', two.sms, 'sms', 'Change number'], ['list-number', 'Backup codes', two.codes === 10 ? '10 new codes' : `${two.codes} of 10 left, for when you lose your phone`, 'codes', 'Get new codes']].map(([i, t, s, k, b]) => `<li class="way"><div class="way__row">${I(i)}<div><b>${t}</b><small${note[k] ? ' class="is-good"' : ''}>${note[k] ? I('check-circle', 'sm') + `<span>${note[k]}</span>` : s}</small></div><div class="acts"><button class="ui-btn ui-btn--sm" type="button" data-two="${k}">${b}<span class="ui-sr">, ${t.toLowerCase()}</span></button></div></div></li>`).join('')}</ul>`
       : `<div class="ui-alert ui-alert--warn off">${I('shield')}<div class="ui-alert__body"><p class="ui-alert__title">${has('password') ? 'Your password is the only check' : 'There is no second check'}</p><p>${has('password') ? 'Anyone who gets it can open your account.' : 'Whoever gets into your mail account can open this one too.'} Turning this on takes about 2 minutes.</p></div><button class="ui-btn" type="button" data-two="on">Turn on</button></div>`;
@@ -95,8 +95,8 @@
     last = null; note = {};
     if (kind === 'password') { ways.unshift({ id: 'pw', kind: 'password', sub: 'new' }); open = 'pw'; draw(); id('new').focus(); return; }
     if (kind === 'account') { ways.push({ id: 'mail', kind: 'account', sub: 'olivia.bennett@postbox.example' }); note = { mail: 'Added just now' }; draw(); ui.say('Postbox Mail account added'); id('h-ways').focus(); return; }
-    dialog('Add a passkey to this laptop', '<p>Your laptop will ask for your fingerprint, your face or its screen lock. Next time that is all you need to sign in.</p>' + mine(), cancelBtn + '<button class="ui-btn ui-btn--primary" form="ask-f" autofocus><span>Go on</span></button>');
-    id('ask-f').onsubmit = async (e) => { e.preventDefault(); if (!proof()) return; await busy($('.ui-btn--primary', id('ask')), 900); ways.splice(has('password') ? 1 : 0, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this laptop', sub: 'Added today' }); note = { laptop: 'Added just now' }; shut(); draw(); setTimeout(() => $('[data-remove=laptop]')?.focus()); ui.say('Passkey added'); };
+    dialog('Add a passkey to this device', '<p>It will ask for your fingerprint, your face or its screen lock. Next time that is all you need to sign in.</p>' + mine(), cancelBtn + '<button class="ui-btn ui-btn--primary" form="ask-f" autofocus><span>Go on</span></button>');
+    id('ask-f').onsubmit = async (e) => { e.preventDefault(); if (!proof()) return; await busy($('.ui-btn--primary', id('ask')), 900); ways.splice(has('password') ? 1 : 0, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this device', sub: 'Added today' }); note = { laptop: 'Added just now' }; shut(); draw(); setTimeout(() => $('[data-remove=laptop]')?.focus()); ui.say('Passkey added'); };
   }
   const CODES = ['7F3K-92QD', 'M4XT-08LA', 'P9WE-61RB', 'C2HN-75YG', 'T8VJ-30SK', 'L5DA-47MX', 'R1QZ-96FP', 'H6UB-23EW', 'Y0GC-81NT', 'K7SM-54VH'];
   function twoStep(k) {
@@ -121,7 +121,7 @@
     if (!e.target.matches('.in')) return; e.preventDefault();
     const o = id('old'), n = id('new');
     if (o && wrong(o, !o.value ? 'Type your current password.' : o.value.length < 8 ? 'That is not your password. Try again.' : '')) return;
-    if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is ${n.value.length} characters. ` : ''}Use 12 or more.` : o && n.value === o.value ? 'That is your current password. Choose a new one.' : '')) return;
+    if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is only ${n.value.length}. ` : ''}Use 12 characters or more.` : o && n.value === o.value ? 'That is your current password. Choose a new one.' : '')) return;
     const out = id('others')?.checked, fresh = !id('others'); await busy(id('save')); proven = true;
     ways.find((w) => w.kind === 'password').sub = fresh ? 'Set today' : 'Changed today'; note = { pw: fresh ? 'Set just now' : out ? 'Changed just now. Your 3 other devices are signed out.' : 'Changed just now' }; open = null; draw(); $('[data-change]').focus(); ui.say(fresh ? 'Password set' : 'Password changed');
   });
@@ -137,7 +137,7 @@
   draw();
   if (ui.state === 'change-password') id('old').focus();
   if (ui.state === 'removing') remove(ways[1]);
-  if (ui.state === 'added') { ways.splice(1, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this laptop', sub: 'Added today' }); note = { laptop: 'Added just now' }; draw(); }
+  if (ui.state === 'added') { ways.splice(1, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this device', sub: 'Added today' }); note = { laptop: 'Added just now' }; draw(); }
 })();
 </script>
 </body>

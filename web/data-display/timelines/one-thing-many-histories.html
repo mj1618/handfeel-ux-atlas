@@ -36,13 +36,13 @@
   .rec { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .rec .ui-avatar { flex: none; }
   .rec h1 { overflow-wrap: anywhere; } .rec p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .back { justify-self: start; margin: 0 0 -8px -10px; }
-  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .also { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
   .also > span { font-size: var(--fs-13); color: var(--text-muted); margin-right: 2px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px 3px 8px; border: 1px solid var(--line-press); border-radius: 14px; color: var(--text); font-size: var(--fs-13); line-height: 20px; text-decoration: none; background: var(--surface); }
   .chip:hover { background: var(--wash-1); } .chip .ui-icon { width: 14px; height: 14px; color: var(--text-muted); flex: none; }
   .also .ui-btn { --_h: 28px; }
   .what b { font-weight: var(--fw-medium); } .tl > li { padding-bottom: var(--sp-5); }
-  .tl > li:focus { outline: 0; } .is-same { border-radius: var(--r-md); background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); }
+  .tl > li { isolation: isolate; } .tl > li:focus { outline: 0; } .is-same::after { content: ""; position: absolute; inset: -8px -8px 10px; z-index: -1; border-radius: var(--r-md); background: var(--wash-accent); } .is-same:last-child::after { bottom: -8px; }
   .is-same .mark { box-shadow: 0 0 0 1.5px var(--accent) inset; color: var(--accent); } .is-same::before { display: none; }
   .ui-dialog__title:focus { outline: 0; }
   #least { color: var(--bad); }
@@ -51,7 +51,9 @@
   .opt { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 8px; border-radius: var(--r-md); cursor: pointer; } .opt:hover { background: var(--wash-1); }
   .opt .ui-two { flex: 1; } .opt > .ui-icon { color: var(--text-muted); flex: none; }
   .quote { padding: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .quote b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-medium); }
-  @media (max-width: 640px) { .also > span { flex: 1 1 55%; } .also .ui-btn { order: 1; margin-right: -8px; } .also .chip { order: 2; } .chip { min-height: 44px; border-radius: 22px; padding-inline: 12px 14px; } .also .ui-btn { --_h: 44px; } }
+  .end { display: flex; align-items: center; gap: var(--sp-3); }
+  /* 44 px to press, 32 px to look at */
+  @media (max-width: 640px) { .also { gap: 0 6px; margin: 0 0 -6px; } .chip { position: relative; isolation: isolate; min-height: 44px; border: 0; background: none; } .chip:hover { background: none; } .chip::before { content: ""; position: absolute; inset: 6px 0; z-index: -1; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); } .chip:active::before { background: var(--wash-2); } .also .ui-btn { --_h: 44px; margin-left: -4px; } }
 </style>
 </head>
 <body>
@@ -134,21 +136,21 @@
     ['c7', '2026-03-05T10:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 14 minutes', 'First call. Wants two sample chairs before ordering more.'],
     ['new', '2026-03-02T09:14', 'message', 'user-plus', 'priya', 'Customer created', 'From the enquiry form'],
   ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
-  const R = { cust: ['Harbour Bakery', 'Customer', 'building'], nina: ['Nina Castellano', 'Contact at Harbour Bakery', 'user'], o1048: ['Order #1048', 'Order, $3,960.00', 'box'], i2046: ['INV-2046', 'Invoice, $1,980.00', 'receipt'], i1987: ['INV-1987', 'Invoice, paid', 'receipt'], theo: ['Theo Marsh', 'Contact at Harbour Bakery', 'user'], cafe: ['Harbour Café', 'Customer', 'building'], cafemail: ['Tess Lindgren', 'Contact at Harbour Café', 'user'], o1044: ['Order #1044', 'Order for Harbour Café', 'box'] };
-  const ON = { inv: 'cust o1048 i2046', po: 'cust nina i2046', scratch: 'cust o1048', done: 'cust o1048', held: 'o1048', left: 'o1048', packed: 'o1048', deposit: 'cust o1048', call: 'cust nina o1048', confirm: 'nina o1048', placed: 'cust nina o1048', quote: 'cust', ask: 'cust nina' };
-  const AUTO = { inv: 'o1048 i2046', po: 'nina i2046', deposit: 'o1048', placed: 'cust nina', done: 'cust' };
-  let events = [...EVENTS.slice(0, 13).map((e) => ({ ...e, on: ON[e.id].split(' '), auto: (AUTO[e.id] || '').split(' ') })),
+  const R = { cust: ['Harbour Bakery', 'Customer', 'building'], nina: ['Nina Castellano', 'Contact at Harbour Bakery', 'user'], o1048: ['Order #1048', 'Order, $3,960.00', 'box'], i2046: ['INV-2046', 'Invoice, $1,980.00', 'receipt'], o1031: ['Order #1031', 'Order, $2,340.00', 'box'], i1987: ['INV-1987', 'Invoice, paid', 'receipt'], theo: ['Theo Marsh', 'Contact at Harbour Bakery', 'user'], cafe: ['Harbour Café', 'Customer', 'building'], cafemail: ['Tess Lindgren', 'Contact at Harbour Café', 'user'], o1044: ['Order #1044', 'Order for Harbour Café', 'box'] };
+  const ON = { inv: 'cust o1048 i2046', po: 'cust nina i2046', scratch: 'cust o1048', done: 'cust o1048', held: 'o1048', left: 'o1048', packed: 'o1048', deposit: 'cust o1048', call: 'cust nina o1048', confirm: 'nina o1048', placed: 'cust nina o1048', quote: 'cust', ask: 'cust nina', m1: 'cust o1031 i1987', m2: 'cust nina o1031 i1987', o1: 'cust o1031', m3: 'cust o1031 i1987', o2: 'cust nina o1031', c1: 'cust nina o1031', c2: 'cust nina', c3: 'cust nina', c4: 'cust nina', c5: 'cust nina theo', c6: 'cust nina', c7: 'cust nina' };
+  const AUTO = { inv: 'o1048 i2046', po: 'nina i2046', deposit: 'o1048', placed: 'cust nina', done: 'cust', m1: 'o1031 i1987', m2: 'nina o1031 i1987', m3: 'o1031 i1987', o1: 'cust', o2: 'cust nina' };
+  let events = [...EVENTS.map((e) => ({ ...e, on: (ON[e.id] || 'cust').split(' '), auto: (AUTO[e.id] || '').split(' ') })),
     { id: 'wrong', at: '2026-12-28T13:20', ic: 'mail', title: 'Email from Tess Lindgren', text: 'Can you move our Friday delivery to Monday? We are closed for the long weekend.', on: ['cust'], auto: ['cust'] }].sort((a, b) => a.at < b.at ? 1 : -1);
-  let at = 'cust', trail = [], same = null, editing = null, opener = null;
+  let at = 'cust', trail = [], same = null, limit = {}, editing = null, opener = null;
   const chip = (r, id) => `<a class="chip" href="#${r}" data-to="${r}" data-ev="${id}">${icon(R[r][2])}${h(R[r][0])}</a>`;
   const draw = () => {
-    const [name, sub, ic] = R[at], list = events.filter((e) => e.on.includes(at) || e.left === at);
+    const [name, sub, ic] = R[at], all = events.filter((e) => e.on.includes(at) || e.left === at), list = all.slice(0, limit[at] ||= 10);
     $('#rec').innerHTML = `<span class="ui-avatar ui-avatar--lg ui-avatar--square" aria-hidden="true">${icon(ic)}</span><div class="top"><div><h1 tabindex="-1">${h(name)}</h1><p>${h(sub)}</p></div></div>`;
     const b = $('#back'), from = trail[trail.length - 1]; b.hidden = !from; if (from) $('span', b).textContent = `Back to ${R[from.at][0]}`;
     $('#list').innerHTML = byDay(list).map((g) => `<h2 class="day">${dayName(g.k)}</h2><ol class="tl">${g.items.map((e) => {
       if (e.left === at) return `<li class="gone" data-id="${e.id}" tabindex="-1"><span class="mark">${icon('arrow-right')}</span><div class="what">${h(e.title)} was moved to ${e.on.map((r) => `<a class="ui-link" href="#${r}" data-to="${r}" data-ev="${e.id}">${h(R[r][0])}</a>`).join(' and ')}<small>By you, ${clock(NOW)}</small><button class="ui-btn ui-btn--sm" style="margin-top:8px" data-undo="${e.id}">Undo</button></div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`;
       const others = e.on.filter((r) => r !== at);
-      return `<li data-id="${e.id}" tabindex="-1" class="${same === e.id ? 'is-same' : ''}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what"><b>${h(e.title)}</b>${e.text ? `<small>${h(e.text)}</small>` : ''}<div class="also"><span>${others.length ? 'Also on' : 'Only on this timeline'}</span>${others.map((r) => chip(r, e.id)).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${e.id}" aria-label="Change the timelines of: ${h(e.title)}">Change</button></div></div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`; }).join('')}</ol>`).join('') || '<p class="ui-muted">Nothing here yet.</p>';
+      return `<li data-id="${e.id}" tabindex="-1" class="${same === e.id ? 'is-same' : ''}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what"><b>${h(e.title)}</b>${e.text ? `<small>${h(e.text)}</small>` : ''}</div><time class="at" datetime="${e.at}">${clock(e.at)}</time><div class="also"><span>${others.length ? 'Also on' : 'Only on this timeline'}</span>${others.map((r) => chip(r, e.id)).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${e.id}" aria-label="Change the timelines of: ${h(e.title)}">Change</button></div></li>`; }).join('')}</ol>`).join('') + (all.length > list.length ? `<div class="end"><button class="ui-btn" id="older">Show ${Math.min(20, all.length - list.length)} earlier</button><span class="ui-small ui-muted">${list.length} of ${all.length}</span></div>` : '') || '<p class="ui-muted">Nothing here yet.</p>';
   };
   const show = (id) => { const li = $(`[data-id="${id}"]`); if (li) { li.scrollIntoView({ block: 'center' }); li.focus({ preventScroll: true }); } };
   const opt = (r, e, on) => `<label class="opt">${icon(R[r][2])}<span class="ui-two"><span>${h(R[r][0])}</span><small>${h(R[r][1])}${e.auto.includes(r) && e.on.includes(r) ? ', added automatically' : ''}</small></span><input class="ui-check" type="checkbox" value="${r}"${on ? ' checked' : ''}></label>`;
@@ -165,12 +167,13 @@
     const e = events.find((x) => x.id === editing), before = e.on, left = !chosen.has(at); if ([...chosen].sort().join() === [...before].sort().join()) { ui.close('edit'); return; }
     e.on = Object.keys(R).filter((r) => chosen.has(r)); e.was = before; if (left) e.left = at; ui.close('edit'); draw(); show(e.id);
     if (!left) toast('Timelines changed', { action: 'Undo', onAction() { e.on = before; draw(); show(e.id); } }); else ui.say(`Moved to ${e.on.map((r) => R[r][0]).join(' and ')}`); };
-  const go = (r, ev) => { trail.push({ at, ev }); at = r; same = ev; draw(); show(ev); ui.say(`Timeline of ${R[r][0]}, at the same event`); };
+  const go = (r, ev) => { trail.push({ at, ev }); at = r; same = ev; limit[r] = Math.max(limit[r] || 10, events.filter((e) => e.on.includes(r)).findIndex((e) => e.id === ev) + 1); draw(); show(ev); ui.say(`Timeline of ${R[r][0]}, at the same event`); };
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-to]'); if (a) { ev.preventDefault(); go(a.dataset.to, a.dataset.ev); return; }
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.edit) { opener = b; edit(b.dataset.edit); }
     if (b.dataset.undo) { const e = events.find((x) => x.id === b.dataset.undo); e.on = e.was; delete e.left; draw(); show(e.id); }
+    if (b.id === 'older') { const n = limit[at]; limit[at] += 20; draw(); $$('#list .tl > li')[n]?.focus(); }
     if (b.id === 'back') { const t = trail.pop(); at = t.at; same = null; draw(); show(t.ev); } });
   const start = () => { if (start.for === ui.state) return; start.for = ui.state; const s = ui.state;
     if (s === 'other-timeline') { trail = [{ at: 'cust', ev: 'call' }]; at = 'o1048'; same = 'call'; }

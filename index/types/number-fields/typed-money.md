@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - Accepted: spaces, currency signs and codes, commas or points, brackets for a negative, and k for thousand (1.2k)
 - With both a comma and a point, the last one is the decimal sign. A comma followed by three digits groups thousands, otherwise it is the decimal sign. Something like 1.2.3 is refused, not guessed
 - One point followed by exactly three digits (1.240) is read as a decimal, and asked about
@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 - Tab: into the amount with everything selected, then the currency list
 - Enter: checks and tidies the number, selects it, and sends the form where there is one
 - Escape: puts back the last number that was allowed
-- Arrow keys and the scroll wheel never change an amount
+- Up, Down and the scroll wheel never change an amount, and the number stays selected
 
 ## On a phone
 
@@ -88,8 +88,8 @@ Full width, decimal keypad. The currency list opens as the list of the phone.
 
 ## Tested by agents, not by people
 
-- Feel: Relaxed: it takes messy text, tidies it on leaving and asks only when it has a doubt.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.8 of 7
-- Easy: 1.240, euros and brackets were all read or asked about; The tax line follows while typing
-- Hard: A one dollar change means typing the amount again; A very different amount is asked about each time it is typed
+- Feel: Calm with messy text. It asks a question instead of refusing, so an odd amount is noticed.
+- Reached 10 of 10 goals, 3.7 presses on average, ease 5.7 of 7
+- Easy: Reads signs, spaces, k, commas and brackets; The tax line follows while typing
+- Hard: A one dollar change means typing the whole amount again; 40.00 was asked about because the last invoice was 1,240.50
 - Verdict: ship

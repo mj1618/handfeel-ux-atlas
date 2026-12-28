@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 896px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; outline: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 62ch; text-wrap: pretty; }
+  .page .ui-alert--warn { margin-bottom: var(--sp-5); }
+  .find { max-width: 320px; margin-bottom: var(--sp-4); }
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .grid col.ch { width: 148px; }
+  .grid :is(th, td) { padding: 0 var(--sp-2); text-align: center; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); }
+  .grid :is(th, td):first-child { padding-left: 0; text-align: left; }
+  .grid thead th { position: sticky; top: 0; z-index: 2; padding-block: 12px 8px; background: var(--surface); border-bottom: 1px solid var(--line-press); vertical-align: top; }
+  .where { display: grid; justify-items: center; margin-inline: -8px; } .where b { font-weight: var(--fw-strong); } .where small { max-width: 100%; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .where .ui-btn { height: 28px; font-size: var(--fs-13); } .where .warned { display: inline-flex; align-items: center; gap: 4px; color: var(--warn); font-weight: var(--fw-medium); }
+  .kind { display: grid; padding: 9px 0; min-width: 0; } .kind > span:first-child { font-weight: var(--fw-medium); } .kind small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .grid tr.all > * { height: 44px; } .grid tr.all > th { font-weight: var(--fw-medium); }
+  .grid tr.group > * { height: 48px; padding-top: 18px; font-weight: var(--fw-strong); }
+  .grid tr.fold > * { height: 44px; } .fold__btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 43px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font-weight: var(--fw-strong); }
+  .fold__btn .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .fold__btn[aria-expanded="true"] .ui-icon { rotate: 90deg; } .fold__btn .ui-muted { font-weight: var(--fw-regular); }
+  .grid.is-many tbody tr.row > th { padding-left: 24px; }
+  .grid tbody tr.row:hover > * { background: var(--wash-1); }
+  .cell { display: grid; place-items: center; min-height: 40px; cursor: pointer; } .cell:has(:focus-visible) { outline: 0; }
+  .always { gap: 4px; font-size: var(--fs-13); color: var(--text-muted); padding-inline: 8px; }
+  .none { color: var(--text-muted); }
+  .why { width: 300px; } .why p { margin: 0; } .why p + p { margin-top: 8px; } .why ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .why .ui-btn { margin-top: 14px; }
+  .ui-savebar { margin-top: var(--sp-4); } .ui-savebar .bad { display: flex; align-items: center; gap: 6px; color: var(--bad); }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .list > li { border-bottom: 1px solid var(--line); } .list > li.group { padding: 22px 0 8px; font-weight: var(--fw-strong); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 60px; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .line > span { display: grid; min-width: 0; } .line b { font-weight: var(--fw-medium); } .line small { font-size: var(--fs-13); color: var(--text-muted); } .line .ui-icon { color: var(--text-muted); } .line .warned { color: var(--warn); }
+  .list .fold__btn { min-height: 52px; }
+  .sheet { display: grid; } .sheet > p { margin: 0 0 8px; color: var(--text-muted); } .sheet .ui-choice { align-items: center; min-height: 56px; padding-block: 8px; border-top: 1px solid var(--line); } .sheet .ui-choice__text { flex: 1; } .sheet .ui-choice > .ui-icon { color: var(--text-muted); }
+  body:has(.ui-savebar:not([hidden])) .ui-toasts { bottom: 72px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .find { max-width: none; } .ui-savebar { margin-inline: -16px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notifications</h1>
+  <p class="lead">Choose what you hear about and where. Everything is also kept under the bell.</p>
+  <div id="blocked"></div>
+  <div class="ui-control find" id="findbox" hidden><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a notification" aria-label="Find a notification"></div>
+  <div id="view"></div>
+  <div class="ui-savebar" id="bar" hidden><p id="bartext" role="status"></p><button class="ui-btn" id="discard" type="button">Discard</button><button class="ui-btn ui-btn--primary" id="save" type="button"><span>Save</span></button></div>
+</main>
+<div class="ui-popover why" id="why" popover role="dialog" aria-label="Why this cannot be turned off"></div>
+<div class="ui-popover why" id="how" popover role="dialog" aria-label="Allow desktop notifications"><ol><li>Press the icon to the left of the web address.</li><li>Set Notifications to Allow.</li><li>Come back to this page.</li></ol><button class="ui-btn" id="recheck" type="button"><span>Check again</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-title"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" type="button"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheet-body"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--block" data-ui-close type="button">Done</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const CH = { email: ['Email', 'kate@marlow.example', 'mail'], desktop: ['Desktop', 'This computer', 'laptop'], phone: ['Phone', 'Kate’s phone', 'mobile'] }, KEYS = Object.keys(CH);
+  const SAFE = 'If somebody else gets into your account, this email is how you find out. It is only sent when you sign in on a new device or your password changes.';
+  const BILL = 'You need these for your records. To send them to somebody else, change the billing contact.';
+  const MONEY = 'Your plan stops when a payment fails, so we always tell you.';
+  // [id, name, example, channels that are on, { only: channels it can use, always: reason }]
+  const FEW = [['For you', [
+      ['mention', 'Mentions and replies', 'Sam Okafor mentioned you in Proposal for Oakline Furniture', 'email desktop phone'],
+      ['assigned', 'Tasks assigned to you', 'Priya Nair assigned you Checkout error on mobile', 'email desktop phone'],
+      ['due', 'Due dates', 'Homepage design is due tomorrow', 'desktop phone'],
+      ['approve', 'Requests for your approval', 'Laura Bennett asks for leave, 4 to 8 January', 'email phone']]],
+    ['Tasks you follow', [
+      ['comment', 'Comments', 'Daniel Kim commented on Homepage design', 'desktop'],
+      ['status', 'Status changes', 'James Whitlock completed Update the privacy page', ''],
+      ['file', 'New files', 'Emma Costa added 12 photos to Bright Dental website', '']]],
+    ['Projects', [
+      ['update', 'Project updates', 'James Whitlock posted an update in Bright Dental website', 'email'],
+      ['week', 'Weekly summary', 'Monday at 8 am: what is done, late and next', 'email', { only: 'email' }]]],
+    ['Account', [
+      ['safe', 'Security alerts', 'New sign-in on a Windows computer', 'email', { always: SAFE }],
+      ['bill', 'Invoices and receipts', 'Your receipt for December, $84.00', 'email', { only: 'email', always: BILL }],
+      ['news', 'Product news', 'What is new this month', '', { only: 'email' }]]]];
+  const k = (name, example, on = '', more) => [name.toLowerCase().replace(/\W+/g, '-') + '-' + example.length, name, example, on, more];
+  const MANY = [['Tasks', [k('Assigned to you', 'Checkout error on mobile', 'email desktop phone'), k('Taken off you', 'Update the privacy page', 'desktop'), k('Due tomorrow', 'Homepage design', 'desktop phone'), k('Overdue', 'Price list 2027', 'email phone'), k('Comments', 'Daniel Kim commented on Homepage design', 'desktop'), k('Status changes', 'Checkout error on mobile is now In review'), k('Priority changes', 'Checkout error on mobile is now Urgent', 'desktop'), k('Subtasks finished', '3 of 5 done in Homepage design')]],
+    ['Projects', [k('Updates', 'James Whitlock posted in Bright Dental website', 'email'), k('Added to a project', 'Oakline Furniture online shop', 'email desktop'), k('Somebody joins', 'Emma Costa joined Bright Dental website'), k('Project finished', 'Spring campaign', 'email'), k('Budget at 80%', 'Bright Dental website, $9,600 of $12,000', 'email phone'), k('Milestone missed', 'First version, due Friday 18 December', 'email phone')]],
+    ['Documents', [k('Shared with you', 'Proposal for Oakline Furniture', 'email desktop'), k('Comments', 'Sam Okafor commented on Price list 2027', 'desktop'), k('Suggested changes', '4 suggestions in Proposal for Oakline Furniture', 'desktop'), k('Approved', 'Contract with Bright Dental', 'email'), k('Deleted', 'Price list 2026')]],
+    ['Files', [k('New files', '12 photos in Bright Dental website'), k('New version', 'Homepage design, version 4', 'desktop'), k('Shared outside the company', 'Brand guide', 'email'), k('Storage almost full', '46 of 50 GB used', 'email')]],
+    ['Calendar', [k('Invitations', 'Quarterly planning, Thu 21 Jan, 2 pm', 'email desktop phone'), k('Time changed', 'Kick-off with Bright Dental, now Tue 5 Jan', 'email desktop phone'), k('Cancelled', 'Weekly call, Mon 28 Dec', 'email phone'), k('Starts in 10 minutes', 'Design review', 'desktop phone'), k('Somebody declines', 'Daniel Kim declined Quarterly planning')]],
+    ['Customers', [k('New message', 'Bright Dental: Can we move the call?', 'email phone'), k('Form answered', 'Project brief from Oakline Furniture', 'email'), k('Quote opened', 'Oakline Furniture opened QU-118', 'desktop'), k('Contract signed', 'Bright Dental', 'email desktop'), k('New rating', '5 of 5 from Bright Dental')]],
+    ['Money', [k('Invoice paid', 'INV-2031, $2,850.00', 'email'), k('Invoice overdue', 'INV-2019, 6 days late', 'email'), k('Expense to approve', 'Priya Nair, train to Newcastle, $64.20', 'email desktop'), k('Expense approved', 'Taxi, $38.50', 'desktop'), k('Your payment failed', 'Card ending 4471 was declined', 'email', { always: MONEY })]],
+    ['Team', [k('Leave requests', 'Laura Bennett, 4 to 8 January', 'email phone'), k('Leave approved', 'Your leave in February', 'email desktop'), k('New person', 'Emma Costa starts on Monday', 'desktop'), k('Birthdays', 'Daniel Kim, tomorrow')]],
+    ['Account', [k('Security alerts', 'New sign-in on a Windows computer', 'email', { always: SAFE }), k('Invoices and receipts', 'Your receipt for December, $84.00', 'email', { only: 'email', always: BILL }), k('Product news', 'What is new this month', '', { only: 'email' })]]];
+  let groups, kinds, on, saved, blocked, failing, folded, words = '';
+  const narrow = matchMedia('(max-width: 640px)');
+  const can = (x, c) => !x.only || x.only === c, locked = (x, c) => x.always && c === 'email';
+  const read = (all) => { groups = all.map(([name, list]) => [name, list.map(([id, title, example, set, more = {}]) => ({ id, title, example, set, ...more }))]); kinds = groups.flatMap(([, l]) => l); on = new Set(kinds.flatMap((x) => x.set.split(' ').filter(Boolean).map((c) => `${x.id} ${c}`))); saved = new Set(on); };
+  const many = () => kinds.length > 15;
+  const part = (list, c) => { const free = list.filter((x) => can(x, c) && !locked(x, c)), n = free.filter((x) => on.has(`${x.id} ${c}`)).length; return { free, n, all: free.length > 0 && n === free.length, some: n > 0 && n < free.length }; };
+  const box = (list, c, label, key) => { const p = part(list, c); return p.free.length ? `<label class="cell"><input class="ui-check" type="checkbox" data-set="${key}" data-c="${c}" aria-label="${esc(label)}, ${CH[c][0]}" ${p.all ? 'checked' : ''} ${p.some ? 'data-ui-some data-mixed' : ''}></label>` : `<span class="none" aria-hidden="true">–</span><span class="ui-sr">Not available</span>`; };
+  const cell = (x, c) => !can(x, c) ? `<span class="none" aria-hidden="true">–</span><span class="ui-sr">Not sent by ${CH[c][0].toLowerCase()}</span>` : locked(x, c) ? `<button class="ui-btn ui-btn--ghost ui-btn--sm always" type="button" data-why="${x.id}" aria-label="${esc(x.title)} always go by email. Why?">${ui.icon('lock', 'sm')}Always</button>` : box([x], c, x.title, x.id);
+  const listOf = (key) => key === '*' ? kinds : key[0] === '#' ? groups[+key.slice(1)][1] : kinds.filter((x) => x.id === key);
+  const chNow = (x) => KEYS.filter((c) => on.has(`${x.id} ${c}`));
+  const said = (x) => { const l = chNow(x); if (x.always) return ['Email, always', ...l.filter((c) => c !== 'email').map((c) => CH[c][0].toLowerCase())].join(', '); return l.length ? l.map((c, i) => i ? CH[c][0].toLowerCase() : CH[c][0]).join(', ') : 'Only under the bell'; };
+  const shown = () => groups.map(([name, l], i) => ({ name, i, all: l, list: words ? l.filter((x) => ui.matches(`${name} ${x.title} ${x.example}`, words)) : l })).filter((g) => g.list.length);
+  const isOpen = (g) => !many() || !!words || !folded.has(g.i);
+
+  function draw(focus) {
+    const back = focus ?? (document.activeElement?.dataset?.key || null);
+    $('findbox').hidden = !many();
+    $('blocked').innerHTML = blocked ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This browser blocks desktop notifications</p><p>Your choices are kept, but nothing appears on this computer until you allow it.</p></div><button class="ui-btn ui-btn--sm" type="button" data-ui-popover="how" data-ui-align="end">How to allow</button></div>` : '';
+    const list = shown();
+    $('view').innerHTML = !list.length ? `<div class="ui-empty"><h3>Nothing matches “${esc(words)}”</h3><p>Try the name of the thing, such as invoice or task.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Clear search</button></div></div>` : narrow.matches ? phone(list) : table(list);
+    ui.enhance($('view')); ui.enhance($('blocked'));
+    document.querySelectorAll('[data-mixed]').forEach((e) => { e.indeterminate = true; });
+    if (back) document.querySelector(`[data-key="${CSS.escape(back)}"]`)?.focus();
+    bar();
+  }
+  const table = (list) => `<table class="grid ${many() ? 'is-many' : ''}"><caption class="ui-sr">Notifications by kind and by where they are sent</caption><colgroup><col><col class="ch"><col class="ch"><col class="ch"></colgroup>
+    <thead><tr><th scope="col"><span class="ui-sr">Kind</span></th>${KEYS.map((c) => `<th scope="col"><span class="where"><b>${CH[c][0]}</b>${c === 'desktop' && blocked ? `<small class="warned">${ui.icon('alert', 'sm')}Blocked</small>` : `<small class="ui-truncate" title="${CH[c][1]}">${CH[c][1]}</small>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-test="${c}" data-key="test-${c}" ${c === 'desktop' && blocked ? 'disabled' : ''}><span>Send a test</span></button></span></th>`).join('')}</tr></thead>
+    <tbody>${words ? '' : `<tr class="all"><th scope="row">All notifications</th>${KEYS.map((c) => `<td>${box(kinds, c, 'All notifications', '*')}</td>`).join('')}</tr>`}
+    ${list.map((g) => `${many() ? `<tr class="fold"><th scope="row"><button class="fold__btn" type="button" data-fold="${g.i}" data-key="fold-${g.i}" aria-expanded="${isOpen(g)}">${ui.icon('chevron-right', 'sm')}<span>${g.name} <span class="ui-muted">${g.list.length}</span></span></button></th>${KEYS.map((c) => `<td>${words ? '' : box(g.all, c, `All in ${g.name}`, `#${g.i}`)}</td>`).join('')}</tr>` : `<tr class="group"><th scope="rowgroup" colspan="4">${g.name}</th></tr>`}
+      ${isOpen(g) ? g.list.map((x) => `<tr class="row"><th scope="row"><span class="kind"><span>${esc(x.title)}</span><small>${esc(x.example)}</small></span></th>${KEYS.map((c) => `<td>${cell(x, c)}</td>`).join('')}</tr>`).join('') : ''}`).join('')}</tbody></table>`;
+  const line = (key, title, sub, warn) => `<li><button class="line" type="button" data-open="${key}" data-key="${key}"><span><b>${esc(title)}</b><small class="${warn ? 'warned' : ''}">${esc(sub)}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`;
+  const phone = (list) => `<ul class="list">${words ? '' : line('*', 'Change all at once', KEYS.map((c) => `${CH[c][0]} ${chCount(c)}`).join(', '))}${list.map((g) => `${many() ? `<li><button class="fold__btn" type="button" data-fold="${g.i}" data-key="fold-${g.i}" aria-expanded="${isOpen(g)}">${ui.icon('chevron-right', 'sm')}<span>${g.name} <span class="ui-muted">${g.list.length}</span></span></button></li>` : `<li class="group">${g.name}</li>`}${isOpen(g) ? `${many() && !words ? line(`#${g.i}`, `All in ${g.name}`, 'Change them together') : ''}${g.list.map((x) => line(x.id, x.title, said(x))).join('')}` : ''}`).join('')}</ul>`;
+  const chCount = (c) => kinds.filter((x) => on.has(`${x.id} ${c}`)).length;
+
+  function sheet(key) {
+    const list = listOf(key), one = list.length === 1 && key !== '*' && key[0] !== '#';
+    $('sheet').dataset.of = key; $('sheet-title').textContent = one ? list[0].title : key === '*' ? 'All notifications' : `All in ${groups[+key.slice(1)][0]}`;
+    $('sheet-body').innerHTML = `<div class="sheet"><p>${one ? `For example: ${esc(list[0].example)}` : 'Security alerts and receipts are always sent.'}</p>${KEYS.map((c) => {
+      const p = part(list, c), x = list[0], sub = c === 'desktop' && blocked ? 'Blocked by this browser' : one && locked(x, c) ? x.always : one ? CH[c][1] : p.free.length ? `On for ${p.n} of ${p.free.length}` : 'Not available';
+      return one && !can(x, c) ? '' : one && locked(x, c) ? `<div class="ui-choice">${ui.icon('lock')}<span class="ui-choice__text"><span>Email, always</span><span class="ui-small ui-muted">${sub}</span></span></div>` : `<label class="ui-choice"><input class="ui-check" type="checkbox" data-set="${esc(key)}" data-c="${c}" ${p.all ? 'checked' : ''} ${p.some ? 'data-ui-some data-mixed' : ''} ${p.free.length ? '' : 'disabled'}><span class="ui-choice__text"><span>${CH[c][0]}</span><span class="ui-small ui-muted">${sub}</span></span></label>`; }).join('')}</div>`;
+    const first = $('sheet-body').querySelector('input:not(:disabled)'); if (first) first.autofocus = true; ui.enhance($('sheet-body')); $('sheet-body').querySelectorAll('[data-mixed]').forEach((e) => { e.indeterminate = true; });
+  }
+  function bar() {
+    const n = [...on].filter((x) => !saved.has(x)).length + [...saved].filter((x) => !on.has(x)).length;
+    if (!n) failing = failing === 'shown' ? false : failing;
+    $('bar').hidden = !n; if (!n) return;
+    const t = failing === 'shown' ? `<span class="bad">${ui.icon('alert', 'sm')}Not saved. Check your connection.</span>` : `${n} ${n === 1 ? 'change' : 'changes'} not saved`;
+    if ($('bartext').innerHTML !== t) $('bartext').innerHTML = t; $('save').firstElementChild.textContent = failing === 'shown' ? 'Try again' : 'Save';
+  }
+  document.addEventListener('change', (e) => {
+    const b = e.target.closest('[data-set]'); if (!b) return;
+    const { set: key, c } = b.dataset, p = part(listOf(key), c), want = !p.all, inSheet = !!b.closest('dialog');
+    p.free.forEach((x) => on[want ? 'add' : 'delete'](`${x.id} ${c}`));
+    draw(); if (inSheet) sheet(key);
+    [...document.querySelectorAll(`${inSheet ? 'dialog ' : ''}[data-set="${CSS.escape(key)}"][data-c="${c}"]`)][0]?.focus();
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target, b = t.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.fold) { const i = +d.fold; folded.has(i) ? folded.delete(i) : folded.add(i); draw(`fold-${i}`); }
+    if (d.open) { sheet(d.open); ui.open('sheet', b); }
+    if (d.why) { $('why').innerHTML = `<p><b>Always sent by email</b></p><p>${kinds.find((x) => x.id === d.why).always}</p>`; ui.show($('why'), b, { align: 'end' }); }
+    if (d.test) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast({ email: 'Test sent to kate@marlow.example', desktop: 'Test sent to this computer', phone: 'Test sent to Kate’s phone' }[d.test]); }, 700); }
+    if (b.id === 'clear') { words = $('find').value = ''; draw(); $('find').focus(); }
+  });
+  $('find').addEventListener('input', (e) => { words = e.target.value.trim(); draw(); });
+  const toTop = () => { const h = document.querySelector('.page h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+  $('discard').onclick = () => { on = new Set(saved); failing = false; draw(); ui.say('Changes discarded'); toTop(); };
+  $('save').onclick = () => { const b = $('save'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (failing === 'next') { failing = 'shown'; bar(); return; } saved = new Set(on); failing = false; bar(); ui.toast('Notification settings saved'); toTop(); }, 700); };
+  $('recheck').onclick = () => { const b = $('recheck'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.hide($('how')); blocked = false; draw(); ui.toast('Desktop notifications are allowed'); }, 700); };
+  $('sheet').addEventListener('close', () => document.querySelector(`[data-open="${CSS.escape($('sheet').dataset.of)}"]`)?.focus());
+  narrow.addEventListener('change', () => { if ($('sheet').open) ui.close('sheet'); draw(); });
+  const start = () => {
+    const s = ui.state; blocked = s === 'blocked-by-browser'; failing = s === 'save-failed' ? 'shown' : false; words = ''; $('find').value = ''; read(s === 'many' ? MANY : FEW); folded = new Set(s === 'many' ? groups.map((_, i) => i).slice(1) : []);
+    if (s === 'save-failed') { on.delete('comment desktop'); on.add('status email'); }
+    draw();
+    if (s === 'required') requestAnimationFrame(() => requestAnimationFrame(() => narrow.matches ? document.querySelector('[data-open="safe"]').click() : document.querySelector('[data-why="safe"]').click()));
+  };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

@@ -51,6 +51,8 @@
   .is-many .pt__dot::before { display: none; } .is-many .pt__dot span { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--text); border-radius: 50%; background: var(--text); color: var(--surface); box-shadow: 0 0 0 3px var(--surface); }
   .is-many.is-next .pt__dot span { background: var(--surface); color: var(--text); }
   [aria-pressed="true"].pt__dot::before { border-color: var(--accent); background: var(--accent); } .is-many .pt__dot[aria-pressed="true"] span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  /* a chosen event that is only planned stays open, so the key below still holds */
+  .is-next [aria-pressed="true"].pt__dot::before { background: var(--surface); border-width: 4px; } .is-many.is-next .pt__dot[aria-pressed="true"] span { background: var(--surface); color: var(--accent); }
   .pt__lab { position: absolute; left: -10px; width: 150px; padding: 4px 8px 4px 9px; border: 0; border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
   .pt__lab b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: var(--fw-strong); } .pt__lab span { color: var(--text-muted); }
   .pt__lab:hover { background: var(--wash-1); } .is-on > .pt__lab { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
@@ -139,13 +141,13 @@
   ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
   const DAY = 864e5, t = (at) => dOf(at).getTime() + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) * 6e4, NOWT = t(NOW);
   const NAMES = { inv: 'Balance invoiced', done: 'Delivered', packed: 'Packed', deposit: 'Deposit paid', placed: 'Order #1048 placed', ask: 'Asked for a quote', m6: 'Refund of $95', c5: 'Showroom visit', f3: 'Trade agreement', c7: 'First call', new: 'Customer created', m1: '$2,340 paid', m7: '$1,140 paid', c1: 'Call about tables', call: 'Call with Nina', quote: 'Quote sent' };
-  let items = EVENTS.filter((e) => ['done', 'deposit', 'placed', 'ask'].includes(e.id) || (e.at < '2026-12' && (e.kind === 'order' || ['m6', 'c5', 'f3', 'c7', 'new', 'm1', 'm7', 'c1'].includes(e.id)))).map((e) => ({ ...e, name: NAMES[e.id] || e.title }));
-  items.push({ id: 'n1x', at: '2026-12-30T07:00', name: 'Replacement chair', text: 'Courier booked, 7:00 to 8:00 am', plan: 1 }, { id: 'n2x', at: '2027-01-11T09:00', name: 'INV-2046 due', text: '$1,980.00', plan: 1 }, { id: 'n3x', at: '2027-01-15T10:00', name: 'Visit the second room', text: 'Malik Osei, 10:00 am', plan: 1 });
+  let items = EVENTS.filter((e) => ['done', 'deposit', 'placed', 'ask'].includes(e.id) || (e.at < '2026-12' && (e.kind === 'order' || ['m6', 'c5', 'f3', 'c7', 'new', 'm1', 'm7', 'c1'].includes(e.id)))).map((e) => ({ ...e, name: NAMES[e.id] || e.title, text: e.id === 'done' ? 'Signed for by Nina Castellano. Stopped on the way for 40 minutes: Harbour Road was closed.' : e.text }));
+  items.push({ id: 'n1x', at: '2026-12-30T07:00', name: 'Replacement chair', text: 'Courier booked, 7:00 to 8:00 am', day: 1, plan: 1 }, { id: 'n2x', at: '2027-01-11T09:00', name: 'INV-2046 due', text: '$1,980.00', day: 1, plan: 1 }, { id: 'n3x', at: '2027-01-15T10:00', name: 'Visit the second room', text: 'With Malik Osei', plan: 1 });
   items.sort((a, b) => t(a.at) - t(b.at));
   const SPAN = { month: 35, quarter: 98, year: 371 }, STEP = { month: 28, quarter: 90, year: 180 };
   let zoom = SPAN[ui.state] ? ui.state : 'month', from, on = 'done', groups = [];
   const home = () => { from = NOWT - SPAN[zoom] * DAY * (zoom === 'year' ? .84 : zoom === 'quarter' ? .66 : .3); };
-  const nice = (e) => `${dayName(e.at)}, ${clock(e.at)}`;
+  const nice = (e) => `${dayName(e.at)}${e.day ? '' : `, ${clock(e.at)}`}`;
   const line = $('#line');
   const draw = (focus) => {
     const W = line.clientWidth, span = SPAN[zoom] * DAY, x = (ms) => (ms - from) / span * W, narrow = matchMedia('(max-width: 720px)').matches;
@@ -154,7 +156,7 @@
     groups = []; for (const e of seen) { const g = groups[groups.length - 1], px = x(t(e.at)); if (g && px - g.end < gap && !!g.items[0].plan === !!e.plan) { g.items.push(e); g.end = px; } else groups.push({ items: [e], x: px, end: px }); }
     groups.forEach((g, i) => { g.x = (g.x + g.end) / 2; if (i && g.x - groups[i - 1].x < gap + 4) g.x = groups[i - 1].x + gap + 4; });
     /* from the right: a label sits above every later label it reaches over, so no stem ever crosses words */
-    const RH = 62, max = 4;
+    const RH = 62, max = 6;
     for (let i = groups.length - 1; i >= 0; i--) { const g = groups[i], w = Math.min(150, W - g.x + 8, Math.max((g.items.length > 1 ? 9 : g.items[0].name.length) * 7.2, g.items.length > 1 ? 110 : 44) + 20), over = groups.slice(i + 1).filter((q) => q.row >= 0 && q.x - 12 < g.x + w); g.w = w; g.row = W - g.x < 76 ? -1 : over.length ? Math.max(...over.map((q) => q.row)) + 1 : 0; if (g.row >= max) g.row = -1; }
     const ticks = []; const d = new Date(from); d.setHours(0, 0, 0, 0);
     if (zoom === 'month') { while (d.getDay() !== 1) d.setDate(d.getDate() + 1); for (; d.getTime() < from + span; d.setDate(d.getDate() + 7)) ticks.push([d.getTime(), `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`]); }

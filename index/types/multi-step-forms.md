@@ -3,7 +3,7 @@
 
 Get someone through a long form in parts, without losing answers or giving up.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -22,35 +22,35 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Stepper wizard | One step, 2 to 4 questions | “Step 3 of 7”, minutes left | Press its step, then Next | Back at the same step | One per step, 6 or 7 | Step name on top, list below |
 | Review and submit step | Every answer, no fields | The end: only gaps are listed | Change opens it in its row | A good place to stop | A tick and Send | Label above answer, Change beside it |
-| One question per page | One question | “Question 3 of 13 to 14” | Back, or Your answers | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
-| Accordion form | Open part and all earlier answers | Four titles on one page | Change opens it in place | Not made for it | One per part, 4 | Same page, narrower |
+| One question per page | One question | “Question 3 of at most 14” | Back, or Your answers | Back at the same question | One per question, 11 to 14 | Best fit: one large button |
+| Accordion form | Open part and all earlier answers | Four titles on one page | Change opens it in place | Back at the same part | One per part, 4 | Same page, narrower |
 | Task list form | The whole job as a list | “3 of 8 done”, task states | Open the task again | Made for it | Two per task: in, back | Same list, state under name |
 
 ## Options
 
 ### 1. Stepper wizard (`numbered-steps`)
 
-Named steps in a line on top; you fill in one step at a time and press Next. Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts. Avoid when: There are only two or three small parts, the parts have no order, or the same people fill it in every day.
+Named steps in a line on top; you fill in one step at a time and press Next. Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts. Avoid when: There are only two or three small parts, the parts have no order, or the same people fill it in every day. In the test: Calm and predictable. You always know which step you are on, what comes next and about how long it takes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html)
 
 ### 2. Review and submit step (`check-then-send`)
 
-All answers on one page, each with a Change button, before you send. Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers. Avoid when: There are only two or three answers, all still in sight, or a mistake can be undone at once.
+All answers on one page, each with a Change button, before you send. Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers. Avoid when: There are only two or three answers, all still in sight, or a mistake can be undone at once. In the test: Like reading a printed form with a pencil in hand: one thing is wrong, you fix it right there and read on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html)
 
 ### 3. One question per page (`one-question-at-a-time`)
 
-Each page asks one question, and your answer decides the next one. Best for: Things people do once and may be unsure about: applications, eligibility, claims, health and money questions, surveys, mostly on phones. Avoid when: The same people fill it in often, answers must be compared with each other, or there are only a few plain fields.
+Each page asks one question, and your answer decides the next one. Best for: Things people do once and may be unsure about: applications, eligibility, claims, health and money questions, surveys, mostly on phones. Avoid when: The same people fill it in often, answers must be compared with each other, or there are only a few plain fields. In the test: Effortless per page and long overall. Nothing to misread, but you press and press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html)
 
 ### 4. Accordion form (`folds-as-you-go`)
 
-All steps on one page; a finished one folds to a summary and the next one opens. Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups. Avoid when: A part is longer than a screen, there are more than about 5, or people have to stop and come back.
+All steps on one page; a finished one folds to a summary and the next one opens. Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups. Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days. In the test: Light and quick. What you did stays in sight as one line, so you never wonder what you wrote.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html)
 
 ### 5. Task list form (`any-order`)
 
-A list of tasks with a status each; do them in any order and come back later. Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants. Avoid when: It can be finished in ten minutes, or the parts depend on each other so much that only one is ever open.
+A list of tasks with a status each; do them in any order and come back later. Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants. Avoid when: It can be finished in ten minutes, or the parts depend on each other so much that only one is ever open. In the test: Like a good to-do list: it takes in and out presses, but it is clear at once what is left and who you wait for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/any-order.html)
 
 ## Pitfalls
@@ -65,6 +65,33 @@ A list of tasks with a status each; do them in any order and come back later. Be
 - Splitting ten easy fields into five steps. A single column is quicker
 - Asking for the account first and the reason to stay later. Ask about the thing itself first
 - A home page of tasks for something that takes four minutes
+- A double press that goes through two steps, or sends the form unread: Next and Send sit in the same place on a phone. Count one press
+- A message that comes or goes when a field is left moves Next away, and the first press is lost
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A form of 4 to 7 parts in a set order, done in one sitting: **Stepper wizard**. The only one that shows step, total and minutes left on every screen: 0 presses and ease 7 to see what is left, at both widths.
+- Best for 3 to 5 short parts, such as a checkout or a booking: **Accordion form**. 11 presses to the end against 13 in the wizard, and 6 for the hard case, with every earlier answer still in sight.
+- Best for Catching and fixing one wrong answer before something binding goes out: **Review and submit step**. 2 presses to fix a phone number at both widths, and the old answer stays beside the new one. Put it at the end of any other option.
+- Best for First-timers who are unsure, with many questions that only apply to some: **One question per page**. No wrong turns and each new question explained, also when an early answer was changed. The price is 17 presses on a desktop and 21 on a phone.
+- Best for Papers or other people that take days: **Task list form**. The only one that can wait for somebody: “Asked, waiting”, the rest goes on, and the waiting task opened when they answered. In one sitting it is slow, 18 presses.
+
+Goals:
+1. Get through the rest and hand it in.
+2. The number you gave to be reached on is wrong. Put the right one in without redoing anything.
+3. Something came up. Get out now, and later pick up exactly where you were.
+4. How much is still ahead of you?
+5. Hard case: at the end, an early reply turns out wrong and drags something else with it. Sort it out and hand it in with nothing missing.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Stepper wizard | 5/5 | 5 | 5/5 | 6.4 | 5/5 | 5.2 | 5/5 | 6.2 | 0 |
+| Review and submit step | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| One question per page | 5/5 | 5.4 | 5/5 | 6.2 | 5/5 | 6.8 | 5/5 | 5.8 | 0 |
+| Accordion form | 5/5 | 4.4 | 5/5 | 6.6 | 5/5 | 4.4 | 5/5 | 5.8 | 0 |
+| Task list form | 5/5 | 6.2 | 5/5 | 6 | 5/5 | 6.2 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

@@ -94,6 +94,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=settings-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.json

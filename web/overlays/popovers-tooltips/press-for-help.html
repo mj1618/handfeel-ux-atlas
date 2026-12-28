@@ -65,7 +65,7 @@
   function open(p) { pops.forEach((x) => x !== p && close(x)); live = p; p.hidden = false; btn(p).setAttribute('aria-expanded', true); put(p); point(p); p.focus({ focusVisible: false, preventScroll: true }); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[aria-controls]'), x = e.target.closest('[data-close]'); if (e.target.closest('a')) { e.preventDefault(); ui.toast('The settings page opens here'); return; }
-    if (b) { const p = $(`#${b.getAttribute('aria-controls')}`); p.hidden ? open(p) : close(p, 'press'); } else if (x) close(x.closest('.pop'), 'press');
+    if (b) { if (e.detail > 1) return; /* the second half of a double-click */ const p = $(`#${b.getAttribute('aria-controls')}`); p.hidden ? open(p) : close(p, 'press'); } else if (x) close(x.closest('.pop'), 'press');
   });
   /* A press elsewhere closes it, except in the field it explains: people read and fill in at the same time. */
   document.addEventListener('pointerdown', (e) => { if (live) { const s = live.closest('.spec'); if (!live.contains(e.target) && !btn(live).contains(e.target) && !(s.contains(e.target) && e.target.closest('[data-stays]'))) close(live); } });

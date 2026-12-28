@@ -4,7 +4,7 @@
 A few tiles of different sizes; the biggest one matters most.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Overviews, feature sections and front pages with four to nine different things
 - Avoid when: The items are all of one kind, or the number of items changes
@@ -21,14 +21,15 @@ Rebuild it with the product's own components. Not tested yet.
 3. Best seller, 2 by 2: large picture, product name, "Best seller, 52 sold"
 4. Sales, 2 wide: the sum, the week before, and seven bars with today in the strong colour
 5. and 4. To pack and Running low, 1 by 1: a title, one large number, one line of detail
-6. New this week, 2 wide: four small pictures
+6. New this week, 2 wide: four small pictures, each a link to its product
 7. Latest review, 2 wide: one sentence and its rating
 
 ## Flow
 
 1. Look: the picture first, then the sales, then the two numbers
-2. Press anywhere on a tile: the page about it opens, for example the 12 orders to pack
-3. Press Back: the same place, with the focus on that tile
+2. Press a tile: the page about it opens, for example the 12 orders to pack. The best seller opens that product
+3. Press one of the four small pictures: that product opens, not the list
+4. Press Back: one step up each time, with the focus on the row or tile that was pressed
 
 ## Behaviour
 
@@ -50,8 +51,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: one stop per tile, in order of importance
-- Enter: open the tile
+- Tab: one stop per tile, in order of importance, and one per small picture
+- Enter: open the tile or product
 
 ## On a phone
 
@@ -59,7 +60,7 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 
 ## Accessibility
 
-- A list; each tile has a heading that is its link
+- A list; each tile has a heading that is its link, stretched over the tile. The small pictures lie above it and carry the product name
 - The chart has a text with every day and value
 - Screen readers and the Tab key follow the same order as the eye
 - The large picture has an empty alt text; the name stands under it
@@ -81,3 +82,12 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+
+## Tested by agents, not by people
+
+- Feel: Six different things are read in one look, the largest first. It is an overview and not a place to search.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 3.5 of 7
+- Easy: Seeing that two things have run out, without a press; Going back one step at a time
+- Hard: Finding one particular product: it is only there if a tile happens to be about it; No answer to questions the tiles were not planned for
+- Still open: A page for all products is not part of this option and has to be linked from elsewhere
+- Verdict: ship-with-caveats

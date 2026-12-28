@@ -88,7 +88,8 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 ## Tested by agents, not by people
 
 - Feel: Pasting too much is no accident here: you see all of it, and exactly where it stops fitting.
-- Reached 8 of 9 goals, 2.4 presses on average, ease 5.7 of 7
-- Easy: Cutting a long text down to size; Seeing everything that was written up to 11 lines
-- Hard: The button below moves down as the box grows; Getting an earlier text back on a phone
+- Reached 9 of 10 goals, 2.1 presses on average, ease 6.1 of 7
+- Easy: Cutting a long text down to size; Seeing everything that was pasted
+- Hard: The button below moves as the box grows and shrinks: twice a press went where it had been; Getting an earlier text back on a phone
+- Still open: Save moves when lines come or go. In a form that matters, keep the button in a fixed bar
 - Verdict: ship

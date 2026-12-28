@@ -83,7 +83,7 @@ The section name goes above its content. Label and value stand on top of each ot
 
 - phone: Fold every section to one row with its value. A row opens a page of its own. See [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - desktop: For a small membership the same sections fit in a panel over the site, so people never leave what they read. See [Settings dialog](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
-- email: The link at the end of a newsletter opens Email preferences with that kind already switched off.
+- email: The link at the end of a newsletter opens Email preferences with that kind already switched off. See [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 
 ## Also consider
 

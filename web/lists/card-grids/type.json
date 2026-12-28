@@ -17,7 +17,11 @@
     "bento",
     "masonry",
     "waterfall layout",
-    "pinterest layout"
+    "pinterest layout",
+    "grid view",
+    "bento box",
+    "grid and list view",
+    "multi-select cards"
   ],
   "tags": [
     "cards",
@@ -35,12 +39,12 @@
     {
       "if": "Each thing has a state and one usual next step",
       "use": "cards-with-work",
-      "because": "People finish the job on the card, without opening twelve pages."
+      "because": "What needs doing is seen without a press, and done on the card."
     },
     {
       "if": "Some people browse and others look up a name or a figure",
       "use": "grid-or-list",
-      "because": "The list adds columns to compare; the grid keeps the pictures."
+      "because": "The list sorts figures with one press on a heading; the grid keeps the pictures."
     },
     {
       "if": "People often do the same thing to many items",
@@ -50,7 +54,7 @@
     {
       "if": "A few different things of unequal importance share one page",
       "use": "planned-mosaic",
-      "because": "Size says what matters before anybody reads."
+      "because": "Size says what matters before anybody reads. It is no place to look one item up."
     },
     {
       "if": "Pictures have many shapes and must not be cropped",
@@ -72,12 +76,12 @@
         "Opens the item",
         "All the same",
         "10 to 500",
-        "Fair, two facts",
+        "Fair, by changing the order",
         "Clear, row by row",
         "Little"
       ],
       "cards-with-work": [
-        "Name opens, buttons act",
+        "Head opens, buttons act",
         "All the same",
         "3 to 30",
         "Fair, one state each",
@@ -88,7 +92,7 @@
         "Opens the item",
         "Same, or rows",
         "20 to 500",
-        "Good, in the list",
+        "Good: list sorts by heading",
         "Clear in both",
         "Medium: two layouts, kept place"
       ],
@@ -96,12 +100,12 @@
         "Opens, or selects",
         "All the same",
         "20 to 500",
-        "Fair, two facts",
+        "Weak: read every card",
         "Clear, row by row",
         "Medium: selection and undo"
       ],
       "planned-mosaic": [
-        "Opens that topic",
+        "Opens that topic or product",
         "Set by importance",
         "4 to 9",
         "Poor, all differ",
@@ -112,7 +116,7 @@
         "Shows it in full",
         "Follow each picture",
         "20 and more",
-        "Poor, no rows",
+        "None, only names",
         "Unclear, no rows",
         "Medium: placing and resizing"
       ]
@@ -133,11 +137,13 @@
     "The last card stretched to full width when only one is left. Keep the column width.",
     "Three links to the same page in one card: picture, name and Read more. Make one link and stretch it over the card.",
     "Buttons inside a card that is itself one big link or button.",
+    "An error that makes one card taller. Every button in that row moves, and the next press lands beside it. Put the error where a fact stood.",
     "Actions that only appear on hover. A phone has no hover.",
     "Cards for things that people compare by numbers. Use a table.",
     "Filling gaps with dense packing. The Tab key then jumps around the page.",
     "Coming back from an item at the top of the grid. Return to the same card.",
-    "A broken picture icon. Show a quiet plate that says No picture."
+    "A broken picture icon. Show a quiet plate that says No picture.",
+    "A photo opened in full that has no address. The Back button then leaves the whole page."
   ],
   "usedIn": [
     "storefront-screen",
@@ -287,7 +293,8 @@
           "Order runs left to right, then down, the same as in the page source",
           "The normal stock is quiet grey text. Only the exception has colour and words: \"Only 3 left\" below 6, \"Out of stock\" at 0",
           "Pictures are cropped in the middle to one shape and have fixed space, so nothing jumps while they load",
-          "24 cards first, then 24 more on request. Orders: newest, best selling, lowest stock, lowest price, name"
+          "24 cards first, then 24 more on request. Orders: newest, best selling, lowest stock, lowest price, highest price, name",
+          "Coming back from an item keeps order, number of cards and place. Reloading the page starts again with the newest 24"
         ],
         "states": [
           "Default: 48 products, 24 shown",
@@ -380,13 +387,13 @@
       "tradeoffs": {
         "gains": [
           "The job is done without leaving the page",
-          "What needs doing stands first",
+          "What needs doing stands first, so no sorting is needed",
           "Results and errors show where the press was"
         ],
         "costs": [
-          "Several targets per card, so the card itself cannot be one link",
+          "Several targets per card, so only its head can be the link",
           "Each action needs saving, failing and undo states",
-          "About nine cards on a screen"
+          "About nine cards on a desktop screen, four on a phone"
         ]
       },
       "seenIn": [
@@ -395,27 +402,28 @@
       ],
       "spec": {
         "anatomy": [
-          "Page title, and one line that counts the work: \"6 of 12 need you.\"",
+          "Page title, and one line that counts the work: \"6 of 12 need attention\"",
           "A grid of cards at least 340 px wide, 20 px apart",
-          "Head: small picture, name as a link, price under it, a menu button with three dots at the top right",
+          "Head: small picture, name as a link, price under it, a menu button with three dots at the top right. The whole head opens the product, except the dots",
           "Middle: the state in words at the left (\"Only 3 left\"), what it means at the right (\"about 2 days\"), and a thin bar for stock against the usual amount",
           "Foot, under a line: a switch In shop at the left, and at the right one button named after the next step: Order 50 more, or Publish. No button when nothing is needed"
         ],
         "flow": [
           "Press Order 50 more: the button shows a spinner for as long as it takes and keeps its width",
           "It worked: the button becomes the words \"Ordered 50\" with a tick, the state line says \"50 due Mon 4 Jan\", the count above goes down, and a message offers Undo",
-          "It failed: a red line in the card says what happened and what did not, and the button says Try again",
+          "It failed: the fact at the right of the state line turns into a red \"Not ordered, no reply\", and the button says Try again. The card keeps its height",
           "Press the switch: it changes at once and saves by itself",
           "Press the three dots: Open product, Change price, Archive",
-          "Press the name: the product opens; Back returns to the same card"
+          "Press the picture, name or price: the product opens; Back returns to the same card"
         ],
         "behaviour": [
           "Order: out of stock, low, drafts, then the rest. The order is fixed while the page is open, so a card never jumps away after a press",
           "The state line and the foot stand at the same height in every card of a row",
+          "Spinner, success and failure all fit in the space that is there. No button moves, so people can go down a row and press one after the other",
           "The name is cut after two lines",
           "Only one button per card. Everything else goes in the menu",
           "After success the place of the button holds text, not a new button, so a second press does nothing",
-          "A switch that cannot be saved goes back by itself and says so in the card: \"Not saved. It is still in the shop.\"",
+          "A switch that cannot be saved goes back by itself and says so in the state line: \"Not saved, still in shop\"",
           "A draft has its switch turned off and disabled; Publish turns it on",
           "Archive removes the card at once, with Undo for 6 seconds. Undo puts it back in its old place",
           "The bar is grey while all is well, amber when low, red when empty"
@@ -426,7 +434,7 @@
           "Working: two buttons with a spinner; the rest of the page can be used",
           "Ordered: done words in the foot, delivery date in the state line",
           "Failed: an order that was not placed, and a switch that went back",
-          "Nothing to do: \"6 products. Nothing needs you now.\", no buttons"
+          "Nothing to do: \"6 products, none need attention\", no buttons"
         ],
         "keyboard": [
           "Tab in each card: name, menu, switch, button",
@@ -436,16 +444,16 @@
         ],
         "phone": "One column. The card keeps its parts and order, controls grow to 44 px, and the menu opens as a sheet from the bottom.",
         "a11y": [
-          "A list of cards; the name is a link and the card itself is not",
+          "A list of cards; the name is a link, stretched over the head of the card and not over the switch and button",
           "Switch and menu are named after their card: \"In shop: Linen cushion, mustard\"",
-          "The failure line is an alert, and the count is a status that is read out when it changes",
+          "The failure text is an alert, and the count is a status that is read out when it changes",
           "The bar has a text value: \"Stock, 3 of the usual 50\"",
           "The state is always in words, never only in the colour of the bar"
         ],
         "copy": [
           "Buttons name the result with its number: \"Order 50 more\", not \"Reorder\"",
-          "A failure says what did not happen: \"The supplier did not answer. Nothing was ordered.\"",
-          "The count speaks to the reader: \"6 of 12 need you.\""
+          "A failure says in two or three words what did not happen and why: \"Not ordered, no reply\"",
+          "The count says how much work there is: \"6 of 12 need attention\""
         ]
       },
       "equivalents": [
@@ -509,8 +517,8 @@
       "tradeoffs": {
         "gains": [
           "Both ways of looking are served",
-          "The list has room for more facts",
-          "Search, filter and place are kept"
+          "The list compares and sorts figures in one or two presses",
+          "Search, filter, order and place are kept"
         ],
         "costs": [
           "Two layouts to design, test and maintain",
@@ -525,11 +533,12 @@
         "anatomy": [
           "Page title with the number of items",
           "Toolbar that stays at the top: search, category, order, and at the right end a two-part switch, Grid and List, each with an icon and a word",
-          "List: a table with a 44 px picture, name, category, stock, sold in 30 days, price",
+          "List: a table with a 44 px picture, name, category, stock, sold in 30 days, price. Its headings stay under the toolbar and can be pressed to sort",
           "Grid: the uniform card grid with picture, name, price and stock"
         ],
         "flow": [
           "Press Grid: the rows turn into cards at once, without loading. Search, category and order stay as they were",
+          "Press a heading of the list: it sorts by that column, press again and it turns round. The order menu shows the same choice, so the grid follows",
           "Switching halfway down: the first product fully in view stays at the top of the view in the other layout",
           "Press a product, then Back: the same view and place, with that product tinted",
           "Come back later: the page opens in the view that was used last"
@@ -538,28 +547,29 @@
           "List is the first view here because the names tell products apart. Start with the grid when pictures do that better",
           "The choice is remembered per person and for this page only",
           "The first item fully below the toolbar is the anchor. At the very top of the page nothing scrolls",
-          "The list shows more facts, never fewer. Both use the same order, set in one place",
+          "First press on Name goes A to Z, on Stock and Price lowest first, on Sold highest first. A new order starts at the top",
+          "The list shows more facts, never fewer. Both use the same order, set by the menu or by a heading",
           "Search and category work in both views, and the count says \"4 of 48\"",
           "The last opened product keeps a tint in both views until another is opened",
           "Numbers in the list are right-aligned with two decimals. The price on a card drops empty decimals"
         ],
         "states": [
-          "Default: the list, 48 products",
+          "Default: the list, 48 products, newest first",
           "Grid: the same 48 as cards",
           "Filtered list and filtered grid: search \"mug\" in Kitchen, matches underlined",
           "No match: \"No products match “sofa” in Furniture\" and Clear search and category. The toggle stays"
         ],
         "keyboard": [
           "/ : go to the search",
-          "Tab: search, category, order, Grid, List, then the items",
+          "Tab: search, category, order, Grid, List, the headings that sort, then the items",
           "Enter or Space on Grid or List: switch; the focus stays on the switch",
           "Enter on an item: open it"
         ],
-        "phone": "Search takes its own line. Category, order and the toggle share the next one, and the toggle shows only its icons. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns.",
+        "phone": "Search takes its own line. Category, order and the toggle share the next one, and the toggle shows only its icons. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns. There are no headings on a phone: the order menu does that job.",
         "a11y": [
           "The toggle is a group named \"Show as\" with two buttons that carry aria-pressed",
           "The change is announced: \"Shown as a grid\"",
-          "The list is a real table with column headings; the grid is a list",
+          "The list is a real table; its headings are buttons with aria-sort. The grid is a list",
           "On a phone the toggle keeps its words for screen readers"
         ],
         "copy": [
@@ -626,6 +636,7 @@
         ],
         "costs": [
           "A press means two things: open, or select",
+          "While something is selected, a press no longer opens an item",
           "The bar covers the lowest cards",
           "Every card needs a visible box on its picture"
         ]
@@ -644,6 +655,7 @@
         ],
         "flow": [
           "Nothing selected: a press on a card opens it, a press on its box selects it",
+          "With a finger, holding a card for half a second selects it too",
           "As soon as one is selected, a press anywhere on another card selects it too, so there is no small box to aim at",
           "Hold Shift and press: everything between the last one and this one is selected",
           "Press Discount, choose 20%, then \"Take 20% off 3 products\": the prices change, the old price is struck through, the selection ends, and a message offers Undo",
@@ -652,7 +664,7 @@
         ],
         "behaviour": [
           "The box has a 48 px target in the corner",
-          "Selecting changes only the marks. No card moves and nothing is loaded",
+          "Selecting changes only the marks. No card moves and nothing is loaded. Pressing the same card twice puts it back",
           "The selection survives a change of filter. The bar then says \"3 selected, 2 not shown\", because the action includes them",
           "Select all takes what the filter shows and turns into Select none",
           "Shift gives the whole range the state of the card that was pressed",
@@ -675,13 +687,13 @@
           "Shift + click: select a range",
           "Escape: clear the selection, after any open menu has closed"
         ],
-        "phone": "Two columns with the boxes always visible. The bar sits on the bottom edge across the full width: the count and the cross on the first line, the three actions on the second.",
+        "phone": "Two columns with the boxes always visible; holding a card also starts a selection. The bar sits on the bottom edge across the full width: the count and the cross on the first line, the three actions on the second.",
         "a11y": [
           "Real checkboxes, each named \"Select\" and the product",
           "The bar is a region named \"Selected products\"",
           "The new count is announced after a short pause: \"3 selected\"",
           "The old price is read as \"was $145\"",
-          "After an action the focus goes to the first card, never to nowhere"
+          "After an action the focus goes to the first card, after Undo to the first restored one, never to nowhere"
         ],
         "copy": [
           "The last button repeats what will happen: \"Take 20% off 3 products\"",
@@ -762,13 +774,14 @@
           "1. Best seller, 2 by 2: large picture, product name, \"Best seller, 52 sold\"",
           "2. Sales, 2 wide: the sum, the week before, and seven bars with today in the strong colour",
           "3. and 4. To pack and Running low, 1 by 1: a title, one large number, one line of detail",
-          "5. New this week, 2 wide: four small pictures",
+          "5. New this week, 2 wide: four small pictures, each a link to its product",
           "6. Latest review, 2 wide: one sentence and its rating"
         ],
         "flow": [
           "Look: the picture first, then the sales, then the two numbers",
-          "Press anywhere on a tile: the page about it opens, for example the 12 orders to pack",
-          "Press Back: the same place, with the focus on that tile"
+          "Press a tile: the page about it opens, for example the 12 orders to pack. The best seller opens that product",
+          "Press one of the four small pictures: that product opens, not the list",
+          "Press Back: one step up each time, with the focus on the row or tile that was pressed"
         ],
         "behaviour": [
           "Sizes are set by a designer in order of importance. They never follow the figures, so the page looks the same each day",
@@ -787,12 +800,12 @@
           "Loading: six grey tiles in their real sizes"
         ],
         "keyboard": [
-          "Tab: one stop per tile, in order of importance",
-          "Enter: open the tile"
+          "Tab: one stop per tile, in order of importance, and one per small picture",
+          "Enter: open the tile or product"
         ],
         "phone": "Two columns. The large and wide tiles take the full width, the two number tiles stay side by side. Rows are as high as their content and the picture is 230 px high.",
         "a11y": [
-          "A list; each tile has a heading that is its link",
+          "A list; each tile has a heading that is its link, stretched over the tile. The small pictures lie above it and carry the product name",
           "The chart has a text with every day and value",
           "Screen readers and the Tab key follow the same order as the eye",
           "The large picture has an empty alt text; the name stands under it"
@@ -874,13 +887,13 @@
           "Columns of equal width, about 290 px, 20 px apart",
           "Each photo in its own shape with small round corners, and its name on one line under it",
           "Below: Show 6 more, and \"18 of 24 photos\"",
-          "The photo in full: a dialog with name, \"3 of 24\", previous, next and close"
+          "The photo in full: a dialog with the photo as large as it fits, name, \"3 of 24\", previous, next and close"
         ],
         "flow": [
           "Scroll and look",
           "Press a photo: it opens in full",
-          "Go on with the arrows; after the last one comes the first",
-          "Close: the wall scrolls to the photo that was seen last, which has the focus",
+          "Go on with the arrows, or by swiping with a finger; after the last one comes the first",
+          "Close, or go back in the browser: the wall shows the photo that was seen last, which has the focus",
           "Press Show 6 more: photos are added at the foot of the columns, and nothing above moves"
         ],
         "behaviour": [
@@ -889,7 +902,8 @@
           "Shapes are limited to between 1:2 and 2.4:1. A longer photo is shown whole on a grey plate",
           "Column number follows the width: about 300 px each, at least 2, at most 5",
           "When the window changes size, the first photo in view keeps its place on the screen",
-          "The page order stays newest first. Avoid CSS columns, which run down the first column before the second"
+          "The page order stays newest first. Avoid CSS columns, which run down the first column before the second",
+          "A photo in full has its own address, so it can be shared and the Back button closes it instead of leaving the page"
         ],
         "states": [
           "Default: 24 photos, 18 shown",
@@ -905,7 +919,7 @@
           "Left and Right: previous and next photo",
           "Escape: close, with the focus on the photo seen last"
         ],
-        "phone": "Two columns, 12 px apart. The photo in full fills the screen, with previous and next below it.",
+        "phone": "Two columns, 12 px apart. The photo in full fills the screen and stands in its middle; swipe left and right, or use previous and next at the bottom edge.",
         "a11y": [
           "A list in the order newest first, whatever the columns do",
           "Each photo is a button; its name is the text under it",

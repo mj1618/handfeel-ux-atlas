@@ -185,7 +185,7 @@
   function act(change, text) {
     const ids = [...on], before = ids.map((id) => ({ ...P[id - 1] })), was = new Set(gone);
     ids.forEach((id) => change(P[id - 1])); on.clear(); last = null; const y = scrollY; draw(); scrollTo(0, y); $('.name')?.focus({ preventScroll: true });
-    note(text(ids.length), { action: 'Undo', onAction: () => { before.forEach((p) => Object.assign(P[p.id - 1], { off: undefined }, p)); gone = was; ids.forEach((id) => on.add(id)); draw(); } });
+    note(text(ids.length), { action: 'Undo', onAction: () => { before.forEach((p) => Object.assign(P[p.id - 1], { off: undefined }, p)); gone = was; ids.forEach((id) => on.add(id)); draw(); ($(`[data-id="${ids[0]}"] .ui-check`) || $('.name'))?.focus({ preventScroll: true }); } });
   }
   $('#cut').onclick = () => { const by = off(); ui.hide($('#sale')); act((p) => { p.off = by; }, (n) => by ? `${by}% off ${things(n)}` : `Discount removed from ${things(n)}`); };
   $('#move').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (b) act((p) => { p.category = b.textContent.trim(); }, (n) => `Moved ${things(n)} to ${b.textContent.trim()}`); });

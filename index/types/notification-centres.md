@@ -93,6 +93,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=notification-centres. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.json

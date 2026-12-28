@@ -4,12 +4,12 @@
 Press ? and a window lists every keyboard shortcut, with a search field on top.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools with more than about eight shortcuts, used daily: help desks, inboxes, accounting, project tools.
 - Avoid when: There are only a few shortcuts. Show them in tooltips and menus. Public sites do not need any.
 - Gains: Everything in one place; Many people already try the ? key; Little work when the shortcuts are kept in one list
-- Costs: Covers the page people want to use the shortcut on; Has to be remembered after it is closed; Useless if people do not know ? opens it
+- Costs: Covers the page, and must be closed before the shortcut works; Has to be remembered after it is closed; Useless if people do not know ? opens it
 - Seen in: GitHub, Gmail
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/shortcut-sheet.html (add `?state=closed`, `?state=searched`, `?state=none`, `?state=turned-off`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/shortcut-sheet-phone.jpg)
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Opens on top of the page and changes nothing there.
+- The rows are for reading. Enter or a press on one does nothing. If people should run actions from the list, build a command palette.
 - The search looks at actions and at related words: email finds Send reminder. One or two letters also find keys: G finds all that start with G.
 - While searching, the groups are in one column and groups without a hit are hidden.
 - Keys are written as on this computer: ⌘ on a Mac, Ctrl elsewhere.
@@ -54,9 +55,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 - ?: open and close
 - Escape: empty the search, then close
-- Tab: close button, search, list, switch
+- Tab: from the search to the list, the switch and the close button
 - In the list, arrow keys scroll
-- Closing puts the focus back where it was
+- Opened with ?: closing puts the focus on the selected row, so Enter opens it at once. Opened with the button: back on the button
 
 ## On a phone
 
@@ -87,3 +88,11 @@ Leave the button out when there is no keyboard. With a keyboard attached the lis
 - [Key tips on the controls](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/keys-shown-in-place.md): Hold Alt and every button shows its letter. Press the letter to use the button.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
+
+## Tested by agents, not by people
+
+- Feel: A good reference. You look the key up, close the list, and then do the thing.
+- Reached 4 of 10 goals, 1 presses on average, ease 2.8 of 7
+- Easy: Everything at one glance, this page first; Finds a key by meaning: remind finds Send reminder; Single letters can be switched off
+- Hard: An action that was found cannot be started from the list; The list must be closed before the key works; Nothing for people without a keyboard
+- Verdict: ship

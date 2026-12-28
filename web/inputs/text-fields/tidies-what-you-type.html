@@ -24,7 +24,7 @@
   .read p > span { min-width: 0; } .was { display: flex; align-items: center; gap: 6px; color: var(--text-muted); } .was > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .was .ui-btn { flex: none; }
   .read .ui-btn { position: relative; height: 20px; font-size: var(--fs-13); } .read .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
   @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 6px; } .read:empty, .read.is-old { display: none; } .pair:has(> .read:not(:empty, .is-old)) + .ui-help { display: none; } /* the result takes the line of the hint, so the fields below stay put */
-    .read p, .read p > span { align-items: center; line-height: 24px; } .read .ui-icon { margin: 0; } .read p { min-width: 0; } .read p > span { display: flex; gap: 6px; flex: 1; } .as { flex: none; } .was { flex: 1; min-width: 0; } .as + .was .you { font-size: 0; } .as + .was .you::before { content: "from "; font-size: var(--fs-13); } .ui-help, .ui-error { min-height: 24px; align-items: center; line-height: 24px; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
+    .read p, .read p > span { align-items: center; line-height: 24px; } .read .ui-icon { margin: 0; } .read p { min-width: 0; } .read p > span { display: flex; gap: 6px; flex: 1; } .as { flex: none; } .was { flex: 1; min-width: 0; } .as + .was .you { display: none; } .as + .was > span::before { content: "from "; } .ui-help, .ui-error { min-height: 24px; align-items: center; line-height: 24px; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
 </style>
 </head>
 <body>
@@ -52,7 +52,7 @@ function readPhone(raw) {
   let s = raw.normalize('NFKC').trim().replace(/^tel:/i, ''), ext = '', note = '';
   s = s.replace(/[,;\s]*(?:extension|ext\.?|x|#)\s*(\d{1,6})$/i, (_, e) => { ext = ` ext. ${e}`; return ''; });
   if (/@/.test(s)) return { error: 'This looks like an email address. Enter a phone number.' };
-  if (/\p{L}/u.test(s)) return { error: `Leave only the number here, without “${ui.escape(s.match(/\p{L}+/u)[0])}”.` };
+  if (/\p{L}/u.test(s)) { const words = s.match(/\p{L}+/gu); return { error: words.length > 2 ? 'Leave only the phone number here.' : `Leave only the number here, without “${ui.escape(words[0])}”.` }; }
   const abroad = /^\s*\(?\s*(\+|00)/.test(s);
   let d = s.replace(/\(0\)/g, abroad ? '' : '0').replace(/\D/g, ''); if (abroad && !s.includes('+')) d = d.replace(/^0+/, '');
   if (!d) return { error: 'Enter a phone number, such as 0491 570 006.' };

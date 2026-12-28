@@ -4,7 +4,7 @@
 Named steps in a line on top; you fill in one step at a time and press Next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: 4 to 7 parts that build on one another and are finished in one sitting: applications, set-ups, imports, new accounts.
 - Avoid when: There are only two or three small parts, the parts have no order, or the same people fill it in every day.
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Browser Back opens the step before with its answers. After sending it stays on the page that says it was sent
 - Send with something missing is allowed: the focus goes to the notice on top, which lists the steps as links
 - Save and leave shows how long the answers are kept (28 days, written as a date) and one button back to the same step
+- Two quick presses in the same place count as one, and holding Enter does not run through the steps. A press on the main button works straight from a field, also when a message above it comes or goes
 
 ## States
 
@@ -93,3 +94,12 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+
+## Tested by agents, not by people
+
+- Feel: Calm and predictable. You always know which step you are on, what comes next and about how long it takes.
+- Reached 10 of 10 goals, 5.1 presses on average, ease 6.3 of 7
+- Easy: Step, total and minutes are on every screen; The button names the next step, or says it goes back to Review; An added step shows in the line at once and is explained under the answer
+- Hard: Changing one phone number means opening the whole Details step; On a phone the other steps are behind a press; Earlier answers are out of sight until Review
+- Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
+- Verdict: ship

@@ -4,21 +4,21 @@
 Each card shows a state and has its own switch, button and menu.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after
 - Avoid when: The cards only lead somewhere, or there are hundreds of items
-- Gains: The job is done without leaving the page; What needs doing stands first; Results and errors show where the press was
-- Costs: Several targets per card, so the card itself cannot be one link; Each action needs saving, failing and undo states; About nine cards on a screen
+- Gains: The job is done without leaving the page; What needs doing stands first, so no sorting is needed; Results and errors show where the press was
+- Costs: Several targets per card, so only its head can be the link; Each action needs saving, failing and undo states; About nine cards on a desktop screen, four on a phone
 - Seen in: Tremor Blocks, PatternFly
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/cards-with-work.html (add `?state=menu`, `?state=working`, `?state=ordered`, `?state=failed`, `?state=nothing-to-do`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work-phone.jpg)
 
 ## Anatomy
 
-1. Page title, and one line that counts the work: "6 of 12 need you."
+1. Page title, and one line that counts the work: "6 of 12 need attention"
 2. A grid of cards at least 340 px wide, 20 px apart
-3. Head: small picture, name as a link, price under it, a menu button with three dots at the top right
+3. Head: small picture, name as a link, price under it, a menu button with three dots at the top right. The whole head opens the product, except the dots
 4. Middle: the state in words at the left ("Only 3 left"), what it means at the right ("about 2 days"), and a thin bar for stock against the usual amount
 5. Foot, under a line: a switch In shop at the left, and at the right one button named after the next step: Order 50 more, or Publish. No button when nothing is needed
 
@@ -26,19 +26,20 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press Order 50 more: the button shows a spinner for as long as it takes and keeps its width
 2. It worked: the button becomes the words "Ordered 50" with a tick, the state line says "50 due Mon 4 Jan", the count above goes down, and a message offers Undo
-3. It failed: a red line in the card says what happened and what did not, and the button says Try again
+3. It failed: the fact at the right of the state line turns into a red "Not ordered, no reply", and the button says Try again. The card keeps its height
 4. Press the switch: it changes at once and saves by itself
 5. Press the three dots: Open product, Change price, Archive
-6. Press the name: the product opens; Back returns to the same card
+6. Press the picture, name or price: the product opens; Back returns to the same card
 
 ## Behaviour
 
 - Order: out of stock, low, drafts, then the rest. The order is fixed while the page is open, so a card never jumps away after a press
 - The state line and the foot stand at the same height in every card of a row
+- Spinner, success and failure all fit in the space that is there. No button moves, so people can go down a row and press one after the other
 - The name is cut after two lines
 - Only one button per card. Everything else goes in the menu
 - After success the place of the button holds text, not a new button, so a second press does nothing
-- A switch that cannot be saved goes back by itself and says so in the card: "Not saved. It is still in the shop."
+- A switch that cannot be saved goes back by itself and says so in the state line: "Not saved, still in shop"
 - A draft has its switch turned off and disabled; Publish turns it on
 - Archive removes the card at once, with Undo for 6 seconds. Undo puts it back in its old place
 - The bar is grey while all is well, amber when low, red when empty
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Working: two buttons with a spinner; the rest of the page can be used
 - Ordered: done words in the foot, delivery date in the state line
 - Failed: an order that was not placed, and a switch that went back
-- Nothing to do: "6 products. Nothing needs you now.", no buttons
+- Nothing to do: "6 products, none need attention", no buttons
 
 ## Keyboard
 
@@ -65,17 +66,17 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 
 ## Accessibility
 
-- A list of cards; the name is a link and the card itself is not
+- A list of cards; the name is a link, stretched over the head of the card and not over the switch and button
 - Switch and menu are named after their card: "In shop: Linen cushion, mustard"
-- The failure line is an alert, and the count is a status that is read out when it changes
+- The failure text is an alert, and the count is a status that is read out when it changes
 - The bar has a text value: "Stock, 3 of the usual 50"
 - The state is always in words, never only in the colour of the bar
 
 ## Wording
 
 - Buttons name the result with its number: "Order 50 more", not "Reorder"
-- A failure says what did not happen: "The supplier did not answer. Nothing was ordered."
-- The count speaks to the reader: "6 of 12 need you."
+- A failure says in two or three words what did not happen and why: "Not ordered, no reply"
+- The count says how much work there is: "6 of 12 need attention"
 
 ## The same job elsewhere
 
@@ -92,3 +93,11 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 - [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+
+## Tested by agents, not by people
+
+- Feel: Works like a to-do list. The urgent ones are first and each press answers in its own card.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.7 of 7
+- Easy: What has run out is seen before any press; Ordering again takes one press, and Undo is offered; Two orders in a row: the second button had not moved after the first one failed
+- Hard: Small pictures, so it is weaker for finding things by look; No search and no order control, so it does not suit long collections; The message at the bottom right can cover a switch for a few seconds
+- Verdict: ship

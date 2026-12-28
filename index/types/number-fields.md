@@ -21,59 +21,60 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Exact number | Can be empty | Without a keyboard | Shows the result | On a phone | Effort to build |
 |---|---|---|---|---|---|---|
 | Number input | Yes, fast | Yes | No | No | Number keypad | Low |
-| Currency input | Yes, fastest for money | Yes, and not zero | No | Tax or home currency | Decimal keypad | Medium: reading pasted text |
+| Currency input | Yes, also pasted | Yes, and not zero | No | Tax or home currency | Decimal keypad | Medium: reading pasted text |
 | Number stepper | Yes, by typing | No | Yes, small changes | No | Big buttons, very good | Low to medium |
 | Slider with number input | Yes, in the box | No | Yes, roughly | Yes, while dragging | Good, number stays visible | Medium |
 | Preset amounts | Under Other | No, one is chosen | Yes, one press | On the button | Two per row, very good | Low |
 | Amount or percent field | Yes, either way | Yes, no discount | No | Yes, the other form | Wide switch, decimal keypad | Medium |
-| Range slider with histogram | Yes, in two boxes | Yes, any price | Yes, roughly | Yes, a live count | Good, large handles | High |
+| Range slider with histogram | Yes, in two boxes | Yes, means any price | Yes, roughly | Yes, a live count | Good, large handles | High |
 | Calculator field | Yes, and it adds up | Yes | No | Yes, while typing | Needs extra keys | Medium: a small parser |
 
 ## Options
 
 ### 1. Number input (`number-input`)
 
-A plain box for typing a number, with a unit or prefix and a short hint. Best for: Any number people already know: a quantity, a weight, a rate, a number of days. Avoid when: It is money in more than one currency, a small number that changes by one, or a value to explore. In the test: Plain and quick. It says nothing until you leave, then names the rule and offers a number.
+A plain box for typing a number, with a unit or prefix and a short hint. Best for: Any number people already know: a quantity, a weight, a rate, a number of days. Avoid when: It is money in more than one currency, a small number that changes by one, or a value to explore. In the test: Plain and quick. It takes a messy paste, stays quiet while you type and names the rule when you leave.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/number-input.html)
 
 ### 2. Currency input (`typed-money`)
 
-Type or paste an amount any way; it is formatted as money when you leave. Best for: Prices, invoices, bills and payments. Avoid when: A rough amount is enough, or most people pick one of a few amounts. In the test: Relaxed: it takes messy text, tidies it on leaving and asks only when it has a doubt.
+Type or paste an amount any way; it is formatted as money when you leave. Best for: Prices, invoices, bills and payments. Avoid when: A rough amount is enough, or most people pick one of a few amounts. In the test: Calm with messy text. It asks a question instead of refusing, so an odd amount is noticed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html)
 
 ### 3. Number stepper (`step-or-type`)
 
-Minus and plus buttons around a number you can also type. Best for: Quantities, guests and copies: small whole numbers with a sensible start. Avoid when: Numbers differ by hundreds, or there is no usual number to start from. In the test: The quickest for one more or one fewer, and typing works as in any box.
+Minus and plus buttons around a number you can also type. Best for: Quantities, guests and copies: small whole numbers with a sensible start. Avoid when: Numbers differ by hundreds, or there is no usual number to start from. In the test: The quickest way to one more. For anything else it is an ordinary box with a small number in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html)
 
 ### 4. Slider with number input (`slider-with-number`)
 
-Drag for a rough number or type the exact one; the result updates as you go. Best for: Price calculators and estimates, where people try values to see the result. Avoid when: The exact number is known already, or one pixel would be many units. In the test: Playful in a useful way: the price moves with the handle and the box is there for the exact number.
+Drag for a rough number or type the exact one; the result updates as you go. Best for: Price calculators and estimates, where people try values to see the result. Avoid when: The exact number is known already, or one pixel would be many units. In the test: Good for "about": one drag and the price is there. Useless for exactly one more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-number.html)
 
 ### 5. Preset amounts (`common-amounts`)
 
-A few ready amounts to press, and Other to type your own. Best for: Credit, donations, tips and deposits, where most people take one of a few amounts. Avoid when: The amounts people want are spread evenly, so no short list fits. In the test: No thinking for the usual amounts. Anything else costs three steps.
+A few ready amounts to press, and Other to type your own. Best for: Credit, donations, tips and deposits, where most people take one of a few amounts. Avoid when: The amounts people want are spread evenly, so no short list fits. In the test: No thinking when the amount is in the row. A slightly different one starts from an empty box.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/common-amounts.html)
 
 ### 6. Amount or percent field (`amount-or-percent`)
 
-One field with a $ and % switch that always shows the other value. Best for: Discounts, deposits, tips and commission. Avoid when: Only one form is ever used, or the total is not known yet. In the test: Clear: whichever way you say it, the other way and the total stand below at once.
+One field with a $ and % switch that always shows the other value. Best for: Discounts, deposits, tips and commission. Avoid when: Only one form is ever used, or the total is not known yet. In the test: Clear: the other form and the total are right below, whichever way you say it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/amount-or-percent.html)
 
 ### 7. Range slider with histogram (`range-over-stock`)
 
-Two handles under a bar chart that shows how many items sit at each price. Best for: Filtering many products, homes or bookings by price, size or date. Avoid when: There are fewer than about 30 items. Two boxes or a few price bands do the job. In the test: The bars make the first drag a sensible one, and the count on the button settles the rest.
+Two handles under a bar chart that shows how many items sit at each price. Best for: Filtering many products, homes or bookings by price, size or date. Avoid when: There are fewer than about 30 items. Two boxes or a few price bands do the job. In the test: Exploring is a pleasure, exact limits are work. The count on the button settles the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/range-over-stock.html)
 
 ### 8. Calculator field (`sums-in-the-field`)
 
-Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expenses and quotes, where people reach for a calculator. Avoid when: Public forms, where a minus or a slash is more likely a typing mistake. In the test: Like a calculator that already sits in the right place, once you know that it is there.
+Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expenses and quotes, where people reach for a calculator. Avoid when: Public forms, where a minus or a slash is more likely a typing mistake. In the test: A normal money field until you type a sign, then a calculator that shows its work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/sums-in-the-field.html)
 
 ## Pitfalls
 
 - A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press
+- Selecting only on the way in. After Enter the field still has the focus, so the next press drops the cursor inside: 12.5 over 33 gave 12.533
 - Changing the number without saying so, such as cutting 60 down to 40
 - A browser number field for money: the scroll wheel can change it, and letters give no useful message. Use a text field with a number keypad
 - Treating blank as zero. They mean different things
@@ -85,37 +86,39 @@ Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expe
 - A decimal keypad where the value may be negative: some phones have no minus on it
 - Storing only the money when the person typed a percentage. When the order changes, the discount is wrong
 - A line of help that still belongs to the number before, such as the tax of the old amount
+- Reading every comma as thousands: 2,75 kg becomes 275 kg
+- Bars and handles on different scales, so the coloured bars are not the ones that are counted
 
 ## Test results
 
-Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. A typed value counts as one press, and so does Tab or Enter. The numbers are from the last run on the final version by the same agent, who knew the screens by then; what went wrong in the first run is under "fixed". The source of typed-money, slider-with-number and common-amounts had been read before their first use, the rest was used first., 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session (Chromium, headless), second round by a fresh agent. Same goals on every option, at 1280 px with a mouse and at 390 px with touch. Each press, drag, key, typed or pasted number, and leaving the field counts as one press. Every option was used before its code, spec and first review were read. The numbers are from the final version, by the same agent, who knew the screens by then; what went wrong before is under "fixed"., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A number that is already known: **Number input**. Three steps to put it in, two to four for everything else, ease 7. Nothing else is simpler.
-- Best for Prices, invoices and pasted amounts: **Currency input**. It read €1.240,50, 1.2k and (50), and asked about 1.240 and an amount far from the last invoice.
-- Best for One more or one fewer: **Number stepper**. One press for a small change. Every other option needed two to four.
-- Best for Trying values to see the result: **Slider with number input**. Two drags showed two prices. The plain box and the stepper show no result at all.
-- Best for Most people pick one of a few amounts: **Preset amounts**. One press to choose. A slightly different amount takes three, so it only pays when the list fits.
-- Best for Discounts and deposits: **Amount or percent field**. The other form and the total were right after every key, at both widths.
-- Best for Narrowing a long list by price: **Range slider with histogram**. Two drags gave a range and its count, and one press went back to any price.
-- Best for People who add things up before they type: **Calculator field**. Adding 1 to an old sum took three steps, with the result shown on the way.
+- Best for A number that is already known: **Number input**. Three presses for a known number and for a messy paste, ease 7 for both.
+- Best for Prices, invoices and pasted amounts: **Currency input**. It read every form that was pasted, and it alone asked whether an unusual amount was right.
+- Best for One more or one fewer: **Number stepper**. One press at both widths, and exactly one more. The slider also took one press but went up by two.
+- Best for Trying values to see the result: **Slider with number input**. One drag gave about double and its price. The plain box needed three presses and showed no result.
+- Best for Most people pick one of a few amounts: **Preset amounts**. One press when the amount is in the row, two to four when it is not.
+- Best for Discounts and deposits: **Amount or percent field**. Every goal showed the other form and the total at once, at both widths.
+- Best for Narrowing a long list by price: **Range slider with histogram**. One drag widened the range and gave the new count. Two exact limits took five presses.
+- Best for People who add things up before they type: **Calculator field**. Adding 5 and doubling both worked on the old sum, with the result shown on the way.
 
 Goals:
-1. I know precisely what it should be. Put that in.
-2. It is slightly off. Nudge it up by one small notch.
-3. Clear it out completely and leave it blank.
-4. Somebody gave me a figure that is far too big. Put it in, find out what is wrong and get to one that is accepted.
-5. I have no figure in mind. Try two and see where each one leads.
+1. I know exactly what it has to be. Get that in.
+2. Make it just a little higher.
+3. Go for about double. Near enough is fine.
+4. Put in something absurdly high, see what happens, and end with one that is fine.
+5. Paste " $40.00 " out of an email, sign and spaces included.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Number input | 4/5 | 3 | 5/5 | 5.8 | 4/5 | 3.2 | 5/5 | 5.6 | 0 |
-| Currency input | 5/5 | 3.6 | 5/5 | 5.8 | 5/5 | 3.6 | 5/5 | 5.8 | 0 |
-| Number stepper | 3/5 | 2.6 | 5/5 | 5 | 3/5 | 2.6 | 5/5 | 5 | 0 |
-| Slider with number input | 4/5 | 2.8 | 5/5 | 5.8 | 4/5 | 3 | 5/5 | 5.6 | 0 |
-| Preset amounts | 5/5 | 2.8 | 5/5 | 5.2 | 5/5 | 2.8 | 5/5 | 5.2 | 0 |
-| Amount or percent field | 5/5 | 3.4 | 5/5 | 6.6 | 5/5 | 3.4 | 5/5 | 6.6 | 0 |
-| Range slider with histogram | 5/5 | 2.8 | 5/5 | 6.4 | 5/5 | 3 | 5/5 | 6 | 0 |
-| Calculator field | 5/5 | 3.6 | 5/5 | 6 | 5/5 | 4 | 5/5 | 5.8 | 0 |
+| Number input | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 6 | 0 |
+| Currency input | 5/5 | 3.8 | 5/5 | 5.6 | 5/5 | 3.6 | 5/5 | 5.8 | 1 |
+| Number stepper | 5/5 | 3.2 | 5/5 | 6 | 5/5 | 3.2 | 5/5 | 6 | 0 |
+| Slider with number input | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| Preset amounts | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Amount or percent field | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 3.8 | 5/5 | 6 | 0 |
+| Range slider with histogram | 5/5 | 3.2 | 5/5 | 5.8 | 5/5 | 3.8 | 4/5 | 5.2 | 1 |
+| Calculator field | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 4 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

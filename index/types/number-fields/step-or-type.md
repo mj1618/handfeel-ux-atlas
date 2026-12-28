@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - The step is one, or one pack. From an odd number, the buttons go to the next whole pack in that direction
 - A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently
 - Holding stops at the limits. A press that became a hold does not count once more on release
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - The scroll wheel never changes the number
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
 - Blank is not allowed: "Enter a number." with the last good number as a button
+- A currency sign, a typed unit and .00 are ignored: "$40.00" and "40 pcs" are 40
 
 ## States
 
@@ -87,8 +88,8 @@ The same control with larger buttons. The number keypad opens only when the numb
 
 ## Tested by agents, not by people
 
-- Feel: The quickest for one more or one fewer, and typing works as in any box.
-- Reached 6 of 10 goals, 2.6 presses on average, ease 5 of 7
-- Easy: One press for one more; The limit gives its reason where the number is
-- Hard: It cannot be left empty; Holding a button is imprecise: 99 went to 83 in 1.8 seconds
+- Feel: The quickest way to one more. For anything else it is an ordinary box with a small number in it.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
+- Easy: One press for a little more, at both widths; The limit and the pack size explain themselves in place
+- Hard: Holding is coarse: 2.5 seconds went from 3 to 31; It cannot be left empty
 - Verdict: ship

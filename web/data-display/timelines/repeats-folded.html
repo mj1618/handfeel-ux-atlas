@@ -51,7 +51,7 @@
   .each li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 3px 0; font-size: var(--fs-13); line-height: 20px; }
   .each time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .each + .ui-btn { margin: 4px 0 0 6px; }
-  @media (max-width: 640px) { .top label { min-height: 44px; align-items: center; margin-block: -8px; } .run { width: calc(100% + 8px); margin-right: 0; } .run__go > span { display: none; } .run__r { display: block; font-variant-numeric: tabular-nums; } }
+  @media (max-width: 640px) { .top label { min-height: 44px; align-items: center; margin-block: -8px; } .run { width: calc(100% + 20px); } .run__go > span { display: none; } .run__r { display: block; font-variant-numeric: tabular-nums; } }
 </style>
 </head>
 <body>
@@ -131,11 +131,11 @@
   const every = (day, from, step, count, make) => Array.from({ length: count }, (_, i) => { const m = from + i * step; return { at: `${day}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`, ...make(i, count) }; });
   const ROAD = ['Warehouse, Dock 2', 'Mill Street', 'Mill Street', 'Station Road', 'Ring road', 'Ring road', 'Ring road', 'Ring road, exit 4', 'Kent Street', 'Kent Street', 'Market Square', 'Market Square', 'Canal Bridge', 'Canal Bridge', 'Park Avenue', 'Park Avenue', 'Quay Street', 'Quay Street', 'Quay Street', 'Harbour Road', 'Harbour Road', 'Harbour Road'];
   const loc = (place) => ({ key: 'van', ic: 'map-pin', title: 'Van location updated', many: 'Van location updated', text: place });
-  const base = EVENTS.slice(0, 13).map((e) => ({ ...e, key: '' }));
+  let seen = 13; const base = EVENTS.slice(0, 13).map((e) => ({ ...e, key: '' }));
   let events = [];
   const make = () => {
     const s = ui.state, arriving = s === 'arriving', day = '2026-12-28';
-    const van1 = every(day, 375, 5, 22, (i) => loc(ROAD[i])), van2 = every(day, 525, 5, 13, (i) => loc(i < 6 ? 'Harbour Road, stopped' : i < 10 ? 'Back Lane' : 'Harbour Bakery'));
+    const van1 = every(day, 375, 5, 22, (i) => loc(ROAD[i])), van2 = every(day, 525, 5, 13, (i) => loc(i < 3 ? 'Harbour Road' : i < 6 ? 'Quay Street' : i < 10 ? 'Back Lane' : 'Harbour Bakery'));
     const open = every(day, 684, 47, 4, () => ({ key: 'open', ic: 'eye', title: 'Nina Castellano opened INV-2046', many: 'Nina Castellano opened INV-2046', text: 'From the link in the email' }));
     const stock = every('2026-12-24', 900, 30, 12, (i) => ({ key: 'stock', ic: 'refresh', title: 'Price list synced', many: 'Price list synced', text: 'No changes' }));
     events = [...base, ...van1, ...van2, ...open, ...stock];
@@ -147,17 +147,19 @@
   const rows = (list) => { const out = []; for (const e of list) { const last = out[out.length - 1]; if (fold && e.key && last?.key === e.key) last.items.push(e); else out.push({ key: e.key, items: [e] }); }
     return out.flatMap((r) => r.key && r.items.length < 3 ? r.items.map((e) => ({ items: [e] })) : [r]); };
   const idOf = (r) => r.key + r.items[r.items.length - 1].at;
-  const one = (e) => `<li class="${e.id === 'held' ? 'is-warn' : ''}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what">${h(e.title)}${e.text ? `<small>${h(e.text)}</small>` : ''}</div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`;
+  const one = (e) => `<li tabindex="-1" data-id="${e.id || ''}" class="${e.id === 'held' ? 'is-warn' : ''}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what">${h(e.title)}${e.text ? `<small>${h(e.text)}</small>` : ''}</div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`;
   const run = (r) => { const id = idOf(r), n = opened.get(id) || 0, a = r.items[0], z = r.items[r.items.length - 1];
     const range = `${clock(z.at).slice(-2) === clock(a.at).slice(-2) ? clock(z.at).slice(0, -3) : clock(z.at)} to ${clock(a.at)}`;
     const detail = r.key === 'van' ? `Last seen at ${a.text}` : r.key === 'open' ? 'From the link in the email' : a.text;
     return `<li class="is-run"><span class="mark mark--stack">${icon(a.ic)}</span><div class="body"><button class="run" type="button" data-run="${id}" aria-expanded="${!!n}"><span><b>${h(a.many)}</b><span class="run__n">${r.items.length} times</span></span><small>${h(detail)}<span class="run__r">${range}</span></small><span class="run__go"><span>${range}</span>${icon('chevron-down', 'sm')}</span></button>
       ${n ? `<ol class="each">${r.items.slice(0, n).map((e) => `<li tabindex="-1"><span>${h(e.text)}</span><time datetime="${e.at}">${clock(e.at)}</time></li>`).join('')}</ol>${r.items.length > n ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-rest="${id}">Show ${r.items.length - n} earlier</button>` : ''}` : ''}</div></li>`; };
   const draw = () => { let lines = 0;
-    $('#list').innerHTML = byDay(events).map((g) => { const rs = rows(g.items); lines += rs.length; return `<h2 class="day">${dayName(g.k)}</h2><ol class="tl">${rs.map((r) => r.items.length > 1 ? run(r) : one(r.items[0])).join('')}</ol>`; }).join('');
+    $('#list').innerHTML = byDay(events).map((g) => { const rs = rows(g.items); lines += rs.length; return `<h2 class="day">${dayName(g.k)}</h2><ol class="tl">${rs.map((r) => r.items.length > 1 ? run(r) : one(r.items[0])).join('')}</ol>`; }).join('')
+      + (seen < EVENTS.length ? `<button class="ui-btn" id="older">Show ${Math.min(20, EVENTS.length - seen)} earlier</button>` : '<p class="sum">Customer since 2 March 2026. Nothing earlier.</p>');
     $('#sum').textContent = fold ? `${events.length} events in ${lines} lines` : `${events.length} events`; };
   document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.run) { const id = b.dataset.run; opened.has(id) ? opened.delete(id) : opened.set(id, 10); draw(); $(`[data-run="${id}"]`).focus(); }
+    if (b.id === 'older') { const first = EVENTS[seen].id; events.push(...EVENTS.slice(seen, seen + 20).map((e) => ({ ...e, key: '' }))); seen = Math.min(EVENTS.length, seen + 20); draw(); $(`[data-id="${first}"]`).focus(); }
     if (b.dataset.rest) { const id = b.dataset.rest, at = opened.get(id); opened.set(id, 1e3); draw(); $$('.each li', $(`[data-run="${id}"]`).closest('li'))[at]?.focus(); } });
   $('#group').onchange = (e) => { const top = scrollY; fold = e.target.checked; draw(); scrollTo(0, top); };
   let timer;

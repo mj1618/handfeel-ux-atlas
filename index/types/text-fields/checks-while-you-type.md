@@ -48,6 +48,7 @@ Rebuild it with the product's own components.
 - Cannot check now
 - Taken at the last moment
 - Too short or too long
+- A space was typed: "priya.r is free. Spaces become dots."
 
 ## Keyboard
 
@@ -86,8 +87,7 @@ The same at full width. Free names wrap, each 36 px high with a 44 px target. No
 ## Tested by agents, not by people
 
 - Feel: Being told no costs nothing, because the way out stands right under it.
-- Reached 8 of 9 goals, 2.7 presses on average, ease 5.6 of 7
+- Reached 7 of 10 goals, 1.6 presses on average, ease 5.5 of 7
 - Easy: Getting from a taken name to a free one; Knowing before saving that it will work
-- Hard: Shortening a name that is far too long; Spaces and capitals change under your fingers, with no word about it
-- Still open: Nothing explains why a space turns into a dot
+- Hard: Shortening a name that is far too long: most of it is out of sight; Commas, accents and capitals change under your fingers without a word
 - Verdict: ship

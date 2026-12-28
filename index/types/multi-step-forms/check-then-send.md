@@ -4,7 +4,7 @@
 All answers on one page, each with a Change button, before you send.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The last step of anything binding: applications, orders, payments, claims. Also a first step when you already hold last year’s answers.
 - Avoid when: There are only two or three answers, all still in sight, or a mistake can be undone at once.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The person reads down the page. When all is right they tick the box and send: two presses
 2. Change turns the row into its question, with the answer filled in, Save and Cancel. The rows around it stay where they are
-3. Save puts the new answer in the row, notes the old one, and gives the focus back to Change
+3. Save puts the new answer in the row, notes the old one, and gives the focus back to Change. Fixing a phone number takes two presses
 4. If the new answer raises another question, a new row appears as “Not answered” and a message offers to answer it now. If it makes another answer wrong, the message offers to look at that one
 5. Send with something missing puts the focus on the notice. Send without the tick puts it on the box. Otherwise the page says who has it now, with a number and dates
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A missing answer shows as “Not answered” in red with Answer in place of Change. An optional one says “Nothing added” with Add, and is not in the notice
 - Send never sticks to the bottom of the screen: it stands after the last answer, so people pass the answers first
 - Send is never disabled. After sending, browser Back stays on the page that says it was sent
+- Two quick presses in the same place count as one, and holding Enter does not run through to Send. A press on the main button works straight from a field, also when a message above it comes or goes
 
 ## States
 
@@ -89,3 +90,12 @@ Label above the answer, Change at the right with a 44 px target. The open row ta
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+
+## Tested by agents, not by people
+
+- Feel: Like reading a printed form with a pencil in hand: one thing is wrong, you fix it right there and read on.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
+- Easy: One answer is fixed in two presses, without leaving the page; “Changed. Before: 0491 570 156” proves what was changed; Missing answers are listed on top, each one a link
+- Hard: On a phone it is several screens of scrolling before Send; The tick is easy to forget, though pressing Send says so at once
+- Still open: It is the last step of another form. Used alone it needs answers from somewhere else.; The demo keeps answers in memory only: reloading the page starts it again.
+- Verdict: ship

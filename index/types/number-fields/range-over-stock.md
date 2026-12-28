@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Label "Price", with "Any price" at the right once it is narrowed
+1. Label "Price", with "Reset" at the right, in the link colour, once it is narrowed
 2. Bars 72 px high, one for every $5. Bars inside the range are filled, the rest are pale
 3. A track under the bars with two round handles, and both ends labelled
 4. Two boxes, From and To
@@ -31,10 +31,10 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - Handles move in whole dollars, boxes take cents. Both limits are included
-- Handles stop at each other. A press on the track does nothing, because it is not clear which handle was meant
-- Bars are inset by half a handle, so each stands above the place that selects it. The lowest bar is 3 px, so a single item can be seen
+- Handles stop at each other. A press on the bars or the track brings the nearest handle there. A drag that ends there does not
+- Bars and handles share one scale: bars are inset by half a handle, and the colour changes exactly where the handle stands. The lowest bar is 3 px, so a single item can be seen
 - Boxes are read on leaving or with Enter, because 1 on the way to 15 is not a range
 - From above To is asked about, with "Swap them"
 - Nothing in the range: the button says "No products at this price", and the line gives the nearest prices with "Include them"
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - Bars count what the other filters leave, not what this one leaves
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
 - From above the dearest item says so: "Nothing costs $900. The highest price is $198.95." with "Go back to $20"
+- A To above the end of the track is accepted as typed, and the handle waits at the end
 
 ## States
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: Any price, lower handle, upper handle, From, To, button. The order never changes
+- Tab: Reset, lower handle, upper handle, From, To, button. The order never changes
 - Arrow keys on a handle: $1. Page Up and Page Down: a tenth of the range
 - Up and Down in a box: $1
 - Enter in a box: reads it, applies the range and selects the number
@@ -87,9 +88,9 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 
 ## Tested by agents, not by people
 
-- Feel: The bars make the first drag a sensible one, and the count on the button settles the rest.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 6.2 of 7
-- Easy: Dragging changes bars, boxes and count together; One press goes back to any price
-- Hard: The count waits until a typed box is left; Five steps for two exact limits
+- Feel: Exploring is a pleasure, exact limits are work. The count on the button settles the rest.
+- Reached 10 of 10 goals, 3.5 presses on average, ease 5.5 of 7
+- Easy: One drag widens the range and shows the new count; A press on a bar brings the nearest handle
+- Hard: A very small drag with a finger did nothing, typing was needed; The count waits until a typed box is left; $900 is taken without a word on a scale that ends at $200
 - Still open: In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit.
 - Verdict: ship

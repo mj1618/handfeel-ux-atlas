@@ -165,7 +165,7 @@ mailto:nina.novak@example.com`;
     else if (e.key === 'Escape') { e.preventDefault(); el.focus(); } else if (ui.isKey(e, 'mod+z') && undo) { e.preventDefault(); back(); el.focus(); }
     else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) el.focus();
   });
-  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); if (e.detail > 1 && !e.target.closest('[data-x]')) return;   /* the second press of a double press on an x lands on the next chip */ const i = +chip.dataset.i; e.target.closest('[data-x]') ? (off(i, e.detail ? undefined : i), e.detail && matchMedia('(pointer: fine)').matches && el.focus()) : edit(i); });
+  field.addEventListener('click', (e) => { const chip = e.target.closest('.chip'); if (!chip) return el.focus(); if (e.detail > 1) return;   /* a double press on an x takes one away, not the neighbour that slides in */ const i = +chip.dataset.i; e.target.closest('[data-x]') ? (off(i, e.detail ? undefined : i), e.detail && matchMedia('(pointer: fine)').matches && el.focus()) : edit(i); });
   $('#result').addEventListener('click', (e) => { if (e.target.closest('#undo')) { back(); el.focus(); } });
   $('#clear').onclick = () => { const was = snap(), n = box.length; box = []; result = `${n} removed.`; undo = was; draw(); ui.say(result); $('#undo').focus({ focusVisible: false }); };
 

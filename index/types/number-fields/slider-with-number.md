@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - One value, two controls. The box is the truth, the slider shows the nearest place on the track
 - Choose the ends so that nine in ten people fall inside. The box covers the rest
 - The result keeps its place and size while the thumb moves
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - While the number is wrong or missing the result reads "No price yet". An old result never stands beside a new number
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
 - Blank is not allowed. The message goes as soon as something else is typed
+- A currency sign, a typed unit and .00 are ignored: "$40.00" and "40 people" are 40
 
 ## States
 
@@ -86,9 +87,9 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 
 ## Tested by agents, not by people
 
-- Feel: Playful in a useful way: the price moves with the handle and the box is there for the exact number.
-- Reached 8 of 10 goals, 2.9 presses on average, ease 5.7 of 7
-- Easy: Two drags showed two prices; A number past the end still works in the box
-- Hard: It cannot be left empty; Landing on one exact number by dragging is luck
+- Feel: Good for "about": one drag and the price is there. Useless for exactly one more.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6 of 7
+- Easy: One drag for roughly double; 500 on a slider that ends at 50 still works and says so
+- Hard: A press beside the handle went from 24 to 26, not 25; It cannot be left empty
 - Still open: In dark themes the slider handle is filled with the page colour and looks like a hole. This comes from the shared kit.
 - Verdict: ship

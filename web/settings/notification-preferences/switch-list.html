@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification switch list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 640px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); cursor: pointer; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 56ch; text-wrap: pretty; }
+  .page h2 { margin: var(--sp-8) 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows > li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 10px 0; }
+  label.row { cursor: pointer; } @media (hover: hover) { label.row:hover { background: linear-gradient(var(--wash-1), var(--wash-1)); } }
+  .row__t { display: grid; } .row__t > span { font-weight: var(--fw-medium); } .row__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .row__s { display: flex; align-items: center; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .row__e { grid-column: 1 / -1; margin: 0 0 10px; } .rows .ui-error { margin: -4px 0 12px; align-items: center; } .rows .ui-error .ui-btn { margin-left: 4px; }
+  .rows .row--to { min-height: 56px; } #to-e .ui-error { margin: 8px 0 0; }
+  .off { margin-top: var(--sp-6); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .off p { margin: 0; } .off p + p { margin-top: 4px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <label class="top"><h1 id="h">Notifications</h1><input class="ui-switch" type="checkbox" role="switch" id="all" aria-labelledby="h" aria-describedby="lead" checked></label>
+  <p class="lead" id="lead">Changes save by themselves. Everything is also kept under the bell.</p>
+  <div id="view"></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const GROUPS = [['For you', [
+      ['mention', 'Mentions and replies', 'Sam Okafor mentioned you in Proposal for Oakline Furniture', 1],
+      ['assigned', 'Tasks assigned to you', 'Priya Nair assigned you Checkout error on mobile', 1],
+      ['due', 'Due dates', 'Homepage design is due tomorrow', 1],
+      ['approve', 'Requests for your approval', 'Laura Bennett asks for leave, 4 to 8 January', 1]]],
+    ['Tasks you follow', [
+      ['comment', 'Comments', 'Daniel Kim commented on Homepage design', 1],
+      ['status', 'Status changes', 'James Whitlock completed Update the privacy page', 0],
+      ['file', 'New files', 'Emma Costa added 12 photos to Bright Dental website', 0]]],
+    ['Projects', [
+      ['update', 'Project updates', 'James Whitlock posted an update in Bright Dental website', 1],
+      ['week', 'Weekly summary', 'Monday at 8 am: what is done, late and next', 1]]],
+    ['Account', [
+      ['safe', 'Security alerts', 'Always sent. This is how you find out if somebody gets into your account.', 2],
+      ['bill', 'Invoices and receipts', 'Always sent. You need them for your records.', 2],
+      ['news', 'Product news', 'What is new this month', 0]]]];
+  let on, to, master, fail, said = {}, timers = {};
+  const row = ([id, name, example, kind]) => {
+    const text = `<span class="row__t"><span id="n-${id}">${name}</span><small id="d-${id}">${esc(example)}</small></span>`;
+    if (kind === 2) return `<li><div class="row">${text}<span></span><span class="row__s">${ui.icon('lock', 'sm')}On</span></div></li>`;
+    return `<li><label class="row">${text}<span class="row__s" id="s-${id}"></span><input class="ui-switch" type="checkbox" role="switch" data-id="${id}" aria-labelledby="n-${id}" aria-describedby="d-${id}" ${on.has(id) ? 'checked' : ''}></label><div id="e-${id}"></div></li>`; };
+  function draw() {
+    $('all').checked = master;
+    $('view').innerHTML = !master ? `<div class="off"><p><b>Off since today, 10:40 am</b></p><p>Your choices are kept and come back when you turn this on. Security alerts and receipts still go to kate@marlow.example.</p></div>` : `
+      <h2 id="to-h">Send them to</h2><ul class="rows" aria-labelledby="to-h">${[['email', 'Email', 'kate@marlow.example'], ['phone', 'Phone', 'Kate’s phone']].map(([k, n, where]) => `<li><label class="row row--to"><span class="row__t"><span id="t-${k}">${n}</span><small id="w-${k}">${where}</small></span><span></span><input class="ui-switch" type="checkbox" role="switch" data-to="${k}" aria-labelledby="t-${k}" aria-describedby="w-${k}" ${to.has(k) ? 'checked' : ''}></label></li>`).join('')}</ul><div id="to-e" role="alert"></div>
+      ${GROUPS.map(([name, list]) => `<h2>${name}</h2><ul class="rows">${list.map(row).join('')}</ul>`).join('')}`;
+    ui.enhance($('view'));
+  }
+  const saved = (id) => { const s = $(`s-${id}`); if (!s) return; s.innerHTML = `${ui.icon('check', 'sm')}Saved`; clearTimeout(timers[id]); timers[id] = setTimeout(() => { s.textContent = ''; }, 2500); };
+  function set(id, want) {
+    const box = document.querySelector(`[data-id="${id}"]`), slot = $(`e-${id}`); box.checked = want; slot.innerHTML = '';
+    const works = fail !== id; fail = null;
+    setTimeout(() => {
+      if (works) { on[want ? 'add' : 'delete'](id); saved(id); ui.say(`${$(`n-${id}`).textContent} ${want ? 'on' : 'off'}, saved`); return; }
+      box.checked = !want; slot.innerHTML = wrong(id, want); ui.enhance(slot);
+    }, 250);
+  }
+  const wrong = (id, want) => `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>Not saved, so it is still ${want ? 'off' : 'on'}. Check your connection.</span><button class="ui-btn ui-btn--sm" type="button" data-again="${id}" data-want="${want ? 1 : ''}">Try again</button></p>`;
+  document.addEventListener('change', (e) => {
+    const b = e.target, d = b.dataset;
+    if (b.id === 'all') { master = b.checked; draw(); ui.say(master ? 'Notifications on, your choices are back' : 'Notifications off'); }
+    if (d.id) set(d.id, b.checked);
+    if (d.to) {
+      if (!b.checked && to.size === 1) { b.checked = true; $('to-e').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Keep at least one, or turn off all notifications at the top.</span></p>`; return; }
+      to[b.checked ? 'add' : 'delete'](d.to); $('to-e').innerHTML = ''; ui.say('Saved');
+      ui.toast(to.size === 2 ? 'Notifications go to your email and your phone' : `Notifications go to your ${[...to][0]} only`);
+    }
+  });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (b) { const { again, want } = b.dataset; set(again, !!want); document.querySelector(`[data-id="${again}"]`).focus(); } });
+  const start = () => {
+    const s = ui.state; on = new Set(GROUPS.flatMap(([, l]) => l).filter((x) => x[3] === 1).map((x) => x[0])); to = new Set(['email', 'phone']); master = s !== 'all-off'; fail = s === 'save-failed' ? 'status' : null; draw();
+    if (s === 'save-failed') { fail = null; $('e-status').innerHTML = wrong('status', true); }
+  };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

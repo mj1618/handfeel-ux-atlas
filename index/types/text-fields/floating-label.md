@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Reduced motion: it jumps
 - A label that is too long is cut off with dots, so keep labels to about 25 characters
 - A press on the label focuses the box
-- In a box of several lines the label keeps a strip of its own at the top, and long text scrolls away below it, never under it
+- In a box of several lines the label keeps a strip of its own at the top, and long text scrolls away below it, never under it. Make the rest a whole number of lines, so none is cut in half
 - Do not mix with fields that have the label above: a form has one kind
 
 ## States
@@ -78,8 +78,8 @@ The same at full width. It saves 14 px for each field here, because a plain box 
 ## Tested by agents, not by people
 
 - Feel: The same as a plain field once you type. Before that, empty and filled boxes look alike at a glance.
-- Reached 8 of 9 goals, 3.1 presses on average, ease 4.9 of 7
-- Easy: Seeing what a filled box is about; Everything the plain field does
+- Reached 9 of 10 goals, 2.2 presses on average, ease 4.9 of 7
+- Easy: Everything the plain field does
 - Hard: Spotting which boxes are still empty; Reading a long label: it is cut off
 - Still open: A label over about 25 characters is cut off, and the box offers no way to read it in full
 - Verdict: ship-with-caveats

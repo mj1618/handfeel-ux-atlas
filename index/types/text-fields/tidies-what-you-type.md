@@ -11,14 +11,14 @@ Rebuild it with the product's own components.
 - Gains: Every way of writing it is accepted, also from a letter or an email signature; Reading it back catches a wrong country or a missing digit; What is stored is clean, so search and dialling work
 - Costs: Text that changes by itself can worry people, so it must be explained and be reversible; Each kind of number needs its own rules, kept up to date; Real but unusual numbers must still get through
 - Seen in: intl-tel-input (formats international numbers as they are typed), GOV.UK advises to accept any format, and warns that a country code added by the form confused people
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=as-typed`, `?state=cannot-be-read`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=as-typed`, `?state=cannot-be-read`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
 
 ## Anatomy
 
 1. Label
 2. A box about as wide as the answer: 220 px for a phone number
-3. Beside the box: a tick, what it was read as where that is news ("Australian mobile"), and "You typed +61 (0)491-570.006" with Undo, on one line; a long original is cut with dots there
+3. Beside the box: a tick, what it was read as where that is news ("Australian mobile"), and "You typed +61 (0)491-570.006" with Undo; a long original is cut with dots there
 4. Hint below: any form is fine, and the one rule that matters ("Outside Australia, start with +.")
 
 ## Flow
@@ -43,11 +43,12 @@ Rebuild it with the product's own components.
 
 ## States
 
+- Empty: the hint
 - As typed: no message yet
 - Tidied: tick, kind, original and Undo
 - Already tidy: the kind for a phone number, otherwise nothing
 - Undone: "Kept as you typed it"
-- Cannot be read: error with the count, "This number has 9 digits and needs 10, so one is missing."
+- Cannot be read: error with the count, "This number has 9 digits. It needs 10."
 - Unknown country: neutral note, does not block
 
 ## Keyboard
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Telephone keyboard for the number. The result goes under the box instead of beside it. Undo has a 44 px target.
+Telephone keyboard for the number. The result takes the place of the hint under the box, on one line ("Australian mobile from +61 (0)491-570.006"), so the fields below stay where they are. Undo has a 44 px target.
 
 ## Accessibility
 
@@ -69,7 +70,7 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 ## Wording
 
 - Name what was understood: "Australian mobile", "Number in France"
-- Errors count: "has 9 digits and needs 10, so one is missing"
+- Errors count: "An invoice number has 4 digits. This has 5." Short enough for one line on a phone
 - Never "Invalid phone number"
 
 ## The same job elsewhere
@@ -88,7 +89,7 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 ## Tested by agents, not by people
 
 - Feel: You stop thinking about spaces and brackets. Seeing your own words beside the result keeps it trustworthy.
-- Reached 9 of 9 goals, 3.6 presses on average, ease 5.4 of 7
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.6 of 7
 - Easy: Entering a number in any form; Learning that a digit is missing or extra
-- Hard: Checking a very long web address; Reaching Undo by keyboard from the last field
+- Hard: Checking a very long web address; Reaching Undo by keyboard: Shift+Tab, because it appears after Tab has moved on
 - Verdict: ship

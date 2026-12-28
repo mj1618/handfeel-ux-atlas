@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do not disturb schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 768px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .now { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; margin-top: var(--sp-4); padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .now > .ui-icon { color: var(--text-muted); } .now p { margin: 0; } .now p + p { color: var(--text-muted); } .now.is-quiet { background: var(--wash-accent); border-color: transparent; } .now.is-quiet > .ui-icon { color: var(--accent); }
+  .now ul { grid-column: 2 / -1; margin: 10px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; } .now li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line-press); } .now li > :first-child { font-weight: var(--fw-medium); } .now li.is-held > :first-child { font-weight: var(--fw-regular); color: var(--text-muted); } .now time { color: var(--text-muted); }
+  .part { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-8); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part span { font-size: var(--fs-13); color: var(--text-muted); } #saved { display: inline-flex; align-items: center; gap: 4px; }
+  .set { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-6); padding-top: var(--sp-4); } .times { display: flex; gap: var(--sp-3); } .times .ui-combo { width: 140px; }
+  .days { display: flex; gap: 4px; margin: 0; padding: 0; border: 0; } .days legend { padding: 0 0 9px; } .days .ui-btn { width: 44px; padding: 0; } .days .ui-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .week { margin-top: var(--sp-5); } .axis, .day { display: grid; grid-template-columns: 92px minmax(0, 1fr) 176px; gap: var(--sp-3); align-items: center; }
+  .axis { height: 20px; font-size: var(--fs-12); color: var(--text-muted); } .axis > div { grid-column: 2; position: relative; height: 16px; line-height: 16px; } .axis span { position: absolute; left: calc(var(--n) * 25%); translate: -50% 0; white-space: nowrap; }
+  .day { width: calc(100% + 16px); margin-inline: -8px; padding: 0 8px; min-height: 36px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .day:hover { background: var(--wash-1); }
+  .day b { font-weight: var(--fw-regular); } .day.is-today b { font-weight: var(--fw-strong); } .day .h { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: var(--fs-13); white-space: nowrap; } .day .h .ui-icon { color: var(--text-muted); } .day .h.is-off { color: var(--text-muted); } .day .h.is-own > span { font-weight: var(--fw-strong); }
+  .bar { position: relative; height: 20px; border-radius: 4px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%), var(--surface-2); } .bar i { position: absolute; inset-block: 0; border-radius: 4px; background: var(--accent); } .bar u { position: absolute; inset-block: -5px; width: 2px; margin-left: -1px; background: var(--text); outline: 2px solid var(--surface); }
+  .key { display: flex; gap: var(--sp-5); margin: var(--sp-3) 0 0; padding-left: 104px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 16px; height: 10px; border-radius: 2px; background: var(--accent); } .key .q { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .through > .ui-choice { align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .people { max-width: 480px; padding-top: var(--sp-4); }
+  .rest { padding-top: var(--sp-4); } .zone { margin-top: var(--sp-8); max-width: 320px; }
+  .one { display: grid; gap: var(--sp-4); } .one .times { padding-left: 26px; flex-wrap: wrap; } .one .ui-choice { min-height: 28px; } .one:not(:has([value="own"]:checked)) .times { display: none; }
+  .page .ui-alert { margin-top: var(--sp-4); }
+  @media (max-width: 640px) {
+    .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .now { grid-template-columns: 20px minmax(0, 1fr); } .now > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } .now ul { grid-column: 1 / -1; } .now li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .now li > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+    .set { display: grid; } .times { display: grid; grid-template-columns: 1fr 1fr; } .times .ui-combo { width: auto; } .days { justify-content: space-between; } .days .ui-btn { flex: 1; min-width: 0; height: 44px; font-size: var(--fs-13); } .days legend { float: left; width: 100%; } .days { flex-wrap: wrap; }
+    .axis, .day { grid-template-columns: 36px minmax(0, 1fr); } .axis span:last-child { translate: -100% 0; }  .day { min-height: 56px; gap: 2px 12px; padding-block: 6px; } .day .h { grid-column: 2; } .key { padding-left: 48px; flex-wrap: wrap; gap: 4px 16px; }
+    .zone { max-width: none; } .one .times { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><h1>Do not disturb</h1><button class="ui-btn" type="button" data-ui-menu="pause" data-ui-align="end"><i data-ui-icon="moon"></i>Pause now<i data-ui-icon="chevron-down sm"></i></button></div>
+  <div id="moved"></div>
+  <div id="now"></div>
+  <div class="part"><h2>Notify me only at these times</h2><span id="saved" role="status"></span></div>
+  <div class="set">
+    <fieldset class="days" id="days"><legend class="ui-label">Days</legend></fieldset>
+    <div class="times"><div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-combo" id="from-box" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="from" data-value="8:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="to">To</label><div class="ui-combo" id="to-box" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="to" data-value="6:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div>
+    <p class="ui-error" id="same" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Choose two different times.</span></p>
+  </div>
+  <div class="week"><div class="axis" aria-hidden="true"><div><span style="--n:0">12 am</span><span style="--n:1">6 am</span><span style="--n:2">12 pm</span><span style="--n:3">6 pm</span><span style="--n:4">12 am</span></div></div><div id="week"></div>
+    <p class="key"><span><i></i>Notifies you</span><span><i class="q"></i>Quiet</span></p></div>
+  <div class="part"><h2>Always let through</h2></div>
+  <div class="through" id="through">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-t="approve"><span class="ui-choice__text"><span>Requests for your approval</span><span class="ui-small ui-muted">Laura Bennett asks for leave, 4 to 8 January</span></span></label>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-t="mention"><span class="ui-choice__text"><span>Mentions and replies</span><span class="ui-small ui-muted">Sam Okafor mentioned you in Proposal for Oakline Furniture</span></span></label>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-t="anyway"><span class="ui-choice__text"><span>“Notify anyway”</span><span class="ui-small ui-muted">People who write to you see that you are away, and may do this once a day</span></span></label>
+    <div class="ui-field people"><label class="ui-label" for="who">Everything from these people</label><div class="ui-combo" id="people" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="who" placeholder="Add a person"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div></div>
+  </div>
+  <div class="part"><h2>What waits</h2></div>
+  <div class="ui-choices rest" role="radiogroup" aria-label="What happens to notifications that wait">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="sum" checked><span class="ui-choice__text"><span>One summary when quiet time ends</span><span class="ui-small ui-muted" id="next"></span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="bell"><span class="ui-choice__text"><span>Nothing, I look under the bell</span><span class="ui-small ui-muted">No sound and no email later</span></span></label></div>
+  <div class="ui-field zone"><label class="ui-label" for="zone">Time zone</label><span class="ui-select"><select id="zone"></select></span></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pause" popover></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="one" aria-labelledby="one-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close without changing"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="one" role="radiogroup" aria-labelledby="one-h"><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="same"><span id="one-same"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="off"><span>Quiet all day</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="own"><span>Other times</span></label>
+    <div class="times" id="own"><div class="ui-field"><label class="ui-label" for="ofrom">From</label><div class="ui-combo" id="ofrom-box" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="ofrom" data-value="10:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><div class="ui-field"><label class="ui-label" for="oto">To</label><div class="ui-combo" id="oto-box" data-ui-time="30"><div class="ui-control"><input class="ui-input" id="oto" data-value="2:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="one-ok">Save</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = 1440;
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MON = ['Dec', 'Jan'], PEOPLE = [['laura', 'Laura Bennett', 'Your manager'], ['sam', 'Sam Okafor', 'Sales'], ['priya', 'Priya Nair', 'Developer'], ['dan', 'Daniel Kim', 'Designer'], ['james', 'James Whitlock', 'Projects'], ['bright', 'Bright Dental', 'Customer']];
+  const LATE = [[18 * 60 + 40, 'Daniel Kim commented on Homepage design', 'comment', 'dan'], [19 * 60 + 15, 'Sam Okafor mentioned you in Proposal for Oakline Furniture', 'mention', 'sam'], [20 * 60 + 52, 'Laura Bennett asks for leave, 4 to 8 January', 'approve', 'laura']];
+  let from, to, days, own, now, paused, lifted, through, people, zone, moved, editing, tick;
+  const clock = (m) => { m = ((m % D) + D) % D; return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  /* Minutes count from Monday 28 December, 12 am */
+  const dayWord = (t) => { const d = Math.floor(t / D), n = 28 + d; return d === 0 ? 'today' : d === 1 ? 'tomorrow' : `${DAYS[d % 7]} ${n > 31 ? n - 31 : n} ${MON[+(n > 31)]}`; };
+  const when = (t) => `${clock(t)} ${dayWord(t)}`;
+  const windowOf = (d) => { d = (d + 7) % 7; return own.has(d) ? own.get(d) : days.has(d) ? [from, to] : null; };
+  const parts = (d) => { const out = [], w = windowOf(d), y = windowOf(d - 1); if (y && y[0] > y[1]) out.push([0, y[1]]); if (w) out.push(w[0] < w[1] ? w : [w[0], D]); return out; };
+  const planned = (t) => parts(Math.floor(t / D) % 7).some(([a, b]) => t % D >= a && t % D < b);
+  const flip = (t, want) => { for (let x = t; x < t + 8 * D; x += 1) if (planned(x) === want) return x; return null; };
+  const quietNow = () => paused ? true : lifted ? false : !planned(now);
+  const comes = ([, , kind, who]) => through.has(kind) || people.includes(who);
+
+  function draw() {
+    const quiet = quietNow(), end = paused || flip(now, true), start = flip(now, false), nextStart = start !== null ? flip(start, true) : null;
+    const got = quiet && now > 1080 && !paused ? LATE : [], waits = got.filter((x) => !comes(x)).length;
+    const head = paused ? `Paused until ${when(paused)}` : quiet ? end === null ? 'Quiet all week' : `Do not disturb until ${when(end)}` : lifted ? `On until ${when(flip(now, true) ?? now)}, although it is quiet time` : start === null ? 'Notifications reach you day and night' : `Notifications reach you until ${when(start)}`;
+    const sub = quiet ? got.length ? `${waits || 'Nothing'} waiting, ${got.length - waits || 'nothing'} came through` : 'Only what you let through reaches you' : lifted ? 'The schedule starts again after that' : nextStart ? `Then quiet until ${when(nextStart)}` : '';
+    $('now').innerHTML = `<section class="now ${quiet ? 'is-quiet' : ''}" aria-label="Now">${ui.icon(quiet ? 'moon' : 'bell')}<div><p><b>${head}</b></p>${sub ? `<p>${sub}</p>` : ''}</div>${quiet || lifted ? `<button class="ui-btn ui-btn--sm" type="button" id="lift">${lifted ? 'Back to quiet' : paused ? 'End the pause' : 'Turn off this time'}</button>` : ''}
+      ${got.length ? `<ul>${got.map((x) => `<li class="${comes(x) ? '' : 'is-held'}"><span>${comes(x) ? 'Came through' : 'Waiting'}</span><span>${esc(x[1])}</span><time>${clock(x[0])}</time></li>`).join('')}</ul>` : ''}</section>`;
+    $('days').querySelectorAll('button').forEach((b, d) => b.setAttribute('aria-pressed', !!windowOf(d)));
+    $('week').innerHTML = DAYS.map((name, d) => { const w = windowOf(d), text = w ? `${clock(w[0])} to ${clock(w[1])}` : 'Quiet all day'; return `<button class="day ${d === 0 ? 'is-today' : ''}" type="button" data-day="${d}" aria-label="${name}: ${text}${own.has(d) ? ', set for this day only' : ''}. Change"><b>${innerWidth > 640 ? name : name.slice(0, 3)}</b><span class="bar">${parts(d).map(([a, b]) => `<i style="left:${a / D * 100}%;width:${(b - a) / D * 100}%"></i>`).join('')}${d === 0 ? `<u style="left:${now / D * 100}%"></u>` : ''}</span><span class="h ${w ? '' : 'is-off'} ${own.has(d) ? 'is-own' : ''}"><span>${text}</span>${ui.icon('chevron-right', 'sm')}</span></button>`; }).join('');
+    const sumAt = quiet ? end : nextStart; $('next').textContent = sumAt === null ? 'No quiet time ends this week' : `Next one: ${when(sumAt)}`;
+    const pauses = [[now + 30, 'For 30 minutes'], [now + 60, 'For 1 hour'], [D + 480, 'Until tomorrow'], [7 * D + 480, 'Until Monday 4 January']];
+    $('pause').innerHTML = `<div class="ui-menu__label">Pause notifications</div>${pauses.map(([t, l]) => `<button class="ui-menu__item" type="button" data-pause="${t}"><span>${l}</span><kbd>${clock(t)}</kbd></button>`).join('')}`; ui.enhance($('pause'));
+    $('moved').innerHTML = moved ? `<div class="ui-alert ui-alert--info">${ui.icon('globe')}<div class="ui-alert__body"><p class="ui-alert__title">You are in Auckland, 2 hours ahead of Sydney</p><p>The schedule now runs on Auckland time.</p></div><button class="ui-btn ui-btn--sm" type="button" id="keep">Keep Sydney time</button></div>` : '';
+    const here = moved || zone === 'nz' ? 'Auckland' : 'Sydney'; $('zone').innerHTML = [['auto', `Same as this computer (${moved ? 'Auckland' : here})`], ['syd', 'Always Sydney'], ['akl', 'Always Auckland'], ['per', 'Always Perth']].map(([v, t]) => `<option value="${v}" ${v === zone ? 'selected' : ''}>${t}</option>`).join('');
+  }
+  const saved = (say) => { $('saved').innerHTML = `${ui.icon('check', 'sm')}Saved`; clearTimeout(tick); tick = setTimeout(() => { $('saved').textContent = ''; }, 2500); if (say) ui.say(say); };
+  const mins = (v) => { if (v == null) return null; if (typeof v === 'number') return v; const m = /^(\d+):?(\d\d)?\s*(am|pm)?/i.exec(v); if (!m) return null; let h = +m[1] % (m[3] ? 12 : 24); if (/pm/i.test(m[3] || '')) h += 12; return h * 60 + +(m[2] || 0); };
+  $('days').insertAdjacentHTML('beforeend', DAYS.map((n, d) => `<button class="ui-btn" type="button" data-d="${d}" aria-label="${n}">${n.slice(0, 3)}</button>`).join(''));
+  $('people').querySelector('.ui-listbox').innerHTML = PEOPLE.map(([id, n, r]) => `<div class="ui-option" role="option" data-value="${id}" data-label="${n}"><span class="ui-two"><span>${n}</span><small>${r}</small></span></div>`).join(''); $('people').uiRefresh?.();
+  for (const [box, side] of [['from-box', 0], ['to-box', 1]]) $(box).addEventListener('ui:change', () => {
+    const a = mins($('from-box').uiValue), b = mins($('to-box').uiValue); if (a === null || b === null) return; const bad = a === b; $('same').hidden = !bad; $(side ? 'to' : 'from').setAttribute('aria-invalid', bad); if (bad) return;
+    $('from').removeAttribute('aria-invalid'); $('to').removeAttribute('aria-invalid'); from = a; to = b; draw(); saved(); });
+  $('people').addEventListener('ui:change', (e) => { people = [].concat(e.detail.value || []); draw(); saved(); });
+  document.addEventListener('change', (e) => { const t = e.target;
+    if (t.dataset.t) { through[t.checked ? 'add' : 'delete'](t.dataset.t); draw(); saved('Saved'); }
+    if (t.name === 'rest') saved('Saved');
+    if (t.id === 'zone') { zone = t.value; moved = false; draw(); saved('Saved'); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+    if (s.d) { const d = +s.d; if (windowOf(d)) { days.delete(d); own.delete(d); } else { own.delete(d); days.add(d); } draw(); saved(`${DAYS[d]} ${windowOf(d) ? 'on' : 'quiet all day'}`); }
+    if (s.pause) { ui.hide($('pause')); const old = paused; paused = +s.pause; lifted = false; draw(); ui.toast(`Paused until ${when(paused)}`, { action: 'Undo', onAction() { paused = old; draw(); } }); }
+    if (b.id === 'lift') { if (paused) paused = null; else lifted = !lifted; draw(); ($('lift') || document.querySelector('.head .ui-btn')).focus({ preventScroll: true }); ui.say($('now').querySelector('b').textContent); }
+    if (b.id === 'keep') { zone = 'syd'; moved = false; draw(); $('zone').focus({ preventScroll: true }); ui.toast('The schedule stays on Sydney time'); }
+    if (s.day) { editing = +s.day; const o = own.get(editing); $('one-h').textContent = DAYS[editing]; $('one-same').textContent = `Same as the others, ${clock(from)} to ${clock(to)}`; const w = windowOf(editing); $('one').querySelector(`[value="${o ? 'own' : w ? 'same' : 'off'}"]`).checked = true; const [a, z] = o || [600, 840]; $('ofrom-box').uiSet(clock(a)); $('oto-box').uiSet(clock(z)); ui.open('one', b); }
+    if (b.id === 'one-ok') { const k = $('one').querySelector('[name="kind"]:checked').value, a = mins($('ofrom-box').uiValue), z = mins($('oto-box').uiValue); if (k === 'own' && a === z) { $('oto').setAttribute('aria-invalid', 'true'); $('oto').focus(); return; } $('oto').removeAttribute('aria-invalid');
+      own.delete(editing); if (k === 'same') days.add(editing); if (k === 'off') days.delete(editing); if (k === 'own') own.set(editing, [a, z]); ui.close('one'); draw(); saved(`${DAYS[editing]} saved`); }
+  });
+  $('one').addEventListener('close', () => setTimeout(() => document.querySelector(`[data-day="${editing}"]`)?.focus({ preventScroll: true })));
+  matchMedia('(max-width: 640px)').addEventListener('change', () => draw());
+  const start = () => { const s = ui.state; from = 480; to = 1080; days = new Set([0, 1, 2, 3, 4]); own = new Map(); now = s === 'active-now' || s === 'let-through' ? 21 * 60 + 20 : 10 * 60 + 40; paused = s === 'paused' ? now + 60 : null; lifted = false; through = new Set(['approve', 'anyway']); people = s === 'let-through' ? ['sam'] : []; zone = 'auto'; moved = s === 'travelling';
+    if (s === 'night-shift') { from = 22 * 60; to = 6 * 60; own.set(4, [18 * 60, 2 * 60]); }
+    $('from-box').uiSet(clock(from)); $('to-box').uiSet(clock(to)); $('people').uiSet(people); document.querySelectorAll('[data-t]').forEach((x) => { x.checked = through.has(x.dataset.t); }); draw(); };
+  document.addEventListener('ui:state', start); setTimeout(start);
+});
+</script>
+</body>
+</html>

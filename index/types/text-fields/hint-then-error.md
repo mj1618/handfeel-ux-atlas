@@ -93,7 +93,7 @@ Same order at full width, one field in a row. 16 px text so the page does not zo
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn. The line under the box is a hint until it has to be a reason, and nothing jumps.
-- Reached 8 of 9 goals, 2.6 presses on average, ease 4.9 of 7
-- Easy: Finding out what is wrong and putting it right without rereading the form; Whole form by keyboard with 4 presses
+- Reached 9 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: Finding out what is wrong and putting it right; Reading the form back: every label stays above its answer; The whole form by keyboard, Enter included
 - Hard: Reading back a long text: it runs out of the box; Getting an earlier answer back on a phone
 - Verdict: ship

@@ -145,7 +145,13 @@
   el.addEventListener('focus', () => { if (!error || !start) start = { v: { ...v }, text: el.value }; }); // after a mistake, Escape still goes back to the last good number
   el.addEventListener('input', () => { other = null; el.removeAttribute('aria-invalid'); read(false); });
   leaving.on(el, () => read(true)); pickAll(el);
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { read(true); if (!error) start = { v: { ...v }, text: el.value }; el.select(); } else if (e.key === 'Escape' && (error || el.value !== start.text)) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });
+  /** One more or one less, in the unit that is on. */
+  function nudge(by) {
+    if (error) return;
+    v = { unit: v.unit, n: round(Math.min(v.unit === '%' ? 100 : SUB, Math.max(0, (v.n ?? 0) + by)), 4) }; other = null;
+    el.value = show(v); draw(); say(); el.select(); hf.announce($('off-m').textContent);
+  }
+  el.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (by) { e.preventDefault(); nudge(by); } else if (e.key === 'Enter') { read(true); if (!error) start = { v: { ...v }, text: el.value }; el.select(); } else if (e.key === 'Escape' && (error || el.value !== start.text)) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });
   document.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { leaving.flush(); swap(b.dataset.unit); }));
   addEventListener('DOMContentLoaded', () => {
     $('sub').textContent = `$${fmt(SUB)}`; el.value = show(v); draw(); say();

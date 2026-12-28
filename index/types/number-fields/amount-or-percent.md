@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - Store what was typed, not what it came to. The other value is worked out from it, rounded to the cent
 - Pressing the switch converts. Typing a sign does not: it says what was meant
 - An inexact value says so: "$50.00 is about 10.42% off."
@@ -54,6 +54,7 @@ Rebuild it with the product's own components.
 
 - Tab: number, $, %, then the buttons under an error
 - Typing $ or % in the number sets the switch
+- Up and Down in the number: one percent or one dollar, whichever is on
 - Enter: checks and tidies the number, selects it, and sends the form where there is one
 - Escape: puts back the last good number and the switch
 
@@ -85,8 +86,8 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 
 ## Tested by agents, not by people
 
-- Feel: Clear: whichever way you say it, the other way and the total stand below at once.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 6.6 of 7
-- Easy: The switch converts and selects, so typing goes straight on; Typing $50 sets the switch
-- Hard: Switching an amount to percent rounds: $50.00 became 10.42%, which is $50.02
+- Feel: Clear: the other form and the total are right below, whichever way you say it.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 6.1 of 7
+- Easy: Up makes it 11% and shows $52.80 at once; A pasted $ sign and the switch both set the form
+- Hard: 150% is refused, but only you know whether you meant $150; A typed amount can become a rounded percentage
 - Verdict: ship

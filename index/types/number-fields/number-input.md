@@ -31,10 +31,10 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - Check when the field is left. If a mouse press is what left it, redraw only after the press is over, so the button being pressed never moves. If Tab was heading for a button that the redraw replaced, move the focus to the new button in its place, or to the next field
 - A number that breaks a rule stays exactly as typed. The line below says the rule and offers the nearest allowed number as a button. Nothing is rounded, capped or cleared silently
-- Spaces, commas, a currency sign and a typed unit are accepted and tidied: "2.5kg" is fine
+- Spaces, a currency sign and a typed unit are accepted and tidied: "2.5kg" and "$40.00" are fine. A comma groups thousands only where three digits follow, so "2,75" is 2.75
 - Limits stand in the hint before anybody meets them: "Up to 30 kg"
 - Decimals only where they make sense. A whole number field offers the nearest whole number
 - Blank is not zero. An empty box says nothing until the form is sent
@@ -73,6 +73,7 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 ## Wording
 
 - Errors say what to enter: "Enter 90 days or less."
+- The example in an error fits the field: "Enter a number, such as 2.5." for a weight
 - The button repeats number and unit: "Use 90 days"
 - Say why a field is disabled
 
@@ -91,8 +92,8 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick. It says nothing until you leave, then names the rule and offers a number.
-- Reached 8 of 10 goals, 3.1 presses on average, ease 5.7 of 7
-- Easy: Replacing a number takes one press and typing; An error always comes with a button that fixes it
-- Hard: Nothing helps somebody who has no number in mind; An error under one field pushes the rows below down
+- Feel: Plain and quick. It takes a messy paste, stays quiet while you type and names the rule when you leave.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.1 of 7
+- Easy: Pasting " $40.00 " gave 40; Too high a number comes back with a button for the highest one
+- Hard: No help with "about double": you work it out yourself; Up and Down change it by one, but nothing on screen says so
 - Verdict: ship

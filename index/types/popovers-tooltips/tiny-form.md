@@ -4,7 +4,7 @@
 Press a button and one or two fields open right beside it. Save, and you carry on.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Recording a payment, changing a due date, adding a note or renaming, straight from a list.
 - Avoid when: There are more than three fields, or the change is risky and needs a careful look. Use a dialog.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press Record payment. The popover opens, the cursor is in Amount and the figure is selected.
 2. Change it if needed, or press Enter straight away.
-3. The button is busy for a moment, the popover closes, and the row shows Paid in full with Undo.
+3. The button is busy for a moment, the popover closes, and the row shows Paid in full with Undo. After a part payment it shows what is still left, and Record payment stays next to Undo.
 4. For anything rarer press More options. A dialog opens with the same values and with account, reference and receipt.
 
 ## Behaviour
@@ -35,11 +35,12 @@ Rebuild it with the product's own components. Not tested yet.
 - The fields are filled in with the most likely values, so the usual case takes two presses.
 - Escape or a press outside closes the popover. What was typed is kept and is there again when the same row is opened.
 - Errors are checked on Save and are gone as soon as the person types.
-- A part payment is allowed: the row shows the amount recorded and what is still left.
-- Undo in the row puts the old amount back. It stays until the page is left.
-- The row does not move or disappear after saving, so nothing jumps under the pointer.
+- A part payment is allowed: under the new amount the row says $500.00 recorded, and the rest can be recorded from the same row.
+- Undo in the row takes the last payment back. It stays until the page is left.
+- Rows and columns keep their place after saving, so nothing jumps under the pointer.
 - If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row stays in view.
 - Only one is open at a time.
+- Holding Enter counts as one press. Otherwise it would save, land on Undo and take the payment back.
 
 ## States
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Error: Only $1,240.00 is left to pay, under the field, in red with an icon.
 - Saving: spinner in the button, a second press does nothing.
 - Not saved: a message at the top of the popover, all values kept.
-- Saved: in the row, a tick, Paid in full or $500.00 recorded, and Undo.
+- Saved: a tick, Paid in full and Undo. After a part payment: the amount left, $500.00 recorded under it, Undo and Record payment.
 - Full form: a dialog with the same values.
 
 ## Keyboard
@@ -57,11 +58,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: through fields and buttons
 - Enter in a field: save
 - Escape: close the calendar first, then the popover, focus back on the button
-- After saving, the focus is on Undo in the same row
+- After saving, the focus is on Undo in the same row, and visible
 
 ## On a phone
 
-A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are 44 px or taller, Save fills the width. Amount brings up the number keypad.
+A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are 44 px or taller, Save fills the width. Amount brings up the number keypad. The filled-in amount is selected here as well, so typing replaces it.
 
 ## Accessibility
 
@@ -89,3 +90,12 @@ A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
 - [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+
+## Tested by agents, not by people
+
+- Feel: Fast and safe. The amount is ready, the row stays in sight, and Undo is right where you pressed.
+- Reached 6 of 10 goals, 1.5 presses on average, ease 5 of 7
+- Easy: 2 presses for a payment, on both screens; Closing by accident loses nothing; After a part payment the rest is recorded from the same row
+- Hard: It covers the rows below while it is open; An amount kept from last time comes back without a word about it
+- Still open: A kept draft is not marked as such when the form opens again.
+- Verdict: ship

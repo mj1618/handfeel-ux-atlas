@@ -46,8 +46,8 @@
   /* people get a card, the system gets a line */
   .said { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 14px 12px; min-width: 0; grid-column: 2 / -1; }
   .said--note { background: var(--surface-2); border-color: transparent; }
-  .said__head { display: flex; align-items: center; gap: 2px 8px; min-height: 24px; line-height: 20px; }
-  .said__head > span:first-child { flex: 1; min-width: 0; } .said__head b { font-weight: var(--fw-strong); }
+  .said__head { display: flex; align-items: flex-start; gap: 2px 8px; min-height: 24px; line-height: 20px; }
+  .said__head > span:first-child { flex: 1; min-width: 0; padding-top: 2px; } .said__head b { font-weight: var(--fw-strong); }
   .said__head .ui-btn--icon { margin: -4px -8px -4px 0; }
   .said p { margin-top: 2px; line-height: 20px; overflow-wrap: anywhere; white-space: pre-line; }
   .said p.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
@@ -60,7 +60,7 @@
   .what { color: var(--text-muted); } .what b { color: var(--text); font-weight: var(--fw-medium); }
   .pop { display: grid; gap: 2px; font-size: var(--fs-13); line-height: 20px; max-width: 300px; } .pop b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .end { display: flex; align-items: center; gap: var(--sp-3); }
-  @media (max-width: 640px) { .when { min-height: 44px; min-width: 44px; margin: -12px 0; } .when--at { margin: -8px 0; } .write { grid-template-columns: minmax(0, 1fr); } .write > .ui-avatar { display: none; } .box__say { flex-basis: 100%; order: -1; padding-inline: 6px; } .box__foot .ui-btn--primary { margin-left: auto; } }
+  @media (max-width: 640px) { .when { min-height: 44px; min-width: 44px; margin: -10px 0 -14px; } .when--at { margin: -8px 0; } .write { grid-template-columns: minmax(0, 1fr); } .write > .ui-avatar { display: none; } .box__say { flex-basis: 100%; order: -1; padding-inline: 6px; } .box__foot .ui-btn--primary { margin-left: auto; } }
 </style>
 </head>
 <body>
@@ -178,7 +178,7 @@
   w.addEventListener('focus', () => box.classList.add('is-open'));
   $('#write').addEventListener('focusout', () => setTimeout(() => { if (!w.value.trim() && !$('#write').contains(document.activeElement)) box.classList.remove('is-open'); }, 120));
   $('#kind').addEventListener('ui:change', () => { const call = kind() === 'call'; $('#ago').hidden = !call; $('#post').textContent = call ? 'Log call' : 'Add note'; w.placeholder = call ? 'What was said, and what did you agree?' : 'Write a note or log a call'; });
-  w.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#write').requestSubmit(); } if (e.key === 'Escape') { box.classList.remove('is-open'); $('#post').blur(); w.blur(); } });
+  w.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#write').requestSubmit(); } if (e.key === 'Escape') { if (!w.value.trim()) box.classList.remove('is-open'); w.blur(); } });
   $('#write').onsubmit = (ev) => {
     ev.preventDefault(); const text = w.value.trim(); if (!text) { w.focus(); return; }
     const call = kind() === 'call', ago = $('#ago select').value, id = 'my' + (++n);

@@ -4,7 +4,7 @@
 Rest on a link to a record and a small card shows its main facts.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Notes, comments and tables full of links to invoices, orders, tickets or customers.
 - Avoid when: Most people are on a phone, or the facts are needed by everybody. Print them next to the link.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A quick pass over a link shows nothing.
 - The card is under the line that is pointed at, also when the link runs over two lines. It never covers the link. No room below: above.
 - The link has a light background while its card is open.
-- The record is fetched when the card opens. Grey bars in the shape of the facts show until it is there, and the card keeps its size.
+- The record is fetched when the card opens. Grey bars in the shape of the facts show until it is there, so the card of an ordinary record keeps its size.
 - A record that was shown once is there at once the next time.
 - Scrolling closes the card.
 - Everything in the card is also on the page of the record.
@@ -63,7 +63,7 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 ## Accessibility
 
 - On hover and focus the card is an extra for people who see it. It is hidden from screen readers, because everything in it is on the linked page.
-- On touch the sheet has role dialog, the name of the record, and takes the focus.
+- On touch the sheet has role dialog, the name of the record, takes the focus, and keeps Tab inside until it is closed.
 - Escape closes the card, the pointer can move onto it, and it stays as long as the pointer does.
 - Offer a setting to turn previews off if a page has many links.
 
@@ -85,3 +85,11 @@ A tap on the link opens the card as a bottom sheet with two buttons, Close and O
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+
+## Tested by agents, not by people
+
+- Feel: You keep reading and the figure comes to you. Nothing tells you that it will.
+- Reached 8 of 10 goals, 0.9 presses on average, ease 5.5 of 7
+- Easy: 3 facts without a press and without leaving the text; No access and deleted are said in the card, before anybody opens a dead page
+- Hard: The card covers the lines below the link; On a phone it is one tap more before the record
+- Verdict: ship

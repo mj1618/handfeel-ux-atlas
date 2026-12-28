@@ -28,7 +28,8 @@ Rebuild it with the product's own components.
 2. Type: it replaces the blank. Or press one of the ready answers ("bad weather"), which also moves on
 3. Tab goes to the next blank, Shift+Tab to the one before
 4. After the last blank Tab leaves the box as usual
-5. Send with a blank left is refused: "Not sent. Fill in: what we offer." and that blank is selected
+5. The wrong template? Open the menu again: "Take out this template" stands on top until something is changed
+6. Send with a blank left is refused: "Not sent. Fill in: what we offer." and that blank is selected
 
 ## Behaviour
 
@@ -36,16 +37,17 @@ Rebuild it with the product's own components.
 - A click inside a blank selects all of it
 - Only blanks from templates count. Brackets that somebody types are left alone
 - A blank that does not apply is deleted like any other text
-- Undo takes back the template and each answer, step by step. On a phone nothing on the screen offers this
+- Undo takes back the template and each answer, step by step. On a phone the first line of the Templates menu does it, see below
 - Write in only what is certain: the customer, the order, who is writing
 - "Next blank" starts again at the top after the last one
+- Taking a template out brings back what was in the box before it, your own words included. Once something is typed the offer goes, so no answer can be lost
 
 ## States
 
 - Empty
 - Inserted: blanks tinted, count below
 - In a blank with ready answers: the answers replace the count
-- Finished: "No blanks left"
+- Finished: "No blanks left". Never said about text that came from no template
 - Refused: blanks and box in red, the missing ones named
 - Sent: box empty, "Sent to Priya."
 
@@ -85,8 +87,8 @@ No Tab key there, so "Next blank" under the box does that job. Ready answers wra
 ## Tested by agents, not by people
 
 - Feel: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
-- Reached 8 of 9 goals, 4.2 presses on average, ease 5.6 of 7
+- Reached 10 of 10 goals, 2.7 presses on average, ease 6.3 of 7
 - Easy: Writing a complete message with hardly any typing; Noticing a gap that was forgotten
-- Hard: Taking a wrong template out again on a phone; The menu covers the box while you choose, so there is no preview
-- Still open: On a phone nothing on the screen takes a template out again
+- Hard: The menu covers the box while you choose, so there is no preview; The gaps have only their brackets and tint: it takes a second to see that they can be pressed
+- Still open: Once a gap is filled, the menu no longer offers to take the template out; on a phone it then has to be deleted by hand
 - Verdict: ship

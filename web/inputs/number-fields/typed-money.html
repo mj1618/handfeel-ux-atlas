@@ -153,7 +153,9 @@
   }
   let start = ''; el.addEventListener('focus', () => { start = v.error && v.n !== null ? fmt(v.n, places()) : el.value; });
   leaving.on(el, settle); pickAll(el); el.addEventListener('input', typing);
+  // Up and Down do not change an amount. Left to the browser they would drop the selection, and the next digit would join the old number
   el.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
     if (e.key === 'Enter') { settle(); if (!v.error) start = el.value; el.select(); }
     else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; settle(); el.select(); }
   });

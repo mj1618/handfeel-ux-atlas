@@ -4,10 +4,10 @@
 All steps on one page; a finished one folds to a summary and the next one opens.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: 3 to 5 short parts finished in one go: checkouts, bookings, quick set-ups, sign-ups.
-- Avoid when: A part is longer than a screen, there are more than about 5, or people have to stop and come back.
+- Avoid when: A part is longer than a screen, there are more than about 5, or people need papers and have to come back on other days.
 - Gains: Earlier answers stay in sight, so it needs no review page; Changing one part leaves the others as they are; All the titles are there from the start, so the length is clear; One page to build, with no moving between pages
 - Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary line has to be written for every part
 - Seen in: Nike, Everlane and Gap checkouts, as shown by Baymard Institute, WooCommerce MultiStep Checkout
@@ -16,12 +16,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Title and one line: how many parts, how many minutes, and that nothing is sent before Send
+1. Header 56 px high with Save and leave at the right. Below it a title and one line: how many parts, how many minutes, and that nothing is sent before Send
 2. Numbered parts with a line between them, in one 640 px column
 3. Open part: black circle with its number, title, 2 to 6 questions, one button that names the next part
 4. Finished part: tick, title, the main answer, the others in grey on a second line, Change at the right
 5. Later part: number and title in grey, not a button
-6. At the end, once all are finished: one sentence with the date that matters, and Send application
+6. At the end, once all are finished: “Check and send”, one sentence with the date that matters, and Send application
 
 ## Flow
 
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The part is checked. Not right: messages under the fields, focus on the first. Right: it folds to its answers and the next one opens
 3. Change opens a finished part in place, with Save and Cancel. The later parts stay folded with their answers
 4. Save folds it again. If that made a later answer wrong, that part turns red, says why and opens next
-5. When every part is folded the page is the review: Send application appears under it
+5. The button of the last part says “Next: Check and send”. When every part is folded the page is the review, and Send application appears under it
 
 ## Behaviour
 
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A part left half done shows “Not finished, 3 to answer” and Carry on
 - Send application is not on the page before all parts are done, so there is one filled button at a time
 - Browser Back opens the part before
+- Save and leave shows until when the answers are kept, how many parts are done, and one button back to the open part
+- Two quick presses in the same place count as one, and holding Enter does not run through the steps. A press on the main button works straight from a field, also when a message above it comes or goes
 
 ## States
 
@@ -48,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - First: part 1 open, 3 titles below
 - Reopened: an earlier part open with Save and Cancel, the later ones still folded
 - All folded: the whole application in 4 short entries, and Send application
-- Sent: number and dates
+- Sent and Left: as in the other options
 
 ## Keyboard
 
@@ -63,13 +65,13 @@ The same page. The fields of the open part start at the left edge instead of und
 ## Accessibility
 
 - The parts are an ordered list; the open one has aria-current="step"
-- Focus goes to the title of the part that opened, to Send when all are done, and back to Change after Cancel
+- Focus goes to the title of the part that opened, to the heading “Check and send” when all are done (never to the Send button, or a second Enter sends it unread), and back to Change after Cancel
 - “Done” and “needs another look” are in hidden text beside the mark
 - Smooth scrolling is off when the system asks for less motion
 
 ## Wording
 
-- Next: + the name of the next part; Save when the part was reopened
+- Next: + the name of the next part, “Next: Check and send” on the last one; Save when the part was reopened
 - The most important answer first in the summary, then the others: “Whitlock Design Studio. Australia, one owner, up to $10,000 a month.”
 - “Nothing is sent until you press Send.”
 
@@ -85,3 +87,12 @@ The same page. The fields of the open part start at the left edge instead of und
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md): All answers on one page, each with a Change button, before you send.
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md) in Checkouts: All steps on one page, one open at a time. Finished ones fold to a line.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+
+## Tested by agents, not by people
+
+- Feel: Light and quick. What you did stays in sight as one line, so you never wonder what you wrote.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 6.2 of 7
+- Easy: The answers so far are always there to read; Extra questions appear in place, under the answer that calls for them; The finished page is its own review
+- Hard: The Business part is longer than a screen, so its button starts out of sight; Folding moves the page, more so on a phone
+- Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
+- Verdict: ship

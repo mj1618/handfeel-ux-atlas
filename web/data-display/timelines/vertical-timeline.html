@@ -165,7 +165,7 @@
   const draw = (focusAt) => {
     const all = ui.state === 'one' ? EVENTS.slice(-1) : dir === 'new' ? CORE : [...CORE].reverse(), list = all.slice(0, shown);
     $('#page').innerHTML = byDay(list).map((g) => `<h3 class="day">${dayName(g.k)}</h3><ol class="tl">${g.items.map((e) => `<li data-id="${e.id}" tabindex="-1"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what">${h(e.title)}${e.text ? `<small>${h(e.text)}</small>` : ''}</div>${time(e, clock(e.at))}</li>`).join('')}</ol>`).join('')
-      + (all.length > shown ? `<button class="ui-btn" id="load">Show 8 ${dir === 'new' ? 'earlier' : 'later'}</button> <span class="ui-small ui-muted" style="margin-left:8px">${list.length} of ${all.length}</span>` : ui.state === 'one' ? '' : `<p class="ui-small ui-muted">${dir === 'new' ? 'That is the start: customer since 2 March 2026' : 'That is everything up to now'}</p>`);
+      + (all.length > shown ? `<button class="ui-btn" id="load">Show ${Math.min(8, all.length - shown)} ${dir === 'new' ? 'earlier' : 'later'}</button> <span class="ui-small ui-muted" style="margin-left:8px">${list.length} of ${all.length}</span>` : ui.state === 'one' ? '' : `<p class="ui-small ui-muted">${dir === 'new' ? 'That is the start: customer since 2 March 2026' : 'That is everything up to now'}</p>`);
     if (focusAt) $$('#page .tl > li')[focusAt]?.focus();
   };
   document.addEventListener('click', (e) => { if (e.target.closest('#load')) { const n = shown; shown += 8; draw(n); } });

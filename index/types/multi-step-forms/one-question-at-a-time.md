@@ -4,12 +4,12 @@
 Each page asks one question, and your answer decides the next one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things people do once and may be unsure about: applications, eligibility, claims, health and money questions, surveys, mostly on phones.
 - Avoid when: The same people fill it in often, answers must be compared with each other, or there are only a few plain fields.
 - Gains: Nothing else on the screen to misread; Room to say why you ask and to accept “I am not sure”; People only meet questions that are for them, and learn early if they cannot go on; The same design works on every screen size
-- Costs: Many pages: 11 to 14 here, where the wizard has 6 or 7; No overview: it needs Your answers to look back; Slow for experts and for copying from a paper; The total is not known at the start, only a range
+- Costs: Many pages: 11 to 14 here, where the wizard has 6 or 7; No overview: it needs Your answers to look back; Slow for experts and for copying from a paper; The total is not known at the start, only the most it can be
 - Seen in: GOV.UK services (question pages), Typeform, SurveyMonkey (One Question at a Time)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html (add `?state=branch`, `?state=back`, `?state=stopped`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Header: the organisation’s name, Save and leave. A 4 px bar under it, full width
-2. One row: Back, “Question 3 of 13 to 14”, and Your answers at the right
+2. One row: Back, “Question 3 of at most 14”, and Your answers at the right
 3. Sometimes one line that says what the last answer did: “You are not the only owner, so there are 2 short questions about the other one.”
 4. The question as the page title, 24 px
 5. One sentence on why it is asked
@@ -31,12 +31,12 @@ Rebuild it with the product's own components. Not tested yet.
 3. Questions appear and go with the answers: another owner adds two, an accountant adds one. The next page says so once
 4. An answer that rules somebody out ends it kindly at once: what is in the way, one thing they can do, and a way to change that answer
 5. Back shows the question before with its answer. Continue from there returns to where the person was, unless the change opened something new
-6. Your answers lists everything so far with Change. Changing one leads to that question and then straight back to the open one
+6. Your answers lists everything so far with Change. Changing one leads to that question and then straight back to the open one. Once the end has been seen, the button there says “Save and see your answers” in place of Continue
 7. After the last question comes a short list of all answers, and Send application
 
 ## Behaviour
 
-- The total is worked out from the path: the fewest and the most questions it can still be. It shrinks to one number as the forks are answered: “of 11 to 14”, “of 13 to 14”, “of 14”. Never guess it
+- The total is worked out from the path: the most questions it can still be. It only shrinks as the forks are answered: “of at most 14”, “of at most 12”, “of 11”. Never guess it
 - The bar is answered ÷ (answered + this one + the most that could follow). It never goes back unless an earlier answer is changed
 - Answers to questions that no longer apply are dropped when the person continues, and the next page says so
 - A changed answer that makes a later one wrong brings that question up again with the old answer marked and the reason under it
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - “I am not sure” is a real answer wherever it is true, and leads on
 - Easy questions first, name and contact last: people have a reason to give them by then
 - Browser Back and Forward go through the questions
+- Two quick presses in the same place count as one, and holding Enter does not run through the steps. A press on the main button works straight from a field, also when a message above it comes or goes
 
 ## States
 
@@ -77,7 +78,7 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 
 - A question as people say it: “Where is your business registered?”
 - Why, in one sentence: “By law we have to know everybody who owns a large part.”
-- Never “3 of 12” when the total can change: say “3 of 13 to 14”
+- Never “3 of 12” when the total can change: say “3 of at most 14”. A range such as “3 of 13 to 14” is harder to read
 - When it ends early, say what cannot be done and why, without blame: “We cannot open your account yet”
 
 ## The same job elsewhere
@@ -92,3 +93,12 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+
+## Tested by agents, not by people
+
+- Feel: Effortless per page and long overall. Nothing to misread, but you press and press.
+- Reached 10 of 10 goals, 6.1 presses on average, ease 6 of 7
+- Easy: One thing to decide, with the reason under it; The number keys and Enter are very quick on a desktop; It says what an answer did: “so there are 2 short questions about the other one”
+- Hard: The most presses of all, 21 on a phone; No sense of the parts, only a number; Other answers can only be seen in a separate list
+- Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
+- Verdict: ship

@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 - Reading
 - Empty value: what to add, muted, with a plus
 - Editing
-- Not allowed: reason under the box
+- Not allowed: the reason lies under the box as a card. On a wide screen it covers the whole value below, not half of it
 - Saving, then saved with Undo
 - Not saved: the new text stays, the row says "Not saved" in red with "Try again"
 - View only: no pencils anywhere
@@ -91,8 +91,8 @@ Label above the value, result to the right of the label. The pencil is always th
 ## Tested by agents, not by people
 
 - Feel: Like correcting a word on paper. The row says it is saved, and Undo is there when it was the wrong row.
-- Reached 9 of 9 goals, 2.9 presses on average, ease 6.4 of 7
-- Easy: Changing one value: press, type, Enter; Taking a change back, on a phone as well
-- Hard: The reason for a refusal covers the row below; Undo is gone after 10 seconds
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.6 of 7
+- Easy: Changing one value: press, type, Enter; Taking a change back, on a phone as well; Reading the record
+- Hard: While a reason shows, the value below is covered; Undo is gone after 10 seconds
 - Still open: Pressing elsewhere saves. Somebody who expects that to cancel has only Undo to help
 - Verdict: ship

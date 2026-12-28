@@ -81,32 +81,32 @@ Pick a ready-made text, then press Tab to jump from blank to blank. Best for: Th
 
 ## Test results
 
-Agent-driven browser session, the same goals on every option, at 1280 and 390 px. Presses count clicks, taps and named keys, not typed letters; for goal 3 they count from the slip on. Keyboard only was done at 1280. The long text went in with one insert command instead of a real paste. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Every goal was done at 1280 and 390 px on the final version. Presses count clicks, taps and named keys, not typed letters. For the third goal they count from the slip on; the fourth is read from the screen without a press. The long text was 334 characters, pasted from the clipboard. Second round, by a fresh tester., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Nearly every field on a form: **Text field**. All goals worked at 1280 with nothing to learn, a mistake included in 4 key presses by keyboard. It lost only on long text.
-- Best for Text of more than a line, or with a limit: **Textarea with counter**. Fewest presses to mend a refusal: 3, against 4 to 7 elsewhere. 695 characters stayed whole with the extra marked.
-- Best for Changing one value on a record: **Inline edit**. 2 presses to change and save, 1 to take it back. The only one that offers the earlier value back on the screen of a phone.
-- Best for Phone numbers, codes and web addresses: **Auto-formatting field**. A number with +61, brackets and hyphens went in as it was and was read back as "Australian mobile". A wrong code was told how many digits it has.
+- Best for Nearly every field on a form: **Text field**. 3 presses to a finished form, 4 with a mistake in it, and labels that can always be read. It lost only on long text: one line of 334 characters was in sight.
+- Best for Text of more than a line, or with a limit: **Textarea with counter**. Fewest presses to mend a refusal: 3. A paste of 334 characters stayed whole and in sight, with the 154 too many marked.
+- Best for Changing one value on a record: **Inline edit**. 2 presses to change and save, and 1 to take it back, on a phone too. It was also the easiest to read back.
+- Best for Phone numbers, codes and web addresses: **Auto-formatting field**. +61 (0)491-570.006 went in as it was and was read back as "Australian mobile". A code with 5 digits was told that it needs 4.
 - Best for Names that must be free: **Live availability check**. From a taken name to a saved one in 2 presses after typing, because free names are offered on the spot.
-- Best for Messages that are sent again and again: **Textarea with templates**. A complete refund message took 5 presses and 6 typed characters, and one with gaps could not be sent.
-- Best for A design system that already uses it: **Floating label**. It behaved like the plain field and saved 6 px a field at 1280 and 14 px at 390. That is no reason to switch to it.
+- Best for Messages that are sent again and again: **Textarea with templates**. A complete refund message took 5 presses and 6 typed characters, and one with a gap could not be sent.
+- Best for A design system that already uses it: **Floating label**. It matched the plain field on four goals and was worse at reading back, where labels are small and long ones cut off. Its gain is height: 6 px a field at 1280, 14 px at 390.
 
 Goals:
-1. Put in what you are asked for and be sure it is right.
-2. What you put in is refused. Find out why and mend it.
-3. That was a slip. Get back what stood there before.
-4. Do it again with your hands on the keys, no mouse.
-5. Hard: put in far more than fits, and lose none of it.
+1. Give the answer that is wanted in one go, and be sure it went through.
+2. Give a faulty answer, learn what is the matter with it and mend it.
+3. Think better of it: return to what stood there a moment ago.
+4. Look the page over later and tell which answer is for what.
+5. Hard: drop in a long passage copied from elsewhere, and lose none of it.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Text field | 5/5 | 2.8 | 5/5 | 5.4 | 3/4 | 2.3 | 3/4 | 4.3 | 0 |
-| Textarea with counter | 5/5 | 2.8 | 5/5 | 6 | 3/4 | 2 | 3/4 | 5.3 | 0 |
-| Inline edit | 5/5 | 3.2 | 5/5 | 6.4 | 4/4 | 2.5 | 4/4 | 6.5 | 0 |
-| Auto-formatting field | 5/5 | 3.6 | 5/5 | 5.4 | 4/4 | 3.5 | 4/4 | 5.5 | 0 |
-| Live availability check | 5/5 | 3 | 5/5 | 6 | 3/4 | 2.3 | 3/4 | 5 | 0 |
-| Floating label | 5/5 | 3.8 | 5/5 | 5.2 | 3/4 | 2.3 | 3/4 | 4.5 | 0 |
-| Textarea with templates | 5/5 | 4.8 | 5/5 | 6 | 3/4 | 3.5 | 3/4 | 5 | 0 |
+| Text field | 5/5 | 2.2 | 5/5 | 5.6 | 4/5 | 1.8 | 4/5 | 5 | 0 |
+| Textarea with counter | 5/5 | 2.4 | 5/5 | 6.4 | 4/5 | 1.8 | 4/5 | 5.8 | 0 |
+| Inline edit | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Auto-formatting field | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Live availability check | 4/5 | 1.8 | 5/5 | 5.8 | 3/5 | 1.4 | 4/5 | 5.2 | 0 |
+| Floating label | 5/5 | 2.4 | 5/5 | 5.2 | 4/5 | 2 | 4/5 | 4.6 | 0 |
+| Textarea with templates | 5/5 | 2.6 | 5/5 | 6.4 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

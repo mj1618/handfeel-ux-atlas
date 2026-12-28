@@ -4,7 +4,7 @@
 Hold Alt and every button shows its letter. Press the letter to use the button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Screens where the same people enter data for hours: accounting, dispatch, editors with many tools.
 - Avoid when: The product is used now and then, or runs next to other tools that need the Alt key.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The normal page: tabs, search, Filter, Export, New invoice, and a list.
 2. Key tip: a dark box, 22 px, with one letter or digit, half over the lower edge of its control.
-3. Rows of a list have the digits 1 to 9, at the left of the row.
+3. Rows of a list have the digits 1 to 9, half over the left edge of the row. They need no empty column.
 4. A line at the bottom of the page: Hold Alt to see the keys, or press it once to keep them.
 
 ## Flow
@@ -33,9 +33,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Letters come from the first letter of the label, or another letter in it if that one is taken. They never change.
 - Every letter is unique on the screen, and in a menu unique in that menu.
-- The tabs keep the same letters on every page.
+- The tabs keep the same letters on every page. Only controls that are on the page have one.
 - The page does not move when the letters appear.
 - A letter that belongs to nothing does nothing, and the letters stay.
+- New invoice clears the search and the filter, so the new row is in view.
 - When the letters were kept with one press of Alt, they also work while the cursor is in a field.
 - A mouse press, or going to another window, hides the letters.
 - Read the key by its position, not by the character it types: on a Mac, Option with a letter types a special sign.
@@ -83,3 +84,12 @@ Nothing changes on a phone without a keyboard, and the line about Alt is left ou
 
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+
+## Tested by agents, not by people
+
+- Feel: Once you know about Alt, the whole page works without a mouse and without learning anything.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.1 of 7
+- Easy: Look, press the letter, done: 2 presses for any control; Goes one level deeper into the menu and back again; Nothing on the page moves when the letters come and go
+- Hard: Without the line at the bottom nobody would find it; Many dark boxes at once; A letter that belongs to nothing gives no visible answer
+- Still open: Tested in Chromium only. Alt has its own jobs in other browsers and on Windows.
+- Verdict: ship-with-caveats

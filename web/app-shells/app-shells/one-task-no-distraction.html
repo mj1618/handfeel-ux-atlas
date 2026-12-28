@@ -57,7 +57,7 @@
   .is-task .ui-main { display: flex; flex-direction: column; min-height: calc(100dvh - 59px); } .is-task .ui-page { flex: 1; width: 100%; max-width: 608px; margin-inline: auto; padding: var(--sp-10, 40px) var(--sp-6) var(--sp-8); gap: var(--sp-6); }
   .is-task .task-foot { position: sticky; bottom: 0; z-index: 3; display: block; background: var(--surface); border-top: 1px solid var(--line); }
   .task-foot > div { display: flex; justify-content: space-between; gap: var(--sp-3); max-width: 608px; margin-inline: auto; padding: var(--sp-3) var(--sp-6) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
-  .task-foot .ui-btn { min-width: 112px; } .is-done .task-foot { display: none !important; }
+  .task-foot .ui-btn { min-width: 112px; } .is-done .task-foot { display: none !important; } #page tr:has(a.ui-btn) { cursor: pointer; }
   .count { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .count > li { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 2px var(--sp-4); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .count label { display: grid; } .count label small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
@@ -249,7 +249,7 @@
       + (diff.length ? `<section class="ui-stack ui-stack--sm"><h2 class="ui-card__title">Different from our records</h2><div class="ui-tablewrap"><table class="ui-table" aria-label="Different from our records"><thead><tr><th scope="col">Item</th><th scope="col" class="is-num">Records</th><th scope="col" class="is-num">You counted</th><th scope="col"><span class="ui-sr">Change</span></th></tr></thead><tbody>${diff.map((i) => `<tr><td><span class="ui-two"><span>${i.name}</span><small>${BAYS[bay(i)].name}</small></span></td><td class="is-num">${i.record}</td><td class="is-num ui-strong">${i.count}</td><td class="is-num"><a class="ui-link" href="#${STEPS[bay(i)]}" aria-label="Change ${i.name}">Change</a></td></tr>`).join('')}</tbody></table></div></section>` : `<p>Every number is the same as our records.</p>`)
       + (open.length ? '' : `<p class="ui-muted" style="margin:0">Finishing changes the stock of these ${diff.length} items to what you counted.</p>`);
   } };
-  const doneHtml = () => { const n = every.filter((i) => i.count !== i.record).length; return `<div class="ui-stack" style="padding-top:32px"><h1 tabindex="-1">Aisle 4 is counted</h1><p style="margin:0">All 19 items, by you, today. The stock of ${n} items was changed to what you counted. Aisle 4 comes up again at the end of March.</p><div><a class="ui-btn ui-btn--primary ui-btn--lg" href="#stocktakes">Back to stocktakes</a></div></div>`; };
+  const doneHtml = () => { const n = every.filter((i) => i.count !== i.record).length; return `<div class="ui-stack">${head('Aisle 4 is counted')}<p style="margin:0">All 19 items, by you, today. The stock of ${n} items was changed to what you counted. Aisle 4 comes up again at the end of March.</p><div><a class="ui-btn ui-btn--primary ui-btn--lg" href="#stocktakes">Back to stocktakes</a></div></div>`; };
   PAGES['count-done'] = { name: 'Aisle 4 is counted', icon: 'barcode', html: doneHtml };
   STEPS.forEach((s) => seen.add(s));
 
@@ -262,7 +262,7 @@
   const homeHtml = PAGES.home.html; PAGES.home.html = () => homeHtml().replace('12 of 19', `${done()} of 19`);
   const step = () => STEPS.indexOf(at.page), foot = $('#next');
   const words = () => { const k = step(); $('#far').value = done(); $('#far').setAttribute('aria-valuetext', `${done()} of 19 items counted`); $('#before').hidden = k === 0; foot.textContent = k < 4 ? 'Next shelf' : k === 4 ? 'Check the count' : 'Finish the count'; foot.disabled = k === 5 && done() < 19; };
-  onPlace = () => { const k = step(); document.body.classList.toggle('is-task', k > -1); document.body.classList.toggle('is-done', k === 6 || finished); $('#leave span').textContent = finished ? 'Close' : 'Save and leave'; $('#saved').textContent = finished ? '' : offline ? 'Kept on this device' : $('#saved').textContent; if (k > -1) words(); };
+  onPlace = () => { const k = step(); document.body.classList.toggle('is-task', k > -1); document.body.classList.toggle('is-done', k === 6 || finished); $('#leave span').textContent = finished ? 'Close' : 'Save and leave'; $('#saved').textContent = finished ? '' : offline ? 'Kept on this device' : $('#saved').textContent; if (k > -1) { words(); $$('.ui-toast [data-ui-dismiss]').forEach((b) => b.click()); } };
   const time = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
   document.addEventListener('input', (e) => {
     const f = e.target.closest('[data-count-of]'); if (!f) return; f.value = f.value.replace(/\D/g, '').slice(0, 5);
@@ -275,6 +275,8 @@
   foot.onclick = () => { if (step() === 5) { finished = true; go('count-done'); } else go(STEPS[step() + 1]); };
   $('#before').onclick = () => go(STEPS[step() - 1]);
   // Nothing is lost by leaving, so nobody is asked if they are sure
+  // The whole row carries on with the count, as rows open their record elsewhere
+  document.addEventListener('click', (e) => { if (at.page === 'stocktakes' && !e.target.closest('a')) e.target.closest('#page tr')?.querySelector('a.ui-btn')?.click(); });
   $('#leave').onclick = () => { go('stocktakes'); if (!finished) ui.toast(`Aisle 4 is saved, ${done()} of 19 counted`); };
 
   start({ check: 'count-check', done: 'count-done', left: 'stocktakes' }[ui.state] ?? 'count-d');

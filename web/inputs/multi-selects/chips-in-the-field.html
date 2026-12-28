@@ -28,7 +28,7 @@
   .chip.is-twice { outline: 2px solid var(--accent); outline-offset: 1px; }
   .more { height: 26px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
   .field > .ui-btn { position: absolute; right: 4px; top: 4px; margin: 0; }
-  .field ~ .ui-listbox { max-height: 304px; max-width: min(420px, calc(100vw - 32px)); } .ui-listbox__none { overflow-wrap: anywhere; }
+  .field ~ .ui-listbox { max-height: 304px; max-width: min(420px, calc(100vw - 32px)); } .ui-listbox__none, .field ~ .ui-listbox p { overflow-wrap: anywhere; }
   .full { margin: 0; padding: 14px 12px; }
   @media (max-width: 640px), (pointer: coarse) { .field { padding-right: 44px; } .more, .field > .ui-input.ui-input.ui-input { height: 36px; } .ui-listbox .ui-option { min-height: 48px; } }
 </style>
@@ -143,7 +143,7 @@
     field.addEventListener('pointerdown', (e) => { if (e.target.closest('.chip')) e.preventDefault(); });
     field.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
-      if (chip) { if (e.target.closest('button')) { const i = $$('.chip', field).indexOf(chip); shut(); remove([sel[i]], e.detail ? undefined : i); if (e.detail && fine.matches) find.focus(); return; } }
+      if (chip) { if (e.target.closest('button')) { if (e.detail > 1) return;   /* a double press takes one away, not the neighbour that slides in */ const i = $$('.chip', field).indexOf(chip); shut(); remove([sel[i]], e.detail ? undefined : i); if (e.detail && fine.matches) find.focus(); return; } }
       if (e.target.closest('.more')) { const at = $$('.chip:not([hidden])', field).length; open = true; draw(); step(at); return; }
       if (e.target.closest('[data-x]') && find.value) { find.value = ''; warn = ''; shut(); text(); find.focus(); return; }
       if (e.target.closest('[data-x]')) { remove([...sel]); $('[data-back]', el).focus({ focusVisible: false }); return; }

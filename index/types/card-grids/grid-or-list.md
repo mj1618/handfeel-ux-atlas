@@ -4,11 +4,11 @@
 One button switches the same items between picture cards and rows.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Files, products, homes and projects that some people browse and others look up
 - Avoid when: One view is clearly right for nearly everybody: build only that one, and build it well
-- Gains: Both ways of looking are served; The list has room for more facts; Search, filter and place are kept
+- Gains: Both ways of looking are served; The list compares and sorts figures in one or two presses; Search, filter, order and place are kept
 - Costs: Two layouts to design, test and maintain; Many people never touch the toggle, so the first view matters most; One more control in the toolbar
 - Seen in: Cloudscape
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/grid-or-list.html (add `?state=grid`, `?state=filtered-list`, `?state=filtered-grid`, `?state=no-match`)
@@ -18,29 +18,31 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Page title with the number of items
 2. Toolbar that stays at the top: search, category, order, and at the right end a two-part switch, Grid and List, each with an icon and a word
-3. List: a table with a 44 px picture, name, category, stock, sold in 30 days, price
+3. List: a table with a 44 px picture, name, category, stock, sold in 30 days, price. Its headings stay under the toolbar and can be pressed to sort
 4. Grid: the uniform card grid with picture, name, price and stock
 
 ## Flow
 
 1. Press Grid: the rows turn into cards at once, without loading. Search, category and order stay as they were
-2. Switching halfway down: the first product fully in view stays at the top of the view in the other layout
-3. Press a product, then Back: the same view and place, with that product tinted
-4. Come back later: the page opens in the view that was used last
+2. Press a heading of the list: it sorts by that column, press again and it turns round. The order menu shows the same choice, so the grid follows
+3. Switching halfway down: the first product fully in view stays at the top of the view in the other layout
+4. Press a product, then Back: the same view and place, with that product tinted
+5. Come back later: the page opens in the view that was used last
 
 ## Behaviour
 
 - List is the first view here because the names tell products apart. Start with the grid when pictures do that better
 - The choice is remembered per person and for this page only
 - The first item fully below the toolbar is the anchor. At the very top of the page nothing scrolls
-- The list shows more facts, never fewer. Both use the same order, set in one place
+- First press on Name goes A to Z, on Stock and Price lowest first, on Sold highest first. A new order starts at the top
+- The list shows more facts, never fewer. Both use the same order, set by the menu or by a heading
 - Search and category work in both views, and the count says "4 of 48"
 - The last opened product keeps a tint in both views until another is opened
 - Numbers in the list are right-aligned with two decimals. The price on a card drops empty decimals
 
 ## States
 
-- Default: the list, 48 products
+- Default: the list, 48 products, newest first
 - Grid: the same 48 as cards
 - Filtered list and filtered grid: search "mug" in Kitchen, matches underlined
 - No match: "No products match “sofa” in Furniture" and Clear search and category. The toggle stays
@@ -48,19 +50,19 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - / : go to the search
-- Tab: search, category, order, Grid, List, then the items
+- Tab: search, category, order, Grid, List, the headings that sort, then the items
 - Enter or Space on Grid or List: switch; the focus stays on the switch
 - Enter on an item: open it
 
 ## On a phone
 
-Search takes its own line. Category, order and the toggle share the next one, and the toggle shows only its icons. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns.
+Search takes its own line. Category, order and the toggle share the next one, and the toggle shows only its icons. The list becomes rows with a 56 px picture, name, stock under it and the price at the end. The grid has two columns. There are no headings on a phone: the order menu does that job.
 
 ## Accessibility
 
 - The toggle is a group named "Show as" with two buttons that carry aria-pressed
 - The change is announced: "Shown as a grid"
-- The list is a real table with column headings; the grid is a list
+- The list is a real table; its headings are buttons with aria-sort. The grid is a list
 - On a phone the toggle keeps its words for screen readers
 
 ## Wording
@@ -81,3 +83,12 @@ Search takes its own line. Category, order and the toggle share the next one, an
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+
+## Tested by agents, not by people
+
+- Feel: The list answers questions, the grid shows pictures. Switching keeps the search and the place.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 5.1 of 7
+- Easy: Sorting by a heading, in the list; Typing a name: 48 products became 2; Switching halfway down keeps the first product at the top
+- Hard: The first view decides how it feels: starting with the list makes pictures small; On a phone the category and order menus are cut to a few letters
+- Still open: At 390 px the chosen category and order show only their first letters
+- Verdict: ship

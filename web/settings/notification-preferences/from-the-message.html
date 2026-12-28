@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 520px); justify-content: center; align-items: start; gap: var(--sp-10); padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .mail, .web { background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .mail__top { display: flex; align-items: center; gap: 10px; padding: 14px var(--sp-5); border-bottom: 1px solid var(--line); } .mail__top .ui-two { flex: 1; }
+  .mail__body { padding: var(--sp-5); } .mail__body h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body p { margin: 0 0 12px; text-wrap: pretty; }
+  .mail__foot { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .mail__foot p { margin: 0 0 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); } .links button { min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .web { padding: var(--sp-8); } .brand { display: flex; align-items: center; gap: 8px; margin-bottom: var(--sp-8); font-weight: var(--fw-strong); }
+  .web h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; outline: 0; } .web .lead { margin: 8px 0 0; text-wrap: pretty; } .web .lead + .lead { color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+  .other { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .other h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .other ul { margin: 6px 0 0; padding: 0; list-style: none; } .other li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .other li .ui-select { width: 150px; flex: none; } .other li .ui-two { flex: 1; }
+  .always { display: flex; gap: 8px; margin: var(--sp-4) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .always .ui-icon { margin-top: 2px; }
+  .other .ui-btn { margin-top: var(--sp-4); } .same { margin: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 520px); padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-6); } .web { padding: var(--sp-5); order: -1; } .brand { margin-bottom: var(--sp-6); } }
+  @media (max-width: 640px) { .acts { display: grid; } .links button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">The email</h2>
+    <article class="mail"><div class="mail__top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span><span class="ui-two"><span>Marlow Office</span><small id="mail-date">Product tips, Mon 28 Dec</small></span><button class="ui-btn ui-btn--sm" type="button" id="header" aria-label="Unsubscribe, button of your mail app"><span>Unsubscribe</span></button></div>
+      <div class="mail__body"><h2>Three ways to plan January</h2><p>Copy last year’s projects, move the dates in one go, and see who is away before you assign a task.</p><p>Start with a copy: open a finished project and choose Duplicate.</p>
+        <div class="mail__foot"><p>You get Product tips every week because you signed up on 3 March.</p><div class="links"><button type="button" data-go="landed">Unsubscribe</button><button type="button" data-go="others">Other emails</button></div></div></div></article></section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">The page that opens, without signing in</h2><div class="web"><div class="brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Marlow Office</div><div id="view"></div></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), WHO = 'k•••@marlow.example';
+  const OFTEN = { week: 'Every week', month: 'Once a month', off: 'Never' };
+  const OTHER = [['news', 'New features', 'What changed in the product'], ['events', 'Online classes', 'Dates and links to join'], ['survey', 'Surveys', 'Two or three a year']];
+  let tips, others, more, screen, byHeader;
+  const often = (id, name, value) => `<span class="ui-select ui-select--sm"><select data-often="${id}" aria-label="${name}">${Object.entries(OFTEN).filter(([k]) => id !== 'survey' || k !== 'week').map(([k, t]) => `<option value="${k}" ${k === value ? 'selected' : ''}>${id === 'survey' && k === 'month' ? 'Now and then' : t}</option>`).join('')}</select></span>`;
+  const allOff = () => tips === 'off' && Object.values(others).every((v) => v === 'off');
+  function draw(focus) {
+    const head = (h, ...p) => `<h1 tabindex="-1">${h}</h1>${p.map((x) => `<p class="lead">${x}</p>`).join('')}`;
+    const acts = { landed: () => head('Stop Product tips?', `${WHO} gets it every week.`) + `<div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-tips="off">Unsubscribe</button><button class="ui-btn" type="button" data-tips="month">Once a month instead</button></div>`,
+      off: () => head('You are unsubscribed from Product tips', byHeader ? 'Your mail app told us, so there is nothing else to do.' : `We will not send it to ${WHO} any more.`, 'One that is already on its way may still arrive.') + `<div class="acts"><button class="ui-btn" type="button" data-tips="week">Undo</button></div>`,
+      month: () => head('You now get Product tips once a month', 'The next one comes on Monday 25 January.') + `<div class="acts"><button class="ui-btn" type="button" data-tips="off">Unsubscribe</button><button class="ui-btn ui-btn--ghost" type="button" data-tips="week">Back to every week</button></div>`,
+      week: () => head('You get Product tips every week again', 'The next one comes on Monday 4 January.') + `<div class="acts"><button class="ui-btn" type="button" data-tips="off">Unsubscribe</button></div>`,
+      all: () => head('You are unsubscribed from all four', `We will not send ${WHO} tips, news, classes or surveys any more.`) + `<div class="acts"><button class="ui-btn" type="button" id="undo-all">Undo</button></div>`,
+      expired: () => head('This link is too old', 'Links in our emails work for 60 days. We can send a new one to the address this email went to.', WHO) + `<div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="send"><span>Send a new link</span></button></div>`,
+      sent: () => head('Look in your inbox', `A new link is on its way to ${WHO}. It takes you straight back here.`),
+      failed: () => head('That did not work', 'You still get Product tips every week. Nothing was changed.') + `<div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-tips="off">Try again</button></div>` };
+    const lists = !['expired', 'sent', 'failed'].includes(screen);
+    $('view').innerHTML = acts[screen]() + (lists ? `<div class="other">${more ? `<h2 id="oh">Your other emails from us</h2><ul aria-labelledby="oh">${OTHER.map(([id, name, what]) => `<li><span class="ui-two ui-two--wrap"><span>${name}</span><small>${what}</small></span>${often(id, name, others[id])}</li>`).join('')}</ul>${allOff() ? '' : '<button class="ui-btn ui-btn--sm" type="button" id="all">Unsubscribe from all four</button>'}` : `<p class="same">Your other emails from us stay as they are.</p><button class="ui-btn ui-btn--sm" type="button" id="more">See the other 3</button>`}
+      <p class="always">${ui.icon('lock', 'sm')}<span>Receipts and security emails are always sent. Task notifications are set in Marlow Office, under Notifications.</span></p></div>` : '');
+    ui.enhance($('view'));
+    $('header').innerHTML = `<span>${tips === 'off' ? 'Unsubscribed' : 'Unsubscribe'}</span>`; $('header').disabled = tips === 'off'; $('header').setAttribute('aria-label', `${tips === 'off' ? 'Unsubscribed' : 'Unsubscribe'}, button of your mail app`);
+    if (focus) { const el = focus === true ? $('view').querySelector('h1') : document.querySelector(focus); el?.focus({ preventScroll: focus !== true }); if (focus === true) ui.say(el.textContent); }
+  }
+  const setTips = (v, header) => { tips = v; byHeader = !!header; screen = v; draw(header ? null : true); };
+  let was;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tips) setTips(b.dataset.tips);
+    if (b.dataset.go === 'landed') { screen = tips === 'week' ? 'landed' : tips; draw(true); }
+    if (b.dataset.go === 'others') { screen = tips === 'week' ? 'landed' : tips; more = true; draw(true); }
+    if (b.id === 'header') { setTips('off', true); ui.toast('Your mail app asked Marlow Office to stop Product tips'); }
+    if (b.id === 'more') { more = true; draw('[data-often="news"]'); }
+    if (b.id === 'all') { was = [tips, { ...others }]; tips = 'off'; for (const k in others) others[k] = 'off'; screen = 'all'; draw(true); }
+    if (b.id === 'undo-all') { [tips, others] = was; screen = tips === 'week' ? 'landed' : tips; draw(true); ui.toast('All four are back as they were'); }
+    if (b.id === 'send') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { screen = 'sent'; draw(true); }, 700); }
+  });
+  document.addEventListener('change', (e) => { const k = e.target.dataset.often; if (!k) return; others[k] = e.target.value; const name = OTHER.find((x) => x[0] === k)[1]; if (screen === 'all') screen = 'off'; draw(`[data-often="${k}"]`); ui.toast(`Saved. ${name}: ${e.target.selectedOptions[0]?.textContent.toLowerCase() ?? OFTEN[others[k]].toLowerCase()}`); });
+  const start = () => { const s = ui.state; tips = { less: 'month', off: 'off', all: 'off' }[s] || 'week'; others = { news: 'month', events: 'off', survey: 'month' }; more = s === 'other-emails' || s === 'all'; byHeader = false; was = ['week', { ...others }]; if (s === 'all') for (const k in others) others[k] = 'off'; screen = { less: 'month', off: 'off', all: 'all', expired: 'expired', 'not-saved': 'failed' }[s] || 'landed'; draw(); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

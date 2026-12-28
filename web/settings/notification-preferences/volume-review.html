@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification volume review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 928px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); }
+  .sum { display: flex; gap: var(--sp-3) var(--sp-8); align-items: center; padding: var(--sp-4) 0; border-block: 1px solid var(--line-press); }
+  .sum dl { display: contents; } .sum dl > div:not([hidden]) { display: grid; } .sum dt { color: var(--text-muted); font-size: var(--fs-13); order: 2; } .sum dd { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum .is-now dd { color: var(--text-muted); } .sum .is-now dd s { text-decoration-thickness: 2px; }
+  .tip { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); } .tip p { margin: 0; max-width: 46ch; text-wrap: pretty; } .tip .ui-btn { flex: none; }
+  .cols, .kind > .top { display: grid; grid-template-columns: minmax(0, 1fr) 190px 84px 296px; gap: var(--sp-5); align-items: center; }
+  .cols { margin-top: var(--sp-6); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); color: var(--text-muted); }
+  .kinds { margin: 0; padding: 0; list-style: none; } .kind { border-bottom: 1px solid var(--line); } .kind > .top { min-height: 60px; padding: 8px 0; }
+  .name { display: grid; justify-items: start; } .name b { font-weight: var(--fw-medium); } .name button { min-height: 24px; padding: 0; border: 0; background: none; font-size: var(--fs-13); color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; cursor: pointer; } .name button:hover { color: var(--text); }
+  .vol { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 10px; align-items: center; } .vol b { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .track { height: 10px; } .track i { display: block; height: 100%; min-width: 3px; width: calc(var(--v) * 1%); border-radius: 2px; background: var(--accent); transition: background-color var(--dur-2); } .is-less .track i { background: none; box-shadow: inset 0 0 0 1px var(--line-field); }
+  .open { font-variant-numeric: tabular-nums; } .open .l { display: none; }
+  .ui-segment { width: 100%; } .ui-segment > button { flex: 1; white-space: nowrap; }
+  .items { margin: 0 0 var(--sp-4); padding: 4px var(--sp-4); list-style: none; background: var(--bg); border-radius: var(--r-md); } .items li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .items li:last-child { border: 0; } .items li > span:last-child { color: var(--text-muted); white-space: nowrap; } .items .was { color: var(--text); font-weight: var(--fw-medium); }
+  .foot { max-width: 76ch; margin: var(--sp-4) 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .sum { flex-wrap: wrap; } .tip { flex-basis: 100%; } .cols { display: none; } .kinds { margin-top: var(--sp-5); }
+    .kind > .top { grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-4); padding: 14px 0; } .open { grid-row: 1; grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); } .open .l { display: inline; } .vol, .kind .ui-segment { grid-column: 1 / -1; }
+  }
+  body:has(.ui-savebar:not([hidden])) .ui-toasts { bottom: 72px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .tip { display: grid; justify-content: stretch; } .items li { display: grid; gap: 0; } .name button { min-height: 32px; } .ui-savebar { margin-inline: -16px; padding-inline: 16px; } .items { margin-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Review your notifications</h1>
+  <p class="lead" id="lead"></p>
+  <div id="view"></div>
+  <div class="ui-savebar" id="bar" hidden><p id="bartext"></p><button class="ui-btn" id="discard" type="button">Discard</button><button class="ui-btn ui-btn--primary" id="save" type="button"><span>Save</span></button></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  // id, name, sent last week, opened, examples: [text, day, opened?]
+  const KINDS = [
+    ['status', 'Status changes', 46, 1, [['Checkout error on mobile moved to In progress', 'Sun', 1], ['James Whitlock completed Update the privacy page', 'Thu'], ['Spring campaign moved to In review', 'Tue'], ['Emma Costa completed Photos for the team page', 'Tue']]],
+    ['comment', 'Comments on tasks you follow', 31, 4, [['Daniel Kim on Homepage design: “Can the phone number go at the top?”', 'Sun', 1], ['Laura Bennett on Homepage design: “The new header is much clearer.”', 'Sat', 1], ['Priya Nair on Booking system: “Done.”', 'Wed'], ['Sam Okafor on Price list 2027: “Thanks!”', 'Tue']]],
+    ['file', 'New files', 8, 0, [['Emma Costa added 12 photos to Bright Dental website', 'Wed'], ['Sam Okafor added Contract.pdf to Oakline Furniture online shop', 'Mon']]],
+    ['mention', 'Mentions and replies', 7, 7, [['Sam Okafor mentioned you in Proposal for Oakline Furniture', 'Sun', 1], ['Priya Nair replied to you in Booking system', 'Wed', 1]]],
+    ['due', 'Due dates', 5, 3, [['Homepage design is due on Wednesday', 'Sun', 1], ['Price list 2027 is due tomorrow', 'Tue']]],
+    ['assigned', 'Tasks assigned to you', 4, 4, [['Priya Nair assigned you Checkout error on mobile', 'Tue', 1]]],
+    ['update', 'Project updates', 3, 2, [['James Whitlock posted an update in Bright Dental website', 'Mon', 1]]],
+    ['approve', 'Requests for your approval', 2, 2, [['Laura Bennett asks for leave, 4 to 8 January', 'Wed', 1]]],
+    ['week', 'Weekly summary', 1, 1, [['Your week: 9 done, 2 late, 6 next', 'Mon', 1]]]].map(([id, name, n, seen, items]) => ({ id, name, n, seen, items }));
+  const CALM = { status: [2, 1], comment: [1, 1], file: [0, 0], mention: [3, 3], due: [1, 1], assigned: [1, 1], update: [0, 0], approve: [1, 1], week: [1, 1] }, WAYS = [['each', 'Each one'], ['daily', 'Once a day'], ['off', 'Off']];
+  let data, way, saved, open, fresh;
+  const total = () => data.reduce((s, k) => s + k.n, 0), after = (w) => data.reduce((s, k) => s + (w[k.id] === 'each' ? k.n : 0), 0) + (data.some((k) => w[k.id] === 'daily') ? 5 : 0);
+  const noisy = () => data.filter((k) => way[k.id] === 'each' && k.n >= 8 && k.seen / k.n < .2);
+  const list = (l) => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0];
+  function draw(focus) {
+    const max = data[0].n || 1, now = total(), next = after(way), was = after(saved), loud = noisy(), sum = (l, f) => l.reduce((s, k) => s + k[f], 0), names = loud.map((k, i) => i ? k.name.toLowerCase().replace(' on tasks you follow', '') : k.name);
+    $('lead').textContent = 'What was sent to your email and phone last week, the most first. Turn down what you do not open.';
+    $('view').innerHTML = `<div class="sum"><dl><div class="is-now"><dt>last week</dt><dd>${now}</dd></div><div ${next === now ? 'hidden' : ''}><dt>a week from now on</dt><dd data-next>${next}</dd></div></dl>
+      <div class="tip">${loud.length ? `<p>${esc(list(names))}: ${sum(loud, 'n')} sent, ${sum(loud, 'seen')} opened.</p><button class="ui-btn ${next === was ? 'ui-btn--primary' : ''}" type="button" id="do" data-k="do">Send ${loud.length === 1 ? 'these' : loud.length === 2 ? 'both' : `all ${loud.length}`} once a day</button>` : next < now ? `<p>${now - next} fewer interruptions a week.</p>` : '<p>You open most of what you get. Nothing to turn down.</p>'}</div></div>
+      <div class="cols" aria-hidden="true"><span>Kind</span><span>Sent last week</span><span>Opened</span><span>From now on</span></div>
+      <ul class="kinds">${data.map((k) => { const w = way[k.id], less = w !== 'each'; return `<li class="kind ${less ? 'is-less' : ''}"><div class="top"><span class="name"><b id="n-${k.id}">${k.name}</b>${k.n ? `<button type="button" data-open="${k.id}" data-k="o-${k.id}" aria-expanded="${open === k.id}">${less ? w === 'daily' ? 'What would wait' : 'What you would miss' : 'What was sent'}</button>` : ''}</span>
+        <span class="vol"><span class="track" aria-hidden="true">${k.n ? `<i style="--v:${k.n / max * 100}"></i>` : ''}</span><b>${k.n}<span class="ui-sr"> sent</span></b></span><span class="open">${k.n ? '<span class="l">opened </span>' : ''}${k.n ? `${k.seen} of ${k.n}` : 'none sent'}</span>
+        <span class="ui-segment" role="group" aria-label="${k.name}, from now on" data-seg="${k.id}">${WAYS.map(([v, t]) => `<button type="button" aria-pressed="${w === v}" value="${v}" data-k="${k.id}-${v}">${t}</button>`).join('')}</span></div>
+        ${open === k.id ? `<ul class="items">${k.items.map(([t, d, o]) => `<li><span>${esc(t)}</span><span>${o ? '<span class="was">You opened it</span>, ' : ''}${w === 'daily' ? `${d}, waits until ${/S/.test(d) ? 'Mon ' : ''}5 pm` : d}</span></li>`).join('')}${k.n > k.items.length ? `<li><span class="ui-muted">and ${k.n - k.items.length} more like these</span><span></span></li>` : ''}</ul>` : ''}</li>`; }).join('')}</ul>
+      <p class="foot">Everything still waits under the bell. “Once a day” is one summary, on weekdays at 5 pm. Security alerts and receipts are always sent and not counted.</p>`;
+    ui.enhance($('view'));
+    const n = data.filter((k) => way[k.id] !== saved[k.id]).length; $('bar').hidden = !n; $('bartext').textContent = `${n} ${n === 1 ? 'kind' : 'kinds'} changed: ${was} a week becomes ${next}`;
+    if (focus) (document.querySelector(`[data-k="${focus}"]`) || document.querySelector('[data-k]'))?.focus({ preventScroll: true });
+  }
+  document.addEventListener('ui:change', (e) => { const s = e.target.closest('[data-seg]'); if (!s) return; const v = e.detail.value; if (way[s.dataset.seg] === v) return; way[s.dataset.seg] = v; setTimeout(() => draw(`${s.dataset.seg}-${v}`)); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open) { open = open === b.dataset.open ? null : b.dataset.open; draw(`o-${b.dataset.open}`); }
+    if (b.id === 'do') { const l = noisy(); l.forEach((k) => { way[k.id] = 'daily'; }); draw(`${l[0].id}-daily`); ui.say($('bartext').textContent); }
+    if (b.id === 'discard') { way = { ...saved }; draw(`${data[0].id}-${way[data[0].id]}`); ui.say('Changes discarded'); }
+    if (b.id === 'save' && !b.getAttribute('aria-busy')) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); const old = { ...saved }; saved = { ...way }; draw(`${data[0].id}-${way[data[0].id]}`); ui.toast(`Saved. About ${after(saved)} a week from now on`, { action: 'Undo', onAction() { way = { ...old }; saved = { ...old }; draw(); } }); }, 600); }
+  });
+  const start = () => {
+    const s = ui.state; data = KINDS.map((k) => s === 'calm' ? { ...k, n: CALM[k.id][0], seen: CALM[k.id][1], items: k.items.slice(0, CALM[k.id][0]) } : k).sort((a, b) => b.n - a.n);
+    way = Object.fromEntries(data.map((k) => [k.id, 'each'])); saved = { ...way }; open = null;
+    if (s === 'changed' || s === 'what-you-would-miss') { way.status = way.comment = 'daily'; way.file = 'off'; } if (s === 'what-you-would-miss') open = 'comment';
+    draw();
+  };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

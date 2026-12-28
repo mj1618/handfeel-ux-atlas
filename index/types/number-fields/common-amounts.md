@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press
+- The first press in the box selects the whole number, so typing replaces it. The next press puts the cursor where it lands. Tab does the same as the first press. After Enter or Escape the number counts as finished again, so the next press selects it all
 - Order by size. Four amounts are enough, six are the most
 - The box appears only for Other, and keeps what was typed when another amount is chosen
 - Limits stand below the box: "From $5 to $1,000"
@@ -84,8 +84,8 @@ Two amounts per row, Other across the full width below them.
 
 ## Tested by agents, not by people
 
-- Feel: No thinking for the usual amounts. Anything else costs three steps.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.2 of 7
-- Easy: One press to choose, one to add; The button always says what will be added
-- Hard: A small change to an amount means starting again under Other; Nothing can be unchosen
+- Feel: No thinking when the amount is in the row. A slightly different one starts from an empty box.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.6 of 7
+- Easy: One press for about double; The button always says what will be added
+- Hard: A little more than $50 means Other and typing 60; On a phone the button moves down when Other opens
 - Verdict: ship

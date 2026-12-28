@@ -4,12 +4,12 @@
 Point at an icon or focus it, and a small label says its name and shortcut.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Icon buttons in toolbars and tables, cut-off names, and disabled buttons that need a reason.
 - Avoid when: The control already has a visible label, the text is needed to finish the task, or people are on a phone.
 - Gains: Takes no room on the page; Teaches the shortcut in passing; Works for any small control
-- Costs: Invisible until somebody points at it; Not there on touch; Room for a few words only
+- Costs: Invisible until somebody points at it; On touch a tap acts before anybody has seen the name; Room for a few words only
 - Seen in: GitHub, on icon buttons, Adobe React Aria
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/name-of-the-icon.html (add `?state=rest`, `?state=keyboard`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/name-of-the-icon-phone.jpg)
@@ -86,3 +86,12 @@ There is no hover. Print the name under the icon, or use a button with a word. H
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/shortcut-sheet.md): Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
+
+## Tested by agents, not by people
+
+- Feel: With a mouse the answer is there before you ask for it. On a phone you press first and learn the name afterwards.
+- Reached 8 of 10 goals, 1.1 presses on average, ease 4.5 of 7
+- Easy: No press at all: rest, read, move on; A disabled button says what is missing, by pointer, focus or tap; Along a row of icons the names follow without a wait
+- Hard: On a phone the first tap does the action, unseen name or not; Nothing shows that a label exists
+- Still open: On a phone the name appears only after holding the icon. Print the names there, as the behaviour says.
+- Verdict: ship-with-caveats

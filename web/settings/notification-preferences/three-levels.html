@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification level presets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 960px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 62ch; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .levels { display: grid; gap: var(--sp-3); } .levels .ui-choice--card { padding: 14px 16px; gap: 12px; } .levels .ui-choice__text { flex: 1; }
+  .levels .name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); } .levels .name b { font-weight: var(--fw-strong); } .levels .name span { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .diff { margin-top: 6px; font-size: var(--fs-13); line-height: 18px; }
+  .fine { margin-top: var(--sp-4); } .fine > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; font-weight: var(--fw-medium); list-style: none; } .fine > summary::-webkit-details-marker { display: none; } .fine > summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .fine[open] > summary .ui-icon { rotate: 90deg; }
+  .fine .ui-choice { align-items: center; min-height: 52px; padding-block: 6px; border-bottom: 1px solid var(--line); } .fine .ui-choice small { font-size: var(--fs-13); color: var(--text-muted); } .fine .reset { margin-top: var(--sp-3); }
+  .week h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .week > .some { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .items { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .items li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .items .ui-icon { color: var(--accent); } .items time { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .items li.is-out { color: var(--text-muted); } .items li.is-out .ui-icon { color: var(--text-muted); } .items li.is-out .t { text-decoration: line-through; text-decoration-color: var(--line-field); }
+  .foot { margin: var(--sp-3) 0 0; display: flex; gap: 6px; align-items: flex-start; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .foot .ui-icon { margin-top: 1px; }
+  @media (max-width: 760px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .fine > summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notifications</h1>
+  <p class="lead">Choose how much you want to hear by email and on your phone.</p>
+  <div class="two">
+    <div>
+      <div class="levels" id="levels" role="radiogroup" aria-label="How much you want to hear"></div>
+      <details class="fine" id="fine"><summary><i data-ui-icon="chevron-right sm"></i>Adjust single kinds</summary><div id="kinds"></div></details>
+    </div>
+    <section class="week" aria-labelledby="week-h"><h2 id="week-h" aria-live="polite"></h2><p class="some">Some of last week’s news, Monday to Sunday</p><ul class="items" id="items"></ul>
+      <p class="foot"><i data-ui-icon="bell sm"></i><span>What is crossed out still waits under the bell. Security alerts and receipts are always sent.</span></p></section>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  // kind: [name, number last week]
+  const KINDS = { mention: ['Mentions and replies', 7], assigned: ['Tasks assigned to you', 4], due: ['Due dates', 5], approve: ['Requests for your approval', 2], comment: ['Comments on tasks you follow', 31], status: ['Status changes', 46], file: ['New files', 8], update: ['Project updates', 3], week: ['Weekly summary', 1] };
+  const LEVELS = {
+    all: ['Everything', 'All news from the projects you are in.', Object.keys(KINDS)],
+    mine: ['Only what involves you', 'Mentions, your tasks, your due dates, and what you must approve.', ['mention', 'assigned', 'due', 'approve']],
+    few: ['Only what cannot wait', 'Due dates and requests for your approval.', ['due', 'approve']] };
+  const WEEK = [['Sun', 'mention', 'Sam Okafor mentioned you in Proposal for Oakline Furniture'], ['Sat', 'comment', 'Daniel Kim commented on Homepage design'], ['Thu', 'status', 'James Whitlock completed Update the privacy page'], ['Thu', 'due', 'Homepage design is due in 6 days'], ['Wed', 'file', 'Emma Costa added 12 photos to Bright Dental website'], ['Wed', 'approve', 'Laura Bennett asks for leave, 4 to 8 January'], ['Tue', 'assigned', 'Priya Nair assigned you Checkout error on mobile'], ['Tue', 'status', 'Spring campaign moved to In review'], ['Mon', 'update', 'James Whitlock posted an update in Bright Dental website']];
+  let level, on;
+  const count = (l) => l.reduce((n, k) => n + KINDS[k][1], 0), about = (n) => n > 40 ? `about ${Math.round(n / 10) * 10}` : `about ${n}`;
+  const base = () => new Set(LEVELS[level][2]), diffs = () => Object.keys(KINDS).filter((k) => base().has(k) !== on.has(k));
+  function draw() {
+    const d = diffs(), plus = d.filter((k) => on.has(k)), minus = d.filter((k) => !on.has(k)), low = (k) => KINDS[k][0].toLowerCase();
+    $('levels').innerHTML = Object.entries(LEVELS).map(([k, [name, what, l]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="level" value="${k}" ${k === level ? 'checked' : ''}><span class="ui-choice__text"><span class="name"><b>${name}</b><span>${about(count(k === level ? [...on] : l))} a week</span></span><span class="ui-muted">${what}</span>${k === level && d.length ? `<span class="diff">${[plus.length && `Also ${plus.map(low).join(', ')}`, minus.length && `${plus.length ? 'without' : 'Without'} ${minus.map(low).join(', ')}`].filter(Boolean).join('; ')}</span>` : ''}</span></label>`).join('');
+    const n = count([...on]); $('week-h').textContent = `Last week: ${n} of ${count(Object.keys(KINDS))} sent to you`;
+    $('items').innerHTML = WEEK.map(([day, k, text]) => { const yes = on.has(k); return `<li class="${yes ? '' : 'is-out'}">${ui.icon(yes ? 'check' : 'minus', 'sm')}<span class="t">${esc(text)}<span class="ui-sr">, ${yes ? 'sent' : 'not sent'}</span></span><time>${day}</time></li>`; }).join('');
+    $('kinds').innerHTML = Object.entries(KINDS).map(([k, [name, num]]) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" ${on.has(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${name}</span><small>${num} last week</small></span></label>`).join('') + (d.length ? `<button class="ui-btn ui-btn--sm reset" type="button" id="reset">Back to “${LEVELS[level][0]}”</button>` : '');
+    ui.enhance($('levels')); ui.enhance($('kinds'));
+  }
+  const refocus = (sel) => document.querySelector(sel)?.focus({ preventScroll: true });
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'level') { const old = [level, new Set(on)], had = diffs().length; level = t.value; on = base(); draw(); refocus(`[value="${level}"]`);
+      ui.toast(`Saved: ${LEVELS[level][0].toLowerCase()}`, had ? { action: 'Undo', onAction() { [level, on] = old; draw(); refocus(`[value="${level}"]`); } } : {}); }
+    if (t.dataset.k) { const k = t.dataset.k; on[t.checked ? 'add' : 'delete'](k);
+      const same = Object.keys(LEVELS).find((l) => LEVELS[l][2].length === on.size && LEVELS[l][2].every((x) => on.has(x))); if (same) level = same;
+      draw(); refocus(`[data-k="${k}"]`); }
+  });
+  document.addEventListener('click', (e) => { if (e.target.closest('#reset')) { on = base(); draw(); $('fine').querySelector('summary').focus(); ui.say(`Back to ${LEVELS[level][0]}`); } });
+  const start = () => { const s = ui.state; level = s === 'everything' ? 'all' : 'mine'; on = base(); $('fine').open = s === 'customised'; if (s === 'customised') { on.add('update'); on.delete('due'); } draw(); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

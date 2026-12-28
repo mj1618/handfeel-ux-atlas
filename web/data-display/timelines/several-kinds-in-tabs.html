@@ -42,7 +42,7 @@
   .panel:focus-visible { outline-offset: 4px; }
   .foot { padding: var(--sp-6) 0; color: var(--text-muted); font-size: var(--fs-13); }
   .room { height: 60vh; }
-  .ui-menu { max-height: 320px; overflow: auto; }
+  .ui-menu { max-height: 320px; overflow: auto; } .ui-menu__item > span { white-space: nowrap; } .ui-menu__item > .ui-option__end { flex: none; font-variant-numeric: tabular-nums; }
   .at i { font-style: normal; }
   @media (max-width: 640px) { .bar .ui-tab { height: 44px; } .at { text-align: right; } .at i { display: none; } .at span { display: block; } .bar { margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); } }
 </style>
@@ -152,6 +152,8 @@
   /* scrolling by hand gives up the remembered place */
   addEventListener('scroll', () => { where(); if (Date.now() > quiet) here = null; }, { passive: true });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { here = null; scrollToEl($(`[data-month="${b.dataset.go}"]`), 0); } });
+  /* the list of months opens on the month you are in */
+  $('#months').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => $$('#months [data-go]').find((b) => mName(b.dataset.go) === $('#where').textContent)?.focus(), 30); });
   const start = () => { draw(); if (kind === 'all' || NONE) { where(); return; } $('#where').textContent = 'July 2026'; requestAnimationFrame(() => { here = { at: '2026-07-29T09:40', id: 'n2' }; land(here.at, here.id); }); };
   document.fonts.ready.then(start); draw();
 }

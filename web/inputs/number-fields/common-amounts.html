@@ -115,6 +115,8 @@
   let pressed = false; // Arrow keys may only pass over "Other"; a press means it
   addEventListener('pointerdown', () => { pressed = true; }, true); addEventListener('keydown', () => { pressed = false; }, true);
   $('grid').addEventListener('change', (e) => { pick = e.target.value === 'own' ? 'own' : Number(e.target.value); draw(); if (pick === 'own' && pressed) $('amt').focus(); });
+  // Up and Down do not change an amount. Left to the browser they would drop the selection, and the next digit would join the old number
+  $('amt').addEventListener('keydown', (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault(); });
   $('amt').addEventListener('input', () => read(false));
   pickAll($('amt')); leaving.on($('amt'), () => { if (pick === 'own' && $('amt').value.trim()) read(true); });
   let last = -1e4; // A double press adds the money once

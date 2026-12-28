@@ -4,12 +4,12 @@
 A list of tasks with a status each; do them in any order and come back later.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long applications that need papers or other people: business accounts, loans, tenancies, supplier and staff onboarding, grants.
 - Avoid when: It can be finished in ten minutes, or the parts depend on each other so much that only one is ever open.
 - Gains: One missing paper does not hold up the rest; Coming back after a week takes seconds: the list says where things stand; Shows what to have ready before a task is opened; Has a place for waiting on somebody else
-- Costs: Every task costs a press in and a press back; People have to decide what to do first, so it needs a suggestion; Seven states and rules for unlocking are more work to build; Looks like a lot when it is short
+- Costs: Every task costs a press in and a press back; People have to decide what to do first, so it needs a suggestion; Eight states and rules for unlocking are more work to build; Looks like a lot when it is short
 - Seen in: GOV.UK services (task list)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/any-order.html (add `?state=not-started`, `?state=blocked`, `?state=ready`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order-phone.jpg)
@@ -30,20 +30,21 @@ Rebuild it with the product's own components. Not tested yet.
 1. Pick any task that can start, or press the filled button for the first open one
 2. A task page holds 1 to 4 questions. Save and go back returns to the list, with the focus on that row and its new state
 3. Leaving a task half done is allowed: the row says “1 of 2 done” and what is missing
-4. A paper can be added, or requested from the person who has it: “Email them to confirm”. The row then says “Asked, waiting”
+4. A paper can be added, or requested from the person who has it: “Email them to confirm”. With an address filled in, the button changes from “Save and go back” to “Email them and go back”, so nobody writes to a person by accident. The row then says “Asked, waiting”
 5. When they answer, the row turns to Done, a notice says so, and the task that waited for it opens
 6. When all are done the list becomes the check: every row shows its answer, and Send application stands at the end
 
 ## Behaviour
 
-- States: Not started, 1 of 2 done, Asked and waiting, Look again, Done, Cannot start yet
+- States: Not started, 1 of 2 done, Not finished, Asked and waiting, Look again, Done, Cannot start yet. Not finished is for a paper: the way was chosen, the file or address is still missing, and the grey line says which
 - A task that cannot start is grey text without a link, with a lock and the reason: “Opens when the other owner has confirmed.”
 - Saving never asks for complete answers. Only a wrong one, such as an email without an ending, is stopped, on the page where it can be put right
-- Answers add and remove tasks. With only one owner, confirming the other one goes off the list, and a message says so
+- Answers add and remove tasks. With only one owner, confirming the other one goes off the list. A notice under the count says so once: “One task less”, “This adds a task”. Not a toast: on a phone it would cover the button of the next task
 - When nothing is left but waiting, the filled button goes and the page says so: “There is nothing for you to do right now. We email you when somebody answers.”
 - The count includes only tasks that apply, and moves when they do
 - Answers are kept 28 days, shown as a date. The way back is a link sent to the email address, on any device
 - Colour only for “Look again”. Done goes grey, so that what is open stands out
+- Two quick presses in the same place count as one, and holding Enter does not run through the tasks. A press on the main button works straight from a field, also when a message above it comes or goes
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The state goes under the name in its own line, and the main button takes the full width under the count. On a task page Save and go back sticks to the bottom. The upload takes a photo.
+The state goes under the name in its own line, and the main button takes the full width under the count. On a task page Save and go back sticks to the bottom. The upload says “Take a photo or choose a PDF”, because nothing can be dropped there.
 
 ## Accessibility
 
@@ -90,3 +91,12 @@ The state goes under the name in its own line, and the main button takes the ful
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+
+## Tested by agents, not by people
+
+- Feel: Like a good to-do list: it takes in and out presses, but it is clear at once what is left and who you wait for.
+- Reached 10 of 10 goals, 6.2 presses on average, ease 6 of 7
+- Easy: The main button always knows a sensible next task; Waiting for somebody has its own state, with name and what happens next; You can stop at any place without a thought
+- Hard: Every task costs a press in and a press back; Long for something that could be done in one go; A task that waits for another cannot be opened, so somebody can end up with nothing to do
+- Still open: The demo keeps answers in memory only: reloading the page starts it again. A product has to store them.
+- Verdict: ship

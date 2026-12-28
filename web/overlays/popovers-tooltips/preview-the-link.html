@@ -93,7 +93,7 @@
   document.addEventListener('focusin', (e) => { const a = e.target.closest('a[data-ref]'); if (a && a.matches(':focus-visible') && !small.matches) { posed = false; clearTimeout(timer); if (at && at !== a) hide(); timer = setTimeout(() => show(a), OPEN); } });
   document.addEventListener('focusout', (e) => { if (e.target.closest('a[data-ref]') && mode === 'hover') { clearTimeout(timer); hide(); } });
   document.addEventListener('pointerdown', (e) => { shut = false; finger = e.pointerType === 'touch'; if (at && !card.contains(e.target) && (mode === 'sheet' || !e.target.closest('a[data-ref]'))) { if (mode === 'sheet') shut = true; hide(); } }); let shut = false;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { clearTimeout(timer); if (at) { e.preventDefault(); hide(mode === 'sheet'); } } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab' && at && mode === 'sheet') { const all = [...card.querySelectorAll('button')], i = all.indexOf(document.activeElement); if (all.length) { e.preventDefault(); all[(i + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus(); } } if (e.key === 'Escape') { clearTimeout(timer); if (at) { e.preventDefault(); hide(mode === 'sheet'); } } });
   document.addEventListener('click', (e) => {
     if (shut) { shut = false; e.preventDefault(); return; } // the press that closes the sheet does nothing else
     const a = e.target.closest('a[data-ref]');

@@ -3,60 +3,60 @@
 
 Let people find and choose things they recognise by a picture or a few facts.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: card grid, card layout, card view, gallery grid, tile grid, product cards, thumbnail grid, grid list, bento, masonry, waterfall layout, pinterest layout, grid view, bento box, grid and list view, multi-select cards.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If things of one kind are chosen by picture and two or three facts: **Uniform card grid** (`even-grid`). Every fact sits in the same place, so eyes can run along a row. Start here.
-- If each thing has a state and one usual next step: **Cards with actions** (`cards-with-work`). People finish the job on the card, without opening twelve pages.
-- If some people browse and others look up a name or a figure: **Grid and list toggle** (`grid-or-list`). The list adds columns to compare; the grid keeps the pictures.
+- If each thing has a state and one usual next step: **Cards with actions** (`cards-with-work`). What needs doing is seen without a press, and done on the card.
+- If some people browse and others look up a name or a figure: **Grid and list toggle** (`grid-or-list`). The list sorts figures with one press on a heading; the grid keeps the pictures.
 - If people often do the same thing to many items: **Selectable cards** (`select-several`). Ticking pictures is quicker and safer than ticking names.
-- If A few different things of unequal importance share one page: **Bento grid** (`planned-mosaic`). Size says what matters before anybody reads.
+- If A few different things of unequal importance share one page: **Bento grid** (`planned-mosaic`). Size says what matters before anybody reads. It is no place to look one item up.
 - If pictures have many shapes and must not be cropped: **Masonry grid** (`masonry-columns`). Each keeps its shape, and no gaps are left under the short ones.
 
 ## Compare
 
 | Option | What a press does | Card sizes | Good number | Comparing facts | Reading order | Work to build |
 |---|---|---|---|---|---|---|
-| Uniform card grid | Opens the item | All the same | 10 to 500 | Fair, two facts | Clear, row by row | Little |
-| Cards with actions | Name opens, buttons act | All the same | 3 to 30 | Fair, one state each | Clear, urgent ones first | Medium: saving, failing, undo |
-| Grid and list toggle | Opens the item | Same, or rows | 20 to 500 | Good, in the list | Clear in both | Medium: two layouts, kept place |
-| Selectable cards | Opens, or selects | All the same | 20 to 500 | Fair, two facts | Clear, row by row | Medium: selection and undo |
-| Bento grid | Opens that topic | Set by importance | 4 to 9 | Poor, all differ | By size, then position | Medium: planned at each width |
-| Masonry grid | Shows it in full | Follow each picture | 20 and more | Poor, no rows | Unclear, no rows | Medium: placing and resizing |
+| Uniform card grid | Opens the item | All the same | 10 to 500 | Fair, by changing the order | Clear, row by row | Little |
+| Cards with actions | Head opens, buttons act | All the same | 3 to 30 | Fair, one state each | Clear, urgent ones first | Medium: saving, failing, undo |
+| Grid and list toggle | Opens the item | Same, or rows | 20 to 500 | Good: list sorts by heading | Clear in both | Medium: two layouts, kept place |
+| Selectable cards | Opens, or selects | All the same | 20 to 500 | Weak: read every card | Clear, row by row | Medium: selection and undo |
+| Bento grid | Opens that topic or product | Set by importance | 4 to 9 | Poor, all differ | By size, then position | Medium: planned at each width |
+| Masonry grid | Shows it in full | Follow each picture | 20 and more | None, only names | Unclear, no rows | Medium: placing and resizing |
 
 ## Options
 
 ### 1. Uniform card grid (`even-grid`)
 
-Cards of one size, with picture, name and facts always in the same place. Best for: Products, projects, templates, courses and people that are chosen by sight. Avoid when: People compare three or more figures between items: use a table.
+Cards of one size, with picture, name and facts always in the same place. Best for: Products, projects, templates, courses and people that are chosen by sight. Avoid when: People compare three or more figures between items: use a table. In the test: Calm and quick to look over. Prices and stock sit on one line across a row, so exceptions stand out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/even-grid.html)
 
 ### 2. Cards with actions (`cards-with-work`)
 
-Each card shows a state and has its own switch, button and menu. Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after. Avoid when: The cards only lead somewhere, or there are hundreds of items.
+Each card shows a state and has its own switch, button and menu. Best for: Integrations, projects, low stock, devices and campaigns: up to about 30 things that need looking after. Avoid when: The cards only lead somewhere, or there are hundreds of items. In the test: Works like a to-do list. The urgent ones are first and each press answers in its own card.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/cards-with-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/cards-with-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/cards-with-work.html)
 
 ### 3. Grid and list toggle (`grid-or-list`)
 
-One button switches the same items between picture cards and rows. Best for: Files, products, homes and projects that some people browse and others look up. Avoid when: One view is clearly right for nearly everybody: build only that one, and build it well.
+One button switches the same items between picture cards and rows. Best for: Files, products, homes and projects that some people browse and others look up. Avoid when: One view is clearly right for nearly everybody: build only that one, and build it well. In the test: The list answers questions, the grid shows pictures. Switching keeps the search and the place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/grid-or-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/grid-or-list.html)
 
 ### 4. Selectable cards (`select-several`)
 
-Tick several cards, then use one bar to change them all. Best for: Products, photos, files and templates that are sorted out in batches. Avoid when: People choose exactly one: use choice cards. For long names and figures use a table with ticks.
+Tick several cards, then use one bar to change them all. Best for: Products, photos, files and templates that are sorted out in batches. Avoid when: People choose exactly one: use choice cards. For long names and figures use a table with ticks. In the test: Sorting out a pile of pictures is quick. After the first tick every card is a large target.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/select-several-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/select-several.html)
 
 ### 5. Bento grid (`planned-mosaic`)
 
-A few tiles of different sizes; the biggest one matters most. Best for: Overviews, feature sections and front pages with four to nine different things. Avoid when: The items are all of one kind, or the number of items changes.
+A few tiles of different sizes; the biggest one matters most. Best for: Overviews, feature sections and front pages with four to nine different things. Avoid when: The items are all of one kind, or the number of items changes. In the test: Six different things are read in one look, the largest first. It is an overview and not a place to search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/planned-mosaic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/planned-mosaic.html)
 
 ### 6. Masonry grid (`masonry-columns`)
 
-Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up.
+Uncropped pictures of any height fill columns without gaps. Best for: Photo libraries, mood boards, notes and inspiration, where the picture is the point. Avoid when: Order matters or facts are compared: rows do not line up. In the test: Pleasant to wander through. The eye goes down a column and it is unclear what comes next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/masonry-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/masonry-columns.html)
 
 ## Pitfalls
@@ -65,11 +65,40 @@ Uncropped pictures of any height fill columns without gaps. Best for: Photo libr
 - The last card stretched to full width when only one is left. Keep the column width.
 - Three links to the same page in one card: picture, name and Read more. Make one link and stretch it over the card.
 - Buttons inside a card that is itself one big link or button.
+- An error that makes one card taller. Every button in that row moves, and the next press lands beside it. Put the error where a fact stood.
 - Actions that only appear on hover. A phone has no hover.
 - Cards for things that people compare by numbers. Use a table.
 - Filling gaps with dense packing. The Tab key then jumps around the page.
 - Coming back from an item at the top of the grid. Return to the same card.
 - A broken picture icon. Show a quiet plate that says No picture.
+- A photo opened in full that has no address. The Back button then leaves the whole page.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Choosing among things of one kind by their look: **Uniform card grid**. The picture was found and opened with one press at both widths, and coming back landed on the same card. It is the simplest one that did so with large pictures.
+- Best for Keeping an eye on up to about 30 things that each need a next step: **Cards with actions**. What had run out was read without a press, and three products were hidden with three presses. No other option let one product be changed in place.
+- Best for Many items, where some people look and others compare figures: **Grid and list toggle**. What had run out took one press on a heading, against two in the uniform grid and reading 48 cards in the selectable one.
+- Best for Doing the same thing to many items: **Selectable cards**. Three products were archived with four presses and could be brought back with one Undo. The cost: with a selection open, the first press on a picture did not open it.
+- Best for An overview of a few different things: **Bento grid**. The tile said that two were out of stock before any press. It lost everywhere else: one product took four presses, and the highest price could not be found.
+- Best for Photos of many shapes that people look through for pleasure: **Masonry grid**. Photos stay uncropped and open with one press. Three of the five goals could not be done, because photos carry no facts.
+
+Goals:
+1. You remember only what it looks like: the woven thing people take on a picnic. Get a closer look at it.
+2. What is the dearest thing we have?
+3. Which things can nobody buy right now because we have run dry?
+4. Hard case: customers should not see three particular things any more. Get that done fast.
+5. Go a long way down, open something, and carry on from where you were.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Uniform card grid | 4/5 | 1.6 | 4/5 | 5.2 | 4/5 | 1.6 | 4/5 | 5 | 0 |
+| Cards with actions | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.6 | 0 |
+| Grid and list toggle | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 5 | 0 |
+| Selectable cards | 5/5 | 1.8 | 4/5 | 4.6 | 5/5 | 1.8 | 4/5 | 4.4 | 2 |
+| Bento grid | 3/5 | 1.4 | 2/5 | 3.6 | 3/5 | 1.4 | 2/5 | 3.4 | 2 |
+| Masonry grid | 2/5 | 0.8 | 2/5 | 3 | 2/5 | 0.8 | 2/5 | 3 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Press a small ? and a short explanation opens and stays until you close it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Terms, rules and totals that some people need explained, in forms, tables and reports.
 - Avoid when: Most people need the explanation. Then print it under the field.
@@ -32,10 +32,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Opens only on a press, never on hover.
 - Opens below the field, not over it: the label, the field and the trigger stay in view. No room below: above the label.
+- It floats over what comes next. Nothing on the page moves when it opens or closes, so a press on the next ? lands where it was aimed.
 - A press inside the field it explains leaves it open. A press anywhere else closes it.
 - Opening another one closes the first.
 - It never opens by itself, and closing it does not change anything.
 - A sum shows the same figure as the one on the page, down to the cent.
+- The second half of a double-click does nothing, so it does not close again at once.
 
 ## States
 
@@ -47,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: reach the ? right after the label
 - Enter or Space: open, focus goes into the popover
-- Tab: link, then close button, then on through the page
+- Tab: close button, then the link, then on through the page
 - Escape: close, focus back on the ?
 
 ## On a phone
@@ -80,3 +82,11 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 - [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
 - [Tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
 - [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+
+## Tested by agents, not by people
+
+- Feel: You ask, you get two sentences, and they wait until you are done. The same on a phone.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.8 of 7
+- Easy: Understood something new in 1 press on both screens; Reading and filling in at the same time; Going straight from one explanation to the next in 1 press
+- Hard: The sign is small and easy to overlook; It explains and does not act
+- Verdict: ship
