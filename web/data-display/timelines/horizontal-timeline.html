@@ -178,7 +178,7 @@
   line.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { on = groups[b.dataset.g].items[0].id; draw(true); } });
   line.addEventListener('keydown', (e) => { if (!e.target.closest('.pt__dot')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1, true); } if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); on = items[e.key === 'Home' ? 0 : items.length - 1].id; reveal(on); draw(true); } });
   document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'prev') step(-1, false, '#prev'); if (id === 'next') step(1, false, '#next'); if (id === 'prevw') pan(-1); if (id === 'nextw') pan(1); if (id === 'today') { home(); draw(); }
-    if (id === 'closer') setZoom(zoom === 'year' ? 'quarter' : 'month', true); });
+    if (id === 'closer') { const g = groups.find((q) => q.items.some((e) => e.id === on)).items; setZoom(zoom === 'quarter' || t(g[g.length - 1].at) - t(g[0].at) < 30 * DAY ? 'month' : 'quarter', true); } });
   const setZoom = (z, focus) => { zoom = z; $$('#zoom button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === z)); const ms = t(items.find((e) => e.id === on).at), span = SPAN[z] * DAY; home(); if (ms < from + span * .05 || ms > from + span * .95) from = ms - span / 2; draw(focus); };
   $('#zoom').addEventListener('ui:change', () => setZoom($('#zoom [aria-pressed="true"]').dataset.value));
   let w = 0; new ResizeObserver(() => { if (line.clientWidth !== w) { w = line.clientWidth; draw(); } }).observe(line);

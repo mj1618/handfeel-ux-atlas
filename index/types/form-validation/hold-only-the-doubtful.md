@@ -87,6 +87,7 @@ One column. Each held row has customer and amount on one line, then the question
 ## Also consider
 
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 
 ## Tested by agents, not by people

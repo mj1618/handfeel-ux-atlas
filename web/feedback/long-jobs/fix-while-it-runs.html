@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix problems while it runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { width: min(760px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .top { position: sticky; top: 0; z-index: 3; padding: var(--sp-5) var(--sp-5) var(--sp-4); border-bottom: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); }
+  .top__line { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 36px; } .top h1 { flex: 1; min-width: 0; margin: 0; padding: 4px 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; font-variant-numeric: tabular-nums; text-wrap: balance; } .top h1 .ui-icon { display: inline-block; vertical-align: -4px; margin-right: 8px; color: var(--good); }
+  .top .ui-progress { margin: var(--sp-3) 0 var(--sp-2); } .top p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-4); margin: 0; font-variant-numeric: tabular-nums; color: var(--text-muted); } .top p b { color: var(--text); }
+  .body { padding: var(--sp-5) var(--sp-5) var(--sp-3); } .body h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: 0; } .body > p { margin: 2px 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); text-wrap: pretty; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 350px) 36px; align-items: center; gap: 0 var(--sp-3); min-height: 64px; padding: 10px 0; border-top: 1px solid var(--line); } .row small .why { color: var(--text); }
+  .fix { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); min-width: 0; } .fix[hidden] { display: none; } .fix .ui-error { grid-column: 1 / -1; margin: 4px 0 0; } .fix .ui-select, .fix select { width: 100%; }
+  .said { display: flex; align-items: center; gap: 6px; min-height: 36px; min-width: 0; color: var(--text-muted); } .said[hidden] { display: none; } .said > span:last-child { min-width: 0; overflow-wrap: anywhere; } .said .ui-icon { flex: none; } .said .ok { display: flex; color: var(--good); }
+  .row.is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { background: var(--wash-accent); } }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 639px) { .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top, .body { padding-left: var(--sp-4); padding-right: var(--sp-4); } .row { grid-template-columns: minmax(0, 1fr) 44px; gap: 6px var(--sp-2); } .row > .ui-two { grid-column: 1; grid-row: 1; } .row > .row__x { grid-column: 2; grid-row: 1; } .row > .slot { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="ui-card" aria-labelledby="t">
+  <div class="top" id="top"><div class="top__line"><h1 id="t" tabindex="-1"></h1><button class="ui-btn" type="button" id="stop">Stop</button></div><progress class="ui-progress ui-progress--thick" id="bar" max="1250" value="0" aria-labelledby="t"></progress><p><span id="n"></span><span id="left"></span></p></div>
+  <div class="body"><h2 id="h" tabindex="-1"></h2><p id="sub"></p><ul class="rows" id="rows" aria-labelledby="h"></ul></div></section>
+  <div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="again">Start over</button><span>The demo runs about eight times faster than real life.</span></div></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, num = (n) => Math.floor(n).toLocaleString('en-AU');
+const okMail = (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim());
+const TOTAL = 1250, REAL = 4, FAST = 8;
+/* at: how far the job is when it runs into this one */
+const ALL = [
+  { at: 88, name: 'Harbour Bakery', inv: 3046, amt: 420, why: 'No email address' },
+  { at: 302, name: 'Greenway Cleaning', inv: 3260, amt: 560, why: 'Address does not exist', old: 'accounts@greenwaycleaning.exmaple' },
+  { at: 471, name: 'Lakeside Property Management and Maintenance Services', inv: 3187, amt: 4290, why: 'Two contacts, choose one', pick: ['dana@lakesidepm.example', 'payables@lakesidepm.example'] },
+  { at: 640, name: 'Tom Lindqvist', inv: 3777, amt: 64, why: 'No email address' },
+  { at: 905, name: 'Westfield Tyres and Auto', inv: 4021, amt: 1315.6, why: 'Address does not exist', old: 'office@westfieldtyre.example' }];
+let items, sent, mode, seq = 0, quarter = 0, timers = [];
+const by = (s) => items.filter((r) => r.state === s).length, met = () => items.filter((r) => r.state !== 'ahead').length;
+const left = () => { const s = (TOTAL - sent) / REAL; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+
+/* A row is made once and stays where it is: new ones go below, so nothing moves under the pointer */
+function meet(r, quiet) {
+  r.state = 'open'; const k = ++seq, li = r.el = document.createElement('li'); li.className = `row ${quiet ? '' : 'is-new'}`;
+  const field = r.pick ? `<span class="ui-select"><select id="m${k}" aria-label="Email for ${esc(r.name)}"><option value="">Choose who gets it</option>${r.pick.map((p) => `<option>${esc(p)}</option>`).join('')}</select></span>` : `<input class="ui-input" id="m${k}" type="email" autocomplete="off" aria-label="Email for ${esc(r.name)}" aria-describedby="e${k}" value="${esc(r.old ?? '')}" placeholder="name@company.com">`;
+  li.innerHTML = `<span class="ui-two ui-two--wrap"><span>${esc(r.name)}</span><small><span class="why">${r.why}</span>, INV-${r.inv}</small></span><div class="slot"><form class="fix" novalidate>${field}<button class="ui-btn" aria-label="Send to ${esc(r.name)}">Send</button><p class="ui-error" id="e${k}" hidden></p></form><div class="said" hidden></div></div><div class="row__x"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Leave out" aria-label="Leave out ${esc(r.name)}"><i data-ui-icon="x sm"></i></button></div>`;
+  $('#rows').append(li);
+  const box = $(`#m${k}`), err = $('.ui-error', li), tell = (t) => { err.hidden = !t; err.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; t ? box.setAttribute('aria-invalid', 'true') : box.removeAttribute('aria-invalid'); };
+  box.addEventListener('input', () => { if (!err.hidden) tell(''); });
+  $('form', li).addEventListener('submit', (e) => {
+    e.preventDefault(); const v = box.value.trim();
+    if (r.pick && !v) { tell('Choose one of the two'); box.focus(); return; }
+    if (!r.pick && !okMail(v)) { tell(v ? 'Write the whole address, such as name@company.com' : 'Write an email address'); box.focus(); return; }
+    if (v === r.old) { tell('This address came back. Change it first'); box.focus(); return; }
+    r.to = v; set(r, 'queued'); on(r); timers.push(setTimeout(() => { if (r.state !== 'queued' || mode === 'stopped') return; sent += 1; set(r, 'sent'); }, 2600));
+  });
+  $('.row__x button', li).onclick = () => { set(r, 'out'); on(r); ui.toast(`${r.name} left out`, { action: 'Undo', onAction() { if (mode === 'done') mode = 'running'; set(r, 'open'); box.focus(); } }); };
+}
+function on(r) { const open = items.filter((x) => x.state === 'open' && x.el); const next = open.find((x) => r.el.compareDocumentPosition(x.el) & 4) ?? open[0]; (next ? $('input, select', next.el) : $('#h')).focus({ preventScroll: true }); if (next) next.el.scrollIntoView({ block: 'nearest' }); }
+function set(r, state) {
+  r.state = state; const over = state !== 'open', said = $('.said', r.el); $('.fix', r.el).hidden = over; $('.row__x button', r.el).hidden = over; said.hidden = !over;
+  said.innerHTML = { queued: `<span style="display:flex">${ui.icon('clock')}</span><span>Next in the queue</span>`, sent: `<span class="ok">${ui.icon('check')}</span><span>Sent to ${esc(r.to ?? '')}</span>`, out: '<span>Left out</span>' }[state] ?? ''; head();
+}
+function head() {
+  const open = by('open'), queued = by('queued'), out = by('out');
+  if (mode === 'running' && sent + open + queued + out >= TOTAL && !items.some((r) => r.state === 'ahead')) { mode = open || queued ? 'waiting' : 'done'; ui.say(mode === 'done' ? 'All done' : `${num(sent)} sent. ${open} wait for you.`); }
+  if (mode === 'waiting' && !open && !queued) { mode = 'done'; ui.say('All done'); }
+  if (mode === 'done' && open) mode = 'waiting';
+  const T = { running: 'Sending the December invoices', stopped: `Stopped at ${num(sent)} of 1,250`, waiting: open ? `${num(sent)} sent, ${open} ${open === 1 ? 'waits' : 'wait'} for you` : 'Sending the last ones', done: `${ui.icon('check-circle')}${out ? `${num(sent)} invoices sent, ${out} left out` : 'All 1,250 invoices sent'}` }[mode];
+  if ($('#t').dataset.w !== T) { $('#t').dataset.w = T; $('#t').innerHTML = T; }
+  $('#stop').hidden = mode === 'done' || mode === 'waiting'; const S = mode === 'stopped' ? 'Go on' : 'Stop'; if ($('#stop').textContent !== S) $('#stop').textContent = S;
+  $('#bar').value = sent; $('#bar').hidden = mode === 'done'; $('#n').innerHTML = mode === 'done' ? 'Finished at 2:38 pm' : `<span><b>${num(sent)}</b> of 1,250 sent</span>`; $('#left').textContent = mode === 'running' ? left() : mode === 'waiting' && open ? 'Everything else is done' : '';
+  const H = open ? `Fix these while it runs <span class="ui-count">${open}</span>` : met() ? 'Nothing left to fix' : 'Nothing to fix so far', hh = mode === 'waiting' && open ? `Fix these to finish <span class="ui-count">${open}</span>` : H;
+  if ($('#h').dataset.w !== hh) { $('#h').dataset.w = hh; $('#h').innerHTML = hh; }
+  const sub = open ? (mode === 'waiting' ? 'The job stays open until each one is sent or left out.' : 'Each one goes back into the queue. The others go on meanwhile.') : mode === 'done' ? 'Fixed addresses are saved with the customers.' : 'If an invoice cannot be sent, it shows up here and the others go on.';
+  if ($('#sub').textContent !== sub) $('#sub').textContent = sub;
+}
+$('#stop').onclick = () => { mode = mode === 'stopped' ? 'running' : 'stopped'; if (mode === 'running') items.filter((r) => r.state === 'queued').forEach((r) => { sent += 1; set(r, 'sent'); }); head(); ui.say(mode === 'stopped' ? `Stopped. ${num(sent)} sent.` : 'Going on'); };
+function begin(n, how = 'running') { timers.forEach(clearTimeout); timers = []; items = ALL.map((r) => ({ ...r, state: 'ahead' })); $('#rows').innerHTML = ''; mode = how; sent = n; items.filter((r) => r.at <= n).forEach((r) => meet(r, true)); quarter = Math.floor(sent / TOTAL * 4); head(); }
+$('#again').onclick = () => { begin(0); $('#t').focus({ preventScroll: true }); };
+
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at; if (hf.paused || mode !== 'running') return;
+  sent = Math.min(TOTAL - items.filter((r) => !['sent', 'ahead'].includes(r.state)).length - by('ahead'), sent + dt * REAL * FAST);
+  const r = items.find((x) => x.state === 'ahead' && sent >= x.at); if (r) { meet(r); ui.say(`${r.name} needs a fix: ${r.why}. ${by('open')} to fix.`); }
+  const q = Math.floor(sent / TOTAL * 4); if (q > quarter) { quarter = q; ui.say(`${num(sent)} of 1,250 sent`); }
+  head();
+}, 200);
+
+if (ui.state === 'nothing-yet') begin(40);
+else if (ui.state === 'waiting-for-you') { begin(TOTAL - 5); items.slice(0, 3).forEach((r, i) => { r.to = ['orders@harbourbakery.example', 'accounts@greenwaycleaning.example', 'payables@lakesidepm.example'][i]; sent += 1; set(r, 'sent'); }); }
+else if (ui.state === 'done') { begin(TOTAL - 5); items.forEach((r, i) => { r.to = ['orders@harbourbakery.example', 'accounts@greenwaycleaning.example', 'payables@lakesidepm.example', 'tom.l@mailbox.example', 'office@westfieldtyres.example'][i]; sent += 1; set(r, 'sent'); }); }
+else begin(546);
+</script>
+</body>
+</html>

@@ -58,7 +58,7 @@
 <!-- handfeel:component:start -->
 <main class="wrap">
   <div class="top"><h1>Harbour Bakery</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="group" checked><span>Group repeats</span></label></div>
-  <p class="sum" id="sum" role="status"></p>
+  <p class="sum" id="sum"></p>
   <div id="list"></div>
 </main>
 <!-- handfeel:component:end -->
@@ -159,9 +159,9 @@
     $('#sum').textContent = fold ? `${events.length} events in ${lines} lines` : `${events.length} events`; };
   document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.run) { const id = b.dataset.run; opened.has(id) ? opened.delete(id) : opened.set(id, 10); draw(); $(`[data-run="${id}"]`).focus(); }
-    if (b.id === 'older') { const first = EVENTS[seen].id; events.push(...EVENTS.slice(seen, seen + 20).map((e) => ({ ...e, key: '' }))); seen = Math.min(EVENTS.length, seen + 20); draw(); $(`[data-id="${first}"]`).focus(); }
+    if (b.id === 'older') { const first = EVENTS[seen].id; events.push(...EVENTS.slice(seen, seen + 20).map((e) => ({ ...e, key: '' }))); seen = Math.min(EVENTS.length, seen + 20); draw(); $(`[data-id="${first}"]`).focus(); ui.say($('#sum').textContent); }
     if (b.dataset.rest) { const id = b.dataset.rest, at = opened.get(id); opened.set(id, 1e3); draw(); $$('.each li', $(`[data-run="${id}"]`).closest('li'))[at]?.focus(); } });
-  $('#group').onchange = (e) => { const top = scrollY; fold = e.target.checked; draw(); scrollTo(0, top); };
+  $('#group').onchange = (e) => { const top = scrollY; fold = e.target.checked; draw(); scrollTo(0, top); ui.say($('#sum').textContent); };
   let timer;
   const start = () => { if (start.for === ui.state) return; start.for = ui.state; clearInterval(timer); make(); const s = ui.state;
     if (s === 'open') opened.set(idOf(rows(events.filter((e) => daysTo(e.at) === 0)).find((r) => r.items.length === 13)), 10);

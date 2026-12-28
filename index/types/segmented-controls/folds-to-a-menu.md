@@ -86,8 +86,8 @@ Go by the width of the words, not by the device. At 390 px two choices like thes
 
 ## Tested by agents, not by people
 
-- Feel: The plain control where there is room, an ordinary dropdown where there is not. Nothing is cut in either form.
-- Reached 6 of 10 goals, 0.9 presses on average, ease 4.2 of 7
-- Easy: The change of form keeps the choice, the place and the height; The dropdown opens at the chosen line, and Escape changes nothing; On a phone the choices come up from the bottom, large enough to press
-- Hard: Every switch costs a second press in the narrow form; In the narrow form the other choices cannot be seen without opening it; A panel that is being resized swaps one control for another
+- Feel: The plain control where there is room, an ordinary dropdown where there is not. No word is cut in either form.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.2 of 7
+- Easy: Dragging the panel narrower kept the choice, the place and the height; The menu opens at the chosen line; Escape and a tap outside change nothing; On a phone the choices come up from the bottom in large lines; In German the wide panel folds too, by itself
+- Hard: Every switch costs a second press in the narrow form; In the narrow form the others cannot be seen without opening it
 - Verdict: ship

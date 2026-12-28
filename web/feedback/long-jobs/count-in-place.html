@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline progress bar with count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { display: grid; gap: var(--sp-6); width: min(720px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .wrap > * { min-width: 0; }
+  .job { padding: var(--sp-5) var(--sp-5) var(--sp-4); }
+  .job__top { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 36px; }
+  .job__top h1 { flex: 1; min-width: 0; margin: 0; padding: 4px 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; }
+  .job .ui-progress { margin: var(--sp-3) 0 var(--sp-2); }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-4); font-variant-numeric: tabular-nums; }
+  .line b { font-weight: var(--fw-strong); }
+  .job p { margin: 0; } .job .note { margin-top: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); text-wrap: pretty; }
+  .job__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .ok { color: var(--good); flex: none; margin-top: 8px; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: calc(var(--sp-3) * -1); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-5) var(--sp-4); }
+  .forms figure { display: grid; grid-template-rows: auto 1fr; gap: 6px; margin: 0; min-width: 0; }
+  .forms figcaption { font-size: var(--fs-13); color: var(--text-muted); }
+  .box { display: grid; align-content: start; gap: 8px; padding: var(--sp-3) var(--sp-4); font-size: var(--fs-14); }
+  .box > b { font-weight: var(--fw-medium); } .box .line { font-size: var(--fs-13); color: var(--text-muted); }
+  .box .ui-row { align-items: flex-start; } .box .ui-row > .ui-icon { flex: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="ui-card job" id="job" aria-labelledby="t"></section>
+  <div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="cut">Cut off the mail server</button><button class="ui-btn ui-btn--sm" type="button" id="again">Start over</button><span>The demo runs about eight times faster than real life.</span></div>
+  <section class="ui-stack" aria-labelledby="f"><h2 class="ui-heading" id="f" style="margin:0">Usual forms and states</h2>
+    <div class="forms">
+      <figure><figcaption>Size, when there is one large thing</figcaption><div class="ui-card box"><b>Uploading price-list-2027.pdf</b><progress class="ui-progress" max="84" value="52" aria-label="Uploading the price list"></progress><div class="line"><span>52 of 84 MB</span><span>Less than a minute left</span></div></div></figure>
+      <figure><figcaption>Total not known yet</figcaption><div class="ui-card box"><b>Reading your contacts file</b><progress class="ui-progress" aria-label="Reading your contacts file"></progress><div class="line"><span>318 contacts found so far</span></div></div></figure>
+      <figure><figcaption>Small, in a list row</figcaption><div class="ui-card box"><div class="line" style="color:var(--text);font-size:var(--fs-14)"><b>Bank import</b><span>2,310 of 4,800</span></div><progress class="ui-progress" max="4800" value="2310" aria-label="Bank import"></progress></div></figure>
+      <figure><figcaption>Not moving</figcaption><div class="ui-card box"><b>Sending payslips</b><progress class="ui-progress ui-progress--warn" max="86" value="31" aria-label="Sending payslips, not moving"></progress><div class="line"><span class="warn">Not moving since 2:14 pm</span><span>31 of 86</span></div></div></figure>
+      <figure><figcaption>Finished</figcaption><div class="ui-card box"><div class="ui-row"><span class="ok" style="margin:0;display:flex"><i data-ui-icon="check-circle"></i></span><span class="ui-two ui-two--wrap"><span>All 86 payslips sent</span><small>Finished 2:20 pm, took 3 minutes</small></span></div></div></figure>
+      <figure><figcaption>Finished, but some failed</figcaption><div class="ui-card box"><div class="ui-row"><span class="warn" style="display:flex"><i data-ui-icon="alert"></i></span><span class="ui-two ui-two--wrap"><span>84 of 86 payslips sent</span><small>2 could not be sent. <a class="ui-link" href="#x">See the 2</a></small></span></div></div></figure>
+    </div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), num = (n) => Math.round(n).toLocaleString('en-AU');
+const TOTAL = 1250, REAL = 4, FAST = 8;             // invoices a second in real life, and how much faster the demo goes
+const KEY = 'long-jobs-inline';
+let mode = 'running', n = 340, found = 0, quarter = 1;
+
+/* Words for time: rounded, never a number that jumps */
+const left = () => { const s = (TOTAL - n) / REAL; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+
+const VIEWS = {
+  start: () => `<div class="job__top"><h1 id="t" tabindex="-1">Send the December invoices</h1></div><p class="ui-muted">1,250 customers get their invoice by email. It takes about 5 minutes.</p>
+    <div class="job__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="send">Send 1,250 invoices</button></div>`,
+  unknown: () => `<div class="job__top"><h1 id="t" tabindex="-1">Finding the invoices to send</h1><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div><progress class="ui-progress ui-progress--thick" aria-labelledby="t"></progress><div class="line"><span><b id="n">${num(found)}</b> found so far</span></div><p class="note">Nothing has been sent yet. The count starts when all are found.</p>`,
+  running: () => `<div class="job__top"><h1 id="t" tabindex="-1">Sending the December invoices</h1><button class="ui-btn" type="button" data-do="stop">Stop</button></div><progress class="ui-progress ui-progress--thick" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><div class="line"><span><b id="n">${num(n)}</b> of 1,250 sent</span><span class="ui-muted" id="left">${left()}</span></div><p class="note">You can leave this page or close it. Sending goes on.</p>`,
+  stuck: () => `<div class="job__top"><h1 id="t" tabindex="-1">Waiting for the mail server</h1><button class="ui-btn" type="button" data-do="stop">Stop</button></div><progress class="ui-progress ui-progress--thick ui-progress--warn" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><div class="line"><span><b>${num(n)}</b> of 1,250 sent</span><span class="warn">Not moving since 2:31 pm</span></div><p class="note">We try again every minute, and go on by ourselves when it answers. No customer gets the invoice twice.</p>
+    <div class="job__acts"><button class="ui-btn" type="button" data-do="now">Try now</button></div>`,
+  stopped: () => `<div class="job__top"><h1 id="t" tabindex="-1">Stopped at ${num(n)} of 1,250</h1></div><progress class="ui-progress ui-progress--thick" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><p>${num(n)} customers have their invoice. The other ${num(TOTAL - n)} have not been sent anything.</p>
+    <div class="job__acts"><button class="ui-btn ui-btn--primary" type="button" data-do="rest">Send the other ${num(TOTAL - n)}</button><button class="ui-btn" type="button" data-do="leave">Leave them</button></div>`,
+  left: () => `<div class="job__top"><i class="ui-muted" aria-hidden="true" style="margin-top:8px">${ui.icon('stop')}</i><h1 id="t" tabindex="-1">${num(n)} of 1,250 invoices sent</h1></div><p class="ui-muted">You stopped the rest at 2:31 pm. The other ${num(TOTAL - n)} are still in Drafts.</p><div class="job__acts"><button class="ui-btn" type="button" data-do="rest">Send the other ${num(TOTAL - n)}</button></div>`,
+  done: () => `<div class="job__top"><i class="ok" aria-hidden="true">${ui.icon('check-circle')}</i><h1 id="t" tabindex="-1">All 1,250 invoices sent</h1></div><p class="ui-muted">Finished at 2:36 pm, took 5 minutes.</p><div class="job__acts"><a class="ui-btn" href="#sent">See the sent invoices</a></div>`
+};
+function show(next, move) {
+  mode = next; $('#job').innerHTML = VIEWS[mode](); quarter = Math.floor(n / TOTAL * 4);
+  $('#cut').hidden = !['running', 'stuck'].includes(mode); $('#cut').textContent = mode === 'stuck' ? 'Bring the mail server back' : 'Cut off the mail server';
+  if (move) $('#t').focus({ preventScroll: true });
+  keep();
+}
+/* The job lives on the server: a reload finds it further along */
+function keep() { try { sessionStorage.setItem(KEY, JSON.stringify({ mode, n, at: Date.now() })); } catch { /* private window */ } }
+
+$('#job').addEventListener('click', (e) => {
+  const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return;
+  if (what === 'send') { n = 0; found = 0; show('unknown', true); }
+  if (what === 'cancel') { show('start', true); ui.toast('Cancelled. Nothing was sent.'); }
+  if (what === 'stop') { show('stopped', true); ui.say(`Stopped. ${num(n)} sent.`); }
+  if (what === 'rest' || what === 'now') show('running', true);
+  if (what === 'leave') show('left', true);
+});
+$('#cut').onclick = () => { show(mode === 'stuck' ? 'running' : 'stuck'); if (mode === 'stuck') ui.say('Sending is not moving. Waiting for the mail server.'); };
+$('#again').onclick = () => { n = 0; show('start', true); };
+
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at;
+  if (hf.paused) return;
+  if (mode === 'unknown') { found = Math.min(TOTAL, found + dt * 120); $('#n').textContent = num(found); if (found >= TOTAL) show('running'); }
+  if (mode === 'running') {
+    n = Math.min(TOTAL, n + dt * REAL * FAST);
+    if (n >= TOTAL) { const had = $('#job').contains(document.activeElement); show('done', had); ui.say('All 1,250 invoices sent'); return; }
+    $('#n').textContent = num(n); $('#job progress').value = n; if ($('#left').textContent !== left()) $('#left').textContent = left();
+    const q = Math.floor(n / TOTAL * 4); if (q > quarter) { quarter = q; ui.say(`${num(n)} of 1,250 sent. ${left()}.`); }
+    keep();
+  }
+}, 200);
+
+const AT = { start: ['start', 0], unknown: ['unknown', 0], stuck: ['stuck', 612], stopped: ['stopped', 340], done: ['done', TOTAL] };
+const saved = (() => { try { return performance.getEntriesByType('navigation')[0]?.type === 'reload' && JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } })();
+if (AT[ui.state]) { [mode, n] = AT[ui.state]; if (mode === 'unknown') found = 318; }
+else if (saved && VIEWS[saved.mode]) { ({ mode, n } = saved); if (mode === 'running') n = Math.min(TOTAL - 1, n + (Date.now() - saved.at) / 1000 * REAL * FAST); }
+show(mode);
+</script>
+</body>
+</html>

@@ -103,8 +103,8 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 
 ## Tested by agents, not by people
 
-- Feel: The clearest about what is waiting. The bar is always in the same place and always says how things stand.
+- Feel: Always says how things stand, in one place. The clearest about what is waiting.
 - Reached 10 of 10 goals, 1.4 presses on average, ease 6.8 of 7
-- Easy: See and undo each change before it is saved; Undo after saving
-- Hard: One more question when leaving; The bar covers a strip on a phone
+- Easy: See and undo each change before it is saved; One press takes back a whole save
+- Hard: The Undo after saving is gone after 8 seconds; One more question when leaving; The bar covers a strip on a phone
 - Verdict: ship

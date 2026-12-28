@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.
 - Avoid when: The form is so long that Save is off the screen, or people write in it for hours.
 - Gains: Known by everybody; Always in the same place; Quick to build
-- Costs: Out of sight on a long page; Does not show what changed as a list; Work is lost if the tab closes before Save
+- Costs: Out of sight on a long page; Does not show what changed as a list; After Save there is no way back, unless you add an Undo; Work is lost if the tab closes before Save
 - Seen in: GOV.UK services: one main button under the form, at the left, GitHub settings: a Save button for each form
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/save-button.html (add `?state=saving`, `?state=saved`, `?state=refused`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button-phone.jpg)
@@ -90,8 +90,8 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The answer is where the hand already is.
-- Reached 10 of 10 goals, 1 presses on average, ease 6 of 7
-- Easy: Save and the result beside each other; Cancel offers an Undo
-- Hard: No list of what changed; After a save there is no way back, only before it
+- Feel: Nothing to learn. The answer stands where the hand already is.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: Save and the result beside each other; Cancel before saving offers an Undo
+- Hard: After a save there is no way back: Cancel only answers Nothing has changed; No list of what changed
 - Verdict: ship

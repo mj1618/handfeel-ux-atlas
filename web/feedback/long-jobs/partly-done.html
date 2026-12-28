@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial success result</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { width: min(760px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .top { padding: var(--sp-5) var(--sp-5) var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; font-variant-numeric: tabular-nums; outline: 0; }
+  .top p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .ui-figs { border-top: 1px solid var(--line); }
+  .ui-fig { padding-left: var(--sp-5); } .panel { padding: 0 var(--sp-5) var(--sp-3); } .panel[hidden] { display: none; }
+  .cause { padding-top: var(--sp-5); }
+  .cause h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .cause h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cause > p { margin: 2px 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) 36px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .row .ui-field { min-width: 0; margin: 0; } .row .ui-error, .row .ui-help { margin: 4px 0 0; } .row .ui-control { width: 100%; }
+  .row__end { display: flex; justify-content: center; }
+  .said { display: flex; align-items: center; gap: 6px; min-height: 36px; min-width: 0; color: var(--text-muted); outline: 0; } .said > span:last-child { min-width: 0; overflow-wrap: anywhere; } .said .ui-icon { flex: none; } .said .ok { display: flex; color: var(--good); }
+  .plain { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .plain > :first-child { min-width: 0; } .plain > :last-child { flex: none; max-width: 45%; text-align: right; }
+  .panel > .rows { margin-top: var(--sp-2); } .panel > .rows > :first-child { border-top: 0; }
+  .foot { padding-left: var(--sp-5); padding-right: var(--sp-5); position: sticky; bottom: 0; z-index: 2; flex-wrap: wrap; justify-content: space-between; } .foot p { flex: 1 1 200px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .foot[hidden] { display: none; }
+  .foot__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .none { display: flex; gap: var(--sp-2); padding: var(--sp-6) 0 var(--sp-4); } .none .ui-icon { color: var(--good); flex: none; } .none p { margin: 0; } .none[hidden] { display: none; }
+  .more { margin: 4px 0 4px -10px; }
+  @media (max-width: 639px) {
+    .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top, .panel { padding-left: var(--sp-4); padding-right: var(--sp-4); } .top h1 { font-size: 22px; line-height: 28px; }
+    .row { grid-template-columns: minmax(0, 1fr) 44px; gap: 6px var(--sp-2); padding: 12px 0; } .row > .ui-two { grid-column: 1 / -1; } .row.is-over > .slot { grid-column: 1 / -1; }
+    .ui-fig { flex-basis: 96px; padding-left: var(--sp-4); } .foot { padding-left: var(--sp-4); padding-right: var(--sp-4); } .foot__acts { width: 100%; } .foot__acts .ui-btn--primary { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="ui-card" aria-labelledby="t">
+  <div class="top"><h1 id="t" tabindex="-1"></h1><p id="sub"></p></div>
+  <div class="ui-figs" role="tablist" aria-label="Results">
+    <button class="ui-fig" role="tab" id="tab-sent" aria-controls="p-sent" data-value="sent"><b id="c-sent"></b><span>Sent</span></button>
+    <button class="ui-fig" role="tab" id="tab-bad" aria-controls="p-bad" data-value="bad" aria-selected="true"><b id="c-bad"></b><span>Not sent</span></button>
+    <button class="ui-fig" role="tab" id="tab-skip" aria-controls="p-skip" data-value="skip"><b id="c-skip"></b><span>Skipped</span></button></div>
+  <div class="panel" id="p-sent" hidden></div>
+  <div class="panel" id="p-bad"><div class="none" id="none" hidden><i data-ui-icon="check-circle"></i><p>Nothing left to fix.</p></div>
+    <section class="cause" id="g-none"><h2>No email address <span></span></h2><p>Add one here. It is saved with the customer too.</p><ul class="rows"></ul><button class="ui-btn ui-btn--ghost ui-btn--sm more" type="button" hidden></button></section>
+    <section class="cause" id="g-gone"><h2>Address does not exist <span></span></h2><p>The email came back. Check the spelling.</p><ul class="rows"></ul></section></div>
+  <div class="panel" id="p-skip" hidden></div>
+  <div class="ui-card__foot foot" id="foot"><p id="ready" aria-live="polite"></p><div class="foot__acts"><button class="ui-btn" type="button" id="csv"><i data-ui-icon="download"></i>Download list</button><button class="ui-btn ui-btn--primary" type="button" id="retry"></button></div></div>
+</section></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, num = (n) => n.toLocaleString('en-AU');
+const good = (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim());
+const TOTAL = 1250; let sent = 1233, busy = false, folded = true;
+const F = (name, inv, amt, old = '') => ({ name, inv, amt, old, group: old ? 'gone' : 'none', state: 'bad' });
+const fails = [
+  F('Harbour Bakery', 3046, 420), F('Northside Dental', 3112, 2150.75), F('Lakeside Property Management and Maintenance Services', 3187, 4290), F('Priya Raghunathan', 3204, 96.5),
+  F('Bellbird Primary School', 3391, 1920), F('Okafor and Daughters', 3402, 310), F('Corner Street Cafe', 3518, 188.2), F('Tom Lindqvist', 3777, 64), F('Marlow Physiotherapy', 3905, 845),
+  F('Greenway Cleaning', 3260, 560, 'accounts@greenwaycleaning.exmaple'), F('Ailsa McKinnon', 3640, 72.4, 'ailsa.mckinon@mailbox.example'), F('Westfield Tyres and Auto', 4021, 1315.6, 'office@westfieldtyres.example')];
+const skipped = [['Rosewood Accounting', 'INV-3009', 'Already paid'], ['Daniel Achterberg', 'INV-3155', 'Already paid'], ['Sunrise Early Learning Centre', 'INV-3420', 'Already paid'], ['Hilltop Vet Clinic', 'INV-3688', 'Already paid'], ['Mei-Lin Chua', 'INV-4102', 'Already sent on 24 Dec']];
+const okRows = [['Abbott Street Florist', 'INV-3001', 148], ['Acacia Aged Care', 'INV-3002', 6120], ['Adeyemi Plumbing', 'INV-3003', 905.5], ['Alder and Finch Architects', 'INV-3004', 3380], ['Anh Tran', 'INV-3005', 59.9], ['Ashgrove Tennis Club', 'INV-3006', 740], ['Baxter Removals', 'INV-3007', 1265], ['Bayside Printing', 'INV-3008', 412.35]];
+
+/* One element per row for good: only the part that changed is touched, so typing and undo keep working */
+fails.forEach((r, i) => {
+  const li = r.el = document.createElement('li'); li.className = 'row'; r.value = r.old;
+  li.innerHTML = `<span class="ui-two"><span>${esc(r.name)}</span><small>INV-${r.inv}, ${ui.money(r.amt)}</small></span><div class="slot"><div class="ui-field"><input class="ui-input" id="m${i}" type="email" autocomplete="off" aria-label="Email for ${esc(r.name)}" aria-describedby="e${i}" value="${esc(r.old)}" ${r.old ? '' : 'placeholder="name@company.com"'}><p class="ui-error" id="e${i}" hidden></p></div><div class="said" tabindex="-1" hidden></div></div><div class="row__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-tip="Leave out" aria-label="Leave out ${esc(r.name)}"><i data-ui-icon="x sm"></i></button></div>`;
+  $(`#g-${r.group} .rows`).append(li);
+  const input = $('input', li);
+  input.addEventListener('input', () => { r.value = input.value; if (isReady(r)) trouble(r, ''); count(); });
+  input.addEventListener('blur', () => { if (input.value.trim() && !good(input.value)) trouble(r, input.value.includes('@') ? 'Add the ending, such as .com' : 'This needs an @, such as name@company.com'); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const next = fails.slice(i + 1).find((x) => x.state === 'bad' && !x.el.hidden); next ? $('input', next.el).focus() : $('#retry').focus(); } });
+  $('.row__end button', li).onclick = () => leaveOut(r);
+});
+const isReady = (r) => r.state === 'bad' && good(r.value) && r.value.trim() !== r.old;
+function trouble(r, text) { const p = $('.ui-error', r.el); p.hidden = !text; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>` : ''; $('input', r.el).toggleAttribute('aria-invalid', false); if (text) $('input', r.el).setAttribute('aria-invalid', 'true'); }
+function paint(r) {
+  const over = r.state !== 'bad', said = $('.said', r.el);
+  r.el.hidden = r.state === 'out'; r.el.classList.toggle('is-over', over); $('.ui-field', r.el).hidden = over; said.hidden = !over; $('.row__end', r.el).hidden = over;
+  if (r.state === 'sending') said.innerHTML = `<span class="ui-spinner" aria-hidden="true"></span><span>Sending to ${esc(r.value)}</span>`;
+  if (r.state === 'sent') said.innerHTML = `<span class="ok">${ui.icon('check')}</span><span>Sent to ${esc(r.value)}</span>`;
+}
+const open = () => fails.filter((r) => r.state === 'bad');
+function count() {
+  const bad = open().length + fails.filter((r) => r.state === 'sending').length, ready = fails.filter(isReady).length, skip = skipped.length;
+  $('#t').textContent = bad ? `${num(sent)} of ${num(TOTAL)} invoices sent` : `All ${num(TOTAL - skip)} invoices sent`;
+  $('#sub').textContent = bad ? `${bad} could not be sent. ${skip} were skipped.` : `${skip} were skipped. Finished at 2:41 pm.`;
+  $('#c-sent').textContent = num(sent); $('#c-bad').textContent = bad; $('#c-skip').textContent = skip; $('#tab-bad').classList.toggle('ui-fig--bad', bad > 0);
+  for (const g of ['none', 'gone']) {
+    const all = fails.filter((r) => r.group === g && r.state !== 'out'), n = all.filter((r) => r.state === 'bad').length; $(`#g-${g}`).hidden = !all.length; $(`#g-${g} h2 span`).textContent = n || '';
+    if (g === 'none') { all.forEach((r, i) => { r.el.hidden = folded && i > 3; }); const more = $('#g-none .more'); more.hidden = !folded || all.length <= 4; more.textContent = `Show ${all.length - 4} more`; }
+  }
+  $('#none').hidden = bad > 0 || fails.some((r) => r.state === 'sent');
+  const btn = $('#retry'); btn.disabled = !ready || busy; btn.textContent = ready ? `Send ${ready === 1 ? 'the 1' : `the ${ready}`} fixed` : 'Send the fixed ones';
+  const text = busy ? 'Sending. The ones already sent are not sent again.' : ready ? `${ready} of ${bad} fixed. The ${num(sent)} already sent are not sent again.` : 'Fix an address to send that invoice again.';
+  if ($('#ready').textContent !== text) $('#ready').textContent = text;
+  $('#foot').hidden = !bad || $('#p-bad').hidden;
+}
+function lists() {
+  $('#p-sent').innerHTML = `<ul class="rows">${fails.filter((r) => r.state === 'sent').map((r) => [r.name, `INV-${r.inv}`, r.amt]).concat(okRows).map(([n, i, a]) => `<li class="plain"><span class="ui-two"><span>${esc(n)}</span><small>${i}</small></span><span class="ui-num">${ui.money(a)}</span></li>`).join('')}</ul><p class="plain" style="margin:0"><a class="ui-link" href="#sent">See all ${num(sent)} in Invoices</a></p>`;
+  $('#p-skip').innerHTML = `<ul class="rows">${skipped.map(([n, i, why]) => `<li class="plain"><span class="ui-two"><span>${esc(n)}</span><small>${i}</small></span><span class="ui-muted">${why}</span></li>`).join('')}</ul>`;
+}
+function leaveOut(r) {
+  const list = open().filter((x) => !x.el.hidden), next = list[list.indexOf(r) + 1] ?? list[list.indexOf(r) - 1];
+  r.state = 'out'; const entry = [r.name, `INV-${r.inv}`, 'Left out by you']; skipped.push(entry); paint(r); count(); lists(); r.el.hidden = true;
+  (next ? $('.row__end button', next.el) : $('#t')).focus({ preventScroll: true });
+  ui.toast(`${r.name} left out`, { action: 'Undo', onAction() { r.state = 'bad'; skipped.splice(skipped.indexOf(entry), 1); paint(r); count(); lists(); $('input', r.el).focus(); } });
+}
+$('#g-none .more').onclick = () => { folded = false; count(); $('input', fails.filter((r) => r.group === 'none' && r.state !== 'out')[4]?.el)?.focus(); };
+$('#csv').onclick = () => ui.toast('not-sent-invoices.csv downloaded', { kind: 'good' });
+$('#retry').onclick = () => {
+  const go = fails.filter(isReady); if (!go.length || busy) return; busy = true; go.forEach((r) => { r.value = r.value.trim(); r.state = 'sending'; paint(r); }); count(); $('#t').focus({ preventScroll: true });
+  go.forEach((r, i) => setTimeout(() => {
+    if (/\.exmaple$|^full@/i.test(r.value)) { r.state = 'bad'; r.old = r.value; paint(r); trouble(r, 'Came back again: this address does not exist'); } else { r.state = 'sent'; sent += 1; paint(r); }
+    if (i === go.length - 1) { busy = false; const n = go.filter((x) => x.state === 'sent').length, bad = go.length - n; ui.say(`${n} sent${bad ? `, ${bad} came back again` : ''}. ${open().length} left to fix.`); }
+    count(); lists();
+  }, 900 + i * 500));
+};
+$('.ui-figs').addEventListener('ui:change', () => count());
+
+const FIX = { 0: 'orders@harbourbakery.example', 1: 'accounts@northsidedental.example', 9: 'accounts@greenwaycleaning.example' };
+const put = (i, v) => { const r = fails[i]; r.value = v; $('input', r.el).value = v; return r; };
+if (ui.state === 'fixing') for (const i in FIX) put(i, FIX[i]);
+if (ui.state === 'retried') { for (const i in FIX) { const r = put(i, FIX[i]); if (+i === 9) { r.value = r.old = 'accounts@greenwaycleaning.example'; trouble(r, 'Came back again: this address does not exist'); } else { r.state = 'sent'; sent += 1; paint(r); } } }
+if (ui.state === 'all-done') { fails.forEach((r) => { r.state = 'out'; paint(r); }); sent = TOTAL - 5; }
+count(); lists();
+</script>
+</body>
+</html>

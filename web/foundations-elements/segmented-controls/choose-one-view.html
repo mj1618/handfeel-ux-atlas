@@ -19,6 +19,7 @@
   .ui-segment > button .ui-icon { width: 18px; height: 18px; } .ui-segment .n { font-weight: 400; font-variant-numeric: tabular-nums; }
   .ui-segment > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
   .ui-segment > button:disabled { cursor: not-allowed; color: var(--text-muted); text-decoration: line-through; } .ui-segment > button.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .why { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
   .is-wide.ui-segment { display: flex; width: 100%; } .is-wide > button { flex: 1; }
   @media (forced-colors: active) { .ui-segment > button[aria-checked="true"] { outline: 2px solid; outline-offset: -2px; } }
   @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .ui-segment > button { height: 44px; } }
@@ -82,9 +83,9 @@ $('forms').innerHTML = [
   ['Icons only, each with a tooltip', [['list', 'List', 'list'], ['grid', 'Grid', 'grid'], ['map', 'Map', 'map-pin']], 'list', { bare: 1 }],
   ['With counts', [['all', 'All', '', 48], ['open', 'Open', '', 12], ['ref', 'Refunded', '', 0]], 'all'],
   ['Two choices', [['m', 'Monthly'], ['y', 'Yearly']], 'm'],
-  ['One choice not available', [['pdf', 'PDF'], ['csv', 'CSV'], ['xls', 'Excel', '', undefined, 1]], 'csv'],
+  ['One choice not available', [['pdf', 'PDF'], ['csv', 'CSV'], ['xls', 'Excel', '', undefined, 1]], 'csv', { why: 'Excel needs the Plus plan.' }],
   ['Keyboard focus', [['s', 'Small'], ['md', 'Medium'], ['l', 'Large']], 'md', { focus: 1 }],
-].map(([cap, list, on, o]) => `<figure class="form"><figcaption>${cap}</figcaption><div class="ui-segment" role="radiogroup" aria-label="${cap}">${parts(list, on, o)}</div></figure>`).join('') + `<figure class="form" style="grid-column:1/-1"><figcaption>Full width, equal parts</figcaption><div class="ui-segment is-wide" role="radiogroup" aria-label="Full width, equal parts">${parts([['p', 'Personal'], ['b', 'Business'], ['n', 'Non-profit']], 'b')}</div></figure>`;
+].map(([cap, list, on, o], i) => `<figure class="form"><figcaption>${cap}</figcaption><div class="ui-segment" role="radiogroup" aria-label="${cap}" ${o?.why ? `aria-describedby="why${i}"` : ''}>${parts(list, on, o)}</div>${o?.why ? `<p class="why" id="why${i}">${o.why}</p>` : ''}</figure>`).join('') + `<figure class="form" style="grid-column:1/-1"><figcaption>Full width, equal parts</figcaption><div class="ui-segment is-wide" role="radiogroup" aria-label="Full width, equal parts">${parts([['p', 'Personal'], ['b', 'Business'], ['n', 'Non-profit']], 'b')}</div></figure>`;
 document.querySelectorAll('#forms .ui-segment').forEach((g) => oneOf(g, () => g.querySelector('.is-focus')?.classList.remove('is-focus')));
 document.addEventListener('ui:state', () => {
   if (ui.state === 'loading') { slow = 2500; period.pick('month'); } if (ui.state === 'error') { fail = true; period.pick('month'); } if (ui.state === 'empty') { empty = true; period.set('day'); draw('day'); }

@@ -83,11 +83,13 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 - phone: The wait moves to the small live area at the top of the screen, and a notification says when it is ready. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
 - watch: Nothing while it runs. One tap on the wrist with the result.
 - voice: After 3 seconds: "I'm still looking. It usually takes 20 seconds. Shall I tell you when I have it?".
-- email: If the page was closed, a message with a link straight to the result.
+- email: If the page was closed, a message with a link straight to the result. See [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 
 ## Also consider
 
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
+- [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
+- [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 
 ## Tested by agents, not by people
 

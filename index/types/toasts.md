@@ -101,6 +101,6 @@ Goals:
 
 ## Often used with it
 
-[Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+[Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=toasts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.json

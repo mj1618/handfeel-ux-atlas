@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 - Default: some on, here Sales and Costs
 - all: four lines
 - none: “Nothing to show. Turn on at least one line above.” with “Show all”, at the height of the chart
-- Not available: grey, cannot be clicked, with the reason nearby
+- Not available: grey, cannot be clicked, with the reason in a line below: “Post needs a street address.”
 - No permission: leave the button out
 
 ## Keyboard
@@ -88,6 +88,6 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 
 - Feel: The tick boxes say at once that things add up. Good for combining, slower for swapping.
 - Reached 8 of 10 goals, 1 presses on average, ease 5 of 7
-- Easy: Adding a line is one press, and the box has the colour of the line; With everything off there is a clear message, and Show all brings it back; Keyboard: arrows only move, Space or Enter turns one on or off
-- Hard: Swapping one thing for another is two presses, and two more to go back; A double click turns it on and off again, so nothing seems to happen; The scale of the chart jumps when the largest line is turned off
+- Easy: Adding a line is one press, and its box has the colour of the line; With everything off there is a clear message, and Show all brings every line back; Keyboard: arrows only move, Space or Enter turns one on or off
+- Hard: Swapping one for another is two presses, and two more to go back; The scale of the chart changes when the largest line is turned off, so costs look higher than before
 - Verdict: ship

@@ -85,3 +85,4 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+- [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.

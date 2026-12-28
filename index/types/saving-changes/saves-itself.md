@@ -99,8 +99,7 @@ The sheet fills the screen. The top bar has only the arrow and the status line. 
 ## Tested by agents, not by people
 
 - Feel: Calm. You forget about saving, until you want something back.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
-- Easy: Leaving without a question; A lost connection does not stop the writing
-- Hard: Taking back a mistake is three presses; Cannot say what you changed in this visit
-- Still open: No view of what changed since you came in. If that matters, link to a change history.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: Leaving without a question; A lost connection does not stop the writing; An earlier version shows what bringing it back would change
+- Hard: Taking back a mistake is three presses; The way to what changed is behind the status line, not in the text
 - Verdict: ship

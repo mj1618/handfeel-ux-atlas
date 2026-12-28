@@ -93,6 +93,6 @@ Goals:
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
+[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=bulk-actions. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.json

@@ -89,3 +89,4 @@ A bar along the bottom edge with title, bar and time. The arrow opens it to thre
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
+- [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notify when ready</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { display: grid; gap: var(--sp-6); width: min(760px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); } .wrap > * { min-width: 0; }
+  .top { padding: var(--sp-5); } .top h1, .top h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; } .top p b { color: var(--text); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .big { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 var(--sp-4); } .big > .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); } .big > .ic.is-good { color: var(--good); } .big > .ic.is-bad { color: var(--bad); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .ask { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); max-width: 460px; } .ask fieldset { margin: 0; } .ask .ui-btn { justify-self: start; }
+  .mail { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 var(--sp-3); padding: var(--sp-4); } .mail > .ui-avatar { grid-row: 1 / 3; } .mail .ui-spread { flex-wrap: nowrap; } .mail p { margin: 2px 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; } .mail b { font-weight: var(--fw-strong); } .cap { margin: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .files { margin: 0; padding: 0; list-style: none; } .file { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-3) 8px var(--sp-4); } .file + .file { border-top: 1px solid var(--line); } .file > .ui-icon, .file > .ui-spinner { flex: none; } .file > .ui-icon { color: var(--text-muted); } .file > .ui-two { flex: 1; min-width: 0; } .file .ui-btn { flex: none; } .file .is-warn { color: var(--warn); } .file .is-bad { color: var(--bad); }
+  h2.sub { margin: 0 0 var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: calc(var(--sp-3) * -1); font-size: var(--fs-13); color: var(--text-muted); } .try[hidden] { display: none; }
+  @media (max-width: 639px) { .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top { padding: var(--sp-4); } .big { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .ask .ui-btn, .acts .ui-btn { width: 100%; justify-self: stretch; } .file { flex-wrap: wrap; } .file .ui-btn { margin-left: 32px; } .file .ui-btn--icon { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="mail" hidden><p class="cap">The email that arrives</p><article class="ui-card mail" aria-label="Email"><span class="ui-avatar ui-avatar--square ui-avatar--mark">P</span><div><div class="ui-spread"><b class="ui-truncate">Your invoices are ready to download</b><time class="ui-small ui-muted ui-num">2:47 pm</time></div><p>december-invoices.zip, 1,250 PDFs, 312 MB. The link works until Monday 4 January, for people signed in to Pell and Rowe.</p><button class="ui-btn" type="button" data-do="mail">Open the file page</button></div></article></div>
+  <section class="ui-card top" id="top" aria-labelledby="t"></section>
+  <div class="try" id="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="skip">Jump to when it is ready</button></div>
+  <section aria-labelledby="f"><h2 class="sub" id="f">Files you and your team asked for</h2><div class="ui-card"><ul class="files" id="files"></ul></div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+const ME = 'imogen@pellrowe.example'; let to = ME, id = 0;
+const file = (o) => ({ id: ++id, by: 'you', ...o });
+let mine = null, two = false;
+const old = [file({ name: 'november-invoices.zip', size: '298 MB', by: 'Malik Osei', state: 'ready', until: 'Until tomorrow, 9:10 am', soon: true }), file({ name: 'customers.csv', size: '1.4 MB', state: 'ready', until: 'Until Friday 1 January' }), file({ name: 'october-invoices.zip', size: '305 MB', by: 'Malik Osei', state: 'gone', until: 'Removed on 9 November' })];
+let files = [...old], mode = 'preparing';
+
+const VIEW = {
+  ask: () => `<h1 id="t" tabindex="-1">Download the December invoices</h1><p>1,250 invoices as PDFs in one ZIP file. This usually takes 10 to 20 minutes.</p><form class="ask" id="form" novalidate><fieldset class="ui-choices"><legend>Tell me when it is ready</legend><label class="ui-choice"><input class="ui-check" type="checkbox" name="mail" checked><span>By email</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="bell" checked><span>In the app, under the bell</span></label></fieldset><div class="ui-field"><label class="ui-label" for="to">Email</label><input class="ui-input" id="to" type="email" autocomplete="off" value="${esc(to)}" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden></p></div><button class="ui-btn ui-btn--primary">Prepare the file</button></form>`,
+  preparing: () => `<div class="big"><span class="ic" aria-hidden="true">${ui.icon(to ? 'mail' : 'bell')}</span><div><h1 id="t" tabindex="-1">We will ${to ? 'email you' : 'tell you here'} when your file is ready</h1><p>${to ? `It goes to <b>${esc(to)}</b>, usually in 10 to 20 minutes.` : 'Look under the bell, usually in 10 to 20 minutes.'} You can close this page.</p><div class="acts"><button class="ui-btn" type="button" data-do="cancel">Cancel request</button></div></div></div>`,
+  ready: () => two ? `<div class="big"><span class="ic is-good" aria-hidden="true">${ui.icon('check')}</span><div><h1 id="t" tabindex="-1">Your two files are ready</h1><p>625 invoices in each. Kept until <b>Monday 4 January</b>. Download them from the list below.</p></div></div>` : `<div class="big"><span class="ic is-good" aria-hidden="true">${ui.icon('check')}</span><div><h1 id="t" tabindex="-1">Your ${mine.name.startsWith('nov') ? 'November' : 'December'} invoices are ready</h1><p>${mine.name.startsWith('nov') ? '1,212 PDFs in one ZIP file, 298 MB.' : '1,250 PDFs in one ZIP file, 312 MB.'} Kept until <b>Monday 4 January</b>.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="get" data-id="${mine?.id}">${ui.icon('download')}Download</button></div></div></div>`,
+  expired: () => `<div class="big"><span class="ic" aria-hidden="true">${ui.icon('clock')}</span><div><h1 id="t" tabindex="-1">The November file was removed on 21 December</h1><p>Files are kept for 7 days. The invoices are still there: ask again and you get a new file with the same choices.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="again">Prepare it again</button></div></div></div>`,
+  failed: () => `<div class="big"><span class="ic is-bad" aria-hidden="true">${ui.icon('alert')}</span><div><h1 id="t" tabindex="-1">The file could not be made</h1><p>It would be larger than 2 GB. We told you by email at 2:47 pm. Two smaller files work.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="split">Prepare two files</button></div></div></div>`
+};
+function row(f) {
+  const icon = f.state === 'making' ? '<span class="ui-spinner" aria-hidden="true"></span>' : ui.icon(f.state === 'failed' ? 'alert' : 'file');
+  const small = f.state === 'making' ? `Being prepared since ${f.at}` : f.state === 'failed' ? '<span class="is-bad">Could not be made</span>' : f.state === 'gone' ? f.until : `${f.size}. <span class="${f.soon ? 'is-warn' : ''}">${f.until}</span>`;
+  const act = f.state === 'ready' ? `<button class="ui-btn ui-btn--sm" type="button" data-do="get" data-id="${f.id}" aria-label="Download ${esc(f.name)}">Download</button>` : f.state === 'gone' ? `<button class="ui-btn ui-btn--sm" type="button" data-do="redo" data-id="${f.id}" aria-label="Prepare ${esc(f.name)} again">Prepare again</button>` : '';
+  return `<li class="file">${icon}<span class="ui-two ui-two--wrap"><span>${esc(f.name)}</span><small>${small}, asked by ${esc(f.by)}</small></span>${act}</li>`;
+}
+function show(next, move) { mode = next; $('#top').innerHTML = VIEW[mode](); $('#mail').hidden = !(mode === 'ready' && to && mine.name.startsWith('december-invoices.')); $('#try').hidden = mode !== 'preparing'; $('#files').innerHTML = files.map(row).join(''); if (move) $('#t').focus({ preventScroll: true }); }
+function ask() { mine = file({ name: 'december-invoices.zip', state: 'making', at: '2:31 pm', size: '312 MB', until: 'Until Monday 4 January' }); files = [mine, ...files.filter((f) => f.name !== mine.name)]; }
+function ready() { files.forEach((f) => { if (f.state === 'making') f.state = 'ready'; }); show('ready'); ui.say('Your December invoices are ready'); }
+document.querySelector('main').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target, v = f.elements.to.value.trim(), err = $('#to-e');
+  if (!f.elements.mail.checked && !f.elements.bell.checked) { ui.toast('Choose email or the bell, so we can reach you', { kind: 'warn' }); return; }
+  if (f.elements.mail.checked && !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v)) { err.hidden = false; err.innerHTML = `${ui.icon('alert', 'sm')}<span>Write the whole address, such as name@company.com</span>`; f.elements.to.setAttribute('aria-invalid', 'true'); f.elements.to.focus(); return; }
+  to = f.elements.mail.checked ? v : ''; ask(); show('preparing', true);
+});
+document.querySelector('main').addEventListener('change', (e) => { if (e.target.name === 'mail') $('#to').closest('.ui-field').hidden = !e.target.checked; });
+document.querySelector('main').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, f = files.find((x) => x.id === +b.dataset.id);
+  if (what === 'cancel') { const was = mine; files = files.filter((x) => x !== mine); mine = null; to = to || ME; show('ask', true); ui.toast('Request cancelled', { action: 'Undo', onAction() { mine = was; files = [was, ...files]; show('preparing', true); } }); }
+  if (what === 'get') ui.toast(`${f.name} is downloading`, { kind: 'good' });
+  if (what === 'mail') $('#t').focus();
+  if (what === 'again') { mine.state = 'making'; mine.at = '2:31 pm'; mine.until = 'Until Monday 4 January'; show('preparing', true); }
+  if (what === 'split') { two = true; files = files.filter((x) => x !== mine); mine = file({ name: 'december-invoices-1.zip', state: 'making', at: '2:52 pm', size: '1.2 GB', until: 'Until Monday 4 January' }); files = [mine, file({ name: 'december-invoices-2.zip', state: 'making', at: '2:52 pm', size: '1.1 GB', until: 'Until Monday 4 January' }), ...files]; show('preparing', true); }
+  if (what === 'redo') { f.state = 'making'; f.at = '2:31 pm'; $('#files').innerHTML = files.map(row).join(''); ui.toast(`Preparing ${f.name}. We will email ${ME}.`); $('#f').tabIndex = -1; $('#f').focus({ preventScroll: true }); }
+});
+$('#skip').onclick = () => { ready(); $('#t').focus({ preventScroll: true }); };
+
+if (ui.state === 'ask') show('ask');
+else { ask(); if (ui.state === 'ready') mine.state = 'ready'; if (ui.state === 'expired') { mine = { ...old[0], by: 'you', state: 'gone', until: 'Removed on 21 December', soon: false }; files = [mine, old[1], old[2]]; } if (ui.state === 'failed') mine.state = 'failed'; show(['ready', 'expired', 'failed'].includes(ui.state) ? ui.state : 'preparing'); }
+</script>
+</body>
+</html>

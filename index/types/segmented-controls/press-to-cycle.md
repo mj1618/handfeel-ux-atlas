@@ -83,7 +83,7 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 
 - Feel: Tiny and quick for two values. With three you press on until the right one comes by.
 - Reached 6 of 10 goals, 1.4 presses on average, ease 2.8 of 7
-- Easy: The button never moves or changes width, so quick presses all land; With a mouse or the keyboard, the tooltip says what comes next
-- Hard: Going back with three values means going round; On a phone there is no tooltip: dots are the only sign of more values; Every value on the way is really applied; A double click skips a value
+- Easy: The button keeps its place and width, so quick presses all land; With a mouse or the keyboard, the tooltip names the next value; Two values: one press there, one press back
+- Hard: Going back with three values means going round; On a phone there is no tooltip: the dots are the only sign of more values; A double click skips a value; The icon button has no dots, so nothing on it says that there are three
 - Still open: The other values stay unknown unless the order is printed beside the button.
 - Verdict: ship-with-caveats

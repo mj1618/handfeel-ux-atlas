@@ -51,6 +51,7 @@
   .find__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px; border-top: 1px solid var(--line); }
   .find__none { padding: 20px 16px 24px; text-align: center; color: var(--text-muted); } .find__none b { display: block; color: var(--text); }
   .bar .ui-switcher { flex: 1; min-width: 0; min-height: 44px; }
+  #to-all { flex: none; } #star { min-width: 0; }
   .star[aria-pressed="true"] .ui-icon { fill: currentColor; color: var(--accent); }
   .all .ui-table .is-star { width: 44px; padding-right: 0; }
   .all .co { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; } .all .co:hover .ui-two > :first-child { text-decoration: underline; }
@@ -165,7 +166,7 @@ app.draw = () => {
   for (const b of ['#sw-side', '#sw-bar']) { $(b).innerHTML = button(app.co); $(b).setAttribute('aria-label', `${full(app.co)}. Switch company`); }
   $('#nav').innerHTML = $('#nav-phone').innerHTML = navHtml(app.page);
 };
-const starText = () => { const on = stars.includes(app.co); $('#star').innerHTML = `${ui.icon('star', 'sm')}${on ? 'Starred' : 'Star this company'}`; $('#star').setAttribute('aria-pressed', on); };
+const starText = () => { const on = stars.includes(app.co); $('#star').innerHTML = `${ui.icon('star', 'sm')}<span class="ui-truncate">Star ${esc(CO[app.co].name)}</span>`; $('#star').setAttribute('aria-pressed', on); };
 
 /* The panel: starred, then last opened. As soon as somebody types, one list with the best match first. */
 const input = $('#q'), list = $('#list');
@@ -205,7 +206,7 @@ function overview(words = '') {
   const opened = [app.co, ...recent], body = $('#all-rows');
   body.innerHTML = ALL.slice().sort((a, b) => !!CO[a].shut - !!CO[b].shut || todo(b) - todo(a) || ALL.indexOf(a) - ALL.indexOf(b)).map((id) => { const s = CO[id].shut, late = s ? 0 : lateOf(id).length, pay = s ? 0 : payOf(id).length; return `<tr data-row="${id}"><td class="is-star"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm star" type="button" data-star="${id}" aria-pressed="${stars.includes(id)}" aria-label="Star ${esc(full(id))}">${ui.icon('star', 'sm')}</button></td><td data-m="title" data-value="${esc(full(id))}"><button class="co" type="button" data-open="${id}">${face(id)}<span class="ui-two"><span>${esc(CO[id].name)}</span><small>${CO[id].at}</small></span></button></td><td class="is-num" data-m="meta">${s ? '' : late}<span class="on-phone"></span></td><td class="is-num">${s ? '' : pay}</td><td data-m="end" class="ui-muted">${s ? (asked[id] ? 'Access asked for' : 'No access') : opened.includes(id) ? WHEN[opened.indexOf(id)] ?? '20 Dec' : 'This month'}</td></tr>`; }).join('');
   if (matchMedia('(max-width: 767px)').matches) $$('[data-m="meta"]', body).forEach((td) => { const id = td.closest('tr').dataset.row; td.textContent = CO[id].shut ? '' : `${lateOf(id).length} overdue, ${count(payOf(id).length, 'bill')}`; });
-  const narrow = () => { let n = 0; $$('tr', body).forEach((tr) => { tr.hidden = !ui.matches(full(tr.dataset.row), $('#all-q').value); n += !tr.hidden; }); $('#all-n').textContent = n ? `${n} of 64` : 'No company matches'; };
+  const narrow = () => { let n = 0; $$('tr', body).forEach((tr) => { tr.hidden = !ui.matches(full(tr.dataset.row), $('#all-q').value); n += !tr.hidden; }); $('.pg table').hidden = !n; $('#all-n').textContent = n ? `${n} of 64` : 'No company matches'; };
   $('#all-q').oninput = narrow; narrow(); $('.body').scrollTop = 0; $('.pg h1').focus({ preventScroll: true });
 }
 document.addEventListener('click', (e) => {

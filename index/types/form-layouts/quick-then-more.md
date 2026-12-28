@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
 - The name of a project in the list opens its full form
 - The window keeps its height when the line in its head comes or goes, so a second press on Create never lands beside the button
+- A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
 
 ## States
 

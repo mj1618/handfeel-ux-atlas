@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 - Presets apply at once. A typed value applies on Enter or on leaving the field; the date below is a preview until then
 - Escape, or leaving the field empty, goes back to the value before
 - Clicking a preset while typing drops what was typed
+- The whole part belongs to the field: a click on the unit keeps the cursor in it. A double click on “Custom” opens the field once and leaves it open; on an own value that is not chosen it only chooses it
 - The field understands 45, 45 days and 6 weeks, and shows the result in days
 - A typed value equal to a preset chooses that preset
 - Limits: 1 to 180 whole days. A value outside stays in the field with a message. It is not corrected silently
@@ -88,9 +89,9 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 
 ## Tested by agents, not by people
 
-- Feel: Fast for the usual values, and the only one that lets you say something else. The date below removes the doubt.
+- Feel: Fast for the usual values, and the only one that takes something else. The date below removes the doubt.
 - Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
-- Easy: The date changes with each press, and while typing too; An own value stays in the row, so going back to it is one press; Too large a number gets the limit and what still applies, and the text is ready to be replaced
-- Hard: Once Custom holds 21 days, the word Custom is gone: from a preset, another own value takes a press to choose it and a press to edit it; On a phone the number keyboard may have no Enter: the value is taken when you tap elsewhere, and nothing says so
+- Easy: The date changes with each press, and while typing too; Your own value stays in the row, so going back to it is one press; Out of range gives the limit and what still applies, with the text ready to be replaced; 6 weeks was understood and became 42 days
+- Hard: Once the last part holds 21 days, the word Custom is gone: from a preset, another number takes one press to choose it and one more to edit it; On a phone nothing says that a tap elsewhere takes the number
 - Still open: The word Custom disappears once it holds a value.
 - Verdict: ship

@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An answer that can no longer change stays in its place, grey, with the reason below: "The deposit is already invoiced to them, so this cannot change."
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
 
 ## States
 

@@ -86,6 +86,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 ## Also consider
 
+- [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
 - [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md): An error stays until you retry or close it, and is kept in a Messages list.
 

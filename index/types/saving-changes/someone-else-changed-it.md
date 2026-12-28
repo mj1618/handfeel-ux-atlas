@@ -99,7 +99,7 @@ One difference under the other: name and old value, then the two versions as car
 ## Tested by agents, not by people
 
 - Feel: An interruption, but a short one: small questions, and it is clear whose version is whose.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
 - Easy: Seeing whose is whose; What fits together is not asked
 - Hard: Nobody can go away half way; Joining two long texts still means writing
 - Still open: Half-made choices are not kept for later. If people are often called away, keep the choices with the record.

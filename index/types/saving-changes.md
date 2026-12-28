@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Save and Cancel buttons (`save-button`)
 
-Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours. In the test: Nothing to learn. The answer is where the hand already is.
+Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours. In the test: Nothing to learn. The answer stands where the hand already is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/save-button.html)
 
 ### 2. Unsaved changes bar (`bar-when-changed`)
 
-A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself. In the test: The clearest about what is waiting. The bar is always in the same place and always says how things stand.
+A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself. In the test: Always says how things stand, in one place. The clearest about what is waiting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/bar-when-changed.html)
 
 ### 3. Autosave with a status line (`saves-itself`)
@@ -80,28 +80,28 @@ A colleague saved first: see both versions side by side and choose which to keep
 
 agent-driven browser session (Chromium), same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to correct one thing, 1 to take it back, and nothing to learn.
-- Best for A settings page or a record with many fields: **Unsaved changes bar**. The only form that listed every change with its old value in 1 press, and it can undo a save as well.
-- Best for Long writing, or a bad connection: **Autosave with a status line**. Nothing to press for saving, and leaving took 1 press without a question. It could not show what had been changed.
-- Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and a mistake is gone with 1 press. Leaving with an open section took 3.
+- Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to correct one thing and nothing to learn. A mistake that was already saved took 3 presses, so add an Undo where that matters.
+- Best for A settings page or a record with many fields: **Unsaved changes bar**. Every change with its old value in 1 press, and 1 press took back a save. The only option with both.
+- Best for Long writing, or a bad connection: **Autosave with a status line**. Nothing to press for saving, and leaving took 1 press without a question. Taking back a saved mistake took 3.
+- Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and Undo stays beside the heading after saving. Leaving with an open section took 3 presses.
 - Best for A page that customers see: **Draft and publish**. Leaving half way took 1 press and changed nothing for visitors. A small correction takes 3 presses, the most of all.
 - Best for Two people in the same record: **Edit conflict: compare and choose**. Showed whose value is whose without a press, and 2 presses settled three clashes. It is an addition to the others, not a replacement.
 
 Goals:
-1. Correct one thing about this product and be sure it went through.
-2. That was a mistake. Get back what stood there before.
-3. Hard: the line goes dead just as you finish. Lose nothing and get it through.
-4. You were called away. What did you alter, and is any of it still at risk?
-5. You have to go now, half way through. Go without losing anything.
+1. Make one small correction to this mug and be certain it has stuck.
+2. That was wrong, and it has already gone through. Put back what stood there.
+3. Called away half way: get out of here without losing what is typed.
+4. What exactly is different from before?
+5. Hard: the line drops just as you finish. Lose nothing and get it through.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Save and Cancel buttons | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 6 | 0 |
+| Save and Cancel buttons | 5/5 | 1.4 | 4/5 | 5.2 | 5/5 | 1.4 | 4/5 | 5.2 | 2 |
 | Unsaved changes bar | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.8 | 0 |
-| Autosave with a status line | 4/5 | 1.6 | 5/5 | 5.8 | 4/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Autosave with a status line | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
 | Edit one section at a time | 5/5 | 1.4 | 4/5 | 6 | 5/5 | 1.4 | 4/5 | 6 | 2 |
-| Draft and publish | 5/5 | 1.4 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
-| Edit conflict: compare and choose | 5/5 | 1.8 | 4/5 | 5.6 | 5/5 | 2.2 | 4/5 | 5.4 | 3 |
+| Draft and publish | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
+| Edit conflict: compare and choose | 5/5 | 1.6 | 4/5 | 5.6 | 5/5 | 2 | 4/5 | 5.4 | 3 |
 
 ## Often used with it
 

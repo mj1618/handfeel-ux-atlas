@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The draft saves by itself about a second after a change and never asks on leaving.
+- The draft saves by itself about a second after a change and never asks on leaving. The list outside says 4 changes not live yet in the row of that page.
 - Only fields that differ from the live version count. Typing the live value back removes the change.
 - Publish is there only while something waits. Without changes there is nothing to press.
 - All waiting changes go live together, or none.
@@ -96,7 +96,7 @@ One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the
 ## Tested by agents, not by people
 
 - Feel: You can try anything, because nobody sees it. The last look before publishing gives confidence.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6.3 of 7
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.3 of 7
 - Easy: Leave work half done; See what visitors see now and what they will see
-- Hard: One step more for a small correction; Two versions to keep apart
+- Hard: One step more for a small correction; Undo after publishing leaves the mistake in the draft
 - Verdict: ship

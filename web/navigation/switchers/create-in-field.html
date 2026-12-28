@@ -146,7 +146,7 @@ document.addEventListener('submit', (e) => {
 const IDS = ['fitzroy', 'geelong', 'bright', 'hotel'];
 const SUP = { fitzroy: ['Coast Coffee Roasters', 'Harbour Bakery', 'City Water', 'Orchard Produce'], geelong: ['Coast Coffee Roasters', 'Orchard Produce', 'Bluegum Energy'], bright: ['Loom and Field Fabrics', 'Corner Hardware', 'Eastside Print'], hotel: ['Clean Linen Service', 'Harbour Bakery', 'City Water', 'Bluegum Energy'] };
 const CAT = { fitzroy: ['Food and drink', 'Cleaning', 'Water and energy', 'Printing'], geelong: ['Food and drink', 'Cleaning', 'Water and energy', 'Printing'], bright: ['Materials', 'Subcontractors', 'Tools', 'Printing'], hotel: ['Food and drink', 'Laundry', 'Water and energy', 'Repairs'] };
-let bills = [{ n: 4, who: 'City Water', co: 'hotel', sum: 486.2, due: '29 Dec' }, { n: 3, who: 'Orchard Produce', co: 'geelong', sum: 212.75, due: '30 Dec' }, { n: 2, who: 'Loom and Field Fabrics', co: 'bright', sum: 1840, due: '6 Jan' }, { n: 1, who: 'Coast Coffee Roasters', co: 'fitzroy', sum: 358, due: '8 Jan' }], next = 5, co = 'fitzroy', newest = 0;
+let bills = [{ n: 4, who: 'City Water', co: 'hotel', sum: 486.2, due: '29 Dec' }, { n: 3, who: 'Orchard Produce', co: 'geelong', sum: 212.75, due: '30 Dec' }, { n: 2, who: 'Loom and Field Fabrics', co: 'bright', sum: 1840, due: '6 Jan' }, { n: 1, who: 'Harbour Bakery', co: 'fitzroy', sum: 96.4, due: '8 Jan' }], next = 5, co = 'fitzroy', newest = 0;
 const two = (id) => `<span class="ui-two"><span>${esc(CO[id].name)}</span><small>${CO[id].at}</small></span>`, box = $('#sup-box');
 const supplier = () => $('#sup').value.trim(), known = (id, name) => SUP[id].some((x) => x.toLowerCase() === name.toLowerCase());
 
@@ -155,7 +155,7 @@ function draw() {
   $('#where').innerHTML = IDS.map((id) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${id === co}" data-to="${id}">${face(id)}${two(id)}${id === co ? ui.icon('check', 'sm') : ''}</button>`).join('');
   $('#save').textContent = `Save in ${full(co)}`;
 }
-function list() { $('#list').innerHTML = bills.map((b) => `<li class="ui-list__row${b.n === newest ? ' is-new' : ''}">${face(b.co, 'md')}<span class="ui-two ui-list__main"><span>${esc(b.who)}</span><small>${esc(full(b.co))}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(b.sum)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="move" data-ui-align="end" data-n="${b.n}" aria-label="Move the bill from ${esc(b.who)} to another company">Move</button></span></li>`).join(''); }
+function list() { $('#list').innerHTML = bills.map((b) => `<li class="ui-list__row${b.n === newest ? ' is-new' : ''}">${face(b.co, 'md')}<span class="ui-two ui-two--wrap ui-list__main"><span>${esc(b.who)}</span><small>${esc(full(b.co))}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(b.sum)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="move" data-ui-align="end" data-n="${b.n}" aria-label="Move the bill from ${esc(b.who)} to another company">Move</button></span></li>`).join(''); }
 function suppliers() { const keep = supplier(); const row = (s, end = '') => `<div class="ui-option" role="option" data-value="${s}" data-label="${s}"${s === keep ? ' aria-selected="true"' : ''}><span class="ui-option__text">${s}</span>${end && `<span class="ui-option__end">${esc(end)}</span>`}</div>`, far = [...new Set(IDS.flatMap((id) => SUP[id]))].filter((s) => !known(co, s)).sort();
   $('.ui-listbox', box).innerHTML = SUP[co].map((s) => row(s)).join('') + (far.length ? `<div class="ui-listbox__label">From your other companies</div>${far.map((s) => { const at = IDS.filter((id) => known(id, s)); return row(s, at.length > 1 ? `${at.length} companies` : CO[at[0]].name); }).join('')}` : ''); box.uiRefresh?.(); if ($('#sup').value !== keep) $('#sup').value = keep; }
 function categories(keep) { const ok = CAT[co].includes(keep); $('#cat').innerHTML = `<option value="">Choose a category</option>${CAT[co].map((c) => `<option${c === keep ? ' selected' : ''}>${c}</option>`).join('')}`; $('#cat-n').innerHTML = keep && !ok ? `<p class="ui-help">${esc(CO[co].name)} has no “${esc(keep)}”. Choose one of its own.</p>` : ''; }
@@ -172,7 +172,7 @@ $('#sum').addEventListener('input', () => { $('#sum-e').hidden = true; $('#sum')
 document.addEventListener('click', (e) => {
   const to = e.target.closest('#where [data-to]'), sw = e.target.closest('[data-swap]'), mv = e.target.closest('[data-ui-menu="move"]'), go_ = e.target.closest('#move [data-to]');
   if (to) set(to.dataset.to); if (sw) { set(sw.dataset.swap); $('#co').focus({ focusVisible: false }); }
-  if (go_) { const b = bills.find((x) => x.n === +$('#move').dataset.n), was = b.co; relocate(b, go_.dataset.to); ui.toast(`Moved to ${full(b.co)}`, { action: 'Undo', onAction: () => relocate(b, was) }); }
+  if (go_) { const b = bills.find((x) => x.n === +$('#move').dataset.n), was = b.co; relocate(b, go_.dataset.to); $$('.ui-toast').forEach((x) => x.remove()); ui.toast(`Moved to ${full(b.co)}`, { action: 'Undo', onAction: () => relocate(b, was) }); }
 });
 document.addEventListener('click', (e) => { const mv = e.target.closest('[data-ui-menu="move"]'); if (mv) fill(mv.dataset.n); }, true);
 document.addEventListener('keydown', (e) => { const mv = e.target.closest?.('[data-ui-menu="move"]'); if (mv && /^Arrow/.test(e.key)) fill(mv.dataset.n); }, true);
@@ -182,7 +182,7 @@ $('#bill').addEventListener('submit', (e) => {
   e.preventDefault(); const s = supplier(), sum = parseFloat($('#sum').value.replace(/[,$]/g, ''));
   if (!s) { $('#sup-n').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Add the supplier</span></p>`; return $('#sup').focus(); }
   if (!(sum > 0)) { $('#sum-e').hidden = false; $('#sum-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Add an amount above zero</span>`; $('#sum').setAttribute('aria-invalid', true); return $('#sum').focus(); }
-  if (!$('#cat').value) { $('#cat-n').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Choose a category</span></p>`; return $('#cat').focus(); }
+  if (!$('#cat').value) { $('#cat-n').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Choose a category of ${esc(CO[co].name)}</span></p>`; return $('#cat').focus(); }
   if (!known(co, s)) SUP[co].push(s);
   bills.unshift({ n: (newest = next++), who: s, co, sum, due: '' }); list(); ui.toast(`Bill saved in ${full(co)}`);
   type('', '', ''); $('#sup').focus({ focusVisible: false });

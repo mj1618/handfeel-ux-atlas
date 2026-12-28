@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staged progress steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { width: min(680px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .top { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-4); border-bottom: 1px solid var(--line); } .top > div { flex: 1; min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+  .top__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0 var(--sp-5) var(--sp-4); border-bottom: 1px solid var(--line); } .top:has(+ .top__acts) { border-bottom: 0; }
+  .st { margin: 0; padding: var(--sp-5); list-style: none; }
+  .st > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); padding-bottom: var(--sp-6); } .st > li:last-child { padding-bottom: 0; }
+  .st > li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; border-radius: 1px; background: var(--line-press); } .st > li.is-done:not(:last-child)::before { background: var(--accent); }
+  .dot { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-press); border-radius: 50%; background: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .is-done > .dot { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .is-now > .dot { border-color: var(--accent); color: var(--text); } .is-bad > .dot { border-color: var(--bad); color: var(--bad); }
+  .st__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); min-height: 28px; align-items: center; } .st h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .is-now h2, .is-bad h2 { font-weight: var(--fw-strong); font-size: var(--fs-16); } .is-next h2 { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .st__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .is-now .st__n { color: var(--text); font-size: var(--fs-14); }
+  .st p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .st .ui-progress { margin: 6px 0 8px; }
+  .st details { font-size: var(--fs-13); color: var(--text-muted); } .st summary { width: fit-content; min-height: 24px; display: flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; } .st summary::-webkit-details-marker { display: none; } .st summary .ui-icon { transition: transform var(--dur-1); } .st details[open] summary .ui-icon { transform: rotate(90deg); } .st details ul { margin: 2px 0 4px; padding: 0 0 0 20px; } .st details li { margin: 2px 0; }
+  .fix { display: grid; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); } .fix fieldset { margin: 0; } .st .fix p { color: var(--text); font-size: var(--fs-14); } .fix .ui-btn { justify-self: start; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 639px) { .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top, .st { padding-left: var(--sp-4); padding-right: var(--sp-4); } .top__acts { padding-left: var(--sp-4); padding-right: var(--sp-4); } .st summary { min-height: 44px; } .fix .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="ui-card" aria-labelledby="t"><div id="top"></div><ol class="st" id="st" aria-label="Steps"></ol></section>
+  <div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="break">Make a step get stuck</button><button class="ui-btn ui-btn--sm" type="button" id="again">Start over</button><span>The demo runs much faster than real life.</span></div></main>
+<script>
+const $ = (s) => document.querySelector(s), num = (n) => Math.floor(n).toLocaleString('en-AU');
+const TOTAL = 1250;
+const STEPS = [
+  { name: 'Check the invoices', verb: 'checked', real: 100, took: '12 seconds', out: '1,250 checked, nothing missing', more: ['Every customer has an email address', 'Totals and GST add up', 'No invoice was sent before'] },
+  { name: 'Make the PDFs', verb: 'made', real: 8, took: '2 minutes', out: '1,250 PDFs made', more: ['1,236 in Australian dollars, 14 in US dollars', 'Saved with each invoice'] },
+  { name: 'Email the customers', verb: 'emailed', real: 4, took: '5 minutes', out: '1,250 customers emailed', next: 'Emails cannot be taken back. Until this step starts, you can stop and nothing has gone out.', more: ['Subject: Your December invoice from Pell and Rowe'] },
+  { name: 'Record them in the accounts', verb: 'recorded', real: 60, took: '20 seconds', out: '1,250 entries added to Sales', next: 'Adds the invoices to Sales for December.', more: ['Dated 31 December 2026'] }];
+const FAST = 8; let at = 1, n = 412, mode = 'running', fixed = false, willBreak = false, quarter = 0;
+
+const left = () => { let s = (TOTAL - n) / STEPS[at].real; for (const x of STEPS.slice(at + 1)) s += TOTAL / x.real; return s < 50 ? 'less than a minute left' : s < 90 ? 'about a minute left' : `about ${Math.round(s / 60)} minutes left`; };
+const gone = () => at < 2 ? 'No customer has been emailed.' : at === 2 ? `${num(n)} customers have been emailed, ${num(TOTAL - n)} have not.` : 'All customers have been emailed. The accounts are not up to date yet.';
+function drawTop() {
+  const V = {
+    start: ['Send the December invoices', '1,250 invoices, four steps, about 8 minutes.', '', '<button class="ui-btn ui-btn--primary" type="button" data-do="start">Start sending</button>'],
+    running: ['Sending the December invoices', `Step ${at + 1} of 4, ${left()}`, '<button class="ui-btn" type="button" data-do="stop">Stop</button>', ''],
+    stuck: ['Step 2 needs an answer from you', 'Nothing is lost: 412 PDFs are ready. No customer has been emailed.', '<button class="ui-btn" type="button" data-do="stop">Stop</button>', ''],
+    stopped: [`Stopped at step ${at + 1} of 4`, gone(), '', `<button class="ui-btn ui-btn--primary" type="button" data-do="on">Go on with step ${at + 1}</button>`],
+    done: ['All 1,250 invoices sent and recorded', 'Finished at 2:39 pm, took 8 minutes.', '', '<a class="ui-btn" href="#sent">See the sent invoices</a>'] }[mode];
+  $('#top').innerHTML = `<div class="top"><div><h1 id="t" tabindex="-1">${V[0]}</h1><p id="sub">${V[1]}</p></div>${V[2]}</div>${V[3] ? `<div class="top__acts">${V[3]}</div>` : ''}`;
+}
+function steps() {
+  $('#st').innerHTML = STEPS.map((s, i) => {
+    const kind = mode === 'start' ? 'next' : mode === 'done' || i < at ? 'done' : i > at ? 'next' : mode === 'stuck' ? 'bad' : 'now';
+    const dot = `<span class="dot" aria-hidden="true">${kind === 'done' ? ui.icon('check', 'sm') : kind === 'bad' ? '!' : i + 1}</span>`, word = { done: 'Done: ', now: mode === 'stopped' ? 'Stopped: ' : 'Now: ', bad: 'Stuck: ', next: 'Next: ' }[kind];
+    const right = kind === 'done' ? s.took : kind === 'now' || kind === 'bad' ? `<span ${kind === 'now' ? 'id="n"' : ''}>${num(n)} of 1,250</span>` : '';
+    const bar = kind === 'now' || kind === 'bad' ? `<progress class="ui-progress ui-progress--thick ${kind === 'bad' ? 'ui-progress--bad' : ''}" max="${TOTAL}" value="${n}" aria-label="${s.name}"></progress>` : '';
+    const under = kind === 'done' ? `<details><summary>${s.out}${ui.icon('chevron-right', 'sm')}</summary><ul>${s.more.map((m) => `<li>${m}</li>`).join('')}</ul></details>` : kind === 'next' && s.next ? `<p>${s.next}</p>` : kind === 'now' && i === 2 ? '<p>If you stop now, the emails already sent stay sent.</p>' : '';
+    const fix = kind === 'bad' ? `<div class="fix"><p><b>14 invoices are in US dollars, and you have no US account on them.</b> Customers would not know where to pay.</p><fieldset class="ui-choices"><legend class="ui-sr">What to do with the 14</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="usd" checked><span>Show the US dollar account ending 8830</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="f" value="aud"><span>Show the business account ending 4471</span></label></fieldset><button class="ui-btn ui-btn--primary" type="button" data-do="fix">Save and go on</button></div>` : '';
+    return `<li class="is-${kind}" ${kind === 'now' || kind === 'bad' ? 'aria-current="step"' : ''}>${dot}<div style="min-width:0"><div class="st__line"><h2><span class="ui-sr">${word}</span>${s.name}</h2><span class="st__n">${right}</span></div>${bar}${under}${fix}</div></li>`;
+  }).join('');
+}
+function show(next, move) { mode = next; quarter = Math.floor(n / TOTAL * 4); drawTop(); steps(); $('#break').hidden = !(mode === 'running' && at < 2 && !fixed); if (move) $('#t').focus({ preventScroll: true }); }
+document.querySelector('main').addEventListener('click', (e) => {
+  const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return;
+  if (what === 'start') { at = 0; n = 0; show('running', true); }
+  if (what === 'stop') { show('stopped', true); ui.say(`Stopped. ${gone()}`); }
+  if (what === 'on') show(willBreak && !fixed ? 'stuck' : 'running', true);
+  if (what === 'fix') { fixed = true; willBreak = false; show('running', true); ui.say('Saved. Going on with step 2.'); }
+});
+$('#break').onclick = () => { at = 1; n = 412; willBreak = true; show('stuck'); ui.say('Step 2 needs an answer from you.'); };
+$('#again').onclick = () => { fixed = willBreak = false; at = 0; n = 0; show('start', true); };
+
+let then = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(now - then, 1000) / 1000; then = now; if (hf.paused || mode !== 'running') return;
+  n = Math.min(TOTAL, n + dt * Math.min(STEPS[at].real * FAST, 260));
+  if (n >= TOTAL) { const top = $('#top').contains(document.activeElement); if (at === 3) { show('done', top); ui.say('All 1,250 invoices sent and recorded'); return; } at += 1; n = 0; const stop = document.activeElement?.dataset?.do === 'stop'; show('running', top && !stop); if (stop) $('[data-do="stop"]').focus({ preventScroll: true }); ui.say(`Step ${at + 1} of 4: ${STEPS[at].name}`); return; }
+  $('#n').textContent = `${num(n)} of 1,250`; $('#st progress').value = n; const text = `Step ${at + 1} of 4, ${left()}`; if ($('#sub').textContent !== text) $('#sub').textContent = text;
+}, 200);
+
+const AT = { start: [0, 0, 'start'], emailing: [2, 340, 'running'], stuck: [1, 412, 'stuck'], stopped: [2, 340, 'stopped'], done: [3, TOTAL, 'done'] }[ui.state];
+if (AT) [at, n, mode] = AT; if (mode === 'stuck') willBreak = true;
+show(mode);
+</script>
+</body>
+</html>

@@ -99,5 +99,5 @@ Labels stand above their values. The open section runs from edge to edge with a 
 - Feel: Reads like a page and edits like a small form. Safe, a little slower.
 - Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
 - Easy: Easy to read; Undo stays beside the heading after saving
-- Hard: Many changes in several sections take many presses; Leaving takes a second try
+- Hard: Changes in several sections take many presses; Leaving with an open section takes a second try
 - Verdict: ship

@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - If somebody clicks another part meanwhile, the last click wins and the earlier answer is dropped
 - The view keeps its height, so nothing below moves. Filters, scroll position and selected rows stay as they were
 - Counts belong to the whole list and do not change with the chosen part. A part with 0 stays in place and can be clicked
-- A choice that is not available stays visible, struck through, and is skipped by the arrow keys. Say nearby why
+- A choice that is not available stays visible, struck through, and is skipped by the arrow keys. One line under the control says why: “Excel needs the Plus plan.”
 - In a product, keep the choice in the address and remember it for each person. The demo starts afresh each time
 
 ## States
@@ -90,9 +90,8 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn: every choice is in front of you, and the raised part and the figures below change together.
+- Feel: Nothing to work out: the raised part jumps and the total, dates and bars follow at once.
 - Reached 6 of 10 goals, 0.6 presses on average, ease 4.6 of 7
-- Easy: One press there, one press back, with the total, the dates and the bars all changing; All choices can be read without a press; Keyboard: Tab enters at the chosen part, arrows change the view, Home and End work, and they go round at the ends
-- Hard: Only one at a time: a press on a second part replaces the first; A choice that is not available is struck through, but nothing says why
-- Still open: The struck-through choice in the demo gives no reason. In a product, say why next to it.
+- Easy: One press there, one press back, and every choice readable with none; Keyboard: Tab lands on the chosen part, arrows change the view and go round at the ends, Home works; Pressing Day while Month was still loading ended on Day; the late month did not stay
+- Hard: Only one at a time: a second press replaces the first; While a slow choice loads, the highlight says Month and the figures are still the week’s; only a small spinner says so
 - Verdict: ship

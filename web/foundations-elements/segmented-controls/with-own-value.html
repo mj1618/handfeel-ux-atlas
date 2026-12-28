@@ -28,7 +28,7 @@
   .own > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: calc(var(--r-md) - 2px); background: none; color: var(--text-muted); font-size: var(--fs-14); font-weight: var(--fw-medium); cursor: pointer; white-space: nowrap; }
   .own > button:hover { color: var(--text); } .own > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
   .own > button .ui-icon { color: var(--text-muted); margin-right: -4px; } .own > button:not([aria-checked="true"]) .ui-icon { display: none; }
-  .type { display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: calc(var(--r-md) - 2px); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-field); } .type[hidden] { display: none; }
+  .type { cursor: text; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: calc(var(--r-md) - 2px); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-field); } .type[hidden] { display: none; }
   .type.is-shown, .type:focus-within { box-shadow: 0 0 0 2px var(--accent); } .type.is-bad { box-shadow: 0 0 0 1px var(--bad); } .type.is-bad:focus-within { box-shadow: 0 0 0 2px var(--bad); }
   .type input { width: 36px; min-width: 0; flex: 1; height: 100%; padding: 0 0 1px; border: 0; outline: 0; background: none; color: var(--text); text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
   .under { min-height: 40px; } .under p { margin: 0; }
@@ -67,12 +67,14 @@ function terms(root, start) {
   }
   const set = (n) => { editing = false; value = n; paint(); told(); };
   let leaving = false; group.addEventListener('pointerdown', (e) => { leaving = !!e.target.closest('[data-value]'); }); document.addEventListener('pointerup', () => setTimeout(() => { if (leaving && editing) cancel(); leaving = false; }, 60));
-  group.addEventListener('click', (e) => { const p = e.target.closest('[role="radio"]'); if (!p) return; type.classList.remove('is-shown'); if (p !== ownPart) { set(+p.dataset.value); p.focus({ focusVisible: false }); } else if (own === null || value === own) open(); else set(own); });
+  group.addEventListener('click', (e) => { const p = e.target.closest('[role="radio"]'); if (!p) return; type.classList.remove('is-shown'); if (p !== ownPart) { set(+p.dataset.value); p.focus({ focusVisible: false }); } else if (own === null || value === own) { if (own === null || e.detail < 2) open(); } else set(own); });
   group.addEventListener('keydown', (e) => {
     if (e.target === field) { if (e.key === 'Enter') { e.preventDefault(); apply(field.value, true); } if (e.key === 'Escape') { e.preventDefault(); cancel(true); } return; }
     const l = radios(), i = l.indexOf(e.target), to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (i < 0 || to === undefined) return;
     e.preventDefault(); const p = l[(to + l.length) % l.length]; if (p !== ownPart) set(+p.dataset.value); else if (own !== null) set(own); p.focus();
   });
+  /* The whole part is the field: a press on the unit, or the second press of a double click, keeps the cursor in it */
+  type.addEventListener('mousedown', (e) => { if (e.target !== field) { e.preventDefault(); field.focus(); } });
   field.addEventListener('input', () => paint()); field.addEventListener('blur', () => { type.classList.remove('is-shown'); if (editing && !leaving && document.hasFocus()) apply(field.value); });
   paint(); if (start.typing !== undefined) { open(false); field.value = start.typing; if (start.typing && wrong(read(start.typing))) paint(wrong(read(start.typing))); else { paint(); type.classList.add('is-shown'); } }
   return { open };

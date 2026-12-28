@@ -52,8 +52,14 @@
   .rail__n { position: absolute; top: -3px; right: -5px; box-shadow: 0 0 0 2px var(--surface-2); }
   .rail li.is-held { z-index: 2; } .rail li.is-held .rail__go { box-shadow: var(--shadow); background: var(--surface); cursor: grabbing; }
   .side .co { display: grid; padding: 4px 8px 0; } .side .co small { color: var(--text-muted); font-size: var(--fs-13); }
-  .bar b { flex: 1; min-width: 0; } .bar .rail__go { width: 44px; height: 44px; margin-right: 8px; } .bar .ui-avatar { width: 32px; height: 32px; font-size: 12px; } .bar .rail__n { top: -2px; right: -8px; box-shadow: 0 0 0 2px var(--surface); }
-  .drawer > .in { display: grid; grid-template-columns: 72px minmax(0, 1fr); height: 100%; } .drawer .side { display: flex; border: 0; } .drawer .rail { display: flex; }
+  .bar__go { flex: 1; display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 48px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; text-align: left; cursor: pointer; }
+  .bar__go .ui-two { flex: 1; } .bar__go .ui-two > :first-child { font-weight: var(--fw-strong); } .bar__go > .ui-icon { flex: none; } .bar__pic { position: relative; flex: none; display: grid; } .bar .rail__n { top: -8px; right: -14px; box-shadow: 0 0 0 2px var(--surface); }
+  /* In the drawer nothing can be hovered, so every company is a row with its name */
+  .drawer > .in { display: grid; align-content: start; height: 100%; overflow-y: auto; } .drawer .side { display: flex; border: 0; border-top: 1px solid var(--line); background: none; }
+  .drawer .rail { display: grid; align-items: stretch; padding: 12px; border: 0; background: none; overflow: visible; } .drawer .rail li { display: block; width: auto; height: 52px; }
+  .drawer .rail__go { display: flex; align-items: center; gap: 12px; width: 100%; height: 52px; padding: 0 12px 0 8px; text-align: left; color: inherit; touch-action: pan-y; } .drawer .rail__go .ui-two { flex: 1; }
+  .drawer .rail__go[aria-current] { box-shadow: none; background: var(--wash-accent); } .drawer .rail li:has([aria-current])::before { display: none; }
+  .drawer .rail__n { position: static; box-shadow: none; } .drawer .rail > .ui-btn { justify-self: start; width: auto; min-height: 44px; padding: 0 12px 0 16px; gap: 20px; }
   .drawer .ui-nav__item { min-height: 44px; }
   @media (max-width: 767px) { .frame > .rail { display: none; } }
 </style>
@@ -144,16 +150,20 @@ document.addEventListener('submit', (e) => {
 /* Every company keeps its own place: come back and you are where you left it */
 let order = ['fitzroy', 'geelong', 'bright', 'hotel', 'cedar'], place = { fitzroy: 'invoices', geelong: 'bills', bright: 'invoices', hotel: 'home', cedar: 'home' }, fresh = { geelong: 3, hotel: 12 };
 delete CO.cedar.no;
+/* Two companies with the same initials: the town gives the second letter, so NC and NC become NF and NG */
+const letters = (id) => { const mine = initials(CO[id].name), twin = Object.keys(CO).some((x) => x !== id && initials(CO[x].name) === mine); return twin ? (CO[id].name[0] + CO[id].at[0]).toUpperCase() : mine; };
+const pic = (id, size) => `<span class="ui-avatar ui-avatar--${size} ui-avatar--square ui-avatar--${CO[id].c}" aria-hidden="true">${letters(id)}</span>`;
 const pill = (n) => (n ? `<span class="ui-count ui-count--accent rail__n" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : '');
-const railHtml = () => `<ul>${order.map((id, i) => `<li data-li="${id}"><button class="rail__go" type="button" data-co="${id}"${id === app.co ? ' aria-current="true"' : ''} aria-label="${esc(full(id))}${fresh[id] ? `, ${fresh[id]} new` : ''}" data-tip="${esc(full(id))}"${i < 9 ? ` data-key="${ui.keyText(`alt+${i + 1}`)}"` : ''}>${face(id, 'lg')}${pill(fresh[id])}</button></li>`).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-tip="Add a company" aria-label="Add a company" data-add>${ui.icon('plus')}</button>`;
+const railHtml = (named) => `<ul>${order.map((id, i) => `<li data-li="${id}"><button class="rail__go" type="button" data-co="${id}"${id === app.co ? ' aria-current="true"' : ''} aria-label="${esc(full(id))}${fresh[id] ? `, ${fresh[id]} new` : ''}" data-tip="${esc(full(id))}"${i < 9 ? ` data-key="${ui.keyText(`alt+${i + 1}`)}"` : ''}>${pic(id, 'lg')}${named ? `<span class="ui-two"><span>${esc(CO[id].name)}</span><small>${CO[id].at}</small></span>` : ''}${pill(fresh[id])}</button></li>`).join('')}</ul><button class="ui-btn ui-btn--ghost${named ? '' : ' ui-btn--icon'}" type="button" data-tip="Add a company" aria-label="Add a company" data-add>${ui.icon('plus')}${named ? 'Add a company' : ''}</button>`;
 app.draw = () => {
   place[app.co] = app.page; delete fresh[app.co];
-  $('#rail').innerHTML = $('#rail-phone').innerHTML = railHtml();
+  $('#rail').innerHTML = railHtml(); $('#rail-phone').innerHTML = railHtml(true);
   $('#side').innerHTML = $('#side-phone').innerHTML = `<div class="co"><b class="ui-strong">${esc(CO[app.co].name)}</b><small>${CO[app.co].at}</small></div>${navHtml(app.page)}`;
   const others = Object.values(fresh).reduce((a, b) => a + b, 0);
-  $('#bar').innerHTML = `<button class="rail__go" type="button" data-ui-dialog="drawer" aria-label="Companies and menu${others ? `, ${others} new elsewhere` : ''}">${face(app.co, 'md')}${pill(others)}</button><b class="ui-truncate">${esc(CO[app.co].name)}</b>`;
+  $('#bar').innerHTML = `<button class="bar__go" type="button" data-ui-dialog="drawer" aria-label="${esc(full(app.co))}. Companies and menu${others ? `, ${others} new elsewhere` : ''}"><span class="bar__pic">${pic(app.co, 'md')}${pill(others)}</span><span class="ui-two"><span>${esc(CO[app.co].name)}</span><small>${CO[app.co].at}</small></span>${ui.icon('menu')}</button>`;
 };
-const swap = (id) => { if (id === app.co) return $('#drawer').close(); const inRail = document.activeElement?.closest?.('#rail'); $('#drawer').open && $('#drawer').close(); go(id, place[id], { focus: false }); if (inRail) $(`#rail [data-co="${id}"]`).focus({ focusVisible: false }); else $('.pg h1').focus({ preventScroll: true }); };
+const spot = {}; // how far each company was scrolled
+const swap = (id) => { if (id === app.co) return $('#drawer').close(); spot[app.co] = [$('.body').scrollTop, scrollY]; const inRail = document.activeElement?.closest?.('#rail'); $('#drawer').open && $('#drawer').close(); go(id, place[id], { focus: false }); const [inside, page] = spot[id] ?? [0, 0]; $('.body').scrollTop = inside; window.scrollTo(0, page); if (inRail) $(`#rail [data-co="${id}"]`).focus({ focusVisible: false }); else $('.pg h1').focus({ preventScroll: true }); };
 let dragged = false;
 document.addEventListener('click', (e) => {
   const co = e.target.closest('.rail [data-co]'); if (co && !dragged) swap(co.dataset.co);
@@ -170,13 +180,14 @@ document.addEventListener('keydown', (e) => {
 /* The name stands beside the picture, so it never covers the next company */
 const tip = $('#tip'), hideTip = () => tip.matches(':popover-open') && tip.hidePopover();
 const showTip = (b) => { hideTip(); if (!b || b.closest('dialog')) return; tip.innerHTML = `${b.dataset.tip.replace(/[&<]/g, (c) => `&#${c.charCodeAt(0)};`)}${b.dataset.key ? ` <kbd>${b.dataset.key}</kbd>` : ''}`; tip.showPopover(); const r = b.getBoundingClientRect(); tip.style.left = `${r.right + 14}px`; tip.style.top = `${r.top + r.height / 2 - tip.offsetHeight / 2}px`; };
-document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const b = e.target.closest('.rail [data-tip]'); b ? showTip(b) : hideTip(); } });
+let px = -1, py = -1; for (const t of ['pointermove', 'pointerdown']) document.addEventListener(t, (e) => { px = e.clientX; py = e.clientY; }, true); // a mouse that lies still asks for nothing
+document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && (e.clientX !== px || e.clientY !== py)) { const b = e.target.closest('.rail [data-tip]'); b ? showTip(b) : hideTip(); } });
 document.addEventListener('focusin', (e) => { const b = e.target.closest('.rail [data-tip]'); b && b.matches(':focus-visible') ? showTip(b) : hideTip(); });
 for (const t of ['pointerdown', 'scroll', 'pointerleave']) document.addEventListener(t, hideTip, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
 /* Drag to put them in your own order */
 document.addEventListener('pointerdown', (e) => {
-  const b = e.target.closest('.rail [data-co]'); if (!b || e.button) return; const li = b.closest('li'), id = b.dataset.co, y0 = e.clientY, start = order.indexOf(id), h = 56; dragged = false;
+  const b = e.target.closest('.rail [data-co]'); if (!b || e.button || b.closest('dialog')) return; const li = b.closest('li'), id = b.dataset.co, y0 = e.clientY, start = order.indexOf(id), h = 56; dragged = false;
   const step = (y) => Math.max(0, Math.min(order.length - 1, start + Math.round((y - y0) / h)));
   const mv = (ev) => { if (!dragged && Math.abs(ev.clientY - y0) < 6) return; dragged = true; li.classList.add('is-held'); li.style.translate = `0 ${ev.clientY - y0}px`; const at = step(ev.clientY); $$('li', li.parentElement).forEach((x, i) => { if (x !== li) x.style.translate = `0 ${i > start && i <= at ? -h : i < start && i >= at ? h : 0}px`; }); };
   const end = (ev) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); if (!dragged) return; if (ev.type === 'pointerup') move(id, step(ev.clientY)); app.draw(); setTimeout(() => { dragged = false; }); };

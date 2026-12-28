@@ -37,6 +37,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Lines keep their order: type, pages, languages, support, extras as listed in the form, tax, total
 - After creating: a message with the total, and Undo
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
+- The card keeps its height while a number is typed: a line without an amount shows a dash, tax too. So Create project stays where the pointer is
+- The message after creating appears at the bottom left, away from the card and its button
+- A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
 
 ## States
 

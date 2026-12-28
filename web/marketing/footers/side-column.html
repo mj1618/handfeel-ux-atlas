@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side column footer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type: the end of a page of the shop, and the small print ---- */
+  body { background: var(--surface); }
+  .site { display: flex; flex-direction: column; min-height: 100dvh; } .site > :is(main, .main) { flex: 1 0 auto; }
+  .wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+  .end { padding-block: 28px 40px; outline: 0; }
+  .end h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; } .end h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .end .back { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); text-decoration: none; } .end .back:hover { color: var(--text); }
+  .end .lead { margin: 4px 0 0; max-width: 62ch; } .end .ui-dl { max-width: 560px; margin-top: 16px; }
+  .goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .goods li { display: flex; align-items: center; gap: 12px; min-width: 0; } .goods .pic { flex: none; display: grid; place-items: center; width: 72px; height: 56px; border-radius: var(--r-md); background: var(--bg); } .goods .ui-art { width: 60px; height: 45px; } .goods .ui-two > * { white-space: normal; }
+  .c2 { --a-main: color-mix(in oklab, var(--c2) 80%, var(--surface)) !important; } .c4 { --a-main: color-mix(in oklab, var(--c4) 70%, var(--surface)) !important; } .c6 { --a-main: color-mix(in oklab, var(--c6) 78%, var(--surface)) !important; }
+  .foot { container-type: inline-size; border-top: 1px solid var(--line-press); background: var(--bg); }
+  .foot a, .linkish { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; border-radius: 2px; }
+  .foot a:hover, .linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot h2, .foot h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .foot .brand, .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; flex: none; color: var(--primary); }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .legal ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; } .legal :is(a, .linkish) { display: inline-flex; align-items: center; min-height: 32px; } .legal .last { margin-left: auto; }
+  .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
+  @container (max-width: 640px) {
+    .wrap { padding-inline: 16px; }
+    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 640px) { .wrap { padding-inline: 16px; } .end { padding-block: 20px 28px; } .goods { grid-template-columns: minmax(0, 1fr); } .goods li:nth-child(n + 3) { display: none; } .end .back { min-height: 44px; } }
+  .bar { display: none; }
+  .shop { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; } .shop .end { padding-block: 28px 64px; } .shop .wrap { padding: 28px 0 64px; }
+  .list { margin: 12px 0 0; padding: 0; list-style: none; } .list li { display: flex; align-items: center; gap: 16px; min-height: 84px; border-top: 1px solid var(--line); } .list .pic { flex: none; display: grid; place-items: center; width: 80px; height: 60px; border-radius: var(--r-md); background: var(--bg); } .list .ui-art { width: 64px; height: 48px; } .list .ui-two { flex: 1; min-width: 0; } .list .ui-two > * { white-space: normal; }
+  .more { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  /* ---- This option: the links stand at the end of the side column, which stays in sight while the list goes on ---- */
+  .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px; max-height: 100dvh; padding-block: 28px 20px; overflow-y: auto; }
+  .side h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .side p { margin: 0; } .sum { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .foot { flex: none; container-type: normal; padding-top: 16px; border-top: 1px solid var(--line); background: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; list-style: none; } .foot :is(a, .linkish) { display: inline-flex; align-items: center; min-height: 28px; } .foot :is(a, .linkish):hover, .foot [aria-current] { color: var(--text); } .foot p { margin-top: 6px; }
+  .kinds { margin: 0; padding: 0; list-style: none; } .kinds a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); color: inherit; font-size: var(--fs-16); text-decoration: none; }
+  #menu .foot { margin-top: 20px; border-top: 0; padding-top: 0; } #menu .foot ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } #menu .foot :is(a, .linkish) { min-height: 44px; }
+  @media (max-width: 860px) {
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .shop { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .shop .wrap { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M9 20V8.500l10 11V8" fill="none" stroke="var(--on-primary)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-chair" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="40" ry="5" fill="var(--a-shade)"/><path d="M80 78v20M58 106l22-9 22 9" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="102" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="80" cy="107" r="3.500" fill="var(--a-ink)"/><rect x="59" y="12" width="42" height="48" rx="11" fill="var(--a-main)"/><rect x="66" y="20" width="28" height="32" rx="6" fill="var(--a-soft)"/><path d="M50 50v14h10M110 50v14h-10" fill="none" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="66" width="58" height="13" rx="6.500" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-desk" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="66" ry="5" fill="var(--a-shade)"/><path d="M34 52v52M126 52v52M24 104h20M116 104h20" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><rect x="14" y="43" width="132" height="10" rx="3" fill="var(--a-main)"/><rect x="88" y="53" width="32" height="17" rx="2" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M99 61h10" stroke="var(--a-soft)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-lamp" viewBox="0 0 160 120"><ellipse cx="78" cy="106" rx="34" ry="5" fill="var(--a-shade)"/><path d="M88 46 118 92H74z" fill="var(--a-sun)" opacity=".45"/><path d="M64 100 56 56l30-28" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="56" r="4.500" fill="var(--a-ink)"/><path d="m78 24 16-9 24 27-36 18z" fill="var(--a-main)"/><rect x="46" y="98" width="38" height="8" rx="4" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-cabinet" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="44" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="90" rx="5" fill="var(--a-main)"/><path d="M50 45h60M50 75h60" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="2.500"/><path d="M72 29h16M72 59h16M72 89h16" stroke="var(--a-soft)" stroke-width="4.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-screen" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="42" ry="5" fill="var(--a-shade)"/><path d="M80 82v18M60 103h40" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><rect x="24" y="18" width="112" height="66" rx="6" fill="var(--a-ink)"/><rect x="29" y="23" width="102" height="56" rx="2.500" fill="var(--a-main)"/><path d="M40 36h36M40 46h52M40 56h28" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><rect x="100" y="52" width="22" height="18" rx="2" fill="var(--a-sun)"/></symbol>
+</svg>
+<!-- handfeel:component:start -->
+<div id="one">
+  <header class="bar"><a class="brand" href="#home" style="color:inherit;text-decoration:none"><svg aria-hidden="true"><use href="#g-mark"/></svg>Northline</a><button type="button" class="ui-btn ui-btn--ghost" data-ui-dialog="menu"><i data-ui-icon="menu"></i><span>Menu</span></button></header>
+  <div class="wrap shop"><main></main>
+    <div class="side">
+      <section class="sum" aria-labelledby="sum-t"><h2 id="sum-t">Basket</h2><dl class="ui-totals" style="margin:0;width:100%"><dt>Mesh office chair, 2</dt><dd>$378.00</dd><dt>Delivery</dt><dd>Free</dd><div class="ui-totals__sum"><dt>Total</dt><dd>$378.00</dd></div></dl><button type="button" class="ui-btn ui-btn--primary ui-btn--block" onclick="location.hash = '#checkout'">Check out</button></section>
+      <footer class="foot" data-foot></footer>
+    </div>
+  </div>
+  <dialog class="ui-dialog ui-dialog--drawer" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="kinds"><li><a href="#home">All products</a></li><li><a href="#chairs">Office chairs</a></li><li><a href="#desks">Desks and tables</a></li><li><a href="#track">Track an order</a></li></ul><footer class="foot" data-foot></footer></div></dialog>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="cookies" aria-labelledby="cookies-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cookies-t">Cookie settings</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked disabled><span>Necessary</span></label><p class="ui-small ui-muted">Keep you signed in and remember your basket. Always on.</p></div>
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ck-stats"><span>Statistics</span></label><p class="ui-small ui-muted">Count visits, so we see which pages do not work well.</p></div>
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ck-ads"><span>Advertising</span></label><p class="ui-small ui-muted">Show our products on other websites.</p></div>
+  </div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" data-ui-close="save">Save choices</button></div>
+</dialog>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  /* ---- Shared by every option of this type: the shop, the pages the links lead to, cookies and region ---- */
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const pic = (art) => { const [id, tone = ''] = art.split(' '); return `<span class="pic"><svg class="ui-art ${tone}" aria-hidden="true"><use href="#g-${id}"/></svg></span>`; };
+  const REGIONS = [['Australia', 'AUD', '$', 1], ['New Zealand', 'NZD', 'NZ$', 1.1], ['Singapore', 'SGD', 'S$', .9]];
+  let region = 0;
+  const price = (n) => REGIONS[region][2] + Math.round(n * REGIONS[region][3]);
+  const GOODS = [['Standing desk, 140&nbsp;cm', 499, 'desk c4'], ['Desk lamp', 59, 'lamp c2'], ['Filing cabinet', 169, 'cabinet'], ['27-inch monitor', 329, 'screen']];
+  const goods = () => `<ul class="goods">${GOODS.map(([name, n, art]) => `<li>${pic(art)}<span class="ui-two"><span>${name}</span><small class="ui-num">${price(n)}</small></span></li>`).join('')}</ul>`;
+  const rows = (list) => `<dl class="ui-dl ui-dl--rows">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const PAGES = {
+    delivery: () => ['Delivery costs and times', 'Order before 4 pm and it leaves the same day.', rows([['Parcels', `${price(9)}, free over ${price(150)}`], ['Carried to the room', `${price(29)} extra`], ['Arrives', 'Two days after you order']])],
+    returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
+    track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
+    invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '5550 0142'], ['Email', 'help@northline.example'], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm']])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', '14 Mill Lane, Westbridge'], ['Today, public holiday', '9 am to 4 pm']])],
+    directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
+    about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
+    business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
+    careers: () => ['Careers', 'Two jobs are open.', rows([['Warehouse team lead', 'Westbridge, full time'], ['Customer service', 'From home, part time']])],
+    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', ''],
+    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
+    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
+    shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
+    help: () => ['Help', 'Search the help pages, or call 5550 0142.', rows([['Asked most', 'Where is my order?'], ['Then', 'How do I send something back?']])],
+  };
+  const RANGE = { chairs: 'Office chairs', desks: 'Desks and tables', storage: 'Storage', lamps: 'Lamps', monitors: 'Monitors', keyboards: 'Keyboards and mice', headsets: 'Headsets', printers: 'Printers', paper: 'Copy paper', ink: 'Ink and toner', pens: 'Pens and markers', notebooks: 'Notebooks', coffee: 'Coffee and mugs', cleaning: 'Cleaning', products: 'All products' };
+  const page = (id) => (PAGES[id] ? PAGES[id]() : RANGE[id] ? [RANGE[id], 'Delivered in two days.', goods()] : null);
+  const link = (id, text) => `<a href="#${id}">${text}</a>`;
+  const mark = '<svg aria-hidden="true"><use href="#g-mark"/></svg>';
+  const regionText = () => `${REGIONS[region][0]}, ${REGIONS[region][1]}`;
+  const LEGAL = [['terms', 'Terms'], ['privacy', 'Privacy'], ['accessibility', 'Accessibility']];
+  /** The small print. It is the same on every page, and cookie choices can always be opened again from here. */
+  const legal = ({ regions = false, list = LEGAL } = {}) => `<div class="legal"><span>© 2026 Northline Office Supplies</span><ul>${list.map(([id, t]) => `<li>${link(id, t)}</li>`).join('')}<li><button type="button" class="linkish" data-ui-dialog="cookies">Cookie settings</button></li></ul>${regions ? `<button type="button" class="linkish last" data-ui-menu="regions" data-ui-align="end" aria-label="Region and currency: ${regionText()}"><i data-ui-icon="globe sm"></i><span style="margin:0 4px 0 6px" data-region>${regionText()}</span><i data-ui-icon="chevron-down sm"></i></button>` : ''}</div>`;
+  /** One page of the shop: a link in the footer opens its page above, and the footer stays the same. */
+  function site(root, { home, name, routed = false, after = () => {} }) {
+    const main = $('main, .main', root); let here = '';
+    const draw = (id, focus) => {
+      const p = page(id); here = p ? id : '';
+      main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
+      $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      after(here); if (focus) { if (routed) scrollTo(0, 0); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
+    };
+    if (routed) addEventListener('hashchange', () => draw(location.hash.slice(1), true));
+    root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || routed) return; e.preventDefault(); draw(a.hash.slice(1), true); });
+    draw(routed ? location.hash.slice(1) : '');
+    return { redraw: () => draw(here) };
+  }
+  const sites = [];
+  /* Cookie choices: the saved ones are shown when the dialog opens again. Closing without saving changes nothing. */
+  const chosen = { stats: false, ads: false };
+  document.addEventListener('ui:open', (e) => { if (e.target.id === 'cookies') Object.keys(chosen).forEach((k) => { $(`#ck-${k}`).checked = chosen[k]; }); });
+  addEventListener('DOMContentLoaded', () => {
+    $('#cookies').addEventListener('close', (e) => { if (e.target.returnValue !== 'save') return; Object.keys(chosen).forEach((k) => { chosen[k] = $(`#ck-${k}`).checked; }); ui.toast('Cookie choices saved', { kind: 'good' }); });
+    $('#regions')?.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; region = Number(b.dataset.r); $$('#regions [data-r]').forEach((x) => x.setAttribute('aria-checked', x === b)); $$('[data-region]').forEach((x) => { x.textContent = regionText(); x.parentElement.setAttribute('aria-label', `Region and currency: ${regionText()}`); }); sites.forEach((s) => s.redraw()); ui.toast(`Prices are now in ${REGIONS[region][1]}`); });
+  });
+
+  /* ---- This option ---- */
+  const BASE = [['Mesh office chair', 189, 'chair'], ['Standing desk, 140 cm', 499, 'desk c4'], ['Desk lamp', 59, 'lamp c2'], ['Filing cabinet', 169, 'cabinet'], ['27-inch monitor', 329, 'screen'], ['Executive chair', 349, 'chair c2'], ['Writing desk, 120 cm', 219, 'desk c2'], ['Floor lamp', 119, 'lamp'], ['Tall cupboard', 329, 'cabinet c6'], ['34-inch monitor', 599, 'screen c6'], ['Meeting chair', 79, 'chair c6'], ['Drawer unit on wheels', 139, 'cabinet c2']];
+  const KINDS = ['', ', black', ', white', ', oak', ', grey', ', used, as new'], TOTAL = BASE.length * KINDS.length, STEP = 12;
+  const product = (i) => { const [name, n, art] = BASE[i % BASE.length], k = KINDS[Math.floor(i / BASE.length)]; return `<li>${pic(art)}<span class="ui-two"><span>${name}${k}</span><small>${i % 5 === 3 ? 'Arrives Mon 4 Jan' : 'Arrives Wed 30 Dec'}</small></span><span class="ui-num">${price(k.includes('used') ? n * .6 : n)}</span></li>`; };
+  let shown = ui.state === 'end-of-list' ? TOTAL : STEP, busy = false, failed = ui.state === 'loading-failed';
+  const more = () => (shown >= TOTAL ? `<p class="more">That is all ${TOTAL} products</p>` : failed ? '<div class="more"><span>The next products did not load.</span><button type="button" class="ui-btn" data-again>Try again</button></div>' : '<p class="more"><span class="ui-spinner" role="img" aria-label="Loading"></span>Loading more</p>');
+  const list = () => `<h1 tabindex="-1">All products</h1><ul class="list">${Array.from({ length: shown }, (_, i) => product(i)).join('')}</ul><div id="more">${more()}</div>`;
+  /** The next twelve are added below. Nothing above moves, and the side column does not move at all. */
+  function load() {
+    if (busy || failed || shown >= TOTAL || !$('.list')) return; busy = true;
+    setTimeout(() => { busy = false; const ul = $('.list'); if (!ul) return; ul.insertAdjacentHTML('beforeend', Array.from({ length: STEP }, (_, i) => product(shown + i)).join('')); shown += STEP; $('#more').innerHTML = more(); near(); }, 700);
+  }
+  const near = () => { const m = $('#more'); if (m && m.getBoundingClientRect().top < innerHeight + 200) load(); };
+  addEventListener('scroll', near, { passive: true });
+  const links = `<ul>${[['delivery', 'Delivery'], ['returns', 'Returns'], ['contact', 'Contact'], ['about', 'About us'], ...LEGAL].map(([id, t]) => `<li>${link(id, t)}</li>`).join('')}<li><button type="button" class="linkish" data-ui-dialog="cookies">Cookie settings</button></li></ul><p><a href="tel:55500142">5550 0142</a>, until 4 pm today</p><p>© 2026 Northline Office Supplies</p>`;
+  PAGES.checkout = () => ['Check out', 'Two mesh office chairs, $378.00 with free delivery.', rows([['Arrives', 'Wednesday 30 December'], ['Deliver to', '9 Orchard Street, Westbridge']])];
+  let kept = 0;
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-again]')) { failed = false; $('#more').innerHTML = more(); load(); }
+    const a = e.target.closest('a[href^="#"], [onclick]'); if (a) { if ($('.list')) kept = scrollY; if (a.closest('dialog')) ui.close('menu'); }
+  }, true);
+  addEventListener('DOMContentLoaded', () => {
+    $$('[data-foot]').forEach((f) => { f.innerHTML = links; });
+    // Coming back puts the list where it was, with everything that had been loaded
+    sites.push(site($('#one'), { home: list, name: 'all products', routed: true, after: (id) => { if (!id) requestAnimationFrame(() => { if (kept) scrollTo(0, kept); near(); }); } }));
+    // On a phone the links are in the menu, so that is what its picture shows
+    if (ui.state === 'phone-menu' || (hf.preview && innerWidth <= 860)) setTimeout(() => ui.open('menu'), 100);
+    if (ui.state === 'far-down') { shown = STEP * 3; sites[0].redraw(); requestAnimationFrame(() => scrollTo(0, 1500)); }
+    if (['end-of-list', 'loading-failed'].includes(ui.state)) requestAnimationFrame(() => scrollTo(0, document.body.scrollHeight));
+  });
+})();
+</script>
+</body>
+</html>

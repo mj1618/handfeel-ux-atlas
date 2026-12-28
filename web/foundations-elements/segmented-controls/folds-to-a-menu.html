@@ -60,9 +60,11 @@ function oneOf(group, onPick) {
   return api;
 }
 const TEXT = {
-  en: { name: 'Group sales', fits: 'Enough room: all choices in a row', tight: 'Too narrow: all choices in a dropdown', ways: { customer: 'By customer', product: 'By product', channel: 'By sales channel', country: 'By country' } },
-  de: { name: 'Umsatz gruppieren', fits: 'Genug Platz: alle Optionen nebeneinander', tight: 'Zu schmal: alle Optionen im Menü', ways: { customer: 'Nach Kundengruppe', product: 'Nach Produktkategorie', channel: 'Nach Vertriebskanal', country: 'Nach Lieferland' } } };
+  en: { name: 'Group sales', fits: 'Enough room: all choices in a row', tight: 'Too narrow: all choices in a dropdown', few: 'Two choices fit: a row', many: 'Four do not fit: a dropdown', ways: { customer: 'By customer', product: 'By product', channel: 'By sales channel', country: 'By country' } },
+  de: { name: 'Umsatz gruppieren', fits: 'Genug Platz: alle Optionen nebeneinander', tight: 'Zu schmal: alle Optionen im Menü', few: 'Zwei Optionen passen: nebeneinander', many: 'Vier passen nicht: im Menü', ways: { customer: 'Nach Kundengruppe', product: 'Nach Produktkategorie', channel: 'Nach Vertriebskanal', country: 'Nach Lieferland' } } };
 const SALES = { customer: [['Northside Dental', 4280], ['Riverside Property Management Pty Ltd', 3650], ['Green & Co', 1920]], product: [['Office chair', 5140], ['Standing desk', 3890], ['Desk lamp', 820]], channel: [['Online shop', 6310], ['In store', 2470], ['Phone', 1070]], country: [['Australia', 8120], ['New Zealand', 1390], ['Singapore', 340]] };
+/* On a phone both panels are equally wide, so the captions there speak of the number of choices */
+const phone = matchMedia('(max-width: 640px)');
 let lang = 'en', way = 'customer'; const all = [];
 /* One value behind every copy and both forms */
 function choose(v) { way = v; all.forEach((c) => c.paint()); }
@@ -79,7 +81,7 @@ function control(root, n, own) {
   /* Fold when the parts do not all fit at their natural width, measured from a hidden copy: no fixed breakpoint, no flicker */
   function fit() {
     const small = copy.offsetWidth > by.clientWidth, held = by.contains(document.activeElement), was = !fold.hidden; if (!small) ui.hide(menu);
-    fold.hidden = !small; row.hidden = small; q('.cap').textContent = small ? TEXT[lang].tight : TEXT[lang].fits;
+    fold.hidden = !small; row.hidden = small; q('.cap').textContent = TEXT[lang][own && !small ? 'few' : small && phone.matches ? 'many' : small ? 'tight' : 'fits'];
     if (held && was !== small) (small ? fold : row.querySelector('[aria-checked="true"]')).focus({ focusVisible: false });
   }
   const api = { fold, fit, words, paint() { const w = TEXT[lang].ways[now()]; radios.set(now()); fold.firstChild.textContent = w; fold.setAttribute('aria-label', `${TEXT[lang].name}: ${w}`); menu.querySelectorAll('[data-value]').forEach((m) => m.setAttribute('aria-checked', m.dataset.value === now())); q('.rows').innerHTML = SALES[now()].map(([k, v]) => `<li><span class="ui-truncate">${k}</span><span>$${v.toLocaleString('en-AU')}</span></li>`).join(''); } };

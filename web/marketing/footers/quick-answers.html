@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer with quick answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type: the end of a page of the shop, and the small print ---- */
+  body { background: var(--surface); }
+  .site { display: flex; flex-direction: column; min-height: 100dvh; } .site > :is(main, .main) { flex: 1 0 auto; }
+  .wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
+  .end { padding-block: 28px 40px; outline: 0; }
+  .end h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; outline: 0; } .end h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .end .back { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); text-decoration: none; } .end .back:hover { color: var(--text); }
+  .end .lead { margin: 4px 0 0; max-width: 62ch; } .end .ui-dl { max-width: 560px; margin-top: 16px; }
+  .goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .goods li { display: flex; align-items: center; gap: 12px; min-width: 0; } .goods .pic { flex: none; display: grid; place-items: center; width: 72px; height: 56px; border-radius: var(--r-md); background: var(--bg); } .goods .ui-art { width: 60px; height: 45px; } .goods .ui-two > * { white-space: normal; }
+  .c2 { --a-main: color-mix(in oklab, var(--c2) 80%, var(--surface)) !important; } .c4 { --a-main: color-mix(in oklab, var(--c4) 70%, var(--surface)) !important; } .c6 { --a-main: color-mix(in oklab, var(--c6) 78%, var(--surface)) !important; }
+  .foot { container-type: inline-size; border-top: 1px solid var(--line-press); background: var(--bg); }
+  .foot a, .linkish { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; border-radius: 2px; }
+  .foot a:hover, .linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot h2, .foot h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .foot .brand, .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; flex: none; color: var(--primary); }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .legal ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; } .legal :is(a, .linkish) { display: inline-flex; align-items: center; min-height: 32px; } .legal .last { margin-left: auto; }
+  .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
+  @container (max-width: 640px) {
+    .wrap { padding-inline: 16px; }
+    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 640px) { .wrap { padding-inline: 16px; } .end { padding-block: 20px 28px; } .goods { grid-template-columns: minmax(0, 1fr); } .goods li:nth-child(n + 3) { display: none; } .end .back { min-height: 44px; } }
+  /* ---- This option: the footer shows the answer itself; pressing it adds the detail right there ---- */
+  .facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 20px; }
+  .fact { display: grid; align-content: start; gap: 2px; padding: 12px 16px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; }
+  .fact:hover { background: var(--wash-1); } .fact small { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .fact .ui-icon { flex: none; transition: rotate var(--dur-2); } .fact b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .fact > span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fact[aria-expanded="true"] { background: var(--surface); border-color: var(--line-press); z-index: 1; } .fact[aria-expanded="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--surface); } .fact[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .answer { grid-column: 1 / -1; order: 9; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 48px; padding: 20px 24px 22px; border: 1px solid var(--line-press); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); } .answer[hidden] { display: none; }
+  .answer h3 { font-size: var(--fs-16); line-height: 24px; } .answer p { margin: 4px 0 0; } .answer .full { margin-top: 8px; } .answer .full a { display: inline-flex; align-items: center; min-height: 28px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .answer .ui-dl { margin: 0; }
+  .find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; } .find .ui-field { flex: 1 1 140px; min-width: 0; } #found { margin-top: 12px; } #found:empty { display: none; }
+  .foot .legal { margin-top: 12px; }
+  @container (max-width: 900px) {
+    .facts { grid-template-columns: minmax(0, 1fr); padding-top: 8px; } .fact { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 0; min-height: 60px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .fact small { grid-column: 1; } .fact small .ui-icon { position: absolute; right: 0; top: 24px; } .fact > * { padding-right: 28px; }
+    .fact[aria-expanded="true"] { background: none; border-bottom-color: transparent; } .fact[aria-expanded="true"]::after { display: none; } .fact:hover { background: none; }
+    .answer { order: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; } .answer h3 { font-size: var(--fs-14); } .answer .full a { display: inline-flex; align-items: center; min-height: 44px; } .answer .full { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M9 20V8.500l10 11V8" fill="none" stroke="var(--on-primary)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-chair" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="40" ry="5" fill="var(--a-shade)"/><path d="M80 78v20M58 106l22-9 22 9" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="102" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="80" cy="107" r="3.500" fill="var(--a-ink)"/><rect x="59" y="12" width="42" height="48" rx="11" fill="var(--a-main)"/><rect x="66" y="20" width="28" height="32" rx="6" fill="var(--a-soft)"/><path d="M50 50v14h10M110 50v14h-10" fill="none" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="66" width="58" height="13" rx="6.500" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-desk" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="66" ry="5" fill="var(--a-shade)"/><path d="M34 52v52M126 52v52M24 104h20M116 104h20" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><rect x="14" y="43" width="132" height="10" rx="3" fill="var(--a-main)"/><rect x="88" y="53" width="32" height="17" rx="2" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M99 61h10" stroke="var(--a-soft)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-lamp" viewBox="0 0 160 120"><ellipse cx="78" cy="106" rx="34" ry="5" fill="var(--a-shade)"/><path d="M88 46 118 92H74z" fill="var(--a-sun)" opacity=".45"/><path d="M64 100 56 56l30-28" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="56" r="4.500" fill="var(--a-ink)"/><path d="m78 24 16-9 24 27-36 18z" fill="var(--a-main)"/><rect x="46" y="98" width="38" height="8" rx="4" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-cabinet" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="44" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="90" rx="5" fill="var(--a-main)"/><path d="M50 45h60M50 75h60" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="2.500"/><path d="M72 29h16M72 59h16M72 89h16" stroke="var(--a-soft)" stroke-width="4.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-screen" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="42" ry="5" fill="var(--a-shade)"/><path d="M80 82v18M60 103h40" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><rect x="24" y="18" width="112" height="66" rx="6" fill="var(--a-ink)"/><rect x="29" y="23" width="102" height="56" rx="2.500" fill="var(--a-main)"/><path d="M40 36h36M40 46h52M40 56h28" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><rect x="100" y="52" width="22" height="18" rx="2" fill="var(--a-sun)"/></symbol>
+</svg>
+<!-- handfeel:component:start -->
+<div class="site" id="one"><main></main><footer class="foot"><div class="wrap facts" id="facts"></div><div class="wrap" id="legal"></div></footer></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="cookies" aria-labelledby="cookies-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cookies-t">Cookie settings</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked disabled><span>Necessary</span></label><p class="ui-small ui-muted">Keep you signed in and remember your basket. Always on.</p></div>
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ck-stats"><span>Statistics</span></label><p class="ui-small ui-muted">Count visits, so we see which pages do not work well.</p></div>
+    <div class="cookie"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ck-ads"><span>Advertising</span></label><p class="ui-small ui-muted">Show our products on other websites.</p></div>
+  </div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" data-ui-close="save">Save choices</button></div>
+</dialog>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  /* ---- Shared by every option of this type: the shop, the pages the links lead to, cookies and region ---- */
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const pic = (art) => { const [id, tone = ''] = art.split(' '); return `<span class="pic"><svg class="ui-art ${tone}" aria-hidden="true"><use href="#g-${id}"/></svg></span>`; };
+  const REGIONS = [['Australia', 'AUD', '$', 1], ['New Zealand', 'NZD', 'NZ$', 1.1], ['Singapore', 'SGD', 'S$', .9]];
+  let region = 0;
+  const price = (n) => REGIONS[region][2] + Math.round(n * REGIONS[region][3]);
+  const GOODS = [['Standing desk, 140&nbsp;cm', 499, 'desk c4'], ['Desk lamp', 59, 'lamp c2'], ['Filing cabinet', 169, 'cabinet'], ['27-inch monitor', 329, 'screen']];
+  const goods = () => `<ul class="goods">${GOODS.map(([name, n, art]) => `<li>${pic(art)}<span class="ui-two"><span>${name}</span><small class="ui-num">${price(n)}</small></span></li>`).join('')}</ul>`;
+  const rows = (list) => `<dl class="ui-dl ui-dl--rows">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const PAGES = {
+    delivery: () => ['Delivery costs and times', 'Order before 4 pm and it leaves the same day.', rows([['Parcels', `${price(9)}, free over ${price(150)}`], ['Carried to the room', `${price(29)} extra`], ['Arrives', 'Two days after you order']])],
+    returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
+    track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
+    invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '5550 0142'], ['Email', 'help@northline.example'], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm']])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', '14 Mill Lane, Westbridge'], ['Today, public holiday', '9 am to 4 pm']])],
+    directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
+    about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
+    business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
+    careers: () => ['Careers', 'Two jobs are open.', rows([['Warehouse team lead', 'Westbridge, full time'], ['Customer service', 'From home, part time']])],
+    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', ''],
+    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
+    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
+    shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
+    help: () => ['Help', 'Search the help pages, or call 5550 0142.', rows([['Asked most', 'Where is my order?'], ['Then', 'How do I send something back?']])],
+  };
+  const RANGE = { chairs: 'Office chairs', desks: 'Desks and tables', storage: 'Storage', lamps: 'Lamps', monitors: 'Monitors', keyboards: 'Keyboards and mice', headsets: 'Headsets', printers: 'Printers', paper: 'Copy paper', ink: 'Ink and toner', pens: 'Pens and markers', notebooks: 'Notebooks', coffee: 'Coffee and mugs', cleaning: 'Cleaning', products: 'All products' };
+  const page = (id) => (PAGES[id] ? PAGES[id]() : RANGE[id] ? [RANGE[id], 'Delivered in two days.', goods()] : null);
+  const link = (id, text) => `<a href="#${id}">${text}</a>`;
+  const mark = '<svg aria-hidden="true"><use href="#g-mark"/></svg>';
+  const regionText = () => `${REGIONS[region][0]}, ${REGIONS[region][1]}`;
+  const LEGAL = [['terms', 'Terms'], ['privacy', 'Privacy'], ['accessibility', 'Accessibility']];
+  /** The small print. It is the same on every page, and cookie choices can always be opened again from here. */
+  const legal = ({ regions = false, list = LEGAL } = {}) => `<div class="legal"><span>© 2026 Northline Office Supplies</span><ul>${list.map(([id, t]) => `<li>${link(id, t)}</li>`).join('')}<li><button type="button" class="linkish" data-ui-dialog="cookies">Cookie settings</button></li></ul>${regions ? `<button type="button" class="linkish last" data-ui-menu="regions" data-ui-align="end" aria-label="Region and currency: ${regionText()}"><i data-ui-icon="globe sm"></i><span style="margin:0 4px 0 6px" data-region>${regionText()}</span><i data-ui-icon="chevron-down sm"></i></button>` : ''}</div>`;
+  /** One page of the shop: a link in the footer opens its page above, and the footer stays the same. */
+  function site(root, { home, name, routed = false, after = () => {} }) {
+    const main = $('main, .main', root); let here = '';
+    const draw = (id, focus) => {
+      const p = page(id); here = p ? id : '';
+      main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
+      $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      after(here); if (focus) { if (routed) scrollTo(0, 0); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
+    };
+    if (routed) addEventListener('hashchange', () => draw(location.hash.slice(1), true));
+    root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || routed) return; e.preventDefault(); draw(a.hash.slice(1), true); });
+    draw(routed ? location.hash.slice(1) : '');
+    return { redraw: () => draw(here) };
+  }
+  const sites = [];
+  /* Cookie choices: the saved ones are shown when the dialog opens again. Closing without saving changes nothing. */
+  const chosen = { stats: false, ads: false };
+  document.addEventListener('ui:open', (e) => { if (e.target.id === 'cookies') Object.keys(chosen).forEach((k) => { $(`#ck-${k}`).checked = chosen[k]; }); });
+  addEventListener('DOMContentLoaded', () => {
+    $('#cookies').addEventListener('close', (e) => { if (e.target.returnValue !== 'save') return; Object.keys(chosen).forEach((k) => { chosen[k] = $(`#ck-${k}`).checked; }); ui.toast('Cookie choices saved', { kind: 'good' }); });
+    $('#regions')?.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; region = Number(b.dataset.r); $$('#regions [data-r]').forEach((x) => x.setAttribute('aria-checked', x === b)); $$('[data-region]').forEach((x) => { x.textContent = regionText(); x.parentElement.setAttribute('aria-label', `Region and currency: ${regionText()}`); }); sites.forEach((s) => s.redraw()); ui.toast(`Prices are now in ${REGIONS[region][1]}`); });
+  });
+
+  /* ---- This option ---- */
+  // id, question, the short answer, one line, then what the opened answer says. The facts come from the same settings as the checkout.
+  const FACTS = [
+    ['delivery', 'Delivery', '$9, free over $150', 'Arrives Wed 30 Dec', 'Free for this chair', 'It costs $189, and orders over $150 travel for free. Order by 4 pm today and it leaves today.', [['Parcels', '$9, free over $150'], ['Carried to the room', '$29 extra'], ['Arrives', 'Two days after you order']], 'All delivery costs and times'],
+    ['returns', 'Returns', '30 days, free', 'Also when put together', 'You can send this chair back until 29 January', 'That is 30 days after it arrives. Leave it as it is: we pick it up, already put together, for free.', [['Pick-up', 'Free, on a day you choose'], ['Your money', 'Back within 5 working days'], ['Not possible for', 'Opened ink and toner']], 'The full returns policy'],
+    ['track', 'Where is my order?', 'Look it up', 'With the order number', 'Look up an order', 'The number is in the email we sent when you ordered.', null, 'Sign in to see all orders'],
+    ['invoice', 'Paying', 'Card or invoice', 'Companies: 30 days', 'Pay by card now, or by invoice in 30 days', 'Invoices are for companies. Ask once, we answer within one working day, and it applies to every order.', [['Cards', 'No extra cost'], ['Invoice', 'Up to $2,000 to start with']], 'How paying by invoice works'],
+    ['contact', 'Talk to us', '5550 0142', 'Until 4 pm today', 'Call, or write and get an answer tomorrow', 'A person answers the phone, usually within a minute.', [['Phone', '<a href="tel:55500142">5550 0142</a>'], ['Email', '<a href="mailto:help@northline.example">help@northline.example</a>'], ['Working days', '8 am to 6 pm']], 'Showroom and all contacts'],
+  ];
+  const RULES = { delivery: ['Free from $150', 'Below that it costs $9. Order by 4 pm and it leaves the same day.'], returns: ['Send anything back within 30 days', 'The 30 days start when it arrives. We pick up furniture for free, also when it is put together.'] };
+  const ORDERS = { 4182: ['Arrives Wednesday 30 December', 'Standing desk, 140 cm. It left Westbridge this morning.'], 4190: ['Arrives Monday 4 January', 'Copy paper, 5 reams. We are packing it.'] };
+  let open = { closed: '', 'order-found': 'track', 'order-not-found': 'track' }[ui.state] ?? 'returns';
+  $('#facts').innerHTML = `<h2 class="ui-sr">Quick answers</h2>${FACTS.map(([id, q, a, sub, title, text, facts, full]) => `<button type="button" class="fact" aria-expanded="${id === open}" aria-controls="a-${id}" data-id="${id}"><small>${q}<i data-ui-icon="chevron-down sm"></i></small><b>${a}</b><span>${sub}</span></button>
+    <section class="answer" id="a-${id}" aria-label="${q}"${id === open ? '' : ' hidden'}><div><h3>${title}</h3><p>${text}</p>${facts ? '' : '<form class="find" novalidate><div class="ui-field"><label class="ui-label" for="no">Order number</label><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" aria-describedby="found"></div><button class="ui-btn ui-btn--lg">Find it</button></form><div id="found" role="status"></div>'}<p class="full"><a href="#${id}">${full}</a></p></div>${facts ? rows(facts) : ''}</section>`).join('')}`;
+  $('#legal').innerHTML = legal();
+  /** One answer is open at a time. The row of facts never moves, so another press goes where the eye is. */
+  function show(id) { open = id; $$('.fact').forEach((b) => b.setAttribute('aria-expanded', b.dataset.id === id)); $$('.answer').forEach((a) => { a.hidden = a.id !== `a-${id}`; }); }
+  $('#facts').addEventListener('click', (e) => {
+    const b = e.target.closest('.fact'); if (!b) return; const top = b.getBoundingClientRect().top;
+    show(open === b.dataset.id ? '' : b.dataset.id);
+    scrollBy(0, b.getBoundingClientRect().top - top); // on a phone the answer above closes: keep the pressed row under the finger
+    if (open) document.getElementById(`a-${open}`).scrollIntoView({ block: 'nearest' });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && e.target.closest?.('.facts')) { const b = $(`.fact[data-id="${open}"]`); show(''); b.focus(); } });
+  function find(no) {
+    const input = $('#no'), clean = no.replace(/\D/g, ''), hit = ORDERS[clean];
+    input.toggleAttribute('aria-invalid', false); if (!hit) input.setAttribute('aria-invalid', 'true');
+    $('#found').innerHTML = hit ? `<p><b class="ui-strong">${hit[0]}</b></p><p class="ui-muted">${hit[1]}</p>` : `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${clean ? `There is no order ${clean}. Check the number in your email, or call 5550 0142.` : 'Type the order number, such as 4182'}</span></p>`;
+  }
+  $('.find').addEventListener('submit', (e) => { e.preventDefault(); find($('#no').value); if ($('#no').getAttribute('aria-invalid')) $('#no').focus(); });
+  addEventListener('DOMContentLoaded', () => {
+    if (ui.state === 'order-found') { $('#no').value = '4182'; find('4182'); } if (ui.state === 'order-not-found') { $('#no').value = '4812'; find('4812'); }
+    sites.push(site($('#one'), { home: () => `<h2 tabindex="-1">Goes well with the mesh office chair</h2>${goods()}`, name: 'the chair', routed: true, after: (id) => { if (id) show(''); Object.entries(RULES).forEach(([k, rule]) => { const f = FACTS.find((x) => x[0] === k), box = document.getElementById(`a-${k}`); $('h3', box).textContent = id ? rule[0] : f[4]; $('p', box).textContent = id ? rule[1] : f[5]; }); } }));
+  });
+})();
+</script>
+</body>
+</html>

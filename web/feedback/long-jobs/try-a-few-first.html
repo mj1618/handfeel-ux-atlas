@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test run first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { width: min(860px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .top { padding: var(--sp-5); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; text-wrap: balance; } .top p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; font-variant-numeric: tabular-nums; }
+  .top .ui-progress { margin: var(--sp-4) 0 var(--sp-2); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } .ok { color: var(--good); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); } .two[hidden] { display: none; }
+  .list { margin: 0; padding: var(--sp-2) 0; list-style: none; border-right: 1px solid var(--line); min-width: 0; }
+  .list button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; min-height: 48px; padding: 5px var(--sp-4) 5px var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button[aria-current="true"] { background: var(--wash-accent); } .list button:focus-visible { outline-offset: -2px; } .list button:disabled { cursor: default; background: none; }
+  .list .mk { display: grid; place-items: center; color: var(--text-muted); } .list .is-warn { color: var(--warn); } .list small.is-warn { font-weight: var(--fw-medium); }
+  .view { min-width: 0; padding: var(--sp-5); background: var(--bg); border-radius: 0; }
+  .letter { padding: var(--sp-4); } .letter dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); margin: 0 0 var(--sp-3); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .letter dt { color: var(--text-muted); } .letter dd { margin: 0; overflow-wrap: anywhere; } .letter p { margin: 0 0 var(--sp-3); white-space: pre-line; } .letter .sum { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); } .letter mark { background: color-mix(in oklab, var(--warn) 22%, var(--surface)); color: inherit; font-weight: inherit; text-decoration: none; border: 0; box-shadow: none; padding: 1px 3px; border-radius: 3px; }
+  .view .hint { margin: 0 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .view .hint.is-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .foot { padding-left: var(--sp-5); padding-right: var(--sp-5); position: sticky; bottom: 0; z-index: 2; flex-wrap: wrap; justify-content: space-between; } .foot[hidden] { display: none; } .foot p { flex: 1 1 200px; margin: 0; font-size: var(--fs-13); color: var(--text-muted); text-wrap: pretty; } .foot > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .phone-nav { display: flex; justify-content: space-between; gap: var(--sp-2); width: 100%; }
+  @media (max-width: 719px) { .wrap { padding: var(--sp-3) var(--sp-2) var(--sp-6); } .top { padding: var(--sp-4); } .foot { padding-left: var(--sp-4); padding-right: var(--sp-4); } .two { grid-template-columns: minmax(0, 1fr); } .list { border: 0; } .list button { padding: 5px var(--sp-4); min-height: 56px; } .two > .view { display: none; } .list button[aria-current="true"] { background: none; } .foot > div { width: 100%; } .foot > div .ui-btn { flex: 1 1 auto; } #sheet .view { padding: var(--sp-3); border-radius: var(--r-md); } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="ui-card" aria-labelledby="t"><div class="top" id="top"></div>
+  <div class="two" id="two" hidden><ul class="list" id="list" aria-label="The test invoices"></ul><div class="view" id="view" role="region" aria-label="What the customer got" aria-live="polite"></div></div>
+  <div class="ui-card__foot foot" id="foot" hidden><p id="say"></p><div><button class="ui-btn" type="button" id="edit" data-ui-dialog="change">Change the email</button><button class="ui-btn ui-btn--primary" type="button" id="rest"></button></div></div></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="change" aria-labelledby="ch-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ch-t">Change the email</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="4"></textarea></div><fieldset class="ui-choices" style="margin:0"><legend>When a customer has no first name, write</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="none" checked><span>“Hi ,”</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="hello"><span>“Hello,”</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="company"><span>“Hi” and the company name</span></label></fieldset><p class="ui-small ui-muted" style="margin:0">The invoices already sent stay as they are.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save and test 10 others</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="view" id="view2"></div></div><div class="ui-dialog__foot"><div class="phone-nav"><button class="ui-btn" type="button" data-step="-1"><i data-ui-icon="chevron-left sm"></i>Before</button><button class="ui-btn" type="button" data-step="1">Next<i data-ui-icon="chevron-right sm"></i></button></div></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, num = (n) => Math.floor(n).toLocaleString('en-AU');
+const TOTAL = 1250, REAL = 4, FAST = 8;
+/* Ten that differ, not the first ten: this is where a mistake shows */
+const C = (name, first, mail, inv, amt, why, cur = 'AUD') => ({ name, first, mail, inv, amt, why, cur });
+const ROUNDS = [[
+  C('Acacia Aged Care', 'Helen', 'accounts@acaciacare.example', 3002, 6120, 'Largest amount'), C('Corner Street Cafe', '', 'hello@cornerstreet.example', 3518, 188.2, 'No first name'), C('Anh Tran', 'Anh', 'anh.tran@mailbox.example', 3005, 59.9, 'Smallest amount'),
+  C('Lakeside Property Management and Maintenance Services', 'Dana', 'payables@lakesidepm.example', 3187, 4290, 'Longest name'), C('Portland Paper Supply', 'Curtis', 'curtis@portlandpaper.example', 3871, 1480, 'US dollars', 'USD'), C('Bellbird Primary School', 'Joanne', 'office@bellbird.example', 3391, 1920, 'No GST'),
+  C('Harbour Bakery', 'Matteo', 'orders@harbourbakery.example', 3046, 420, 'Typical'), C('Marlow Physiotherapy', 'Sarah', 'sarah@marlowphysio.example', 3905, 845, 'Has a discount'), C('Adeyemi Plumbing', 'Tunde', 'tunde@adeyemi.example', 3003, 905.5, 'New customer'), C('Bayside Printing', 'Mia', 'mia@baysideprinting.example', 3008, 412.35, 'Two email addresses')], [
+  C('Westfield Tyres and Auto', '', 'office@westfieldtyres.example', 4021, 1315.6, 'No first name'), C('Alder and Finch Architects', 'Rupert', 'studio@alderfinch.example', 3004, 3380, 'Large amount'), C('Greenway Cleaning', '', 'accounts@greenway.example', 3260, 560, 'No first name'), C('Tom Lindqvist', 'Tom', 'tom.l@mailbox.example', 3777, 64, 'Small amount'), C('Seattle Sign Company', 'Renee', 'renee@seattlesign.example', 3910, 2210, 'US dollars', 'USD'),
+  C('Ashgrove Tennis Club', 'Col', 'treasurer@ashgrove.example', 3006, 740, 'No GST'), C('Abbott Street Florist', 'Lena', 'lena@abbottflorist.example', 3001, 148, 'Typical'), C('Baxter Removals', 'Ian', 'ian@baxter.example', 3007, 1265, 'Has a discount'), C('Okafor and Daughters', 'Ngozi', 'ngozi@okafor.example', 3402, 310, 'New customer'), C('Northside Dental', 'Farah', 'farah@northsidedental.example', 3112, 2150.75, 'Two email addresses')]];
+let mode = 'checking', round = 0, sel = 1, n = 0, arrived = 10, text = 'Here is your invoice for December. Please pay by 14 January.\nThank you for your business.', gap = ['none'], quarter = 0;
+const list = () => ROUNDS[round] ?? [], bad = (c) => !c.first && (gap[round] ?? 'none') === 'none', count = () => (round + 1) * 10;
+const hi = (c) => c.first ? `Hi ${esc(c.first)},` : { none: '<mark>Hi ,</mark>', hello: 'Hello,', company: `Hi ${esc(c.name)},` }[gap[round] ?? 'none'];
+const left = () => { const s = (TOTAL - n) / REAL; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+const texts = [];
+
+function letter(c, i) { return `${bad(c) ? '<p class="hint is-warn">There is no first name, so the greeting is empty.</p>' : `<p class="hint">What ${esc(c.first || c.name)} got</p>`}<div class="ui-card letter"><dl><dt>To</dt><dd>${esc(c.mail)}</dd><dt>Subject</dt><dd>Your December invoice from Pell and Rowe</dd></dl><p>${hi(c)}</p><p>${esc(texts[round])}</p><div class="sum"><span>INV-${c.inv}.pdf</span><b class="ui-num">${c.cur === 'USD' ? 'US' : ''}${ui.money(c.amt)}</b></div></div>`; }
+function pick(i, sheet) {
+  sel = i; $$('#list button').forEach((b, k) => b.setAttribute('aria-current', String(k === i))); const c = list()[i]; $('#view').innerHTML = letter(c, i);
+  $('#view2').innerHTML = letter(c, i); $('#sh-t').textContent = c.name; $$('[data-step]').forEach((b) => { b.disabled = !list()[i + +b.dataset.step]; });
+  if (sheet && matchMedia('(max-width: 719px)').matches && !$('#sheet').open) ui.open('sheet', $$('#list button')[i]);
+}
+function rows() { $('#list').innerHTML = list().map((c, i) => { const here = i < arrived, warn = here && bad(c); return `<li><button type="button" ${here ? '' : 'disabled'}><span class="mk ${warn ? 'is-warn' : ''}">${here ? ui.icon(warn ? 'alert' : 'check') : '<span class="ui-spinner" aria-hidden="true"></span>'}</span><span class="ui-two"><span>${esc(c.name)}</span><small class="${warn ? 'is-warn' : ''}">${here ? (warn ? 'Greeting is empty' : c.why) : 'Sending'}</small></span><span class="ui-num ui-small">${c.cur === 'USD' ? 'US' : ''}${ui.money(c.amt)}</span></button></li>`; }).join(''); }
+function drawTop() {
+  const B = (t, d, kind = '') => `<button class="ui-btn ${kind}" type="button" data-do="${d}">${t}</button>`, rest = TOTAL - n, wrong = list().filter(bad).length;
+  $('#top').innerHTML = {
+    start: `<h1 id="t" tabindex="-1">Send the December invoices</h1><p>1,250 customers. Send 10 first, see what they got, then send the rest. We pick 10 that differ: the largest, the smallest, a long name, US dollars.</p><div class="acts">${B('Send 10 first', 'try', 'ui-btn--primary')}${B('Send all 1,250', 'all')}</div>`,
+    trying: `<h1 id="t" tabindex="-1">Sending ${round ? '10 others' : '10 first'}</h1><p>The other ${num(TOTAL - count())} wait for your yes.</p>`,
+    checking: `<h1 id="t" tabindex="-1">${count()} of 1,250 sent. Do they look right?</h1><p>${wrong ? `${wrong} of these 10 ${wrong === 1 ? 'has' : 'have'} a problem. ` : 'We found no problem in these 10. '}The other ${num(TOTAL - count())} have not been sent.</p>`,
+    sending: `<div class="ui-spread"><h1 id="t" tabindex="-1">${count() ? `Sending the other ${num(TOTAL - count())}` : "Sending 1,250 invoices"}</h1>${B('Stop', 'stop')}</div><progress class="ui-progress ui-progress--thick" max="${TOTAL}" value="${n}" aria-labelledby="t"></progress><p class="ui-spread"><span id="n">${num(n)} of 1,250 sent</span><span id="left">${left()}</span></p>`,
+    stopped: `<h1 id="t" tabindex="-1">Stopped at ${num(n)} of 1,250</h1><p>The other ${num(rest)} have not been sent.</p><div class="acts">${B(`Send the other ${num(rest)}`, 'go', 'ui-btn--primary')}</div>`,
+    done: `<h1 id="t" tabindex="-1"><span class="ok" style="display:inline-flex;vertical-align:-4px;margin-right:8px">${ui.icon('check-circle')}</span>All 1,250 invoices sent</h1><p>Finished at 2:44 pm.</p><div class="acts"><a class="ui-btn" href="#sent">See the sent invoices</a></div>` }[mode];
+}
+function show(next, move) {
+  mode = next; drawTop(); const test = ['trying', 'checking'].includes(mode); $('#two').hidden = !test; $('#foot').hidden = mode !== 'checking'; quarter = Math.floor(n / TOTAL * 4);
+  if (test) { rows(); if (mode === 'checking') { const first = list().findIndex(bad); pick(first < 0 ? 0 : first); } else $('#view').innerHTML = '<p class="hint">The first email shows here in a moment.</p>'; }
+  const wrong = list().some(bad); $('#rest').textContent = `Send the other ${num(TOTAL - count())}`; $('#rest').classList.toggle('ui-btn--primary', !wrong); $('#edit').classList.toggle('ui-btn--primary', wrong);
+  $('#say').textContent = wrong ? 'Change the email, or send the rest as it is.' : 'Nothing goes out until you press Send.';
+  if (move) $('#t').focus({ preventScroll: true });
+}
+function test() { arrived = 0; texts[round] = text; show('trying', true); const go = setInterval(() => { if (hf.paused) return; arrived += 1; rows(); if (arrived === 10) { clearInterval(go); show('checking', true); ui.say(`10 sent. ${list().filter(bad).length} with a problem.`); } }, 260); }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick($$('#list button').indexOf(b), true); });
+$('#list').addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key], to = step && $$('#list button')[sel + step]; if (to && !to.disabled) { e.preventDefault(); pick(sel + step); to.focus(); } });
+$$('[data-step]').forEach((b) => { b.onclick = () => { pick(sel + +b.dataset.step); if (b.disabled) $(`[data-step="${-b.dataset.step}"]`).focus(); }; });
+$('#top').addEventListener('click', (e) => { const what = e.target.closest('[data-do]')?.dataset.do; if (what === 'try') test(); if (what === 'all') { round = -1; n = 0; show('sending', true); } if (what === 'stop') show('stopped', true); if (what === 'go') show('sending', true); });
+$('#rest').onclick = () => { n = count(); show('sending', true); };
+$('#change').addEventListener('ui:open', () => { $('#msg').value = text; $(`[name="g"][value="${gap[round] ?? 'none'}"]`).checked = true; });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); text = $('#msg').value.trim() || text; const g = $('[name="g"]:checked').value; ui.close('change'); if (round >= ROUNDS.length - 1) ROUNDS.push(ROUNDS[0].map((c, i) => ({ ...c, inv: 4100 + i, name: ['Rosewood Accounting', 'Sunrise Early Learning Centre', 'Hilltop Vet Clinic', 'Mei-Lin Chua', 'Oakland Office Chairs', 'St Brigid Parish School', 'Fernhill Nursery', 'Kestrel Security', 'Daniel Achterberg', 'Quayside Framing'][i], mail: `accounts@customer${i + 1}.example` }))); round += 1; gap[round] = g; test(); });
+let then = performance.now();
+setInterval(() => { const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at; if (hf.paused || mode !== 'sending') return; n = Math.min(TOTAL, n + dt * REAL * FAST); if (n >= TOTAL) { show('done', $('#top').contains(document.activeElement)); ui.say('All 1,250 invoices sent'); return; } $('#n').textContent = `${num(n)} of 1,250 sent`; $('#top progress').value = n; if ($('#left').textContent !== left()) $('#left').textContent = left(); const q = Math.floor(n / TOTAL * 4); if (q > quarter) { quarter = q; ui.say(`${num(n)} of 1,250 sent`); } }, 200);
+texts[0] = text;
+if (ui.state === 'second-test') { round = 1; gap[1] = 'company'; texts[1] = text; }
+if (ui.state === 'sending') n = 340; if (ui.state === 'done') n = TOTAL;
+if (ui.state === 'trying') { test(); } else show({ start: 'start', sending: 'sending', done: 'done' }[ui.state] ?? 'checking');
+</script>
+</body>
+</html>
