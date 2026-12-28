@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toasts on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .top { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/21px var(--font-ui); --under: 104px; }
+  .top [hidden] { display: none !important; }
+  .top button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .top button:focus-visible, .top input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .top-bar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 44px; padding: 14px 28px 0; font-size: 15px; font-weight: 650; pointer-events: none; }
+  .top-app { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr 60px 44px; padding-top: 48px; background: var(--bg); }
+  .top-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; } .top-head h1 { margin: 0; font-size: 28px; line-height: 34px; }
+  .top .top-all { height: 44px; padding: 0 16px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .top-find { padding: 6px 16px 10px; } .top-find input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; } .top-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .top-list { margin: 0; padding: 0 16px 90px; overflow-y: auto; list-style: none; scrollbar-width: none; }
+  .top-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 72px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .top-list b { display: block; font-weight: 600; overflow-wrap: anywhere; } .top-list small { display: block; font-size: 14px; line-height: 19px; color: var(--text-muted); } .top-list .is-bad { color: var(--bad); font-weight: 600; }
+  .top .top-send { min-width: 84px; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); font-weight: 600; } .top-state { min-width: 84px; text-align: center; font-size: 15px; font-weight: 600; color: var(--good); } .top-state.is-wait { color: var(--text-muted); }
+  .top-list li.is-here { animation: top-here 1.6s; } @keyframes top-here { 0%, 60% { background: color-mix(in srgb, var(--accent) 16%, transparent); } }
+  .top-none { padding: 70px 20px; text-align: center; color: var(--text-muted); } .top-none b { display: block; margin-bottom: 4px; font-size: 19px; line-height: 26px; color: var(--text); }
+  .top-tabs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); background: var(--surface); } .top-tabs button { font-size: 14px; font-weight: 600; color: var(--text-muted); } .top-tabs button svg { display: block; margin: 0 auto 1px; } .top-tabs [aria-selected=true] { color: var(--accent); }
+  .top .top-home { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 44px; touch-action: none; } .top-home i { display: block; width: 136px; height: 5px; margin: 24px auto 0; border-radius: 3px; background: var(--text); }
+  .top-under { background: var(--surface); }
+
+  /* One message for the whole app. It rides on whatever is at the bottom now: the tabs, or the keyboard. */
+  .top-toast { position: absolute; z-index: 4; left: 10px; right: 10px; bottom: calc(var(--under) + 10px); display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 16px; border-radius: 16px; background: var(--text); color: var(--bg); touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: bottom var(--dur-2) var(--ease-out); overflow: hidden; }
+  .top-toast b { display: block; font-weight: 600; } .top-toast small { display: block; font-size: 14px; line-height: 18px; opacity: .85; } .top-toast .top-do { min-width: 64px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 16%, transparent); font-weight: 650; } .top .top-toast button:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
+  .top-toast > i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--bg); transition: width .3s linear; }
+  .top-ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .top-ic.is-spin { animation: top-spin 1s linear infinite; } @keyframes top-spin { to { transform: rotate(360deg); } }
+
+  .top-keys { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 278px; padding: 8px 4px 44px; background: var(--surface-2); display: grid; grid-template-rows: repeat(4, 1fr); gap: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .top-keys div { display: flex; justify-content: center; gap: 6px; } .top-keys span { flex: 0 1 33px; display: grid; place-items: center; border-radius: 6px; background: var(--surface); font-size: 21px; cursor: pointer; } .top-keys .is-wide { flex: 1; font-size: 16px; }
+
+  /* Outside the app the same result comes from the system, at the top. */
+  .top-out { position: absolute; inset: 0; padding: 90px 26px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); } .top-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 18px; }
+  .top-icons > * { position: relative; display: block; text-align: center; font-size: 13px; line-height: 17px; } .top-icons > * > i { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 5px; border-radius: 15px; background: color-mix(in srgb, var(--accent) 30%, var(--surface)); font-style: normal; } .top-icons button > i { background: var(--accent); color: var(--on-accent); }
+  .top-dot { position: absolute; top: -7px; right: 2px; min-width: 24px; height: 24px; border-radius: 12px; background: var(--bad); color: var(--bg); font-size: 14px; line-height: 24px; font-weight: 700; }
+  .top-note { position: absolute; z-index: 5; top: 44px; left: 10px; right: 10px; padding: 12px 14px 10px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); touch-action: none; }
+  .top .top-open { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 48px; text-align: left; } .top-open > i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--on-accent); } .top-open b, .top-open small { display: block; } .top-open small { font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .top .top-again { width: 100%; height: 44px; margin-top: 8px; border-radius: 12px; background: var(--surface-2); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .top-toast { transition: none; } .top-ic.is-spin { animation-duration: 6s; } }
+</style>
+<main class="top" id="top">
+  <div class="top-bar" aria-hidden="true">9:41</div>
+  <section class="top-app" id="top-app" aria-label="Receipts">
+    <header class="top-head"><h1 id="top-title"></h1><button type="button" class="top-all" id="top-all"></button></header>
+    <div class="top-find"><input id="top-find" type="search" placeholder="Find a receipt" aria-label="Find a receipt" inputmode="none" autocomplete="off" spellcheck="false"></div>
+    <ul class="top-list" id="top-list"></ul>
+    <div class="top-tabs" role="tablist" aria-label="Receipts"><button type="button" role="tab" id="top-t0"><svg class="top-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>To send</button><button type="button" role="tab" id="top-t1"><svg class="top-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>Sent</button></div>
+    <div class="top-under"></div>
+  </section>
+  <section class="top-out" id="top-out" aria-label="Home screen" hidden><div class="top-icons" id="top-icons"></div></section>
+  <div class="top-toast" id="top-toast" role="group" aria-label="Message" hidden></div>
+  <div class="top-keys" id="top-keys" aria-hidden="true" hidden></div>
+  <div class="top-note" id="top-note" role="group" aria-label="Notification from Receipts" hidden></div>
+  <button type="button" class="top-home" id="top-home" aria-label="Leave the app"><i></i></button>
+</main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('top-' + i), root = document.getElementById('top'), toast = $('toast'), note = $('note'), find = $('find');
+  const items = [['Taxi to the station', 24.5, '16 Dec'], ['Hotel Meridian, two nights with breakfast', 318, '15 Dec'], ['Team lunch', 86.2, '15 Dec'], ['Train ticket', 42, '14 Dec'], ['Printer paper', 19.9, '12 Dec'], ['Parking', 12, '11 Dec']].map(([name, sum, day], id) => ({ id, name, sum, day, s: 'new' }));
+  const money = (n) => '$' + n.toFixed(2), many = (n) => n === 1 ? '1 receipt' : `${n} receipts`;
+  const IC = { ok: '<path d="m4 13 5 5L20 6"/>', bad: '<path d="M12 6v8M12 18.500v.010"/><circle cx="12" cy="12" r="10"/>', busy: '<path d="M12 3a9 9 0 1 1-9 9"/>' };
+  const icon = (k) => `<svg class="top-ic${k === 'busy' ? ' is-spin' : ''}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  let tab = 0, out = false, batch = null, last = null, signal = false, badge = 0, held = false, changed = -1e9, clockId = 0;
+
+  function draw(here) {
+    const q = find.value.trim().toLowerCase(), hit = (v) => v.name.toLowerCase().includes(q);
+    const all = items.filter((v) => tab ? v.s === 'sent' && !v.fresh : v.s !== 'sent' || v.fresh), rows = all.filter(hit), open = items.filter((v) => v.s === 'new' || v.s === 'failed');
+    $('title').textContent = tab ? 'Sent' : 'Receipts'; $('all').hidden = !!tab || !!q || open.length < 2; $('all').textContent = `Send all ${open.length}`;
+    $('t0').setAttribute('aria-selected', !tab); $('t1').setAttribute('aria-selected', !!tab);
+    const list = $('list'), top = list.scrollTop; list.innerHTML = '';
+    if (!rows.length) list.innerHTML = q ? '<li class="top-none" style="display:block;border:0"><b>No receipt with that name</b>Clear the search to see all.</li>' : tab ? '<li class="top-none" style="display:block;border:0"><b>Nothing sent yet</b>What you send to Laura is listed here.</li>' : '<li class="top-none" style="display:block;border:0"><b>All receipts are sent</b>New ones appear here.</li>';
+    rows.forEach((v) => {
+      const li = document.createElement('li'); li.innerHTML = '<div><b></b><small></small></div>'; if (here === v) { li.className = 'is-here'; }
+      li.querySelector('b').textContent = v.name; const s = li.querySelector('small'); s.textContent = v.s === 'failed' ? 'Not sent, no signal' : `${money(v.sum)}, ${v.day}`; if (v.s === 'failed') s.className = 'is-bad';
+      if (v.s === 'new' || v.s === 'failed' || tab) { const b = document.createElement('button'); b.type = 'button'; b.className = 'top-send'; b.dataset.id = v.id; b.textContent = tab ? 'Take back' : v.s === 'failed' ? 'Try again' : 'Send'; b.setAttribute('aria-label', `${b.textContent}: ${v.name}`); b.onclick = () => tab ? takeBack([v]) : send([v]); li.append(b); }
+      else li.insertAdjacentHTML('beforeend', `<span class="top-state${v.s === 'busy' ? ' is-wait' : ''}" tabindex="-1" data-id="${v.id}">${v.s === 'busy' ? 'Sending' : 'Sent'}</span>`);
+      list.append(li);
+    });
+    list.scrollTop = top; if (here) list.querySelector('.is-here')?.scrollIntoView({ block: 'nearest' });
+  }
+  /* The row that was pressed keeps its place, and the focus, until the tab changes, so the next row never slides under the thumb. */
+  function redraw(here) { const id = document.activeElement?.dataset?.id; draw(here); if (id && !hf.preview && !root.contains(document.activeElement)) ($('list').querySelector(`[data-id="${id}"]`) ?? $('list').querySelector('button') ?? $('t0')).focus({ preventScroll: true }); }
+
+  function send(list) {
+    list = list.filter((v) => v.s === 'new' || v.s === 'failed'); if (!list.length) return;
+    if (!batch) { batch = { list: [], done: 0, bad: 0 }; setTimeout(work, 0); }
+    batch.list.push(...list); list.forEach((v) => { v.s = 'busy'; v.fresh = true; }); redraw(); tell();
+  }
+  function work() {
+    const b = batch, v = b?.list.find((x) => x.s === 'busy');
+    if (!b) return; if (!v) return finish();
+    b.t = setTimeout(function step() {
+      if (hf.paused) { b.t = setTimeout(step, 300); return; }
+      if (v.id === 1 && !signal) { signal = true; v.s = 'failed'; b.bad++; } else { v.s = 'sent'; b.done++; } // the large hotel receipt fails once
+      if (!out) redraw(); if (b.list.some((x) => x.s === 'busy')) tell(); work();
+    }, 1500);
+  }
+  function finish() { last = batch; batch = null; if (out) { badge = last.bad; icons(); system(last); } else { if (!hf.preview) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(last.bad ? [30, 60, 30] : 15); tell(); } }
+  function halt() { const b = batch; clearTimeout(b.t); b.list.filter((v) => v.s === 'busy').forEach((v) => { v.s = 'new'; v.fresh = false; }); batch = null; last = null; redraw(); say('ok', b.done ? `Stopped. ${many(b.done)} sent` : 'Stopped. Nothing was sent', b.done ? 'The rest is still here' : '', null, 5000); }
+  function takeBack(list) { list.filter((v) => v.s === 'sent').forEach((v) => { v.s = 'new'; v.fresh = false; }); last = null; redraw(); say('ok', list.length === 1 ? `${list[0].name} is back` : `${many(list.length)} are back`, 'Laura no longer sees it'.replace('it', list.length === 1 ? 'it' : 'them'), null, 5000); }
+
+  function tell() {
+    if (batch) { const n = batch.list.length, i = batch.done + batch.bad + 1; return say('busy', n === 1 ? 'Sending' : `Sending ${Math.min(i, n)} of ${n}`, n === 1 ? batch.list[0].name : 'You can leave the app', n > 1 ? ['Stop', halt] : null, 0, n > 1 ? (i - 1) / n : null); }
+    const { done, bad, list } = last, sent = list.filter((v) => v.s === 'sent'), lost = list.filter((v) => v.s === 'failed');
+    if (bad) return say('bad', done ? `${done} sent, ${bad} not sent` : 'Not sent', `${lost.length === 1 ? lost[0].name : many(lost.length)}: no signal`, ['Try again', () => send(lost)], 0);
+    say('ok', done === 1 ? 'Sent to Laura' : `${many(done)} sent to Laura`, done === 1 ? sent[0].name : '', ['Undo', () => takeBack(sent)], 7000);
+  }
+  function say(kind, title, text, act, ms, part) {
+    const fresh = toast.hidden, focused = toast.contains(document.activeElement); clearInterval(clockId);
+    toast.innerHTML = `${icon(kind)}<div><b></b><small></small></div>${act ? '<button type="button" class="top-do"></button>' : '<span></span>'}${part == null ? '' : `<i style="width:${part * 100}%"></i>`}`;
+    toast.querySelector('b').textContent = title; const s = toast.querySelector('small'); s.textContent = text; s.hidden = !text;
+    const b = toast.querySelector('button'); if (b) { if (b.textContent !== act[0] || toast.dataset.act !== act[0]) changed = performance.now(); b.textContent = act[0]; b.onclick = () => { if (press - changed > 450) act[1](); }; if (focused) b.focus({ preventScroll: true }); } toast.dataset.act = act?.[0] ?? '';
+    toast.hidden = out; toast.dataset.kind = kind; if (part == null || !toast.dataset.told) hf.announce([title, text].filter(Boolean).join('. ')); toast.dataset.told = part == null ? '' : 1;
+    if (fresh && !out && !hf.reducedMotion) toast.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    if (ms) { let left = ms; clockId = setInterval(() => { if (!hf.paused && !held && !out && !toast.matches(':hover') && !toast.contains(document.activeElement)) left -= 100; if (left <= 0) close(); }, 100); }
+  }
+  function close() { clearInterval(clockId); if (toast.contains(document.activeElement)) $('t' + tab).focus({ preventScroll: true }); toast.hidden = true; }
+  let press = 0; addEventListener('pointerdown', () => { press = performance.now(); }, true); addEventListener('keydown', () => { press = performance.now(); }, true);
+
+  /* Thrown to the side it goes. While it works it only gives a little: a job cannot be thrown away by accident. */
+  let x0 = null, dx = 0, t0 = 0;
+  toast.addEventListener('pointerdown', (e) => { x0 = e.clientX; dx = 0; t0 = performance.now(); held = true; });
+  addEventListener('pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8 && !toast.hasPointerCapture(e.pointerId)) toast.setPointerCapture(e.pointerId); toast.style.transform = `translateX(${toast.dataset.kind === 'busy' ? Math.max(-24, Math.min(24, dx / 5)) : dx}px)`; });
+  const drop = (e) => {
+    if (x0 === null) return; const gone = e.type === 'pointerup' && toast.dataset.kind !== 'busy' && (Math.abs(dx) > 110 || (Math.abs(dx) > 40 && Math.abs(dx) / (performance.now() - t0) > .5)), from = toast.style.transform; x0 = null; held = false; toast.style.transform = '';
+    if (!hf.reducedMotion && dx) toast.animate([{ transform: from }, { transform: gone ? `translateX(${Math.sign(dx) * 420}px)` : 'none' }], { duration: 160, easing: 'ease-out' }).onfinish = () => { if (gone) close(); }; else if (gone) close();
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  toast.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  /* ---- Outside the app ---- */
+  function icons() {
+    const names = ['Phone', 'Mail', 'Camera', 'Maps', 'Notes', 'Music', 'Weather'];
+    $('icons').innerHTML = names.map((n) => `<div><i aria-hidden="true"></i>${n}</div>`).join('') + `<button type="button" id="top-into" aria-label="Receipts${badge ? `, ${badge} not sent` : ''}"><i><svg class="top-ic" style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i>Receipts${badge ? `<span class="top-dot">${badge}</span>` : ''}</button>`;
+    $('into').onclick = () => enter();
+  }
+  let noteId = 0;
+  function system(b) {
+    const lost = b.list.filter((v) => v.s === 'failed'), title = lost.length ? (b.done ? `${b.done} sent, ${lost.length} not sent` : 'Receipt not sent') : `${many(b.done)} sent to Laura`, text = lost.length ? `${lost[0].name}: no signal` : 'Tap to see them';
+    note.innerHTML = `<button type="button" class="top-open"><i><svg class="top-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg></i><span><b></b><small></small></span></button>${lost.length ? '<button type="button" class="top-again">Try again</button>' : ''}`;
+    note.querySelector('b').textContent = title; note.querySelector('small').textContent = text; note.hidden = false; hf.announce(`Receipts. ${title}. ${text}`);
+    note.querySelector('.top-open').onclick = () => { if (Math.abs(dy) < 8) enter(lost[0], lost.length ? 0 : 1); }; const again = note.querySelector('.top-again'); if (again) again.onclick = () => { note.hidden = true; badge = 0; icons(); send(lost); };
+    if (!hf.reducedMotion) note.animate([{ transform: 'translateY(-120%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    let left = 9000; clearInterval(noteId); noteId = setInterval(() => { if (!hf.paused && !note.contains(document.activeElement)) left -= 100; if (left <= 0) { clearInterval(noteId); note.hidden = true; } }, 100);
+  }
+  let y0 = null, dy = 0; note.addEventListener('pointerdown', (e) => { y0 = e.clientY; dy = 0; }); addEventListener('pointermove', (e) => { if (y0 !== null) { dy = Math.min(0, e.clientY - y0); note.style.transform = `translateY(${dy}px)`; } }); ['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, (e) => { if (y0 === null) return; y0 = null; note.style.transform = ''; if (t === 'pointerup' && dy < -30) note.hidden = true; }));
+  function leave() { if (out) return; out = true; keys(false); $('app').hidden = true; $('out').hidden = false; $('home').hidden = true; toast.hidden = true; icons(); $('into').focus({ preventScroll: true }); }
+  function enter(v, t) {
+    out = false; badge = 0; note.hidden = true; $('app').hidden = false; $('out').hidden = true; $('home').hidden = false; if (t !== undefined) go(t, v); else draw();
+    if (batch || last?.bad && last.list.some((x) => x.s === 'failed')) tell(); else toast.hidden = true; if (!hf.preview) $('t' + tab).focus({ preventScroll: true });
+  }
+  let hy = null; $('home').addEventListener('pointerdown', (e) => { hy = e.clientY; $('home').setPointerCapture(e.pointerId); }); $('home').addEventListener('pointerup', (e) => { if (hy !== null && hy - e.clientY > 30) leave(); hy = null; }); $('home').onclick = leave;
+
+  function go(t, here) { tab = t; items.forEach((v) => { if (v.s === 'sent') v.fresh = false; }); find.value = ''; draw(here); }
+  $('t0').onclick = () => go(0); $('t1').onclick = () => go(1); $('all').onclick = () => send(items);
+  document.querySelector('.top-tabs').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { go(+(e.key === 'ArrowRight')); $('t' + tab).focus(); } });
+
+  function keys(on) { $('keys').hidden = !on; root.style.setProperty('--under', on ? '278px' : '104px'); }
+  $('keys').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm⌫'].map((r) => `<div>${[...r].map((c) => `<span data-k="${c}">${c}</span>`).join('')}</div>`).join('') + '<div><span class="is-wide" data-k=" ">space</span><span class="is-wide" data-k="ok">Done</span></div>';
+  $('keys').addEventListener('pointerdown', (e) => { e.preventDefault(); const k = e.target.dataset.k; if (!k) return; if (k === 'ok') return find.blur(); find.value = k === '⌫' ? find.value.slice(0, -1) : find.value + k; draw(); });
+  $('keys').addEventListener('mousedown', (e) => e.preventDefault());
+  find.addEventListener('focus', () => keys(true)); find.addEventListener('blur', () => keys(false)); find.addEventListener('input', () => draw());
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (document.activeElement === find) find.blur(); else if (!note.hidden) note.hidden = true; else if (!toast.hidden && !batch) close(); });
+
+  draw();
+  if (hf.preview) { items[3].s = 'sent'; items[3].fresh = true; last = { list: [items[3]], done: 1, bad: 0 }; draw(); tell(); clearInterval(clockId); let k = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused || batch) return; k++ % 2 ? (items.forEach((v) => { v.s = 'new'; v.fresh = false; }), signal = k % 4 === 0, last = null, draw(), send(items.slice(0, 3))) : send([items[4]]); }, 4200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

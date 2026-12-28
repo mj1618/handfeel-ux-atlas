@@ -1,6 +1,6 @@
 # handfeel-ui-library
 
-> The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. 215 types, 1362 options. 289 components for other devices and special jobs have a list of their own.
+> The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. 215 types, 1362 options. 290 components for other devices and special jobs have a list of their own.
 
 Find the type for the job below and open its page. It is short: decision lines, a comparison, a paragraph and a picture for each option, pitfalls, and test results once a type has been tested. Choose there, then open the page of that one option: it has the full behaviour, to build in your own stack. The choice is yours.
 
@@ -5521,6 +5521,39 @@ Avoid it when:
 Accessibility: Both layers are a combobox with a listbox and aria-activedescendant. Rows are named with their type, state and shortcut in words. Groups have names. The panel is a modal dialog named after the item: Tab stays inside it and closing it returns focus to the search field. Result counts, toasts, captured hotkeys and conflicts are announced politely. Undo has a button and Cmd/Ctrl+Z. Reduced motion removes the slides and fades. Known gaps: Alt+letter shortcuts can clash with a screen reader's or browser's own keys, the hints shown while Alt is held are visual only, and Undo disappears after 10 seconds unless its button has focus.
 
 Native: macOS: a non-activating NSPanel with a SwiftUI List and a focused TextField, with onKeyPress for navigation. Web: a combobox with aria-activedescendant for each layer. Windows: WinUI AutoSuggestBox plus MenuFlyout. Keep the action model as data (title, section, shortcut, style, children) so palette, menus and shortcuts share one source, and match Alt shortcuts by key position because Option+letter types symbols on a Mac.
+
+Not user-tested yet.
+
+---
+
+## Toasts on a phone (toasts-on-phone)
+
+One bar above the tabs or the keyboard says what happened. Leave the app, and the system tells you instead.
+
+The bar rides on whatever is at the bottom now: the tab bar, or the keyboard while you type. The same bar goes from sending, with a count, to the result with Undo or Try again. A swipe to the side closes it, but not while it is working. If the app is closed when the job ends, the result comes as a system notification with the same button, and tapping it opens the receipt it is about.
+
+- Path: components/phone/toasts-on-phone
+- Usefulness: 80 of 100
+- Tier: everyday. Level: pattern
+- Form factors: phone. Category: feedback-status. Domains: finance, productivity. Styles: material, minimal. Input: tap, swipe, type, keyboard.
+- Origin: sourced
+- Source: Toasts (https://developer.android.com/guide/topics/ui/notifiers/toasts). Recommends a snackbar with an action while the app is in the foreground, and a notification when it is in the background and people should act.
+- Source: Snackbar (https://developer.android.com/develop/ui/compose/components/snackbar). A short message at the bottom of the screen after an action, with one button such as Undo, for some seconds or until it is closed.
+- Source: Notifications (https://developer.android.com/develop/ui/compose/notifications). A heads-up notification comes over whatever is open and leaves after a moment. Tapping it opens the right place, and buttons do the task without opening the app.
+
+Use it when:
+- A native app that sends, uploads or saves something that takes a moment
+- The action can be taken back, and the row stays or leaves
+- People put the phone away before the job is done
+
+Avoid it when:
+- The pressed control already shows the result
+- Something people must decide: use a sheet
+- A job of many minutes: use a live activity or a progress notification
+
+Accessibility: Every change is announced without moving the focus, except the count while it runs. The clock stops while the bar is held, focused or pointed at, and errors have none. Closing also works with Escape, and sent receipts can be taken back from the Sent tab. Gap: no screen reader action for the swipe, and the drawn keyboard is hidden from screen readers.
+
+Native: Compose: SnackbarHost inside Scaffold with imePadding, WorkManager for the job, and a high-importance notification channel for the result when the app is in the background. iOS has no snackbar: an overlay in safeAreaInset(edge: .bottom), a background URLSession, and a UNNotification with a category for Try again.
 
 Not user-tested yet.
 

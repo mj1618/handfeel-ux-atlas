@@ -217,20 +217,71 @@ Live, for your user to look at: ${SITE}?type=${t.id}. Small variations and sourc
   return { [t.id]: page, ...Object.fromEntries(t.variants.map((v) => [v.id, full(v)])) };
 }
 
-/** Which types a screen is made of, from both directions of the links, and which types were made for one kind of app. */
-function buildingMap({ types, refs }) {
-  const screens = new Map();
-  const add = (screen, part) => { if (screen.id !== part) screens.set(screen.id, (screens.get(screen.id) ?? new Set()).add(part)); };
-  for (const t of types) {
-    for (const r of strings(t.meta.usedIn)) { const hit = refs(r, t), s = hit?.kind === 'web' ? hit.item.type : hit?.kind === 'type' ? hit.item : null; if (s) add(s, t.id); }
-    if (['page-examples', 'dashboards', 'app-shells'].includes(t.section)) for (const r of strings(t.meta.goesWith)) { const hit = refs(r, t); if (hit?.kind === 'type') add(t, hit.id); }
-  }
-  const byId = new Map(types.map((t) => [t.id, t])), order = new Map(types.map((t, i) => [t.id, i]));
-  for (const [id, parts] of screens) for (const r of strings(byId.get(id).meta.goesWith)) { const hit = refs(r, byId.get(id)); if (hit?.kind === 'type' && hit.id !== id) parts.add(hit.id); }
-  const sorted = (ids) => [...ids].sort((a, b) => order.get(a) - order.get(b)).join(', ');
-  const lines = [...screens].sort(([a], [b]) => order.get(a) - order.get(b)).map(([id, parts]) => `- ${line(byId.get(id).meta.name)} (${id}): ${sorted(parts)}`);
-  const apps = webkit.apps.filter((a) => a.id !== 'any').map((a) => [a, types.filter((t) => t.variants.some((v) => strings(v.meta.apps).includes(a.id))).map((t) => t.id)]).filter(([, ids]) => ids.length).map(([a, ids]) => `- ${a.name}: ${ids.join(', ')}`);
-  return { lines, apps };
+const gallery = JSON.parse(readFileSync(path.join(ROOT, 'schema/gallery.json'), 'utf8')); // which level a type stands on
+const levelOf = (t) => gallery.types?.[t.id] ?? gallery.sections[t.section]?.level;
+const fullShare = (t) => t.variants.filter((v) => v.meta.width === 'full').length / t.variants.length;
+const SAYS_PAGE = /\b(pages?|screens?|dashboards?|inbox)$/i, PAGE_ID = /-(pages|screen)$/;
+/** A whole screen, not a part of one: it stands on page level, and its options fill the page or its names say that it is one. */
+const isScreen = (t) => PAGE_ID.test(t.id) || (t.section !== 'marketing' && (levelOf(t) === 'layout' || (levelOf(t) === 'page' && [t.meta.name, ...strings(t.meta.aka)].some((n) => SAYS_PAGE.test(n)))));
+
+/** Which types a screen is made of, from its own links. Returns the text, and what nearly every screen needs, which is said once. */
+function screenMap({ types, refs }) {
+  const MAX_PARTS = 8, COMMON = 8;
+  const screens = types.filter((t) => isScreen(t) && t.id !== 'app-shells');
+  const linked = (t, field) => [...new Set(strings(t.meta[field]).map((r) => refs(r, t)).map((h) => (h?.kind === 'web' ? h.item.type : h?.kind === 'type' ? h.item : null)).filter((x) => x && x !== t))];
+  const uses = new Map();
+  for (const t of screens) for (const p of linked(t, 'goesWith')) uses.set(p, (uses.get(p) ?? 0) + 1);
+  const common = types.filter((t) => t.section === 'feedback' && uses.get(t) >= COMMON);
+  // A screen beside another one is a neighbour, not a part. Only the examples of whole products are put together from screens.
+  const frame = (t) => t.section === 'app-shells' || (t.section === 'page-headers' && !isScreen(t)) || (t.section === 'navigation' && fullShare(t) > 0.5);
+  const last = (t) => t.id === 'footers' || ['feedback', 'overlays'].includes(t.section);
+  const partsOf = (t) => {
+    const own = linked(t, 'goesWith').filter((p) => p.id !== 'app-shells' && !common.includes(p) && (t.id.endsWith('-screen') || !isScreen(p) || frame(p))).slice(0, MAX_PARTS);
+    return [...own.filter(frame), ...own.filter((p) => !frame(p) && !last(p)), ...own.filter((p) => !frame(p) && last(p))];
+  };
+  // A whole page stands with its trade: the section that most of what it links to comes from. Pages of any product stand together.
+  const home = (t) => {
+    if (webkit.sections.find((s) => s.id === t.section).group === 'structure') return 'page-examples';
+    if (t.section !== 'page-examples') return t.section;
+    const n = {};
+    for (const p of linked(t, 'goesWith')) if (p.section !== t.section && (levelOf(p) === 'page' || p.section === 'ai')) n[p.section] = (n[p.section] ?? 0) + 1;
+    const [best, count] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] ?? [];
+    return count > 1 ? best : t.section;
+  };
+  // Other words for it, so that a search on the page finds it: only names that add a word.
+  const words = (s) => line(s).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^(pages?|screens?|and|the|their|with|for)$/.test(w));
+  const names = (t) => {
+    const seen = new Set(words(t.id)), list = [];
+    for (const [i, n] of [t.meta.name, ...strings(t.meta.aka)].entries()) {
+      if (list.length > 1 || (i && !words(n).length)) continue;
+      const fresh = words(n).filter((w) => !seen.has(w));
+      if (!fresh.length || fresh.length <= words(n).length / 2) continue;
+      words(n).forEach((w) => seen.add(w)); list.push(line(n).replace(/(?<= .*) (pages?|screens?)$/i, ''));
+    }
+    return list.length ? ` (${list.join('; ')})` : '';
+  };
+  const groups = webkit.sections.map((s) => [s, screens.filter((t) => home(t) === s.id && partsOf(t).length > 1)]).filter(([, l]) => l.length).sort(([, a], [, b]) => byUsefulness(a[0].meta, b[0].meta));
+  return {
+    common: common.map((t) => t.id).join(', '),
+    text: groups.map(([s, l]) => `## ${s.id === 'page-examples' ? 'Pages of any product' : s.name}\n\n${l.map((t) => `- ${t.id}${names(t)}: ${partsOf(t).map((x) => x.id).join(', ')}`).join('\n')}\n`).join('\n'),
+  };
+}
+
+/** What people call the work of each kind of app, so that a search on the page finds it. */
+const APP_WORDS = {
+  commerce: 'products, orders, stock, checkout', accounting: 'invoices, bills, bank, reports', crm: 'contacts, deals, quotes', support: 'inbox, tickets, help centre', projects: 'tasks, boards, plans',
+  booking: 'appointments, reservations, calendars', banking: 'accounts, payments, cards', hr: 'staff, leave, rosters, pay', analytics: 'reports, charts, metrics', content: 'articles, pages, media',
+  health: 'patients, records, appointments', education: 'courses, lessons, students', property: 'listings, tenants, viewings', logistics: 'shipments, routes, warehouse',
+};
+/** For a kind of app, the types with options made for it in particular. An option that fits many kinds of app says little about one. */
+function appMap({ types }) {
+  const MAX_EACH = 8;
+  return webkit.apps.filter((a) => a.id !== 'any').map((a) => {
+    const made = types.map((t) => [t, t.variants.reduce((n, v) => { const apps = strings(v.meta.apps); return apps.includes(a.id) && !apps.includes('any') ? n + 1 / apps.length : n; }, 0)]).filter(([, n]) => n >= 0.5);
+    const top = (list) => list.sort((x, y) => y[1] - x[1] || byUsefulness(x[0].meta, y[0].meta)).slice(0, MAX_EACH).map(([t]) => t).sort((x, y) => byUsefulness(x.meta, y.meta)).map((t) => t.id).join(', ');
+    const screens = top(made.filter(([t]) => isScreen(t))), parts = top(made.filter(([t]) => !isScreen(t)));
+    return screens || parts ? `## ${a.name}${APP_WORDS[a.id] ? `: ${APP_WORDS[a.id]}` : ''}\n\n${[screens && `- Screens: ${screens}`, parts && `- Parts: ${parts}`].filter(Boolean).join('\n')}\n` : '';
+  }).filter(Boolean).join('\n');
 }
 
 /** llms.txt: one short line for every type, by section. The address is given once, above the list, so that 200 types still fit. */
@@ -238,9 +289,8 @@ export const kitLlms = ({ types }) => sectionsOf(types).map(([s, l]) => `## ${s.
 
 /** The lists beside llms.txt: which types make up a screen, which a kind of app has its own options for, and which exist for other devices. */
 export function kitLists(kit) {
-  const map = buildingMap(kit);
   return {
-    screens: map.lines.join('\n'), apps: map.apps.join('\n'),
+    screens: screenMap(kit), apps: appMap(kit),
     devices: kit.types.filter((t) => arr(t.devices).length).map((t) => `- ${line(t.meta.name)} (${t.id}): ${t.devices.map((c) => c.form).join(', ')}`).join('\n'),
   };
 }
