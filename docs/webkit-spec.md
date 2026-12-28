@@ -1,0 +1,141 @@
+# Web index spec (the main contract)
+
+## 0. What this is for
+
+Handfeel is a **UX index**. Agents write their own code from scratch and do it well; what costs them time is finding out, again and
+again, which ways exist to do a page, a layout or a component, and which one suits the job. This index answers that in one look:
+
+> "I need a bank reconciliation screen / a launcher / a sign-in / a settings page. What are the genuinely different ways to do it,
+> how does each behave, when is each the right one, and what does it feel like to use?"
+
+People and agents take the **UX**, not our source. So the product is: the set of approaches, the comparison between them, a precise
+behaviour description, a picture, a live demo to try, and evidence from testing. Demo code only has to work and look excellent.
+
+**The filter for including an option: is the UX different enough that choosing it changes how a person does the job?**
+Different structure, flow, input model, information order or trade-off: yes. A different colour, size, icon, corner, column count,
+an extra field, with or without an avatar: no. Any agent can do that alone; mention it in one line under `smallVariations`.
+Where an older brief asks for a number of variants, this rule wins. Expect 3 to 6 options per type, 2 when only 2 exist, up to 9 for
+the richest (tables, navigation, sign-in, search, launchers, filters, editors). About 130 types and 450 to 600 options.
+The scope is everything needed to build complete web applications of any category (shop admin, accounting, CRM, help desk, projects,
+booking, banking, HR, analytics, content, health, education, AI...). Specialist and novelty pieces live in `components/` and come last.
+
+### 0.1 Usefulness: everything is ranked, and ranked order is the default everywhere
+
+The index is comprehensive: nothing is cut for being unusual. Instead every type, every option and every piece in `components/` carries
+`usefulness`, an integer from 0 to 100, on **one shared scale**: how likely is a team building a normal product (a shop, an accounting tool, a CRM,
+a booking system, a content site, an internal tool) to need this, and how much would they miss it?
+
+| Score | Meaning | Anchors |
+|---|---|---|
+| 90-100 | Nearly every product has it | buttons, text fields, sign-in, navbar, sidebar, data table, dialog, empty state |
+| 75-89 | Most products need it at some point | date picker, filters, settings page, onboarding, pricing, notifications, command menu |
+| 55-74 | Common in a whole category of products | kanban, invoice editor, order timeline, card field, draggable sheet, availability picker |
+| 35-54 | Useful in some products, or a niche option of a common thing | live cursor chat, agent replay, log explorer |
+| 15-34 | One trade, device or expert task | price ladder, EQ curve, CarPlay lists, dive timer |
+| 0-14 | Novelty: worth knowing about, rarely shipped | edible exit confirm, dot-matrix toys |
+
+Score the UX idea, not the quality of our demo. Use the whole scale and avoid ties. Inside a type, options are ranked against each other as well.
+**The site, `llms.txt`, `INDEX.md`, `catalog.jsonl`, every type page and `find.mjs` list the most useful first by default**; search ranks by match, then usefulness.
+Specialist and novelty work therefore sinks to the bottom without being hidden.
+
+**Already built and practical:** `research/specialist-sort.json` lists under `keep` the pieces in `components/` that normal products would use
+(the launcher with its action panel, the kanban board, the draggable sheet...). Give each a home: make it an option of the right type where it is a web
+pattern (rebuilt in the shared look), or link it as an `equivalents` entry where it belongs to another device. Everything under `specialist` stays in the library too, ranked low; link to it as an equivalent only where it truly helps.
+**Model type:** "Launchers and command menus" starts from `action-panel-launcher`. Its page links the phone equivalent and only those variations that are
+really different UX, for example: plain command palette, search with an action panel, search-first jump box, slash menu at the text cursor,
+ask-in-plain-words bar, and a phone quick-action sheet.
+
+## 1. Files
+
+```
+web/<section>/<type>/
+  type.json            the job, the options, the comparison, the behaviour of each
+  <option>.html        one live demo per option
+  review.json          test record: the same tasks done on every option, side by side
+  previews/<option>.jpg            generated (desktop); <option>-phone.jpg generated at 390 px
+kit/tokens.css themes.css ui.css ui.js demo.js    shared by the demos so they look good and consistent
+index/types/<type>.md    GENERATED: everything about a type on one page, for an agent: read one file, choose, build
+index/webkit.json, llms.txt, INDEX.md    GENERATED
+```
+
+Ids are kebab-case; a type id is unique across the index, an option id inside its type and names the idea (`magic-link-first`).
+Address: `<type>/<option>`.
+
+## 2. Sections (closed list, in `schema/webkit.json`, in site order)
+
+foundations-elements, inputs, forms, auth, navigation, app-shells, page-headers, overlays, feedback, tables, lists, data-display,
+charts, dashboards, settings, onboarding, billing, commerce-admin, storefront, accounting, crm-support, messaging, calendar-booking,
+projects, files-content, people-hr, ai, marketing, page-examples.
+
+## 3. type.json
+
+```jsonc
+{
+  "id": "launchers", "name": "Launchers and command menus", "section": "navigation",
+  "job": "The person's job in one line: get to anything, or do anything, without hunting through menus.",
+  "summary": "Max 120 chars.",
+  "usefulness": 84,                    // 0-100, section 0.1
+  "aka": ["command palette", "cmd+k", "quick switcher"], "tags": [],
+  "decide": [                          // how to choose, as plain if-then lines, most common case first
+    { "if": "People act on things as often as they open them", "use": "action-panel", "because": "" }],
+  "compare": {                         // the comparison table: 4-7 criteria that really separate the options
+    "criteria": ["Speed for experts", "Obvious to newcomers", "Works on a phone"],
+    "rows": { "action-panel": ["", "", ""] } },
+  "smallVariations": ["Things an agent can vary alone: icons, grouping, width..."],
+  "pitfalls": ["What usually goes wrong with this kind of component"],
+  "usedIn": ["page-examples/... or type ids of screens where this belongs"],
+  "goesWith": ["type ids that are commonly combined with it"],
+  "sources": [{ "title": "", "url": "https://", "publisher": "", "howUsed": "", "accessed": "YYYY-MM-DD", "verified": true }],
+  "variants": [{                       // the options
+    "id": "action-panel", "name": "Search with an action panel", "usefulness": 71,
+    "idea": "One line, max 140 chars: the UX idea that makes it different from the others.",
+    "bestFor": "", "avoidWhen": "",
+    "tradeoffs": { "gains": [""], "costs": [""] },
+    "seenIn": ["Products that use this approach (facts, from sources)"],
+    "spec": {                          // enough to rebuild the UX exactly without seeing our code
+      "anatomy": ["parts, in order, and what each holds"],
+      "flow": ["step by step, what the person does and what answers"],
+      "behaviour": ["rules, timing, sorting, limits, what is remembered"],
+      "states": ["empty, loading, one, many, error, no permission: what each shows"],
+      "keyboard": ["key: effect"],
+      "phone": "How it changes at 390 px, or what replaces it",
+      "a11y": ["roles, focus, announcements"],
+      "copy": ["wording rules and examples where words matter"] },
+    "equivalents": [{                  // the same job on other form factors and in other places
+      "formFactor": "phone", "ref": "launchers/pull-down-search or a components/ id or empty", "how": "One line: what the equivalent is there" }],
+    "alternatives": ["option refs, also in other types, somebody weighing this one should look at"],
+    "states": ["demo states that open with ?state="],
+    "height": 720, "width": "full|container|small", "apps": ["any"]
+  }],
+  "created": "YYYY-MM-DD"
+}
+```
+
+**Links are a feature.** Every option links to its equivalents on phone, tablet, watch, TV, car, voice and so on where they exist or
+make sense, to its real alternatives, and to the screens it belongs in. Links go both ways. If the equivalent is missing and matters, build it.
+
+## 4. Demos
+
+1. One file per option, 360 to 1600 px, designed at both ends. Uses `ui-` classes and tokens so the whole index looks like one beautiful product.
+2. **The UX is real**: everything in `spec` can be tried. Hard cases are reachable (many items, long names, errors, no permission).
+3. All options of one type use **the same scenario and data**, so the difference you see is the UX, not the content.
+4. Real content of an invented business. No lorem ipsum, no filler.
+5. Accessible, keyboard complete, 4.5:1 text, themes through tokens, no network requests, no external assets.
+6. Original work: learn which approaches exist from other products, never copy their code, text, artwork or distinctive design.
+7. `docs/PRINCIPLES.md` applies.
+
+## 5. Testing: side by side
+
+A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type**, from screenshots and presses, at 1280 and 390 px, and
+records per option: reached or not, presses, wrong turns, first press right, ease out of 7, one honest sentence on how it feels, easy, hard.
+Then it fixes what is broken, re-tests what it fixed, and corrects `decide`, `compare` and `tradeoffs` to match what it saw: opinions give way to evidence.
+Agents test in real browser engines; never say or imply that people did.
+
+```jsonc
+{ "method": "agent-driven browser session, same goals on every option", "date": "", "tester": "",
+  "goals": [""],
+  "options": { "action-panel": { "results": [{ "goal": 0, "width": 1280, "reached": true, "presses": 3, "wrongTurns": 0, "firstPressRight": true, "ease": 6 }],
+      "feel": "max 160 chars", "easy": [""], "hard": [""], "verdict": "ship|ship-with-caveats|needs-work", "openIssues": [] } },
+  "best": [{ "for": "a situation", "option": "", "why": "from the results" }],
+  "fixed": [{ "option": "", "severity": "blocker|major|minor", "what": "", "fix": "" }] }
+```
