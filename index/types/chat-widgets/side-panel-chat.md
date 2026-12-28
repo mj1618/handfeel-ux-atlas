@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
+- Steps are sent only when the wish can be met on this page. A complaint or a photo gets an answer, not steps
 - Steps follow the real state of the page, not presses on the step. Undoing something on the page brings the step back
 - Show me on another page goes to the right page first
 - The panel stays, with its width and its messages, from page to page
@@ -42,6 +43,7 @@ Rebuild it with the product's own components.
 - Under 900 px wide it becomes a sheet at the bottom
 - It never presses anything for the visitor. Changes are made on the page, by the person whose account it is
 - An answer that arrives while it is closed adds a count to Support, with no card
+- An address written in a message replaces the one in the line that says where the answer goes
 
 ## States
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-A sheet over the lower half, and the page above it can still be scrolled and used. It folds to one line at the bottom, "Step 2 of 3: Choose the parcel locker". Show me folds it by itself. A sticky buy bar sits above it.
+A sheet over the lower half, and the page above it can still be scrolled and used. It folds to one line at the bottom, "Step 2 of 3: Choose the parcel locker". It folds by itself on Show me, and when a form is opened on the page, so the Save button is not covered. A sticky buy bar sits above it.
 
 ## Accessibility
 
@@ -90,8 +92,8 @@ A sheet over the lower half, and the page above it can still be scrolled and use
 ## Tested by agents, not by people
 
 - Feel: Page and help side by side, and steps tick off as you do them. Much for a small question, good for a task.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.1 of 7
-- Easy: At 1280 px nothing is covered, and the panel stays while you look at other pages; Steps follow the real page and check themselves off; On a phone it folds to one line that names the next step
-- Hard: You do the work: five presses, six on a phone, to get an earlier day; On a phone the sheet covers the Save button until Show me folds it
-- Still open: On a phone the sheet covers the lower half of the form that the steps are about
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6 of 7
+- Easy: At 1280 px nothing is covered, and the panel stays on other pages; The steps follow the real page; On a phone it folds to one line that names the next step
+- Hard: On a phone the half sheet leaves little room for a chat: long answers open scrolled; Asked when the pot comes, it also brings three steps nobody asked for
+- Still open: On a phone only the end of a long answer is in view when the sheet opens
 - Verdict: ship-with-caveats

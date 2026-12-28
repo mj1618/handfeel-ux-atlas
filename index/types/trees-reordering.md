@@ -3,7 +3,7 @@
 
 Let someone find things inside one another, and put things in order.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: tree view, folder tree, category tree, drag and drop, sortable list, reorder list, rearrange, nested list, nested sortable, menu builder, move to, folder picker, move up move down, manual sort, sort order, pin to top, position number, click to place, drag handle.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -13,8 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If about 30 things or fewer need an order: **Drag-and-drop list with move buttons** (`drag-or-move`). Everybody understands a handle, and the arrow buttons do the same without dragging.
 - If the order and the levels are both edited, as in a menu: **Nested drag-and-drop list** (`nested-drag`). One movement sets the place and what it sits inside.
 - If things go to another folder, several at once, or on a phone: **Move-to dialog** (`pick-a-new-place`). The target does not have to be on the screen, and the full path is read before moving.
-- If new items keep arriving and only the first few matter: **Pin to top, sort the rest** (`pin-and-sort-the-rest`). A list ordered fully by hand is out of date with the next new item.
-- If the list has hundreds of rows and the exact place is known: **Numbered position input** (`type-the-position`). From 84 to 3 is one number and Enter.
+- If new items keep arriving and only the first few matter: **Pin to top, sort the rest** (`pin-and-sort-the-rest`). New items sort themselves. Only the pins are ordered by hand, and search finds the one to pin.
+- If the list has hundreds of rows and the exact place is known: **Numbered position input** (`type-the-position`). From 59 to 3 is one number and Enter, with search to find the row.
 - If several rows go a long way, and people know the neighbours, not the number: **Select rows, then click where they go** (`pick-up-and-place`). Nothing is held down while they scroll, and every gap is as tall as a row.
 
 ## Compare
@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Drag-and-drop list with move buttons | Order | Up to about 30 | Top or bottom, else slow | No | By hand, every new item | Handle and a menu |
 | Move-to dialog | Which folder | Any | Same effort everywhere | Yes | No upkeep | Best here |
 | Nested drag-and-drop list | Order and level | Up to about 60 | Slow, scroll while holding | A branch at a time | By hand | Works, small steps |
-| Pin to top, sort the rest | Order of the first few | Any, about 12 pins | One press to the top | One at a time | New items sort themselves | Pin button, handle |
+| Pin to top, sort the rest | Order of the first few | Any, about 12 pins | Find, pin, then order pins | One at a time | New items sort themselves | Pin, handle and a menu |
 | Numbered position input | Order | 50 to 500 | One number | Yes, one number | By hand | Number pad |
 | Select rows, then click where they go | Order | 30 to 300 | Scroll freely, then press | Yes, they gather | By hand | Two taps, no holding |
 
@@ -33,43 +33,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Tree view (`folders-that-open`)
 
-Folders inside folders. The arrow opens one; pressing the name chooses it. Best for: Categories, files, pages, accounts and places that really sit inside one another, two levels or more. Avoid when: There is only one level, or people compare several facts per row: use a list or a table.
+Folders inside folders. The arrow opens one; pressing the name chooses it. Best for: Categories, files, pages, accounts and places that really sit inside one another, two levels or more. Avoid when: There is only one level, or people compare several facts per row: use a list or a table. In the test: Calm and fast. One arrow answers where it is and how many there are, and search keeps the parents in view.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/folders-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/folders-that-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/folders-that-open.html)
 
 ### 2. Drag-and-drop list with move buttons (`drag-or-move`)
 
-Drag a row by its handle, or press the arrows to move it up or down. Best for: Up to about 30 things whose order people decide: products on a page, steps, columns, questions, photos. Avoid when: The order can be worked out from a date, price or name, or the list is much longer than the screen.
+Drag a row by its handle, or press the arrows to move it up or down. Best for: Up to about 30 things whose order people decide: products on a page, steps, columns, questions, photos. Avoid when: The order can be worked out from a date, price or name, or the list is much longer than the screen. In the test: Exactly what everybody expects. The number counts along, the row lands softly, and nothing feels risky.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/drag-or-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/drag-or-move-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/drag-or-move.html)
 
 ### 3. Move-to dialog (`pick-a-new-place`)
 
-Choose the new folder in a dialog, with recent ones first and the full path shown. Best for: Moving one or many things to another folder, project, category or account, at a desk and on a phone. Avoid when: The place is next door or in view: drag it, or offer it in the row menu.
+Choose the new folder in a dialog, with recent ones first and the full path shown. Best for: Moving one or many things to another folder, project, category or account, at a desk and on a phone. Avoid when: The place is next door or in view: drag it, or offer it in the row menu. In the test: Sure-footed. The whole path stands beside the button, so there is no doubt where things go.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pick-a-new-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pick-a-new-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/pick-a-new-place.html)
 
 ### 4. Nested drag-and-drop list (`nested-drag`)
 
-Drag up or down to change the order, and right to put a row inside the one above. Best for: Shop menus, page trees, outlines, categories and task lists with two or three levels that people arrange themselves. Avoid when: There are more than about 60 rows open at once, or items mostly change folder and not order.
+Drag up or down to change the order, and right to put a row inside the one above. Best for: Shop menus, page trees, outlines, categories and task lists with two or three levels that people arrange themselves. Avoid when: There are more than about 60 rows open at once, or items mostly change folder and not order. In the test: Powerful once the label on the line is trusted. It says in words where the row will end up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/nested-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/nested-drag-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/nested-drag.html)
 
 ### 5. Pin to top, sort the rest (`pin-and-sort-the-rest`)
 
-Pin a few items at the top in your own order. A rule sorts everything below. Best for: Shop categories, help topics, project lists and dashboards where new items arrive and only the first few matter. Avoid when: Every place counts, as in a lesson plan, a playlist or a set of instructions.
+Pin a few items at the top in your own order. A rule sorts everything below. Best for: Shop categories, help topics, project lists and dashboards where new items arrive and only the first few matter. Avoid when: Every place counts, as in a lesson plan, a playlist or a set of instructions. In the test: Relaxing: a handful of decisions and the other 144 products look after themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pin-and-sort-the-rest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/pin-and-sort-the-rest.html)
 
 ### 6. Numbered position input (`type-the-position`)
 
-Every row has its number in a field. Type another number to send it there. Best for: Lists of 50 to 500 where people know the place they want: products in a category, lessons, slides, tracks. Avoid when: A dozen rows, or people think in neighbours and not in numbers.
+Every row has its number in a field. Type another number to send it there. Best for: Lists of 50 to 500 where people know the place they want: products in a category, lessons, slides, tracks. Avoid when: A dozen rows, or people think in neighbours and not in numbers. In the test: Quick and exact, like a spreadsheet. The line with the two neighbours takes the doubt out of the number.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/type-the-position.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/type-the-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/type-the-position-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/type-the-position.html)
 
 ### 7. Select rows, then click where they go (`pick-up-and-place`)
 
-Tick rows, press Move, then click the gap where they should go. Nothing is dragged. Best for: Moving several rows a long way in lists of 30 to 300, also for people who cannot or do not like to drag. Avoid when: One row moves by one or two places: arrows or dragging are shorter.
+Tick rows, press Move, then click the gap where they should go. Nothing is dragged. Best for: Moving several rows a long way in lists of 30 to 300, also for people who cannot or do not like to drag. Avoid when: One row moves by one or two places: arrows or dragging are shorter. In the test: Unhurried. Nothing is held down, and every gap shows what will stand on both sides.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-up-and-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pick-up-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pick-up-and-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/pick-up-and-place.html)
 
 ## Pitfalls
 
 - Dragging as the only way. WCAG 2.5.7 asks for a way with single presses: arrows, a menu, a number or a dialog.
-- A press on the arrow moves the row away, and the next press hits the row that slid under the pointer.
+- A press on the arrow moves the row away, and the next press hits the row that slid under the pointer. A fast double press comes while rows still slide: catch it on pointer down.
 - Focus is lost when the row is moved in the page, so the next key press goes nowhere.
 - No sign of where it lands until it has landed.
 - The message with Undo lies on the arrows of the last rows, so the third press hits the message.
@@ -80,7 +80,37 @@ Tick rows, press Move, then click the gap where they should go. Nothing is dragg
 - Closing a branch hides the chosen row, and nothing shows that it is in there.
 - A place that is not allowed is left out or greyed without a reason.
 - The touch handle also scrolls the page. Turn scrolling off on the handle only, never on the row.
-- Moving without Undo. A slip of the mouse is the most common move there is.
+- Moving without Undo, or an Undo that is gone after six seconds. Keep Ctrl+Z working after the message has left.
+- A double press on the place to drop also presses what appears under it: a checkbox, or the pin of the next row.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks, taps and drags, not typed letters, Enter or scrolling. For goals 1 and 2 any row in the middle and at the far end was used. Goals that failed at first were done again after the fixes., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Finding something in a structure: **Tree view**. One press showed where the hanging lamps are and that there are 17. In the move dialog and the nested list the place was found, but not the number.
+- Best for An everyday list of a dozen or so: **Drag-and-drop list with move buttons**. Every move in the test was one drag, at both sizes, right at the first try. All other flat lists took more presses for the first place, except typing at a desk.
+- Best for Putting things in another category, several at once: **Move-to dialog**. Three products went with three presses, the same on a phone, with the whole path in view before moving.
+- Best for A menu or page tree, where order and level both change: **Nested drag-and-drop list**. The only one that did the first place, the third place and the change of category, each with one drag.
+- Best for A long shop category that keeps growing: **Pin to top, sort the rest**. Four pinned rows to look after instead of 148. The price: first place took two steps at a desk and three on a phone.
+- Best for One row a long way, to a known place: **Numbered position input**. From 59 to 3 with two presses and Enter at a desk, three on a phone, without scrolling. Click-to-place took four and the way back up.
+- Best for Several rows far away, next to a neighbour you know, without dragging: **Select rows, then click where they go**. Three rows from different places landed together in one move, and the gap showed both neighbours. For one row it is the longest way.
+
+Goals:
+1. Where do we keep the lamps that hang from the ceiling, and how many are there?
+2. Something from the middle has to be the very first thing customers see.
+3. Hard: one at the far end of a long range has to come up to third place.
+4. One thing is filed in the wrong part of the range. Put it where it belongs.
+5. That was a mistake. Make it how it was.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Tree view | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.2 | 0 |
+| Drag-and-drop list with move buttons | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 0.6 | 3/5 | 4.2 | 0 |
+| Move-to dialog | 2/5 | 1 | 3/5 | 3.6 | 2/5 | 1 | 3/5 | 3.6 | 0 |
+| Nested drag-and-drop list | 4/5 | 1 | 5/5 | 5.6 | 4/5 | 1 | 5/5 | 5.2 | 0 |
+| Pin to top, sort the rest | 4/5 | 1.4 | 4/5 | 4.6 | 4/5 | 1.6 | 4/5 | 4.6 | 0 |
+| Numbered position input | 4/5 | 1 | 4/5 | 5 | 4/5 | 1.4 | 4/5 | 5 | 0 |
+| Select rows, then click where they go | 4/5 | 1.8 | 4/5 | 4.8 | 4/5 | 1.8 | 4/5 | 4.8 | 0 |
 
 ## Often used with it
 

@@ -99,7 +99,7 @@ Name and amount only; the percent column and its switch in View go. Each line is
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
-- Alternative to [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with sum and bar, largest first. Each opens to show its payments.
+- Alternative to [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with total and bar, largest first. Each opens to show its payments.
 - Alternative to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
 
 ## Tested by agents, not by people

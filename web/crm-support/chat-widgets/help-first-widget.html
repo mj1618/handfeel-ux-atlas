@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- the shop around it: the same in every option of this type ---- */
-  body { background: var(--surface); --lift: 0px; } main { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
+  body { background: var(--surface); --lift: 0px; } main, main:focus-visible { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
   .skip { position: fixed; left: 8px; top: 8px; z-index: 40; translate: 0 -64px; } .skip:focus { translate: 0; }
   .shop { display: flex; align-items: center; gap: var(--sp-1); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
   .shop__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: var(--sp-4); color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
@@ -127,7 +127,7 @@
     if (buy) { const id = buy.dataset.buy; shop.basket[id] = (shop.basket[id] || 0) + 1; basket(); ui.toast(`${product(id).name} is in your basket`, { kind: 'good' }); }
   });
   /* Everything that answers later goes through here, so a change of state can stop it */
-  let waits = []; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
+  let waits = []; const MAIL = ME.mail, anew = () => { ME.mail = shop.guest ? '' : MAIL; shop.photo = shop.told = false; }; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
   const t0 = performance.now(), clock = () => { const m = 16 + Math.floor((performance.now() - t0) / 60000); return `${2 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
   /* ---- messages: { who: 'me' | 'team' | 'bot' | 'note' | 'node', text or html, time } ---- */
   const WHO = { team: { name: 'Malik', face: '<span class="ui-avatar ui-avatar--5" aria-hidden="true">MO</span>' }, bot: { name: 'Assistant, automated', face: `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ico('bolt', 'sm')}</span>` } };
@@ -171,19 +171,33 @@
   const QUESTION = 'Hi, order 4182 was due on Thursday and it is still not here. Will it come before New Year’s Eve?';
   const SORRY = 'Hello Priya, I am sorry about that. Your parcel went onto the wrong truck on Thursday. It was scanned in Sydney West yesterday, and the courier now expects to deliver it on Wednesday 30 December.';
   const PROMISE = 'If it is not there by 6 pm on Wednesday, I will send you a new casserole by express. You do not have to ask again.';
-  function answer(text) {
-    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return [shop.guest ? 'I answer here in this chat. Save your email, and the answer goes there too.' : `You can close this. I answer here, and by email to ${ME.mail}.`];
+  /* An address in a message is where the answer goes from then on, and every place that names it says so */
+  const mailIn = (t) => (t.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i) || [''])[0];
+  const mailTo = (mail) => { ME.mail = mail; $$('[data-mail]').forEach((el) => { el.textContent = mail; }); }, theMail = () => `<span data-mail>${esc(ME.mail)}</span>`;
+  const BROKEN = /\b(broke|crack|smash|shatter|chip|damag|dent|faulty|in pieces)/i, LATE = /4182|\b(late|due|arriv\w*|where|deliver\w*|parcel|come|order|receive\w*|yet|turn(ed|s)? up|show(ed|n)? up|never (came|got)|still (waiting|not)|when will|have it|get it)\b/i;
+  const NEW_ONE = 'I am sending you a new one. It arrives on Tuesday 5 January, and you can keep or throw away the broken one.';
+  function answer(text, file) {
+    const mail = mailIn(text), said = reply1(mail ? text.replace(mail, ' ') : text, file); if (mail) mailTo(mail);
+    const left = ME.mail ? `I will write to ${ME.mail}, so you can close this.` : 'I will answer here, so keep this page open or save your email.';
+    return said ? (mail ? [...said, left] : said) : [`Let me check that with the warehouse. ${left}`];
+  }
+  function reply1(text, file) {
+    if (file && (BROKEN.test(text) || shop.photo)) { shop.photo = false; return [`Thank you, I can see it. ${NEW_ONE}`]; }
+    if (file && !text.trim()) { shop.photo = true; return ['Thank you, I have the picture. Is it broken, or not what you ordered?']; }
+    if (BROKEN.test(text)) { if (shop.photo) { shop.photo = false; return [NEW_ONE]; } shop.photo = true; return ['I am sorry about that. Please add a photo here with the paperclip, and I send you a new one.']; }
+    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return ME.mail ? [`You can close this. I answer here, and by email to ${ME.mail}.`] : ['I answer here in this chat. Save your email, and the answer goes there too.'];
     if (/\b(if|in case)\b.{0,40}(\bnot\b|n[’']t|never)/i.test(text)) return [PROMISE];
     if (/refund|cancel|money back/i.test(text)) return ['Yes, that is possible. If I stop the parcel now, the $223.00 is back on your card within 5 working days. Shall I stop it, or wait until Wednesday?'];
     if (/replace|another one|new one|send again|too (slow|late|long)|sooner|faster/i.test(text)) return ['I can send a new casserole by express today. It would arrive on Thursday 31 December, so later than the parcel that is on its way. I would wait for Wednesday.'];
     if (/how long|delivery (take|time|cost)|postage/i.test(text)) return ['Delivery takes 3 to 5 working days and is free from $80. An order placed today is with you by Tuesday 5 January.'];
     if (/induction|hob|oven/i.test(text)) return ['Yes, the casserole works on every hob, induction too, and in the oven up to 250 °C.'];
-    if (/address|locker|neighbour|work/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
-    if (/thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
+    if (/address|locker|neighbour|(to|at) (my )?work\b/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
+    if (/promise|guarantee|for sure|certain/i.test(text)) return [`I cannot promise what the courier does. I can promise this: ${PROMISE.replace('If it', 'if it')}`];
+    if (text.length < 60 && !text.includes('?') && /thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
     if (shop.guest && /order|parcel/i.test(text)) return ['I can look that up. What is the order number, and the postcode it goes to?'];
     if (/question about/i.test(text)) return ['Of course. What would you like to know about it?'];
-    if (/4182|late|due|arrive|where|deliver|parcel|come|order/i.test(text)) return [SORRY, PROMISE];
-    return ['Let me check that with the warehouse. I will answer here, and by email if you have left by then.'];
+    if (LATE.test(text)) { if (shop.told) return [`The courier still says Wednesday 30 December. ${PROMISE}`]; shop.told = true; return [SORRY, PROMISE]; }
+    return null;
   }
   /* ---- opening and closing the window in the corner ---- */
   const win = $('#win'), fab = $('#fab'); let isOpen = false, opener = null;
@@ -197,14 +211,14 @@
   /* ---- this option ---- */
   /* ---- the articles. "on" says which pages they are offered on before anybody types ---- */
   const ARTICLES = [
-    { id: 'late', on: ['order'], title: 'My parcel is late', words: 'order delay delayed missing not arrived track tracking', asks: ['where is my', 'not arrived', 'not here', 'when will'], first: 'Most late parcels arrive within 3 working days of the date we gave you.', html: '<p>Most late parcels arrive within 3 working days of the date we gave you.</p><ol><li>Look at the last scan on your order page.</li><li>If it moved in the last 2 days, it is on its way.</li><li>If it has not moved for 3 days, tell us. We send a new one or your money back.</li></ol>', mine: '<p><b>For order 4182</b></p><p>Last scan yesterday, 6:12 am. The courier expects Wednesday 30 December.</p>' },
+    { id: 'late', on: ['order'], title: 'My parcel is late', words: 'order delay delayed missing not arrived never came turned up waiting track tracking', asks: ['where is my', 'not arrived', 'not here', 'when will', 'never came', 'turned up'], first: 'Most late parcels arrive within 3 working days of the date we gave you.', html: '<p>Most late parcels arrive within 3 working days of the date we gave you.</p><ol><li>Look at the last scan on your order page.</li><li>If it moved in the last 2 days, it is on its way.</li><li>If it has not moved for 3 days, tell us. We send a new one or your money back.</li></ol>', mine: '<p><b>For order 4182</b></p><p>Last scan yesterday, 6:12 am. The courier expects Wednesday 30 December.</p>' },
     { id: 'change', on: ['order'], title: 'Change the delivery address or day', words: 'locker neighbour move pick up', first: 'You can change both until noon on the day before delivery.', html: '<p>You can change both until noon on the day before delivery.</p><ol><li>Open the link in the courier’s last email.</li><li>Choose another address, a parcel locker or a later day.</li><li>The new date shows on your order page within an hour.</li></ol>' },
-    { id: 'cancel', on: ['order'], title: 'Cancel an order that has been sent', words: 'refund money back stop', first: 'We can stop a parcel until it is on the van. Your money is back within 5 working days.', html: '<p>We can stop a parcel until it is on the van. Your money is back within 5 working days.</p><p>Only a person can stop a parcel, so chat with us and name the order.</p>' },
+    { id: 'cancel', on: ['order'], title: 'Cancel an order that has been sent', words: 'refund money back stop', act: 'Ask us to stop it', first: 'We can stop a parcel until it is on the van. Your money is back within 5 working days.', html: '<p>We can stop a parcel until it is on the van. Your money is back within 5 working days.</p><p>Only a person can stop a parcel, so ask us as early as you can.</p>' },
     { id: 'hob', on: ['casserole', 'kettle', 'pan'], title: 'Which pans work on induction?', words: 'hob stove magnet', first: 'The casserole, the frying pan and the kettle all work on induction.', html: '<p>The casserole, the frying pan and the kettle all work on induction.</p><p>Not sure about a pan you already have? If a magnet sticks to its base, it works.</p>' },
     { id: 'iron', on: ['casserole', 'pan'], title: 'Look after cast iron and carbon steel', words: 'clean wash rust dishwasher care', first: 'Wash by hand, dry at once. Bare steel needs a drop of oil.', html: '<p>Wash by hand, dry at once. Bare steel needs a drop of oil, enamel does not.</p><ol><li>Let the pan cool before washing.</li><li>Use a soft brush, no steel wool.</li><li>For burnt spots, boil water with a spoon of baking soda.</li></ol>' },
     { id: 'time', on: ['shop', 'casserole', 'pan', 'kettle', 'board', 'towels', 'mugs'], title: 'Delivery times and costs', words: 'postage shipping free how long express', first: '3 to 5 working days. Free from $80, otherwise $9.', html: '<p>3 to 5 working days. Free from $80, otherwise $9.</p><p>Express takes 1 to 2 working days and costs $18.</p>' },
     { id: 'return', on: ['shop', 'board', 'towels', 'mugs'], title: 'Send something back', words: 'return refund exchange 30 days label', first: 'You have 30 days. Press Return in your order and print the label.', html: '<p>You have 30 days. Press Return in your order and print the label.</p><p>The refund follows within 5 working days of the item reaching us.</p>' },
-    { id: 'broken', on: [], title: 'Something arrived broken', words: 'damaged chipped crack faulty wrong', first: 'Send us a photo within 14 days. We replace it, and you keep the broken one.', html: '<p>Send us a photo within 14 days. We replace it, and you keep the broken one.</p>' },
+    { id: 'broken', on: [], title: 'Something arrived broken', words: 'damaged chipped cracked smashed shattered dented faulty wrong', act: 'Send a photo', first: 'Send us a photo within 30 days. We replace it, and you keep the broken one.', html: '<p>Send us a photo within 30 days. We replace it, and you keep the broken one.</p>' },
     { id: 'gift', on: ['shop'], title: 'Gift cards', words: 'voucher present code', first: 'Sent by email within minutes, valid for 3 years.', html: '<p>Sent by email within minutes, valid for 3 years. Type the code at the checkout.</p>' },
     { id: 'invoice', on: [], title: 'Get an invoice', words: 'receipt tax bill abn', first: 'Open the order and press Invoice. It comes as a PDF.', html: '<p>Open the order and press Invoice. It comes as a PDF with our ABN.</p>' },
   ];
@@ -228,10 +242,10 @@
     const here = ARTICLES.filter((a) => a.on.includes(shop.page)).slice(0, 3), order = shop.page === 'order';
     help.innerHTML = `${order ? '<div class="fact"><p><b>Order 4182 should arrive on Wednesday 30 December</b></p><p>It is late. Last scan yesterday in Sydney West.</p></div>' : ''}<p class="part">${order ? 'About this order' : product(shop.page) ? 'About this product' : 'Often read'}</p><ul class="rows">${here.map((a) => row(a)).join('')}</ul>`;
   }
-  function read() { const a = article; trail.read = a.title; help.innerHTML = `<article class="text"><h3 tabindex="-1">${a.title}</h3>${a.mine && shop.page === 'order' ? `<div class="fact">${a.mine}</div>` : ''}${a.html}</article><div class="did" id="did"><b>Did this answer it?</b><button class="ui-btn" data-did="yes">Yes</button><button class="ui-btn" data-did="no">No</button></div>`; }
-  function along() { const parts = [`This page: ${shop.title()}`]; if (trail.search) parts.push(`Your search: ${esc(trail.search)}`); if (trail.read) parts.push(`What you read: ${trail.read}`); if (!chatting) $('#along').innerHTML = `<p><b>Malik gets this with your message</b></p><p>${parts.join('<br>')}</p><p>If you leave, the answer goes to ${ME.mail}</p>`; }
+  function read() { const a = article; trail.read = a.title; help.innerHTML = `<article class="text"><h3 tabindex="-1">${a.title}</h3>${a.mine && shop.page === 'order' ? `<div class="fact">${a.mine}</div>` : ''}${a.html}${a.act ? `<button class="ui-btn ui-btn--primary" type="button" data-act>${a.act}</button>` : ''}</article><div class="did" id="did"><b>Did this answer it?</b><button class="ui-btn" data-did="yes">Yes</button><button class="ui-btn" data-did="no">No</button></div>`; }
+  function along() { const parts = [`This page: ${shop.title()}`]; if (trail.search) parts.push(`Your search: ${esc(trail.search)}`); if (trail.read) parts.push(`What you read: ${trail.read}`); if (!chatting) $('#along').innerHTML = `<p><b>Malik gets this with your message</b></p><p>${parts.join('<br>')}</p><p>If you leave, the answer goes to ${theMail()}</p>`; }
   function say(text, file) { talk.add({ who: 'me', text, file }); if (!chatting) { chatting = true; show('person'); } stopAll(); later(700, () => talk.read()); let wait = 1200;
-    (text ? answer(text) : ['Thank you, I have the picture. One moment.']).forEach((t) => { later(wait, () => talk.typing('team')); wait += 700 + t.length * 9; later(wait, () => { talk.still(); talk.add({ who: 'team', text: t }); if (!isOpen || view !== 'person') { unread++; count(); ui.say(`Malik: ${t}`); } }); wait += 500; }); }
+    answer(text, file).forEach((t) => { later(wait, () => talk.typing('team')); wait += 700 + t.length * 9; later(wait, () => { talk.still(); talk.add({ who: 'team', text: t }); if (!isOpen || view !== 'person') { unread++; count(); ui.say(`Malik: ${t}`); } }); wait += 500; }); }
   function count() { $('#fab-n').hidden = !unread; $('#fab-n').textContent = unread || ''; $('#fab-t').textContent = isOpen ? 'Close' : unread ? 'Malik answered' : 'Help'; fab.firstElementChild.outerHTML = ui.icon(isOpen ? 'chevron-down' : 'help'); if (unread) $('#offer-t').textContent = 'Malik answered'; document.title = unread ? `(${unread}) Malik answered` : `${shop.title()}, Harbour Home`; }
   function open(on, by) { if (on && chatting && unread) show('person'); opened(on, by); if (on) { if (view === 'person') { unread = 0; talk.end(); } show(view, true); } count(); }
 
@@ -239,7 +253,7 @@
   q.oninput = () => { clearTimeout(later1); later1 = setTimeout(() => { if (view !== 'home') return; home(); const t = q.value.trim(); if (t) { trail.search = t; const n = $$('[data-a]', help).length; ui.say($('.none') ? 'No article. Often read shown instead.' : `${n} ${n === 1 ? 'answer' : 'answers'}`); } }, 120); };
   q.onkeydown = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('[data-a]', help)?.focus(); } if (e.key === 'Escape' && q.value) { e.stopPropagation(); e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); } };
   help.onkeydown = (e) => { const all = $$('[data-a]', help), i = all.indexOf(document.activeElement); if (i < 0 || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); e.key === 'ArrowDown' ? all[Math.min(i + 1, all.length - 1)].focus() : i ? all[i - 1].focus() : q.focus(); };
-  help.onclick = (e) => { const a = e.target.closest('[data-a]'), d = e.target.closest('[data-did]'); if (a) { article = ARTICLES.find((x) => x.id === a.dataset.a); show('article', true); } if (d) d.dataset.did === 'yes' ? ($('#did').innerHTML = '<b tabindex="-1">Good. Thank you for telling us.</b>', $('#did b').focus()) : toPerson(); };
+  help.onclick = (e) => { const a = e.target.closest('[data-a]'), d = e.target.closest('[data-did]'); if (a) { article = ARTICLES.find((x) => x.id === a.dataset.a); show('article', true); } if (e.target.closest('[data-act]')) { const photo = shop.photo = article.id === 'broken'; toPerson(); if (photo) $('#ask [data-attach]').click(); } if (d) d.dataset.did === 'yes' ? ($('#did').innerHTML = '<b tabindex="-1">Good. Thank you for telling us.</b>', $('#did b').focus()) : toPerson(); };
   const toPerson = () => { unread = 0; show('person', true); count(); };
   $('#to-person').onclick = toPerson; $('#back').onclick = () => { if (view === 'person' && article) show('article', true); else { article = null; show('home', true); } };
   fab.onclick = (e) => e.detail > 1 || open(!isOpen); $('#shut').onclick = $('#shade').onclick = () => open(false); $('[data-chat]').onclick = (e) => open(true, e.currentTarget);
@@ -247,10 +261,10 @@
   document.addEventListener('shop:page', () => { if (view === 'home') show('home'); if (view) count(); });
 
   function start(state) {
-    stopAll(); clearTimeout(later1); q.value = ''; article = null; trail = {}; unread = 0; chatting = false; talk.load([]); box.set(''); $('[data-ui-clear]').hidden = true; view = null; go(state === 'product' ? 'casserole' : 'order'); opened(state !== 'closed', 'quiet');
+    stopAll(); anew(); clearTimeout(later1); q.value = ''; article = null; trail = {}; unread = 0; chatting = false; talk.load([]); box.set(''); $('[data-ui-clear]').hidden = true; view = null; go(state === 'product' ? 'casserole' : 'order'); opened(state !== 'closed', 'quiet');
     if (state === 'results' || state === 'none') { q.value = trail.search = state === 'none' ? 'wedding list' : 'refund'; $('[data-ui-clear]').hidden = false; }
     if (state === 'article' || state === 'person') { article = ARTICLES[0]; trail.read = article.title; }
-    if (state === 'person') { chatting = false; show('person'); chatting = true; talk.load([{ who: 'me', text: 'Will it come before New Year’s Eve? I need it for 8 people.', time: '2:15 pm', read: true }, { who: 'team', text: 'Hello Priya, Malik here. Yes, the courier expects to deliver it on Wednesday 30 December.', time: '2:16 pm' }, { who: 'team', text: PROMISE, time: '2:16 pm' }]); }
+    if (state === 'person') { chatting = false; shop.told = true; show('person'); chatting = true; talk.load([{ who: 'me', text: 'Will it come before New Year’s Eve? I need it for 8 people.', time: '2:15 pm', read: true }, { who: 'team', text: 'Hello Priya, Malik here. Yes, the courier expects to deliver it on Wednesday 30 December.', time: '2:16 pm' }, { who: 'team', text: PROMISE, time: '2:16 pm' }]); }
     show(state === 'article' ? 'article' : state === 'person' ? 'person' : 'home'); count();
   }
   basket(); start(ui.state); document.addEventListener('ui:state', () => start(ui.state));

@@ -4,7 +4,7 @@
 Choose a real person and see every email and task they would get, with nothing sent.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year.
 - Avoid when: The automation only touches harmless things inside the team, such as adding a tag.
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates count from today, with the real waiting times
 - The repair changes the automation, not the person
 - Send me the emails sends them to the signed-in person only, with Test in the subject
-- Turn on stops while a tried person still shows a problem, and goes to it
+- Turn on, and also being asked for the first five, stops while a tried person still shows a problem, and goes to it
 - Ask me for the first 5: each prepared email waits for Send or Skip. After five answers it runs by itself
 - The people it was tried on are not started when it is turned on
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Would not start: the reason in one sentence
 - On, asking first: one prepared email with Send and Skip
 - On: what happens next, and that tried people get nothing
-- Nobody to try it on yet: an invented person, marked as an example
+- Not in the demo, nobody to try it on yet: an invented person, marked as an example
 
 ## Keyboard
 
@@ -96,3 +96,11 @@ First the list of people, then the result over the whole width, with Try somebod
 - Alternative to [AI assistant builder with test chat](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-assistant-builder.md) in AI product pages: Set up a chatbot at the left and talk to it at the right; a wrong answer is corrected on the spot.
 - Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
 - Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring. The real email with the real name answers the question, and the unusual cases find the gap nobody would think of.
+- Reached 4 of 10 goals, 0.5 presses on average, ease 3.2 of 7
+- Easy: Reading exactly what one person gets, with dates; Repairing the empty greeting for everybody
+- Hard: Nothing can be built or changed here except the offered repairs
+- Verdict: ship

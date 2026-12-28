@@ -7,19 +7,19 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Working through many: receipts at the end of the month, card payments of a team
-- Avoid when: People come for a quick look, or mostly on a phone
+- Avoid when: People come for a quick look, or mostly on a phone. Take banking-screen/three-pane-account-view when people go between accounts and only look; this one when they work through one account to add receipts and categories
 - Gains: Attach, Next, Attach, Next: no window opens or closes; Three small piles say what is left to do, with a count; Everything needed to decide is on one screen; A search opens its first result at once, which saves one press on every look-up
-- Costs: Two thirds of the screen show one payment; No balance and no sums over the list; On a phone it is a list and a page, so the main gain is gone
+- Costs: Two thirds of the screen show one payment; No balance and no totals over the list; On a phone it is a list and a page, so the main gain is gone
 - Seen in: Mercury (panel beside the transactions), Mail and help desk programs, for the same kind of work
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transaction-list-with-detail-panel.html (add `?state=no-receipt`, `?state=to-check`, `?state=reported`, `?state=no-match`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transaction-list-with-detail-panel-phone.jpg)
 
 ## Anatomy
 
-1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the sum that is still waiting.
-2. Left, 400 px: search and filter, four buttons (All, No receipt 21, Not sorted 5, To check 4), then the payments under small day headings: name, category or remark, sum, card holder.
+1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the amount that is still pending.
+2. Left, 400 px: search and filter, four buttons (All, No receipt 21, Not sorted 5, To check 4), then the payments under small day headings: name, category or remark, amount, card holder.
 3. Right, top: "8 of 1,096" and two arrows for the line above and below.
-4. Right, body: name and sum large; a box if something is odd; Proof of payment and Report a problem. Below in two columns. Left: receipt, category, note. Right: what the bank sent, and the last payments to this name.
+4. Right, body: name and amount large; a box if something is odd; Proof of payment and Report a problem. Below in two columns. Left: receipt, category, note. Right: what the bank sent, and the last payments to this name.
 5. Right, foot, only in a pile: how many are left, and one button that names the next: "Next: Paperhouse Print, $212.00".
 
 ## Flow
@@ -35,26 +35,27 @@ Rebuild it with the product's own components.
 - A finished payment keeps its place with a tick until you leave the pile. Nothing moves under the pointer.
 - A search inside a pile stays in the pile. If the matches lie outside it, the list says so and offers "Show all 12".
 - Next jumps over finished ones, and starts again at the first that was skipped.
-- No receipt: booked card payments without a file. Not sorted: no category. To check: charged twice or unknown name.
+- No receipt: cleared card payments without a file. Not sorted: no category. To check: charged twice or unknown name.
 - On opening, the first payment is chosen, so the right side is never empty.
-- The list and the payment scroll apart from each other. The list keeps its place.
+- The list and the payment scroll apart from each other. The list keeps its place while you work. A new search or filter starts it at the top; emptying the search brings the chosen payment back into view.
 - If you open a payment that is not in the pile (an earlier one, the other half of a refund), the list goes back to All.
 - Messages appear above the foot, never on top of the Next button.
 - 120 lines at first, more with a button.
-- What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- What a search means: "418.60" is that exact amount, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
 - A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
-- Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
+- Pending payments are not in the balance and not in any total. They look quieter and say "Pending". They can change or vanish until they clear.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
 - Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
-- Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
-- Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
-- A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
-- Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Charged twice? appears when the same card pays the same amount to the same name within minutes. Two answers: "Both are right", or "Report the second one".
+- Money back is its own line and links to the payment it belongs to, and the other way round. In totals it is taken off the spending.
+- A receipt that came by email with the same amount and day is offered with one button, Attach. Nothing is attached without that press.
+- Split: two parts to start with. Type one amount and the other takes the rest. It cannot be saved until the parts add up to the payment.
 - Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The second press of a double-click never reaches a button that has just taken the place of the first, so Attach cannot turn into Remove by accident.
 - The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
@@ -65,7 +66,7 @@ Rebuild it with the product's own components.
 - Loading: grey rows in the shape of the list, after one second at the earliest.
 - Not loaded: "The bank did not answer", when it last worked, and Try again. Never the empty page: "No transactions" would be untrue.
 - New account: a picture, "No transactions yet", when the first one will show, and Copy account details.
-- Nothing found: "No transaction of $420.00" with the nearest sum as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
+- Nothing found: "No transaction of $420.00" with the nearest amount as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
 - Own card only: people without access to the account see the payments of their own card, no balance, and one line that says so.
 
 ## Keyboard
@@ -90,7 +91,7 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 
 - The button names what comes: "Next: Volt Electronics, $1,249.00". Not just "Next".
 - "Skip to" as long as this one is open, "Next" when it is done.
-- Say what is known: "Waiting", not "Pending authorisation". "Money back for 15 Dec", not "Credit".
+- Say "Pending" and that the amount can change, not "Authorisation hold". "Money back for 15 Dec", not "Credit".
 - An odd payment gets a question, not an alarm: "Charged twice?"
 - Unknown payee: say where, when and whose card. That is what makes people remember.
 
@@ -107,14 +108,14 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
 - Alternative to [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
-- Alternative to [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md) in Banking: accounts, payments and cards: Accounts on the left, payments in the middle, the chosen payment explained on the right.
 
 ## Tested by agents, not by people
 
-- Feel: A workplace. The next payment is always one press away and the list never moves.
-- Reached 8 of 10 goals, 2.6 presses on average, ease 4.9 of 7
-- Easy: Fewest presses for a look-up at 1280; Working through a pile
-- Hard: No overview of the money; On a phone the gain is gone
-- Still open: On a phone, opening a payment inside the pile "Not sorted" was not tried.
+- Feel: A workplace. The next payment is one press away, and the list never moves under your hand.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5 of 7
+- Easy: Two payments put in order without opening or closing anything; A search opens its first result by itself on a wide screen
+- Hard: No overview of the money; Going back several months without a search
+- Still open: There is no month jump: far back you need the search.
 - Verdict: ship

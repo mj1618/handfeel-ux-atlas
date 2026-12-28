@@ -19,15 +19,15 @@ Rebuild it with the product's own components.
 1. Title, under it "14 items, 8 with an alert. Last visit: Monday 14 December." At the right a button with the email rule: "One email a day at most".
 2. Only when an alert was met: a large box with picture, "The Halden costs $289 now", what was asked for, how long it lasts, Add to basket and Keep watching.
 3. Figures that filter: All, Cheaper than when saved, Back in stock, Nearly sold out, More expensive, Not available.
-4. Table: item with stock line, price and day when saved, price now in bold, difference, a line of the last 90 days with its lowest price, the alert (column head "Alert"), the buy button.
+4. Table: item with stock line, price and day when saved, price now in bold, difference, a line of the last 90 days with its lowest price, the alert (column head "Alert"), the buy button, a cross to remove it.
 5. Three groups: Changed since you saved it, No change, Not available now.
 
 ## Flow
 
 1. Open the page, or come from an email. What was asked for is on top.
 2. Look at the 90 days: press the line for a larger one, with each price and the day it began.
-3. Press the alert: any price drop, this price or less, back in stock (only when sold out), or nothing. "When it costs this or less" puts the cursor in the price field, which suggests 10% below today, rounded to 5.
-4. Save alert. The row shows "$700 or less" and a message repeats it.
+3. Press the alert: any price drop, this price or less, or back in stock (only when sold out). Without an alert, "any price drop" is chosen already, so one more press sets it. "Do not tell me" is offered once there is an alert. "When it costs this or less" puts the cursor in the price field, which suggests 10% below today, rounded to 5.
+4. Set alert, or Save alert when there was one. The row shows "$700 or less" and a message repeats it.
 5. Buy, or press Keep watching to set the next lower price.
 
 ## Behaviour
@@ -41,7 +41,7 @@ Rebuild it with the product's own components.
 - Nearly sold out means 3 or fewer, and is counted, never made up.
 - More expensive is shown in grey, with the same care as cheaper.
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
-- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button. When it is already in the basket, the drawer says how many and the button is a plain "Add another".
 
 ## States
 
@@ -55,12 +55,12 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Arrow keys move between the figures
-- Tab in a row: name, price line, alert, button
+- Tab in a row: name, price line, alert, button, cross. After removing: focus on the next row
 - Enter in the price field saves. Escape closes and brings the focus back to the alert
 
 ## On a phone
 
-Each row becomes a block: picture, name and stock, price now and the difference, the line, then alert and button side by side. The price when saved is left out, the difference says it. The figures scroll sideways.
+Each row becomes a block: picture, name and stock, price now and the difference, the line, then alert and button side by side. Under the difference stands the price when saved and its day: "was $349 on 19 Dec". The cross is at the top right. The figures scroll sideways.
 
 ## Accessibility
 
@@ -93,8 +93,8 @@ Each row becomes a block: picture, name and stock, price now and the difference,
 ## Tested by agents, not by people
 
 - Feel: Reads like a small market report: what moved is on top, the rest keeps quiet.
-- Reached 8 of 12 goals, 2.3 presses on average, ease 3.5 of 7
-- Easy: Seeing which thing came down the most; Knowing which alerts are on; Setting a price of your own
-- Hard: Deciding which of several rivals to buy; Long way down on a phone
-- Still open: On a phone 14 items make a long page, and a message can cover a buy button for some seconds
+- Reached 10 of 14 goals, 2.4 presses on average, ease 4 of 7
+- Easy: Seeing at once what came down, and by how much; Setting an alert: two presses; Seeing which alerts are on
+- Hard: Deciding which of several rivals to buy; A long way down on a phone
+- Still open: On a phone 14 items make a long page, and a message can cover the next buy button for a few seconds; Goal 3 took no press only because the example starts with that alert on. Where there is none it is two presses
 - Verdict: ship

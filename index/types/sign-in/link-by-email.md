@@ -7,7 +7,7 @@ One of 8 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: People who come now and then: bookings, invoices, newsletters, public services.
-- Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device.
+- Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device. Take sign-up/email-only when the page is for people without an account yet; this one when most people come back.
 - Gains: Nothing to remember, reset or steal from you; Proves the address in the same move, so joining needs nothing more; One field
 - Costs: Every visit waits for a mail; Whoever has the mailbox has the account; Breaks when the mail opens in another browser, unless there is a code too
 - Seen in: Slack (a code by email)
@@ -90,6 +90,7 @@ The same. The mail app is on the phone, so the link is the main way and the code
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
 - Alternative to [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 - Alternative to [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
 

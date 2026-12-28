@@ -4,7 +4,7 @@
 Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Follow-ups, reminders, handovers and approvals with 3 to 20 steps and a few yes or no checks.
 - Avoid when: Paths must meet again after a split, or nearly everybody wants the same few automations.
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A card says what will happen, with the real words: Email “Thanks for your enquiry”, Wait 2 days, never only Send email
 - Every change is saved as a draft. What is live stays the same until Publish changes
 - Publishing asks one question when people are partway through: they finish with the old steps (chosen at first), or they go on with the new ones. Nothing is sent twice
-- A check put into the middle takes everything below it into its Yes path
+- A check put into the middle takes everything below it into its Yes path. Its settings say what comes next for Yes and for No, and Swap yes and no turns them round
 - Paths do not meet again. A check is always the last step of its line
 - Removing a check removes the steps in both paths. The note says how many, with Undo
 - Undo goes back 50 changes, one per field that was edited
@@ -55,19 +55,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Changes not live: said beside the name, with Publish changes
 - Publishing with people inside: the question
 - Long: 40 steps in one-line cards
-- Not allowed to edit: the same line without plus buttons, and who can change it
+- Not in the demo, not allowed to edit: the same line without plus buttons, and who can change it
 
 ## Keyboard
 
 - Arrow down and up on a card: next and previous step, through both paths
 - Enter: open its settings. The focus stays on the card, Tab goes on
-- Alt + arrow up or down: move the step
+- Alt + arrow up or down: move the step. Cmd or Ctrl + Z outside a field: undo
 - Delete: remove it, with Undo
 - In the add menu: type to search, arrows, Enter
 
 ## On a phone
 
-One column. Yes and No stand below each other, indented with a line at the left. The settings open as a sheet from the bottom with Done. The bar with Turn on stays at the top.
+One column. Yes and No stand below each other, indented with a line at the left. The settings open as a sheet from the bottom with Done. The bar with Turn on, or Turn off and Publish changes, stays at the top.
 
 ## Accessibility
 
@@ -84,6 +84,7 @@ One column. Yes and No stand below each other, indented with a line at the left.
 - Missing: Add a subject, Choose what to check
 - After turning on: On. It starts with the next enquiry.
 - Turning off: 14 people stay where they are until it is on again.
+- In a check: What comes next. Yes: Ends here. No: Email “Are you still looking?”, and 2 more
 
 ## The same job elsewhere
 
@@ -101,3 +102,12 @@ One column. Yes and No stand below each other, indented with a line at the left.
 - Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - Alternative to [Form logic flowchart](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/logic-flowchart.md) in Form and field builders: The form drawn as boxes, with a line from each answer to what comes next.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick. You read down, press the line that is wrong and type. Only a check in the middle makes you stop and think which side is which.
+- Reached 6 of 10 goals, 2.8 presses on average, ease 3.8 of 7
+- Easy: Finding the step to change: the cards say the real words; Seeing at once where a new step will land; Undo after every removal
+- Hard: A new check puts the later steps under Yes, so an exception needs Swap yes and no
+- Still open: In the phone sheet of a step the first focus is on its menu button, not on the first field
+- Verdict: ship

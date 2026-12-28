@@ -38,7 +38,7 @@ Rows sit under day or letter headings that stay in view, with a list to jump by.
 
 ### 3. Feed with new-posts button (`stream-with-an-end`)
 
-New posts wait behind a button, and the end tells you that you are up to date. Best for: Team news, announcements and class or customer updates that are read, not worked off. Avoid when: Every item must be handled by somebody: use a list with owners and a status. In the test: Calm. Nothing jumps while you read, and there is a real end. Useless for looking something up.
+New posts wait behind a button, and the end tells you that you are up to date. Best for: Team news, announcements and class or customer updates that are read, not worked off. Avoid when: Every item must be handled by somebody: use a list with owners and a status. Take social-feeds/single-column-feed when members write posts themselves and need groups, order and mute; this one when a few people post news and the others read. In the test: Calm. Nothing jumps while you read, and there is a real end. Useless for looking something up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html)
 
 ### 4. Swipe actions list (`swipe-for-the-usual`)

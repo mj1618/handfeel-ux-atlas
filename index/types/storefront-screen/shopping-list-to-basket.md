@@ -4,7 +4,7 @@
 Paste a list in your own words. Each line becomes a product; correct what is wrong.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Groceries, office supplies and hardware: ten or more things that people already have on a list.
 - Avoid when: People come to look around, or product names mean nothing to them.
@@ -20,9 +20,9 @@ Rebuild it with the product's own components. Not tested yet.
 2. Left: the list, a text field with one thing per line, and Find products
 3. Right: one row per line, in the order of the list, starting with the words that were written
 4. A sure match: picture, name, size and price, Change, stepper, total
-5. A doubt: "Which one?" with up to three products to press
+5. A doubt: "Which one?" with three products to press, and "See all 4" when more fit
 6. Sold out: the date and the three closest in taste
-7. Not sold: "We do not sell this."
+7. No match: "Nothing found for this.", with what to try instead
 8. Bar at the bottom of the results: total, what is still open, Add 7 items to basket
 
 ## Flow
@@ -38,8 +38,10 @@ Rebuild it with the product's own components. Not tested yet.
 - An amount may stand before or after the words: 2, 2x, x3, 500 g, 2 kg
 - 2 kg becomes two of 1 kg; 500 g becomes two of 250 g; an amount in between is rounded up
 - A product fits when more than half of the words fit its name, taste, kind or a synonym. Words in the name count more
+- Everyday words count too: "mild", "not bitter", "fruity", "drink at bedtime"
 - One best match is taken. Several equal ones are asked about. None is said
 - Only sure and chosen lines are added; open ones stay on the page and are counted next to the total
+- A line that was added says "In your basket" and is not added again. Choose one of the open ones later and the button adds only that. When nothing is left to add it says "Open basket"
 - Changing the list does nothing until Find is pressed again; a line under the button says so
 - Lines that did not change keep what was chosen for them
 - The same line twice is marked "Twice on your list"
@@ -47,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Found, with one doubt, one sold out and one not sold
+- Found, with one doubt, one sold out and one without a match
 - Empty: an example list to try
 - Everything found
 - Nothing found: each line says so, and the button is switched off
@@ -74,7 +76,7 @@ After finding, the list folds to "Your list, 6 lines" with Edit list. The writte
 ## Wording
 
 - "Which one? 2 products fit."
-- "We do not sell this. Or try another word for it in your list."
+- "Nothing found for this. Try a name, a kind or a taste." Not "We do not sell this": the shop cannot know that
 - Button with the number: "Add 7 items to basket"
 
 ## The same job elsewhere
@@ -89,3 +91,12 @@ After finding, the list folds to "Your list, 6 lines" with Edit list. The writte
 - [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
 - [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md): The shop opens with your last order filled in. Change the numbers and send it.
+
+## Tested by agents, not by people
+
+- Feel: Writing first and checking after feels natural. It asks when it is not sure and shows what it could not find.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.6 of 7
+- Easy: Six things found in one press; Amounts such as "2 kg" and "x3" are understood; A sold-out line gets its date and three similar products
+- Hard: Buying one thing takes more steps than anywhere else; It only knows the words somebody taught it
+- Still open: Matching is a short list of synonyms; a real shop needs a proper search behind it.
+- Verdict: ship-with-caveats

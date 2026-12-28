@@ -4,7 +4,7 @@
 Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Moving several rows a long way in lists of 30 to 300, also for people who cannot or do not like to drag
 - Avoid when: One row moves by one or two places: arrows or dragging are shorter
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The row at the top of the screen stays there when the list shrinks
 - "Go to" jumps to the next match and marks it. It never filters: a gap needs its real neighbours
 - Undo stays 10 seconds and brings the ticks back
+- A double press on a gap places once and does not tick the row that is then under the pointer
 
 ## States
 
@@ -52,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter on Move: placing starts, focus on the first gap in view
 - Up, Down: next gap; Page Up, Page Down: ten gaps; Home, End: top and bottom
 - Enter: places; Escape: cancels
+- Ctrl+Z or Command+Z: the same as Undo, also after the message has gone
 
 ## On a phone
 
@@ -83,3 +85,12 @@ The same two steps and no holding, which makes it steadier than dragging. Gaps a
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+
+## Tested by agents, not by people
+
+- Feel: Unhurried. Nothing is held down, and every gap shows what will stand on both sides.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: Rows from three places landed together in one move; Large gaps, easy with a finger
+- Hard: The most presses for one row; While placing there is no search, so a far target means scrolling
+- Still open: No search for the target while placing
+- Verdict: ship

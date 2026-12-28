@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Marketplaces where people choose a product first and only want to check who sells it.
 - Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop.
-- Gains: The product and its buy button stay on the screen; Shows the reviews of this very thing first; Says what else fits in the same parcel, and what that adds to delivery; Needs no work from the seller; Everything for sale opens in the same panel, two in a row
-- Costs: Only the newest and the lowest review, never all of them, so a full page is still needed; No address of its own that a seller can share; On a phone it covers the product
+- Gains: The product and its buy button stay on the screen; Shows the reviews of this very thing first; Says what else fits in the same parcel, and what that adds to delivery; Needs no work from the seller; All reviews and everything for sale open in the same panel
+- Costs: No address of its own that a seller can share, so a full page is still needed; 48 things and 37 reviews are a lot for 440 px; On a phone it covers the product
 - Seen in: eBay: score and number of ratings of the seller stand on the product page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-panel-on-product-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg)
@@ -19,8 +19,8 @@ Rebuild it with the product's own components.
 1. The normal product page: picture, name, rating, price, delivery dates, Add to basket
 2. Under the button one row: logo, "Sold by Fernhill Lighting", "4.8 from 312 ratings"
 3. Panel at the right, 440 px, full height. Head: logo, name, one line, Close
-4. Three figures: rating, share sent on time, years
-5. Newest and lowest review, with a switch This lamp or Whole shop
+4. Three figures: rating (its number of ratings is a link), share sent on time, years
+5. Newest and lowest review, with a switch This item or Whole shop. Under it "Read all 37 written reviews"
 6. "Fits in the same parcel, +$4 delivery each": four small things with Add, and a line with the number of items, delivery and total
 7. Closed parts: Delivery and returns, Repairs and made to order, Who makes them
 8. Foot that stays: Ask a question, See all 48 items
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 
 1. Look at the product. Press the "Sold by" row.
 2. The product moves to the left and stays usable. The panel opens beside it.
-3. Read the three figures and the lowest review.
+3. Read the three figures and the lowest review. Not enough? Press "Read all 37 written reviews".
 4. Add the lamp, or a small thing for the same parcel. The line below shows the new delivery cost.
 5. Close, or press "See all 48 items": the list opens in the same panel, with kinds, search and order.
 
@@ -37,8 +37,9 @@ Rebuild it with the product's own components.
 
 - The demo starts with the panel open. In a product it starts closed and opens from "Sold by"
 - It does not darken or block the page. The row keeps a coloured outline while its panel is open
-- This lamp is chosen when the product has reviews with words, otherwise the whole shop is shown
+- "This item" is chosen when the product has reviews with words, otherwise the whole shop is shown
 - The small things are parts and shades in stock first, then best sellers. Never the product itself
+- "from 312 ratings" and "Read all 37 written reviews" swap the content of the panel for score, star bars, Newest or Lowest first, and every review. "Back to the seller" returns to the same button
 - The first item costs $12 to send, each further one $4, and from $250 delivery is free. The line changes with each Add
 - Pressing the name of a small thing changes the product at the left, and the panel stays
 - Under 1000 px the panel lies over the product as a window, and on a phone as a sheet from below
@@ -51,7 +52,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Panel closed: the normal product page with the "Sold by" row
-- Away: the row says "Away until 11 January", the product shows the later dates, and the strip is the first thing in the panel
+- Away: the row says "Away until 11 January", the product shows the later dates, and the strip is the first thing in the panel Repairs give their time from the day work starts again: "9 days from 20 January".
 - Sold out: "Tell me when it is back" in place of Add to basket. The panel offers what is in stock
 - New shop: the row says "New shop, no reviews yet". The panel opens with the day it opened and the identity check, without empty stars
 - Closed: "No longer sold" on the picture and no price. The panel has help with an order, the reviews and similar shops
@@ -97,8 +98,8 @@ A sheet that comes up from below over the product, with its name and cross alway
 ## Tested by agents, not by people
 
 - Feel: A quick check in passing. The product and its price stay in view on a wide screen.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
-- Easy: Asking about the product in view; Seeing what a second item adds to delivery
-- Hard: Reading more than one bad review; Browsing 48 items in a panel 440 px wide
-- Still open: Only the newest and the lowest review can be read. A full shop page is needed beside it.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: Adding a small thing and seeing what delivery becomes; Reading all reviews and coming back to the same place
+- Hard: Return terms and repairs are closed parts low in the panel; The panel has no address of its own
+- Still open: Sellers still need a full shop page beside it, for links and for people who come to the shop on purpose.
 - Verdict: ship-with-caveats

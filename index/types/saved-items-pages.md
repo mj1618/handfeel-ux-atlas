@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you run a normal shop and people save up to about 30 things: **Saved list with add to basket** (`saved-list-with-add-to-basket`). Nothing to learn or set up. Every row says the price now, whether it can be bought, and has the button to do it.
 - If people save for several rooms, trips, projects or persons at once: **Named collections** (`named-collections`). The page opens on their own names for things. Saving stays one press, the list can be changed after it.
-- If people save rivals and have to settle on one: homes, laptops, courses, chairs: **Shortlist comparison page** (`shortlist-comparison-page`). The facts that decide stand in rows, so nobody opens five products. It needs the same facts for every product, and a wide screen.
+- If people save rivals and have to settle on one: homes, laptops, courses, chairs: **Shortlist comparison page** (`shortlist-comparison-page`). The facts that decide stand in rows, so nobody opens five products. It needs the same facts for every product, and shows best on a wide screen.
 - If prices or stock move, and people wait for the moment: **Price and stock watch list** (`price-and-stock-watch-list`). What changed comes first, and an alert at your own price saves coming back to look.
 - If two or more people decide together: **Shared shortlist with votes** (`shared-shortlist`). Votes and comments sit on each item instead of in a chat, and one person closes the question.
 - If people furnish, equip or pack: many different things, several candidates for each: **One pick per need, with total** (`one-pick-per-need`). It sorts itself by kind, asks for one pick each, and shows the total before anything is in the basket.
@@ -22,7 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Saved list with add to basket | Newest saved, with a buy button | Good: tick, total on button | Weak: scroll and remember | Good: on the row | Fair: search, kind, sort | Good: one column |
 | Named collections | Your lists, four pictures each | Good: a list in one press | Fair: pictures, few facts | Fair: a count per list | Best: split by you | Good: two columns |
-| Shortlist comparison page | Five rivals and their facts | Weak: one kind at a time | Best: facts in rows | Weak: one kind at a time | Weak: five at a time | Fair: two at a time |
+| Shortlist comparison page | Five rivals and their facts | Weak: one kind at a time | Best: facts in rows | Weak: one kind at a time | Weak: five at a time | Fair: two, best one named |
 | Price and stock watch list | What got cheaper or came back | Fair: one row after another | Weak: only price and stock | Best: first, and by email | Good: filter by change | Fair: tall rows |
 | Shared shortlist with votes | Votes on each candidate | None: one gets chosen | Good: opinions, three facts | Weak: arrival line only | None: made for ten | Good: big vote buttons |
 | One pick per need, with total | What is still to pick | Best: total before the basket | Fair: side by side, few facts | Fair: a count per need | Fair: needs fold away | Good: total stays in view |
@@ -31,17 +31,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Saved list with add to basket (`saved-list-with-add-to-basket`)
 
-Everything you saved in one list, with today's price and a buy button on each row. Best for: Most shops: people save a handful of things and come back to buy one. Avoid when: People save hundreds of things, or save for several purposes at once. In the test: Plain and quick: everything needed is on the row, and nothing has to be learned.
+Everything you saved in one list, with today's price and a buy button on each row. Best for: Most shops: people save a handful of things and come back to buy one. Avoid when: People save hundreds of things, or save for several purposes at once. In the test: Plain and quick. Everything needed is on the row, and nothing has to be learned.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/saved-list-with-add-to-basket.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/saved-list-with-add-to-basket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/saved-list-with-add-to-basket.html)
 
 ### 2. Named collections (`named-collections`)
 
-Saved things sit in lists you name, each shown as a card with four pictures. Best for: Trips, rooms, projects, presents: saving for more than one purpose. Avoid when: People save three things a year. Then every list holds one item. In the test: Tidy and personal: the names say what each thing is for before a single product shows.
+Saved things sit in lists you name, each shown as a card with four pictures. Best for: Trips, rooms, projects, presents: saving for more than one purpose. Avoid when: People save three things a year. Then every list holds one item. In the test: Tidy and personal. The names say what each thing is for before a product shows.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/named-collections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/named-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/named-collections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/named-collections.html)
 
 ### 3. Shortlist comparison page (`shortlist-comparison-page`)
 
-Saved things of one kind stand side by side, with the facts that decide in rows. Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software. Avoid when: Things chosen by feeling, or products whose facts are not filled in alike. In the test: The answer to a which-one question is simply there on a wide screen, and hidden on a phone.
+Saved things of one kind stand side by side, with the facts that decide in rows. Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software. Avoid when: Things chosen by feeling, or products whose facts are not filled in alike. In the test: The answer to a which-one question is simply there on a wide screen, and one link away on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shortlist-comparison-page.html)
 
 ### 4. Price and stock watch list (`price-and-stock-watch-list`)
@@ -51,7 +51,7 @@ Shows what each thing cost when saved and costs now, and tells you at your price
 
 ### 5. Shared shortlist with votes (`shared-shortlist`)
 
-Several people say yes or no and comment on each item until one is chosen. Best for: Couples, families, teams and groups that choose one thing together. Avoid when: Shopping alone, or a present that has to stay a secret. In the test: A question with a deadline: it is clear what the others think and who has not answered yet.
+Several people say yes or no and comment on each item until one is chosen. Best for: Couples, families, teams and groups that choose one thing together. Avoid when: Shopping alone, or a present that has to stay a secret. In the test: A question with a deadline: it is clear what the others think and who has not answered.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shared-shortlist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shared-shortlist.html)
 
 ### 6. One pick per need, with total (`one-pick-per-need`)
@@ -77,29 +77,30 @@ New idea, not seen in a product yet. Saved things sort themselves by need; pick 
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most shops: come back and buy one or a few saved things: **Saved list with add to basket**. One press to buy one thing, five to buy three with the total of $868 on the button, and the same on a phone.
-- Best for Saving for several rooms, trips or persons: **Named collections**. Keeping the rug with the presents for Mum took five presses. The only other page that can do it is one pick per need, and there it is counted in the plan.
-- Best for Choosing between rivals by facts, on a wide screen: **Shortlist comparison page**. Which chair holds 140 kg was read off one row without a press. The other options took nine or ten presses. On a phone it took six.
-- Best for Waiting for a lower price or for stock: **Price and stock watch list**. The biggest drop stood in one column and took one press. The alert for the sold out chair was already on.
-- Best for Two or more people deciding together: **Shared shortlist with votes**. The only one where the opinions of others can be read, with no press at all.
-- Best for Buying one of each of several things, with a total: **One pick per need, with total**. The only one that shows the total before anything is ticked or in the basket: two presses for chair, desk and lamp with two picks already made, six from none.
+- Best for Most shops: come back and buy one or a few saved things: **Saved list with add to basket**. One press bought the chair that had come down, one asked for the sold out one, two put a wrong removal back. The same on a phone.
+- Best for Saving for several rooms, trips or persons: **Named collections**. The only one that could say what was put aside for somebody: one press. Everything else costs one press more than in the plain list.
+- Best for Choosing between rivals by facts: **Shortlist comparison page**. Which chair carries most was read off one row and took one press to buy, two on a phone. Every other page took ten or eleven, through each drawer.
+- Best for Waiting for a lower price or for stock: **Price and stock watch list**. What came down is on top with the old price beside it. An alert for any drop is two presses, and it shows which ones are on.
+- Best for Two or more people deciding together: **Shared shortlist with votes**. The only one where the opinions of others can be read, without a press. Answering took two presses and the text.
+- Best for Buying one of each of several things, within a budget: **One pick per need, with total**. Its new idea held up: the total of $938 for chair, desk and lamp was there after five presses, counted from no picks, with nothing in the basket. The others show it only in the basket, or after ticking.
 
 Goals:
-1. Something I kept has come down. Find the one that came down the most and get it ready to pay for.
-2. My brother is 140 kilos. Which office seat would hold him, and could he have it this week?
-3. I cannot get the blue seat right now. Make sure I hear about it the day I can.
-4. The rug is for my mother. Keep it with her gifts, so I do not mix it up with my own things.
-5. Hard: one seat, one work table and one light. What do they come to together? Get all three ready to pay for.
-6. Two colleagues must like the seat as well. Find out what they think.
+1. One of the seats I kept has come down since I put it aside. Get that one now.
+2. Which of my seats can take the heaviest person? I want that one.
+3. The blue seat can't be had right now. Have them let me know.
+4. I threw out the wrong thing. Get it back where it was.
+5. Hard: a seat, something to work at and a light for the spare room, all for under $1000, and tell me what it comes to before I order.
+6. Find out what the others at work make of the green seat and tell them what I think.
+7. Which things did I put aside for my mother?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Saved list with add to basket | 4/6 | 2.7 | 4/6 | 3.7 | 4/6 | 2.7 | 4/6 | 3.5 | 0 |
-| Named collections | 5/6 | 4 | 5/6 | 4.3 | 5/6 | 4 | 5/6 | 4.3 | 0 |
-| Shortlist comparison page | 4/6 | 2.2 | 4/6 | 3.8 | 4/6 | 3.8 | 4/6 | 2.8 | 6 |
-| Price and stock watch list | 4/6 | 2.3 | 4/6 | 3.7 | 4/6 | 2.3 | 4/6 | 3.3 | 0 |
-| Shared shortlist with votes | 3/6 | 1.8 | 3/6 | 3 | 3/6 | 1.8 | 3/6 | 2.8 | 0 |
-| One pick per need, with total | 5/6 | 3.3 | 5/6 | 4.2 | 5/6 | 3.3 | 5/6 | 4.2 | 2 |
+| Saved list with add to basket | 5/7 | 2.6 | 5/7 | 4.1 | 5/7 | 2.6 | 5/7 | 4 | 0 |
+| Named collections | 6/7 | 3.6 | 6/7 | 4.4 | 6/7 | 3.6 | 6/7 | 4.3 | 0 |
+| Shortlist comparison page | 5/7 | 1.6 | 5/7 | 4.7 | 5/7 | 2 | 5/7 | 4 | 0 |
+| Price and stock watch list | 5/7 | 2.4 | 5/7 | 4.1 | 5/7 | 2.4 | 5/7 | 3.9 | 0 |
+| Shared shortlist with votes | 5/7 | 2.7 | 5/7 | 3.4 | 5/7 | 2.7 | 5/7 | 3.3 | 0 |
+| One pick per need, with total | 5/7 | 3.1 | 4/7 | 3.6 | 5/7 | 3.1 | 4/7 | 3.4 | 2 |
 
 ## Often used with it
 

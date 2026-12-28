@@ -4,10 +4,10 @@
 One row per person, one column per step: see who got what, who is stuck, and carry on.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer.
-- Avoid when: Automations that finish in a second and cannot fail in the middle: a line in the ordinary change history is enough.
+- Avoid when: Automations that finish in a second and cannot fail in the middle: a line in the ordinary change history is enough. Take automation-runs/run-log when you search the runs of all automations, and automation-runs/record-activity when it is about one customer or order; this one when it is about one automation and everybody in it.
 - Gains: Answers why somebody did not get it in one search; One cause is repaired once, for everybody it stopped; Shows where people wait now, not only what failed
 - Costs: Each step needs its state stored for every person; Long automations have more steps than columns fit; Going on from the middle is hard to build safely
 - Seen in: Zapier, Shopify Flow, Airtable, Jira
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Way back, name of the automation, On or Off, Edit steps
-2. Only when something stopped: a box with how many people, at which step, why, the one decision that repairs it, and Carry on for all 3
+2. Only when something stopped: a box with how many people, at which step, why, the one decision that repairs it, that it also counts for everybody who comes later, and Carry on for all 3
 3. Four figures that filter: started in 30 days, stopped, under way, finished
 4. Search field for a person
 5. Table: person and subject, then one column for each main step. A cell holds the day it happened, Until 30 Dec with a clock, Stopped in red, or nothing
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the box: 3 people stopped at Task for the owner, because the task goes to a closed account
 2. Choose who gets the tasks, then Carry on for all 3. The box goes away, a note offers Undo
 3. Or type a name. The row shows how far that person got
-4. Press the row to see times and to carry on, skip the step or take the person out
+4. Press the row to see times and to carry on, skip the step or stop it for this person
 5. If the person never started, the search says why, and offers to start it now
 
 ## Behaviour
@@ -39,9 +39,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The choice made in the box also changes the automation, so the next person does not stop there
 - Search ignores the chosen figure and looks in everybody, also in people who did not start
 - Reasons for not starting: another form, off at the time, already in it, left out by a condition
-- Take out stops everything that is still to come and can be undone
+- Stop for this person ends everything that is still to come, counts as finished with Stopped by you, and can be undone
 - With more than six steps, show the steps that people outside notice, and all of them in the drawer
-- Kept for 90 days. Say so at the end of the list
+- Not in the demo: say at the end of the list how long runs are kept, such as 90 days
 
 ## States
 
@@ -91,6 +91,15 @@ Each person is one row with the name at the left and only the step they are at n
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md) in Integrations, API keys and webhooks: Every message sent to another system: open it, read the answer, send it again.
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
-- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
-- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
+
+## Tested by agents, not by people
+
+- Feel: The answer is on the screen before you ask. One repair for three people feels fair, and it says plainly what is not sent again.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.2 of 7
+- Easy: Finding out why one person got nothing; Repairing everybody with the same cause in one press
+- Hard: The text that was sent cannot be read here
+- Still open: On a phone the name of the automation wraps and the On badge stands apart from it
+- Verdict: ship

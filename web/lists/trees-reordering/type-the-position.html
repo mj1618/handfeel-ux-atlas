@@ -112,14 +112,18 @@ function move(group, n, focus = true) {
   items = [...rest.slice(0, at), ...group, ...rest.slice(at)]; if (items.every((x, i) => x === before[i])) { draw(); return; }
   const li = document.createElement('li'); li.className = 'went'; const what = group.length > 1 ? `${group.length} products` : group[0].name, to = group.length > 1 ? `${at + 1} to ${at + group.length}` : at + 1;
   li.innerHTML = `<span><b>${ui.escape(what)}</b> ${group.length > 1 ? `are now at ${to}` : `moved from ${first + 1} to ${to}`}</span><span class="ui-row" style="flex:none;min-width:0"><button class="ui-btn ui-btn--sm" type="button" data-do="show">Show</button><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button></span>`;
-  trace = { li, at: next ? items.indexOf(next) : items.length }; picked.clear(); many(); draw();
+  const after = before.slice(first).find((x) => !group.includes(x)); // the old place in the whole list, also while searching
+  trace = { li, at: after ? items.indexOf(after) : items.length }; picked.clear(); many(); draw();
   if (top !== null && all.length) scrollBy(0, li.getBoundingClientRect().top - top);
   if (focus) (next ? lis.get(next).querySelector('.at') : li.querySelector('button')).focus({ preventScroll: true });
   ui.say(group.length > 1 ? `${what} are now at ${to}` : `${what} moved to ${to}`);
   li.onclick = (e) => {
     const go = e.target.closest('[data-do]')?.dataset.do; if (!go) return;
     if (go === 'undo') { items = before; trace = null; draw(); }
-    if ($('find').value && !lis.get(group[0]).isConnected) { $('find').value = ''; $('find').dispatchEvent(new Event('input', { bubbles: true })); }
+    /* Show means: in the whole list, between its new neighbours */
+    if ($('find').value && (go === 'show' || !lis.get(group[0]).isConnected)) { const line = trace; $('find').value = ''; $('find').dispatchEvent(new Event('input', { bubbles: true })); trace = line; }
+    /* The line goes along to the new place, so Undo is still at hand */
+    if (go === 'show') { trace = { li, at: items.indexOf(group.at(-1)) + 1 }; li.querySelector('[data-do="show"]').hidden = true; draw(); }
     const row = lis.get(group[0]); group.forEach((p) => { const x = lis.get(p); x.classList.add('is-new'); setTimeout(() => x.classList.remove('is-new'), 2500); }); row.scrollIntoView({ block: 'center' }); row.querySelector('.at').focus({ preventScroll: true });
   };
 }
@@ -127,9 +131,10 @@ function move(group, n, focus = true) {
 /* Several at once: tick, then one number for the first of them */
 function many() { const n = picked.size; $('many').hidden = !n; $('search').hidden = $('count').hidden = !!n; if (n) $('picked').textContent = `${n} selected`; else { $('many-at').value = ''; $('many-bad').hidden = true; } }
 list.addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const p = of(e.target); if (e.target.checked) picked.add(p); else picked.delete(p); e.target.closest('li').classList.toggle('is-on', e.target.checked); many(); });
+$('many-at').onfocus = () => setTimeout(() => $('many-at').select());
 $('clear').onclick = () => { picked.clear(); many(); draw(); $('find').focus(); };
 $('many').onsubmit = (e) => { e.preventDefault(); const n = read($('many-at').value), wrong = bad(n); $('many-bad').hidden = !wrong; $('many-bad').textContent = wrong; $('many-at').setAttribute('aria-invalid', !!wrong); if (wrong) { $('many-at').focus(); return; } move(items.filter((p) => picked.has(p)), n); };
-$('find').oninput = () => { trace = null; draw(); };
+$('find').oninput = () => { trace = null; draw(); const card = list.closest('.ui-card'); if (card.getBoundingClientRect().top < 0) card.scrollIntoView(); };
 
 draw();
 const fill = (p, text) => { const f = lis.get(p).querySelector('.at'); f.focus({ preventScroll: true }); f.value = text; f.dispatchEvent(new Event('input', { bubbles: true })); };

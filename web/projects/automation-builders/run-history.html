@@ -19,12 +19,12 @@
   .foot { display: flex; gap: 16px; align-items: center; color: var(--text-muted); }
   .miss { max-width: 620px; padding: 16px 0; display: grid; gap: 12px; justify-items: start; } .miss h2, .miss p { margin: 0; } .miss h2 { font-size: var(--fs-16); line-height: 24px; }
   /* one run */
-  .run { margin: 0; padding: 0; list-style: none; } .run > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding-bottom: 20px; } .run > li::before { content: ""; position: absolute; left: 15.5px; top: 32px; bottom: 0; width: 1px; background: var(--line-field); } .run > li:last-child::before { display: none; }
+  .run { margin: 4px 0 0; padding: 0; list-style: none; } .run > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding-bottom: 20px; } .run > li::before { content: ""; position: absolute; left: 15.5px; top: 32px; bottom: 0; width: 1px; background: var(--line-field); } .run > li:last-child::before { display: none; }
   .step__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); } .is-bad .step__i { background: none; border: 1px solid var(--bad); color: var(--bad); } .is-next .step__i { background: none; border: 1px dashed var(--line-field); color: var(--text-muted); }
   .what { min-width: 0; padding-top: 6px; display: grid; gap: 2px; } .what p { margin: 0; } .what b { font-weight: var(--fw-medium); } .what small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .is-next .what b { font-weight: var(--fw-regular); color: var(--text-muted); } .what .act { display: grid; gap: 12px; margin-top: 10px; justify-items: start; } .what .act .ui-field { width: 100%; }
   @media (max-width: 760px) {
     .grid, .grid tbody, .grid tr { display: block; } .grid thead { display: none; } .grid tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); min-height: 60px; } .grid td { border: 0; height: auto; padding: 0; } .grid td:not(:first-child):not(.at) { display: none; } .grid td.at { text-align: right; padding-left: 12px; } .grid td.at::before { content: attr(data-step); display: block; font-size: var(--fs-13); line-height: 18px; } .grid td.at > span { justify-content: flex-end; }
-    .fix .ui-row, .fix .ui-select { width: 100%; } .fix .ui-btn { flex: 1; }
+    #panel > .ui-control { max-width: none !important; } .fix .ui-row, .fix .ui-select { width: 100%; } .fix .ui-btn { flex: 1; }
   }
 </style>
 </head>
@@ -55,7 +55,7 @@
     const c = [['done', day(r.ago)]];
     if (r.fail) return [...c, ['bad', 'Stopped'], ['next', ''], ['next', ''], ['next', '']];
     c.push(r.skipped ? ['none', 'Skipped'] : ['done', day(r.fixed ? 0 : r.ago)]); const k = r.fixed ? 0 : r.ago;
-    if (r.out) return [...c, ['none', ''], ['none', ''], ['done', 'Taken out']];
+    if (r.out) return [...c, ['none', ''], ['none', ''], ['done', 'Stopped by you']];
     if (k < 2) return [...c, ['now', `Until ${day(k - 2)}`], ['next', ''], ['next', '']];
     if (r.reply) return [...c, ['done', 'Yes'], ['none', ''], ['done', 'In conversation']];
     c.push(['done', 'No'], ['done', day(k - 2)]);
@@ -66,7 +66,7 @@
 
   function draw() {
     const n = (k) => runs.filter((r) => kind(r) === k).length, bad = runs.filter((r) => r.fail);
-    $('#fix').hidden = !bad.length; if (bad.length && !$('#to')) $('#fix').innerHTML = `<div><h2>${icon('alert')}<span id="fix-n"></span></h2><p>The task goes to Tom Ellery, whose account was closed on 22 Dec.</p></div><div class="ui-row"><span class="ui-select"><select id="to" aria-label="Give these tasks to">${['Priya Nair', 'Sam Okoro'].map((p) => `<option value="${p}">Give to ${p}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" id="all-on"></button></div>`;
+    $('#fix').hidden = !bad.length; if (bad.length && !$('#to')) $('#fix').innerHTML = `<div><h2>${icon('alert')}<span id="fix-n"></span></h2><p>The task goes to Tom Ellery, whose account was closed on 22 Dec. Your choice also counts for everybody who comes later.</p></div><div class="ui-row"><span class="ui-select"><select id="to" aria-label="Give these tasks to">${['Priya Nair', 'Sam Okoro'].map((p) => `<option value="${p}">Give to ${p}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" id="all-on"></button></div>`;
     if (bad.length) { $('#fix-n').textContent = `${bad.length === 1 ? '1 person' : `${bad.length} people`} stopped at “Task for the owner”`; $('#all-on').textContent = bad.length === 1 ? 'Carry on' : `Carry on for all ${bad.length}`; }
     [['all', runs.length], ['bad', n('bad')], ['now', n('now')], ['done', n('done')]].forEach(([k, v]) => { const f = $(`#figs [data-value="${k}"]`); $('b', f).textContent = v; if (k === 'bad') f.classList.toggle('ui-fig--bad', v > 0); });
     rows();
@@ -99,18 +99,18 @@
     if (r.fail) out.push(li('check-circle', 'The task was not created', `${day(r.ago)}, ${r.time}. It goes to Tom Ellery, whose account was closed on 22 Dec`, 'is-bad', `<div class="act"><div class="ui-field"><label class="ui-label" for="to1">Give the task to</label><span class="ui-select"><select id="to1"><option>Priya Nair</option><option>Sam Okoro</option></select></span></div><p class="ui-help">It goes on from this step. The email is not sent again.</p></div>`), li('clock', 'Wait 2 days for a reply', 'Not reached yet', 'is-next'));
     else {
       out.push(r.skipped ? li('check-circle', 'The task was skipped', `${day(0)}, by you`) : li('check-circle', `Task “Call ${esc(r.name.split(' ')[0])}” for ${r.who ?? 'Sam Okoro'}`, `${day(k)}${r.fixed ? ', just now' : `, ${r.time}`}`));
-      if (r.out) out.push(li('stop', 'Taken out', `${day(0)}, by you. Nothing more is sent`));
+      if (r.out) out.push(li('stop', 'Stopped by you', `${day(0)}. Nothing more is sent`));
       else if (k < 2) out.push(li('clock', 'Waiting for a reply', `Until ${day(k - 2)}. Then the second email goes out`, '', ''), li('mail', 'Email “Are you still looking?”', 'If there is no reply', 'is-next'));
       else if (r.reply) out.push(li('chat', 'Replied', `Checked on ${day(k - 2)}`), li('columns', 'Moved to “In conversation”', `${day(k - 2)}. It ended here`));
       else { out.push(li('clock', 'No reply', `Checked on ${day(k - 2)}`), li('mail', 'Got the email “Are you still looking?”', `${day(k - 2)}. Delivered`)); out.push(k < 7 ? li('clock', 'Waiting', `Until ${day(k - 7)}. Then it moves to “Closed, no reply”`) : li('columns', 'Moved to “Closed, no reply”', `${day(k - 7)}. It ended here`)); }
     }
     $('#run-b').innerHTML = `<ol class="run">${out.join('')}</ol>`; const st = kind(r);
-    $('#run-f').hidden = st === 'done'; $('#run-f').innerHTML = st === 'bad' ? '<button class="ui-btn" data-ui-close="skip">Skip this step</button><button class="ui-btn ui-btn--primary" data-ui-close="on">Carry on from here</button>' : '<button class="ui-btn" data-ui-close="out">Take out</button>';
+    $('#run-f').hidden = st === 'done'; $('#run-f').innerHTML = st === 'bad' ? '<button class="ui-btn" data-ui-close="skip">Skip this step</button><button class="ui-btn ui-btn--primary" data-ui-close="on">Carry on from here</button>' : '<button class="ui-btn" data-ui-close="out">Stop for this person</button>';
     ui.open('run', by);
   }
   $('#run').addEventListener('close', (e) => {
     const v = e.target.returnValue, r = open; e.target.returnValue = ''; if (v === 'on') carry([r], $('#to1').value); if (v === 'skip') carry([r], null, true);
-    if (v === 'out') { r.out = true; draw(); ui.toast(`${r.name} is out. Nothing more is sent.`, { action: 'Undo', onAction() { r.out = false; draw(); } }); $('#figs [aria-selected="true"]').focus(); }
+    if (v === 'out') { r.out = true; draw(); ui.toast(`Stopped for ${r.name}. Nothing more is sent.`, { action: 'Undo', onAction() { r.out = false; draw(); } }); $('#figs [aria-selected="true"]').focus(); }
   });
   $('#edit').onclick = () => ui.toast('The step builder opens.', { kind: 'info' }); $('#try').onclick = () => ui.toast('The test run opens.', { kind: 'info' });
   document.addEventListener('ui:state', (e) => {

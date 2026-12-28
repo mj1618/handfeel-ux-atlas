@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- the shop around it: the same in every option of this type ---- */
-  body { background: var(--surface); --lift: 0px; } main { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
+  body { background: var(--surface); --lift: 0px; } main, main:focus-visible { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
   .skip { position: fixed; left: 8px; top: 8px; z-index: 40; translate: 0 -64px; } .skip:focus { translate: 0; }
   .shop { display: flex; align-items: center; gap: var(--sp-1); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
   .shop__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: var(--sp-4); color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
@@ -122,8 +122,8 @@
     if (buy) { const id = buy.dataset.buy; shop.basket[id] = (shop.basket[id] || 0) + 1; basket(); ui.toast(`${product(id).name} is in your basket`, { kind: 'good' }); }
   });
   /* Everything that answers later goes through here, so a change of state can stop it */
-  let waits = []; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
-  const t0 = performance.now(), clock = () => { const m = 16 + Math.floor((performance.now() - t0) / 60000); return `${2 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
+  let waits = []; const MAIL = ME.mail, anew = () => { ME.mail = shop.guest ? '' : MAIL; shop.photo = shop.told = false; }; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
+  const t0 = performance.now(), clock = () => { const m = (closed ? 41 : 16) + Math.floor((performance.now() - t0) / 60000); return `${(closed ? 8 : 2) + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
   /* ---- messages: { who: 'me' | 'team' | 'bot' | 'note' | 'node', text or html, time } ---- */
   const WHO = { team: { name: 'Malik', face: '<span class="ui-avatar ui-avatar--5" aria-hidden="true">MO</span>' }, bot: { name: 'Assistant, automated', face: `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ico('bolt', 'sm')}</span>` } };
   function Talk(log, box) {
@@ -166,19 +166,33 @@
   const QUESTION = 'Hi, order 4182 was due on Thursday and it is still not here. Will it come before New Year’s Eve?';
   const SORRY = 'I am sorry about that. Your parcel went onto the wrong truck on Thursday. It was scanned in Sydney West yesterday, and the courier now expects to deliver it on Wednesday 30 December.';
   const PROMISE = 'If it is not there by 6 pm on Wednesday, I will send you a new casserole by express. You do not have to ask again.';
-  function answer(text) {
-    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return [shop.guest ? 'I answer here in this chat. Save your email, and the answer goes there too.' : `You can close this. I answer here, and by email to ${ME.mail}.`];
+  /* An address in a message is where the answer goes from then on, and every place that names it says so */
+  const mailIn = (t) => (t.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i) || [''])[0];
+  const mailTo = (mail) => { ME.mail = mail; $$('[data-mail]').forEach((el) => { el.textContent = mail; }); }, theMail = () => `<span data-mail>${esc(ME.mail)}</span>`;
+  const BROKEN = /\b(broke|crack|smash|shatter|chip|damag|dent|faulty|in pieces)/i, LATE = /4182|\b(late|due|arriv\w*|where|deliver\w*|parcel|come|order|receive\w*|yet|turn(ed|s)? up|show(ed|n)? up|never (came|got)|still (waiting|not)|when will|have it|get it)\b/i;
+  const NEW_ONE = 'I am sending you a new one. It arrives on Tuesday 5 January, and you can keep or throw away the broken one.';
+  function answer(text, file) {
+    const mail = mailIn(text), said = reply1(mail ? text.replace(mail, ' ') : text, file); if (mail) mailTo(mail);
+    const left = ME.mail ? `I will write to ${ME.mail}, so you can close this.` : 'I will answer here, so keep this page open or save your email.';
+    return said ? (mail ? [...said, left] : said) : [`Let me check that with the warehouse. ${left}`];
+  }
+  function reply1(text, file) {
+    if (file && (BROKEN.test(text) || shop.photo)) { shop.photo = false; return [`Thank you, I can see it. ${NEW_ONE}`]; }
+    if (file && !text.trim()) { shop.photo = true; return ['Thank you, I have the picture. Is it broken, or not what you ordered?']; }
+    if (BROKEN.test(text)) { if (shop.photo) { shop.photo = false; return [NEW_ONE]; } shop.photo = true; return ['I am sorry about that. Please add a photo here with the paperclip, and I send you a new one.']; }
+    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return ME.mail ? [`You can close this. I answer here, and by email to ${ME.mail}.`] : ['I answer here in this chat. Save your email, and the answer goes there too.'];
     if (/\b(if|in case)\b.{0,40}(\bnot\b|n[’']t|never)/i.test(text)) return [PROMISE];
     if (/refund|cancel|money back/i.test(text)) return ['Yes, that is possible. If I stop the parcel now, the $223.00 is back on your card within 5 working days. Shall I stop it, or wait until Wednesday?'];
     if (/replace|another one|new one|send again|too (slow|late|long)|sooner|faster/i.test(text)) return ['I can send a new casserole by express today. It would arrive on Thursday 31 December, so later than the parcel that is on its way. I would wait for Wednesday.'];
     if (/how long|delivery (take|time|cost)|postage/i.test(text)) return ['Delivery takes 3 to 5 working days and is free from $80. An order placed today is with you by Tuesday 5 January.'];
     if (/induction|hob|oven/i.test(text)) return ['Yes, the casserole works on every hob, induction too, and in the oven up to 250 °C.'];
-    if (/address|locker|neighbour|work/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
-    if (/thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
+    if (/address|locker|neighbour|(to|at) (my )?work\b/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
+    if (/promise|guarantee|for sure|certain/i.test(text)) return [`I cannot promise what the courier does. I can promise this: ${PROMISE.replace('If it', 'if it')}`];
+    if (text.length < 60 && !text.includes('?') && /thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
     if (shop.guest && /order|parcel/i.test(text)) return ['I can look that up. What is the order number, and the postcode it goes to?'];
     if (/question about/i.test(text)) return ['Of course. What would you like to know about it?'];
-    if (/4182|late|due|arrive|where|deliver|parcel|come|order/i.test(text)) return [SORRY, PROMISE];
-    return ['Let me check that with the warehouse. I will answer here, and by email if you have left by then.'];
+    if (LATE.test(text)) { if (shop.told) return [`The courier still says Wednesday 30 December. ${PROMISE}`]; shop.told = true; return [SORRY, PROMISE]; }
+    return null;
   }
   /* ---- opening and closing the window in the corner ---- */
   const win = $('#win'), fab = $('#fab'); let isOpen = false, opener = null;
@@ -192,15 +206,15 @@
   /* ---- this option ---- */
   const talk = Talk($('#log'), $('#body')); let known, step, mode, misses, unread, closed, passed, undo, blank;
   /* ---- what the assistant can do. Each step: what it says, and the answers to press ---- */
-  const LATE = 'Order 4182 was due on Thursday 24 December. It was scanned in Sydney West yesterday. The courier now expects to deliver it on Wednesday 30 December. That is an estimate, I cannot promise it.';
+  const STATUS = 'Order 4182 was due on Thursday 24 December. It was scanned in Sydney West yesterday. The courier now expects to deliver it on Wednesday 30 December. That is an estimate, I cannot promise it.';
   const STEPS = {
     start: { say: 'Hello Priya. I am the automated assistant. I can look up orders and returns, and pass you to a person at any time. What is it about?', picks: [['Where is my order?', 'where', { problem: 'Order has not arrived' }], ['Return something', 'back', { problem: 'Wants to return something' }], ['Broken or wrong item', 'broken', { problem: 'Broken or wrong item' }], ['Something else', 'else']] },
     which: { say: 'Which order?', picks: [['4182, casserole and tea towels', 'late', { order: '4182, due 24 December' }], ['4096, enamel mugs', 'done', { order: '4096, delivered 2 December' }]] },
-    late: { look: 'Looking up order 4182', say: LATE, picks: [['That is fine', 'bye'], ['I need it by a certain day', 'day'], ['I do not want it any more', 'person', { wish: 'Stop the parcel and refund' }], ['It is another order', 'which']] },
+    late: { look: 'Looking up order 4182', say: STATUS, picks: [['That is fine', 'bye'], ['I need it by a certain day', 'day'], ['I do not want it any more', 'person', { wish: 'Stop the parcel and refund' }], ['It is another order', 'which']] },
     done: { look: 'Looking up order 4096', say: 'Order 4096 was delivered on Wednesday 2 December at 11:20 am and signed for at the door.', picks: [['I have it, thank you', 'bye'], ['I do not have it', 'person', { wish: 'Find a parcel marked as delivered' }]] },
     day: { say: 'By which day do you need it?', picks: [['Tuesday 29', 'person', { need: 'Tuesday 29 December' }], ['Wednesday 30', 'person', { need: 'Wednesday 30 December' }], ['Thursday 31', 'person', { need: 'Thursday 31 December' }]], before: 'I cannot speed up a parcel. A person can, so I pass this on.' },
     back: { say: 'You have 30 days from delivery. Open the order, press Return and print the label. The refund follows within 5 working days of the item reaching us.', picks: [['That is all, thank you', 'bye'], ['I have no printer', 'person', { wish: 'Return without printing a label' }]] },
-    broken: { say: 'I am sorry. Which item is it?', picks: [['Cast iron casserole', 'person', { item: 'Cast iron casserole' }], ['Tea towels', 'person', { item: 'Linen tea towels' }], ['Enamel mugs', 'person', { item: 'Enamel mugs' }]] },
+    broken: { say: 'I am sorry. Which item is it?', picks: [['Enamel mugs', 'person', { item: 'Enamel mugs, set of 4', order: '4096, delivered 2 December' }], ['Frying pan', 'person', { item: 'Frying pan, 28 cm', order: '4096, delivered 2 December' }], ['Another item', 'person']] },
     else: { say: 'Write it in your own words. If I cannot help, I pass it on.', picks: [] },
     unsure: { say: 'I did not understand that. Is it one of these?', picks: [['Where is my order?', 'where', { problem: 'Order has not arrived' }], ['Return something', 'back', { problem: 'Wants to return something' }], ['No, something else', 'person']] },
     leave: { say: 'Write your message here. A person reads it tomorrow at 9 am.', picks: [] },
@@ -220,38 +234,38 @@
   function mine(text, file) { $('.change')?.remove(); undo = { step, known: { ...known }, n: talk.list.length }; const m = talk.add({ who: 'me', text, file, time: clock() }); if (mode === 'bot') { const b = document.createElement('button'); b.className = 'change'; b.type = 'button'; b.textContent = 'Change'; $('.ui-chat__meta', m.el).append(' ', b); } }
   function pick(i) { const [text, next, learn] = STEPS[step].picks[i], from = STEPS[step]; $('.picks')?.remove(); mine(text); Object.assign(known, learn || {}); next === 'person' ? pass(from.before) : ask(next); finger.matches ? $('#log').focus() : box.focus(); }
   function heard(text, file) {
-    if (mode !== 'bot') { talk.add({ who: 'me', text, file, late: true }); if (mode === 'person') malik(text ? answer(text) : ['Thank you, I have the picture. One moment.']); else later(500, () => talk.add({ who: 'note', text: 'Added to what we pass on.' })); return; }
-    $('.picks')?.remove(); mine(text, file); known.words = [known.words, text || file].filter(Boolean).join(' / '); if (step === 'leave') return pass();
-    if (/person|human|agent|someone|somebody|staff|complain/i.test(text)) return pass(); if (/broken|damaged|chip|crack|wrong item/i.test(text)) { known.problem = 'Broken or wrong item'; return ask('broken'); } if (/return|send (it )?back/i.test(text)) { known.problem = 'Wants to return something'; return ask('back'); }
+    if (mode !== 'bot') { talk.add({ who: 'me', text, file, late: true }); if (mode === 'person') malik(answer(text, file)); else { if (mailIn(text)) mailTo(mailIn(text)); later(500, () => talk.add({ who: 'note', text: 'Added to what we pass on.' })); } return; }
+    $('.picks')?.remove(); mine(text, file); known.words = [known.words, text || file].filter(Boolean).join(' / '); if (mailIn(text)) mailTo(mailIn(text)); if (step === 'leave') return pass(); if (file && !BROKEN.test(text)) return pass('I cannot look at pictures. A person can, so I pass this on.');
+    if (/person|human|agent|someone|somebody|staff|complain/i.test(text)) return pass(); if (BROKEN.test(text) || /wrong item/i.test(text)) { known.problem = 'Broken or wrong item'; return ask('broken'); } if (/return|send (it )?back/i.test(text)) { known.problem = 'Wants to return something'; return ask('back'); }
     if (/refund|cancel/i.test(text)) { known.order = '4182, due 24 December'; known.wish = 'Refund'; return pass('Only a person can give money back, so I pass this on.'); } if (/thank|^ok\b|fine/i.test(text)) return ask('bye');
-    if (/4182|late|where|deliver|parcel|arrive|order/i.test(text)) { known.problem = 'Order has not arrived'; if (/4182/.test(text)) { known.order = '4182, due 24 December'; return ask('late'); } return ask('where'); }
+    if (LATE.test(text)) { known.problem = 'Order has not arrived'; if (/4182/.test(text)) { known.order = '4182, due 24 December'; return ask('late'); } return ask('where'); }
     if (step === 'else' || ++misses > 1) return pass('I cannot answer that, so I pass it on.'); ask('unsure');
   }
   function pass(why) {
-    stopAll(); talk.still(); $('.picks')?.remove(); $('.change')?.remove(); mode = 'wait'; head(); if (why) talk.add({ who: 'bot', text: why }); if (!known.order && shop.page === 'order') known.order = '4182, due 24 December'; blank = !known.problem && !known.words;
+    stopAll(); talk.still(); $('.picks')?.remove(); $('.change')?.remove(); mode = 'wait'; head(); if (why) talk.add({ who: 'bot', text: why }); if (!known.order && shop.page === 'order' && known.problem !== 'Broken or wrong item') known.order = '4182, due 24 December'; blank = !known.problem && !known.words;
     const node = document.createElement('section'); node.className = 'pass'; node.setAttribute('aria-label', 'What we pass on'); passed = node; const rows = Object.keys(LABELS).filter((k) => known[k]).map((k) => `<dt>${LABELS[k]}</dt><dd>${esc(known[k])}</dd>`).join('');
-    node.innerHTML = `<h3 tabindex="-1"></h3><p></p>${rows ? `<dl>${rows}</dl>` : ''}`; talk.add({ who: 'node', node }); wait(closed ? 'closed' : 2); if (!closed) { later(2200, () => wait(1)); later(4400, join); } box.area.placeholder = blank ? 'What is it about?' : 'Add something'; finger.matches ? $('#log').focus() : box.focus();
+    node.innerHTML = `<h3 tabindex="-1"></h3><p></p>${rows ? `<dl>${rows}</dl>` : ''}`; talk.add({ who: 'node', node }); wait(closed ? 'closed' : 2); if (!closed) { later(2200, () => wait(1)); later(4400, join); } hint(blank ? 'What is it about?' : 'Add something'); finger.matches ? $('#log').focus() : box.focus();
   }
-  function wait(n) { const [t, p] = n === 'closed' ? ['Your message is with us', `Answer by email to ${ME.mail} tomorrow, by 11 am. This chat shows it too.`] : n === 'done' ? ['Passed on to Malik', blank ? `${known.order ? 'He can see your order. ' : ''}Tell him what it is about. If you leave, his answer goes to ${ME.mail}.` : `He has read all of this. If you leave, his answer goes to ${ME.mail}.`] : [`${n === 2 ? '2 people are' : '1 person is'} before you, about ${n * 2} minutes`, `If you leave, the answer goes to ${ME.mail}.`]; $('h3', passed).textContent = t; $('p', passed).textContent = p; talk.end(); if (n !== 'done') ui.say(t); }
-  function join() { mode = 'person'; wait('done'); head(); box.area.placeholder = 'Write a message'; talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' });
-    malik(known.wish && /refund/i.test(known.wish) ? ['Hello Priya, Malik here. I can stop order 4182 now. The $223.00 is back on your card within 5 working days. Shall I?'] : known.problem === 'Order has not arrived' ? [`Hello Priya, Malik here. ${known.need ? `You need order 4182 by ${known.need.split(' ')[0]}.` : 'I have order 4182 open.'} The courier says Wednesday 30 December.`, PROMISE] : blank && !talk.list.some((m) => m.who === 'me' && m.late) ? ['Hello Priya, Malik here. What can I do for you?'] : ['Hello Priya, Malik here. I have read what you told the assistant. Give me two minutes to look into it.']); }
+  function wait(n) { const [t, p] = n === 'closed' ? ['Your message is with us', `Answer by email to ${theMail()} tomorrow, by 11 am. This chat shows it too.`] : n === 'done' ? ['Passed on to Malik', blank ? `${known.order ? 'He can see your order. ' : ''}Tell him what it is about. If you leave, his answer goes to ${theMail()}.` : `He has read all of this. If you leave, his answer goes to ${theMail()}.`] : [`${n === 2 ? '2 people are' : '1 person is'} before you, about ${n * 2} minutes`, `If you leave, the answer goes to ${theMail()}.`]; $('h3', passed).textContent = t; $('p', passed).innerHTML = p; talk.end(); if (n !== 'done') ui.say(t); }
+  function join() { mode = 'person'; shop.told = known.problem === 'Order has not arrived'; wait('done'); head(); hint('Write a message'); talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' });
+    malik(known.wish && /refund/i.test(known.wish) ? ['Hello Priya, Malik here. I can stop order 4182 now. The $223.00 is back on your card within 5 working days. Shall I?'] : known.problem === 'Order has not arrived' ? [`Hello Priya, Malik here. ${known.need ? `You need order 4182 by ${known.need.split(' ')[0]}.` : 'I have order 4182 open.'} The courier says Wednesday 30 December.`, PROMISE] : blank && !talk.list.some((m) => m.who === 'me' && m.late) ? ['Hello Priya, Malik here. What can I do for you?'] : known.problem === 'Broken or wrong item' && talk.list.some((m) => m.file) ? [`Hello Priya, Malik here. I have your picture. ${NEW_ONE}`] : known.problem === 'Broken or wrong item' ? (shop.photo = true, ['Hello Priya, Malik here. I am sorry about that. Please add a photo with the paperclip, and I send you a new one.']) : ['Hello Priya, Malik here. I have read what you told the assistant. Give me two minutes to look into it.']); }
   function malik(words) { let t0 = 900; words.forEach((t) => { later(t0, () => talk.typing('team')); t0 += 600 + t.length * 8; later(t0, () => { talk.still(); talk.add({ who: 'team', text: t }); notice(t, 'Malik'); }); t0 += 400; }); later(500, () => talk.read()); }
   function notice(t, who) { if (isOpen) return; unread++; count(); ui.say(`${who}: ${t}`); }
   function count() { $('#fab-n').hidden = !unread; $('#fab-n').textContent = unread || ''; fab.setAttribute('aria-label', isOpen ? 'Hide the chat' : unread ? `Chat with us, ${unread} new` : 'Chat with us'); fab.firstElementChild.outerHTML = ui.icon(isOpen ? 'chevron-down' : 'chat'); document.title = unread ? `(${unread}) New answer` : `${shop.title()}, Harbour Home`; }
   function open(on, by) { opened(on, by); if (on) { unread = 0; talk.end(); finger.matches || phone.matches ? $('#win-t').focus() : ($('[data-pick]') || box).focus(); } count(); }
 
-  const box = bindAsk($('#ask'), 'Or write your question', heard);
+  const box = bindAsk($('#ask'), 'Or write your question', heard), hint = (t) => { box.area.placeholder = t; box.area.setAttribute('aria-label', t); };
   $('#log').addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'); if (p) pick(p.dataset.pick); if (e.target.closest('.change')) { stopAll(); known = undo.known; talk.load(talk.list.slice(0, undo.n)); step = undo.step; picks(STEPS[step].picks); $('[data-pick]')?.focus(); } });
   $('#human').onclick = () => { $('.picks')?.remove(); mine(closed ? 'I would like to leave a message' : 'I would like to talk to a person'); if (closed && !known.problem && !known.words) { ask('leave'); return box.focus(); } pass(); }; $('#again').onclick = () => { start('start'); (finger.matches ? $('#win-t') : $('[data-pick]')).focus(); };
   fab.onclick = (e) => e.detail > 1 || open(!isOpen); $('#shut').onclick = $('#shade').onclick = () => open(false); $('[data-chat]').onclick = (e) => open(true, e.currentTarget);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen && win.contains(document.activeElement)) open(false); }); document.addEventListener('shop:page', () => { if (mode) count(); });
 
   function start(state) {
-    const page = shop.page; stopAll(); known = {}; mode = 'bot'; misses = 0; unread = 0; closed = state === 'closed'; undo = null; blank = false; talk.load([]); box.set(''); box.area.placeholder = 'Or write your question'; go(page); opened(true); const old = (who, text, time) => talk.add({ who, text, time, read: true });
+    const page = shop.page; stopAll(); anew(); known = {}; mode = 'bot'; misses = 0; unread = 0; closed = state === 'after-hours'; undo = null; blank = false; talk.load([]); box.set(''); hint('Or write your question'); go(page); opened(true); const old = (who, text, time) => talk.add({ who, text, time, read: true });
     if (state === 'default' || state === 'waiting') { old('bot', 'By which day do you need it?', '2:14 pm'); old('me', 'Thursday 31', '2:14 pm'); known = { order: '4182, due 24 December', problem: 'Order has not arrived', need: 'Thursday 31 December' }; pass(STEPS.day.before); stopAll();
-      if (state === 'default') { mode = 'person'; wait('done'); box.area.placeholder = 'Write a message'; talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' }); old('team', 'Hello Priya, Malik here. You need order 4182 by Thursday. The courier says Wednesday 30 December.', '2:16 pm'); } }
+      if (state === 'default') { mode = 'person'; shop.told = true; wait('done'); hint('Write a message'); talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' }); old('team', 'Hello Priya, Malik here. You need order 4182 by Thursday. The courier says Wednesday 30 December.', '2:16 pm'); } }
     else { ask('start', true); if (state === 'answer') { $('.picks').remove(); mine('Where is my order?'); known.problem = 'Order has not arrived'; ask('where', true); } if (state === 'unsure') { $('.picks').remove(); mine('Do you do wedding lists?'); known.words = 'Do you do wedding lists?'; misses = 1; ask('unsure', true); } }
-    head(); count(); talk.end();
+    head(); if (state === 'closed') opened(false, 'quiet'); count(); talk.end();
   }
   basket(); start(ui.state); document.addEventListener('ui:state', () => { shop.page = 'order'; start(ui.state); });
 </script>

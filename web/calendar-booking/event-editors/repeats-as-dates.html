@@ -48,7 +48,7 @@
   <header class="top"><h1>Back care class</h1><p>10 – 11 am in the Studio, with Priya</p></header>
   <form class="two" id="f" novalidate autocomplete="off">
     <div class="rule">
-      <div class="ui-field"><label class="ui-label" for="start">First class</label><div class="ui-control" data-ui-date id="startb"><input class="ui-input" id="start" data-min="2026-12-28" aria-describedby="start-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="start-h" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="start">First class <span class="ui-label__hint" id="start-n" aria-live="polite"></span></label><div class="ui-control" data-ui-date id="startb"><input class="ui-input" id="start" data-min="2026-12-28" aria-describedby="start-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="start-h" hidden></p></div>
       <div class="ui-field"><label class="ui-label" for="n">Repeat every</label><div class="every"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less often"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="52" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More apart"><i data-ui-icon="plus sm"></i></button></div>
         <span class="ui-select"><select id="unit" aria-label="Days, weeks, months or years"><option value="day">days</option><option value="week">weeks</option><option value="month">months</option><option value="year">years</option></select></span></div></div>
       <div class="ui-field" id="on-week"><span class="ui-label" id="on-l">On</span><div class="days" id="days" role="group" aria-labelledby="on-l"></div></div>
@@ -149,7 +149,7 @@ function draw() {
   $('#on-week').hidden = v.unit !== 'week'; $('#on-month').hidden = !/month|year/.test(v.unit); $('#on-short').hidden = v.unit !== 'month' || v.mode !== 'date' || s.getDate() < 29;
   $$('#days button').forEach((b) => b.setAttribute('aria-pressed', v.days.includes(+b.dataset.d)));
   $('#start').readOnly = !!held.length; $('#startb button').hidden = !!held.length; const one1 = all.length ? all.map((x) => x.d).sort()[0] : v.start, late = one1 !== v.start;
-  $('#start-h').hidden = !held.length && !late; $('#start-h').textContent = held.length ? `${many(held.length, 'class', 'classes')} already held. They stay as they were.` : late ? `By this rule the first one is ${longDay(fromIso(one1))}` : '';
+  $('#start-h').hidden = !held.length; $('#start-h').textContent = held.length ? `${many(held.length, 'class', 'classes')} already held. They stay as they were.` : ''; const note = !held.length && late ? `Starts ${shortDay(fromIso(one1))}` : ''; if ($('#start-n').textContent !== note) $('#start-n').textContent = note;
   $('#until').disabled = v.end !== 'date'; $('#untilb button').disabled = v.end !== 'date'; $('#count').disabled = v.end !== 'count'; $$('.ends [data-ui-step]').forEach((b) => { b.disabled = v.end !== 'count'; });
   const lastDay = live.at(-1)?.at, title = over ? `Ended on ${longDay(fromIso(lastDay), true)}` : !live.length ? 'No dates' : v.end === 'never' ? `No end, first ${coming.length} shown` : `${many(coming.length, held.length ? 'class to come' : 'class', held.length ? 'classes to come' : 'classes')}, last on ${longDay(fromIso(lastDay), true)}`;
   if ($('#sum').textContent !== title) $('#sum').textContent = title;
@@ -193,7 +193,7 @@ $('#days').addEventListener('click', (e) => { const b = e.target.closest('button
 /* one date */
 function one(d, fn, text, undo = true) { const before = structuredClone(v); fn(); draw(); const b = $(`[data-d="${d}"] button`); (b ?? $('#dates')).focus({ preventScroll: true }); if (undo) ui.toast(text, { action: 'Undo', onAction() { v = before; fields(); draw(); } }); else ui.say(text); }
 const name = (d) => shortDay(fromIso(d));
-const skip = (d) => one(d, () => { v.off.push(d); }, `${name(d)} left out`), move = (d, to) => one(d, () => { v.moved[d] = to; }, `${name(d)} moved to ${name(to)}`);
+const skip = (d) => one(d, () => { v.off.push(d); }, `${name(d)} left out`, false), move = (d, to) => one(d, () => { v.moved[d] = to; }, `${name(d)} moved to ${name(to)}`, false);
 $('#dates').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.closest('[data-d]')?.dataset.d, k = b.dataset.do; if (b.dataset.uiMenu) { target = d; return; }
   if (k === 'skip') skip(d); if (k === 'to') move(d, b.dataset.to); if (k === 'keep') one(d, () => { v.ok.push(d); }, `${name(d)} stays`);

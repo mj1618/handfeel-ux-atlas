@@ -17,7 +17,7 @@
   .launch kbd { margin-left: auto; }
   .page h1:focus { outline: 0; }
   .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
-  .page .is-new { background: var(--wash-accent); }
+  .page .is-new { background: var(--wash-accent); } .page tbody tr:has([data-go]) { cursor: pointer; }
   @media (max-width: 640px) { .page .ui-pagehead__actions:not(:empty) { flex: 1 0 100%; order: 3; } }
   .page .ui-table td:first-child { white-space: nowrap; }
   .only-phone { display: none; }
@@ -81,7 +81,7 @@ const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdu
   .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
 const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
   .map(([id, name, who, text]) => ({ kind: 'letter', id, name, who, text, sub: `About ${patient(who).name}`, icon: 'file', words: `letter ${patient(who).name} ${text}` }));
-const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
+const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers revenue income money sales takings statistics'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
   .map(([id, name, ic, words]) => ({ kind: 'place', id, name, icon: ic, words, sub: 'Page' }));
 const place = (id) => PLACES.find((p) => p.id === id);
 
@@ -106,6 +106,10 @@ const sound = (w) => w[0] + w.slice(1).replace(/[aeiouy]/g, '').replace(/(.)\1+/
 function apart(a, b) { let row = [...b, 0].map((_, i) => i); for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; }
 const alike = (w, n) => w.length > 3 && w[0] === n[0] && ((sound(w).length > 2 && sound(w) === sound(n)) || apart(w, n) <= Math.round(Math.max(w.length, n.length) / 3));
 const near = (list, query) => { const ws = fold(query.trim()).split(/\s+/); return list.filter((t) => { const parts = fold(t.name).split(/[\s-]+/); return ws.some((w) => parts.some((n) => alike(w, n))) && ws.every((w) => parts.some((n) => alike(w, n) || (w.length > 1 && n.startsWith(w)))); }).slice(0, 4); };
+/* Still nothing: leave words out until something fits, so "move anneliese" and "ondine wednesday" still find the person */
+const SMALL = /^(an?|the|for|to|of|and|is|are|has|on|at|in|my|me|with|his|her|how|much|many|what|show|open|find|see)$/;
+const fewer = (query, look) => { const named = (t) => fold(t.name).split(/[\s-]+/).some((w) => ws.some((x) => w.startsWith(x))), all = fold(query.trim()).split(/\s+/), ws = all.filter((w) => !SMALL.test(w)).slice(0, 6); for (let n = ws.length - (ws.length === all.length); n > 0; n--) { const out = []; for (let m = 1; m < 1 << ws.length; m++) { const some = ws.filter((_, i) => m >> i & 1); if (some.length === n && some.join('').length > 2) for (const t of look(some.join(' '))) if (!out.some((x) => x.id === t.id && x.name === t.name)) out.push(t); } if (out.length) return out.sort((x, y) => named(y) - named(x)).slice(0, 4); } return []; };
+const closest = (list, q) => { const l = near(list, q); return l.length ? l : [(x) => find(list, x), (x) => near(list, x)].reduce((got, look) => (got.length ? got : fewer(q, look)), []); };
 
 /* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
 let view = place('today'), fresh = null; const trail = [];
@@ -125,18 +129,20 @@ const SCREENS = {
 const here = (id) => { const a = next(id); return a?.iso === D.iso(TODAY) && a.state === 'Booked' ? a : null; };
 /* A form checks itself: check(values) gives [which field, what is wrong], or does the work */
 const minutes = (s) => { const m = /^(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?$/i.exec(s.trim()); if (!m || +m[1] > 23 || +(m[2] ?? 0) > 59) return null; let h = +m[1]; if (m[3]) h = h % 12 + (/pm/i.test(m[3]) ? 12 : 0); else if (h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
-const booking = (p) => ({ kind: 'form', id: 'appointment', name: 'New appointment', save: 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', '10:00 am']], check([name, day, time]) {
-  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time);
+const booking = (p, move) => ({ kind: 'form', id: 'appointment', name: move ? 'Move appointment' : 'New appointment', save: move ? 'Move it' : 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', move && p && next(p.id) ? clock(next(p.id).at) : '10:00 am']], check([name, day, time]) {
+  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time), old = move && who.length === 1 ? next(who[0].id) : null;
   if (!who.length) { const n = near(PATIENTS, name)[0]; return [0, `No patient called “${name}”.${n ? ` Did you mean ${n.name}?` : ''}`]; }
   if (who.length > 1) return [0, new Set(who.map((x) => x.name)).size > 1 ? 'Several patients fit. Write the full name.' : 'Two patients have this name. Add the year of birth.'];
+  if (move && !old) return [0, `${who[0].name} has nothing booked`];
   if (!d) return [1, 'Write a day, such as Tue 29 Dec']; if (at === null) return [2, 'Write a time, such as 10:30 am'];
-  const iso = D.iso(d), busy = APPTS.find((a) => a.iso === iso && a.at === at && a.with === 'Hana Field'); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  const iso = D.iso(d), busy = APPTS.find((a) => a !== old && a.iso === iso && a.at === at && a.with === (old?.with ?? 'Hana Field')); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  if (old) { const was = { iso: old.iso, at: old.at }; Object.assign(old, { iso, at }); go(who[0]); fresh = old.id; draw(true); ui.toast(`Moved to ${whenIn(old)}`, { action: 'Undo', onAction() { Object.assign(old, was); draw(); } }); return; }
   const a = { id: `a${++serial}`, iso, at, who: who[0].id, with: 'Hana Field', room: 1, what: 'Follow-up', state: 'Booked' }; APPTS.push(a); go(who[0]); fresh = a.id; draw(true);
   ui.toast(`Booked for ${whenIn(a)}`, { action: 'Undo', onAction() { APPTS.splice(APPTS.indexOf(a), 1); draw(); } });
 } });
 const RECORDS = {
   place: (v) => SCREENS[v.id](),
-  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}${next(p.id) ? `<button class="ui-btn" type="button" data-move="${p.id}">Move</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
   invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
   letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
   form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}" autocomplete="off"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
@@ -144,12 +150,12 @@ const RECORDS = {
 function draw(focus) {
   $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
   $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  if (focus) { scrollTo(0, 0); ($$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'))?.focus({ focusVisible: false }); }
+  if (focus) { scrollTo(0, 0); const to = $$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'); to?.focus({ focusVisible: false }); to?.select?.(); } // selected, so a new day is just typed over
 }
 function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
 const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
 $$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
-document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]') ?? e.target.closest('.page tbody tr')?.querySelector('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
 document.addEventListener('submit', (e) => {
   if (!e.target.matches('[data-form]')) return; e.preventDefault(); const form = view, inputs = $$('input', e.target), v = inputs.map((x) => x.value.trim()), empty = v.findIndex((x, i) => !x && (i === 0 || form.check));
   $$('.ui-error', e.target).forEach((x) => x.remove()); inputs.forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
@@ -157,7 +163,7 @@ document.addEventListener('submit', (e) => {
   if (!form.check) { go(place('today')); ui.toast(form.done); }
 });
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-book], [data-arrive]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book)));
+  const b = e.target.closest('[data-book], [data-arrive], [data-move]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book))); if (b.dataset.move) return go(booking(patient(b.dataset.move), true));
   const a = here(b.dataset.arrive); a.state = 'Arrived'; draw(true); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } });
 });
 
@@ -167,40 +173,48 @@ const form = (name, save, fields, done) => ({ kind: 'form', id: name, name, save
 const due = () => onDay(D.iso(TODAY)).find((a) => a.state === 'Booked' && a.at >= NOW);
 const DO = [
   { id: 'appt', name: 'New appointment', icon: 'calendar', key: 'a', words: 'book booking', who: true, run: (p) => go(booking(p)) },
+  { id: 'move', name: 'Move an appointment', icon: 'refresh', words: 'reschedule change postpone shift another day', who: true, can: (p) => next(p.id), say: (p) => [`Move appointment for ${p.name}`, when(next(p.id))], run: (p) => go(booking(p, true)) },
+  { id: 'in', name: 'Check in', icon: 'check-circle', words: 'arrived here', who: true, only: true, can: (p) => here(p.id), say: (p) => [`Check in ${p.name}`, `${clock(here(p.id).at)} with ${here(p.id).with}`], run: (p) => arrived(here(p.id)) },
   { id: 'inv', name: 'New invoice', icon: 'receipt', key: 'i', words: 'bill charge', who: true, run: (p) => go(form('New invoice', 'Save draft', [['Patient', p?.name], ['For', 'Follow-up, 30 minutes'], ['Amount', '92.00']], 'Invoice 2045 saved as a draft')) },
   { id: 'letter', name: 'New letter', icon: 'mail', key: 'l', words: 'write referral report', who: true, run: (p) => go(form('New letter', 'Save letter', [['Patient', p?.name], ['To']], 'Letter saved')) },
   { id: 'add', name: 'Add a patient', icon: 'user-plus', key: 'p', words: 'new register', run: (name = '') => go(form('Add a patient', 'Add patient', [['Name', name], ['Born'], ['Phone']], 'Patient added')) },
   { id: 'dark', name: 'Switch between light and dark', icon: 'moon', words: 'theme colours night', run: () => hf.setTheme(hf.theme === 'plain-dark' ? 'plain' : 'plain-dark') },
   { id: 'close', name: 'Close the day', icon: 'lock', words: 'finish end reconcile', off: 'Only the practice manager can', run() {} },
-].map((a) => ({ kind: 'do', sub: '', ...a }));
-const arrive = () => { const a = due(); return a && { kind: 'do', id: 'arrive', name: `Check in ${patient(a.who).name}`, sub: `${clock(a.at)} with ${a.with}`, icon: 'check-circle', words: 'arrived here', run() { a.state = 'Arrived'; go(place('today')); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } }); } }; };
+].map((a) => ({ kind: 'do', sub: '', ...a })), LISTED = DO.filter((d) => !d.only), ADD = DO.find((d) => d.id === 'add');
+const arrived = (a) => { a.state = 'Arrived'; go(place('today')); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } }); };
+const arrive = () => { const a = due(); return a && { kind: 'do', id: 'arrive', name: `Check in ${patient(a.who).name}`, sub: `${clock(a.at)} with ${a.with}`, icon: 'check-circle', words: 'arrived here', run: () => arrived(a) }; };
 /* An action and a person in one go: "book ondine" is New appointment, already filled in */
-const both = (q) => { const ws = q.split(/\s+/).filter((w, i) => !i || !/^(for|to|with|about|an?|the)$/i.test(w)), out = []; for (let n = 1; n < ws.length; n++) for (const [a, b] of [[ws.slice(0, n), ws.slice(n)], [ws.slice(n), ws.slice(0, n)]].map((x) => x.map((y) => y.join(' ')))) { const does = find(DO.filter((d) => d.who), a), who = find(PATIENTS, b); for (const d of does.slice(0, 1)) for (const p of (who.length ? who : near(PATIENTS, b)).slice(0, 2)) if (!out.some((x) => x.id === d.id + p.id)) out.push({ kind: 'do', id: d.id + p.id, name: `${d.name} for ${p.name}`, sub: p.sub, icon: d.icon, run: () => d.run(p) }); } return out.slice(0, 3); };
+const both = (q) => { const ws = q.split(/\s+/).filter((w, i) => !i || !/^(for|to|with|about|an?|the)$/i.test(w)), out = []; for (let n = 1; n < ws.length; n++) for (const [a, b] of [[ws.slice(0, n), ws.slice(n)], [ws.slice(n), ws.slice(0, n)]].map((x) => x.map((y) => y.join(' ')))) { const does = find(DO.filter((d) => d.who), a), who = find(PATIENTS, b); for (const d of does.slice(0, 1)) for (const p of (who.length ? who : near(PATIENTS, b)).filter((x) => !d.can || d.can(x)).slice(0, 2)) if (!out.some((x) => x.id === d.id + p.id)) out.push({ kind: 'do', id: d.id + p.id, name: d.say?.(p)[0] ?? `${d.name} for ${p.name}`, sub: d.say?.(p)[1] ?? p.sub, icon: d.icon, run: () => d.run(p) }); } return out.slice(0, 3); };
 const OLDER = [['Marsha Tillery', '4 Apr 1952'], ['Theodora Finch', '17 May 1969'], ['Samir Haddow', '12 Jan 1980']].map(([name, born]) => ({ kind: 'patient', older: true, id: name, name, born, phone: 'Not kept', sub: `Born ${born}, last seen 2019`, icon: 'user' }));
 const recent = [thing('patient:ondine'), thing('letter:l1'), thing('patient:anneliese'), thing('place:calendar')];
 const KIND = { patient: 'Patient', invoice: 'Invoice', letter: 'Letter', place: 'Page', do: 'Action' };
-const row = (t, q = '', i = 0) => `<div class="ui-option" role="option" data-i="${i}"${t.off ? ' aria-disabled="true"' : ''}>${t.kind === 'patient' ? face(t, 'ui-avatar--sm') : icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span>${t.off || (t.sub && t.kind !== 'place') ? `<small>${esc(t.off ?? t.sub)}</small>` : ''}</span><span class="ui-option__end">${t.key ? `<kbd class="ui-kbd not-phone">${t.key.toUpperCase()}</kbd>` : ''}${KIND[t.kind]}</span></div>`;
+const row = (t, q = '', i = 0) => `<div class="ui-option" role="option" data-i="${i}"${t.off ? ' aria-disabled="true"' : ''}>${t.kind === 'patient' ? face(t, 'ui-avatar--sm') : icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span>${t.off || (t.sub && t.kind !== 'place') ? `<small>${esc(t.off ?? t.sub)}${t.kind === 'invoice' ? `, ${t.state.toLowerCase()}` : ''}</small>` : ''}</span><span class="ui-option__end">${t.key ? `<kbd class="ui-kbd not-phone">${t.key.toUpperCase()}</kbd>` : ''}${KIND[t.kind]}</span></div>`;
 let shown = [], timer;
+/* Everything that fits. "bill ondine" is the bill she has before it is a new one, unless the words say new */
+function look(q) {
+  const does = both(q), has = does.length && !/\b(new|add|write|create|charge)\b/i.test(q) ? find([...INVOICES, ...LETTERS], q).slice(0, 2) : [];
+  return [...has, ...does, ...find([...[arrive()].filter(Boolean), ...LISTED, ...PLACES, ...PATIENTS, ...INVOICES, ...LETTERS], q, (t) => (recent.includes(t) ? 6 : 0) - (t.off ? 60 : 0))].filter((t, i, all) => all.findIndex((x) => x === t || (t.kind === 'do' && x.name === t.name)) === i && all.slice(0, i).filter((x) => x.kind === t.kind).length < 4).slice(0, 9); // at most 4 of a kind, so invoices cannot push out the action
+}
 const nav = ui.listbox(box, hits, { pick: (o) => pick(shown[o.dataset.i]) });
 const group = (name, list, q) => (list.length ? `<div class="ui-listbox__label">${name}</div>${list.map((t) => row(t, q, shown.push(t) - 1)).join('')}` : '');
 function show(slow = 500) {
   const q = box.value.trim(); clearTimeout(timer); shown = [];
-  if (!q) hits.innerHTML = group('Suggested', [arrive()].filter(Boolean)) + group('Recent', recent.slice(0, 4)) + group('Actions', DO);
+  if (!q) hits.innerHTML = group('Suggested', [arrive()].filter(Boolean)) + group('Recent', recent.slice(0, 4)) + group('Actions', LISTED);
   else {
-    const top = [...both(q), ...find([...[arrive()].filter(Boolean), ...DO, ...PLACES, ...PATIENTS, ...INVOICES, ...LETTERS], q, (t) => (recent.includes(t) ? 6 : 0) - (t.off ? 60 : 0)).filter((t, i, all) => all.slice(0, i).filter((x) => x.kind === t.kind).length < 4)].slice(0, 9); // at most 4 of a kind, so invoices cannot push out the action
+    const top = look(q);
     hits.innerHTML = top.map((t) => row(t, q, shown.push(t) - 1)).join('');
     const old = q.length > 2 ? find(OLDER, q) : [];
     const end = () => {
       hits.querySelector('.looking')?.remove();
       if (old.length) hits.insertAdjacentHTML('beforeend', group('Older records', old, q)); // always below: the first row never changes under a finger that is about to press Enter
-      else if (!top.length) { const close = near([...PATIENTS, ...PLACES, ...DO.filter((d) => !d.off)], q), name = /^\D+$/.test(q) && q.split(/\s+/).length < 4; hits.insertAdjacentHTML('beforeend', `<p class="ui-listbox__none">No patient, page, letter or action called “${esc(q)}”.</p>` + group('Did you mean', close) + (name ? (close.length ? '<div class="ui-listbox__label">Or</div>' : '') + row({ ...DO[3], key: '', name: `Add “${q}” as a patient` }, '', shown.push({ ...DO[3], key: '', run: () => DO[3].run(q) }) - 1) : '')); } // offered only for something that can be a name
+      else if (!top.length) { const alikes = near([...PATIENTS, ...PLACES, ...LISTED.filter((d) => !d.off)], q), close = alikes.length ? alikes : fewer(q, look), name = /^\D+$/.test(q) && q.split(/\s+/).length < 4 && (!close.length || alikes.length); hits.insertAdjacentHTML('beforeend', `<p class="ui-listbox__none">No patient, page, letter or action called “${esc(q)}”.</p>` + group('Did you mean', close) + (name ? (close.length ? '<div class="ui-listbox__label">Or</div>' : '') + row({ ...ADD, key: '', name: `Add “${q}” as a patient` }, '', shown.push({ ...ADD, key: '', run: () => ADD.run(q) }) - 1) : '')); } // offered only for something that can be a name
       if (!nav.active) nav.refresh(); say();
     };
     if (q.length > 2) { hits.insertAdjacentHTML('beforeend', '<div class="looking"><span class="ui-spinner"></span>Looking in older records</div>'); timer = setTimeout(end, slow); } else end();
   }
   nav.refresh(); say();
 }
-let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(hits.querySelector('.ui-listbox__none') ? shown.length > 1 ? `Nothing by that name. Did you mean ${shown[0].name}?` : shown.length ? `Nothing found. Enter adds ${box.value.trim()} as a patient` : 'Nothing found' : shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
+let told; const say = () => { clearTimeout(told); told = setTimeout(() => ui.say(hits.querySelector('.ui-listbox__none') ? shown.length && shown[0].id !== 'add' ? `Nothing by that name. Did you mean ${shown[0].name}?` : shown.length ? `Nothing found. Enter adds ${box.value.trim()} as a patient` : 'Nothing found' : shown.length === 1 ? '1 result' : `${shown.length} results`), 500); };
 hits.addEventListener('ui:active', (e) => { const t = shown[e.detail.option?.dataset.i]; $('#verb').textContent = !t ? (shown.length ? 'Not allowed' : hits.querySelector('.looking') ? 'Looking' : 'Nothing found') : t.kind === 'do' ? 'Run' : `Open ${KIND[t.kind].toLowerCase()}`; });
 function pick(t) {
   if (!t) return; clearTimeout(told); clearTimeout(timer); palette.close();

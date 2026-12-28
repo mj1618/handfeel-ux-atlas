@@ -89,5 +89,5 @@ The list fills the screen. A person opens as a full screen with a back arrow and
 
 - [Send a payment, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/send-a-payment.md): Who, how much, then a last look that names what is unusual before you pay.
 - [Three-pane account view](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md): Accounts on the left, payments in the middle, the chosen payment explained on the right.
-- [Transactions by merchant](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md) in Transaction history pages: One line per payee: how often, usual sum, twelve small bars and what comes next.
+- [Transactions by merchant](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-by-merchant.md) in Transaction history pages: One line per payee: how often, usual amount, twelve small bars and what comes next.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.

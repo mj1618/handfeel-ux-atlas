@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-visit check-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul.bare, ol.bare { list-style: none; padding: 0; } p, h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1:focus, h2:focus, h3:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  .s13 { font-size: var(--fs-13); line-height: 18px; } .muted { color: var(--text-muted); } .med { font-weight: var(--fw-medium); } .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .grow { flex: 1 1 0; min-width: 0; } .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ui-navbar__brand { font-weight: var(--fw-strong); } .ui-navbar__end { gap: 12px; }
+  .inl { display: inline-block; height: auto; min-height: 0; padding: 2px 0; line-height: 20px; margin: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); cursor: pointer; text-align: left; } .inl:hover { text-decoration-color: currentColor; }
+  /* ---- this option ---- */
+  .topline { border-bottom: 1px solid var(--line); } .wrap { width: min(1040px, 100% - 48px); margin-inline: auto; } .topline .wrap { display: flex; align-items: center; gap: 10px; min-height: 60px; font-weight: var(--fw-strong); } .topline .ui-btn { margin-left: auto; font-weight: var(--fw-medium); }
+  .page { padding: 32px 0 80px; display: grid; grid-template-columns: minmax(0, 640px) 300px; justify-content: space-between; gap: 24px 48px; align-items: start; } .page > * { min-width: 0; } .page > header { grid-column: 1 / -1; display: grid; gap: 6px; } h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; }
+  .prog { display: flex; align-items: center; gap: 12px; } .prog .ui-progress { width: 180px; }
+  .steps { display: grid; } .step { border-top: 1px solid var(--line); padding: 16px 0; } .step:last-of-type { border-bottom: 1px solid var(--line); } .step.is-open { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 24px; margin: 12px 0; } .step.is-open + .step { border-top: 0; }
+  .fold { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; line-height: 20px; } .fold > .ui-icon { margin-top: 2px; color: var(--good); } .fold .dot { width: 14px; height: 14px; margin: 3px; border: 1.5px solid var(--line-field); border-radius: 50%; } .fold h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .fold.wait h2 { color: var(--text-muted); font-weight: var(--fw-regular); } .fold p { color: var(--text-muted); } .fold .ui-btn { margin-block: -4px; }
+  .open { display: grid; gap: 16px; } .open h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .open > div > p { line-height: 20px; }
+  .pts { display: grid; gap: 8px; } .pts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 8px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .med > li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; line-height: 20px; } .med > li:last-child { border-bottom: 1px solid var(--line); } .med b { font-weight: var(--fw-medium); display: block; } .med .ui-field, .med .ui-error { grid-column: 1 / -1; } .med .ui-segment button { white-space: nowrap; } ul.med { font-weight: var(--fw-regular); }
+  .open > .ui-segment { justify-self: start; } .fact { padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-md); line-height: 20px; } .fact b { font-weight: var(--fw-medium); }
+  .side { display: grid; gap: 20px; border-left: 1px solid var(--line); padding-left: 32px; line-height: 20px; position: sticky; top: 24px; } .side .d { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .side section { display: grid; gap: 2px; } .side h2, .side h3 { font-size: var(--fs-14); line-height: 20px; }
+  .fin { display: grid; gap: 20px; } .fin .big { display: grid; gap: 6px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); justify-items: start; } .fin .big h2 { font-size: var(--fs-20); line-height: 28px; } .fin .big .ui-btn { margin-top: 12px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { grid-template-columns: minmax(0, 1fr); padding: 20px 0 48px; gap: 20px; } h1 { font-size: 24px; line-height: 30px; } .side { position: static; border-left: 0; padding: 20px 0 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 560px) { #send { width: 100%; } .step.is-open { margin-inline: -4px; padding: 16px; } .med > li { grid-template-columns: minmax(0, 1fr); } .med .ui-segment { display: grid; grid-template-columns: repeat(3, auto); } .open .go .ui-btn { flex: 1 1 100%; } .fin .big { padding: 20px 16px; } .fin .big .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Coltsfoot Family Practice<button class="ui-btn ui-btn--ghost" id="later">Finish later</button></div></div>
+<main class="wrap page" id="top"><header id="head"></header><div id="body"></div>
+  <aside class="side" aria-label="Your visit"><section><p class="d">Today, 10:20 am</p><p>With Dr Ifeoma Amadi, 20 minutes</p></section><section><h2>Where</h2><p>14 Coltsfoot Lane, ground floor</p><p class="muted">Parking behind the building</p></section><section><h2>Bring</h2><p>Your Medicare card and the packs of your tablets</p></section><section><h2>Can’t come?</h2><p><button class="inl" data-away="Changing the visit">Change or cancel</button> or call <span class="num">03 5550 0148</span></p></section></aside>
+</main>
+<script>
+// Coltsfoot Family Practice. Everybody here is invented. Today is Monday 28 December 2026. All options show the same patient, Joan Whitaker, on the same day.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+const esc = ui.escape, ic = (n, s = 'sm') => ui.icon(n, s), plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const hue = (name) => [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 6 + 1, ini = (name) => name.replace(/^(Dr|Nurse) /, '').split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (name, cls = '') => `<span class="ui-avatar ui-avatar--${hue(name)} ${cls}" aria-hidden="true">${ini(name)}</span>`;
+const away = (what) => ui.toast(`${what} is not part of this example`, { kind: 'info', replace: 'away' });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away], a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) away(a.dataset.away || a.textContent.trim()); });
+const undo = (text, back) => ui.toast(text, { kind: 'good', action: 'Undo', ms: 10000, onAction: back });
+
+const MEDS = [['Metformin 1,000 mg', 'One tablet, twice a day'], ['Perindopril 5 mg', 'One tablet in the morning'], ['Atorvastatin 20 mg', 'One tablet at night']];
+const STEPS = ['talk', 'meds', 'allergy', 'record', 'contact'], NAME = { talk: 'What you want to talk about', meds: 'Your medicines', allergy: 'Your allergies', record: 'Recording the visit', contact: 'Phone and address' };
+const FRESH = () => ({ open: 'meds', done: { talk: true }, stage: 'form', pts: ['Blocked nose and pressure over the eyes for 9 days', 'Upset stomach since the higher diabetes dose', 'A letter for travelling with my tablets'], priv: false, meds: [{}, {}, {}], extra: '', allergy: '', allergyT: '', rec: '', phone: '0491 570 156', addr: '8 Larch Street, Fitzroy VIC 3065' });
+let S = FRESH();
+const SUM = {
+  talk: () => [...S.pts.filter(Boolean), ...(S.priv ? ['Something you would rather say in the room'] : [])].map(esc).join('<br>') || 'Nothing special',
+  meds: () => S.meds.map((m, i) => m.a === 'no' ? `${MEDS[i][0]}: not any more` : m.a === 'diff' ? `${MEDS[i][0]}: ${esc(m.t)}` : '').filter(Boolean).concat(S.extra ? [`Also: ${esc(S.extra)}`] : []).join('<br>') || 'All three, as listed',
+  allergy: () => S.allergy === 'yes' ? 'Penicillin, still right' : `Penicillin. Changed: ${esc(S.allergyT)}`, record: () => S.rec === 'yes' ? 'Dr Amadi may record it for the note' : 'Do not record', contact: () => `${esc(S.phone)}<br>${esc(S.addr)}` };
+const err = (id, t) => `<p class="ui-error" id="${id}" hidden>${ic('alert')}<span>${t}</span></p>`;
+const go = (l) => `<div class="btns go"><button class="ui-btn ui-btn--primary" data-next>${l}</button></div>`;
+const seg = (name, opts, v, label) => `<span class="ui-segment" role="group" aria-label="${label}" data-seg="${name}">${opts.map(([k, l]) => `<button type="button" data-value="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</span>`;
+const FORM = {
+  talk: () => `<div><h2 id="oh" tabindex="-1">What do you want to talk about?</h2><p class="muted">The most important first. Dr Amadi reads this before you come in.</p></div><ul class="bare pts">${[0, 1, 2].map((i) => `<li>${i + 1}<input class="ui-input" data-pt="${i}" aria-label="Topic ${i + 1}" maxlength="120" value="${esc(S.pts[i] || '')}"></li>`).join('')}</ul><label class="ui-choice"><input class="ui-check" type="checkbox" id="priv" ${S.priv ? 'checked' : ''}><span class="ui-choice__text"><span>There is something I would rather say in the room</span><span class="ui-small ui-muted">Dr Amadi only sees that there is something</span></span></label>${go('Save and go on')}`,
+  meds: () => `<div><h2 id="oh" tabindex="-1">Do you take these?</h2><p class="muted">This is what we have. Say how it really is, also when you stopped or take less.</p></div><ul class="bare med">${MEDS.map(([n, h], i) => `<li><div><b>${n}</b><span class="muted">${h}</span></div>${seg(`m${i}`, [['yes', 'Yes'], ['diff', 'Differently'], ['no', 'No']], S.meds[i].a, `Do you take ${n}?`)}<div class="ui-field" id="d${i}" ${S.meds[i].a === 'diff' ? '' : 'hidden'}><label class="ui-label" for="t${i}">How do you take it?</label><input class="ui-input" id="t${i}" value="${esc(S.meds[i].t || '')}" placeholder="For example: one a day"></div>${err(`e${i}`, 'Choose an answer')}</li>`).join('')}</ul><div class="ui-field"><label class="ui-label" for="extra">Anything else you take <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="extra" value="${esc(S.extra)}" placeholder="Vitamins, sprays, drops"></div>${go('Save and go on')}`,
+  allergy: () => `<div><h2 id="oh" tabindex="-1">Is this still right?</h2><p class="muted">Every prescription is checked against it.</p></div><p class="fact"><b>Penicillin</b><br>Swollen face and rash, 2009</p>${seg('allergy', [['yes', 'Still right'], ['new', 'Something changed']], S.allergy, 'Is the allergy still right?')}<div class="ui-field" id="aR" ${S.allergy === 'new' ? '' : 'hidden'}><label class="ui-label" for="aT">What changed?</label><input class="ui-input" id="aT" value="${esc(S.allergyT)}"><p class="ui-help">Penicillin stays in your record until you have talked about it with Dr Amadi.</p></div>${err('aE', 'Choose an answer')}${go('Save and go on')}`,
+  record: () => `<div><h2 id="oh" tabindex="-1">May Dr Amadi record the visit?</h2><p class="muted">A computer writes a draft of the note from it. Dr Amadi checks it. The recording is deleted after a week.</p></div>${seg('rec', [['yes', 'Yes'], ['no', 'No, thank you']], S.rec, 'May the visit be recorded?')}<p class="s13 muted">No changes nothing about your care, and you can still change your mind in the room.</p>${err('rE', 'Choose an answer')}${go('Save and go on')}`,
+  contact: () => `<div><h2 id="oh" tabindex="-1">Do we reach you here?</h2></div><div class="ui-field"><label class="ui-label" for="ph">Mobile</label><input class="ui-input" id="ph" type="tel" autocomplete="tel" value="${esc(S.phone)}">${err('pE', 'Write a phone number, so that we can reach you')}</div><div class="ui-field"><label class="ui-label" for="ad">Address</label><input class="ui-input" id="ad" autocomplete="street-address" value="${esc(S.addr)}"></div>${go('Yes, that is right')}` };
+const count = () => STEPS.filter((s) => S.done[s]).length;
+function draw(focus) {
+  const n = count(), all = n === STEPS.length, fold = (s) => `<div class="fold ${S.done[s] ? '' : 'wait'}">${S.done[s] ? ic('check-circle') : '<span class="dot"></span>'}<div><h2>${NAME[s]}</h2>${S.done[s] ? `<p>${SUM[s]()}</p>` : ''}</div>${S.done[s] && S.stage === 'form' ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-open="${s}" aria-label="Change: ${NAME[s]}">Change</button>` : ''}</div>`;
+  const H = { form: ['Check in for your visit', all ? 'Everything is filled in. Read it once more, then send it.' : 'We kept what you told us before. Confirm it or change it.'], sent: ['You are checked in', 'Dr Amadi has your answers. She has not read them yet.'], here: ['We know you are here, Joan', 'Dr Amadi runs about 10 minutes late.'], late: ['Online check-in has closed', 'It closes 20 minutes before the visit. Your answers so far are kept.'] }[S.stage];
+  byId('later').hidden = S.stage !== 'form';
+  byId('head').innerHTML = `<h1 tabindex="-1" id="h">${H[0]}</h1><p class="muted">${H[1]}</p>${S.stage === 'form' ? `<p class="prog s13 muted" style="margin-top:8px"><progress class="ui-progress" max="${STEPS.length}" value="${n}" aria-label="Parts done"></progress>${n} of ${STEPS.length} done</p>` : ''}`;
+  const list = `<div class="steps">${STEPS.map((s) => `<section class="step ${S.open === s && S.stage === 'form' ? 'is-open' : ''}">${S.open === s && S.stage === 'form' ? `<form class="open" data-form="${s}" novalidate>${FORM[s]()}</form>` : fold(s)}</section>`).join('')}</div>`;
+  byId('body').innerHTML = S.stage === 'form' ? list + (all && !S.open ? '<div class="btns go" style="margin-top:20px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send to the practice</button></div>' : '')
+    : S.stage === 'here' ? `<div class="fin"><section class="big"><h2>Take a seat in waiting room 2</h2><p>We call you by your first name, at about 10:30 am.</p><p class="muted">Feeling worse while you wait? Tell the front desk right away.</p></section><p class="muted">This page changes when the room is free. You can put the phone away: you also get a text.</p></div>`
+    : S.stage === 'late' ? `<div class="fin"><section class="big"><h2>Tell the front desk when you arrive</h2><p>Your visit at 10:20 am stays as it is. The front desk asks you the open questions.</p></section>${list}</div>`
+    : `<div class="fin"><section class="big"><h2>When you are at the practice</h2><p>Press the button instead of waiting at the front desk.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="here">I’m here</button></section><div class="ui-heading"><h2>What you sent, 8:12 am</h2><button class="ui-btn ui-btn--sm" id="reopen">Change</button></div>${list}</div>`;
+  if (focus) $(focus)?.focus();
+}
+const keep = () => { const f = $('[data-form]'); if (!f) return; const s = f.dataset.form, v = (id) => byId(id).value.trim(); if (s === 'talk') { S.pts = $$('[data-pt]').map((i) => i.value.trim()); S.priv = byId('priv').checked; } if (s === 'meds') { S.meds.forEach((m, i) => { m.t = v(`t${i}`); }); S.extra = v('extra'); } if (s === 'allergy') S.allergyT = v('aT'); if (s === 'contact') { S.phone = v('ph'); S.addr = v('ad'); } };
+const fail = (id, to, text) => { const e = byId(id); e.hidden = false; if (text) $('span', e).textContent = text; $(to).focus(); return false; };
+function valid(s) {
+  if (s === 'meds') for (let i = 0; i < 3; i++) { if (!S.meds[i].a) return fail(`e${i}`, `[data-seg="m${i}"] button`, 'Choose an answer'); if (S.meds[i].a === 'diff' && !S.meds[i].t) return fail(`e${i}`, `#t${i}`, 'Write how you take it'); }
+  if (s === 'allergy') { if (!S.allergy) return fail('aE', '[data-seg="allergy"] button', 'Choose an answer'); if (S.allergy === 'new' && !S.allergyT) return fail('aE', '#aT', 'Write what changed'); }
+  if (s === 'record' && !S.rec) return fail('rE', '[data-seg="rec"] button'); if (s === 'contact' && S.phone.replace(/\D/g, '').length < 8) return fail('pE', '#ph'); return true;
+}
+document.addEventListener('submit', (e) => { const s = e.target.dataset.form; if (!s) return; e.preventDefault(); keep(); if (!valid(s)) return; S.done[s] = true; S.open = STEPS.find((x) => !S.done[x]) || ''; draw(S.open ? '#oh' : '#send'); (S.open ? $('.is-open') : byId('send')).scrollIntoView({ block: 'nearest' }); });
+document.addEventListener('ui:change', (e) => { const k = e.target.closest('[data-seg]')?.dataset.seg, v = e.detail.value; if (!k) return; if (k[0] === 'm') { const i = +k[1]; S.meds[i].a = v; byId(`d${i}`).hidden = v !== 'diff'; byId(`e${i}`).hidden = true; if (v === 'diff') byId(`t${i}`).focus(); } if (k === 'allergy') { S.allergy = v; byId('aR').hidden = v !== 'new'; byId('aE').hidden = true; if (v === 'new') byId('aT').focus(); } if (k === 'rec') { S.rec = v; byId('rE').hidden = true; } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) { keep(); S.open = b.dataset.open; draw('#oh'); $('.is-open').scrollIntoView({ block: 'nearest' }); }
+  if (b.id === 'send') { S.stage = 'sent'; draw('#h'); scrollTo(0, 0); } if (b.id === 'reopen') { S.stage = 'form'; S.open = ''; draw('#h'); }
+  if (b.id === 'here') { S.stage = 'here'; draw('#h'); scrollTo(0, 0); undo('The practice knows that you are here', () => { S.stage = 'sent'; draw('#here'); }); }
+  if (b.id === 'later') { keep(); ui.toast('Saved. The link in your text message brings you back here until 10:00 am', { kind: 'good', replace: true }); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; S = FRESH(); if (s === 'start') { S.done = {}; S.open = 'talk'; S.pts = ['', '', '']; }
+  if (s === 'medicine-changed') S.meds = [{ a: 'diff', t: 'One in the morning, my stomach is upset' }, { a: 'yes' }, { a: 'yes' }];
+  if (['ready-to-send', 'sent', 'arrived'].includes(s)) { S.meds = [{ a: 'diff', t: 'One in the morning, my stomach is upset' }, { a: 'yes' }, { a: 'yes' }]; S.allergy = 'yes'; S.rec = 'yes'; STEPS.forEach((x) => { S.done[x] = true; }); S.open = ''; S.stage = { sent: 'sent', arrived: 'here' }[s] || 'form'; } if (s === 'closed') { S.stage = 'late'; S.open = ''; } draw(); });
+</script>
+</body>
+</html>

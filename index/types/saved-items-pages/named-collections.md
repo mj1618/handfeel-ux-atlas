@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title "Saved items", under it "14 items in 3 lists. Only you can see them.", New list at the right.
+1. Title "Saved items", under it "14 items in 3 lists. Only you can see them." It adds "1 in no list" when there are such items. New list at the right.
 2. Cards four in a row: a square of the four pictures saved last, name, number of items, and what changed: "1 cheaper now, 1 back in stock".
 3. The last card is always "All saved items".
 4. "Seen today": products looked at with an empty heart each, to save from here.
@@ -35,14 +35,14 @@ Rebuild it with the product's own components.
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
 - The list used last is the one last opened, last made or last saved to. Inside a list, hearts save to that list.
 - An item can be in several lists, or in none: then it is only under All saved items.
-- Unticking every list keeps the item saved. Only "Remove from saved items" takes it away, from all lists, with Undo.
+- Unticking every list keeps the item saved. Inside a list, the item goes when the panel closes, and a message says that it is still in All saved items, with Undo. Only "Remove from saved items" takes it away, from all lists, with Undo.
 - Deleting a list keeps its items under All saved items, and says so. Undo puts the list back in its place.
 - Two lists cannot have the same name. A name has at most 60 characters.
 - Lists stand in the order they were made, newest first. Items newest first.
 - Add all leaves out what is sold out, already in the basket, or needs a size, and the number on the button is without them.
 - The buy button says what is possible: Add to basket, Choose a size (saved without one), Tell me when back (sold out), See similar (no longer sold), In your basket (opens the basket).
 - Lists are private until a link is copied. A link shows that one list only. From then on its card says "shared by link", the list says "Anyone with the link can see it", and the menu has Stop sharing.
-- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button. When it is already in the basket, the drawer says how many and the button is a plain "Add another".
 
 ## States
 
@@ -61,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Cards two in a row, New list full width under the title. The panel opens at the heart, the new list dialog comes up from the bottom. In a list, Add all is full width and the menu beside it.
+Cards two in a row, New list full width under the title. The panel opens at the heart, the new list dialog comes up from the bottom. In a list, Add all takes the width and the menu stands beside it. In an empty list there is only the menu.
 
 ## Accessibility
 
@@ -93,9 +93,8 @@ Cards two in a row, New list full width under the title. The panel opens at the 
 
 ## Tested by agents, not by people
 
-- Feel: Tidy and personal: the names say what each thing is for before a single product shows.
-- Reached 10 of 12 goals, 4 presses on average, ease 4.3 of 7
-- Easy: Saving is one press, and the list can be changed after it; Moving a thing to another list; Buying a whole list with one button that has the total
-- Hard: Finding what got cheaper takes a look into the lists; Facts of rivals are not on the cards
-- Still open: The message after saving can cover part of the lists behind it for some seconds
+- Feel: Tidy and personal. The names say what each thing is for before a product shows.
+- Reached 12 of 14 goals, 3.6 presses on average, ease 4.4 of 7
+- Easy: Finding everything meant for one person: one press; Saving first and choosing the list after; Buying a whole list with one button that has the total
+- Hard: Finding what got cheaper takes a look into the lists; The facts of rivals are not on the cards, so each has to be opened
 - Verdict: ship

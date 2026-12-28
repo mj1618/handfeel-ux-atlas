@@ -15,11 +15,12 @@
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
   .is-late { color: var(--bad); font-weight: var(--fw-medium); }
   .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 124px minmax(0, 1fr); } }
 
 /* This option */
   body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
   .bar, .stage, .answers { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: var(--sp-8); }
+  .answers { max-width: none; padding-inline: max(var(--sp-8), calc(50% - 520px + var(--sp-8))); }
   .bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; padding-block: var(--sp-4) var(--sp-3); }
   .bar h1 { margin: 0; font-size: var(--fs-16); } .bar .ui-row { gap: 12px; } .bar progress { flex: 1; }
   .last { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 36px; overflow-x: auto; scrollbar-width: none; color: var(--text-muted); font-size: var(--fs-13); } .last > span { flex: none; }
@@ -32,10 +33,10 @@
   .tests { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 6px 0; border-bottom: 1px solid var(--line); }
   .tests .ui-icon { color: var(--text-muted); } .tests .is-no .ui-icon { color: var(--warn); } .tests .is-no { font-weight: var(--fw-medium); } .tests small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); text-align: right; }
   .answers { position: sticky; bottom: 0; background: var(--bg); padding-block: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); z-index: 2; } .answers[hidden] { display: none; }
-  .answers__row { display: grid; grid-template-columns: 1fr repeat(3, minmax(0, 176px)); gap: 12px; } .answers .ui-btn { justify-content: center; } .answers .ui-btn kbd { margin-left: 4px; } .answers .is-skip { justify-self: start; }
+  .answers__row { align-items: center; display: grid; grid-template-columns: 1fr repeat(3, minmax(0, 176px)); gap: 12px; } .answers .ui-btn { justify-content: center; } .answers .ui-btn kbd { margin-left: 4px; } .answers .is-skip { justify-self: start; }
   .answers .ui-btn--primary kbd { color: inherit; border-color: color-mix(in oklab, currentColor 45%, transparent); background: none; }
   .answers .ui-btn.is-chosen { box-shadow: inset 0 0 0 2px var(--accent); }
-  .end { grid-column: 1 / -1; display: grid; gap: var(--sp-5); max-width: 720px; width: 100%; margin-inline: auto; } .end h2 { margin: 0; } .end h2:focus { outline: 0; } .end .ui-list__end b { font-weight: var(--fw-medium); }
+  .end { grid-column: 1 / -1; display: grid; gap: var(--sp-5); max-width: 720px; width: 100%; } .end .ui-empty { margin-inline: auto; } .end h2 { margin: 0; } .end h2:focus { outline: 0; } .end .ui-list__end b { font-weight: var(--fw-medium); }
   .end__lead { margin: -12px 0 0; color: var(--text-muted); }
   @media (max-width: 760px) {
     .bar, .stage, .answers { padding-inline: var(--sp-4); } .bar { gap: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; } .bar > .ui-row { grid-column: 1 / -1; grid-row: 2; } .last { min-height: 44px; }
@@ -152,19 +153,20 @@ const PHOTOS = {
 };
 const picture = (x) => (x.photo ? `<figure class="shot"><svg class="photo" viewBox="0 0 320 240" role="img" aria-label="Photo from ${esc(x.who)}: ${esc(x.what)}" style="--ph1:color-mix(in oklab, var(--text) 26%, var(--surface));--ph2:color-mix(in oklab, var(--text) 12%, var(--surface));--ph3:color-mix(in oklab, var(--text) 44%, var(--surface))">${PHOTOS[x.photo]}</svg></figure>` : `<figure class="shot is-none"><div>${icon('image')}<span>No photo was sent</span></div></figure>`);
 
-const pile = ITEMS.filter((x) => x.kind === 'refund'), given = new Map(); let at = 0, order = [...pile], back = null, quiet = 0, mode = 'case';
+const pile = ITEMS.filter((x) => x.kind === 'refund'), given = new Map(), skipped = new Set(); let order = [...pile], back = null, quiet = 0, mode = 'case';
 const left = () => order.filter((x) => !given.has(x.id)), now = () => back ?? left()[0];
 const answer = (x, how, why = '') => given.set(x.id, { how, why });
 const WORD = { yes: 'Refund', no: 'Decline', ask: 'Ask first' };
 const tests = (x) => [[x.ago <= 30, x.ago <= 30 ? 'Within 30 days' : 'After 30 days', `Bought ${x.ago} days ago`], [!!x.photo, x.photo ? 'Photo sent' : 'No photo', x.photo ? '1 photo' : 'None sent'], [x.sum <= 200, x.sum <= 200 ? 'Under $200' : 'Over $200', money(x.sum)], [x.before < 3, x.before < 3 ? 'Few refunds before' : 'Many refunds before', x.before ? `${x.before} this year` : 'None this year']];
 function strip() {
   const last = [...given.keys()].slice(-5).reverse().map((id) => pile.find((x) => x.id === id));
-  $('#last').innerHTML = last.length ? `<span>Your last answers</span>${last.map((x) => `<button class="ui-btn ui-btn--sm" data-back="${x.id}" ${back === x ? 'aria-current="true"' : ''} aria-label="${esc(x.who)}: ${WORD[given.get(x.id).how]}. Change">${icon({ yes: 'check', no: 'x', ask: 'help' }[given.get(x.id).how], 'sm')}${esc(first(x))}</button>`).join('')}` : '<span>Answers are sent when you finish, so you can still change them.</span>';
+  $('#last').innerHTML = last.length ? `<span>Answered</span>${last.map((x) => `<button class="ui-btn ui-btn--sm" data-back="${x.id}" ${back === x ? 'aria-current="true"' : ''} aria-label="${esc(x.who)}: ${WORD[given.get(x.id).how]}. Change">${icon({ yes: 'check', no: 'x', ask: 'help' }[given.get(x.id).how], 'sm')}${esc(first(x))}</button>`).join('')}` : '<span>Answers are sent when you finish, so you can still change them.</span>';
+  const put = left().filter((x) => skipped.has(x.id)); if (put.length) $('#last').innerHTML += `<span>Skipped</span>${put.map((x) => `<button class="ui-btn ui-btn--sm" data-back="${x.id}" ${back === x ? 'aria-current="true"' : ''} aria-label="${esc(x.who)}: skipped. Answer it now">${icon('clock', 'sm')}${esc(first(x))}</button>`).join('')}`;
 }
 function draw(focus) {
-  const x = now(), done = given.size; mode = x ? 'case' : 'end'; $('#prog').max = pile.length; $('#prog').value = done; $('#where').textContent = x ? (back ? 'Looking back' : `${done + 1} of ${pile.length}`) : `${done} of ${pile.length}`;
+  const x = now(), done = given.size; mode = x ? 'case' : 'end'; $('#prog').max = pile.length; $('#prog').value = done; $('#where').textContent = x ? (back ? (given.has(back.id) ? 'Looking back' : 'Skipped before') : `${done + 1} of ${pile.length}`) : `${done} of ${pile.length}`;
   $('#answers').hidden = !x; $('#stop').hidden = !x; $('#last').hidden = !x; strip(); if (!x) return finish(focus);
-  const g = given.get(x.id); $('#stop').textContent = back ? (left().length ? 'Back to the next one' : 'Back to the list') : 'Stop for now'; $('#skip').style.visibility = back ? 'hidden' : '';
+  const g = given.get(x.id); $('#stop').textContent = back ? (left().length ? 'Back to the next one' : 'Back to the list') : 'Stop for now'; $('#skip').style.visibility = back || left().length < 2 ? 'hidden' : '';
   $('#stage').innerHTML = `${picture(x)}<div class="case"><div class="case__top"><h2 tabindex="-1">Refund ${esc(x.who)} ${money(x.sum)}?</h2><p class="ui-muted">${esc(x.what)}, order ${x.order}</p></div><blockquote>“${esc(x.wrote)}”</blockquote>
     <ul class="tests" aria-label="Checked against the refund rules">${tests(x).map(([ok, name, says]) => `<li class="${ok ? '' : 'is-no'}">${icon(ok ? 'check' : 'alert')}<span>${name}<span class="ui-sr">${ok ? '' : ', look at this'}</span></span><small>${says}</small></li>`).join('')}</ul>
     ${g ? `<p>You chose <b>${WORD[g.how].toLowerCase()}</b>${g.why ? `: ${esc(g.why.toLowerCase())}` : ''}. Choose again to change it.</p>` : `<p class="ui-muted ui-small ${isLate(x) ? 'is-late' : ''}">${isLate(x) ? `Answer was due ${-ahead(x.due)} days ago` : `Answer by ${low(dayText(x.due))}, ${clock(x.due)}`}</p>`}</div>`;
@@ -173,7 +175,7 @@ function draw(focus) {
 }
 function decide(how, why) {
   if (Date.now() < quiet || !now()) return; quiet = Date.now() + 500;      // a double press answers one case, not two
-  const x = now(), was = back ? 'Changed. ' : ''; answer(x, how, why); back = null; draw(true); ui.say(`${was}${WORD[how]}: ${x.who}. ${now() ? `Next: ${now().who}, ${money(now().sum)}` : 'That was the last one'}`);
+  const x = now(), was = back && given.has(back.id) ? 'Changed. ' : ''; answer(x, how, why); back = null; draw(true); ui.say(`${was}${WORD[how]}: ${x.who}. ${now() ? `Next: ${now().who}, ${money(now().sum)}` : 'That was the last one'}`);
 }
 function finish(focus) {
   const of = (h) => pile.filter((x) => given.get(x.id)?.how === h), sum = of('yes').reduce((n, x) => n + x.sum, 0);
@@ -185,12 +187,14 @@ function pause() {
   $('#stage').innerHTML = `<div class="end"><h2 class="ui-title" tabindex="-1">You stopped at ${given.size} of ${pile.length}</h2><p class="end__lead">Your ${count(given.size, 'answer')} ${given.size === 1 ? 'is' : 'are'} kept, not sent. Next is ${esc(left()[0].who)}, ${money(left()[0].sum)}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="go">Carry on with number ${given.size + 1}</button>${given.size ? `<button class="ui-btn" id="part">Send the ${given.size} now</button>` : ''}</div></div>`; $('#stage h2').focus({ focusVisible: false });
 }
 const sent = (n) => { mode = 'sent'; $('#answers').hidden = $('#last').hidden = $('#stop').hidden = true; $('#stage').innerHTML = `<div class="end"><div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title" tabindex="-1">${count(n, 'answer')} sent</h2><p>Refunds reach a card in 3 to 5 days.${left().length ? ` ${left().length} requests are still waiting.` : ' No refund requests are waiting.'}</p></div></div>`; $('#stage h2').focus({ focusVisible: false }); };
-$('#yes').onclick = () => decide('yes'); $('#skip').onclick = () => { if (Date.now() < quiet) return; quiet = Date.now() + 400; const x = now(); order = [...order.filter((i) => i !== x), x]; draw(true); ui.say(`Skipped. It comes back at the end. Next: ${now().who}`); };
+$('#yes').onclick = () => decide('yes'); $('#skip').onclick = () => { if (Date.now() < quiet) return; quiet = Date.now() + 400; const x = now(); order = [...order.filter((i) => i !== x), x]; skipped.add(x.id); draw(true); ui.say(`Skipped. It comes back at the end. Next: ${now().who}`); };
 $$('#nos .ui-menu__item').forEach((b) => { b.onclick = () => decide('no', $('span', b).textContent); }); $$('#asks .ui-menu__item').forEach((b) => { b.onclick = () => decide('ask', `Ask for ${$('span', b).textContent.toLowerCase()}`.replace('Ask for what', 'Ask what')); });
+/* the second press of a double click must not close the reasons again */
+['#no', '#askit'].forEach((s) => $(s).addEventListener('click', (e) => { if (e.detail > 1) { e.preventDefault(); e.stopImmediatePropagation(); const m = $(s === '#no' ? '#nos' : '#asks'); setTimeout(() => { if (!m.matches(':popover-open')) $(s).click(); }); } }, true));
 $$('#nos, #asks').forEach((m) => m.addEventListener('keydown', (e) => { if (/^[123]$/.test(e.key)) { e.preventDefault(); $$('.ui-menu__item', m)[e.key - 1].click(); } }));
 $('#stop').onclick = () => { if (back) { back = null; draw(true); } else pause(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (b) { back = pile.find((x) => x.id === b.dataset.back); draw(true); } if (e.target.closest('#go')) draw(true); if (e.target.closest('#send')) sent(pile.length); if (e.target.closest('#part')) { const n = given.size; sent(n); } });
-document.addEventListener('keydown', (e) => { if (mode !== 'case' || e.target.closest('.ui-menu') || e.metaKey || e.ctrlKey) return; if (e.key === 'z' || e.key === 'ArrowLeft') { const ids = [...given.keys()], i = back ? ids.indexOf(back.id) : ids.length; if (i > 0) { back = pile.find((x) => x.id === ids[i - 1]); draw(true); } } if ((e.key === 'ArrowRight' || e.key === 'Escape') && back) { const ids = [...given.keys()], i = ids.indexOf(back.id); back = e.key === 'ArrowRight' && ids[i + 1] ? pile.find((x) => x.id === ids[i + 1]) : null; draw(true); } });
+document.addEventListener('keydown', (e) => { if (mode !== 'case' || e.target.closest('.ui-menu') || e.metaKey || e.ctrlKey) return; if (e.key === 'z' || e.key === 'ArrowLeft') { const ids = [...given.keys()], i = back ? ids.indexOf(back.id) : ids.length; if (i > 0) { back = pile.find((x) => x.id === ids[i - 1]); draw(true); } } if ((e.key === 'ArrowRight' || e.key === 'Escape') && back) { const ids = [...given.keys()], i = ids.indexOf(back.id); back = e.key === 'ArrowRight' && i >= 0 && ids[i + 1] ? pile.find((x) => x.id === ids[i + 1]) : null; draw(true); } });
 
 const who = (n) => pile.find((x) => x.who.startsWith(n));
 answer(who('Tomasz'), 'no', 'Asked for after 30 days');

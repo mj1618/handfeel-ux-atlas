@@ -21,13 +21,13 @@
   @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
 
   .doubts { margin-top: 36px; border-bottom: 1px solid var(--line-press); } .doubt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 5fr); gap: 8px 40px; align-items: start; padding-block: 22px; border-top: 1px solid var(--line-press); }
-  .doubt > * { min-width: 0; } .doubt h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; } .say > p { font-size: 18px; line-height: 26px; } .say .longer { margin-top: 8px; font-size: 15px; line-height: 23px; color: var(--text-muted); } .say .ui-btn { margin: 4px 0 0 -3px; }
+  .doubt > * { min-width: 0; } .doubt h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; } .say > p { font-size: 18px; line-height: 26px; } .say .longer { margin-top: 8px; font-size: 15px; line-height: 23px; color: var(--text-muted); } .say .ui-btn { margin: 4px 0 0 -3px; } .say .longer:not([hidden]) + .ui-btn { margin-top: 8px; } .say .ui-btn[aria-expanded="true"]:not(:hover, :active) { background: transparent; }
   .proof { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .proof .big { display: block; font-size: 24px; line-height: 30px; letter-spacing: -.02em; } .proof p { line-height: 21px; } .proof .fine { margin-top: 6px; font-size: var(--fs-13); line-height: 19px; } .proof blockquote { font-size: 15px; line-height: 23px; }
   .rows > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 2px; line-height: 21px; } .rows dd { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .rows .sum { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .rows .sum dd { font-weight: inherit; }
-  .ask { margin-top: 28px; } .ask form { max-width: 480px; margin-top: 16px; } .ask .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .ask .row p { font-size: var(--fs-16); line-height: 24px; } .ask form .ui-form__actions { flex-wrap: wrap; }
+  .ask { margin-top: 28px; scroll-margin-block: 24px; } .ask form { max-width: 480px; margin-top: 16px; } .ask .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .ask .row p { font-size: var(--fs-16); line-height: 24px; } .ask form .ui-form__actions { flex-wrap: wrap; }
   .sent:focus { outline: 0; } .sent { display: flex; gap: 10px; max-width: 560px; line-height: 22px; } .sent .ui-icon { flex: none; margin-top: 1px; color: var(--good); }
   @media (max-width: 900px) { .doubt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .doubt h3 { grid-column: 1 / -1; } }
-  @media (max-width: 640px) { .doubts { margin-top: 24px; } .doubt { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 18px; } .say > p { font-size: var(--fs-16); line-height: 24px; } .proof { margin-top: 6px; } .ask form .ui-btn--primary { width: 100%; } }
+  @media (max-width: 640px) { .doubts { margin-top: 24px; } .doubt { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 18px; } .say > p { font-size: var(--fs-16); line-height: 24px; } .proof { margin-top: 6px; } .ask form .ui-form__actions .ui-btn { width: 100%; } }
 </style>
 </head>
 <body>
@@ -62,14 +62,14 @@ more.forEach((b) => b.addEventListener('click', () => toggle(b, b.getAttribute('
 function view(name) { $('ask-row').hidden = name !== 'row'; $('form').hidden = name !== 'form'; $('sent').hidden = name !== 'sent'; }
 function check(id, ok) { $(id).setAttribute('aria-invalid', !ok); $(id + '-e').hidden = ok; if (ok) $(id).removeAttribute('aria-describedby'); else $(id).setAttribute('aria-describedby', id + '-e'); return ok; }
 const okMail = () => /^\S+@\S+\.\S+$/.test($('mail').value.trim()), okWorry = () => $('worry').value.trim() !== '';
-$('ask-open').onclick = () => { view('form'); $('worry').focus(); };
+$('ask-open').onclick = () => { view('form'); ui.settle($('form')); $('worry').focus({ preventScroll: true }); $('ask').scrollIntoView({ block: 'nearest' }); };
 $('ask-close').onclick = () => { view('row'); $('ask-open').focus(); };
 $('worry').addEventListener('input', () => { if (!$('worry-e').hidden) check('worry', okWorry()); });
 $('mail').addEventListener('input', () => { if (!$('mail-e').hidden) check('mail', okMail()); });
 $('form').addEventListener('submit', (e) => {
   e.preventDefault(); const a = check('worry', okWorry()), b = check('mail', okMail());
   if (!a || !b) return $(a ? 'mail' : 'worry').focus();
-  $('sent-to').textContent = $('mail').value.trim(); view('sent'); $('sent').focus();
+  $('sent-to').textContent = $('mail').value.trim(); view('sent'); ui.settle($('sent')); $('sent').focus();
 });
 document.addEventListener('ui:state', () => {
   more.forEach((b, i) => toggle(b, ui.state === 'open' && i === 2));

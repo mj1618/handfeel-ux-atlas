@@ -33,7 +33,7 @@
     {
       "if": "You sell more than about ten things and people choose by looking",
       "use": "product-listing-with-cart-drawer",
-      "because": "Filters make the list short, and adding never leaves it."
+      "because": "Filters and search make the list short, and adding never leaves it."
     },
     {
       "if": "People need reasons before they buy, or arrive from search or an advert",
@@ -43,12 +43,12 @@
     {
       "if": "You sell one to about six things",
       "use": "one-page-shop-with-checkout",
-      "because": "A basket and a separate checkout only add steps."
+      "because": "Choose and pay: two presses on a wide screen, three on a phone. A basket would only add steps."
     },
     {
       "if": "The same customers order nearly the same things every week",
       "use": "reorder-home-page",
-      "because": "The order is already filled in. They change two numbers and send it."
+      "because": "The order is already filled in, with day and total. What is sold out gets one press to replace."
     },
     {
       "if": "You sell a set for a fixed price and people choose what goes in",
@@ -58,7 +58,7 @@
     {
       "if": "People arrive with a written list of things they know",
       "use": "shopping-list-to-basket",
-      "because": "One paste replaces ten searches."
+      "because": "One paste replaces ten searches, and doubts are asked about."
     }
   ],
   "compare": {
@@ -92,7 +92,7 @@
         "1 to about 6",
         "Add, pay",
         "Good: nothing hidden",
-        "Long form, Pay bar stays",
+        "Long form, bar reviews then pays",
         "Low"
       ],
       "reorder-home-page": [
@@ -104,7 +104,7 @@
         "High: history and trade prices"
       ],
       "build-your-own-box": [
-        "Empty box and choices",
+        "Box to fill, and choices",
         "6 to about 40 alike",
         "Fill, add, checkout, pay",
         "Good: price known first",
@@ -115,7 +115,7 @@
         "An empty text field",
         "50 to thousands",
         "Paste, find, add, checkout, pay",
-        "Fair: must know the names",
+        "Fair: must know what they want",
         "List folds away after finding",
         "High: matching words"
       ]
@@ -140,7 +140,9 @@
     "A button that only says \"Continue\". Write what happens: \"Pay $65.00\".",
     "A basket that opens over the page after every change of quantity. Open it for a new product only.",
     "Leaving somebody after payment with \"Thank you\". Say what comes, on which day, and where the receipt went.",
-    "Reordering that quietly drops what is sold out, or quietly charges a new price."
+    "Reordering that quietly drops what is sold out, or quietly charges a new price.",
+    "A Pay button that stays in view while address and card are far down the page. Repeat both next to it, or let it lead there first.",
+    "A list that adds everything again when the button is pressed a second time. Mark what is already in the basket."
   ],
   "usedIn": [
     "shop-home-pages",
@@ -269,7 +271,7 @@
       "tradeoffs": {
         "gains": [
           "Browsing, basket and payment without a page change",
-          "The total with delivery shows after the first thing added",
+          "Total with delivery and the arrival day show after the first thing added",
           "Works for ten products and for thousands"
         ],
         "costs": [
@@ -286,14 +288,15 @@
         "anatomy": [
           "Header: name, departments, search, basket with its count",
           "Title with the number of products",
+          "Search field under the title, opened with the search button in the header",
           "Filters at the left, 208 px: kind, taste, roast, price, also. Each value has a count",
           "Bar over the grid: number found and a chip per filter, Clear all, sort at the right",
           "Grid of four columns: picture, name, one line of taste, price with the size it is for, Add to basket",
-          "Drawer, 440 px, from the right: what was added, lines, step to free delivery, total with delivery, Checkout",
+          "Drawer, 440 px, from the right: what was added, lines, step to free delivery, total with delivery and arrival day, Checkout",
           "Footer: address, shop, help, about"
         ],
         "flow": [
-          "Tick filters; the grid and all counts change at once",
+          "Tick filters, or search by name, taste or kind; the grid and all counts change at once",
           "Press Add to basket. The button works for a moment, then the drawer opens with the new product first",
           "Change the size or quantity there, or close it and go on. On the card a stepper now stands where the button was",
           "Checkout turns the drawer into the form: address, delivery day, card",
@@ -302,6 +305,8 @@
         "behaviour": [
           "Values in one filter group widen the choice, groups narrow it. \"Also\" is different: every tick there must be true",
           "A count says how many products a value would give with the other groups as they are. Zero is switched off, unless it is ticked",
+          "Search works together with the filters and stands as a chip beside them. It knows words that are not on the card: decaf, mild, strong, fruity",
+          "The departments in the header set the filter Kind; they do not open another page",
           "Best sellers first; also price up, price down, name",
           "The drawer opens when a product is added, not when its quantity changes",
           "Adding a product again moves its line to the top and adds one",
@@ -310,12 +315,13 @@
           "Delivery is $9, free from $60; the total always includes it",
           "Checkout in the drawer: contact and address, delivery with real dates and prices, card. One Pay button with the amount stays at the bottom",
           "Closing the drawer during checkout keeps everything typed",
-          "A field is checked when it is left. A declined card keeps all fields and says that nothing was taken"
+          "A field is checked when it is left. A declined card keeps all fields and says that nothing was taken",
+          "The second press of a double press on the bin is ignored, so it never removes the line that has moved up"
         ],
         "states": [
           "Basket open after adding (the start of the demo on a wide screen)",
           "Filtered: chips over the grid, counts changed",
-          "Nothing found: says that no product has all of these, one button clears the filters",
+          "Nothing found: says that no product has all of these, or names the word that was searched; one button shows everything again",
           "Sold out: the date it is back and Email me, instead of Add",
           "On sale: a small badge, the old price struck through",
           "Empty basket: what happens to things added here, and Keep shopping",
@@ -326,6 +332,7 @@
         "keyboard": [
           "Tab: header, filters, sort, then card by card",
           "Space: tick a filter; the focus stays on it",
+          "Escape in the search: clear and close it; the focus goes back to the button",
           "Up and down in a quantity: one more, one fewer",
           "Enter in a quantity: take the typed number",
           "Escape: close the drawer; the focus goes back to the card"
@@ -425,7 +432,7 @@
         "flow": [
           "Read the sentence and look at the pictures",
           "Choose size and grind; the sum on the button changes",
-          "Add to basket opens the basket drawer; checkout goes on there",
+          "Add to basket opens the basket drawer with the total, delivery and arrival day; checkout goes on there",
           "Or scroll: once the button is out of view, the bar shows the choice and its own Add",
           "Press a star row to see only those reviews",
           "Brewing: choose the method and the cups, read the amounts, start the timer"
@@ -519,7 +526,7 @@
       "avoidWhen": "The range is larger, or people compare and come back later.",
       "tradeoffs": {
         "gains": [
-          "Fewest steps: choose and pay",
+          "Fewest steps to a paid order for a new customer: choose and pay",
           "The total is in view from the first press",
           "Simple to build and to link to from a message"
         ],
@@ -541,7 +548,7 @@
           "2. When should it arrive: two dates with prices",
           "3. Where to: email, name, address, suburb, postcode",
           "4. How do you pay: saved card or another card",
-          "At the right, always in view: lines, step to free delivery, delivery, total, Pay with the amount"
+          "At the right, always in view: lines, step to free delivery, delivery with the day, total, the address and card it will use, Pay with the amount"
         ],
         "flow": [
           "Press Add; the button turns into a stepper and the order at the right gets its line",
@@ -552,6 +559,7 @@
         "behaviour": [
           "Each product is one line; changing its size changes that line and keeps the amount",
           "Only the order at the right is drawn again; the form is left alone, so nothing typed is lost",
+          "The address and the card are repeated next to Pay and change while somebody types, because the form itself may be out of view",
           "Address and card come from last time on this device",
           "Reaching $60 makes standard delivery free, in the date list and in the total together",
           "Pay with nothing chosen goes to step 1 and says \"Choose at least one coffee first\"",
@@ -571,7 +579,7 @@
           "Up and down in a quantity: one more, one fewer",
           "Enter in a quantity takes the typed number and does not pay"
         ],
-        "phone": "One column in the order of the steps, then the order. A bar at the bottom always shows total, number of bags, day and Pay.",
+        "phone": "One column in the order of the steps, then the order. A bar at the bottom always shows total, number of bags and day. Its button says \"Review order\" and scrolls to the order with address and card; only while that is in view it says \"Pay $65.00\" and pays.",
         "a11y": [
           "Steps are headings and fieldsets with a legend, numbered in the text",
           "The new total is announced after each change",
@@ -580,7 +588,8 @@
         "copy": [
           "Headings are short questions: \"Where to?\"",
           "Pay button with the amount",
-          "\"Paid securely. Refund within 30 days if you do not like it.\""
+          "\"Paid securely. Refund within 30 days if you do not like it.\"",
+          "Phone bar: \"Review order\", then \"Pay $65.00\""
         ]
       },
       "equivalents": [
@@ -656,7 +665,7 @@
           "Rows: picture, name and pack, last time, price, stepper, total",
           "A sold-out row holds its own answer: take the closest product, or leave it out",
           "Add something: a search field, and what was on earlier orders",
-          "At the right: two delivery days with their latest time, own order number, total, difference from last time, Place order"
+          "At the right: two delivery days with their latest time, own order number, total, difference from last time, Place order, where it goes and when the invoice is due"
         ],
         "flow": [
           "Read down the rows and change what differs",
@@ -667,14 +676,15 @@
         ],
         "behaviour": [
           "Quantities come from the last order, prices are today's. A changed price says \"Was $66 last time\"",
-          "A sold-out product is never counted or sent. If nothing is chosen, the summary says it will not be sent",
+          "A sold-out product is never counted or sent. If nothing is chosen, the summary says it will not be sent, and the confirmation says so again with the date it is back",
           "A swapped row says what it replaced, with Undo",
           "Zero, or leaving out, keeps a grey row with Undo; a product added just now simply goes",
           "Loading another order replaces the rows; the message offers Undo",
           "The difference in dollars compares with the order that is loaded",
           "The first delivery day is the next van, with the time to order by",
           "No card: it goes on the account, with the due date",
-          "Delivery is free from $150, otherwise $12"
+          "Delivery is free from $150, otherwise $12",
+          "The search also finds by property: \"caffeine\" lists the three products without it"
         ],
         "states": [
           "Last order as it was, one thing sold out",
@@ -688,7 +698,7 @@
           "In the search: arrows, then Enter to add; focus stays there for the next one",
           "Escape: empty the search"
         ],
-        "phone": "Rows become blocks with the stepper under the name; the amount from last time shows only when it differs. A bar at the bottom has total, number of items, day and Place order.",
+        "phone": "Rows become blocks with the stepper under the name; the amount from last time shows only when it differs. A bar at the bottom has total, number of items, day, what will be missing (\"Without Kenya Nyeri\") and Place order.",
         "a11y": [
           "Each stepper is a group named after its product",
           "The new total is announced after each change",
@@ -756,7 +766,7 @@
           "Larger orders than single products"
         ],
         "costs": [
-          "Nothing can be bought until the box is full",
+          "Nothing can be bought until the box is full, and delivery is only added to the total after that",
           "Another page and its own stock rules to keep up",
           "Hard to use when each thing has its own price"
         ]
@@ -789,7 +799,7 @@
           "A smaller size is switched off when more bags are chosen than it holds",
           "When the box is full, all other buttons say \"Box is full\", and a line offers the next size with the extra price",
           "\"Fill for me\" puts in best sellers that are not in the box yet, one of each, never sold-out or decaf ones. It can be undone",
-          "Taking a bag out can be undone",
+          "Taking a bag out can be undone. A double press takes out one bag, not two",
           "In the basket the box has no quantity and no parts to change: remove it or keep it"
         ],
         "states": [
@@ -888,9 +898,9 @@
           "Left: the list, a text field with one thing per line, and Find products",
           "Right: one row per line, in the order of the list, starting with the words that were written",
           "A sure match: picture, name, size and price, Change, stepper, total",
-          "A doubt: \"Which one?\" with up to three products to press",
+          "A doubt: \"Which one?\" with three products to press, and \"See all 4\" when more fit",
           "Sold out: the date and the three closest in taste",
-          "Not sold: \"We do not sell this.\"",
+          "No match: \"Nothing found for this.\", with what to try instead",
           "Bar at the bottom of the results: total, what is still open, Add 7 items to basket"
         ],
         "flow": [
@@ -904,15 +914,17 @@
           "An amount may stand before or after the words: 2, 2x, x3, 500 g, 2 kg",
           "2 kg becomes two of 1 kg; 500 g becomes two of 250 g; an amount in between is rounded up",
           "A product fits when more than half of the words fit its name, taste, kind or a synonym. Words in the name count more",
+          "Everyday words count too: \"mild\", \"not bitter\", \"fruity\", \"drink at bedtime\"",
           "One best match is taken. Several equal ones are asked about. None is said",
           "Only sure and chosen lines are added; open ones stay on the page and are counted next to the total",
+          "A line that was added says \"In your basket\" and is not added again. Choose one of the open ones later and the button adds only that. When nothing is left to add it says \"Open basket\"",
           "Changing the list does nothing until Find is pressed again; a line under the button says so",
           "Lines that did not change keep what was chosen for them",
           "The same line twice is marked \"Twice on your list\"",
           "Up to 60 lines"
         ],
         "states": [
-          "Found, with one doubt, one sold out and one not sold",
+          "Found, with one doubt, one sold out and one without a match",
           "Empty: an example list to try",
           "Everything found",
           "Nothing found: each line says so, and the button is switched off",
@@ -933,7 +945,7 @@
         ],
         "copy": [
           "\"Which one? 2 products fit.\"",
-          "\"We do not sell this. Or try another word for it in your list.\"",
+          "\"Nothing found for this. Try a name, a kind or a taste.\" Not \"We do not sell this\": the shop cannot know that",
           "Button with the number: \"Add 7 items to basket\""
         ]
       },

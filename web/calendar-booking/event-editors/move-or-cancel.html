@@ -98,7 +98,7 @@ const START = [
 ];
 const BUSY = [ev('Patients', T, '15:15', '17:00', ['marcus']), ev('Patients', '2026-12-29', '9:00', '12:30', ['marcus']), ev('Patients', '2026-12-29', '11:30', '13:00', ['priya']), ev('Pilates', '2026-12-29', '16:00', '17:00', [], 'Studio'), ev('Patients', '2026-12-30', '9:00', '12:00', ['priya']), ev('Treadmill service', '2026-12-30', '9:00', '10:30', [], 'Studio'), ev('Patients', '2026-12-30', '13:00', '15:00', ['marcus'])];
 const LATER = { people: 19, back: 1148, taken: ['2027-01-19', '2027-03-09'] };
-let books, b, v, edited = false, timer = 0;
+let books, b, v, edited = false, stamp = '', own = {}, timer = 0; // own: words written by hand, kept apart for move and cancel; stamp: what the choices said when they were written
 const noSpace = (s) => s.replace(/\u00a0/g, ' ');
 const blockers = (day, a, z) => { const e = [...BUSY, ...books.filter((x) => x.id !== b.id && !x.state).map((x) => ({ title: x.title, day: x.day, start: x.start, end: x.start + x.len, who: [x.who], where: x.room }))].filter((x) => x.day === day && x.start < z && x.end > a); return [e.find((x) => x.who.includes(b.who)), e.find((x) => x.where === b.room)]; };
 const past = () => b.day < T || (b.day === T && b.start < NOW), late = () => b.day === T || (b.day === iso(addDays(TODAY, 1)) && b.start < NOW);
@@ -108,13 +108,14 @@ const series = (from) => { const out = []; for (let d = fromIso(from); iso(d) <=
 function suggest() { // the next free starts for the same person and room, at most two a day
   const out = []; for (let i = 0; i < 12 && out.length < 4; i++) { const d = iso(addDays(fromIso(b.day), i)); if (!(fromIso(d).getDay() % 6) || HOLIDAYS[d]) continue; let n = 0, lastAt = -999; for (let s = 540; s + b.len <= 1050 && n < 2 && out.length < 4; s += 30) if ((d > T || s > NOW + 30) && !(d === b.day && s < b.start + b.len && s + b.len > b.start) && s - lastAt >= 90 && !blockers(d, s, s + b.len).some(Boolean)) { out.push([d, s]); n++; lastAt = s; } } return out;
 }
+const stays = () => (v.act === 'move' && v.scope === 'later' && v.at === 840 ? series(v.day).filter((d) => LATER.taken.includes(d)) : []);
 const count = () => (v.scope === 'later' ? LATER.people : b.people.length);
 const fee = () => (v.act === 'absent' ? b.price : v.act === 'cancel' && v.why === 'client' && late() && !b.series ? b.price / 2 : 0);
 
 /* the message follows the choices until somebody writes in it */
 function words() {
   const hi = b.people.length > 1 ? 'Hi {first name},' : `Hi ${b.title.split(' ')[0]},`, what = b.series ? 'the back care class' : 'your appointment', old = `${longDay(fromIso(b.day))}, ${noSpace(hm(b.start))}`, neu = `${longDay(fromIso(v.day))}, ${noSpace(hm(v.at))}`;
-  const body = v.act === 'move' ? (v.scope === 'later' ? `from ${longDay(fromIso(v.day))} ${what} moves to ${DAYS[fromIso(v.day).getDay()]}s at ${noSpace(hm(v.at))}, in the ${b.room}. Your place is kept.` : `${what} on ${old} has moved to ${neu}, in ${b.series ? `the ${b.room}` : b.room}. ${b.series ? 'Your place is kept.' : ''}`.trim())
+  const body = v.act === 'move' ? (v.scope === 'later' ? `from ${longDay(fromIso(v.day))} ${what} moves to ${DAYS[fromIso(v.day).getDay()]}s at ${noSpace(hm(v.at))}, in the ${b.room}.${stays().length ? ` Only ${list(stays().map((d) => longDay(fromIso(d)).replace(/^\w+ /, '')))} ${stays().length > 1 ? 'stay' : 'stays'} at ${noSpace(hm(b.start))}.` : ''} Your place is kept.` : `${what} on ${old} has moved to ${neu}, in ${b.series ? `the ${b.room}` : b.room}. ${b.series ? 'Your place is kept.' : ''}`.trim())
     : v.act === 'absent' ? `we missed you on ${old}.${v.charge ? ` As our terms say, $${fee()} was charged to your ${b.card}.` : ' We have not charged you this time.'}` : v.scope === 'later' ? `${what} ends after ${longDay(addDays(fromIso(b.day), -7))}. What you paid ahead is on your account as credit.`
     : `${what} on ${old} is cancelled.${b.series ? ' The $28 you paid is on your account as credit.' : fee() && v.charge ? ` It was less than 24 hours before, so $${fee()} is charged to your ${b.card}.` : ' Nothing is charged.'}`;
   return `${hi}\n${body[0].toUpperCase()}${body.slice(1)}\n${v.act === 'move' ? 'If this does not suit you, call us on 5550 0142.' : 'To book another time, call us on 5550 0142.'}`;
@@ -129,7 +130,7 @@ function draw() {
   let html = '';
   if (ready) {
     if (move) {
-      const all = v.scope === 'later' ? series(v.day) : [], taken = v.at === 840 ? all.filter((d) => LATER.taken.includes(d)) : [];
+      const all = v.scope === 'later' ? series(v.day) : [], taken = stays();
       html += row('clock', v.scope === 'later' ? `<p><s>${DAYS[fromIso(b.day).getDay()]}s, ${hm(b.start)}</s><br><b>${DAYS[fromIso(v.day).getDay()]}s, ${span(v.at, v.at + b.len)}</b></p><p>${all.length - taken.length} classes, from ${longDay(fromIso(v.day))}</p>` : `<p><s>${shortDay(fromIso(b.day))}, ${span(b.start, b.start + b.len)}</s><br><b>${shortDay(fromIso(v.day))}, ${span(v.at, v.at + b.len)}</b></p>`);
       const [p, r] = clash; if (p || r || hol || gone) html += row('alert', `<p>${gone ? 'That time has already passed. Choose a later one.' : hol ? `The clinic is closed: ${esc(hol)}` : [p ? `${first(b.who)} is busy ${span(p.start, p.end)}` : '', r ? `${b.room} is taken ${span(r.start, r.end)}: ${esc(r.title)}` : ''].filter(Boolean).join('. ')}</p>${gone || hol ? '' : '<p>You can still move it and sort this out later.</p>'}`, 'is-warn');
       else html += row('check', `<p>${first(b.who)} and ${b.series ? `the ${b.room}` : b.room} are free${taken.length ? `, except on ${list(taken.map((d) => shortDay(fromIso(d))))}` : ''}</p>${taken.length ? `<p>Those ${taken.length} stay at ${hm(b.start)}</p>` : ''}`, taken.length ? 'is-warn' : '');
@@ -143,7 +144,7 @@ function draw() {
   const on = document.activeElement?.id; if ($('#fx').was !== html) { $('#fx').innerHTML = $('#fx').was = html; $('#fx-s').textContent = $$('#fx p').map((p) => p.innerText.replace('\n', ' to ')).join('. '); } if (on === 'charge') $('#charge')?.focus();
   const noWay = gone || hol; $('#msgw').hidden = !ready || !!noWay; $('#tell').checked = v.tell; $('#msgb').hidden = !v.tell;
   const letter = b.people.filter((p) => p[1] === 'Letter').length * (v.scope === 'one'); $('#tell-t').textContent = b.people.length > 1 ? `Tell ${n} people` : `Tell ${b.title.split(' ')[0]} by ${b.people[0][1].toLowerCase()}`;
-  if (!edited && $('#msg').value !== words()) $('#msg').value = words(); $('#fresh').hidden = !edited; $('#msg-h').textContent = edited ? 'You changed this. Check the times in it.' : letter && v.tell ? `${letter} person has no phone or email here: print a letter` : 'You can change the words';
+  if (!edited && $('#msg').value !== words()) $('#msg').value = words(); $('#fresh').hidden = !edited; const stale = edited && stamp !== words(); $('#msg-h').style.color = stale ? 'var(--warn)' : ''; $('#msg-h').textContent = stale ? 'The booking has changed since you wrote this' : edited ? 'You changed this, so it stays as you wrote it' : letter && v.tell ? `${letter} person has no phone or email here: print a letter` : 'You can change the words';
   const go = $('#go'), danger = v.act !== 'move'; go.className = `ui-btn ui-btn--lg ${danger ? 'ui-btn--danger' : 'ui-btn--primary'}`; go.setAttribute('aria-disabled', !ready || !!noWay);
   const obj = b.series ? (v.scope === 'later' ? 'classes' : 'class') : 'appointment', tail = v.tell ? ` and tell ${b.people.length > 1 ? `${n} people` : b.title.split(' ')[0]}` : ' without telling anybody';
   go.textContent = !ready ? 'Choose a new time' : v.act === 'absent' ? (v.charge ? `Mark and charge $${fee()}` : 'Mark as did not arrive') : `${move ? 'Move' : 'Cancel'} ${obj}${b.people.length > 1 || v.tell ? tail : ''}`;
@@ -155,26 +156,27 @@ function rows() {
   let day = ''; $('#books').innerHTML = [...books].sort((x, y) => x.day.localeCompare(y.day) || x.start - y.start).map((x) => { const h = x.day !== day ? `<h2>${x.day === T ? 'Today' : longDay(fromIso(x.day))}</h2>` : ''; day = x.day; return `${h}<button type="button" data-id="${x.id}" class="${x.state === 'cancelled' ? 'is-off' : ''}"${x.id === b?.id ? ' aria-current="true"' : ''}><time>${hm(x.start)}</time><span><b>${esc(x.title)}</b><small>${esc({ cancelled: 'Cancelled', absent: 'Did not arrive' }[x.state] ?? x.what)}</small></span></button>`; }).join('');
 }
 function choose(id, more = {}) {
-  b = books.find((x) => x.id === id); edited = false; v = { act: past() ? 'absent' : 'move', scope: 'one', why: 'client', day: b.day, at: b.start, charge: true, tell: true, open: false, ...more };
+  b = books.find((x) => x.id === id); edited = !!more.text; own = {}; if (edited) $('#msg').value = more.text; v = { act: past() ? 'absent' : 'move', scope: 'one', why: 'client', day: b.day, at: b.start, charge: true, tell: true, open: false, ...more, text: null }; if (edited) stamp = more.stamp;
   $('#mv').classList.remove('is-list'); $('#done').hidden = true; $('#form').hidden = !!b.state; rows(); if (b.state) { result(); return; }
   $$('#act button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === v.act)); $(`[name="scope"][value="${v.scope}"]`).checked = true; $(`[name="why"][value="${v.why}"]`).checked = true; $('#dayb').uiSet(v.day); $('#atb').uiSet(boxTime(v.at)); frees(); draw();
 }
 $('#books').addEventListener('click', (e) => { const x = e.target.closest('button'); if (x) { choose(x.dataset.id); $(`#books [data-id="${x.dataset.id}"]`).focus(); if (innerWidth <= 760) $('#back').focus(); } });
 $('#back').addEventListener('click', () => { $('#mv').classList.add('is-list'); $('#books [aria-current]')?.focus(); });
-$('#act').addEventListener('ui:change', (e) => { v.act = e.detail.value; draw(); });
+$('#act').addEventListener('ui:change', (e) => { own[v.act] = edited ? [$('#msg').value, stamp] : null; v.act = e.detail.value; const had = own[v.act]; edited = !!had; if (had) [$('#msg').value, stamp] = had; draw(); }); // words about a move are never sent with a cancellation
 $$('[name="scope"]').forEach((r) => r.addEventListener('change', () => { v.scope = r.value; draw(); })); $$('[name="why"]').forEach((r) => r.addEventListener('change', () => { v.why = r.value; draw(); }));
 $('#dayb').addEventListener('ui:change', (e) => { if (e.detail.value) { v.day = e.detail.value; marks(); draw(); } }); $('#atb').addEventListener('ui:change', (e) => { const m = readTime(e.detail.value); if (m !== null) { v.at = m; marks(); draw(); } });
 $('#free').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; v.day = x.dataset.day; v.at = +x.dataset.at; $('#dayb').uiSet(v.day); $('#atb').uiSet(boxTime(v.at)); marks(); draw(); });
 $('#fx').addEventListener('change', (e) => { if (e.target.id === 'charge') { v.charge = e.target.checked; draw(); } }); $('#fx').addEventListener('toggle', (e) => { if (e.target.matches('details')) v.open = e.target.open; }, true);
 $('#tell').addEventListener('change', (e) => { v.tell = e.target.checked; draw(); });
-$('#msg').addEventListener('input', () => { if (!edited) { edited = true; draw(); } }); $('#fresh').addEventListener('click', () => { edited = false; draw(); $('#msg').focus(); });
-$('#keep').addEventListener('click', () => { const was = { ...v }, id = b.id; choose(id); ui.toast(`${b.title} stays ${b.series ? 'as planned' : `at ${hm(b.start)}`}. Nobody was told.`, changedFrom(was) ? { action: 'Bring back', onAction() { choose(id, was); } } : {}); });
+$('#msg').addEventListener('input', () => { if (!edited) { edited = true; stamp = words(); draw(); } }); $('#fresh').addEventListener('click', () => { edited = false; draw(); $('#msg').focus(); });
+const written = () => (edited ? $('#msg').value : null); // own words survive Undo and Bring back
+$('#keep').addEventListener('click', () => { const was = { ...v, text: written(), stamp }, id = b.id; choose(id); ui.toast(`${b.title} stays ${b.series ? 'as planned' : `at ${hm(b.start)}`}. Nobody was told.`, changedFrom(was) ? { action: 'Bring back', onAction() { choose(id, was); } } : {}); });
 const changedFrom = (w) => w.act === 'cancel' || w.day !== b.day || w.at !== b.start;
 
 /* done: messages wait ten seconds, so Undo is still free */
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault(); if ($('#go').getAttribute('aria-disabled') === 'true') { (v.act === 'move' ? $('#at') : $('#go')).focus(); return; }
-  const before = structuredClone(books), was = { ...v }, id = b.id; apply(); $('#done h1').focus({ preventScroll: true }); scrollTo(0, 0);
+  const before = structuredClone(books), was = { ...v, text: written(), stamp }, id = b.id; apply(); $('#done h1').focus({ preventScroll: true }); scrollTo(0, 0);
   ui.toast(was.tell ? `${many(was.scope === 'later' ? count() : b.people.filter((p) => p[1] !== 'Letter').length, 'message')} will go out in 10 seconds` : 'Done. Nobody was told.', { ms: 10000, action: 'Undo', onAction() { clearTimeout(timer); books = before; choose(id, was); ui.say('Undone, no message was sent'); } });
   clearTimeout(timer); if (was.tell) timer = setTimeout(() => { b.sent = true; if (!$('#done').hidden) result(); }, 10000);
 });

@@ -4,7 +4,7 @@
 One product in full: pictures and choices first, then every question answered in order.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Goods that need explaining, higher prices, and visitors who come straight from a search or an advert.
 - Avoid when: People buy the same refill again and again. Then a list with a button on each row is quicker.
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the sentence and look at the pictures
 2. Choose size and grind; the sum on the button changes
-3. Add to basket opens the basket drawer; checkout goes on there
+3. Add to basket opens the basket drawer with the total, delivery and arrival day; checkout goes on there
 4. Or scroll: once the button is out of view, the bar shows the choice and its own Add
 5. Press a star row to see only those reviews
 6. Brewing: choose the method and the cups, read the amounts, start the timer
@@ -94,3 +94,12 @@ One column: picture, sentence, choices. When the button is not in view, a bar at
 - [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
 - [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
+
+## Tested by agents, not by people
+
+- Feel: Calm and convincing. It says who should not buy it, and the button is never more than a thumb away.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.3 of 7
+- Easy: One line says what it is and who it suits; Sold out still leads to a date, an email and two similar products; Size and grind by keyboard, with the sum on the button
+- Hard: No way to another kind of product from here; Long: about five phone screens of answers
+- Still open: Header and breadcrumb links only say where they would lead.
+- Verdict: ship

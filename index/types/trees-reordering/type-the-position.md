@@ -4,12 +4,12 @@
 Every row has its number in a field. Type another number to send it there.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists of 50 to 500 where people know the place they want: products in a category, lessons, slides, tracks
 - Avoid when: A dozen rows, or people think in neighbours and not in numbers
 - Gains: Any distance costs the same: one number; Exact, and works with one hand or a keyboard only; Several rows go with one number
-- Costs: Nobody sees that it works until they are told: say it above the list; You must know the number; All numbers after it change at once
+- Costs: Nobody sees that it works until they are told: say it above the list; You must know the number; All numbers after it change at once; Two tab stops per row: a long way through by Tab, so Down and Up go from number to number
 - Seen in: Shopify collections, for selected products, Adobe Commerce Visual Merchandiser
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/type-the-position.html (add `?state=moved`, `?state=out-of-range`, `?state=several`, `?state=searching`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/type-the-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/type-the-position-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press the number: it is selected, so typing replaces it.
 2. Type 84: the line below says between which two products it will stand.
 3. Enter or Move: the row leaves, a grey line in its place says where it went, and the next number has the focus, ready for the next one.
-4. Show jumps to the row in its new place. Undo brings it back.
+4. Show clears the search and jumps to the row in its new place; the grey line with Undo goes along and stands under it. Undo brings the row back.
 5. For several: tick them, type one number for the first, press Move. They stay together, in the order they had.
 
 ## Behaviour
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - With several and too high a number for all, they go to the end
 - In search results the numbers are still those of the whole list
 - The grey line stays until the next move or search
+- A search starts at the top of its results, also when the list was scrolled
 
 ## States
 
@@ -86,3 +87,11 @@ The best way to move far on a phone: the number pad opens, and the Move button i
 - [Select rows, then click where they go](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+
+## Tested by agents, not by people
+
+- Feel: Quick and exact, like a spreadsheet. The line with the two neighbours takes the doubt out of the number.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5 of 7
+- Easy: Distance does not matter; The view stays put, so several rows can be sorted one after another
+- Hard: You need to know the number; By Tab there are two stops in each of 148 rows
+- Verdict: ship

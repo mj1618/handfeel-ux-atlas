@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Products and shops with thirty or more good articles and many repeated questions.
-- Avoid when: There are few articles, they are out of date, or most questions are about one person’s own case.
+- Avoid when: There are few articles, they are out of date, or most questions are about one person’s own case. Same UX as help-centres/in-the-corner. Open that one, unless you want the state of the person's order above the articles.
 - Gains: An answer in seconds, at any hour; Fewer easy questions for the team; The person sees what was already searched and read
 - Costs: Articles have to be written and kept right; Can feel like a wall when somebody already knows they need a person; Search must understand ordinary words
 - Seen in: Intercom, Help Scout Beacon
@@ -34,19 +34,21 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Articles are chosen by the kind of page: order, product, basket. At most three, most read first
-- Search ignores small words (where, is, my), matches word starts, counts titles three times and known questions most. At most five results
+- Search ignores small words (where, is, my), matches word starts, counts titles three times and known questions most. At most five results. Every article lists the words people really use: smashed, never turned up, money back
+- An article that asks for something has the button for it: "Send a photo" opens the chat and the file picker
 - Results appear 120 ms after the last letter. Nothing jumps: the search field and the foot stay where they are
 - The way to a person is never hidden behind a search
 - Changing page changes the suggestions, not an article that is open
 - After a chat has begun the foot says "Your chat with Malik, Go back to it"
 - An answer that arrives while it is closed changes the button to "Malik answered" with a count, and opening goes to the chat
+- An address written in a message replaces the one shown under "the answer goes to"
 
 ## States
 
 - Start: state of the record, three articles
 - Results: number of answers, matched words marked
 - Nothing found: repeats the words, says they go along to a person, shows two often-read articles
-- Article: text, your own facts, Yes and No
+- Article: text, your own facts, a button if there is something to do, Yes and No
 - Chat with a person: what goes along on top, then messages
 - Search not reachable: say so, and keep the button to a person
 
@@ -86,12 +88,13 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 - Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 
 ## Tested by agents, not by people
 
-- Feel: The answer is on the first screen before you search, and the way to a person never leaves the foot.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
-- Easy: One press shows when order 4182 should arrive; The usual wait is shown before asking for a person; Search keeps the cursor and undo, and finding nothing leads to a person with your words
-- Hard: Articles state rules, they promise nothing for this order: that needs the chat and typing; Getting to a commitment means writing it yourself, there is no ready question for it
+- Feel: The date is on the first screen before you search. A person takes one more step than in a plain chat.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 6 of 7
+- Easy: One press shows when order 4182 should arrive; Searching "smashed" finds the right article, and its button starts the message; The chat shows what goes along, and to which address the answer goes
+- Hard: A person is behind Chat with us and a message, three to four presses; For something broken you read an article first and then still write to a person
 - Verdict: ship

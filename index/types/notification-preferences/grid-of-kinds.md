@@ -87,7 +87,7 @@ No table. Each kind is a row with its channels in words: “Email, desktop”, o
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
-- Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/settings-switch.md) in Asking for camera, location or notifications: The site never asks. A switch on the settings page brings the browser’s question.
+- Alternative to [Switch in settings](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/settings-switch.md) in Device permission prompts: The site never asks. A switch on the settings page brings the browser’s question.
 
 ## Tested by agents, not by people
 

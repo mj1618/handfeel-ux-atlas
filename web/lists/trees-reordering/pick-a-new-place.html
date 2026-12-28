@@ -10,6 +10,7 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :root { --toast-width: 440px; }
   .ui-page { max-width: 900px; margin-inline: auto; }
   .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
   #where:focus { outline: 0; }
@@ -114,6 +115,11 @@ for (let i = 0; i < 136; i++) {
 }
 LAMPS.forEach((p, i) => { p.id = 'p' + i; p.sold = 4 + (i * 53 + 11) % 97; p.stock = i % 19 === 6 ? 0 : 3 + (i * 29) % 60; p.added = (i * 41) % 360; });
 const thumb = (p) => `<span class="thumb"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[p.pic]}"/></svg></span>`;
+/* Undo is in the message for 10 seconds; Ctrl+Z or Command+Z does the same, also after the message has gone */
+let back = null;
+function undoable(said, fn) { back = fn; ui.toast(said, { action: 'Undo', ms: 10000, onAction: undo }); }
+function undo() { const fn = back; back = null; ui.toast.clear(); if (fn) { fn(); ui.say('Undone'); } }
+addEventListener('keydown', (e) => { if (!back || !ui.isKey(e, 'mod+z') || e.target.matches('textarea, input:not([type="checkbox"])') || document.querySelector('dialog[open], .is-held, .is-sorting, .is-placing')) return; e.preventDefault(); undo(); });
 const $ = (id) => document.getElementById(id), state = ui.state;
 const root = { name: 'All categories', kids: [], parent: null }; root.kids = plant(CATS);
 const every = (list = root.kids) => list.flatMap((n) => [n, ...every(n.kids)]), byName = (name) => every().find((n) => n.name === name);
@@ -186,7 +192,7 @@ $('go').onclick = () => {
   if (!goal || goal.why) { $('goal').innerHTML = '<b>Choose a category first</b>'; $('places').querySelector('.place')?.focus(); return; }
   const before = items, gone = new Set(picked), n = goal; items = items.filter((p) => !gone.has(p.id)); picked.clear(); recent.unshift(...recent.splice(recent.includes(n) ? recent.indexOf(n) : 3, 1)); if (recent[0] !== n) { recent.unshift(n); recent.length = 3; }
   ui.close('to', 'moved'); list(); $('where').focus({ preventScroll: true });
-  ui.toast(`${words(gone.size, 'product', 'products')} moved to ${way(n)}`, { action: 'Undo', ms: 10000, onAction() { items = before; gone.forEach((id) => picked.add(id)); list(); $('open').focus(); } });
+  undoable(`${words(gone.size, 'product', 'products')} moved to ${way(n)}`, () => { items = before; gone.forEach((id) => picked.add(id)); list(); $('open').focus(); });
 };
 
 list();

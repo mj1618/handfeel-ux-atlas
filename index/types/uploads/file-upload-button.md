@@ -87,7 +87,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 - [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
-- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Asking for camera, location or notifications: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 
 ## Tested by agents, not by people
 

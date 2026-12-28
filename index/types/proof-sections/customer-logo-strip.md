@@ -4,7 +4,7 @@
 A row of customer logos under one sentence; press a logo to see who they are.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Right below the hero of nearly any business product, once about six customers have said yes
 - Avoid when: Nobody has given permission, or visitors would know none of the names and you cannot add their trade
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing moves by itself and nothing depends on hover
 - Only one panel at a time. Nothing is remembered
 - A customer who leaves, or takes back permission, is removed the same day
+- The panel lines up with the left edge of its logo; for the last two logos with the right edge, so it stays inside the strip
 
 ## States
 
@@ -83,3 +84,11 @@ Two columns and three rows, heading at the left. The details come up from the bo
 - [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+
+## Tested by agents, not by people
+
+- Feel: Read in a second. The trade under each logo tells you which one to press; behind it is one friendly line and no more.
+- Reached 2 of 8 goals, 4.8 presses on average, ease 2.5 of 7
+- Easy: The trade under the logo leads straight to a business like yours; Panel opens beside the logo, closes with Escape, focus goes back
+- Hard: Answers only "who uses it": six panels opened, none on trouble, leaving or how a result was counted
+- Verdict: ship

@@ -4,7 +4,7 @@
 One customer: the result, their quote, and what it looked like before and after.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A product whose effect can be shown, and a customer who looks like most of your visitors
 - Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page
@@ -84,3 +84,11 @@ One column: who, result, quote, then the two weeks side by side at half width, t
 - [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+
+## Tested by agents, not by people
+
+- Feel: You see the result before you read a word. The admission of what went badly makes the rest easy to believe.
+- Reached 4 of 8 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: Two pictures of a week show the size of the change; One button holds both the method and the trouble
+- Hard: Says nothing to a visitor from another trade; The trouble told is mild and only from one customer
+- Verdict: ship

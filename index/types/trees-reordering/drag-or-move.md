@@ -4,7 +4,7 @@
 Drag a row by its handle, or press the arrows to move it up or down.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to about 30 things whose order people decide: products on a page, steps, columns, questions, photos
 - Avoid when: The order can be worked out from a date, price or name, or the list is much longer than the screen
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press and hold the handle and move at least 4 px: the row lifts.
 2. Move: when the middle of the lifted row crosses the edge of another row, that row slides over. The number in the lifted row counts along.
 3. Let go: the row glides into the slot, is saved, and a message says "Juno LED desk lamp moved from 5 to 2" with Undo.
-4. Or press an arrow: the row moves by one. Press again without moving the pointer: the same row goes on, not the one now under it.
+4. Or press an arrow: the row moves by one. Press again without moving the pointer, however fast: the same row goes on, not the one now under it.
 5. Or press the more button, or the handle without dragging: the menu with four moves.
 6. Undo puts the whole order back as it was before the last move.
 
@@ -38,11 +38,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows slide in 180 ms; the lifted row lands in 150 ms. No movement with reduced motion
 - Held within 64 px of the top or bottom edge, the page scrolls, faster nearer the edge
 - The lifted row stays in its column and stops at the ends of the list
-- Repeated presses on an arrow count for the same row for 1.5 seconds, until the pointer moves by more than 4 px. They are one move: "from 9 to 5", one Undo
+- Repeated presses on an arrow count for the same row for 3 seconds, until the pointer moves by more than 4 px. A press while the rows still slide counts too. They are one move: "from 9 to 5", one Undo
 - First row: arrow up is off. Last row: arrow down is off
 - The moved row stays tinted for 2.5 seconds
 - Saved after each move, not while dragging
 - When a rule sorts the list, handles and arrows are off, and a message says why, with "Arrange by hand", which starts from the order in view
+- Undo stays 10 seconds in the message. The moved row is scrolled clear of the message
+- Names cannot be selected as text, so a near miss of the handle does not paint the list blue
 
 ## States
 
@@ -61,6 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Escape: puts it back where it was, also during a drag with the mouse
 - Enter on an arrow: moves by one and keeps the focus on that arrow
 - Leaving the row with Tab drops it where it is
+- Ctrl+Z or Command+Z: the same as Undo, also after the message has gone
 
 ## On a phone
 
@@ -99,3 +102,11 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
 - Alternative to [Route planner with stops](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md) in Maps and locations: Stops are a numbered list. Move one, and the line on the map and every time follow.
+
+## Tested by agents, not by people
+
+- Feel: Exactly what everybody expects. The number counts along, the row lands softly, and nothing feels risky.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.3 of 7
+- Easy: The first try worked at both sizes; Four fast presses on one arrow moved one row four places, with one Undo
+- Hard: Tested with 12 rows. The far move already used the whole height of the window; One row at a time
+- Verdict: ship

@@ -91,6 +91,7 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
+- Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
 
 ## Tested by agents, not by people
 

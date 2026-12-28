@@ -15,7 +15,7 @@
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
   .is-late { color: var(--bad); font-weight: var(--fw-medium); }
   .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 124px minmax(0, 1fr); } }
 
 /* This option */
   .queue { max-width: 1040px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
@@ -145,7 +145,7 @@ const RULES = {
   address: { text: () => 'Orders the courier would turn back are held.' }, part: { text: () => 'Orders that cannot be sent whole are held.' }, wait: { text: () => 'Every message waits here until it is answered.' },
   low: { text: () => 'Stock that runs out within two weeks is listed.', stop: 'Stop listing low stock' }, price: { text: () => 'Prices above two other shops are listed.', stop: 'Stop listing prices' }, basket: { text: () => 'Baskets left for a day are listed.', stop: 'Stop listing baskets' },
 };
-let kind = 'all', open = null, all = [...ITEMS], quiet = 0; const said = new Map(), shownIn = {};
+let kind = 'all', open = null, all = [...ITEMS], quiet = 0; const said = new Map(), drafts = new Map(), shownIn = {};
 const GROUPS = [['Late', isLate], ['Today', (x) => ahead(x.due) === 0], ['Tomorrow', (x) => ahead(x.due) === 1], ['Later this week', (x) => ahead(x.due) < 7], ['Next week and after', () => true]];
 const groupOf = (x) => GROUPS.findIndex(([, test]) => test(x));
 const waiting = () => all.filter((x) => !said.has(x.id));
@@ -159,7 +159,7 @@ function row(x) {
   const is = open === x.id;
   return `<li class="row ${is ? 'is-open' : ''}" data-id="${x.id}"><div class="row__line">${icon(KINDS[x.kind][1])}<button class="row__open" aria-expanded="${is}">${esc(x.title)}</button>
     <button class="why" aria-haspopup="dialog" aria-label="${esc(x.why)}. Why this is here">${esc(x.why)}</button><span class="row__by ${isLate(x) ? 'is-late' : ''}">${by(x)}</span>${icon('chevron-right', 'sm').replace('class="', 'class="turn ')}</div>
-    ${is ? `<div class="row__body">${factsHtml(x)}${x.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(REPLY[x.who] ?? '')}</textarea></div>` : ''}<div class="ui-row row__acts">${ANSWERS[x.kind](x).map(([name], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(name)}</button>`).join('')}</div></div>` : ''}</li>`;
+    ${is ? `<div class="row__body">${factsHtml(x)}${x.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(drafts.get(x.id) ?? REPLY[x.who] ?? '')}</textarea></div>` : ''}<div class="ui-row row__acts">${ANSWERS[x.kind](x).map(([name], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(name)}</button>`).join('')}</div></div>` : ''}</li>`;
 }
 function draw() {
   const left = waiting(), late = left.filter(isLate).length, today = left.filter((x) => !isLate(x) && ahead(x.due) === 0).length;
@@ -184,8 +184,9 @@ $('#list').addEventListener('click', (e) => {
   if (e.target.closest('.why')) return explain(x, e.target.closest('.why'));
   const a = e.target.closest('[data-answer]');
   if (a) { const text = ANSWERS[x.kind](x)[a.dataset.answer][1]; said.set(x.id, { text }); open = null; quiet = Date.now() + 450; draw(); ui.say(text); focusRow(nextOpen(x.id), keys); return; }
-  if (e.target.closest('.row__line')) { open = open === x.id ? null : x.id; draw(); focusRow(rowEl(x.id), keys); }
+  if (e.target.closest('.row__line')) { const top = el.getBoundingClientRect().top; open = open === x.id ? null : x.id; quiet = Date.now() + 350; draw(); scrollBy(0, rowEl(x.id).getBoundingClientRect().top - top); focusRow(rowEl(x.id), keys); }      // closing the row above must not push this one away from the pointer
 });
+$('#list').addEventListener('input', (e) => { if (e.target.id === 're') drafts.set(open, e.target.value); });      // a half-written answer stays when the row closes
 $('#list').addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && open) { const id = open; open = null; draw(); focusRow(rowEl(id), true); return; }
   if (!e.target.matches('.row__open, [data-undo]') || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
@@ -198,7 +199,7 @@ const leaving = (rule, key, n) => waiting().filter((x) => x.rule === key && !rul
 function explain(x, btn) {
   const rule = RULES[x.rule], same = waiting().filter((i) => i.rule === x.rule).length - 1; asked = x;
   $('#fixin').innerHTML = `<div class="fix__part"><p><b>${rule.text(rule.n?.toLocaleString('en-AU'))}</b></p><p class="ui-muted ui-small">${same ? `${count(same, 'other')} here for the same reason.` : 'Nothing else is here for this reason.'}${rule.owner ? ' Only the owner can change this rule.' : ''}</p></div>
-    ${rule.keeps ? `<div class="fix__part"><label class="ui-label" for="lim">${rule.label}</label><div class="fix__row"><div class="ui-control">${rule.before ? `<span class="ui-control__affix">${rule.before}</span>` : ''}<input class="ui-input ui-input--num" id="lim" inputmode="numeric" value="${rule.next}" aria-describedby="eff">${rule.after ? `<span class="ui-control__affix">${rule.after}</span>` : ''}</div><button class="ui-btn" id="dolim">Change the rule</button></div><p class="ui-small ui-muted" id="eff"></p></div>` : ''}
+    ${rule.keeps ? `<div class="fix__part"><label class="ui-label" for="lim">${rule.label}</label><div class="fix__row"><div class="ui-control">${rule.before ? `<span class="ui-control__affix">${rule.before}</span>` : ''}<input class="ui-input ui-input--num" id="lim" inputmode="numeric" value="${rule.next}" aria-describedby="eff">${rule.after ? `<span class="ui-control__affix">${rule.after}</span>` : ''}</div><button class="ui-btn ui-btn--lg" id="dolim">Change the rule</button></div><p class="ui-small ui-muted" id="eff"></p></div>` : ''}
     ${rule.stop ? `<div class="fix__part"><button class="ui-btn" id="dostop">${rule.stop}</button></div>` : ''}
     <div class="fix__part"><span class="ui-label" id="toh">Not your job? Give it to</span><div class="people" role="group" aria-labelledby="toh">${Object.entries(PEOPLE).map(([id, [name]]) => `<button class="ui-btn" data-to="${id}">${name.split(' ')[0]}</button>`).join('')}</div></div>`;
   effect(); btn.setAttribute('aria-expanded', true); ui.show(pop, btn, {}); $('button, input', pop).focus({ focusVisible: false }); pop.from = x.id;

@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Press Add to basket. The button turns into "In your basket", the header counts up, and a message offers Undo.
 3. Press the name or picture area for the product: a drawer with a large picture, colour, size, facts, Save and Add to basket. Closing it leaves the list where it was.
 4. Press the cross: the row goes, the message offers Undo.
-5. Select: tick boxes appear and a bar at the bottom counts them, with Remove and "Add 3 to basket, $538".
+5. Select: tick boxes appear, a press anywhere on the row ticks it, and a bar at the bottom counts them, with Remove and "Add 3 to basket, $538".
 
 ## Behaviour
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - 24 rows at a time, "24 of 204 you can buy" and "Show 24 more" under them. "Not available now" follows after the last row.
 - In Select, the buy button counts only what can be bought: "4 selected, 3 can be bought now".
 - A double press counts once, so the row that moves up is not pressed as well.
-- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button. When it is already in the basket, the drawer says how many and the button is a plain "Add another".
 
 ## States
 
@@ -97,9 +97,9 @@ One column: picture 88 px at the left, name, stock, price and difference beside 
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick: everything needed is on the row, and nothing has to be learned.
-- Reached 8 of 12 goals, 2.7 presses on average, ease 3.6 of 7
-- Easy: Buying one thing back: one press; The total of ticked things is on the button before it is pressed; Undo after every removal
-- Hard: Comparing five chairs means five drawers; Nothing says what a thing was saved for
-- Still open: A message that is still showing covers the right end of the selection bar for some seconds
+- Feel: Plain and quick. Everything needed is on the row, and nothing has to be learned.
+- Reached 10 of 14 goals, 2.6 presses on average, ease 4.1 of 7
+- Easy: Buying one saved thing: one press; Taking back a wrong press: Undo puts the item in its old place; Ticking several: a press anywhere on the row, with the total on the button
+- Hard: Comparing five chairs means opening five drawers; Nothing says what or whom a thing was saved for
+- Still open: On a phone a message covers the lowest row for a few seconds
 - Verdict: ship

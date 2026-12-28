@@ -4,7 +4,7 @@
 Choose the new folder in a dialog, with recent ones first and the full path shown.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Moving one or many things to another folder, project, category or account, at a desk and on a phone
 - Avoid when: The place is next door or in view: drag it, or offer it in the row menu
@@ -61,6 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter: opens or ticks; Right: opens; Left: one level up
 - Escape: first closes New category or clears the search, then the dialog
 - After moving, the focus is on the title of the list
+- Ctrl+Z or Command+Z: the same as Undo, also after the message has gone
 
 ## On a phone
 
@@ -97,3 +98,11 @@ Fills the screen. The search stays on top; the path and two wide buttons stay at
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
 - Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
 - Alternative to [Select rows, then click where they go](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-up-and-place.md): Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+
+## Tested by agents, not by people
+
+- Feel: Sure-footed. The whole path stands beside the button, so there is no doubt where things go.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.6 of 7
+- Easy: Recent places saved the way through the levels; The same three presses at both sizes; Places that cannot be used say why
+- Hard: Says nothing about the order inside the new category; A choice stays when you search on; only the line at the bottom still shows it
+- Verdict: ship

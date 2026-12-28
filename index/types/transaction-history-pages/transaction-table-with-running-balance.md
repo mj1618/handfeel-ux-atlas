@@ -16,56 +16,57 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the sum that is still waiting.
-2. Search and Filter in one row. The search box takes a name, a sum or a day, always over the whole year. At the right end the month, with arrows for the month before and the next.
+1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the amount that is still pending.
+2. Search and Filter in one row. The search box takes a name, an amount or a date, always over the whole year. At the right end the month, with arrows for the month before and the next.
 3. Four figures: balance on the first of the month, money in, money out, balance today or on the last day.
 4. Columns: date, name with remark and bank text on one line, category, paper clip if there is a receipt, out, in, balance.
-5. Waiting payments on top. They have "Waiting" where the balance would be.
-6. Last line of the table: "Balance at the start of December". Foot: the sums of out and in.
-7. One payment opens in a panel 440 px wide from the right. In this order: name, sum, day and time; a box if something is odd; Proof of payment and Report a problem; receipt; category with Split; note; what the bank sent (bank text with Copy, card and holder, place, original currency and rate, balance after, reference); the last three payments to the same name.
+5. Pending payments on top. They have "Pending" where the balance would be.
+6. Last line of the table: "Balance at the start of December". Foot: the totals of out and in.
+7. One payment opens in a panel 440 px wide from the right. In this order: name, amount, date and time; a box if something is odd; Proof of payment and Report a problem; receipt; category with Split; note; what the bank sent (bank text with Copy, card and holder, place, original currency and rate, balance after, reference); the last three payments to the same name.
 
 ## Flow
 
 1. Choose the month of the statement.
 2. Compare first and last balance. If both fit, you are done.
 3. If not, go down the balance column to the first line that differs from the paper.
-4. Or type the balance from the paper into the search: it finds the line after which the account stood at that sum.
+4. Or type the balance from the paper into the search: it finds the line after which the account stood at that amount.
 5. Press the line to see what it was.
 
 ## Behaviour
 
 - Newest first. Pressing Date turns it round; the start balance then moves to the top, and every balance stays with its line.
-- Pressing Out or In sorts the month by sum. The balance column goes, and a line says why, with "Sort by date" beside it.
+- Pressing Out or In sorts the month by amount. The balance column goes, and a line says why, with "Sort by date" beside it.
 - Search and filters show the whole year without balances: lines between the matches are missing. Each match has "See balance", which opens its month with the line in the middle, tinted so it is easy to find.
 - Searched for a balance: the line says "Balance 94,255.77" in place of "See balance".
-- The foot adds up what is shown, without waiting payments.
+- The foot adds up what is shown, without pending payments.
 - The month opens again as you left it when you clear a search.
 - The whole line can be pressed; marking text in it with the mouse does not open it.
-- What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- What a search means: "418.60" is that exact amount, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
 - A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
-- Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
+- Pending payments are not in the balance and not in any total. They look quieter and say "Pending". They can change or vanish until they clear.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
 - Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
-- Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
-- Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
-- A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
-- Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Charged twice? appears when the same card pays the same amount to the same name within minutes. Two answers: "Both are right", or "Report the second one".
+- Money back is its own line and links to the payment it belongs to, and the other way round. In totals it is taken off the spending.
+- A receipt that came by email with the same amount and day is offered with one button, Attach. Nothing is attached without that press.
+- Split: two parts to start with. Type one amount and the other takes the rest. It cannot be saved until the parts add up to the payment.
 - Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The second press of a double-click never reaches a button that has just taken the place of the first, so Attach cannot turn into Remove by accident.
 - The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
 
-- Filtered: no month figures, no balance, a "See balance" on each line, a foot with the sums of the matches.
-- Sorted by sum: as above, for one month.
+- Filtered: no month figures, no balance, a "See balance" on each line, a foot with the totals of the matches.
+- Sorted by amount: as above, for one month.
 - Loading: grey rows in the shape of the list, after one second at the earliest.
 - Not loaded: "The bank did not answer", when it last worked, and Try again. Never the empty page: "No transactions" would be untrue.
 - New account: a picture, "No transactions yet", when the first one will show, and Copy account details.
-- Nothing found: "No transaction of $420.00" with the nearest sum as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
+- Nothing found: "No transaction of $420.00" with the nearest amount as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
 - Own card only: people without access to the account see the payments of their own card, no balance, and one line that says so.
 
 ## Keyboard
@@ -77,7 +78,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Every line becomes two: name and sum, under it the day and the balance after that payment. The month gets its own row under the search box. Bank text, category and the foot are left out and found in the payment.
+Every line becomes two: name and amount, under it the day and the balance after that payment. The month gets its own row under the search box. Bank text, category and the foot are left out and found in the payment.
 
 ## Accessibility
 
@@ -92,13 +93,13 @@ Every line becomes two: name and sum, under it the day and the balance after tha
 
 - Out and In, or Debit and Credit if your users are bookkeepers. No minus signs inside the columns.
 - "The balance is left out because lines between these are not shown." Say why, do not show a dash.
-- Say what is known: "Waiting", not "Pending authorisation". "Money back for 15 Dec", not "Credit".
+- Say "Pending" and that the amount can change, not "Authorisation hold". "Money back for 15 Dec", not "Credit".
 - An odd payment gets a question, not an alarm: "Charged twice?"
 - Unknown payee: say where, when and whose card. That is what makes people remember.
 
 ## The same job elsewhere
 
-- phone: Two lines per payment with the balance under the sum; turned sideways it can be the table again. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
+- phone: Two lines per payment with the balance under the amount; turned sideways it can be the table again. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - tablet: The same table without the category column in portrait.
 - print: The statement as PDF: one month, oldest first, with start and end balance on every page.
 
@@ -111,9 +112,9 @@ Every line becomes two: name and sum, under it the day and the balance after tha
 
 ## Tested by agents, not by people
 
-- Feel: Dry and exact. The balance is simply there, and searching for a balance finds its line.
-- Reached 8 of 10 goals, 2.3 presses on average, ease 5.1 of 7
-- Easy: Reading the balance after any payment; Finding a line by its balance
-- Hard: It never says what is unusual; A long way down on a phone
-- Still open: On a phone the names are 24 px high as targets; the whole line can be pressed as well.
+- Feel: Dry and exact. The balance is simply there, and a balance typed into the search finds its line.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5.3 of 7
+- Easy: The balance at the start and end of any month; Finding the line after which the account stood at a certain amount
+- Hard: It never says what is unusual; On a phone there is no sorting, and old lines are a long scroll away
+- Still open: During a search the month picker is switched off, so an older match has to be scrolled to.
 - Verdict: ship

@@ -42,8 +42,9 @@ Rebuild it with the product's own components.
 - All chats: newest message first, unread ones bold with a count, ended ones with their date
 - A half-written message is kept when the window is hidden
 - Files up to 10 MB, one with each message
-- If the visitor has gone for 5 minutes, the answer is also sent by email. Say so with the address, or offer "Email me this chat" in More
+- If the visitor has gone for 5 minutes, the answer is also sent by email. Say so with the address, or offer "Email me this chat" in More. An address written in a message replaces the known one, and the reply repeats it
 - The page title shows the count while an answer is unread
+- Something broken: ask for a photo if none came with it. A photo without words gets one question back: broken, or not what was ordered?
 
 ## States
 
@@ -98,8 +99,8 @@ The window fills the screen up to 40 px below the top, and the page behind is di
 
 ## Tested by agents, not by people
 
-- Feel: Like texting the shop: two presses give the new date and a promise, and the chat waits in the corner.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
-- Easy: One press on a ready question brings the date and what happens if it is missed; The window stays open from page to page at 1280 px, with nothing lost; A long message wraps, and the field stops growing at about six lines
-- Hard: Nothing says on its own that an answer also comes by email: it takes More, then Email me this chat; On a phone it must be closed to browse, so going back to it is three presses
+- Feel: Like texting the shop: one press on a ready question, or your own words, and the chat waits in the corner.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
+- Easy: Your own words work: "never turned up" brought the same date as the ready question; At 1280 px the window stays open from page to page; A new address in the message is repeated in the reply
+- Hard: On a phone it must be closed to browse, so there and back is three presses; A picture sent without words gets a question back before it is sorted
 - Verdict: ship

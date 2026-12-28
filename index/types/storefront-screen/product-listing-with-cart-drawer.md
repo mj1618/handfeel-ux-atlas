@@ -4,11 +4,11 @@
 Filter a grid of products. Add one, and the basket slides in with the total.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with a range that people choose from by eye and by a few facts: food, home, clothes, gifts.
 - Avoid when: You sell fewer than about ten things, or each one needs a page of explaining before anybody buys.
-- Gains: Browsing, basket and payment without a page change; The total with delivery shows after the first thing added; Works for ten products and for thousands
+- Gains: Browsing, basket and payment without a page change; Total with delivery and the arrival day show after the first thing added; Works for ten products and for thousands
 - Costs: The drawer interrupts somebody who adds ten things in a row; A card has room for one size only; others are chosen in the basket; The checkout is narrow, so long addresses and gift options need a full page
 - Seen in: Shops built with GemPages and Shopify themes
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/product-listing-with-cart-drawer.html (add `?state=filtered`, `?state=nothing-found`, `?state=checkout`, `?state=paid`)
@@ -18,15 +18,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header: name, departments, search, basket with its count
 2. Title with the number of products
-3. Filters at the left, 208 px: kind, taste, roast, price, also. Each value has a count
-4. Bar over the grid: number found and a chip per filter, Clear all, sort at the right
-5. Grid of four columns: picture, name, one line of taste, price with the size it is for, Add to basket
-6. Drawer, 440 px, from the right: what was added, lines, step to free delivery, total with delivery, Checkout
-7. Footer: address, shop, help, about
+3. Search field under the title, opened with the search button in the header
+4. Filters at the left, 208 px: kind, taste, roast, price, also. Each value has a count
+5. Bar over the grid: number found and a chip per filter, Clear all, sort at the right
+6. Grid of four columns: picture, name, one line of taste, price with the size it is for, Add to basket
+7. Drawer, 440 px, from the right: what was added, lines, step to free delivery, total with delivery and arrival day, Checkout
+8. Footer: address, shop, help, about
 
 ## Flow
 
-1. Tick filters; the grid and all counts change at once
+1. Tick filters, or search by name, taste or kind; the grid and all counts change at once
 2. Press Add to basket. The button works for a moment, then the drawer opens with the new product first
 3. Change the size or quantity there, or close it and go on. On the card a stepper now stands where the button was
 4. Checkout turns the drawer into the form: address, delivery day, card
@@ -36,6 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Values in one filter group widen the choice, groups narrow it. "Also" is different: every tick there must be true
 - A count says how many products a value would give with the other groups as they are. Zero is switched off, unless it is ticked
+- Search works together with the filters and stands as a chip beside them. It knows words that are not on the card: decaf, mild, strong, fruity
+- The departments in the header set the filter Kind; they do not open another page
 - Best sellers first; also price up, price down, name
 - The drawer opens when a product is added, not when its quantity changes
 - Adding a product again moves its line to the top and adds one
@@ -45,12 +48,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Checkout in the drawer: contact and address, delivery with real dates and prices, card. One Pay button with the amount stays at the bottom
 - Closing the drawer during checkout keeps everything typed
 - A field is checked when it is left. A declined card keeps all fields and says that nothing was taken
+- The second press of a double press on the bin is ignored, so it never removes the line that has moved up
 
 ## States
 
 - Basket open after adding (the start of the demo on a wide screen)
 - Filtered: chips over the grid, counts changed
-- Nothing found: says that no product has all of these, one button clears the filters
+- Nothing found: says that no product has all of these, or names the word that was searched; one button shows everything again
 - Sold out: the date it is back and Email me, instead of Add
 - On sale: a small badge, the old price struck through
 - Empty basket: what happens to things added here, and Keep shopping
@@ -62,6 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: header, filters, sort, then card by card
 - Space: tick a filter; the focus stays on it
+- Escape in the search: clear and close it; the focus goes back to the button
 - Up and down in a quantity: one more, one fewer
 - Enter in a quantity: take the typed number
 - Escape: close the drawer; the focus goes back to the card
@@ -101,3 +106,12 @@ Two columns. Filters open as a sheet from the bottom with "Show 6 products" as i
 - Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md): Products, delivery day, address and card are on one page. No basket, one Pay button.
 - Alternative to [Build your own box](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/build-your-own-box.md): Choose a box size and fill its places. The price is fixed from the start.
 - Alternative to [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md): Paste a list in your own words. Each line becomes a product; correct what is wrong.
+
+## Tested by agents, not by people
+
+- Feel: Fast and familiar. Four filters or one word leave a handful of products, and the basket answers at once.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5.9 of 7
+- Easy: Counts beside every filter say in advance what is left; Total, delivery and arrival day after the first add; Removing and undoing on the same spot
+- Hard: A sold-out product does not point to a similar one; The drawer covers the grid after every new product
+- Still open: Product names only say that they would open a product page.
+- Verdict: ship

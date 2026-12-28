@@ -45,7 +45,7 @@ Type your email first, then get the right next step: password, SSO or sign-up. B
 
 ### 3. Magic link sign-in (`link-by-email`)
 
-No password: we email a link and a code that sign you in. Best for: People who come now and then: bookings, invoices, newsletters, public services. Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device. In the test: Nothing to remember and nothing to get wrong, but every visit goes through the mailbox.
+No password: we email a link and a code that sign you in. Best for: People who come now and then: bookings, invoices, newsletters, public services. Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device. Take sign-up/email-only when the page is for people without an account yet; this one when most people come back. In the test: Nothing to remember and nothing to get wrong, but every visit goes through the mailbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html)
 
 ### 4. Social sign-in (`providers-first`)

@@ -4,7 +4,7 @@
 Press No thanks, then choose how far it goes: this time, until October, or always.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Suggestions, tips and automatic warnings that come back again and again.
 - Avoid when: Each item is a real decision about one person or one payment. There a no is just a no.
@@ -32,6 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- What runs out first is on top
 - The first press always takes the smallest step
 - Each choice works at once. There is no Save
 - The time that is offered fits the thing: until October for something sold at the end of the year, until March for the rest
@@ -42,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Default: the first one was just dismissed, with the four choices
+- Default: the third one was just dismissed, with the four choices
 - Untouched: nine open suggestions
 - For a while: until October is chosen
 - Always: everything from one supplier is off, two others went with it
@@ -85,3 +86,12 @@ The four choices are stacked at full width. No thanks and the action share one l
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+
+## Tested by agents, not by people
+
+- Feel: A plain no is still one press, and the wider choices are there without asking for attention.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.4 of 7
+- Easy: The fact behind each suggestion is on the row; Each choice says at once what it does; What is off can be found and turned on again
+- Hard: Suggestions carry no due time, so leaving for a week cannot be planned here; Several refusals in a row leave tall boxes open, mostly on the phone
+- Still open: Fits suggestions only, not work that has to be done
+- Verdict: ship

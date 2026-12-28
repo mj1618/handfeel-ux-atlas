@@ -10,12 +10,14 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :root { --toast-width: 440px; }
   .ui-page { max-width: 760px; margin-inline: auto; padding-bottom: 96px; }
   .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
   .ui-card { overflow: visible; }
   .thumb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
   .rows { position: relative; margin: 0; padding: 0; list-style: none; }
   .rows > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+  .rows > li { user-select: none; -webkit-user-select: none; }
   .rows > li + li { border-top: 1px solid var(--line); }
   .what { flex: 1; min-width: 0; }
   .what b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
@@ -34,7 +36,7 @@
   .rows > li.is-new { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
   /* Placing: rows shrink to one line, and every gap between two rows is a button as tall as a row */
   .is-placing .rows > li { min-height: 44px; padding-block: 0; } .is-placing .rows small, .is-placing .thumb, .is-placing .rows .ui-check, .is-placing .price { display: none; }
-  .is-placing .rows { padding-block: 16px 22px; background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .is-placing .rows { padding-block: 22px; background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .is-placing .pick { pointer-events: none; } .is-placing .rows .what b { font-weight: var(--fw-regular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gaps { position: absolute; inset: 0; pointer-events: none; }
   .gap { position: absolute; inset-inline: 0; height: 44px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; pointer-events: auto; }
@@ -82,6 +84,11 @@ for (let i = 0; i < 136; i++) {
 }
 LAMPS.forEach((p, i) => { p.id = 'p' + i; p.sold = 4 + (i * 53 + 11) % 97; p.stock = i % 19 === 6 ? 0 : 3 + (i * 29) % 60; p.added = (i * 41) % 360; });
 const thumb = (p) => `<span class="thumb"><svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[p.pic]}"/></svg></span>`;
+/* Undo is in the message for 10 seconds; Ctrl+Z or Command+Z does the same, also after the message has gone */
+let back = null;
+function undoable(said, fn) { back = fn; ui.toast(said, { action: 'Undo', ms: 10000, onAction: undo }); }
+function undo() { const fn = back; back = null; ui.toast.clear(); if (fn) { fn(); ui.say('Undone'); } }
+addEventListener('keydown', (e) => { if (!back || !ui.isKey(e, 'mod+z') || e.target.matches('textarea, input:not([type="checkbox"])') || document.querySelector('dialog[open], .is-held, .is-sorting, .is-placing')) return; e.preventDefault(); undo(); });
 const $ = (id) => document.getElementById(id), list = $('list'), card = $('card'), state = ui.state;
 let items = [...LAMPS], placing = false, carried = [], fresh = new Set(), last = null, homeGap = 0, lastFind = '';
 const picked = new Set();
@@ -97,7 +104,7 @@ function draw() {
     const holder = document.createElement('li'); holder.className = 'gaps'; holder.style.cssText = 'display:block;padding:0;border:0;background:none;min-height:0'; holder.append(gaps); list.append(holder); seats();
   }
 }
-function seats() { const rows = [...list.children].slice(0, -1); [...gaps.children].forEach((g, i) => { const y = i < rows.length ? rows[i].offsetTop : rows.at(-1).offsetTop + rows.at(-1).offsetHeight; g.style.top = (i ? y - 22 : 0) + 'px'; g.style.height = i ? '44px' : '32px'; }); }
+function seats() { const rows = [...list.children].slice(0, -1); [...gaps.children].forEach((g, i) => { const y = i < rows.length ? rows[i].offsetTop : rows.at(-1).offsetTop + rows.at(-1).offsetHeight; g.style.top = y - 22 + 'px'; }); }
 addEventListener('resize', () => { if (placing) seats(); });
 
 function bar() {
@@ -118,7 +125,7 @@ function seek(step) {
   list.querySelectorAll('.hit').forEach((x) => x.classList.remove('hit')); if (!lastFind.trim()) { hit = -1; return; }
   const hits = items.map((p, i) => (ui.matches(p.name, lastFind) ? i : -1)).filter((i) => i >= 0);
   hit = step ? hits.find((i) => i > hit) ?? hits[0] : hits[0]; if (hit === undefined) { hit = -1; $('n').textContent = `No product matches “${lastFind.trim()}”`; return; }
-  $('n').textContent = `${hits.indexOf(hit) + 1} of ${hits.length} matches${picked.size ? `, ${picked.size} selected` : ''}`;
+  $('n').textContent = `${hits.length === 1 ? '1 match' : `${hits.indexOf(hit) + 1} of ${hits.length} matches`}${picked.size ? `, ${picked.size} selected` : ''}`;
   const li = lis.get(items[hit]); li.querySelector('b').classList.add('hit'); li.scrollIntoView({ block: 'center' });
 }
 list.addEventListener('click', (e) => {
@@ -144,9 +151,12 @@ function placeAt(i) {
   items = [...rest.slice(0, i), ...moved, ...rest.slice(i)]; placing = false; carried = []; picked.clear(); fresh = new Set(moved); bar(); draw();
   const li = lis.get(moved[0]); li.scrollIntoView({ block: 'center' }); li.querySelector('input').focus({ preventScroll: true });
   const place = moved.length > 1 ? `${i + 1} to ${i + moved.length}` : i + 1, said = `${moved.length > 1 ? `${moved.length} products are` : `${moved[0].name} is`} now at ${place}`;
-  ui.toast(said, { action: 'Undo', ms: 10000, onAction() { items = before; moved.forEach((p) => picked.add(p)); fresh.clear(); draw(); bar(); lis.get(moved[0]).scrollIntoView({ block: 'center' }); } });
+  undoable(said, () => { items = before; moved.forEach((p) => picked.add(p)); fresh.clear(); draw(); bar(); const li = lis.get(moved[0]); li.scrollIntoView({ block: 'center' }); li.querySelector('input').focus({ preventScroll: true }); });
 }
-gaps.addEventListener('click', (e) => { const g = e.target.closest('.gap'); if (g) placeAt(+g.dataset.at); });
+let placedAt = 0;
+gaps.addEventListener('click', (e) => { const g = e.target.closest('.gap'); if (g) { placedAt = Date.now(); placeAt(+g.dataset.at); } });
+/* The second half of a double press would tick the row that is now under the pointer */
+card.addEventListener('click', (e) => { if (e.detail > 1 && Date.now() - placedAt < 600) { e.preventDefault(); e.stopPropagation(); } }, true);
 addEventListener('keydown', (e) => {
   if (!placing) return; if (e.key === 'Escape') { e.preventDefault(); stop(); return; }
   if (!e.target.matches('.gap')) return; const i = +e.target.dataset.at, end = gaps.children.length - 1;

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Short forms filled in many times a day by the same people: book, move, take a payment, check in.
 - Avoid when: More than four parts, long text, or parts people need to compare side by side: use a form.
 - Gains: One typed line can answer every question at once; Each step only offers what is possible, such as free times; Everything chosen stays in sight
-- Costs: Not fewer presses than a short form with good defaults; Parts come in a fixed order; No room for notes or anything unusual; Runs commands only. Pages and records need another launcher
+- Costs: Not fewer presses than a short form with good defaults: every command ends with a check; Parts come in a fixed order; No room for notes or anything unusual; Runs commands only. Pages and records need another launcher
 - Seen in: Visual Studio Code, Todoist
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Open and choose Book, Move, Take a payment or Check in
 2. Answer each question: choose from the list or type
 3. Times can be typed as said: "thu 1030", "tomorrow 2pm"
-4. Or type it in one line: "book ondine tomorrow 1030". The parts it understands become tokens, and only the rest is asked
+4. Or type it in one line: "book ondine tomorrow 1030". The name may come first: "theo here", "annel move". The parts it understands become tokens, and only the rest is asked
 5. Check the whole thing, press Enter
 6. The page shows the new entry, marked, with Undo
 
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - A taken time is shown grey with who has it. The next free one is marked, so Enter still works
 - Closed days and hours say so
 - Pressing a token goes back to that question. The answers after it are asked again
-- Nothing is saved before the last Enter, and closing keeps nothing
+- Nothing is saved before the last Enter. If it is closed half way, opening it again within a minute brings the unfinished command back
 
 ## States
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people are on phones, use an ordinary short form or one question per screen.
+Fills the screen. Tokens wrap onto more lines, are 44 px high, and a very long name is cut off with dots. If most people are on phones, use an ordinary short form or one question per screen.
 
 ## Accessibility
 
@@ -91,8 +91,8 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 ## Tested by agents, not by people
 
 - Feel: Like dictating a booking: each question offers only what is free, and the whole line can be typed at once.
-- Reached 6 of 11 goals, 3.8 presses on average, ease 3.5 of 7
-- Easy: Taken and closed times are grey, with the reason; Everything chosen stays in sight and can be changed; Works without typing on a phone
-- Hard: Opens no page and no record; Not fewer presses than the palette with a filled-in form: 5 against 4
-- Still open: At 360 px the finished parts take three lines
+- Reached 6 of 11 goals, 3.6 presses on average, ease 3.9 of 7
+- Easy: A day in the typed line narrows the times to that day; Taken and closed times are grey, with the reason; A command closed half way was still there on reopening
+- Hard: Opens no page and no record; Not fewer presses than the palette with a filled-in form: 6 against 5 for a booking
+- Still open: On a phone a very long name is cut off in its token; it is complete in the final check
 - Verdict: ship-with-caveats

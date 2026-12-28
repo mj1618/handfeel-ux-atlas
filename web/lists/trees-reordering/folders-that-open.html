@@ -57,7 +57,8 @@
     .browse { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .side { border: 0; } .pane { display: none; padding: var(--sp-4); }
     .browse.is-open .side { display: none; } .browse.is-open .pane { display: block; } .back { display: inline-flex; }
-    .node { min-height: 46px; } .fold { width: 44px; height: 44px; margin-left: -8px; } .wait { min-height: 46px; }
+    .pane .ui-dl dt { grid-column: auto; }
+    .node { min-height: 46px; } .fold { width: 44px; height: 44px; } .fold + .word { margin-left: -10px; } .wait { min-height: 46px; }
   }
 </style>
 </head>
@@ -137,7 +138,7 @@ function tree(box, roots, { icons, ticks, pick, open }) {
           const wait = document.createElement('div'); wait.className = 'wait'; wait.style.setProperty('--level', level + 1);
           wait.innerHTML = n.busy ? '<span class="ui-skel"></span><span class="ui-skel"></span>' : `<span>Could not open ${ui.escape(n.name)}.</span><button class="ui-btn ui-btn--link" type="button">Try again</button>`;
           li.setAttribute('aria-busy', !!n.busy);
-          wait.querySelector('button')?.addEventListener('click', () => { n.failed = false; load(n); });
+          wait.querySelector('button')?.addEventListener('click', () => { n.failed = false; load(n); go(n); });
           li.append(wait);
         } else {
           li.removeAttribute('aria-busy');
@@ -185,7 +186,7 @@ function tree(box, roots, { icons, ticks, pick, open }) {
       Enter: () => choose(n), ' ': () => choose(n),
       '*': () => (n.parent ? n.parent.kids : roots).forEach((k) => fold(k, true)),
     }[e.key];
-    if (act) { e.preventDefault(); act(); return; }
+    if (act) { e.preventDefault(); e.stopPropagation(); act(); return; } // the kit has tree keys of its own: one key must not move twice
     if (e.key.length === 1) {
       typed = Date.now() - typedAt < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = Date.now();
       const from = typed.length > 1 ? i : i + 1;
@@ -193,7 +194,7 @@ function tree(box, roots, { icons, ticks, pick, open }) {
     }
   });
   return {
-    draw, choose, go, load,
+    draw, choose, go, load, mark,
     get first() { return shown()[0]; }, get anyOpen() { return roots.some((r) => r.open); }, get chosen() { return chosen; },
     closeAll() { const shut = (n) => { n.open = false; n.kids.forEach(shut); }; roots.forEach(shut); draw(); },
     openAll() { roots.forEach((r) => { r.open = true; }); draw(); },
@@ -242,7 +243,7 @@ $('find').onkeydown = (e) => {
 /* The two other forms */
 const files = plant([['Suppliers', [['Contracts', [['Northwind lamps 2027.pdf', 1], ['Harbour Furniture.pdf', 1]]], ['Price list January.xlsx', 1]]], ['Product photos', [['Arlo desk lamp.jpg', 1], ['Juno desk lamp.jpg', 1]]], ['Returns policy.docx', 1]]);
 files[0].open = files[0].kids[0].open = true;
-tree($('files'), files, { icons: true }).draw();
+const papers = tree($('files'), files, { icons: true }); papers.draw();
 const some = plant(CATS.slice(0, 2)); some[0].open = true; some[0].kids[1].kids.forEach((k) => { k.ticked = true; }); some[0].kids[0].open = true; some[0].kids[0].kids[0].ticked = true;
 const count = () => { const leaves = (n) => (n.kids.length ? n.kids.flatMap(leaves) : [n]); const on = some.flatMap(leaves).filter((n) => n.ticked); $('ticked').textContent = on.length ? `${words(on.length, 'category', 'categories')} chosen, ${on.reduce((s, n) => s + total(n), 0)} products` : 'Nothing chosen'; };
 const ticks = tree($('ticks'), some, { ticks: true, pick: count }); ticks.draw(); count();
@@ -257,6 +258,7 @@ if (ui.state === 'loading') { start.open = start.busy = true; main.draw(); }
 if (ui.state === 'failed') { start.open = start.failed = true; main.draw(); }
 if (ui.state === 'searching') { $('find').value = 'lamp'; $('find').dispatchEvent(new Event('input', { bubbles: true })); }
 foldWord();
+addEventListener('DOMContentLoaded', () => [main, papers, ticks].forEach((t) => t.mark())); // Tab goes to the chosen row, also right after loading
 $('main').addEventListener('click', foldWord); $('main').addEventListener('keydown', () => setTimeout(foldWord));
 </script>
 </body>

@@ -4,7 +4,7 @@
 The shop opens with your last order filled in. Change the numbers and send it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Cafes, offices, clinics and households that order nearly the same things every week or month.
 - Avoid when: First visits, gifts and anything bought once.
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Rows: picture, name and pack, last time, price, stepper, total
 5. A sold-out row holds its own answer: take the closest product, or leave it out
 6. Add something: a search field, and what was on earlier orders
-7. At the right: two delivery days with their latest time, own order number, total, difference from last time, Place order
+7. At the right: two delivery days with their latest time, own order number, total, difference from last time, Place order, where it goes and when the invoice is due
 
 ## Flow
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Quantities come from the last order, prices are today's. A changed price says "Was $66 last time"
-- A sold-out product is never counted or sent. If nothing is chosen, the summary says it will not be sent
+- A sold-out product is never counted or sent. If nothing is chosen, the summary says it will not be sent, and the confirmation says so again with the date it is back
 - A swapped row says what it replaced, with Undo
 - Zero, or leaving out, keeps a grey row with Undo; a product added just now simply goes
 - Loading another order replaces the rows; the message offers Undo
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The first delivery day is the next van, with the time to order by
 - No card: it goes on the account, with the due date
 - Delivery is free from $150, otherwise $12
+- The search also finds by property: "caffeine" lists the three products without it
 
 ## States
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Rows become blocks with the stepper under the name; the amount from last time shows only when it differs. A bar at the bottom has total, number of items, day and Place order.
+Rows become blocks with the stepper under the name; the amount from last time shows only when it differs. A bar at the bottom has total, number of items, day, what will be missing ("Without Kenya Nyeri") and Place order.
 
 ## Accessibility
 
@@ -88,3 +89,11 @@ Rows become blocks with the stepper under the name; the amount from last time sh
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
 - [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md): Paste a list in your own words. Each line becomes a product; correct what is wrong.
+
+## Tested by agents, not by people
+
+- Feel: Like handing over a list that somebody already filled in. The one problem on it has its answer beside it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.5 of 7
+- Easy: A sold-out product is replaced in one press, with the same amount; Last time, today and the difference side by side; The order can still be changed after it is placed
+- Hard: Little to find for somebody without a history; Products are told apart by name; taste shows nowhere
+- Verdict: ship

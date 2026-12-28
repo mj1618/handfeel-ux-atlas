@@ -17,7 +17,7 @@
   .launch kbd { margin-left: auto; }
   .page h1:focus { outline: 0; }
   .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
-  .page .is-new { background: var(--wash-accent); }
+  .page .is-new { background: var(--wash-accent); } .page tbody tr:has([data-go]) { cursor: pointer; }
   @media (max-width: 640px) { .page .ui-pagehead__actions:not(:empty) { flex: 1 0 100%; order: 3; } }
   .page .ui-table td:first-child { white-space: nowrap; }
   .only-phone { display: none; }
@@ -26,29 +26,29 @@
 
 /* This option */
   .line { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 8px 0; } .ui-command__head { height: auto; min-height: 52px; }
-  .line .ui-command__input { flex: 1 1 140px; height: 32px; } .line.is-ready .ui-command__input { flex-basis: 20px; } .line .ui-token { height: 32px; } .line .ui-token { padding: 0; } .line .part { width: auto; height: 100%; padding: 0 10px; font: inherit; color: inherit; }
+  .line .ui-command__input { flex: 1 1 140px; height: 32px; } .line.is-ready .ui-command__input { flex-basis: 20px; } .line .ui-token { height: 32px; } .line .ui-token { padding: 0; } .line .part { width: auto; height: 100%; padding: 0 10px; font: inherit; color: inherit; display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .at { padding-right: 6px; white-space: nowrap; font-size: var(--fs-13); color: var(--text-muted); }
   .sum { margin: 8px 8px 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
-  @media (max-width: 860px) { .line .ui-command__input { height: 44px; } .line .ui-token { height: 44px; } }
+  @media (max-width: 860px) { .line .ui-command__input { height: 44px; } .line .ui-token { height: 44px; } #doer .ui-command__head { align-items: flex-start; } .ui-command__head > .ui-icon { margin-top: 20px; } .at { margin-top: 8px; line-height: 44px; } .ui-command__head > .ui-btn { margin-top: 8px; } }
 </style>
 </head>
 <body>
 <div class="ui-app">
   <aside class="ui-sidebar">
     <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span>Mistral Street Clinic</span></div>
-    <button class="ui-btn launch" data-open data-ui-key="mod+k"><i data-ui-icon="command"></i>Run a command<kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+    <button class="ui-btn launch" data-open data-ui-key="mod+k"><i data-ui-icon="bolt"></i>Run a command<kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
     <nav aria-label="Main"><ul class="ui-nav" data-nav></ul></nav>
     <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--3">BT</span><span class="ui-two"><span>Bea Toomey</span><small>Front desk</small></span></span></div>
   </aside>
   <main class="ui-main">
-    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open data-ui-key="mod+k" aria-label="Run a command"><i data-ui-icon="command"></i></button></div>
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open data-ui-key="mod+k" aria-label="Run a command"><i data-ui-icon="bolt"></i></button></div>
     <div class="ui-page page" id="page"></div>
   </main>
 </div>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
 <dialog class="ui-dialog ui-dialog--command" id="doer" aria-label="Run a command">
   <div class="ui-command">
-    <div class="ui-command__head"><i data-ui-icon="command"></i><div class="line" id="line"><input class="ui-command__input" id="ask" type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" autofocus></div><span class="at" id="at"></span>
+    <div class="ui-command__head"><i data-ui-icon="bolt"></i><div class="line" id="line"><input class="ui-command__input" id="ask" type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" autofocus></div><span class="at" id="at"></span>
       <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
     <div class="ui-listbox" id="hits" role="listbox" aria-label="Choices"></div>
     <div class="ui-command__foot not-phone"><kbd class="ui-kbd" data-ui-kbd="enter"></kbd><span id="verb"></span><span id="goback" style="margin: 0 8px 0 auto"></span></div>
@@ -84,7 +84,7 @@ const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdu
   .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
 const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
   .map(([id, name, who, text]) => ({ kind: 'letter', id, name, who, text, sub: `About ${patient(who).name}`, icon: 'file', words: `letter ${patient(who).name} ${text}` }));
-const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
+const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers revenue income money sales takings statistics'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
   .map(([id, name, ic, words]) => ({ kind: 'place', id, name, icon: ic, words, sub: 'Page' }));
 const place = (id) => PLACES.find((p) => p.id === id);
 
@@ -109,6 +109,10 @@ const sound = (w) => w[0] + w.slice(1).replace(/[aeiouy]/g, '').replace(/(.)\1+/
 function apart(a, b) { let row = [...b, 0].map((_, i) => i); for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; }
 const alike = (w, n) => w.length > 3 && w[0] === n[0] && ((sound(w).length > 2 && sound(w) === sound(n)) || apart(w, n) <= Math.round(Math.max(w.length, n.length) / 3));
 const near = (list, query) => { const ws = fold(query.trim()).split(/\s+/); return list.filter((t) => { const parts = fold(t.name).split(/[\s-]+/); return ws.some((w) => parts.some((n) => alike(w, n))) && ws.every((w) => parts.some((n) => alike(w, n) || (w.length > 1 && n.startsWith(w)))); }).slice(0, 4); };
+/* Still nothing: leave words out until something fits, so "move anneliese" and "ondine wednesday" still find the person */
+const SMALL = /^(an?|the|for|to|of|and|is|are|has|on|at|in|my|me|with|his|her|how|much|many|what|show|open|find|see)$/;
+const fewer = (query, look) => { const named = (t) => fold(t.name).split(/[\s-]+/).some((w) => ws.some((x) => w.startsWith(x))), all = fold(query.trim()).split(/\s+/), ws = all.filter((w) => !SMALL.test(w)).slice(0, 6); for (let n = ws.length - (ws.length === all.length); n > 0; n--) { const out = []; for (let m = 1; m < 1 << ws.length; m++) { const some = ws.filter((_, i) => m >> i & 1); if (some.length === n && some.join('').length > 2) for (const t of look(some.join(' '))) if (!out.some((x) => x.id === t.id && x.name === t.name)) out.push(t); } if (out.length) return out.sort((x, y) => named(y) - named(x)).slice(0, 4); } return []; };
+const closest = (list, q) => { const l = near(list, q); return l.length ? l : [(x) => find(list, x), (x) => near(list, x)].reduce((got, look) => (got.length ? got : fewer(q, look)), []); };
 
 /* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
 let view = place('today'), fresh = null; const trail = [];
@@ -128,18 +132,20 @@ const SCREENS = {
 const here = (id) => { const a = next(id); return a?.iso === D.iso(TODAY) && a.state === 'Booked' ? a : null; };
 /* A form checks itself: check(values) gives [which field, what is wrong], or does the work */
 const minutes = (s) => { const m = /^(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?$/i.exec(s.trim()); if (!m || +m[1] > 23 || +(m[2] ?? 0) > 59) return null; let h = +m[1]; if (m[3]) h = h % 12 + (/pm/i.test(m[3]) ? 12 : 0); else if (h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
-const booking = (p) => ({ kind: 'form', id: 'appointment', name: 'New appointment', save: 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', '10:00 am']], check([name, day, time]) {
-  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time);
+const booking = (p, move) => ({ kind: 'form', id: 'appointment', name: move ? 'Move appointment' : 'New appointment', save: move ? 'Move it' : 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', move && p && next(p.id) ? clock(next(p.id).at) : '10:00 am']], check([name, day, time]) {
+  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time), old = move && who.length === 1 ? next(who[0].id) : null;
   if (!who.length) { const n = near(PATIENTS, name)[0]; return [0, `No patient called “${name}”.${n ? ` Did you mean ${n.name}?` : ''}`]; }
   if (who.length > 1) return [0, new Set(who.map((x) => x.name)).size > 1 ? 'Several patients fit. Write the full name.' : 'Two patients have this name. Add the year of birth.'];
+  if (move && !old) return [0, `${who[0].name} has nothing booked`];
   if (!d) return [1, 'Write a day, such as Tue 29 Dec']; if (at === null) return [2, 'Write a time, such as 10:30 am'];
-  const iso = D.iso(d), busy = APPTS.find((a) => a.iso === iso && a.at === at && a.with === 'Hana Field'); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  const iso = D.iso(d), busy = APPTS.find((a) => a !== old && a.iso === iso && a.at === at && a.with === (old?.with ?? 'Hana Field')); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  if (old) { const was = { iso: old.iso, at: old.at }; Object.assign(old, { iso, at }); go(who[0]); fresh = old.id; draw(true); ui.toast(`Moved to ${whenIn(old)}`, { action: 'Undo', onAction() { Object.assign(old, was); draw(); } }); return; }
   const a = { id: `a${++serial}`, iso, at, who: who[0].id, with: 'Hana Field', room: 1, what: 'Follow-up', state: 'Booked' }; APPTS.push(a); go(who[0]); fresh = a.id; draw(true);
   ui.toast(`Booked for ${whenIn(a)}`, { action: 'Undo', onAction() { APPTS.splice(APPTS.indexOf(a), 1); draw(); } });
 } });
 const RECORDS = {
   place: (v) => SCREENS[v.id](),
-  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}${next(p.id) ? `<button class="ui-btn" type="button" data-move="${p.id}">Move</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
   invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
   letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
   form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}" autocomplete="off"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
@@ -147,12 +153,12 @@ const RECORDS = {
 function draw(focus) {
   $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
   $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  if (focus) { scrollTo(0, 0); ($$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'))?.focus({ focusVisible: false }); }
+  if (focus) { scrollTo(0, 0); const to = $$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'); to?.focus({ focusVisible: false }); to?.select?.(); } // selected, so a new day is just typed over
 }
 function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
 const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
 $$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
-document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]') ?? e.target.closest('.page tbody tr')?.querySelector('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
 document.addEventListener('submit', (e) => {
   if (!e.target.matches('[data-form]')) return; e.preventDefault(); const form = view, inputs = $$('input', e.target), v = inputs.map((x) => x.value.trim()), empty = v.findIndex((x, i) => !x && (i === 0 || form.check));
   $$('.ui-error', e.target).forEach((x) => x.remove()); inputs.forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
@@ -160,7 +166,7 @@ document.addEventListener('submit', (e) => {
   if (!form.check) { go(place('today')); ui.toast(form.done); }
 });
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-book], [data-arrive]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book)));
+  const b = e.target.closest('[data-book], [data-arrive], [data-move]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book))); if (b.dataset.move) return go(booking(patient(b.dataset.move), true));
   const a = here(b.dataset.arrive); a.state = 'Arrived'; draw(true); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } });
 });
 
@@ -177,7 +183,7 @@ function parseWhen(q) {
 const slot = (iso, at) => { const t = taken(iso, at), shut = iso === '2027-01-01' ? 'Closed, New Year’s Day' : [0, 6].includes(D.fromIso(iso).getDay()) ? 'Closed on weekends' : at < 510 || at > 1050 ? 'Outside 8:30 am to 5:30 pm' : ''; return { value: { iso, at }, name: `${dayName(iso)}, ${clock(at)}`, icon: 'clock', off: shut || (t && `Taken by ${patient(t.who).name}`) }; };
 const time = { ask: 'When', hint: 'Such as thu 1030 or tomorrow 2pm', list(d, q) {
   const p = q && parseWhen(q);
-  if (p) { const base = p.at === null ? [540, 600, 675, 780, 870, 930] : [p.at, p.at + 30, p.at + 60, p.at - 30]; return base.map((at) => slot(p.iso, at)); }
+  if (p) { const base = p.at === null ? [540, 630, 690, 780, 840, 930] : [p.at, p.at + 30, p.at + 60, p.at - 30]; return base.map((at) => slot(p.iso, at)); }
   const out = []; for (let n = 0; n < 8; n++) { const iso = D.iso(D.addDays(TODAY, n)); for (const at of n ? [540, 630, 840] : [930]) { const s = slot(iso, at); if (!s.off) out.push(s); } } return q ? find(out, q) : out.slice(0, 7); } };
 const kind = { ask: 'What for', hint: 'Choose the kind of visit', list: (d, q) => { const l = [['Follow-up', 30, 92], ['First visit', 45, 118], ['Video call', 20, 66]].map(([n, min, sum]) => ({ value: n, name: n, sub: `${min} minutes, ${money(sum)}`, icon: n === 'Video call' ? 'video' : 'user' })); return q ? find(l, q) : l; } };
 const booked = { ask: 'Which appointment', hint: 'Name', list: (d, q) => { const l = APPTS.filter((a) => a.state === 'Booked').map((a) => ({ value: a.id, name: patient(a.who).name, sub: when(a), face: patient(a.who), words: a.with })); return (q ? find(l, q) : l).slice(0, 8); } };
@@ -188,9 +194,9 @@ const appt = (id) => APPTS.find((a) => a.id === id), bill = (id) => INVOICES.fin
 const COMMANDS = [
   { id: 'book', name: 'Book', sub: 'Who, when, what for', icon: 'calendar-check', words: 'appointment new add', parts: [who, time, kind], go: 'Book it', sum: ([p, t, k]) => [['Patient', patient(p).name], ['When', `${dayName(t.iso)}, ${clock(t.at)}`], ['What for', k], ['With', 'Hana Field, room 1']],
     run([p, t, k]) { const a = { id: `a${++serial}`, who: p, ...t, with: 'Hana Field', room: 1, what: k, state: 'Booked' }; APPTS.push(a); return [`${first(p)} booked for ${whenIn(a)}`, () => APPTS.splice(APPTS.indexOf(a), 1), a]; } },
-  { id: 'move', name: 'Move', sub: 'Which appointment, when', icon: 'refresh', words: 'appointment change reschedule', parts: [booked, time], go: 'Move it', sum: ([id, t]) => [['Patient', patient(appt(id).who).name], ['From', when(appt(id))], ['To', `${dayName(t.iso)}, ${clock(t.at)}`]],
+  { id: 'move', name: 'Move', sub: 'Which appointment, when', icon: 'refresh', words: 'appointment change reschedule postpone shift', parts: [booked, time], go: 'Move it', sum: ([id, t]) => [['Patient', patient(appt(id).who).name], ['From', when(appt(id))], ['To', `${dayName(t.iso)}, ${clock(t.at)}`]],
     run([id, t]) { const a = appt(id), was = { iso: a.iso, at: a.at }; Object.assign(a, t); return [`${first(a.who)} moved to ${whenIn(a)}`, () => Object.assign(a, was), a]; } },
-  { id: 'pay', name: 'Take a payment', sub: 'Which invoice, how', icon: 'cash', words: 'pay paid money invoice', parts: [owing, way], go: 'Record it', sum: ([id, w]) => [['From', patient(bill(id).who).name], ['Amount', money(bill(id).sum)], ['Paid by', w]],
+  { id: 'pay', name: 'Take a payment', sub: 'Which invoice, how', icon: 'cash', words: 'pay paid money invoice bill owes', parts: [owing, way], go: 'Record it', sum: ([id, w]) => [['From', patient(bill(id).who).name], ['Amount', money(bill(id).sum)], ['Paid by', w]],
     run([id, w]) { const i = bill(id), was = i.state; i.state = 'Paid'; return [`${money(i.sum)} from ${first(i.who)} recorded, ${w.toLowerCase()}`, () => { i.state = was; }]; } },
   { id: 'in', name: 'Check in', sub: 'Who', icon: 'check-circle', words: 'arrived here', parts: [coming], go: 'Check in', sum: ([id]) => [['Patient', patient(appt(id).who).name], ['When', when(appt(id))], ['With', `${appt(id).with}, room ${appt(id).room}`]],
     run([id]) { const a = appt(id); a.state = 'Arrived'; return [`${first(a.who)} checked in`, () => { a.state = 'Booked'; }, a]; } },
@@ -204,8 +210,9 @@ function fill(c, got, words) {
   return { got, left: got.length < c.parts.length ? ws.join(' ') : '', later: [] };
 }
 function split(q) {
-  const ws = q.split(/\s+/).filter(Boolean); for (let n = Math.min(3, ws.length); n; n--) { const said = fold(ws.slice(0, n).join(' ')), c = COMMANDS.find((x) => fold(x.name).startsWith(said) || x.words.split(' ').includes(said)); if (!c) continue;
-    const f = fill(c, [], ws.slice(n)), rest = [f.left, ...f.later].filter(Boolean).join(' '); return { ...c, ...f, sub: [...f.got.map((x) => x.name), rest].filter(Boolean).join(', ') }; } return null;
+  const ws = q.split(/\s+/).filter((w) => w && !/^(is|has|for|the|an?)$/i.test(w)); // the command may come first or after the name: "theo here"
+  for (let at = 0; at < ws.length; at++) for (let n = Math.min(3, ws.length - at); n; n--) { const said = fold(ws.slice(at, at + n).join(' ')), c = said.length > 1 && COMMANDS.find((x) => fold(x.name).startsWith(said) || x.words.split(' ').includes(said)); if (!c) continue;
+    const f = fill(c, [], [...ws.slice(0, at), ...ws.slice(at + n)]), rest = [f.left, ...f.later].filter(Boolean).join(' '); return { ...c, ...f, sub: [...f.got.map((x) => x.name), rest].filter(Boolean).join(', ') }; } return null;
 }
 
 /* ---- the box: finished parts are tokens in front of the cursor ---- */
@@ -228,13 +235,14 @@ function pick(t) {
   else { const f = fill(cmd, [...parts, t], later); parts = f.got; box.value = f.left; later = f.later; }
   paint(true);
 }
-function finish() { const [text, undo, a] = cmd.run(parts.map((p) => p.value)); doer.close(); view = a && a.iso !== D.iso(TODAY) ? { ...place('calendar') } : a ? place('today') : place('invoices'); fresh = a?.id; draw(true); $('.is-new')?.scrollIntoView({ block: 'center' }); ui.toast(text, { action: 'Undo', onAction() { undo(); fresh = null; draw(); } }); }
+function finish() { const [text, undo, a] = cmd.run(parts.map((p) => p.value)); cmd = null; doer.close(); view = a && a.iso !== D.iso(TODAY) ? { ...place('calendar') } : a ? place('today') : place('invoices'); fresh = a?.id; draw(true); $('.is-new')?.scrollIntoView({ block: 'center' }); ui.toast(text, { action: 'Undo', onAction() { undo(); fresh = null; draw(); } }); }
 function back(to = parts.length) { later = []; if (to === 0) { cmd = null; parts = []; } else parts.length = to - 1; box.value = ''; paint(true); box.focus(); }
 box.addEventListener('input', () => paint());
 box.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !box.value && cmd) { e.preventDefault(); back(); } else if (e.key === 'Tab' && !e.shiftKey && nav.active && !ready()) { e.preventDefault(); pick(shown[nav.active.dataset.i]); } else if (e.key === 'Escape' && (box.value || cmd)) { e.preventDefault(); if (box.value) { box.value = ''; paint(); } else back(); } });
 $('#line').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (b) back(+b.dataset.back); else box.focus(); });
 doer.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+k')) { e.preventDefault(); doer.close(); } });
-$$('[data-open]').forEach((b) => b.addEventListener('click', () => { if (doer.open) return doer.close(); cmd = null; parts = []; box.value = ''; paint(); ui.open(doer, b); }));
+$$('[data-open]').forEach((b) => b.addEventListener('click', () => { if (doer.open) return doer.close(); if (!cmd || Date.now() - left > 60000) { cmd = null; parts = []; box.value = ''; later = []; } paint(); ui.open(doer, b); }));
+let left = 0; doer.addEventListener('close', () => { left = Date.now(); }); // closed by accident: for a minute the command is still there, half finished
 draw();
 const start = (...steps) => steps.forEach((s, i) => { if (!i) cmd = COMMANDS.find((c) => c.id === s); else parts.push(s); });
 const ondine = who.list([], 'ondine')[0];

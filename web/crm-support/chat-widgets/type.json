@@ -17,7 +17,11 @@
   "contact widget",
   "support widget",
   "in-app support",
-  "beacon"
+  "beacon",
+  "chat popup",
+  "contact us button",
+  "ask a question",
+  "talk to support"
  ],
  "tags": [
   "support",
@@ -139,7 +143,8 @@
   "Losing the chat on a page change or reload. Keep it on the server and show it again.",
   "A wait with no figure. Say \"about 4 minutes\", and to which email the answer goes if they leave.",
   "Making people repeat to the person what they told the bot or the form.",
-  "The corner button as the only way in. Many never notice it, so link it from the footer, the help page and the order too."
+  "The corner button as the only way in. Many never notice it, so link it from the footer, the help page and the order too.",
+  "Overlooking an email address written in a message. Send the answer there, and change every line that says where it goes."
  ],
  "usedIn": [
   "help-desk-screen",
@@ -315,8 +320,9 @@
      "All chats: newest message first, unread ones bold with a count, ended ones with their date",
      "A half-written message is kept when the window is hidden",
      "Files up to 10 MB, one with each message",
-     "If the visitor has gone for 5 minutes, the answer is also sent by email. Say so with the address, or offer \"Email me this chat\" in More",
-     "The page title shows the count while an answer is unread"
+     "If the visitor has gone for 5 minutes, the answer is also sent by email. Say so with the address, or offer \"Email me this chat\" in More. An address written in a message replaces the known one, and the reply repeats it",
+     "The page title shows the count while an answer is unread",
+     "Something broken: ask for a photo if none came with it. A photo without words gets one question back: broken, or not what was ordered?"
     ],
     "states": [
      "First time: greeting, usual wait, two questions to press",
@@ -401,7 +407,7 @@
    "usefulness": 59,
    "idea": "Opens on a search and articles for this page. A person is one press below.",
    "bestFor": "Products and shops with thirty or more good articles and many repeated questions.",
-   "avoidWhen": "There are few articles, they are out of date, or most questions are about one person’s own case.",
+   "avoidWhen": "There are few articles, they are out of date, or most questions are about one person’s own case. Same UX as help-centres/in-the-corner. Open that one, unless you want the state of the person's order above the articles.",
    "tradeoffs": {
     "gains": [
      "An answer in seconds, at any hour",
@@ -437,18 +443,20 @@
     ],
     "behaviour": [
      "Articles are chosen by the kind of page: order, product, basket. At most three, most read first",
-     "Search ignores small words (where, is, my), matches word starts, counts titles three times and known questions most. At most five results",
+     "Search ignores small words (where, is, my), matches word starts, counts titles three times and known questions most. At most five results. Every article lists the words people really use: smashed, never turned up, money back",
+     "An article that asks for something has the button for it: \"Send a photo\" opens the chat and the file picker",
      "Results appear 120 ms after the last letter. Nothing jumps: the search field and the foot stay where they are",
      "The way to a person is never hidden behind a search",
      "Changing page changes the suggestions, not an article that is open",
      "After a chat has begun the foot says \"Your chat with Malik, Go back to it\"",
-     "An answer that arrives while it is closed changes the button to \"Malik answered\" with a count, and opening goes to the chat"
+     "An answer that arrives while it is closed changes the button to \"Malik answered\" with a count, and opening goes to the chat",
+     "An address written in a message replaces the one shown under \"the answer goes to\""
     ],
     "states": [
      "Start: state of the record, three articles",
      "Results: number of answers, matched words marked",
      "Nothing found: repeats the words, says they go along to a person, shows two often-read articles",
-     "Article: text, your own facts, Yes and No",
+     "Article: text, your own facts, a button if there is something to do, Yes and No",
      "Chat with a person: what goes along on top, then messages",
      "Search not reachable: say so, and keep the button to a person"
     ],
@@ -496,7 +504,8 @@
     "launcher-messenger",
     "bot-to-human",
     "faq-pages/searchable-faq",
-    "faq-pages/faq-links-to-answer-pages"
+    "faq-pages/faq-links-to-answer-pages",
+    "help-centres/in-the-corner"
    ],
    "states": [
     "default",
@@ -558,14 +567,14 @@
     ],
     "behaviour": [
      "\"Talk to a person\" works at every step, and so do the words person, human or agent",
-     "Opened on the page of an order, it looks up that order and does not ask which one. \"It is another order\" is one of the answers",
+     "Opened on the page of an order, it looks up that order and does not ask which one. \"It is another order\" is one of the answers. For broken things it offers the items that were delivered, not the ones still on the way",
      "Change beside your last answer takes one step back, until a person has it",
-     "Typed text is accepted everywhere. If the bot does not understand once, it offers its topics. The second time it passes on",
+     "Typed text is accepted everywhere. If the bot does not understand once, it offers its topics. The second time it passes on. A picture without a topic goes straight to a person, because the bot cannot judge it",
      "Refunds, complaints and anything it cannot do go to a person without more questions",
      "The bot gives estimates as estimates: \"I cannot promise it\"",
      "After the handover the bot never speaks again in this chat",
      "Facts are kept as fields (order, about, item, needed by, wants, in your words), not only as a transcript",
-     "If the visitor leaves the queue, the place is kept and the answer also goes to the email"
+     "If the visitor leaves the queue, the place is kept and the answer also goes to the email. An address written in the chat replaces the known one, also on the card"
     ],
     "states": [
      "Start: greeting with four topics",
@@ -573,7 +582,7 @@
      "Not understood: \"I did not understand that. Is it one of these?\"",
      "In the queue: card with place, wait and facts",
      "Handed over: \"Passed on to Malik. He has read all of this. If you leave, his answer goes to\" your email. Never say he has read something when nothing was written",
-     "Closed: \"Leave a message\" instead of \"Talk to a person\", with the hour of the answer"
+     "After hours: \"Leave a message\" instead of \"Talk to a person\", with the hour of the answer"
     ],
     "keyboard": [
      "Tab: through the answers, then \"Talk to a person\", then the field",
@@ -623,6 +632,7 @@
     "answer",
     "waiting",
     "unsure",
+    "after-hours",
     "closed"
    ],
    "height": 760,
@@ -680,8 +690,9 @@
      "A second press on the main button does nothing, on it or on what moves under the pointer. Undo works until the parcel is packed or the money is sent. After that the box says so and Undo goes",
      "Only one panel is open at a time. Closing it returns the focus to its button",
      "A photo can be added for broken or wrong items and is optional",
-     "A chat begun here stays with the order and does not follow the visitor to other pages. If the panel is closed, an answer shows as a message with Read",
-     "The agreement is also sent by email"
+     "A chat begun here stays with the order and does not follow the visitor to other pages. If the panel is closed, an answer shows as a message with Read. Coming back to the order shows the chat still open",
+     "The agreement is also sent by email",
+     "An address written in the chat replaces the one in the line on top"
     ],
     "states": [
      "Closed: Get help on the parcel or on each item",
@@ -804,7 +815,7 @@
      "The promise counts from the next opening and knows public holidays: \"on Monday 4 January, before noon\"",
      "Promise a time that is kept nine times out of ten",
      "Text, files and email are kept while the window is closed and on other pages",
-     "Fields are checked when left, and all of them on Send. The focus goes to the first wrong one",
+     "Fields are checked when left, and all of them on Send. The focus goes to the first wrong one. A message goes as soon as the field is right",
      "Send is busy while sending and cannot be pressed twice",
      "Closing time during a chat: the chat goes on, and new visitors get the form",
      "Files up to 10 MB each"
@@ -916,13 +927,15 @@
      "Close with the cross or the same button. The page takes its full width back"
     ],
     "behaviour": [
+     "Steps are sent only when the wish can be met on this page. A complaint or a photo gets an answer, not steps",
      "Steps follow the real state of the page, not presses on the step. Undoing something on the page brings the step back",
      "Show me on another page goes to the right page first",
      "The panel stays, with its width and its messages, from page to page",
      "Width 320 to 520 px, and the page keeps at least 520 px",
      "Under 900 px wide it becomes a sheet at the bottom",
      "It never presses anything for the visitor. Changes are made on the page, by the person whose account it is",
-     "An answer that arrives while it is closed adds a count to Support, with no card"
+     "An answer that arrives while it is closed adds a count to Support, with no card",
+     "An address written in a message replaces the one in the line that says where the answer goes"
     ],
     "states": [
      "Open, nothing asked: greeting, usual wait, two questions for this page",
@@ -937,7 +950,7 @@
      "Escape in the panel: close it, focus returns to Support. On a phone it folds the sheet to one line",
      "Enter: send. Shift + Enter: new line"
     ],
-    "phone": "A sheet over the lower half, and the page above it can still be scrolled and used. It folds to one line at the bottom, \"Step 2 of 3: Choose the parcel locker\". Show me folds it by itself. A sticky buy bar sits above it.",
+    "phone": "A sheet over the lower half, and the page above it can still be scrolled and used. It folds to one line at the bottom, \"Step 2 of 3: Choose the parcel locker\". It folds by itself on Show me, and when a form is opened on the page, so the Save button is not covered. A sticky buy bar sits above it.",
     "a11y": [
      "An aside with a name, not a dialog: the page is never blocked",
      "The edge is a separator with its value in px",

@@ -4,7 +4,7 @@
 Put a row away until a day you choose. It comes back sooner if the person writes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list.
 - Avoid when: The thing could be decided now, or others need to see it all the time.
@@ -17,41 +17,45 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Two tabs: Now and Put off, with counts
-2. Row: what to do, why, when it is due, and Later
-3. Panel under Later: a tick box "Bring it back sooner if Marcus writes", four ready days with their dates, a field for another day
+2. Row: what to do, why, when it is due, and Later. Pressing the row opens the facts and the answers in place
+3. Panel under Later: a tick box "Bring it back sooner if Owen writes", four ready days with their dates, a field for another day
 4. Put-off row, in the same place: when it comes back and what brings it back early, with Undo
 5. Put off tab: grouped by the day things come back, each with Change and Bring back now
 6. Back again: a group on top, with what brought it back and what was written
 
 ## Flow
 
-1. Press Later
-2. Leave the tick box on, or take it off
-3. Press a day. That is all, there is no Save
-4. The row says "Back Thu 31 Dec, 9:00 am, or as soon as Marcus writes"
-5. When Marcus writes, it is back on top with his words
+1. Work from the top: open a row and answer it if you can
+2. Press Later
+3. Leave the tick box on, or take it off
+4. Press a day. That is all, there is no Save
+5. The row says "Back tomorrow, 9:00 am, or as soon as Owen writes", with Undo
+6. When Owen writes, it is back on top with his words
 
 ## Behaviour
 
+- Sorted by due time, the most urgent first. What came back stands above the rest
 - Ready choices: later today at 3:00 pm, tomorrow, Thursday, next Monday, each at 9:00 am. Leave out what has passed
 - There is always a date. The reply only makes it earlier, so nothing waits for ever
-- A ready day after the deadline carries a warning with the deadline, and can still be chosen
+- Any day after the deadline carries a warning with the deadline, also a typed one, and can still be chosen. The put-off row keeps the warning
 - Another day takes typing: fri, 12 jan or +10
 - What brings it back early fits the item: the customer writes, the supplier writes, stock falls below 5
 - From the second time on, the row says how often it was put off
 - A reply does not close a panel that is open. The row changes when the panel closes
+- Answered rows stay in place with Undo. A half-written answer is kept when its row closes
 
 ## States
 
-- Default: the panel is open under the first row
+- Default: the panel is open under the second row, a refund that waits for a photo
 - Put off: everything that is away, by the day it comes back
 - Came back: a group on top says "Marcus wrote, 10:12 am" with the message
 - Nothing put off: one line that says how to do it
 
 ## Keyboard
 
+- Enter on a title: open or close the row
 - Enter on Later: open the panel, focus on the first day
-- Arrow down, arrow up: move through the days
+- Arrow down, arrow up: from row to row, and in the panel from day to day
 - Enter: choose
 - Shift + Tab: back to the tick box
 - Escape: close and go back to the button
@@ -63,7 +67,7 @@ The panel comes up from the bottom over a dimmed page, with days 48 px high. The
 ## Accessibility
 
 - The panel is a dialog named "Put it off until"
-- The new day is announced, and focus goes to the next Later button
+- The new day is announced, with the warning if it is after the deadline. Focus goes to the next Later button
 - Coming back early is announced once
 - The warning is text, not only a colour
 
@@ -92,3 +96,11 @@ The panel comes up from the bottom over a dimmed page, with days 48 px high. The
 - Alternative to [Collections call list](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
 - Alternative to [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md): Press No thanks, then choose how far it goes: this time, until October, or always.
 - Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+
+## Tested by agents, not by people
+
+- Feel: Two presses and it is gone, with a sentence that says when it returns. That sentence makes it easy to let go.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.4 of 7
+- Easy: The only option that hides a row until a set day; Owen wrote after nine seconds and his row came back on top with his words; A day after the deadline is marked, also when it was typed
+- Hard: Next week: read each due time, which works only because the list is short
+- Verdict: ship

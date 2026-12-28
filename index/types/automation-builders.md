@@ -3,17 +3,17 @@
 
 Let someone set up work that then happens by itself, and be sure it does the right thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: workflow builder, automation editor, flow builder, if this then that, trigger and action, workflow automation, zap editor, drip campaign builder, customer journey builder, sequence builder, no-code automation, automation rules, automation log.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you need one builder for real processes with waits and a branch or two: **Vertical step builder** (`steps-downwards`). It reads from top to bottom like a list, so most people can change it without help.
+- If you need one builder for real processes with waits and a branch or two: **Vertical step builder** (`steps-downwards`). It reads from top to bottom like a list, and steps find their own place.
 - If most customers want the same ten automations: **Automation templates** (`ready-recipes`). They fill in two or three blanks and never meet a builder.
 - If it sends anything to customers: **Automation test run** (`try-it-first`). People see the real emails and dates for a real person before it is on. Add it to any builder.
 - If people ask why somebody did or did not get something: **Automation run history** (`run-history`). One row per person shows which step they reached. Add it to any builder.
-- If people know what they want but not what the steps are called: **AI automation builder** (`describe-and-check`). They write a sentence and correct a draft. It needs an ordinary builder behind it.
+- If people know what they want but not what the steps are called: **AI automation builder** (`describe-and-check`). They write a sentence, also for an exception, and correct a draft. It needs an ordinary builder behind it.
 - If paths split and meet again, and specialists build them: **Workflow canvas** (`free-canvas`). Only a map shows where paths join. Offer a list of the same steps too.
 
 ## Compare
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Vertical step builder (`steps-downwards`)
 
-Steps in one line from top to bottom; press a plus to add one, press a step to change it. Best for: Follow-ups, reminders, handovers and approvals with 3 to 20 steps and a few yes or no checks. Avoid when: Paths must meet again after a split, or nearly everybody wants the same few automations.
+Steps in one line from top to bottom; press a plus to add one, press a step to change it. Best for: Follow-ups, reminders, handovers and approvals with 3 to 20 steps and a few yes or no checks. Avoid when: Paths must meet again after a split, or nearly everybody wants the same few automations. In the test: Calm and quick. You read down, press the line that is wrong and type. Only a check in the middle makes you stop and think which side is which.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/steps-downwards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/steps-downwards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/steps-downwards.html)
 
 ### 2. Automation templates (`ready-recipes`)
 
-Pick a ready-made automation written as a sentence, fill in the blanks and turn it on. Best for: First automations, small teams, and products where most customers need the same ten to thirty. Avoid when: Every customer works differently, or an automation has more than about four settings.
+Pick a ready-made automation written as a sentence, fill in the blanks and turn it on. Best for: First automations, small teams, and products where most customers need the same ten to thirty. Avoid when: Every customer works differently, or an automation has more than about four settings. In the test: The shortest way from wish to working. It ends abruptly as soon as the wish is not one of the blanks.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/ready-recipes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/ready-recipes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/ready-recipes.html)
 
 ### 3. Automation test run (`try-it-first`)
 
-Choose a real person and see every email and task they would get, with nothing sent. Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year. Avoid when: The automation only touches harmless things inside the team, such as adding a tag.
+Choose a real person and see every email and task they would get, with nothing sent. Best for: Anything that reaches customers or costs money, and people who build an automation a few times a year. Avoid when: The automation only touches harmless things inside the team, such as adding a tag. In the test: Reassuring. The real email with the real name answers the question, and the unusual cases find the gap nobody would think of.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/try-it-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/try-it-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/try-it-first.html)
 
 ### 4. Automation run history (`run-history`)
 
-One row per person, one column per step: see who got what, who is stuck, and carry on. Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer. Avoid when: Automations that finish in a second and cannot fail in the middle: a line in the ordinary change history is enough.
+One row per person, one column per step: see who got what, who is stuck, and carry on. Best for: Teams that rely on automations with customers, and support staff who are asked why somebody got no answer. Avoid when: Automations that finish in a second and cannot fail in the middle: a line in the ordinary change history is enough. Take automation-runs/run-log when you search the runs of all automations, and automation-runs/record-activity when it is about one customer or order; this one when it is about one automation and everybody in it. In the test: The answer is on the screen before you ask. One repair for three people feels fair, and it says plainly what is not sent again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/run-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/run-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/run-history.html)
 
 ### 5. AI automation builder (`describe-and-check`)
 
-Write what should happen in your own words, then answer questions about the drafted steps. Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called. Avoid when: The usual cases fit ten templates, or nobody would read the draft before turning it on.
+Write what should happen in your own words, then answer questions about the drafted steps. Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called. Avoid when: The usual cases fit ten templates, or nobody would read the draft before turning it on. Take rule-builders/describe-in-words when the result is one rule with conditions; this one when it is several steps over time, such as wait, then send. In the test: Quick when it understands you, and it shows what it understood. You still have to read the steps, because the words decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/describe-and-check.html)
 
 ### 6. Workflow canvas (`free-canvas`)
 
-Boxes and lines on a large map; drag from a box to link it, even where paths meet again. Best for: Flows with many paths that split and meet again, built by specialists at a desk. Avoid when: Beginners, phones, or flows that are really one line with a check in it.
+Boxes and lines on a large map; drag from a box to link it, even where paths meet again. Best for: Flows with many paths that split and meet again, built by specialists at a desk. Avoid when: Beginners, phones, or flows that are really one line with a check in it. In the test: Powerful and a little heavy. You see how everything hangs together, but every loose end has to be tied by hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/free-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/free-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/free-canvas.html)
 
 ## Pitfalls
@@ -64,12 +64,40 @@ Boxes and lines on a large map; drag from a box to link it, even where paths mee
 - It is not said who it applies to. Write whether people already in the system are included when it is turned on.
 - Editing a live automation changes it at once. Keep a draft, and ask what happens to people who are partway through.
 - A test that really sends. Say in the same view that nothing was sent, and use would: Would send this email.
+- A check put into the middle leaves the later steps under Yes, often the wrong way round. Say what comes next for each answer, and offer to swap them.
 - Only the tidy case is tried. Offer people without a first name, an owner or an email address.
 - Run again repeats what was already sent. Go on from the failed step, and say what is not repeated.
 - Automations stop quietly when the person who made them leaves. Say whose account it runs as, and tell somebody when it stops.
 - Loops: one automation starts another, or itself. Refuse a loop without a wait, and limit starts per person.
 - Steps are named by kind, five times Send email. Show the subject, the task and the number of days.
 - Adding, moving and linking only work by dragging. Every one of them also needs a button and a key.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Getting a usual automation going today: **Automation templates**. 2 presses from the gallery to on. The step builder needed 5 from nothing, the AI builder 4.
+- Best for One builder for everything else: **Vertical step builder**. Reached the start, the longer wait and the exception at both widths, with no wrong turn.
+- Best for Being sure before customers get it: **Automation test run**. The only one that showed Marcus’s own email before it was sent, in 1 press, 2 on a phone.
+- Best for Why did this person get nothing?: **Automation run history**. The only one that found why Peter was not called, and repaired it in 2 presses.
+- Best for An exception, said in words: **AI automation builder**. 2 presses and a sentence. The step builder needed 5 presses, the canvas 5 and a loose end to close.
+- Best for Paths that split and meet again: **Workflow canvas**. The only one where two paths join. Its simple goals cost more: Turn on was refused first.
+
+Goals:
+1. Everybody who writes to us through the website should get an answer without me. Start it today.
+2. We chase people too soon. Leave them in peace for 5 days.
+3. Let me read exactly what Marcus himself is going to get, before he gets it.
+4. Peter never got a call from us. Find out why and put it right.
+5. Hard: people who already buy from us must not be chased. Everybody else still should.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Vertical step builder | 3/5 | 2.4 | 3/5 | 3.8 | 3/5 | 3.2 | 3/5 | 3.8 | 0 |
+| Automation templates | 2/5 | 1.2 | 2/5 | 3.4 | 2/5 | 1.2 | 2/5 | 3.4 | 0 |
+| Automation test run | 2/5 | 0.4 | 2/5 | 3.2 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
+| Automation run history | 1/5 | 0.4 | 1/5 | 2.2 | 1/5 | 0.4 | 1/5 | 2.2 | 0 |
+| AI automation builder | 3/5 | 1.6 | 3/5 | 4.2 | 3/5 | 1.6 | 3/5 | 4.2 | 0 |
+| Workflow canvas | 3/5 | 2 | 2/5 | 3.2 | 3/5 | 2.8 | 2/5 | 3 | 2 |
 
 ## Often used with it
 

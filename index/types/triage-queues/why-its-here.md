@@ -4,12 +4,12 @@
 One list of everything waiting. Each row says why it is here and when it is due.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages.
 - Avoid when: Every item has the same reason. Then the column repeats itself, and one at a time is faster.
 - Gains: People know what to do before they open a row; Shows the whole amount and what is urgent; A wrong rule can be put right where it hurts
-- Costs: Every rule needs a short, true sentence; People pick the easy rows first; Opening rows is slower than one case after the other
+- Costs: Every rule needs a short, true sentence; People pick the easy rows first; Opening rows is slower than one case after the other; Nothing can be put away for later unless snooze is added
 - Seen in: GitHub, Gmail
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/why-its-here.html (add `?state=corrected`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here-phone.jpg)
@@ -34,13 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Sorted by due time inside each group. Late rows stay on top until they are answered
-- One row is open at a time
+- One row is open at a time. The pressed row stays under the pointer when the row above it closes, and a second press within 350 ms is ignored
 - Finished rows stay where they are until the page is opened again. Counts go down at once
 - Presses are ignored for 450 ms after an answer, so a double click does not open the row that moved up
 - The reason panel says the rule, how many others are here because of it, and what a new number would do before it is saved
 - Changing a rule takes out every row it no longer covers. Undo on any of them brings all of them back and restores the rule
 - Rules that guard money can be read by everybody and changed only by the owner
 - Long groups show 25 rows, then 50 more on request
+- A half-written answer is kept when its row closes
 
 ## States
 
@@ -94,3 +95,12 @@ The column heads go. The reason sits under the title, the due time at the right 
 - Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md): A team works from one list. Take one, and your name on it tells the others.
 - Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a clear to-do list. The reason answers most questions before a row is open.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.5 of 7
+- Easy: The top row is the most urgent, two presses finish it; The reason is on every row; Undo stands where the row was
+- Hard: There is no way to put a row away until later; Next week: four group counts to add up, 28 in all, on a page almost 3,900 px long on the phone
+- Still open: Pair it with snooze when work often waits for somebody
+- Verdict: ship

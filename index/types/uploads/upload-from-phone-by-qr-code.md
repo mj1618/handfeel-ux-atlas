@@ -98,7 +98,7 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 - desktop: The same panel in the app window. Some systems offer the phone’s camera in their own menu.
 - kiosk: The code on the screen is the only way in: people have their files on the phone, and nothing stays behind.
 - tv: A larger code and short link. The photo shows up on the big screen.
-- Equivalent to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Asking for camera, location or notifications: The way without permission stands next to the button: type it, choose a file, get an email.
+- Equivalent to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 
 ## Also consider
 

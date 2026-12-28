@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient portal home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul.bare, ol.bare { list-style: none; padding: 0; } p, h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1:focus, h2:focus, h3:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  .s13 { font-size: var(--fs-13); line-height: 18px; } .muted { color: var(--text-muted); } .med { font-weight: var(--fw-medium); } .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .grow { flex: 1 1 0; min-width: 0; } .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ui-navbar__brand { font-weight: var(--fw-strong); } .ui-navbar__end { gap: 12px; }
+  .inl { display: inline-block; height: auto; min-height: 0; padding: 2px 0; line-height: 20px; margin: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); cursor: pointer; text-align: left; } .inl:hover { text-decoration-color: currentColor; }
+  /* ---- this option ---- */
+  body { display: flex; flex-direction: column; }
+  .ui-navbar { padding-inline: max(24px, calc((100% - 1120px) / 2)); } .phonebar { display: none; }
+  .page { width: min(1120px, 100% - 48px); margin-inline: auto; padding: 36px 0 72px; } .page > header { display: grid; gap: 6px; margin-bottom: 28px; } h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; }
+  .asruth { background: var(--wash-accent); border-bottom: 1px solid var(--line); } .asruth > div { width: min(1120px, 100% - 48px); margin-inline: auto; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; line-height: 20px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 56px; align-items: start; } .main, .side { display: grid; gap: 36px; min-width: 0; } .main > *, .side > * { min-width: 0; } .side { gap: 32px; }
+  section { display: grid; gap: 8px; }
+  .result { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; gap: 16px; } .result h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .result .top { display: grid; gap: 2px; }
+  .said { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; line-height: 22px; max-width: 600px; } .said p + p { margin-top: 4px; }
+  .rb { position: relative; height: 62px; max-width: 520px; } .rb i { position: absolute; top: 28px; height: 10px; border-radius: 5px; } .rb .t { inset-inline: 0; background: var(--surface-2); } .rb .u { left: 0; background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .rb .m { width: 4px; height: 22px; top: 22px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .rb span { position: absolute; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; } .rb .v { top: 0; transform: translateX(-50%); font-weight: var(--fw-strong); } .rb .l { top: 43px; color: var(--text-muted); }
+  .full { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; max-width: 600px; line-height: 20px; } .full h3 + p { margin-top: 4px; } .full table { width: 100%; }
+  .rows > li { border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); } .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 0; text-align: left; line-height: 20px; } button.row { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } button.row > .ui-icon { color: var(--text-muted); flex: none; } button.row:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+  .row b { font-weight: var(--fw-medium); display: block; } .row .s13 { display: block; } .row .date { flex: none; width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+  .visit { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; gap: 10px; } .visit .d { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .visit p { line-height: 20px; }
+  .ask .ui-textarea { min-height: 72px; } .ask .btns { justify-content: space-between; }
+  .urgent { border-top: 1px solid var(--line); padding-top: 16px; line-height: 20px; }
+  .covered { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+  .slots { display: grid; gap: 16px; } .slots fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .slots legend { padding: 0 0 8px; font-weight: var(--fw-medium); } .times { display: flex; flex-wrap: wrap; gap: 8px; } .times label { position: relative; } .times input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .times span { display: grid; place-content: center; min-width: 84px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .times input:checked + span { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .times input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; } .times input:hover:not(:checked) + span { background: var(--wash-1); }
+  .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 6px); } .ui-tabbar a { position: relative; }
+  @media (max-width: 860px) { .phonebar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; min-height: 56px; border-bottom: 1px solid var(--line); } .phonebar b { flex: 1; min-width: 0; font-weight: var(--fw-strong); display: flex; align-items: center; gap: 10px; line-height: 18px; } .page { width: calc(100% - 32px); padding: 20px 0 104px; } h1 { font-size: 24px; line-height: 30px; } .page > header { margin-bottom: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .main, .side { display: contents; } .split > * > section { order: 5; } .split .o1 { order: 1; } .split .o2 { order: 2; } .split .o3 { order: 3; } .split .o4 { order: 4; } .asruth > div { width: calc(100% - 32px); } }
+  @media (max-width: 520px) { .result { padding: 16px; } .times span { min-height: 44px; } .result .btns .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Coltsfoot Family Practice</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top" aria-current="page">Home</a><a class="ui-tab" href="#x" data-away>Visits</a><a class="ui-tab" href="#x" data-away>Results</a><a class="ui-tab" href="#x" data-away>Medicines</a><a class="ui-tab" href="#x" data-away>Messages</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost" data-cover><i data-ui-icon="eye-off"></i><span>Hide values</span></button><button class="ui-btn ui-btn--ghost" data-ui-menu="people" data-ui-align="end"><span data-person>Joan Whitaker</span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+<div class="phonebar"><b><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Coltsfoot Family Practice</b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-cover aria-label="Hide values"><i data-ui-icon="eye-off"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="people" data-ui-align="end" aria-label="Whose page"><i data-ui-icon="user"></i></button></div>
+<div class="ui-menu ui-menu--sheet" id="people" popover aria-label="Whose page"><div class="ui-menu__label">Signed in as</div><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-as="joan"><i data-ui-icon="check"></i><span>Joan Whitaker</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-as="ruth"><i data-ui-icon="check"></i><span>Ruth Whitaker, daughter</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-away="Who can see my page"><i data-ui-icon="lock"></i><span>Who can see my page</span></button></div>
+<div class="asruth" id="asruth" hidden><div><i data-ui-icon="users"></i><p class="grow">You see Joan’s page as Ruth. Joan shares visits and medicines with you. She does not share results and messages.</p></div></div>
+<main class="page" id="top"></main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#top" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a><a href="#x" data-away="Visits"><i data-ui-icon="calendar"></i><span>Visits</span></a><a href="#x" data-away="Results"><i data-ui-icon="list-check"></i><span>Results</span></a><a href="#x" data-away="Messages"><i data-ui-icon="chat"></i><span>Messages</span></a></nav>
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="bookF"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bookT">Book the blood test</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body slots" id="bookBody"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bookB">Book</button></div></form></dialog>
+<script>
+// Coltsfoot Family Practice. Everybody here is invented. Today is Monday 28 December 2026. All options show the same patient, Joan Whitaker, on the same day.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+const esc = ui.escape, ic = (n, s = 'sm') => ui.icon(n, s), plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const hue = (name) => [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 6 + 1, ini = (name) => name.replace(/^(Dr|Nurse) /, '').split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (name, cls = '') => `<span class="ui-avatar ui-avatar--${hue(name)} ${cls}" aria-hidden="true">${ini(name)}</span>`;
+const away = (what) => ui.toast(`${what} is not part of this example`, { kind: 'info', replace: 'away' });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away], a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) away(a.dataset.away || a.textContent.trim()); });
+const undo = (text, back) => ui.toast(text, { kind: 'good', action: 'Undo', ms: 10000, onAction: back });
+
+const FRESH = () => ({ kind: 'read', open: false, cover: false, as: 'joan', booked: '', ordered: false, collected: false, visit: { d: 'Tuesday 12 January', t: '10:00 am' }, sent: [], peek: false, told: false });
+let S = FRESH(), draft = '', moving = '';
+const val = (v) => S.cover ? '<span class="covered">hidden</span>' : v;
+const bar = () => S.cover ? `<p class="covered">${ic('eye-off')}The value is hidden. <button class="inl" data-do="cover">Show values</button></p>` : `<div class="rb" role="img" aria-label="Your value is 64. The goal is under 53."><i class="t"></i><i class="u" style="width:45%"></i><i class="m" style="left:63%"></i><span class="v" style="left:63%">You 64</span><span class="l" style="left:0">Goal: under 53 mmol/mol</span></div>`;
+
+function result() {
+  if (S.kind === 'none') return '';
+  if (S.kind === 'unread') return `<section class="result o1" aria-labelledby="hR"><div class="top"><p class="s13 muted">Came from the lab today, 11:20 am</p><h2 id="hR" tabindex="-1">Your blood sugar result is in, but no doctor has read it yet</h2></div><p style="line-height:20px;max-width:600px">Dr Amadi reads it by Wednesday 30 December and writes here what it means.</p>
+    ${S.peek ? `<div>${bar()}<p class="s13 muted" style="margin-top:6px">One number does not say much without your history. If it worries you, call us on 03 5550 0148.</p></div>` : ''}<div class="btns"><button class="ui-btn ${S.told ? 'ui-btn--done' : ''}" data-do="tell" ${S.told ? 'aria-disabled="true"' : ''}>${S.told ? ic('check') + 'We will text you' : 'Text me when it is read'}</button><button class="ui-btn ui-btn--ghost" data-do="peek">${S.peek ? 'Hide the number' : 'Show me the number now'}</button></div></section>`;
+  return `<section class="result o1" aria-labelledby="hR"><div class="top"><p class="s13 muted">New result${S.cover ? ', today' : '. Blood sugar over 3 months (HbA1c)'}</p><h2 id="hR" tabindex="-1">${S.cover ? 'A result from Dr Amadi' : 'Your blood sugar is higher than in June'}</h2></div>
+    ${S.cover ? '' : `<div class="said">${face('Dr Ifeoma Amadi')}<div><p>“It went from 57 to 64. That fits what you told me this morning about the tablets and your stomach. We keep to the plan we made, and we test again in March.”</p><p class="s13 muted">Dr Amadi, today 1:05 pm</p></div></div>`}${bar()}
+    ${S.open && !S.cover ? `<div class="full" id="full"><div><h3>What the test shows</h3><p>How much sugar was in your blood on average over the last three months. One day with cake does not change it.</p></div><div><h3>Your earlier values</h3><table class="ui-table ui-table--compact"><thead><tr><th>Date</th><th class="is-num">mmol/mol</th></tr></thead><tbody><tr><td>14 December 2026</td><td class="is-num">64</td></tr><tr><td>8 June 2026</td><td class="is-num">57</td></tr><tr><td>1 December 2025</td><td class="is-num">55</td></tr></tbody></table></div></div>` : ''}
+    <div class="btns">${S.cover ? '' : `<button class="ui-btn" data-do="open" aria-expanded="${S.open}">${S.open ? 'Show less' : 'What this test shows'}</button>`}<button class="ui-btn" data-do="ask">Ask about this</button></div></section>`;
+}
+function todo() {
+  const joan = S.as === 'joan', l = [];
+  if (!S.booked && S.kind === 'read') l.push(`<li><div class="row"><span class="grow"><b>Book your blood test for March</b><span class="s13 muted">From Monday 22 March, 10 minutes. Dr Amadi asked for it today.</span></span><button class="ui-btn ui-btn--primary" data-do="book">Book</button></div></li>`);
+  if (!S.ordered) l.push(`<li><div class="row"><span class="grow"><b>${S.cover ? 'Order more of one medicine' : 'Order more perindopril'}</b><span class="s13 muted">Runs out on Wednesday 6 January. Goes to Harrow Street Pharmacy.</span></span><button class="ui-btn" data-do="order">Order</button></div></li>`);
+  if (S.kind === 'none' && !l.length) return '';
+  return `<section class="o2" aria-labelledby="hT"><h2 id="hT" tabindex="-1">For ${joan ? 'you' : 'Joan'} to do</h2>${l.length ? `<ul class="bare rows">${l.join('')}</ul>` : `<p class="muted">Nothing${S.booked || S.ordered ? ' left' : ''}. We text you when something comes up.</p>`}</section>`;
+}
+const rest = () => { const j = S.as === 'joan', r = [['Medicines', S.ordered ? '3 medicines. Perindopril ordered today' : '3 medicines. Metformin, perindopril, atorvastatin'], ...(j ? [[S.kind === 'none' ? 'Visit notes' : 'Note from today’s visit', S.kind === 'none' ? 'Last one from Mon 21 September' : 'Signed by Dr Amadi, ready to read'], ['All results', '14 since 2016'], ['Letters', 'Eye clinic, 3 November']] : []), ['Vaccinations', 'Flu again in April 2027'], ['Allergies', 'Penicillin']]; return `<section aria-labelledby="hM"><h2 id="hM">${j ? 'Your record' : 'What Joan shares'}</h2><ul class="bare rows">${r.map(([a, b]) => `<li><button class="row" data-away="${a}"><span class="grow"><b>${a}</b><span class="s13 muted">${S.cover && a !== 'Note from today’s visit' ? 'Hidden' : b}</span></span>${ic('chevron-right')}</button></li>`).join('')}</ul></section>`; };
+const visits = () => `<section class="o3" aria-labelledby="hV"><h2 id="hV" tabindex="-1">Next visit</h2><div class="ui-stack ui-stack--sm"><section class="visit"><p class="d">${S.visit.d}<br>${S.visit.t}</p><p>${S.cover ? 'At the practice' : 'Blood pressure check with Nurse Paul Okoro, 15 minutes'}</p><p class="s13 muted">14 Coltsfoot Lane, ground floor. Bring your tablets.</p><div class="btns"><button class="ui-btn ui-btn--sm" data-do="move">Change</button><button class="ui-btn ui-btn--sm" data-do="cal">Add to calendar</button></div></section>${S.booked ? `<section class="visit" id="booked" tabindex="-1"><p class="med">${S.booked}</p><p class="s13 muted">Blood test, 10 minutes</p></section>` : ''}</div></section>`;
+const ask = () => S.as !== 'joan' ? '' : `<section class="o4 ask" aria-labelledby="hA"><h2 id="hA">Ask the practice</h2><div id="msgs"></div><form id="askF" class="ui-stack ui-stack--sm"><textarea class="ui-textarea" id="q" rows="3" aria-labelledby="hA" aria-describedby="qh" placeholder="What would you like to know?"></textarea><p class="ui-error" id="qE" hidden>${ic('alert')}<span>Write your question first</span></p><div class="btns"><span class="s13 muted grow" id="qh">Answer by Wednesday 30 December</span><button class="ui-btn">Send</button></div></form></section>`;
+const urgent = () => '<section class="urgent o4"><p><b class="med">Feeling very unwell now?</b> Call 000. Do not write here.</p><p>Practice: <span class="num">03 5550 0148</span>, weekdays 8 am to 6 pm</p></section>';
+const msgs = () => { const m = byId('msgs'); if (m) m.innerHTML = S.sent.map((t) => `<div class="visit" style="display:grid;gap:4px;margin-bottom:8px"><p>${esc(t)}</p><p class="s13 muted">Sent today, 6:12 pm. Not read yet</p></div>`).join(''); };
+function draw(focus) {
+  const keep = byId('q')?.value ?? draft, joan = S.as === 'joan', n = (S.booked || S.kind !== 'read' ? 0 : 1) + (S.ordered ? 0 : 1);
+  const things = n ? `${n === 1 ? 'one thing' : 'two things'} to do` : 'nothing left to do';
+  const h = !joan ? `Joan’s next visit is on ${S.visit.d}` : S.kind === 'none' ? 'Nothing for you to do right now' : S.kind === 'unread' ? 'One result came in and waits for Dr Amadi' : `One new result, ${things}`;
+  byId('asruth').hidden = joan; $$('[data-person]').forEach((x) => { x.textContent = joan ? 'Joan Whitaker' : 'Ruth, for Joan'; }); $$('[data-as]').forEach((x) => x.setAttribute('aria-checked', x.dataset.as === S.as)); $$('[data-cover]').forEach((b) => { const l = S.cover ? 'Show values' : 'Hide values'; b.setAttribute('aria-label', l); const s = $('span', b); if (s) s.textContent = l; });
+  byId('top').innerHTML = `<header><h1 tabindex="-1" id="h">${h}</h1><p class="muted">${joan ? S.kind === 'none' ? 'Your next visit is planned, and your medicines last until February.' : 'Joan Whitaker, Monday 28 December' : 'Tuesday, blood pressure check with Nurse Paul Okoro.'}</p></header><div class="split"><div class="main">${joan ? result() : ''}${todo()}${rest()}</div><div class="side">${visits()}${ask()}${urgent()}</div></div>`;
+  const q = byId('q'); if (q) q.value = keep; msgs(); if (focus) $(focus)?.focus();
+}
+const DAYS = { test: [['Monday 22 March', ['8:00 am', '8:20 am', '9:10 am']], ['Tuesday 23 March', ['7:40 am', '8:00 am', '11:30 am']], ['Thursday 25 March', ['8:40 am', '1:10 pm']]], move: [['Tuesday 12 January', ['2:20 pm', '4:00 pm']], ['Wednesday 13 January', ['9:20 am', '11:00 am']], ['Monday 18 January', ['8:40 am', '10:20 am', '3:40 pm']]] };
+function openBook(k) {
+  moving = k; byId('bookT').textContent = k === 'test' ? 'Book the blood test' : 'Change the visit on 12 January'; byId('bookB').textContent = 'Choose a time first';
+  byId('bookBody').innerHTML = `<p>${k === 'test' ? 'Ten minutes with Nurse Paul Okoro. Dr Amadi asked for it in the week of 22 March.' : `You keep ${S.visit.d}, ${S.visit.t}, until you choose another time.`}</p>${DAYS[k].map(([d, t]) => `<fieldset><legend>${d}</legend><div class="times">${t.map((x) => `<label><input type="radio" name="slot" value="${d}, ${x}" aria-label="${d}, ${x}"><span>${x}</span></label>`).join('')}</div></fieldset>`).join('')}<p class="ui-error" id="slotE" hidden>${ic('alert')}<span>Choose a time</span></p><p class="s13 muted">Nothing fits? Call 03 5550 0148.</p>`; ui.open('book');
+}
+byId('bookF').addEventListener('change', (e) => { byId('slotE').hidden = true; byId('bookB').textContent = `${moving === 'test' ? 'Book' : 'Move to'} ${e.target.value.replace(/^(\w{3})\w* (\d+) (\w{3})\w*/, '$1 $2 $3')}`; });
+byId('bookF').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = new FormData(e.target).get('slot'); if (!v) { byId('slotE').hidden = false; return $('input', e.target).focus(); }
+  const was = { ...S }; ui.close('book'); if (moving === 'test') S.booked = v; else { const [d, t] = v.split(', '); S.visit = { d, t }; }
+  setTimeout(() => draw(moving === 'test' ? '#booked' : '#hV'), 0); undo(moving === 'test' ? `Blood test booked: ${v}` : `Visit moved to ${v}`, () => { S = was; draw('#h'); });
+});
+document.addEventListener('submit', (e) => { if (e.target.id !== 'askF') return; e.preventDefault(); const q = byId('q'), t = q.value.trim(); if (!t) { byId('qE').hidden = false; return q.focus(); } S.sent.push(t); q.value = ''; msgs(); q.focus(); undo('Question sent', () => { S.sent = S.sent.filter((x) => x !== t); msgs(); q.value = t; }); });
+document.addEventListener('input', (e) => { if (e.target.id === 'q') byId('qE').hidden = true; });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.do;
+  if (b.dataset.cover !== undefined || a === 'cover') { S.cover = !S.cover; draw(a ? '#hR' : ''); ui.say(S.cover ? 'Values hidden' : 'Values shown'); }
+  if (b.dataset.as) { S.as = b.dataset.as; ui.hide(byId('people')); draw('#h'); }
+  if (a === 'open') { S.open = !S.open; draw('[data-do="open"]'); } if (a === 'peek') { S.peek = !S.peek; draw('[data-do="peek"]'); } if (a === 'tell' && !S.told) { S.told = true; draw('[data-do="tell"]'); }
+  if (a === 'book') openBook('test'); if (a === 'move') openBook('move'); if (a === 'cal') ui.toast(`${S.visit.d}, ${S.visit.t} is in your calendar file`, { kind: 'good', replace: true });
+  if (a === 'order') { S.ordered = true; draw('#hT'); undo('Perindopril ordered. We text you when it is ready.', () => { S.ordered = false; draw('[data-do="order"]'); }); }
+  if (a === 'ask') { const q = byId('q'); if (!q.value.trim()) ui.write(q, 'About my blood sugar result: '); q.scrollIntoView({ block: 'center' }); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; S = FRESH(); byId('book').close?.(); if (s === 'result-not-read') S.kind = 'unread'; if (s === 'nothing-new') { S.kind = 'none'; S.ordered = true; } if (s === 'as-carer') { S.as = 'ruth'; } if (s === 'values-hidden') S.cover = true; if (s === 'result-open') S.open = true; draw(); if (s === 'nothing-new') $('#hM ~ ul .s13').textContent = '3 medicines. Metformin, perindopril, atorvastatin'; if (s === 'booking') setTimeout(() => openBook('test'), 0); });
+</script>
+</body>
+</html>

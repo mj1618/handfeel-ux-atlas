@@ -82,7 +82,7 @@ Same order, full width, with the camera in place of the scanner. After a result 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
-- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Asking for camera, location or notifications: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 - Alternative to [Paste a list to select rows](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
 
 ## Tested by agents, not by people

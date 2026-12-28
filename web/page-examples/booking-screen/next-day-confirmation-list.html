@@ -122,10 +122,10 @@
   /* ---- tomorrow ---- */
   document.documentElement.dataset.uiToasts = 'left';
   const OTHER = { follow: [['Tomorrow', 900, 'tom'], ['Wed 30 Dec', 570, 'priya'], ['Wed 30 Dec', 945, 'tom']], first: [['Tomorrow', 945, 'tom'], ['Wed 30 Dec', 600, 'tom'], ['Thu 31 Dec', 540, 'priya']], massage: [['Wed 30 Dec', 540, 'elena'], ['Wed 30 Dec', 840, 'elena'], ['Thu 31 Dec', 600, 'elena']], exercise: [['Tomorrow', 600, 'sam'], ['Wed 30 Dec', 780, 'sam'], ['Thu 31 Dec', 540, 'sam']] };
-  let list = [], pick = 0, step = '', timers = [], past = false;
+  let taken = new Set(), list = [], pick = 0, step = '', timers = [], past = false;
   const get = (id) => list.find((b) => b.id === +id), first = (k) => firstName(STAFF[k].name), wide = () => innerWidth > 1000, open = (b) => b.need && !b.end2;
   const sure = (b) => !b.need || b.end2 === 'yes', what = (b) => `${SERVICE[b.service].name}, ${SERVICE[b.service].min} min`;
-  const taker = (b) => WAITING().find((w) => w.service === b.service && (!w.only || w.wants === b.staff) && Math.max(w.from, b.start) + SERVICE[w.service].min <= w.to);
+  const taker = (b) => WAITING().find((w) => (b.offered ? b.offered === w.id : !list.some((o) => o.offered === w.id)) && w.service === b.service && (!w.only || w.wants === b.staff) && Math.max(w.from, b.start) + SERVICE[w.service].min <= w.to);
   // what the row says: why it is not certain, or what came of it
   function why(b) {
     if (b.end2) return `<span class="ok ${b.end2}">${ui.icon(b.end2 === 'gone' ? 'x' : 'check', 'sm')}${esc(b.result)}</span>`;
@@ -150,10 +150,10 @@
   const nextOf = (b) => { const o = GROUPS.flatMap(([k]) => list.filter((x) => x.need === k).sort((a, c) => a.start - c.start)), i = o.indexOf(b), rest = [...o.slice(i + 1), ...o.slice(0, i)].filter(open); return rest.find((x) => !x.rang && !x.sent) ?? rest[0]; };
   function panel() {
     const b = get(pick); if (!b) return; const f = firstName(b.name), box = wide() ? by('call') : by('sheet-in'), nx = nextOf(b), inside = box.contains(document.activeElement); let body;
-    if (b.end2) { const w = b.end2 === 'gone' && taker(b);
+    if (b.end2) { const w = (b.end2 === 'gone' || b.took) && taker(b);
       body = `<div class="res" role="status">${ui.icon('check-circle')}<div><p><b class="ui-strong">${esc(b.result)}</b></p><p>${esc(b.note)}</p></div></div>${w ? b.offered ? `<p class="ui-row">${ui.icon('check', 'sm')}Offered to ${esc(w.name)} by text</p>` : `<div class="one"><p>${esc(w.name)} is on the waiting list and fits ${clock(Math.max(b.start, w.from))}.</p><button class="ui-btn" data-act="offer">Offer it to ${esc(firstName(w.name))} by text</button></div>` : ''}<div class="one">${nx ? `<button class="ui-btn" data-act="next">Next: ${esc(nx.name)}</button>` : ''}<button class="ui-btn ui-btn--ghost" data-act="undo">Undo</button></div>`;
     } else {
-      const times = `<div class="one"><h3>Next free with ${b.service === 'follow' || b.service === 'first' ? 'Priya or Tom' : first(b.staff)}</h3>${OTHER[b.service].map(([d, t, k], i) => `<button class="ui-btn" data-act="to" data-i="${i}">${d}, ${clock(t)} with ${first(k)}</button>`).join('')}<button class="ui-btn ui-btn--ghost" data-act="list">None of these: waiting list</button>${step === 'time' ? '<button class="ui-btn ui-btn--ghost" data-act="back">Back</button>' : ''}</div>`;
+      const times = `<div class="one"><h3>Next free with ${b.service === 'follow' || b.service === 'first' ? 'Priya or Tom' : first(b.staff)}</h3>${OTHER[b.service].map(([d, t, k], i) => taken.has(`${d}/${t}/${k}`) ? '' : `<button class="ui-btn" data-act="to" data-i="${i}">${d}, ${clock(t)} with ${first(k)}</button>`).join('')}<button class="ui-btn ui-btn--ghost" data-act="list">None of these: waiting list</button>${step === 'time' ? '<button class="ui-btn ui-btn--ghost" data-act="back">Back</button>' : ''}</div>`;
       const ask = `<div><h3>What did ${esc(f)} say?</h3><div class="ans"><button class="ui-btn" data-act="yes">Is coming</button><button class="ui-btn" data-act="time">Wants another time</button><button class="ui-btn" data-act="rang">Did not pick up</button><button class="ui-btn" data-act="gone">Cancels</button></div></div>`;
       const link = `<div class="one"><button class="ui-btn" data-act="link">${b.sent ? 'Send the link once more' : b.form === 'missing' ? 'Send the form again' : 'Send the payment link again'}</button><button class="ui-btn" data-act="ok">${b.form === 'missing' ? 'They will fill it in here' : 'They will pay here'}</button></div>`;
       body = `<div class="tel"><a href="tel:${b.phone.replace(/ /g, '')}">${b.phone}</a><button class="ui-btn ui-btn--ghost" data-ui-copy="${b.phone}">Copy</button></div>${past && b.need === 'none' ? `<div class="one"><button class="ui-btn" data-act="keep">Keep the time</button><button class="ui-btn ui-btn--danger-quiet" data-act="away">Give the time away</button></div>` : ''}${step === 'time' || b.need === 'change' ? times : b.need === 'link' ? link : ask}<div><h3>So far</h3><ul class="log">${b.log.map(([t, x]) => `<li><time>${t}</time><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
@@ -166,15 +166,15 @@
     const x = e.target.closest('[data-act]'); if (!x || e.detail > 1) return; const b = get(pick), f = firstName(b.name), a = x.dataset.act;
     if (a === 'yes') end(b, 'yes', `${f} is coming`, 'Marked as certain.'); if (a === 'keep') end(b, 'yes', `${f} keeps the time`, 'Nobody has confirmed it. The front desk sees a note tomorrow.');
     if (a === 'time') { step = 'time'; panel(); } if (a === 'back') { step = ''; panel(); }
-    if (a === 'to') { const [d, t, k] = OTHER[b.service][x.dataset.i]; end(b, d === 'Tomorrow' ? 'yes' : 'gone', `Moved to ${d === 'Tomorrow' ? '' : `${d}, `}${clock(t)}${d === 'Tomorrow' ? ' tomorrow' : ''}`, `With ${first(k)}. ${f} gets a text with the new time.`); }
+    if (a === 'to') { const [d, t, k] = OTHER[b.service][x.dataset.i]; b.took = `${d}/${t}/${k}`; taken.add(b.took); end(b, d === 'Tomorrow' ? 'yes' : 'gone', `Moved to ${d === 'Tomorrow' ? '' : `${d}, `}${clock(t)}${d === 'Tomorrow' ? ' tomorrow' : ''}`, `With ${first(k)}. ${f} gets a text with the new time.`); }
     if (a === 'list') end(b, 'gone', 'On the waiting list', `${f} gets a text when a time fits. ${clock(b.start)} is free again.`);
     if (a === 'gone') end(b, 'gone', `${f} cancelled`, `No fee${past ? ' was charged yet: it is past 5:00 pm, half the price is due' : ''}. ${clock(b.start)} is free again.`);
     if (a === 'away') end(b, 'gone', `${clock(b.start)} is free again`, `${f} gets a text: “We could not reach you, so your time has gone to somebody else.”`);
     if (a === 'ok') end(b, 'yes', b.form === 'missing' ? 'Fills in the form here' : 'Pays here', `The front desk sees it next to ${f}’s name tomorrow.`);
     if (a === 'rang') { b.rang = NOW; b.log.unshift([`Today, ${clock(NOW)}`, 'Rang, did not pick up']); const nx = nextOf(b); draw(); ui.toast(`Noted: rang ${b.name} at ${clock(NOW)}`, nx && nx !== b ? { action: `Next: ${firstName(nx.name)}`, onAction: () => show(nx.id) } : {}); }
     if (a === 'link') { b.sent = NOW; b.log.unshift([`Today, ${clock(NOW)}`, 'Link sent again']); draw(); ui.toast(`Link sent to ${b.name}`); }
-    if (a === 'next') show(nextOf(b).id); if (a === 'undo') { const o = JSON.parse(b.before); for (const k of Object.keys(b)) delete b[k]; Object.assign(b, o); draw(); ui.say('Undone'); }
-    if (a === 'offer') { b.offered = true; panel(); ui.say('Offer sent'); }
+    if (a === 'next') show(nextOf(b).id); if (a === 'undo') { const o = JSON.parse(b.before); taken.delete(b.took); delete o.took; for (const k of Object.keys(b)) delete b[k]; Object.assign(b, o); draw(); ui.say('Undone'); }
+    if (a === 'offer') { b.offered = taker(b).id; panel(); ui.say('Offer sent'); }
   }
   by('call').addEventListener('click', act); by('sheet-in').addEventListener('click', act);
   let sending = '';
@@ -188,7 +188,7 @@
     if (k === 'none') timers.push(setTimeout(() => { const b = ids.map(get).find((x) => open(x) && x.name === 'Tane Walker'); if (b) { end(b, 'yes', 'Said yes by text', 'Answered just now.'); ui.toast(`${b.name} said yes`); } }, 7000)); };
   by('sheet').addEventListener('close', () => { if (!wide()) $(`[data-id="${pick}"]`)?.focus({ preventScroll: true }); });
   function start(state) {
-    timers.forEach(clearTimeout); timers = []; nextId = 1; NOW = state === 'after-deadline' ? 1026 : 640; past = NOW >= 1020; list = tomorrow(); step = ''; if (by('sheet').open) ui.close('sheet');
+    timers.forEach(clearTimeout); timers = []; taken.clear(); nextId = 1; NOW = state === 'after-deadline' ? 1026 : 640; past = NOW >= 1020; list = tomorrow(); step = ''; if (by('sheet').open) ui.close('sheet');
     const quick = (b, how, result) => Object.assign(b, { before: JSON.stringify(b), end2: how, result, note: '' });
     if (past || state === 'all-certain') { for (const b of list) if (b.need && !(past && ['Clara Byrne', 'Zoe Papas'].includes(b.name))) { b.need = ''; b.said = b.name === 'Alice Moran' ? 'Moved to 3:00 pm' : 'Said yes today'; if (b.name === 'Alice Moran') b.start = 900; } for (const b of list) if (b.need) { b.rang = 905; b.log.unshift(['Today, 3:05 pm', 'Rang, did not pick up']); } }
     if (state === 'cancelled') { const b = list.find((x) => x.name === 'Tane Walker'); pick = b.id; end(b, 'gone', 'Tane cancelled', 'No fee. 11:15 am is free again.'); } else pick = list.filter((b) => b.need === 'none').sort((a, b) => a.start - b.start)[0]?.id ?? 0;

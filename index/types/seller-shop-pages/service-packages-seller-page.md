@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Repairs, lessons, custom work and anything where the customer has to describe something first.
 - Avoid when: Everything is ready-made and in stock, or no two jobs are alike.
 - Gains: Price, time and what is included can be compared at a glance; The request goes out from the same page, with the right question for each service; Says when the seller is free next; Reviews start with the services, not with the goods
-- Costs: Odd wishes do not fit a package and need a talk; Ready-made goods are far below; The free date and the prices have to be kept up to date
+- Costs: Odd wishes do not fit a package and need a talk; Ready-made goods are below the services, behind one link; The free date and the prices have to be kept up to date
 - Seen in: Clutch: three sizes of a service with what is included and a price, Webflow expert packages: tiers with price and delivery days
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/service-packages-seller-page.html (add `?state=busy`, `?state=asked`, `?state=away`, `?state=new`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Back to the product people came from, by name
-2. Header with the services in the first line: "Lamp repairs, shades made to size, and new lamps". Facts in one line, with the rating and "30 days to return" as links
+2. Header with the services in the first line: "Lamp repairs, shades made to size, and new lamps". Facts in one line, with the rating, "30 days to return" and "48 ready-made items" as links
 3. "What can we do for you?" with three cards side by side: name, price ("From" when it varies), days, one sentence, three things that are included, one thing it is not for, how often it was done
 4. Request box at the right, it stays: chosen service with price and time, one question, photo, Send request, next free start and when to pay
 5. At the left: how it goes in four steps, "Ask without a package", reviews of the services
@@ -50,7 +50,7 @@ Rebuild it with the product's own components.
 
 - Full until 1 March: a strip says so, the box shows that date as the next free start, and asking gives a place in the queue
 - Request sent: what was asked, then four steps with "Fernhill answers with a price and a date" as the current one
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can ask and order now. Repairs start on Wednesday 20 January. Ready-made items leave by Wednesday 13 January and arrive 15 to 19 January." The request box shows the same start, and the question window says when answers start again
 - No services: "This shop only sells finished lamps", with Ask a question. The goods follow
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
 
@@ -94,9 +94,8 @@ The cards stand under each other, and only the chosen one shows what is included
 
 ## Tested by agents, not by people
 
-- Feel: Clear about price, days and limits. For a visitor who only wants a lamp it is the wrong page.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.3 of 7
-- Easy: Comparing three services at a glance; Sending a request, and taking it back with the words kept
-- Hard: Finding the ready-made goods; Seeing all reviews, because the list starts with repairs only
-- Still open: No link in the first screen leads to the ready-made goods.
-- Verdict: ship-with-caveats
+- Feel: Clear about price, days and limits. What to write is asked in one plain question.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.6 of 7
+- Easy: Sending a request for a repair, the shortest way of the six; Changing the service or taking the request back with the words kept
+- Hard: Ready-made goods are one jump away, below everything about repairs; Reviews start with repairs only, so the rest needs one more press
+- Verdict: ship

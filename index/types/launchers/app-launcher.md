@@ -7,7 +7,7 @@ One of 8 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Suites of five or more separate apps, where each app needs the full width and has no shared sidebar.
-- Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press.
+- Avoid when: The product is one app with sections: a sidebar shows them all the time and saves a press. Take app-home-pages/app-launcher-tiles when choosing an app is the first page after sign-in; this one when people switch apps from any page.
 - Gains: Nothing to type or remember; Apps keep their place, so the hand learns it; Takes one small button in every app
 - Costs: Two presses for every change of app; Opens apps only: a record is one more press, in a list that has to be read; Past about 20 tiles it takes too long to scan
 - Seen in: Google Workspace, Microsoft 365, Salesforce
@@ -51,7 +51,7 @@ Rebuild it with the product's own components.
 
 - Enter or Space on the button: open
 - Arrow keys: to the next tile in that direction
-- A letter: the next app that starts with it
+- Letters: the app that starts with them ("payr"). The same letter again goes to the next one
 - Home, End: first and last tile
 - Enter: open the app
 - Tab: through the tiles and the Edit button
@@ -93,7 +93,7 @@ The same button opens the panel as a sheet from the bottom, as wide as the scree
 ## Tested by agents, not by people
 
 - Feel: Calm and obvious for changing apps. For a record or an action it is only the first step of the way.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5 of 7
+- Reached 10 of 10 goals, 4.2 presses on average, ease 4.8 of 7
 - Easy: The fewest presses of all to reach another app, with nothing to type; A locked app says who can open it; Editing favourites is plain, and the tenth is refused with a reason
 - Hard: No search for records: with thousands of patients the hard goal would fail; Actions wait on the page behind the app
 - Verdict: ship

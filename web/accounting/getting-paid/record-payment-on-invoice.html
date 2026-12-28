@@ -49,7 +49,7 @@
         <div class="ui-field"><label class="ui-label" for="amt">Amount received</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" aria-describedby="amt-e rest-t"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
         <div class="rest" id="rest"><p id="rest-t" aria-live="polite"></p>
           <div class="ui-choices" id="less" role="radiogroup" aria-label="What about the rest" hidden><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="open" checked><span>They still owe it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="fee"><span>Bank or card fee</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="less" value="off"><span>Write it off as a discount</span></label></div>
-          <div class="ui-choices" id="more" role="radiogroup" aria-label="What about the extra" hidden><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="credit" checked><span>Keep it as credit for the next invoice</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="other"><span>Put it on INV-2085, due 30 Dec</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="back"><span>Pay it back</span></label></div></div>
+          <div class="ui-choices" id="more" role="radiogroup" aria-label="What about the extra" hidden><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="credit" checked><span>Keep it as credit for the next invoice</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="other"><span id="other-t">Put it on INV-2085, due 30 Dec</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="more" value="back"><span>Pay it back</span></label></div></div>
         <div class="two"><div class="ui-field"><label class="ui-label" for="on">Received on</label><div class="ui-control" data-ui-date id="on-box"><input class="ui-input" id="on" data-value="2026-12-28" data-max="2026-12-28" aria-describedby="on-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
           <div class="ui-field"><label class="ui-label" for="how">How</label><span class="ui-select"><select id="how"><option value="bank">Bank transfer</option><option value="card">Card</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></span></div></div>
         <p class="ui-error" id="on-e" hidden><i data-ui-icon="alert sm"></i><span>The money cannot have come in the future.</span></p>
@@ -95,7 +95,7 @@
   /* ---- this option ---- */
   const INV = invoice('INV-2052'), LINES = [['Reception, walls and ceiling', '1', 74000], ['Surgery, one coat', '2', 23000]];
   const HOW = { bank: 'Bank transfer', card: 'Card', cash: 'Cash', cheque: 'Cheque' };
-  let pays, fresh = null, asked = false;
+  const MOST = 1e11; let pays, fresh = null, asked = false;
   const settled = () => pays.reduce((a, p) => a + p.c + (p.off ?? 0), 0), left = () => INV.total - settled(), amount = () => toCents(by('amt').value), chosen = (n) => $(`[name=${n}]:checked`).value;
 
   by('no').textContent = INV.id;
@@ -105,35 +105,36 @@
     by('badge').className = `ui-badge${l > 0 ? ' ui-badge--bad' : ' ui-badge--good'}`; by('badge').textContent = l > 0 ? `${lateBy(INV.due)} days late` : 'Paid';
     by('who').textContent = `${nameOf(INV.who)}, ${INV.what.toLowerCase()}. Due ${day(INV.due)}.${l > 0 ? ` ${money(l)} of ${money(INV.total)} is left to pay.` : ''}`;
     by('sum').innerHTML = `<dt>Total</dt><dd>${cash(INV.total)}</dd>${pays.map((p) => `<dt>Paid ${day(p.on)}</dt><dd>${cash(-p.c + (p.over ?? 0))}</dd>${p.off ? `<dt>${p.offAs}</dt><dd>${cash(-p.off)}</dd>` : ''}`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${cash(Math.max(0, l))}</dd></div>`;
-    by('pays').innerHTML = pays.length ? pays.map((p, n) => `<li><span class="ui-two"><span>${HOW[p.how]}, ${day(p.on)}</span><small>${esc(p.ref || (p.how === 'cash' ? 'Cash box' : 'Business account, 4471'))}</small></span><span class="ui-num">${cash(p.c)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${n}" aria-label="Remove the payment of ${day(p.on)}"><i data-ui-icon="trash"></i></button></li>`).join('') : '<li class="t-muted"><span>Nothing paid yet</span></li>';
+    by('pays').innerHTML = pays.length ? pays.map((p, n) => `<li><span class="ui-two"><span>${HOW[p.how]}, ${day(p.on)}</span><small>${esc(p.ref || p.into || 'Business account, 4471')}</small></span><span class="ui-num">${cash(p.c)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${n}" aria-label="Remove the payment of ${day(p.on)}"><i data-ui-icon="trash"></i></button></li>`).join('') : '<li class="t-muted"><span>Nothing paid yet</span></li>';
   }
   /* Only text and hidden change while somebody types, so the field keeps its cursor and its undo */
   function follow() {
-    const a = amount(), l = left(), d = l - a, bad = !(a > 0);
+    const a = amount(), l = left(), d = l - a, bad = !(a > 0 && a < MOST), room = invoice('INV-2085').left;
     by('rest').hidden = bad; by('less').hidden = !(d > 0); by('more').hidden = !(d < 0); by('twice').hidden = true; asked = false;
     if (!bad) by('rest-t').innerHTML = d === 0 ? `<span class="ok">${ui.icon('check-circle', 'sm')}Pays the invoice in full</span>` : d > 0 ? `<b class="ui-num">${money(d)}</b> is not covered` : `<b class="ui-num">${money(-d)}</b> more than they owe`;
+    by('other-t').textContent = -d > room ? `Put ${money(room)} on INV-2085, due 30 Dec, and keep the rest as credit` : 'Put it on INV-2085, due 30 Dec';
     by('go').textContent = bad ? 'Record payment' : `Record ${money(a)}`; if (!by('amt-e').hidden && !bad) problem('');
   }
   function problem(t) { by('amt-e').hidden = !t; $('span', by('amt-e')).textContent = t; t ? by('amt').setAttribute('aria-invalid', 'true') : by('amt').removeAttribute('aria-invalid'); }
   function form(show = true) { by('f').hidden = !show; by('done').hidden = show; by('p-t').hidden = !show; }
   function finish() {
     const p = fresh, l = left(), full = l <= 0; form(false); by('bank').hidden = true;
-    const extra = p.over ? { credit: `${money(p.over)} is kept as credit for ${nameOf(INV.who)}.`, other: `${money(p.over)} went on INV-2085. ${money(88000 - p.over)} is left there.`, back: `${money(p.over)} is on your list of bills to pay.` }[p.overTo] : p.off ? `${money(p.off)} was ${p.offAs === 'Discount' ? 'written off' : 'booked as a fee'}.` : full ? '' : `${money(l)} is left to pay.`;
+    const extra = p.over ? { credit: `${money(p.over)} is kept as credit for ${nameOf(INV.who)}.`, other: p.over > 88000 ? `${money(88000)} paid INV-2085 in full, and ${money(p.over - 88000)} is kept as credit.` : `${money(p.over)} went on INV-2085${p.over === 88000 ? ', which is paid too.' : `. ${money(88000 - p.over)} is left there.`}`, back: `${money(p.over)} is on your list of bills to pay.` }[p.overTo] : p.off ? `${money(p.off)} was ${p.offAs === 'Discount' ? 'written off' : 'booked as a fee'}.` : full ? '' : `${money(l)} is left to pay.`;
     by('done').innerHTML = `<p class="ok" id="done-t" tabindex="-1">${ui.icon('check-circle')}${full ? 'Paid in full' : `${money(p.c)} recorded`}</p><p>${[extra, full ? 'No more reminders go out for this invoice.' : 'Reminders go on for the rest.', p.mail ? 'The receipt is on its way.' : ''].filter(Boolean).join(' ')}</p><div class="acts"><button class="ui-btn" type="button" id="undo">Undo</button>${full ? '<a class="ui-btn ui-btn--ghost" href="#next">Open the next unpaid invoice</a>' : '<button class="ui-btn ui-btn--ghost" type="button" id="again">Record another payment</button>'}</div>`;
     by('done-t').focus(); ui.say(by('done').querySelector('p + p').textContent);
   }
   function save(quiet) {
-    const a = amount(), l = left(), d = l - a, p = { c: a, on: by('on-box').uiValue || TODAY, how: by('how').value, ref: by('ref').value.trim(), mail: by('mail').checked };
+    const a = amount(), l = left(), d = l - a, p = { c: a, on: by('on-box').uiValue || TODAY, how: by('how').value, ref: by('ref').value.trim(), into: by('into').selectedOptions[0].textContent, mail: by('mail').checked };
     if (d > 0 && chosen('less') !== 'open') { p.off = d; p.offAs = chosen('less') === 'fee' ? 'Fee' : 'Discount'; } if (d < 0) { p.over = -d; p.overTo = chosen('more'); }
     pays.push(p); fresh = p; draw(); finish(); if (quiet) document.activeElement?.blur?.();
   }
   by('amt').addEventListener('input', follow);
-  by('amt').addEventListener('blur', () => { const a = amount(); if (a > 0) by('amt').value = cash(a); });
+  by('amt').addEventListener('change', () => { const a = amount(); if (a > 0 && a < MOST) ui.write(by('amt'), cash(a)); });
   by('how').onchange = () => { by('into').value = { bank: 'bank', card: 'card', cash: 'cash', cheque: 'bank' }[by('how').value]; };
   by('on-box').addEventListener('ui:change', () => { by('on-e').hidden = !(by('on-box').uiValue > TODAY); by('twice').hidden = true; asked = false; });
   by('f').onsubmit = (e) => {
     e.preventDefault(); const a = amount();
-    if (!(a > 0)) { problem('Type an amount above 0, such as 660.00'); by('amt').focus(); return; }
+    if (!(a > 0 && a < MOST)) { problem(a > 0 ? 'That is too large. Check the number of digits.' : 'Type an amount above 0, such as 660.00'); by('amt').focus(); return; }
     if (by('on-box').uiValue > TODAY) { by('on-e').hidden = false; by('on').focus(); return; }
     const same = pays.find((p) => p.c === a && Math.abs(gap(p.on, by('on-box').uiValue || TODAY)) <= 3);
     if (same && !asked) { asked = true; by('twice').hidden = false; by('twice').textContent = `${money(a)} from ${day(same.on)} is already recorded. Press again if this is a second payment.`; return; }

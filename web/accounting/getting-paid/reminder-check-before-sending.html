@@ -38,7 +38,7 @@
     <header class="lead"><div><h1 id="h" tabindex="-1"></h1><p class="t-muted" id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send" data-send></button></header>
     <div class="ui-alert ui-alert--warn bankage" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The bank was last read on Thursday 24 December</p><p>Somebody on this list may have paid since then.</p></div><button class="ui-btn ui-btn--sm" type="button" id="refresh">Read the bank now</button></div>
     <section class="part" id="held-p"><header><h2 class="h" id="held-t"></h2><p class="t-small t-muted">Not sent today unless you say so.</p></header><ul class="held" id="held"></ul></section>
-    <section class="part"><header><h2 class="h" id="ready-t"></h2><p class="t-small t-muted" id="ready-h">One email per customer. Untick to leave one out.</p></header><ul class="ready" id="ready"></ul></section>
+    <section class="part"><header><h2 class="h" id="ready-t"></h2><p class="t-small t-muted" id="ready-h">One email per customer. Untick to leave one out for today.</p></header><ul class="ready" id="ready"></ul></section>
     <div class="auto"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Send the ready ones by themselves at 10 am</span><span class="ui-small ui-muted">Held ones still wait for you</span></span></label></div>
     <div class="mbar" id="mbar"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-send></button></div>
   </div>
@@ -105,7 +105,7 @@
   by('auto').onchange = () => ui.toast(by('auto').checked ? 'From tomorrow the ready ones go out at 10 am' : 'Reminders wait for you again');
   document.addEventListener('ui:state', ({ detail: { state: s } }) => {
     ready = READY(); held = HELD(); off = new Set(); sent = s === 'sent'; leaving = false; clearTimeout(go); old = s === 'bank-not-read'; opened = s === 'email-open' ? 'river' : null; if (old) { ready = [...held.filter((r) => r.bank), ...ready]; held = held.filter((r) => !r.bank); }
-    by('day').hidden = s === 'none-due'; by('none').hidden = s !== 'none-due'; draw();
+    by('day').hidden = s === 'none-due'; by('none').hidden = s !== 'none-due'; draw(); if (s === 'email-open') $('#ready .letter')?.closest('li').scrollIntoView({ block: 'center' });
   });
 }
 </script>

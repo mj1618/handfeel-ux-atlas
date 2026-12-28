@@ -57,12 +57,12 @@
     {
       "if": "New items keep arriving and only the first few matter",
       "use": "pin-and-sort-the-rest",
-      "because": "A list ordered fully by hand is out of date with the next new item."
+      "because": "New items sort themselves. Only the pins are ordered by hand, and search finds the one to pin."
     },
     {
       "if": "The list has hundreds of rows and the exact place is known",
       "use": "type-the-position",
-      "because": "From 84 to 3 is one number and Enter."
+      "because": "From 59 to 3 is one number and Enter, with search to find the row."
     },
     {
       "if": "Several rows go a long way, and people know the neighbours, not the number",
@@ -115,10 +115,10 @@
       "pin-and-sort-the-rest": [
         "Order of the first few",
         "Any, about 12 pins",
-        "One press to the top",
+        "Find, pin, then order pins",
         "One at a time",
         "New items sort themselves",
-        "Pin button, handle"
+        "Pin, handle and a menu"
       ],
       "type-the-position": [
         "Order",
@@ -149,7 +149,7 @@
   ],
   "pitfalls": [
     "Dragging as the only way. WCAG 2.5.7 asks for a way with single presses: arrows, a menu, a number or a dialog.",
-    "A press on the arrow moves the row away, and the next press hits the row that slid under the pointer.",
+    "A press on the arrow moves the row away, and the next press hits the row that slid under the pointer. A fast double press comes while rows still slide: catch it on pointer down.",
     "Focus is lost when the row is moved in the page, so the next key press goes nowhere.",
     "No sign of where it lands until it has landed.",
     "The message with Undo lies on the arrows of the last rows, so the third press hits the message.",
@@ -160,7 +160,8 @@
     "Closing a branch hides the chosen row, and nothing shows that it is in there.",
     "A place that is not allowed is left out or greyed without a reason.",
     "The touch handle also scrolls the page. Turn scrolling off on the handle only, never on the row.",
-    "Moving without Undo. A slip of the mouse is the most common move there is."
+    "Moving without Undo, or an Undo that is gone after six seconds. Keep Ctrl+Z working after the message has left.",
+    "A double press on the place to drop also presses what appears under it: a checkbox, or the pin of the next row."
   ],
   "usedIn": [
     "file-managers",
@@ -363,7 +364,7 @@
           "Searching: matches with their parents",
           "Nothing found: \"No category is called “xyz”. Check the spelling or try fewer letters.\"",
           "Loading a branch: two grey rows inside it, the rest stays usable",
-          "Failed: \"Could not open Lighting. Try again\" inside the branch",
+          "Failed: \"Could not open Lighting. Try again\" inside the branch. Trying again puts the focus on the branch",
           "Large: 2,000 categories"
         ],
         "keyboard": [
@@ -432,7 +433,7 @@
         "failed",
         "large"
       ],
-      "height": 700,
+      "height": 740,
       "width": "container",
       "apps": [
         "any"
@@ -476,7 +477,7 @@
           "Press and hold the handle and move at least 4 px: the row lifts.",
           "Move: when the middle of the lifted row crosses the edge of another row, that row slides over. The number in the lifted row counts along.",
           "Let go: the row glides into the slot, is saved, and a message says \"Juno LED desk lamp moved from 5 to 2\" with Undo.",
-          "Or press an arrow: the row moves by one. Press again without moving the pointer: the same row goes on, not the one now under it.",
+          "Or press an arrow: the row moves by one. Press again without moving the pointer, however fast: the same row goes on, not the one now under it.",
           "Or press the more button, or the handle without dragging: the menu with four moves.",
           "Undo puts the whole order back as it was before the last move."
         ],
@@ -485,11 +486,13 @@
           "Rows slide in 180 ms; the lifted row lands in 150 ms. No movement with reduced motion",
           "Held within 64 px of the top or bottom edge, the page scrolls, faster nearer the edge",
           "The lifted row stays in its column and stops at the ends of the list",
-          "Repeated presses on an arrow count for the same row for 1.5 seconds, until the pointer moves by more than 4 px. They are one move: \"from 9 to 5\", one Undo",
+          "Repeated presses on an arrow count for the same row for 3 seconds, until the pointer moves by more than 4 px. A press while the rows still slide counts too. They are one move: \"from 9 to 5\", one Undo",
           "First row: arrow up is off. Last row: arrow down is off",
           "The moved row stays tinted for 2.5 seconds",
           "Saved after each move, not while dragging",
-          "When a rule sorts the list, handles and arrows are off, and a message says why, with \"Arrange by hand\", which starts from the order in view"
+          "When a rule sorts the list, handles and arrows are off, and a message says why, with \"Arrange by hand\", which starts from the order in view",
+          "Undo stays 10 seconds in the message. The moved row is scrolled clear of the message",
+          "Names cannot be selected as text, so a near miss of the handle does not paint the list blue"
         ],
         "states": [
           "At rest: handle and arrows always visible",
@@ -505,7 +508,8 @@
           "Up, Down, Home, End while picked up: moves the row",
           "Escape: puts it back where it was, also during a drag with the mouse",
           "Enter on an arrow: moves by one and keeps the focus on that arrow",
-          "Leaving the row with Tab drops it where it is"
+          "Leaving the row with Tab drops it where it is",
+          "Ctrl+Z or Command+Z: the same as Undo, also after the message has gone"
         ],
         "phone": "Handle with a 44 px target at the left, number, name, price and the more button; the arrows are in the menu, which opens as a sheet from the bottom. Dragging starts at once on the handle, everywhere else the page scrolls.",
         "a11y": [
@@ -636,7 +640,8 @@
           "Down: into the list; Up, Down: through it",
           "Enter: opens or ticks; Right: opens; Left: one level up",
           "Escape: first closes New category or clears the search, then the dialog",
-          "After moving, the focus is on the title of the list"
+          "After moving, the focus is on the title of the list",
+          "Ctrl+Z or Command+Z: the same as Undo, also after the message has gone"
         ],
         "phone": "Fills the screen. The search stays on top; the path and two wide buttons stay at the bottom. Rows of 52 px.",
         "a11y": [
@@ -719,7 +724,7 @@
         ],
         "costs": [
           "Moving sideways must be learned, so say it above the list",
-          "Fine movements: hard with a shaky hand, so the menu must do the same",
+          "Fine movements: hard with a shaky hand. The menu does the same, but one step at a time",
           "Far moves mean holding while scrolling"
         ]
       },
@@ -746,14 +751,15 @@
           "Without dragging: the more button has the four moves, and names the row each one refers to."
         ],
         "behaviour": [
-          "The level starts at the row's own; every 32 px sideways is one level",
+          "The level starts at the row's own. The first change of level takes three quarters of a step sideways, each further one a whole step, so a hand that drifts while dragging up or down keeps its level. A step is 32 px, on a phone 28 px although the levels stand 18 px apart",
           "A gap allows levels from that of the row below it to one deeper than the row above it. The line stops there",
           "A row cannot go into itself: its own branch is no target",
           "Dropped on a closed category, it goes to the end of it; into an open one, to the top",
           "The page scrolls when held within 64 px of an edge",
           "Rows do not make room while dragging: with levels that would be restless. Only the line moves",
           "What cannot be done is off in the menu, with the reason in its label: \"Put inside: 3 levels at most\"",
-          "Saved after each move"
+          "Saved after each move",
+          "Undo stays 10 seconds in the message. A branch that was opened on the way stays open"
         ],
         "states": [
           "At rest",
@@ -767,9 +773,11 @@
           "Up, Down: one place among its neighbours, and out of the branch at its end",
           "Right: inside the row above. Left: out of its parent, after it",
           "Escape: back to where it was",
-          "Enter on the arrow: opens and closes"
+          "Enter on the arrow: opens and closes",
+          "Tab: drops it where it is",
+          "Ctrl+Z or Command+Z: the same as Undo, also after the message has gone"
         ],
-        "phone": "18 px per level, so three levels fit. Handle and arrow have targets of 44 px high. The menu opens as a sheet and is the easier way.",
+        "phone": "18 px per level, so three levels fit; sideways the finger moves 28 px per level. Handle and arrow have targets of 44 px. The menu opens as a sheet and goes step by step, so another branch takes several visits.",
         "a11y": [
           "Nested lists, so levels are read out",
           "The handle says name, level and place: \"Move Chairs, level 2, 2 of 4 in Furniture\"",
@@ -838,12 +846,13 @@
         "gains": [
           "Stays right without work: new and sold-out items find their place",
           "Four decisions instead of 148",
-          "One press brings something to the top from anywhere"
+          "One press puts something in the pinned block from anywhere"
         ],
         "costs": [
           "No say over the order below the pins",
           "Old pins stay until somebody looks: show when they no longer make sense",
-          "Two lists to explain"
+          "Two lists to explain",
+          "A new pin goes last among the pins, so the very first place takes a second move"
         ]
       },
       "seenIn": [
@@ -856,12 +865,13 @@
           "\"Pinned first\" with \"4 of up to 12, in the order you choose\"",
           "Pinned rows: handle, number, picture, name, the fact the rule uses, arrows, filled pin",
           "\"Then the rest\", with the rule in a select: Best selling, Newest first, Price, Name",
-          "Rows below: number that goes on from the pins, picture, name, fact, outlined pin",
+          "On top of the lower list: search, \"Find a product\". Then rows: number that goes on from the pins, picture, name, fact, outlined pin",
           "Show 20 more, with how many are shown"
         ],
         "flow": [
           "Press the pin on a row: it joins the end of the pinned list. The row under your pointer is now the next one, so several can be pinned in a row.",
-          "Drag or use the arrows to order the pins.",
+          "Something far down: type in the search, which keeps the real numbers, and press its pin. When it was the only match, the page goes to it among the pins.",
+          "Drag or use the arrows to order the pins. Presses in a row on one arrow keep moving the same row and are one Undo.",
           "Press the filled pin: the row goes back to where the rule puts it, and a message says at which number, with Undo.",
           "Choose another rule: only the lower list changes."
         ],
@@ -871,7 +881,10 @@
           "Sold-out products go last, whatever the rule. A pinned one stays and says \"Sold out, still pinned\"",
           "At most 12 pins; the thirteenth is refused with \"Unpin one first\"",
           "Pins and rule are saved at once",
-          "After pinning, the page is scrolled so that the lower list does not jump"
+          "After pinning, the page is scrolled so that the lower list does not jump",
+          "Searching for something that is pinned says so: \"Otto architect lamp is pinned already, at 2.\"",
+          "A double press on a pin pins one row, not the next one as well",
+          "Undo stays 10 seconds in the message"
         ],
         "states": [
           "Four pins and the rest by best selling",
@@ -879,14 +892,16 @@
           "Another rule",
           "A new product in its place",
           "A pinned product is sold out",
-          "All 12 pins used"
+          "All 12 pins used",
+          "Search without a match: \"No product matches “xyz”.\""
         ],
         "keyboard": [
           "Tab: handle, arrows, pin",
           "Space on the pin: pins or unpins, focus goes to the next row",
-          "Space on the handle, arrow keys, Space: orders the pins; Escape puts back"
+          "Space on the handle, arrow keys, Space: orders the pins; Escape puts back",
+          "Ctrl+Z or Command+Z: the same as Undo, also after the message has gone"
         ],
-        "phone": "The same two lists. No pictures, no arrows: the handle and the pin stay, both 44 px. The rule stretches over the full width.",
+        "phone": "The same two lists, no pictures. The arrows are in a menu: Move to top, up, down, to bottom. The fact stands under the name for pinned rows. Handle, menu and pin have 44 px. The rule stretches over the full width.",
         "a11y": [
           "Two ordered lists, each named by its heading",
           "The pin is a toggle button: \"Pin Otto architect lamp\", pressed or not",
@@ -959,7 +974,8 @@
         "costs": [
           "Nobody sees that it works until they are told: say it above the list",
           "You must know the number",
-          "All numbers after it change at once"
+          "All numbers after it change at once",
+          "Two tab stops per row: a long way through by Tab, so Down and Up go from number to number"
         ]
       },
       "seenIn": [
@@ -980,7 +996,7 @@
           "Press the number: it is selected, so typing replaces it.",
           "Type 84: the line below says between which two products it will stand.",
           "Enter or Move: the row leaves, a grey line in its place says where it went, and the next number has the focus, ready for the next one.",
-          "Show jumps to the row in its new place. Undo brings it back.",
+          "Show clears the search and jumps to the row in its new place; the grey line with Undo goes along and stands under it. Undo brings the row back.",
           "For several: tick them, type one number for the first, press Move. They stay together, in the order they had."
         ],
         "behaviour": [
@@ -990,7 +1006,8 @@
           "Numbers from 1 to the length of the list. Others are refused under the row: \"Type a number from 1 to 148\"",
           "With several and too high a number for all, they go to the end",
           "In search results the numbers are still those of the whole list",
-          "The grey line stays until the next move or search"
+          "The grey line stays until the next move or search",
+          "A search starts at the top of its results, also when the list was scrolled"
         ],
         "states": [
           "Typing: the row is tinted, with its new neighbours",
@@ -1105,7 +1122,8 @@
           "Because the carried rows are out of the list, each gap shows exactly the result",
           "The row at the top of the screen stays there when the list shrinks",
           "\"Go to\" jumps to the next match and marks it. It never filters: a gap needs its real neighbours",
-          "Undo stays 10 seconds and brings the ticks back"
+          "Undo stays 10 seconds and brings the ticks back",
+          "A double press on a gap places once and does not tick the row that is then under the pointer"
         ],
         "states": [
           "Ticking, nothing ticked yet: \"Tick the products to move\"",
@@ -1117,7 +1135,8 @@
           "Space: ticks",
           "Enter on Move: placing starts, focus on the first gap in view",
           "Up, Down: next gap; Page Up, Page Down: ten gaps; Home, End: top and bottom",
-          "Enter: places; Escape: cancels"
+          "Enter: places; Escape: cancels",
+          "Ctrl+Z or Command+Z: the same as Undo, also after the message has gone"
         ],
         "phone": "The same two steps and no holding, which makes it steadier than dragging. Gaps are 44 px. The bar stays on top with To top, To bottom and Cancel over the full width.",
         "a11y": [

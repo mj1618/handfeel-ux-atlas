@@ -4,12 +4,12 @@
 One case fills the screen with its proof and three answers. Then the next one comes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Ten to a hundred decisions of the same kind: refunds, photos, applications, flagged payments.
 - Avoid when: Cases must be compared with each other, or each one takes half an hour.
 - Gains: One press or one key for each decision; The proof is beside the question; Nothing hard can be left out by accident
-- Costs: No overview, so nobody sees that number nine is urgent; Speed invites careless answers; Needs a good way back to earlier answers
+- Costs: No overview: due times show one case at a time; Speed invites careless answers; An answer can be changed later, not taken back to open
 - Seen in: Zendesk, Stripe, Langfuse
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/one-at-a-time.html (add `?state=back`, `?state=interrupted`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/one-at-a-time-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Top line: name of the pile, progress bar, "2 of 12", Stop for now
-2. Your last answers: up to five names, each with its answer
+2. Answered: up to five names, newest first, each with its answer. Then Skipped, with the ones put to the end
 3. Left: the proof as large as possible, here the photo the customer sent
 4. Right: the question with name and amount, what the customer wrote, and four checks against the rules
 5. Bottom bar that never moves: Skip for now at the left, then Decline, Ask first and Refund, each with its key
@@ -27,16 +27,17 @@ Rebuild it with the product's own components. Not tested yet.
 1. Look at the photo, read the checks that did not pass
 2. Press Refund, or A. The next case is there at once
 3. Decline and Ask first open three ready reasons. Choosing one is the answer
-4. Skip puts the case at the end of the pile
-5. Press a name in "Your last answers" to look again and change it
+4. Skip puts the case at the end of the pile and its name in the top line
+5. Press a name in the top line to look again and change the answer, or to take a skipped one now
 6. After the last one, look over all answers and send them together
 
 ## Behaviour
 
 - Most urgent first. Skipped cases come back at the end, in the order they were skipped
 - Nothing is sent until the end, or until the person stops and sends what is done
-- Buttons keep their place and width, whatever the case. Skip becomes invisible while looking back, but its space stays
+- Buttons keep their place and width, whatever the case. Skip becomes invisible while looking back and on the last open case, but its space stays
 - A second press within 500 ms is ignored
+- A double press on Decline or Ask first leaves the reasons open
 - Stopping keeps every answer. Coming back starts at the next case
 - A check that did not pass is bold with a warning icon and says the number: "Bought 43 days ago"
 - A missing photo is shown as missing, never as an empty space
@@ -98,3 +99,12 @@ One column: photo, question, checks. The three answers sit at the bottom under t
 - Alternative to [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
 - Alternative to [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - Alternative to [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+
+## Tested by agents, not by people
+
+- Feel: The fastest of the seven. Look, press, and the next one is there with the buttons in the same place.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5 of 7
+- Easy: One press or one key per case; The check that did not pass is bold with a warning; A name in the top line opens an earlier case again
+- Hard: Taking back an answer means choosing another one, three presses for a no; Stopping names only the next case, so nobody sees what else is due
+- Still open: An answer can be changed but not put back to open; Skip sends a case to the end of the pile, not to a day
+- Verdict: ship

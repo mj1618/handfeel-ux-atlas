@@ -15,7 +15,7 @@
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
   .is-late { color: var(--bad); font-weight: var(--fw-medium); }
   .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 124px minmax(0, 1fr); } }
 
 /* This option */
   .day { max-width: 880px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
@@ -124,7 +124,7 @@ document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.cl
 
 /* ---- This option ---- */
 /* What goes late before you are back is above the line. The rest can wait, and says until when. */
-let back = '2026-12-29T09:00', start = 10 * 60 + 25, open = null, quiet = 0; const END = 17 * 60, said = new Map(), sel = $('#back');
+let back = '2026-12-29T09:00', start = 10 * 60 + 25, open = null, quiet = 0; const END = 17 * 60, said = new Map(), drafts = new Map(), sel = $('#back');
 const hm = (m) => clock(`xxxxxxxxxxx${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
 const round5 = (m) => Math.max(5, Math.round(m / 5) * 5), backDay = () => sel.selectedOptions[0].textContent.split(',')[0].replace('Tomorrow', 'tomorrow');
 const must = (x) => x.due <= back;
@@ -134,7 +134,7 @@ function draw() {
   $('#head').textContent = !todo.length ? 'You can stop now' : over ? `${rest} of these ${todo.length} will not fit today` : `Do these ${todo.length === 1 ? 'one' : todo.length}, then you can stop`;
   $('#sub').textContent = !todo.length ? `Nothing goes late before you are back ${backDay() === 'tomorrow' ? '' : 'on '}${backDay()}.` : over ? `They take about ${span(round5(mins))}. You have ${span(room)} until 5:00 pm.` : `About ${span(round5(mins))}, so done by ${hm(Math.ceil((start + mins) / 5) * 5)}. ${left.length - todo.length} more can wait.`;
   const row = (x) => { if (said.has(x.id)) return `<li class="row" data-id="${x.id}"><div class="said">${icon('check')}<span>${esc(said.get(x.id))}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo>Undo</button></div></li>`; const is = open === x.id;
-    return `<li class="row ${is ? 'is-open' : ''}" data-id="${x.id}"><div class="row__line">${icon(KINDS[x.kind][1])}<span class="row__text"><button class="row__open" aria-expanded="${is}">${esc(x.title)}</button><small>${esc(x.why)}</small></span><span class="row__by"><b class="${isLate(x) ? 'is-late' : ''}">${by(x)}</b>about ${x.mins} min</span>${icon('chevron-right', 'sm').replace('class="', 'class="turn ')}</div>${is ? `<div class="row__body">${factsHtml(x)}${x.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(REPLY[x.who] ?? '')}</textarea></div>` : ''}<div class="ui-row">${ANSWERS[x.kind](x).map(([n], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(n)}</button>`).join('')}</div></div>` : ''}</li>`; };
+    return `<li class="row ${is ? 'is-open' : ''}" data-id="${x.id}"><div class="row__line">${icon(KINDS[x.kind][1])}<span class="row__text"><button class="row__open" aria-expanded="${is}">${esc(x.title)}</button><small>${esc(x.why)}</small></span><span class="row__by"><b class="${isLate(x) ? 'is-late' : ''}">${by(x)}</b>about ${x.mins} min</span>${icon('chevron-right', 'sm').replace('class="', 'class="turn ')}</div>${is ? `<div class="row__body">${factsHtml(x)}${x.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(drafts.get(x.id) ?? REPLY[x.who] ?? '')}</textarea></div>` : ''}<div class="ui-row">${ANSWERS[x.kind](x).map(([n], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(n)}</button>`).join('')}</div></div>` : ''}</li>`; };
   const cut = over && last ? above.indexOf(last) + 1 : above.length, list = (items, cls = '') => (items.length ? `<ul class="rows ${cls}">${items.map(row).join('')}</ul>` : '');
   $('#list').innerHTML = list(above.slice(0, cut)) + (over ? `<p class="line is-end"><b>Your day ends here, 5:00 pm</b><span>The next ${rest} go late before you are back. Malik works tomorrow and has 2 hours free.</span><button class="ui-btn" id="hand">Give these ${rest} to Malik</button></p>${list(above.slice(cut))}` : '')
     + `<p class="line ${todo.length ? '' : 'is-reached'}" id="line" tabindex="-1"><b>${todo.length ? 'You can stop here' : 'You can stop now'}</b><span>${next ? `The next one goes late on ${dayText(next.due).replace('Tomorrow', 'Tue 29 Dec')} at ${clock(next.due)}.` : 'Nothing else is waiting.'}</span></p>` + list(below, 'below');
@@ -146,10 +146,11 @@ $('#list').addEventListener('click', (e) => {
   if (!x) return;
   if (e.target.closest('[data-undo]')) { said.delete(x.id); start -= e.target.closest('.row') && spent.has(x.id) ? x.mins : 0; spent.delete(x.id); draw(); focusRow(rowEl(x.id), keys); return; }
   if (a) { said.set(x.id, ANSWERS[x.kind](x)[a.dataset.answer][1]); spent.add(x.id); start += x.mins; open = null; quiet = Date.now() + 450; draw(); const l = $$('.row'), next = l.slice(l.findIndex((r) => r.dataset.id === x.id) + 1).find((r) => $('.row__open', r)); if (!ITEMS.some((i) => must(i) && !said.has(i.id))) { ui.say('You can stop now'); $('#line').focus({ preventScroll: false, focusVisible: false }); } else focusRow(next, keys); return; }
-  if (e.target.closest('.row__line')) { open = open === x.id ? null : x.id; draw(); focusRow(rowEl(x.id), keys); }
+  if (e.target.closest('.row__line')) { const top = el.getBoundingClientRect().top; open = open === x.id ? null : x.id; quiet = Date.now() + 350; draw(); scrollBy(0, rowEl(x.id).getBoundingClientRect().top - top); focusRow(rowEl(x.id), keys); }      // closing the row above must not push this one away from the pointer
 });
 const spent = new Set();
 $('#list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const id = open; open = null; draw(); focusRow(rowEl(id), true); } if (!e.target.matches('.row__open, [data-undo]') || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const s = $$('.row__open, [data-undo]'); s[s.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); });
+$('#list').addEventListener('input', (e) => { if (e.target.id === 're') drafts.set(open, e.target.value); });      // a half-written answer stays when the row closes
 sel.onchange = () => { back = sel.value; open = null; draw(); };
 if (ui.state === 'long-weekend' || ui.state === 'too-much') { sel.value = back = '2027-01-04T09:00'; }
 if (ui.state === 'too-much') start = 15 * 60 + 40;

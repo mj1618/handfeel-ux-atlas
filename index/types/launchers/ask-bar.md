@@ -9,18 +9,18 @@ Rebuild it with the product's own components.
 - Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes.
 - Avoid when: One record and one action: a button is faster. Also when a wrong guess cannot be undone or checked at a glance.
 - Gains: Replaces filters, ticks and a bulk menu with one sentence; Shows clashes and consequences before anything happens; Works with dictation
-- Costs: Its limits cannot be seen, so people try things it cannot do; Needs a language model, checks and real undo; Asks for a confirmation even for one small thing; Reading a proposal takes longer than pressing a known button
+- Costs: Its limits cannot be seen, so people try things it cannot do; Needs a language model, checks and real undo; Every change needs reading and a confirmation, even one small thing
 - Seen in: Shopify Sidekick
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html (add `?state=unsure`, `?state=not-allowed`, `?state=lost`, `?state=done`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar-phone.jpg)
 
 ## Anatomy
 
-1. Large field at the top of the page it can change
-2. Three examples that really work, under the field
+1. Large field at the top of every page, above the page title
+2. Three examples that really work, under the field, on the page it changes most
 3. Proposal: one sentence with the understood parts as menus, a line per record with a tick, old and new value, and what will be sent to whom
 4. Buttons: "Move 7 appointments" and "Edit request"
-5. The page underneath, with the change drawn into it: dashed where something leaves, tinted where it arrives
+5. The page underneath. On the calendar the change is drawn into it: dashed where something leaves, tinted where it arrives
 
 ## Flow
 
@@ -34,6 +34,9 @@ Rebuild it with the product's own components.
 - Nothing is saved or sent before the button is pressed. A second Enter within half a second does not press it
 - If two people fit, it asks which one and shows what tells them apart. If nobody has the name, it offers a close one and carries on with the same request. It never picks silently
 - A question such as "when is Ondine next in" opens the record. It never proposes a change
+- Asking to see something never proposes to send something: "show me the bill Ondine still owes" opens the invoice, and only "remind" or "email" prepares a message
+- A reason is enough: "Anneliese cannot come today" proposes the next open day, which can be changed in its menu. "Theo has just come in" proposes to check him in
+- It stays in place on every page it opens, so the next request can follow. Going to another page drops an open proposal
 - If a time is taken it proposes the next free one and marks the row. A closed day, and today, cannot be chosen as the new day and say why
 - Messages wait until 5:00 pm, so Undo can also take them back
 - What it may not do, it refuses with the reason and who can
@@ -93,9 +96,9 @@ The same order in one column. The two buttons share the width, days are listed o
 
 ## Tested by agents, not by people
 
-- Feel: The only one that moved a whole day, and it showed every clash first. For one small thing it feels like a detour.
-- Reached 12 of 13 goals, 3.6 presses on average, ease 5.5 of 7
-- Easy: Seven appointments moved in four presses, with Undo; The page underneath shows the change before it happens; A misunderstood sentence can be typed over at once
+- Feel: The only one that moved a whole day, and it showed every clash first. For one small thing the confirmation feels like a detour.
+- Reached 12 of 12 goals, 3.5 presses on average, ease 6.3 of 7
+- Easy: Whole sentences in everyday words were enough, with a reason in place of a command; The page underneath shows the change before it happens; It is there on every page, so requests can follow each other
 - Hard: Nothing shows in advance which sentences work; Every change needs reading and a confirmation
 - Still open: The demo follows rules, not a language model. How well a real one understands was not tested
 - Verdict: ship-with-caveats

@@ -4,11 +4,11 @@
 Products, delivery day, address and card are on one page. No basket, one Pay button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small sellers with one to about six products: a roaster, a book, tickets for one event, a seasonal sale.
 - Avoid when: The range is larger, or people compare and come back later.
-- Gains: Fewest steps: choose and pay; The total is in view from the first press; Simple to build and to link to from a message
+- Gains: Fewest steps to a paid order for a new customer: choose and pay; The total is in view from the first press; Simple to build and to link to from a message
 - Costs: The form can put off people who only want to look; No room for more than a few products; Nothing is kept for later unless you build it
 - Seen in: WooCommerce One Page Checkout
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/one-page-shop-with-checkout.html (add `?state=empty`, `?state=errors`, `?state=paid`)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. When should it arrive: two dates with prices
 5. Where to: email, name, address, suburb, postcode
 6. How do you pay: saved card or another card
-7. At the right, always in view: lines, step to free delivery, delivery, total, Pay with the amount
+7. At the right, always in view: lines, step to free delivery, delivery with the day, total, the address and card it will use, Pay with the amount
 
 ## Flow
 
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Each product is one line; changing its size changes that line and keeps the amount
 - Only the order at the right is drawn again; the form is left alone, so nothing typed is lost
+- The address and the card are repeated next to Pay and change while somebody types, because the form itself may be out of view
 - Address and card come from last time on this device
 - Reaching $60 makes standard delivery free, in the date list and in the total together
 - Pay with nothing chosen goes to step 1 and says "Choose at least one coffee first"
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column in the order of the steps, then the order. A bar at the bottom always shows total, number of bags, day and Pay.
+One column in the order of the steps, then the order. A bar at the bottom always shows total, number of bags and day. Its button says "Review order" and scrolls to the order with address and card; only while that is in view it says "Pay $65.00" and pays.
 
 ## Accessibility
 
@@ -71,6 +72,7 @@ One column in the order of the steps, then the order. A bar at the bottom always
 - Headings are short questions: "Where to?"
 - Pay button with the amount
 - "Paid securely. Refund within 30 days if you do not like it."
+- Phone bar: "Review order", then "Pay $65.00"
 
 ## The same job elsewhere
 
@@ -85,3 +87,11 @@ One column in the order of the steps, then the order. A bar at the bottom always
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Menu with sticky categories](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way to a paid order. Everything is on the table, and the total never leaves the screen.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.6 of 7
+- Easy: Total, day, address and card stand beside the Pay button; Two presses from choosing to paid; A wrong field gets the focus and says how to put it right
+- Hard: The form makes the page long on a phone; Nothing for somebody who wants more than these four
+- Verdict: ship

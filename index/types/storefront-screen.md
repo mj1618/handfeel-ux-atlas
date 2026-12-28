@@ -3,18 +3,18 @@
 
 Let someone find what they want in a shop, order it and pay.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: ecommerce page, online shop page, shop page, store template, product page template, shop layout, ordering page, order form page, buying flow, shopping page, storefront template.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you sell more than about ten things and people choose by looking: **Product listing with cart drawer** (`product-listing-with-cart-drawer`). Filters make the list short, and adding never leaves it.
+- If you sell more than about ten things and people choose by looking: **Product listing with cart drawer** (`product-listing-with-cart-drawer`). Filters and search make the list short, and adding never leaves it.
 - If people need reasons before they buy, or arrive from search or an advert: **Product detail page** (`product-detail-page`). It answers every question on one page and keeps the button in reach. Most shops need this and the listing.
-- If you sell one to about six things: **One-page shop with checkout** (`one-page-shop-with-checkout`). A basket and a separate checkout only add steps.
-- If the same customers order nearly the same things every week: **Reorder home page** (`reorder-home-page`). The order is already filled in. They change two numbers and send it.
+- If you sell one to about six things: **One-page shop with checkout** (`one-page-shop-with-checkout`). Choose and pay: two presses on a wide screen, three on a phone. A basket would only add steps.
+- If the same customers order nearly the same things every week: **Reorder home page** (`reorder-home-page`). The order is already filled in, with day and total. What is sold out gets one press to replace.
 - If you sell a set for a fixed price and people choose what goes in: **Build your own box** (`build-your-own-box`). Empty places show how many are left, and the price does not move.
-- If people arrive with a written list of things they know: **Shopping list to basket** (`shopping-list-to-basket`). One paste replaces ten searches.
+- If people arrive with a written list of things they know: **Shopping list to basket** (`shopping-list-to-basket`). One paste replaces ten searches, and doubts are asked about.
 
 ## Compare
 
@@ -22,41 +22,41 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Product listing with cart drawer | Product grid and filters | 10 to thousands | Add, checkout, pay | Good: they browse | Two columns, filters in a sheet | Medium |
 | Product detail page | One product, pictures and price | Any, one at a time | Add, checkout, pay | Best: every question answered | Long page, buy bar stays | High: needs real content |
-| One-page shop with checkout | Products, address and payment together | 1 to about 6 | Add, pay | Good: nothing hidden | Long form, Pay bar stays | Low |
+| One-page shop with checkout | Products, address and payment together | 1 to about 6 | Add, pay | Good: nothing hidden | Long form, bar reviews then pays | Low |
 | Reorder home page | Last order, filled in | Any, bought again | Place order | Poor: nothing to repeat | Rows with steppers, order bar | High: history and trade prices |
-| Build your own box | Empty box and choices | 6 to about 40 alike | Fill, add, checkout, pay | Good: price known first | Box on top, status bar | Medium |
-| Shopping list to basket | An empty text field | 50 to thousands | Paste, find, add, checkout, pay | Fair: must know the names | List folds away after finding | High: matching words |
+| Build your own box | Box to fill, and choices | 6 to about 40 alike | Fill, add, checkout, pay | Good: price known first | Box on top, status bar | Medium |
+| Shopping list to basket | An empty text field | 50 to thousands | Paste, find, add, checkout, pay | Fair: must know what they want | List folds away after finding | High: matching words |
 
 ## Options
 
 ### 1. Product listing with cart drawer (`product-listing-with-cart-drawer`)
 
-Filter a grid of products. Add one, and the basket slides in with the total. Best for: Shops with a range that people choose from by eye and by a few facts: food, home, clothes, gifts. Avoid when: You sell fewer than about ten things, or each one needs a page of explaining before anybody buys.
+Filter a grid of products. Add one, and the basket slides in with the total. Best for: Shops with a range that people choose from by eye and by a few facts: food, home, clothes, gifts. Avoid when: You sell fewer than about ten things, or each one needs a page of explaining before anybody buys. In the test: Fast and familiar. Four filters or one word leave a handful of products, and the basket answers at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-listing-with-cart-drawer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/product-listing-with-cart-drawer.html)
 
 ### 2. Product detail page (`product-detail-page`)
 
-One product in full: pictures and choices first, then every question answered in order. Best for: Goods that need explaining, higher prices, and visitors who come straight from a search or an advert. Avoid when: People buy the same refill again and again. Then a list with a button on each row is quicker.
+One product in full: pictures and choices first, then every question answered in order. Best for: Goods that need explaining, higher prices, and visitors who come straight from a search or an advert. Avoid when: People buy the same refill again and again. Then a list with a button on each row is quicker. In the test: Calm and convincing. It says who should not buy it, and the button is never more than a thumb away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-detail-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/product-detail-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/product-detail-page.html)
 
 ### 3. One-page shop with checkout (`one-page-shop-with-checkout`)
 
-Products, delivery day, address and card are on one page. No basket, one Pay button. Best for: Small sellers with one to about six products: a roaster, a book, tickets for one event, a seasonal sale. Avoid when: The range is larger, or people compare and come back later.
+Products, delivery day, address and card are on one page. No basket, one Pay button. Best for: Small sellers with one to about six products: a roaster, a book, tickets for one event, a seasonal sale. Avoid when: The range is larger, or people compare and come back later. In the test: The shortest way to a paid order. Everything is on the table, and the total never leaves the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/one-page-shop-with-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/one-page-shop-with-checkout.html)
 
 ### 4. Reorder home page (`reorder-home-page`)
 
-The shop opens with your last order filled in. Change the numbers and send it. Best for: Cafes, offices, clinics and households that order nearly the same things every week or month. Avoid when: First visits, gifts and anything bought once.
+The shop opens with your last order filled in. Change the numbers and send it. Best for: Cafes, offices, clinics and households that order nearly the same things every week or month. Avoid when: First visits, gifts and anything bought once. In the test: Like handing over a list that somebody already filled in. The one problem on it has its answer beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/reorder-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/reorder-home-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/reorder-home-page.html)
 
 ### 5. Build your own box (`build-your-own-box`)
 
-Choose a box size and fill its places. The price is fixed from the start. Best for: Sets of similar things at one price: tasting boxes, gift hampers, meal kits, mixed cases, subscriptions. Avoid when: Prices differ a lot between the things inside, or most people want one of them only.
+Choose a box size and fill its places. The price is fixed from the start. Best for: Sets of similar things at one price: tasting boxes, gift hampers, meal kits, mixed cases, subscriptions. Avoid when: Prices differ a lot between the things inside, or most people want one of them only. In the test: Playful without being slow. The empty places do the counting, and the last ones can be filled for you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/build-your-own-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/build-your-own-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/build-your-own-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/build-your-own-box.html)
 
 ### 6. Shopping list to basket (`shopping-list-to-basket`)
 
-Paste a list in your own words. Each line becomes a product; correct what is wrong. Best for: Groceries, office supplies and hardware: ten or more things that people already have on a list. Avoid when: People come to look around, or product names mean nothing to them.
+Paste a list in your own words. Each line becomes a product; correct what is wrong. Best for: Groceries, office supplies and hardware: ten or more things that people already have on a list. Avoid when: People come to look around, or product names mean nothing to them. In the test: Writing first and checking after feels natural. It asks when it is not sure and shows what it could not find.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/shopping-list-to-basket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/shopping-list-to-basket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/shopping-list-to-basket.html)
 
 ## Pitfalls
@@ -70,6 +70,35 @@ Paste a list in your own words. Each line becomes a product; correct what is wro
 - A basket that opens over the page after every change of quantity. Open it for a new product only.
 - Leaving somebody after payment with "Thank you". Say what comes, on which day, and where the receipt went.
 - Reordering that quietly drops what is sold out, or quietly charges a new price.
+- A Pay button that stays in view while address and card are far down the page. Repeat both next to it, or let it lead there first.
+- A list that adds everything again when the button is pressed a second time. Mark what is already in the basket.
+
+## Test results
+
+agent-driven browser session, same goals on every option. The numbers are for the final version, after the fixes below; the way was already known by then. Typing is not counted as a press, scrolling neither. Address and saved card are filled in, as for a returning customer., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A shop with more than about ten products, where people look around: **Product listing with cart drawer**. The only page where a new visitor could find a product by taste, by property and by word. Total and arrival day were there after the first add.
+- Best for One product that has to convince, or visitors from search and adverts: **Product detail page**. Three presses from landing to paid, and the best answer to "is it bitter?". It cannot serve somebody who wants something else: the goal without caffeine was not reached.
+- Best for One to about six products: **One-page shop with checkout**. Two presses to a paid order on a wide screen, three on a phone, with total and day in view from the start.
+- Best for Customers who buy the same things again: **Reorder home page**. Total and day without a press, and the sold-out product replaced in one. The amount of the old product was kept.
+- Best for A set at a fixed price that people put together: **Build your own box**. The missing places were clear at a glance and one press filled them. For a single thing it was the slowest, with six presses and six bags.
+- Best for People who arrive with a list of many things: **Shopping list to basket**. Six items found and added in one press. For one thing it took six presses, as many as the box.
+
+Goals:
+1. Get something mild that is not bitter, and see it through until it is settled
+2. Have two of one thing instead of one, then get rid of it, then bring it back
+3. Get something that will not keep me awake at night
+4. What will I hand over in the end, to my door, and which day does it come?
+5. Hard: the African one with the berry taste has run out. When is it back, and what comes close?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Product listing with cart drawer | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 3.4 | 5/5 | 5.8 | 0 |
+| Product detail page | 4/5 | 2.2 | 4/5 | 5.4 | 4/5 | 2.2 | 4/5 | 5.2 | 2 |
+| One-page shop with checkout | 4/5 | 1.4 | 4/5 | 5.8 | 4/5 | 1.6 | 4/5 | 5.4 | 0 |
+| Reorder home page | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
+| Build your own box | 5/5 | 2.8 | 5/5 | 4.8 | 5/5 | 2.8 | 5/5 | 4.6 | 0 |
+| Shopping list to basket | 5/5 | 3 | 5/5 | 5.8 | 5/5 | 3 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

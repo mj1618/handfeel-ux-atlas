@@ -4,12 +4,12 @@
 Write what should happen in your own words, then answer questions about the drafted steps.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with many kinds of steps, and people who know the result they want but not what the steps are called.
-- Avoid when: The usual cases fit ten templates, or nobody would read the draft before turning it on.
+- Avoid when: The usual cases fit ten templates, or nobody would read the draft before turning it on. Take rule-builders/describe-in-words when the result is one rule with conditions; this one when it is several steps over time, such as wait, then send.
 - Gains: No need to know the names of steps; Changes are asked for in words too: wait 3 days instead; Vague words come back as a question, not as a silent guess
-- Costs: Needs a model, and can be wrong with confidence; A small change is quicker by hand than by sentence; It has to be read closely, which people skip
+- Costs: Needs a model, and can be wrong with confidence; What is not understood has to be said another way; It has to be read closely, which people skip
 - Seen in: Jira, Zapier, Shopify Flow
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/describe-and-check.html (add `?state=changed`, `?state=left-out`, `?state=empty`, `?state=drafting`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/describe-and-check-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. A step: icon, what it does, one detail, Change
 5. A question inside the step it belongs to, with the possible answers as buttons
 6. What cannot be done: a dashed box with the person’s own words, the reason, and Fine
-7. Top right: Open as steps, Turn on
+7. Top right: Open as steps, Turn on. While it is on: Turn off, and Publish changes after a change
 
 ## Flow
 
@@ -39,11 +39,13 @@ Rebuild it with the product's own components. Not tested yet.
 - A vague word is asked about when it decides who gets something. A missing number is filled in and said to be a guess: You gave no time, so 2 days is a guess
 - What was not understood stays visible until the person says it is fine to leave it out
 - A change in words touches only the steps it names. The others stay as they are, also what was edited by hand
-- A change that is not understood changes nothing and says how to put it
+- A change that is not understood changes nothing, says how to put it, and leaves the text selected in the box
 - Turn on stops at the first open question
-- Nothing runs until it is turned on, and then only for new cases
+- Nothing runs until it is turned on, and then only for new cases. A later change is a draft until Publish changes
 - The sentence is saved with the automation, so the next person sees what was meant
-- No answer from the model after 10 seconds: the text stays, and the step builder is offered
+- Not in the demo, no answer from the model after 10 seconds: the text stays, and the step builder is offered
+- Exceptions are understood too: do not chase people who already buy from us. They appear in the words of the step and as a setting in it
+- Start again is there only while it is off
 
 ## States
 
@@ -53,14 +55,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Changed: outline and old value
 - Partly not possible: left out, with the reason
 - A setting open for editing
-- On
+- On, and on with changes that are not live yet
 
 ## Keyboard
 
 - Cmd or Ctrl + Enter: draft the steps
 - Enter in Ask for a change: send, Shift + Enter for a new line
 - After drafting, the focus is on the heading with the number of steps
-- Answering a question moves the focus to the next open one, then to Turn on
+- Answering a question moves the focus to the next open one, after the last to Change of that step
 
 ## On a phone
 
@@ -92,3 +94,12 @@ The steps come first, with what was asked and Ask for a change below them. Answe
 - [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md): Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+
+## Tested by agents, not by people
+
+- Feel: Quick when it understands you, and it shows what it understood. You still have to read the steps, because the words decide.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: Asking for an exception without knowing how a check is built; Seeing which step a sentence changed
+- Hard: Knowing beforehand which sentences are understood
+- Still open: The demo understands prepared kinds of sentence, not free language. How often a real model is right was not tested
+- Verdict: ship-with-caveats

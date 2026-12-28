@@ -31,7 +31,7 @@
   .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
   .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
   @media (max-width: 860px) {
-    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 44px; height: 44px; border-radius: 22px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 0; }
     .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
     .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
   }
@@ -43,7 +43,8 @@
   .cam { position: relative; margin-top: 12px; border-radius: 12px; overflow: hidden; background: var(--strong); color: var(--on-strong); } .cam svg.letter { display: block; width: 100%; height: 230px; } .cam__bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; }
   .shot { display: flex; align-items: center; gap: 12px; } .shot svg { flex: none; width: 44px; height: 56px; border: 1px solid var(--line-press); border-radius: 4px; background: var(--surface); }
   .tell { margin: 0; padding: 0; border: 0; min-width: 0; } .tell .ui-choice { min-height: 40px; } .tell h3 { margin-bottom: 6px; } .tell__no { margin: 6px 0 0 !important; }
-  @media (max-width: 640px) { .ways form { flex-basis: 100%; } .ways .or { flex: 1 1 100%; text-align: center; } .ways > .ui-btn { flex: 1 1 100%; min-height: 48px; } }
+  @media (max-width: 640px) { .tell .ui-choice { min-height: 44px; } .ways form { flex-basis: 100%; } .ways .or { flex: 1 1 100%; text-align: center; } .ways > .ui-btn { flex: 1 1 100%; min-height: 48px; } }
+  .no a, .no button { white-space: nowrap; } .no + .how { margin-top: 8px !important; } .how { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .how[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@
         <article class="row"><h3>Your referral</h3><div id="ref"></div></article>
         <article class="row"><fieldset class="tell"><legend class="ui-sr">If Priya is running late, tell me by</legend><h3 aria-hidden="true">If Priya is running late, tell me by</h3>
           <label class="ui-choice"><input class="ui-radio" type="radio" name="tell" value="email"><span>Email to jo.albright@mail.example</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="tell" value="text"><span>Text message to 04•• ••• 118</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="tell" value="browser"><span>Notification in this browser</span></label>
-          <p class="ui-small ui-muted tell__no" id="tell-n" role="status"></p></fieldset></article>
+          <div class="ui-small ui-muted tell__no" id="tell-n" role="status"></div></fieldset></article>
       </div></section>
     </div>
   </div>
@@ -88,7 +89,10 @@
           <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
         by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
         this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
-        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+        // It opens where somebody has just pressed. Like real browsers, it takes no answer in the first half second, so a double press decides nothing
+        const at = performance.now(), fresh = () => performance.now() - at < 500;
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !fresh() && this.open) this.open.done(b.dataset.a); });
+        const hold = (e) => { if (fresh()) e.preventDefault(); else document.removeEventListener('mousedown', hold, true); }; document.addEventListener('mousedown', hold, true);
       });
     },
     close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
@@ -116,6 +120,7 @@
   const NOTE = 'The browser around this page is drawn. Your real browser is not asked for anything.', ASKED = 'The question is a drawing of the browser’s own. Your real browser is not asked.';
   // place, postcode, minutes, how, leave by
   const PLACES = [['Carlton', '3053', 12, 'Route 86 from Nicholson Street', '2:10 pm'], ['Melbourne', '3000', 18, 'Route 86 from Bourke Street', '2:05 pm'], ['Brunswick', '3056', 24, 'Route 11, then a short walk', '2:00 pm'], ['Richmond', '3121', 26, 'Route 78, then Route 86', '1:55 pm'], ['Footscray', '3011', 41, 'Train to Parliament, then Route 86', '1:40 pm'], ['Fitzroy', '3065', 6, 'On foot', '2:20 pm']];
+  const back = (id, text, what) => `<p class="ui-small ui-muted no">${text} <button type="button" class="ui-link" data-ui-toggle="how-${id}" aria-expanded="false">How to allow it</button></p><p class="how" id="how-${id}" hidden>${howTo(what)}</p>`;
   let run = 0, tell = 'email', ref = 'none';
   const trip = by('trip-a');
   function answer(html, bad) { trip.hidden = !html; trip.innerHTML = html; by('from').toggleAttribute('aria-invalid', !!bad); if (bad) by('from').setAttribute('aria-invalid', 'true'); }
@@ -126,7 +131,7 @@
     ui.say(`${p[2]} minutes. Leave by ${p[4]}.`);
   }
   by('trip').addEventListener('submit', (e) => { e.preventDefault(); show(by('from').value); });
-  function noPlace() { by('here').hidden = by('or').hidden = true; answer('<p class="ui-small ui-muted">Your browser blocks location for this site. Typing gives the same answer.</p>'); }
+  function noPlace() { by('here').hidden = by('or').hidden = true; answer(back('place', 'Your browser blocks location for this site. Typing gives the same answer.', 'location')); }
   const far = () => { ui.write(by('from'), 'Sydney'); answer(`<p class="ui-error">${icon('alert', 'sm')}<span>Your browser says you are in Sydney, 880 km away. A work network or VPN can cause this. Type where you start.</span></p>`, true); };
   by('here').addEventListener('click', async () => {
     const mine = run, b = by('here'); scene(web.perm.location === 'ask' ? ASKED : NOTE); const a = await web.ask(['location']); if (mine !== run) return; scene(NOTE);
@@ -134,7 +139,7 @@
     b.classList.add('ui-btn--spin'); b.setAttribute('aria-busy', 'true'); b.focus(); await wait(900); b.removeAttribute('aria-busy'); b.classList.remove('ui-btn--spin'); if (mine !== run) return; if (ui.state === 'wrong-place') { far(); return; } ui.write(by('from'), 'Melbourne'); show('Melbourne', true);
   });
   function drawRef(focus) {
-    const no = web.perm.camera === 'blocked', two = `<div class="ways"><label class="ui-btn ui-btn--lg pick">${icon('upload')}Choose a file<input type="file" accept="image/*,.pdf" aria-label="Choose a file"></label>${no ? '' : `<span class="or">or</span><button class="ui-btn ui-btn--lg" data-r="photo">${icon('camera' in ui.icons ? 'camera' : 'image')}Take a photo</button>`}<span class="or">or bring it with you</span></div>${no ? '<p class="ui-small ui-muted" style="margin-top:8px">Your browser blocks the camera for this site. A photo from your phone works as a file.</p>' : ''}`;
+    const no = web.perm.camera === 'blocked', two = `<div class="ways"><label class="ui-btn ui-btn--lg pick">${icon('upload')}Choose a file<input type="file" accept="image/*,.pdf" aria-label="Choose a file"></label>${no ? '' : `<span class="or">or</span><button class="ui-btn ui-btn--lg" data-r="photo">${icon('camera' in ui.icons ? 'camera' : 'image')}Take a photo</button>`}<span class="or">or bring it with you</span></div>${no ? `<div style="margin-top:8px">${back('camera', 'Your browser blocks the camera for this site. A photo you already have works as a file.', 'the camera')}</div>` : ''}`;
     by('ref').innerHTML = ref === 'camera' ? `<div class="cam" style="margin-top:0">${LETTER}<div class="cam__bar"><button class="ui-btn" data-r="none">Close camera</button><button class="ui-btn ui-btn--primary" data-r="snap">Take photo</button></div></div>` : ref === 'none' ? two : `<div class="shot"><svg viewBox="0 0 100 130" aria-hidden="true">${PAPER(0, 0, 100, 130)}</svg><p style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(ref)}</b><br><span class="ui-muted">Priya sees it before you come.</span></p><button class="ui-btn" data-r="none">Remove</button></div>`;
     if (focus) by('ref').querySelector(focus === true ? 'button, input' : focus).focus();
   }
@@ -144,19 +149,19 @@
     if (r === 'photo') { scene(web.perm.camera === 'ask' ? ASKED : NOTE); const a = await web.ask(['camera']); if (mine !== run) return; scene(NOTE); if (a === 'allowed') { ref = 'camera'; drawRef('[data-r="snap"]'); } else if (a === 'blocked') drawRef(true); else b.focus(); }
   });
   by('ref').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) { ref = f.name; drawRef(true); } });
-  const radio = (v) => document.querySelector(`[name="tell"][value="${v}"]`), say = (t) => { by('tell-n').textContent = t; };
+  const radio = (v) => document.querySelector(`[name="tell"][value="${v}"]`), say = (t) => { by('tell-n').textContent = t; }, sayNo = (t) => { by('tell-n').innerHTML = back('tell', t, 'Notifications'); };
   document.querySelector('.tell').addEventListener('change', async (e) => {
     const v = e.target.value, mine = run; if (v !== 'browser') { if (web.open) web.close(); tell = v; say('Saved.'); return; }
     say('Answer your browser’s question first. Until then: ' + (tell === 'text' ? 'text message.' : 'email.')); scene(web.perm.notifications === 'ask' ? ASKED : NOTE); const a = await web.ask(['notifications']); if (mine !== run) return; scene(NOTE);
     if (a === 'allowed') { tell = 'browser'; say('Saved. The first one comes only if something changes.'); radio('browser').focus(); return; }
-    radio(tell).checked = true; radio(tell).focus(); say(`${a === 'blocked' ? 'Your browser blocks notifications for this site.' : 'No answer given.'} We keep using ${tell === 'text' ? 'text messages' : 'email'}.`);
+    radio(tell).checked = true; radio(tell).focus(); (a === 'blocked' ? sayNo : say)(`${a === 'blocked' ? 'Your browser blocks notifications for this site.' : 'No answer given.'} We keep using ${tell === 'text' ? 'text messages' : 'email'}.`);
   });
-  web.changed = (k, v) => { if (web.open) web.close(); if (k === 'location') { if (v === 'blocked') noPlace(); else { by('here').hidden = by('or').hidden = false; answer(''); } } if (k === 'camera' && ref === 'none') drawRef(); if (k === 'camera' && v === 'blocked' && ref === 'camera') { ref = 'none'; drawRef(); } if (k === 'notifications' && v === 'blocked' && tell === 'browser') { tell = 'email'; radio('email').checked = true; say('Your browser blocks notifications now. We use email again.'); } };
+  web.changed = (k, v) => { if (web.open) web.close(); if (k === 'location') { if (v === 'blocked') noPlace(); else { by('here').hidden = by('or').hidden = false; answer(''); } } if (k === 'camera' && ref === 'none') drawRef(); if (k === 'camera' && v === 'blocked' && ref === 'camera') { ref = 'none'; drawRef(); } if (k === 'notifications' && v === 'blocked' && tell === 'browser') { tell = 'email'; radio('email').checked = true; sayNo('Your browser blocks notifications now. We use email again.'); } if (k === 'notifications' && v === 'allowed' && by('how-tell')) say('Allowed again. Choose notifications above to use them.'); };
   function begin(s) {
     run++; const no = s === 'all-blocked' ? 'blocked' : 'ask'; web.start(['location', 'camera', 'notifications'], { location: s === 'from-location' || s === 'wrong-place' ? 'allowed' : no, camera: no, notifications: no }); scene(NOTE);
     by('from').value = ''; by('here').hidden = by('or').hidden = false; answer(''); ref = 'none'; tell = 'email'; radio('email').checked = true; say(''); drawRef();
     if (s === 'typed') { by('from').value = 'Carlton'; show('Carlton'); } if (s === 'from-location') { by('from').value = 'Melbourne'; show('Melbourne', true); } if (s === 'wrong-place') { by('from').value = 'Sydney'; far(); }
-    if (s === 'all-blocked') { noPlace(); say('Your browser blocks notifications for this site. We keep using email.'); }
+    if (s === 'all-blocked') { noPlace(); sayNo('Your browser blocks notifications for this site. We keep using email.'); }
   }
   by('again').addEventListener('click', () => { begin('default'); by('from').focus(); });
   document.addEventListener('ui:state', () => begin(ui.state));

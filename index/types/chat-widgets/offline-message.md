@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - The promise counts from the next opening and knows public holidays: "on Monday 4 January, before noon"
 - Promise a time that is kept nine times out of ten
 - Text, files and email are kept while the window is closed and on other pages
-- Fields are checked when left, and all of them on Send. The focus goes to the first wrong one
+- Fields are checked when left, and all of them on Send. The focus goes to the first wrong one. A message goes as soon as the field is right
 - Send is busy while sending and cannot be pressed twice
 - Closing time during a chat: the chat goes on, and new visitors get the form
 - Files up to 10 MB each
@@ -93,9 +93,9 @@ Almost full screen, one column, with Send fixed at the bottom. The email field b
 
 ## Tested by agents, not by people
 
-- Feel: Honest about being closed: one message, a time for the answer and a receipt, but nothing is decided tonight.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 4.9 of 7
-- Easy: The day and hour of the answer are the first thing in the window; The receipt shows number, email and your own words, and the email can be changed; A double press sends it once
-- Hard: Nobody commits to anything before the morning; At 1280 x 800 the two ready answers start under the fold and need a scroll
+- Feel: Honest about being closed: one message, a time for the answer and a receipt. Nothing is decided tonight.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5.1 of 7
+- Easy: The day and hour of the answer are the first thing in the window; The address is a field, so another one is easy, and the receipt repeats it; A wrong address is refused with the way to write it
+- Hard: A person only looks at it in the morning; At 1280 x 800 the ready answers start under the fold and need a scroll; About is filled in with the open order, which was wrong for the smashed mug and is easy to overlook
 - Still open: In a low window the ready answers at the end of the form are easy to miss
 - Verdict: ship-with-caveats

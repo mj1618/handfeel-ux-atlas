@@ -90,6 +90,7 @@ The same single column. Questions keep the quote above the answer. In the folded
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people
 

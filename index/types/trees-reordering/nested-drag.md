@@ -4,12 +4,12 @@
 Drag up or down to change the order, and right to put a row inside the one above.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shop menus, page trees, outlines, categories and task lists with two or three levels that people arrange themselves
 - Avoid when: There are more than about 60 rows open at once, or items mostly change folder and not order
 - Gains: Order and level in one movement; A whole branch travels with its parent; The line says in words what will happen
-- Costs: Moving sideways must be learned, so say it above the list; Fine movements: hard with a shaky hand, so the menu must do the same; Far moves mean holding while scrolling
+- Costs: Moving sideways must be learned, so say it above the list; Fine movements: hard with a shaky hand. The menu does the same, but one step at a time; Far moves mean holding while scrolling
 - Seen in: Shopify menus, WordPress menus, Notion sidebar
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/nested-drag.html (add `?state=dragging`, `?state=too-deep`, `?state=by-keyboard`, `?state=moved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/nested-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/nested-drag-phone.jpg)
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The level starts at the row's own; every 32 px sideways is one level
+- The level starts at the row's own. The first change of level takes three quarters of a step sideways, each further one a whole step, so a hand that drifts while dragging up or down keeps its level. A step is 32 px, on a phone 28 px although the levels stand 18 px apart
 - A gap allows levels from that of the row below it to one deeper than the row above it. The line stops there
 - A row cannot go into itself: its own branch is no target
 - Dropped on a closed category, it goes to the end of it; into an open one, to the top
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows do not make room while dragging: with levels that would be restless. Only the line moves
 - What cannot be done is off in the menu, with the reason in its label: "Put inside: 3 levels at most"
 - Saved after each move
+- Undo stays 10 seconds in the message. A branch that was opened on the way stays open
 
 ## States
 
@@ -57,10 +58,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Right: inside the row above. Left: out of its parent, after it
 - Escape: back to where it was
 - Enter on the arrow: opens and closes
+- Tab: drops it where it is
+- Ctrl+Z or Command+Z: the same as Undo, also after the message has gone
 
 ## On a phone
 
-18 px per level, so three levels fit. Handle and arrow have targets of 44 px high. The menu opens as a sheet and is the easier way.
+18 px per level, so three levels fit; sideways the finger moves 28 px per level. Handle and arrow have targets of 44 px. The menu opens as a sheet and goes step by step, so another branch takes several visits.
 
 ## Accessibility
 
@@ -90,3 +93,11 @@ Rebuild it with the product's own components. Not tested yet.
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md): Folders inside folders. The arrow opens one; pressing the name chooses it.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
+
+## Tested by agents, not by people
+
+- Feel: Powerful once the label on the line is trusted. It says in words where the row will end up.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
+- Easy: Order and category in one movement; Too deep is refused with the reason
+- Hard: Height and sideways position both count, so it asks for a steadier hand than a flat list; By menu the same change of category takes three visits: take out, move up, put inside
+- Verdict: ship

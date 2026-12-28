@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 2. Enter opens it, or Cmd or Ctrl + K opens its actions
 3. Choose an action with the arrows, with letters, or with its key
 4. If it needs one more choice, such as a new time, that list takes the place of the actions
-5. The action happens, the launcher stays open, the same record stays marked, and a note offers Undo
+5. The action happens, the launcher stays open, the same record stays marked, and a note offers Undo. The words in the field are selected, so the next name is typed over them
 
 ## Behaviour
 
@@ -36,6 +36,7 @@ Rebuild it with the product's own components.
 - Actions are in groups: open and daily ones, changes, then what is risky, in red and last
 - Actions that make no sense now are left out: no Check in for somebody who is not booked
 - Filtering turns the groups into one flat list
+- Actions answer to other words too: "visit" finds Book, "reschedule" finds Move appointment
 - The small field says what it filters: "Find an action", then "Find a time"
 - Keys work with and without the panel. After an action chosen in the panel, the note names the key that does it directly. Not on a phone
 - After an action, a second Enter within half a second is ignored, so a double press does not open the record as well
@@ -46,7 +47,7 @@ Rebuild it with the product's own components.
 - Panel open on the marked record
 - Further list: a back arrow and a title such as "Move today, 11:15 am to"
 - List only: panel closed
-- Nothing found: close names under "Did you mean". With none, the Actions button is switched off
+- Nothing found: the closest things under "Did you mean", also when one word is too much ("book ondine" finds Ondine). With none, the Actions button is switched off
 - No action with that name: said in the panel
 
 ## Keyboard
@@ -94,8 +95,8 @@ The launcher fills the screen. Each row has a dots button and the foot has a lar
 
 ## Tested by agents, not by people
 
-- Feel: Strong once the second Cmd+K is known. The record stays marked after each action, so the next one follows at once.
-- Reached 10 of 10 goals, 3.7 presses on average, ease 6.1 of 7
-- Easy: Acts on a record without leaving the page; Keys are shown beside every action; On a phone the dots on each row make the second layer visible
-- Hard: Without knowing the second shortcut, the Actions button in the foot is the only hint; Choosing a free time with the keys takes many presses
+- Feel: Strong once the second Cmd+K is known. The record stays marked after each action, and the next name is simply typed over the last.
+- Reached 10 of 11 goals, 4.3 presses on average, ease 5.8 of 7
+- Easy: Acts on a record without leaving the page; Only free times are offered, so nothing has to be checked; On a phone the dots on each row make the second layer visible
+- Hard: Without knowing the second shortcut, the Actions button in the foot is the only hint; Most presses of all with the keys, until the direct keys are learned
 - Verdict: ship

@@ -4,12 +4,12 @@
 Late work is laid over the coming days that have room. You see every new date first.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first morning after a holiday or an illness, or after a week that went wrong.
 - Avoid when: The dates are fixed by law or by a contract. Then nothing may move, only be done.
 - Gains: Fourteen dates in one press; Fits the hours that are really free; What cannot wait stays visible on today
-- Costs: Needs to know how full the days are; Can hide that there is simply too much; People who were promised a date must be told
+- Costs: Needs to know how full the days are; Can hide that there is simply too much; People who were promised a date must be told; It plans the work, it does not do it: cards have no answer
 - Seen in: Todoist
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/spread-the-overdue.html (add `?state=pile`, `?state=adjusted`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/spread-the-overdue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/spread-the-overdue-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A day that is too full says by how many minutes. It is a warning, not a block
 - What finds no room goes on the last day, where the warning shows it
 - The number on the button leaves out what stays on today
+- What is not needed any more is listed above the days with Put it back
 
 ## States
 
@@ -53,12 +54,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from card menu to card menu, day by day
 - Enter: open the menu, arrow keys to a day, Enter to move
-- After a move, focus stays on the same card in its new day
+- After a move, focus stays on the same card in its new day. On a phone it goes to the next card in the old day
 - Escape: close the menu
 
 ## On a phone
 
-Days are stacked as headings with their bars, cards become rows, and the menu comes up from the bottom. There is no dragging.
+Days are stacked as headings with their bars, cards become rows, and the menu comes up from the bottom. There is no dragging. After a move the page stays where it was, and a message names the new day with Undo.
 
 ## Accessibility
 
@@ -88,3 +89,12 @@ Days are stacked as headings with their bars, cards become rows, and the menu co
 - [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
 - Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
+
+## Tested by agents, not by people
+
+- Feel: A pile of 14 turns into a week that looks possible. It is a planning step, not a place to work.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 4.4 of 7
+- Easy: All dates are there on arrival, one press takes them; The menu says how much time is free on each day; Pins show what cannot move
+- Hard: Cards cannot be opened or answered; The reason is only in the list behind Keep the old dates; On the phone the five days are a long page
+- Still open: A card shows when it was due, not why it is there
+- Verdict: ship-with-caveats

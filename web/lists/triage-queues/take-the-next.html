@@ -15,7 +15,7 @@
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
   .is-late { color: var(--bad); font-weight: var(--fw-medium); }
   .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 124px minmax(0, 1fr); } }
 
 /* This option */
   .team { max-width: 1200px; margin-inline: auto; width: 100%; }
@@ -26,7 +26,7 @@
   .row__who { justify-self: end; display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); white-space: nowrap; } .row.is-theirs b { font-weight: var(--fw-regular); color: var(--text-muted); } .row.is-you { background: var(--wash-accent); box-shadow: -12px 0 0 var(--wash-accent), 12px 0 0 var(--wash-accent); } .row.is-you .row__who { font-weight: var(--fw-medium); }
   .mine { position: sticky; top: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-5); display: grid; gap: var(--sp-5); }
   .mine h2 { margin: 0; font-size: var(--fs-16); } .mine h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .mine h3:focus { outline: 0; } .mine p { margin: 0; } .mine__case { display: grid; gap: var(--sp-4); }
-  .mine .facts > div { grid-template-columns: 104px minmax(0, 1fr); } .mine__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mine__acts > :only-child { grid-column: 1 / -1; } .mine__acts .ui-btn { justify-content: center; white-space: normal; height: auto; min-height: var(--h-lg); }
+  .mine .facts > div { grid-template-columns: 124px minmax(0, 1fr); } .mine__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mine__acts > :only-child { grid-column: 1 / -1; } .mine__acts .ui-btn { justify-content: center; white-space: normal; height: auto; min-height: var(--h-lg); }
   .hold { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: var(--sp-3); }
   .crew { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--text-muted); font-size: var(--fs-13); } .crew > span { display: inline-flex; align-items: center; gap: 8px; }
   .give { width: min(320px, calc(100vw - 48px)); display: grid; gap: var(--sp-3); }
@@ -125,7 +125,7 @@ document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.cl
 
 /* ---- This option ---- */
 const MOST = 3; let queue = ITEMS.filter((x) => x.kind !== 'stock'), shown = 12, now = null, done = [], alertText = '', quiet = 0;
-const owner = new Map(), notes = new Map(), until = new Map();
+const owner = new Map(), notes = new Map(), drafts = new Map(), until = new Map();
 const give = (id, who, mins) => owner.set(id, { who, mins });
 give(byWho('Harriet Blackwood').id, 'malik', 4); give(byWho('Samira Voss').id, 'priya', 11);
 const free = () => queue.filter((x) => !owner.has(x.id)), yours = () => queue.filter((x) => owner.get(x.id)?.who === 'you');
@@ -133,7 +133,7 @@ const has = (o) => (o.who === 'you' ? 'You' : PEOPLE[o.who][0].split(' ')[0]);
 function rows() {
   $('#rows').innerHTML = queue.slice(0, shown).map((x) => { const o = owner.get(x.id), d = done.find((i) => i.id === x.id);
     return `<li class="row ${o ? (o.who === 'you' ? 'is-you' : 'is-theirs') : ''}" data-id="${x.id}"><span class="ui-two ui-two--wrap"><b>${esc(x.title)}</b><small>${notes.has(x.id) ? `Note: ${esc(notes.get(x.id))}` : esc(x.why)}</small></span><span class="row__by ${isLate(x) ? 'is-late' : ''}">${by(x)}</span>
-    ${o ? (o.who === 'you' ? `<button class="ui-btn ui-btn--sm row__who" data-open>${now === x ? 'Open now' : 'Yours, open'}</button>` : `<span class="row__who">${face(o.who, 'xs')}<span>${has(o)}, ${o.mins ? `${o.mins} min` : 'just now'}</span></span>`) : `<button class="ui-btn ui-btn--sm row__who" data-take aria-label="Take: ${esc(x.title)}">Take</button>`}</li>`; }).join('');
+    ${o ? (o.who === 'you' ? now === x ? '<span class="row__who">Yours, open</span>' : `<button class="ui-btn ui-btn--sm row__who" data-open aria-label="Open yours: ${esc(x.title)}">Open yours</button>` : `<span class="row__who">${face(o.who, 'xs')}<span>${has(o)}, ${o.mins ? `${o.mins} min` : 'just now'}</span></span>`) : `<button class="ui-btn ui-btn--sm row__who" data-take aria-label="Take: ${esc(x.title)}">Take</button>`}</li>`; }).join('');
   const more = queue.length - shown; $('#more').hidden = more <= 0; $('#more').textContent = `Show ${more} more`;
   $('#lead').textContent = `${free().length} waiting, ${owner.size} taken. Taking one tells the others it is yours.`;
   const n = (id) => [...owner.values()].filter((o) => o.who === id).length; $('#crew').innerHTML = ['malik', 'priya'].map((id) => `<span>${face(id, 'xs')}${PEOPLE[id][0].split(' ')[0]} has ${n(id)}</span>`).join('') + `<span>${face('tess', 'xs')}Tess is back at 1:00 pm</span>`;
@@ -144,7 +144,7 @@ function mine(focus) {
   const said = done.length && !now ? `<p class="said">${icon('check')}<span>${esc(done.at(-1).text)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="undo">Undo</button></p>` : '';
   $('#mine').innerHTML = `<div class="ui-spread"><h2>Yours</h2><span class="ui-small ui-muted">${list.length} of ${MOST}</span></div>
     <div class="ui-stack ui-stack--sm">${take}<p class="ui-small ui-muted">${full ? `You have ${MOST}, which is the most at once. Finish one or hand it back.` : next ? `Next: ${esc(next.title)}, ${low(by(next))}` : 'Everything left is taken by somebody.'}</p></div>${warn}${said}
-    ${now ? `<div class="mine__case"><h3 tabindex="-1">${esc(now.title)}</h3>${factsHtml(now)}${now.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(REPLY[now.who] ?? '')}</textarea></div>` : ''}<div class="mine__acts">${ANSWERS[now.kind](now).map(([name], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(name)}</button>`).join('')}</div></div>
+    ${now ? `<div class="mine__case"><h3 tabindex="-1">${esc(now.title)}</h3>${factsHtml(now)}${now.kind === 'message' ? `<div class="ui-field"><label class="ui-label" for="re">Your answer</label><textarea class="ui-textarea" id="re" rows="4">${esc(drafts.get(now.id) ?? REPLY[now.who] ?? '')}</textarea></div>` : ''}<div class="mine__acts">${ANSWERS[now.kind](now).map(([name], i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-answer="${i}">${esc(name)}</button>`).join('')}</div></div>
     <div class="hold"><span class="ui-small ui-muted">Held for you until ${clock(`x`.padEnd(11, 'x') + until.get(now.id))}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" id="longer">Keep longer</button><button class="ui-btn ui-btn--sm" data-ui-popover="hand" data-ui-align="end">Hand back</button></span></div>` : ''}
     ${list.filter((x) => x !== now).length ? `<div><p class="ui-small ui-muted" style="margin-bottom:4px">Also yours</p><ul class="ui-list ui-list--flush">${list.filter((x) => x !== now).map((x) => `<li><button class="ui-list__row" data-switch="${x.id}"><span class="ui-two"><span>${esc(x.title)}</span><small>${by(x)}</small></span>${icon('chevron-right', 'sm')}</button></li>`).join('')}</ul></div>` : ''}`;
   if (focus) { const h = $('#mine h3') ?? $('#take'); h.focus({ focusVisible: false }); if (innerWidth <= 960) $('#mine').scrollIntoView({ block: 'nearest' }); }
@@ -164,6 +164,7 @@ $('#mine').addEventListener('click', (e) => {
   if (e.target.closest('#undo')) { const d = done.pop(); queue.splice(d.at, 0, d.x); give(d.x.id, 'you'); now = d.x; draw(true); return; }
   if (a) { const x = now, i = queue.indexOf(x); quiet = Date.now() + 450; done.push({ x, at: i, id: x.id, text: ANSWERS[x.kind](x)[a.dataset.answer][1] }); queue.splice(i, 1); owner.delete(x.id); alertText = ''; now = null; ui.say(done.at(-1).text); draw(true); }
 });
+$('#mine').addEventListener('input', (e) => { if (e.target.id === 're') drafts.set(now.id, e.target.value); });      // a half-written answer stays when another case is opened
 $('#rows').addEventListener('click', (e) => { const li = e.target.closest('.row'), x = li && queue.find((i) => i.id === li.dataset.id); if (e.target.closest('[data-take]')) take(x); else if (e.target.closest('[data-open]')) { now = x; draw(true); } });
 $('#more').onclick = () => { shown = 999; rows(); $$('.row button')[0]?.focus({ preventScroll: true, focusVisible: false }); };
 $('.give').addEventListener('submit', (e) => { e.preventDefault(); const x = now, t = $('#note').value.trim(); ui.hide($('#hand')); if (t) notes.set(x.id, t); owner.delete(x.id); $('#note').value = ''; now = yours()[0] ?? null; alertText = `${x.title} is back in the queue${t ? ' with your note' : ''}.`; draw(true); });

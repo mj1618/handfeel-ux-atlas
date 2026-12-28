@@ -83,4 +83,4 @@ Two by two pictures. Share and Captions move behind More. A shared page fills th
 ## Also consider
 
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
-- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md) in Asking for camera, location or notifications: A page before the call shows your picture and sound level, and names what does not work.
+- Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.

@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager.
-- Avoid when: One person can do everything alone in an hour.
+- Avoid when: One person can do everything alone in an hour. Take hr-screen/onboarding-tracker when you compare several new people at once; this one when it is one start with tasks on two sides.
 - Gains: Shows at once whose turn it is; A late task shows what it does to the start date; Questions and files stay with the task instead of in email; Works for ten tasks or thirty, and a new colleague can take one at once
 - Costs: Somebody has to keep the plan and the dates true; Needs invitations, emails and rights for people outside; A long list to look at on a phone; Too heavy for a simple account; Gives dates, not minutes, and cannot be put away: people leave the page and come back by link or email
 - Seen in: Appian
@@ -99,6 +99,7 @@ Each task is two lines: name and date, then the person, with the action below. A
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- [Onboarding tracker](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/onboarding-tracker.md) in HR screens: A column per new starter, a row per task. The head of each column says if the person can start.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Send setup steps to a colleague](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/send-to-helper.md) in Connecting and verifying domains, banks and email: Send a link that shows only these steps. You both see which ones are done.

@@ -4,12 +4,12 @@
 The five worries people have, each with a short answer and its proof in the same row.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work
 - Avoid when: People buy without thinking twice. A list of worries then gives them some
 - Gains: Answers the real reason for not buying; Answer and proof are in sight without a press; An honest no saves both sides a call; Stands well right below the prices
-- Costs: Needs a proof for each answer, not only a promise; Tall: about 150 px for each worry; Raises doubts some visitors did not have; Prices, terms and figures must be kept up to date in one more place
+- Costs: Needs a proof for each answer, not only a promise; Helps only with the worries you chose, and few customers speak; Tall: about 150 px for each worry; Raises doubts some visitors did not have; Prices, terms and figures must be kept up to date in one more place
 - Seen in: Wise (safety questions, each with a short answer and a link)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/doubts-answered.html (add `?state=open`, `?state=asking`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Figures are the same as everywhere else on the site
 - Form: the question and the email address are checked on sending; the message goes away as soon as it is right. The focus goes to the first field with a problem
 - General questions such as "How do I reset my password?" belong on the help pages
+- The second half of a double press on "Ask us" or "Send question" is ignored
 
 ## States
 
@@ -52,12 +53,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from "More about this" to the next, then "Ask us"
 - Enter or Space: open and close, the focus stays
-- "Ask us" moves the focus to the first field; Cancel moves it back to the button
+- "Ask us" moves the focus to the first field and scrolls the whole form into view; Cancel moves it back to the button
 - After sending, the focus is on the confirmation
 
 ## On a phone
 
-One column per worry: question, answer, "More about this", proof. The proof stays open; do not fold it away. The send button is as wide as the screen.
+One column per worry: question, answer, "More about this", proof. The proof stays open; do not fold it away. Send and Cancel are as wide as the screen.
 
 ## Accessibility
 
@@ -86,3 +87,11 @@ One column per worry: question, answer, "More about this", proof. The proof stay
 - [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+
+## Tested by agents, not by people
+
+- Feel: Run down the left column, stop at your worry, read across. Calm and quick when the worry is there.
+- Reached 2 of 8 goals, 0.4 presses on average, ease 3.1 of 7
+- Easy: Answer and proof in sight without a press; A worry that is missing can be sent from the same place
+- Hard: Only helps with the five worries chosen; Hardly any customer voice
+- Verdict: ship

@@ -55,7 +55,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, customer-profiles, booking-screen, local-business-pages, people-directories, hr-screen, course-home-pages, health-record-pages
+- Screens: slot-pickers, booking-screen, local-business-pages, people-directories, hr-screen, course-home-pages, health-screen, health-record-pages
 - Parts: trend-charts, timelines, event-editors, working-hours, team-schedulers, maps, rosters, quizzes
 
 ## Education: courses, lessons, students

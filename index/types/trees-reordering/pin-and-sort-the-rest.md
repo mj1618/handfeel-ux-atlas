@@ -4,12 +4,12 @@
 Pin a few items at the top in your own order. A rule sorts everything below.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shop categories, help topics, project lists and dashboards where new items arrive and only the first few matter
 - Avoid when: Every place counts, as in a lesson plan, a playlist or a set of instructions
-- Gains: Stays right without work: new and sold-out items find their place; Four decisions instead of 148; One press brings something to the top from anywhere
-- Costs: No say over the order below the pins; Old pins stay until somebody looks: show when they no longer make sense; Two lists to explain
+- Gains: Stays right without work: new and sold-out items find their place; Four decisions instead of 148; One press puts something in the pinned block from anywhere
+- Costs: No say over the order below the pins; Old pins stay until somebody looks: show when they no longer make sense; Two lists to explain; A new pin goes last among the pins, so the very first place takes a second move
 - Seen in: SortLock for Shopify, Lineup for Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/pin-and-sort-the-rest.html (add `?state=nothing-pinned`, `?state=sorted-by-price`, `?state=new-product`, `?state=pin-sold-out`, `?state=full`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/trees-reordering/previews/pin-and-sort-the-rest-phone.jpg)
@@ -19,15 +19,16 @@ Rebuild it with the product's own components. Not tested yet.
 1. "Pinned first" with "4 of up to 12, in the order you choose"
 2. Pinned rows: handle, number, picture, name, the fact the rule uses, arrows, filled pin
 3. "Then the rest", with the rule in a select: Best selling, Newest first, Price, Name
-4. Rows below: number that goes on from the pins, picture, name, fact, outlined pin
+4. On top of the lower list: search, "Find a product". Then rows: number that goes on from the pins, picture, name, fact, outlined pin
 5. Show 20 more, with how many are shown
 
 ## Flow
 
 1. Press the pin on a row: it joins the end of the pinned list. The row under your pointer is now the next one, so several can be pinned in a row.
-2. Drag or use the arrows to order the pins.
-3. Press the filled pin: the row goes back to where the rule puts it, and a message says at which number, with Undo.
-4. Choose another rule: only the lower list changes.
+2. Something far down: type in the search, which keeps the real numbers, and press its pin. When it was the only match, the page goes to it among the pins.
+3. Drag or use the arrows to order the pins. Presses in a row on one arrow keep moving the same row and are one Undo.
+4. Press the filled pin: the row goes back to where the rule puts it, and a message says at which number, with Undo.
+5. Choose another rule: only the lower list changes.
 
 ## Behaviour
 
@@ -37,6 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - At most 12 pins; the thirteenth is refused with "Unpin one first"
 - Pins and rule are saved at once
 - After pinning, the page is scrolled so that the lower list does not jump
+- Searching for something that is pinned says so: "Otto architect lamp is pinned already, at 2."
+- A double press on a pin pins one row, not the next one as well
+- Undo stays 10 seconds in the message
 
 ## States
 
@@ -46,16 +50,18 @@ Rebuild it with the product's own components. Not tested yet.
 - A new product in its place
 - A pinned product is sold out
 - All 12 pins used
+- Search without a match: "No product matches “xyz”."
 
 ## Keyboard
 
 - Tab: handle, arrows, pin
 - Space on the pin: pins or unpins, focus goes to the next row
 - Space on the handle, arrow keys, Space: orders the pins; Escape puts back
+- Ctrl+Z or Command+Z: the same as Undo, also after the message has gone
 
 ## On a phone
 
-The same two lists. No pictures, no arrows: the handle and the pin stay, both 44 px. The rule stretches over the full width.
+The same two lists, no pictures. The arrows are in a menu: Move to top, up, down, to bottom. The fact stands under the name for pinned rows. Handle, menu and pin have 44 px. The rule stretches over the full width.
 
 ## Accessibility
 
@@ -82,3 +88,11 @@ The same two lists. No pictures, no arrows: the handle and the pin stay, both 44
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+
+## Tested by agents, not by people
+
+- Feel: Relaxing: a handful of decisions and the other 144 products look after themselves.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 4.6 of 7
+- Easy: Only four rows to look after; Search and one press reach anything in 148
+- Hard: A new pin is last among the pins, so first place is a second step; No say about the order below
+- Verdict: ship

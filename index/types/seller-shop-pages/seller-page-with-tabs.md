@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story.
 - Avoid when: Reviews must be seen by everybody, or most sellers fill only one tab.
 - Gains: One frame fits a shop, a repairer and a maker; Each kind of content has a full page, its own tools and its own address; The counts in the tabs say what this seller is about; The shortest full shop page on a phone
-- Costs: What is not in the first tab is seen by few; Goods and reviews cannot be seen together; The cover takes 200 px before anything useful; On a phone the last tab is cut off at the edge
+- Costs: What is not in the first tab needs a press, and can be missed; Goods and reviews cannot be seen together; The cover takes 200 px before anything useful; On a phone the last tab is cut off at the edge
 - Seen in: eBay stores: goods, About and Sale as tabs under a wide picture
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-page-with-tabs.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs-phone.jpg)
@@ -41,17 +41,18 @@ Rebuild it with the product's own components.
 - The search and the kind stay when somebody comes back to the Shop tab
 - 12 things, then 12 more
 - Add puts one in the basket without leaving the page. The message names it and its price and offers Undo. Adding more than there are says how many are in stock
-- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
+- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot. Adding from there closes it too, so the message and Undo are not in the way
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
-- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
+- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says "2 written reviews with 1 star", because many ratings have no words
 - The answer of the shop stands directly under the review it belongs to
 - When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
 - The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
+- The Reviews tab keeps at least the height of the window, so the page does not jump when a star bar leaves two reviews
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again Repairs give their time from the day work starts again: "9 days from 20 January".
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop: no cover and no Services or Reviews tab. The facts say "No reviews yet", and a block says when it opened and that the identity was checked
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered. Reviews is then the first tab
@@ -99,8 +100,8 @@ Cover of 112 px, logo of 64 px beside the name, two equal buttons, facts in two 
 
 ## Tested by agents, not by people
 
-- Feel: Tidy and predictable. Each question has its own tab, so no part of the page is long.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
-- Easy: Finding the return terms, a tab of their own; Seeing from the counts what this seller is about
-- Hard: The cover takes the best place and answers no question; On a phone the last tab is cut off at the edge until people swipe
+- Feel: Tidy and predictable. Every question has a place with a name, and the page stays still when things change.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.6 of 7
+- Easy: Finding repairs and return terms by their tab; Seeing from the counts what this seller is about
+- Hard: The cover takes the best place and answers no question; On a phone the last tab is cut off until people swipe
 - Verdict: ship

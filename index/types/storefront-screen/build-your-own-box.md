@@ -4,12 +4,12 @@
 Choose a box size and fill its places. The price is fixed from the start.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sets of similar things at one price: tasting boxes, gift hampers, meal kits, mixed cases, subscriptions.
 - Avoid when: Prices differ a lot between the things inside, or most people want one of them only.
 - Gains: Shows how many are still missing without counting; Price known before choosing, so people try new things; Larger orders than single products
-- Costs: Nothing can be bought until the box is full; Another page and its own stock rules to keep up; Hard to use when each thing has its own price
+- Costs: Nothing can be bought until the box is full, and delivery is only added to the total after that; Another page and its own stock rules to keep up; Hard to use when each thing has its own price
 - Seen in: Easify Box Builder, Other box builder apps for Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/build-your-own-box.html (add `?state=empty`, `?state=full`, `?state=added`, `?state=paid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/build-your-own-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/storefront-screen/previews/build-your-own-box-phone.jpg)
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A smaller size is switched off when more bags are chosen than it holds
 - When the box is full, all other buttons say "Box is full", and a line offers the next size with the extra price
 - "Fill for me" puts in best sellers that are not in the box yet, one of each, never sold-out or decaf ones. It can be undone
-- Taking a bag out can be undone
+- Taking a bag out can be undone. A double press takes out one bag, not two
 - In the basket the box has no quantity and no parts to change: remove it or keep it
 
 ## States
@@ -86,3 +86,12 @@ The box comes first, in one or two rows, and the products follow. A bar at the b
 - [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 - [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md): Filter a grid of products. Add one, and the basket slides in with the total.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+
+## Tested by agents, not by people
+
+- Feel: Playful without being slow. The empty places do the counting, and the last ones can be filled for you.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 4.7 of 7
+- Easy: How many are missing is visible without reading; The price does not move while choosing; Any bag in the box can be taken out and put back
+- Hard: No good for one single thing; Delivery is not in the total until the box is in the basket
+- Still open: A finished box cannot be changed in the basket, only removed.
+- Verdict: ship

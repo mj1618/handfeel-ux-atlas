@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 - Stays under the slash while people type on. Opens above the line when there is no room below, and never covers the line
 - Escape closes it and leaves the slash as a plain character. It stays closed for that word
 - After more than three letters with no match it closes by itself, because it was not a command
+- Pressing the plus button with "/ph" already typed shows everything, and what is chosen replaces "/ph"
 - One undo removes what was inserted and brings back the typed command. The next undo removes the typing before it. Typing after an insert is a step of its own
 
 ## States
@@ -86,8 +87,8 @@ A bar at the bottom, "Insert", opens the same menu, because / is two taps away o
 
 ## Tested by agents, not by people
 
-- Feel: Perfect for its one job: the date lands in the sentence and writing goes on. It is no launcher for the rest of a product.
-- Reached 2 of 12 goals, 1.3 presses on average, ease 1.9 of 7
-- Easy: The value is shown in the menu before it is inserted; Undo removes the insert and brings the command back; Never opens inside "and/or" or "1/2"
+- Feel: Perfect for its one job: the facts land in the letter and writing goes on. It is no launcher for the rest of a product.
+- Reached 2 of 12 goals, 1.2 presses on average, ease 2 of 7
+- Easy: Found by "birth", not only by its own name; Undo removes the insert and brings the command back; Never opens inside "and/or" or "24/10"
 - Hard: Opens no page and no record, so it always comes beside another launcher
 - Verdict: ship

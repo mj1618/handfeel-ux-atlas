@@ -117,6 +117,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, confirmations, drawers
 - availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, loading
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
+- health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
 
 ## Shop admin
 

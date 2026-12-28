@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- the shop around it: the same in every option of this type ---- */
-  body { background: var(--surface); --lift: 0px; } main { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
+  body { background: var(--surface); --lift: 0px; } main, main:focus-visible { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
   .skip { position: fixed; left: 8px; top: 8px; z-index: 40; translate: 0 -64px; } .skip:focus { translate: 0; }
   .shop { display: flex; align-items: center; gap: var(--sp-1); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
   .shop__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: var(--sp-4); color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
@@ -134,7 +134,7 @@
     if (buy) { const id = buy.dataset.buy; shop.basket[id] = (shop.basket[id] || 0) + 1; basket(); ui.toast(`${product(id).name} is in your basket`, { kind: 'good' }); }
   });
   /* Everything that answers later goes through here, so a change of state can stop it */
-  let waits = []; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
+  let waits = []; const MAIL = ME.mail, anew = () => { ME.mail = shop.guest ? '' : MAIL; shop.photo = shop.told = false; }; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
   const t0 = performance.now(), clock = () => { const m = 16 + Math.floor((performance.now() - t0) / 60000); return `${2 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
   /* ---- messages: { who: 'me' | 'team' | 'bot' | 'note' | 'node', text or html, time } ---- */
   const WHO = { team: { name: 'Malik', face: '<span class="ui-avatar ui-avatar--5" aria-hidden="true">MO</span>' }, bot: { name: 'Assistant, automated', face: `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ico('bolt', 'sm')}</span>` } };
@@ -178,19 +178,33 @@
   const QUESTION = 'Hi, order 4182 was due on Thursday and it is still not here. Will it come before New Year’s Eve?';
   const SORRY = 'I am sorry about that. Your parcel went onto the wrong truck on Thursday. It was scanned in Sydney West yesterday, and the courier now expects to deliver it on Wednesday 30 December.';
   const PROMISE = 'If it is not there by 6 pm on Wednesday, I will send you a new casserole by express. You do not have to ask again.';
-  function answer(text) {
-    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return [shop.guest ? 'I answer here in this chat. Save your email, and the answer goes there too.' : `You can close this. I answer here, and by email to ${ME.mail}.`];
+  /* An address in a message is where the answer goes from then on, and every place that names it says so */
+  const mailIn = (t) => (t.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i) || [''])[0];
+  const mailTo = (mail) => { ME.mail = mail; $$('[data-mail]').forEach((el) => { el.textContent = mail; }); }, theMail = () => `<span data-mail>${esc(ME.mail)}</span>`;
+  const BROKEN = /\b(broke|crack|smash|shatter|chip|damag|dent|faulty|in pieces)/i, LATE = /4182|\b(late|due|arriv\w*|where|deliver\w*|parcel|come|order|receive\w*|yet|turn(ed|s)? up|show(ed|n)? up|never (came|got)|still (waiting|not)|when will|have it|get it)\b/i;
+  const NEW_ONE = 'I am sending you a new one. It arrives on Tuesday 5 January, and you can keep or throw away the broken one.';
+  function answer(text, file) {
+    const mail = mailIn(text), said = reply1(mail ? text.replace(mail, ' ') : text, file); if (mail) mailTo(mail);
+    const left = ME.mail ? `I will write to ${ME.mail}, so you can close this.` : 'I will answer here, so keep this page open or save your email.';
+    return said ? (mail ? [...said, left] : said) : [`Let me check that with the warehouse. ${left}`];
+  }
+  function reply1(text, file) {
+    if (file && (BROKEN.test(text) || shop.photo)) { shop.photo = false; return [`Thank you, I can see it. ${NEW_ONE}`]; }
+    if (file && !text.trim()) { shop.photo = true; return ['Thank you, I have the picture. Is it broken, or not what you ordered?']; }
+    if (BROKEN.test(text)) { if (shop.photo) { shop.photo = false; return [NEW_ONE]; } shop.photo = true; return ['I am sorry about that. Please add a photo here with the paperclip, and I send you a new one.']; }
+    if (/(have to|must|need to) (go|leave)|hear back|(get|see) (your|the|an) (answer|reply)|if i (go|leave)|by email/i.test(text)) return ME.mail ? [`You can close this. I answer here, and by email to ${ME.mail}.`] : ['I answer here in this chat. Save your email, and the answer goes there too.'];
     if (/\b(if|in case)\b.{0,40}(\bnot\b|n[’']t|never)/i.test(text)) return [PROMISE];
     if (/refund|cancel|money back/i.test(text)) return ['Yes, that is possible. If I stop the parcel now, the $223.00 is back on your card within 5 working days. Shall I stop it, or wait until Wednesday?'];
     if (/replace|another one|new one|send again|too (slow|late|long)|sooner|faster/i.test(text)) return ['I can send a new casserole by express today. It would arrive on Thursday 31 December, so later than the parcel that is on its way. I would wait for Wednesday.'];
     if (/how long|delivery (take|time|cost)|postage/i.test(text)) return ['Delivery takes 3 to 5 working days and is free from $80. An order placed today is with you by Tuesday 5 January.'];
     if (/induction|hob|oven/i.test(text)) return ['Yes, the casserole works on every hob, induction too, and in the oven up to 250 °C.'];
-    if (/address|locker|neighbour|work/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
-    if (/thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
+    if (/address|locker|neighbour|(to|at) (my )?work\b/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
+    if (/promise|guarantee|for sure|certain/i.test(text)) return [`I cannot promise what the courier does. I can promise this: ${PROMISE.replace('If it', 'if it')}`];
+    if (text.length < 60 && !text.includes('?') && /thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
     if (shop.guest && /order|parcel/i.test(text)) return ['I can look that up. What is the order number, and the postcode it goes to?'];
     if (/question about/i.test(text)) return ['Of course. What would you like to know about it?'];
-    if (/4182|late|due|arrive|where|deliver|parcel|come|order/i.test(text)) return [SORRY, PROMISE];
-    return ['Let me check that with the warehouse. I will answer here, and by email if you have left by then.'];
+    if (LATE.test(text)) { if (shop.told) return [`The courier still says Wednesday 30 December. ${PROMISE}`]; shop.told = true; return [SORRY, PROMISE]; }
+    return null;
   }
   /* ---- opening and closing the window in the corner ---- */
   const win = $('#win'), fab = $('#fab'); let isOpen = false, opener = null;
@@ -206,7 +220,7 @@
   const WHEN = () => long ? { again: 'Open again on Monday 4 January at 9 am', by: 'on Monday 4 January, before noon', why: 'We are away over New Year and start with the oldest message.' } : { again: 'Open again tomorrow at 9 am', by: 'tomorrow, Tuesday, before 11 am', why: 'By email, and here in this window.' };
   const okMail = (t) => /^\S+@\S+\.\S{2,}$/.test(t.trim());
   function show(next) { view = next; const w = WHEN(); $('#mail-form').hidden = $('#send').hidden = view !== 'form'; $('#got').hidden = view !== 'got'; $('#talk').hidden = view !== 'talk'; $('#ask').hidden = view === 'form';
-    $('#win-t').textContent = view === 'talk' ? 'Malik, Harbour Home' : 'We are closed now'; $('#win-s').textContent = view === 'talk' ? 'Here now' : w.again; $('#due').innerHTML = `<p><b>We answer ${w.by}</b></p><p>${w.why}</p>`; box.area.placeholder = view === 'got' ? 'Add something' : 'Write a message'; $('#body').scrollTop = 0; if (view === 'talk') talk.end(); if (view === 'got') got(); count(); }
+    $('#win-t').textContent = view === 'talk' ? 'Malik, Harbour Home' : 'We are closed now'; $('#win-s').textContent = view === 'talk' ? 'Here now' : w.again; $('#due').innerHTML = `<p><b>We answer ${w.by}</b></p><p>${w.why}</p>`; box.area.placeholder = view === 'got' ? 'Add something' : 'Write a message'; box.area.setAttribute('aria-label', box.area.placeholder); $('#body').scrollTop = 0; if (view === 'talk') talk.end(); if (view === 'got') got(); count(); }
   function got() { const w = WHEN(); $('#got').innerHTML = `<div><h3 tabindex="-1">We have your message</h3><p>Number M-2207, sent ${sent.at}</p></div><div class="due"><p><b>We answer ${w.by}</b></p><p>To ${esc(sent.mail)}, and here. <button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="fix">Change email</button></p></div><dl><div><dt>About</dt><dd>${esc(sent.about)}</dd></div><div><dt>Your message</dt><dd>${sent.text.map((t) => `<p>${esc(t)}</p>`).join('')}</dd></div>${sent.files.length ? `<div><dt>Files</dt><dd>${sent.files.map(esc).join('<br>')}</dd></div>` : ''}</dl>`;
     $('#fix').onclick = () => { const p = $('#fix').parentElement; p.innerHTML = '<form class="ui-row" novalidate><input class="ui-input" type="email" aria-label="Send the answer to"><button class="ui-btn">Save</button><p class="ui-error" id="fix-e" hidden>Write the whole address, such as name@example.com</p></form>'; const i = $('input', p); i.value = sent.mail; i.focus(); i.select(); $('form', p).onsubmit = (e) => { e.preventDefault(); if (!okMail(i.value)) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'fix-e'); $('#fix-e').hidden = false; ui.say('Write the whole address, such as name@example.com'); return i.focus(); } sent.mail = i.value.trim(); got(); $('#fix').focus(); ui.say(`The answer goes to ${sent.mail}`); }; }; }
   function chips() { $$('#files .picked').forEach((n) => n.remove()); files.forEach((f, i) => $('#add').insertAdjacentHTML('beforebegin', `<span class="picked"><span>${esc(f)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${i}" aria-label="Remove ${esc(f)}">${ico('x', 'sm')}</button></span>`)); }
@@ -214,20 +228,20 @@
   function count() { $('#fab-n').hidden = !unread; $('#fab-n').textContent = unread || ''; $('#fab-t').textContent = isOpen ? 'Close' : view === 'talk' ? 'Malik answered' : view === 'got' ? 'Your message' : 'Leave a message'; fab.firstElementChild.outerHTML = ui.icon(isOpen ? 'chevron-down' : view === 'talk' ? 'chat' : 'mail'); document.title = unread ? '(1) Malik answered' : `${shop.title()}, Harbour Home`; }
   function open(on, by) { opened(on, by); if (on) { unread = 0; if (view === 'talk') talk.end(); finger.matches || phone.matches || view !== 'form' ? $('#win-t').focus() : $('#text').focus(); } count(); }
 
-  const box = bindAsk($('#ask'), 'Add something', (text, file) => { if (view === 'got') { if (text) sent.text.push(text); if (file) sent.files.push(file); got(); $('#body').scrollTop = 1e4; ui.say('Added to your message'); } else { talk.add({ who: 'me', text, file }); stopAll(); let wait = 1000; later(600, () => talk.read()); (text ? answer(text) : ['Thank you, I have it.']).forEach((t) => { later(wait, () => talk.typing('team')); wait += 700 + t.length * 9; later(wait, () => { talk.still(); talk.add({ who: 'team', text: t }); if (!isOpen) { unread++; count(); } }); }); } });
+  const box = bindAsk($('#ask'), 'Add something', (text, file) => { if (view === 'got') { if (text) sent.text.push(text); if (file) sent.files.push(file); got(); $('#body').scrollTop = 1e4; ui.say('Added to your message'); } else { talk.add({ who: 'me', text, file }); stopAll(); let wait = 1000; later(600, () => talk.read()); answer(text, file).forEach((t) => { later(wait, () => talk.typing('team')); wait += 700 + t.length * 9; later(wait, () => { talk.still(); talk.add({ who: 'team', text: t }); if (!isOpen) { unread++; count(); } }); }); } });
   $('#mail-form').onsubmit = (e) => { e.preventDefault(); if ($('#go').getAttribute('aria-busy') === 'true') return; const a = check('text'), b = check('to'); if (!a || !b) return $(a ? '#to' : '#text').focus(); $('#fail').hidden = true; $('#go').setAttribute('aria-busy', 'true');
     later(900, () => { $('#go').removeAttribute('aria-busy'); if (offline) { offline = false; $('#fail').hidden = false; return; } sent = { at: 'today at 8:41 pm', mail: $('#to').value.trim(), about: $('#about').value, text: [$('#text').value.trim()], files: [...files] }; show('got'); if (isOpen) $('#got h3').focus(); ui.say('We have your message'); }); };
-  $('#text').oninput = () => { if ($('#text').hasAttribute('aria-invalid')) check('text'); }; $('#to').onblur = () => check('to'); $('#add').onclick = () => $('#file').click();
+  $('#text').oninput = () => { if ($('#text').hasAttribute('aria-invalid')) check('text'); }; $('#to').onblur = () => check('to'); $('#to').oninput = () => { if ($('#to').hasAttribute('aria-invalid') && okMail($('#to').value)) check('to'); }; $('#add').onclick = () => $('#file').click();
   $('#file').onchange = (e) => { for (const f of e.target.files) f.size > 10e6 ? ui.toast(`${f.name} is larger than 10 MB`, { kind: 'bad' }) : files.push(f.name); e.target.value = ''; chips(); }; $('#files').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { files.splice(+b.dataset.off, 1); chips(); $('#add').focus(); } });
   fab.onclick = (e) => e.detail > 1 || open(!isOpen); $('#shut').onclick = $('#shade').onclick = () => open(false); $('[data-chat]').onclick = (e) => open(true, e.currentTarget);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen && win.contains(document.activeElement)) open(false); }); document.addEventListener('shop:page', () => { if (view) count(); });
 
   function start(state) {
-    stopAll(); view = null; files = []; unread = 0; offline = state === 'not-sent'; long = state === 'holiday'; go('order'); $('#mail-form').reset(); $('#to').value = ME.mail; $('#go').removeAttribute('aria-busy'); $('#fail').hidden = state !== 'not-sent'; ['text', 'to'].forEach((id) => { $(`#${id}`).removeAttribute('aria-invalid'); $(`#${id}-e`).hidden = true; }); chips(); box.set(''); talk.load([]);
+    stopAll(); anew(); view = null; files = []; unread = 0; offline = state === 'not-sent'; long = state === 'holiday'; go('order'); $('#mail-form').reset(); $('#to').value = ME.mail; $('#go').removeAttribute('aria-busy'); $('#fail').hidden = state !== 'not-sent'; ['text', 'to'].forEach((id) => { $(`#${id}`).removeAttribute('aria-invalid'); $(`#${id}-e`).hidden = true; }); chips(); box.set(''); talk.load([]);
     if (state === 'default' || state === 'not-sent') $('#text').value = 'It was due on Thursday. Will it come before New Year’s Eve? If not, please send a new casserole by express.';
     if (state === 'not-sent') offline = false; if (state === 'error') { $('#to').value = 'priya@pellrowe'; }
     sent = { at: 'today at 8:41 pm', mail: ME.mail, about: $('#about').options[0].text, text: ['It was due on Thursday. Will it come before New Year’s Eve? If not, please send a new casserole by express.'], files: [] };
-    if (state === 'answered') talk.load([{ who: 'me', text: sent.text[0], time: 'Mon 8:41 pm' }, { who: 'note', text: 'Tuesday 29 December' }, { who: 'team', text: 'Good morning Priya, Malik here. Yes, it comes in time. The parcel left Sydney West at 5 am, and the courier expects to deliver it on Wednesday 30 December.', time: '9:20 am' }, { who: 'team', text: PROMISE, time: '9:21 am' }]);
+    shop.told = state === 'answered'; if (shop.told) talk.load([{ who: 'me', text: sent.text[0], time: 'Mon 8:41 pm' }, { who: 'note', text: 'Tuesday 29 December' }, { who: 'team', text: 'Good morning Priya, Malik here. Yes, it comes in time. The parcel left Sydney West at 5 am, and the courier expects to deliver it on Wednesday 30 December.', time: '9:20 am' }, { who: 'team', text: PROMISE, time: '9:21 am' }]);
     opened(state !== 'closed', 'quiet'); show(state === 'sent' ? 'got' : state === 'answered' ? 'talk' : 'form'); if (state === 'error') { check('text'); check('to'); }
   }
   basket(); start(ui.state); document.addEventListener('ui:state', () => start(ui.state));

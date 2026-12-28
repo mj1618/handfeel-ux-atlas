@@ -31,7 +31,7 @@
   .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
   .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
   @media (max-width: 860px) {
-    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 44px; height: 44px; border-radius: 22px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 0; }
     .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
     .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
   }
@@ -42,7 +42,7 @@
   .row__acts { display: flex; flex-wrap: wrap; gap: 8px; } .how { margin-top: 8px !important; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text) !important; } .how[hidden] { display: none; }
   .cam { position: relative; margin-top: 12px; border-radius: 12px; overflow: hidden; background: var(--strong); color: var(--on-strong); } .cam svg.letter { display: block; width: 100%; height: 230px; } .cam__bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; }
   .shot { display: flex; align-items: center; gap: 12px; } .shot svg { flex: none; width: 44px; height: 56px; border: 1px solid var(--line-press); border-radius: 4px; background: var(--surface); }
-  @media (max-width: 640px) { .row__line { grid-template-columns: minmax(0, 1fr); } .row__acts .ui-btn { flex: 1 1 auto; } }
+  @media (max-width: 640px) { .row__line { grid-template-columns: minmax(0, 1fr); } .row__acts .ui-btn { flex: 1 1 auto; min-height: 48px; } }
 </style>
 </head>
 <body>
@@ -79,7 +79,10 @@
           <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
         by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
         this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
-        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+        // It opens where somebody has just pressed. Like real browsers, it takes no answer in the first half second, so a double press decides nothing
+        const at = performance.now(), fresh = () => performance.now() - at < 500;
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !fresh() && this.open) this.open.done(b.dataset.a); });
+        const hold = (e) => { if (fresh()) e.preventDefault(); else document.removeEventListener('mousedown', hold, true); }; document.addEventListener('mousedown', hold, true);
       });
     },
     close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
@@ -128,13 +131,14 @@
     if (focus) (el.querySelector(focus === true ? '.is-answer, [data-act]' : focus) || el.querySelector('button')).focus();
   }
   function put(k, s, focus) { is[k] = s; draw(k, focus); }
-  async function go(k, focus = true) {
+  // `quiet`: goes on by itself after a change in the browser's settings, so the focus stays there
+  async function go(k, focus = true, quiet = false) {
     const mine = run; if (web.open) web.open.done('closed'); put(k, 'asking'); scene(web.perm[k] === 'ask' ? `You just pressed “${ROW[k].go}”. The question is a drawing of the browser’s own. Your real browser is not asked.` : NOTE);
     const a = await web.ask([k], focus); if (mine !== run) return; scene(NOTE);
     if (a === 'closed') { put(k, 'idle', '[data-act]'); return; }
     if (a === 'blocked') { put(k, 'blocked', true); ui.say(REST[k][0]); return; }
-    if (k !== 'notifications') { put(k, 'working'); await wait(k === 'location' ? 1100 : 500); if (mine !== run) return; }
-    put(k, k === 'camera' ? 'camera' : 'done', k === 'camera' ? '[data-act="snap"]' : true); if (k === 'location') ui.say('18 minutes by tram. Leave by 2:05 pm.');
+    if (k !== 'notifications') { put(k, 'working', !quiet && '[aria-busy]'); await wait(k === 'location' ? 1100 : 500); if (mine !== run) return; }
+    put(k, k === 'camera' ? 'camera' : 'done', quiet ? false : k === 'camera' ? '[data-act="snap"]' : true); if (k === 'location') ui.say('18 minutes by tram. Leave by 2:05 pm.');
   }
   const NOTE = 'The browser around this page is drawn. Your real browser is not asked for anything.';
   by('view').addEventListener('click', (e) => {
@@ -142,7 +146,7 @@
     ({ ask: () => go(k), test: () => web.notify('Priya is running 10 minutes late', 'Come at 2:40 pm instead.'), off: () => put(k, 'idle', '[data-act]'), shut: () => put(k, 'idle', '[data-act]'), snap: () => put(k, 'done', true), drop: () => put(k, 'idle', '[data-act]') })[b.dataset.act]();
   });
   // Changed in the browser's own settings while the page is open
-  web.changed = (k, v) => { if (web.open) web.close(); if (v === 'blocked' && is[k] !== 'idle') put(k, 'blocked'); if (v === 'allowed' && is[k] === 'blocked') { put(k, 'idle'); ui.say(`${KIND[k][0]}: allowed again`); } };
+  web.changed = (k, v) => { if (web.open) web.close(); if (v === 'blocked' && is[k] !== 'idle') put(k, 'blocked'); if (v === 'allowed' && is[k] === 'blocked') { const wanted = !by(`how-${k}`).hidden && k !== 'camera'; put(k, 'idle'); ui.say(`${KIND[k][0]}: allowed again`); if (wanted) go(k, false, true); } };
   function begin(s) {
     run++; const all = ['location', 'camera', 'notifications'], seed = { allowed: { location: 'allowed', notifications: 'allowed' }, 'camera-open': { camera: 'allowed' }, blocked: { location: 'blocked', camera: 'blocked', notifications: 'blocked' }, 'no-position': { location: 'allowed' } }[s] || {};
     web.start(all, seed); is = { location: 'idle', camera: 'idle', notifications: 'idle' };

@@ -28,7 +28,7 @@
   .ask { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 2px 0 4px; font-size: var(--fs-13); } .ask span { margin-right: 2px; }
   .got__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .got__foot p { margin: 0; }
   .done { margin-top: var(--sp-8); } .done h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
-  .done ul { margin: 0; padding: 0; list-style: none; } .done li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; border-top: 1px solid var(--line); } .done li > .ui-icon { color: var(--good); }
+  .done ul { margin: 0; padding: 0; list-style: none; } .done li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding-block: 6px; border-top: 1px solid var(--line); } .done li > .ui-icon { color: var(--good); }
   .pick { display: grid; gap: var(--sp-3); width: 300px; } .pick .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .pick .two > * { min-width: 0; }
   @media (max-width: 640px) { .say { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .got__foot .ui-btn { flex: 1; } .got__foot p { display: none; } .pick { width: auto; } .tries .ui-btn { width: 100%; justify-content: flex-start; } }
 </style>
@@ -96,9 +96,13 @@ function read(text) {
   let rest = text; // what is understood is blanked out, so nothing is read twice
   const take = (re, fn) => { const m = re.exec(rest); if (!m || fn(m) === false) return null; const k = { a: m.index, b: m.index + m[0].length }; while (/\s/.test(text[k.a])) k.a++; used.push(k); rest = rest.slice(0, m.index) + '\u0001'.repeat(m[0].length) + rest.slice(m.index + m[0].length); return k; };
   const quoted = []; rest = rest.replace(/["“]([^"”]+)["”]/g, (all, q) => { quoted.push(q); return '\u0002'.repeat(all.length); }); // in quotation marks: title, never read
-  take(new RegExp(`\\bevery (?:(second|other|2nd) )?(day|weekday|week|month|${DAY}s?)\\b`, 'i'), (m) => { r.rep = m[0].replace(/\s+/g, ' ').toLowerCase().replace(/\b(other|2nd)\b/, 'second'); const w = dayNo(m[2]); if (!/^(day|weekday|week|month)$/i.test(m[2])) { r.rep = `every ${m[1] ? 'second ' : ''}${DAYS[w]}`; r.day = addDays(TODAY, (w - TODAY.getDay() + 7) % 7 || 7); r.dayFromRep = true; } });
+  const DAYL = `${DAY}s?`, soonest = (l) => l.map((w) => addDays(TODAY, (w - TODAY.getDay() + 7) % 7 || 7)).sort((a, b) => a - b)[0];
+  take(new RegExp(`\\bevery (?:(second|other|2nd) )?(${DAYL}(?:(?:, | and | & )${DAYL})+)\\b`, 'i'), (m) => { const l = [...new Set(m[2].split(/, | and | & /i).map(dayNo))]; r.rep = `every ${m[1] ? 'second ' : ''}${list(l.map((w) => DAYS[w]))}`; r.day = soonest(l); r.dayFromRep = true; });
+  if (!r.rep) take(/\bevery (\d{1,2}) (day|week|month)s\b/i, (m) => { if (+m[1] < 1) return false; r.rep = `every ${m[1] === '1' ? '' : m[1] === '2' ? 'second ' : `${m[1]} `}${m[2].toLowerCase()}${+m[1] > 2 ? 's' : ''}`; });
+  if (!r.rep) take(new RegExp(`\\bevery (?:(second|other|2nd) )?(day|weekday|week|month|${DAY}s?)\\b`, 'i'), (m) => { r.rep = m[0].replace(/\s+/g, ' ').toLowerCase().replace(/\b(other|2nd)\b/, 'second'); const w = dayNo(m[2]); if (!/^(day|weekday|week|month)$/i.test(m[2])) { r.rep = `every ${m[1] ? 'second ' : ''}${DAYS[w]}`; r.day = addDays(TODAY, (w - TODAY.getDay() + 7) % 7 || 7); r.dayFromRep = true; } });
   if (r.rep) take(new RegExp(`\\buntil (\\d{1,2}) (${MON})\\b`, 'i'), (m) => { r.until = coming(new Date(TODAY.getFullYear(), MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[2].toLowerCase().slice(0, 3))), +m[1], 12)); });
-  take(/\bfor (?:(\d+(?:\.5)?)\s*(m(?:in(?:ute)?s?)?|h(?:(?:ou)?rs?)?)|(half an hour|an hour and a half|an hour))\b/i, (m) => { r.len = m[3] ? { 'half an hour': 30, 'an hour': 60, 'an hour and a half': 90 }[m[3].toLowerCase()] : m[1] * (m[2][0].toLowerCase() === 'h' ? 60 : 1); });
+  if (r.rep && !r.until) take(new RegExp(`\\buntil (?:the )?(?:end of )?(${MON})\\b(?! \\d)`, 'i'), (m) => { const mo = MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[1].toLowerCase().slice(0, 3))); r.until = new Date(TODAY.getFullYear() + (mo < TODAY.getMonth() ? 1 : 0), mo + 1, 0, 12); });
+  r.lenMark = take(/\bfor (?:(\d+(?:\.5)?)\s*(m(?:in(?:ute)?s?)?|h(?:(?:ou)?rs?)?)|(half an hour|an hour and a half|an hour))\b|\b(\d+(?:\.5)?)\s*(min(?:ute)?s?|h(?:ou)?rs?)\b/i, (m) => { if (m[4]) { m[1] = m[4]; m[2] = m[5]; } r.len = m[3] ? { 'half an hour': 30, 'an hour': 60, 'an hour and a half': 90 }[m[3].toLowerCase()] : m[1] * (m[2][0].toLowerCase() === 'h' ? 60 : 1); });
   const range = take(new RegExp(`\\b(?:from |at )?${CLOCK}\\s*(?:-|–|to|until)\\s*${CLOCK}(?![\\d/])\\b`, 'i'), (m) => { let b = clock(m[4], m[5], m[6]), a = clock(m[1], m[2], m[3]); if (a === null || b === null) return false; b = guess(b, m[6]); if (!m[3]) { a = guess(a, false); if (m[6]?.toLowerCase() === 'pm' && a + 720 < b) a += 720; } if (b <= a) b += 720; if (b <= a || b > 1440) return false; r.start = a; r.len = b - a; });
   if (!range) take(new RegExp(`\\b(?:at )?(?:(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)|(\\d{1,2})[:.](\\d{2})|noon|midday)\\b|\\bat (\\d{1,2})\\b(?! \\w+ (?:st|street|road|rd|lane|parade)\\b)`, 'i'), (m) => {
     if (/noon|midday/i.test(m[0])) { r.start = 720; return; } const h = m[1] ?? m[4] ?? m[6], t = clock(h, m[2] ?? m[5], m[3]); if (t === null) return false;
@@ -111,20 +115,26 @@ function read(text) {
     else if (m[8]) d = m[9][0].toLowerCase() === 'm' ? addMonths(TODAY, +m[8]) : addDays(TODAY, m[8] * (m[9][0].toLowerCase() === 'w' ? 7 : 1));
     else if (m[12]) d = make(m[14] && +m[14], mon(m[13]), +m[12]);
     else { const near = addDays(TODAY, (dayNo(m[11]) - TODAY.getDay() + 7) % 7 || 7), mondayNext = addDays(TODAY, 7 - ((TODAY.getDay() + 6) % 7)); d = near; if (/next/i.test(m[10] ?? '') && near < mondayNext) { d = addDays(near, 7); r.eitherDay = near; } }
-    if (!d) return false; r.day = d; r.dayFromRep = false; });
+    if (!d) { r.badDay = m[0].trim().replace(/^on /i, '').replace(/[a-z]+/i, (w) => w[0].toUpperCase() + w.slice(1)); r.day = null; return true; } r.day = d; r.dayFromRep = false; r.plainDay = m[11] && !m[10] && !m[12] ? dayNo(m[11]) : null; });
+  if (r.badDay) { r.gapMark = date; date.open = true; }
+  const NEXTMON = addDays(TODAY, 7 - ((TODAY.getDay() + 6) % 7)), week = r.badDay || r.eitherDay || r.rep || (r.day && r.plainDay == null) ? null : take(/\b(?:some time |sometime )?(?:in )?next week\b/i, () => { if (r.day) r.day = addDays(NEXTMON, (r.plainDay + 6) % 7); else r.week = true; });
+  if (r.week) { r.gapMark = week; week.open = true; r.weekDays = Array.from({ length: 5 }, (_, i) => addDays(NEXTMON, i)).filter((d) => !HOLIDAYS[iso(d)]); }
   if (date) { r.dayMark = date; if (r.eitherDay) date.open = true; }
   take(/\bwith ([^\u0001\u0002,.;]+(?:(?:,| and |, and )[^\u0001\u0002,.;]+)*)/i, (m) => { // names end where a place begins
     let s = m[1]; const cut = s.search(/\s(?:at|in|about|to|for|on)\s/i); if (cut >= 0) s = s.slice(0, cut); m[0] = m[0].slice(0, m[0].length - m[1].length + s.length); m[0] = m[0].trimEnd();
+    if (s.split(/,|\band\b|&/i).some((n) => /^\s*(?:an?|the|my|our)\s/i.test(n) || n.trim().split(/\s+/).length > 3)) return false; // “with a view” is no name
     for (const n of s.split(/,|\band\b|&/i).map((x) => x.trim()).filter(Boolean)) { const id = Object.keys(PEOPLE).find((k) => nameOf(k).toLowerCase() === n.toLowerCase() || first(k).toLowerCase() === n.toLowerCase()); if (id) r.who.push(id); else r.strangers.push(n); } if (!r.who.length && !r.strangers.length) return false; });
   take(/\b(?:at|in)(?: the)? ([^\u0001\u0002,;]+)/i, (m) => { const p = m[1].trim(); if (p.length < 2) return false; r.where = p[0].toUpperCase() + p.slice(1); m[0] = m[0].trimEnd(); });
   r.title = [...quoted, rest.replace(/[\u0001\u0002]+/g, ' ').replace(/\s*,\s*(?=,|$)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$|\s+(?:on|at|in|for|from)$/g, '')].filter(Boolean).join(' '); r.title = r.title && r.title[0].toUpperCase() + r.title.slice(1);
-  if (r.start !== null && !r.day) { r.day = r.start > NOW ? TODAY : addDays(TODAY, 1); r.assumed = !r.rep; }
+  if (r.start !== null && !r.day && !r.gapMark) { r.day = r.start > NOW ? TODAY : addDays(TODAY, 1); r.assumed = !r.rep; }
+  r.noTime = !!r.day && r.start === null && r.len !== null; // a length was given, so “all day” would be wrong
   if (r.start !== null && r.len === null) { r.len = 60; r.guessLen = true; }
   used.sort((a, b) => a.a - b.a); return r;
 }
 
 /* writing back: every correction changes the words, so the sentence and the event can never disagree. execCommand keeps undo. */
 function rewrite(a, b, words) { line.focus(); line.setSelectionRange(a, b); if (!document.execCommand('insertText', false, words)) { line.setRangeText(words, a, b, 'end'); line.dispatchEvent(new Event('input')); } }
+const giveDay = (words) => (now.gapMark ? rewrite(now.gapMark.a, now.gapMark.b, words) : append(words));
 const append = (words) => rewrite(line.value.trimEnd().length, line.value.length, ` ${words}`);
 
 let now = read('');
@@ -137,23 +147,27 @@ function draw() {
   $('#tries').hidden = has; $('#got').hidden = !has; if (!has) return;
   const h = $('#got-t'), title = r.title || 'No title yet'; if (h.textContent !== title) h.textContent = title; h.className = r.title ? '' : 'is-none';
   const hol = r.day && HOLIDAYS[iso(r.day)], c = r.day && r.start !== null ? HAVE.find((e) => e.day === iso(r.day) && e.start < r.start + r.len && e.end > r.start) : null;
-  const dd = $('#p-when dd'); dd.className = r.day ? '' : 'is-none'; put(dd, !r.day ? 'No day yet' : `${longDay(r.day, r.day.getFullYear() !== TODAY.getFullYear())}, ${r.start === null ? 'all day' : `<span style="white-space:nowrap">${span(r.start, r.start + r.len)}</span> <span class="ui-muted">(${lengthText(r)})</span>`}`); $('#change').textContent = r.day ? 'Change' : 'Choose';
-  if (!r.day) ask('p-when', 'When is it?', [['Today', () => append('today')], ['Tomorrow', () => append('tomorrow')], ...[nextWeekday()].map((d) => [shortDay(d), () => append(datePart(d))])]);
+  const dd = $('#p-when dd'); dd.className = r.day ? '' : 'is-none'; put(dd, !r.day ? 'No day yet' : `${longDay(r.day, r.day.getFullYear() !== TODAY.getFullYear())}, ${r.noTime ? `no time yet <span class="ui-muted">(${dur(r.len)})</span>` : r.start === null ? 'all day' : `<span style="white-space:nowrap">${span(r.start, r.start + r.len)}</span> <span class="ui-muted">(${lengthText(r)})</span>`}`); $('#change').textContent = r.day ? 'Change' : 'Choose';
+  if (r.week) ask('p-when', 'Which day next week?', r.weekDays.map((d) => [shortDay(d), () => giveDay(datePart(d))]));
+  else if (!r.day) ask('p-when', r.badDay ? `There is no ${r.badDay}. When is it?` : 'When is it?', [['Today', () => giveDay('today')], ['Tomorrow', () => giveDay('tomorrow')], ...[nextWeekday()].map((d) => [shortDay(d), () => giveDay(datePart(d))])]);
   else if (r.eitherDay) ask('p-when', `Or did you mean this week?`, [[shortDay(r.eitherDay), () => rewrite(r.dayMark.a, r.dayMark.b, datePart(r.eitherDay))], [`Keep ${shortDay(r.day)}`, () => rewrite(r.dayMark.a, r.dayMark.b, datePart(r.day))]]);
+  else if (r.noTime) ask('p-when', 'What time?', [540, 660, 840].map((m) => [hm(m), () => append(`at ${timePart(m)}`)]));
   else if (r.either !== undefined) ask('p-when', 'Morning or evening?', [r.start, r.either].sort((a, b) => a - b).map((m) => [hm(m), () => rewrite(r.timeMark.a, r.timeMark.b, `at ${timePart(m)}`)]));
   else ask('p-when', hol ? `${hol}: the clinic is closed` : c ? `Overlaps ${c.title}, ${span(c.start, c.end)}` : r.assumed ? 'No day given, so the next time it is that late' : '', []);
   $('#p-rep').hidden = !r.rep; $('#p-rep dd').textContent = r.rep ? `${r.rep[0].toUpperCase()}${r.rep.slice(1)}${r.until ? ` until ${longDay(r.until, true)}` : ', no end'}` : '';
   $('#p-where').hidden = !r.where; $('#p-where dd').textContent = r.where;
-  $('#p-who').hidden = !r.who.length && !r.strangers.length; put($('#p-who dd'), esc(list([...r.who.map(nameOf), ...r.strangers]))); ask('p-who', r.strangers.length ? `${list(r.strangers)} ${r.strangers.length > 1 ? 'are' : 'is'} not in your team, so gets no invitation` : '', []);
-  $('#foot').textContent = r.title && r.day ? 'Enter adds it' : r.day ? 'Say what it is' : 'It needs a day first'; $('#add').setAttribute('aria-disabled', !(r.title && r.day)); $('#add').textContent = r.who.length ? `Add and invite ${r.who.length}` : 'Add event';
+  const who = (s) => s[0].toUpperCase() + s.slice(1);
+  $('#p-who').hidden = !r.who.length && !r.strangers.length; put($('#p-who dd'), esc(list([...r.who.map(nameOf), ...r.strangers.map(who)]))); ask('p-who', r.strangers.length ? `${list(r.strangers.map(who))} ${r.strangers.length > 1 ? 'are not in your team, so they get' : 'is not in your team, so gets'} no invitation` : '', []);
+  const lack = lacking(r); $('#foot').textContent = lack || 'Enter adds it'; $('#add').setAttribute('aria-disabled', !!lack); $('#add').textContent = r.who.length ? `Add and invite ${r.who.length}` : 'Add event';
 }
+const lacking = (r) => (!r.day ? 'It needs a day first' : r.noTime ? 'It needs a time' : !r.title ? 'Say what it is' : '');
 const nextWeekday = () => { let d = addDays(TODAY, 2); while (!(d.getDay() % 6) || HOLIDAYS[iso(d)]) d = addDays(d, 1); return d; };
 line.addEventListener('input', draw); addEventListener('resize', draw);
 line.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); } });
 
 let added = [];
 function add(quiet) {
-  const r = now; if (!r.title || !r.day) { ui.say($('#foot').textContent); if (!r.day && line.value.trim()) $('#p-when .ask button')?.focus(); else line.focus(); return; }
+  const r = now; if (lacking(r)) { ui.say($('#foot').textContent); if ((!r.day || r.noTime) && line.value.trim()) $('#p-when .ask button')?.focus(); else line.focus(); return; }
   added.unshift({ id: nextId++, text: line.value, r }); line.value = ''; draw(); drawAdded(); if (!quiet) { line.focus(); ui.say(`Added: ${r.title}, ${longDay(r.day)}${r.start === null ? '' : `, ${span(r.start, r.start + r.len)}`}`); }
 }
 function drawAdded() { $('#done').hidden = !added.length; $('#done ul').innerHTML = added.slice(0, 5).map(({ id, r }) => `<li>${ui.icon('check-circle')}<span class="ui-two ui-two--wrap"><span>${esc(r.title)}</span><small>${shortDay(r.day)}${r.start === null ? ', all day' : `, ${span(r.start, r.start + r.len)}`}${r.rep ? `, ${esc(r.rep)}` : ''}${r.who.length ? `. Invited ${esc(list(r.who.map(first)))}` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-id="${id}" aria-label="Undo ${esc(r.title)}">Undo</button></li>`).join(''); }
@@ -174,7 +188,7 @@ document.addEventListener('mousedown', (e) => { const i = document.activeElement
 $('#k-ok').addEventListener('click', () => {
   if (lacks($('#k-atb'), 'Choose a time')) return;
   const m = readTime($('#k-atb').uiValue), len = +$('#k-len').value, words = `${datePart(fromIso(hand))} ${timePart(m)}-${timePart(m + len)}`; $('#pick').hidePopover();
-  const text = line.value, gone = now.marks.filter((k) => k === now.dayMark || k === now.timeMark || /^for \d|^for (an|half)/i.test(text.slice(k.a, k.b))).sort((a, b) => b.a - a.a); let out = text; gone.forEach((k) => { out = out.slice(0, k.a) + out.slice(k.b); });
+  const text = line.value, gone = now.marks.filter((k) => k === now.dayMark || k === now.gapMark || k === now.timeMark || k === now.lenMark).sort((a, b) => b.a - a.a); let out = text; gone.forEach((k) => { out = out.slice(0, k.a) + out.slice(k.b); });
   const spot = gone.length ? gone.at(-1).a : out.trimEnd().length; out = `${out.slice(0, spot).trimEnd()} ${words} ${out.slice(spot).trimStart()}`.replace(/ {2,}/g, ' ').trim(); rewrite(0, text.length, out);
 });
 

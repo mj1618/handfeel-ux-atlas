@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Checklist card on the home page (`card-with-one-open`)
 
-All steps in one card on the home page, with the next one open. Best for: New accounts with 4 to 7 short steps and a home page people come back to. Avoid when: There are more than 7 steps, or people spend their day on other pages than home. In the test: Calm and obvious. One step is open, its button is the only filled one, and the rest waits in sight.
+All steps in one card on the home page, with the next one open. Best for: New accounts with 4 to 7 short steps and a home page people come back to. Avoid when: There are more than 7 steps, or people spend their day on other pages than home. Take app-home-pages/set-up-guide-as-home when the first week is only about setting up; this one when the normal home page should show below the steps. In the test: Calm and obvious. One step is open, its button is the only filled one, and the rest waits in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/card-with-one-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/card-with-one-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/card-with-one-open.html)
 
 ### 2. Required steps, then optional ones (`musts-then-extras`)
@@ -49,7 +49,7 @@ Areas on the left with their progress, the tasks of one area on the right. Best 
 
 ### 5. Shared onboarding plan (`shared-between-people`)
 
-Every task has a person and a date, and both companies see the same page. Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager. Avoid when: One person can do everything alone in an hour. In the test: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
+Every task has a person and a date, and both companies see the same page. Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager. Avoid when: One person can do everything alone in an hour. Take hr-screen/onboarding-tracker when you compare several new people at once; this one when it is one start with tasks on two sides. In the test: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/shared-between-people.html)
 
 ## Pitfalls

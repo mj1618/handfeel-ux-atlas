@@ -52,7 +52,7 @@
   .buy .ui-choices--list .ui-choice__text { flex: 1; } .buy .ui-choice .num { margin-left: auto; }
   .card3 { display: grid; gap: var(--sp-4); padding-top: var(--sp-2); }
   .done { display: grid; gap: var(--sp-5); } .done__ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
-  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; }
+  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; overflow-wrap: anywhere; } .done__list li > .num { flex: none; }
   .paybar { display: none; }
   @media (max-width: 1000px) { .bar > div { gap: var(--sp-4); } .foot > div { grid-template-columns: 1fr 1fr 1fr; } .foot > div > :first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) {
@@ -76,7 +76,7 @@
 
   /* ==== This option ==== */
   .top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px var(--sp-3); }
-  .shop { padding: var(--sp-8) 0 0; display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: var(--sp-5) var(--sp-10); align-items: start; } .shop > header { grid-column: 1 / -1; }
+  .shop { padding: var(--sp-8) 0 0; display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: var(--sp-5) var(--sp-10); align-items: start; } .shop > :is(header, .find) { grid-column: 1 / -1; } .find { max-width: 480px; }
   .filters { display: grid; gap: var(--sp-5); } .filters fieldset + fieldset { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .filters legend { float: left; width: 100%; font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-2); } .filters legend + * { clear: both; }
   .tick { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .tick span:nth-of-type(1) { flex: 1; min-width: 0; } .tick:has(:disabled) { color: var(--text-muted); cursor: default; }
   .tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); min-height: 40px; margin-bottom: var(--sp-4); } .tools__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); } .tools .ui-select { width: 176px; } .tools > .ui-btn { display: none; } #chips:empty { display: none; } .tools button.ui-token { border: 0; min-height: 28px; gap: 4px; font-family: inherit; cursor: pointer; } .tools button.ui-token:hover { background: var(--wash-2); }
@@ -96,11 +96,12 @@
 <header class="bar"><div class="wrap">
   <button class="ui-btn ui-btn--ghost ui-btn--icon bar__menu" type="button" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button>
   <a class="brand" href="#x" data-away="the shop’s front page"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M7 11h12v4.500a6 6 0 0 1-12 0zM19 12.500h1.500a2.250 2.250 0 0 1 0 4.500H19M10.500 8V6.500M15 8V6.500" fill="none" stroke="var(--on-accent)" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Greenfinch</span></a>
-  <nav aria-label="Shop"><a href="#x" data-away="All products" aria-current="page">All products</a><a href="#x" data-away="Coffee">Coffee</a><a href="#x" data-away="Tea">Tea</a><a href="#x" data-away="Equipment">Equipment</a></nav>
-  <div class="bar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-away="the search" aria-label="Search"><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--ghost" type="button" data-act="basket" data-k="basket" aria-label="Basket"><i data-ui-icon="cart"></i><span>Basket</span><span class="ui-count" id="n" hidden></span></button></div>
+  <nav aria-label="Shop"><a href="#x" data-act="kind:" aria-current="page">All products</a><a href="#x" data-act="kind:Coffee">Coffee</a><a href="#x" data-act="kind:Tea">Tea</a><a href="#x" data-act="kind:Equipment">Equipment</a></nav>
+  <div class="bar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="search" data-k="search" aria-expanded="false" aria-controls="find" aria-label="Search"><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--ghost" type="button" data-act="basket" data-k="basket" aria-label="Basket"><i data-ui-icon="cart"></i><span>Basket</span><span class="ui-count" id="n" hidden></span></button></div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="wrap shop"><header class="top"><h1>Coffee, tea and equipment</h1><span class="ui-muted">24 products</span></header>
+  <form class="find" id="find" role="search" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" autocomplete="off" aria-label="Search the products" placeholder="Name, taste or kind"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></form>
   <aside class="filters" id="side" aria-label="Filters"></aside>
   <div><div class="tools"><button class="ui-btn" type="button" data-ui-dialog="sheet" id="openf"><i data-ui-icon="filter"></i>Filters<span class="ui-count" id="fn" hidden></span></button><span id="chips" class="ui-row ui-row--wrap"></span><div class="tools__end"><label for="sort" class="fine">Sort</label><span class="ui-select"><select id="sort"><option value="pop">Best sellers</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option><option value="name">Name</option></select></span></div></div>
   <div id="list"></div></div>
@@ -108,11 +109,11 @@
 </main>
 <footer class="foot"><div class="wrap">
   <div><h2>Greenfinch Coffee and Tea</h2><p class="fine">Roasted on Mondays and Wednesdays at 22 Weaver Street, Brunswick.<br>hello@greenfinch.example</p></div>
-  <div><h2>Shop</h2><ul><li><a href="#x" data-away="Coffee">Coffee</a></li><li><a href="#x" data-away="Tea">Tea</a></li><li><a href="#x" data-away="Equipment">Equipment</a></li></ul></div>
+  <div><h2>Shop</h2><ul><li><a href="#x" data-act="kind:Coffee">Coffee</a></li><li><a href="#x" data-act="kind:Tea">Tea</a></li><li><a href="#x" data-act="kind:Equipment">Equipment</a></li></ul></div>
   <div><h2>Help</h2><ul><li><a href="#x" data-away="Delivery">Delivery</a></li><li><a href="#x" data-away="Returns">Returns</a></li><li><a href="#x" data-away="Contact">Contact</a></li></ul></div>
   <div><h2>About</h2><ul><li><a href="#x" data-away="Our growers">Our growers</a></li><li><a href="#x" data-away="For cafes">For cafes</a></li><li><a href="#x" data-away="Privacy">Privacy</a></li></ul></div>
 </div></footer>
-<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away="All products" aria-current="page"><span>All products</span></a></li><li><a class="ui-nav__item" href="#x" data-away="Coffee"><span>Coffee</span></a></li><li><a class="ui-nav__item" href="#x" data-away="Tea"><span>Tea</span></a></li><li><a class="ui-nav__item" href="#x" data-away="Equipment"><span>Equipment</span></a></li></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-act="kind:" aria-current="page"><span>All products</span></a></li><li><a class="ui-nav__item" href="#x" data-act="kind:Coffee"><span>Coffee</span></a></li><li><a class="ui-nav__item" href="#x" data-act="kind:Tea"><span>Tea</span></a></li><li><a class="ui-nav__item" href="#x" data-act="kind:Equipment"><span>Equipment</span></a></li></ul></div></dialog>
 <dialog class="ui-dialog ui-dialog--drawer" id="basket" aria-labelledby="basket-h">
   <div class="ui-dialog__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="toBasket" data-k="toBasket" id="basket-back" aria-label="Back to the basket" hidden><i data-ui-icon="arrow-left"></i></button><h2 class="ui-dialog__title" id="basket-h" tabindex="-1" autofocus>Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close and keep shopping"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body" id="basket-in"></div><div class="ui-dialog__foot" id="basket-foot"></div>
@@ -221,8 +222,8 @@ function drawFoot() {
   const foot = $('#basket-foot'); if (!foot) return; const n = count(), g = goods(), s = wayPrice(buy.way); foot.hidden = step === 'cart' && !cart.length;
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   foot.innerHTML = step === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Keep shopping</button>`
-    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
-    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
+    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
+    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : `${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}`}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
 }
 function drawBasket() {
   if (!$('#basket')) return; const n = count(); $('#basket-back').hidden = step !== 'pay';
@@ -241,7 +242,7 @@ function setQty(k, q) { const l = at(k); if (!l) return; if (q <= 0) return ACT.
 const ACT = {
   inc: (k) => setQty(k, at(k).q + 1), dec: (k) => setQty(k, at(k).q - 1),
   remove(k) { const l = at(k); l.out = true; added = ''; moved = performance.now(); if (!$('#basket')?.open) { const i = cart.indexOf(l); cart = cart.filter((x) => x !== l); ui.toast(`${nameOf(l)} removed`, { action: 'Undo', onAction() { l.out = false; cart.splice(i, 0, l); redraw(); } }); } redraw(); if (document.activeElement === document.body || !document.activeElement) $$(`[data-k="rm:${k}"], [data-k="add:${k}"], [data-k="take:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(l)} removed`); },
-  undo(k) { at(k).out = false; moved = performance.now(); redraw(); ui.say(`${nameOf(at(k))} is back`); },
+  undo(k) { at(k).out = false; moved = performance.now(); redraw(); $$(`[data-k="inc:${k}"], [data-k="rm:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(at(k))} is back`); },
   basket: (_, b) => showBasket(b?.dataset.k || 'basket'), checkout: () => { cart = live(); toStep('pay'); }, toBasket: () => toStep('cart'),
   pay: (_, b) => takePayment(b, () => { redraw(); toStep('done'); $('#done-h').focus(); }),
   back(id) { tell.add(id); redraw(); ui.toast(`We will email ${buy.email} when ${P[id].name} is back`, { kind: 'good' }); } };
@@ -250,7 +251,7 @@ document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}.`); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [act, id] = b.dataset.act.split(':');
   /* the second press of a double-click must not land on what has just moved there */
-  if (e.detail > 1 && !/inc|dec/.test(act) && performance.now() - moved < 400) return;
+  if (e.detail > 1 && performance.now() - moved < 500) return;
   ACT[act]?.(id, b, e);
 });
 /* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
@@ -268,29 +269,42 @@ const fresh = () => { cart = []; added = ''; paid = null; step = 'cart'; buy = {
 /* inside one group: any of these. Between groups: all of them. */
 const GROUPS = { kind: ['Kind', ['Coffee', 'Tea', 'Equipment'], (p, v) => p.kind === v], taste: ['Tastes of', ['Chocolate and nuts', 'Caramel and honey', 'Fruit and flowers'], (p, v) => p.taste === v], roast: ['Roast', ['Light', 'Medium', 'Dark'], (p, v) => p.roast === v],
   price: ['Price', ['Under $15', '$15 to $25', 'Over $25'], (p, v) => v === 'Under $15' ? p.price < 15 : v === 'Over $25' ? p.price > 25 : p.price >= 15 && p.price <= 25], more: ['Also', ['No caffeine', 'In stock', 'On sale'], (p, v) => v === 'No caffeine' ? !!p.free : v === 'In stock' ? !p.back : !!p.was] };
-let on = {}, sort = 'pop';
-const fits = (p, skip) => Object.entries(on).every(([g, set]) => g === skip || !set.size || (g === 'more' ? [...set].every((v) => GROUPS.more[2](p, v)) : [...set].some((v) => GROUPS[g][2](p, v))));
+let on = {}, sort = 'pop', query = '';
+/* words people type that stand nowhere on the card */
+const ALSO = (p) => `${p.free ? 'decaf decaffeinated caffeine free no caffeine without' : ''} ${{ Light: 'mild light roast', Medium: 'medium roast', Dark: 'strong dark roast' }[p.roast] ?? ''} ${p.taste === 'Fruit and flowers' ? 'fruity' : ''} ${p.was ? 'sale' : ''}`;
+const found = (p) => !query || ui.matches(`${p.name} ${p.note} ${p.kind} ${p.taste ?? ''} ${ALSO(p)}`, query);
+const fits = (p, skip) => found(p) && Object.entries(on).every(([g, set]) => g === skip || !set.size || (g === 'more' ? [...set].every((v) => GROUPS.more[2](p, v)) : [...set].some((v) => GROUPS[g][2](p, v))));
 const chosen = () => Object.entries(on).flatMap(([g, set]) => [...set].map((v) => [g, v]));
 const ids = () => Object.keys(P).filter((id) => fits(P[id])).sort((a, b) => sort === 'up' ? P[a].price - P[b].price : sort === 'down' ? P[b].price - P[a].price : sort === 'name' ? P[a].name.localeCompare(P[b].name) : P[a].pop - P[b].pop);
 const groupsHtml = (where) => Object.entries(GROUPS).map(([g, [head, values, test]]) => `<fieldset><legend>${head}</legend><div>${values.map((v) => { const has = on[g]?.has(v), n = Object.values(P).filter((p) => fits(p, g === 'more' ? null : g) && test(p, v)).length; return `<label class="tick"><input class="ui-check" type="checkbox" data-g="${g}" value="${v}" data-k="${where}:${g}:${v}" ${has ? 'checked' : ''} ${n || has ? '' : 'disabled'}><span>${v}</span><span class="fine num">${n}</span></label>`; }).join('')}</div></fieldset>`).join('');
 const card = (id) => { const p = P[id], l = at(id), s = sizes(id), small = s ? s[0] : '';
   return `<li class="prod">${p.was ? '<span class="ui-badge">Sale</span>' : ''}${pic(id)}<div><h2><a href="#x" data-away="the page of ${esc(p.name)}">${esc(p.name)}</a></h2><p class="fine">${esc(p.note)}</p><p class="prod__price">${money(p.price)}${p.was ? ` <s class="was"><span class="ui-sr">was </span>${money(p.was)}</s>` : ''}${small ? ` <span class="fine">${small}</span>` : ''}</p></div>
     <div class="prod__foot">${p.back ? `<div class="ui-stack ui-stack--sm"><span class="fine">Sold out, back ${day(p.back, true).slice(4)}</span>${backButton(id, 'ui-btn--block')}</div>` : l && !l.out ? stepper(id, l.q, p.name) : `<button class="ui-btn ui-btn--block" type="button" data-act="add:${id}" data-k="add:${id}"><span>Add<span class="ui-sr"> ${esc(p.name)}</span> to basket</span></button>`}</div></li>`; };
-const drawList = () => { const list = ids(); $('#list').innerHTML = list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<div class="none"><h2>No product has all of these</h2><p class="ui-muted">Take one filter off, or start again.</p><button class="ui-btn" type="button" data-act="clear">Clear all filters</button></div>`; };
+const drawList = () => { const list = ids(); $('#list').innerHTML = list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<div class="none"><h2>${query ? `Nothing found for “${esc(query)}”` : 'No product has all of these'}</h2><p class="ui-muted">${query ? chosen().length ? 'Try another word, or take a filter off.' : 'Try another word, or look through everything.' : 'Take one filter off, or start again.'}</p><button class="ui-btn" type="button" data-act="clear">${query ? 'Show all products' : 'Clear all filters'}</button></div>`; };
 draw = drawList;
 function drawFilters() {
   const k = document.activeElement?.dataset?.k, n = ids().length, c = chosen();
   $('#side').innerHTML = groupsHtml('side'); $('#sheet-in').innerHTML = groupsHtml('sheet'); $('#sheet-go').textContent = `Show ${many(n, 'product')}`;
-  $('#chips').innerHTML = c.length ? `<span class="fine">${many(n, 'product')}</span>${c.map(([g, v]) => `<button class="ui-token" type="button" data-act="off:${g}|${v}" aria-label="Remove filter ${v}">${v}${icon('x', 'sm')}</button>`).join('')}<button class="link" type="button" data-act="clear">Clear all</button>` : '';
-  $('#fn').textContent = c.length; $('#fn').hidden = !c.length; drawList(); if (k) $$(`[data-k="${CSS.escape(k)}"]`).find((e) => e.getClientRects().length)?.focus({ preventScroll: true });
+  $('#chips').innerHTML = c.length || query ? `<span class="fine">${many(n, 'product')}</span>${query ? `<button class="ui-token" type="button" data-act="offq" aria-label="Remove search ${esc(query)}">“${esc(query)}”${icon('x', 'sm')}</button>` : ''}${c.map(([g, v]) => `<button class="ui-token" type="button" data-act="off:${g}|${v}" aria-label="Remove filter ${v}">${v}${icon('x', 'sm')}</button>`).join('')}<button class="link" type="button" data-act="clear">Clear all</button>` : '';
+  $('#fn').textContent = c.length; $('#fn').hidden = !c.length; drawList(); here(); if (k) $$(`[data-k="${CSS.escape(k)}"]`).find((e) => e.getClientRects().length)?.focus({ preventScroll: true });
 }
 document.addEventListener('change', (e) => { const g = e.target.dataset?.g; if (g) { (on[g] ??= new Set())[e.target.checked ? 'add' : 'delete'](e.target.value); drawFilters(); ui.say(many(ids().length, 'product')); } if (e.target.id === 'sort') { sort = e.target.value; drawList(); } });
 Object.assign(ACT, {
   add(id, b) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { add(put(id)); redraw(); showBasket(`q:${id}`); ui.say(`${added} added. ${many(count(), 'item')}, ${sum(total())}`); }, 200); },
   off(x) { const [g, v] = x.split('|'); on[g].delete(v); drawFilters(); $('#sort').focus({ preventScroll: true }); ui.say(many(ids().length, 'product')); },
-  clear() { on = {}; drawFilters(); ui.say('24 products'); } });
+  clear() { on = {}; setQuery(''); drawFilters(); if (!$('dialog[open]')) $('#sort').focus({ preventScroll: true }); ui.say('24 products'); },
+  search() { const f = $('#find'); f.hidden = false; $('[data-act="search"]').setAttribute('aria-expanded', 'true'); f.scrollIntoView({ block: 'center' }); $('#q').focus({ preventScroll: true }); $('#q').select(); },
+  offq() { setQuery(''); drawFilters(); $('#sort').focus({ preventScroll: true }); ui.say(many(ids().length, 'product')); },
+  kind(v) { on = v ? { kind: new Set([v]) } : {}; setQuery(''); if ($('#menu').open) ui.close('menu'); drawFilters(); scrollTo(0, 0); ui.say(many(ids().length, 'product')); } });
+const setQuery = (t) => { query = t; if (!t) { $('#q').value = ''; $('#find').hidden = true; $('[data-act="search"]').setAttribute('aria-expanded', 'false'); } };
+/* the departments in the header are the first filter group under another name */
+const here = () => { const k = [...(on.kind ?? [])], now = k.length === 1 ? k[0] : k.length ? null : ''; $$('a[data-act^="kind:"]').forEach((a) => { if (a.dataset.act.slice(5) === now && a.closest('nav, .ui-nav')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); };
+let wait = 0; $('#q').addEventListener('input', () => { query = $('#q').value.trim(); drawFilters(); clearTimeout(wait); wait = setTimeout(() => ui.say(many(ids().length, 'product')), 500); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); setQuery(''); drawFilters(); $('[data-act="search"]').focus(); } });
+$('#find').addEventListener('submit', (e) => { e.preventDefault(); if (innerWidth <= 860) $('#q').blur(); });
+document.addEventListener('click', (e) => { if (e.target.closest('a[data-act]')) e.preventDefault(); });
 function start(state) {
-  fresh(); on = {}; sort = 'pop'; $('#sort').value = sort;
+  fresh(); on = {}; setQuery(''); sort = 'pop'; $('#sort').value = sort;
   if (state === 'filtered') on = { kind: new Set(['Coffee']), taste: new Set(['Fruit and flowers']) };
   if (state === 'nothing-found') on = { kind: new Set(['Coffee']), roast: new Set(['Dark']), more: new Set(['No caffeine']) };
   if (['default', 'checkout', 'paid'].includes(state)) { cart = [put('guji'), put('house')]; added = 'Ethiopia Guji, 250 g'; }

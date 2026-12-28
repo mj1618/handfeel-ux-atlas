@@ -52,7 +52,7 @@
   .buy .ui-choices--list .ui-choice__text { flex: 1; } .buy .ui-choice .num { margin-left: auto; }
   .card3 { display: grid; gap: var(--sp-4); padding-top: var(--sp-2); }
   .done { display: grid; gap: var(--sp-5); } .done__ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
-  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; }
+  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; overflow-wrap: anywhere; } .done__list li > .num { flex: none; }
   .paybar { display: none; }
   @media (max-width: 1000px) { .bar > div { gap: var(--sp-4); } .foot > div { grid-template-columns: 1fr 1fr 1fr; } .foot > div > :first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) {
@@ -240,8 +240,8 @@ function drawFoot() {
   const foot = $('#basket-foot'); if (!foot) return; const n = count(), g = goods(), s = wayPrice(buy.way); foot.hidden = step === 'cart' && !cart.length;
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   foot.innerHTML = step === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Keep shopping</button>`
-    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
-    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
+    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
+    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : `${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}`}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
 }
 function drawBasket() {
   if (!$('#basket')) return; const n = count(); $('#basket-back').hidden = step !== 'pay';
@@ -260,7 +260,7 @@ function setQty(k, q) { const l = at(k); if (!l) return; if (q <= 0) return ACT.
 const ACT = {
   inc: (k) => setQty(k, at(k).q + 1), dec: (k) => setQty(k, at(k).q - 1),
   remove(k) { const l = at(k); l.out = true; added = ''; moved = performance.now(); if (!$('#basket')?.open) { const i = cart.indexOf(l); cart = cart.filter((x) => x !== l); ui.toast(`${nameOf(l)} removed`, { action: 'Undo', onAction() { l.out = false; cart.splice(i, 0, l); redraw(); } }); } redraw(); if (document.activeElement === document.body || !document.activeElement) $$(`[data-k="rm:${k}"], [data-k="add:${k}"], [data-k="take:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(l)} removed`); },
-  undo(k) { at(k).out = false; moved = performance.now(); redraw(); ui.say(`${nameOf(at(k))} is back`); },
+  undo(k) { at(k).out = false; moved = performance.now(); redraw(); $$(`[data-k="inc:${k}"], [data-k="rm:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(at(k))} is back`); },
   basket: (_, b) => showBasket(b?.dataset.k || 'basket'), checkout: () => { cart = live(); toStep('pay'); }, toBasket: () => toStep('cart'),
   pay: (_, b) => takePayment(b, () => { redraw(); toStep('done'); $('#done-h').focus(); }),
   back(id) { tell.add(id); redraw(); ui.toast(`We will email ${buy.email} when ${P[id].name} is back`, { kind: 'good' }); } };
@@ -269,7 +269,7 @@ document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}.`); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [act, id] = b.dataset.act.split(':');
   /* the second press of a double-click must not land on what has just moved there */
-  if (e.detail > 1 && !/inc|dec/.test(act) && performance.now() - moved < 400) return;
+  if (e.detail > 1 && performance.now() - moved < 500) return;
   ACT[act]?.(id, b, e);
 });
 /* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */

@@ -35,16 +35,17 @@ Rebuild it with the product's own components.
 - Suggested is worked out from the day: who is next, who is late, who is about to arrive and owes money
 - An action goes away once it no longer applies, and the next one moves up
 - Actions that need more than a tap open a screen, not a second sheet
-- A person’s sheet starts with check in and call, then text, new appointment, move and open record. Cancelling is last and red
+- A person’s sheet starts with check in and call, then text, new appointment, move to tomorrow or another day, and open record. Cancelling is last and red
 - Opened from a row there is no way back to the general sheet, because nobody came from there
-- Search covers actions, people and pages together, and offers close names when nothing fits
+- Search covers actions, people, invoices, letters and pages together. An action and a name fit in one line, such as "book ondine", and close matches are offered when nothing fits
+- "Move to tomorrow" keeps the time, and is left out when that time is taken
 
 ## States
 
 - Usual: Suggested, New, Recent patients
 - One person: name and their actions, with a back arrow when it was reached from the sheet
 - Typing: up to seven matches in place of the groups
-- Nothing found: says so, with close names to tap when there are any
+- Nothing found: says so, with the closest things to tap when there are any
 - Nothing likely: the Suggested group is left out
 
 ## Keyboard
@@ -92,7 +93,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 ## Tested by agents, not by people
 
 - Feel: The likely thing is one tap away and says why it is there. Anything else still works, a little slower.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.8 of 7
-- Easy: Check in took two taps and no typing; Each suggestion gives its reason; Checking in, taking a payment and cancelling can be undone
-- Hard: A record is always one step further, behind the actions of the person; Pages are found only by typing
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6 of 7
+- Easy: Check in and moving to tomorrow took two taps and no typing; Each suggestion gives its reason; Changes can be undone
+- Hard: The search field needs a tap of its own, so finding takes one press more than in the palette; Pages are found only by typing
 - Verdict: ship

@@ -16,7 +16,13 @@
     "needs attention",
     "action items",
     "play mode",
-    "snooze"
+    "snooze",
+    "claim queue",
+    "shared inbox queue",
+    "remind me later",
+    "defer",
+    "reschedule all",
+    "recommendations list"
   ],
   "tags": [
     "queue",
@@ -39,7 +45,7 @@
     {
       "if": "There are ten or more decisions of the same kind",
       "use": "one-at-a-time",
-      "because": "The proof and the buttons stay in one place, so each answer is one press."
+      "because": "The proof and the buttons stay in one place, so a yes is one press."
     },
     {
       "if": "Several people work from the same list",
@@ -49,12 +55,12 @@
     {
       "if": "Work often has to wait for somebody else",
       "use": "later-with-a-date",
-      "because": "It leaves the list and comes back by itself. Add it to any other option."
+      "because": "It leaves the list and comes back by itself. Of the lists, only this one takes a reply into account. Add it to any other option."
     },
     {
       "if": "The list is never empty and things have deadlines",
       "use": "safe-to-stop",
-      "because": "It answers when the day is done, which a long list cannot."
+      "because": "It answers when the day is done. The other lists leave the counting to you."
     },
     {
       "if": "Somebody returns to a pile of late work",
@@ -70,8 +76,8 @@
   "compare": {
     "criteria": [
       "What you see",
+      "Presses to finish the first",
       "Best amount",
-      "Who works on it",
       "Main risk",
       "On a phone",
       "Work to build"
@@ -79,56 +85,56 @@
     "rows": {
       "why-its-here": [
         "Everything, with a reason each",
+        "2: open, answer",
         "10 to 400, mixed",
-        "One person",
         "Vague or wrong reasons",
         "Good: reason under the title",
         "Medium: rules need plain words"
       ],
       "one-at-a-time": [
         "One case and its proof",
+        "1",
         "10 to 100 alike",
-        "One person",
         "Deciding too fast",
         "Very good: buttons under thumb",
         "Medium"
       ],
       "take-the-next": [
         "List, names, and your own",
+        "2: take, answer",
         "Any, always refilling",
-        "A team",
         "Work held but not done",
         "Good: yours on top",
         "High: live, holds, clashes"
       ],
       "later-with-a-date": [
         "A short list, minus the waiting",
+        "2: open, answer",
         "Up to 50",
-        "One person, or shared",
         "Putting off again and again",
         "Good: days in a sheet",
         "Medium: needs events"
       ],
       "safe-to-stop": [
         "Today, a line, the rest",
+        "2: open, answer",
         "20 to 400 with due times",
-        "One person",
         "Wrong due times or estimates",
         "Good: answer on top",
         "Medium: due times, minutes"
       ],
       "spread-the-overdue": [
         "Five days side by side",
+        "None, it only plans",
         "5 to 50 late",
-        "One person",
         "New dates that slip too",
         "Fair: days stacked",
         "Medium: needs planned hours"
       ],
       "no-with-a-scope": [
         "Suggestions, how far no goes",
+        "1",
         "3 to 30",
-        "One person",
         "Silencing too much",
         "Good: choices stacked",
         "Low"
@@ -146,6 +152,8 @@
   "pitfalls": [
     "The next case slides its buttons under the pointer, and the second press of a double click answers it. Keep the buttons in one place and ignore presses for about half a second.",
     "Rows that jump up when one is done. Leave the finished row where it was, with what happened and Undo.",
+    "Opening one row closes the row above it, so the pressed row jumps away and the second press of a double click opens a stranger. Hold the pressed row in place.",
+    "A half-written answer that is gone when the row closes. Keep it until it is sent.",
     "A reason such as \"Action required\". Give the fact: \"Bought 43 days ago, the limit is 30\".",
     "Later without a date. Things put off with no day never come back.",
     "Two people answering the same customer, because nobody sees who has opened it.",
@@ -313,7 +321,8 @@
         "costs": [
           "Every rule needs a short, true sentence",
           "People pick the easy rows first",
-          "Opening rows is slower than one case after the other"
+          "Opening rows is slower than one case after the other",
+          "Nothing can be put away for later unless snooze is added"
         ]
       },
       "seenIn": [
@@ -339,13 +348,14 @@
         ],
         "behaviour": [
           "Sorted by due time inside each group. Late rows stay on top until they are answered",
-          "One row is open at a time",
+          "One row is open at a time. The pressed row stays under the pointer when the row above it closes, and a second press within 350 ms is ignored",
           "Finished rows stay where they are until the page is opened again. Counts go down at once",
           "Presses are ignored for 450 ms after an answer, so a double click does not open the row that moved up",
           "The reason panel says the rule, how many others are here because of it, and what a new number would do before it is saved",
           "Changing a rule takes out every row it no longer covers. Undo on any of them brings all of them back and restores the rule",
           "Rules that guard money can be read by everybody and changed only by the owner",
-          "Long groups show 25 rows, then 50 more on request"
+          "Long groups show 25 rows, then 50 more on request",
+          "A half-written answer is kept when its row closes"
         ],
         "states": [
           "Default: 37 waiting in five groups",
@@ -437,9 +447,9 @@
           "Nothing hard can be left out by accident"
         ],
         "costs": [
-          "No overview, so nobody sees that number nine is urgent",
+          "No overview: due times show one case at a time",
           "Speed invites careless answers",
-          "Needs a good way back to earlier answers"
+          "An answer can be changed later, not taken back to open"
         ]
       },
       "seenIn": [
@@ -451,7 +461,7 @@
       "spec": {
         "anatomy": [
           "Top line: name of the pile, progress bar, \"2 of 12\", Stop for now",
-          "Your last answers: up to five names, each with its answer",
+          "Answered: up to five names, newest first, each with its answer. Then Skipped, with the ones put to the end",
           "Left: the proof as large as possible, here the photo the customer sent",
           "Right: the question with name and amount, what the customer wrote, and four checks against the rules",
           "Bottom bar that never moves: Skip for now at the left, then Decline, Ask first and Refund, each with its key"
@@ -460,15 +470,16 @@
           "Look at the photo, read the checks that did not pass",
           "Press Refund, or A. The next case is there at once",
           "Decline and Ask first open three ready reasons. Choosing one is the answer",
-          "Skip puts the case at the end of the pile",
-          "Press a name in \"Your last answers\" to look again and change it",
+          "Skip puts the case at the end of the pile and its name in the top line",
+          "Press a name in the top line to look again and change the answer, or to take a skipped one now",
           "After the last one, look over all answers and send them together"
         ],
         "behaviour": [
           "Most urgent first. Skipped cases come back at the end, in the order they were skipped",
           "Nothing is sent until the end, or until the person stops and sends what is done",
-          "Buttons keep their place and width, whatever the case. Skip becomes invisible while looking back, but its space stays",
+          "Buttons keep their place and width, whatever the case. Skip becomes invisible while looking back and on the last open case, but its space stays",
           "A second press within 500 ms is ignored",
+          "A double press on Decline or Ask first leaves the reasons open",
           "Stopping keeps every answer. Coming back starts at the next case",
           "A check that did not pass is bold with a warning icon and says the number: \"Bought 43 days ago\"",
           "A missing photo is shown as missing, never as an empty space"
@@ -570,7 +581,8 @@
         "costs": [
           "Needs live updates and a rule for held work",
           "Names on rows can feel like being watched",
-          "One more press before the work starts"
+          "One more press before the work starts",
+          "Handing back returns it to the team, not to a later day"
         ]
       },
       "seenIn": [
@@ -582,7 +594,7 @@
       "spec": {
         "anatomy": [
           "Left: the queue, most urgent first. Above it, how many each colleague has",
-          "Row: what to do, why, when it is due, and Take, or the face and name of who has it and for how long",
+          "Row: what to do, why, when it is due, and Take. Taken rows show the face and name of who has it and for how long. Yours say \"Yours, open\" or have the button Open yours",
           "Right, always in the same place: Yours, with the number you have and the most you may have",
           "In Yours: Take the next one on top with what that would be, then the open case with its facts and answers",
           "Below the answers: until when it is held for you, Keep longer, Hand back"
@@ -601,7 +613,8 @@
           "If a colleague was faster, the row gets their name, nothing opens, and the next one is offered",
           "When a colleague takes something, the name appears in its row and nothing moves. A finished case leaves the queue",
           "A note from handing back replaces the reason on the row",
-          "Undo puts a finished case back in its old place, still yours"
+          "Undo puts a finished case back in its old place, still yours",
+          "A half-written answer is kept when another of your cases is opened"
         ],
         "states": [
           "Default: nothing is yours, 26 wait",
@@ -704,37 +717,41 @@
       "spec": {
         "anatomy": [
           "Two tabs: Now and Put off, with counts",
-          "Row: what to do, why, when it is due, and Later",
-          "Panel under Later: a tick box \"Bring it back sooner if Marcus writes\", four ready days with their dates, a field for another day",
+          "Row: what to do, why, when it is due, and Later. Pressing the row opens the facts and the answers in place",
+          "Panel under Later: a tick box \"Bring it back sooner if Owen writes\", four ready days with their dates, a field for another day",
           "Put-off row, in the same place: when it comes back and what brings it back early, with Undo",
           "Put off tab: grouped by the day things come back, each with Change and Bring back now",
           "Back again: a group on top, with what brought it back and what was written"
         ],
         "flow": [
+          "Work from the top: open a row and answer it if you can",
           "Press Later",
           "Leave the tick box on, or take it off",
           "Press a day. That is all, there is no Save",
-          "The row says \"Back Thu 31 Dec, 9:00 am, or as soon as Marcus writes\"",
-          "When Marcus writes, it is back on top with his words"
+          "The row says \"Back tomorrow, 9:00 am, or as soon as Owen writes\", with Undo",
+          "When Owen writes, it is back on top with his words"
         ],
         "behaviour": [
+          "Sorted by due time, the most urgent first. What came back stands above the rest",
           "Ready choices: later today at 3:00 pm, tomorrow, Thursday, next Monday, each at 9:00 am. Leave out what has passed",
           "There is always a date. The reply only makes it earlier, so nothing waits for ever",
-          "A ready day after the deadline carries a warning with the deadline, and can still be chosen",
+          "Any day after the deadline carries a warning with the deadline, also a typed one, and can still be chosen. The put-off row keeps the warning",
           "Another day takes typing: fri, 12 jan or +10",
           "What brings it back early fits the item: the customer writes, the supplier writes, stock falls below 5",
           "From the second time on, the row says how often it was put off",
-          "A reply does not close a panel that is open. The row changes when the panel closes"
+          "A reply does not close a panel that is open. The row changes when the panel closes",
+          "Answered rows stay in place with Undo. A half-written answer is kept when its row closes"
         ],
         "states": [
-          "Default: the panel is open under the first row",
+          "Default: the panel is open under the second row, a refund that waits for a photo",
           "Put off: everything that is away, by the day it comes back",
           "Came back: a group on top says \"Marcus wrote, 10:12 am\" with the message",
           "Nothing put off: one line that says how to do it"
         ],
         "keyboard": [
+          "Enter on a title: open or close the row",
           "Enter on Later: open the panel, focus on the first day",
-          "Arrow down, arrow up: move through the days",
+          "Arrow down, arrow up: from row to row, and in the panel from day to day",
           "Enter: choose",
           "Shift + Tab: back to the tick box",
           "Escape: close and go back to the button"
@@ -742,7 +759,7 @@
         "phone": "The panel comes up from the bottom over a dimmed page, with days 48 px high. The due date moves under the reason, and Later stays at the right.",
         "a11y": [
           "The panel is a dialog named \"Put it off until\"",
-          "The new day is announced, and focus goes to the next Later button",
+          "The new day is announced, with the warning if it is after the deadline. Focus goes to the next Later button",
           "Coming back early is announced once",
           "The warning is text, not only a colour"
         ],
@@ -844,7 +861,8 @@
           "Finished rows stay in place with Undo, and count as done",
           "If the work above the line is longer than the day, a second line shows where the day ends, how many fall after it, and offers to give those to a colleague who is working",
           "New work slots in by due time. If it lands above the line, the title changes and says so",
-          "The choice of day is remembered only until that day"
+          "The choice of day is remembered only until that day",
+          "The pressed row stays under the pointer when the row above it closes. A half-written answer is kept"
         ],
         "states": [
           "Default: seven to do before tomorrow morning",
@@ -933,7 +951,8 @@
         "costs": [
           "Needs to know how full the days are",
           "Can hide that there is simply too much",
-          "People who were promised a date must be told"
+          "People who were promised a date must be told",
+          "It plans the work, it does not do it: cards have no answer"
         ]
       },
       "seenIn": [
@@ -964,7 +983,8 @@
           "What you moved by hand stays where you put it when the time a day changes",
           "A day that is too full says by how many minutes. It is a warning, not a block",
           "What finds no room goes on the last day, where the warning shows it",
-          "The number on the button leaves out what stays on today"
+          "The number on the button leaves out what stays on today",
+          "What is not needed any more is listed above the days with Put it back"
         ],
         "states": [
           "Default: the plan with 30 minutes a day",
@@ -975,10 +995,10 @@
         "keyboard": [
           "Tab: from card menu to card menu, day by day",
           "Enter: open the menu, arrow keys to a day, Enter to move",
-          "After a move, focus stays on the same card in its new day",
+          "After a move, focus stays on the same card in its new day. On a phone it goes to the next card in the old day",
           "Escape: close the menu"
         ],
-        "phone": "Days are stacked as headings with their bars, cards become rows, and the menu comes up from the bottom. There is no dragging.",
+        "phone": "Days are stacked as headings with their bars, cards become rows, and the menu comes up from the bottom. There is no dragging. After a move the page stays where it was, and a message names the new day with Undo.",
         "a11y": [
           "Dragging is never the only way: every card has a menu",
           "Each day is a region named with its date",
@@ -1077,6 +1097,7 @@
           "Change your mind in the row, or later in the Dismissed tab"
         ],
         "behaviour": [
+          "What runs out first is on top",
           "The first press always takes the smallest step",
           "Each choice works at once. There is no Save",
           "The time that is offered fits the thing: until October for something sold at the end of the year, until March for the rest",
@@ -1086,7 +1107,7 @@
           "Turning something on again can be undone from the message"
         ],
         "states": [
-          "Default: the first one was just dismissed, with the four choices",
+          "Default: the third one was just dismissed, with the four choices",
           "Untouched: nine open suggestions",
           "For a while: until October is chosen",
           "Always: everything from one supplier is off, two others went with it",

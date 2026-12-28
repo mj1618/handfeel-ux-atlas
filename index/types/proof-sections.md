@@ -3,18 +3,18 @@
 
 Let visitors check that others like them were happy, before they sign up or buy.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: testimonials, social proof, proof section, logo cloud, logo wall, trusted by, customer logos, customer quotes, wall of love, customer stories, success story, stats section, metrics section, trust section, reviews section, objection handling, why trust us.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you need quick proof right under the hero: **Customer logo strip** (`customer-logo-strip`). Names are read in a second. Start here when in doubt.
-- If you have ten or more quotes, about different things: **Testimonial wall with topic filter** (`many-voices`). Visitors pick their own topic, and the critical quotes make the others believable.
-- If one customer got a result you can show: **Featured customer story** (`one-story`). Before, change and after convince more than five short compliments.
+- If you need quick proof right under the hero: **Customer logo strip** (`customer-logo-strip`). Names and trades are read in a second. It shows who, not whether they are happy: add a second option further down.
+- If you have ten or more quotes, about different things: **Testimonial wall with topic filter** (`many-voices`). Visitors pick their own topic, and one press shows who had a problem and what you did.
+- If one customer got a result you can show: **Featured customer story** (`one-story`). The change is seen before a word is read, and one press shows what was hard and how it was counted.
 - If people hesitate because it is dear, risky or hard to undo: **Objection-handling FAQ with proof** (`doubts-answered`). It answers the reason not to buy, with the proof in the same row.
 - If you have run long enough to count, and can say how you counted: **Stats strip with sources** (`figures-that-hold`). A figure with a date and a source can be repeated in a proposal.
-- If you sell to three to six different trades: **Testimonial tabs** (`testimonial-tabs`). Each visitor opens the customer that looks like them, in one small space.
+- If you sell to three to six different trades: **Testimonial tabs** (`testimonial-tabs`). One press gives each visitor a full quote and a figure from their own trade, in one small space.
 
 ## Compare
 
@@ -22,41 +22,41 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Customer logo strip | Permission from about six customers | Glance, press for details | Little: they are customers | One low row | Two columns, sheet for details | Check once a year |
 | Testimonial wall with topic filter | Ten or more real quotes | Pick a topic, read a few | Much, if bad ones stay | Tall | One long column | New quotes every few months |
-| Featured customer story | One customer who tells everything | Read from top to bottom | Much, for similar visitors | Half a screen, or more | One column, weeks side by side | Almost none |
+| Featured customer story | One customer who tells everything | Read from top to bottom | Much, but one trade only | Half a screen, or more | One column, weeks side by side | Almost none |
 | Objection-handling FAQ with proof | Honest answers, one proof each | Find their worry, read across | Much, where it hurts | Tall: a row per worry | Question, answer, proof stacked | When prices or terms change |
-| Stats strip with sources | Counted data and a method | Scan, open one explanation | Much, if they can check | One low row | One figure per row | Recount at least yearly |
+| Stats strip with sources | Counted data and a method | Scan, open one explanation | Much on results, nothing on people | One low row | One figure per row | Recount at least yearly |
 | Testimonial tabs | Three to six customers | Choose one like them | Medium: one voice at a time | Half a screen | Tabs become a 2-column grid | Low |
 
 ## Options
 
 ### 1. Customer logo strip (`customer-logo-strip`)
 
-A row of customer logos under one sentence; press a logo to see who they are. Best for: Right below the hero of nearly any business product, once about six customers have said yes. Avoid when: Nobody has given permission, or visitors would know none of the names and you cannot add their trade.
+A row of customer logos under one sentence; press a logo to see who they are. Best for: Right below the hero of nearly any business product, once about six customers have said yes. Avoid when: Nobody has given permission, or visitors would know none of the names and you cannot add their trade. In the test: Read in a second. The trade under each logo tells you which one to press; behind it is one friendly line and no more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-logo-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-logo-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/customer-logo-strip.html)
 
 ### 2. Testimonial wall with topic filter (`many-voices`)
 
-Many short quotes in columns; press a topic to read only those, problems included. Best for: Products with ten or more willing customers who value different things, and a page of its own for customers. Avoid when: You have fewer than six quotes, or they all say the same.
+Many short quotes in columns; press a topic to read only those, problems included. Best for: Products with ten or more willing customers who value different things, and a page of its own for customers. Avoid when: You have fewer than six quotes, or they all say the same. In the test: The only one that shows unhappy customers by name. One press and the bold sentence tells you why each quote is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/many-voices.html)
 
 ### 3. Featured customer story (`one-story`)
 
-One customer: the result, their quote, and what it looked like before and after. Best for: A product whose effect can be shown, and a customer who looks like most of your visitors. Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page.
+One customer: the result, their quote, and what it looked like before and after. Best for: A product whose effect can be shown, and a customer who looks like most of your visitors. Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page. In the test: You see the result before you read a word. The admission of what went badly makes the rest easy to believe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/one-story.html)
 
 ### 4. Objection-handling FAQ with proof (`doubts-answered`)
 
-The five worries people have, each with a short answer and its proof in the same row. Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work. Avoid when: People buy without thinking twice. A list of worries then gives them some.
+The five worries people have, each with a short answer and its proof in the same row. Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work. Avoid when: People buy without thinking twice. A list of worries then gives them some. In the test: Run down the left column, stop at your worry, read across. Calm and quick when the worry is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/doubts-answered.html)
 
 ### 5. Stats strip with sources (`figures-that-hold`)
 
-Four large figures in a row; press "How we count" to see what each one is based on. Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else. Avoid when: You are new, or nobody can say where a figure comes from.
+Four large figures in a row; press "How we count" to see what each one is based on. Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else. Avoid when: You are new, or nobody can say where a figure comes from. In the test: Four figures at a glance, and the best answer to "says who?" of all six. Nobody speaks in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/figures-that-hold.html)
 
 ### 6. Testimonial tabs (`testimonial-tabs`)
 
-Press the customer most like you; one large quote and one figure change below. Best for: Products for three to six different trades or roles, with one strong customer in each. Avoid when: All customers are alike, or you want every quote to be read: most visitors see only the first.
+Press the customer most like you; one large quote and one figure change below. Best for: Products for three to six different trades or roles, with one strong customer in each. Avoid when: All customers are alike, or you want every quote to be read: most visitors see only the first. In the test: The heading asks which one is like you, and one press answers it. The largest, easiest quote to read of the six.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/testimonial-tabs.html)
 
 ## Pitfalls
@@ -72,6 +72,32 @@ Press the customer most like you; one large quote and one figure change below. B
 - A percentage without what it is compared with, or a best case presented as the usual one.
 - Hiding that the speaker is an employee, an investor or was paid. In many countries it must be said, next to the quote.
 - All the proof in one block far below the price. Put the matching piece beside the decision it supports.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not scrolling. Zero presses means the answer could be read without one. A goal that asks for something the option does not hold is recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Visitors from a few different trades: **Testimonial tabs**. One press to a full quote and a figure from the same trade, ease 7 at both widths; the logo strip needed one press too but gave one line.
+- Best for Visitors who suspect that only praise is shown: **Testimonial wall with topic filter**. One press to three named critics and what was done for each. Ease 7 on a desktop; the only option with more than one critic.
+- Best for A claim that has to survive a critical reader: **Stats strip with sources**. One press to the method, the sample and who saw no change. Ease 7 at both widths.
+- Best for People who hesitate over price, effort or getting out: **Objection-handling FAQ with proof**. The only option that answered the question about leaving: no press, with the clause of the terms beside it.
+- Best for One customer with a result you can draw: **Featured customer story**. The only option that answered both the size of the change and what went badly, each in one press.
+- Best for Quick proof in one low row under the hero: **Customer logo strip**. One press to a similar business, ease 6, in the least height. It answered nothing else, so pair it with another option.
+
+Goals:
+1. I own a barbershop. Does anybody comparable rely on this, and are they glad?
+2. How big is the improvement, and why should I trust that?
+3. Hard case: did it ever go wrong for someone, and how was that dealt with?
+4. If I regret joining, am I stuck?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Customer logo strip | 1/4 | 4.8 | 1/4 | 2.5 | 1/4 | 4.8 | 1/4 | 2.5 | 30 |
+| Testimonial wall with topic filter | 2/4 | 1 | 3/4 | 4.3 | 2/4 | 1 | 3/4 | 3.5 | 4 |
+| Featured customer story | 2/4 | 0.8 | 2/4 | 3.5 | 2/4 | 0.8 | 2/4 | 3.3 | 2 |
+| Objection-handling FAQ with proof | 1/4 | 0.8 | 1/4 | 3.3 | 1/4 | 0 | 1/4 | 3 | 3 |
+| Stats strip with sources | 1/4 | 1 | 1/4 | 3 | 1/4 | 1 | 1/4 | 3 | 4 |
+| Testimonial tabs | 2/4 | 1.8 | 2/4 | 3.5 | 2/4 | 1.8 | 2/4 | 3.5 | 12 |
 
 ## Often used with it
 

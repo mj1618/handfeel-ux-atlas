@@ -4,12 +4,12 @@
 Many short quotes in columns; press a topic to read only those, problems included.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with ten or more willing customers who value different things, and a page of its own for customers
 - Avoid when: You have fewer than six quotes, or they all say the same
 - Gains: Many voices are harder to doubt than one; Visitors go straight to what worries them; Critical quotes with an answer show how you treat people; Grows without a new design
-- Costs: Takes a lot of height, above all on a phone; Most visitors read three quotes at most; Somebody has to collect, sort and renew the quotes; Publishing criticism needs agreement in the company
+- Costs: Takes a lot of height, above all on a phone; Topics sort by subject: finding your own trade means scanning; Most visitors read three quotes at most; Somebody has to collect, sort and renew the quotes; Publishing criticism needs agreement in the company
 - Seen in: Basecamp (several hundred quotes in one list, no filter), Preline (stacked page of quotes)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/many-voices.html (add `?state=filtered`, `?state=had-a-problem`, `?state=few`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices-phone.jpg)
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: through the topics, then "Read all of it" and "Show 9 more"
 - Enter or Space: choose a topic
-- After "Show 9 more" the focus goes to the first new quote and the page does not scroll
+- After "Show 9 more" the focus goes to the first new quote, with a visible ring, and the page does not scroll
 
 ## On a phone
 
@@ -88,3 +88,12 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+
+## Tested by agents, not by people
+
+- Feel: The only one that shows unhappy customers by name. One press and the bold sentence tells you why each quote is there.
+- Reached 4 of 8 goals, 1 presses on average, ease 3.9 of 7
+- Easy: "Had a problem" answers the hardest question in one press; Bold sentence under a topic saves reading; New quotes do not move the old ones
+- Hard: Finding your own trade means scanning: topics sort by subject only; Long column on a phone
+- Still open: No filter by trade; with many more quotes one would be needed
+- Verdict: ship

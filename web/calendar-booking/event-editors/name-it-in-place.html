@@ -14,7 +14,7 @@
   .cal { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
   .bar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
   .bar h1 { flex: 1; margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .week { --hour: 56px; position: relative; display: grid; grid-template-columns: 56px repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; outline-offset: 2px; }
+  .week { --hour: 56px; position: relative; display: grid; grid-template-columns: 56px repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; outline-offset: 2px; user-select: none; -webkit-user-select: none; }
   .hd { display: flex; align-items: center; gap: 6px; height: 44px; padding-left: 10px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); }
   .hd b { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 14px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
   .hd[aria-current] b { background: var(--primary); color: var(--on-primary); }
@@ -27,8 +27,9 @@
   .e { position: absolute; z-index: 1; display: flex; flex-direction: column; overflow: hidden; padding: 4px 8px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--text) 8%, var(--surface)); box-shadow: 0 0 0 1px var(--surface); color: var(--text); font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; }
   .e:hover { background: color-mix(in oklab, var(--text) 14%, var(--surface)); } .e:focus-visible { z-index: 4; outline-offset: 0; }
   .e b { font-weight: var(--fw-medium); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); overflow-wrap: anywhere; }
-  .e small { flex: none; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .e small { flex: none; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .e.is-short { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; } .e.is-short b { display: block; white-space: nowrap; text-overflow: ellipsis; } .e.is-short small { display: none; }
+  .e.is-held { z-index: 3; cursor: grabbing; box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
   .e.is-new { background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
   .draft { z-index: 3; left: 3px; right: 4px; background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 2px var(--surface), var(--shadow); cursor: grab; touch-action: none; }
   .draft:hover { background: var(--primary); } .draft small { color: inherit; }
@@ -91,6 +92,8 @@
     <div class="ui-field"><label class="ui-label" for="f-day">Day</label><div class="ui-control" data-ui-date id="f-dayb"><input class="ui-input" id="f-day" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
     <div class="ui-field is-half is-keep"><label class="ui-label" for="f-from">Starts</label><div class="ui-combo" data-ui-time="30" data-min="8am" data-max="5:30pm" id="f-fromb"><div class="ui-control"><input class="ui-input" id="f-from"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
     <div class="ui-field is-half is-keep"><label class="ui-label" for="f-to">Ends</label><div class="ui-combo" data-ui-time="30" data-min="8:30am" data-max="6pm" id="f-tob"><div class="ui-control"><input class="ui-input" id="f-to"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
+    <div class="ui-field is-half"><label class="ui-label" for="f-rep">Repeats</label><span class="ui-select"><select id="f-rep"></select></span></div>
+    <div class="ui-field is-half" id="f-untilf" hidden><label class="ui-label" for="f-until">Until</label><div class="ui-control" data-ui-date id="f-untilb"><input class="ui-input" id="f-until" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
     <div class="ui-field"><label class="ui-label" for="f-where">Place <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" placeholder="Studio, or an address"></div>
     <div class="ui-field"><label class="ui-label" for="f-who">People <span class="ui-label__hint">Optional</span></label><div class="ui-combo" data-ui-combo data-ui-multi id="f-whob"><div class="ui-control"><input class="ui-input" id="f-who" placeholder="Add a name"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div></div>
     <div class="ui-field"><label class="ui-label" for="f-note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="f-note" rows="2"></textarea></div>
@@ -133,6 +136,9 @@ let E = [
 let draft = null, on = WEEK[1], cur = null; // draft: what is being named; on: the day a phone shows; cur: where the arrow keys stand
 const week = $('#week'), quick = $('#quick'), box = document.createElement('div');
 box.className = 'e draft'; box.innerHTML = '<b></b><small></small>';
+/* repeats live in the longer form: a rhythm in the words of the day, and an end */
+const rhythms = (day) => { const w = DAYS[fromIso(day).getDay()]; return { '': 'Does not repeat', week: `Every ${w}`, fort: `Every second ${w}`, month: 'Every month' }; };
+const repText = (e) => (e.rep ? `${rhythms(e.day)[e.rep].toLowerCase().replace(/[a-z]+day/, (w) => w[0].toUpperCase() + w.slice(1))} until ${shortDay(fromIso(e.until)).slice(4)}` : '');
 const pc = (m) => `${((m - A) / (B - A)) * 100}%`;
 const off = (day) => HOLIDAYS[day];
 const clashes = (d) => E.filter((e) => e.day === d.day && e.id !== d.id && e.start < d.end && e.end > d.start);
@@ -160,8 +166,15 @@ function drawDraft() {
   box.firstChild.textContent = title.trim() || 'New event'; box.lastChild.textContent = span(start, end);
 }
 function drawQuick() {
-  $('#q-when span').textContent = `${shortDay(fromIso(draft.day))}, ${span(draft.start, draft.end)}`;
-  $('#q-day').uiSet(draft.day); $('#q-from').uiSet(boxTime(draft.start)); $('#q-to').uiSet(boxTime(draft.end));
+  $('#q-when span').textContent = `${shortDay(fromIso(draft.day))}, ${span(draft.start, draft.end)}${draft.rep ? `, ${repText(draft)}` : ''}`;
+  for (const [id, x] of [['q-day', draft.day], ['q-from', boxTime(draft.start)], ['q-to', boxTime(draft.end)]]) if ($(`#${id}`).uiValue !== x) $(`#${id}`).uiSet(x); // a box that is right already is left alone: it may just have been pressed
+  if (!pressing) drawClash();
+}
+// The warning makes the popover taller. Leaving a box changes the time while the next press is still down, so the warning waits for the end of the press: otherwise the thing pressed moves away.
+let pressing = false;
+addEventListener('mousedown', () => { pressing = true; }, true);
+addEventListener('mouseup', () => setTimeout(() => { pressing = false; if (draft) drawClash(); }), true);
+function drawClash() {
   const c = clashes(draft), h = off(draft.day); $('#q-clash').hidden = !c.length && !h;
   const said = h ? `${h}: the clinic is closed` : c.length ? `Overlaps ${c[0].title}, ${span(c[0].start, c[0].end)}${c.length > 1 ? `, and ${c.length - 1} more` : ''}` : '';
   if ($('#q-clash p').textContent !== said) $('#q-clash p').textContent = said;
@@ -170,8 +183,8 @@ function drawQuick() {
 /* opening, moving, dropping, saving */
 const freeLength = (day, start) => { const next = Math.min(B, ...E.filter((e) => e.day === day && e.start > start).map((e) => e.start)); return start + Math.max(30, Math.min(60, next - start)); };
 function open(day, start, end, more = {}) {
-  const keep = draft && isUp() ? { title: draft.title, id: draft.id, cal: draft.cal, where: draft.where, who: draft.who, note: draft.note } : {};
-  draft = { title: '', where: '', who: [], note: '', cal: 'clinic', ...keep, day, start, end: Math.min(B, end ?? freeLength(day, start)), ...more }; on = WEEK.includes(day) ? day : on; cur = null; dropCursor();
+  const keep = draft && isUp() ? { title: draft.title, id: draft.id, cal: draft.cal, where: draft.where, who: draft.who, note: draft.note, rep: draft.rep, until: draft.until } : {};
+  draft = { title: '', where: '', who: [], note: '', cal: 'clinic', rep: '', until: '2027-06-30', ...keep, day, start, end: Math.min(B, end ?? freeLength(day, start)), ...more }; on = WEEK.includes(day) ? day : on; cur = null; dropCursor();
   if (!isUp()) { fold(false); $('#q-title').value = draft.title; }
   $('#q-cal').value = draft.cal; quick.setAttribute('aria-label', draft.id ? 'Change event' : 'New event');
   draw(); drawDraft(); drawQuick(); stand(); $('#q-title').focus({ preventScroll: true });
@@ -194,7 +207,7 @@ function save() {
   if (!d.title.trim()) d.title = 'Busy';
   E.forEach((e) => delete e.fresh); const e = { ...d, id: d.id ?? nextId++, title: d.title.trim(), who: d.who.length ? d.who : ['dana'], fresh: true };
   E = [...E.filter((x) => x.id !== e.id), e]; close(); $(`[data-id="${e.id}"]`)?.focus({ preventScroll: true });
-  ui.toast(`${old ? 'Changed' : 'Added'}: ${e.title}, ${shortDay(fromIso(e.day))}, ${span(e.start, e.end)}`, { action: 'Undo', onAction() { E = before; draw(); ui.say('Undone'); } });
+  ui.toast(`${old ? 'Changed' : 'Added'}: ${e.title}, ${shortDay(fromIso(e.day))}, ${span(e.start, e.end)}${e.rep ? `, ${repText(e)}` : ''}`, { action: 'Undo', onAction() { E = before; draw(); ui.say('Undone'); } });
 }
 
 /* the small form */
@@ -216,11 +229,13 @@ document.addEventListener('pointerdown', (e) => { // a press elsewhere: an empty
 $('#q-more').addEventListener('click', () => full());
 function full() {
   if (isUp()) quick.hidePopover();
-  $('#f-title').value = draft.title; $('#f-where').value = draft.where; $('#f-note').value = draft.note; $('#f-dayb').uiSet(draft.day); $('#f-fromb').uiSet(boxTime(draft.start)); $('#f-tob').uiSet(boxTime(draft.end)); $('#f-whob').uiSet(draft.who);
+  $('#f-title').value = draft.title; $('#f-where').value = draft.where; $('#f-note').value = draft.note; $('#f-dayb').uiSet(draft.day); $('#f-fromb').uiSet(boxTime(draft.start)); $('#f-tob').uiSet(boxTime(draft.end)); $('#f-whob').uiSet(draft.who); $('#f-untilb').uiSet(draft.until ?? '2027-06-30'); fullRep();
   $('#full-t').textContent = draft.id ? 'Change event' : 'New event'; ui.open('full'); (draft.title ? $('#f-where') : $('#f-title')).focus();
 }
+function fullRep() { $('#f-rep').innerHTML = Object.entries(rhythms(draft.day)).map(([k, t]) => `<option value="${k}"${k === (draft.rep ?? '') ? ' selected' : ''}>${t}</option>`).join(''); $('#f-untilf').hidden = !draft.rep; }
+$('#f-rep').addEventListener('change', (e) => { draft.rep = e.target.value; $('#f-untilf').hidden = !draft.rep; }); $('#f-untilb').addEventListener('ui:change', (e) => { if (e.detail.value) draft.until = e.detail.value; });
 const take = () => Object.assign(draft, { title: $('#f-title').value, where: $('#f-where').value, note: $('#f-note').value, who: $('#f-whob').uiValue ?? [] });
-$('#f-dayb').addEventListener('ui:change', (e) => { if (e.detail.value) draft.day = e.detail.value; });
+$('#f-dayb').addEventListener('ui:change', (e) => { if (e.detail.value) { draft.day = e.detail.value; fullRep(); } });
 $('#f-fromb').addEventListener('ui:change', (e) => { setTimes('from', readTime(e.detail.value)); $('#f-tob').uiSet(boxTime(draft.end)); });
 $('#f-tob').addEventListener('ui:change', (e) => { setTimes('to', readTime(e.detail.value)); $('#f-fromb').uiSet(boxTime(draft.start)); });
 $('#ff').addEventListener('submit', (e) => { e.preventDefault(); take(); const d = draft; draft = null; ui.close('full'); draft = d; save(); });
@@ -230,12 +245,14 @@ $('#f-whob .ui-listbox').innerHTML = Object.keys(PEOPLE).map((id) => `<div class
 /* pointer: click for an hour, drag for a length; pull the box to move it or its lower edge to make it longer */
 const at = (c, y) => { const r = c.getBoundingClientRect(); return A + Math.max(0, Math.min(B - A - 30, Math.floor(((y - r.top) / r.height) * (B - A) / 30) * 30)); };
 week.addEventListener('click', (e) => {
-  const b = e.target.closest('.e:not(.draft)'); if (b) { showInfo(+b.dataset.id, b); return; }
-  const c = e.target.closest('.col'); if (!c || e.target.closest('.draft') || swallow) return; open(c.dataset.day, at(c, e.clientY));
+  if (swallow) return; const b = e.target.closest('.e:not(.draft)');
+  if (b && small() && draft && isUp()) { if (draft.title.trim()) save(); else close(); return; } // the week is under a shade: this press only puts the sheet away
+  if (b) { showInfo(+b.dataset.id, b); return; }
+  const c = e.target.closest('.col'); if (!c || e.target.closest('.draft')) return; open(c.dataset.day, at(c, e.clientY));
 });
 let swallow = false;
 week.addEventListener('pointerdown', (e) => {
-  swallow = false; const c = e.target.closest('.col'); if (!c || e.button || e.target.closest('.e:not(.draft)')) return;
+  swallow = false; const c = e.target.closest('.col'), entry = e.target.closest('.e:not(.draft)'); if (!c || e.button) return; if (entry) { if (e.pointerType !== 'touch') pull(e, +entry.dataset.id, c); return; }
   const grab = e.target.closest('.draft'); if (e.pointerType === 'touch' && !grab) return;
   if (grab) e.preventDefault(); const r = box.getBoundingClientRect(), edge = grab && e.clientY > r.bottom - 10, from = at(c, e.clientY), was = draft && { ...draft }; let moved = false;
   const move = (m) => {
@@ -250,6 +267,23 @@ week.addEventListener('pointerdown', (e) => {
   const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (moved) { const d = draft; open(d.day, d.start, d.end, d); $('#q-title').value = d.title; setTimeout(() => { swallow = false; }); } };
   addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 });
+
+/* pulling an entry moves it at once, with Undo. A finger scrolls instead: there it is Edit and the line with the time */
+function pull(e, id, c) {
+  const from = at(c, e.clientY), was = { ...E.find((x) => x.id === id) }, len = was.end - was.start, before = E.map((x) => ({ ...x })); let moved = false;
+  const put = (day, start) => { const x = E.find((y) => y.id === id); if (x.day === day && x.start === start) return; Object.assign(x, { day, start, end: start + len }); draw(); $(`[data-id="${id}"]`).classList.add('is-held'); };
+  const move = (m) => {
+    if (!moved && Math.abs(m.clientY - e.clientY) + Math.abs(m.clientX - e.clientX) < 6) return;
+    if (!moved) { moved = swallow = true; if (draft && isUp()) { if (draft.title.trim()) save(); else close(); } if ($('#info').matches(':popover-open')) $('#info').hidePopover(); $(`[data-id="${id}"]`).classList.add('is-held'); }
+    const over = $$('.col').find((x) => { const q = x.getBoundingClientRect(); return q.width && m.clientX >= q.left && m.clientX < q.right; });
+    put(over?.dataset.day ?? E.find((y) => y.id === id).day, Math.max(A, Math.min(B - len, was.start + at(c, m.clientY) - from)));
+  };
+  const end = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', back); removeEventListener('keydown', key, true); $('.is-held')?.classList.remove('is-held'); setTimeout(() => { swallow = false; }); };
+  const back = () => { end(); if (moved) { E = before; draw(); } }, key = (k) => { if (k.key === 'Escape' && moved) { k.preventDefault(); k.stopPropagation(); back(); swallow = true; } };
+  const up = () => { end(); if (!moved) return; const x = E.find((y) => y.id === id), hit = clashes(x)[0]; $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); if (x.day === was.day && x.start === was.start) return;
+    ui.toast(`Moved: ${x.title}, ${shortDay(fromIso(x.day))}, ${span(x.start, x.end)}${hit ? `. Overlaps ${hit.title}` : off(x.day) ? `. ${off(x.day)}: the clinic is closed` : ''}`, { action: 'Undo', onAction() { E = before; draw(); ui.say('Undone'); } }); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', back); addEventListener('keydown', key, true);
+}
 
 /* keys: a frame walks over the free time */
 const mark = document.createElement('div'); mark.className = 'cursor';
@@ -269,7 +303,7 @@ week.addEventListener('focusout', (e) => { if (e.target === week && !draft) { cu
 function showInfo(id, by) {
   if (draft && isUp()) { if (draft.title.trim()) save(); else close(); by = $(`[data-id="${id}"]`); }
   const e = E.find((x) => x.id === id), el = $('#info'); if (!e) return;
-  el.innerHTML = `<div class="facts"><h2>${esc(e.title)}</h2><div class="line">${ui.icon('clock')}<p>${longDay(fromIso(e.day))}, ${span(e.start, e.end)}</p></div>${e.where ? `<div class="line">${ui.icon('map-pin')}<p>${esc(e.where)}</p></div>` : ''}<div class="line">${ui.icon('users')}<p>${esc(list(e.who.map((w) => first(w))))}</p></div></div><div class="foot"><button class="ui-btn ui-btn--danger-quiet" data-do="del">Delete</button><button class="ui-btn" data-do="edit">Edit</button></div>`;
+  el.innerHTML = `<div class="facts"><h2>${esc(e.title)}</h2><div class="line">${ui.icon('clock')}<p>${longDay(fromIso(e.day))}, ${span(e.start, e.end)}</p></div>${e.rep ? `<div class="line">${ui.icon('refresh')}<p>${repText(e)[0].toUpperCase()}${repText(e).slice(1)}</p></div>` : ''}${e.where ? `<div class="line">${ui.icon('map-pin')}<p>${esc(e.where)}</p></div>` : ''}<div class="line">${ui.icon('users')}<p>${esc(list(e.who.map((w) => first(w))))}</p></div></div><div class="foot"><button class="ui-btn ui-btn--danger-quiet" data-do="del">Delete</button><button class="ui-btn" data-do="edit">Edit</button></div>`;
   ui.show(el, by, { side: true }); $('[data-do="edit"]', el).focus({ focusVisible: false });
   el.onclick = (x) => { const d = x.target.closest('[data-do]')?.dataset.do; if (!d) return; el.hidePopover();
     if (d === 'edit') open(e.day, e.start, e.end, { ...e, note: e.note ?? '', cal: e.cal ?? 'clinic' });

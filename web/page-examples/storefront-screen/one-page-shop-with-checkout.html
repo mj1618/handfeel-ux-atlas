@@ -52,7 +52,7 @@
   .buy .ui-choices--list .ui-choice__text { flex: 1; } .buy .ui-choice .num { margin-left: auto; }
   .card3 { display: grid; gap: var(--sp-4); padding-top: var(--sp-2); }
   .done { display: grid; gap: var(--sp-5); } .done__ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
-  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; }
+  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; overflow-wrap: anywhere; } .done__list li > .num { flex: none; }
   .paybar { display: none; }
   @media (max-width: 1000px) { .bar > div { gap: var(--sp-4); } .foot > div { grid-template-columns: 1fr 1fr 1fr; } .foot > div > :first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) {
@@ -80,6 +80,7 @@
   .prod { display: grid; grid-template-columns: 88px minmax(0, 1fr) 104px 132px; align-items: center; gap: var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .prod:last-child { border-bottom: 1px solid var(--line); } .prod__name { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .prod .ui-stepper { width: 100%; justify-content: space-between; }
   .prod p b { font-variant-numeric: tabular-nums; }
   .side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); } .side ul { display: grid; gap: var(--sp-3); } .side li { display: flex; justify-content: space-between; gap: var(--sp-4); } .side li > span:first-child { min-width: 0; } .side .ui-totals { border-top: 1px solid var(--line-press); padding-top: var(--sp-3); } .side .ui-progress, .side .ui-progress::-webkit-progress-bar { background: color-mix(in oklab, var(--text) 14%, var(--surface-2)); }
+  @media (min-width: 1001px) { .foot > div { grid-template-columns: 2fr 1fr 1fr; } } .side .withicon { overflow-wrap: anywhere; }
   .ui-totals__sum { border-bottom: 0; } .thanks { width: min(560px, 100% - 32px); margin: var(--sp-10) auto 0; }
   @media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6) var(--sp-8); } .prod { grid-template-columns: 72px minmax(0, 1fr) 132px; } .prod > .pic { grid-row: span 2; } .prod > .ui-select { grid-column: 3; grid-row: 1; } .prod > :last-child { grid-column: 3; } .prod { row-gap: var(--sp-2); } .prod__text { grid-row: 1 / span 2; grid-column: 2; } }
   @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-5); } .side { position: static; } .side > .ui-btn { display: none; } }
@@ -96,12 +97,11 @@
 <main id="main" tabindex="-1">
 <div id="order"><div class="wrap page"><header><h1>Fresh coffee, sent on Monday and Wednesday</h1><p class="ui-muted">Four coffees, roasted the day they leave. Choose, fill in the address and pay, all on this page.</p></header>
   <div class="steps buy"><section class="buy__part" id="what"><h2 id="what-h" tabindex="-1">1. Choose your coffee</h2><p class="ui-error" id="nothing" hidden></p><ul id="list"></ul></section><div id="form" class="steps"></div></div>
-  <aside class="side" aria-label="Your order" id="side"></aside></div><div class="paybar" id="bar"></div></div>
+  <aside class="side" aria-label="Your order" id="side" tabindex="-1"></aside></div><div class="paybar" id="bar"></div></div>
 <div id="thanks" class="thanks" hidden></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div><h2>Greenfinch Coffee and Tea</h2><p class="fine">Roasted on Mondays and Wednesdays at 22 Weaver Street, Brunswick.<br>hello@greenfinch.example</p></div>
-  <div><h2>Shop</h2><ul><li><a href="#x" data-away="Coffee">Coffee</a></li><li><a href="#x" data-away="Tea">Tea</a></li><li><a href="#x" data-away="Equipment">Equipment</a></li></ul></div>
   <div><h2>Help</h2><ul><li><a href="#x" data-away="Delivery">Delivery</a></li><li><a href="#x" data-away="Returns">Returns</a></li><li><a href="#x" data-away="Contact">Contact</a></li></ul></div>
   <div><h2>About</h2><ul><li><a href="#x" data-away="Our growers">Our growers</a></li><li><a href="#x" data-away="For cafes">For cafes</a></li><li><a href="#x" data-away="Privacy">Privacy</a></li></ul></div>
 </div></footer>
@@ -209,8 +209,8 @@ function drawFoot() {
   const foot = $('#basket-foot'); if (!foot) return; const n = count(), g = goods(), s = wayPrice(buy.way); foot.hidden = step === 'cart' && !cart.length;
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   foot.innerHTML = step === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Keep shopping</button>`
-    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
-    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
+    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
+    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : `${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}`}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
 }
 function drawBasket() {
   if (!$('#basket')) return; const n = count(); $('#basket-back').hidden = step !== 'pay';
@@ -229,7 +229,7 @@ function setQty(k, q) { const l = at(k); if (!l) return; if (q <= 0) return ACT.
 const ACT = {
   inc: (k) => setQty(k, at(k).q + 1), dec: (k) => setQty(k, at(k).q - 1),
   remove(k) { const l = at(k); l.out = true; added = ''; moved = performance.now(); if (!$('#basket')?.open) { const i = cart.indexOf(l); cart = cart.filter((x) => x !== l); ui.toast(`${nameOf(l)} removed`, { action: 'Undo', onAction() { l.out = false; cart.splice(i, 0, l); redraw(); } }); } redraw(); if (document.activeElement === document.body || !document.activeElement) $$(`[data-k="rm:${k}"], [data-k="add:${k}"], [data-k="take:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(l)} removed`); },
-  undo(k) { at(k).out = false; moved = performance.now(); redraw(); ui.say(`${nameOf(at(k))} is back`); },
+  undo(k) { at(k).out = false; moved = performance.now(); redraw(); $$(`[data-k="inc:${k}"], [data-k="rm:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(at(k))} is back`); },
   basket: (_, b) => showBasket(b?.dataset.k || 'basket'), checkout: () => { cart = live(); toStep('pay'); }, toBasket: () => toStep('cart'),
   pay: (_, b) => takePayment(b, () => { redraw(); toStep('done'); $('#done-h').focus(); }),
   back(id) { tell.add(id); redraw(); ui.toast(`We will email ${buy.email} when ${P[id].name} is back`, { kind: 'good' }); } };
@@ -238,7 +238,7 @@ document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}.`); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [act, id] = b.dataset.act.split(':');
   /* the second press of a double-click must not land on what has just moved there */
-  if (e.detail > 1 && !/inc|dec/.test(act) && performance.now() - moved < 400) return;
+  if (e.detail > 1 && performance.now() - moved < 500) return;
   ACT[act]?.(id, b, e);
 });
 /* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
@@ -257,19 +257,31 @@ const SELL = { house: 'For every day, with or without milk', guji: 'Light and fr
 const qty = (id) => { const l = at(id); return l && !l.out ? l.q : 0; }, line0 = (id, q, b = false) => ({ k: id, id, q, big: b });
 /* each coffee is one line here, so its size and amount stay together */
 const row = (id) => { const p = P[id], n = qty(id), b = !!big[id]; return `<li class="prod">${pic(id)}<div class="prod__text"><p class="prod__name">${esc(p.name)}</p><p class="fine">${SELL[id]}</p><p><b>${money(priceOf(id, b))}</b> <span class="fine">${sizes(id)[b ? 1 : 0]}, ${sum(priceOf(id, b) / (b ? 10 : 2.5))} per 100 g</span></p></div><span class="ui-select"><select data-pick="${id}" data-k="pick:${id}" aria-label="Size of ${esc(p.name)}"><option value="0">250 g</option><option value="1"${b ? ' selected' : ''}>1 kg</option></select></span>${n ? stepper(id, n, p.name) : `<button class="ui-btn ui-btn--lg" type="button" data-act="take:${id}" data-k="take:${id}"><span>Add<span class="ui-sr"> ${esc(p.name)}</span></span></button>`}</li>`; };
+const whereTo = () => [[buy.street.trim(), `${buy.suburb.trim()} ${buy.post.trim()}`.trim()].filter(Boolean).join(', ') || 'No address yet', buy.pay === 'saved' ? 'Card ending 4471' : 'Another card'];
+/* only these words change while somebody types: the button beside them stays the same button */
+const drawTo = () => { if (!$('#to')) return; const [to, card] = whereTo(); $('#to').textContent = to; $('#with').textContent = card; };
+document.addEventListener('input', drawTo);
+let inView = false;
+function drawBar() {
+  const g = goods(), s = g ? wayPrice(buy.way) : 0, n = live().length, review = n && !inView;
+  $('#bar').innerHTML = `<p><b>${sum(g + s)}</b><span class="fine">${n ? `${many(count(), 'bag')}, ${day(WAYS[buy.way].at, true)}` : 'Nothing chosen yet'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="${review ? 'review' : 'payall'}" data-k="payall2"><span>${review ? 'Review order' : n ? `Pay ${sum(g + s)}` : 'Pay'}</span></button>`;
+}
 function drawSide() {
   const g = goods(), s = g ? wayPrice(buy.way) : 0, lines = live();
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   const busy = $('.side [data-act="payall"]')?.getAttribute('aria-busy') === 'true'; if (busy) return;
-  $('#side').innerHTML = `<h2>Your order</h2>${lines.length ? `<ul>${lines.map((l) => `<li><span>${l.q} × ${esc(nameOf(l))} <span class="fine">${sizeOf(l)}</span></span><span class="num">${sum(l.q * each(l))}</span></li>`).join('')}</ul>${freeLine(g)}<dl class="ui-totals"><dt>Delivery, ${day(WAYS[buy.way].at, true)}</dt><dd>${s ? sum(s) : 'Free'}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${sum(g + s)}</dd></div></dl>` : '<p class="ui-muted">Nothing chosen yet. Add a coffee and the total shows here.</p>'}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="payall" data-k="payall"><span>${lines.length ? `Pay ${sum(g + s)}` : 'Pay'}</span></button><p class="fine withicon">${icon('lock', 'sm')}<span>Paid securely. Refund within 30 days if you do not like it.</span></p>`;
-  $('#bar').innerHTML = `<p><b>${sum(g + s)}</b><span class="fine">${lines.length ? `${many(count(), 'bag')}, ${day(WAYS[buy.way].at, true)}` : 'Nothing chosen yet'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="payall" data-k="payall2"><span>Pay</span></button>`;
+  $('#side').innerHTML = `<h2>Your order</h2>${lines.length ? `<ul>${lines.map((l) => `<li><span>${l.q} × ${esc(nameOf(l))} <span class="fine">${sizeOf(l)}</span></span><span class="num">${sum(l.q * each(l))}</span></li>`).join('')}</ul>${freeLine(g)}<dl class="ui-totals"><dt>Delivery, ${day(WAYS[buy.way].at, true)}</dt><dd>${s ? sum(s) : 'Free'}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${sum(g + s)}</dd></div></dl><div class="ui-stack ui-stack--sm fine"><p class="withicon">${icon('map-pin', 'sm')}<span><span class="ui-sr">Goes to </span><span id="to">${esc(whereTo()[0])}</span></span></p><p class="withicon">${icon('card', 'sm')}<span><span class="ui-sr">Paid with </span><span id="with">${whereTo()[1]}</span></span></p></div>` : '<p class="ui-muted">Nothing chosen yet. Add a coffee and the total shows here.</p>'}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="payall" data-k="payall"><span>${lines.length ? `Pay ${sum(g + s)}` : 'Pay'}</span></button><p class="fine withicon">${icon('lock', 'sm')}<span>Paid securely. Refund within 30 days if you do not like it.</span></p>`;
+  drawBar();
 }
 totals = drawSide;
 draw = () => { $('#list').innerHTML = Object.keys(SELL).map(row).join(''); if (live().length) $('#nothing').hidden = true; drawSide(); };
 const form = () => { $('#form').innerHTML = `${wayList('2. When should it arrive?')}${whoFields('3. Where to?')}${payFields('4. How do you pay?')}`; };
 document.addEventListener('change', (e) => { const id = e.target.dataset?.pick; if (!id) return; big[id] = e.target.value === '1'; if (at(id)) at(id).big = big[id]; redraw(); ui.say(`${P[id].name}, ${sizes(id)[big[id] ? 1 : 0]}, ${money(priceOf(id, big[id]))}. Total ${sum(total())}`); });
 function thanks() { $('#order').hidden = true; $('#thanks').hidden = false; $('#thanks').innerHTML = `${doneView(paid, 'h1')}<div style="margin-top:24px"><button class="ui-btn" type="button" data-act="again">Order something else</button></div>`; scrollTo(0, 0); $('#done-h').focus({ preventScroll: true }); }
-Object.assign(ACT, { take(id) { const l = at(id); if (l) { l.out = false; l.q = 1; } else cart.push(line0(id, 1, !!big[id])); redraw(); $(`[data-k="inc:${id}"]`).focus({ preventScroll: true }); ui.say(`${P[id].name} added. Total ${sum(total())}`); },
+/* On a phone the address and the card are far below the first button. The bar pays only while the whole order can be seen. */
+new IntersectionObserver((seen) => { const e = seen.at(-1), now = e.boundingClientRect.height > 0 && e.intersectionRatio >= .7; if (now === inView) return; inView = now; if ($('#bar [aria-busy="true"]')) return; const had = $('#bar').contains(document.activeElement); drawBar(); if (had) $('#bar button').focus({ preventScroll: true }); }, { threshold: [0, .7] }).observe($('#side'));
+Object.assign(ACT, { review() { $('#side').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(`Your order, ${sum(total())}. To ${whereTo().join('. ')}`); },
+  take(id) { const l = at(id); if (l) { l.out = false; l.q = 1; } else cart.push(line0(id, 1, !!big[id])); redraw(); $(`[data-k="inc:${id}"]`).focus({ preventScroll: true }); ui.say(`${P[id].name} added. Total ${sum(total())}`); },
   payall(_, b) { if (!live().length) { const n = $('#nothing'); n.hidden = false; n.innerHTML = `${icon('alert', 'sm')}<span>Choose at least one coffee first.</span>`; $('#what-h').focus(); $('#what').scrollIntoView({ block: 'start' }); return ui.say('Choose at least one coffee first'); } takePayment(b, thanks); },
   again() { start('empty'); $('#what-h').focus({ preventScroll: true }); } });
 function start(state) {

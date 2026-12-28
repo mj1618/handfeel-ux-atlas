@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software
 - Avoid when: Things chosen by feeling, or products whose facts are not filled in alike
 - Gains: Leads to a decision and then clears the losers; No tabs, no spreadsheet; Differences show without reading everything
-- Costs: Every product needs the same facts, in the same words; Five at most, two on a phone: there the best of five takes several changes; Says nothing about what is saved only once
+- Costs: Every product needs the same facts, in the same words; Five at most, two on a phone: there a link names the best of the rest, one fact at a time; Says nothing about what is saved only once
 - Seen in: Zillow Homes to Compare, Best Buy and Fitbit, in the Nielsen Norman Group article
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shortlist-comparison-page.html (add `?state=two`, `?state=differences-only`, `?state=nothing-to-compare`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Read across a row. The best value is bold with one word: lowest, longest, most, quickest, best rated.
 3. Switch on Only differences: equal rows go, and the label says how many.
 4. Pin the facts that matter to you: they move to the top, under price.
-5. Leave out what is out of the race with the cross. It stays saved and can be put back.
+5. Leave out what is out of the race with the cross. The page stays where it is, a message says "Linde left out, still saved" with Undo, and it can be put back from under the table.
 6. Add one to the basket. A bar at the bottom asks "Do you still need the other 4?" with Remove the other 4, Keep them and Undo.
 
 ## Behaviour
@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 - The buy button says what is possible: Add to basket, Choose a size (saved without one), Tell me when back (sold out), See similar (no longer sold), In your basket (opens the basket).
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
 - A double press counts once, so the row that moves up is not pressed as well.
-- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button. When it is already in the basket, the drawer says how many and the button is a plain "Add another".
 
 ## States
 
@@ -59,11 +59,11 @@ Rebuild it with the product's own components.
 
 - Arrow keys: from tab to tab, Home and End for the first and last
 - Tab: switch, then cross, name and button per column, then the pins
-- After leaving one out: focus on its Put back button
+- After leaving one out: focus on the cross of the next column, without a jump
 
 ## On a phone
 
-Two columns, no more. Two selects on top choose who is left and right, with name and colour ("Merrin, blue"), and they stay in view. The name of the fact stands over its two values. The cross is not needed.
+Two columns, no more. Two selects on top choose who is left and right, with name and colour ("Merrin, blue"), and they stay in view. The name of the fact stands over its two values. The best value is the best of all, not of the two on show: when it is a third one, a link in the row says so ("Most: Varga, 150 kg") and puts it at the right. The cross is not needed.
 
 ## Accessibility
 
@@ -100,9 +100,9 @@ Two columns, no more. Two selects on top choose who is left and right, with name
 
 ## Tested by agents, not by people
 
-- Feel: The answer to a which-one question is simply there on a wide screen, and hidden on a phone.
-- Reached 8 of 12 goals, 3 presses on average, ease 3.3 of 7
-- Easy: One fact across five rivals without a press; The best value has a word next to it; Clearing the losers after buying
-- Hard: Seeing five rivals on a phone; Anything that spans several kinds: price drops, a total
-- Still open: On a phone only two rivals show at a time, so finding the best of five takes several changes
+- Feel: The answer to a which-one question is simply there on a wide screen, and one link away on a phone.
+- Reached 10 of 14 goals, 1.8 presses on average, ease 4.4 of 7
+- Easy: One fact across five rivals without a press; The best value has a word next to it, on a phone also when it is not one of the two shown; Clearing the losers after buying
+- Hard: On a phone only two are seen at a time; Anything that spans several kinds: a tab for each, and no total before the basket
+- Still open: On a phone the overall picture of five rivals is missing: only the best one per fact is named
 - Verdict: ship-with-caveats

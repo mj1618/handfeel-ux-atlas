@@ -4,7 +4,7 @@
 Say when you are back. A line in the list shows how far you must get before you can stop.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Queues count to zero, which never comes, so people stay late or leave with a bad feeling. This one asks when you are back and draws the line where nothing goes late before then. Closest: deadline sorting in help desks, and UiPath, which predicts missed deadlines for a manager. None found shows the worker where to stop. It could fail if due times are wrong, if minutes are guessed, or if new urgent work keeps moving the line.
 
@@ -41,6 +41,7 @@ A new idea of this library, not seen in a product yet. Queues count to zero, whi
 - If the work above the line is longer than the day, a second line shows where the day ends, how many fall after it, and offers to give those to a colleague who is working
 - New work slots in by due time. If it lands above the line, the title changes and says so
 - The choice of day is remembered only until that day
+- The pressed row stays under the pointer when the row above it closes. A half-written answer is kept
 
 ## States
 
@@ -87,3 +88,13 @@ Title, day and list in one column. The title carries the answer, because the lin
 - [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - Alternative to [Data request desk](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
+- Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+
+## Tested by agents, not by people
+
+- Feel: The title answers the question people have at the end of a day. Everything else works like a plain list.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: Next week: choose the day, and the title says 28 and where to stop; It says early when the work will not fit, and offers to hand over the rest
+- Hard: There is no way to put a row away until later; On the phone the line itself is below the first screen, only the title shows the answer
+- Still open: Not tried: due times that are wrong or missing, and new work that moves the line during the day
+- Verdict: ship

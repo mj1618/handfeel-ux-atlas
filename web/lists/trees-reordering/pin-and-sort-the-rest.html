@@ -10,11 +10,13 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :root { --toast-width: 440px; }
   .ui-page { max-width: 760px; margin-inline: auto; padding-bottom: 96px; }
   .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
   .thumb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
   .rows { position: relative; margin: 0; padding: 0; list-style: none; }
   .rows > li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-3); background: var(--surface); }
+  .rows > li { user-select: none; -webkit-user-select: none; }
   .rows > li + li { border-top: 1px solid var(--line); }
   .what { flex: 1; min-width: 0; }
   .what b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
@@ -39,12 +41,14 @@
   .fact { flex: none; min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
   .pin { flex: none; color: var(--text-muted); } .pin[aria-pressed="true"] { color: var(--accent); } .pin[aria-pressed="true"] .ui-icon { fill: currentColor; }
   .moves { flex: none; display: flex; margin-right: calc(var(--sp-2) * -1); } .moves .ui-btn { color: var(--text-muted); } .moves .ui-btn[aria-disabled="true"] { color: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); cursor: default; }
+  .dots { display: none; } .also { display: none; }
+  .find { padding: var(--sp-3); border-bottom: 1px solid var(--line); } .find .ui-control { max-width: 280px; } .find + .rows > li:first-child { border-radius: 0; }
   .void { margin: 0; padding: var(--sp-5) var(--sp-4); text-align: center; color: var(--text-muted); }
   .more { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3); border-top: 1px solid var(--line); }
   .out { color: var(--bad); }
   @media (max-width: 640px) {
     .ui-page { padding: var(--sp-4) var(--sp-4) 96px; gap: var(--sp-5); } .rows > li { padding-inline: var(--sp-2); gap: var(--sp-2); } .thumb { display: none; }
-    .grab { width: 44px; height: 48px; margin: 0 -8px; } .moves { display: none; } .fact { min-width: 0; } .part label { width: 100%; } .part .ui-select { flex: 1; }
+    .grab { width: 44px; height: 48px; margin: 0 -8px; } .up, .down { display: none; } .dots { display: inline-flex; } .pin, .dots { width: 44px; height: 44px; } #pins .fact { display: none; } .also { display: inline; } .fact { min-width: 0; } .find .ui-control { max-width: none; } .part label { width: 100%; } .part .ui-select { flex: 1; }
   }
 </style>
 </head>
@@ -53,9 +57,16 @@
   <div class="top"><h1>Lighting</h1><p class="ui-muted">148 products. Put the few that matter first, and let a rule order the others.</p></div>
   <section aria-labelledby="h1"><div class="part"><div><h2 id="h1">Pinned first</h2><p id="pins-say"></p></div></div><div class="ui-card"><ol class="rows" id="pins" aria-labelledby="h1"></ol><p class="void" id="void" hidden>Nothing pinned. Press the pin beside a product to keep it at the top.</p></div></section>
   <section aria-labelledby="h2"><div class="part"><div><h2 id="h2">Then the rest</h2><p id="rest-say"></p></div><label><span class="ui-small ui-muted">Sorted by</span><span class="ui-select"><select id="by"><option value="sold">Best selling</option><option value="new">Newest first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select></span></label></div>
-    <div class="ui-card"><ol class="rows" id="rest" aria-labelledby="h2"></ol><div class="more"><button class="ui-btn" id="more">Show 20 more</button><span class="ui-small ui-muted" id="shown"></span></div></div></section>
+    <div class="ui-card"><div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a product" aria-label="Find a product to pin" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div></div><ol class="rows" id="rest" aria-labelledby="h2"></ol><p class="void" id="none" role="status" hidden></p><div class="more" id="foot"><button class="ui-btn" id="more">Show 20 more</button><span class="ui-small ui-muted" id="shown"></span></div></div></section>
   <p class="ui-sr" id="how">Press Space to pick up, arrow keys to move, Space to drop, Escape to put it back.</p>
 </main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move">
+  <div class="ui-menu__label" id="move-name"></div>
+  <button class="ui-menu__item" data-to="top"><i data-ui-icon="arrow-up"></i><span>Move to top</span></button>
+  <button class="ui-menu__item" data-to="up"><i data-ui-icon="chevron-up"></i><span>Move up</span></button>
+  <button class="ui-menu__item" data-to="down"><i data-ui-icon="chevron-down"></i><span>Move down</span></button>
+  <button class="ui-menu__item" data-to="bottom"><i data-ui-icon="arrow-down"></i><span>Move to bottom</span></button>
+</div>
 <script>
 /* An online home shop. The same lamps in every option of this type; the first 12 are the desk lamps. */
 const PIC = {
@@ -154,6 +165,11 @@ function sortable(list, { held, dropped }) {
   });
   return { show(li, by) { lift(li, 300); d.fixed = true; d.y += by; move(); cancelAnimationFrame(d.timer); }, drop };
 }
+/* Undo is in the message for 10 seconds; Ctrl+Z or Command+Z does the same, also after the message has gone */
+let back = null;
+function undoable(said, fn) { back = fn; ui.toast(said, { action: 'Undo', ms: 10000, onAction: undo }); }
+function undo() { const fn = back; back = null; ui.toast.clear(); if (fn) { fn(); ui.say('Undone'); } }
+addEventListener('keydown', (e) => { if (!back || !ui.isKey(e, 'mod+z') || e.target.matches('textarea, input:not([type="checkbox"])') || document.querySelector('dialog[open], .is-held, .is-sorting, .is-placing')) return; e.preventDefault(); undo(); });
 const $ = (id) => document.getElementById(id), state = ui.state, MOST = 12;
 let pins = state === 'nothing-pinned' ? [] : ['p1', 'p10', 'p20', state === 'pin-sold-out' ? 'p6' : 'p7'].map((id) => LAMPS.find((p) => p.id === id)), limit = 8, glow = null, fade;
 if (state === 'new-product') { const p = LAMPS[14]; p.fresh = true; p.added = -1; p.sold = 70; p.name = 'Vela paper pendant light'; p.kind = 'Pendant lights'; p.pic = 'pendant'; }
@@ -174,24 +190,25 @@ function row(p, i, on) {
   let li = lis.get(p); if (!li) { li = document.createElement('li'); li.dataset.id = p.id; lis.set(p, li); }
   const name = ui.escape(p.name), rule = RULES[$('by').value];
   li.classList.toggle('is-moved', glow === p); li.classList.remove('is-held');
-  li.innerHTML = `${on ? `<button class="grab" type="button" aria-describedby="how" aria-label="Reorder ${name}, ${i + 1} of ${pins.length}">${ui.icon('grip')}</button>` : ''}<span class="n" aria-hidden="true">${i + 1 + (on ? 0 : pins.length)}</span>${thumb(p)}<span class="what"><b>${name}</b><small>${p.stock ? p.kind + (p.fresh ? ', added today' : '') : `<span class="out">Sold out</span>${on ? ', still pinned' : ', goes last'}`}</small></span><span class="fact">${rule.fact(p)}</span>
-    ${on ? `<span class="moves"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" aria-label="Move ${name} up" aria-disabled="${i === 0}">${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon down" type="button" aria-label="Move ${name} down" aria-disabled="${i === pins.length - 1}">${ui.icon('chevron-down')}</button></span>` : ''}
+  li.innerHTML = `${on ? `<button class="grab" type="button" aria-describedby="how" aria-label="Reorder ${name}, ${i + 1} of ${pins.length}">${ui.icon('grip')}</button>` : ''}<span class="n" aria-hidden="true">${i + 1 + (on ? 0 : pins.length)}</span>${thumb(p)}<span class="what"><b>${name}</b><small>${p.stock ? p.kind + (p.fresh ? ', added today' : '') + (on ? `<span class="also">, ${rule.fact(p)}</span>` : '') : `<span class="out">Sold out</span>${on ? ', still pinned' : ', goes last'}`}</small></span><span class="fact">${rule.fact(p)}</span>
+    ${on ? `<span class="moves"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" aria-label="Move ${name} up" aria-disabled="${i === 0}">${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon down" type="button" aria-label="Move ${name} down" aria-disabled="${i === pins.length - 1}">${ui.icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon dots" type="button" data-ui-menu="move" data-ui-align="end" aria-label="Move ${name}">${ui.icon('more')}</button></span>` : ''}
     <button class="ui-btn ui-btn--ghost ui-btn--icon pin" type="button" aria-pressed="${on}" aria-label="${on ? 'Unpin' : 'Pin'} ${name}" title="${on ? 'Unpin' : 'Pin to the top'}">${ui.icon('pin')}</button>`;
   return li;
 }
 function draw(focus) {
-  const others = rest();
+  const all = rest(), query = $('find').value.trim(), others = all.filter((p) => ui.matches(`${p.name} ${p.kind}`, query));
   $('pins').replaceChildren(...pins.map((p, i) => row(p, i, true))); $('void').hidden = !!pins.length;
-  $('rest').replaceChildren(...others.slice(0, limit).map((p, i) => row(p, i, false)));
+  $('rest').replaceChildren(...others.slice(0, limit).map((p) => row(p, all.indexOf(p), false)));
   $('pins-say').textContent = pins.length ? `${pins.length} of up to ${MOST}, in the order you choose` : 'Up to ' + MOST;
   $('rest-say').textContent = `${RULES[$('by').value].say}, sold out last. Updated by itself.`;
-  $('shown').textContent = `${Math.min(limit, others.length)} of ${others.length}`; $('more').hidden = limit >= others.length;
+  $('shown').textContent = `${Math.min(limit, others.length)} of ${others.length}`; $('more').hidden = limit >= others.length; $('foot').hidden = !others.length;
+  const already = query && pins.find((p) => ui.matches(`${p.name} ${p.kind}`, query)); $('none').hidden = !!others.length; $('none').textContent = others.length ? '' : already ? `${already.name} is pinned already, at ${pins.indexOf(already) + 1}.` : `No product matches “${query}”.`;
   if (focus) lis.get(focus[0])?.querySelector(focus[1])?.focus({ preventScroll: true });
 }
 function shine(p) { glow = p; clearTimeout(fade); fade = setTimeout(() => { glow = null; lis.get(p)?.classList.remove('is-moved'); }, 2500); }
-function change(next, said, p, part) {
-  const before = pins; pins = next; shine(p); draw(part && [p, part]);
-  ui.toast(said, { action: 'Undo', onAction() { pins = before; shine(p); draw(); } });
+function change(next, said, p, part, before = pins) {
+  shine(p); slide($('pins'), () => { pins = next; draw(part && [p, part]); });
+  undoable(said, () => { slide($('pins'), () => { pins = before; shine(p); draw(); }); lis.get(p).querySelector('.pin')?.focus({ preventScroll: true }); });
 }
 function pin(p, li) {
   const on = pins.includes(p), list = [...li.parentElement.children], next = list[list.indexOf(li) + 1] || list[list.indexOf(li) - 1], y = next?.getBoundingClientRect().top - li.offsetHeight, other = LAMPS.find((x) => x.id === next?.dataset.id);
@@ -200,14 +217,34 @@ function pin(p, li) {
   /* The list below stays where it was on the screen, so the next pin can be pressed */
   change([...pins, p], `${p.name} is pinned at ${pins.length + 1}`, p);
   if (other && lis.get(other).isConnected) { scrollBy(0, lis.get(other).getBoundingClientRect().top - y); lis.get(other).querySelector('.pin').focus({ preventScroll: true }); }
+  /* It was the only match: show it where it is now */
+  else { const now = lis.get(p); now.scrollIntoView({ block: 'center' }); now.querySelector('.pin').focus({ preventScroll: true }); }
 }
+let pinnedAt = 0;
 document.addEventListener('click', (e) => {
   const li = e.target.closest('.rows > li'), b = e.target.closest('button'); if (!li || !b) return; const p = LAMPS.find((x) => x.id === li.dataset.id), i = pins.indexOf(p);
-  if (b.matches('.pin')) pin(p, li);
+  /* The second half of a double press would pin the next row, which is now under the pointer */
+  if (b.matches('.pin')) { if (e.detail > 1 && Date.now() - pinnedAt < 350) return; pinnedAt = Date.now(); pin(p, li); return; }
   if (b.matches('.grab') && !e.detail && !b.dataset.dragged) hold(p);
-  const to = b.matches('.up') ? i - 1 : b.matches('.down') ? i + 1 : -1;
-  if (to >= 0 && to < pins.length) { const next = pins.filter((x) => x !== p); next.splice(to, 0, p); change(next, `${p.name} is now ${to + 1}`, p, b.matches('.up') ? '.up' : '.down'); }
+  const way = b.matches('.up') ? -1 : b.matches('.down') ? 1 : 0; if (!way) return;
+  last = e.detail ? { p, way, since: pins, x: e.clientX, y: e.clientY, at: Date.now() } : null; go(p, i + way, way > 0 ? '.down' : '.up');
 });
+function go(p, to, part, since) { if (to < 0 || to >= pins.length || to === pins.indexOf(p)) return; const next = pins.filter((x) => x !== p); next.splice(to, 0, p); change(next, `${p.name} is now ${to + 1}`, p, part, since); }
+
+/* While the pointer stays still, more presses keep moving the same row and not the one that slid under it. They are one move with one Undo */
+let last = null;
+$('pins').addEventListener('pointermove', (e) => { if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) > 4) last = null; });
+/* A second press comes while the rows still slide, so it is caught as the button goes down */
+let swallow = false;
+const again = (e) => last && !e.button && Date.now() - last.at < 3000 && Math.hypot(e.clientX - last.x, e.clientY - last.y) <= 4;
+$('pins').addEventListener('pointerdown', (e) => { swallow = false; if (!again(e)) return; e.preventDefault(); swallow = true; last.at = Date.now(); go(last.p, pins.indexOf(last.p) + last.way, last.way > 0 ? '.down' : '.up', last.since); }, true);
+$('pins').addEventListener('mousedown', (e) => { if (swallow) e.preventDefault(); }, true);
+$('pins').addEventListener('click', (e) => { if (swallow) { swallow = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+/* On a phone the arrows are in a menu */
+let mine = null;
+$('pins').addEventListener('click', (e) => { const b = e.target.closest('.dots'); if (!b) return; mine = LAMPS.find((x) => x.id === b.closest('li').dataset.id); const i = pins.indexOf(mine); $('move-name').textContent = mine.name; $('move').querySelectorAll('[data-to]').forEach((x) => { x.disabled = /top|up/.test(x.dataset.to) ? i === 0 : i === pins.length - 1; }); }, true);
+$('move').addEventListener('click', (e) => { const to = e.target.closest('[data-to]')?.dataset.to; if (!to) return; const p = mine, i = pins.indexOf(p); setTimeout(() => go(p, { top: 0, up: i - 1, down: i + 1, bottom: pins.length - 1 }[to], '.dots'), 30); });
 const drag = sortable($('pins'), { dropped(li, from, to) { const p = pins[from]; if (from === to) { draw([p, '.grab']); return; } const next = pins.filter((x) => x !== p); next.splice(to, 0, p); change(next, `${p.name} is now ${to + 1}`, p, '.grab'); } });
 let held = null, busy = false;
 function hold(p) { held = { p, before: pins }; const li = lis.get(p); li.classList.add('is-held'); ui.say(`${p.name} picked up`); }
@@ -219,7 +256,8 @@ $('pins').addEventListener('keydown', (e) => {
   const to = { ArrowUp: i - 1, ArrowDown: i + 1 }[e.key]; if (to === undefined) return; e.preventDefault(); if (to < 0 || to >= pins.length) return;
   busy = true; const next = pins.filter((x) => x !== p); next.splice(to, 0, p); slide($('pins'), () => { pins = next; draw([p, '.grab']); }); lis.get(p).classList.add('is-held'); busy = false; ui.say(`${to + 1} of ${pins.length}`);
 });
-$('pins').addEventListener('focusout', () => { if (held && !busy) setTimeout(() => { if (held && !lis.get(held.p).contains(document.activeElement)) letGo(true); }); });
+$('pins').addEventListener('focusout', () => { if (held && !busy) setTimeout(() => { if (held && document.activeElement !== lis.get(held.p).querySelector('.grab')) letGo(true); }); });
+$('find').oninput = () => { limit = 8; draw(); };
 $('by').onchange = () => { limit = 8; draw(); ui.say(`${RULES[$('by').value].say}. ${pins.length} pinned products stay first.`); };
 $('more').onclick = () => { const from = limit; limit += 20; draw(); $('rest').children[from]?.querySelector('.pin').focus({ preventScroll: true }); };
 draw();

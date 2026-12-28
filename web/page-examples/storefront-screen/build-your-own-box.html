@@ -52,7 +52,7 @@
   .buy .ui-choices--list .ui-choice__text { flex: 1; } .buy .ui-choice .num { margin-left: auto; }
   .card3 { display: grid; gap: var(--sp-4); padding-top: var(--sp-2); }
   .done { display: grid; gap: var(--sp-5); } .done__ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
-  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; }
+  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; overflow-wrap: anywhere; } .done__list li > .num { flex: none; }
   .paybar { display: none; }
   @media (max-width: 1000px) { .bar > div { gap: var(--sp-4); } .foot > div { grid-template-columns: 1fr 1fr 1fr; } .foot > div > :first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) {
@@ -219,8 +219,8 @@ function drawFoot() {
   const foot = $('#basket-foot'); if (!foot) return; const n = count(), g = goods(), s = wayPrice(buy.way); foot.hidden = step === 'cart' && !cart.length;
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   foot.innerHTML = step === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Keep shopping</button>`
-    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
-    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
+    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
+    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : `${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}`}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
 }
 function drawBasket() {
   if (!$('#basket')) return; const n = count(); $('#basket-back').hidden = step !== 'pay';
@@ -239,7 +239,7 @@ function setQty(k, q) { const l = at(k); if (!l) return; if (q <= 0) return ACT.
 const ACT = {
   inc: (k) => setQty(k, at(k).q + 1), dec: (k) => setQty(k, at(k).q - 1),
   remove(k) { const l = at(k); l.out = true; added = ''; moved = performance.now(); if (!$('#basket')?.open) { const i = cart.indexOf(l); cart = cart.filter((x) => x !== l); ui.toast(`${nameOf(l)} removed`, { action: 'Undo', onAction() { l.out = false; cart.splice(i, 0, l); redraw(); } }); } redraw(); if (document.activeElement === document.body || !document.activeElement) $$(`[data-k="rm:${k}"], [data-k="add:${k}"], [data-k="take:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(l)} removed`); },
-  undo(k) { at(k).out = false; moved = performance.now(); redraw(); ui.say(`${nameOf(at(k))} is back`); },
+  undo(k) { at(k).out = false; moved = performance.now(); redraw(); $$(`[data-k="inc:${k}"], [data-k="rm:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(at(k))} is back`); },
   basket: (_, b) => showBasket(b?.dataset.k || 'basket'), checkout: () => { cart = live(); toStep('pay'); }, toBasket: () => toStep('cart'),
   pay: (_, b) => takePayment(b, () => { redraw(); toStep('done'); $('#done-h').focus(); }),
   back(id) { tell.add(id); redraw(); ui.toast(`We will email ${buy.email} when ${P[id].name} is back`, { kind: 'good' }); } };
@@ -248,7 +248,7 @@ document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}.`); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [act, id] = b.dataset.act.split(':');
   /* the second press of a double-click must not land on what has just moved there */
-  if (e.detail > 1 && !/inc|dec/.test(act) && performance.now() - moved < 400) return;
+  if (e.detail > 1 && performance.now() - moved < 500) return;
   ACT[act]?.(id, b, e);
 });
 /* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
@@ -266,20 +266,20 @@ const fresh = () => { cart = []; added = ''; paid = null; step = 'cart'; buy = {
 const BOXES = { 4: 36, 6: 51, 8: 64 }; let size = 6, picks = [], roast = '', fresh1 = -1, grind = 'Whole beans';
 const COFFEE = Object.keys(P).filter((id) => P[id].kind === 'Coffee').sort((a, b) => P[a].pop - P[b].pop), left = () => size - picks.length, has = (id) => picks.filter((x) => x === id).length, next = () => [4, 6, 8].find((n) => n > size);
 const card = (id) => { const p = P[id], n = has(id); return `<li class="prod">${pic(id, '-12 4 124 99')}<div><h2>${esc(p.name)}</h2><p class="fine">${esc(p.note)}</p><p class="fine">${p.roast} roast${p.free ? ', no caffeine' : ''}</p></div>${p.back ? `<div class="ui-stack ui-stack--sm"><span class="fine">Sold out, back ${day(p.back, true).slice(4)}</span></div>` : n ? stepper(id, n, p.name, 'n').replace(/(data-act="ninc:\w+"[^>]*aria-disabled=")false/, `$1${!left()}`) : `<button class="ui-btn ui-btn--block" type="button" data-act="pick:${id}" data-k="pick:${id}" aria-disabled="${!left()}"><span>${left() ? 'Put in the box' : 'Box is full'}<span class="ui-sr">, ${esc(p.name)}</span></span></button>`}</li>`; };
-const mainBtn = (k) => `<button class="ui-btn ${left() ? '' : 'ui-btn--primary'} ui-btn--lg" type="button" data-act="${left() ? 'fill' : 'toBuy'}" data-k="${k}"><span>${left() ? picks.length ? `Fill the last ${left()} for me` : 'Fill it for me' : 'Add to basket'}</span></button>`;
+const mainBtn = (k) => `<button class="ui-btn ${left() ? '' : 'ui-btn--primary'} ui-btn--lg" type="button" data-act="${left() ? 'fill' : 'toBuy'}" data-k="${k}"><span>${left() ? picks.length ? `Fill the last ${left() === 1 ? 'one' : left()} for me` : 'Fill it for me' : 'Add to basket'}</span></button>`;
 draw = () => {
   $('#list').innerHTML = COFFEE.filter((id) => !roast || P[id].roast === roast).map(card).join('');
   const l = left(), up = next();
   $('#side').innerHTML = `<fieldset><legend class="ui-sr">Size of the box</legend><div class="side__sizes">${Object.entries(BOXES).map(([n, cost]) => `<label class="opt"><input type="radio" name="box" value="${n}" data-k="box${n}" ${+n === size ? 'checked' : ''} ${+n < picks.length ? 'disabled' : ''}><b>${n} bags</b><span class="num">$${cost}</span><span class="fine num">${sum(cost / n)} each</span></label>`).join('')}</div></fieldset>
-    <div class="ui-spread"><b aria-live="polite">${l ? `${picks.length} of ${size} chosen` : 'Your box is full'}</b><span class="fine">${l ? `${l} to go` : up ? `<button class="link" type="button" data-act="bigger" data-k="bigger">Make it ${up} for $${BOXES[up] - BOXES[size]} more</button>` : ''}</span></div>
+    <div class="ui-spread"><b>${l ? `${picks.length} of ${size} chosen` : 'Your box is full'}</b><span class="fine">${l ? `${l} to go` : up ? `<button class="link" type="button" data-act="bigger" data-k="bigger">Make it ${up} for $${BOXES[up] - BOXES[size]} more</button>` : ''}</span></div>
     <ul class="box" style="--n:${size === 8 ? 4 : size === 4 ? 2 : 3};--np:${size === 6 ? 6 : 4}">${Array.from({ length: size }, (_, i) => picks[i] ? `<li><button type="button" class="slot" style="width:100%" data-act="out:${i}" data-k="slot:${i}" aria-label="Take out ${esc(P[picks[i]].name)}" title="${esc(P[picks[i]].name)}"><span class="${i === fresh1 ? 'is-new' : ''}" style="display:block;width:100%;height:100%">${pic(picks[i], '20 8 60 82')}</span><span class="slot__x">${icon('x', 'sm')}</span></button></li>` : `<li class="slot"><span class="slot__n">${i + 1}</span></li>`).join('')}</ul>
     <div class="ui-field"><label class="ui-label" for="grind">Grind for all bags</label><span class="ui-select"><select id="grind" data-k="grind">${['Whole beans', 'For filter', 'For plunger', 'For espresso'].map((g) => `<option${g === grind ? ' selected' : ''}>${g}</option>`).join('')}</select></span></div>
     <div class="side__acts"><div class="sum"><span>Box of ${size}</span><b>${sum(BOXES[size])}</b></div>${mainBtn('main')}<p class="fine">${l ? '' : `Arrives ${day(2)}. `}Delivery $9, free over $60.</p></div>`;
   $('#bar').innerHTML = `<p><b>${l ? `${picks.length} of ${size}` : sum(BOXES[size])}</b><span class="fine">${l ? `$${BOXES[size]} for the box` : `Box of ${size}, full`}</span></p>${mainBtn('main2')}`; fresh1 = -1;
 };
 const put1 = (id) => { if (!left()) return; picks.push(id); fresh1 = picks.length - 1; redraw(); ui.say(`${P[id].name} is in the box. ${left() ? `${left()} to go` : 'The box is full'}`); };
-const drop = (i) => { const id = picks[i], was = [...picks]; picks.splice(i, 1); redraw(); ui.toast(`${P[id].name} taken out`, { at: 'left', action: 'Undo', onAction() { picks = was.slice(0, size); redraw(); } }); };
-const setPick = (id, n) => { n = Math.max(0, Math.min(n, has(id) + left())); while (has(id) > n) picks.splice(picks.lastIndexOf(id), 1); while (has(id) < n) picks.push(id); redraw(); if (!n) $(`[data-k="pick:${id}"]`)?.focus({ preventScroll: true }); };
+const drop = (i) => { const id = picks[i], was = [...picks]; picks.splice(i, 1); moved = performance.now(); redraw(); ui.toast(`${P[id].name} taken out`, { at: 'left', action: 'Undo', onAction() { picks = was.slice(0, size); redraw(); } }); };
+const setPick = (id, n) => { n = Math.max(0, Math.min(n, has(id) + left())); while (has(id) > n) picks.splice(picks.lastIndexOf(id), 1); while (has(id) < n) picks.push(id); redraw(); ui.say(`${P[id].name}, ${n}. ${picks.length} of ${size} chosen`); if (!n) $(`[data-k="pick:${id}"]`)?.focus({ preventScroll: true }); };
 const typed0 = typed; typed = (k, n) => COFFEE.includes(k) ? setPick(k, n) : typed0(k, n);
 const toSize = (n) => { size = n; redraw(); ui.say(`Box of ${n}, $${BOXES[n]}`); };
 document.addEventListener('change', (e) => { if (e.target.name === 'box') toSize(+e.target.value); if (e.target.id === 'grind') grind = e.target.value; });

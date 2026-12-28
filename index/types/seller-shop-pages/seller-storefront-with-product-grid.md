@@ -41,17 +41,17 @@ Rebuild it with the product's own components.
 - "Last one" on the picture when one is left
 - With fewer than 7 things there are no kinds, search or order, and cards are three in a row
 - Add puts one in the basket without leaving the page. The message names it and its price and offers Undo. Adding more than there are says how many are in stock
-- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
+- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot. Adding from there closes it too, so the message and Undo are not in the way
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
-- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
+- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says "2 written reviews with 1 star", because many ratings have no words
 - Choosing a kind from far down moves the page up to the first result
 - When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
 - The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again Repairs give their time from the day work starts again: "9 days from 20 January".
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop: "No reviews yet", never 0.0 or empty stars. A block says when it opened, how many sales, and that the owner's identity was checked. The promise that the marketplace holds the money stands beside the goods
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
@@ -103,8 +103,8 @@ One column. Kinds become a row that scrolls sideways, and the links to repairs a
 
 ## Tested by agents, not by people
 
-- Feel: A shop first and a seller second. The quickest way to one product, and nothing has to be learned.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
-- Easy: Narrowing 48 items to 8 with one press; Reading rating, sales and sending time in one line; Ordering while the seller is away
-- Hard: Seeing goods and reviews at the same time; On a phone the reviews are below twelve products, and only the rating link leads there quickly
+- Feel: A shop first and a seller second. Nothing has to be learned, and every part has a link near the top.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.3 of 7
+- Easy: Finding a cheap extra thing; Asking for a repair, with the service filled in; Going through all 48 items and never losing the place
+- Hard: Goods and reviews are never seen together; The person behind the shop is far down
 - Verdict: ship

@@ -31,7 +31,7 @@
   .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
   .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
   @media (max-width: 860px) {
-    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 44px; height: 44px; border-radius: 22px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 0; }
     .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
     .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
   }
@@ -81,7 +81,10 @@
           <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
         by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
         this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
-        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+        // It opens where somebody has just pressed. Like real browsers, it takes no answer in the first half second, so a double press decides nothing
+        const at = performance.now(), fresh = () => performance.now() - at < 500;
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !fresh() && this.open) this.open.done(b.dataset.a); });
+        const hold = (e) => { if (fresh()) e.preventDefault(); else document.removeEventListener('mousedown', hold, true); }; document.addEventListener('mousedown', hold, true);
       });
     },
     close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
@@ -111,7 +114,7 @@
     sw.checked = on; sw.disabled = no;
     by('line').textContent = no ? 'Your browser blocks notifications for this site.' : waiting ? 'Waiting for your answer to the browser' : on ? 'On, also when this page is closed' : 'Off';
     by('more').innerHTML = no ? `<p class="how">${howTo('Notifications')}</p>` : on ? `<fieldset class="ui-choices"><legend class="ui-sr">Notify me about</legend>${[['late', 'Priya is running late, or your time changed'], ['message', 'A message from the clinic'], ['day', 'A reminder the day before']].map(([k, t]) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-kind="${k}" ${kinds[k] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><div><button class="ui-btn ui-btn--sm" id="test">Send a test</button></div>` : '';
-    by('others').innerHTML = `<h2 style="font-size:var(--fs-16);line-height:var(--lh-16)">Your other devices</h2><ul>${phone ? `<li>${icon('tablet')}<span class="ui-two ui-two--wrap"><span>Jo’s tablet</span><small>On since 3 November</small></span><button class="ui-btn ui-btn--sm" id="drop">Turn off</button></li>` : '<li class="ui-muted">None. Open this page on another device to switch it on there.</li>'}</ul>`;
+    by('others').innerHTML = `<h2 tabindex="-1" id="others-t" style="outline:0;font-size:var(--fs-16);line-height:var(--lh-16)">Your other devices</h2><ul>${phone ? `<li>${icon('tablet')}<span class="ui-two ui-two--wrap"><span>Jo’s tablet</span><small>On since 3 November</small></span><button class="ui-btn ui-btn--sm" id="drop">Turn off</button></li>` : '<li class="ui-muted">None. Open this page on another device to switch it on there.</li>'}</ul>`;
   }
   async function flip(focus = true) {
     const mine = run;
@@ -125,7 +128,7 @@
   sw.addEventListener('change', () => flip());
   by('more').addEventListener('change', (e) => { if (e.target.dataset.kind) kinds[e.target.dataset.kind] = e.target.checked; });
   by('more').addEventListener('click', (e) => { if (e.target.closest('#test')) web.notify('This is a test', 'Notifications from Northside Physio look like this.'); });
-  by('others').addEventListener('click', (e) => { if (!e.target.closest('#drop')) return; phone = false; draw(); ui.toast('Off on Jo’s tablet', { action: 'Undo', onAction() { phone = true; draw(); } }); });
+  by('others').addEventListener('click', (e) => { if (!e.target.closest('#drop')) return; phone = false; draw(); by('others-t').focus(); ui.toast('Off on Jo’s tablet', { action: 'Undo', onAction() { phone = true; draw(); by('drop').focus(); } }); });
   web.changed = (k, v) => { waiting = false; if (web.open) web.close(); if (v === 'allowed') on = true; draw(); ui.say(v === 'allowed' ? 'Notifications are on for this device' : 'Your browser blocks notifications for this site'); };
   function begin(s) { run++; web.start(['notifications'], { on: { notifications: 'allowed' }, blocked: { notifications: 'blocked' } }[s]); on = s === 'on'; waiting = false; phone = true; kinds = { late: true, message: true, day: false }; scene(NOTE); draw(); if (s === 'browser-asks') flip(false); }
   by('again').addEventListener('click', () => { begin('default'); sw.focus(); });

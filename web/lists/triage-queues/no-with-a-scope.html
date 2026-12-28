@@ -15,7 +15,7 @@
   .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
   .is-late { color: var(--bad); font-weight: var(--fw-medium); }
   .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 124px minmax(0, 1fr); } }
 
 /* This option */
   .tips { max-width: 880px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
@@ -31,7 +31,7 @@
 </head>
 <body>
 <main class="ui-page tips">
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Suggestions</h1></div><p class="ui-pagehead__lead">What the shop thinks you may want to do. A no can be for once, for a while or for good.</p></header>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Suggestions</h1></div><p class="ui-pagehead__lead">Ideas from your stock and sales. Dismiss one once, for a while or for good.</p></header>
   <div class="ui-tabs" role="tablist" aria-label="Show" id="tabs"><button class="ui-tab" role="tab" data-value="open">Open <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" data-value="no">Dismissed <span class="ui-tab__n" id="n2"></span></button></div>
   <div id="list"></div>
 </main>
@@ -117,7 +117,7 @@ const factsHtml = (x) => `<dl class="facts">${x.facts.map(([k, v]) => `<div><dt>
 document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest('input, textarea')) e.preventDefault(); });
 
 /* ---- This option ---- */
-const order = ['string lights', 'plug-in timers', 'outdoor lanterns', 'stoneware bowls', 'linen napkins', 'tissue paper', 'wool throw', 'Hollis', 'Anya'];
+const order = ['stoneware bowls', 'linen napkins', 'string lights', 'plug-in timers', 'outdoor lanterns', 'tissue paper', 'wool throw', 'Hollis', 'Anya'];      // what runs out first is on top
 const all = order.map((w) => ITEMS.find((x) => x.kind === 'stock' && x.title.includes(w))), item = (x) => order[all.indexOf(x)];
 const wide = (x, y) => (x.rule === 'low' ? y.rule === 'low' && y.who === x.who : y.rule === x.rule);
 /* The four widths of a no, from narrow to wide, and what each one does */
@@ -157,7 +157,7 @@ $('#list').addEventListener('click', (e) => {
 });
 $('#list').addEventListener('keydown', (e) => { const w = e.target.closest('.scope__ways'); if (!w || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; e.preventDefault(); const l = $$('button', w); l[(l.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length].focus(); });
 $('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
-if (ui.state !== 'untouched') setHow(all[0], { 'for-a-while': 'while', always: 'wide' }[ui.state] ?? 'once');
+if (ui.state !== 'untouched') setHow(all[2], { 'for-a-while': 'while', always: 'wide' }[ui.state] ?? 'once');
 draw();
 if (ui.state === 'dismissed') addEventListener('load', () => $('.ui-tab[data-value="no"]').click());
 </script>

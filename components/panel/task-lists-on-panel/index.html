@@ -65,7 +65,7 @@
     { t: 'Tool 4471 bolted down', do: 'All four bolts are tight', help: 'Check the four bolts with the torque wrench, 60 Nm.' },
     { t: 'First part checked', do: 'First part is good', help: 'Compare it with the sample on the shelf. No burr on the edge.' },
   ];
-  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0, ajar = 0, pushed = 0, shown = '', startIs = '', calm = 0, startCalm = 0;
+  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0, ajar = 0, pushed = 0, shown = '', startIs = '', calm = 0, startCalm = 0, mine = false;
   const clock = () => `${Math.floor(min / 60)}:${String(Math.floor(min) % 60).padStart(2, '0')}`, left = () => S.filter((s) => s.st !== 'ok'), nextOf = (from = -1) => { const l = S.findIndex((s) => s.st === 'lost'); if (l >= 0) return l; const a = S.findIndex((s, i) => i > from && !s.st); const b = S.findIndex((s) => !s.st); return a >= 0 ? a : b >= 0 ? b : S.findIndex((s) => s.st === 'open'); };
   const ICON = (s, i) => s.st === 'ok' ? TICK : s.st ? '!' : i + 1, STATE = { ok: 'done', open: 'left open', lost: 'no longer true' };
 
@@ -86,8 +86,10 @@
     const o = l.filter((x) => x.st), ready = !l.length; $('start').classList.toggle('locked', !ready && !running); $('start').textContent = running ? 'Stop' : 'Start production'; $('start').setAttribute('aria-disabled', !ready && !running);
     $('why').innerHTML = running ? '<b>Job 4471 is running.</b>' : ready ? '<b>Everything is checked.</b>' : `<b>${l.length} ${l.length === 1 ? 'step' : 'steps'} before you can start</b>${o.map((x) => x.st === 'lost' ? `${x.now} now` : `Left open: ${x.t.toLowerCase()}`).join('<br>')}`;
     if (note) { $('why').innerHTML = `<b>${note}</b>`; }
-    /* The focus stays with the step in front: a focused row moves along when the list goes on by itself. */
-    if (key && !hf.preview) ((/^s\d/.test(key) ? null : app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]')) || app.querySelector('.tln-step.is-on') || $('start')).focus({ preventScroll: true });
+    /* The focus stays with the step in front: a focused row moves along when the list goes on by itself.
+       Only the operator's own last confirmation puts it on Start, never a sensor. */
+    if (key && !hf.preview) ((/^s\d/.test(key) ? null : app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]')) || app.querySelector('.tln-step.is-on') || (/^s\d/.test(key) && !mine && app.querySelector(`[data-i="${on}"]`)) || $('start')).focus({ preventScroll: true });
+    mine = false;
   }
   const gauge = () => Math.max(2, Math.min(98, 55 + (air - LO) * 25)), tell = (t) => { if (!hf.preview) hf.announce(t); };
   function go(i, mine) { on = Math.max(0, Math.min(S.length - 1, i)); ask = false; follow = !mine; dwell = 0; note = ''; }
@@ -96,7 +98,7 @@
 
   app.addEventListener('click', (e) => {
     const b = e.target.closest('button'), d = b?.dataset, s = S[on]; if (!b || (d.i ? 0 : b === $('start') ? startCalm : calm) > performance.now()) return;
-    if (d.i) { go(+d.i, true); if (S[on].st !== 'ok') follow = true; } else if ('yes' in d) { s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
+    if (d.i) { go(+d.i, true); if (S[on].st !== 'ok') follow = true; } else if ('yes' in d) { s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; mine = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
     else if ('no' in d) { ask = true; draw(); return app.querySelector('[data-why]').focus({ preventScroll: true }); } else if (d.why !== undefined) { ask = false; if (d.why) { s.st = 'open'; s.why = `Left open at ${clock()}: ${d.why}`; tell(`${s.t}: left open`); advance(); } }
     else if (b === $('start')) { if (running) { running = false; dwell = 0; note = `Production stopped at ${clock()}.`; tell('Production stopped'); } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. Do this first: ${S[y].st === 'lost' ? S[y].lost : S[y].t}`); note = `Not yet. Do this first: ${S[y].lost && S[y].st === 'lost' ? S[y].lost : S[y].t}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
     draw();
@@ -125,8 +127,8 @@
   };
   /* A press on a step confirms it. Where there is nothing to confirm, it says so and changes nothing. */
   function press() {
-    const y = $('now').querySelector('[data-yes]'), s = S[on]; if (y) return y.click(); if (ask || calm > performance.now() || summary()) return;
-    note = running ? 'Nothing changed. Stop is at the bottom right.' : s.st === 'ok' ? `Nothing changed. ${s.sensed ? 'The machine checked this step.' : `This step was confirmed at ${s.val}.`}` : 'Nothing to confirm. This step ticks itself.'; dwell = 0; draw(); tell(note);
+    const y = $('now').querySelector('[data-yes]'), s = S[on]; if (y) return y.click(); if (ask || calm > performance.now()) return;
+    note = running ? 'Nothing changed. Stop is at the bottom right.' : summary() ? 'Nothing changed. Turn on to Start production.' : s.st === 'ok' ? `Nothing changed. ${s.sensed ? 'The machine checked this step.' : `This step was confirmed at ${s.val}.`}` : 'Nothing to confirm. This step ticks itself.'; dwell = 0; draw(); tell(note);
   }
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn = 0; } }, { passive: false });
   addEventListener('keydown', (e) => {

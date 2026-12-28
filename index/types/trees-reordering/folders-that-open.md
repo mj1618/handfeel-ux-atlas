@@ -4,7 +4,7 @@
 Folders inside folders. The arrow opens one; pressing the name chooses it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Categories, files, pages, accounts and places that really sit inside one another, two levels or more
 - Avoid when: There is only one level, or people compare several facts per row: use a list or a table
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Searching: matches with their parents
 - Nothing found: "No category is called “xyz”. Check the spelling or try fewer letters."
 - Loading a branch: two grey rows inside it, the rest stays usable
-- Failed: "Could not open Lighting. Try again" inside the branch
+- Failed: "Could not open Lighting. Try again" inside the branch. Trying again puts the focus on the branch
 - Large: 2,000 categories
 
 ## Keyboard
@@ -101,3 +101,11 @@ The tree fills the screen with rows of 46 px and a 44 px arrow. Choosing opens t
 - Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - Alternative to [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+
+## Tested by agents, not by people
+
+- Feel: Calm and fast. One arrow answers where it is and how many there are, and search keeps the parents in view.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: Counts beside every name answer without opening; Arrow keys, letters and search all led to the right row
+- Hard: It only shows the order. Moving needs another option beside it
+- Verdict: ship

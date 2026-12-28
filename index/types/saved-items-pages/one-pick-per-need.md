@@ -19,7 +19,7 @@ A new idea of this library, not seen in a product yet. Wish lists keep rivals an
 
 1. Title "Saved items", under it "14 items for 7 needs. Pick one of each."
 2. Needs as rows of 60 px: name, "Pick 1 of 5" or the name of the pick, "1 cheaper now" when one of them costs less than when saved, and at the right the pick with its price, or "from $219".
-3. An open need: its candidates as cards with a radio button, picture, name, price, change or stock, Details and Move. Under them "Take my pick back" and "Not now, leave out of the total".
+3. An open need: its candidates as cards with a radio button, picture, name, price, change or stock, Details and Move, and on a sold out one Tell me when back. Under them "Take my pick back" and "Not now, leave out of the total".
 4. Side column 312 px, stays in view: every need with the short name of its pick and the price, or "from", "2 picks of 6" with the total, the total with the cheapest of the rest, what is left of the budget, the budget field, and "Add 2 picks to basket".
 
 ## Flow
@@ -34,15 +34,15 @@ A new idea of this library, not seen in a product yet. Wish lists keep rivals an
 ## Behaviour
 
 - Needs are made from the product category, in the order things were saved. Nothing is asked when saving.
-- Move gives an item to another need or makes a new one by name: "Floor lamp". A need without items goes away.
-- One pick per need. Sold out and discontinued items are shown but cannot be picked.
+- Move offers the needs there are first, then a new one by name: "Floor lamp". A need without items goes away.
+- One pick per need. Sold out and discontinued items are shown but cannot be picked. A sold out one has Tell me when back on its card.
 - If a pick sells out later, the need opens again and says so.
 - The total counts picks only. The second figure adds the cheapest available candidate of each open need.
 - The budget is optional. Over it, the line turns red and says by how much. Nothing is blocked.
 - A pick without a size shows "choose a size first" and stays out of the basket until then.
 - Removing what was not picked happens only when asked, with Undo.
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
-- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button. When it is already in the basket, the drawer says how many and the button is a plain "Add another".
 
 ## States
 
@@ -95,8 +95,8 @@ Candidates are rows with radio button, picture and facts. The total and the butt
 ## Tested by agents, not by people
 
 - Feel: Turns a heap into a plan: one glance says what is chosen, what is open and what it comes to.
-- Reached 10 of 12 goals, 3.3 presses on average, ease 4.2 of 7
-- Easy: The total before anything is bought; Changing a pick and seeing the total move; Leaving a need out for now
-- Hard: Buying just one thing without the other picks; Facts of rivals beyond picture, price and arrival
-- Still open: A present for somebody else becomes a need and is counted in the plan until it is set to Not now
+- Reached 10 of 14 goals, 3.1 presses on average, ease 3.5 of 7
+- Easy: The total moves with each pick, before anything is in the basket; The cheapest way to fill what is still open is always given; Changing a pick is one press
+- Hard: Buying one thing alone: picking it is the wrong turn, the button is behind Details; Facts of rivals beyond picture, price and arrival
+- Still open: Its button buys all picks together. Whoever wants one thing now has to open Details
 - Verdict: ship-with-caveats

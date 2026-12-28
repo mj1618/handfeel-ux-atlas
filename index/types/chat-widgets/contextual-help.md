@@ -42,8 +42,9 @@ Rebuild it with the product's own components.
 - A second press on the main button does nothing, on it or on what moves under the pointer. Undo works until the parcel is packed or the money is sent. After that the box says so and Undo goes
 - Only one panel is open at a time. Closing it returns the focus to its button
 - A photo can be added for broken or wrong items and is optional
-- A chat begun here stays with the order and does not follow the visitor to other pages. If the panel is closed, an answer shows as a message with Read
+- A chat begun here stays with the order and does not follow the visitor to other pages. If the panel is closed, an answer shows as a message with Read. Coming back to the order shows the chat still open
 - The agreement is also sent by email
+- An address written in the chat replaces the one in the line on top
 
 ## States
 
@@ -94,8 +95,8 @@ The same panel in the page at full width, with a full-width main button. After e
 
 ## Tested by agents, not by people
 
-- Feel: The only one that ends with it settled: choose a new parcel, see the day it comes, and undo if wrong.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 6 of 7
-- Easy: Four presses send a new parcel with a date, and nobody has to be there; Every solution shows its day or amount before it is chosen; Undo and Ask about this stay on the order
-- Hard: Nothing of it shows on other pages: the way back is Your orders; It is only useful to somebody who is already on the order
+- Feel: The smashed mug was settled without a person: choose the item, the problem, the solution, and see the day.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.5 of 7
+- Easy: A new one with its date, no typing and no waiting; Every solution shows its day or amount before it is chosen; Undo stays on the order
+- Hard: Nothing of it shows on other pages: the way back is Your orders; An unusual question has to go through Something else, which is last in the list
 - Verdict: ship

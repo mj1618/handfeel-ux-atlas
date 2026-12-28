@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: New accounts with 4 to 7 short steps and a home page people come back to.
-- Avoid when: There are more than 7 steps, or people spend their day on other pages than home.
+- Avoid when: There are more than 7 steps, or people spend their day on other pages than home. Take app-home-pages/set-up-guide-as-home when the first week is only about setting up; this one when the normal home page should show below the steps.
 - Gains: One clear next step with one button; Everything left to do is in sight; Says why a step matters before it is started; Folds to one line and opens again
 - Costs: Pushes the rest of the home page down; Only seen on the home page; A long wait, such as a bank check, leaves it open for days
 - Seen in: Shopify, Salesforce Lightning

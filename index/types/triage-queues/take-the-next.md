@@ -4,12 +4,12 @@
 A team works from one list. Take one, and your name on it tells the others.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to thirty people who answer the same customers, orders or tickets.
 - Avoid when: One person does all of it, or every item already belongs to somebody.
 - Gains: Nobody does the same thing twice; The urgent ones go first, not the easy ones; Everybody sees who has what
-- Costs: Needs live updates and a rule for held work; Names on rows can feel like being watched; One more press before the work starts
+- Costs: Needs live updates and a rule for held work; Names on rows can feel like being watched; One more press before the work starts; Handing back returns it to the team, not to a later day
 - Seen in: Stripe, Zendesk, Help Scout
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/take-the-next.html (add `?state=yours`, `?state=clash`, `?state=full`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Left: the queue, most urgent first. Above it, how many each colleague has
-2. Row: what to do, why, when it is due, and Take, or the face and name of who has it and for how long
+2. Row: what to do, why, when it is due, and Take. Taken rows show the face and name of who has it and for how long. Yours say "Yours, open" or have the button Open yours
 3. Right, always in the same place: Yours, with the number you have and the most you may have
 4. In Yours: Take the next one on top with what that would be, then the open case with its facts and answers
 5. Below the answers: until when it is held for you, Keep longer, Hand back
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - When a colleague takes something, the name appears in its row and nothing moves. A finished case leaves the queue
 - A note from handing back replaces the reason on the row
 - Undo puts a finished case back in its old place, still yours
+- A half-written answer is kept when another of your cases is opened
 
 ## States
 
@@ -87,3 +88,12 @@ Yours comes first with the large button, the queue below it. Taking one opens it
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 - Alternative to [Alerts grouped by owner](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
+
+## Tested by agents, not by people
+
+- Feel: Calm for a team: one button gives the most urgent free case, and everybody sees who has what.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.6 of 7
+- Easy: Take the next one always picks the most urgent free case; When a colleague is faster it says so and offers the next one; Handing back takes a note
+- Hard: Handing back leaves the case in the list for the team, it cannot be set to a later day; Next week: open the whole list, then read due times one by one; Undo is gone once the next case is taken
+- Still open: Undo lasts only until the next case is taken
+- Verdict: ship

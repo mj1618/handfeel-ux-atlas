@@ -10,6 +10,7 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+  :root { --toast-width: 440px; }
   .ui-page { max-width: 760px; margin-inline: auto; }
   .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .top p { margin: 2px 0 0; }
   .grab { flex: none; display: grid; place-items: center; width: 32px; height: 40px; margin: 0 -4px 0 -6px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; }
@@ -24,6 +25,8 @@
   .rows > li.is-held { position: relative; z-index: 2; box-shadow: inset 0 0 0 2px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
   .slot { position: absolute; z-index: 0; inset-inline: 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
   .nest { position: relative; padding: var(--sp-2); }
+  /* The moved row must not end under the message with Undo */
+  .line { user-select: none; -webkit-user-select: none; scroll-margin-block: 12px 108px; }
   .nest ul { margin: 0; padding: 0; list-style: none; }
   .line { position: relative; display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; margin-left: calc((var(--level) - 1) * var(--in)); padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
   .nest { --in: 32px; } .nest li + li > .line, .nest li ul .line { margin-top: 6px; }
@@ -44,9 +47,9 @@
   .ghost { position: fixed; z-index: 20; left: 0; top: 0; width: max-content; max-width: 300px; min-width: 200px; margin: 0; pointer-events: none; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: var(--surface-float); border-color: transparent; }
   .help { margin: 0; }
   @media (max-width: 640px) {
-    .ui-page { padding: var(--sp-4) var(--sp-4) 72px; gap: var(--sp-4); }
+    .ui-page { padding: var(--sp-4) var(--sp-4) 120px; gap: var(--sp-4); }
     .nest { --in: 18px; padding: var(--sp-1); } .line { min-height: 50px; gap: 2px; padding-left: 6px; } .many { display: none; }
-    .grab { width: 44px; height: 44px; margin: 0 -6px 0 -8px; } .fold { width: 36px; height: 44px; } .fold.is-none { display: none; } .word { padding-left: 8px; }
+    .grab { width: 44px; height: 44px; margin: 0 -6px 0 -8px; } .fold { width: 44px; height: 44px; }
   }
 </style>
 </head>
@@ -88,6 +91,11 @@ const total = (n) => n.kids.reduce((sum, k) => sum + total(k), n.own || 0);
 const pathOf = (n) => (n ? [...pathOf(n.parent), n] : []);
 const words = (n, one, many) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
 const DEPTH = 3, WAIT = 700;
+/* Undo is in the message for 10 seconds; Ctrl+Z or Command+Z does the same, also after the message has gone */
+let back = null;
+function undoable(said, fn) { back = fn; ui.toast(said, { action: 'Undo', ms: 10000, onAction: undo }); }
+function undo() { const fn = back; back = null; ui.toast.clear(); if (fn) { fn(); ui.say('Undone'); } }
+addEventListener('keydown', (e) => { if (!back || !ui.isKey(e, 'mod+z') || e.target.matches('textarea, input:not([type="checkbox"])') || document.querySelector('dialog[open], .is-held, .is-sorting, .is-placing')) return; e.preventDefault(); undo(); });
 const $ = (id) => document.getElementById(id), state = ui.state;
 const root = { name: 'the top level', kids: [], open: true };
 root.kids = plant(CATS, root); root.kids[0].open = root.kids[0].kids[1].open = true;
@@ -120,18 +128,20 @@ function done(n, from, focus = '.grab') {
   clearTimeout(fade); fade = setTimeout(() => { moved = null; lineOf(n)?.classList.remove('is-moved'); }, 2500);
   const next = now.parent.kids[now.at + 1], prev = now.parent.kids[now.at - 1];
   const said = `${n.name} is now ${where(n)}, ${prev ? `after ${prev.name}` : next ? `before ${next.name}` : 'as the only one'}`;
-  ui.toast(said, { action: 'Undo', onAction() { put(n, from); moved = n; draw(); lineOf(n)?.querySelector('.grab').focus({ preventScroll: true }); lineOf(n)?.scrollIntoView({ block: 'nearest' }); } });
+  undoable(said, () => { put(n, from); moved = n; draw(); lineOf(n)?.querySelector('.grab').focus({ preventScroll: true }); lineOf(n)?.scrollIntoView({ block: 'nearest' }); });
 }
 
 /* Dragging. up and down pick the gap; left and right pick the level, as far as the rows around the gap allow. */
 let d = null;
+/* A hand that drags up drifts sideways too: the first level takes three quarters of a step, and a step is never under 28 px */
+const sideways = (by, step) => { const s = Math.max(28, step); return Math.trunc((by + Math.sign(by) * s / 4) / s); };
 function aim(x, y) {
   const list = flat().filter((k) => !inside(k, d.n)), box = $('nest').getBoundingClientRect(), step = parseFloat(getComputedStyle($('nest')).getPropertyValue('--in'));
   const at = list.map((k) => ({ k, r: lineOf(k).getBoundingClientRect() }));
   let g = at.findIndex(({ r }) => y < r.top + r.height / 2); if (g < 0) g = at.length;
   const above = at[g - 1], below = at[g];
   const max = above ? depth(above.k) + 1 : 1, min = below ? depth(below.k) : 1;
-  let level = Math.max(min, Math.min(max, d.level + Math.round((x - d.x) / step)));
+  let level = Math.max(min, Math.min(max, d.level + sideways(x - d.x, step)));
   let parent = above ? above.k : root, after = null;
   while (parent !== root && depth(parent) >= level) { after = parent; parent = parent.parent; }
   const kids = parent.kids.filter((k) => k !== d.n);
@@ -216,7 +226,7 @@ $('list').addEventListener('keydown', (e) => {
   busy = true; put(n, to); if (to.parent !== root) to.parent.open = true; draw(); lineOf(n).querySelector('.grab').focus({ preventScroll: true }); lineOf(n).scrollIntoView({ block: 'nearest' }); busy = false;
   ui.say(`${where(n)}, ${to.parent.kids.indexOf(n) + 1} of ${to.parent.kids.length}`);
 });
-$('list').addEventListener('focusout', () => { if (held && !busy) setTimeout(() => { if (held && !document.activeElement?.closest?.('.is-held')) letGo(true); }); });
+$('list').addEventListener('focusout', () => { if (held && !busy) setTimeout(() => { if (held && !document.activeElement?.matches?.('.is-held > .grab')) letGo(true); }); });
 
 const find = (name) => { const look = (n) => { for (const k of n.kids) { if (k.name === name) return k; const f = look(k); if (f) return f; } }; return look(root); };
 draw();

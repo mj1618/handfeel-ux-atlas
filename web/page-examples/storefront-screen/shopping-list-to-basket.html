@@ -52,7 +52,7 @@
   .buy .ui-choices--list .ui-choice__text { flex: 1; } .buy .ui-choice .num { margin-left: auto; }
   .card3 { display: grid; gap: var(--sp-4); padding-top: var(--sp-2); }
   .done { display: grid; gap: var(--sp-5); } .done__ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
-  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; }
+  .done__list { border-top: 1px solid var(--line); } .done__list li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .done__list li span { min-width: 0; overflow-wrap: anywhere; } .done__list li > .num { flex: none; }
   .paybar { display: none; }
   @media (max-width: 1000px) { .bar > div { gap: var(--sp-4); } .foot > div { grid-template-columns: 1fr 1fr 1fr; } .foot > div > :first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) {
@@ -79,10 +79,10 @@
   .mylist { position: sticky; top: var(--sp-6); } .mylist textarea { min-height: 236px; line-height: 28px; resize: vertical; } .short { display: none; }
   .res { display: grid; grid-template-columns: 136px 56px minmax(0, 1fr) auto 76px; gap: var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .res:first-child { border-top: 0; padding-top: 0; } .res__said { align-self: start; padding-top: 4px; overflow-wrap: anywhere; color: var(--text-muted); } .res b { font-weight: var(--fw-medium); } .res .fine { display: block; } .res > .num { text-align: right; } .res > .num b { font-weight: var(--fw-strong); }
   .ask { grid-column: 2 / -1; display: grid; gap: var(--sp-3); } .ask ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pickme { display: flex; align-items: center; gap: var(--sp-3); width: 100%; height: 100%; padding: 8px 12px 8px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .pickme:hover { background: var(--wash-1); } .pickme .pic { width: 48px; flex: none; } .pickme > span { min-width: 0; }
-  .end { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .end b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .end p { min-width: 0; }
+  .end { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .end b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .end p { min-width: 0; } .res__in { grid-column: 4 / -1; justify-self: end; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .blank { padding: var(--sp-12) var(--sp-6); border: 1px dashed var(--line-press); border-radius: var(--r-lg); display: grid; justify-items: center; text-align: center; gap: var(--sp-2); }
   .foot { margin-top: var(--sp-12); }
-  @media (max-width: 1100px) { .page { grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6) var(--sp-8); } .res { grid-template-columns: 56px minmax(0, 1fr) auto 72px; row-gap: 4px; } .res__said { grid-column: 1 / -1; padding: 0; } .ask { grid-column: 1 / -1; } }
+  @media (max-width: 1100px) { .res__in { grid-column: 3 / -1; } .page { grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6) var(--sp-8); } .res { grid-template-columns: 56px minmax(0, 1fr) auto 72px; row-gap: 4px; } .res__said { grid-column: 1 / -1; padding: 0; } .ask { grid-column: 1 / -1; } }
   @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-5); } .mylist { position: static; } .is-found .mylist form { display: none; } .is-found .short { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } }
   @media (max-width: 640px) { .res { grid-template-columns: 56px minmax(0, 1fr) auto; } .res > .ui-stepper { grid-column: 2; justify-self: start; margin-top: 4px; } .res > .num { grid-column: 3; grid-row: 2; align-self: start; } .res > .pic { align-self: start; } .ask ul { grid-template-columns: minmax(0, 1fr); } .end { margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); } }
 </style>
@@ -213,8 +213,8 @@ function drawFoot() {
   const foot = $('#basket-foot'); if (!foot) return; const n = count(), g = goods(), s = wayPrice(buy.way); foot.hidden = step === 'cart' && !cart.length;
   $$('[data-way]').forEach((e) => { e.textContent = wayPrice(e.dataset.way) ? money(wayPrice(e.dataset.way)) : 'Free'; });
   foot.innerHTML = step === 'done' ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-ui-close>Keep shopping</button>`
-    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
-    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : s ? `with ${money(s)} delivery` : 'with free delivery'}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
+    : step === 'pay' ? `<div class="sum"><span>Total <span class="fine">${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}</span></span><b>${sum(total())}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="pay" data-k="pay"><span>Pay ${sum(total())}</span></button>`
+    : `${freeLine(g)}<div class="sum"><span>Total <span class="fine">${!n ? '' : `${s ? `with ${money(s)} delivery` : 'with free delivery'}, ${day(WAYS[buy.way].at, true)}`}</span></span><b>${sum(n ? g + s : 0)}</b></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-act="checkout" data-k="checkout" ${n ? '' : 'disabled'}><span>Checkout</span></button>`;
 }
 function drawBasket() {
   if (!$('#basket')) return; const n = count(); $('#basket-back').hidden = step !== 'pay';
@@ -233,7 +233,7 @@ function setQty(k, q) { const l = at(k); if (!l) return; if (q <= 0) return ACT.
 const ACT = {
   inc: (k) => setQty(k, at(k).q + 1), dec: (k) => setQty(k, at(k).q - 1),
   remove(k) { const l = at(k); l.out = true; added = ''; moved = performance.now(); if (!$('#basket')?.open) { const i = cart.indexOf(l); cart = cart.filter((x) => x !== l); ui.toast(`${nameOf(l)} removed`, { action: 'Undo', onAction() { l.out = false; cart.splice(i, 0, l); redraw(); } }); } redraw(); if (document.activeElement === document.body || !document.activeElement) $$(`[data-k="rm:${k}"], [data-k="add:${k}"], [data-k="take:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(l)} removed`); },
-  undo(k) { at(k).out = false; moved = performance.now(); redraw(); ui.say(`${nameOf(at(k))} is back`); },
+  undo(k) { at(k).out = false; moved = performance.now(); redraw(); $$(`[data-k="inc:${k}"], [data-k="rm:${k}"]`, $('dialog[open]') || document)[0]?.focus({ preventScroll: true }); ui.say(`${nameOf(at(k))} is back`); },
   basket: (_, b) => showBasket(b?.dataset.k || 'basket'), checkout: () => { cart = live(); toStep('pay'); }, toBasket: () => toStep('cart'),
   pay: (_, b) => takePayment(b, () => { redraw(); toStep('done'); $('#done-h').focus(); }),
   back(id) { tell.add(id); redraw(); ui.toast(`We will email ${buy.email} when ${P[id].name} is back`, { kind: 'good' }); } };
@@ -242,7 +242,7 @@ document.addEventListener('click', (e) => {
   const away = e.target.closest('[data-away]'); if (away) { e.preventDefault(); ui.toast(`This would open ${away.dataset.away}.`); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const [act, id] = b.dataset.act.split(':');
   /* the second press of a double-click must not land on what has just moved there */
-  if (e.detail > 1 && !/inc|dec/.test(act) && performance.now() - moved < 400) return;
+  if (e.detail > 1 && performance.now() - moved < 500) return;
   ACT[act]?.(id, b, e);
 });
 /* A typed number counts when the field is left. If that is because another button is being pressed, wait until the press is over. */
@@ -259,12 +259,12 @@ const fresh = () => { cart = []; added = ''; paid = null; step = 'cart'; buy = {
 /* ==== This option ==== */
 /* reading a line: how many, how much, and which product the words fit best */
 const WORDS = { house: 'espresso everyday normal', decaf: 'decaffeinated', dark: 'strong', breakfast: 'black tea', grey: 'black tea', mint: 'mint herbal tea', chamomile: 'camomile herbal tea', sencha: 'green tea', chai: 'red bush tea', filters: 'filter papers coffee', press: 'french press cafetiere', grinder: 'mill coffee burr', mug: 'cup', tin: 'caddy canister jar', dripper: 'v60 pourover', cold: 'iced', guji: 'fruity', kenya: 'fruity', antigua: 'fruity' };
-const SKIP = new Set('a an the some of and or for more any good nice please bag bags box boxes pack packs packet packets packs beans bean loose leaf x'.split(' '));
+const SKIP = new Set('something anything thing stuff drink to at in my with without no not a an the some of and or for more any good nice please bag bags box boxes pack packs packet packets packs beans bean loose leaf x'.split(' '));
 const words0 = (t) => t.split(/[^a-z0-9]+/).filter((w) => w && !SKIP.has(w));
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), stem = (w) => w.length > 3 ? w.replace(/(es|s)$/, '') : w;
-const bagOf = (id) => plain(`${P[id].name} ${P[id].note} ${P[id].kind} ${P[id].roast ?? ''} ${WORDS[id] ?? ''}`).split(/[^a-z0-9]+/).filter((w) => w !== 'milk').map(stem);
+const bagOf = (id) => plain(`${P[id].name} ${P[id].note} ${P[id].kind} ${P[id].roast ?? ''} ${P[id].roast === 'Light' ? 'mild gentle' : ''} ${P[id].free ? 'caffeine free decaf decaffeinated bedtime evening night' : ''} ${WORDS[id] ?? ''}`).split(/[^a-z0-9]+/).filter((w) => w !== 'milk').map(stem);
 function read(text) {
-  let t = plain(text).replace(/^[-*•\s]+/, ''), q = 0, grams = 0, m;
+  let t = plain(text).replace(/^[-*•\s]+/, '').replace(/\b(not (too )?|less |without )bitter(ness)?\b/g, 'mild').replace(/\bnot (too )?strong\b/g, 'mild'), q = 0, grams = 0, m;
   if ((m = /(\d+(?:[.,]\d+)?)\s*(kg|kilos?|g|grams?)\b/.exec(t))) { grams = parseFloat(m[1].replace(',', '.')) * (/^k/.test(m[2]) ? 1000 : 1); t = t.replace(m[0], ' '); }
   if ((m = /^\s*(\d{1,2})\s*x?\s+/.exec(t) || /\bx\s*(\d{1,2})\b/.exec(t) || /\s(\d{1,2})\s*x?\s*$/.exec(t))) { q = +m[1]; t = t.replace(m[0], ' '); }
   const words = t.split(/[^a-z0-9]+/).filter((w) => w && !SKIP.has(w)), raw = words0(t); words.splice(0, words.length, ...words.map(stem));
@@ -276,37 +276,41 @@ function read(text) {
 const amount = (r, id) => { if (!sizes(id)) return { big: false, q: r.q || 1 }; const small = P[id].kind === 'Tea' ? 100 : 250; if (r.grams >= 1000 && r.grams % 1000 === 0) return { big: true, q: r.grams / 1000 * (r.q || 1) }; return { big: false, q: r.grams ? Math.max(1, Math.ceil(r.grams / small)) * (r.q || 1) : r.q || 1 }; };
 let rows = [], open = false, memo = {}, shown = '';
 const DEMO = '2 kg house blend\nearl grey\ncoffee filters x3\nfruity coffee\nkenya nyeri\nmilk frother';
-const choose = (r, id) => { Object.assign(r, amount(r, id), { id }); memo[r.key] = { id: r.id, big: r.big, q: r.q }; };
+const choose = (r, id) => { Object.assign(r, amount(r, id), { id }); r.put = false; memo[r.key] = { id: r.id, big: r.big, q: r.q }; };
+/* added from this list and still in the basket: not offered again */
+const inCart = (r) => { const l = r.put && r.id && at(key(r.id, r.big)); return !!l && !l.out; };
 function find() {
   shown = $('#list').value; const seen = {}; rows = shown.split('\n').filter((t) => t.trim()).slice(0, 60).map(read); open = rows.length > 0;
   rows.forEach((r, i) => { r.i = i; if (seen[r.key]) r.twice = true; seen[r.key] = 1; if (memo[r.key]) Object.assign(r, memo[r.key]); else if (r.top.length === 1) choose(r, r.top[0]); });
   $('#stale').hidden = true; redraw();
 }
-const ready = () => rows.filter((r) => r.id && !r.off && !P[r.id].back), costOf = (r) => r.q * priceOf(r.id, r.big);
+const ready = () => rows.filter((r) => r.id && !r.off && !P[r.id].back && !inCart(r)), costOf = (r) => r.q * priceOf(r.id, r.big);
 /* what else somebody may have meant: other fits first, then the same kind */
 const others = (r) => [...new Set([...r.near, ...Object.keys(P).filter((id) => P[id].kind === P[r.id].kind).sort((a, b) => P[a].pop - P[b].pop)])].filter((id) => id !== r.id && !P[id].back).slice(0, 5);
 const option = (r, id) => `<li><button class="pickme" type="button" data-act="choose:${r.i}|${id}">${pic(id)}<span><b>${esc(P[id].name)}</b><span class="fine">${esc(P[id].note)}, ${money(P[id].price)}</span></span></button></li>`;
 const resOf = (r) => { const fit = r.top.filter((id) => !P[id].back), said = `<span class="res__said"><span class="ui-sr">You wrote </span>${esc(r.text)}</span>`;
   if (r.off) return `<li class="res">${said}<div class="ask ui-row"><span class="ui-muted">Left out.</span><button class="link" type="button" data-act="keep:${r.i}" data-k="r:${r.i}">Undo</button></div></li>`;
-  if (!r.id && !r.top.length) return `<li class="res">${said}<div class="ask"><p><b>We do not sell this.</b><span class="fine">Or try another word for it in your list.</span></p></div></li>`;
-  if (!r.id) return `<li class="res">${said}<div class="ask"><p><b>Which one?</b> <span class="ui-muted">${fit.length} products fit.</span></p><ul>${fit.slice(0, 3).map((id) => option(r, id)).join('')}</ul>${fit.length > 3 ? `<button class="link" type="button" style="justify-self:start" data-away="a list of all ${fit.length}">See all ${fit.length}</button>` : ''}</div></li>`;
+  if (!r.id && !r.top.length) return `<li class="res">${said}<div class="ask"><p><b>Nothing found for this.</b><span class="fine">Try a name, a kind or a taste, such as Earl Grey, green tea or chocolate.</span></p></div></li>`;
+  if (!r.id) return `<li class="res">${said}<div class="ask"><p><b>Which one?</b> <span class="ui-muted">${fit.length} products fit.</span></p><ul>${fit.slice(0, r.all ? 12 : 3).map((id) => option(r, id)).join('')}</ul>${fit.length > 3 && !r.all ? `<button class="link" type="button" style="justify-self:start" data-act="showall:${r.i}" data-k="r:${r.i}">See all ${fit.length}</button>` : ''}</div></li>`;
   const p = P[r.id]; if (p.back) return `<li class="res">${said}<div class="ask"><p><b>${esc(p.name)}</b> <span class="warn">is sold out until ${day(p.back).replace(/^\w+ /, '')}.</span> <span class="ui-muted">Closest in taste:</span></p><ul>${Object.keys(P).filter((id) => !P[id].back && P[id].kind === p.kind && (P[id].taste === p.taste || P[id].roast === p.roast)).sort((a, b) => (P[b].taste === p.taste) + (P[b].roast === p.roast) - (P[a].taste === p.taste) - (P[a].roast === p.roast) || P[a].pop - P[b].pop).slice(0, 3).map((id) => option(r, id)).join('')}</ul><button class="link link--quiet" type="button" style="justify-self:start" data-act="leave:${r.i}" data-k="r:${r.i}">Leave it out</button></div></li>`;
+  if (inCart(r)) return `<li class="res">${said}${pic(r.id)}<div><b>${esc(p.name)}</b><span class="fine">${sizes(r.id) ? sizes(r.id)[r.big ? 1 : 0] : esc(p.note)}, ${money(priceOf(r.id, r.big))}</span></div><span class="withicon res__in">${icon('check', 'sm')}<span>In your basket</span></span></li>`;
   return `<li class="res">${said}${pic(r.id)}<div><b>${esc(p.name)}</b><span class="fine">${sizes(r.id) ? sizes(r.id)[r.big ? 1 : 0] : esc(p.note)}, ${money(priceOf(r.id, r.big))}${r.twice ? '. <span class="warn">Twice on your list</span>' : ''}</span><button class="link" type="button" data-ui-menu="alt${r.i}" data-k="r:${r.i}">Change<span class="ui-sr"> ${esc(p.name)}</span></button><div class="ui-menu" id="alt${r.i}" popover><div class="ui-menu__label">Instead of ${esc(p.name)}</div>${sizes(r.id) ? `<button class="ui-menu__item" type="button" data-act="othersize:${r.i}"><span>${esc(p.name)}, ${sizes(r.id)[r.big ? 0 : 1]}</span><span class="ui-menu__end">${money(priceOf(r.id, !r.big))}</span></button><div class="ui-menu__sep"></div>` : ''}${others(r).map((id) => `<button class="ui-menu__item" type="button" data-act="choose:${r.i}|${id}"><span>${esc(P[id].name)}</span><span class="ui-menu__end">${money(P[id].price)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-act="leave:${r.i}"><span>Leave it out</span></button></div></div>${stepper(`L${r.i}`, r.q, p.name, 'n')}<span class="num"><b>${sum(costOf(r))}</b></span></li>`; };
 draw = () => {
-  const ok = ready(), ask = rows.filter((r) => !r.off && ((!r.id && r.top.length) || (r.id && P[r.id].back))).length, none = rows.filter((r) => !r.id && !r.top.length).length, n = ok.reduce((s, r) => s + r.q, 0), g = ok.reduce((s, r) => s + costOf(r), 0);
+  const ok = ready(), ask = rows.filter((r) => !r.off && ((!r.id && r.top.length) || (r.id && P[r.id].back))).length, none = rows.filter((r) => !r.id && !r.top.length).length, n = ok.reduce((s, r) => s + r.q, 0), g = ok.reduce((s, r) => s + costOf(r), 0), had = rows.some(inCart);
   $('#page').classList.toggle('is-found', open); $('#go').classList.toggle('ui-btn--primary', !open); $('#shortn').textContent = `Your list, ${many(rows.length, 'line')}`;
-  $('#res').innerHTML = open ? `<ul>${rows.map(resOf).join('')}</ul><div class="end" data-ui-foot><p><b>${sum(g)}</b><span class="fine" style="display:block">${[ask && `${ask} to choose`, none && `${none} not sold here`].filter(Boolean).join(', ') || 'Everything found'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="all" data-k="all" ${n ? '' : 'disabled'}><span>Add ${n ? many(n, 'item') : 'items'} to basket</span></button></div>`
+  $('#res').innerHTML = open ? `<ul>${rows.map(resOf).join('')}</ul><div class="end" data-ui-foot><p><b>${!n && had ? `${many(count(), 'item')} in your basket` : sum(g)}</b><span class="fine" style="display:block">${[ask && `${ask} to choose`, none && `${none} not found`].filter(Boolean).join(', ') || 'Everything found'}</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-act="${!n && had ? 'basket' : 'all'}" data-k="all" ${n || had ? '' : 'disabled'}><span>${!n && had ? 'Open basket' : `Add ${n ? many(n, 'item') : 'items'} to basket`}</span></button></div>`
     : `<div class="blank"><h2>Your products show here</h2><p class="ui-muted">Amounts work too: 2 kg, 500 g, x3.</p><button class="ui-btn" type="button" data-act="example" style="margin-top:8px">Try an example list</button></div>`;
 };
-$('#form').addEventListener('submit', (e) => { e.preventDefault(); if (!$('#list').value.trim()) return $('#list').focus(); find(); $('#res-h').focus({ preventScroll: true }); ui.say(`${ready().length} of ${rows.length} found`); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); if (!$('#list').value.trim()) return $('#list').focus(); find(); $('#res-h').focus({ preventScroll: true }); ui.say(`${ready().length + rows.filter(inCart).length} of ${rows.length} found`); });
 $('#list').addEventListener('input', () => { const old = open && $('#list').value !== shown; $('#stale').hidden = !old; $('#go').classList.toggle('ui-btn--primary', !open); });
 $('#list').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#form').requestSubmit(); } });
 const byKey = (k) => rows[+k.slice(1)], keepIt = (r) => { memo[r.key] = { id: r.id, big: r.big, q: r.q }; }, setL = (k, q) => { const r = byKey(k); if (q <= 0) return ACT.leave(r.i); r.q = Math.min(99, q); keepIt(r); redraw(); ui.say(`${P[r.id].name}, ${r.q}`); };
 const typed0 = typed; typed = (k, q) => /^L\d+$/.test(k) ? setL(k, q) : typed0(k, q); const focusRow = (i) => $(`[data-k="r:${i}"]`)?.focus({ preventScroll: true });
 Object.assign(ACT, { ninc: (k) => setL(k, byKey(k).q + 1), ndec: (k) => setL(k, byKey(k).q - 1), leave(i) { rows[i].off = true; moved = performance.now(); redraw(); focusRow(i); ui.say('Left out'); }, keep(i) { rows[i].off = false; redraw(); focusRow(i); },
   choose(x) { const [i, id] = x.split('|'), r = rows[+i], was = P[id]; choose(r, id); redraw(); focusRow(i); ui.say(`${was.name}, ${sum(costOf(r))}`); }, othersize(i) { const r = rows[i]; r.big = !r.big; keepIt(r); redraw(); focusRow(i); },
+  showall(i) { rows[i].all = true; redraw(); $$('.res')[i]?.querySelector('.pickme')?.focus({ preventScroll: true }); },
   editlist() { $('#page').classList.remove('is-found'); $('#list').focus(); }, example() { $('#list').value = DEMO; find(); $('#res-h').focus({ preventScroll: true }); },
-  all() { const ok = ready(); for (const r of [...ok].reverse()) add(put(r.id, r.q, r.big)); added = many(ok.reduce((n, r) => n + r.q, 0), 'item'); redraw(); showBasket('all'); ui.say(`${added} added. ${sum(total())}`); } });
+  all() { const ok = ready(); for (const r of [...ok].reverse()) { add(put(r.id, r.q, r.big)); r.put = true; memo[r.key] = { id: r.id, big: r.big, q: r.q, put: true }; } added = many(ok.reduce((n, r) => n + r.q, 0), 'item'); redraw(); showBasket('all'); ui.say(`${added} added. ${sum(total())}`); } });
 function start(state) {
   fresh(); memo = {}; rows = []; open = false; $('#stale').hidden = true; $('#list').value = state === 'empty' ? '' : state === 'nothing-found' ? 'milk frother\noat milk\nbirthday cake' : state === 'all-found' ? '2 kg house blend\nearl grey\ncoffee filters x3\npeppermint' : DEMO;
   if (state !== 'empty') find(); else redraw(); scrollTo(0, 0);

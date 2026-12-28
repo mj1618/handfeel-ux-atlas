@@ -7,29 +7,29 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Everybody who just wants to look: bank apps, wallets, small businesses, phones
-- Avoid when: People tick lines off against a statement, or compare sums across weeks
-- Gains: Reads like a diary: people find a payment by the day they remember; Waiting payments stand apart on top, so the balance is no riddle; The same page on a phone, with nothing taken away
-- Costs: No balance after each line; Quiet days take as much room as busy ones: about 6 payments on a screen; Sums far apart in time cannot be compared
+- Avoid when: People tick lines off against a statement, or compare amounts across weeks
+- Gains: Reads like a diary: people find a payment by the day they remember; Pending payments stand apart on top, so the balance is no riddle; The same page on a phone, with nothing taken away
+- Costs: No balance after each line; Quiet days take as much room as busy ones: about 6 payments on a screen; Amounts far apart in time cannot be compared
 - Seen in: Monzo (one feed in time order), Revolut and Emma (day headings, named by users in the Emma community)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/transactions-grouped-by-day.html (add `?state=searched`, `?state=unknown-payment`, `?state=no-match`, `?state=empty`, `?state=failed`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/transaction-history-pages/previews/transactions-grouped-by-day-phone.jpg)
 
 ## Anatomy
 
-1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the sum that is still waiting.
-2. Search and Filter in one row. The search box takes a name, a sum or a day, always over the whole year.
-3. Waiting: one framed group on top with "Not taken from the balance yet. The sum can change."
+1. Page head: the title "Transactions", Export at the right, and one line with the account, the money in it and the amount that is still pending.
+2. Search and Filter in one row. The search box takes a name, an amount or a date, always over the whole year.
+3. Pending: one framed group on top with "Not taken from the balance yet. The amount can change."
 4. Days, newest first. The heading has the day at the left ("Today, Mon 28 Dec", then "Thu 24 Dec") and what came in and went out at the right.
-5. A line: category sign, name with time and card holder under it, category, remark if there is one, sum at the right edge. Money in is bolder and has a plus.
+5. A line: category sign, name with time and card holder under it, category, remark if there is one, amount at the right edge. Money in is bolder and has a plus.
 6. At the right, 264 px wide: the twelve months with money in and money out. It stays in view and marks the month you are looking at.
 7. Under the last day: "Show November".
-8. One payment opens in a panel 440 px wide from the right. In this order: name, sum, day and time; a box if something is odd; Proof of payment and Report a problem; receipt; category with Split; note; what the bank sent (bank text with Copy, card and holder, place, original currency and rate, balance after, reference); the last three payments to the same name.
+8. One payment opens in a panel 440 px wide from the right. In this order: name, amount, date and time; a box if something is odd; Proof of payment and Report a problem; receipt; category with Split; note; what the bank sent (bank text with Copy, card and holder, place, original currency and rate, balance after, reference); the last three payments to the same name.
 
 ## Flow
 
 1. Look: what waits, what happened today, yesterday, last week.
 2. For something older press its month at the right. The page loads up to there and jumps to it.
-3. Or type the sum. The matches stay grouped by day, over the whole year.
+3. Or type the amount. The matches stay grouped by day, over the whole year.
 4. Press a line. The panel opens; the list stays where it was.
 
 ## Behaviour
@@ -38,33 +38,34 @@ Rebuild it with the product's own components.
 - The day heading stays at the top of the screen while its payments scroll by.
 - The page opens with the current month. Older months are added one by one, or up to the month you press.
 - During a search or filter the months at the right count only what was found. Months without a match cannot be pressed, and pressing one scrolls inside the results.
-- A month name appears between two months.
+- A month name appears between two months. Where the months do not fit at the right, it carries that month's money in and out, and the newest month gets a heading too.
 - More than 200 matches: the newest 200, and a line that says so.
-- What a search means: "418.60" is that exact sum, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
+- What a search means: "418.60" is that exact amount, also as one part of a split or in the original currency. "418" is $418 and any cents. "over 500", "100 to 200", "24 dec", "24/12", "today" and "november" work too. Everything else is searched word by word in name, bank text, note, category, card holder and receipt name.
 - A cross in the search box empties it and stays visible as long as there is text.
 - A line under the toolbar says how the search was understood, how many were found and what they add up to, in and out apart: "5 transactions of $18.50 in 2026, Out $92.50". It works 120 ms after the last key.
 - Filter panel: direction, category, paid by, receipt missing. It works at once; its button says "Show 20 transactions". Each filter stays visible as a chip that takes it off.
 - Names: show the name people know and keep the bank text with it. A name given to a payee counts for all its payments, old and new.
-- Waiting payments are not in the balance and not in any sum. They look quieter and say "Waiting". They can change or vanish until they are booked.
+- Pending payments are not in the balance and not in any total. They look quieter and say "Pending". They can change or vanish until they clear.
 - One short remark per payment, the worst first: Reported, Charged twice?, Unknown name, Money back for 15 Dec, Paid back in full, Receipt missing.
 - Unknown name: "Ask Elodie" sends one question to the card holder and turns into "Asked Elodie", so it cannot go out twice.
-- Charged twice? appears when the same card pays the same sum to the same name within minutes. Two answers: "Both are right", or "Report the second one".
-- Money back is its own line and links to the payment it belongs to, and the other way round. In sums it is taken off the spending.
-- A receipt that came by email with the same sum and day is offered with one button, Attach. Nothing is attached without that press.
-- Split: two parts to start with. Type one sum and the other takes the rest. It cannot be saved until the parts add up to the payment.
+- Charged twice? appears when the same card pays the same amount to the same name within minutes. Two answers: "Both are right", or "Report the second one".
+- Money back is its own line and links to the payment it belongs to, and the other way round. In totals it is taken off the spending.
+- A receipt that came by email with the same amount and day is offered with one button, Attach. Nothing is attached without that press.
+- Split: two parts to start with. Type one amount and the other takes the rest. It cannot be saved until the parts add up to the payment.
 - Under a category filter a split payment counts only with its part in that category and says "Part of $418.60".
 - Every change is made at once and answered with a message that offers Undo.
+- The second press of a double-click never reaches a button that has just taken the place of the first, so Attach cannot turn into Remove by accident.
 - The category can be chosen by typing its name. One Undo goes back to the category it had before, not through each step.
 - Export saves what is on the screen, with the same search and filters, as CSV: one line per part of a split, with bank text and receipt name.
 
 ## States
 
-- Waiting: the group is on top; without waiting payments it is gone.
+- Pending: the group is on top; without pending payments it is gone.
 - Searched: day headings add up only the matches.
 - Loading: grey rows in the shape of the list, after one second at the earliest.
 - Not loaded: "The bank did not answer", when it last worked, and Try again. Never the empty page: "No transactions" would be untrue.
 - New account: a picture, "No transactions yet", when the first one will show, and Copy account details.
-- Nothing found: "No transaction of $420.00" with the nearest sum as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
+- Nothing found: "No transaction of $420.00" with the nearest amount as a link: "$418.60 to Alder Office Supply, 24 Dec". If only the filters are in the way: Search without the filters.
 - Own card only: people without access to the account see the payments of their own card, no balance, and one line that says so.
 
 ## Keyboard
@@ -77,12 +78,12 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The months at the right become a small month picker beside the search box. A line has the name with one quiet word under it (the remark, or else the category) and the sum. The payment fills the screen, with a cross in the corner.
+The months at the right become a small month picker beside the search box, and their totals move into the month headings: "December, In $61,341, Out $41,119", during a search only what was found. A line has the name with one quiet word under it (the remark, or else the category) and the amount. The payment fills the screen, with a cross in the corner.
 
 ## Accessibility
 
 - Each day is a section with its own heading, so a screen reader can jump by day.
-- A line is one button that reads name, time, category, remark and sum.
+- A line is one button that reads name, time, category, remark and amount.
 - The result line is a status region: number and meaning of the search are read out.
 - Money in has a plus sign and money out a real minus sign. Direction is never only a colour.
 - The panel is a modal dialog; focus goes to the name of the payment and back to its line.
@@ -90,7 +91,7 @@ The months at the right become a small month picker beside the search box. A lin
 ## Wording
 
 - Today and Yesterday in words, together with the date. Older days: "Thu 24 Dec".
-- Say what is known: "Waiting", not "Pending authorisation". "Money back for 15 Dec", not "Credit".
+- Say "Pending" and that the amount can change, not "Authorisation hold". "Money back for 15 Dec", not "Credit".
 - An odd payment gets a question, not an alarm: "Charged twice?"
 - Unknown payee: say where, when and whose card. That is what makes people remember.
 
@@ -98,8 +99,8 @@ The months at the right become a small month picker beside the search box. A lin
 
 - phone: The home of the page: day headings that stay on top, pull down to search, a payment as a sheet from below. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - tablet: In landscape the list by day at the left and the payment at the right. See [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md): A list at the left; the chosen payment with receipt, category and note at the right.
-- watch: The last five payments with name and sum, one per screen, and the money left on top. No search.
-- voice: "What did we pay on Thursday?" answers with the number, the sum of the day and the two largest names.
+- watch: The last five payments with name and amount, one per screen, and the money left on top. No search.
+- voice: "What did we pay on Thursday?" answers with the number, the total of the day and the two largest names.
 
 ## Also consider
 
@@ -111,8 +112,8 @@ The months at the right become a small month picker beside the search box. A lin
 
 ## Tested by agents, not by people
 
-- Feel: Calm and familiar. You find a payment by its day or its sum, and the phone has the same list.
-- Reached 9 of 10 goals, 4.4 presses on average, ease 4.7 of 7
-- Easy: A look-up by sum, name or day; The same on a phone
-- Hard: Comparing categories: one filter at a time; The balance is only inside a payment
+- Feel: Calm and familiar. You find a payment by its day, its month or its amount, and the phone has the same list.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 4.9 of 7
+- Easy: A look-up by day, month, amount or name; A search turns the month list into a small comparison
+- Hard: Seeing what is unusual without a hunch; The balance is only inside a payment
 - Verdict: ship

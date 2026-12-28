@@ -12,11 +12,11 @@
 <style>
   body { background: var(--surface); }
   .ed { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: start; margin-bottom: var(--sp-6); }
-  .top h1 { grid-column: 1 / -1; margin: 0 0 calc(-1 * var(--sp-2)); color: var(--text-muted); font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-medium); }
+  #form:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-4); align-items: start; } .top { display: contents; } .two { grid-column: 1 / -1; margin-top: var(--sp-6); }
+  .top h1 { grid-column: 1 / -1; margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-medium); }
   .name { width: 100%; height: 48px; padding: 0; border: 0; border-bottom: 2px solid var(--line-field); border-radius: 0; background: none; color: var(--text); font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); letter-spacing: -.015em; outline: 0; }
   .name:focus { border-color: var(--accent); } .name[aria-invalid="true"] { border-color: var(--bad); } .name::placeholder { color: var(--text-muted); font-weight: var(--fw-regular); opacity: 1; }
-  .top__do { display: flex; gap: var(--sp-2); padding-top: 8px; }
+  .top__do { grid-area: 2 / 2; display: flex; gap: var(--sp-2); padding-top: 8px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
   .main { display: grid; gap: var(--sp-5); }
   .when { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .when > * { min-width: 0; }
@@ -31,12 +31,12 @@
   .fit { display: grid; gap: var(--sp-2); padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); } .fit p { margin: 0; } .fit .ui-btn { justify-self: start; }
   .may { display: grid; gap: var(--sp-1); margin-top: var(--sp-4); padding: var(--sp-3) 0 0; border: 0; border-top: 1px solid var(--line); }
   .read { max-width: 620px; } .read h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; overflow-wrap: anywhere; outline: 0; }
-  .read .ui-dl dd { text-align: left; } .read__do { display: flex; gap: var(--sp-2); margin-top: var(--sp-6); }
+  .read .ui-dl dd { text-align: left; } .read .ui-dl dt { overflow-wrap: anywhere; } .read__do { display: flex; gap: var(--sp-2); margin-top: var(--sp-6); }
   .sticky { display: none; }
   @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
   @media (max-width: 640px) {
     html { scroll-padding-bottom: 96px; }
-    .ed { padding: var(--sp-4) var(--sp-4) 104px; } .top { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--sp-5); } .top__do { display: none; }
+    .ed { padding: var(--sp-4) var(--sp-4) 104px; } #form:not([hidden]) { grid-template-columns: minmax(0, 1fr); } .two { margin-top: var(--sp-5); } .top__do { display: none; }
     .when { grid-template-columns: 1fr 1fr; } .when > :first-child { grid-column: 1 / -1; } .when.is-all > * { grid-column: auto; } .row2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
     .side { padding: var(--sp-5) 0 0; border-width: 1px 0 0; border-radius: 0; }
     .sticky { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
@@ -49,7 +49,6 @@
     <header class="top">
       <h1 id="mode">New event</h1>
       <div><input class="name" id="title" aria-label="Title" placeholder="Add a title" maxlength="120" aria-describedby="title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a title, so people know what it is about</span></p></div>
-      <div class="top__do"><button class="ui-btn ui-btn--lg" type="button" data-do="cancel">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-save>Save</button></div>
     </header>
     <div class="two">
       <div class="main">
@@ -82,6 +81,7 @@
         <fieldset class="may" id="may"><legend class="ui-sr">Guests may</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Guests can see who is invited</span></label><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Guests can invite others</span></label></fieldset>
       </section>
     </div>
+    <div class="top__do"><button class="ui-btn ui-btn--lg" type="button" data-do="cancel">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" data-save>Save</button></div>
     <div class="sticky"><button class="ui-btn ui-btn--xl" type="button" data-do="cancel">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--xl" data-save>Save</button></div>
   </form>
   <section class="read" id="read" aria-labelledby="r-title" hidden></section>
@@ -119,7 +119,7 @@ const ROOMS = ['Meeting room', 'Studio', 'Treatment room 2'];
 const REP = { '': 'Does not repeat', day: 'Every weekday', week: 'week', fort: 'fort', month: 'month' };
 const FULL = { title: 'Plan the new year opening hours', day: '2027-01-05', last: '2027-01-05', start: 840, end: 900, all: false, rep: '', until: '2027-06-30', where: 'Meeting room', note: 'Decide who works Saturdays from February.', cal: 'clinic', rem: '30 minutes before', people: [{ id: 'marcus' }, { id: 'jo' }, { id: 'tim', opt: true }] };
 const NONE = { ...FULL, title: '', where: '', note: '', people: [], day: '2026-12-28', last: '2026-12-28', start: 720, end: 780 };
-let v = structuredClone(FULL), clean = '';
+let v = structuredClone(FULL), clean = '', old = null; // old: the event as it was saved, while it is being changed
 const busyAt = (who, day, a, b) => BUSY.find((e) => e.day === day && e.start < b && e.end > a && e.who.includes(who));
 const roomTaken = (room, day, a, b) => BUSY.find((e) => e.day === day && e.where === room && e.start < b && e.end > a);
 const isMail = (s) => /^\S+@\S+\.\S{2,}$/.test(s);
@@ -188,11 +188,18 @@ function check() {
   const text = [!v.people.length ? 'Add people to send them an invitation and see if they are free.' : v.all || wrong ? '' : clash.length ? `${list(clash.map(([p]) => label(p).split(' ')[0]))} ${clash.length > 1 ? 'are' : 'is'} busy then.` : known.length ? (known.length === v.people.length ? 'Everybody is free then.' : 'Everybody whose calendar you can see is free then.') : '', taken ? `${v.where} is taken ${span(taken.start, taken.end)}.` : ''].filter(Boolean).join(' ');
   if ($('p', fit).textContent !== text) $('p', fit).textContent = text; $('p', fit).className = clash.length || taken ? '' : 'ui-small ui-muted'; fit.hidden = !text;
   btn.hidden = !(clash.length || taken); if (!btn.hidden) { const n = nextFree(); btn.hidden = !n; if (n) { btn.textContent = `Use ${n.day === v.day ? '' : `${shortDay(fromIso(n.day))}, `}${span(n.start, n.end)}, all free`; btn.onclick = () => { Object.assign(v, n); $('#dayb').uiSet(v.day); $('#fromb').uiSet(boxTime(v.start)); ends(); repeats(); check(); ui.say(`Moved to ${$('#long').textContent}`); $('#from').focus(); }; } }
-  const go = v.people.length ? `Save and invite ${v.people.length}` : 'Save'; $$('[data-save]').forEach((b) => { b.textContent = go; });
+  const go = old ? tells().button : v.people.length ? `Save and invite ${v.people.length}` : 'Save'; $$('[data-save]').forEach((b) => { b.textContent = go; });
+}
+/* changing an event: those who had it are told, new ones are invited, those taken off are told too */
+function tells() {
+  const had = old.people.map((p) => p.id), has = v.people.map((p) => p.id), fresh = has.filter((p) => !had.includes(p)).length, kept = has.length - fresh, gone = had.filter((p) => !has.includes(p)).length;
+  const moved = ['title', 'day', 'last', 'start', 'end', 'all', 'rep', 'until', 'where', 'note'].some((k) => old[k] !== v[k] && (k !== 'until' || v.rep)), told = (moved ? kept : 0) + gone;
+  const parts = [told ? `tell ${told}` : '', fresh ? `invite ${fresh}` : ''].filter(Boolean);
+  return { button: parts.length > 1 ? `Save, ${parts.join(', ')}` : parts.length ? `Save and ${parts[0]}` : 'Save', done: ['Changed', told ? `${many(told, 'person', 'people')} told` : '', fresh ? `${many(fresh, 'invitation')} sent` : ''].filter(Boolean).join(', ') };
 }
 function nextFree() { const len = v.end - v.start, who = v.people.map((p) => p.id); for (let i = 0; i < 10; i++) { const d = iso(addDays(fromIso(v.day), i)); if (!(fromIso(d).getDay() % 6) || HOLIDAYS[d]) continue; for (let s = i ? 540 : v.start; s + len <= 1050; s += 30) if (!who.some((w) => busyAt(w, d, s, s + len)) && !roomTaken(v.where, d, s, s + len)) return { day: d, start: s, end: s + len }; } return null; }
-$('#title').addEventListener('input', (e) => { v.title = e.target.value; if (v.title.trim()) { $('#title-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
-$('#note').addEventListener('input', (e) => { v.note = e.target.value; });
+$('#title').addEventListener('input', (e) => { v.title = e.target.value; if (old) check(); if (v.title.trim()) { $('#title-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#note').addEventListener('input', (e) => { v.note = e.target.value; if (old) check(); });
 $('#cal').addEventListener('change', (e) => { v.cal = e.target.value; }); $('#rem').addEventListener('change', (e) => { v.rem = e.target.value; });
 
 function fill(x) {
@@ -204,19 +211,24 @@ $('#form').addEventListener('submit', (e) => {
   e.preventDefault(); v.title = $('#title').value;
   if (!v.title.trim()) { $('#title-e').hidden = false; $('#title').setAttribute('aria-invalid', true); $('#title').focus(); return; }
   if (!$('#to-e').hidden) { $(v.all ? '#last' : '#to').focus(); return; }
-  saved(); const n = v.people.length; ui.toast(n ? `Added, and ${many(n, 'invitation')} sent` : 'Added to the calendar', { kind: 'good' });
+  const say = old && tells().done; saved(); const n = v.people.length; ui.toast(say || (n ? `Added, and ${many(n, 'invitation')} sent` : 'Added to the calendar'), { kind: 'good' });
 });
 function saved() {
-  const r = $('#read'), row = (a, b) => (b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : ''); $('#form').hidden = true; r.hidden = false;
+  old = null; const r = $('#read'), row = (a, b) => (b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : ''); $('#form').hidden = true; r.hidden = false;
   const day = v.all && v.last !== v.day ? `${longDay(fromIso(v.day))} to ${longDay(fromIso(v.last), true)}` : `${longDay(fromIso(v.day), true)}${v.all ? ', all day' : `, ${span(v.start, v.end)}`}`;
   r.innerHTML = `<h1 id="r-title" tabindex="-1">${esc(v.title.trim())}</h1><dl class="ui-dl ui-dl--rows">${row('When', day)}${row('Repeats', v.rep && esc(`${$('#rep').selectedOptions[0].textContent}, until ${shortDay(fromIso(v.until))}`))}${row('Place', esc(v.where))}${row('Description', esc(v.note))}${row('Reminder', v.rem || 'None')}${v.people.map((p) => row(esc(label(p)), `${p.opt ? 'Optional, no' : 'No'} answer yet`)).join('')}</dl><div class="read__do"><button class="ui-btn" data-do="edit">Edit</button><button class="ui-btn" data-do="new">New event</button></div>`;
   scrollTo(0, 0); $('#r-title').focus({ preventScroll: true });
 }
-$('#read').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'edit') { fill(v); $('#mode').textContent = 'Change event'; $('#title').focus(); } if (d === 'new') { fill(NONE); $('#mode').textContent = 'New event'; $('#title').focus(); } });
-$$('[data-do="cancel"]').forEach((b) => b.addEventListener('click', () => { const was = structuredClone(v), dirty = JSON.stringify(v) !== clean || !!v.title; fill(NONE); $('#mode').textContent = 'New event'; $('#title').focus(); if (dirty) ui.toast('Event dropped, nobody was told', { action: 'Bring back', onAction() { fill(was); $('#title').focus(); } }); }));
+$('#read').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'edit') { old = structuredClone(v); fill(v); $('#mode').textContent = 'Change event'; $('#title').focus(); } if (d === 'new') { fill(NONE); $('#mode').textContent = 'New event'; $('#title').focus(); } });
+$$('[data-do="cancel"]').forEach((b) => b.addEventListener('click', () => {
+  if (old) { // leaving a change: the saved event is untouched
+    const from = old, mine = structuredClone(v), differs = JSON.stringify(v) !== clean; fill(from); saved();
+    if (differs) ui.toast('Left as it was, nobody was told', { action: 'Bring back', onAction() { old = from; fill(mine); $('#mode').textContent = 'Change event'; $('#title').focus(); } }); return;
+  }
+  const was = structuredClone(v), dirty = JSON.stringify(v) !== clean || !!v.title; fill(NONE); $('#mode').textContent = 'New event'; $('#title').focus(); if (dirty) ui.toast('Event dropped, nobody was told', { action: 'Bring back', onAction() { fill(was); $('#title').focus(); } }); }));
 
 document.addEventListener('ui:state', (e) => queueMicrotask(() => {
-  const s = e.detail?.state ?? ui.state; $('#mode').textContent = 'New event';
+  const s = e.detail?.state ?? ui.state; old = null; $('#mode').textContent = 'New event';
   if (s === 'empty') { fill(NONE); $('#title').focus(); }
   else if (s === 'busy') fill({ ...FULL, where: 'Studio', people: [{ id: 'marcus' }, { id: 'priya' }, { id: 'locum@northgate.example', opt: true }] });
   else if (s === 'error') { fill({ ...FULL, title: '', end: 660 }); $('#title-e').hidden = false; $('#title').setAttribute('aria-invalid', true); $('#title').focus(); }

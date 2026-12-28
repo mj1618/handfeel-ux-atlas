@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 - Tab in a row: name, Yes, No, Choose, Add a comment
 - Space or Enter votes, the same again takes it back
 - Enter posts a comment, Escape closes the field. Focus returns to Add a comment
-- After choosing: focus on the name of the chosen one
+- After choosing: focus on the name of the chosen one. After a reminder: focus on the next Remind
 
 ## On a phone
 
@@ -94,9 +94,9 @@ Small picture with name, price and facts beside it. Yes and No share the full wi
 
 ## Tested by agents, not by people
 
-- Feel: A question with a deadline: it is clear what the others think and who has not answered yet.
-- Reached 6 of 12 goals, 1.8 presses on average, ease 2.9 of 7
+- Feel: A question with a deadline: it is clear what the others think and who has not answered.
+- Reached 10 of 14 goals, 2.7 presses on average, ease 3.4 of 7
 - Easy: Reading what each person thinks and why; Reminding whoever is missing; Closing the question
-- Hard: Everything outside the one question; Facts that decide are only partly on the card
-- Still open: It needs another saved items page next to it: it only holds one question
+- Hard: Buying straight away: the button is only in the drawer or after choosing; Everything outside the one question
+- Still open: It needs another saved items page next to it, because it holds one question only
 - Verdict: ship

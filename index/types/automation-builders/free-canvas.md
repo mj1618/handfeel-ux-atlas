@@ -4,24 +4,24 @@
 Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Flows with many paths that split and meet again, built by specialists at a desk.
 - Avoid when: Beginners, phones, or flows that are really one line with a check in it.
 - Gains: Shows the whole and where paths join; Any order can be drawn, also a way back; People can group boxes in a way that means something
-- Costs: Time goes into arranging instead of deciding; Large maps need panning, zooming and searching; Hard with a keyboard or a screen reader unless there is a list too
+- Costs: Every loose end has to be linked or ended by hand; Large maps need panning, zooming and searching; Hard with a keyboard or a screen reader unless there is a list too
 - Seen in: Shopify Flow, Intercom, n8n
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/free-canvas.html (add `?state=step-open`, `?state=add-step`, `?state=fit`, `?state=list`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/free-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-builders/previews/free-canvas-phone.jpg)
 
 ## Anatomy
 
-1. Bar: name, On or Off, Map or List, Undo, number of things to fix, Turn on
+1. Bar: name, On or Off, whether changes are live, Map or List, Undo, number of things to fix, Turn on or Turn off and Publish changes
 2. Map with a dotted ground. Boxes of one size, 200 by 60 px: icon and what happens, at most two lines
 3. Lines run from the bottom of a box to the top of the next. A check has one dot for each answer, with its name
-4. An open end has a round plus, and Leads nowhere in red beside it
+4. An open end has a round plus, and Leads nowhere in red beside it. An answer that ends on purpose says so: Yes: ends here
 5. Bottom middle: zoom out, percent, zoom in, Fit, Tidy up. Bottom right: small map with the visible part, problems in red
-6. Panel at the right, 320 px, only while a box is selected: its setting, Goes on to with a list to link to, End here, Remove step
+6. Panel at the right, 320 px, only while a box is selected: its setting, and Goes on to with a row for each answer. A row has a plus to put a step there and a cross to cut the link, or a list to link to and End here. Then Swap yes and no, and Remove step
 
 ## Flow
 
@@ -37,16 +37,18 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Boxes move in steps of 8 px. Lines follow
-- A step added between two linked ones takes over the link, and everything below moves down
+- A step added between two linked ones takes over the link and the place, and everything below moves down. After a new check that is the Yes link: Swap yes and no turns it round
 - Each answer leads to one step. A step can be reached from many
 - A loop is refused unless there is a wait in it, and the reason is given
-- An end has to be meant: every open path is a problem until it is linked or set to End here
+- An end has to be meant: every open path, also one answer of a check, is a problem until it is linked or set to End here
 - Removing a box joins the ones before and after it, when there is only one of each
 - Tidy up: rows by distance from the start, paths side by side, meeting points below the middle. It can be undone
 - Below 60 percent only open ends keep their plus: links are drawn when zoomed in
 - Opens at 100 percent with the start on top, not fitted: small text is no use
 - Undo covers links and positions too, 60 steps back
 - The list shows every step once, with numbers. Where paths meet it says Goes on at step 5
+- Changes to a live flow are a draft until Publish changes. Broken ones cannot be published
+- A line can pass behind boxes that it has nothing to do with. Tidy up, or move a box
 
 ## States
 
@@ -65,11 +67,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Alt + arrow: move the box by 16 px
 - Delete: remove, with Undo. Cmd or Ctrl + Z: undo
 - Plus, minus: zoom. 1: fit everything
-- Linking without a mouse: Link to a step in the settings
+- Adding and linking without a mouse: the plus and Link to a step in the settings
 
 ## On a phone
 
-Opens as the list, with settings in a sheet, where steps can be changed and linked. The map is one press away and moves with one finger, but is for looking.
+Opens as the list, with settings in a sheet, where steps can be added, changed and linked. The map is one press away and moves with one finger, but is for looking.
 
 ## Accessibility
 
@@ -98,3 +100,12 @@ Opens as the list, with settings in a sheet, where steps can be changed and link
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
 - Alternative to [Form logic flowchart](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/logic-flowchart.md) in Form and field builders: The form drawn as boxes, with a line from each answer to what comes next.
+
+## Tested by agents, not by people
+
+- Feel: Powerful and a little heavy. You see how everything hangs together, but every loose end has to be tied by hand.
+- Reached 6 of 10 goals, 2.4 presses on average, ease 3.1 of 7
+- Easy: Seeing where two paths meet again; Finding the open end: red box, red mark, list that jumps there
+- Hard: Adding one exception: the new check has an open end that must be ended; On a phone the map is only for looking
+- Still open: Lines can pass behind boxes they do not belong to until you tidy up or move a box
+- Verdict: ship-with-caveats

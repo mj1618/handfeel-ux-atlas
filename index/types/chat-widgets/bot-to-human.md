@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Answers at once, at any hour, for the common cases; Pressing answers is faster than typing; The person starts with the facts and asks nothing twice
 - Costs: Feels like an obstacle to anybody with an unusual problem; Every path, lookup and wrong answer has to be looked after; Two voices in one chat need clear marking
 - Seen in: Zendesk, Shopify Inbox, Gorgias
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/bot-to-human.html (add `?state=start`, `?state=answer`, `?state=waiting`, `?state=unsure`, `?state=closed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/bot-to-human.html (add `?state=start`, `?state=answer`, `?state=waiting`, `?state=unsure`, `?state=after-hours`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human-phone.jpg)
 
 ## Anatomy
@@ -36,14 +36,14 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - "Talk to a person" works at every step, and so do the words person, human or agent
-- Opened on the page of an order, it looks up that order and does not ask which one. "It is another order" is one of the answers
+- Opened on the page of an order, it looks up that order and does not ask which one. "It is another order" is one of the answers. For broken things it offers the items that were delivered, not the ones still on the way
 - Change beside your last answer takes one step back, until a person has it
-- Typed text is accepted everywhere. If the bot does not understand once, it offers its topics. The second time it passes on
+- Typed text is accepted everywhere. If the bot does not understand once, it offers its topics. The second time it passes on. A picture without a topic goes straight to a person, because the bot cannot judge it
 - Refunds, complaints and anything it cannot do go to a person without more questions
 - The bot gives estimates as estimates: "I cannot promise it"
 - After the handover the bot never speaks again in this chat
 - Facts are kept as fields (order, about, item, needed by, wants, in your words), not only as a transcript
-- If the visitor leaves the queue, the place is kept and the answer also goes to the email
+- If the visitor leaves the queue, the place is kept and the answer also goes to the email. An address written in the chat replaces the known one, also on the card
 
 ## States
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 - Not understood: "I did not understand that. Is it one of these?"
 - In the queue: card with place, wait and facts
 - Handed over: "Passed on to Malik. He has read all of this. If you leave, his answer goes to" your email. Never say he has read something when nothing was written
-- Closed: "Leave a message" instead of "Talk to a person", with the hour of the answer
+- After hours: "Leave a message" instead of "Talk to a person", with the hour of the answer
 
 ## Keyboard
 
@@ -96,8 +96,8 @@ Almost full screen. Answers are at least 44 px high and wrap. They sit right abo
 
 ## Tested by agents, not by people
 
-- Feel: Pressing answers is quick, and the person starts with the facts, but a promise takes the longest here.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.8 of 7
-- Easy: On an order page one press on Where is my order? looks up the right one; Talk to a person is always there, and the queue shows place, wait and email; The card lists what was passed on, so nothing has to be repeated
-- Hard: The bot only estimates: a promise needs two more answers and a wait for the person; The place in the queue shows only after asking for a person
+- Feel: Pressing answers is quick, and the person starts with the facts. For anything unusual the bot is one step in the way.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.6 of 7
+- Easy: Where is my order? looks up the right order at once; Talk to a person is always there, and shows the place in the queue; The person had item, order and picture and did not ask again
+- Hard: Something broken takes two questions and a wait, then a person decides; The bot answers nothing outside its topics, it only passes on
 - Verdict: ship

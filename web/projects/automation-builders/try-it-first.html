@@ -32,7 +32,7 @@
   @media (max-width: 860px) {
     .frame { display: block; height: auto; min-height: 100dvh; background: var(--bg); } .bar { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 10px 16px; } .who { border: 0; background: var(--surface); padding-inline: 4px; min-height: calc(100dvh - 61px); } .out { padding: 16px 16px 64px; }
     .frame.has-case .who, .frame:not(.has-case) .out { display: none; } #again { display: inline-flex; margin: 0 0 8px -10px; }
-    .run > li { grid-template-columns: 32px minmax(0, 1fr); } .run time { grid-column: 2; grid-row: 1; text-align: left; padding: 0; } .run time small { display: inline; margin-left: 6px; } .run .step__i { grid-row: 1 / 3; } .run > li::before { left: 15.5px; } .what { grid-column: 2; padding-top: 0; }
+    .run > li { grid-template-columns: 32px minmax(0, 1fr); } .run time { grid-column: 2; grid-row: 1; text-align: left; padding: 0; } .run time small { display: inline; margin-left: 6px; } .run .step__i { grid-row: 1 / 3; } .run > li::before { left: 15.5px; } .what { grid-column: 2; padding-top: 0; } .mail dl { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 10px 14px; } .mail dd + dt { margin-top: 4px; } .mail p { padding-inline: 14px; }
   }
 </style>
 </head>
@@ -98,16 +98,17 @@
     if (e.target.closest('#send, #skip')) { const sent = !!e.target.closest('#send'), p = queue.shift(); done++; turned(); ($('#send') ?? $('#off')).focus(); ui.toast(sent ? `Sent to ${p.name}` : `Skipped. ${p.name} gets nothing.`, { kind: sent ? 'good' : 'info', replace: true }); }
   });
   /* ---- on ---- */
-  let queue = [], done = 0;
-  function on(how) { ui.toast.clear(); mode = how; cur = null; people(); queue = P.slice(1, 4); done = 0; bar(); show(); $('#off').focus(); }
+  let queue = [], done = 0, since = -1e4;
+  function on(how) { since = performance.now(); ui.toast.clear(); mode = how; cur = null; people(); queue = P.slice(1, 4); done = 0; bar(); show(); $('#off').focus(); }
   function bar() { $('#on').textContent = mode ? 'On' : 'Off'; $('#on').className = `ui-badge${mode ? ' ui-badge--good' : ''}`; $('#gos').hidden = !!mode; $('#off').hidden = !mode; }
   function turned() {
     const p = queue[0];
     $('#out').innerHTML = mode === 'ask' ? `<div class="ok"><div><h2 class="ui-title">${p ? 'Send this one?' : 'Nothing waits for you'}</h2><p class="ui-muted">${done} of the first 5 checked. After that it runs by itself.</p></div>${p ? `${mail(p, 'Thanks for your enquiry', `Thanks for writing to us about “${p.about}”. ${p.owner} will get back to you within one working day.`)}<div class="ui-row"><button class="ui-btn ui-btn--primary" id="send">Send</button><button class="ui-btn" id="skip">Skip ${esc(p.first)}</button></div>` : '<p>You get a notification when the next person writes.</p>'}</div>`
       : `<div class="ok"><h2 class="ui-title">It is on</h2><p>It starts with the next enquiry. The people you tried it on get nothing.</p><p class="ui-muted">You tried ${tried.size} ${tried.size === 1 ? 'person' : 'people'}.</p></div>`;
   }
-  $('#go').onclick = () => { const p = P.find((x) => tried.has(x.id) && plan(x).some((s) => s[4])); if (p) { cur = p; show(true); return ui.toast(`Fix this first: ${p.odd.toLowerCase()}`, { kind: 'warn' }); } on('all'); };
-  $('#ask').onclick = () => setTimeout(() => on('ask'), 0); $('#off').onclick = () => { mode = null; cur = P[0]; bar(); show(); people(); $('#go').focus(); ui.toast('Off', { kind: 'info', replace: true }); };
+  $('#go').onclick = () => { turnOn('all'); };
+  const turnOn = (how) => { const p = P.find((x) => tried.has(x.id) && plan(x).some((s) => s[4])); if (!p) return on(how); cur = p; reply = false; show(true); ui.toast(`Fix this first: ${p.odd.toLowerCase()}`, { kind: 'warn', replace: true }); };
+  $('#ask').onclick = () => setTimeout(() => turnOn('ask'), 0); $('#off').onclick = () => { /* a double press must not turn it off again */ if (performance.now() - since < 600) return; mode = null; cur = P[0]; bar(); show(); people(); $('#go').focus(); ui.toast('Off', { kind: 'info', replace: true }); };
 
   document.addEventListener('ui:state', (e) => {
     const s = e.detail?.state ?? ui.state; tried = new Set(); fixed = {}; reply = false; mode = null; $('#q').value = '';

@@ -4,7 +4,7 @@
 Press the customer most like you; one large quote and one figure change below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products for three to six different trades or roles, with one strong customer in each
 - Avoid when: All customers are alike, or you want every quote to be read: most visitors see only the first
@@ -80,3 +80,11 @@ The tabs become boxes in two columns, all in sight, the chosen one with a thick 
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
 - [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
 - Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.
+
+## Tested by agents, not by people
+
+- Feel: The heading asks which one is like you, and one press answers it. The largest, easiest quote to read of the six.
+- Reached 4 of 8 goals, 1.8 presses on average, ease 3.5 of 7
+- Easy: One press to a full quote and a figure from your own trade; Same small space on a phone, nothing to swipe
+- Hard: Three of the four voices stay unseen unless you press; Only praise
+- Verdict: ship

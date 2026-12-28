@@ -4,12 +4,12 @@
 Four large figures in a row; press "How we count" to see what each one is based on.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else
 - Avoid when: You are new, or nobody can say where a figure comes from
 - Gains: Size and reliability in one look; A figure with a source survives a critical reader; People can copy it, source included, into a proposal; Low, so it fits between two sections
-- Costs: Says nothing about how it feels to be a customer; Somebody must count again, at least once a year; Honest figures are less round and less impressive; Small figures work against you
+- Costs: Nobody speaks: no name, no trade, nothing on how it feels to be a customer; Somebody must count again, at least once a year; Honest figures are less round and less impressive; Small figures work against you
 - Seen in: Slack (four figures with numbered footnotes on method and date), Stripe (four figures, uptime links to the status page), Linear (three figures between stories)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/figures-that-hold.html (add `?state=source-open`, `?state=old-figure`, `?state=new-company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold-phone.jpg)
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Normal: all closed
 - Explanation open (?state=source-open)
-- Old figure (?state=old-figure): clock icon and "From 2024. New count in February 2027" in place of the period; the panel describes the old count
+- Old figure (?state=old-figure): clock icon and "From June 2025. New count in February 2027" in place of the period; the panel describes the old count
 - New company (?state=new-company): two plain counts without percentages, and a line that says since when
 - Figure missing: show three. No dash, no zero
 
@@ -83,3 +83,11 @@ One figure per row with a line between. The explanation opens right below its ow
 - [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
 - [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
 - Alternative to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+
+## Tested by agents, not by people
+
+- Feel: Four figures at a glance, and the best answer to "says who?" of all six. Nobody speaks in it.
+- Reached 2 of 8 goals, 1 presses on average, ease 3 of 7
+- Easy: One press gives the method and what speaks against the figure; The pressed button stays in place when another panel closes
+- Hard: No person, no trade, no story; Admits failures but not what followed
+- Verdict: ship

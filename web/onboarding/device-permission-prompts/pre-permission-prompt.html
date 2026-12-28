@@ -31,7 +31,7 @@
   .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
   .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
   @media (max-width: 860px) {
-    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 44px; height: 44px; border-radius: 22px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 0; }
     .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
     .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
   }
@@ -40,7 +40,7 @@
   .panel { position: relative; max-width: 560px; margin-top: 24px; padding: 24px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); } .panel h3 { font-size: var(--fs-20); line-height: var(--lh-20); outline: 0; } .panel h3 + p { margin-top: 6px; }
   .sample { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); } .sample p { margin: 0; } .sample .ui-avatar { flex: none; } .sample b { font-weight: var(--fw-medium); }
   .panel__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .panel .ui-small { margin-top: 14px; } .point { display: flex; gap: 10px; align-items: flex-start; } .point .ui-icon { flex: none; margin-top: 4px; }
-  .quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: 560px; margin-top: 24px; padding: 14px 0; border-top: 1px solid var(--line); } .quiet p { flex: 1 1 240px; min-width: 0; outline: 0; } .how { margin-top: 10px !important; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .how[hidden] { display: none; }
+  .quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: 560px; margin-top: 24px; padding: 14px 0; border-top: 1px solid var(--line); } .quiet p { flex: 1 1 240px; min-width: 0; outline: 0; } .how { max-width: 560px; margin-top: 10px !important; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .how[hidden] { display: none; }
   @media (max-width: 640px) { .quiet p { flex-basis: 100%; } .panel { padding: 18px 16px; } .panel__acts .ui-btn { flex: 1 1 100%; min-height: 48px; } }
   .panel.is-up { z-index: 6; } @media (max-width: 860px) { .point .ui-icon { display: none; } }
 </style>
@@ -79,7 +79,10 @@
           <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
         by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
         this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
-        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+        // It opens where somebody has just pressed. Like real browsers, it takes no answer in the first half second, so a double press decides nothing
+        const at = performance.now(), fresh = () => performance.now() - at < 500;
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !fresh() && this.open) this.open.done(b.dataset.a); });
+        const hold = (e) => { if (fresh()) e.preventDefault(); else document.removeEventListener('mousedown', hold, true); }; document.addEventListener('mousedown', hold, true);
       });
     },
     close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
@@ -111,7 +114,7 @@
       asking: `<div class="panel is-up"><h3 tabindex="-1">Now press Allow</h3><p class="point">${icon('arrow-up')}<span>Your browser asks too, to be sure it was you.</span></p>${SAMPLE}<p class="ui-small ui-muted">You can turn this off at any time in Notifications.</p></div>`,
       on: `<div class="quiet"><p tabindex="-1"><b>Notifications are on.</b> We tell you if your time changes.</p><button class="ui-btn ui-btn--sm" data-act="test">Send a test</button><button class="ui-btn ui-btn--sm" data-act="off">Turn off</button></div>`,
       later: `<div class="quiet"><p tabindex="-1">If your time changes, we send an email.</p><button class="ui-btn ui-btn--sm" data-act="yes">Turn on notifications</button></div>`,
-      blocked: `<div class="quiet"><p tabindex="-1"><b>Your browser said no.</b> If your time changes, we send an email.</p><button class="ui-btn ui-btn--sm" data-ui-toggle="how" aria-expanded="false">How to allow it</button></div><p class="how" id="how" hidden>${howTo('Notifications')}</p>`
+      blocked: `<div class="quiet"><p tabindex="-1"><b>Notifications are blocked.</b> If your time changes, we send an email.</p><button class="ui-btn ui-btn--sm" data-ui-toggle="how" aria-expanded="false">How to allow it</button></div><p class="how" id="how" hidden>${howTo('Notifications')}</p>`
     }[step];
     if (focus) by('offer').querySelector('[tabindex]').focus();
   }

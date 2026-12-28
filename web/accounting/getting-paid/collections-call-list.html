@@ -117,6 +117,8 @@
   by('list').onclick = (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) go(k, true); };
   by('det').addEventListener('change', (e) => { if (e.target.name === 'out') pickOut(e.target.value); if (e.target.name === 'again') result(); }); by('det').addEventListener('ui:change', () => { if (out) result(); });
   by('det').addEventListener('click', (e) => { if (e.target.closest('#back')) { const k = cur; cur = null; side(); by('panes').classList.remove('is-one'); $(`[data-k="${k}"]`)?.focus(); } });
+  /* what is wrong with a day or time can push the button away while it is pressed, so the press itself already goes back to the field */
+  document.addEventListener('mousedown', (e) => { const i = document.activeElement; if (!i?.matches('[data-ui-date] input, [data-ui-time] input') || !e.target.closest('#save')) return; i.blur(); if (i.getAttribute('aria-invalid') === 'true') { e.preventDefault(); i.focus(); } }, true);
   const fail = (t, f) => { by('err').hidden = false; $('span', by('err')).textContent = t; f.focus(); };
   by('det').addEventListener('submit', (e) => {
     e.preventDefault(); const r = rec(), was = JSON.parse(JSON.stringify(list)), k = r.k, person = CUSTOMERS[k][1], back = result(); if (!out) return;

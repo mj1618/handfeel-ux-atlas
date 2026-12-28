@@ -3,79 +3,110 @@
 
 Work through what is waiting, in the right order, without losing any of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: inbox, review queue, triage, worklist, to-do queue, moderation queue, approval queue, needs attention, action items, play mode, snooze, claim queue, shared inbox queue, remind me later, defer, reschedule all, recommendations list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If different kinds of work land in one list: **Queue with reasons** (`why-its-here`). The reason on the row tells people what to do before they open it.
-- If there are ten or more decisions of the same kind: **One-at-a-time review** (`one-at-a-time`). The proof and the buttons stay in one place, so each answer is one press.
+- If there are ten or more decisions of the same kind: **One-at-a-time review** (`one-at-a-time`). The proof and the buttons stay in one place, so a yes is one press.
 - If several people work from the same list: **Shared queue with claim** (`take-the-next`). A name on the row stops two people doing the same thing.
-- If work often has to wait for somebody else: **Snooze until date or reply** (`later-with-a-date`). It leaves the list and comes back by itself. Add it to any other option.
-- If the list is never empty and things have deadlines: **Queue with a stop line** (`safe-to-stop`). It answers when the day is done, which a long list cannot.
+- If work often has to wait for somebody else: **Snooze until date or reply** (`later-with-a-date`). It leaves the list and comes back by itself. Of the lists, only this one takes a reply into account. Add it to any other option.
+- If the list is never empty and things have deadlines: **Queue with a stop line** (`safe-to-stop`). It answers when the day is done. The other lists leave the counting to you.
 - If somebody returns to a pile of late work: **Reschedule overdue items** (`spread-the-overdue`). One plan replaces changing dates one by one.
 - If the list holds suggestions people often refuse: **Dismiss with scope** (`no-with-a-scope`). The same unwanted suggestion stops coming back.
 
 ## Compare
 
-| Option | What you see | Best amount | Who works on it | Main risk | On a phone | Work to build |
+| Option | What you see | Presses to finish the first | Best amount | Main risk | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Queue with reasons | Everything, with a reason each | 10 to 400, mixed | One person | Vague or wrong reasons | Good: reason under the title | Medium: rules need plain words |
-| One-at-a-time review | One case and its proof | 10 to 100 alike | One person | Deciding too fast | Very good: buttons under thumb | Medium |
-| Shared queue with claim | List, names, and your own | Any, always refilling | A team | Work held but not done | Good: yours on top | High: live, holds, clashes |
-| Snooze until date or reply | A short list, minus the waiting | Up to 50 | One person, or shared | Putting off again and again | Good: days in a sheet | Medium: needs events |
-| Queue with a stop line | Today, a line, the rest | 20 to 400 with due times | One person | Wrong due times or estimates | Good: answer on top | Medium: due times, minutes |
-| Reschedule overdue items | Five days side by side | 5 to 50 late | One person | New dates that slip too | Fair: days stacked | Medium: needs planned hours |
-| Dismiss with scope | Suggestions, how far no goes | 3 to 30 | One person | Silencing too much | Good: choices stacked | Low |
+| Queue with reasons | Everything, with a reason each | 2: open, answer | 10 to 400, mixed | Vague or wrong reasons | Good: reason under the title | Medium: rules need plain words |
+| One-at-a-time review | One case and its proof | 1 | 10 to 100 alike | Deciding too fast | Very good: buttons under thumb | Medium |
+| Shared queue with claim | List, names, and your own | 2: take, answer | Any, always refilling | Work held but not done | Good: yours on top | High: live, holds, clashes |
+| Snooze until date or reply | A short list, minus the waiting | 2: open, answer | Up to 50 | Putting off again and again | Good: days in a sheet | Medium: needs events |
+| Queue with a stop line | Today, a line, the rest | 2: open, answer | 20 to 400 with due times | Wrong due times or estimates | Good: answer on top | Medium: due times, minutes |
+| Reschedule overdue items | Five days side by side | None, it only plans | 5 to 50 late | New dates that slip too | Fair: days stacked | Medium: needs planned hours |
+| Dismiss with scope | Suggestions, how far no goes | 1 | 3 to 30 | Silencing too much | Good: choices stacked | Low |
 
 ## Options
 
 ### 1. Queue with reasons (`why-its-here`)
 
-One list of everything waiting. Each row says why it is here and when it is due. Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages. Avoid when: Every item has the same reason. Then the column repeats itself, and one at a time is faster.
+One list of everything waiting. Each row says why it is here and when it is due. Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages. Avoid when: Every item has the same reason. Then the column repeats itself, and one at a time is faster. In the test: Reads like a clear to-do list. The reason answers most questions before a row is open.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/why-its-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/why-its-here.html)
 
 ### 2. One-at-a-time review (`one-at-a-time`)
 
-One case fills the screen with its proof and three answers. Then the next one comes. Best for: Ten to a hundred decisions of the same kind: refunds, photos, applications, flagged payments. Avoid when: Cases must be compared with each other, or each one takes half an hour.
+One case fills the screen with its proof and three answers. Then the next one comes. Best for: Ten to a hundred decisions of the same kind: refunds, photos, applications, flagged payments. Avoid when: Cases must be compared with each other, or each one takes half an hour. In the test: The fastest of the seven. Look, press, and the next one is there with the buttons in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/one-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/one-at-a-time.html)
 
 ### 3. Shared queue with claim (`take-the-next`)
 
-A team works from one list. Take one, and your name on it tells the others. Best for: Two to thirty people who answer the same customers, orders or tickets. Avoid when: One person does all of it, or every item already belongs to somebody.
+A team works from one list. Take one, and your name on it tells the others. Best for: Two to thirty people who answer the same customers, orders or tickets. Avoid when: One person does all of it, or every item already belongs to somebody. In the test: Calm for a team: one button gives the most urgent free case, and everybody sees who has what.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/take-the-next-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/take-the-next.html)
 
 ### 4. Snooze until date or reply (`later-with-a-date`)
 
-Put a row away until a day you choose. It comes back sooner if the person writes. Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list. Avoid when: The thing could be decided now, or others need to see it all the time.
+Put a row away until a day you choose. It comes back sooner if the person writes. Best for: Work that waits for a photo, an answer or a delivery, in any inbox or task list. Avoid when: The thing could be decided now, or others need to see it all the time. In the test: Two presses and it is gone, with a sentence that says when it returns. That sentence makes it easy to let go.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/later-with-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/later-with-a-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/later-with-a-date.html)
 
 ### 5. Queue with a stop line (`safe-to-stop`)
 
-New idea, not seen in a product yet. Say when you are back. A line in the list shows how far you must get before you can stop. Best for: Queues that never run empty and have due times: support, orders, claims, back office. Avoid when: Items have no due time, or everything has to be done today anyway.
+New idea, not seen in a product yet. Say when you are back. A line in the list shows how far you must get before you can stop. Best for: Queues that never run empty and have due times: support, orders, claims, back office. Avoid when: Items have no due time, or everything has to be done today anyway. In the test: The title answers the question people have at the end of a day. Everything else works like a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/safe-to-stop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/safe-to-stop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/safe-to-stop.html)
 
 ### 6. Reschedule overdue items (`spread-the-overdue`)
 
-Late work is laid over the coming days that have room. You see every new date first. Best for: The first morning after a holiday or an illness, or after a week that went wrong. Avoid when: The dates are fixed by law or by a contract. Then nothing may move, only be done.
+Late work is laid over the coming days that have room. You see every new date first. Best for: The first morning after a holiday or an illness, or after a week that went wrong. Avoid when: The dates are fixed by law or by a contract. Then nothing may move, only be done. In the test: A pile of 14 turns into a week that looks possible. It is a planning step, not a place to work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/spread-the-overdue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/spread-the-overdue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/spread-the-overdue.html)
 
 ### 7. Dismiss with scope (`no-with-a-scope`)
 
-Press No thanks, then choose how far it goes: this time, until October, or always. Best for: Suggestions, tips and automatic warnings that come back again and again. Avoid when: Each item is a real decision about one person or one payment. There a no is just a no.
+Press No thanks, then choose how far it goes: this time, until October, or always. Best for: Suggestions, tips and automatic warnings that come back again and again. Avoid when: Each item is a real decision about one person or one payment. There a no is just a no. In the test: A plain no is still one press, and the wider choices are there without asking for attention.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/no-with-a-scope.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/previews/no-with-a-scope-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/triage-queues/no-with-a-scope.html)
 
 ## Pitfalls
 
 - The next case slides its buttons under the pointer, and the second press of a double click answers it. Keep the buttons in one place and ignore presses for about half a second.
 - Rows that jump up when one is done. Leave the finished row where it was, with what happened and Undo.
+- Opening one row closes the row above it, so the pressed row jumps away and the second press of a double click opens a stranger. Hold the pressed row in place.
+- A half-written answer that is gone when the row closes. Keep it until it is sent.
 - A reason such as "Action required". Give the fact: "Bought 43 days ago, the limit is 30".
 - Later without a date. Things put off with no day never come back.
 - Two people answering the same customer, because nobody sees who has opened it.
 - Counting to zero when new work arrives all day. Say what has to be done today instead.
 - Snoozing past the deadline without a warning.
 - An empty list when loading failed. Say that it failed, or people think they are done.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Mixed work for one person: **Queue with reasons**. The reason was readable without a press, and the most urgent row was done in two.
+- Best for Many decisions of the same kind: **One-at-a-time review**. One press finished a case, the fewest together with suggestions, and the buttons never moved.
+- Best for A team on one list: **Shared queue with claim**. The next free case came in one press, and a clash with a colleague was explained without loss.
+- Best for Work that waits for somebody else: **Snooze until date or reply**. Two presses put a row away until a day, and the reply brought it back first. Three of the other lists had no way to do it.
+- Best for Knowing when to stop, or leaving for some days: **Queue with a stop line**. Two presses gave the number and the line, ease 7. In the grouped list the same took adding up four counts, ease 4 to 5. The new idea held up.
+- Best for The first morning after an absence: **Reschedule overdue items**. Twelve new dates in one press, with Undo. It did worst at doing the work itself, so use it before one of the lists.
+- Best for Suggestions people often refuse: **Dismiss with scope**. Refusing took one press, and one more stopped everything from that supplier.
+
+Goals:
+1. Deal with the most pressing matter before anything else.
+2. Find out what makes one of them land on your desk.
+3. You cannot handle one at this moment: get it out of sight, certain that it resurfaces without your help.
+4. Your finger slipped. Reverse what you just did.
+5. Hard case: you go on leave and return next week. Learn which ones must not lie until then.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Queue with reasons | 4/5 | 0.8 | 4/5 | 5.6 | 4/5 | 0.8 | 4/5 | 5.4 | 2 |
+| One-at-a-time review | 4/5 | 1.2 | 4/5 | 5 | 4/5 | 1.2 | 4/5 | 5 | 2 |
+| Shared queue with claim | 4/5 | 1.4 | 4/5 | 5.6 | 4/5 | 1.4 | 4/5 | 5.6 | 2 |
+| Snooze until date or reply | 5/5 | 1 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 6.4 | 0 |
+| Queue with a stop line | 4/5 | 1.2 | 4/5 | 6 | 4/5 | 1.2 | 4/5 | 6 | 2 |
+| Reschedule overdue items | 4/5 | 1.4 | 3/5 | 4.4 | 4/5 | 1.4 | 3/5 | 4.4 | 4 |
+| Dismiss with scope | 4/5 | 0.6 | 4/5 | 5.4 | 4/5 | 0.6 | 4/5 | 5.4 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: First automations, small teams, and products where most customers need the same ten to thirty.
 - Avoid when: Every customer works differently, or an automation has more than about four settings.
@@ -41,8 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Search looks in names, sentences, kinds and synonyms (chase, dunning, survey)
 - A template that needs something not connected can be opened and filled in. Turn on waits until Connect is done, and what was filled in stays
 - Opening a template already in use shows the person’s own values, and the button says Save
-- Open as steps copies it into the step builder. After that it is no longer one sentence
+- Open as steps copies it into the step builder, after that it is no longer one sentence. The demo only says so in a note
 - The switch in Yours works at once and keeps the values
+- Give an open template its own address, so the back button of the browser returns to the gallery. The demo has only its own way back
 
 ## States
 
@@ -92,3 +93,12 @@ One card per row. In a template the email stands below the sentence, and Turn on
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
 - Alternative to [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way from wish to working. It ends abruptly as soon as the wish is not one of the blanks.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3.4 of 7
+- Easy: Knowing what it will do: one sentence; Turning on without filling in anything
+- Hard: Any exception that the template does not have; Only the waiting times in the list can be chosen
+- Still open: An open template has no address of its own, so the back button of the browser leaves the page
+- Verdict: ship

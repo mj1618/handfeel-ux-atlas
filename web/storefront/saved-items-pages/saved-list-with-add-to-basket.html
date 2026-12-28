@@ -37,12 +37,14 @@ h1:focus, h2:focus, h3:focus { outline: none; }
 .lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .pic { width: 64px; border-radius: var(--r-md); } .sum { display: grid; gap: 12px; width: 100%; } .sum p { display: flex; justify-content: space-between; font-weight: var(--fw-strong); }
 @media (max-width: 860px) { .shop { gap: 8px; height: 56px; padding: 0 8px 0 16px; } .shop nav, .shop__end .ui-btn span:not(.ui-num) { display: none; } }
 @media (max-width: 720px) { .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1 { font-size: 22px; line-height: 28px; } .linkish { min-height: 44px; } .opt { min-height: 44px; } }
+@media (max-width: 350px) { .shop { gap: 4px; padding: 0 4px 0 12px; } .shop__end { gap: 0; } }
 
 /* ==== This layout ==== */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .bar .ui-control { flex: 1 1 260px; max-width: 360px; } .bar__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .rows { border-top: 1px solid var(--line-press); } .rows > li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 220px 176px 36px; align-items: center; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); } .rows.is-picking > li { grid-template-columns: 20px 104px minmax(0, 1fr) 220px 176px 36px; }
-.rows .pic { width: 104px; } .rows .what { display: grid; gap: 3px; } .rows .what > button { justify-self: start; } .rows .cost { display: grid; gap: 3px; justify-items: end; text-align: right; } .rows .cost .price b { font-size: var(--fs-16); } .rows .ui-btn:not(.ui-btn--icon) { width: 100%; }
+.rows .pic { width: 104px; } .rows.is-picking > li { cursor: pointer; } .rows .what { display: grid; gap: 3px; } .rows .what > button { justify-self: start; } .rows .cost { display: grid; gap: 3px; justify-items: end; text-align: right; } .rows .cost .price b { font-size: var(--fs-16); } .rows .ui-btn:not(.ui-btn--icon) { width: 100%; }
 .part { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; } .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+html:has(.picks:not([hidden])) { scroll-padding-bottom: 76px; }
 .more { display: grid; justify-items: center; gap: 8px; }
 .picks { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; padding: 10px 0; border-top: 1px solid var(--line-press); background: var(--surface); } .picks p { flex: 1; }
 @media (max-width: 860px) {
@@ -163,17 +165,17 @@ function unsave(ids, text) {
   const before = [...SAVED]; SAVED = SAVED.filter((x) => !ids.includes(x)); const back = onRemove && onRemove(ids); redraw();
   ui.toast(text || (ids.length === 1 ? `${G[ids[0]].name.split(',')[0]} removed` : `${ids.length} items removed`), { action: 'Undo', onAction: () => { SAVED = before; back && back(); redraw(); } });
 }
-function openOne(id) {
+function openOne(id, from) {
   const p = G[id], d = $('#one'), saved = SAVED.includes(id), st = stock(p);
   const pick = (what, list, now) => `<fieldset><legend class="ui-label">${what}</legend><div class="opts">${list.map((x) => `<label class="opt"><input type="radio" name="one-${what}" value="${esc(x)}" ${x === now ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></fieldset>`;
   d.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t">${esc(p.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
-  <div class="ui-dialog__body">${pic(p)}<div class="ui-stack ui-stack--sm"><p>${price(p)}</p>${say(change(p))}${say(st)}${p.until && p.now < p.was ? `<p class="say">This price ends on ${wday(p.until)} ${day(p.until)}</p>` : ''}</div><p>${esc(p.about)}</p>${pick('Colour', p.colours, p.colour)}${p.sizes ? pick('Size', p.sizes.map((s) => s[0]), p.size) : ''}
+  <div class="ui-dialog__body">${from ? `<p class="ui-muted">The closest we have to the ${esc(from.name)}, which is no longer sold.</p>` : ''}${pic(p)}<div class="ui-stack ui-stack--sm"><p>${price(p)}</p>${inBag(id) ? `<p class="say">In your basket: ${BAG.find((l) => l.id === id).q}</p>` : ''}${say(change(p))}${say(st)}${p.until && p.now < p.was ? `<p class="say">This price ends on ${wday(p.until)} ${day(p.until)}</p>` : ''}</div><p>${esc(p.about)}</p>${pick('Colour', p.colours, p.colour)}${p.sizes ? pick('Size', p.sizes.map((s) => s[0]), p.size) : ''}
   <dl class="ui-dl ui-dl--rows">${Object.entries(p.facts).map(([k, v]) => `<div><dt>${k}</dt><dd>${v || 'Not given'}</dd></div>`).join('')}</dl></div>
-  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button>${canBuy(p) ? '<button class="ui-btn ui-btn--primary" data-one="buy">Add to basket</button>' : p.stock[0] === 'gone' ? '<button class="ui-btn" data-one="like">See similar</button>' : `<button class="ui-btn ${hears(id) ? '' : 'ui-btn--primary'}" data-one="bell">${hears(id) ? ui.icon('check', 'sm') : ''}<span>${hears(id) ? 'You will hear' : 'Tell me when back'}</span></button>`}</div>`;
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button>${canBuy(p) ? inBag(id) ? '<button class="ui-btn" data-one="buy">Add another</button>' : '<button class="ui-btn ui-btn--primary" data-one="buy">Add to basket</button>' : p.stock[0] === 'gone' ? '<button class="ui-btn" data-one="like">See similar</button>' : `<button class="ui-btn ${hears(id) ? '' : 'ui-btn--primary'}" data-one="bell">${hears(id) ? ui.icon('check', 'sm') : ''}<span>${hears(id) ? 'You will hear' : 'Tell me when back'}</span></button>`}</div>`;
   d.onchange = (e) => { if (e.target.name === 'one-Colour') { p.colour = e.target.value; $('.pic svg', d).style.setProperty('--t', tone(p.colour)); } if (e.target.name === 'one-Size') { p.size = e.target.value; p.now = p.was = p.sizes.find((s) => s[0] === p.size)[1]; p.needs = ''; $('.price', d).outerHTML = price(p); $('.miss', d)?.remove(); } redraw(); };
   d.onclick = (e) => {
     const b = e.target.closest('[data-one]'); if (!b || e.detail > 1) return;
-    if (b.dataset.one === 'like') { openOne(p.like || 'tarn'); return $('[data-ui-close]', d).focus(); }
+    if (b.dataset.one === 'like') { openOne(p.like || 'tarn', p); return $('[data-ui-close]', d).focus(); }
     if (b.dataset.one === 'bell') { ui.close('one'); return ring(id); }
     if (b.dataset.one === 'save') { if (SAVED.includes(id)) { ui.close('one'); unsave([id]); } else { ui.close('one'); saveNew(id); } }
     else if (p.needs) { if (!$('.miss', d)) $$('fieldset', d)[1].insertAdjacentHTML('beforeend', `<p class="ui-error miss" role="alert" style="margin-top:8px">${ui.icon('alert', 'sm')}<span>Choose a size first</span></p>`); $('[name="one-Size"]', d).focus(); }
@@ -192,7 +194,7 @@ document.addEventListener('click', (e) => {
   if (act === 'shop') { e.preventDefault(); ui.toast(`${b.dataset.to || (b.innerText.trim() || 'That page')} is not part of this example`); }
   if (act === 'open') openOne(id);
   if (act === 'add') add(id);
-  if (act === 'similar') openOne(G[id].like || 'tarn');
+  if (act === 'similar') openOne(G[id].like || 'tarn', G[id]);
   if (act === 'bell') ring(id);
   if (act === 'remove') unsave([id]);
   if (act === 'basket') { drawBag(); ui.open('bag'); }
@@ -230,6 +232,8 @@ draw = () => {
 const stop = () => { picking = false; $('#pick').textContent = 'Select'; $('#pick').setAttribute('aria-pressed', 'false'); draw(); $('#pick').focus(); };
 $('#pick').onclick = () => { if (picking) { picked.clear(); return stop(); } picking = true; $('#pick').textContent = 'Cancel'; $('#pick').setAttribute('aria-pressed', 'true'); draw(); };
 $('#out').addEventListener('change', (e) => { const id = e.target.dataset.pick; if (id) { e.target.checked ? picked.add(id) : picked.delete(id); draw(); } });
+/* while selecting, a press anywhere on the row that is not a button ticks it */
+$('#out').addEventListener('click', (e) => { const r = picking && !e.target.closest('button, input') && e.target.closest('[data-row]'); if (r) $('.ui-check', r).click(); });
 $('#q').oninput = $('#kind').onchange = $('#sort').onchange = () => { shown = 24; draw(); };
 onRemove = (ids) => { const rows = $$('.rows > li'), i = rows.findIndex((r) => r.dataset.row === ids[0]), n = rows[i + 1] || rows[i - 1]; if (ids.length === 1 && n) setTimeout(() => ($(`[data-f="name-${n.dataset.row}"]`) || $('h1')).focus()); };
 $('#signin').onclick = () => { $('#guest').hidden = true; $('#who span').textContent = 'Nina Marsh'; $('#who').setAttribute('aria-label', 'My account, Nina Marsh'); $('h1').focus(); ui.toast('Signed in. Your 14 saved items are now on all your devices'); };

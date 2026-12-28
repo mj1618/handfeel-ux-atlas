@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product.
 - Avoid when: Many sellers are new, or products are cheap and all alike.
 - Gains: Answers "can I trust them?" without a press; The lowest reviews, with the answers of the shop, are one press away; Separate marks show what goes wrong: goods, packing, answers or delivery; Reviews can be searched and narrowed to one kind of thing
-- Costs: Harsh for somebody who has just started; One bad week is the first thing everybody reads; Only four products until people scroll
+- Costs: Harsh for somebody who has just started; One bad week is the first thing everybody reads; Only four products near the top, the rest behind a link
 - Seen in: eBay seller feedback: the score of the seller with four separate marks behind it
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/reviews-first-seller-page.html (add `?state=bad-review`, `?state=away`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Back to the product people came from, by name
-2. Name with logo of 48 px, one line, sales and since when, sending time and "30 days to return" as a link. Ask a question, Follow, More
+2. Name with logo of 48 px, one line, sales and since when, sending time and "30 days to return" as a link. Ask a question, Follow, More. Under them two links: "48 items for sale" and "Repairs and made to order"
 3. Score across the full width: average in 56 px with stars and number, five star bars, and marks for As described, Packing, Answers, Delivery time, and "Sent on time, last 90 days 97%"
 4. Reviews at the left: kinds as pills, Newest or Lowest first, search, the list
 5. At the right, 320 px, it stays: the four best sellers with Add, "See all 48 items", and who holds the money
@@ -29,26 +29,27 @@ Rebuild it with the product's own components.
 2. Press "1 star" or "Lowest first".
 3. Read what went wrong and what the shop answered.
 4. Narrow to the kind you want to buy, or search for a worry: "broken", "late".
-5. Add one of the four at the right, or go on to all items.
+5. Add one of the four at the right, or press "48 items for sale" in the header.
 
 ## Behaviour
 
 - Newest first at the start, never "most helpful" or only good ones
 - Review: stars, first name with initial, date, words, what was bought as a link, answer of the shop
 - 5 reviews, then 10 more, with "5 of 37"
-- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
+- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says "2 written reviews with 1 star", because many ratings have no words
 - Star, kind, order and search work together. One "Show all" clears them
 - The word that was searched for is marked in the reviews
 - Add puts one in the basket without leaving the page. The message names it and its price and offers Undo. Adding more than there are says how many are in stock
-- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
+- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot. Adding from there closes it too, so the message and Undo are not in the way
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
 - The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
+- The two links in the header go to the parts below the reviews. A shop with only a few things has no such links, because its goods follow directly
 
 ## States
 
 - Fresh one-star review: it stands on top like any other, with the answer below. The marks for answers and delivery and the share sent on time go down with it
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again Repairs give their time from the day work starts again: "9 days from 20 January".
 - New shop: "No reviews yet" replaces the score, and three facts take its place: your money is held, identity checked and when, 30 days to return. The products follow directly
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
 - Name changed: a strip gives the old name and the date, and says that old sales and reviews are counted. Reviews from before carry "when the shop was called ..."
@@ -96,7 +97,7 @@ Average and stars side by side, then the five bars with 40 px each, then the mar
 ## Tested by agents, not by people
 
 - Feel: Honest and calm. The score is broken down before the seller says a word.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.1 of 7
-- Easy: Reaching the worst reviews in one press; Narrowing the reviews to one star, one kind or one word
-- Hard: Getting to the whole range: one more press and a jump down the page; A shop without reviews has little to show here
+- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
+- Easy: Reading what went wrong and how it was answered, after one press; Narrowing reviews by stars, kind or word
+- Hard: Buying one cheap thing takes the most presses of the six; A shop without reviews has little to show
 - Verdict: ship

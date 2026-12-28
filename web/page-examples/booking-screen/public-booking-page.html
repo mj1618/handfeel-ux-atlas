@@ -35,7 +35,7 @@
 <body>
 <div class="site"><div><b>Elm Court Physio</b><a class="addr" href="#map"><i data-ui-icon="map-pin sm"></i>6 Elm Court, Brunswick</a><a href="tel:0355500142"><i data-ui-icon="phone sm"></i>(03) 5550 0142</a></div></div>
 <main id="flow"><div class="bk">
-  <header><h1 id="h1">Book a visit</h1><p id="lead">Two minutes, no account.</p></header>
+  <header><h1 id="h1">Book a visit</h1><p id="lead">Two minutes, no account.</p><button class="ui-btn" id="keep" style="margin-top:12px" hidden>Keep the time I have</button></header>
   <ol class="steps" id="steps">
     <li class="s" data-s="0"><div class="s__h"><span class="s__n" aria-hidden="true">1</span><div><h2 tabindex="-1">What do you need?</h2><span class="s__a"></span></div><button class="ui-btn ui-btn--sm" data-change="0" hidden aria-label="Change what you need">Change</button></div><div class="s__in" hidden><div class="whats" id="whats"></div></div></li>
     <li class="s" data-s="1"><div class="s__h"><span class="s__n" aria-hidden="true">2</span><div><h2 tabindex="-1">When suits you?</h2><span class="s__a"></span></div><button class="ui-btn ui-btn--sm" data-change="1" hidden aria-label="Change the time">Change</button></div><div class="s__in" hidden><div id="taken" role="alert" hidden></div><div class="with"><span class="ui-label" id="with-l">With</span><span class="ui-segment" role="group" aria-labelledby="with-l" id="with"></span></div><div class="days" id="days"></div><div class="ts" id="ts"></div></div></li>
@@ -67,11 +67,14 @@
   const dd = (d, long) => long ? `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}` : `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
   let v, step, week, gone, moving, was;
   const day = (n) => D.addDays(TODAY, n), shut = (n) => { const d = day(n), w = d.getDay(); return w === 0 || w === 6 || (d.getMonth() === 0 && d.getDate() === 1); };
+  // what is taken today and tomorrow, as on the pages of the staff
+  const BUSY = [{ priya: [[480, 990]], tom: [[510, 660], [705, 780], [780, 855], [870, 915], [990, 1020]], elena: [[540, 900], [930, 990]], sam: [[540, 825], [870, 960]] },
+    { priya: [[480, 525], [540, 600], [675, 705], [780, 810], [840, 870], [915, 960]], tom: [[510, 585], [600, 645], [675, 705], [780, 810]], elena: [[540, 660], [720, 840], [870, 930]], sam: [[540, 585], [840, 885]] }];
   // free times of a day, always the same for the same day
   function slots(n, who = v.who, k = v.what) {
-    if (n < 0 || shut(n) || !k || n === 1 && v.full) return []; const w = WHAT[k], out = new Map();
-    for (const s of who ? [who] : w.with) { const [, a, b] = STAFF[s]; for (let t = a; t + w.min <= b; t += w.min) { if (t < 780 && t + w.min > 735 || n === 0 && t < NOW + 60) continue; const h = Math.imul(n * 31 + t + s.length * 97 + k.length * 13, 2654435761) >>> 28; if ((n === 0 ? h > 13 : h > 8 - (n > 4 ? 3 : 0)) || n === 2 && t === 600) if (!out.has(t) && !gone.has(`${n}/${t}`) && !(moving && was.day === n && was.time === t)) out.set(t, s); } }
-    return [...out].sort((a, b) => a[0] - b[0]);
+    if (n < 0 || shut(n) || !k) return []; const w = WHAT[k], out = new Map();
+    for (const s of who ? [who] : w.with) { const [, a, b] = STAFF[s]; for (let t = a; t + w.min <= b; t += BUSY[n] ? 15 : w.min) { if (t < 780 && t + w.min > 735 || n === 0 && t < NOW + 60 || BUSY[n]?.[s].some(([x, y]) => x < t + w.min && y > t)) continue; const h = Math.imul(n * 31 + t + s.length * 97 + k.length * 13, 2654435761) >>> 28; if (BUSY[n] ? (t % 30 === 0 || !out.has(t - 15)) : h > 8 - (n > 4 ? 3 : 0) || n === 2 && t === 600) if (!out.has(t)) out.set(t, s); } }
+    return [...out].filter(([t]) => !gone.has(`${n}/${t}`) && !(moving && was.day === n && was.time === t)).sort((a, b) => a[0] - b[0]);
   }
   const firstDay = (from = 0) => { for (let n = from; n < 60; n++) if (slots(n).length) return n; return from; };
   const when = (long) => `${dd(day(v.day), long)}, ${clock(v.time)}`, W = () => WHAT[v.what], limit = () => { const n = v.day - (day(v.day).getDay() === 1 ? 3 : 1); return n < 0 || n === 0 && NOW > 1020 ? null : `${dd(day(n))}, 5:00 pm`; };
@@ -83,7 +86,7 @@
   }
   function draw() {
     const ans = [v.what && `${W().name}, ${W().min} min, $${W().price}`, v.time != null && `${when(true)} with ${STAFF[v.with][0]}`, v.name && `${v.name}, ${v.tel}`, ''], have = [v.what, v.time != null, v.name];
-    by('h1').textContent = moving ? 'Choose another time' : 'Book a visit'; by('lead').textContent = moving ? `You have ${dd(was.d, true)}, ${clock(was.time)}. It stays yours until you press Move.` : 'Two minutes, no account.';
+    by('h1').textContent = moving ? 'Choose another time' : 'Book a visit'; by('lead').textContent = moving ? `You have ${dd(was.d, true)}, ${clock(was.time)}. It stays yours until you press Move.` : 'Two minutes, no account.'; by('keep').hidden = !moving; $('[data-s="3"] h2').textContent = moving ? 'Check and move' : 'Check and book';
     $$('.s').forEach((s, i) => { const on = i === step, done = !on && !!have[i]; s.hidden = moving && i !== 1 && i !== 3; s.classList.toggle('is-open', on); s.classList.toggle('is-done', done); $('.s__in', s).hidden = !on; $('.s__a', s).textContent = done ? ans[i] : ''; $('.s__n', s).innerHTML = done ? ui.icon('check', 'sm') : moving ? (i === 1 ? 1 : 2) : i + 1; const b = $('[data-change]', s); if (b) b.hidden = !done; if (on) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
     by('whats').innerHTML = Object.entries(WHAT).map(([k, w]) => `<button class="what" data-what="${k}" aria-pressed="${v.what === k}"><b>${w.name}</b><span class="p">$${w.price}</span><span>${w.text}</span><span class="p" style="font-weight:400;color:var(--text-muted)">${w.min} min</span></button>`).join('');
     if (v.what) times(); if (step === 3) check(); summary();
@@ -103,11 +106,11 @@
   function summary() {
     const w = v.what && W(), row = (t, x, none) => `<div><dt>${t}</dt><dd${x ? '' : ' class="none"'}>${x || none}</dd></div>`;
     by('sum').innerHTML = `<h2>Your booking</h2><dl>${row('What', w && `${w.name}, ${w.min} min`, 'Not chosen yet')}${row('When', v.time != null && `${dd(day(v.day), true)}<br>${clock(v.time)} – ${clock(v.time + w.min)}`, 'Not chosen yet')}${v.time != null ? row('With', STAFF[v.with][0]) : ''}${row('Where', '6 Elm Court, Brunswick')}</dl>${w ? `<dl class="pays"><div><dt>Price</dt><dd>${ui.money(w.price)}</dd></div><div><dt>At the clinic</dt><dd>${ui.money(w.price - w.deposit)}</dd></div><div class="t"><dt>${moving ? 'Paid already' : 'Now'}</dt><dd>${ui.money(w.deposit)}</dd></div></dl>` : ''}`;
-    by('foot').hidden = !w || !by('fin').hidden; if (w) by('foot').innerHTML = `<span><b>${w.name}</b><small>${v.time != null ? `${when()} with ${STAFF[v.with][0]}` : 'Choose a time'}</small></span><span class="m"><b>$${w.price}</b><small>${moving ? 'nothing more to pay' : w.deposit ? `$${w.deposit} now` : 'at the clinic'}</small></span>`;
+    by('foot').hidden = !w || !by('fin').hidden; if (w) by('foot').innerHTML = `<span><b>${w.name}</b><small>${v.time != null ? `${when()} with ${STAFF[v.with][0]}` : 'Choose a time'}</small></span><span class="m"><b>$${w.price}</b><small>${moving ? 'nothing to pay now' : w.deposit ? `$${w.deposit} now` : 'at the clinic'}</small></span>`;
   }
   const after = () => { const n = [v.what, v.time != null, v.name].findIndex((x) => !x); return moving || n < 0 ? 3 : n; };
   by('steps').addEventListener('click', (e) => {
-    const x = e.target.closest('button'); if (!x || e.detail > 1) return; const d = x.dataset;
+    const x = e.target.closest('button'); if (!x || e.detail > 1 && !x.dataset.week) return; const d = x.dataset;
     if (d.change) go(+d.change);
     if (d.what) { const old = v.what; v.what = d.what; if (old !== d.what) { v.who = ''; v.time = null; v.show = firstDay(); week = Math.floor(v.show / 7); } by('taken').hidden = true; go(after()); }
     if (d.week) { week += +d.week; const n = firstDay(week * 7); v.show = n < week * 7 + 7 ? n : week * 7; times(); $(`[data-week="${d.week}"]:not(:disabled)`)?.focus(); }
@@ -120,6 +123,7 @@
   const mark = (id, ok) => { by(`${id}-e`).hidden = ok; ok ? by(id).removeAttribute('aria-invalid') : by(id).setAttribute('aria-invalid', 'true'); return ok; };
   for (const id in RULE) { by(id).addEventListener('blur', () => { if (by(id).value) mark(id, RULE[id](by(id).value)); }); by(id).addEventListener('input', () => { if (by(id).hasAttribute('aria-invalid') && RULE[id](by(id).value)) mark(id, true); }); }
   const all = (ids) => { const bad = ids.filter((id) => !mark(id, RULE[id](by(id).value))); if (bad.length) by(bad[0]).focus(); return !bad.length; };
+  by('f-tel').addEventListener('blur', () => { const n = digits(by('f-tel').value); if (n.length === 10) by('f-tel').value = `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7)}`; });
   by('c-no').addEventListener('blur', () => { by('c-no').value = digits(by('c-no').value).replace(/(\d{4})(?=\d)/g, '$1 '); }); by('c-ex').addEventListener('blur', () => { const n = digits(by('c-ex').value); if (n.length === 4) { by('c-ex').value = `${n.slice(0, 2)}/${n.slice(2)}`; mark('c-ex', RULE['c-ex'](by('c-ex').value)); } });
   by('me').addEventListener('submit', (e) => { e.preventDefault(); if (!all(['f-name', 'f-tel', 'f-mail'])) return; Object.assign(v, { name: by('f-name').value.trim(), tel: by('f-tel').value.trim(), mail: by('f-mail').value.trim() }); go(after()); });
   by('pay').addEventListener('submit', (e) => {
@@ -129,21 +133,22 @@
   });
   // somebody was faster: nothing is charged, nothing typed is lost, and the nearest times stand ready
   function taken() {
-    const lost = v.time, d = v.day; gone.add(`${d}/${lost}`); const near = slots(d).sort((a, b) => Math.abs(a[0] - lost) - Math.abs(b[0] - lost)).slice(0, 3).sort((a, b) => a[0] - b[0]); v.time = null; v.show = d; week = Math.floor(d / 7);
-    by('taken').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${clock(lost)} has just been taken</p><p>${W().deposit && !moving ? 'You have not been charged, and your details are kept.' : 'Your details are kept.'} ${near.length ? `Closest on ${dd(day(d))}:` : 'Choose another day.'}</p>${near.length ? `<div class="ui-row ui-row--wrap" style="margin-top:8px">${near.map(([t, s]) => `<button class="ui-btn" data-time="${t}/${s}">${clock(t)}</button>`).join('')}</div>` : ''}</div></div>`; by('taken').hidden = false; go(1);
+    const lost = v.time, d = v.day; gone.add(`${d}/${lost}`); const near = slots(d).sort((a, b) => Math.abs(a[0] - lost) - Math.abs(b[0] - lost)).slice(0, 3).sort((a, b) => a[0] - b[0]); v.time = null; v.show = near.length ? d : firstDay(d); week = Math.floor(v.show / 7);
+    by('taken').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${clock(lost)} has just been taken</p><p>${W().deposit && !moving ? 'You have not been charged, and your details are kept.' : 'Your details are kept.'} ${near.length ? `Closest on ${dd(day(d))}:` : `${dd(day(d))} is now full. The next free day is open below.`}</p>${near.length ? `<div class="ui-row ui-row--wrap" style="margin-top:8px">${near.map(([t, s]) => `<button class="ui-btn" data-time="${t}/${s}">${clock(t)}</button>`).join('')}</div>` : ''}</div></div>`; by('taken').hidden = false; go(1);
   }
   function done(how) {
     const w = W(), until = limit(); by('flow').hidden = true; by('fin').hidden = false; by('foot').hidden = true;
     by('fin').innerHTML = how === 'cancelled' ? `<span class="tick off">${ui.icon('x')}</span><div><h1 tabindex="-1">Your visit is cancelled</h1><p class="ui-muted">${when(true)}. ${until ? (w.deposit ? `The $${w.deposit} is back on your card in 2 to 3 days.` : 'Nothing to pay.') : w.deposit ? `We keep the $${w.deposit} deposit.` : `An invoice for $${w.price / 2} is on its way.`}</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-f="new">Book another visit</button></div>`
-      : `<span class="tick">${ui.icon('check')}</span><div><h1 tabindex="-1">${how === 'moved' ? 'Your visit is moved' : 'You are booked'}</h1><p class="ui-muted">Sent to ${esc(v.mail)}. We text you two days before.</p></div><div class="big"><b>${when(true)}</b><span>${w.name}, ${w.min} min, with ${STAFF[v.with][0]}</span><span>6 Elm Court, Brunswick. Free parking behind the house.</span></div><div class="acts"><button class="ui-btn ui-btn--primary" data-f="cal">${ui.icon('calendar')}Add to calendar</button><button class="ui-btn" data-f="move">Change the time</button><button class="ui-btn ui-btn--danger-quiet" data-f="cancel">Cancel</button></div><p class="rule">${until ? `Free to move or cancel until ${until}. The email has the same buttons.` : 'Moving is free. The email has the same buttons.'}</p><div><h2>Before you come</h2><ul>${v.what === 'first' ? '<li>Fill in the <a class="ui-link" href="#form">form for new patients</a>, 4 minutes</li>' : ''}<li>Wear something you can move in</li><li>${w.deposit ? `Bring $${w.price - w.deposit} by card or cash. You have paid $${w.deposit}` : `Bring $${w.price} by card or cash`}</li></ul></div>`;
+      : `<span class="tick">${ui.icon('check')}</span><div><h1 tabindex="-1">${how === 'moved' ? 'Your visit is moved' : 'You are booked'}</h1><p class="ui-muted">Sent to ${esc(v.mail)}.${v.day > 2 ? ' We text you two days before.' : ''}</p></div><div class="big"><b>${when(true)}</b><span>${w.name}, ${w.min} min, with ${STAFF[v.with][0]}</span><span>6 Elm Court, Brunswick. Free parking behind the house.</span></div><div class="acts"><button class="ui-btn ui-btn--primary" data-f="cal">${ui.icon('calendar')}Add to calendar</button><button class="ui-btn" data-f="move">Change the time</button><button class="ui-btn ui-btn--danger-quiet" data-f="cancel">Cancel</button></div><p class="rule">${until ? `Free to move or cancel until ${until}. The email has the same buttons.` : 'Moving is free. The email has the same buttons.'}</p><div><h2>Before you come</h2><ul>${v.what === 'first' ? '<li>Fill in the <a class="ui-link" href="#form">form for new patients</a>, 4 minutes</li>' : ''}<li>Wear something you can move in</li><li>${w.deposit ? `Bring $${w.price - w.deposit} by card or cash. You have paid $${w.deposit}` : `Bring $${w.price} by card or cash`}</li></ul></div>`;
     scrollTo(0, 0); $('h1', by('fin')).focus({ preventScroll: true, focusVisible: false });
   }
   by('fin').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; if (f === 'cal') ui.toast('Calendar file saved', { kind: 'good' });
-    if (f === 'move') { was = { d: day(v.day), day: v.day, time: v.time }; moving = true; v.time = null; v.show = v.day; week = Math.floor(v.day / 7); by('fin').hidden = true; by('flow').hidden = false; go(1); }
+    if (f === 'move') { was = { d: day(v.day), day: v.day, time: v.time, with: v.with }; moving = true; v.time = null; v.show = v.day; week = Math.floor(v.day / 7); by('fin').hidden = true; by('flow').hidden = false; go(1); }
     if (f === 'cancel') { const u = limit(); by('cancel-p').textContent = `${when(true)}. ${u ? `It is free until ${u}.${W().deposit ? ` Your $${W().deposit} goes back to your card.` : ''}` : W().deposit ? `This is late, so we keep the $${W().deposit} deposit.` : `This is late, so it costs $${W().price / 2}.`}`; ui.open('cancel', e.target); } if (f === 'new') start('default'); });
+  by('keep').onclick = () => { Object.assign(v, { day: was.day, time: was.time, with: was.with }); moving = false; by('taken').hidden = true; draw(); done('booked'); };
   by('cancel').addEventListener('close', () => { if (by('cancel').returnValue === 'yes') { by('cancel').returnValue = ''; done('cancelled'); } });
   function start(state) {
-    v = { what: '', who: '', time: null, show: 0, full: true }; week = 0; gone = new Set(); moving = false; step = 0; by('taken').hidden = true; by('fin').hidden = true; by('flow').hidden = false; for (const f of ['me', 'pay']) by(f).reset(); for (const id in RULE) mark(id, true);
+    v = { what: '', who: '', time: null, show: 0 }; week = 0; gone = new Set(); moving = false; step = 0; by('taken').hidden = true; by('fin').hidden = true; by('flow').hidden = false; for (const f of ['me', 'pay']) by(f).reset(); for (const id in RULE) mark(id, true);
     if (state !== 'default') { v.what = 'first'; v.show = 2; step = 1; }
     if (['details', 'pay', 'time-taken', 'booked', 'moved', 'moving'].includes(state)) { Object.assign(v, { day: 2, time: 600, with: slots(2).find(([t]) => t === 600)[1] }); step = 2; }
     if (['pay', 'time-taken', 'booked', 'moved', 'moving'].includes(state)) { by('f-name').value = 'Maya Lindholm'; by('f-tel').value = '0491 570 156'; by('f-mail').value = 'maya@lindholm.example'; Object.assign(v, { name: 'Maya Lindholm', tel: '0491 570 156', mail: 'maya@lindholm.example' }); step = 3; }

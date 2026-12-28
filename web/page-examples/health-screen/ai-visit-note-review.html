@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI visit note review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul.bare, ol.bare { list-style: none; padding: 0; } p, h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1:focus, h2:focus, h3:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  .s13 { font-size: var(--fs-13); line-height: 18px; } .muted { color: var(--text-muted); } .med { font-weight: var(--fw-medium); } .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .grow { flex: 1 1 0; min-width: 0; } .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ui-navbar__brand { font-weight: var(--fw-strong); } .ui-navbar__end { gap: 12px; }
+  .inl { display: inline-block; height: auto; min-height: 0; padding: 2px 0; line-height: 20px; margin: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); cursor: pointer; text-align: left; } .inl:hover { text-decoration-color: currentColor; }
+  /* ---- this option ---- */
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 12px 32px; border-bottom: 1px solid var(--line); } .who h1 { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.014em; } .allergy { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--bad); border-radius: var(--r-md); color: var(--bad); font-weight: var(--fw-medium); line-height: 20px; } .who .at { margin-left: auto; }
+  .panes { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 460px; } .panes > * { min-width: 0; min-height: 0; display: flex; flex-direction: column; } .scroll { flex: 1; min-height: 0; overflow-y: auto; position: relative; }
+  .talk { border-left: 1px solid var(--line); background: var(--surface-2); }
+  .in { max-width: 760px; padding: 20px 32px 32px; display: grid; gap: 20px; } .in > header { display: grid; gap: 2px; } .in > header h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .sec { display: grid; gap: 4px; } .sec h3 { color: var(--text-muted); font-weight: var(--fw-medium); font-size: var(--fs-13); }
+  .s { display: block; width: calc(100% + 24px); margin-inline: -12px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .s:hover { background: var(--wash-1); } .s[aria-current="true"] { background: var(--wash-accent); } .s u { text-decoration-line: underline; text-decoration-style: wavy; text-decoration-color: var(--warn); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .chk { margin: 4px -12px 8px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); display: grid; gap: 10px; line-height: 20px; } .chk .t { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; } .chk .t .ui-icon { margin-top: 2px; color: var(--warn); }
+  .edit { display: grid; gap: 8px; margin: 4px 0; } .edit .ui-textarea { field-sizing: content; min-height: 44px; }
+  .done { color: var(--text-muted); display: inline-flex; gap: 4px; align-items: center; font-size: var(--fs-13); } .done .ui-icon { color: var(--good); }
+  .foot { border-top: 1px solid var(--line); padding: 12px 32px; background: var(--surface); } .foot > div { max-width: 696px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .foot .grow { min-width: 160px; }
+  .talk > header { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--line); min-height: 56px; } .talk > header h2 { flex: 1; }
+  .lines { padding: 12px 12px 32px; } .ln { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-radius: var(--r-md); line-height: 20px; } .ln time { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .ln b { font-weight: var(--fw-medium); } .ln.hit { background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent); } .ln.now { background: var(--wash-accent); } .ln p { overflow-wrap: anywhere; }
+  .nohit { margin: 12px 24px 0; padding: 10px 12px; border: 1px dashed var(--line-field); border-radius: var(--r-md); line-height: 20px; background: var(--surface); }
+  .todo > li { border-top: 1px solid var(--line); padding: 10px 0; display: flex; align-items: flex-start; gap: 12px; } .todo > li:last-child { border-bottom: 1px solid var(--line); } .todo .ui-choice { flex: 1; min-width: 0; }
+  .skel { display: grid; gap: 12px; } .signed .s { cursor: default; } .signed .s:hover { background: none; }
+  .talkclose { display: none; }
+  @media (max-width: 1080px) { .panes { grid-template-columns: minmax(0, 1fr) 360px; } .in { padding-inline: 24px; } .foot, .who { padding-inline: 24px; } }
+  @media (max-width: 860px) { .who { padding: 10px 16px; } .who .at { display: none; } .panes { grid-template-columns: minmax(0, 1fr); position: relative; } .in { padding: 16px 28px 24px; } .in > header { margin-inline: -12px; } .foot { padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .grow { flex-basis: 100%; }
+    .talk { position: absolute; inset: auto 0 0; max-height: 56%; border: 0; border-top: 1px solid var(--line-press); box-shadow: var(--shadow); border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 3; overflow: hidden; } .talk > header { padding: 6px 8px 6px 16px; background: var(--surface); } .talkclose { display: grid; } body:not(.talkon) .talk { display: none; } .lines { padding-inline: 4px; } .nohit { margin-inline: 16px; } }
+  @media (min-width: 861px) { .showtalk { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Coltsfoot Family Practice</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top" aria-current="page">Today</a><a class="ui-tab" href="#top" data-away>Results</a><a class="ui-tab" href="#top" data-away>Patients</a><a class="ui-tab" href="#top" data-away>Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--4" aria-hidden="true">IA</span><span>Dr Amadi</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Visit note</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" aria-current="page" data-ui-close><i data-ui-icon="calendar"></i><span>Today</span></a></li><li><a class="ui-nav__item" href="#top" data-away data-ui-close><i data-ui-icon="list-check"></i><span>Results</span></a></li><li><a class="ui-nav__item" href="#top" data-away data-ui-close><i data-ui-icon="users"></i><span>Patients</span></a></li><li><a class="ui-nav__item" href="#top" data-away data-ui-close><i data-ui-icon="inbox"></i><span>Messages</span></a></li></ul></div></dialog>
+<div class="who"><div><h1>Joan Whitaker</h1><p class="s13 muted">61, she/her. Born 4 March 1965</p></div><span class="allergy" role="note" aria-label="Allergy"><i data-ui-icon="alert sm"></i>Penicillin allergy</span><span class="s13 muted at">Visit today, 10:20 to 10:34 am</span></div>
+<main class="panes" id="top">
+  <section aria-label="Draft note"><div class="scroll" id="noteS"><div class="in" id="note"></div></div><div class="foot" data-ui-foot><div id="foot"></div></div></section>
+  <aside class="talk" aria-labelledby="tH"><header><h2 id="tH">What was said</h2><button class="ui-btn ui-btn--sm" id="play"></button><button class="ui-btn ui-btn--ghost ui-btn--icon talkclose" id="tclose" aria-label="Close what was said"><i data-ui-icon="x"></i></button></header><div id="nohit"></div><div class="scroll" id="talkS" tabindex="0" role="region" aria-label="Words of the visit"><div class="lines" id="lines"></div></div></aside>
+</main>
+<script>
+// Coltsfoot Family Practice. Everybody here is invented. Today is Monday 28 December 2026. All options show the same patient, Joan Whitaker, on the same day.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+const esc = ui.escape, ic = (n, s = 'sm') => ui.icon(n, s), plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const hue = (name) => [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 6 + 1, ini = (name) => name.replace(/^(Dr|Nurse) /, '').split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (name, cls = '') => `<span class="ui-avatar ui-avatar--${hue(name)} ${cls}" aria-hidden="true">${ini(name)}</span>`;
+const away = (what) => ui.toast(`${what} is not part of this example`, { kind: 'info', replace: 'away' });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away], a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) away(a.dataset.away || a.textContent.trim()); });
+const undo = (text, back) => ui.toast(text, { kind: 'good', action: 'Undo', ms: 10000, onAction: back });
+
+const TALK = [['0:08', 'A', 'Good morning Joan, come in. What can I do for you today?'], ['0:14', 'J', 'My nose has been blocked for nine days, and there is this pressure over my eyes.'], ['0:27', 'A', 'Is it worse when you bend down?'], ['0:31', 'J', 'Yes, tying my shoes is awful.'], ['0:44', 'A', 'Have you felt hot, or had the shivers?'], ['0:49', 'J', 'I did not measure. I felt a bit warm on Saturday night.'], ['1:35', 'A', 'I press here and here. Does that hurt?'], ['1:39', 'J', 'Ouch, yes, both sides.'], ['2:10', 'A', 'Your throat and ears look fine, and your chest is clear. Temperature is 36.9.'], ['3:22', 'A', 'Now your sugar. It was 57 in June, and it is 64 now. How are you getting on with the tablets?'], ['3:36', 'J', 'Honestly, my stomach has been upset since you raised them. So I only take one, in the morning.'], ['3:50', 'A', 'Thank you for telling me. That explains the number.'], ['5:05', 'J', 'And I got dizzy twice last week when I stood up. Just for a second.'], ['5:14', 'A', 'We will check your blood pressure then. It is 138 over 84 now, sitting.'], ['7:48', 'A', 'I would like Paul to check it again in two weeks, sitting and standing.'], ['8:20', 'A', 'And we do the sugar test again in three months.'], ['10:02', 'J', 'I am flying to my niece in February. Do I need a letter for the tablets?'], ['10:11', 'A', 'I will write you one. You can pick it up at the front desk.'], ['13:40', 'A', 'Anything else on your mind?'], ['13:44', 'J', 'No, that was all. Thank you.']];
+// src: lines that a sentence rests on. q: why a person has to look
+const FRESH = () => ({ stage: 'draft', cur: '', edit: '', secs: [
+  ['What Joan says', [{ id: 'a', t: 'Blocked nose for 9 days with pressure over the eyes, worse when bending down.', src: [1, 2, 3] }, { id: 'b', t: 'No fever.', src: [4, 5], q: ['Joan said something else', 'She did not measure, and felt warm on Saturday night.'], fix: 'Felt warm on Saturday night, temperature not measured at home.' }, { id: 'c', t: 'Takes metformin 1,000 mg twice a day.', src: [10], q: ['Joan said something else', 'The record says twice a day. Joan says she takes one, in the morning, because of her stomach.'], fix: 'Takes metformin 1,000 mg once a day instead of twice, because of an upset stomach.' }]],
+  ['Examined', [{ id: 'd', t: 'Tender over both cheekbones. Ears and throat clear. Chest clear. Temperature 36.9 °C.', src: [6, 7, 8] }, { id: 'e', t: 'Blood pressure 138/84, sitting.', src: [13] }]],
+  ['What I think', [{ id: 'f', t: 'Sinus infection.', src: [], q: ['Nobody said this', 'It is a conclusion the draft made by itself. Keep it only if it is yours.'] }, { id: 'g', t: 'Blood sugar has gone up from 57 to 64, explained by the lower dose she takes.', src: [9, 10, 11] }]]],
+  miss: { id: 'm', t: 'Dizzy twice last week on standing up, for a second.', src: [12] },
+  todo: [['Blood pressure check with Nurse Paul Okoro, in 2 weeks', 14, true], ['Blood sugar test (HbA1c), in 3 months', 15, true], ['Letter for travelling with her tablets', 17, true]] });
+let S = FRESH(), playing = null;
+const all = () => S.secs.flatMap(([, l]) => l), left = () => all().filter((x) => x.q && !x.ok).length + (S.miss ? 1 : 0), find = (id) => id === 'm' ? S.miss : id.startsWith('t') ? { src: [S.todo[id.slice(1)][1]] } : all().find((x) => x.id === id);
+
+function sentence(x) {
+  if (S.edit === x.id) return `<form class="edit" data-save="${x.id}"><label class="ui-sr" for="ed">Change the sentence</label><textarea class="ui-textarea" id="ed" rows="1">${esc(x.t)}</textarea><div class="btns"><button class="ui-btn ui-btn--sm ui-btn--primary">Save</button><button class="ui-btn ui-btn--sm" type="button" data-do="cancel">Cancel</button></div></form>`;
+  const open = x.q && !x.ok, on = S.cur === x.id && S.stage === 'draft';
+  return `<div><button type="button" class="s" data-s="${x.id}" aria-current="${on}"${S.stage === 'signed' ? ' disabled style="color:inherit"' : ''}>${open ? `<u>${esc(x.t)}</u><span class="ui-sr"> To check.</span>` : esc(x.t)}</button>
+    ${on ? `<div class="chk">${open ? `<div class="t">${ic('alert')}<div><p class="med">${x.q[0]}</p><p>${x.q[1]}</p></div></div>${x.fix ? `<p class="muted">Suggested: “${esc(x.fix)}”</p>` : ''}` : `<p class="s13 muted">${x.ok ? 'You checked this one.' : x.mine ? 'You wrote this.' : 'Matches what was said. The lines are marked.'}</p>`}<div class="btns">${open ? `${x.fix ? '<button class="ui-btn ui-btn--sm" data-do="fix">Use suggestion</button>' : ''}<button class="ui-btn ui-btn--sm" data-do="keep">${x.fix ? 'Keep as it is' : 'Yes, that is mine'}</button>` : ''}<button class="ui-btn ui-btn--sm" data-do="edit">Change</button><button class="ui-btn ui-btn--sm" data-do="drop">Remove</button><button class="ui-btn ui-btn--sm showtalk" data-do="talk">What was said</button></div></div>` : ''}</div>`;
+}
+function drawNote() {
+  const n = byId('note'), k = left(); document.body.classList.toggle('signed', S.stage === 'signed');
+  if (S.stage === 'writing') { n.innerHTML = `<header><h2 id="nh" tabindex="-1">Writing the draft</h2><p class="muted">The visit was 14 minutes long. This takes about 20 seconds.</p></header><div class="skel" aria-hidden="true">${[90, 70, 84, 40, 88, 60, 76].map((w) => `<span class="ui-skel" style="width:${w}%"></span>`).join('')}</div>`; byId('foot').innerHTML = '<span class="muted s13 grow">You can go on to the next patient. The draft waits for you.</span><button class="ui-btn" data-away="The visit of Omar Haddad">Next: Omar Haddad, 10:40</button>'; return; }
+  if (S.stage === 'own') { n.innerHTML = `<header><h2 id="nh" tabindex="-1">Visit note</h2><p class="muted">Written and signed by Dr Amadi, 10:41 am. Not recorded.</p></header><p style="white-space:pre-wrap;line-height:22px">${esc(S.own)}</p>`; byId('foot').innerHTML = '<span class="grow"></span><button class="ui-btn ui-btn--primary" data-away="The visit of Omar Haddad">Next: Omar Haddad, 10:40</button>'; return; }
+  if (S.stage === 'none') { n.innerHTML = `<header><h2 id="nh" tabindex="-1">Joan did not want to be recorded</h2><p class="muted">Nothing was recorded, so there is no draft. She said so at check-in, today 8:12 am.</p></header><div class="ui-field"><label class="ui-label" for="own">Your note</label><textarea class="ui-textarea" id="own" rows="10" style="min-height:220px">${esc(S.own || '')}</textarea><p class="ui-error" id="ownE" hidden>${ic('alert')}<span>Write the note first</span></p></div>`; byId('foot').innerHTML = '<span class="muted s13 grow" id="ownS">Saved as you type</span><button class="ui-btn ui-btn--primary" id="sign">Sign the note</button>'; return; }
+  n.innerHTML = `<header><h2 id="nh" tabindex="-1">${S.stage === 'signed' ? 'Visit note' : k ? `${plural(k, 'thing')} to check` : 'Draft note, all checked'}</h2><p class="muted">${S.stage === 'signed' ? 'Written with AI from the recording, checked and signed by Dr Amadi, 10:41 am.' : 'Written by AI from the recording. Press a sentence to see what was said.'}</p></header>
+    ${S.secs.map(([h, l], i) => l.length || (i === 0 && S.miss) ? `<section class="sec"><h3>${h}</h3>${l.map(sentence).join('')}${i === 0 && S.miss ? `<div class="chk" style="margin-top:4px"><div class="t">${ic('alert')}<div><p class="med">Said, but not in the note</p><p>${esc(S.miss.t)}</p></div></div><div class="btns"><button class="ui-btn ui-btn--sm" data-do="addmiss">Add to the note</button><button class="ui-btn ui-btn--sm" data-do="skipmiss">Leave out</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-s="m">See what was said</button></div></div>` : ''}</section>` : '').join('')}
+    <section class="sec"><h3>Next steps that were promised</h3><ul class="bare todo">${S.todo.map(([t, , on], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${i}" ${on ? 'checked' : ''} ${S.stage === 'signed' ? 'disabled' : ''}><span>${t}</span></label>${S.stage === 'signed' ? `<span class="done">${on ? ic('check') + 'Started' : 'Left out'}</span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm num" data-s="t${i}" aria-label="Hear it at ${TALK[S.todo[i][1]][0]}">${TALK[S.todo[i][1]][0]}</button>`}</li>`).join('')}</ul></section>`;
+  const c = S.todo.filter((x) => x[2]).length;
+  byId('foot').innerHTML = S.stage === 'signed' ? '<span class="muted s13 grow">The recording is deleted on Monday 4 January. The words stay with the note.</span><button class="ui-btn ui-btn--primary" data-away="The visit of Omar Haddad">Next: Omar Haddad, 10:40</button>'
+    : `<span class="muted s13 grow">${k ? `${plural(k, 'thing')} left. Then you can sign.` : `Signing also starts ${plural(c, 'next step')}.`}</span>${k ? `<button class="ui-btn ui-btn--primary" id="nextQ">Next to check</button>` : `<button class="ui-btn ui-btn--primary" id="sign">Sign the note</button>`}`;
+}
+function drawTalk() {
+  const none = S.stage === 'none' || S.stage === 'own', x = S.cur && find(S.cur), src = x ? x.src : []; byId('play').hidden = none;
+  byId('lines').innerHTML = none ? '<p class="muted" style="padding:12px">No recording of this visit.</p>' : TALK.map(([at, w, t], i) => `<div class="ln ${src.includes(i) ? 'hit' : ''}" data-l="${i}"><time>${at}</time><p>${src.includes(i) ? '<span class="ui-sr">Source: </span>' : ''}<b>${w === 'A' ? 'Dr Amadi' : 'Joan'}</b><br>${esc(t)}</p></div>`).join('');
+  byId('nohit').innerHTML = !none && x && !src.length ? `<p class="nohit">${x.mine ? 'You wrote this sentence yourself.' : 'Nothing in the talk belongs to this sentence.'}</p>` : '';
+  stop(); const h = $('.ln.hit'); if (h) { const b = byId('talkS'); b.scrollTop = Math.max(0, h.offsetTop - 12); }
+}
+/* playing is only shown here: the example has no sound */
+const label = () => { byId('play').innerHTML = playing ? `${ic('pause')}Pause` : `${ic('play')}${S.cur && find(S.cur)?.src.length ? 'Play this part' : 'Play'}`; };
+function stop() { clearInterval(playing); playing = null; $$('.ln.now').forEach((l) => l.classList.remove('now')); label(); }
+function play() { if (playing) return stop(); const src = (S.cur && find(S.cur)?.src) || [], l = src.length ? src : TALK.map((_, i) => i); let i = 0; const step = () => { $$('.ln.now').forEach((x) => x.classList.remove('now')); if (i >= l.length) return stop(); const el = $(`[data-l="${l[i++]}"]`); el.classList.add('now'); el.scrollIntoView({ block: 'nearest' }); }; playing = setInterval(step, 1600); step(); label(); }
+const draw = (f) => { drawNote(); drawTalk(); if (f) $(f)?.focus(); };
+const narrow = matchMedia('(max-width: 860px)'), talk = (on) => { document.body.classList.toggle('talkon', on); if (on && narrow.matches) document.documentElement.style.setProperty('--toast-bottom', '58dvh'); else document.documentElement.style.removeProperty('--toast-bottom'); };
+function choose(id, quiet) { S.cur = id; S.edit = ''; drawNote(); drawTalk(); const el = $(`[data-s="${id}"]`); if (!quiet) { el?.focus(); if (narrow.matches && (id === 'm' || id[0] === 't')) { talk(true); drawTalk(); byId('tclose').focus(); } } (el?.matches('.s') ? el.parentElement : el)?.scrollIntoView({ block: 'nearest' }); if (!quiet) { const n = find(id)?.src.length; ui.say(n ? `${plural(n, 'line')} of the talk marked` : 'Nothing in the talk belongs to this sentence'); } }
+const nextQ = () => { const l = all(), i = l.findIndex((x) => x.id === S.cur), q = [...l.slice(i + 1), ...l.slice(0, i + 1)].find((x) => x.q && !x.ok); talk(false); if (q) return choose(q.id); S.cur = ''; draw(); ($('[data-do="addmiss"]') || byId('sign'))?.focus(); };
+function act(text, fn) { const was = structuredClone(S); fn(); undo(text, () => { S = was; talk(false); draw(`[data-s="${S.cur}"]`); }); nextQ(); }
+document.addEventListener('submit', (e) => { const id = e.target.dataset.save; if (!id) return; e.preventDefault(); const x = find(id), t = byId('ed').value.trim(); if (!t) return byId('ed').focus(); S.edit = ''; if (t === x.t) return draw(`[data-s="${id}"]`); act('Sentence changed', () => { x.t = t; x.ok = true; }); });
+document.addEventListener('change', (e) => { if (e.target.dataset.t) { S.todo[e.target.dataset.t][2] = e.target.checked; const i = e.target.dataset.t; drawNote(); $(`[data-t="${i}"]`).focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('talkon')) { talk(false); $(`[data-s="${S.cur}"]`)?.focus(); } if (S.stage !== 'draft' || e.target.matches('textarea, input')) return; const s = e.target.closest?.('.s'); if (s && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const l = $$('.s'), n = l[l.indexOf(s) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) choose(n.dataset.s); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const x = S.cur && find(S.cur), d = b.dataset.do;
+  if (b.dataset.s) return choose(b.dataset.s); if (b.id === 'play') play(); if (b.id === 'nextQ') nextQ(); if (b.id === 'tclose') { talk(false); $(`[data-s="${S.cur}"]`)?.focus(); }
+  if (b.id === 'sign') { if (S.stage === 'none') { if (!byId('own').value.trim()) { byId('ownE').hidden = false; return byId('own').focus(); } S.own = byId('own').value.trim(); S.stage = 'own'; draw('#nh'); return undo('Note signed', () => { S.stage = 'none'; draw('#own'); }); } const was = structuredClone(S); S.stage = 'signed'; S.cur = ''; draw('#nh'); undo('Note signed', () => { S = was; draw('#sign'); }); }
+  if (d === 'fix') act('Suggestion used', () => { x.t = x.fix; x.ok = true; }); if (d === 'keep') act('Kept as it is', () => { x.ok = true; }); if (d === 'drop') act('Sentence removed', () => { S.secs.forEach((s) => { s[1] = s[1].filter((y) => y !== x); }); });
+  if (d === 'edit') { S.edit = x.id; drawNote(); const t = byId('ed'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } if (d === 'cancel') { S.edit = ''; draw(`[data-s="${S.cur}"]`); } if (d === 'talk') { talk(true); drawTalk(); }
+  if (d === 'addmiss') act('Added to the note', () => { S.secs[0][1].push({ ...S.miss, ok: true }); S.miss = null; }); if (d === 'skipmiss') act('Left out', () => { S.miss = null; });
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'own') byId('ownE').hidden = true; });
+document.addEventListener('ui:state', () => { const s = ui.state; S = FRESH(); talk(false); if (s === 'writing') S.stage = 'writing'; if (s === 'no-consent') S.stage = 'none'; if (s === 'all-checked' || s === 'signed') { all().forEach((x) => { if (x.q) { x.ok = true; if (x.fix) x.t = x.fix; } }); S.secs[0][1].push({ ...S.miss, ok: true }); S.miss = null; if (s === 'signed') S.stage = 'signed'; } drawNote(); drawTalk(); byId('noteS').scrollTop = 0; byId('talkS').scrollTop = 0; if (s === 'default') choose('b', true); if (s === 'nobody-said-it') choose('f', true); });
+</script>
+</body>
+</html>

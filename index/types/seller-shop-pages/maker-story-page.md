@@ -9,19 +9,20 @@ Rebuild it with the product's own components.
 - Best for: Handmade goods, food and small series, where the way it is made explains the price.
 - Avoid when: The seller resells goods, has no pictures of the work, or people come back often.
 - Gains: Gives a reason for the price; Buyers see a person before they see a shop; Each step shows a thing that is made this way, with Add; Hard to copy for a seller who makes nothing
-- Costs: The slowest way to the goods and the longest page; Needs real pictures and somebody who can write; The same story bores people on their second visit; The rating is a small line, and the reviews come last
+- Costs: The longest page, and the goods come after the story; Needs real pictures and somebody who can write; People who come back meet the same story again; The rating is a small line, and the reviews come last
 - Seen in: Amazon Handmade: maker profiles with inspiration, way of working and products, Etsy: the About part of a shop, with story, pictures and team
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/maker-story-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg)
 
 ## Anatomy
 
-1. First screen: picture of the maker at work at the left (55%), and at the right name and place with the rating and "30 days to return" under it as links, a headline in the words of the maker, two short paragraphs, the person with role, then "See all 48 items" (filled), Ask a question, Follow, More
-2. Four steps, picture and text changing sides: what happens, why it matters to the buyer, and one product "Made this way" with price and Add
-3. Everything for sale: kinds, search, order, grid with four in a row
-4. Three reviews: the newest, the newest low one and one about a repair. "Read all reviews" opens the list in the same place
-5. Repairs, the people, delivery and returns
-6. Bar at the bottom once the first screen is gone: rating, sales, since when, sending time, and "See all 48 items"
+1. Back to the product people came from, by name
+2. First screen: picture of the maker at work at the left (55%), and at the right name and place with the rating, "30 days to return" and "Repairs from $65" under it as links, a headline in the words of the maker, two short paragraphs, the person with role, then "See all 48 items" (filled), Ask a question, Follow, More
+3. Four steps, picture and text changing sides: what happens, why it matters to the buyer, and one product "Made this way" with price and Add
+4. Everything for sale: kinds, search, order, grid with four in a row
+5. Three reviews: the newest, the newest low one and one about a repair. "Read all reviews" opens the list in the same place
+6. Repairs, the people, delivery and returns
+7. Bar at the bottom once the first screen is gone: rating, sales, since when, sending time, and "See all 48 items"
 
 ## Flow
 
@@ -38,7 +39,7 @@ Rebuild it with the product's own components.
 - The low review is chosen by a rule, not by the seller, and the line above says how the three were chosen
 - The grid shows 8, then 12 more
 - Add puts one in the basket without leaving the page. The message names it and its price and offers Undo. Adding more than there are says how many are in stock
-- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
+- A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot. Adding from there closes it too, so the message and Undo are not in the way
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
 - When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
@@ -46,7 +47,7 @@ Rebuild it with the product's own components.
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again Repairs give their time from the day work starts again: "9 days from 20 January".
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop with little to tell: headline, one paragraph, the products as the picture. No steps and no empty places, and the block about the opening day
 - Closed: the strip stands above the picture, the headline is in the past tense, and "Get help with an order" is the filled button. The steps and the bar are gone
@@ -60,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Picture of 250 px on top, then name, headline and text. "See all 48 items" across the full width. In the steps the picture is always above its text. The bar holds the rating and the button.
+Picture of 216 px on top, taller on a tablet so that the maker is never cut off, then name, headline and text. "See all 48 items" across the full width. In the steps the picture is always above its text. The bar holds the rating and the button.
 
 ## Accessibility
 
@@ -93,9 +94,9 @@ Picture of 250 px on top, then name, headline and text. "See all 48 items" acros
 
 ## Tested by agents, not by people
 
-- Feel: Warm and personal. It gives a reason to pay more, and the button lets a busy visitor skip it.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
-- Easy: Understanding who makes this and why it costs more; Jumping straight to the goods
-- Hard: Reaching the worst reviews takes three presses; The longest page, above all on a phone
+- Feel: Warm and personal. It gives a reason to pay more, and links under the name serve those in a hurry.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
+- Easy: Understanding who makes this and why; Seeing one low review with its answer after one press
+- Hard: The longest page, above all on a phone; The goods come after the whole story
 - Still open: Needs real pictures and good words. Without them this layout has nothing to show.
 - Verdict: ship-with-caveats

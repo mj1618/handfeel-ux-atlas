@@ -40,7 +40,7 @@ A wide table; press a row and a panel slides over its right side. Best for: Scan
 
 ### 3. Three-pane layout (`three-panes`)
 
-Folders, then the list, then the item, all side by side. Best for: Shared inboxes, mail and any work where items move from folder to folder. Avoid when: There are only two or three folders, or most people have a small laptop. In the test: Fast once you know the folders, but you have to remember which one you are in.
+Folders, then the list, then the item, all side by side. Best for: Shared inboxes, mail and any work where items move from folder to folder. Avoid when: There are only two or three folders, or most people have a small laptop. Take mail-inbox/three-pane when people read and answer mail; this one when the items are something else, such as requests, orders or files. In the test: Fast once you know the folders, but you have to remember which one you are in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html)
 
 ### 4. Resizable split panes (`dividers-you-can-move`)
