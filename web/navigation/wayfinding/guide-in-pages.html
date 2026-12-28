@@ -40,7 +40,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .turn a { display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); color: var(--text); text-decoration: none; }
 .turn a:hover { background: var(--wash-1); } .turn a > .ui-icon { color: var(--text-muted); } .turn a[rel="next"] { grid-column: 2; justify-content: space-between; } .turn .ui-two > span { font-weight: var(--fw-strong); }
 .turn .ui-two { display: flex; flex-direction: column-reverse; }
-.whole { margin-top: var(--sp-5); } .prose h2[data-part] { scroll-margin-top: var(--sp-6); }
+.whole { margin-top: var(--sp-5); } .whole--top { margin: var(--sp-2) 0 0; } .prose h2[data-part] { scroll-margin-top: var(--sp-6); }
 @media (max-width: 640px) { .parts ol { columns: 1; } .parts li > * { min-height: 44px; } .turn { grid-template-columns: 1fr; gap: var(--sp-2); } .turn a[rel="next"] { grid-column: 1; grid-row: 1; } }
 </style>
 </head>
@@ -146,7 +146,7 @@ function guide(id) {
   const all = id === 'all', n = all ? -1 : Math.max(0, BOOK.findIndex((b) => b.id === id)), part = BOOK[n], to = (b) => `#${b.id}`, before = BOOK[n - 1], after = !all && BOOK[n + 1];
   document.title = all ? 'Employee handbook on one page' : `${part.title} (${n + 1} of ${BOOK.length}), Employee handbook`;
   $('#main').innerHTML = `<div class="ui-page ui-page--narrow"><div class="guide">
-    <h1 tabindex="-1">Employee handbook</h1>${n === 0 || all ? '<p class="lead">Last changed on 14 December.</p>' : ''}
+    <h1 tabindex="-1">Employee handbook</h1>${n === 0 || all ? '<p class="lead">Last changed on 14 December.</p>' : ''}${all ? `<p class="whole whole--top"><a class="ui-link" href="${to(BOOK[0])}">Show one part at a time</a></p>` : ''}
     <nav aria-label="Parts of this handbook"><details class="parts"${(roomy.matches && !folded) || n === 0 ? ' open' : ''}><summary>${all ? 'All 14 parts on one page' : `Part ${n + 1} of ${BOOK.length} <span class="ui-muted">All parts</span>`}<i data-ui-icon="chevron-down sm"></i></summary>
       <ol>${BOOK.map((b, i) => `<li>${b === part ? `<span aria-current="page"><span class="ui-num">${i + 1}</span><span>${b.title}</span></span>` : `<a href="${to(b)}"><span class="ui-num">${i + 1}</span><span>${b.title}</span></a>`}</li>`).join('')}</ol></details></nav>
     ${all ? `<div class="prose" style="margin-top:32px">${BOOK.map((b) => `<section><h2 data-part="${b.id}" tabindex="-1">${b.title}</h2>${partHtml(b)}</section>`).join('')}</div>`

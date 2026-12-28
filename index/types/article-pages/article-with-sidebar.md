@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject
 - Avoid when: The one thing you want is that the piece gets read to the end
 - Gains: Shows that the piece is part 3 of 5, before and while reading; A second page is found without reaching the end; Room for a sign-up that is not a window over the text
-- Costs: Something to click is in view at every line; Many people have learned to ignore side columns; On a phone all of it falls below the text; Somebody has to keep the related pieces good
+- Costs: A title in the side column can look like the answer and lead people away from the part they need; Something to click is in view at every line; Many people have learned to ignore side columns; On a phone all of it falls below the text; Somebody has to keep the related pieces good
 - Seen in: Smashing Magazine, NPR, Many WordPress themes
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sidebar.html (add `?state=short`, `?state=signed-up`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar-phone.jpg)
@@ -23,7 +23,8 @@ Rebuild it with the product's own components. Not tested yet.
 5. Block 2, more on the same subject: three pieces with a small picture, title and minutes
 6. Block 3, sign-up: what comes and when, one email field, one button
 7. Block 4, the author: name, two sentences, link to everything by them
-8. After the text and notes: the next part of the series as one large link. No second list of related pieces
+8. Beside each of the six headings a small link button that copies the address of that part. It shows on hover and focus, and always on a touch screen
+9. After the text and notes: the next part of the series as one large link. No second list of related pieces
 
 ## Flow
 
@@ -40,13 +41,15 @@ Rebuild it with the product's own components. Not tested yet.
 - The side column has no filled button and no coloured ground. It must not win against the title
 - A piece without a series has no series block, and no block takes its place
 - The address is checked after the press. The error says how to fix it and the field keeps what was typed
-- After signing up the block says where the email went, with "Use another address". Next time the block is left out
+- After signing up the block says where the email went, with "Use another address", and takes the focus. A long address breaks over lines. In a real site the block is left out next time
 - If the piece is shorter than the side column, the page ends with the side column
+- A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
+- A press on a note or a part adds an entry to the history, so Back returns to the same line
 
 ## States
 
 - Default: four blocks, part 3 marked
-- Short piece: no series block, the column is longer than the text
+- Short piece: no series block and no line above the next one
 - Signed up: one sentence in the place of the form
 - Wrong address: red field and one line below it
 
@@ -65,6 +68,7 @@ Under 860 px one line above the title says "Part 3 of 5: Running a sale" and jum
 - aside labelled "About this article", after the article in the page order
 - Each block has an h2. The current part has aria-current and is not a link
 - The error is tied to the field. The answer after signing up is a status that is read out
+- Each link button is named after its part: "Copy link to: Other busy days"
 
 ## Wording
 

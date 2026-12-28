@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill lines: split a total</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { display: flex; flex-direction: column; gap: var(--sp-5); min-height: 100dvh; padding-bottom: 0; --cols: minmax(0, 1fr) 144px 96px 136px 36px; }
+  html { scroll-padding-bottom: calc(var(--bar, 56px) + 90px); }
+  html.is-typing { scroll-padding-bottom: calc(var(--kb, 0px) + 90px); } .is-typing .ui-page { padding-bottom: var(--kb, 0px); }
+  .ui-pagehead h1 { font-size: var(--fs-20); line-height: 28px; }
+  .total { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-2); align-items: center; }
+  .total .ui-label, .total .err { grid-column: 1 / -1; } .total .ui-label { margin-bottom: 6px; }
+  .total .ui-control { grid-column: 1 / 3; } .total .ui-help { grid-column: 3 / -1; padding-left: var(--sp-2); }
+  .total .ui-control { height: 52px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .total .ui-help { margin: 0; }
+  .lines { display: grid; gap: var(--sp-2); }
+  .row { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-2); align-items: center; scroll-margin-top: 24px; }
+  .head { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: 20px; } .head .n { text-align: right; padding-right: 12px; }
+  .row .ui-input { min-width: 0; text-overflow: ellipsis; }
+  .row .ui-kbd { display: none; flex: none; } .can-tab .ui-control:focus-within .ui-kbd { display: inline-flex; }
+  .slot { min-width: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .slot .ui-btn { width: 100%; height: auto; min-height: var(--h-md); padding: 4px 6px; font-size: var(--fs-13); line-height: 16px; white-space: normal; } .slot span { display: block; padding: 0 6px; }
+  .row .rest { justify-content: flex-start; color: var(--accent); text-align: left; }
+  .err { display: flex; gap: 6px; margin: 0; padding-top: 6px; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; } .row .err { grid-column: 1 / -1; }
+  /* The one figure that matters: it stands under the amounts, and stays in view when they scroll */
+  .left { position: sticky; bottom: var(--bar, 56px); z-index: 3; display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-2); padding: 12px 0; border-top: 2px solid var(--text); background: var(--surface); }
+  .left > div { grid-column: 1 / 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--sp-4); padding-right: 12px; }
+  .left b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .left strong { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .left p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .left:focus { outline: 0; } .left.is-over strong { color: var(--bad); } .left strong .ui-icon { color: var(--good); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-5); } .tools p { flex: 1 1 220px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ui-savebar { margin-top: auto; } #bar-say { color: var(--text-muted); } #bar-say.is-bad { color: var(--bad); }
+  .ui-toasts { bottom: calc(var(--bar, 56px) + 104px); }
+  .is-posted .total .ui-help span { display: none; } .is-posted :is(.slot, .x, .tools) { visibility: hidden; }
+  .is-posted .ui-control { border-color: var(--line); background: var(--bg); }
+  .is-typing .ui-savebar { display: none; } .is-typing .left { bottom: var(--kb, 0px); }
+  @media (max-width: 640px) {
+    .total { display: block; } .total .ui-label { display: block; } .total .ui-help { padding: 0; margin-top: 6px; }
+    .head { display: none; } .lines { gap: 0; }
+    .row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+    .row .name { grid-column: 1 / 3; } .row .x { grid-area: 1 / 3; justify-self: end; margin-right: -12px; min-height: 44px; min-width: 44px; } .slot .ui-btn { min-height: 44px; padding: 4px; } .slot span { padding: 0; }
+    .row .ui-control { padding-inline: 9px; gap: 5px; } .row .ui-kbd { display: none !important; } .row .err { padding-top: 0; }
+    .left { display: block; padding: 8px 0; } .left > div { padding-right: 0; }
+    .ui-savebar { flex-wrap: wrap; } #bar-say { flex: 1 1 100%; } #bar-say:empty { display: none; } .ui-savebar .ui-btn { flex: 1; }
+    .ui-toasts { top: 12px; bottom: auto; }
+    .left, .ui-savebar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+
+<main class="ui-page ui-page--narrow" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title">Bill 20418</h1><span class="ui-badge" id="badge">Draft</span></div><p class="ui-pagehead__lead">Alder Office Supply, for quote Q-1187. Due 14 January 2027.</p></header>
+  <div class="total">
+    <label class="ui-label" for="total">Total on the bill</label>
+    <div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="total" inputmode="decimal" autocomplete="off" aria-describedby="total-h total-e"></div>
+    <p class="ui-help" id="total-h">GST is included. <span>Enter the lines with GST too.</span></p>
+    <p class="err" id="total-e" hidden></p>
+  </div>
+  <div class="lines" id="lines" role="group" aria-label="What the total is for"></div>
+  <div class="left" id="left" tabindex="-1"></div>
+  <div class="tools"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><button class="ui-btn" type="button" id="even">Split evenly</button><p id="tool-say" role="status"></p></div>
+  <div class="ui-savebar"><p id="bar-say" role="status"></p><button class="ui-btn" type="button" id="save"><span>Save as draft</span></button><button class="ui-btn ui-btn--primary" type="button" id="post"><span>Post bill</span></button></div>
+</main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+  /* All sums are whole cents, so nothing is ever a hair off zero. Text that cannot be read is NaN. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,%]/g, '').replace('−', '-'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cents = (s) => Math.round(+(num(s) * 100).toFixed(4));
+  const fixed = (c) => (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), cash = (c) => ui.money(c / 100);
+  const short = (n) => (n.trim().length > 40 ? `${n.trim().slice(0, 38).trim()}…` : n.trim());
+  const plural = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
+
+  /* side: which of the two was typed. how: 'typed', 'rest' or 'even' (the last two were worked out for the person). */
+  let ids = 0, total = '', lines = [], posted = false, here = null, last = null, was = '';
+  const fresh = (name = '', amt = '', how = amt ? 'typed' : '') => ({ id: ++ids, name, amt, pct: '', side: 'amt', how, extra: 0 });
+  const empty = (l) => !l.amt.trim() && !l.pct.trim(), blank = (l) => empty(l) && !l.name.trim();
+  const sum = () => cents(total), okTotal = () => sum() > 0;
+  const worth = (l) => cents(l.amt) || 0;
+  const placed = () => lines.reduce((s, l) => s + worth(l), 0), left = () => sum() - placed();
+  const row = (l) => $(`[data-id="${l.id}"]`), box = (l, f) => $(`[data-f="${f}"]`, row(l)), lineOf = (el) => { const r = el?.closest?.('[data-id]'); return r && lines.find((l) => l.id === +r.dataset.id); };
+
+  /* The side that was typed stays, the other one follows it and the total. */
+  function follow(l) {
+    if (l.side === 'pct') { const p = num(l.pct); l.amt = !l.pct.trim() ? '' : isNaN(p) || !okTotal() ? '' : fixed(Math.round(+(sum() * p / 100).toFixed(4))); }
+    else l.pct = !l.amt.trim() || isNaN(cents(l.amt)) || !okTotal() ? '' : (worth(l) / sum() * 100).toFixed(1);
+  }
+  function fault(l) {
+    if (l.side === 'amt' && l.amt.trim() && isNaN(num(l.amt))) return l.seen && { f: 'amt', say: `“${l.amt}” is not an amount. Type it like 86.00.` };
+    if (l.side === 'pct' && l.pct.trim() && isNaN(num(l.pct))) return l.seen && { f: 'pct', say: `“${l.pct}” is not a percentage. Type it like 25.` };
+    if (!l.asked || blank(l)) return null;
+    if (!l.name.trim()) return { f: 'name', say: 'Say what this line is for.' };
+    if (empty(l)) return { f: 'amt', say: 'Add an amount, or remove this line.' };
+    return null;
+  }
+  /* The grey suggestion stands in one line only: the empty one being filled in, or else the first empty one. */
+  const unread = () => lines.filter((l) => !empty(l) && isNaN(num(l[l.side]))).length; // while one amount cannot be read, the remainder is not worth offering
+  const next = () => (!okTotal() || unread() || left() <= 0 || posted ? null : here && lines.includes(here) && empty(here) ? here : lines.find(empty));
+
+  const html = (l, i) => `<div class="row" data-id="${l.id}"><input class="ui-input name" data-f="name" autocomplete="off" aria-label="What line ${i + 1} is for" placeholder="What is it for?" value="${esc(l.name)}">
+    <div class="ui-control"><span class="ui-control__affix">$</span><kbd class="ui-kbd" aria-hidden="true">Tab</kbd><input class="ui-input ui-input--num" data-f="amt" inputmode="decimal" autocomplete="off" aria-label="Amount, line ${i + 1}" value="${esc(l.amt)}"></div>
+    <div class="ui-control"><input class="ui-input ui-input--num" data-f="pct" inputmode="decimal" autocomplete="off" aria-label="Share in percent, line ${i + 1}" value="${esc(l.pct)}"><span class="ui-control__affix">%</span></div>
+    <div class="slot"></div><button class="ui-btn ui-btn--ghost ui-btn--icon x" type="button" aria-label="Remove line ${i + 1}"><i data-ui-icon="x sm"></i></button></div>`;
+
+  /* Everything that is worked out, without touching the box that is being typed in */
+  function paint() {
+    const rest = left(), ok = okTotal(), sug = next();
+    lines.forEach((l) => {
+      const r = row(l), f = fault(l), slot = $('.slot', r), called = l.name.trim() || `line ${lines.indexOf(l) + 1}`;
+      ['name', 'amt', 'pct'].forEach((k) => { const x = box(l, k); if (x !== document.activeElement && x.value !== l[k]) x.value = l[k]; x.readOnly = posted; if (k !== 'name') x.placeholder = l !== sug ? '' : k === 'amt' ? fixed(rest) : (rest / sum() * 100).toFixed(1);
+        if (f?.f === k) { x.setAttribute('aria-invalid', true); x.setAttribute('aria-describedby', 'e' + l.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } });
+      r.classList.toggle('can-tab', l === sug && !!l.name.trim());
+      const want = !ok || posted || unread() ? '' : rest > 0 ? 'Put the rest here' : rest < 0 && !empty(l) && worth(l) + rest >= 0 ? 'Take it off here' : '';
+      const note = !want && rest === 0 ? l.how === 'rest' ? '<span>Worked out</span>' : l.how === 'even' ? `<span>Even share${l.extra ? `, plus ${plural(l.extra, 'cent')}` : ''}</span>` : '' : '';
+      const key = want ? want + called : note;
+      if (slot.dataset.key !== key) { slot.dataset.key = key; slot.innerHTML = want ? `<button class="ui-btn ui-btn--ghost rest" type="button" aria-label="${want}: ${esc(called)}">${want}</button>` : note; }
+      let e = $('.err', r); if (f && !e) { r.insertAdjacentHTML('beforeend', `<p class="err" id="e${l.id}"></p>`); e = $('.err', r); }
+      if (e) f ? (e.innerHTML = `<i data-ui-icon="alert sm"></i><span>${esc(f.say)}</span>`) : e.remove();
+    });
+    const el = by('left'), guessed = lines.filter((l) => l.how === 'rest'), pcts = lines.filter((l) => !empty(l));
+    const round = rest && Math.abs(rest) <= pcts.length && pcts.length && pcts.every((l) => l.side === 'pct') && Math.abs(pcts.reduce((s, l) => s + num(l.pct), 0) - 100) < .02;
+    el.classList.toggle('is-over', ok && rest < 0);
+    el.innerHTML = !ok ? '<div><b>Left to place</b><strong>–</strong></div><p>Type the total first.</p>'
+      : `<div><b>${rest < 0 ? 'Over the total' : 'Left to place'}</b><strong>${rest < 0 ? `${cash(-rest)} too much` : `${rest ? '' : ui.icon('check')}${cash(rest)}`}</strong></div><p>${round ? 'This comes from rounding the percentages. ' + (rest > 0 ? 'Put it on any line.' : 'Take it off any line.') : rest ? `${cash(placed())} of ${cash(sum())} placed${unread() ? `, without ${plural(unread(), 'amount')} to fix` : ''}` : guessed.length && !posted ? `${esc(guessed.length > 1 ? `${guessed.length} lines` : short(guessed[0].name) || 'One line')} ${guessed.length > 1 ? 'were' : 'was'} worked out, not typed. Check ${guessed.length > 1 ? 'them' : 'it'} against the bill.` : `All of ${cash(sum())} is placed`}</p>`;
+    const bad = by('total').getAttribute('aria-invalid') === 'true' && !ok; by('total-e').hidden = !bad;
+    if (!bad) by('total').removeAttribute('aria-invalid'); else by('total-e').innerHTML = '<i data-ui-icon="alert sm"></i><span>Type the total as it is on the bill, such as 1,240.00.</span>';
+  }
+  function draw() {
+    by('lines').innerHTML = '<div class="row head" aria-hidden="true"><span>What it is for</span><span class="n">Amount</span><span class="n">Share</span></div>' + lines.map(html).join('');
+    if (document.activeElement !== by('total')) by('total').value = total;
+    by('total').readOnly = posted; by('page').classList.toggle('is-posted', posted); by('badge').textContent = posted ? 'Posted' : 'Draft'; by('save').hidden = posted; by('post').firstElementChild.textContent = posted ? 'Back to draft' : 'Post bill'; by('post').classList.toggle('ui-btn--primary', !posted);
+    paint();
+  }
+  const say = (t, bad) => { by('bar-say').textContent = t; by('bar-say').className = bad ? 'is-bad' : ''; };
+  const changed = () => { lines.forEach(follow); paint(); say('Not saved yet'); by('tool-say').textContent = ''; };
+  const go = (l, f) => { const x = box(l, f); x.focus(); x.select(); row(l).scrollIntoView({ block: 'nearest' }); };
+  /* A new empty line appears only while something is left to place, and only once the last box is left. */
+  function spare() { if (posted || !okTotal() || unread() || left() <= 0 || lines.some(empty)) return; const l = fresh(); lines.push(l); by('lines').insertAdjacentHTML('beforeend', html(l, lines.length - 1)); paint(); }
+  const tellLeft = () => ui.say(!okTotal() ? 'Type the total first' : left() < 0 ? `${cash(-left())} too much` : `${cash(left())} left to place`);
+  /* Undo takes back only what the button did: anything typed since then stays. It puts the focus back on the line it was about. */
+  const copy = () => JSON.parse(JSON.stringify(lines)), sums = ({ amt, pct, side, how, extra }) => ({ amt, pct, side, how, extra });
+  function act(text, fn, back) {
+    const old = copy(); fn(); changed(); const mid = copy();
+    ui.toast(text, { action: 'Undo', onAction() {
+      if (posted) return;
+      const find = (list, l) => list.find((x) => x.id === l.id);
+      const kept = old.flatMap((o) => { const m = find(mid, o), now = find(lines, o); return !m ? [o] : !now ? [] : [now[now.side] === m[m.side] && now.side === m.side ? { ...now, ...sums(o) } : now]; });
+      lines = [...kept, ...lines.filter((l) => !find(old, l) && !blank(l))]; if (!lines.length) lines.push(fresh());
+      lines.forEach(follow); draw(); spare(); say('Not saved yet'); by('tool-say').textContent = ''; tellLeft(); const l = back && find(lines, back); (l ? $('.x', row(l)) : by('even')).focus();
+    } });
+  }
+
+  const setRest = (l) => { const c = worth(l) + left(); Object.assign(l, { amt: fixed(c), side: 'amt', how: 'rest', extra: 0 }); };
+  function putRest(l) {
+    const r = left(); act(r > 0 ? `${cash(r)} put on ${short(l.name) || 'this line'}` : `${cash(-r)} taken off ${short(l.name) || 'this line'}`, () => setRest(l), l);
+    if (!l.name.trim()) go(l, 'name'); else if (matchMedia('(pointer: coarse)').matches) by('left').focus({ preventScroll: true }); else go(l, 'amt');
+  }
+  const accept = (l) => { if (next() !== l || !l.name.trim()) return false; setRest(l); box(l, 'amt').value = was = l.amt; changed(); ui.say(`${l.amt} filled in, nothing left to place`); return true; };
+
+  function splitEvenly() {
+    const t = by('tool-say'); if (!okTotal()) { wantTotal(); return; }
+    const free = lines.filter((l) => l.how !== 'typed' && (l.name.trim() || !empty(l))), pool = sum() - lines.reduce((s, l) => s + (free.includes(l) ? 0 : worth(l)), 0);
+    if (!free.length) { const none = !lines.some((l) => !blank(l)); t.textContent = none ? 'First write what the lines are for, then split.' : 'You typed every amount yourself. Clear one, or add a line, to split what is left.'; if (none) go(lines[0], 'name'); return; }
+    if (pool <= 0) { t.textContent = 'Nothing is left to split. The amounts you typed use up the total.'; return; }
+    const each = Math.floor(pool / free.length), extra = pool - each * free.length, last = free.at(-1), kept = lines.filter((l) => l.how === 'typed').length;
+    act(`${cash(pool)} split over ${plural(free.length, 'line')}`, () => free.forEach((l) => Object.assign(l, { amt: fixed(each + (l === last ? extra : 0)), side: 'amt', how: 'even', extra: l === last ? extra : 0 })));
+    t.textContent = [extra && `${last.name.trim() || 'The last line'} takes the extra ${plural(extra, 'cent')}.`, kept && `${plural(kept, 'line')} you typed ${kept === 1 ? 'was' : 'were'} not changed.`].filter(Boolean).join(' ');
+    tellLeft();
+  }
+  const wantTotal = () => { by('total').setAttribute('aria-invalid', true); paint(); by('total').focus(); by('total').select(); };
+
+  document.addEventListener('focusin', (e) => { const t = e.target; if (!t.matches('input')) return; was = t.value; here = lineOf(t) ?? null; if (t.matches('.ui-input--num')) t.select(); if (here) paint(); });
+  by('lines').addEventListener('input', (e) => {
+    const l = lineOf(e.target), f = e.target.dataset.f; if (!l) return; l[f] = e.target.value;
+    if (f !== 'name') { last = l.id; l.side = f; l.how = l[f].trim() ? 'typed' : ''; l.extra = 0; l.seen = false; if (!l[f].trim()) { l.amt = l.pct = ''; l.side = 'amt'; } }
+    changed();
+  });
+  by('lines').addEventListener('focusout', (e) => {
+    const l = lineOf(e.target), f = e.target.dataset.f; if (!l || !f || f === 'name') return;
+    const n = num(l[f]); if (f === 'amt' && !isNaN(n)) l.amt = fixed(cents(l.amt)); if (f === 'pct' && l.side === 'pct' && !isNaN(n)) l.pct = String(n);
+    e.target.value = l[f]; const edited = was !== l[f]; l.seen = true;
+    setTimeout(() => { if (!lines.includes(l) || !row(l)) return; paint(); spare(); if (edited) tellLeft(); }, 180); // a moment later, so nothing moves under a press
+  });
+  by('total').addEventListener('input', (e) => { total = e.target.value; changed(); });
+  by('total').addEventListener('focusout', () => { if (!isNaN(num(total))) total = fixed(sum()); by('total').value = total; if (total.trim() && !okTotal()) by('total').setAttribute('aria-invalid', true); lines.forEach(follow); paint(); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target, l = lineOf(t), f = t.dataset?.f, i = lines.indexOf(l); if (e.isComposing || !t.matches('input') || posted) return;
+    if (e.key === 'Tab' && !e.shiftKey && f === 'amt' && empty(l)) accept(l);
+    else if (e.key === 'Enter') {
+      e.preventDefault(); if (t.id === 'total') { const x = lines.find(empty) ?? lines[0]; go(x, x.name ? 'amt' : 'name'); return; }
+      if (f === 'name') { go(l, 'amt'); return; }
+      if (empty(l)) { if (!accept(l)) { if (!l.name.trim()) go(l, 'name'); return; } }
+      spare(); if (okTotal() && left() === 0) { ready = Date.now() + 500; by('post').focus(); return; }
+      const n = lines.slice(i + 1).find(empty) ?? (left() > 0 ? lines.find(empty) : lines[i + 1]); n ? go(n, n.name ? 'amt' : 'name') : t.select();
+    } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && l) { const n = lines[i + (e.key === 'ArrowUp' ? -1 : 1)]; if (n) { e.preventDefault(); go(n, f); } }
+    else if (e.key === 'Escape' && t.value !== was) { t.value = was; t.dispatchEvent(new Event('input', { bubbles: true })); t.select(); }
+  });
+  by('lines').addEventListener('click', (e) => {
+    const l = lineOf(e.target); if (!l) return;
+    if (e.target.closest('.slot button')) { putRest(l); return; }
+    if (e.target.closest('.x')) { if (Date.now() < calm) return; calm = Date.now() + 500; const i = lines.indexOf(l); act(`${short(l.name) || `Line ${i + 1}`} removed`, () => { lines.splice(i, 1); if (!lines.length) lines.push(fresh()); draw(); }, l); $('.x', row(lines[Math.min(i, lines.length - 1)])).focus(); tellLeft(); }
+  });
+  by('add').onclick = () => { let l = lines.find(blank); if (!l) { l = fresh(); lines.push(l); draw(); } go(l, 'name'); };
+  by('even').onclick = splitEvenly;
+  let calm = 0; // the next line slides under the pointer, so a doubled press must not remove that one too
+  const busy = (b, fn) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', true); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 600); };
+  by('save').onclick = () => busy(by('save'), () => { const r = left(); say(!okTotal() ? 'Saved as a draft without a total' : r > 0 ? `Saved as a draft, ${cash(r)} still to place` : r < 0 ? `Saved as a draft, ${cash(-r)} too much` : 'Saved as a draft'); });
+  let ready = 0; // Enter on the last amount leads here; a held or doubled Enter must not post
+  by('post').onclick = () => {
+    if (Date.now() < ready) return;
+    if (posted) { posted = false; draw(); say('Draft again, not saved yet'); return; }
+    if (!okTotal()) { wantTotal(); say('Type the total first', true); return; }
+    lines.forEach((l) => { l.seen = true; }); let b = lines.find(fault);
+    if (!b && left()) { const r = left(); say(r > 0 ? `${cash(r)} is not on a line yet. Place it, then post.` : `The lines are ${cash(-r)} over the bill. Correct one, then post.`, true); go((r > 0 && (lines.find((l) => empty(l) && l.name) ?? lines.find(empty))) || lines.find((l) => l.id === last) || lines.at(-1), 'amt'); return; } // over the total: to the amount typed last
+    lines.forEach((l) => { l.asked = true; }); b ??= lines.find(fault);
+    if (b) { paint(); say(`${plural(lines.filter(fault).length, 'line')} to fix`, true); go(b, fault(b).f); return; }
+    busy(by('post'), () => { lines = lines.filter((l) => !blank(l)); posted = true; draw(); say(`Posted ${cash(sum())} on ${plural(lines.length, 'line')}`); });
+  };
+  /* On a phone the figure rides on top of the keyboard, and the two buttons make room for it. */
+  const vv = window.visualViewport;
+  const keys = () => { const h = Math.max(0, Math.round(innerHeight - vv.height * vv.scale)), up = h > 120 && !!document.activeElement?.matches('input'); const root = document.documentElement; root.classList.toggle('is-typing', up); root.style.setProperty('--kb', up ? `${h}px` : '0px'); if (up) lineOf(document.activeElement) && row(lineOf(document.activeElement)).scrollIntoView({ block: 'nearest' }); };
+  vv?.addEventListener('resize', keys);
+  new ResizeObserver(([e]) => { if (e.target.offsetHeight) document.documentElement.style.setProperty('--bar', `${e.target.offsetHeight}px`); }).observe($('.ui-savebar'));
+
+  const MANY = 'Office chair, black|Office chair, grey|Meeting chair, stackable|Filing cabinet, 3 drawers|Bookshelf, 5 shelves|Whiteboard, 120 x 90 cm|Footrest|Monitor arm|Laptop stand|Keyboard, wireless|Mouse, wireless|Headset, USB|Webcam, HD|Docking station, USB-C|HDMI cable, 2 m|Power board, 6 outlets|Toner, black|Printer paper, A4|Whiteboard markers|Notebook, A5|Folders, A4|Desk lamp, LED|Recycling bin, 30 L'.split('|');
+  document.addEventListener('ui:state', ({ detail }) => {
+    const s = detail.state; posted = false; here = last = null; calm = 0; total = '1,240.00'; say('Not saved yet'); by('tool-say').textContent = ''; by('total').removeAttribute('aria-invalid');
+    lines = [fresh('Office chair, black', '684.00'), fresh('Monitor arm', '358.00'), fresh('Printer paper, A4', '112.00'), fresh('Delivery')];
+    if (s === 'start') { total = ''; lines = [fresh()]; }
+    if (s === 'even') { lines = ['Level 1, sales', 'Level 2, support', 'Level 3, finance'].map((n, i) => ({ ...fresh(n, i < 2 ? '413.33' : '413.34', 'even'), extra: i === 2 ? 1 : 0 })); by('tool-say').textContent = 'Level 3, finance takes the extra 1 cent.'; }
+    if (s === 'too-much') Object.assign(lines[3], { amt: '100.00', how: 'typed' });
+    if (s === 'all-placed') Object.assign(lines[3], { amt: '86.00', how: 'rest' });
+    if (s === 'many') { total = '7,496.57'; lines = [...MANY.map((n, i) => fresh(n, fixed(12850 + (i * 7919) % 41000))), fresh('Delivery')]; }
+    lines.forEach(follow); draw(); if (s === 'start') by('total').focus();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews with rating breakdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1120px; margin-inline: auto; padding: 28px 24px 48px; }
+  main > h1 { margin: 0 0 20px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .sum { display: grid; gap: 24px; min-width: 0; position: sticky; top: 24px; }
+  .avg { position: relative; display: inline-flex; flex: none; width: max-content; color: var(--line-field); --s: 18px; }
+  .avg .star { width: var(--s); height: var(--s); fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; flex: none; display: block; }
+  .avg > span { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; color: var(--text); } .avg > span .star { fill: currentColor; }
+  .score { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; } .score > b { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); }
+  .score .ui-muted { flex-basis: 100%; } .score .avg { display: flex; }
+  .bars { display: grid; margin: 0 -8px; }
+  .bar { display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; gap: 10px; min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .bar:hover:not(:disabled) { background: var(--wash-1); } .bar[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .bar:disabled { color: var(--text-muted); cursor: default; }
+  .bar__track { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .bar__track > i { display: block; height: 100%; border-radius: 4px; background: var(--text); min-width: 3px; }
+  .bar[aria-pressed="true"] .bar__track > i { background: var(--accent); } .bar .ui-num { text-align: right; }
+  .traits h2 { margin: 0 0 8px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .traits dl { margin: 0; display: grid; gap: 6px; } .traits dl > div { display: flex; justify-content: space-between; gap: 12px; } .traits dd { margin: 0; }
+  .shots { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding: 2px; margin-inline: -2px; }
+  .shot { flex: none; width: 88px; height: 88px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); cursor: pointer; } .shot svg { display: block; width: 100%; height: 100%; }
+  .shot--sm { width: 64px; height: 64px; }
+  .scene { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; } .scene .f { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .scene .w { fill: color-mix(in oklab, var(--warn) 28%, var(--surface)); } .scene .q { stroke: var(--text-muted); } .scene .b { stroke: var(--bad); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 0; }
+  .tools .ui-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .found { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 16px 0 10px; scroll-margin-top: 12px; } .found .ui-select { margin-left: auto; } .found h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .list { list-style: none; margin: 0 0 16px; padding: 0; }
+  .rev { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; } .rev p { margin: 0; max-width: 68ch; }
+  .rev__top { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; } .rev h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .rev__pics { display: flex; gap: 8px; margin: 4px 0; }
+  .reply { margin: 6px 0 2px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .reply b { font-weight: var(--fw-strong); }
+  .rev__foot { display: flex; align-items: center; gap: 4px; margin-left: -10px; } .rev__foot .ui-btn[aria-pressed="true"] { color: var(--accent); }
+  .view { display: grid; gap: 12px; } .view .big { border-radius: var(--r-md); background: var(--surface-2); } .view .big svg { display: block; width: 100%; max-height: 380px; } .view p { margin: 0; }
+  .few .two { grid-template-columns: minmax(0, 720px); gap: 20px; } .few .sum { position: static; } 
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .sum { position: static; } main { padding: 20px 16px 40px; } }
+  @media (max-width: 640px) { .bar { min-height: 44px; } .found h2 { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="main"><h1>Reviews of Ergonomic office chair</h1>
+  <div class="two" id="two"><section class="sum" id="sum" aria-label="Rating summary"></section>
+  <section aria-label="Reviews" id="right"><div class="shots" id="shots"></div><div class="tools" id="tools"></div><div class="found" id="found"><h2 id="count"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-clear hidden>Show all reviews</button><span class="ui-select"><select id="sort" aria-label="Sort reviews"><option value="helpful">Most helpful</option><option value="new">Newest</option><option value="low">Lowest rating</option><option value="high">Highest rating</option></select></span></div><ul class="list" id="list"></ul><div id="more"></div></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="photo"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="photo-t">Photo</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body view" id="photo-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="prev"><i data-ui-icon="chevron-left"></i>Previous</button><button class="ui-btn" id="next">Next<i data-ui-icon="chevron-right"></i></button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  const STAR = '<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 2.15 4.5 4.85.65-3.55 3.4.9 4.85L10 14.05 5.65 16.4l.9-4.85L3 8.15l4.85-.65z"/></svg>';
+  const WORDS = ['', 'Poor', 'Fair', 'OK', 'Good', 'Excellent'];
+  /* Five real radio buttons that look like stars */
+  const starInput = (name, value = 0) => [1, 2, 3, 4, 5].map((n) => `<label><input class="ui-sr" type="radio" name="${name}" value="${n}" aria-label="${n} ${n > 1 ? 'stars' : 'star'}, ${WORDS[n]}"${n === value ? ' checked' : ''}>${STAR}</label>`).join('');
+  /* Read-only stars, filled to any fraction */
+  const average = (v, size = 18, label = `${v} out of 5 stars`) => `<span class="avg" role="img" aria-label="${label}" style="--s:${size}px">${STAR.repeat(5)}<span style="width:${v * 20}%">${STAR.repeat(5)}</span></span>`;
+  /* Drawn pictures stand in for buyers' photos */
+  const CHAIR = '<path class="f" d="M46 20h28a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z"/><path class="f" d="M38 68h44a6 6 0 0 1 0 12H38a6 6 0 0 1 0-12z"/><path d="M32 54v14M88 54v14M27 54h10M83 54h10M60 80v15M36 103l24-8 24 8M60 95v8"/><path class="f" d="M36 103a3 3 0 1 0 .1 0M60 103a3 3 0 1 0 .1 0M84 103a3 3 0 1 0 .1 0"/>';
+  const PIC = {
+    front: ['The chair from the front', CHAIR],
+    desk: ['The chair at a desk', `<path class="w" d="M4 52h30v6H4z"/><path d="M10 58v50"/><path class="q" d="M8 26h20v18H8zM18 44v8"/><g transform="translate(10 6) scale(.95)">${CHAIR}</g>`],
+    arm: ['A cracked armrest', '<path class="f" d="M18 44h84a8 8 0 0 1 0 16H18a8 8 0 0 1 0-16z"/><path d="M50 60v44M70 60v44"/><path class="b" d="m64 40-6 8 7 5-6 10"/>'],
+    parts: ['The parts out of the box', '<path class="w" d="M12 62h42v42H12z"/><path d="M12 62l10-12h42L54 62M64 50v42l-10 12"/><path class="f" d="M74 26h30v26H74z"/><path d="M76 72h30M80 84h22M91 66v36"/><path class="q" d="M20 22h20M20 30h12"/>'],
+    two: ['Two chairs in a meeting room', `<g transform="translate(-8 26) scale(.68)">${CHAIR}</g><g transform="translate(46 26) scale(.68)">${CHAIR}</g><path class="q" d="M6 20h108"/>`] };
+  const pic = (k) => `<svg viewBox="0 0 120 120" class="scene" role="img" aria-label="${PIC[k][0]}">${PIC[k][1]}</svg>`;
+
+  /* stars, headline, words, name, date, people who found it helpful, extras */
+  const R = [
+    [5, 'My back stopped hurting', 'I sit eight hours a day. The lower back support can be set to the right height, and after two weeks I no longer need a cushion.', 'Priya R.', '2026-12-19', 31, { pics: ['desk'] }],
+    [1, 'Armrest cracked in a month', 'The left armrest cracked after four weeks of normal use. The seat itself is good, but this should not happen at this price.', 'Dean W.', '2026-12-11', 28, { pics: ['arm'], reply: ['12 December', 'We are sorry, Dean. A new armrest was sent on 12 December at no cost. Armrests are covered for five years.'] }],
+    [4, 'Great chair, slow assembly', 'Very comfortable. Assembly took me an hour because the steps for the armrests are hard to follow. Two people would be better.', 'Marta K.', '2026-12-14', 24, { pics: ['parts'] }],
+    [3, 'Good back, hard seat', 'The back is excellent. The seat is firmer than I expected and I notice it after three or four hours.', 'Jonas B.', '2026-11-30', 19, {}],
+    [5, 'We bought twelve for the office', 'Everyone from 158 to 196 cm found a setting that works. Delivery to the third floor was included.', 'Imogen K.', '2026-12-02', 18, { pics: ['two'] }],
+    [2, 'Arrived without screws', 'The bag of screws was missing and support took five days to send it. Fine since then, but I had no chair for a week.', 'Tomas L.', '2026-11-18', 14, { reply: ['19 November', 'Five days was too slow. We now check every box for the screw bag before it leaves.'] }],
+    [1, 'Too small for tall people', 'I am 201 cm and the headrest pushes against my shoulders. It went back and the refund took four days.', 'Oskar N.', '2026-10-27', 13, {}],
+    [5, 'Quiet wheels on a wooden floor', 'No scratches and no noise after six months.', 'Aisha M.', '2026-12-08', 11, { pics: ['front'] }],
+    [4, 'Nearly perfect', 'I would like the armrests to move inwards a little more. Everything else is right.', 'Helen C.', '2026-11-22', 9, {}],
+    [3, 'Fine for half a day', 'Comfortable for a few hours. For a full day I prefer my old chair.', 'Rui P.', '2026-10-15', 7, {}],
+    [5, 'Easy to assemble', 'Fifteen minutes with the tool in the box.', 'Nadia S.', '2026-12-21', 6, {}],
+    [1, '', '', 'Name hidden', '2026-09-30', 0, { removed: true }],
+    [5, 'Better than chairs at twice the price', 'I tried three expensive ones in a showroom first. This one supports my back just as well.', 'Greg T.', '2026-11-09', 6, {}],
+    [4, 'Good value', 'Solid base and a comfortable back. The fabric collects cat hair.', 'Lena F.', '2026-11-05', 5, {}],
+    [5, 'Good for short people too', 'I am 155 cm and my feet reach the floor. That is rare.', 'Mei L.', '2026-10-29', 5, {}],
+    [5, 'Second one for home', 'Same chair as at work, so I bought it again.', 'Paul D.', '2026-10-21', 4, {}],
+    [4, 'Delivery was a day late', 'The chair is excellent. Delivery came on Thursday instead of Wednesday, without a message.', 'Sofia A.', '2026-10-18', 4, {}],
+    [5, 'Breathable back', 'No more sweaty shirts in summer.', 'Karim H.', '2026-10-12', 4, {}],
+    [5, 'Sturdy', 'I weigh 115 kg and nothing creaks.', 'Will J.', '2026-10-08', 4, {}],
+    [3, 'Nice, but the smell', 'It smelled of plastic for about two weeks. Fine now.', 'Clara V.', '2026-10-03', 3, {}],
+    [5, 'Exactly as described', 'Colour, size and settings match the page.', 'Ben O.', '2026-09-28', 3, {}],
+    [4, 'Armrests feel light', 'They work well but feel like plastic. The rest feels solid.', 'Yuki T.', '2026-09-25', 3, {}],
+    [5, 'Recommended by my physio', 'The back support is what I was told to look for.', 'Anna G.', '2026-09-21', 3, {}],
+    [5, 'Fast delivery', 'Ordered on Monday, sitting on it on Wednesday.', 'Luca M.', '2026-09-17', 2, {}],
+    [5, 'Very adjustable', 'Seat depth, back height and armrests all move.', 'Ewa Z.', '2026-09-14', 2, {}],
+    [4, 'Good for home office', 'It is a bit large for a small room but very comfortable.', 'Sam I.', '2026-09-10', 2, {}],
+    [5, 'Happy after a year', 'Still like new. I use it every day.', 'Omar B.', '2026-09-06', 2, {}],
+    [5, 'Assembly was simple', 'The base clicks in and the back needs four screws.', 'Julia E.', '2026-09-02', 2, {}],
+    [5, 'Helpful support', 'I chose the wrong colour and they changed it before delivery.', 'Finn A.', '2026-08-28', 2, {}],
+    [4, 'Comfortable, heavy box', 'The box weighs 24 kg. Ask for help on the stairs.', 'Rosa N.', '2026-08-24', 1, {}],
+    [5, 'Great back support', 'I notice the difference in the evening.', 'Hugo S.', '2026-08-20', 1, {}],
+    [5, 'Worth it', 'It took me a week to get used to it and now I would not go back.', 'Carol Y.', '2026-08-15', 1, {}],
+    [5, 'Looks good too', 'Plain and dark, and it goes with everything.', 'Ivan R.', '2026-08-11', 1, {}],
+    [4, 'Good chair', 'The tilt is a bit stiff at first and gets easier.', 'Petra W.', '2026-08-07', 1, {}],
+    [5, 'Three in our clinic', 'Easy to wipe clean and used by many people each day.', 'Dr Lim H.', '2026-08-02', 1, {}],
+    [5, 'Solid base', 'It does not wobble on our old floor.', 'Tessa Q.', '2026-07-29', 1, {}],
+    [5, 'No more neck pain', 'The armrests at the right height made the difference.', 'Amir K.', '2026-07-24', 1, {}],
+    [5, 'Simple to order', 'Paid by invoice for the company. No trouble.', 'Vera P.', '2026-07-20', 0, {}],
+    [4, 'Four stars for the manual', 'The pictures in the assembly manual are small.', 'Niko F.', '2026-07-15', 0, {}],
+    [5, 'Love it', 'Best thing on my desk is under it.', 'Gwen D.', '2026-07-10', 0, {}],
+    [5, 'Good for long calls', 'I can lean back without falling asleep.', 'Theo C.', '2026-07-05', 0, {}],
+    [5, 'Perfect height range', 'It works with my low desk and with the high one.', 'Maja O.', '2026-06-30', 0, {}],
+    [5, 'Solid and quiet', 'Nothing squeaks after three months.', 'Alan G.', '2026-06-25', 0, {}],
+    [5, 'Good packaging', 'No plastic, and everything was protected.', 'Bea J.', '2026-06-20', 0, {}],
+    [5, 'Comfortable from day one', 'I only changed the height and started working.', 'Rob E.', '2026-06-14', 0, {}],
+    [5, 'Fits under the desk', 'With the armrests down it goes all the way under.', 'Zara U.', '2026-06-09', 0, {}],
+    [5, 'Good back and good price', 'I waited for the sale and paid $299.', 'Lars V.', '2026-06-03', 0, {}],
+    [5, 'Reliable', 'My third order from this shop.', 'Kate M.', '2026-05-28', 0, {}]
+  ].map(([stars, title, text, name, date, helpful, x], id) => ({ id, stars, title, text, name, date, helpful, mine: false, ...x }));
+
+  const TOPICS = [['Back support', /\bback\b(?! to)/i], ['Armrests', /armrest/i], ['Assembly', /assembl|screw/i], ['Delivery', /deliver/i]];
+  const $ = (s) => document.getElementById(s), esc = ui.escape;
+  const few = ui.state === 'few', none = ui.state === 'none', all = none ? [] : few ? [R[0], R[3]] : R;
+  const f = { stars: 0, topic: '', photos: false, sort: 'helpful', shown: 6 };
+  const n = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`, when = (iso) => ui.date.text(ui.date.fromIso(iso));
+
+  function summary() {
+    const avg = (all.reduce((s, r) => s + r.stars, 0) / all.length).toFixed(1);
+    if (all.length < 5) { $('sum').innerHTML = `<div class="score"><p style="margin:0">${all.length ? `<b>${n(all.length, 'review')}</b>. An average appears here after 5 reviews.` : ''}</p></div>`; return; }
+    $('sum').innerHTML = `<div class="score"><b class="ui-num">${avg}</b>${average(+avg, 22)}<span class="ui-muted">Average of ${all.length} reviews from people who bought it</span></div>
+      <div class="bars" role="group" aria-label="Show only reviews with">${[5, 4, 3, 2, 1].map((s) => { const c = all.filter((r) => r.stars === s).length; return `<button class="bar" type="button" data-stars="${s}" aria-pressed="false" aria-label="${n(s, 'star')}: ${n(c, 'review')}"${c ? '' : ' disabled'}><span>${n(s, 'star')}</span><span class="bar__track">${c ? `<i style="width:${c / all.length * 100}%"></i>` : ''}</span><span class="ui-num ui-muted">${c}</span></button>`; }).join('')}</div>
+      <div class="traits"><h2>Rated by quality, out of 5</h2><dl>${[['Comfort', '4.6'], ['Build quality', '4.3'], ['Value for money', '4.4'], ['Easy to assemble', '3.7']].map(([k, v]) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd></div>`).join('')}</dl></div>`;
+  }
+  function tools() {
+    if (all.length < 5) { $('tools').hidden = $('shots').hidden = true; return; }
+    $('shots').innerHTML = all.flatMap((r) => (r.pics || []).map((p) => `<button class="shot" type="button" data-photo="${r.id}" aria-label="${PIC[p][0]}, photo by ${r.name}">${pic(p)}</button>`)).join('');
+    $('tools').innerHTML = `<button class="ui-btn" data-photos aria-pressed="false">With photos <span class="ui-muted">${all.filter((r) => r.pics).length}</span></button>${TOPICS.map(([t, re]) => `<button class="ui-btn" data-topic="${t}" aria-pressed="false">${t} <span class="ui-muted">${all.filter((r) => re.test(r.title + ' ' + r.text)).length}</span></button>`).join('')}`;
+  }
+  const item = (r) => r.removed ? `<li class="rev"><div class="rev__top">${average(r.stars, 16)}<span class="ui-small ui-muted">${when(r.date)}</span></div><p class="ui-muted">Words removed by the shop because they insulted a person. The 1 star still counts.</p></li>`
+    : `<li class="rev"><div class="rev__top">${average(r.stars, 16)}<h3>${esc(r.title)}</h3></div><p>${esc(r.text)}</p>
+      ${r.pics ? `<div class="rev__pics">${r.pics.map((p) => `<button class="shot shot--sm" type="button" data-photo="${r.id}" aria-label="${PIC[p][0]}, photo by ${r.name}">${pic(p)}</button>`).join('')}</div>` : ''}
+      <p class="ui-small ui-muted">${esc(r.name)}, bought it, ${when(r.date)}</p>
+      ${r.reply ? `<div class="reply"><p class="ui-small"><b>Reply from the shop</b> <span class="ui-muted">${r.reply[0]}</span></p><p>${esc(r.reply[1])}</p></div>` : ''}
+      <div class="rev__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-help="${r.id}" aria-pressed="${r.mine}"><i data-ui-icon="thumb-up sm"></i>Helpful <span class="ui-num">${r.helpful + r.mine || ''}</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-report="${r.id}">Report</button></div></li>`;
+  function list(say) {
+    const re = f.topic && TOPICS.find(([t]) => t === f.topic)[1];
+    const hit = all.filter((r) => (!f.stars || r.stars === f.stars) && (!f.photos || r.pics) && (!re || re.test(r.title + ' ' + r.text)));
+    const by = { helpful: (a, b) => b.helpful - a.helpful || (a.date < b.date ? 1 : -1), new: (a, b) => (a.date < b.date ? 1 : -1), low: (a, b) => a.stars - b.stars || b.helpful - a.helpful, high: (a, b) => b.stars - a.stars || b.helpful - a.helpful };
+    hit.sort(by[f.sort]);
+    const some = f.stars || f.photos || f.topic, what = `${n(hit.length, 'review')}${f.stars ? ` with ${n(f.stars, 'star')}` : ''}${f.photos ? `${f.stars ? ' and' : ' with'} photos` : ''}${f.topic ? ` about ${f.topic.toLowerCase()}` : ''}`;
+    document.querySelectorAll('[data-stars]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.stars === f.stars));
+    document.querySelectorAll('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === f.topic));
+    document.querySelector('[data-photos]')?.setAttribute('aria-pressed', f.photos);
+    $('found').hidden = few || none;
+    $('count').textContent = some ? what : `All ${all.length} reviews`; document.querySelector('[data-clear]').hidden = !some;
+    $('list').innerHTML = hit.length ? hit.slice(0, f.shown).map(item).join('') : none ? '' : '<li class="rev"><p>No review fits all of these filters.</p></li>';
+    const left = hit.length - f.shown; $('more').innerHTML = left > 0 ? `<button class="ui-btn" data-more>Show ${Math.min(left, 10)} more</button> <span class="ui-small ui-muted">${f.shown} of ${hit.length}</span>` : '';
+    if (say) ui.say(some ? what : `All ${all.length} reviews`);
+  }
+  const filter = (change, jump) => {
+    Object.assign(f, change, { shown: 6 }); list(true);
+    if (jump && matchMedia('(max-width: 860px)').matches) $('found').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  /* Photos: one by one, with the review each belongs to */
+  const photos = all.filter((r) => r.pics); let at = 0;
+  const showPhoto = () => { const r = photos[at]; $('photo-t').textContent = `Photo ${at + 1} of ${photos.length}`; $('photo-b').innerHTML = `<div class="big">${pic(r.pics[0])}</div><div class="rev__top">${average(r.stars, 16)}<b>${esc(r.title)}</b></div><p>${esc(r.text)}</p><p class="ui-small ui-muted">${r.name}, ${when(r.date)}</p>`; $('prev').disabled = !at; $('next').disabled = at === photos.length - 1; if (document.activeElement.disabled) (at ? $('prev') : $('next')).focus(); };
+  $('prev').onclick = () => { at--; showPhoto(); }; $('next').onclick = () => { at++; showPhoto(); };
+  $('photo').addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && photos[at + d]) { at += d; showPhoto(); } });
+
+  $('main').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.stars) filter({ stars: f.stars === +d.stars ? 0 : +d.stars }, true);
+    else if ('photos' in d) filter({ photos: !f.photos });
+    else if (d.topic) filter({ topic: f.topic === d.topic ? '' : d.topic });
+    else if ('clear' in d) { filter({ stars: 0, topic: '', photos: false }); $('found').tabIndex = -1; $('found').focus({ preventScroll: true }); }
+    else if ('more' in d) { const k = f.shown; f.shown += 10; list(); const li = $('list').children[k]; li.tabIndex = -1; li.focus({ preventScroll: true }); }
+    else if (d.photo) { at = photos.findIndex((r) => r.id === +d.photo); showPhoto(); ui.open('photo', b); }
+    else if (d.help) { const r = R[d.help]; r.mine = !r.mine; b.setAttribute('aria-pressed', r.mine); b.querySelector('.ui-num').textContent = r.helpful + r.mine || ''; }
+    else if (d.report && b.getAttribute('aria-disabled') !== 'true') { b.setAttribute('aria-disabled', true); b.textContent = 'Reported'; ui.toast('Reported. A person will read this review.', { action: 'Undo', onAction() { b.removeAttribute('aria-disabled'); b.textContent = 'Report'; } }); }
+  });
+  $('main').addEventListener('change', (e) => { if (e.target.id === 'sort') filter({ sort: e.target.value }); });
+
+  if (ui.state === 'filtered') f.stars = 1;
+  if (ui.state === 'with-pictures') f.photos = true;
+  summary(); tools();
+  if (none) $('two').innerHTML = `<div class="ui-empty" style="grid-column:1/-1"><h3>No reviews yet</h3><p>Only people who bought this chair can review it. They are asked 10 days after delivery.</p></div>`;
+  else { if (few) $('main').classList.add('few'); list(); }
+</script>
+</body>
+</html>

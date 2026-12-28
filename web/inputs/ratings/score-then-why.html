@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star rating with follow-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1120px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  main.is-one { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .cell { min-width: 0; }
+  .cell > h2 { margin: 0 0 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .is-one .cell > h2 { display: none; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+  .rate { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .rate > legend { padding: 0; font-weight: var(--fw-medium); }
+  .stars { display: flex; width: max-content; margin-left: -11px; }
+  .stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); color: var(--line-field); cursor: pointer; }
+  .star { flex: none; display: block; width: 30px; height: 30px; fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+  .stars label:has(:checked), .stars label:has(~ label :checked) { color: var(--accent); }
+  .stars label:has(:checked) .star, .stars label:has(~ label :checked) .star { fill: currentColor; }
+  @media (hover: hover) {
+    .stars:hover label { color: var(--line-field); } .stars:hover label .star { fill: transparent; }
+    .stars label:hover, .stars label:has(~ label:hover) { color: var(--accent); }
+    .stars label:hover .star, .stars label:has(~ label:hover) .star { fill: currentColor; }
+  }
+  .stars label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rate > legend { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .about { margin: 0 0 8px; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 24px; margin: 4px 0 0; }
+  .line .ui-icon { color: var(--good); }
+  .why { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+  .why fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .why legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .reasons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reasons label { position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: 16px; cursor: pointer; }
+  .reasons label:hover { border-color: var(--text-muted); }
+  .reasons label:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .reasons label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .why .ui-textarea { min-height: 76px; }
+  .call { display: grid; gap: 12px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sent { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); } .sent p { margin: 0 0 8px; } .sent p:last-child { margin: 0; }
+  .card :is(.why, .sent)[hidden] { display: none; }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 480px); justify-content: center; } }
+  @media (max-width: 640px) { main { padding: 16px; } .card { padding: 16px; } .reasons label { min-height: 44px; border-radius: 22px; } .foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="main"></main>
+<!-- handfeel:component:end -->
+<script>
+  const STAR = '<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 2.15 4.5 4.85.65-3.55 3.4.9 4.85L10 14.05 5.65 16.4l.9-4.85L3 8.15l4.85-.65z"/></svg>';
+  const WORDS = ['', 'Poor', 'Fair', 'OK', 'Good', 'Excellent'];
+  /* Five real radio buttons that look like stars */
+  const starInput = (name, value = 0) => [1, 2, 3, 4, 5].map((n) => `<label><input class="ui-sr" type="radio" name="${name}" value="${n}" aria-label="${n} ${n > 1 ? 'stars' : 'star'}, ${WORDS[n]}"${n === value ? ' checked' : ''}>${STAR}</label>`).join('');
+  const LOW = ['Arrived late', 'Damaged', 'Not as described', 'Hard to assemble', 'Uncomfortable', 'Something else'];
+  const MID = ['Comfort', 'Quality', 'Assembly', 'Delivery', 'Price', 'Something else'];
+  const HIGH = ['Comfortable', 'Well made', 'Easy to assemble', 'Fast delivery', 'Good price', 'Something else'];
+  const ASK = {
+    low: { q: 'What went wrong?', more: 'Tell us more', hint: 'For example: the left armrest was cracked when it arrived.', list: LOW },
+    mid: { q: 'What should be better?', more: 'Tell us more', hint: 'What would have made it 5 stars?', list: MID },
+    high: { q: 'What did you like?', more: 'Tell us more', hint: 'What would you tell a friend who needs a chair?', list: HIGH } };
+  const group = (n) => (n <= 2 ? 'low' : n === 3 ? 'mid' : 'high');
+  const main = document.getElementById('main');
+
+  function card(id, caption, start = {}) {
+    const el = document.createElement('section'); el.className = 'cell';
+    el.innerHTML = `<h2>${caption}</h2><div class="card">
+      <form novalidate><fieldset class="rate"><legend>How is your new chair?</legend>
+        <p class="about ui-small ui-muted">Ergonomic office chair, delivered 21 December</p>
+        <div class="stars">${starInput(id, start.value)}</div></fieldset>
+      <p class="line ui-small" data-line></p>
+      <div class="why" hidden>
+        <fieldset><legend data-q></legend><div class="reasons"></div></fieldset>
+        <div class="ui-field"><label class="ui-label" for="${id}-t"><span data-more></span><span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${id}-t" maxlength="500"></textarea></div>
+        <div class="call" hidden><label class="ui-choice"><input class="ui-check" type="checkbox" data-call><span class="ui-choice__text"><span>Contact me about this</span><span class="ui-small ui-muted">Support replies within 1 working day</span></span></label>
+          <div class="ui-field" data-where hidden><label class="ui-label" for="${id}-m">Email or phone</label><input class="ui-input" id="${id}-m" value="priya@pellrowe.example" autocomplete="email" aria-describedby="${id}-e"><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span>Add an email or phone number, or untick the box</span></p></div></div>
+        <div class="foot"><button class="ui-btn ui-btn--primary">Send comment</button></div>
+      </div></form>
+      <div class="sent" tabindex="-1" hidden></div></div>`;
+    main.append(el);
+    const $ = (s) => el.querySelector(s), line = $('[data-line]'), why = $('.why'), text = $('textarea'), sent = $('.sent');
+    let shown = '', timer = 0; const picked = {};
+    const value = () => +(el.querySelector('.stars :checked')?.value || 0);
+    const idle = () => { line.className = 'line ui-small ui-muted'; line.textContent = '1 is poor, 5 is excellent'; };
+    const saved = () => { line.className = 'line ui-small'; line.innerHTML = `${ui.icon('check', 'sm')}<span>${value()} out of 5 saved</span>`; };
+    const save = () => {
+      clearTimeout(timer); line.className = 'line ui-small ui-muted'; line.textContent = 'Saving';
+      timer = setTimeout(() => {
+        if (start.fail) { start.fail = false; line.className = 'line ui-small'; line.innerHTML = `<span class="ui-error" style="margin:0">${ui.icon('alert', 'sm')}<span>Your rating was not saved.</span></span><button class="ui-btn ui-btn--sm" type="button">Try again</button>`; line.querySelector('button').onclick = () => { el.querySelector('.stars :checked').focus(); save(); }; ui.say('Your rating was not saved. Try again.'); return; }
+        saved(); ui.say(`${value()} out of 5 saved. ${ASK[group(value())].q}`);
+      }, 350);
+    };
+    /* The question changes with the score. Words already typed stay. */
+    const ask = () => {
+      const g = group(value()), a = ASK[g]; why.hidden = false; sent.hidden = true;
+      if (g === shown) return;
+      if (shown) picked[shown] = [...el.querySelectorAll('.reasons :checked')].map((c) => c.value);
+      shown = g;
+      $('[data-q]').textContent = a.q; $('[data-more]').textContent = a.more; text.placeholder = a.hint;
+      $('.reasons').innerHTML = a.list.map((r) => `<label><input class="ui-sr" type="checkbox" value="${r}"${(picked[g] || []).includes(r) ? ' checked' : ''}><span>${r}</span></label>`).join('');
+      $('.call').hidden = g !== 'low';
+    };
+    const finish = () => {
+      const g = group(value()), call = g === 'low' && $('[data-call]').checked, where = $(`#${id}-m`), bad = call && !where.value.trim();
+      $(`#${id}-e`).hidden = !bad; where.setAttribute('aria-invalid', bad); if (bad) { where.focus(); return; }
+      why.hidden = true; sent.hidden = false;
+      const said = [...el.querySelectorAll('.reasons :checked')].map((c) => c.value).join(', ');
+      sent.innerHTML = `<p><b>${said || text.value.trim() ? 'Comment sent. Thank you.' : 'Rating kept without a comment.'}</b></p>${said ? `<p class="ui-small ui-muted">${said}</p>` : ''}${call ? `<p>Support has your message and will reply to <b>${ui.escape(where.value.trim())}</b> by Tuesday 29 December.</p>` : ''}<p><button class="ui-btn ui-btn--sm" type="button">Edit comment</button></p>`;
+      sent.querySelector('button').onclick = () => { sent.hidden = true; why.hidden = false; text.focus(); };
+    };
+    el.querySelector('.stars').addEventListener('change', () => { ask(); save(); });
+    $('[data-call]').addEventListener('change', (e) => { $('[data-where]').hidden = !e.target.checked; });
+    $('form').addEventListener('submit', (e) => { e.preventDefault(); if (value()) { finish(); if (!sent.hidden) sent.focus(); } });
+    if (start.value) { ask(); start.fail ? save() : saved(); (start.reasons || []).forEach((r) => { $(`.reasons [value="${r}"]`).checked = true; }); if (start.text) text.value = start.text; if (start.call) { $('[data-call]').checked = true; $('[data-where]').hidden = false; } if (start.sent) finish(); } else idle();
+  }
+
+  const s = ui.state;
+  if (s === 'default') { card('a', 'First, only the stars'); card('b', 'After 2 stars', { value: 2, reasons: ['Damaged'] }); card('c', 'After 5 stars', { value: 5 }); }
+  else {
+    main.className = 'is-one';
+    card('a', '', { low: { value: 1, reasons: ['Damaged', 'Arrived late'], text: 'The left armrest was cracked and the box was open.', call: true }, high: { value: 5, reasons: ['Comfortable'] },
+      sent: { value: 2, reasons: ['Damaged'], text: 'Cracked armrest', call: true, sent: true }, 'not-saved': { value: 4, fail: true } }[s]);
+  }
+</script>
+</body>
+</html>

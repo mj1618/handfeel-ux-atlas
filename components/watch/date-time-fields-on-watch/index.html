@@ -37,6 +37,7 @@
   .dtw .dtw-half { height: 68px; font-size: 16px; }
   .dtw-line { text-align: center; } .dtw-line.is-bad { color: var(--bad); }
   .dtw .dtw-go { margin-top: auto; background: var(--accent); color: var(--on-accent); font-size: 15px; min-height: 42px; }
+  .dtw .dtw-go:focus-visible { outline-color: var(--text); outline-offset: 1px; }
   .dtw .dtw-go[aria-disabled=true] { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
   .dtw-done { align-items: center; justify-content: center; text-align: center; }
   .dtw-done svg { color: var(--good); }
@@ -122,8 +123,9 @@
   ];
   $('quick').innerHTML = quick.map(([name, d], i) => `<button type="button" data-i="${i}">${name}<small>${clock(d)}</small></button>`).join('') + '<button type="button" data-i="more">Other time<svg width="14" height="14" viewBox="0 0 18 18" style="margin:0"><path d="m7 3 6 6-6 6"/></svg></button>';
 
+  let since = -1e4;
   function show(name, focus) {
-    screen = name;
+    screen = name; since = performance.now();
     for (const s of ['list', 'pick', 'done']) $(s).hidden = s !== name;
     if (focus && !hf.preview) (focus === true ? $(name).querySelector('button') : focus).focus();
   }
@@ -140,7 +142,7 @@
     spin(cells.day, v.day, (nearDay(d) ? nearDay(d) + ', ' : '') + longDay(d), 0, LAST_DAY);
     spin(cells.hour, v.hour, h(v.hour) + (v.hour < 12 ? ' am' : ' pm'), 0, 23);
     spin(cells.min, v.min, two(v.min), 0, 55);
-    const t = away(d, true);
+    const t = dayGap(d) === 1 ? 'in ' + span(Math.round((d - NOW) / 6e4)) : away(d, true); // the day already says Tomorrow
     $('line').textContent = past ? 'That time has passed' : t[0].toUpperCase() + t.slice(1);
     $('line').classList.toggle('is-bad', past);
     $('go').setAttribute('aria-disabled', past);
@@ -157,23 +159,26 @@
     show('done', true);
     hf.announce(`Reminder set. ${nearDay(d) || longDay(d)}, ${clock(d)}.`);
   }
-  let from = 'list';
+  let from = 'list', used = null;
+  // Other time, Set and Undo lie on the same spot. A second tap within half a second was meant for the screen that has just gone.
+  for (const t of ['mousedown', 'click']) document.querySelector('.dtw').addEventListener(t, (e) => { if (performance.now() - since < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
   $('quick').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.i === 'more') { choose('hour'); draw(); return show('pick', cells.hour); }
-    from = 'list'; done(quick[b.dataset.i][1]);
+    if (b.dataset.i === 'more') { if (when() <= NOW) Object.assign(v, { day: 1, hour: 9, min: 0 }); choose('hour'); draw(); return show('pick', cells.hour); }
+    from = 'list'; used = b; done(quick[b.dataset.i][1]);
   });
   $('back').onclick = () => show('list', true);
   $('half').onclick = () => { v.hour = (v.hour + 12) % 24; draw(); };
   $('go').onclick = () => { if (when() <= NOW) return hf.announce('That time has passed'); from = 'pick'; done(when()); };
-  $('undo').onclick = () => { show(from, from === 'pick' ? cells[part] : true); hf.announce('Reminder removed'); };
+  $('undo').onclick = () => { show(from, from === 'pick' ? cells[part] : used); hf.announce('Reminder removed'); };
 
   for (const k in cells) {
     const c = cells[k]; let grab = null;
     c.addEventListener('focus', () => choose(k));
-    c.addEventListener('pointerdown', (e) => { if (e.button) return; choose(k); c.setPointerCapture(e.pointerId); grab = { y: e.clientY, n: 0 }; });
+    c.addEventListener('pointerdown', (e) => { if (e.button) return; choose(k); c.setPointerCapture(e.pointerId); grab = { y: e.clientY, n: 0, was: { ...v } }; });
     c.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.trunc((grab.y - e.clientY) / 16); if (n !== grab.n) { turn(n - grab.n); grab.n = n; } });
-    for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { grab = null; });
+    c.addEventListener('pointerup', () => { grab = null; });
+    c.addEventListener('pointercancel', () => { if (grab) { Object.assign(v, grab.was); draw(); } grab = null; }); // the system took the finger: nothing was chosen
   }
   const order = ['day', 'hour', 'min'];
   const move = (n) => { // crown or arrows on the two list screens walk through the buttons
@@ -184,7 +189,8 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const up = { ArrowUp: 1, ArrowDown: -1 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], on = document.activeElement?.dataset?.part;
-    if (e.key === 'Escape' && screen === 'pick') { e.preventDefault(); show('list', true); }
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    else if (e.key === 'Escape' && screen === 'pick') { e.preventDefault(); show('list', true); }
     else if (up) { e.preventDefault(); screen === 'pick' ? turn(up) : move(-up); }
     else if (screen === 'pick' && side) { e.preventDefault(); cells[order[Math.min(2, Math.max(0, order.indexOf(part) + side))]].focus(); }
     else if (screen === 'pick' && e.key === 'Enter' && (on || document.activeElement === document.body)) { e.preventDefault(); const i = order.indexOf(part); (i < 2 ? cells[order[i + 1]] : $('go')).focus(); }

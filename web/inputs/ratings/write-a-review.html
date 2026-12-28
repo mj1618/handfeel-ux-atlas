@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1040px; margin-inline: auto; padding: 28px 24px 48px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: start; }
+  .what { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; } .what h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .what p { margin: 0; }
+  .thumb { flex: none; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--surface-2); } .thumb svg { display: block; width: 100%; height: 100%; }
+  .scene { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .scene .f { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); }
+  .rate { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .rate > legend { padding: 0; font-weight: var(--fw-medium); }
+  .stars { display: flex; width: max-content; margin-left: -11px; }
+  .stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); color: var(--line-field); cursor: pointer; }
+  .star { flex: none; display: block; width: 30px; height: 30px; fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+  .stars label:has(:checked), .stars label:has(~ label :checked) { color: var(--accent); }
+  .stars label:has(:checked) .star, .stars label:has(~ label :checked) .star { fill: currentColor; }
+  @media (hover: hover) {
+    .stars:hover label { color: var(--line-field); } .stars:hover label .star { fill: transparent; }
+    .stars label:hover, .stars label:has(~ label:hover) { color: var(--accent); }
+    .stars label:hover .star, .stars label:has(~ label:hover) .star { fill: currentColor; }
+  }
+  .stars label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .avg { position: relative; display: inline-flex; flex: none; width: max-content; color: var(--line-field); --s: 18px; }
+  .avg .star { width: var(--s); height: var(--s); fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; flex: none; display: block; }
+  .avg > span { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; color: var(--text); } .avg > span .star { fill: currentColor; }
+  form { display: grid; gap: 20px; }
+  .rate__line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; } .rate .ui-error { margin: 2px 0 0; } .is-bad .stars label:not(:hover, :has(~ label:hover)) { color: var(--bad); }
+  .hints { margin: 0; } .ui-textarea { min-height: 132px; }
+  .pics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .pic { position: relative; width: 72px; height: 72px; } .pic img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line-press); }
+  .pic button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .foot p { margin: 0; }
+  .seen { position: sticky; top: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px 20px; } .seen > h2 { margin: 0 0 14px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .seen .rev { display: grid; gap: 8px; } .seen p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; } .seen h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .seen .pics .pic { width: 64px; height: 64px; } .seen .avg > span { color: var(--text); }
+  .sent { max-width: 640px; display: grid; gap: 20px; } .sent .seen { position: static; } .sent p { margin: 0; } .sent .state { display: grid; gap: 4px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } main { padding: 20px 16px 40px; } .seen { position: static; } }
+  @media (max-width: 640px) { .foot .ui-btn { flex: 1 1 100%; } .pics { gap: 14px; } .pic button { width: 32px; height: 32px; } .pic button::before { content: ""; position: absolute; inset: -6px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="main">
+  <div class="two" id="write"><div><div class="what"><span class="thumb" id="thumb"></span><div><h1>Write a review</h1><p class="ui-muted">Ergonomic office chair, delivered 21 December</p></div></div>
+  <form id="form" novalidate>
+    <fieldset class="rate" id="rate" aria-describedby="rate-e"><legend>Your rating</legend><div class="rate__line"><div class="stars" id="stars"></div><span id="word" class="ui-muted">1 is poor, 5 is excellent</span></div><p class="ui-error" id="rate-e" hidden><i data-ui-icon="alert sm"></i><span>Choose 1 to 5 stars</span></p></fieldset>
+    <div class="ui-field"><label class="ui-label" for="title">Headline <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="title" maxlength="80" placeholder="The one thing others should know" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="text">Your review</label><textarea class="ui-textarea" id="text" maxlength="2000" aria-describedby="text-h text-e"></textarea>
+      <p class="ui-error" id="text-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="text-h">What do you use it for? What surprised you? What would you change?</p></div>
+    <div class="ui-field"><span class="ui-label">Photos <span class="ui-label__hint">Optional, up to 5</span></span><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="image"></i><b>Add photos</b><span>of the chair in use</span><input type="file" multiple accept="image/*" aria-label="Add photos"></label><p class="ui-error" id="pics-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="pics" id="pics" hidden></div></div>
+    <fieldset class="ui-choices"><legend>Shown as</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="Priya R." checked><span>Priya R.</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="as" value="Name hidden"><span>Hide my name. Only the shop sees it.</span></label></fieldset>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="send">Submit review</button><p class="ui-small ui-muted" id="kept" role="status"></p></div>
+  </form></div>
+  <aside class="seen" aria-label="How others will see it"><h2>How others will see it</h2><div class="rev" id="seen"></div></aside></div>
+  <div class="sent" id="sent" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const STAR = '<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 2.15 4.5 4.85.65-3.55 3.4.9 4.85L10 14.05 5.65 16.4l.9-4.85L3 8.15l4.85-.65z"/></svg>';
+  const WORDS = ['', 'Poor', 'Fair', 'OK', 'Good', 'Excellent'];
+  /* Five real radio buttons that look like stars */
+  const starInput = (name, value = 0) => [1, 2, 3, 4, 5].map((n) => `<label><input class="ui-sr" type="radio" name="${name}" value="${n}" aria-label="${n} ${n > 1 ? 'stars' : 'star'}, ${WORDS[n]}"${n === value ? ' checked' : ''}>${STAR}</label>`).join('');
+  /* Read-only stars, filled to any fraction */
+  const average = (v, size = 18, label = `${v} out of 5 stars`) => `<span class="avg" role="img" aria-label="${label}" style="--s:${size}px">${STAR.repeat(5)}<span style="width:${v * 20}%">${STAR.repeat(5)}</span></span>`;
+  const $ = (s) => document.getElementById(s), esc = ui.escape, KEY = 'ratings-review-draft';
+  $('thumb').innerHTML = '<svg viewBox="0 0 120 120" class="scene" fill="none" aria-hidden="true"><path class="f" d="M46 20h28a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8zM38 68h44a6 6 0 0 1 0 12H38a6 6 0 0 1 0-12z"/><path d="M32 54v14M88 54v14M27 54h10M83 54h10M60 80v15M36 103l24-8 24 8M60 95v8"/></svg>';
+  $('stars').innerHTML = starInput('stars');
+  let photos = [], edit = false;
+  const stars = () => +(document.querySelector('[name=stars]:checked')?.value || 0), as = () => document.querySelector('[name=as]:checked').value;
+
+  const review = () => `${stars() ? average(stars(), 18) : average(0, 18, 'No stars yet')}${$('title').value.trim() ? `<h3>${esc($('title').value.trim())}</h3>` : ''}
+    <p${$('text').value.trim() ? '' : ' class="ui-muted"'}>${esc($('text').value.trim()) || 'Your words appear here as you type.'}</p>${photos.length ? `<div class="pics">${photos.map((p) => `<span class="pic"><img src="${p.url}" alt="Your photo"></span>`).join('')}</div>` : ''}
+    <p class="ui-small ui-muted">${as()}, bought it, 28 Dec 2026</p>`;
+  const see = () => { $('seen').innerHTML = review(); $('word').textContent = stars() ? `${stars()} out of 5: ${WORDS[stars()]}` : '1 is poor, 5 is excellent'; $('word').className = stars() ? '' : 'ui-muted'; };
+  /* A draft survives a closed tab */
+  let timer = 0;
+  const keep = () => { clearTimeout(timer); if (ui.state !== 'default') return; timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ s: stars(), t: $('title').value, x: $('text').value })); $('kept').textContent = 'Draft kept on this device'; } catch { /* no storage: nothing is claimed */ } }, 800); };
+  const fill = (s, t, x) => { if (s) document.querySelector(`[name=stars][value="${s}"]`).checked = true; $('title').value = t; $('text').value = x; see(); };
+
+  const wrong = (id, text) => { const e = $(id); e.hidden = !text; if (text) e.querySelector('span').textContent = text; };
+  /* Checked on submit, and said in words the writer can act on. A bad rating is never held back. */
+  const check = () => {
+    const x = `${$('title').value} ${$('text').value}`, rude = x.match(/\b(idiots?|stupid|morons?)\b/i), phone = x.match(/\+?\d[\d ]{7,}\d/), mail = x.match(/\S+@\S+\.\S+/);
+    const t = !$('text').value.trim() ? 'Write a few words, or go back and leave only the stars' : [(phone || mail) && `Take out ${[phone && `the phone number ${phone[0].trim()}`, mail && `the email address ${mail[0]}`].filter(Boolean).join(' and ')}. Everybody can read reviews.`, rude && `Take out “${rude[0]}”. Reviews that insult people are not published.`].filter(Boolean).join(' ');
+    wrong('rate-e', stars() ? '' : 'Choose 1 to 5 stars'); $('rate').classList.toggle('is-bad', !stars());
+    wrong('text-e', t); $('text').setAttribute('aria-invalid', !!t);
+    if (!stars()) document.querySelector('[name=stars]').focus(); else if (t) $('text').focus();
+    return stars() && !t;
+  };
+  const sent = () => {
+    $('write').hidden = true; $('sent').hidden = false; try { localStorage.removeItem(KEY); } catch { /* none */ } clearTimeout(timer);
+    $('sent').innerHTML = `<div class="state"><h1 class="ui-title" tabindex="-1" id="ok">${edit ? 'Changes sent' : 'Review sent'}</h1><p>The shop checks it for insults and personal details, usually within 1 day. We email you when it is public.</p></div><section class="seen"><h2>Waiting to be published</h2><div class="rev">${review()}</div></section><div class="foot"><button class="ui-btn" id="back">Edit review</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete review</button></div>`;
+    $('back').onclick = () => { edit = true; $('send').textContent = 'Send changes'; $('kept').textContent = ''; $('sent').hidden = true; $('write').hidden = false; $('text').focus(); };
+    $('del').onclick = () => { $('sent').hidden = true; $('write').hidden = false; const was = [stars(), $('title').value, $('text').value, photos]; document.querySelector('[name=stars]:checked').checked = false; photos = []; fill(0, '', ''); drawPics(); edit = false; $('send').textContent = 'Submit review'; $('stars').querySelector('input').focus(); ui.toast('Review deleted', { action: 'Undo', onAction() { photos = was[3]; fill(was[0], was[1], was[2]); drawPics(); sent(); } }); };
+    $('ok').focus({ preventScroll: true });
+  };
+  const drawPics = () => { $('pics').hidden = !photos.length; $('pics').innerHTML = photos.map((p, i) => `<span class="pic"><img src="${p.url}" alt="${esc(p.name)}"><button type="button" data-out="${i}" aria-label="Remove ${esc(p.name)}">${ui.icon('x', 'sm')}</button></span>`).join(''); see(); };
+  $('drop').addEventListener('ui:files', (e) => { const list = [...e.detail.files], good = list.filter((f) => f.type.startsWith('image/')), room = 5 - photos.length; photos.push(...good.slice(0, room).map((f) => ({ name: f.name, url: URL.createObjectURL(f) }))); wrong('pics-e', good.length < list.length ? 'Only pictures can be added here' : good.length > room ? '5 photos is the most. The others were left out.' : ''); drawPics(); });
+  $('pics').addEventListener('click', (e) => { const b = e.target.closest('[data-out]'); if (b) { photos.splice(+b.dataset.out, 1); wrong('pics-e', ''); drawPics(); $('drop').querySelector('input').focus(); } });
+  $('form').addEventListener('input', (e) => { see(); keep(); if (e.target.name === 'stars') { wrong('rate-e', ''); $('rate').classList.remove('is-bad'); } if (e.target.id === 'text') { wrong('text-e', ''); $('text').setAttribute('aria-invalid', false); } });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (check()) sent(); });
+
+  const GOOD = [4, 'Great chair, slow assembly', 'I use it eight hours a day and my back is much better. Assembly took an hour because the pictures in the manual are small.'];
+  if (ui.state === 'default') { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && (d.s || d.t || d.x)) { fill(d.s, d.t, d.x); $('kept').textContent = 'Your draft is back'; } } catch { /* no draft */ } }
+  if (ui.state === 'filled' || ui.state === 'waiting') fill(...GOOD);
+  see();
+  if (ui.state === 'waiting') { sent(); document.activeElement.blur(); }
+  if (ui.state === 'error') { check(); document.activeElement.blur(); }
+  if (ui.state === 'personal-details') { fill(1, 'Nobody answers', 'The armrest is broken and nobody answers. Call me on 0400 000 123.'); check(); document.activeElement.blur(); }
+</script>
+</body>
+</html>

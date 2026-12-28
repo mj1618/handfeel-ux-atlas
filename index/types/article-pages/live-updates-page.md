@@ -9,18 +9,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour
 - Avoid when: It is over. Then a normal article explains it better, and the live page only links to it
 - Gains: Always current, and it shows when each thing was known; An entry is written in a minute; The strip answers most visitors without scrolling
-- Costs: Hard to follow from the start, most of all for people who arrive late; Somebody must write, sum up and correct until it ends; Gets long, and later nobody reads it through
+- Costs: Hard to follow from the start, most of all for people who arrive late; What a figure means stands in the entry that first used it, and is hard to find later; Somebody must write, sum up and correct until it ends; Gets long, and later nobody reads it through
 - Seen in: The Guardian, BBC News, The New York Times (live briefings)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/live-updates-page.html (add `?state=new-waiting`, `?state=offline`, `?state=ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page-phone.jpg)
 
 ## Anatomy
 
-1. Live badge with the time of the last update, title, author and since when they are there
+1. Live badge with the time of the last update, title, author and since when they are there, Save and Copy link
 2. Strip of three facts that sticks to the top: orders packed, last truck, when they arrive. At its right end the button "3 new updates", only when there are any
-3. Left column, 280 px, sticky: "In short, at 6:40 pm" with four points, then the key moments as times with titles, each a link
+3. Left column, 280 px, sticky: "In short, at 6:38 pm" with four points, then the key moments as times with titles, each a link
 4. Right column: heading, a choice between All and Key moments with their counts, a choice between Newest first and Oldest first
-5. Entries: time on the left, then a title that tells the news, one to three sentences, now and then one chart, table or picture, and Copy link
+5. Entries: time on the left, then a title that tells the news, one to three sentences or a short list, now and then one chart, table or picture, and Copy link
 6. After the entries: Read next
 
 ## Flow
@@ -37,12 +37,13 @@ Rebuild it with the product's own components. Not tested yet.
 - The facts in the strip are always current, because changing them moves nothing
 - The count is also in the title of the browser tab: "(3) Harrow Street’s late sale orders: live"
 - The summary carries its own time and is rewritten by the author when a key fact changes, not with each entry
-- Key moments are chosen by the author, about one entry in two or three. The filter hides the others. A link to a hidden entry switches back to All
+- Key moments are chosen by the author, about every second entry. The filter hides the others. A link to a hidden entry switches back to All
 - Oldest first turns the list round for people who want the story. New entries then go to the bottom
 - Times are times of day, not "4 min ago". After midnight a line with the date separates the days
 - A correction stays in its entry and says when: "Corrected at 1:10 pm: it started at 12:25 pm, not at 12:45 pm."
-- More than 30 entries: show 30 and a button for the earlier ones. Never load more by scrolling, or nobody reaches the end
+- In a real site with more than 30 entries: show 30 and a button for the earlier ones. Never load more by scrolling, or nobody reaches the end
 - When it is over: the badge says Ended, a line links to the full article, the strip shows results and no longer sticks, and the order turns to oldest first
+- Copy link on an entry copies the address of that entry. Whoever opens it lands there and finds it tinted. A press on a key moment changes the address too, so Back returns
 
 ## States
 
@@ -50,12 +51,12 @@ Rebuild it with the product's own components. Not tested yet.
 - New waiting: button with the count, facts already changed
 - No connection: badge Paused, a warning in the strip with the time the facts are from, and it keeps trying
 - Ended: as it happened, oldest first, link to the article
-- Just started: one entry, no summary and no filter yet
+- Just started (not in the demo): one entry, no summary and no filter yet
 
 ## Keyboard
 
 - Tab: strip with the button, summary, key moments, filter, order, entries
-- Enter on the button: brings the entries in and puts the focus on the title of the oldest new one
+- Enter on the button: brings the entries in and puts the focus on the title of the oldest new one that the filter shows
 - Enter on a key moment: focus on the title of that entry
 
 ## On a phone
@@ -73,7 +74,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 
 - Titles tell the news: "The belt has stopped", not "Update 7"
 - Say what is only expected: "She expects the truck to leave at about 8 pm."
-- "In short, at 6:40 pm": the summary always says how old it is
+- "In short, at 6:38 pm": the summary always says how old it is
 
 ## The same job elsewhere
 

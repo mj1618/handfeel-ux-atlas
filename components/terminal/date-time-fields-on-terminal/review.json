@@ -1,0 +1,149 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "developer adding tasks between two builds, keyboard only",
+      "tasks": [
+        {
+          "task": "Add the task with a due date of next Friday",
+          "completed": false,
+          "steps": 2,
+          "note": "Typed next fri and pressed Enter twice. Nothing happened and nothing said why; it wanted 1 or 2."
+        },
+        {
+          "task": "Enter 6/7 and choose the July date",
+          "completed": true,
+          "steps": 2,
+          "note": "2 took 6 July. The calendar had shown only the June date."
+        },
+        {
+          "task": "Enter 31 june and read what it says",
+          "completed": true,
+          "steps": 2,
+          "note": "June has 30 days. It shows before Enter."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "While two days fitted, the keys 1 and 2 were taken as the answer even in the middle of typing: next tuesday at 10 could not be typed, because its 1 chose a day.",
+          "fixed": true,
+          "fix": "1 and 2 answer only after Enter has asked the question. next tuesday at 10, next fri 1pm, 6/12 and 6/7/2028 can now be typed."
+        },
+        {
+          "severity": "major",
+          "what": "Enter did nothing visible while two days fitted.",
+          "fixed": true,
+          "fix": "Enter now turns the line into Which one? 1 or 2, the key line changes with it, and the answer adds the task. Escape goes back to the text."
+        },
+        {
+          "severity": "major",
+          "what": "Any word that began like a weekday was taken for it: frinext fri was added as Friday 14 May without a question.",
+          "fixed": true,
+          "fix": "Only whole names and the usual short forms count."
+        },
+        {
+          "severity": "major",
+          "what": "29 feb was refused with February has 28 days, although the next one is in 2028.",
+          "fixed": true,
+          "fix": "A day without a year means the next year that has it."
+        },
+        {
+          "severity": "minor",
+          "what": "Up and Down were both explained as one day, so it was a guess which way they go, and Page Down did nothing when it would pass today.",
+          "fixed": true,
+          "fix": "The key line says up later, down earlier, and a step that would go into the past stops at the first day that is possible."
+        },
+        {
+          "severity": "minor",
+          "what": "Up while two days fitted moved the cursor to the start of the text, and the next letters landed in front.",
+          "fixed": true,
+          "fix": "The arrows do nothing there."
+        },
+        {
+          "severity": "minor",
+          "what": "For 6/7 the calendar showed May and June, so the July date could not be seen.",
+          "fixed": true,
+          "fix": "The calendar starts at the month of the first of the two days."
+        },
+        {
+          "severity": "minor",
+          "what": "I do not know \"banana\" gave no way out.",
+          "fixed": true,
+          "fix": "The message adds three examples that work."
+        },
+        {
+          "severity": "minor",
+          "what": "28.5.2027 was not understood.",
+          "fixed": true,
+          "fix": "Dates with dots and years with two digits are read."
+        },
+        {
+          "severity": "minor",
+          "what": "The time was missing from the two days on offer when one had been typed.",
+          "fixed": true,
+          "fix": "Both days show the time."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "support engineer logging tasks from the shell, hands never off the keyboard",
+    "feel": "I type the date the way I would say it and read the full weekday back before Enter, so I stop doubting which day it took.",
+    "easy": [
+      "Every key updates the full date, the distance and the calendar, so a wrong reading shows before anything is added.",
+      "next fri and 6/7 are not guessed: both days are marked in the calendar and one digit answers.",
+      "Errors name the reason: June has 30 days, There is no month 13, 28 May 2026 has passed.",
+      "The arrows keep a typed time: fri 3pm and Up gave 15 May, 3:00 pm."
+    ],
+    "hard": [
+      "next week, yesterday and mon week only show three dots while typing; that they are not understood is said after Enter.",
+      "Yesterday's date typed as 10 may becomes 10 May 2028. The year is shown, but nothing says that the day was moved on by a year.",
+      "Control+U did not clear the line in the browser, so a wrong entry had to be deleted letter by letter."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 5,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Add the task with a due date of next Friday",
+        "completed": true,
+        "steps": 3,
+        "note": "Typed next fri, Enter, then 2 for 21 May. The question names both dates and distances, which is why feedback gets a 5."
+      },
+      {
+        "task": "Enter 6/7 and choose the July date",
+        "completed": true,
+        "steps": 3,
+        "note": "Typed 6/7, Enter, 2. June and July stood side by side with both days marked."
+      },
+      {
+        "task": "Enter 31 june and read what it says",
+        "completed": true,
+        "steps": 2,
+        "note": "June has 30 days. It is there before Enter, and Enter changes nothing you can see."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 28,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "Minor: words it does not know show only three dots until Enter.",
+      "Minor: a day that has just passed rolls to the next year without a warning beside the year.",
+      "Minor: in the choice between two days a wrong key, for example 3 or Enter, is ignored without a sign.",
+      "Minor: the controls say errors show after Enter, but 31 june shows its error while typing."
+    ],
+    "verdict": "ship"
+  }
+}

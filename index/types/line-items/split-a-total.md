@@ -4,12 +4,12 @@
 Type the total first, then share it over lines until “Left to place” is $0.00.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you
 - Avoid when: The total is what you are trying to find out, as on a quote, an order or your own invoice
-- Gains: Nobody works out the remainder on a calculator; A mistyped amount shows at once, against a figure from outside; Amounts and percentages mix in one list
-- Costs: “Put the rest here” makes the sum agree even when another line is wrong; People must know whether tax is inside the total; No quantity or price, only what it is for and how much
+- Gains: Nobody works out the remainder on a calculator; A sum that disagrees with the paper shows at once and cannot be posted; Amounts and percentages mix in one list
+- Costs: “Put the rest here” makes the sum agree even when another line is wrong; People must know whether tax is inside the total; No quantity, price or pasting, only what it is for and how much
 - Seen in: Expensify, Counta, Tiller, Quicken
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/split-a-total.html (add `?state=start`, `?state=even`, `?state=too-much`, `?state=all-placed`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/split-a-total-phone.jpg)
@@ -38,15 +38,16 @@ Rebuild it with the product's own components. Not tested yet.
 - What was typed stays, the other side follows. If the total changes, a typed amount stays and its share is worked out again; a typed share stays and its amount is worked out again.
 - The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left.
 - The grey figure stands in one line only: the empty one with the cursor, otherwise the first empty one. Tab takes it only if the line says what it is for, so tabbing past an empty line never fills it.
-- “Put the rest here” adds the remainder to what the line holds. It can be undone for 6 seconds. All these buttons go away at $0.00 without moving anything.
+- “Put the rest here” adds the remainder to what the line holds. It can be undone for 6 seconds, and Undo takes back only this: what was typed since then stays. All these buttons go away at $0.00 without moving anything.
 - Over the total the same place says “Take it off here”, only on lines that hold at least that much.
 - A line filled this way keeps the words “Worked out” until somebody types in it, and at $0.00 the page says: “Delivery was worked out, not typed. Check it against the bill.” Otherwise the remainder would hide a mistake in another line.
 - Split evenly shares what is left after the typed amounts over all other lines that say what they are for. Typed lines never change. Leftover cents go to the last of them, and it says so: “Level 3, finance takes the extra 1 cent.”
 - Split evenly says why when it cannot: no line has a purpose yet, every amount was typed by hand, or nothing is left.
 - Percentages that add up to 100 can leave a cent. The page then says that it comes from rounding.
 - Save as draft always works and repeats what is open: “Saved as a draft, $86.00 still to place”.
-- Post bill can always be pressed. With a remainder it does not post, says how much is not on a line and goes to the line to fill. Empty lines are ignored.
+- Post bill can always be pressed. With a remainder it does not post, says how much is not on a line and goes to the line to fill. With too much it goes to the amount typed last. Empty lines are ignored.
 - For 500 ms after Enter has led to Post bill it takes no press, so a doubled Enter does not post.
+- Remove takes the line away at once, with Undo. For 500 ms after that no Remove works, so a doubled press does not take the next line too.
 - A line below zero is allowed, for a discount or a credit on the bill.
 
 ## States
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Unreadable amount: shown when the box is left, under its line. It counts as nothing until it is corrected: “$470.00 of $1,240.00 placed, without 1 amount to fix”. Until then no line offers to take the rest.
 - Missing purpose or amount: only shown after Post bill.
 - Many: the figure stays above the bottom bar while 24 lines scroll.
-- Posted: boxes can only be read, Back to draft replaces the two buttons.
+- Posted: boxes can only be read, the request to check a line goes away, and Back to draft replaces the two buttons.
 
 ## Keyboard
 
@@ -79,6 +80,7 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 - The remainder is read out after a box is left, not on each key.
 - Taking the grey figure is read out: “86.00 filled in, nothing left to place”.
 - Over the total is said in words, not only in red.
+- After “Put the rest here” the focus goes to the amount it filled, or on a touch screen to the remainder, so no keyboard opens.
 
 ## Wording
 
@@ -99,3 +101,12 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+
+## Tested by agents, not by people
+
+- Feel: Calm and exact when the total is on paper: the big figure always says what is still to do. No use for building up a quote.
+- Reached 2 of 10 goals, 2.4 presses on average, ease 2.4 of 7
+- Easy: Four lines of a 1,240.00 bill took 9 presses and no sums; the last amount was offered in grey and Tab took it; 100.00 over three teams took 4 presses, and the screen named the line that got the extra cent; A figure 14.00 too high turned the remainder red at once, and posting was refused
+- Hard: No quantity, unit price, discount or tax per line, so four of the five quote goals could not be done; It says how much is wrong, but not on which line; On a phone the figure and the buttons take a fifth of the screen, so four lines need scrolling
+- Still open: A pasted list becomes one long name.; The figure that rides on top of the phone keyboard was not seen, because the test browser shows no keyboard.; An amount as wide as 999,999,999.00 is cut off in its box.
+- Verdict: ship

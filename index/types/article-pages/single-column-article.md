@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: News, opinion, stories and company blogs, up to about 1,500 words
 - Avoid when: People return for one part of a long guide, or you have a series to lead them through
 - Gains: The least to look past, so people get into the text fastest; Exactly the same order on a phone, and nothing to rebuild for it; Works for 200 words as well as for 1,500; Prints well
-- Costs: No way to jump to a part, and no overview of what is inside; Wide windows stay mostly empty; Other pieces are seen only by those who reach the end
+- Costs: No way to jump to a part: the advice in the test was over three screens down; Wide windows stay mostly empty; Other pieces are seen only by those who reach the end
 - Seen in: Medium, Substack, Most company blogs
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/single-column-article.html (add `?state=no-picture`, `?state=limited`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article-phone.jpg)
@@ -24,7 +24,8 @@ Rebuild it with the product's own components. Not tested yet.
 6. Inside the text, all in the same column: headings, a chart, tables, a quote, lists, small raised numbers for notes
 7. After the last paragraph: what was changed and when, then the notes and sources
 8. Behind a line: Read next, three pieces with picture, title, one sentence and minutes
-9. Footer
+9. Beside each of the six headings a small link button that copies the address of that part. It shows on hover and focus, and always on a touch screen
+10. Footer
 
 ## Flow
 
@@ -44,14 +45,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Limit for visitors without an account: two of the six parts are shown and the text stops after a whole paragraph, sharp and not faded. A box says how many free articles were used, how many minutes are left and what they cover, the price, and when new free articles come
 - After signing in the text goes on in the same place, without a new page
 - A heading and the paragraph after it stay together in print. Header, buttons and Read next are left out
+- A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
+- A press on a note or a part adds an entry to the history, so Back returns to the same line
 
 ## States
 
 - Default: picture, six parts, seven notes
 - No picture: title, a little more space, text
 - Limited: stops after part two with the box in its place. Read next stays below it
-- Short piece of 200 words: no headings, no notes, same page
-- Saved: the button says so
+- Short piece of 200 words: no headings, no notes, same page (to see it, open the short state of the version with contents)
+- Saved: the button says so, and a second press takes it back
 
 ## Keyboard
 
@@ -70,6 +73,7 @@ Same order at 390 px. Text at 18 px with 16 px at the sides, picture from edge t
 - Picture and chart have a text that says what they show, with the figures
 - Note numbers are links named "Note 3", at least 24 px and on phones about 42 px in size
 - After a jump the focus is on the note, so a screen reader reads it
+- Each link button is named after its part: "Copy link to: Other busy days"
 
 ## Wording
 

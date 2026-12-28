@@ -2,8 +2,8 @@
   "id": "line-items",
   "name": "Repeating rows and line items",
   "section": "forms",
-  "job": "Let someone add several lines to a quote, invoice or order, with correct totals.",
-  "summary": "Grid, expandable rows, repeating blocks, product picker, sections and bulk paste, for quotes and invoices.",
+  "job": "Let someone add several lines to a quote, invoice, order or bill, with correct totals.",
+  "summary": "Grid, expandable rows, repeating blocks, product picker, sections, bulk paste, and splitting a known total.",
   "usefulness": 78,
   "aka": [
     "line item editor",
@@ -22,7 +22,12 @@
     "quote builder",
     "product picker",
     "bulk add",
-    "quick order"
+    "quick order",
+    "split transaction",
+    "split expense",
+    "remaining amount",
+    "allocate a total",
+    "control total"
   ],
   "tags": [
     "invoice",
@@ -32,13 +37,16 @@
     "tax",
     "discount",
     "catalogue",
-    "barcode"
+    "barcode",
+    "bill",
+    "split",
+    "allocation"
   ],
   "decide": [
     {
       "if": "The same people enter lines every day at a desk",
       "use": "keyboard-grid",
-      "because": "An item is a few letters, Enter, a number, Enter, and pasted rows become lines. Ten emailed codes took 4 presses at a desk."
+      "because": "An item is a few letters, Enter, a number, Enter, and pasted rows become lines. For forty codes at once, or a scanner, take bulk add."
     },
     {
       "if": "People enter two to five things, and each one has several fields to fill",
@@ -56,14 +64,14 @@
       "because": "They recognise the item instead of recalling it. “3 whiteboard” and Enter adds three, and repeats are added together."
     },
     {
+      "if": "The total is known first and has to be shared out: a supplier’s bill, a card payment, a shared cost",
+      "use": "split-a-total",
+      "because": "It always says what is left, so nobody needs a calculator: four lines took 9 presses, 13 in the grid. It cannot be posted until the lines agree with the paper."
+    },
+    {
       "if": "The document has more than about 12 lines and somebody else has to understand it",
       "use": "sections-and-extras",
       "because": "Named sections with subtotals explain a large sum, and extras can be offered without adding to it."
-    },
-    {
-      "if": "The list already exists somewhere else: a spreadsheet, an email, a shelf with barcodes",
-      "use": "paste-or-scan-many",
-      "because": "Forty rows go in at once, and only the few that could not be read ask for attention. Ten codes with one mistake took 4 presses."
     }
   ],
   "compare": {
@@ -103,6 +111,13 @@
         "60 lines",
         "Picker on its own screen"
       ],
+      "split-a-total": [
+        "Good, two boxes a line",
+        "Good, the remainder leads",
+        "Purpose, and amount or share",
+        "About 25 lines",
+        "Same layout, remainder stays visible"
+      ],
       "sections-and-extras": [
         "Slow, no pasting",
         "Fair, more to read",
@@ -141,7 +156,8 @@
     "Forcing every line to come from the catalogue. There is always one odd item: allow a one-off name with its own price.",
     "Treating the empty last row as a mistake. It is ignored when saving.",
     "Squeezing six columns onto a phone. Show a readable list and edit one line at a time.",
-    "Changing a line when the price list changes later. A line keeps the price it was added with."
+    "Changing a line when the price list changes later. A line keeps the price it was added with.",
+    "A total that is known, but never asked for. When the lines come from a bill, ask for its total first and show what is left."
   ],
   "usedIn": [
     "invoice-editors",
@@ -228,6 +244,38 @@
       "url": "https://wordpress.org/plugins/aovup-quick-order-form-for-woocommerce/",
       "publisher": "AovUp on WordPress.org",
       "howUsed": "One code and quantity per pasted line, several separators, a skipped heading, and unknown or unreadable lines kept for the person.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Split expenses",
+      "url": "https://help.expensify.com/articles/new-expensify/reports-and-expenses/Split-Expenses",
+      "publisher": "Expensify",
+      "howUsed": "A known total is split by amount or percentage, with Split evenly in a menu. Card expenses can only be saved when the parts equal the total.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to enter a supplier invoice using total control",
+      "url": "https://knowledgebase.counta.com/knowledge/how-to-enter-a-supplier-invoice-using-total-control",
+      "publisher": "Counta",
+      "howUsed": "The total of the paper is typed on its own, turns red when the lines disagree on saving, and can be set to block posting.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Automate splitting transactions",
+      "url": "https://help.tiller.com/en/articles/6326655-automate-splitting-transactions",
+      "publisher": "Tiller",
+      "howUsed": "Add split puts the leftover amount in the next row. Blank rows share a remainder evenly, and the extra cents go to one named row.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Split adjustment",
+      "url": "https://info.quicken.com/win/split-adjustment",
+      "publisher": "Quicken",
+      "howUsed": "When parts and total stop agreeing, the person chooses between correcting the parts and spreading the remainder over them.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -342,7 +390,8 @@
         "line-items/line-opens-in-full",
         "line-items/sections-and-extras",
         "editable-grids/cell-by-cell",
-        "editable-grids/like-a-spreadsheet"
+        "editable-grids/like-a-spreadsheet",
+        "line-items/split-a-total"
       ],
       "states": [
         "default",
@@ -564,7 +613,8 @@
       "alternatives": [
         "line-items/line-opens-in-full",
         "line-items/keyboard-grid",
-        "multi-step-forms/one-question-at-a-time"
+        "multi-step-forms/one-question-at-a-time",
+        "line-items/split-a-total"
       ],
       "states": [
         "default",
@@ -698,6 +748,142 @@
         "crm",
         "projects",
         "logistics"
+      ]
+    },
+    {
+      "id": "split-a-total",
+      "name": "Split a total with amount remaining",
+      "usefulness": 58,
+      "idea": "Type the total first, then share it over lines until “Left to place” is $0.00.",
+      "bestFor": "Supplier bills, receipts, card payments and shared costs, where the total is on paper and the lines are up to you",
+      "avoidWhen": "The total is what you are trying to find out, as on a quote, an order or your own invoice",
+      "tradeoffs": {
+        "gains": [
+          "Nobody works out the remainder on a calculator",
+          "A sum that disagrees with the paper shows at once and cannot be posted",
+          "Amounts and percentages mix in one list"
+        ],
+        "costs": [
+          "“Put the rest here” makes the sum agree even when another line is wrong",
+          "People must know whether tax is inside the total",
+          "No quantity, price or pasting, only what it is for and how much"
+        ]
+      },
+      "seenIn": [
+        "Expensify",
+        "Counta",
+        "Tiller",
+        "Quicken"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The document: “Bill 20418”, Draft, the supplier and the due date.",
+          "Total on the bill: one large money box. Beside it: “GST is included. Enter the lines with GST too.”",
+          "Column names: What it is for, Amount, Share.",
+          "One row for each line: what it is for (free text here; an account, project or person in your product), amount with $, share with %, a place for “Put the rest here”, and Remove.",
+          "Under a firm line, in the Amount column and in the largest figures on the page: “Left to place $86.00”. Below it, small: “$1,154.00 of $1,240.00 placed”.",
+          "Then Add line and Split evenly, with room beside them for what the split did.",
+          "A bar at the bottom of the window: saved or not, Save as draft, Post bill."
+        ],
+        "flow": [
+          "Type the total from the paper and press Enter. The cursor goes to what the first line is for.",
+          "Type what it is for, Enter, the amount or the share, Enter. The other of the two fills itself in and the remainder goes down.",
+          "While something is left there is always one empty line. Its Amount shows the remainder in grey.",
+          "On the last line type only what it is for, then Tab or Enter on the grey figure takes it. Or press “Put the rest here” on any line.",
+          "Left to place says $0.00 with a check mark. After Enter the focus is on Post bill."
+        ],
+        "behaviour": [
+          "Count in whole cents, never in fractions.",
+          "What was typed stays, the other side follows. If the total changes, a typed amount stays and its share is worked out again; a typed share stays and its amount is worked out again.",
+          "The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left.",
+          "The grey figure stands in one line only: the empty one with the cursor, otherwise the first empty one. Tab takes it only if the line says what it is for, so tabbing past an empty line never fills it.",
+          "“Put the rest here” adds the remainder to what the line holds. It can be undone for 6 seconds, and Undo takes back only this: what was typed since then stays. All these buttons go away at $0.00 without moving anything.",
+          "Over the total the same place says “Take it off here”, only on lines that hold at least that much.",
+          "A line filled this way keeps the words “Worked out” until somebody types in it, and at $0.00 the page says: “Delivery was worked out, not typed. Check it against the bill.” Otherwise the remainder would hide a mistake in another line.",
+          "Split evenly shares what is left after the typed amounts over all other lines that say what they are for. Typed lines never change. Leftover cents go to the last of them, and it says so: “Level 3, finance takes the extra 1 cent.”",
+          "Split evenly says why when it cannot: no line has a purpose yet, every amount was typed by hand, or nothing is left.",
+          "Percentages that add up to 100 can leave a cent. The page then says that it comes from rounding.",
+          "Save as draft always works and repeats what is open: “Saved as a draft, $86.00 still to place”.",
+          "Post bill can always be pressed. With a remainder it does not post, says how much is not on a line and goes to the line to fill. With too much it goes to the amount typed last. Empty lines are ignored.",
+          "For 500 ms after Enter has led to Post bill it takes no press, so a doubled Enter does not post.",
+          "Remove takes the line away at once, with Undo. For 500 ms after that no Remove works, so a doubled press does not take the next line too.",
+          "A line below zero is allowed, for a discount or a credit on the bill."
+        ],
+        "states": [
+          "No total: the cursor in the total, “Left to place –”, “Type the total first.”",
+          "Partly placed: the remainder in black, grey in the first empty line, a button on each line.",
+          "All placed: a green check mark, $0.00, and which line was worked out.",
+          "Too much: “Over the total”, “$14.00 too much” in red.",
+          "Unreadable amount: shown when the box is left, under its line. It counts as nothing until it is corrected: “$470.00 of $1,240.00 placed, without 1 amount to fix”. Until then no line offers to take the rest.",
+          "Missing purpose or amount: only shown after Post bill.",
+          "Many: the figure stays above the bottom bar while 24 lines scroll.",
+          "Posted: boxes can only be read, the request to check a line goes away, and Back to draft replaces the two buttons."
+        ],
+        "keyboard": [
+          "Enter: from the total to the first line, from purpose to amount, from amount or share to the next line, at $0.00 to Post bill",
+          "Tab or Enter in an empty Amount with a purpose: take the grey remainder",
+          "Up, Down: same column in the next line",
+          "Escape: put back what the box held",
+          "Tab: also reaches “Put the rest here” and Remove on each line"
+        ],
+        "phone": "Each line takes two rows: purpose and Remove, then amount, share and “Put the rest here”. Left to place stays above the two buttons. While the keyboard is open the buttons go away and the figure sits on top of the keys. There is no Tab, so the button does its work.",
+        "a11y": [
+          "Boxes are named with their column and line: “Amount, line 3”.",
+          "Each button is named with its line: “Put the rest here: Delivery”.",
+          "The remainder is read out after a box is left, not on each key.",
+          "Taking the grey figure is read out: “86.00 filled in, nothing left to place”.",
+          "Over the total is said in words, not only in red.",
+          "After “Put the rest here” the focus goes to the amount it filled, or on a touch screen to the remainder, so no keyboard opens."
+        ],
+        "copy": [
+          "“Left to place”, not “Variance”, “Unallocated” or “Out of balance”.",
+          "Write “$14.00 too much”, never “-$14.00”.",
+          "Say in one line beside the total whether tax is in it.",
+          "Name who gets the extra cent."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same lines in two rows each; the remainder rides on top of the keyboard"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The photo of the bill beside the lines, with the remainder under them"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Put 684 on office chairs.” It answers with what is left, and “the rest is delivery” ends it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Not suitable for splitting: show only that a bill still has an amount to place"
+        }
+      ],
+      "alternatives": [
+        "line-items/keyboard-grid",
+        "line-items/add-another-block",
+        "number-fields/typed-money"
+      ],
+      "states": [
+        "default",
+        "start",
+        "even",
+        "too-much",
+        "all-placed",
+        "many"
+      ],
+      "height": 760,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "projects",
+        "commerce"
       ]
     },
     {

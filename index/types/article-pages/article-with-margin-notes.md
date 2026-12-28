@@ -22,14 +22,15 @@ Rebuild it with the product's own components. Not tested yet.
 4. Margin on the right, 60 px away and 268 px wide: numbered notes at 13 px, muted, the number in the accent
 5. In the same margin, without a number: the captions of the chart and the picture, and one small extra picture
 6. Raised numbers in the text. They are buttons
-7. No list of notes at the end. Read next follows the text
+7. Beside each of the six headings a small link button that copies the address of that part. It shows on hover and focus, and always on a touch screen
+8. No list of notes at the end. Read next follows the text
 
 ## Flow
 
 1. Read. At a number, look to the right: the note starts level with that line
 2. Move the pointer to a number, or press it: number and note get the same tint, which helps where notes crowd
 3. Press a note: its number in the text is tinted and gets the focus
-4. Turn the switch off to read without notes: the margin empties, the text does not move, and a press on a number opens the note under its paragraph
+4. Turn the switch off to read without notes: the margin empties, captions and the small picture move into the column, and a press on a number opens the note under its paragraph
 
 ## Behaviour
 
@@ -39,8 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A note that lies outside the window after a press is scrolled into view, just far enough
 - Under 1,020 px, or with the switch off: notes are closed, a press opens one in a grey box under the paragraph, a second press closes it. Several can be open
 - The number never stands alone at the start of a line. It is tied to the word before it
-- The switch is remembered for all articles
+- In a real site, remember the switch for all articles
 - In print all notes stand in small type under their paragraphs
+- A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
 
 ## States
 
@@ -66,6 +68,7 @@ There is no margin. Numbers have a press area of about 42 px. A press opens the 
 - Number: a button named "Note 4", tied to its note, with aria-expanded only where it opens and closes
 - Notes are asides with their number in the name
 - Notes at 13 px keep the full contrast for text
+- Each link button is named after its part: "Copy link to: Other busy days"
 
 ## Wording
 

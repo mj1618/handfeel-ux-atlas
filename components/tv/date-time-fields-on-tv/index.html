@@ -30,6 +30,7 @@
   .dtv button.is-on[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 4px var(--text-muted); }
   .dtv-done { display: grid; gap: 20px; align-content: center; } .dtv-done svg { color: var(--good); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .dtv-done b { font-size: 48px; line-height: 58px; letter-spacing: -.015em; }
+  .dtv .dtv-done button { justify-self: start; transform: none; }
   .dtv [hidden] { display: none; }
 </style>
 
@@ -71,15 +72,18 @@
   };
   /* Dates and times in words. Returns { date, timed, loose, choices, error, left }.
      loose: an hour without am or pm. choices: more than one day fits. left: words that were not used. */
-  const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
-  const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', monthOf = (w) => MO.findIndex((m) => m.toLowerCase().startsWith(w.slice(0, 3)));
+  const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50 };
+  // Whole names or the usual short forms only: "money" is not Monday, "market" is not March
+  const DAY = '(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)';
+  const MON = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)', monthOf = (w) => MO.findIndex((m) => m.toLowerCase().startsWith(w.slice(0, 3)));
   function understand(raw) {
-    let s = ' ' + raw.toLowerCase().replace(/[,!?]|\.(?=\s|$)|o'?clock/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBER[w] || w) + ' ';
+    let s = ' ' + raw.toLowerCase().replace(/[,!?]|\.(?=\s|$)|o'?clock/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBER[w] || w).replace(/\b([2-5]0) ([1-9])\b/g, (_, a, b) => +a + +b) + ' ';
     const take = (re) => { const m = re.exec(s); if (m) s = s.replace(m[0], ' '); return m; };
     const today = midnight(NOW), many = (w) => /^an?$/.test(w) ? 1 : +w;
     let day = null, mins = null, loose = false, half = '', choices = null, m;
     const fail = (error) => ({ error });
     if (take(/\bin half an hour\b/)) return { date: new Date(+NOW + 18e5), timed: true, left: '' };
+    if ((m = take(/\bin (an?|\d+)( and an? half)? ?(?:hours?|hr|h)(?: and (?:(an? half)|(\d+)(?: ?(?:minutes?|mins?|m))?))?\b/))) return { date: new Date(+NOW + many(m[1]) * 36e5 + (m[2] || m[3] ? 18e5 : 0) + (+m[4] || 0) * 6e4), timed: true, left: '' };
     if ((m = take(/\bin (an?|\d+) ?(hours?|hr|h|minutes?|mins?|m)\b/))) return { date: new Date(+NOW + many(m[1]) * (m[2][0] === 'h' ? 36e5 : 6e4)), timed: true, left: '' };
     if (take(/\btonight\b|\bthis evening\b/)) { day = today; half = 'pm'; }
     if (take(/\bthis afternoon\b/)) { day = today; half = 'pm'; }
@@ -95,17 +99,18 @@
     } else if ((m = take(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))) { day = make(+m[3], m[2] - 1, +m[1]); if (day.error) return day; }
     else if ((m = take(new RegExp('\\b(\\d{1,2}) (?:of )?' + MON + '(?: (\\d{4}))?(?=\\s)')))) { day = make(+m[1], monthOf(m[2]), m[3] && +m[3]); if (day.error) return day; }
     else if ((m = take(new RegExp('\\b' + MON + ' (\\d{1,2})(?=\\s)')))) { day = make(+m[2], monthOf(m[1])); if (day.error) return day; }
-    else if ((m = take(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?=\s)/))) {
-      const a = make(+m[1], m[2] - 1, m[3] && +m[3]), b = make(+m[2], m[1] - 1, m[3] && +m[3]);
+    else if ((m = take(/\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d\d)(?=\s)/))) { day = make(+m[1], m[2] - 1, fullYear(m[3])); if (day.error) return day; }
+    else if ((m = take(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d\d))?(?=\s)/))) {
+      const y = m[3] && fullYear(m[3]), a = make(+m[1], m[2] - 1, y), b = make(+m[2], m[1] - 1, y);
       if (a.error && b.error) return a;
       if (!a.error && !b.error && +a !== +b) choices = [a, b].sort((x, y) => x - y);
       day = a.error ? b : a;
-    } else if ((m = take(/\b(next )?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/))) {
+    } else if ((m = take(new RegExp('\\b(next )?' + DAY + '\\b')))) {
       const w = WD.findIndex((x) => x.toLowerCase().startsWith(m[2]));
       day = addDays(today, (w - today.getDay() + 7) % 7 || 7);
       if (m[1]) choices = [day, addDays(day, 7)];
     }
-    if (day && !choices && (m = take(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/)) && !WD[day.getDay()].toLowerCase().startsWith(m[1])) return fail(day.getDate() + ' ' + MO[day.getMonth()] + ' is a ' + WD[day.getDay()] + '.');
+    if (day && !choices && (m = take(new RegExp('\\b' + DAY + '\\b'))) && !WD[day.getDay()].toLowerCase().startsWith(m[1])) return fail(day.getDate() + ' ' + MO[day.getMonth()] + ' is a ' + WD[day.getDay()] + '.');
     if (take(/\bnoon\b|\bmidday\b/)) mins = 720;
     else if (take(/\bmidnight\b/)) mins = 0;
     else {
@@ -127,14 +132,17 @@
     if (day === null && mins === null) return { left, error: 'That does not read as a date.' };
     const on = (d, min) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min || 0);
     let date = on(day || today, mins);
+    if (day === null && loose && date <= NOW && mins < 720) date = on(today, mins + 720); // "at five", said after lunch, is this afternoon
     if (day === null && date <= NOW) date = on(addDays(today, 1), mins);
     return { date, timed: mins !== null, loose, dayGiven: day !== null, choices: choices && choices.map((d) => on(d, mins)), left };
   }
+  const fullYear = (y) => +y < 100 ? 2000 + +y : +y;
   function make(d, mo, y) {
     if (mo < 0 || mo > 11) return { error: 'There is no month ' + (mo + 1) + '.' };
-    const at = (yy) => new Date(yy, mo, d), last = new Date(y || NOW.getFullYear(), mo + 1, 0).getDate();
+    const last = new Date(y || 2028, mo + 1, 0).getDate(); // 2028 is a leap year
     if (d < 1 || d > last) return { error: MO[mo] + ' has ' + last + ' days.' };
-    return y ? at(y) : at(NOW.getFullYear()) < midnight(NOW) ? at(NOW.getFullYear() + 1) : at(NOW.getFullYear());
+    if (y) return new Date(y, mo, d);
+    for (let yy = NOW.getFullYear(); ; yy++) { const at = new Date(yy, mo, d); if (at.getMonth() === mo && at >= midnight(NOW)) return at; } // the next one; 29 February can be years away
   }
   const $ = (id) => document.getElementById('dtv-' + id), els = [...$('cols').children];
   const s = { day: 1, min: 600 }, STEP = 5, DAYS = 90;
@@ -143,10 +151,11 @@
     { count: DAYS, now: () => s.day, set: (i) => { s.day = Math.min(DAYS - 1, Math.max(0, i)); }, text: (i) => i < 0 || i >= DAYS ? '' : nearDay(addDays(NOW, i)) || shortDay(addDays(NOW, i)), say: (i) => longDay(addDays(NOW, i)) },
     // Past 11 the clock turns to pm by itself, as a clock does
     { count: 24, now: () => Math.floor(s.min / 60), set: (i) => { s.min = wrap(i, 24) * 60 + s.min % 60; }, text: (i) => String(wrap(i, 12) || 12), say: (i) => (i % 12 || 12) + (i < 12 ? ' am' : ' pm') },
-    { count: 60 / STEP, now: () => s.min % 60 / STEP, set: (i) => { s.min += wrap(i, 60 / STEP) * STEP - s.min % 60; }, text: (i) => two(wrap(i, 60 / STEP) * STEP) },
+    { count: 60 / STEP, now: () => s.min % 60 / STEP, set: (i) => { s.min += +COLS[2].text(i) - s.min % 60; }, // 5 minutes a step; a typed or spoken minute is kept as it is, and the next step goes to a full five
+      text: (i) => { const n = s.min % 60 / STEP; return two(Math.round(wrap(i > n ? Math.floor(i + 1e-6) : i < n ? Math.ceil(i - 1e-6) : i, 60 / STEP) * STEP)); } },
     { count: 2, now: () => +(s.min >= 720), set: (i) => { s.min = s.min % 720 + Math.min(1, Math.max(0, i)) * 720; }, text: (i) => ['am', 'pm'][i] || '' },
   ];
-  let on = 1, typed = '', typedAt = 0; // 0 to 3 are the columns, 4 is the button
+  let on = 1, typed = '', typedAt = 0, savedAt = 0; // 0 to 3 are the columns, 4 is the button
   const when = () => { const d = addDays(midnight(NOW), s.day); d.setMinutes(s.min); return d; };
 
   function draw() {
@@ -165,20 +174,21 @@
   function save() {
     if (when() <= NOW) return hf.announce('That time has passed');
     $('b').textContent = `${nearDay(when()) || longDay(when())}, ${clock(when())}`; $('h').textContent = 'Call scheduled';
-    $('pick').hidden = true; $('done').hidden = false; $('undo').focus(); hf.announce('Call scheduled, ' + $('b').textContent);
+    $('pick').hidden = true; $('done').hidden = false; savedAt = performance.now(); $('undo').focus(); hf.announce('Call scheduled, ' + $('b').textContent);
   }
   function back() { $('h').textContent = 'When should the call start?'; $('pick').hidden = false; $('done').hidden = true; go(1); }
-  $('go').onclick = save; $('undo').onclick = back;
+  $('go').onclick = save; $('undo').onclick = () => { if (performance.now() - savedAt > 500) back(); }; // a second OK in a row is not a wish to change the time
   els.forEach((el, k) => {
     el.addEventListener('focus', () => { if (on !== k) go(k, false); });
-    el.addEventListener('click', (e) => { const row = Math.floor((e.clientY - el.getBoundingClientRect().top) / 84) - 2; if (on === k) COLS[k].set(COLS[k].now() + row); go(k); });
+    let open = false; el.addEventListener('pointerdown', () => { open = on === k; }); // a closed column shows no neighbours, so a click only opens it
+    el.addEventListener('click', (e) => { const row = Math.floor((e.clientY - el.getBoundingClientRect().top) / 84) - 2; if (open) COLS[k].set(COLS[k].now() + row); go(k); });
     let sum = 0; el.addEventListener('wheel', (e) => { e.preventDefault(); sum += e.deltaY / 60; const n = Math.trunc(sum); if (n) { sum -= n; COLS[k].set(COLS[k].now() + n); draw(); } }, { passive: false });
   });
   $('go').addEventListener('focus', () => { if (on !== 4) go(4, false); });
 
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return;
-    if (!$('done').hidden) { if (e.key === 'Enter' && document.activeElement !== $('undo') || e.key === 'Escape') { e.preventDefault(); back(); } return; }
+    if (!$('done').hidden) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); if (e.key === 'Escape') back(); else if (!e.repeat) $('undo').click(); } return; }
     const v = { ArrowUp: -1, ArrowDown: 1 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (v && on < 4) { e.preventDefault(); COLS[on].set(COLS[on].now() + v); go(on); }
     else if (v === -1) { e.preventDefault(); go(3); }
@@ -190,16 +200,16 @@
       const now = performance.now(); typed = (now - typedAt < 1500 ? typed : '') + e.key; typedAt = now;
       const n = +typed;
       if (on === 1) { if (n > 23) typed = e.key; const h = +typed; s.min = (h > 12 || h === 0 ? h : h % 12 + (s.min >= 720 ? 12 : 0)) * 60 + s.min % 60; if (typed.length === 2 || +typed > 2) { draw(); return go(2); } }
-      else { s.min += Math.min(55, Math.round((typed.length === 1 ? n * 10 : n) / STEP) * STEP) % 60 - s.min % 60; if (typed.length === 2) { draw(); return go(3); } }
+      else { s.min += Math.min(59, typed.length === 1 ? n > 5 ? n : n * 10 : n) - s.min % 60; if (typed.length === 2 || n > 5) { draw(); return go(3); } }
       const keep = typed; draw(); typed = keep;
     }
   });
   hf.on('voice', (text) => {
     if (!$('done').hidden) return;
     const r = understand(text);
-    if (r.error) return hf.announce('I did not get a time.');
+    if (r.error || dayGap(r.date) < 0) { const no = r.error ? 'I did not get a time. Try: Friday at half past two' : longDay(r.date) + ' has passed'; $('read').textContent = no; $('read').classList.add('is-bad'); return hf.announce(no); }
     if (r.dayGiven) s.day = Math.min(DAYS - 1, dayGap(r.date));
-    if (r.timed) { let m = r.date.getHours() * 60 + Math.round(r.date.getMinutes() / STEP) * STEP; if (r.loose && m < 420) m += 720; s.min = m % 1440; if (!r.dayGiven) s.day = dayGap(r.date); }
+    if (r.timed) { let m = r.date.getHours() * 60 + r.date.getMinutes(); if (r.loose && m < 420) m += 720; s.min = m % 1440; if (!r.dayGiven) s.day = dayGap(r.date); }
     go(4);
   });
   draw();

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was this helpful</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1040px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-items: start; }
+  main.is-one { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  .col { display: grid; gap: 32px; min-width: 0; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .is-one .cell { border: 0; padding: 0; } .is-one .cell > h2 { display: none; }
+  .text h3 { margin: 0 0 6px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .text p { margin: 0 0 16px; }
+  .ask { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; }
+  .ask__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; } .ask__row > p { margin: 0; flex: 1 1 150px; font-weight: var(--fw-medium); }
+  .pair { display: flex; gap: 8px; }
+  .pair .ui-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); color: var(--text); }
+  .why { display: grid; gap: 14px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); } .why[hidden] { display: none; }
+  .why .ui-choices { gap: 0; } .why .ui-choices > legend { margin-bottom: 4px; } .why .ui-choice { padding-block: 6px; } .why .ui-textarea { min-height: 64px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .after { margin: 4px 0 0; }
+  .answer { display: grid; gap: 8px; } .answer .ui-bubble { max-width: none; justify-self: stretch; }
+  .small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 36px; } .small p { margin: 0 0 0 6px; }
+  .small .ui-btn[aria-pressed="true"] .ui-icon { fill: color-mix(in oklab, var(--accent) 30%, transparent); color: var(--accent); }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; } main, .col { gap: 24px; } }
+  @media (max-width: 640px) { .pair { flex: 1 1 100%; } .pair .ui-btn { flex: 1; min-height: 44px; } .why .ui-choice { padding-block: 11px; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main id="main"></main>
+<!-- handfeel:component:end -->
+<script>
+  let main = document.getElementById('main'), TEXT = '<div class="text"><h3>How long does a refund take?</h3><p>We refund your card within 5 working days after the chair is back in our warehouse. You get an email on the same day.</p></div>';
+  const REASONS = ['It does not answer my question', 'It is hard to follow', 'It is wrong or out of date', 'I do not like the policy'];
+
+  function ask(id, caption, start = {}) {
+    const el = document.createElement('section'); el.className = 'cell';
+    el.innerHTML = `<h2>${caption}</h2>${start.bare ? '' : TEXT}<div class="ask">
+      <div class="ask__row"><p id="${id}-q">Was this helpful?</p><div class="pair" role="group" aria-labelledby="${id}-q"><button class="ui-btn" aria-pressed="false" data-v="yes"><i data-ui-icon="thumb-up"></i>Yes</button><button class="ui-btn" aria-pressed="false" data-v="no" aria-controls="${id}-why" aria-expanded="false"><i data-ui-icon="thumb-down"></i>No</button></div></div>
+      <p class="after ui-small ui-muted" role="status"></p>
+      <form class="why" id="${id}-why" hidden><fieldset class="ui-choices"><legend>What was the problem?</legend>${REASONS.map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${r}"><span>${r}</span></label>`).join('')}</fieldset>
+        <div class="ui-field"><label class="ui-label" for="${id}-t">What were you looking for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${id}-t" maxlength="300"></textarea></div>
+        <div class="foot"><button class="ui-btn ui-btn--primary">Send</button><a class="ui-btn ui-btn--ghost" href="#support">Contact support</a></div></form></div>`;
+    main.append(el);
+    const $ = (s) => el.querySelector(s), after = $('.after'), why = $('.why'), no = $('[data-v=no]'), yes = $('[data-v=yes]');
+    /* The answer counts at the first press. Pressing the same button again takes it back. */
+    const vote = (v) => {
+      yes.setAttribute('aria-pressed', v === 'yes'); no.setAttribute('aria-pressed', v === 'no'); no.setAttribute('aria-expanded', v === 'no'); why.hidden = v !== 'no';
+      after.textContent = v === 'yes' ? 'Thank you. Your answer is counted.' : v === 'no' ? 'Your answer is counted.' : ''; after.hidden = !v;
+    };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) vote(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.v); if (e.target.closest('[href="#support"]')) { e.preventDefault(); ui.toast('Opens the contact form with this page’s name filled in'); } });
+    const send = () => { why.hidden = true; no.setAttribute('aria-expanded', false); after.innerHTML = 'Thank you. This goes to the people who write these pages. <a class="ui-link" href="#support">Contact support</a> if you still need an answer.'; };
+    why.addEventListener('submit', (e) => { e.preventDefault(); send(); no.focus(); });
+    vote(start.vote || ''); if (start.reason) $(`[value="${start.reason}"]`).checked = true; if (start.sent) send();
+  }
+
+  function small() {
+    const el = document.createElement('section'); el.className = 'cell';
+    el.innerHTML = `<h2>Small, under a chat answer</h2><div class="answer"><div class="ui-bubble">Your refund of $349.00 was sent to your card on 22 December. It can take your bank up to 3 days to show it.</div>
+      <div class="small" role="group" aria-label="Rate this answer"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-pressed="false" data-v="yes" data-ui-tip="Helpful"><i data-ui-icon="thumb-up sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-pressed="false" data-v="no" data-ui-tip="Not helpful"><i data-ui-icon="thumb-down sm"></i></button><p class="ui-small ui-muted" role="status"></p></div>
+      <div class="ui-popover" id="tell" popover aria-label="What was the problem?"><div class="ui-stack ui-stack--sm"><b>What was the problem?</b>${['Wrong', 'Does not answer my question', 'Too long'].map((r) => `<button class="ui-btn" data-r>${r}</button>`).join('')}</div></div></div>`;
+    main.append(el);
+    const [up, down] = el.querySelectorAll('[data-v]'), note = el.querySelector('.small p'), pop = el.querySelector('.ui-popover');
+    const vote = (v) => { up.setAttribute('aria-pressed', v === up); down.setAttribute('aria-pressed', v === down); note.textContent = v ? 'Counted' : ''; };
+    up.onclick = () => vote(up.getAttribute('aria-pressed') === 'true' ? null : up);
+    down.onclick = () => { const on = down.getAttribute('aria-pressed') !== 'true'; vote(on ? down : null); if (on) ui.show(pop, down); };
+    pop.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { ui.hide(pop); note.textContent = `Counted: ${b.textContent.toLowerCase()}`; down.focus(); } });
+  }
+
+  const s = ui.state;
+  if (s === 'default') { 
+    /* Two columns, each with its own height */
+    const [left, right] = [0, 1].map(() => { const c = document.createElement('div'); c.className = 'col'; main.append(c); return c; });
+    main = left; ask('a', 'Under a help article'); ask('c', 'After Yes: nothing more to do', { vote: 'yes', bare: true }); small();
+    main = right; ask('b', 'After No: one question about why', { vote: 'no', bare: true });
+  }
+  else { main.className = 'is-one'; ask('a', '', { yes: { vote: 'yes' }, 'no-reason': { vote: 'no', reason: REASONS[2] }, thanks: { vote: 'no', reason: REASONS[2], sent: true } }[s]); }
+</script>
+</body>
+</html>

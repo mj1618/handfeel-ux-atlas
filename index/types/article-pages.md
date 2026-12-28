@@ -4,28 +4,28 @@
 Let someone read an article, or find one part of it, without distraction.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes.
+6 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people come to read one piece and leave: news, opinion, a story, a company blog: **Single-column article** (`single-column-article`). It is the calmest page, it is the same on a phone, and nothing has to be kept up to date beside the text. Start here and only leave it for a reason.
-- If the piece is over about 1,500 words with four or more headings, and people come for one part or come back to it: **Article with sticky table of contents** (`article-with-sticky-contents`). The list shows what is inside before anybody reads, and any part is one press away from anywhere. Search visitors land in the middle and still know where they are.
-- If your pieces belong together in a series or a subject, and a second page read is worth something to you: **Article with sidebar** (`article-with-sidebar`). What to read next stands beside the text all the way and not only after the end. Keep it to things about this subject, or people learn not to look there.
+- If the piece is over about 1,500 words with four or more headings, and people come for one part or come back to it: **Article with sticky table of contents** (`article-with-sticky-contents`). The list shows what is inside before anybody reads, and any part is one press away from anywhere. In the test the advice was one press here and more than three screens of scrolling in a single column.
+- If your pieces belong together in a series or a subject, and a second page read is worth something to you: **Article with sidebar** (`article-with-sidebar`). What to read next stands beside the text all the way and not only after the end. Keep it to things about this subject, and expect some people to press a title there when the answer is in the text.
 - If something is happening now and the facts will be different in an hour: **Live updates page (live blog)** (`live-updates-page`). Each entry can be published in a minute, the state of things stays on top, and nobody has to find out what changed in a rewritten text. Write a normal article once it is over.
-- If the point is a change over time or a place, and you can draw it: **Full-width visual story (scrollytelling)** (`full-width-visual-story`). One picture that changes with the text shows cause and effect better than six pictures between paragraphs. It costs days for each story, so save it for a few a year.
+- If the point is a change over time or a place, and you can draw it: **Full-width visual story (scrollytelling)** (`full-width-visual-story`). One picture that changes with the text shows cause and effect better than six pictures between paragraphs. It costs days for each story and is half as long again to scroll, so save it for a few a year.
 - If readers check sources, or the asides are half the pleasure: essays, law, research, annotated guides: **Article with margin notes (sidenotes)** (`article-with-margin-notes`). A note is read with one move of the eye and the place in the text is never lost. With fewer than about four notes, put them at the end of a single column.
 
 ## Compare
 
-| Option | Best length | Finding one part | Keeps people reading | Next article | On a phone | Work per article |
-|---|---|---|---|---|---|---|
-| Single-column article | 200 to 1,500 words | Scroll or search | Best, nothing beside the text | After the end | Same page | Text and one picture |
-| Article with sticky table of contents | 1,500 words and up | One press, from anywhere | Good, one quiet list | After the end | List on top, then sticky line | Clear headings, nothing else |
-| Article with sidebar | 500 to 2,000 words | Scroll or search | Weakest, links always in view | Beside every paragraph | Sidebar moves below the text | Related articles to keep up |
-| Full-width visual story (scrollytelling) | 5 to 8 steps, plus text | Numbered steps, then scroll | Strong, but slow to skim | After the end | Picture on top, text below | Days of drawing and testing |
-| Live updates page (live blog) | 10 to 100 short entries | By time or key moment | Made for dipping in | The full article, later | Facts stay on top | Someone on duty throughout |
-| Article with margin notes (sidenotes) | 1,000 words and up | Scroll or search | Very good, asides stay aside | After the end | Notes open under the paragraph | Short notes to write |
+| Option | Best length | Finding one part | Beside or over the text | Checking a note | Next article | On a phone | Work per article |
+|---|---|---|---|---|---|---|---|
+| Single-column article | 200 to 1,500 words | Scroll or search | Nothing | Press down, press back | After the end | Same page | Text and one picture |
+| Article with sticky table of contents | 1,500 words and up | One press, from anywhere | One quiet list | Press down, press back | After the end | List on top, then sticky line | Clear headings, nothing else |
+| Article with sidebar | 500 to 2,000 words | Scroll or search | Four blocks of links | Press down, press back | Beside every paragraph | Sidebar moves below the text | Related articles to keep up |
+| Full-width visual story (scrollytelling) | 5 to 8 steps, plus text | Skip link, then scroll | The picture carries the text | Press down, press back | After the end | Picture on top, text below | Days of drawing and testing |
+| Live updates page (live blog) | 10 to 100 short entries | By time or key moment | Facts, summary, filters | Hunt for the right entry | The full article, later | Facts stay on top | Someone on duty throughout |
+| Article with margin notes (sidenotes) | 1,000 words and up | Scroll or search | Notes, level with their lines | No press, look right | After the end | Notes open under the paragraph | Short notes to write |
 
 ## Options
 
@@ -61,6 +61,8 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 
 ## Pitfalls
 
+- Jumps inside the page that leave no trace in the history. After a note or a part, Back has to return to the line, not leave the article.
+- A Copy link on one part or one update that copies the address of the whole page.
 - Pictures and tables without a kept size: the text jumps while somebody reads. Set width and height, always.
 - Lines of 100 characters because the window is wide. Limit the text column, not the page.
 - A sign-up window over the text after ten seconds. Put the offer in the column or after the end.

@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings
 - Avoid when: Short news, or a story whose headings would give away the end
-- Gains: An overview before the first word is read; Any part is one press away, from anywhere; Always clear how much is left; Each part has an address to send to somebody
+- Gains: An overview before the first word is read; Any part is one press away, from anywhere; Always clear how much is left; A link to one part is two presses, without scrolling to look for it
 - Costs: Takes a column of 230 px and moves the text off the middle; On a phone the list is a line that some never open; Needs honest headings. Vague ones make it useless
 - Seen in: Wikipedia, Investopedia, GitHub Docs
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sticky-contents.html (add `?state=scrolled`, `?state=short`)
@@ -21,7 +21,8 @@ Rebuild it with the product's own components. Not tested yet.
 3. A 2 px mark in the accent on that line beside the current part, whose name is bold
 4. "Back to the top" under the list, from the second part on
 5. Article column, 72 px further right: the same title, picture, text and notes as the single column, never wider than 660 px
-6. Read next below both columns
+6. Beside each of the six headings a small link button that copies the address of that part. It shows on hover and focus, and always on a touch screen
+7. Read next below both columns
 
 ## Flow
 
@@ -32,14 +33,15 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The list is made from the h2 headings of the piece. Third-level headings appear only under the current part, and only if there are more than ten
+- The list is made from the h2 headings of the piece, here six. With more than ten, show third-level headings only under the current part
 - Being read is the last heading above a line a quarter down the window. Before the first heading nothing is marked. In the notes the last part stays marked
 - After a press the pressed line stays marked until the person scrolls, so the mark does not run through the parts on the way
 - Targets within two windows glide, others are jumped to. With reduced motion everything jumps
-- A press adds an entry to the history, so Back returns. Scrolling does not touch it
+- A press adds an entry to the history, so Back returns, and the mark goes back with it. Scrolling does not touch the history
 - The list stays 32 px from the top. If it is taller than the window it scrolls by itself
 - Fewer than three headings: no list, and the text moves to the middle
 - Under 960 px the column narrows to 200 px. Under 860 px it goes
+- A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
 
 ## States
 
@@ -64,6 +66,8 @@ The column goes. Under the title, before the picture, stands the full list, "In 
 - aria-current on the marked line. Scrolling does not announce it
 - Headings take the focus by script and are never covered by the sticky line
 - The mark is shape and weight as well as colour
+- Each link button is named after its part: "Copy link to: Other busy days"
+- The sticky line on a phone is read as "In this article: Plan your own sale day, 4 of 6"
 
 ## Wording
 

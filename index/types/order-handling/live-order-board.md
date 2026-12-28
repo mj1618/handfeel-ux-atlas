@@ -17,10 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Head line: how many still have to be packed for the next van, the time, Pause updates
-2. Four columns with counts: To pack, Being packed, Ready for the van, At the counter
+2. Four columns with counts: To pack, Being packed, For the van, At the counter
 3. Tickets: deadline and time left, customer, each item with its number, message, order number, one button
 4. While somebody packs: their name and for how many minutes
-5. One button over the Ready column: "The van took all 4"
+5. One button over the third column: "The van took all 4"
 
 ## Flow
 
@@ -66,7 +66,7 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 
 ## Wording
 
-- Columns say where the parcel is: "Ready for the van"
+- Columns say where the parcel is: "For the van"
 - Buttons are the next fact: "Start", "Packed", "Handed over"
 - Offline is exact: "Not connected since 11:12 am"
 

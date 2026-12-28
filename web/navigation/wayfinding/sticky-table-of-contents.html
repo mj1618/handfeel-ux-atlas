@@ -190,9 +190,9 @@ let queued; addEventListener('scroll', () => { queued ||= requestAnimationFrame(
 addEventListener('resize', () => follow());
 /* Pressing the line you are already on goes back to its heading too. */
 document.addEventListener('click', (e) => { const a = e.target.closest('.toc a, .partlist a'); if (!a) return; e.preventDefault(); const same = a.hash === location.hash; if ($('#parts').open) ui.close('parts'); if (!same) leave(a.hash); setTimeout(() => jump(here(), true)); });
-/* The browser's Back returns to the exact scroll place before the press, not only to the heading above it. */
+/* The browser's Back returns to the exact scroll place before the press, with the line marked that was marked then. */
 const leave = (hash) => { history.replaceState({ y: scrollY }, '', location.hash || '#'); history.pushState(null, '', hash || '#'); };
-addEventListener('popstate', (e) => { const y = e.state?.y; jump(here(), true, y != null); if (y != null) { held = false; scrollTo({ top: y, behavior: 'instant' }); } });
+addEventListener('popstate', (e) => { const y = e.state?.y; jump(here(), true, y != null); if (y != null) scrollTo({ top: y, behavior: 'instant' }); });
 document.addEventListener('ui:open', (e) => { if (e.target.id === 'parts') $('#parts [aria-current]')?.scrollIntoView({ block: 'center' }); });
 start();
 </script>

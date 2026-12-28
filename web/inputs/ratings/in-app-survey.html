@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-app survey card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { padding-bottom: 260px; } h1 { margin: 0; }
+  .orders td, .orders th { white-space: nowrap; } .find { max-width: 280px; }
+  /* Fixed to the corner: nothing on the page moves when it comes or goes */
+  .survey { position: fixed; right: 24px; bottom: 24px; z-index: 5; width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); display: grid; gap: 12px; animation: up var(--dur-3) var(--ease-out); }
+  .survey[hidden] { display: none; } @keyframes up { from { transform: translateY(16px); opacity: 0; } }
+  .survey__head { display: flex; align-items: flex-start; gap: 8px; } .survey__head > h2 { flex: 1; margin: 4px 0 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .survey__head > .ui-btn { flex: none; margin: -4px -6px 0 0; }
+  .survey p { margin: 0; }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .five button { height: 44px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .five button:hover { border-color: var(--text-muted); background: var(--wash-1); }
+  .five button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .ends { display: flex; justify-content: space-between; gap: 12px; } .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .survey .ui-textarea { min-height: 72px; } .survey form { display: grid; gap: 12px; } .ok { display: flex; align-items: center; gap: 6px; } .ok .ui-icon { color: var(--good); }
+  @media (max-width: 860px) { .ui-page { padding-bottom: 300px; } }
+  @media (max-width: 640px) { .survey { right: 0; bottom: 0; width: 100%; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom)); } .foot .ui-btn--primary { flex: 1; } .find { max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x">Harrow Office</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Shop</a><a class="ui-tab" href="#x" aria-current="page">Orders</a><a class="ui-tab" href="#x">Invoices</a></nav><div class="ui-navbar__end"><button class="ui-btn" data-give>Give feedback</button></div></header>
+<div class="ui-topbar"><span class="ui-truncate" style="flex:1">Harrow Office</span><button class="ui-btn ui-btn--ghost" data-give>Give feedback</button></div>
+<main class="ui-page"><h1 class="ui-title">Orders</h1>
+  <div class="ui-field find"><label class="ui-label" for="find">Find an order</label><input class="ui-input" id="find" type="search" autocomplete="off"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow orders"><thead><tr><th>Order</th><th>Placed</th><th class="is-num">Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<section class="survey" id="survey" aria-labelledby="survey-q" hidden></section>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.getElementById(s), box = $('survey');
+  const ORDERS = [['Ergonomic office chair', '#4182', '16 Dec', 349], ['Printer paper, 10 boxes', '#4139', '2 Dec', 84.5], ['Whiteboard, 120 by 90 cm', '#4077', '18 Nov', 129], ['Printer paper, 10 boxes', '#4031', '4 Nov', 84.5], ['Desk lamp, black, 6 pieces', '#3988', '21 Oct', 234], ['Printer paper, 10 boxes', '#3920', '5 Oct', 84.5]];
+  const draw = () => { const hit = ORDERS.filter((o) => ui.matches(o.join(' '), $('find').value)); $('rows').innerHTML = hit.map(([t, id, d, m]) => `<tr><td data-m="title"><span class="ui-two"><span>${t}</span><small>${id}</small></span></td><td data-m="meta">${d}</td><td class="is-num" data-m="meta-end">${ui.money(m)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm" data-again="${t}" aria-label="Reorder ${t}, ${id}">Reorder</button></td></tr>`).join('') || '<tr><td colspan="4" data-m="title">No order fits these words.</td></tr>'; };
+  $('find').addEventListener('input', () => { typed = Date.now(); draw(); });
+  let typed = 0, asked = false, score = 0, words = '', timer = 0;
+
+  const head = (q) => `<div class="survey__head"><h2 id="survey-q" tabindex="-1">${q}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close"><i data-ui-icon="x"></i></button></div>`;
+  const NAMES = ['', 'very hard', 'hard', 'neither hard nor easy', 'easy', 'very easy'];
+  const five = () => `<div><div class="five" role="group" aria-label="1 is very hard, 5 is very easy">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === score}" aria-label="${n}, ${NAMES[n]}">${n}</button>`).join('')}</div><p class="ends ui-small ui-muted" style="margin-top:4px"><span>Very hard</span><span>Very easy</span></p></div>`;
+  /* It comes without taking the focus, so nobody types into it by accident */
+  function ask() { asked = true; score = 0; words = ''; box.innerHTML = head('How easy was it to reorder?') + five(); box.hidden = false; ui.say('A question at the end of the page: how easy was it to reorder?'); }
+  function why(focus) {
+    box.innerHTML = head('How easy was it to reorder?') + five() + `<form><p class="ok ui-small"><i data-ui-icon="check sm"></i><span>${score} out of 5 saved</span></p><div class="ui-field"><label class="ui-label" for="t"><span data-why></span> <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="t" maxlength="300"></textarea></div><div class="foot"><button class="ui-btn ui-btn--primary">Send comment</button><button class="ui-btn ui-btn--ghost" type="button" data-shut>No comment</button></div></form>`;
+    $('t').value = words; label(); $('t').addEventListener('input', (e) => { words = e.target.value; });
+    box.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); if (!words.trim()) { $('t').focus(); return; } thanks(); });
+    if (focus) box.querySelector(`[data-n="${score}"]`).focus({ preventScroll: true });
+  }
+  const label = () => { box.querySelector('[data-why]').textContent = score <= 3 ? 'What made it hard?' : 'What worked well?'; box.querySelector('.ok span').textContent = `${score} out of 5 saved`; };
+  function thanks() { box.innerHTML = head('Thank you') + '<p>The team that looks after ordering reads every comment.</p>'; $('survey-q').focus({ preventScroll: true }); clearTimeout(timer); const leave = () => { if (box.matches(':hover')) timer = setTimeout(leave, 1000); else shut(); }; timer = setTimeout(leave, 6000); }
+  function shut() { const inside = box.contains(document.activeElement); clearTimeout(timer); box.hidden = true; if (inside) (last?.isConnected ? last : document.querySelector('[data-again]'))?.focus({ preventScroll: true }); }
+  let last = null;
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { score = +b.dataset.n; if ($('t')?.isConnected && box.contains($('t'))) { box.querySelectorAll('[data-n]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.n === score)); label(); } else why(true); ui.say(`${score} out of 5 saved`); }
+    else if ('shut' in b.dataset) shut();
+  });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+
+  /* It waits for the end of a task, then for the hands to rest. Never twice. */
+  const soon = () => { if (asked) return; const wait = () => { if (Date.now() - typed < 2000 || document.querySelector('dialog[open]')) return setTimeout(wait, 500); if (!asked) ask(); }; setTimeout(wait, 1500); };
+  document.addEventListener('click', (e) => {
+    const again = e.target.closest('[data-again]');
+    if (again) { last = again; ui.toast(`${again.dataset.again} is in your basket`, { action: 'Undo', onAction() {} }); soon(); }
+    const give = e.target.closest('[data-give]'); if (give) { last = give; ask(); $('survey-q').focus({ preventScroll: true }); }
+    if (e.target.closest('a[href="#x"]')) e.preventDefault();
+  });
+  draw();
+  const s = ui.state;
+  if (s === 'default') ask(); if (s === 'score-given') { ask(); score = 2; why(); } if (s === 'sent') { asked = true; thanks(); clearTimeout(timer); document.activeElement.blur(); }
+</script>
+</body>
+</html>

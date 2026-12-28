@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Explaining a change or a place: reports, travel, science, brand stories, a few times a year
 - Avoid when: People want a quick answer, or nobody has time to draw and to test it on slow phones
 - Gains: Shows cause and effect in one place, so nobody has to compare six pictures; People remember it and send it on; Each step says one thing
-- Costs: Days of work for each story; Slow to skim, and searching inside it is odd; Needs a second form without motion, which has to be kept as good; Big pictures and animation are heavy for old phones
+- Costs: Days of work for each story; Slow to skim: 11 windows long where the plain column is 7. It needs a way past the pictures; Needs a second form without motion, which has to be kept as good; Big pictures and animation are heavy for old phones
 - Seen in: The Pudding, NRK, Newspaper graphics desks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/full-width-visual-story.html (add `?state=step`, `?state=reduced-motion`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/full-width-visual-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/full-width-visual-story-phone.jpg)
@@ -18,12 +18,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Opening that fills the first screen: title, standfirst and author on a plain ground, the picture below them. Text never lies on a busy part
 2. Two paragraphs in a normal column, so that people know what they are about to see
-3. A button: "Show as still pictures"
+3. Two quiet controls before the stage: "Show as still pictures" and "Skip to the figures"
 4. The stage: one picture that fills the window and stays while five steps pass
 5. Each step: a card of 372 px on the left with time, heading and at most 60 words, on a solid ground
 6. Top right on the stage: the time of the step, the one figure that changes ("3,900 packed"), and the numbers 1 to 5 as buttons
 7. Labels inside the picture, only those the step talks about, always 14 px on a solid ground, however far the camera goes in
-8. After the stage a normal article: figures and table, the remaining parts, notes, Read next
+8. Beside each heading after the pictures a small link button that copies the address of that part. It shows on hover and focus, and always on a touch screen
+9. After the stage a normal article: figures and table, the remaining parts, notes, Read next
 
 ## Flow
 
@@ -32,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Scroll on: card 2 comes, the camera moves to the belt, a red label says "Belt stopped", boxes pile up in front of it
 4. Three more steps: the pile grows, the truck is only partly full beside a dashed frame of the plan, the truck leaves in the evening
 5. The stage lets go and the text goes on in one column
-6. Or press 4 to go straight to step 4
+6. Or press 4 to go straight to step 4, or "Skip to the figures" to pass all five
 
 ## Behaviour
 
@@ -42,20 +43,24 @@ Rebuild it with the product's own components. Not tested yet.
 - Five to eight steps. Each card stands about one window apart
 - Everything in the picture is also in the card. Whoever sees only the text misses nothing
 - Still pictures: with reduced motion set, in print, or by the button. Each step then has its own picture in its final state above its text, in a normal column. The button says "Show as a moving picture" and goes back
-- The choice between moving and still is kept for the next story
+- In a real site, keep the choice between moving and still for the next story
 - The picture is drawn from shapes, so it is light and follows light and dark. Photographs need their size kept and the next one loaded one step ahead
+- A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
+- A press on a note or a part adds an entry to the history, so Back returns to the same line
+- Where the window is too narrow for two labels side by side, one of them moves up a row. Labels never cover each other
+- On a dark theme ground, roofs and wheels are dimmed, so that no part of the picture is brighter than the text
 
 ## States
 
 - Opening: calm picture, nothing moves
-- Step 1 to 5: picture, labels, time and number agree
+- Step 1 to 5: picture, labels, time and number agree once the 1.1 seconds are over
 - Still pictures: five pictures in a column, no stage
 - Pictures not loaded: cards on a plain ground, in order, still readable
 
 ## Keyboard
 
 - Space, Page Down, arrows: scroll as everywhere
-- Tab: the button for still pictures, the numbers 1 to 5, then the links in the cards
+- Tab: the button for still pictures, "Skip to the figures", the numbers 1 to 5, then the links in the cards
 - Enter on a number: goes to that step and puts the focus on its heading
 
 ## On a phone
@@ -69,6 +74,7 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 - Numbers are buttons with full names: "Step 4, 5:00 pm: The truck should leave now", and the current one has aria-current
 - Reduced motion gives the still version from the start, with everything in it
 - Cards have a solid ground, so the contrast does not depend on the picture
+- Each link button is named after its part: "Copy link to: Other busy days"
 
 ## Wording
 

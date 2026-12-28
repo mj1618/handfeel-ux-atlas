@@ -26,11 +26,11 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
 #main { outline: 0; max-width: 780px; margin-inline: auto; padding: var(--sp-8); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; max-width: 100%; margin: 0 0 var(--sp-2) -4px; padding: 0 8px 0 4px; border-radius: var(--r-sm); color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); text-decoration: none; } .back .ui-icon { flex: none; color: var(--text-muted); } .back:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.titl { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); } .titl .ui-btn { margin-left: auto; }
+.titl { min-height: 40px; display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); } .titl .ui-btn { margin-left: auto; }
 .rec { margin-top: var(--sp-4); }
 .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-4) 0 var(--sp-3); } .tools .ui-control { flex: 1; min-width: 200px; }
 .lines { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.lines a { display: grid; grid-template-columns: 84px minmax(0, 1fr) 104px 104px 76px; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; } .lines a:hover { background: var(--wash-1); } .lines a.is-last { background: var(--wash-accent); } .lines a:focus-visible { outline-offset: -2px; } .lines .ui-num:not(:first-child) { text-align: right; } .lines .ui-badge { justify-self: end; }
+.lines a { display: grid; grid-template-columns: 84px minmax(0, 1fr) 128px 104px 76px; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; } .lines a:hover { background: var(--wash-1); } .lines a.is-last { background: var(--wash-accent); } .lines a:focus-visible { outline-offset: -2px; } .lines .ui-num:not(:first-child) { text-align: right; } .lines .ui-badge { justify-self: end; }
 .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-10); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .forms p { margin: 0 0 var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); } .forms .back { font-size: var(--fs-14); margin-bottom: 0; }
 @media (max-width: 640px) { #main { padding: var(--sp-4); } .back { min-height: 44px; font-size: var(--fs-14); margin-bottom: 0; } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-8); }
   .lines a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding-block: 10px; } .lines a > :nth-child(1) { order: 2; color: var(--text-muted); font-size: var(--fs-13); } .lines a > :nth-child(2) { order: 0; } .lines a > :nth-child(3) { display: none; } .lines a > :nth-child(4) { order: 1; } .lines a > :nth-child(5) { order: 3; } }
@@ -91,7 +91,7 @@ function fill() {
   const all = chosen(view);
   $('#rows').innerHTML = all.length ? `<ul class="lines">${all.map((x) => `<li><a href="#${x.id}" data-id="${x.id}"${x.id === view.last ? ' class="is-last"' : ''}><span class="ui-num">${x.name}</span><span class="ui-truncate">${esc(x.c.name)}</span><span class="ui-muted">Due ${day(x.due)}</span><span class="ui-num">${ui.money(x.amount)}</span>${stateText(x)}</a></li>`).join('')}</ul>` : `<div class="ui-empty"><i data-ui-icon="search"></i><h3>No invoices found</h3><p>Nothing matches “${esc(view.find)}” in ${SHOWS[view.show].toLowerCase()} invoices.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all invoices</button></div></div>`;
 }
-function change(what) { view = { show: view.show, find: view.find, ...what }; history.replaceState(view, '', '#invoices'); fill(); ui.say(`${chosen(view).length} invoices`); }
+function change(what) { view = { show: view.show, find: view.find, ...what }; history.replaceState(view, '', '#invoices'); fill(); const n = chosen(view).length; ui.say(`${n} invoice${n === 1 ? '' : 's'}`); }
 document.addEventListener('ui:change', (e) => { if (e.target.closest('#show')) change({ show: e.detail.value }); });
 document.addEventListener('input', (e) => { if (e.target.id === 'find') change({ find: e.target.value.trim() }); });
 document.addEventListener('click', (e) => {

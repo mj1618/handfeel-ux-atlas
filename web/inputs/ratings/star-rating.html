@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star rating</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1008px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .rate { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .rate > legend { padding: 0; font-weight: var(--fw-medium); }
+  .stars { display: flex; width: max-content; margin-left: -11px; }
+  .stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); color: var(--line-field); cursor: pointer; }
+  .star { flex: none; display: block; width: 30px; height: 30px; fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+  .stars label:has(:checked), .stars label:has(~ label :checked) { color: var(--accent); }
+  .stars label:has(:checked) .star, .stars label:has(~ label :checked) .star { fill: currentColor; }
+  @media (hover: hover) {
+    .stars:hover label { color: var(--line-field); } .stars:hover label .star { fill: transparent; }
+    .stars label:hover, .stars label:has(~ label:hover) { color: var(--accent); }
+    .stars label:hover .star, .stars label:has(~ label:hover) .star { fill: currentColor; }
+  }
+  .stars label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .avg { position: relative; display: inline-flex; flex: none; width: max-content; color: var(--line-field); --s: 18px; }
+  .avg .star { width: var(--s); height: var(--s); fill: transparent; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; flex: none; display: block; }
+  .avg > span { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; color: var(--text); } .avg > span .star { fill: currentColor; }
+  .word { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; min-height: 32px; margin: 0; }
+  .is-bad .stars label:not(:hover, :has(~ label:hover)) { color: var(--bad); }
+  .rate .ui-error { margin: 4px 0 0; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; } .go p { margin: 0; }
+  /* Half steps: a real slider lies over the five stars */
+  .half { position: relative; width: max-content; margin-left: -11px; }
+  .half .avg { display: flex; } .half .avg .star { width: 30px; height: 30px; margin: 7px; } .half .avg > span { color: var(--accent); }
+  .half input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .half:has(input:focus-visible) { outline: 2px solid var(--accent); border-radius: var(--r-md); }
+  .shown { display: grid; gap: 14px; margin: 0; }
+  .shown > div { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .shown > div > span:has(> .avg) { display: flex; }
+  .shown b { font-weight: var(--fw-strong); }
+  .big .ui-link { padding-block: 2px; min-height: 24px; box-sizing: border-box; }
+  .big b { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .off .stars label { cursor: default; color: var(--line-press); }
+  .done .stars { pointer-events: none; }
+  @media (max-width: 960px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; gap: 24px; } .cell > h2 { margin-bottom: 10px; } .go > .ui-btn { width: 100%; } .word { min-height: 40px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="cell"><h2>Not rated yet</h2>
+  <form id="form" novalidate><fieldset class="rate" id="live" aria-describedby="live-word live-error"><legend>Your rating</legend>
+    <div class="stars" id="live-stars"></div>
+    <p class="word" id="live-word"></p>
+    <p class="ui-error" id="live-error" hidden><i data-ui-icon="alert sm"></i><span>Choose 1 to 5 stars</span></p>
+  </fieldset><div class="go"><button class="ui-btn ui-btn--primary">Submit rating</button><p id="saved" role="status"></p></div></form></section>
+<section class="cell"><h2>Rated, can be changed or cleared</h2>
+  <fieldset class="rate" id="set"><legend>Your rating</legend><div class="stars" id="set-stars"></div><p class="word" id="set-word"></p></fieldset></section>
+<section class="cell"><h2>Error</h2>
+  <fieldset class="rate is-bad" id="err" aria-describedby="err-text"><legend>Your rating</legend><div class="stars" id="err-stars"></div>
+  <p class="ui-error" id="err-text"><i data-ui-icon="alert sm"></i><span>Choose 1 to 5 stars</span></p><p class="word" id="err-word" hidden></p></fieldset></section>
+<section class="cell"><h2>Half stars: click, drag or arrow keys</h2>
+  <div class="rate"><label class="ui-label" for="half" style="justify-content:start">Your rating</label>
+  <div class="half"><span id="half-stars"></span><input type="range" id="half" min="0" max="5" step="0.5" value="3.5"></div>
+  <p class="word" id="half-word"></p></div></section>
+<section class="cell"><h2>Average of many, read-only</h2>
+  <div class="shown"><div class="big"><b class="ui-num">4.4</b><span id="a1"></span><a class="ui-link" href="#reviews">48 reviews</a></div>
+  <div><span id="a2"></span><span class="ui-small"><b class="ui-num">4.4</b> <span class="ui-muted">(48)</span></span></div>
+  <div><span id="a3"></span><span class="ui-small"><span class="ui-num">2 reviews</span>, <span class="ui-muted">too few for an average</span></span></div>
+  <div><span id="a4"></span><span class="ui-small ui-muted">No reviews yet</span></div></div></section>
+<section class="cell"><h2>Disabled</h2>
+  <fieldset class="rate off" disabled><legend>Your rating</legend><div class="stars done" id="off-stars"></div><p class="word ui-muted">You can rate this once it is delivered.</p></fieldset></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const STAR = '<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 2.15 4.5 4.85.65-3.55 3.4.9 4.85L10 14.05 5.65 16.4l.9-4.85L3 8.15l4.85-.65z"/></svg>';
+  const WORDS = ['', 'Poor', 'Fair', 'OK', 'Good', 'Excellent'];
+  /* Five real radio buttons that look like stars */
+  const starInput = (name, value = 0) => [1, 2, 3, 4, 5].map((n) => `<label><input class="ui-sr" type="radio" name="${name}" value="${n}" aria-label="${n} ${n > 1 ? 'stars' : 'star'}, ${WORDS[n]}"${n === value ? ' checked' : ''}>${STAR}</label>`).join('');
+  /* Read-only stars, filled to any fraction */
+  const average = (v, size = 18, label = `${v} out of 5 stars`) => `<span class="avg" role="img" aria-label="${label}" style="--s:${size}px">${STAR.repeat(5)}<span style="width:${v * 20}%">${STAR.repeat(5)}</span></span>`;
+  const $ = (s) => document.querySelector(s);
+  $('#live-stars').innerHTML = starInput('live', ui.state === 'chosen' ? 4 : 0);
+  $('#set-stars').innerHTML = starInput('set', 4);
+  $('#err-stars').innerHTML = starInput('err');
+  $('#off-stars').innerHTML = starInput('off');
+  $('#a1').innerHTML = average(4.4, 22); $('#a2').innerHTML = average(4.4, 16); $('#a3').innerHTML = average(0, 16, 'No average yet'); $('#a4').innerHTML = average(0, 16, 'Not rated');
+
+  /* The word follows the pointer, then goes back to what is chosen */
+  const wire = (id, empty) => {
+    const box = $(`#${id}-stars`), word = $(`#${id}-word`);
+    const value = () => +(box.querySelector(':checked')?.value || 0);
+    const text = document.createElement('span'), clear = document.createElement('button');
+    clear.className = 'ui-btn ui-btn--ghost ui-btn--sm'; clear.type = 'button'; clear.textContent = 'Clear'; clear.setAttribute('aria-label', 'Clear rating');
+    word.append(text, clear);
+    const show = (n = value()) => { text.textContent = n ? `${n} out of 5: ${WORDS[n]}` : empty; text.className = n ? '' : 'ui-muted'; clear.hidden = !value(); };
+    box.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const l = e.target.closest('label'); if (l) show(+l.querySelector('input').value); } });
+    box.addEventListener('pointerleave', () => show());
+    box.addEventListener('change', () => { show(); word.hidden = false; const f = box.closest('fieldset'); f.classList.remove('is-bad'); const e = f.querySelector('.ui-error'); if (e) e.hidden = true; if (id === 'live') $('#saved').textContent = ''; });
+    clear.onclick = () => { box.querySelector(':checked').checked = false; show(); box.querySelector('input').focus(); ui.say('Rating cleared'); };
+    show(); return value;
+  };
+  const live = wire('live', '1 is poor, 5 is excellent'); wire('set', '1 is poor, 5 is excellent'); wire('err', '1 is poor, 5 is excellent');
+  const fail = () => { $('#live-error').hidden = false; $('#live').classList.add('is-bad'); };
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!live()) { fail(); ui.say('Choose 1 to 5 stars'); $('#live-stars input').focus(); return; }
+    $('#saved').textContent = `Saved: ${live()} out of 5`;
+  });
+
+  const half = $('#half');
+  const drawHalf = () => { const v = +half.value; $('#half-stars').innerHTML = average(v, 30).replace('role="img"', 'aria-hidden="true"').replace(/ aria-label="[^"]*"/, ''); $('#half-word').textContent = v ? `${v} out of 5` : 'Not rated'; half.setAttribute('aria-valuetext', v ? `${v} out of 5 stars` : 'Not rated'); };
+  half.addEventListener('input', drawHalf); drawHalf();
+  $('a[href="#reviews"]').onclick = (e) => { e.preventDefault(); ui.toast('In a real page this jumps to the reviews'); };
+  if (ui.state === 'error') fail();
+</script>
+</body>
+</html>

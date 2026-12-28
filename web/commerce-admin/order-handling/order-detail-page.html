@@ -17,7 +17,7 @@
   main { padding-bottom: 96px; }
   .ui-pagehead > nav { flex: 1 0 100%; grid-column: 1 / -1; }
   #twin:empty { display: none; } .quote { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  h1 { font-variant-numeric: tabular-nums; }
+  .ui-pagehead__title { flex-wrap: wrap; } h1 { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 20px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
   .next h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; } .next p { margin: 4px 0 0; color: var(--text-muted); max-width: 62ch; }
   .next .ui-row { justify-content: flex-end; flex-wrap: wrap; }
@@ -163,7 +163,7 @@ function nextStep() {
   if (!o.paid) return { t: 'Wait for the money: $132.00 by bank transfer', p: 'Ordered 2 days ago. Transfers usually take one or two working days, so nothing looks wrong yet.', b: 'Mark as paid', k: 'paid', b2: 'Send a reminder', k2: 'remind' };
   if (!n) return o.refunded ? { t: 'Nothing left to do', p: `All ${allN()} items were sent on Saturday 26 December, and ${ui.money(o.refunded)} was refunded today.` } : { t: 'Nothing left to do', p: `All ${allN()} items are sent. The courier has not confirmed delivery yet.` };
   const warn = o.asked ? ` ${ui.money(o.asked)} is still open: the payment link was sent today.` : '';
-  if (o.parcels.length) return { t: `Send the last ${some(n, 'item')} today`, p: `${allN() - n} of ${allN()} went on ${o.parcels[0].day}. ${left().map((l) => `${l.n} × ${nameOf(l.code)}`).join(' and ')} still ${n === 1 ? 'has' : 'have'} to go.${warn}`, b: `Send ${some(n, 'item')}`, k: 'ship' };
+  if (o.parcels.length) return { t: `Send the last ${n === 1 ? 'item' : `${n} items`} today`, p: `${allN() - n} of ${allN()} went on ${o.parcels[0].day}. ${left().map((l) => `${l.n} × ${nameOf(l.code)}`).join(' and ')} still ${n === 1 ? 'has' : 'have'} to go.${warn}`, b: `Send ${some(n, 'item')}`, k: 'ship' };
   return { t: `Pack ${some(n, 'item')} and send ${n === 1 ? 'it' : 'them'} today`, p: `Paid. The customer was told it leaves by Monday 28 December.${warn}`, b: `Send ${some(n, 'item')}`, k: 'ship', b2: 'Print packing list', k2: 'print' };
 }
 function draw() {

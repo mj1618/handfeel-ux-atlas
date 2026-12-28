@@ -3,7 +3,7 @@
 
 A table you type straight into; Enter starts the next line.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines
@@ -98,12 +98,13 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 - [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md): Lines are grouped under headings with subtotals; some can be optional extras.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- [Split a total with amount remaining](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
 
 ## Tested by agents, not by people
 
 - Feel: Quick and calm once the hands are on the keys; on a phone it turns into a list with a sheet and loses its speed.
 - Reached 10 of 10 goals, 4 presses on average, ease 5.6 of 7
 - Easy: Item, Enter, number, Enter, and the next line is ready; Ten pasted codes became ten lines, and the mistyped one said which code is unknown; Escape puts back what a cell held
-- Hard: On a phone nothing says that rows can be pasted, and the Item box takes them only through a paste; An item pasted twice stays as two lines
+- Hard: On a phone nothing says that rows can be pasted, and the Item box takes them only through a paste; An item pasted twice stays as two lines; With a known total, the remainder and even shares were worked out outside the screen, and a sum 14 too high was saved without a word
 - Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.
 - Verdict: ship

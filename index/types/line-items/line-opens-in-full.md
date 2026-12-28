@@ -3,7 +3,7 @@
 
 Each line is one short row; press it to open all its fields.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
 Rebuild it with the product's own components. 
 
 - Best for: Lines with many optional details, and products used on a phone as much as at a desk
