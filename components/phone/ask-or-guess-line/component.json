@@ -1,0 +1,118 @@
+{
+  "id": "ask-or-guess-line",
+  "name": "Ask-or-Guess Line",
+  "origin": "original",
+  "summary": "Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess.",
+  "description": "Before starting an errand the assistant lists what it is unsure of, ranked by how much a wrong guess would cost. One draggable line sets how many of those doubts become questions; everything under it shows the guess it will make instead. A single item can be switched across, which pins it there, or answered on the spot, which removes it. Then the errand runs: questions arrive as cards and wait if they are costly or pinned, while cheap ones turn into a guess after a while; guesses are logged with the time until which they can be undone, and one doubt turns up that was not on the list.",
+  "formFactors": [
+    "phone",
+    "tablet"
+  ],
+  "category": "ai-agent",
+  "domains": [
+    "productivity",
+    "social"
+  ],
+  "styles": [
+    "minimal",
+    "playful"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+  ],
+  "aka": [
+    "interruption budget",
+    "clarifying question limit",
+    "autonomy slider",
+    "agent permissions",
+    "delegation control",
+    "ask vs assume",
+    "clarification budget"
+  ],
+  "tags": [
+    "delegation",
+    "assumptions",
+    "interruptions",
+    "ranked-list",
+    "negotiated-autonomy"
+  ],
+  "sources": [
+    {
+      "title": "Clarification Budgets: When Your Agent Should Ask Instead of Guess",
+      "url": "https://tianpan.co/blog/2026-05-01-clarification-budgets-ask-vs-guess-agent",
+      "product": "Agent design article",
+      "publisher": "tianpan.co",
+      "howUsed": "Proposes a per-task allowance of questions with a rule for when a question is worth spending. It is described as something a product team tunes in a policy layer, not as a control for the user.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Ask Less, Ask Better: Allocating User Attention in Proactive LLM Agents with Interruption Budgets",
+      "url": "https://arxiv.org/abs/2610.24411",
+      "product": "Research on LLM agents",
+      "publisher": "arXiv",
+      "howUsed": "Limits how many clarifying questions an agent may ask. The authors report that one to three questions kept most of the task reward of unlimited asking at a much lower cost in user attention.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "inspiration": "Moment: you hand the planning of your father's birthday lunch to an assistant on the way into a meeting. Either it pings you nine times, or it goes silent and books a steakhouse for a table with three vegetarians. An autonomy setting of low, medium or high does not tell you which of those you will get. Hypothesis: people can judge concrete doubts far better than abstract levels of trust, so let them draw the line through the doubts themselves. Seeing the guesses in advance makes silence acceptable. Closest prior art: question budgets exist in research and in backend policy, and autonomy sliders are common; we found no control where the budget is a line through named assumptions. How it could fail: the most dangerous doubt is one the assistant does not know it has, so the list can look complete when it is not. Reading it is also work, and for a tiny errand that is worse than one question.",
+  "whenToUse": [
+    "A delegated task with several unknowns of unequal cost",
+    "The person will be only partly available while it runs",
+    "Guesses can be stated in one short line and usually reversed"
+  ],
+  "whenNotToUse": [
+    "One or two unknowns: just ask",
+    "Irreversible or expensive steps, which should always ask",
+    "The system cannot estimate what a wrong guess would cost"
+  ],
+  "a11y": "The line is a focusable vertical slider whose value is the number of guesses, so Up moves it up; it speaks 'Asks 3, guesses 4'. Every item has its own Ask / Guess switch, so dragging is never required. Rows sit in two lists with headings, in the order shown, and keep focus when they move. Moves, questions and guesses are announced. Questions that are pinned or marked risky, costly or hurtful wait for as long as it takes, and so does the deposit; the card says so and it is announced. Any other question waits while keyboard focus is inside its card. With reduced motion rows and line jump with no hinge or spring. Known gaps: a question marked awkward or minor that was not pinned turns into a guess after 12 seconds, a new question is announced but does not take focus, and comparing cost by ear means reading each row's 'risky, 4 of 4' label.",
+  "controls": [
+    {
+      "input": "Drag the line, or Up / Down on it",
+      "does": "Allows fewer or more questions. Page Up / Page Down move by three, Home and End go to the ends"
+    },
+    {
+      "input": "Ask / Guess switch on an item",
+      "does": "Moves only that item across and pins it. Switching it back removes the pin"
+    },
+    {
+      "input": "Tap an item's text",
+      "does": "Opens three answers in place. Choosing one settles the doubt and takes it off the list; Put back returns it"
+    },
+    {
+      "input": "Start",
+      "does": "Lets the assistant begin"
+    },
+    {
+      "input": "Tap an answer or You choose, or keys 1 to 4",
+      "does": "Answers the question on the card. You choose turns it into a guess. Costly and pinned questions wait for you, the others are guessed when the time runs out"
+    },
+    {
+      "input": "Undo on a guess",
+      "does": "Reverses it and offers the alternatives, until the time shown. After that it becomes Call to change"
+    },
+    {
+      "input": "Stop / Plan again",
+      "does": "Returns to the list. Answers you already gave stay settled there, each with Put back"
+    }
+  ],
+  "portingNotes": "SwiftUI: a List with a custom divider using DragGesture and accessibilityAdjustableAction. Compose: draggable with AnchoredDraggable anchors at item boundaries. The agent must return structured unknowns: question, default guess, cost if wrong and reversible-until time.",
+  "tasks": [
+    "Allow the assistant only two questions and start it",
+    "Make sure it asks about diets even with the smallest budget",
+    "Change one of its guesses before it begins",
+    "Answer a question that arrives, then reverse a guess it made"
+  ],
+  "related": [
+    "guess-before-approve",
+    "plan-approval-prompt",
+    "wheel-match-handover",
+    "pencil-to-ink-routine"
+  ],
+  "created": "2026-12-28",
+  "simulates": "The errand is scripted: about 20 minutes of its work pass in 1.5 seconds, and a cheap question waits 12 seconds instead of a realistic quarter of an hour."
+}

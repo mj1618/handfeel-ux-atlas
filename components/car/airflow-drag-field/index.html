@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airflow Drag Field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .adf-wrap { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+  /* One 960 x 540 stage, scaled as a whole, so the drawing and the hit areas can never drift apart. */
+  .adf { position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin: -270px 0 0 -480px; font-size: 18px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .adf svg, .adf canvas { display: block; }
+  .adf-scene, .adf-air { position: absolute; inset: 0; width: 960px; height: 540px; pointer-events: none; }
+
+  .adf-dash { position: absolute; left: 0; right: 0; top: 0; height: 92px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0 16px; }
+  .adf-side { display: flex; align-items: center; }
+  .adf-temp { width: 86px; text-align: center; }
+  .adf-temp b { display: block; font-size: 28px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .adf-temp span { color: var(--text-muted); }
+  .adf button { border: 0; padding: 0; background: none; color: var(--text); cursor: pointer; border-radius: 32px; touch-action: manipulation; }
+  .adf-round { width: 64px; height: 64px; display: grid; place-items: center; }
+  .adf-round::before { content: ""; grid-area: 1/1; width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); transition: background var(--dur-1), transform var(--dur-1) var(--ease-out); }
+  .adf-round svg { grid-area: 1/1; position: relative; }
+  .adf-round:active::before { transform: scale(.9); }
+  .adf-round[aria-disabled=true] svg { opacity: .4; }
+  .adf-power[aria-pressed=true]::before { background: var(--accent); }
+  .adf-power[aria-pressed=true] { color: var(--on-accent); }
+
+  .adf-say { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; text-align: center; padding: 0 8px; }
+  .adf-say p { margin: 0; text-wrap: balance; }
+  .adf .adf-undo { flex: none; height: 60px; padding: 0 20px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+  .adf-cabin { position: absolute; left: 0; right: 0; top: 108px; height: 344px; touch-action: none; cursor: pointer; }
+  .adf-h { position: absolute; left: 0; top: -108px; width: 76px; height: 76px; margin: -38px; border-radius: 50%; cursor: grab; display: grid; place-items: center; outline-offset: -6px; will-change: transform; }
+  .adf-h[hidden] { display: none; }
+  .adf.is-dragging .adf-cabin, .adf.is-dragging .adf-h { cursor: grabbing; }
+  .adf-h svg { transition: transform var(--dur-2) var(--ease-spring); overflow: visible; }
+  .adf-h.is-held svg { transform: scale(1.16); }
+  .adf-h.is-pulse svg { animation: adf-pulse 260ms var(--ease-out); }
+  @keyframes adf-pulse { 40% { transform: scale(1.3); } }
+  .adf-word { position: absolute; left: 0; top: -108px; padding: 5px 14px; border-radius: 18px; background: var(--text); color: var(--bg); font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+  .adf-word.is-on { opacity: 1; }
+  .adf-ring { position: absolute; left: 0; top: -108px; margin: -52px; pointer-events: none; }
+  .adf-ring circle { fill: none; stroke: var(--accent); stroke-width: 7; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .adf .adf-open { position: absolute; top: 20px; height: 64px; padding: 0 24px; margin-left: -130px; width: 260px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); }
+  .adf-open b { color: var(--accent); margin-left: 8px; }
+
+  .adf-bar { position: absolute; left: 16px; right: 16px; bottom: 10px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
+  .adf-fan { display: flex; align-items: center; }
+  .adf-fanread { width: 104px; display: grid; justify-items: center; gap: 6px; font-weight: 600; font-size: 20px; }
+  .adf-pips { display: flex; gap: 3px; align-items: flex-end; height: 16px; }
+  .adf-pips i { width: 6px; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 40%, transparent); transition: background var(--dur-1); }
+  .adf-pips i.is-on { background: var(--accent); }
+  .adf-pre { display: flex; gap: 8px; }
+  .adf .adf-pre button { height: 64px; padding: 0 22px 0 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; background: var(--surface-2); }
+  .adf .adf-pre button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .adf .adf-pre button:active { transform: scale(.97); }
+
+  .adf-part { fill: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); transition: fill var(--dur-3); }
+  .adf-edge { stroke: var(--surface); stroke-width: 4; }
+  .adf-leg { fill: none !important; stroke: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); stroke-width: 32; stroke-linecap: round; transition: stroke var(--dur-3); }
+  .adf-shin, .adf-arm { fill: none; stroke-linecap: round; stroke: color-mix(in oklab, var(--text-muted) 22%, var(--surface)); stroke-width: 20; }
+  .adf-arm { stroke: color-mix(in oklab, var(--text-muted) 46%, var(--surface)); stroke-width: 17; }
+  .adf-nose { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; }
+  .adf-glass { stroke: color-mix(in oklab, var(--text-muted) 40%, var(--bg)); transition: stroke var(--dur-3); }
+  @media (prefers-reduced-motion: reduce) { .adf *, .adf *::before { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="adf-wrap">
+<div class="adf" id="adf">
+  <svg class="adf-scene" viewBox="0 0 960 540" aria-hidden="true">
+    <path d="M0 0H960V100Q480 116 0 100Z" fill="var(--surface)"/>
+    <path d="M22 130Q4 280 22 446M938 130Q956 280 938 446" fill="none" stroke="var(--border)" stroke-width="3"/>
+    <g fill="none" stroke-width="8" stroke-linecap="round"><path class="adf-glass" id="adf-glass0" d="M20 176Q9 280 20 396"/><path class="adf-glass" id="adf-glass1" d="M940 176Q951 280 940 396"/></g>
+    <rect x="455" y="232" width="50" height="230" rx="25" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+    <circle cx="480" cy="262" r="13" fill="none" stroke="var(--border)" stroke-width="2"/><circle cx="480" cy="298" r="13" fill="none" stroke="var(--border)" stroke-width="2"/>
+    <defs>
+      <g id="adf-seat" fill="var(--surface)" stroke="var(--border)" stroke-width="2">
+        <path d="M-70 214Q0 192 70 214Q84 280 76 346Q0 372 -76 346Q-84 280 -70 214Z"/>
+        <path d="M-84 344Q0 316 84 344Q92 386 62 410Q0 442 -62 410Q-92 386 -84 344Z"/>
+      </g>
+    </defs>
+    <use href="#adf-seat" x="250"/><use href="#adf-seat" x="710"/>
+    <path d="M182 176A68 26 0 0 1 318 176A68 26 0 0 1 182 176M182 176Q250 190 318 176" fill="none" stroke="var(--border)" stroke-width="6"/>
+    <g id="adf-people"></g>
+    <path d="M12 101Q480 117 948 101" fill="none" stroke="var(--border)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M14 101Q480 117 946 101" fill="none" stroke="color-mix(in oklab, #000 78%, var(--text-muted))" stroke-width="9" stroke-linecap="round"/>
+  </svg>
+  <canvas class="adf-air" id="adf-air" aria-hidden="true"></canvas>
+
+  <header class="adf-dash">
+    <div class="adf-side" id="adf-d0" role="group" aria-label="Driver temperature and vent"></div>
+    <div class="adf-say"><p id="adf-say"></p><button type="button" class="adf-undo" id="adf-undo" hidden>Undo</button></div>
+    <div class="adf-side" id="adf-d1" role="group" aria-label="Passenger temperature and vent"></div>
+  </header>
+
+  <div class="adf-cabin" id="adf-cabin" role="group" aria-label="Air direction">
+    <svg class="adf-ring" id="adf-ring" width="104" height="104" viewBox="-52 -52 104 104" aria-hidden="true" visibility="hidden"><circle r="46" pathLength="1" transform="rotate(-90)"/></svg>
+    <div class="adf-word" id="adf-word" aria-hidden="true"></div>
+  </div>
+
+  <div class="adf-bar">
+    <div class="adf-fan" role="group" aria-label="Fan">
+      <button type="button" class="adf-round" id="adf-less" aria-label="Fan slower"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      <div class="adf-fanread"><span id="adf-fan"></span><div class="adf-pips" id="adf-pips" aria-hidden="true"></div></div>
+      <button type="button" class="adf-round" id="adf-more" aria-label="Fan faster"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M11 4v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="adf-pre" id="adf-pre" role="group" aria-label="Aim every open vent"></div>
+  </div>
+</div>
+</main>
+
+<script>
+(() => {
+  const tell = (text) => { if (!hf.preview) hf.announce(text); }; // a gallery card stays silent
+  const $ = (id) => document.getElementById('adf-' + id), root = document.getElementById('adf');
+  const cabin = $('cabin'), canvas = $('air'), ctx = canvas.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+
+  const SLOT = 108, REACH = 185, NEAR = 186, FAR = 384;     // stage pixels
+  const SPLIT_AT = 0.18, MERGE_AT = 0.12;                   // hysteresis: never flickers at the edge
+  const HOLD = 450, SLOP = 8, STRANDS = 8;
+  const PRESETS = [
+    { name: 'On me', x: 0, y: 0.55, icon: 'M14 3v13M10 12l4 4 4-4' },
+    { name: 'Around me', x: 0.42, y: 0.7, icon: 'M12 3Q12 9 6 15M16 3Q16 9 22 15M5 10v6h6M23 10v6h-6' },
+    { name: 'Windows', x: 0.92, y: 0.75, icon: 'M12 3Q11 12 3 13M16 3Q17 12 25 13M7 8l-5 5 5 5M21 8l5 5-5 5' },
+  ];
+
+  const make = (name, cx, win, x, y, temp) => ({
+    name, cx, win, temp, on: true, x, y, split: x !== 0,
+    ox: 0, oy: 0,            // handle: distance still to glide after a jump. Zero while a finger holds it
+    lx: x, ly: y, mx: x,     // air: the tip lags the handle, the middle lags the tip
+    fork: x ? 1 : 0, open: 1, rgb: '0,0,0',
+  });
+  const sides = [make('Driver', 250, -1, 0, 0.5, 22), make('Passenger', 710, 1, 0.42, 0.7, 23.5)];
+  let fan = 4, active = sides[0];
+
+  const px = (s, x) => s.cx + x * REACH, py = (y) => mix(NEAR, FAR, y);
+
+  /* ---- words ---- */
+  const height = (s) => s.y < 0.32 ? 'Lap' : s.y < 0.74 ? 'Chest' : 'Face';
+  function word(s, x) { // what is under this end of the stream
+    if (!s.split) return height(s);
+    return Math.abs(x) < 0.6 ? 'Around' : Math.sign(x) === s.win ? 'Window' : 'Middle';
+  }
+  function sentence(s) {
+    if (!s.on) return 'vent off';
+    const h = height(s).toLowerCase();
+    return s.split ? `split, ${Math.abs(s.x) < 0.6 ? 'around the body' : 'window and middle'}, ${h} height` : `one stream, ${h}`;
+  }
+
+  /* ---- build ---- */
+  const people = $('people');
+  sides.forEach((s, i) => {
+    // Seen from above: knees towards the dash, shoulders against the backrest, the driver's hands on the wheel.
+    const both = (d) => `<path d="${d}"/><path transform="scale(-1 1)" d="${d}"/>`;
+    people.insertAdjacentHTML('beforeend', `<g transform="translate(${s.cx} 0)">
+      <g class="adf-shin">${both('M34 214Q36 172 27 128')}</g>
+      <g class="adf-part adf-leg" data-part="Lap">${both('M17 292Q24 250 34 208')}</g>
+      <path class="adf-part adf-edge" data-part="Chest" d="M0 270Q34 268 37 292Q40 312 58 322Q74 334 66 350Q56 362 0 362Q-56 362 -66 350Q-74 334 -58 322Q-40 312 -37 292Q-34 268 0 270Z"/>
+      <g class="adf-arm">${both(i ? 'M65 340Q82 306 62 282Q50 268 26 262' : 'M65 340Q86 296 76 250Q70 216 56 194')}</g>
+      <circle class="adf-part adf-edge" data-part="Face" cx="0" cy="364" r="31"/>
+      <path class="adf-nose" d="M-13 341Q0 333 13 341"/></g>`);
+    s.parts = [...people.lastElementChild.querySelectorAll('.adf-part')];
+    s.glass = $('glass' + i);
+
+    const plus = (d) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12${d}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+    const cell = [
+      `<button type="button" class="adf-round adf-power" aria-label="${s.name} vent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M7 6.4a8 8 0 1 0 10 0"/></svg></button>`,
+      `<button type="button" class="adf-round" data-t="-0.5" aria-label="${s.name} cooler">${plus('')}</button><div class="adf-temp"><b></b><span></span></div><button type="button" class="adf-round" data-t="0.5" aria-label="${s.name} warmer">${plus('M10 4v12')}</button>`,
+    ];
+    const box = $('d' + i);
+    box.innerHTML = (i ? cell.reverse() : cell).join('');
+    s.power = box.querySelector('.adf-power');
+    [s.deg, s.feel] = box.querySelector('.adf-temp').children;
+    s.power.addEventListener('click', () => toggle(s));
+    box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
+      s.temp = clamp(s.temp + Number(b.dataset.t), 16, 28);
+      paint(); wake();
+      tell(`${s.name} ${s.temp} degrees, ${s.feel.textContent.toLowerCase()} air`);
+    }));
+
+    const art = `<svg width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="20" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/><path d="M-6 -5L-11 0L-6 5M6 -5L11 0L6 5" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    s.h = [0, 1].map((k) => {
+      const el = document.createElement('div');
+      el.className = 'adf-h'; el.innerHTML = art;
+      if (k) el.setAttribute('aria-hidden', 'true');
+      else {
+        el.tabIndex = 0;
+        for (const [a, v] of [['role', 'slider'], ['aria-label', `${s.name} air aim`], ['aria-valuemin', -100], ['aria-valuemax', 100]]) el.setAttribute(a, v);
+        el.addEventListener('focus', () => { active = s; });
+      }
+      cabin.append(el);
+      return el;
+    });
+    s.reopen = document.createElement('button');
+    s.reopen.type = 'button'; s.reopen.className = 'adf-open'; s.reopen.hidden = true;
+    s.reopen.style.left = s.cx + 'px';
+    s.reopen.innerHTML = `${s.name} vent off <b>Open</b>`;
+    s.reopen.addEventListener('click', () => { toggle(s, true); if (!hf.preview) s.h[0].focus({ preventScroll: true }); });
+    cabin.append(s.reopen);
+  });
+  $('pips').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="height:${6 + i}px"></i>`).join('');
+  const presetButtons = PRESETS.map((p) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.icon}"/></svg>${p.name}`;
+    b.addEventListener('click', () => usePreset(p));
+    $('pre').append(b);
+    return b;
+  });
+
+  /* ---- colours for the canvas ---- */
+  const probe = document.createElement('i'), dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  probe.hidden = true; root.append(probe);
+  dot.canvas.width = dot.canvas.height = 1;
+  const tint = (s) => `color-mix(in oklch, var(--accent-2) ${Math.round(clamp((s.temp - 21) / 6, 0, 1) * 100)}%, var(--info))`;
+  function colours() {
+    for (const s of sides) {
+      probe.style.color = tint(s);
+      dot.fillStyle = getComputedStyle(probe).color;
+      dot.fillRect(0, 0, 1, 1);
+      s.rgb = [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).join(',');
+    }
+  }
+
+  /* ---- state to DOM ---- */
+  function paint() {
+    colours();
+    for (const s of sides) {
+      s.deg.textContent = s.temp.toFixed(1) + '\u00b0';
+      s.feel.textContent = s.temp < 20 ? 'Cold' : s.temp < 23 ? 'Cool' : s.temp < 25.5 ? 'Mild' : 'Warm';
+      s.power.setAttribute('aria-pressed', s.on);
+      s.reopen.hidden = s.on;
+      s.h[0].hidden = !s.on;
+      s.h[1].hidden = !s.on || !s.split;
+      s.h[0].setAttribute('aria-valuenow', Math.round((s.split ? s.x : 0) * 100));
+      s.h[0].setAttribute('aria-valuetext', sentence(s));
+      const hot = `color-mix(in oklab, ${tint(s)} 62%, var(--surface))`;
+      for (const p of s.parts) p.style[p.dataset.part === 'Lap' ? 'stroke' : 'fill'] = s.on && !s.split && p.dataset.part === height(s) ? hot : '';
+      s.glass.style.stroke = s.on && s.split && Math.abs(s.x) >= 0.6 ? tint(s) : '';
+    }
+    $('fan').textContent = `Fan ${fan}`;
+    [...$('pips').children].forEach((el, i) => el.classList.toggle('is-on', i < fan));
+    $('less').setAttribute('aria-disabled', fan === 1);
+    $('more').setAttribute('aria-disabled', fan === 10);
+    const open = sides.filter((s) => s.on);
+    presetButtons.forEach((b, i) => {
+      const p = PRESETS[i];
+      b.setAttribute('aria-pressed', open.length > 0 && open.every((s) => Math.abs(Math.abs(s.x) - p.x) < 0.03 && Math.abs(s.y - p.y) < 0.03));
+    });
+  }
+
+  let sayTimer, undo = null;
+  function say(text, back) {
+    clearTimeout(sayTimer);
+    if (!back && document.activeElement === $('undo')) active.on ? active.h[0].focus({ preventScroll: true }) : active.power.focus();
+    undo = back || null;
+    $('say').textContent = text || '31\u00b0 outside, parked';
+    $('undo').hidden = !back;
+    if (text) sayTimer = setTimeout(() => say(''), back ? 5000 : 3000);
+  }
+  $('undo').addEventListener('click', () => { const back = undo; if (back) back(); });
+
+  /* ---- aiming ---- */
+  function aim(s, x, y, glide) {
+    const fromX = (s.split ? s.x : 0) + s.ox, fromY = s.y + s.oy, was = s.split;
+    x = clamp(x, -1, 1); y = clamp(y, 0, 1);
+    s.split = Math.abs(x) >= (was ? MERGE_AT : SPLIT_AT);
+    s.x = x; s.y = y;
+    if (was !== s.split || glide) {
+      s.ox = fromX - (s.split ? x : 0);
+      if (glide) s.oy = fromY - y;
+      if (was !== s.split && !hf.reducedMotion) {
+        const el = s.h[0]; el.classList.remove('is-pulse'); void el.offsetWidth; el.classList.add('is-pulse');
+        if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+      }
+    }
+    paint(); wake();
+  }
+  const snapshot = () => sides.map((s) => ({ x: s.split ? s.x : 0, y: s.y, on: s.on }));
+  function restore(shot) {
+    sides.forEach((s, i) => { s.on = shot[i].on; aim(s, shot[i].x, shot[i].y, true); });
+    say('Undone'); tell('Undone');
+  }
+  function toggle(s, on = !s.on) {
+    const before = snapshot(), hadFocus = document.activeElement === s.h[0];
+    s.on = on; active = s;
+    if (!s.split) s.x = 0;
+    paint(); wake();
+    if (!on && hadFocus) s.reopen.focus({ preventScroll: true });
+    const text = on ? `${s.name} vent on` : sides.some((o) => o.on) ? `${s.name} vent off` : 'Face vents off';
+    say(text, on ? null : () => restore(before));
+    tell(on ? `${text}, ${sentence(s)}` : `${text}. Undo is available.`);
+  }
+  function usePreset(p) {
+    const before = snapshot();
+    if (!sides.some((s) => s.on)) sides.forEach((s) => { s.on = true; });
+    for (const s of sides) if (s.on) aim(s, p.x * (s.x < 0 ? -1 : 1), p.y, true);
+    const who = sides.filter((s) => s.on).map((s) => s.name).join(' and ');
+    say(`${p.name}: ${who.toLowerCase()}`, () => restore(before));
+    tell(`${p.name}. ${who} air ${sentence(sides.find((s) => s.on))}`);
+  }
+  function setFan(n) {
+    const next = clamp(n, 1, 10);
+    if (next === fan) return;
+    fan = next; paint(); wake(); tell(`Fan ${fan}`);
+  }
+  $('less').addEventListener('click', () => setFan(fan - 1));
+  $('more').addEventListener('click', () => setFan(fan + 1));
+
+  /* ---- finger ---- */
+  let grab = null, wordTimer;
+  const ring = $('ring'), badge = $('word');
+  const toStage = (e) => { const r = root.getBoundingClientRect(), k = 960 / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; };
+  function onAir(s, p) { // which half of the stream is under the finger: -1, 1 or 0
+    const ends = s.split ? [s.x, -s.x] : [0];
+    for (const x of ends) {
+      if (Math.hypot(p.x - px(s, x), p.y - py(s.y)) < 44) return Math.sign(x) || 1;
+      for (let t = 0.15; t < 1; t += 0.06) {
+        const q = at(curve(s, x, s.y, x, 0, 0), t);
+        if (Math.hypot(p.x - q[0], p.y - q[1]) < 34) return Math.sign(x) || 1;
+      }
+    }
+    return 0;
+  }
+  function endHold() { if (grab) { clearTimeout(grab.timer); grab.ringAt = 0; } ring.setAttribute('visibility', 'hidden'); }
+  function showWord(s, x) {
+    badge.textContent = word(s, x);
+    badge.classList.add('is-on');
+    clearTimeout(wordTimer);
+    wordTimer = setTimeout(() => { if (!grab) badge.classList.remove('is-on'); }, 1100);
+  }
+
+  cabin.addEventListener('pointerdown', (e) => {
+    if (e.button || grab || e.target.closest('button')) return;
+    const p = toStage(e), s = p.x < 480 ? sides[0] : sides[1];
+    if (active !== s) badge.classList.remove('is-on');
+    active = s;
+    cabin.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, s, p0: p, p, moved: false, armed: false, before: snapshot() };
+    if (!s.on) return;
+    const half = onAir(s, p);
+    grab.air = half !== 0;
+    if (half && s.split && Math.sign(s.x) !== half) { s.x = -s.x; s.lx = -s.lx; s.mx = -s.mx; } // the held twin becomes the leader
+    if (half) { // keep the finger's distance to the tip, so nothing jumps
+      s.ox = s.oy = 0;
+      grab.dx = px(s, s.split ? s.x : 0) - p.x; grab.dy = py(s.y) - p.y;
+      s.h[0].classList.add('is-held'); s.h[1].classList.add('is-held');
+      grab.ringAt = performance.now();
+      grab.timer = setTimeout(() => { // only armed: the vent closes when the finger lifts, and moving off still aims
+        grab.armed = true;
+        navigator.vibrate?.(20);
+        badge.textContent = 'Let go to turn off'; badge.classList.add('is-on');
+      }, HOLD);
+    } else grab.dx = grab.dy = 0;
+    wake();
+  });
+  cabin.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id || !grab.s.on) return;
+    const p = toStage(e), s = grab.s;
+    grab.p = p;
+    if (!grab.moved) {
+      if (Math.hypot(p.x - grab.p0.x, p.y - grab.p0.y) <= SLOP) return;
+      grab.moved = true; grab.armed = false; endHold();
+      root.classList.add('is-dragging');
+      s.h[0].classList.add('is-held');
+      if (!grab.air) aim(s, (p.x - s.cx) / REACH, (p.y - NEAR) / (FAR - NEAR), true);
+    }
+    const x = (p.x + grab.dx - s.cx) / REACH, y = (p.y + grab.dy - NEAR) / (FAR - NEAR);
+    aim(s, x, y);
+    showWord(s, s.x);
+  });
+  const letGo = (s) => { badge.classList.remove('is-on'); s.h.forEach((h) => h.classList.remove('is-held')); root.classList.remove('is-dragging'); };
+  function finish(e) {
+    if (e.pointerId !== grab?.id) return;
+    const { s, moved, armed, before, p0, air } = grab, from = before[sides.indexOf(s)];
+    endHold(); letGo(s); grab = null;
+    if (e.type === 'pointercancel') { if (moved) aim(s, from.x, from.y, true); return; }
+    if (armed) return toggle(s, false);
+    if (!moved && !air && Math.abs(p0.x - 480) < 30) return; // the console belongs to neither seat
+    if (!s.on) return toggle(s, true);
+    if (!moved && air) return; // a tap on the air itself changes nothing
+    if (!moved) aim(s, (p0.x - s.cx) / REACH, (p0.y - NEAR) / (FAR - NEAR), true);
+    if (!s.split) s.x = 0;
+    showWord(s, s.x);
+    result(s, false, before);
+  }
+  function result(s, quiet, before) {
+    say(`${s.name}: ${sentence(s)}`, before && (() => restore(before)));
+    if (!quiet) tell(`${s.name} air: ${sentence(s)}${before ? '. Undo is available.' : ''}`);
+  }
+  cabin.addEventListener('pointerup', finish);
+  cabin.addEventListener('pointercancel', finish);
+  cabin.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- keyboard and rotary knob ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = active, slider = document.activeElement === s.h[0], loose = document.activeElement === document.body;
+    if ((e.key === 'Enter' || e.key === ' ') && (slider || loose)) { e.preventDefault(); if (!e.repeat) toggle(s); return; }
+    if (e.key === 'Escape' && undo) { e.preventDefault(); undo(); return; }
+    const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], Home: [0, 0] }[e.key];
+    if (!move || grab) return;
+    e.preventDefault();
+    if (!s.on) { say(`${s.name} vent off`); return; }
+    let x = s.split ? s.x : 0;
+    if (e.key === 'Home') x = 0;
+    else if (move[0]) {
+      x = Math.round((x + move[0] * 0.1) * 10) / 10;
+      if (Math.abs(x) < 0.15) x = Math.abs(s.split ? s.x : 0) > 0.15 ? 0 : move[0] * 0.2; // step over the magnetic centre
+    }
+    aim(s, x, s.y + move[1] * 0.1, true);
+    showWord(s, s.x);
+    result(s, slider); // a focused slider speaks for itself
+  });
+  let turned = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (Math.sign(e.deltaY) !== Math.sign(turned)) turned = 0;
+    turned += Math.abs(e.deltaY) % 100 === 0 ? e.deltaY * 0.4 : e.deltaY; // a mouse click sends 100, a knob detent 40
+    const steps = Math.trunc(turned / 40);
+    if (steps) { turned -= steps * 40; setFan(fan - steps); }
+  }, { passive: false });
+
+  /* ---- the air ---- */
+  function curve(s, lx, ly, mx, from, off) {
+    const x0 = s.cx + from, y0 = SLOT + 2, x1 = px(s, lx) + off, y1 = py(ly), d = y1 - y0;
+    return [[x0, y0], [x0, y0 + d * 0.42], [mix(px(s, mx) + off, x0, 0.12), y1 - d * 0.44], [x1, y1]];
+  }
+  const lerp = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+  function cut([a, b, c, d], t) { // the first part of a bezier, up to t
+    const ab = lerp(a, b, t), bc = lerp(b, c, t), cd = lerp(c, d, t), abc = lerp(ab, bc, t), bcd = lerp(bc, cd, t);
+    return [a, ab, abc, lerp(abc, bcd, t)];
+  }
+  const at = (c, t) => cut(c, t)[3];
+
+  let clock = 0, travel = 0;
+  function drawSide(s) {
+    if (s.open < 0.02) return;
+    const still = hf.reducedMotion, y1 = py(s.ly), lead = Math.abs(s.lx), leadM = Math.abs(s.mx);
+    const strength = mix(1, 0.62, s.fork), power = 0.55 + fan * 0.045;
+    const fade = ctx.createLinearGradient(0, SLOT, 0, SLOT + (y1 - SLOT) * s.open + 4);
+    const stops = (a) => { fade.addColorStop(0, `rgba(${s.rgb},${a * 0.6})`); fade.addColorStop(0.25, `rgba(${s.rgb},${a})`); fade.addColorStop(0.75, `rgba(${s.rgb},${a})`); fade.addColorStop(1, `rgba(${s.rgb},${a * 0.15})`); };
+    stops(1);
+    ctx.strokeStyle = fade;
+    for (let i = 0; i < STRANDS; i++) {
+      // Half of the strands go each way, so a split stream is seen to be half a stream.
+      const left = i < STRANDS / 2, dir = left ? -1 : 1, j = i % (STRANDS / 2);
+      const sway = still ? 0 : Math.sin(clock * 1.1 + i * 1.9) * (3 + fan * 0.25);
+      const off = mix((i - 3.5) * 12, (j - 1.5) * 10, s.fork) + sway;
+      let c = curve(s, dir * lead, s.ly, dir * leadM, (i - 3.5) * 17, off);
+      if (s.open < 1) c = cut(c, s.open);
+      const line = () => { ctx.beginPath(); ctx.moveTo(...c[0]); ctx.bezierCurveTo(...c[1], ...c[2], ...c[3]); ctx.stroke(); };
+      ctx.setLineDash([]); ctx.lineCap = 'round';
+      ctx.globalAlpha = 0.085 * strength * power; ctx.lineWidth = 30; line();
+      if (still) { arrows(c, i, strength); continue; }
+      ctx.globalAlpha = 0.3 * strength * power; ctx.lineWidth = 1.5 + fan * 0.12; line();
+      const dash = 26 + fan * 5, gap = 46 + (i * 13) % 29;
+      ctx.setLineDash([dash, gap]);
+      ctx.lineDashOffset = -travel * (0.85 + (i * 7 % 5) * 0.08) - i * 41;
+      ctx.globalAlpha = Math.min(1, 0.95 * strength * power + 0.1); ctx.lineWidth = (2.2 + fan * 0.38) * mix(1, 0.72, s.fork); line();
+    }
+    ctx.globalAlpha = 1; ctx.setLineDash([]);
+  }
+  function arrows(c, i, strength) { // reduced motion: still arrows, longer means stronger
+    const len = (0.05 + fan * 0.011) * strength;
+    ctx.globalAlpha = 0.95; ctx.lineWidth = 3;
+    for (let t = 0.24 + (i % 2) * 0.12; t < 0.9; t += 0.27) {
+      const a = at(c, t - len), b = at(c, t), d = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b);
+      ctx.moveTo(b[0] - 9 * Math.cos(d - 0.6), b[1] - 9 * Math.sin(d - 0.6)); ctx.lineTo(...b); ctx.lineTo(b[0] - 9 * Math.cos(d + 0.6), b[1] - 9 * Math.sin(d + 0.6));
+      ctx.stroke();
+    }
+  }
+
+  let raf = 0, before = 0, scale = 1;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - before) / 1000 || 0.016), still = hf.reducedMotion;
+    before = now; clock += dt; travel += dt * (60 + fan * 34);
+    const ease = (tau) => still ? 1 : 1 - Math.exp(-dt / tau);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, 960, 540);
+    for (const s of sides) {
+      const goal = s.split ? s.x : 0;
+      s.ox *= 1 - ease(0.055); s.oy *= 1 - ease(0.055);
+      s.lx += (goal - s.lx) * ease(0.08); s.ly += (s.y - s.ly) * ease(0.08);
+      s.mx += (s.lx - s.mx) * ease(0.09);
+      s.fork += ((s.split ? 1 : 0) - s.fork) * ease(0.07);
+      s.open += ((s.on ? 1 : 0) - s.open) * ease(0.075);
+      drawSide(s);
+      const hx = goal + s.ox, hy = py(s.y + s.oy);
+      s.h[0].style.transform = `translate(${px(s, hx)}px,${hy}px)`;
+      s.h[1].style.transform = `translate(${px(s, -hx)}px,${hy}px)`;
+      if (s === active) {
+        const wx = clamp(px(s, hx), 60, 900);
+        badge.style.transform = `translate(${wx}px,${hy - 72}px) translateX(-50%)`;
+      }
+    }
+    if (grab?.ringAt) {
+      const t = (now - grab.ringAt) / HOLD;
+      if (t > 0.22) {
+        ring.setAttribute('visibility', 'visible');
+        ring.style.transform = `translate(${grab.p.x}px,${grab.p.y}px)`;
+        ring.firstElementChild.style.strokeDashoffset = 1 - clamp((t - 0.22) / 0.78, 0, 1);
+      }
+    }
+    const flowing = !still && sides.some((s) => s.on || s.open > 0.02);
+    raf = !hf.paused && (flowing || grab) ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf && !hf.paused) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  function fit() {
+    const k = Math.min(innerWidth / 960, innerHeight / 540);
+    root.style.transform = k === 1 ? '' : `scale(${k})`;
+    scale = (devicePixelRatio || 1) * k;
+    canvas.width = Math.round(960 * scale); canvas.height = Math.round(540 * scale);
+    wake();
+  }
+  addEventListener('resize', fit);
+  hf.on('theme', () => { paint(); wake(); });
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; });
+  hf.on('resume', wake);
+
+  say(''); paint(); fit();
+
+  /* Gallery card: the driver's stream drifts out, splits, comes home and merges, every 7 seconds. */
+  if (hf.preview && !hf.reducedMotion) {
+    let t = 1.4, last = performance.now(), timer;
+    const tick = () => {
+      const now = performance.now(); t += Math.min(0.1, (now - last) / 1000); last = now;
+      const wave = Math.sin(t / 7 * Math.PI * 2 - 0.7);
+      aim(sides[0], Math.max(0, wave) * 0.86, 0.56 + 0.2 * Math.sin(t / 7 * Math.PI * 2 + 0.6));
+      timer = setTimeout(tick, 33);
+    };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', () => { clearTimeout(timer); last = performance.now(); tick(); });
+    if (!hf.paused) tick();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

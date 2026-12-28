@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot check: Fernhill Community Orchestra</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .scu { display: grid; grid-template-columns: minmax(0, 1fr) 396px; height: 100%; min-height: 680px; background: var(--bg); color: var(--text); --f: "Helvetica Neue", Helvetica, "Arial Nova", Arial, var(--font-ui); font-family: var(--f); font-size: 14px; line-height: 20px; overflow: hidden; }
+  .scu [hidden] { display: none !important; }
+  .scu button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .scu button:disabled { cursor: default; }
+  .scu kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font: 600 11px/1 var(--font-ui); }
+  .scu h1, .scu h2 { margin: 0; font-family: var(--f); font-weight: 700; }
+
+  /* ---- left: one item at a time ---- */
+  .scu-main { overflow: clip; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 22px 32px 20px; }
+  .scu-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--text); }
+  .scu-top h1 { font-size: 22px; line-height: 26px; }
+  .scu-top p { margin: 0; color: var(--text-muted); }
+  .scu .scu-undo { display: flex; align-items: center; gap: 8px; height: 44px; margin: -10px -10px -12px 0; padding: 0 10px; font-weight: 600; }
+  .scu .scu-undo:disabled { color: var(--text-muted); }
+
+  .scu-deck { position: relative; flex: 1; min-height: 230px; max-height: 370px; margin: 18px 0 20px; }
+  .scu-card { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 20px 24px 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); transform-origin: 50% 100%; }
+  .scu-next { transform: translateY(10px) scaleX(.975); background: var(--surface-2); }
+  .scu-ghost { z-index: 3; pointer-events: none; }
+  .scu-card.is-tipped { transform: rotate(-1.6deg) translateX(-10px); box-shadow: 0 0 0 2px var(--bad); }
+  .scu-now { z-index: 2; transition: transform var(--dur-2) var(--ease-out); }
+  .scu-meta { display: flex; justify-content: space-between; color: var(--text-muted); }
+  .scu-what { align-self: center; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: baseline; }
+  .scu-what b { font: 700 30px/36px var(--f); letter-spacing: -.01em; }
+  .scu-what span { font: 500 30px/36px var(--f); font-variant-numeric: tabular-nums; }
+  .scu-what p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 17px; line-height: 24px; }
+  .scu-filed { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-muted); }
+  .scu-filed b { padding: 5px 12px; background: var(--text); color: var(--bg); font-size: 17px; line-height: 24px; font-weight: 700; }
+  .scu-out { align-self: center; max-width: 480px; }
+  .scu-out b { display: block; margin-bottom: 6px; font: 700 26px/32px var(--f); }
+
+  .scu-act { position: relative; min-height: 52px; }
+  .scu-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .scu .scu-big { display: flex; align-items: center; justify-content: center; gap: 12px; height: 52px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text); font-size: 17px; font-weight: 700; transition: transform var(--dur-1); }
+  .scu .scu-big:active, .scu .scu-big.is-hit { background: var(--text); color: var(--bg); }
+  .scu .scu-big:disabled { color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); }
+  .scu-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .scu .scu-label { display: grid; gap: 3px; justify-items: center; align-content: center; height: 52px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text); font-size: 12px; line-height: 15px; font-weight: 650; }
+  .scu .scu-label:hover { background: var(--text); color: var(--bg); }
+  .scu .scu-label:disabled { background: none; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); text-decoration: line-through; }
+
+  .scu-table { margin-top: 18px; }
+  .scu-say { display: flex; align-items: center; min-height: 30px; font-weight: 700; }
+  .scu-row { display: grid; grid-template-columns: 132px 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 32px; border-top: 1px solid var(--border); }
+  .scu-row > span:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .scu-dots { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; min-height: 14px; }
+  .scu-dots i { width: 7px; height: 12px; background: color-mix(in srgb, var(--text) 38%, var(--bg)); }
+  .scu-dots i.is-bad { position: relative; width: 13px; height: 14px; background: var(--bad); }
+  .scu-dots i.is-bad::after { content: ""; position: absolute; inset: 3px; background: linear-gradient(45deg, transparent 40%, var(--bg) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--bg) 40% 60%, transparent 60%); }
+  .scu-row.is-aside { color: var(--text-muted); }
+  .scu .scu-set { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 10px; font-size: 13px; font-weight: 650; box-shadow: inset 0 0 0 1px var(--border); color: var(--text); }
+  .scu .scu-set:disabled { color: var(--text-muted); }
+  .scu .scu-set.is-hot { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+  /* ---- right: the jaws ---- */
+  .scu-side { display: flex; flex-direction: column; min-height: 0; padding: 22px 28px 20px; border-left: 1px solid var(--border); background: var(--surface); }
+  .scu-side h2 { font-size: 22px; line-height: 26px; }
+  .scu-side > p { margin: 0; }
+  .scu-side > p:first-of-type { color: var(--text-muted); }
+  .scu-gauge { position: relative; flex: 1; min-height: 260px; margin: 20px 0 34px; user-select: none; -webkit-user-select: none; }
+  .scu-track { position: absolute; left: 92px; width: 120px; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); overflow: hidden; transition: background var(--dur-3); }
+  .scu-gauge.is-clear .scu-track { background: color-mix(in srgb, var(--good) 26%, var(--surface)); }
+  .scu-jaw { position: absolute; left: 0; right: 0; height: 100%; background: var(--text); will-change: transform; }
+  .scu-jaw.is-up { bottom: 100%; } .scu-jaw.is-low { top: 100%; }
+  .scu-num { position: absolute; left: 0; width: 80px; top: 0; text-align: right; will-change: transform; font-variant-numeric: tabular-nums; }
+  .scu-num b { display: block; font: 700 32px/32px var(--f); }
+  .scu-num small { display: block; font-size: 12px; line-height: 15px; color: var(--text-muted); }
+  .scu-tick { position: absolute; left: 218px; font-size: 11px; line-height: 14px; margin-top: -7px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .scu-limit { position: absolute; left: 84px; right: 0; top: 0; height: 44px; margin-top: -22px; cursor: ns-resize; touch-action: none; will-change: transform; }
+  .scu-limit::before { content: ""; position: absolute; left: 0; right: 100px; top: 20px; height: 4px; background: var(--accent); box-shadow: 0 0 0 1.5px var(--surface); }
+  .scu-limit:focus-visible { outline: none; }
+  .scu-tab { position: absolute; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; width: 124px; height: 44px; padding: 0 12px; background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 16px; font-weight: 600; }
+  .scu-tab b { font-size: 20px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .scu-limit:focus-visible .scu-tab { outline: 3px solid var(--text); outline-offset: 2px; }
+  .scu-need { min-height: 44px; font-size: 16px; line-height: 22px; }
+  .scu-need b { font-weight: 700; }
+  .scu .scu-accept { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; margin-top: 12px; padding: 0 12px; font-size: 16px; line-height: 20px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .scu .scu-accept:disabled { background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); font-weight: 500; }
+
+  .scu .scu-accept.is-back { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+
+  .scu-receipt { margin-top: 22px; outline: none; overflow: auto; }
+  .scu-receipt h2 { font-size: 34px; line-height: 40px; margin-bottom: 14px; }
+  .scu-receipt dl { display: grid; grid-template-columns: 170px 1fr; margin: 0 0 20px; }
+  .scu-receipt dt, .scu-receipt dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 21px; }
+  .scu-receipt dt { color: var(--text-muted); }
+
+  @media (max-width: 1100px) {
+    .scu { grid-template-columns: minmax(0, 1fr) 356px; }
+    .scu-main { padding-inline: 24px; } .scu-side { padding-inline: 20px; }
+    .scu-row { min-height: 45px; } .scu .scu-set { min-height: 44px; }
+    .scu-deck { min-height: 210px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .scu * { transition: none !important; } }
+</style>
+
+<main class="scu">
+  <section class="scu-main" aria-label="Sample">
+    <header class="scu-top">
+      <div><h1>Fernhill Community Orchestra</h1><p id="scu-sub"></p></div>
+      <button type="button" class="scu-undo" id="scu-undo">Undo <kbd aria-hidden="true">Z</kbd></button>
+    </header>
+    <div id="scu-work" style="display:contents">
+      <div class="scu-deck" id="scu-deck"><div class="scu-card scu-next" aria-hidden="true"></div><article class="scu-card scu-now" id="scu-now" aria-label="Transaction to check"></article></div>
+      <div class="scu-act">
+        <div class="scu-two" id="scu-two"><button type="button" class="scu-big" id="scu-no"><kbd aria-hidden="true">←</kbd>Wrong</button><button type="button" class="scu-big" id="scu-yes">Correct<kbd aria-hidden="true">→</kbd></button></div>
+        <div class="scu-labels" id="scu-labels" role="group" aria-label="Where does it belong?" hidden></div>
+      </div>
+      <div class="scu-table" role="group" aria-label="Checks by kind of payment"><div class="scu-say" id="scu-say"></div><div id="scu-rows"></div></div>
+    </div>
+    <section class="scu-receipt" id="scu-receipt" tabindex="-1" aria-label="Receipt" hidden></section>
+  </section>
+  <aside class="scu-side" aria-label="How many could be wrong">
+    <h2>Could be wrong</h2><p id="scu-of"></p>
+    <div class="scu-gauge" id="scu-gauge">
+      <div class="scu-track" aria-hidden="true"><div class="scu-jaw is-up" id="scu-up"></div><div class="scu-jaw is-low" id="scu-low"></div></div>
+      <div id="scu-ticks" aria-hidden="true"></div>
+      <div class="scu-num" id="scu-hi" aria-hidden="true"><small>at worst</small><b></b></div>
+      <div class="scu-num" id="scu-lo" aria-hidden="true"><b></b><small>at best</small></div>
+      <div class="scu-limit" id="scu-limit" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Errors I can live with" aria-valuemin="10" aria-valuemax="600"><div class="scu-tab"><span>I can live<br>with</span><b id="scu-lv"></b></div></div>
+    </div>
+    <p class="scu-need" id="scu-need"></p>
+    <button type="button" class="scu-accept" id="scu-accept"></button>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('scu-' + id);
+  const LABELS = ['Hall hire', 'Music', 'Travel', 'Instruments', 'Refreshments', 'Donations'];
+  const GROUPS = [['transfer', 'Bank transfers', 486], ['card', 'Card payments', 418], ['debit', 'Direct debits', 232], ['cash', 'Cash withdrawals', 64]].map(([id, name, size]) => ({ id, name, size }));
+  const G = Object.fromEntries(GROUPS.map((g) => [g.id, g]));
+  const TOTAL = 1200, SCALE = 1200;
+  const num = (n) => n.toLocaleString('en-GB');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* The random sample, in the order it was drawn. The screen never reveals which ones are wrong: `is` only steers the gallery card. */
+  const CARDS = [
+    ['4 Mar', 'Marlow Road Church Hall', -140, 'Rehearsals, March', 'transfer', 0, 'Same payee and amount every month'],
+    ['19 Sep', 'Penrose Sheet Music', -62.4, 'Sibelius 2, string parts', 'card', 1, 'Payee sells scores'],
+    ['11 Dec', 'A. Whitlock', 25, 'Gift from a friend of the orchestra', 'transfer', 5, 'Incoming, reference says gift'],
+    ['2 Jun', 'Coastline Coaches', -385, 'Coach to Harbour Festival', 'transfer', 2, 'Payee runs coaches'],
+    ['23 Nov', 'Cash, Station Road', -60, 'Tea, milk and biscuits for the AGM', 'cash', 2, 'Machine is next to a railway station', 4],
+    ['8 Jan', 'Bow & Rosin Workshop', -48, 'Rehair, two violin bows', 'card', 3, 'Payee repairs instruments'],
+    ['30 Apr', 'Larder Lane Bakery', -36.5, 'Interval cakes, spring concert', 'card', 4, 'Payee is a bakery'],
+    ['1 Oct', 'Marlow Road Church Hall', -140, 'Rehearsals, October', 'transfer', 0, 'Same payee and amount every month'],
+    ['15 May', 'Score Library Online', -18, 'Monthly plan', 'debit', 1, 'Subscription to a score library'],
+    ['27 Jun', 'Collection plate', 212.35, 'Summer concert, retiring collection', 'transfer', 5, 'Incoming, reference says collection'],
+    ['6 Feb', 'Northgate Rail', -74.2, 'Soloist, return fare', 'card', 2, 'Payee sells train tickets'],
+    ['12 Jul', 'Cash, High Street', -120, 'Deposit for the school hall, paid by hand', 'cash', 5, 'Round amount, no payee', 0],
+    ['18 Oct', 'Reed & Barrel', -29.9, 'Oboe reeds, box of three', 'card', 3, 'Payee sells reeds'],
+    ['3 Dec', 'St Olave’s Centre', -260, 'Christmas concert, evening hire', 'transfer', 0, 'Payee lets out a hall'],
+    ['21 Mar', 'Quill Music Press', -95, 'Hire of Dvořák 8 set', 'transfer', 1, 'Payee hires out parts'],
+    ['9 Aug', 'Tollbridge Fuel', -41.6, 'Van for the timpani', 'card', 2, 'Payee is a petrol station'],
+    ['14 Nov', 'Corner Grocer', -17.25, 'Squash and paper cups', 'card', 4, 'Payee is a food shop'],
+    ['5 Sep', 'Harmon Instrument Cover', -31, 'Insurance, percussion', 'debit', 3, 'Reference mentions percussion'],
+    ['26 Jan', 'M. Okafor', 40, 'Donation, thank you all', 'transfer', 5, 'Incoming, reference says donation'],
+    ['7 May', 'Marlow Road Church Hall', -140, 'Rehearsals, May', 'transfer', 0, 'Same payee and amount every month'],
+    ['29 Oct', 'Penrose Sheet Music', -12.8, 'Carol books, two copies', 'card', 1, 'Payee sells scores'],
+    ['16 Jun', 'Coastline Coaches', -120, 'Balance, Harbour Festival', 'transfer', 2, 'Payee runs coaches'],
+    ['10 Apr', 'Larder Lane Bakery', -22, 'Rolls for the workshop day', 'card', 4, 'Payee is a bakery'],
+    ['4 Aug', 'Cash, Station Road', -30, 'Taxi from the station for the soloist', 'cash', 2, 'Machine is next to a railway station'],
+    ['13 Feb', 'Score Library Online', -18, 'Monthly plan', 'debit', 1, 'Subscription to a score library'],
+    ['24 Sep', 'Brassworks Repair', -85, 'Trombone slide', 'transfer', 3, 'Payee repairs instruments'],
+    ['1 Nov', 'St Olave’s Centre', -90, 'Extra rehearsal', 'transfer', 0, 'Payee lets out a hall'],
+    ['20 Dec', 'Fernhill Lions', 150, 'For youth section', 'transfer', 5, 'Incoming from a club'],
+    ['17 Mar', 'Tollbridge Fuel', -38.1, 'Van, workshop day', 'card', 2, 'Payee is a petrol station'],
+    ['8 Oct', 'Harmon Instrument Cover', -31, 'Insurance, percussion', 'debit', 3, 'Reference mentions percussion'],
+    ['22 May', 'Lakeside Pavilion Café', -210, 'Hire of the pavilion, 6 June', 'card', 4, 'Payee is a café', 0],
+    ['2 Feb', 'Corner Grocer', -9.4, 'Coffee', 'card', 4, 'Payee is a food shop'],
+    ['28 Jul', 'Quill Music Press', -54, 'Late return fee', 'transfer', 1, 'Payee hires out parts'],
+    ['11 Sep', 'J. Sandoval', 30, 'Gift, in memory of Ruth', 'transfer', 5, 'Incoming, reference says gift'],
+    ['6 Jun', 'Marlow Road Church Hall', -140, 'Rehearsals, June', 'transfer', 0, 'Same payee and amount every month'],
+    ['19 Jan', 'Northgate Rail', -51, 'Conductor, two journeys', 'card', 2, 'Payee sells train tickets'],
+    ['25 Aug', 'Cash, High Street', -45, 'Strings and rosin, market stall', 'cash', 4, 'Small amount, no payee', 3],
+    ['3 Apr', 'Score Library Online', -18, 'Monthly plan', 'debit', 1, 'Subscription to a score library'],
+    ['12 Nov', 'Bow & Rosin Workshop', -110, 'Cello neck repair', 'card', 3, 'Payee repairs instruments'],
+    ['30 Sep', 'Larder Lane Bakery', -27.5, 'New members’ evening', 'card', 4, 'Payee is a bakery'],
+    ['9 Mar', 'St Olave’s Centre', -260, 'Spring concert, evening hire', 'transfer', 0, 'Payee lets out a hall'],
+    ['15 Dec', 'Coastline Coaches', -240, 'Coach to the hospice carols', 'transfer', 2, 'Payee runs coaches'],
+    ['5 Jul', 'P. Lindqvist', 15, 'Friends scheme', 'debit', 5, 'Incoming, same amount every month'],
+    ['18 Apr', 'Penrose Sheet Music', -44, 'Wind quintet album', 'card', 1, 'Payee sells scores'],
+    ['27 Oct', 'Brassworks Repair', -32, 'Valve oil and cork', 'transfer', 3, 'Payee repairs instruments'],
+    ['14 Feb', 'Corner Grocer', -13.1, 'Interval drinks', 'card', 4, 'Payee is a food shop'],
+  ].map(([date, payee, amount, note, group, label, why, is]) => ({ date, payee, amount, note, group, label, why, is }));
+
+  /* ---- the bound ----
+     Beta(1 + wrong, 1 + right) after n checks. With whole numbers its cumulative distribution is a binomial tail, so no table is needed. */
+  function quantile(wrong, n, q) {
+    let a = 0, b = 1;
+    for (let i = 0; i < 40; i++) {
+      const x = (a + b) / 2;
+      let term = Math.pow(1 - x, n + 1), below = term;
+      for (let k = 1; k <= wrong; k++) { term *= (n + 2 - k) / k * x / (1 - x); below += term; }
+      if (1 - below < q) a = x; else b = x;
+    }
+    return (a + b) / 2;
+  }
+
+  /* ---- state ---- */
+  const DONE = 'transfer card transfer debit card cash! transfer card transfer card debit transfer card transfer'.split(' ').map((s) => ({ g: s.replace('!', ''), ok: !s.endsWith('!'), old: true }));
+  let checks, aside, asking, past, limit = 120, limitLog, accepted, wasClear, times;
+  function reset() { added = 0; checks = [...DONE]; aside = []; asking = false; past = []; limit = 120; limitLog = []; accepted = false; wasClear = false; times = []; }
+  // First card in the draw that is neither judged nor in a group set aside, so a group brought back is asked about again.
+  const waiting = () => CARDS.filter((c) => !aside.includes(c.group) && !checks.some((k) => k.c === c));
+  const card = () => (asking ? checks.at(-1).c : waiting()[0]);
+  function stats() {
+    const live = checks.filter((c) => !aside.includes(c.g)), n = live.length, wrong = live.filter((c) => !c.ok).length;
+    const batch = TOTAL - aside.reduce((s, g) => s + G[g].size, 0);
+    const worst = (e, m) => Math.ceil(quantile(e, m, .95) * batch - 1e-6);
+    const hi = worst(wrong, n), lo = Math.floor(quantile(wrong, n, .05) * batch);
+    let need = 0;
+    if (hi > limit) { need = 1; while (need < 999 && worst(wrong, n + need) > limit) need++; }
+    return { n, wrong, batch, hi, lo, need, clear: hi <= limit };
+  }
+  // Which kind of payment holds the mistakes?
+  function cluster() {
+    const bad = checks.filter((c) => !c.ok && !aside.includes(c.g)), by = {};
+    bad.forEach((c) => { by[c.g] = (by[c.g] || 0) + 1; });
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    return top && top[1] * 2 > bad.length ? { g: G[top[0]], hits: top[1], of: bad.length } : null;
+  }
+
+  /* ---- gauge: a square root scale, so that small numbers get room ---- */
+  const pos = (v) => 1 - Math.sqrt(clamp(v, 0, SCALE) / SCALE);
+  const jaws = { hi: 0, lo: 1, vh: 0, vl: 0, th: 0, tl: 1 };
+  let H = 400, raf = 0, last = 0;
+  $('ticks').innerHTML = [0, 10, 50, 100, 200, 400, 800, 1200].map((v) => `<span class="scu-tick" style="top:${pos(v) * 100}%">${num(v)}</span>`).join('');
+  function drawJaws() {
+    $('up').style.transform = `translateY(${jaws.hi * 100}%)`;
+    $('low').style.transform = `translateY(${(jaws.lo - 1) * 100}%)`;
+    $('hi').style.transform = `translateY(${jaws.hi * H - 48}px)`;
+    $('lo').style.transform = `translateY(${jaws.lo * H + 2}px)`;
+    // The numbers are read off the jaws, so they count while the jaws travel.
+    const at = (p) => (1 - clamp(p, 0, 1)) ** 2 * SCALE;
+    $('hi').lastChild.textContent = num(raf ? Math.round(at(jaws.hi)) : jaws.nh);
+    $('lo').firstChild.textContent = num(raf ? Math.round(at(jaws.lo)) : jaws.nl);
+  }
+  function frame(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016) / 4; last = now;
+    for (let i = 0; i < 4; i++) {
+      jaws.vh += (330 * (jaws.th - jaws.hi) - 25 * jaws.vh) * dt; jaws.hi += jaws.vh * dt; // firm, with one small settle
+      jaws.vl += (330 * (jaws.tl - jaws.lo) - 25 * jaws.vl) * dt; jaws.lo += jaws.vl * dt;
+    }
+    const rest = Math.abs(jaws.th - jaws.hi) + Math.abs(jaws.tl - jaws.lo) < .0008 && Math.abs(jaws.vh) + Math.abs(jaws.vl) < .01;
+    if (rest || hf.reducedMotion) { jaws.hi = jaws.th; jaws.lo = jaws.tl; jaws.vh = jaws.vl = 0; raf = 0; }
+    drawJaws();
+    if (raf) raf = requestAnimationFrame(frame);
+  }
+  function aim(s, jump) {
+    Object.assign(jaws, { th: pos(s.hi), tl: pos(s.lo), nh: s.hi, nl: s.lo });
+    if (jump || hf.reducedMotion) { cancelAnimationFrame(raf); raf = 0; jaws.hi = jaws.th; jaws.lo = jaws.tl; jaws.vh = jaws.vl = 0; return drawJaws(); }
+    if (!raf && (jaws.hi !== jaws.th || jaws.lo !== jaws.tl)) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  const drawLimit = () => { $('limit').style.transform = `translateY(${pos(limit) * H}px)`; };
+
+  /* ---- painting ---- */
+  const money = (v) => `${v < 0 ? '−' : '+'}£${Math.abs(v).toFixed(2)}`;
+  const face = (c) => `<div class="scu-meta"><span>${c.date}</span><span>${G[c.group].name.replace(/s$/, '')}</span></div><div class="scu-what"><b>${c.payee}</b><span>${money(c.amount)}</span><p>${c.note}</p></div><div class="scu-filed"><span>Filed under</span><b>${LABELS[c.label]}</b><span>${c.why}</span></div>`;
+  const put = (el, html) => { if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } };
+  let fastNote = false, fastTimer;
+  let added = 0;   // clean checks that the last mistake cost
+  let changed = 0; // when the card or its buttons last changed
+  // The second half of a double click would judge a card nobody has read, or file it under whatever label appeared there.
+  const tooSoon = (e) => e.detail > 0 && performance.now() - changed < 300;
+
+  function paint(jump) {
+    const s = stats(), c = card(), hot = cluster();
+    $('sub').textContent = `1,200 transactions sorted by Tally, ${num(checks.length)} checked by you`;
+    put($('now'), c ? face(c) : `<span></span><div class="scu-out"><b>${s.clear ? 'That is the whole sample' : 'The sample is used up'}</b>${s.clear ? 'The worst case is under your limit.' : `The worst case is still ${num(s.hi)}. Live with more, set a group aside, or sort the rest by hand.`}</div><span></span>`);
+    document.querySelector('.scu-next').hidden = waiting().length < (asking ? 1 : 2);
+    $('now').classList.toggle('is-tipped', asking);
+    $('no').disabled = $('yes').disabled = !c;
+    $('two').hidden = asking; $('labels').hidden = !asking;
+    if (asking && c) put($('labels'), [...LABELS, 'Not sure'].map((l, i) => `<button type="button" class="scu-label" data-l="${i}"${i === c.label ? ' disabled' : ''}><kbd aria-hidden="true">${i < 6 ? i + 1 : 0}</kbd>${l}</button>`).join(''));
+    $('undo').disabled = !past.length && !accepted;
+
+    put($('say'), fastNote ? 'That was fast. Still reading?' : asking ? 'Where does it belong?' : hot && hot.hits > 1 ? `${hot.hits} of ${plural(hot.of, 'mistake')} are ${hot.g.name.toLowerCase()}. Check all ${hot.g.size} by hand instead?` : aside.length ? `Now judging the other ${num(s.batch)}` : s.wrong ? `${plural(s.wrong, 'mistake')} so far` : 'No mistakes so far');
+    const had = document.activeElement?.dataset?.g;
+    put($('rows'), GROUPS.map((g) => {
+      const mine = checks.filter((k) => k.g === g.id), bad = mine.filter((k) => !k.ok).length, out = aside.includes(g.id), on = hot?.g === g && !asking;
+      return `<div class="scu-row${out ? ' is-aside' : ''}"><span>${g.name}</span><span>${g.size}</span><div class="scu-dots" role="img" aria-label="${mine.length} checked, ${bad} wrong">${out ? `Check all ${g.size} by hand` : mine.map((k) => `<i${k.ok ? '' : ' class="is-bad"'}></i>`).join('')}</div>${out ? `<button type="button" class="scu-set" data-g="${g.id}"${asking ? ' disabled' : ''}>Bring back</button>` : bad ? `<button type="button" class="scu-set${on && hot.hits > 1 ? ' is-hot' : ''}" data-g="${g.id}"${asking ? ' disabled' : ''} aria-label="Set ${g.size} ${g.name.toLowerCase()} aside">Set aside${on ? ' <kbd aria-hidden="true">G</kbd>' : ''}</button>` : '<span></span>'}</div>`;
+    }).join(''));
+    if (had && document.activeElement === document.body && !hf.preview) document.querySelector(`.scu-set[data-g="${had}"]`)?.focus({ preventScroll: true });
+
+    put($('of'), `out of ${num(s.batch)}, going by ${plural(s.n, 'check')}`);
+    $('gauge').classList.toggle('is-clear', s.clear);
+    $('limit').setAttribute('aria-valuenow', limit);
+    $('limit').setAttribute('aria-valuetext', `${limit} of ${num(s.batch)}. ${s.clear ? 'Worst case is under it' : `Worst case is ${s.hi}`}`);
+    $('lv').textContent = limit;
+    put($('need'), accepted ? 'Accepted. The receipt says how.' : s.clear ? `<b>Under your limit.</b> Probably between ${num(s.lo)} and ${num(s.hi)} are wrong.` : s.need > 300 ? 'More than 300 clean checks needed. This limit may be too strict.' : `<b>About ${plural(s.need, 'more clean check')} needed.</b> ${added > 0 ? `That mistake added ${added}.` : 'A mistake will add to that.'}`);
+    $('accept').disabled = !s.clear && !accepted;
+    $('accept').classList.toggle('is-back', accepted);
+    if (accepted) $('limit').setAttribute('aria-disabled', 'true'); else $('limit').removeAttribute('aria-disabled');
+    put($('accept'), accepted ? 'Back to checking' : s.clear ? `Accept ${num(s.batch)}. Expect up to ${num(s.hi)} wrong <kbd aria-hidden="true">↵</kbd>` : `Worst case ${num(s.hi)}, limit ${num(limit)}`);
+    drawLimit(); aim(s, jump);
+    if (s.clear && !wasClear && !jump && !hf.reducedMotion) { // the latch
+      $('limit').animate([{ filter: 'none', translate: '0 0' }, { translate: '0 5px' }, { translate: '0 -2px' }, { translate: '0 0' }], { duration: 260, delay: 110, easing: 'ease-out' });
+      $('gauge').querySelector('.scu-track').animate([{ filter: 'brightness(1.4)' }, { filter: 'none' }], { duration: 320, delay: 110 });
+    }
+    wasClear = s.clear;
+    return s;
+  }
+  // One line above the table answers a key that could not do anything. The next judgement replaces it.
+  function hint(text) { put($('say'), text); hf.announce(text); }
+  const spoken = (s) => `Probably between ${num(s.lo)} and ${num(s.hi)} of ${num(s.batch)} wrong. ${s.clear ? 'Under your limit, you can accept.' : `About ${s.need} more clean checks.`}`;
+
+  /* ---- judging ---- */
+  const save = () => past.push({ checks: [...checks], aside: [...aside] });
+  function slide(dir, back) {
+    if (hf.reducedMotion) return;
+    const out = [{ transform: dir > 0 ? 'none' : 'rotate(-1.6deg) translateX(-10px)', opacity: 1 }, { transform: `translateX(${dir * 46}%) rotate(${dir * 5}deg)`, opacity: 0 }];
+    if (back) { $('now').animate([out[1], { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' }); return; }
+    const ghost = $('now').cloneNode(true);
+    ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true'); ghost.className = 'scu-card scu-ghost';
+    $('deck').append(ghost);
+    ghost.animate(out, { duration: 160, easing: 'cubic-bezier(.4,0,.8,.6)' }).finished.finally(() => ghost.remove());
+    $('now').animate([{ transform: 'translateY(10px) scaleX(.975)' }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function hurried() {
+    const now = performance.now();
+    times = [...times.slice(-3), now];
+    fastNote = times.length === 4 && times.every((t, i) => !i || t - times[i - 1] < 400) && !hf.preview;
+    clearTimeout(fastTimer);
+    if (fastNote) fastTimer = setTimeout(() => { fastNote = false; paint(); }, 3500);
+  }
+  function yes() {
+    const c = card(); if (!c || accepted || asking) return;
+    save(); hurried(); slide(1); added = 0; changed = performance.now();
+    checks.push({ g: c.group, ok: true, c });
+    const s = paint(); hf.announce(`Correct. ${spoken(s)}${fastNote ? ' That was fast. Still reading?' : ''}`);
+  }
+  function no() {
+    const c = card(); if (!c || accepted || asking) return;
+    save(); times = []; fastNote = false; changed = performance.now();
+    const before = stats().need;
+    checks.push({ g: c.group, ok: false, c, to: null }); asking = true;
+    const byKeys = document.activeElement === $('no');
+    added = stats().need - before;
+    const s = paint();
+    if (byKeys) $('labels').querySelector('button:not(:disabled)').focus({ preventScroll: true });
+    hf.announce(`Wrong. ${spoken(s)}${added > 0 && !s.clear ? ` That mistake added ${added}.` : ''} Where does it belong? 1 to 6, or 0 if not sure.`);
+  }
+  function relabel(i) {
+    const c = card(); if (!asking) return;
+    if (i === c.label) return hint(`Tally already filed it under ${LABELS[i]}. Pick another, or 0.`);
+    changed = performance.now();
+    const inside = $('labels').contains(document.activeElement);
+    checks[checks.length - 1] = { ...checks.at(-1), to: i < 6 ? i : null };
+    slide(-1); asking = false;
+    paint(); if (inside) $('no').focus({ preventScroll: true });
+    const hot = cluster();
+    hf.announce(`${i < 6 ? `Moved to ${LABELS[i]}` : 'Left for later'}.${hot && hot.hits > 1 ? ` ${hot.hits} of ${hot.of} mistakes are ${hot.g.name.toLowerCase()}. Press G to set those ${hot.g.size} aside.` : ''}`);
+  }
+  function undo() {
+    if (accepted) return accept(); // back to checking, nothing lost
+    const p = past.at(-1); if (!p) return;
+    added = 0; changed = 0;
+    const was = checks.at(-1), step = checks.length - p.checks.length, tipped = asking;
+    past.pop(); ({ checks, aside } = p); asking = false; times = []; fastNote = false;
+    const inside = $('labels').contains(document.activeElement);
+    const s = paint();
+    if (inside) $('no').focus({ preventScroll: true });
+    if (step === 1 && !tipped) slide(was.ok ? 1 : -1, true);
+    hf.announce(`Undone. ${spoken(s)}`);
+  }
+  function setAside(id) {
+    if (accepted || asking) return;
+    save(); added = 0;
+    const out = aside.includes(id);
+    aside = out ? aside.filter((g) => g !== id) : [...aside, id];
+    const s = paint(); hf.announce(`${G[id].name} ${out ? 'are back in the batch' : `set aside, check all ${G[id].size} by hand`}. ${spoken(s)}`);
+  }
+
+  /* ---- accepting ---- */
+  function accept() {
+    if (accepted) { accepted = false; $('work').style.display = 'contents'; $('receipt').hidden = true; paint(); $('accept').focus({ preventScroll: true }); return; }
+    logLimit(); // a change made a moment ago belongs in the receipt too
+    const s = stats(); if (!s.clear || asking) return;
+    accepted = true;
+    const bad = checks.filter((c) => !c.ok), fixed = bad.filter((c) => c.c && c.to !== null && c.to !== undefined), unsure = bad.filter((c) => c.c && c.to === null).length;
+    const rows = [
+      ['Accepted', `${num(s.batch)} transactions, probably with ${num(s.lo)} to ${num(s.hi)} still wrong`],
+      ['Your limit', `${limit}${limitLog.length ? `. ${limitLog.map((l) => `Changed from ${l.from} to ${l.to} after ${l.n} checks`).join('. ')}` : ', never changed'}`],
+      ['Checked by you', `${checks.length} drawn at random: ${checks.length - bad.length} correct, ${bad.length} wrong`],
+      ['Corrected', [bad.some((c) => c.old) ? '1 earlier' : '', ...fixed.map((c) => `${c.c.payee}, ${c.c.date}: ${LABELS[c.c.label]} to ${LABELS[c.to]}`), unsure ? `${unsure} not sure` : ''].filter(Boolean).join('<br>') || 'Nothing'],
+      ['Still to do by hand', aside.length ? aside.map((g) => `All ${G[g].size} ${G[g].name.toLowerCase()}`).join('<br>') : 'Nothing set aside'],
+      ['Method', '5th to 95th percentile of a Beta posterior with a flat prior. It counts mistakes, not pounds: one large mistake can still hide in the rest.'],
+    ];
+    $('receipt').innerHTML = `<h2>Accepted, not proven</h2><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    $('work').style.display = 'none'; $('receipt').hidden = false;
+    paint(); $('receipt').focus({ preventScroll: true });
+    hf.announce(`Accepted ${num(s.batch)}. Expect up to ${num(s.hi)} wrong.`);
+  }
+
+  /* ---- the limit ---- */
+  let limitFrom = null, limitTimer;
+  function setLimit(v) {
+    if (accepted) return;
+    if (limitFrom === null) limitFrom = limit;
+    added = 0;
+    limit = clamp(Math.round(v / (v < 100 ? 5 : 10)) * (v < 100 ? 5 : 10), 10, 600);
+    paint();
+    clearTimeout(limitTimer); limitTimer = setTimeout(logLimit, 1200);
+  }
+  function logLimit() { // one adjustment is one entry in the receipt, however many steps it took
+    clearTimeout(limitTimer);
+    if (limitFrom === null || grab) return;
+    if (limitFrom !== limit) { limitLog.push({ from: limitFrom, to: limit, n: checks.length }); hf.announce(`You can live with ${limit}. ${spoken(stats())}`); }
+    limitFrom = null;
+  }
+  const bar = $('limit');
+  let grab = null;
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.button || grab || accepted) return;
+    e.preventDefault(); // stays unfocused, so the arrow keys keep judging cards
+    bar.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, off: e.clientY - pos(limit) * H, from: limit };
+  });
+  bar.addEventListener('pointermove', (e) => { if (e.pointerId === grab?.id) setLimit((1 - clamp((e.clientY - grab.off) / H, 0, 1)) ** 2 * SCALE); });
+  const drop = (e) => { if (e.pointerId !== grab?.id) return; const { from } = grab; grab = null; if (e.type === 'pointercancel') { limit = from; limitFrom = null; paint(); } else logLimit(); };
+  bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop);
+  bar.addEventListener('keydown', (e) => {
+    const step = limit < 100 ? 5 : 10, down = limit <= 100 ? 5 : 10;
+    const v = { ArrowUp: limit + step, ArrowRight: limit + step, ArrowDown: limit - down, ArrowLeft: limit - down, PageUp: limit + 50, PageDown: limit - 50, Home: 10, End: 600 }[e.key];
+    if (v === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); e.stopPropagation(); setLimit(v);
+  });
+
+  /* ---- keys and clicks ---- */
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (accepted) { if (k === 'z' && !e.repeat) { e.preventDefault(); undo(); } return; }
+    if (k === 'arrowright' || k === 'arrowleft') {
+      e.preventDefault(); if (e.repeat || asking) return;
+      const b = $(k === 'arrowright' ? 'yes' : 'no');
+      b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 110);
+      if (k === 'arrowright') yes(); else no();
+    } else if (/^[0-6]$/.test(k) && asking) { e.preventDefault(); relabel(k === '0' ? 6 : k - 1); }
+    else if (k === 'z' || (k === 'escape' && asking)) { e.preventDefault(); if (!e.repeat) undo(); }
+    else if (k === 'g' && !e.repeat && !asking) { const h = cluster(); if (h) { e.preventDefault(); setAside(h.g.id); } else hint('No single group holds most of the mistakes.'); }
+    else if (k === 'enter' && !document.activeElement.closest('button') && stats().clear) { e.preventDefault(); accept(); }
+  });
+  // After a click with a pointer the button lets go of focus, so that Enter means Accept, as its label says.
+  $('yes').addEventListener('click', (e) => { if (tooSoon(e)) return e.target.closest('button')?.blur(); if (e.detail) e.currentTarget.blur(); yes(); });
+  $('no').addEventListener('click', (e) => { if (tooSoon(e)) return e.target.closest('button')?.blur(); if (e.detail) e.currentTarget.blur(); no(); });
+  $('undo').addEventListener('click', undo);
+  $('accept').addEventListener('click', accept);
+  $('labels').addEventListener('click', (e) => { if (tooSoon(e)) return e.target.closest('button')?.blur(); const b = e.target.closest('[data-l]'); if (b) { if (e.detail) b.blur(); relabel(+b.dataset.l); } });
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) setAside(b.dataset.g); });
+
+  reset();
+  new ResizeObserver(() => { H = $('gauge').clientHeight; drawLimit(); drawJaws(); }).observe($('gauge'));
+  H = $('gauge').clientHeight;
+  paint(true);
+
+  /* Gallery card: clean checks close the jaws, two mistakes open them, the faulty group goes, and they lock. */
+  if (hf.preview && !hf.reducedMotion) {
+    let timer;
+    const step = () => {
+      const c = card(), h = cluster();
+      let wait = 750;
+      if (wasClear) { reset(); paint(); wait = 1200; }
+      else if (asking) { relabel(c.is); wait = 1100; }
+      else if (h && h.hits > 1) { setAside(h.g.id); wait = 1300; }
+      else if (c.is !== undefined) { no(); wait = 1300; }
+      else yes();
+      timer = setTimeout(step, wasClear ? 3800 : wait);
+    };
+    const play = () => { clearTimeout(timer); timer = setTimeout(step, 900); };
+    hf.on('pause', () => clearTimeout(timer)); hf.on('resume', play);
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

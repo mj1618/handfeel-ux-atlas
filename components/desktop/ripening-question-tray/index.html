@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skarholm visitor guide</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rqt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 412px; height: 100%; min-height: 640px; background: var(--bg); color: var(--text); overflow: hidden; }
+  .rqt [hidden] { display: none !important; }
+  .rqt button { user-select: none; -webkit-user-select: none; border: 0; padding: 0; background: none; cursor: pointer; text-align: inherit; }
+  .rqt ul { list-style: none; margin: 0; padding: 0; }
+  .rqt kbd { font: 600 11px/16px var(--font-ui); padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; }
+
+  /* ---- the guide ---- */
+  .rqt-work { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 16px; padding: 24px 28px 26px; min-height: 0; }
+  .rqt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .rqt-head h1 { margin: 0; font: 600 34px/38px var(--font-display); letter-spacing: -.01em; }
+  .rqt-head p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .rqt-eta { text-align: right; }
+  .rqt-eta b { display: block; font: 600 22px/28px var(--font-display); font-variant-numeric: tabular-nums; }
+  .rqt-eta b s { color: var(--text-muted); font-weight: 400; margin-right: 6px; }
+  .rqt-threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .rqt-threads path { fill: none; stroke: var(--accent); stroke-width: 1.25; opacity: .55; }
+  .rqt-pages { position: relative; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+  .rqt .rqt-page { position: relative; border-radius: 3px; background: var(--bg); transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .rqt-page::before { content: ""; position: absolute; inset: 0; border: 1.5px dashed var(--border); border-radius: 3px; }
+  .rqt-sheet { position: absolute; inset: 0; padding: 7px 8px 6px; border-radius: 3px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 3px 8px rgb(0 0 0 / .10); overflow: hidden; opacity: 0; transform: scale(.94); transition: opacity 180ms var(--d, 0ms), transform 260ms var(--ease-out) var(--d, 0ms); }
+  .rqt-page.is-done .rqt-sheet, .rqt-page.is-writing .rqt-sheet { opacity: 1; transform: none; }
+  .rqt-art { display: block; width: 100%; height: 42%; border-radius: 2px; background: color-mix(in srgb, var(--k) 20%, var(--surface)); color: var(--text); }
+  .rqt-sheet b { display: block; margin-top: 6px; font: 600 13px/15px var(--font-display); white-space: nowrap; }
+  .rqt-sheet span { display: block; font-size: 11px; line-height: 15px; color: var(--text-muted); white-space: nowrap; }
+  .rqt-sheet span.is-new { color: var(--accent); font-weight: 600; }
+  .rqt-lines { display: grid; gap: 4px; margin-top: 5px; }
+  .rqt-lines i { height: 2px; background: var(--border); transform-origin: left; }
+  .rqt-lines i:last-child { width: 62%; }
+  .rqt-no { position: absolute; right: 7px; bottom: 4px; font-size: 11px; line-height: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rqt-tag { position: absolute; left: 8px; top: 7px; font-size: 11px; line-height: 14px; color: var(--accent); opacity: 0; }
+  .rqt-page.is-redo .rqt-tag { opacity: 1; transition: opacity 180ms var(--d, 0ms); }
+  .rqt-page.is-redo::before { border-color: var(--accent); }
+  .rqt-page.is-writing .rqt-sheet { box-shadow: 0 0 0 2px var(--text); }
+  .rqt-page.is-writing .rqt-art, .rqt-page.is-writing b, .rqt-page.is-writing .rqt-sheet > span { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+  .rqt-pages.has-focus .rqt-page:not(.is-dep)::before, .rqt-pages.has-focus .rqt-page:not(.is-dep) > .rqt-no { opacity: .4; }
+  .rqt-pages.has-focus .rqt-page:not(.is-dep):is(.is-done, .is-writing) .rqt-sheet { opacity: .4; transition-delay: 0ms; }
+  .rqt-pages.has-focus .rqt-page.is-dep.is-done { transform: translateY(-4px); }
+  .rqt-pages.has-focus .rqt-page.is-dep.is-done .rqt-sheet { box-shadow: 0 0 0 2px var(--accent), 0 8px 14px rgb(0 0 0 / .16); }
+
+  /* ---- the tray ---- */
+  .rqt-tray { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: 0; padding: 24px 24px 18px; border-left: 1px solid var(--border); background: var(--bg); }
+  .rqt-bar { display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
+  .rqt-bar h2 { margin: 0; font: 600 21px/28px var(--font-display); }
+  .rqt .rqt-link { min-height: 28px; padding: 0 8px; margin: 0 -8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .rqt .rqt-link:hover { background: var(--surface-2); color: var(--text); }
+  /* Always there, so that crossing the limit changes its words and never the place of anything below it. */
+  .rqt-over { flex: none; height: 28px; margin: 0 0 10px; font-size: 14px; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); }
+  .rqt-over.is-over { padding-left: 12px; box-shadow: inset 4px 0 0 var(--accent-2); font-weight: 600; color: var(--text); }
+  .rqt-list { flex: 0 1 auto; min-height: 0; overflow: hidden auto; margin: 0 -8px !important; padding: 2px 8px 4px !important; }
+  .rqt-item { position: relative; margin-bottom: 8px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent-2) calc(var(--r) * 13%), var(--surface)); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; transition: background var(--dur-3); }
+  .rqt-item.is-open { box-shadow: inset 0 0 0 2px var(--text); }
+  .rqt .rqt-q { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-content: center; width: 100%; min-height: calc(76px + var(--r) * 30px); padding: 8px 14px 8px 16px; transition: min-height 400ms cubic-bezier(.3, 1.25, .5, 1); }
+  .rqt-q:focus-visible { outline: none; }
+  .rqt-item:has(.rqt-q:focus-visible) { box-shadow: inset 0 0 0 3px var(--accent); }
+  .rqt-q strong { font: 600 calc(16px + var(--r) * 5px)/1.25 var(--font-display); transition: font-size 400ms var(--ease-out); }
+  .rqt-q span { grid-column: 1; font-size: 14px; line-height: 19px; }
+  .rqt-q em { grid-column: 2; grid-row: 1 / 3; align-self: center; text-align: right; font-style: normal; font-size: 12px; line-height: 15px; }
+  .rqt-q em b { display: block; font: 600 calc(19px + var(--r) * 17px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; transition: font-size 400ms var(--ease-out); }
+  .rqt-blocks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+  .rqt-blocks i { width: 8px; height: 6px; border-radius: 1px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent); transition: background var(--dur-3); }
+  .rqt-blocks i.is-on { background: var(--accent-2); box-shadow: none; }
+  .rqt-more { padding: 0 14px 12px 16px; }
+  .rqt-opts { display: flex; gap: 6px; }
+  .rqt .rqt-opt { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 8px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 14px; white-space: nowrap; }
+  .rqt .rqt-opt:hover { box-shadow: inset 0 0 0 1px var(--text); }
+  .rqt .rqt-opt[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .rqt-act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; margin-top: 8px; }
+  .rqt-act p { margin: 0; font-size: 13px; line-height: 17px; }
+  .rqt .rqt-do { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 650; white-space: nowrap; }
+  .rqt .rqt-do:active { transform: scale(.97); }
+  .rqt-none { margin: 4px 0 12px; font-size: 15px; line-height: 22px; }
+
+  /* At the bottom, away from the answers: it turns up on its own, and must not land under a click meant for something else. */
+  .rqt-stop { flex: none; margin: auto 0 0; padding: 12px 16px; border: 2px solid var(--text); border-radius: 3px; background: var(--surface); }
+  .rqt-stop h3 { margin: 0 0 3px; font: 600 17px/24px var(--font-display); }
+  .rqt-stop p { margin: 0 0 10px; font-size: 14px; line-height: 20px; }
+  .rqt-stop div { display: flex; gap: 8px; }
+  .rqt .rqt-plain { min-height: 36px; padding: 0 14px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--text); font-size: 14px; font-weight: 600; }
+
+  .rqt-done { flex: none; margin-top: 4px; }
+  .rqt-done h3 { display: flex; justify-content: space-between; align-items: center; margin: 0; min-height: 30px; font-size: 13px; font-weight: 650; }
+  .rqt-done li { display: flex; justify-content: space-between; height: 27px; align-items: center; border-top: 1px solid var(--border); font-size: 13px; overflow: hidden; }
+  .rqt-done li span { color: var(--text-muted); }
+  .rqt-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; font-size: 13px; }
+  .rqt-step { display: flex; align-items: center; gap: 2px; }
+  .rqt-step output { min-width: 50px; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .rqt .rqt-step button { width: 30px; height: 30px; border-radius: 8px; background: var(--surface-2); font-size: 17px; line-height: 1; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) { .rqt *, .rqt *::before { transition: none !important; } }
+</style>
+
+<main class="rqt" id="rqt">
+  <section class="rqt-work" aria-label="The guide">
+    <svg class="rqt-threads" id="rqt-threads" aria-hidden="true"></svg>
+    <header class="rqt-head">
+      <div><h1>Skarholm</h1><p>Visitor guide, 24 pages, 400 copies</p></div>
+      <div class="rqt-eta"><b id="rqt-eta"></b><p id="rqt-now"></p></div>
+    </header>
+    <ul class="rqt-pages" id="rqt-pages" aria-label="Pages"></ul>
+  </section>
+  <aside class="rqt-tray" id="rqt-tray" aria-label="Open guesses">
+    <div class="rqt-bar"><h2 id="rqt-title">Open guesses</h2><button type="button" class="rqt-link" id="rqt-sort" hidden>Sort by cost</button><button type="button" class="rqt-link" id="rqt-all"></button></div>
+    <p class="rqt-over" id="rqt-over"></p>
+    <p class="rqt-none" id="rqt-none" hidden></p>
+    <ul class="rqt-list" id="rqt-list"></ul>
+    <div class="rqt-done" id="rqt-done" hidden><h3><span id="rqt-done-t">Settled</span><button type="button" class="rqt-link" id="rqt-undo">Undo last <kbd>Z</kbd></button></h3><ul id="rqt-settled"></ul></div>
+    <div class="rqt-stop" id="rqt-stop" role="group" aria-labelledby="rqt-stop-t" hidden>
+      <h3 id="rqt-stop-t">Waiting for you: this cannot be undone</h3><p id="rqt-stop-p"></p>
+      <div><button type="button" class="rqt-do" id="rqt-send">Send to printer</button><button type="button" class="rqt-plain" id="rqt-later">Not yet</button></div>
+    </div>
+    <div class="rqt-foot" id="rqt-foot"><span id="rqt-lim">Tell me when a change would cost over</span>
+      <div class="rqt-step" role="group" aria-labelledby="rqt-lim"><button type="button" id="rqt-less" aria-label="2 minutes less">−</button><output id="rqt-limit"></output><button type="button" id="rqt-plus" aria-label="2 minutes more">+</button></div></div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rqt-' + id);
+  const PER_PAGE = 45, TICK = 100; // 45 s of the agent's work per page, played back in 2.5 s
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const mins = (pages) => (pages ? Math.max(1, Math.round(pages * PER_PAGE / 60)) : 0);
+
+  /* Every piece of output knows which guesses it was built on. The rest is counting. */
+  const UNITS = { 3: 38, 5: 12, 6: 2.4, 8: 9, 11: 6, 14: 21, 17: 3, 20: 1.5 };
+  const FERRY = { 4: ['North boat 09:10', 'South boats only', 'Ask at the quay'], 6: ['Ends at the ferry', 'Ends at the slip', 'A round walk'], 12: ['North isle by boat', 'South isle by boat', 'All on foot'] };
+  const CAFE = { 7: ['The quay grill', 'Edda Holm’s grill', 'Edda’s grill'], 9: ['The red café', 'Moa Lind’s café', 'Moa’s café'], 15: ['The old oven', 'Jon Berg’s oven', 'Jon’s oven'], 21: ['The pie stall', 'Siv Dahl’s pies', 'Siv’s pies'] };
+  const TITLES = [['Hej, Skarholm!', 'Skarholm'], ['Come on in', 'Welcome'], ['Getting here', 'Access'], ['Hop on a boat', 'Ferry services'], ['Find your way', 'Island map'], ['Harbour stroll', 'Harbour walk'], ['Eat well', 'Restaurants'], ['Up north', 'Northern trail'], ['Coffee stops', 'Cafés'], ['Look up!', 'Birdlife'], ['Wild cliffs', 'Western cliffs'], ['A day out', 'Excursions'], ['Pack a coat', 'Climate'], ['On two wheels', 'Cycling'], ['Warm buns', 'Bakeries'], ['Hello, seals', 'Seal colony'], ['To the light', 'Lighthouse'], ['Sleep outside', 'Camping'], ['Old stories', 'History'], ['Sandy toes', 'Beaches'], ['Party time', 'Festivals'], ['Say it right', 'Phrases'], ['Stay safe', 'Safety'], ['Find it fast', 'Index']];
+  const ART = ['M8 30q14-20 26-8t28 8M50 9a5 5 0 1 0 .1 0', 'M27 34V10h16v24M39 22v1', 'M35 34V8M35 11h14l5 4-5 4H35M35 21H22l-4 3.500 4 3.500h13', 'M14 25h42l-6 8H20zM24 25v-7h20v7M32 18v-6h6v6', 'M16 12l12-4 14 4 12-4v22l-12 4-14-4-12 4zM28 8v22M42 12v22', 'M35 12v21M23 24q2 10 12 10t12-10M29 17h12M35 6a3 3 0 1 0 .1 0', 'M28 8v26M24 8v8q0 3 4 3t4-3V8M43 34V8q-6 4-6 14h6', 'M10 33l16-22 9 12 6-7 19 17zM26 11l4 9', 'M22 15h22v10q0 8-8 8h-6q-8 0-8-8zM44 18h4q4 0 4 4t-8 5M29 6v5M37 6v5', 'M14 16q10-9 21 6 11-15 21-6M35 22v3', 'M12 34V12h14l5 8 7 3 4 11M46 32q3-3 6 0t6 0', 'M35 7a14 14 0 1 0 .1 0M40 15l-3 8-8 4 3-8z', 'M22 22a7 7 0 0 1 3-13 10 10 0 0 1 18 2 6 6 0 0 1 3 11zM27 27l-2 5M35 27l-2 5M43 27l-2 5', 'M20 19a7 7 0 1 0 .1 0M50 19a7 7 0 1 0 .1 0M20 26l7-13h15l8 13M27 13l8 13 7-13', 'M17 27q0-14 18-14t18 14q0 5-5 5H22q-5 0-5-5zM28 17l3 5M36 15l3 5', 'M12 32q6-20 22-14 5-9 13-5 5 4 0 9l8 10zM44 16v.500', 'M30 34l3-20h6l3 20zM32 14V8h8v6M26 10l-9-3M46 10l9-3', 'M12 33L35 8l23 25zM29 33l6-12 6 12', 'M35 12q-8-5-18-2v21q10-3 18 2 8-5 18-2V10q-10-3-18 2zM35 12v21', 'M12 18q6-6 12 0t12 0 12 0 10 0M12 28q6-6 12 0t12 0 12 0 10 0', 'M12 10q23 12 46 0M20 13l3 9 5-6M32 16l3 9 4-9M44 15l5 7 2-10', 'M16 9h38v17H34l-9 8v-8h-9zM24 15h22M24 20h14', 'M35 7a14 14 0 1 0 .1 0M35 14a7 7 0 1 0 .1 0M35 7v7M35 28v7M21 21h7M42 21h7', 'M18 11h4M18 18h4M18 25h4M18 32h4M28 11h24M28 18h18M28 25h22M28 32h14'];
+
+  const QS = [
+    { id: 'tone', topic: 'Tone', q: 'Friendly or formal?', opts: ['friendly', 'formal'], why: 'Your notes say “hej” a lot. This one touches every page.', on: () => true },
+    { id: 'units', topic: 'Distances', q: 'Kilometres or miles?', opts: ['kilometres', 'miles', 'both'], why: 'The road signs in your photos use them.', on: (n) => n in UNITS },
+    { id: 'ferry', topic: 'North ferry', q: 'Is the north ferry still running?', opts: ['yes', 'no', 'leave it out'], why: 'It was in last year’s timetable.', on: (n) => n in FERRY },
+    { id: 'cafe', topic: 'Owners', q: 'Name the café owners?', opts: ['no', 'yes', 'first names'], why: 'Nobody has said they agree to it.', on: (n) => n in CAFE },
+  ];
+  const Q = Object.fromEntries(QS.map((q) => [q.id, q]));
+
+  const PAGES = TITLES.map((t, i) => {
+    const n = i + 1, el = document.createElement('li');
+    el.className = 'rqt-page';
+    el.style.setProperty('--k', `var(--c${i % 6 + 1})`);
+    el.innerHTML = `<i class="rqt-tag" aria-hidden="true">redo</i><i class="rqt-no" aria-hidden="true" style="font-style:normal">${n}</i><div class="rqt-sheet" aria-hidden="true"><svg class="rqt-art" viewBox="0 0 70 42" preserveAspectRatio="xMidYMid meet"><path d="${ART[i]}" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b><span></span><span></span><div class="rqt-lines"><i></i><i></i><i></i></div><i class="rqt-no" style="font-style:normal">${n}</i></div>`;
+    $('pages').append(el);
+    return { n, el, deps: QS.filter((q) => q.on(n)).map((q) => q.id) };
+  });
+
+  /* ---- state ---- */
+  let ans, status, past, job, order, current, picked, limit = 8, told, phase, etaFrom, hoverId = null;
+  const sig = (p, a = ans) => p.deps.map((d) => a[d]).join('');
+  const isDone = (p, a) => p.made.has(sig(p, a)); // a page counts if a version exists for the answers that hold now
+  const doneCount = () => PAGES.filter((p) => isDone(p)).length;
+  const resting = (id) => PAGES.filter((p) => p.deps.includes(id) && isDone(p));
+  const open = () => order.filter((id) => status[id] === 'open');
+  const redo = (id, i) => { const a = { ...ans, [id]: i }; return PAGES.filter((p) => isDone(p) && !isDone(p, a)); };
+
+  function reset(at = 7) {
+    ans = { tone: 0, units: 0, ferry: 0, cafe: 0 };
+    status = { tone: 'open', units: 'open', ferry: 'open', cafe: 'open' };
+    past = []; told = new Set(); phase = 'work'; picked = null; etaFrom = null;
+    PAGES.forEach((p) => { p.made = new Set(p.n <= at ? [sig(p)] : []); p.was = null; p.shown = ''; });
+    job = null; order = QS.map((q) => q.id); order = ranked(); current = order[0];
+    take(); if (job) { job.t = .35; job.p.el.style.setProperty('--p', hf.reducedMotion ? 1 : .35); }
+    paint();
+  }
+  const ranked = () => [...order].sort((a, b) => resting(b).length - resting(a).length);
+  function take() { const p = PAGES.find((x) => !isDone(x)); job = p ? { p, sig: sig(p), t: 0 } : null; }
+
+  /* ---- page faces ---- */
+  function facePage(p, s, fresh) {
+    if (p.shown === s) return;
+    const before = p.facts || [];
+    p.shown = s;
+    const v = (id) => +s[p.deps.indexOf(id)], facts = [];
+    const [title, a, b] = [p.el.querySelector('b'), ...p.el.querySelectorAll('.rqt-sheet > span')];
+    if (p.n in UNITS) { const km = UNITS[p.n], mi = +(km * .6214).toFixed(1); facts.push([`${km} km`, `${mi} mi`, `${km} km, ${mi} mi`][v('units')]); }
+    if (p.n in FERRY) facts.push(FERRY[p.n][v('ferry')]);
+    if (p.n in CAFE) facts.push(CAFE[p.n][v('cafe')]);
+    title.textContent = TITLES[p.n - 1][v('tone')];
+    [a, b].forEach((el, i) => { el.textContent = facts[i] || ''; el.hidden = !facts[i]; el.className = fresh && before[i] && before[i] !== facts[i] ? 'is-new' : ''; });
+    p.facts = facts;
+    p.el.querySelector('.rqt-lines').lastChild.hidden = facts.length > 1;
+  }
+  function paintPages(stagger) {
+    let k = 0;
+    const id = hoverId || (picked !== null ? current : null), focus = id && status[id] === 'open' && phase !== 'sent' ? id : null;
+    $('pages').classList.toggle('has-focus', !!focus);
+    for (const p of PAGES) {
+      const done = isDone(p), writing = job?.p === p, state = writing ? 'is-writing' : done ? 'is-done' : p.made.size ? 'is-redo' : '';
+      if (writing) facePage(p, job.sig, p.made.size > 0); else if (done) facePage(p, sig(p), stagger);
+      if (state !== p.was) {
+        p.el.style.setProperty('--d', stagger && !hf.reducedMotion ? `${k++ * 40}ms` : '0ms');
+        p.was = state;
+        p.el.setAttribute('aria-label', `Page ${p.n}, ${TITLES[p.n - 1][ans.tone]}: ${writing ? 'being written' : done ? 'written' : p.made.size ? 'will be redone' : 'to do'}`);
+      }
+      p.el.className = `rqt-page ${state}${focus && p.deps.includes(focus) ? ' is-dep' : ''}`;
+    }
+    threads(focus);
+  }
+  function threads(id) {
+    const svg = $('threads');
+    const key = id ? id + resting(id).map((p) => p.n) + Math.round(items[id].el.offsetTop) : '';
+    if (svg.dataset.key === key) return;
+    svg.dataset.key = key;
+    if (!id) { svg.innerHTML = ''; return; }
+    const o = svg.getBoundingClientRect(), i = items[id].head.getBoundingClientRect(), x = o.width, y = i.top + i.height / 2 - o.top;
+    svg.innerHTML = resting(id).map((p) => { const r = p.el.getBoundingClientRect(), px = r.right - o.left, py = r.top + r.height / 2 - o.top; const c = Math.min(90, (x - px) / 2); return `<path d="M${x} ${y}C${x - c} ${y} ${px + c} ${py} ${px} ${py}"/>`; }).join('');
+  }
+
+  /* ---- tray items: built once, so focus and hover survive every update ---- */
+  const items = {};
+  for (const q of QS) {
+    const el = document.createElement('li');
+    el.className = 'rqt-item';
+    el.innerHTML = `<button type="button" class="rqt-q"><strong>${q.q}</strong><span></span><em><b></b></em><div class="rqt-blocks" aria-hidden="true">${PAGES.filter((p) => q.on(p.n)).map(() => '<i></i>').join('')}</div></button>
+      <div class="rqt-more"><div class="rqt-opts" role="group" aria-label="${q.topic}">${q.opts.map((o, i) => `<button type="button" class="rqt-opt" data-i="${i}"><kbd aria-hidden="true">${i + 1}</kbd>${o}</button>`).join('')}</div><div class="rqt-act"><p></p><button type="button" class="rqt-do"></button></div></div>`;
+    const it = items[q.id] = { el, head: el.querySelector('.rqt-q'), more: el.querySelector('.rqt-more'), going: el.querySelector('.rqt-q span'), cost: el.querySelector('em'), blocks: [...el.querySelectorAll('.rqt-blocks i')], opts: [...el.querySelectorAll('.rqt-opt')], note: el.querySelector('p'), go: el.querySelector('.rqt-do') };
+    it.head.addEventListener('click', () => { if (phase !== 'sent') { current = q.id; picked = null; paint(); } });
+    it.head.addEventListener('focus', () => { if (it.head.matches(':focus-visible')) look(q.id); });
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') look(q.id); });
+    el.addEventListener('pointerleave', () => look(null));
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) look(null); });
+    it.opts.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    it.go.addEventListener('click', confirm);
+  }
+  let quiet = 0; // right after an answer the pages themselves are the news
+  function look(id) { hoverId = performance.now() < quiet ? null : id; paintPages(); }
+  const put = (el, html) => { if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } };
+
+  function paintTray() {
+    const live = open(), sent = phase === 'sent';
+    if (!live.includes(current)) { current = live[0] ?? null; picked = null; }
+    for (const q of QS) {
+      const it = items[q.id], n = resting(q.id).length, on = q.id === current && !sent, m = mins(n);
+      it.el.style.setProperty('--r', Math.min(1, n / 14).toFixed(3));
+      it.el.classList.toggle('is-open', on);
+      it.more.hidden = !on;
+      if (sent) it.head.removeAttribute('aria-expanded'); else it.head.setAttribute('aria-expanded', on);
+      put(it.going, sent ? `Printed with: <b>${q.opts[ans[q.id]]}</b>` : `Going with <b>${q.opts[ans[q.id]]}</b>`);
+      put(it.cost, sent ? 'nobody<br>checked' : m ? `<b>${m} min</b>to change` : '<b>Free</b>to change');
+      it.blocks.forEach((b, i) => b.classList.toggle('is-on', i < n));
+      it.head.setAttribute('aria-label', `${q.q} Going with ${q.opts[ans[q.id]]}. ${n ? `${plural(n, 'page')} rest${n === 1 ? 's' : ''} on this, about ${m} minutes to redo` : 'No pages rest on this yet'}.`);
+      if (!on) continue;
+      it.opts.forEach((b, i) => b.setAttribute('aria-pressed', i === (picked ?? ans[q.id])));
+      const changing = picked !== null && picked !== ans[q.id];
+      if (!changing) { put(it.note, `${n ? `${plural(n, 'page')} rest${n === 1 ? 's' : ''} on this.` : 'Nothing rests on this yet.'} ${q.why}`); put(it.go, 'Keep <kbd aria-hidden="true">K</kbd>'); } else {
+        const r = redo(q.id, picked).length, both = PAGES.filter((p) => p.deps.includes(q.id) && !isDone(p) && p.made.size);
+        put(it.note, `<b>${r ? `Redo ${plural(r, 'page')}, keep ${doneCount() - r}.` : 'Nothing to redo.'}</b>${both.length ? ` ${both.length === 1 ? `Page ${both[0].n} is` : `${both.length} more are`} being redone already, once is enough.` : r ? ` About ${mins(r)} min more.` : ''}`);
+        put(it.go, 'Change <kbd aria-hidden="true">↵</kbd>');
+      }
+    }
+    order.forEach((id) => { items[id].el.hidden = status[id] !== 'open'; });
+    const want = [...order.map((id) => items[id].el)], had = document.activeElement;
+    want.forEach((el, i) => { if ($('list').children[i] !== el) $('list').insertBefore(el, $('list').children[i] || null); });
+    if (had !== document.activeElement && had.offsetParent) had.focus({ preventScroll: true }); // moving an element drops its focus
+
+    $('title').textContent = sent ? (live.length ? 'Nobody checked these' : 'All guesses checked') : live.length ? `Open guesses ${live.length}` : 'Open guesses';
+    $('all').hidden = !live.length && !sent;
+    put($('all'), sent ? 'New run' : `Keep all <kbd aria-hidden="true">⇧K</kbd>`);
+    const left = 24 - doneCount();
+    $('none').hidden = !!live.length;
+    put($('none'), sent ? 'You looked at every one.' : `No open guesses. ${left ? `${plural(left, 'page')} to go.` : 'All pages written.'}`);
+
+    const over = phase !== 'work' ? undefined : ranked().find((id) => status[id] === 'open' && mins(resting(id).length) > limit);
+    $('over').classList.toggle('is-over', !!over);
+    if (!over) put($('over'), sent ? '24 pages, 400 copies' : !live.length ? '' : phase === 'work' ? 'Marlow carries on while you decide.' : 'All pages are written with these.');
+    else {
+      const n = resting(over).length, text = `${Q[over].topic}: changing it would now redo ${plural(n, 'page')}, ${mins(n)} min`;
+      put($('over'), text);
+      if (!told.has(over)) { told.add(over); if (!hf.preview) hf.announce(text); }
+    }
+    document.title = `${over ? `(${mins(resting(over).length)} min) ` : ''}Skarholm visitor guide`;
+    $('limit').textContent = `${limit} min`;
+    $('less').disabled = limit <= 2; $('plus').disabled = limit >= 18;
+    $('foot').hidden = phase !== 'work';
+
+    const waiting = phase === 'ask' || phase === 'held';
+    if (waiting && $('stop').hidden) shownAt = performance.now();
+    $('stop').hidden = !waiting;
+    $('later').hidden = phase === 'held';
+    put($('stop-t'), phase === 'held' ? 'Not sent. Marlow waits for you' : 'Waiting for you: this cannot be undone');
+    put($('stop-p'), `Print 400 copies${live.length ? `, ${plural(live.length, 'guess').replace('guesss', 'guesses')} unchecked` : ', every guess checked'}.`);
+
+    const flat = past.flatMap((h) => h.ids.map((id) => [id, h]));
+    $('done').hidden = !flat.length;
+    $('undo').hidden = sent;
+    put($('settled'), flat.reverse().map(([id]) => `<li><span>${Q[id].topic}</span><b>${Q[id].opts[ans[id]]}${status[id] === 'kept' ? ', kept' : ', changed'}</b></li>`).join(''));
+
+    const stale = !sent && ranked().filter((id) => status[id] === 'open').join() !== live.join();
+    if (stale && !busy()) { flip(() => { order = ranked(); paintTray(); }); }
+    $('sort').hidden = !(stale && busy());
+  }
+  let shownAt = 0;
+  // Never move things under somebody's hand.
+  let inside = false;
+  const busy = () => inside || (!hf.preview && $('tray').contains(document.activeElement));
+  $('tray').addEventListener('pointerenter', (e) => { inside = e.pointerType !== 'touch'; });
+  $('tray').addEventListener('pointerleave', () => { inside = false; });
+  $('sort').addEventListener('click', () => { flip(() => { order = ranked(); inside = false; const f = document.activeElement; f?.blur?.(); paintTray(); inside = true; }); items[current]?.head.focus({ preventScroll: true }); });
+
+  function flip(change) {
+    const rows = QS.map((q) => items[q.id].el), from = new Map(rows.map((r) => [r, r.offsetParent ? r.getBoundingClientRect().top : null]));
+    change();
+    if (hf.reducedMotion) return;
+    for (const r of rows) {
+      if (!r.offsetParent) continue;
+      const a = from.get(r), b = r.getBoundingClientRect().top;
+      if (a === null) r.animate([{ opacity: 0, transform: 'scaleY(.4)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      else if (Math.abs(a - b) > 1) r.animate([{ transform: `translateY(${a - b}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  }
+
+  function paintHead() {
+    const left = 24 - doneCount(), secs = left * PER_PAGE - (job && !isDone(job.p) ? job.t * PER_PAGE : 0), m = Math.ceil(secs / 60);
+    put($('eta'), phase === 'sent' ? 'Sent to the printer' : left ? `${etaFrom && etaFrom !== m ? `<s>${etaFrom}</s>` : ''}${m} min left` : 'All 24 pages written');
+    $('now').textContent = phase === 'sent' ? '24 pages, 400 copies' : job ? `Marlow is ${job.p.made.size ? 'redoing' : 'writing'} page ${job.p.n}` : 'Marlow has stopped and is waiting';
+    return m;
+  }
+  function paint(stagger) { paintHead(); paintTray(); paintPages(stagger); }
+
+  /* ---- answering ---- */
+  function pick(i) {
+    if (!current || phase === 'sent' || i >= Q[current].opts.length) return;
+    picked = i; paint();
+    hf.announce(items[current].note.textContent);
+  }
+  function confirm() {
+    if (!current || phase === 'sent') return;
+    settle([current], picked !== null && picked !== ans[current] ? picked : null);
+  }
+  let etaTimer;
+  function settle(ids, i) {
+    if (!ids.length || phase === 'sent') return;
+    const held = $('list').contains(document.activeElement), was = paintHead(), id = ids[0];
+    const n = i === null ? 0 : redo(id, i).length, pos = open().indexOf(id);
+    past.push({ ids, before: ids.map((x) => ans[x]), status: ids.map((x) => status[x]) });
+    ids.forEach((x) => { status[x] = i === null ? 'kept' : 'changed'; });
+    if (i !== null) ans[id] = i;
+    picked = null; hoverId = null; quiet = performance.now() + 1500;
+    const live = open(); current = live[Math.min(Math.max(0, pos), live.length - 1)] ?? null;
+    after(was);
+    if (held) (current ? items[current].head : $('undo')).focus({ preventScroll: true });
+    if (!hf.reducedMotion) [...$('settled').children].slice(0, ids.length).forEach((li) => li.animate([{ height: '64px', opacity: .2 }, { height: '27px', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    hf.announce(`${i === null ? `Kept ${ids.map((x) => `${Q[x].topic}: ${Q[x].opts[ans[x]]}`).join(', ')}` : `${Q[id].topic} changed to ${Q[id].opts[i]}. ${n ? `${plural(n, 'page')} will be redone` : 'Nothing to redo'}`}. ${plural(live.length, 'open guess').replace('guesss', 'guesses')} left.`);
+  }
+  function after(was) {
+    if (!job || isDone(job.p)) { if (!job || job.sig === sig(job.p)) take(); }
+    if (job) phase = 'work'; else if (phase === 'work') phase = 'ask';
+    etaFrom = was; flip(() => paint(true));
+    if (paintHead() === was) etaFrom = null;
+    clearTimeout(etaTimer); etaTimer = setTimeout(() => { etaFrom = null; paintHead(); }, 3500);
+  }
+  function undo() {
+    const h = past.at(-1);
+    if (!h || phase === 'sent') return;
+    const was = paintHead(), before = doneCount(), held = $('tray').contains(document.activeElement);
+    quiet = performance.now() + 1500; hoverId = null;
+    past.pop();
+    h.ids.forEach((id, k) => { ans[id] = h.before[k]; status[id] = h.status[k]; });
+    current = h.ids[0]; picked = null; order = ranked();
+    after(was);
+    if (held) items[current].head.focus({ preventScroll: true });
+    const back = doneCount() - before;
+    hf.announce(`Undone. ${h.ids.map((id) => Q[id].topic).join(', ')} open again.${back > 0 ? ` ${plural(back, 'page')} restored.` : ''}`);
+  }
+  const keepAll = () => settle(open(), null);
+  $('undo').addEventListener('click', undo);
+  $('all').addEventListener('click', () => { if (phase === 'sent') { reset(); items[current].head.focus({ preventScroll: true }); hoverId = null; } else { keepAll(); $('undo').focus({ preventScroll: true }); } });
+  for (const [id, d] of [['less', -2], ['plus', 2]]) $(id).addEventListener('click', () => { limit += d; told.clear(); paintTray(); hf.announce(`Limit ${limit} minutes`); });
+  $('send').addEventListener('click', () => { if (performance.now() - shownAt < 800) return $('send').blur(); phase = 'sent'; picked = null; paint(); $('all').focus({ preventScroll: true }); hf.announce(`Sent. ${open().length ? `${plural(open().length, 'guess').replace('guesss', 'guesses')} nobody checked.` : 'Every guess was checked.'}`); });
+  $('later').addEventListener('click', () => { phase = 'held'; paint(); (current ? items[current].head : $('undo')).focus({ preventScroll: true }); hf.announce('Not sent. Marlow waits for you.'); });
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const live = open(), at = live.indexOf(current), k = e.key;
+    if (phase === 'sent') return;
+    if ((k === 'ArrowDown' || k === 'ArrowUp') && live.length) {
+      e.preventDefault();
+      const on = document.activeElement === items[current].head || document.activeElement === document.body || $('list').contains(document.activeElement);
+      const first = document.activeElement === document.body && !moved;
+      moved = true;
+      if (on && !first) current = live[Math.min(live.length - 1, Math.max(0, at + (k === 'ArrowDown' ? 1 : -1)))];
+      picked = null; paintTray();
+      items[current].head.focus({ preventScroll: true }); items[current].el.scrollIntoView({ block: 'nearest' });
+      hoverId = current; paintPages();
+    } else if (/^[1-3]$/.test(k)) { e.preventDefault(); pick(+k - 1); }
+    else if (k === 'K' || (k === 'k' && e.shiftKey)) { e.preventDefault(); keepAll(); }
+    else if (k === 'k') { e.preventDefault(); picked = null; if (!e.repeat) confirm(); }
+    else if (k === 'z' || k === 'Z') { e.preventDefault(); undo(); }
+    else if (k === 'Escape' && picked !== null) { picked = null; paint(); }
+    else if (k === 'Enter' && picked !== null) {
+      const t = document.activeElement, i = items[current].opts.indexOf(t); // Enter on another option chooses it first
+      if ((i >= 0 && i !== picked) || !(t === document.body || items[current].el.contains(t)) || t === items[current].go) return;
+      e.preventDefault(); confirm();
+    }
+  });
+  let moved = false;
+
+  /* ---- the agent at work ---- */
+  let pace = 2500;
+  setInterval(() => {
+    if (hf.paused || !job || (hf.preview && hf.reducedMotion)) return;
+    job.t += TICK / pace;
+    job.p.el.style.setProperty('--p', hf.reducedMotion ? 1 : Math.min(1, job.t).toFixed(3)); // no wipe with reduced motion
+    if (job.t < 1) { paintHead(); return; }
+    job.p.made.add(job.sig); // if the answer changed meanwhile this version is already out of date, and the page queues again
+    take();
+    if (job) job.p.el.style.setProperty('--p', 0);
+    else { phase = 'ask'; if (!hf.preview) hf.announce('All pages are written. Waiting for you before sending to the printer: this cannot be undone.'); }
+    paint();
+  }, TICK);
+  addEventListener('resize', () => { $('threads').dataset.key = '-'; paintPages(); });
+  reset();
+
+  /* Gallery card: pages fill, the units question ripens, gets changed, and its pages are redone. */
+  if (hf.preview) {
+    pace = 1500; reset(9); current = 'units'; hoverId = 'units'; paint();
+    if (!hf.reducedMotion) {
+      const beats = [[5200, () => pick(1)], [2400, () => { confirm(); hoverId = null; paint(true); }], [9500, () => { reset(9); current = 'units'; hoverId = 'units'; paint(true); }]];
+      let i = 0, timer;
+      const play = () => { const [ms, fn] = beats[i % beats.length]; timer = setTimeout(() => { fn(); i++; play(); }, ms); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

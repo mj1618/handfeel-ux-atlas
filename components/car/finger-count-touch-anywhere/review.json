@@ -1,0 +1,144 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "night driver on a motorway, hand reaching without looking",
+      "tasks": [
+        {
+          "task": "Turn the volume down to 10 without aiming at anything",
+          "completed": true,
+          "steps": 9,
+          "note": "Reached 10 with key 2 and Down eight times. A two-finger 90 px slide went from 18 to 6: fast, and it needs a look to stop on an exact number."
+        },
+        {
+          "task": "Set the cabin to 21 degrees",
+          "completed": true,
+          "steps": 2,
+          "note": "Key 4, then Up once. A four-finger slide passed through 21.0 as well."
+        },
+        {
+          "task": "Change source without skipping past the one you want",
+          "completed": true,
+          "steps": 1,
+          "note": "Three fingers down 120 px moved exactly one source. 30 px moved none."
+        },
+        {
+          "task": "Reach the seat heater using spread fingers",
+          "completed": true,
+          "steps": 2,
+          "note": "First try failed: four fingers across 400 px still gave Temperature. It took 480 px."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Four fingers landing 90 ms apart were counted as two and changed the volume instead of the temperature.",
+          "fixed": true,
+          "fix": "A finger that lands late is counted again until the hand has slid 16 px. Repeated with gaps of 90 and 250 ms: both gave Temperature."
+        },
+        {
+          "severity": "major",
+          "what": "The picker showed two fingers as chosen, but a one-finger drag was refused with \"Use two or more fingers\" until the marked choice was tapped.",
+          "fixed": true,
+          "fix": "While the picker is on screen, one finger always stands for the number it marks. The hint appears only when the picker was hidden, and brings it back."
+        },
+        {
+          "severity": "major",
+          "what": "Four fingers spread across 400 px of a 960 px screen were still read as close, so the seat heater was missed.",
+          "fixed": true,
+          "fix": "Lower spread thresholds for two to five fingers. In the undecided range a hand now counts as close unless the same number of fingers was last used spread."
+        },
+        {
+          "severity": "minor",
+          "what": "After S had been used once, key 2 opened Balance instead of Volume, and key 5 opened Air to instead of Fan.",
+          "fixed": true,
+          "fix": "Number keys start close together, unless S or the picker chose spread for the next hand."
+        },
+        {
+          "severity": "minor",
+          "what": "Escape gave no visible answer in the 500 ms watched, so it seemed not to have worked.",
+          "fixed": true,
+          "fix": "Escape puts the control away at once."
+        },
+        {
+          "severity": "minor",
+          "what": "A quick three-finger tap was answered with \"Use two or more fingers\".",
+          "fixed": true,
+          "fix": "It now says \"Hold and slide\"."
+        },
+        {
+          "severity": "minor",
+          "what": "The resting spread fingertips covered part of the artist line.",
+          "fixed": true,
+          "fix": "They rest a little further right."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "commuter at night, right hand on the screen, eyes on the road",
+    "feel": "Any spot works and the scale opens under my fingers, but a slightly narrow spread gave me temperature when I meant seat heat.",
+    "easy": [
+      "No aiming: slides that began at the bottom edge and in the top right corner both worked, and the readout moved to where it could be seen.",
+      "Fingers that landed 250 ms apart were still counted as four.",
+      "Once sliding, the setting is locked: a third finger joining, a finger lifting early or the hand opening up did not change it.",
+      "One-finger and mouse users get the same settings from the picker, and number keys plus arrows reach everything."
+    ],
+    "hard": [
+      "Close or spread is a guess: four fingers across 360 and 380 px gave Temperature, 400 px gave Seat heat. Nothing tells the hand which one it got except the screen.",
+      "For about 1 second after the fingers lift, Undo and the finger picker ignore taps. A tap there is answered with a hint, or with nothing for a mouse.",
+      "Volume runs fast: 56 px took it from 18 to 10, and 100 px took it to 4, so an exact number needs a look.",
+      "Which count does what has to be learned from the corner legend, which partly hides while a hand is down."
+    ],
+    "scores": {
+      "learnability": 2,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 3,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Turn the volume down to 10 without aiming at anything",
+        "completed": true,
+        "steps": 2,
+        "note": "A 100 px two-finger slide overshot to 4. From 18 again, 56 px landed on 10. With keys: 2, then Down 8 times."
+      },
+      {
+        "task": "Set the cabin to 21 degrees",
+        "completed": true,
+        "steps": 1,
+        "note": "Four fingers up 20 px moved it one half degree, from 20.5 to 21."
+      },
+      {
+        "task": "Change source without skipping past the one you want",
+        "completed": true,
+        "steps": 2,
+        "note": "30 px moved nothing. 60 px moved exactly one source each time, however long the hand rested first. 45 px usually moved none."
+      },
+      {
+        "task": "Reach the seat heater using spread fingers",
+        "completed": true,
+        "steps": 2,
+        "note": "First hand was 360 px wide and changed the temperature by 1.5 degrees. A wider one opened Seat heat and set it to Low."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 60,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "The line between a close and a spread hand was tuned in CSS pixels and has not been tried with real hands on a real screen. A miss changes the wrong setting (major until tuned per screen).",
+      "Undo and the picker cannot be tapped for about 0.95 seconds after a gesture. Undo then stays about 4 seconds (minor).",
+      "No vibration or sound confirms the setting, so eyes-free use is unproven. Reach, a moving car and wet or gloved fingers were not tested.",
+      "Screen readers on touch devices capture multi-finger gestures. Give those users another route."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

@@ -1,0 +1,917 @@
+{
+ "territory": "staples-overlay-feedback",
+ "candidates": [
+  {
+   "origin": "sourced",
+   "id": "undo-toast-stack",
+   "name": "Undo Toast Stack",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "minimal",
+    "native-ios"
+   ],
+   "interactions": [
+    "swipe",
+    "tap",
+    "hover",
+    "keyboard"
+   ],
+   "summary": "Clear a list fast and take back any one action: notices stack up, fan out on touch, and their clocks stop while you look.",
+   "description": "Each quick action leaves a small notice with its own Undo. Several notices collapse into a shallow stack so they never bury the screen, and open into a readable list when you tap, hover or focus them. The detail worth studying is the clock: it stops while the stack is open, while a finger is on it and while the page is hidden, so time only passes when you could have acted. A Recent list keeps what you missed.",
+   "aka": [
+    "toast notification",
+    "snackbar",
+    "undo snackbar",
+    "stacked toasts",
+    "notification stack",
+    "undo send",
+    "toaster",
+    "temporary message"
+   ],
+   "tags": [
+    "undo",
+    "stacking",
+    "auto-dismiss",
+    "pause-on-hover",
+    "swipe-to-dismiss",
+    "interruptible-motion",
+    "live-region"
+   ],
+   "sources": [
+    {
+     "title": "Building a toast component",
+     "url": "https://emilkowal.ski/ui/building-a-toast-component",
+     "product": "Sonner",
+     "publisher": "Emil Kowalski",
+     "howUsed": "Toasts sit in a stack where each one behind is slightly smaller and takes the height of the front one. Hovering the area fans them out at their real heights, with the gaps filled so the stack does not collapse between items. A toast leaves after about four seconds, but the timer waits while it is hovered or the browser tab is hidden. A swipe dismisses by distance or by speed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Send or unsend Gmail messages",
+     "url": "https://support.google.com/mail/answer/2819488?hl=en",
+     "product": "Gmail",
+     "publisher": "Google",
+     "howUsed": "After sending, a notice in the bottom left offers Undo for a short time. The person can choose how long that window lasts in settings: 5, 10, 20 or 30 seconds.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Defining 'Toast' Messages",
+     "url": "https://adrianroselli.com/2020/01/defining-toast-messages.html",
+     "product": "Toast messages (accessibility review)",
+     "publisher": "Adrian Roselli",
+     "howUsed": "Reviews toasts against accessibility rules: timed removal can fail timing requirements, controls inside are hard to reach by keyboard, and some people will always miss them. Points to the message centres in operating systems as a way to keep missed messages available.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Adds a Recent list that holds expired actions, and lets each notice be undone out of order. The stack opens by tap as well as hover, because phones have no hover. The mailbox is local and nothing is sent.",
+   "whenToUse": [
+    "Reversible actions done quickly and in runs: archive, delete, move, mark done",
+    "When a confirm dialog on every action would slow people down",
+    "When the result is already visible and the notice only adds a way back"
+   ],
+   "whenNotToUse": [
+    "Errors or anything that needs a decision: put it inline or in a dialog",
+    "Actions that cannot really be reversed, where Undo would be a false promise",
+    "As the only record of something important: some people never see a timed message"
+   ],
+   "controls": [
+    {
+     "input": "Swipe a row left",
+     "does": "Archive it and add a notice"
+    },
+    {
+     "input": "Tap Undo on a notice",
+     "does": "Put that one item back in its old place"
+    },
+    {
+     "input": "Tap or hover the stack",
+     "does": "Fan it out and stop every clock"
+    },
+    {
+     "input": "Swipe a notice down",
+     "does": "Dismiss it; the action stands"
+    },
+    {
+     "input": "Cmd/Ctrl + Z",
+     "does": "Undo the latest action still open"
+    },
+    {
+     "input": "F8",
+     "does": "Move focus to the notices"
+    },
+    {
+     "input": "Escape",
+     "does": "Collapse the stack and return focus"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: one toaster region with CSS transitions (not keyframes) so positions can be retargeted mid-flight, and Pointer Capture for the swipe. SwiftUI: an overlay above the safe area with a DragGesture using predictedEndTranslation. Compose: SnackbarHost shows one at a time, so a stack needs a custom host with anchoredDraggable. Keep the undo log in the data layer, not in the toast.",
+   "tasks": [
+    "Archive four messages in a row, then bring back only the second one",
+    "Open the stack and read every notice without any of them leaving",
+    "Let a notice expire, then find and reverse that action anyway",
+    "Dismiss one notice with a short fast flick and check that its message stays archived"
+   ],
+   "buildNotes": "Scenario: 'Larkpost', a shared inbox for the fictional Bramble Lane Allotments. About 12 messages: 'Water butt is leaking again', 'Plot 14 waiting list', 'Seed swap, Saturday', 'Lost: one green wellington' and so on. Swiping a row left archives, right marks as done; each also has a visible button for mouse and keyboard. Notice text names the item: 'Archived: Seed swap, Saturday' plus Undo. STACK: collapsed shows at most 3; each one behind rises 10 to 12px and scales down by 0.05 per level, and takes the height of the front one so uneven text does not poke out. Older ones are counted, not drawn: '+2 more'. EXPAND: tap on phone, hover or focus on desktop; items move to real heights with an 8px gap in about 250ms, and the gaps are part of the hover area so it never flickers shut. A tap anywhere else, or pointer leave plus 300ms, collapses it. CLOCK: 6s per notice by default, drawn as a thin line that drains along the bottom edge. It pauses while the stack is expanded, hovered, focused or being dragged, and when document.hidden; on resume give at least 2s, so nothing vanishes the instant you let go. When paused the line stays still and slightly brighter: that visible freeze is the lesson. A setting in the overflow menu offers 6s, 20s or 'Stay until I close them'. SWIPE: follow the finger 1:1 downward, resist upward with a square-root curve; dismiss at 45px or by velocity (the source settled near 0.11 px per ms); otherwise settle back. Hold pointer capture so leaving the box does not end the drag. UNDO: works in any order. The row returns to its original index, or nearest valid place if neighbours have gone, with a 1.2s tint. If its notice is mid-exit, ignore the tap. Undoing an item from a group action restores the whole group, so say 'Archived 3 messages'. RECENT: a small clock button in the header opens the last 20 actions with time and Undo, each marked 'open' or 'expired'; both still work. Live region: polite, reads the text once and mentions F8 the first time only. Never move focus by itself; if a focused notice expires (it cannot, because focus pauses it) or is dismissed, send focus to the next notice, then back to the list. Motion uses transitions so rapid adds retarget smoothly: test by archiving five rows in two seconds. The stack must sit above the bottom tab bar and never cover the last row's action (add padding to the list). Empty inbox state: 'All clear' with a link to Recent. Reduced motion: fade only, no scale. Preview: three rows archive in quick succession, the stack forms, fans out, the lines freeze, the middle one is undone and its row slides back.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "safe-triangle-submenu",
+   "name": "Safe-Triangle Context Menu",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "minimal",
+    "dense-pro"
+   ],
+   "interactions": [
+    "hover",
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Right-click, then cut the corner diagonally into a submenu: it stays open because the menu can tell where you are heading.",
+   "description": "A context menu whose submenus survive a diagonal move. While you travel, a hidden triangle runs from the pointer to the near corners of the open submenu, and rows you cross inside it do not steal the highlight. Move any other way and rows switch at once, with no blanket delay. A switch in the demo draws the triangle so you can see the trick, and turns it off so you can feel the difference.",
+   "aka": [
+    "context menu",
+    "right-click menu",
+    "nested menu",
+    "cascading menu",
+    "menu aim",
+    "safe triangle",
+    "safe polygon",
+    "hover intent"
+   ],
+   "tags": [
+    "pointer-intent",
+    "submenu",
+    "shortcuts",
+    "type-ahead",
+    "edge-flip",
+    "visible-algorithm"
+   ],
+   "sources": [
+    {
+     "title": "Breaking down Amazon's mega dropdown",
+     "url": "https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown",
+     "product": "Amazon Shop by Department menu",
+     "publisher": "Ben Kamens",
+     "howUsed": "Explains why the big department menu feels instant yet does not close on a diagonal move. Each pointer step is checked against a triangle from the cursor to the submenu's corners: inside it the open submenu holds a little longer, outside it the menu switches at once.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Invisible details: building contextual menus",
+     "url": "https://linear.app/now/invisible-details",
+     "product": "Linear",
+     "publisher": "Linear",
+     "howUsed": "The issue tracker's right-click menu first forced an L-shaped mouse path into submenus. The team added a triangular safe area between cursor and submenu so the shortest path works. Menu rows also show keyboard shortcuts, which helps people learn them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Creating a pointer-friendly submenu experience",
+     "url": "https://react-aria.adobe.com/blog/creating-a-pointer-friendly-submenu-experience",
+     "product": "React Aria and React Spectrum",
+     "publisher": "Adobe",
+     "howUsed": "Tracks the angle of pointer movement against the submenu's top and bottom corners, adds 15 degrees of tolerance, and needs two wrong moves in a row before closing so a tremor does not cost the submenu. A timeout closes it if the pointer stops elsewhere. Touch and pen are ignored.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Better Context Menus With Safe Triangles",
+     "url": "https://www.smashingmagazine.com/2023/08/better-context-menus-safe-triangles/",
+     "product": "macOS menus, VS Code, Radix",
+     "publisher": "Smashing Magazine",
+     "howUsed": "Compares several menus that have a safe triangle. In macOS the protection applies on the way into the submenu but not on the way back out.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The triangle is normally invisible; here a switch draws it and another turns it off for comparison. Uses the direction test with tolerance rather than a real element over the menu. Commands act on a small local file list.",
+   "whenToUse": [
+    "Dense desktop tools where objects have many actions and a few need a second level",
+    "Any hover-opened flyout beside a list: mega menus, side navigation",
+    "When people use the mouse and could learn shortcuts from the menu"
+   ],
+   "whenNotToUse": [
+    "Touch: open submenus by tap, in place, with a way back",
+    "As the only route to an action: many people never right-click",
+    "More than two levels deep: use a dialog or a searchable command list"
+   ],
+   "controls": [
+    {
+     "input": "Right-click, or Shift + F10",
+     "does": "Open the menu for that item"
+    },
+    {
+     "input": "Hover a row with an arrow",
+     "does": "Open its submenu"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move through rows"
+    },
+    {
+     "input": "Right / Left",
+     "does": "Enter or leave a submenu"
+    },
+    {
+     "input": "Letters",
+     "does": "Jump to a matching row"
+    },
+    {
+     "input": "Enter",
+     "does": "Run the row"
+    },
+    {
+     "input": "Escape",
+     "does": "Close one level"
+    },
+    {
+     "input": "Show path switch",
+     "does": "Draw the triangle and pointer trail"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "macOS NSMenu and Windows MenuFlyout already do this: use them. Web: Radix, Base UI, Floating UI (safePolygon) and React Aria ship a version, so only hand-build for unusual layouts. Run the test on pointermove for mouse input only, and compare against a cached submenu rect.",
+   "tasks": [
+    "Right-click 'Harbour at dusk', and move diagonally to the last label in the Label submenu without it closing",
+    "Turn the safe path off, try the same move, and notice what you have to do instead",
+    "Open the menu at the bottom right corner and reach a submenu that has flipped",
+    "Change a label using only the keyboard, then undo it"
+   ],
+   "buildNotes": "Scenario: 'Quillstack', the asset library of a fictional print studio, Oxbow & Finch. A file list of about 14 items (Harbour at dusk.tif, Moth study 03, Poster grid A2, Invoice template) in a 1000x640 window. Menu: Open, Open with (sub), Rename, Label (sub, 9 coloured labels with ticks), Move to (sub, 12 folders, scrolls), Copy link, Duplicate, separator, Archive, Delete. Label sits third or fourth and its submenu is tall, so the natural path to the lower labels crosses Move to and Copy link: that crossing is the whole demo. ALGORITHM: on pointermove (mouse only) while a submenu is open and the pointer is in the parent, take the angle of the last movement and compare it with the angles to the submenu's near top and bottom corners, widened by 15 degrees. Inside: keep the submenu and do not highlight the crossed row. Outside: count a strike; two in a row releases and the row under the pointer takes over on the same frame. Ignore moves under 2px. If the pointer rests on another row for 300ms, release: intent has changed. Protection covers going in, never coming back. Sampling at 16ms is plenty. OPEN DELAY: first submenu 80ms, then 0ms while any submenu is open. A pure vertical sweep down the menu must switch instantly; if it feels sticky the tolerance is wrong. 'Show path' draws a tinted triangle, the last 20 points as a fading trail, and a small tag, 'holding' or 'released'. 'Safe path' off uses plain hover so the menu visibly slams shut. Keep a small counter for the session: 'Submenu lost: 3'. PLACEMENT: menu opens at the pointer offset by 2px, flips left or up near edges, submenu overlaps the parent by 4px and mirrors the triangle when flipped; long submenus scroll inside with a cap of 320px. A row stays highlighted in the parent while its submenu is open. The target file keeps an outline so it is clear what the menu acts on; right-clicking outside a multi-selection retargets, inside it applies to all ('Label 3 items'). KEYBOARD: role menu and menuitem, menuitemradio for labels, aria-haspopup and expanded, roving focus, type-ahead with a 500ms buffer, focus returns to the row that opened it. Mouse and keyboard share one highlight, and a still mouse must not steal it. Touch: long-press opens the same menu and submenus replace the list with a Back row. Delete goes to Trash with an Undo notice. Edge cases: scroll closes the menu, window blur closes it, right-click on empty space gives a short New / Paste / Sort menu, disabled rows are focusable and say why. Preview: a ghost cursor opens Label, travels diagonally with the triangle drawn, and lands on 'Print ready'.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "type-to-confirm-delete",
+   "name": "Type-to-Confirm Delete",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "developer",
+    "security"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "type",
+    "keyboard",
+    "tap"
+   ],
+   "summary": "Before something big is gone for good, see exactly what goes with it, then type its name to unlock the delete button.",
+   "description": "A confirm step that fits its friction to the damage. A trivial item just goes, with Undo; a normal one gets a plain confirm; a serious one lists what will be lost and asks you to type the name. As you type, letters settle against a ghost of the name and the first wrong one is marked, so the field proves you are looking at the right thing and not just clicking through.",
+   "aka": [
+    "type to confirm",
+    "confirm delete modal",
+    "destructive action confirmation",
+    "danger zone",
+    "delete repository dialog",
+    "are you sure dialog",
+    "typed confirmation"
+   ],
+   "tags": [
+    "friction",
+    "irreversible",
+    "blast-radius",
+    "prerequisite",
+    "safer-alternative",
+    "graded-severity"
+   ],
+   "viewport": {
+    "w": 1000,
+    "h": 680
+   },
+   "sources": [
+    {
+     "title": "Deleting a repository",
+     "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository",
+     "product": "GitHub",
+     "publisher": "GitHub",
+     "howUsed": "Delete lives in a Danger Zone at the end of settings. The person says they want to delete, acknowledges the listed effects, then types the repository's name to prove it is the right one before the final button. Some deleted repositories can be restored within 90 days.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Delete with additional confirmation",
+     "url": "https://cloudscape.design/patterns/resource-management/delete/delete-with-additional-confirmation/",
+     "product": "Cloudscape (AWS console)",
+     "publisher": "Amazon Web Services",
+     "howUsed": "Reserved for severe deletions. The modal names the resource in bold, states knock-on effects in a warning, and needs a typed word before deletion. If something must be done first, the field or button is disabled and that task is pointed out. Warns that friction on low-severity deletions slows and annoys people.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Web Interface Guidelines",
+     "url": "https://vercel.com/design/guidelines",
+     "product": "Vercel",
+     "publisher": "Vercel",
+     "howUsed": "States the wider rule: destructive actions need either a confirmation or an Undo with a safe period.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Puts three levels of friction side by side in one screen so they can be compared. Live letter matching against a ghost name is our addition. Deletion is acted out locally, with a scheduled grace period as the last way back.",
+   "whenToUse": [
+    "Rare actions that destroy shared or irreplaceable things",
+    "When similar names make it easy to delete the wrong one, such as staging and production",
+    "When there are knock-on effects the person may not know about"
+   ],
+   "whenNotToUse": [
+    "Everyday deletes: do it at once and offer Undo",
+    "Phones, where typing a long name is a chore: use hold-to-confirm or a re-authentication",
+    "When real recovery is possible: build the recovery instead of the warning"
+   ],
+   "controls": [
+    {
+     "input": "Delete on a row",
+     "does": "Open the level of confirmation that item needs"
+    },
+    {
+     "input": "Type the name",
+     "does": "Match it letter by letter; unlocks Delete when complete"
+    },
+    {
+     "input": "Tab / Shift + Tab",
+     "does": "Move within the dialog"
+    },
+    {
+     "input": "Enter",
+     "does": "Delete, only when the name matches"
+    },
+    {
+     "input": "Escape or Cancel",
+     "does": "Leave with nothing changed"
+    },
+    {
+     "input": "Restore",
+     "does": "Bring back an item during its grace period"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: native dialog with showModal, and the button kept focusable with aria-disabled and a reason. SwiftUI: a sheet with a TextField, not an alert. Always check the name again on the server with the resource id, and keep a soft-delete period there: the dialog is only a courtesy.",
+   "tasks": [
+    "Delete the 'tidewatch-staging' project without touching 'tidewatch'",
+    "Start deleting 'tidewatch', find out what else would break, and back out",
+    "Type the name with one wrong letter and work out what is wrong",
+    "Restore a project after deleting it"
+   ],
+   "buildNotes": "Scenario: 'Slipway', a small hosting console for the fictional Fenmoor Coastguard Volunteers. Projects: tidewatch (production, 3 sites, 41,208 log entries, 6 people, used by 'pager-bridge'), tidewatch-staging, rota-board, old-landing-page (empty, unused for 14 months). THREE LEVELS, chosen by data, not by type: empty and unused = delete at once with an Undo notice; has content but no dependants = plain dialog with the verb on the button ('Delete project', never 'Yes' or 'OK'); has dependants or is production = typed. Show a tiny 'Why am I being asked?' link that explains the level. TYPED DIALOG order: title 'Delete tidewatch?'; a count of what goes, as concrete rows (3 sites go offline, 41,208 log entries, 6 people lose access, pager-bridge stops receiving alerts); what does not go ('Backups in your own storage are kept'); a safer choice with equal visual weight, 'Pause it instead'; then the field. pager-bridge is a prerequisite: until it is disconnected the field is disabled with one clear action, 'Disconnect pager-bridge', which completes in place with a 900ms progress state and then unlocks and focuses the field. FIELD: the name is shown above in a monospace face and cannot be dragged into the field; allow paste, because blocking it hurts people who need it, but show 'Pasted. Check this is the one you mean.' Ghost letters sit behind the input at 35% strength and typed letters land on them. First wrong letter gets an underline and text, 'Letter 6 should be a', not only red; do not shake. Match exactly, but trim spaces and turn off autocorrect, autocapitalise and spellcheck. Typing 'tidewatch-staging' into the tidewatch dialog must say 'That is a different project', the most valuable error here. Delete stays aria-disabled until matched, then fills in over 150ms. Enter does nothing before that. Initial focus goes to the dialog heading or Cancel, never Delete. AFTER: button shows 'Deleting' and ignores more presses; the row changes to 'Deleting in 7 days' with Restore, sorted to the bottom. The people count is live: while the dialog is open one person joins and the row updates, announced politely. Failure path: a menu switch 'Fail next request' leaves the dialog open with the typed name intact and an inline message. Closing and reopening clears the field. Preview: the name being typed letter by letter over its ghost, the button filling, then the dialog cancels.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "do-it-to-advance-tour",
+   "name": "Do-It-to-Advance Tour",
+   "formFactors": [
+    "tablet",
+    "desktop"
+   ],
+   "category": "onboarding-auth",
+   "domains": [
+    "education",
+    "productivity"
+   ],
+   "styles": [
+    "playful",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "keyboard"
+   ],
+   "summary": "Learn an app by using it: each spotlight waits for you to do the real thing, and what you make in the tour is yours to keep.",
+   "description": "A short product tour with no Next button on its working steps. A spotlight leaves one real control live, a small note says what to do, and the tour moves on when the app sees the result, not when you dismiss the note. If you do something else it steps aside, and you can pick it up again from a quiet chip. By the last step you have a finished piece of your own work.",
+   "aka": [
+    "product tour",
+    "coach marks",
+    "guided walkthrough",
+    "onboarding tour",
+    "feature spotlight",
+    "interactive tutorial",
+    "tooltip tour",
+    "app walkthrough"
+   ],
+   "tags": [
+    "learn-by-doing",
+    "spotlight",
+    "resumable",
+    "skippable",
+    "contextual-help",
+    "four-steps"
+   ],
+   "sources": [
+    {
+     "title": "Create a Product Tour across multiple pages",
+     "url": "https://www.intercom.com/help/en/articles/2901105-create-a-product-tour-across-multiple-pages",
+     "product": "Intercom Product Tours",
+     "publisher": "Intercom",
+     "howUsed": "A tour step points at a real page element. The author can choose that the step moves on when the customer clicks that element instead of a Next button, including when the click opens another page or a hidden menu.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Actions (Product tours)",
+     "url": "https://produktly.com/docs/docs/feature-specific/product-tours/actions",
+     "product": "Produktly",
+     "publisher": "Produktly",
+     "howUsed": "Steps can listen for a click, hover, focus, typed value or an element appearing, then advance by themselves. A delay can be added so people see the result first, and the Next and Previous buttons can be hidden so only the action moves the tour on.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Onboarding Tutorials vs. Contextual Help",
+     "url": "https://www.nngroup.com/articles/onboarding-tutorials/",
+     "product": "ArcGIS and others",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Argues that walkthroughs interrupt, get skipped and are forgotten soon after. Singles out the ArcGIS tutorial as better than most because people had to carry out the task themselves.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Instructional Overlays and Coach Marks for Mobile Apps",
+     "url": "https://www.nngroup.com/articles/mobile-instructional-overlay/",
+     "product": "YouTube for Android, Makr and Wimbledon for iPad",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Shows YouTube giving one hint at a time when it becomes relevant, against iPad apps that explained everything at once. In tablet testing some people tried to tap the drawn hints because they looked like the real interface.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "What 550M data points say about your product tour",
+     "url": "https://www.chameleon.io/blog/mastering-product-tours",
+     "product": "Chameleon",
+     "publisher": "Chameleon",
+     "howUsed": "A vendor's own usage figures: tours people start with a click finish far more often than tours that appear after a delay, and four steps did best while tours of seven or more were mostly abandoned.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The tour watches the app's state, so any route to the result counts, not only a click on the highlighted element. Going off the path pauses it instead of blocking. One fictional app with four steps and no authoring tools.",
+   "whenToUse": [
+    "Creative or complex tools where the first result is the hook",
+    "Teaching one unfamiliar gesture or a short chain of steps",
+    "When people ask for it: from an empty state, a help menu or a new feature's own button"
+   ],
+   "whenNotToUse": [
+    "To explain an interface that ought to be clear without it",
+    "When someone has arrived with an urgent job to do",
+    "Long tours: past about four steps, split it or teach in context"
+   ],
+   "controls": [
+    {
+     "input": "Do the highlighted action",
+     "does": "Complete the step and move on"
+    },
+    {
+     "input": "Tap outside the spotlight",
+     "does": "Pause the tour and use the app freely"
+    },
+    {
+     "input": "Resume chip",
+     "does": "Return to the step you were on"
+    },
+    {
+     "input": "Show me",
+     "does": "Watch a ghost hand do it, without doing it for you"
+    },
+    {
+     "input": "Skip tour or Escape",
+     "does": "Leave; it can be restarted from Help"
+    },
+    {
+     "input": "Tab",
+     "does": "Move between the live control and the note"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: put the spotlight in a non-modal layer (popover plus CSS anchor positioning, or a measured cut-out) and never make the target inert. iOS: TipKit covers single tips with rules and events. Android: no standard component, so build on state observers. Define each step as a predicate over app state plus an anchor.",
+   "tasks": [
+    "Start the tour and finish with a saved tile pattern of your own",
+    "Wander off in the middle, change something else, then pick the tour up again",
+    "Get stuck on the drag step and find out how to do it",
+    "Skip the tour, then find it again later"
+   ],
+   "buildNotes": "Scenario: 'Tessel', a tile-pattern maker on a tablet, 1024x768 landscape: shape tray on the left, canvas in the centre, colour strip and Repeat dial on the right, a shelf of saved patterns below. The empty canvas offers two equal buttons, 'Make one together (4 steps)' and 'Just let me in'. Never auto-start. STEPS: 1 drag any shape on to the canvas; 2 turn it with its handle, any angle over 10 degrees; 3 turn on Repeat and the whole canvas floods with the pattern (the payoff, so give it a 700ms ripple out from the tile); 4 save it to the shelf. Each step is { anchor, text, done(state), hint }. Completion is judged from state, so keyboard, tap-to-place and undo all count. If a step is already true when reached, skip it and say 'You have done this one'. SPOTLIGHT: a dim layer at about 45% with a rounded cut-out 8px outside the target; moves between anchors in 350ms and re-measures on scroll, resize and rotation. The hole is live; the note never covers the target or the path of the drag (for step 1, open the whole canvas as a second hole and draw a dotted route). NOTE: at most 14 words, a verb first, 'Drag a shape on to the canvas', with '1 of 4' and Skip. It must not look like part of the app: use a paper-like tag with a pointer, and make it plainly not tappable. ADVANCE: when done turns true, hold 600ms with a tick at the place it happened so the result is seen, then move. No confetti until the last step, and only a small one. OFF PATH: a tap on the dim area does not do nothing; the dimming lifts and the note shrinks to a chip in the corner, 'Tour paused, step 2'. Undoing the work of a past step does not drag the tour backwards unless the current step needs it, then it says 'Add a shape first'. STUCK: after 8s with no progress a 'Show me' button fades in; it plays a ghost hand along the route and leaves the doing to the person. After two failed drags, offer 'Or tap a shape, then tap the canvas'. End: 'That is yours. It is on the shelf.' plus one pointer to what to try next. Skip needs no confirm, and says once where to find the tour (Help). State persists for the session, so reload resumes paused, not active. KEYBOARD and screen reader: the note is a labelled region announced politely, focus moves to the target and not the note, F6 jumps between them, Escape skips. Never trap focus. Reduced motion: cross-fade the spotlight, no ripple. Preview: ghost hand drags a leaf shape in, the spotlight slides to the handle, it turns, the pattern floods the canvas.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "resumable-upload-queue",
+   "name": "Resumable Upload Queue",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "photography",
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Drop in a pile of files, keep working, and pause, reorder or retry each one; a dropped connection carries on where it stopped.",
+   "description": "A docked tray that takes many files at once and is honest about each one: waiting, sending, paused, failed or done. The total line gives size and time left, and problems rise to the top so one bad file never hides among ninety good ones. When the connection drops, every bar holds its place and continues from that byte rather than starting again.",
+   "aka": [
+    "file uploader",
+    "upload manager",
+    "multi-file upload",
+    "drag and drop upload",
+    "upload progress list",
+    "resumable upload",
+    "file dropzone",
+    "bulk upload"
+   ],
+   "tags": [
+    "queue",
+    "pause-resume",
+    "retry",
+    "partial-failure",
+    "time-remaining",
+    "drop-target",
+    "minimisable"
+   ],
+   "sources": [
+    {
+     "title": "Dashboard",
+     "url": "https://uppy.io/docs/dashboard/",
+     "product": "Uppy Dashboard",
+     "publisher": "Transloadit",
+     "howUsed": "An upload panel with retry, pause or resume, and cancel on each file as well as for the whole batch. The status bar can show percentage, amount sent out of the total and time left. A small notice tells people when the browser goes offline.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Tus",
+     "url": "https://uppy.io/docs/tus/",
+     "product": "Uppy with the tus protocol",
+     "publisher": "Transloadit",
+     "howUsed": "Files are sent so that a lost connection or closed tab continues the upload instead of starting over. A failed piece is retried by itself after growing waits, by default 0.1, 1, 3 and 5 seconds.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Golden Retriever",
+     "url": "https://uppy.io/docs/golden-retriever/",
+     "product": "Uppy Golden Retriever",
+     "publisher": "Transloadit",
+     "howUsed": "Keeps selected files in the browser's storage so a crash or an accidental close can be recovered from. Files that cannot be restored stay in the list as ghosts, with a button to choose them again.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Back up photos and videos",
+     "url": "https://support.google.com/photos/answer/6193313?hl=en",
+     "product": "Google Photos",
+     "publisher": "Google",
+     "howUsed": "Backup progress is told as the number of items still to go, with a status at the top of the library. Individual photos carry their own state, such as queued or paused, backed up or not backed up.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "No file leaves the page: transfers are simulated with believable speeds, and a switch in the tray cuts the connection. Drag-to-reorder and sorting failures to the top are our additions. Real files may be dropped but only their name and size are read.",
+   "whenToUse": [
+    "Many or large files, where some will fail and people have other work to do",
+    "Unreliable connections: field work, venues, travel",
+    "When a file has to be ready before the next step, so order matters"
+   ],
+   "whenNotToUse": [
+    "One small file: show progress on the field itself",
+    "When files can upload silently and safely in the background with a single status",
+    "If the server cannot resume: do not offer Pause when it means start again"
+   ],
+   "controls": [
+    {
+     "input": "Drop files, or Add files",
+     "does": "Put them in the queue"
+    },
+    {
+     "input": "Pause / Resume on a row",
+     "does": "Hold or continue that file"
+    },
+    {
+     "input": "Drag a waiting row",
+     "does": "Send it sooner or later"
+    },
+    {
+     "input": "Alt + Up / Down",
+     "does": "Reorder the focused row"
+    },
+    {
+     "input": "Retry",
+     "does": "Try a failed file again"
+    },
+    {
+     "input": "Remove",
+     "does": "Take a file out, with Undo"
+    },
+    {
+     "input": "Tray header",
+     "does": "Shrink to one line or open again"
+    },
+    {
+     "input": "Connection switch",
+     "does": "Simulate going offline"
+    }
+   ],
+   "simulates": "File transfer and network state are simulated inside the page",
+   "portingNotes": "Web: tus or multipart uploads in a worker, navigator.onLine only as a hint, beforeunload only while something is unsent. iOS: background URLSession, which keeps running after the app is closed. Android: WorkManager with a foreground service notification. Keep one state machine per file and derive every total from it.",
+   "tasks": [
+    "Add the sample shoot, then make 'cover-final.tif' go next",
+    "Cut the connection halfway through, bring it back, and check that nothing started again",
+    "Find the one file that was refused, learn why, and deal with it",
+    "Shrink the tray, keep working, and tell from the small version when something needs you"
+   ],
+   "buildNotes": "Scenario: 'Fieldcase', the picture desk of a fictional nature quarterly, Hedgerow. Behind the tray is a working page (picture captions that can be edited) so that background progress is real. 'Add sample shoot' queues 18 files: heron-014.raw 48.2 MB, cover-final.tif 212 MB, notes.txt 4 KB, a 0-byte file, one unsupported .exe, and a duplicate name. STATES: waiting, sending, paused, retrying (with a countdown), failed, done, ghost. Three send at once; speeds drift by 20 to 30% around a shared 14 MB/s so bars do not march in step. Bars never go backwards. ROW: thumbnail or type glyph, name shortened in the middle so the extension survives, size, a thin bar, state in words, at most two buttons. TOTAL: '7 of 18, 412 MB of 1.1 GB, about 2 min left'. Smooth the speed over 5s, round time in coarse steps (about 2 min, less than a minute), and show no estimate for the first 3s. Weight the total by bytes, not files. ORDER: needs attention, sending, waiting, done (folded into '11 done'). When a row fails it moves to the top once, over 250ms, then nothing re-sorts while the pointer or focus is in the list: rows sliding under a click is the classic fault here. FAILURES are of two kinds. Temporary: retry alone after 0.1, 1, 3, 5s, showing 'Trying again in 3s' with Try now; then it becomes Failed with Retry. Permanent: no Retry, only a reason and a remedy, '.exe files are not accepted. Remove', 'Empty file', 'heron-014.raw is already here. Keep both / Replace / Skip'. Permanent refusals are found at drop time, before any bytes move. OFFLINE: the bars freeze at once and turn hatched, a mark shows the last saved byte, and the header says 'Offline. 9 files are holding their place.' Back online: resume from the mark after 600ms, sending rows first, and show 'Continued from 61%' on each for 2s. Chunks are 5 MB, so a drop may fall back by up to one chunk: show that honestly as the mark sitting slightly behind the bar, never as a jump to zero. PAUSE frees its slot for the next in line; Resume rejoins at the front of the waiting group. REMOVE while sending gives Undo for 6s and keeps the bytes until it expires. GHOST: a 'Simulate reload' item in the menu brings the queue back with small files intact and cover-final.tif as a ghost, 'Choose this file again to continue from 61%'; a file of a different size is refused politely. MINIMISED: one line with a ring, count and time; a failure turns it into '1 needs you' and does not reopen the tray by itself. Finish: 'All 17 sent' stays until dismissed, never a disappearing notice. DROP TARGET: the whole window shows an inset outline and '18 files' while dragging over it; use an enter/leave counter so it does not flicker; folders are read flat. Accessibility: progressbar per row, live region only for batch milestones (25, 50, 75%, done), failures and connection changes. Preview: rows filling, the connection drops and the bars hatch, it returns and they carry on from the mark.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "offline-outbox-banner",
+   "name": "Offline Outbox Banner",
+   "formFactors": [
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "productivity",
+    "logistics"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "swipe",
+    "keyboard"
+   ],
+   "summary": "Keep working with no signal: a slim bar counts what is waiting, opens to show it, and tells you when it has all gone.",
+   "description": "Going offline does not block anything. A thin bar says you are offline and how many changes are held on the phone; items with unsent changes carry a small still mark. Tap the bar to see the outbox in plain words and take something back before it goes. When signal returns the marks turn, the count runs down, and only a real conflict asks for your attention.",
+   "aka": [
+    "offline banner",
+    "no internet connection bar",
+    "offline mode",
+    "sync status indicator",
+    "pending changes",
+    "sync queue",
+    "back online message",
+    "offline first"
+   ],
+   "tags": [
+    "offline-first",
+    "optimistic-update",
+    "outbox",
+    "conflict",
+    "sync-state",
+    "quiet-status"
+   ],
+   "sources": [
+    {
+     "title": "Displaying sync state",
+     "url": "https://www.atlassian.com/blog/how-we-build/sync-indicators",
+     "product": "Trello mobile apps",
+     "publisher": "Atlassian",
+     "howUsed": "The engineering team explains its marks for unsent work: a still icon when queued, a turning one while syncing and none when synced. They appear only on boards, cards, comments and attachments, because marks everywhere would be clutter and none at all would give false confidence. A parent shows as unsynced if something inside it is.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Troubleshooting for Trello on iOS",
+     "url": "https://support.atlassian.com/trello/docs/troubleshooting-for-the-ios-app/",
+     "product": "Trello for iOS",
+     "publisher": "Atlassian",
+     "howUsed": "People can open a Sync Queue in the account area to see unsent changes, with errors in red text beneath, and share the list as text in case it is lost. A warning shows by Log Out while changes are unsent.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "View offline sync status",
+     "url": "https://learn.microsoft.com/en-us/power-apps/mobile/offline-sync-icon",
+     "product": "Power Apps mobile",
+     "publisher": "Microsoft",
+     "howUsed": "A sync icon is always in the app's top bar and changes when data is waiting to go or a sync has an error or warning. Tapping it opens a status page with the network state and whether data is waiting to upload.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Mobile Sync and Offline Changes",
+     "url": "https://checklist.com/docs/mobile/features/navigation/sync",
+     "product": "Checklist",
+     "publisher": "Checklist.com",
+     "howUsed": "Pending changes are kept and sent once the app is back online. Discarding is offered only for a change that is stuck, asks for confirmation, and warns that related changes may then fail as well.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Joins the banner, the item marks and the queue into one small flow. Taking back an unsent change is allowed at any time, because here it is a plain undo. A simulated signal switch replaces the real network, and one conflict is staged.",
+   "whenToUse": [
+    "Work that happens where signal is poor: deliveries, inspections, trains, basements",
+    "Apps where most changes can safely be applied first and sent later",
+    "When other people rely on the change having actually arrived"
+   ],
+   "whenNotToUse": [
+    "Actions that need an answer now, such as payments or booking the last seat: block and say why",
+    "When a drop lasts a second or two: stay quiet",
+    "Read-only screens, where the age of the data matters more than an outbox"
+   ],
+   "controls": [
+    {
+     "input": "Signal switch in the status bar",
+     "does": "Go offline or come back"
+    },
+    {
+     "input": "Tap a stop",
+     "does": "Mark it delivered or add a note"
+    },
+    {
+     "input": "Tap the bar",
+     "does": "Open or close the outbox"
+    },
+    {
+     "input": "Swipe an outbox row left, or Take back",
+     "does": "Undo that change before it is sent"
+    },
+    {
+     "input": "Keep mine / Keep theirs",
+     "does": "Settle a conflict"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the outbox"
+    }
+   ],
+   "simulates": "Network loss and return, with a switch in the drawn status bar",
+   "portingNotes": "Web: service worker plus an IndexedDB queue; Background Sync is not available in every browser, so also flush on open. iOS: NWPathMonitor for the state, but trust request results over it. Android: WorkManager with a network constraint. Store changes as ordered deltas with idempotency keys.",
+   "tasks": [
+    "Go offline, mark two stops delivered and add a note, then say how many changes are waiting",
+    "Take back one change before it is sent",
+    "Come back online and settle the stop that someone else changed as well",
+    "Lose signal for one second and notice whether the app bothered you"
+   ],
+   "buildNotes": "Scenario: 'Loafline', the round of a fictional bakery driver: 11 stops (Teal Cafe, 6 trays; St Orrin's School, 14 trays, gate code; Mrs Adeyemi, 1 sourdough). The driver ticks deliveries, changes tray counts and leaves notes. The signal switch is the drawn signal icon in the top bar and has a proper label. QUIET FIRST: wait 2s of lost signal before showing anything; a shorter gap never shows. Then a 36px bar slides in under the header and pushes content down rather than covering it: 'Offline. Changes are kept on this phone.' After the first change it reads 'Offline. 3 changes waiting', and the number ticks over once (120ms) so each action is seen to be counted. Use a neutral colour; offline is a condition, not an error. MARKS: a small still loop beside each changed stop, and on the round total if any child is unsent. Queued = still, sending = turning, sent = gone, failed = a warning mark with text. Nothing else is decorated. OUTBOX: the bar grows into a sheet of plain sentences with times, 'Marked Teal Cafe delivered, 09:42', 'Changed trays 14 to 12, St Orrin's'. Merge edits: changing the same count three times is one row, 14 to 11; marking and unmarking cancels out and the count goes down. Taking back a row reverts the stop at once; if a later change depends on it, say so and take both ('This also removes the note you added after'). 'Copy list as text' sits at the bottom. RETURN: the bar says 'Back online. Sending 3', rows leave in order at about 350ms each, the number runs down, then 'All sent, 09:58' for 3s and it folds away. If the return lasts under 1s, do not flap: hold each state for at least 1.5s. CONFLICT: the bakery changed St Orrin's to 10 trays while you set 12. Everything else goes through; the bar becomes '1 needs you'. The sheet shows both values, who and when, with Keep 12 and Keep 10, no default. Never settle it silently. FAIL: one note is refused as too long: keep its text, let it be edited, offer Try again. NOT AVAILABLE OFFLINE: 'Call for a new route' is dimmed, with 'Needs signal' beneath, and still explains itself when tapped. Data age: the header shows 'Round as of 08:55' while offline. Signing out with changes waiting is stopped, with the count. Live region: polite, on state changes only, not on each tick of the number. Reduced motion: the loop does not turn, use the word 'Sending'. Include a menu item 'Lose signal for one second' for the quiet test. Preview: a stop is ticked, the count goes 2 to 3, signal returns, the number runs down to 'All sent'.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "no-flash-skeleton",
+   "name": "No-Flash Skeleton",
+   "formFactors": [
+    "tablet",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "news"
+   ],
+   "styles": [
+    "editorial",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard"
+   ],
+   "summary": "Open pages at different speeds: quick ones just appear, slow ones show their exact shape first, and nothing ever jumps.",
+   "description": "A loading placeholder with manners. It waits a moment before appearing, so fast pages never flash grey; once shown it stays long enough to be seen; and its blocks have the size of the real content, so text and pictures land without pushing anything. If the wait drags on it says so, and offers a way out instead of shimmering for ever.",
+   "aka": [
+    "skeleton screen",
+    "skeleton loader",
+    "loading placeholder",
+    "shimmer effect",
+    "content placeholder",
+    "ghost loading",
+    "loading state",
+    "perceived performance"
+   ],
+   "tags": [
+    "show-delay",
+    "minimum-duration",
+    "layout-shift",
+    "perceived-speed",
+    "stale-content",
+    "timeout"
+   ],
+   "sources": [
+    {
+     "title": "Web Interface Guidelines",
+     "url": "https://vercel.com/design/guidelines",
+     "product": "Vercel",
+     "publisher": "Vercel",
+     "howUsed": "Advises waiting roughly 150 to 300 ms before showing a spinner or skeleton and then keeping it for about 300 to 500 ms, so quick replies do not flicker. Skeletons should match the final content exactly so the layout does not shift.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Skeleton Screens 101",
+     "url": "https://www.nngroup.com/articles/skeleton-screens/",
+     "product": "LinkedIn, Headspace and DoorDash",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Shows products that draw a page's structure in grey while it loads, some still and some with a moving shimmer. Suggests skeletons for full pages under ten seconds, nothing at all under one second, and a progress bar beyond ten. Warns against an empty frame with no hint of content, and that the motion can bother some people.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Loading states",
+     "url": "https://foundations.significa.co/guides/loading-states",
+     "product": "Significa Foundations",
+     "publisher": "Significa",
+     "howUsed": "A component library guide with a live demo: a quick reload finishes before the delay so no skeleton shows, while a slower one gets a placeholder in the card's own layout and nothing moves when the content arrives. The same delay-then-hold timing gates its spinner and progress bar.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Adds a speed control and a 'plain loader' switch so good and bad timing can be compared on the same page, plus a small trace of what happened. The late and failed states are our own. Content and delays are local.",
+   "whenToUse": [
+    "Pages or panels whose layout is known before the data arrives",
+    "Waits of roughly one to ten seconds",
+    "Moving between items in a list and its detail, where a jump loses your place"
+   ],
+   "whenNotToUse": [
+    "Waits that are nearly always under a second: show nothing, or keep the old content",
+    "Uploads, exports and other processes: use real progress",
+    "When the layout cannot be predicted: a wrong skeleton is worse than a spinner"
+   ],
+   "controls": [
+    {
+     "input": "Tap a story",
+     "does": "Open it at the chosen speed"
+    },
+    {
+     "input": "Speed control",
+     "does": "Instant, quick, slow, very slow or failing"
+    },
+    {
+     "input": "Plain loader switch",
+     "does": "Turn the timing rules off to compare"
+    },
+    {
+     "input": "Up / Down, Enter",
+     "does": "Choose and open a story"
+    },
+    {
+     "input": "Try again",
+     "does": "Reload after a failure"
+    },
+    {
+     "input": "Back or Escape",
+     "does": "Stop waiting and return to the list"
+    }
+   ],
+   "simulates": "Network speed, chosen from a control in the page",
+   "portingNotes": "Web: React Suspense with a transition, or a small gate with two timers; reserve sizes with aspect-ratio and line-height units. SwiftUI: redacted(reason: .placeholder) on the real view keeps the sizes honest. Compose: a placeholder modifier on the real layout. Build the skeleton from the component itself, not as a second drawing.",
+   "tasks": [
+    "Open three stories on Quick and say whether you saw a placeholder",
+    "Open one on Slow and watch whether anything moves when the content lands",
+    "Switch to the plain loader, repeat the quick test, and describe the difference",
+    "Open a story that fails, then get to something you can read"
+   ],
+   "buildNotes": "Scenario: 'The Saltmarsh Review', a fictional weekly read on a tablet, 1024x768: story list on the left (320px), article on the right with headline, byline, lead picture (drawn in SVG), text and a pull quote. About 9 stories, such as 'The ferry that waits for no one' and 'A short history of the wrong key'. SPEEDS (time to data): Instant 60ms, Quick 180ms, Slow 1.8s, Very slow 12s, Failing 2.5s then error; each +/-15%. THE GATE: on open, start a 220ms timer. Data before it fires: swap straight in, no skeleton at all. Otherwise show the skeleton and hold it for at least 400ms from first paint, even if data arrives 10ms later. During the first 220ms keep the old article, slightly dimmed (to 60% over 150ms), and mark the chosen row as selected on the same frame: the tap must feel answered even though nothing has loaded. SHAPE: the skeleton is the real article template with its content masked, so the headline block has the real number of lines (the list already knows the headline: show the real headline and byline at once and only mask what is unknown). The picture box has the true aspect ratio from the list data; text lines use the real line height with last lines at 40 to 70% width, varied by a seed per story. Layout shift must measure 0: print the measured value in the trace. Content fades over 120ms, in place, with no slide. SHIMMER: one band crossing the whole panel in step (background-attachment style, not per block), 1.6s, low contrast, and it stops after 3 passes. Reduced motion: still blocks. LONG WAIT: at 4s a line appears under the headline, 'Still fetching. This one is slow today.'; at 10s offer 'Keep waiting' and 'Read something saved', listing two cached stories. FAIL: the skeleton is replaced by a message in the text area only, so headline and picture box stay: 'We could not get this story. Try again'. Retry goes through the same gate. RACES: opening B while A loads must cancel A; a late A must never overwrite B. Tapping the same row again does not restart it. Going back to a story already read shows it at once. PLAIN LOADER switch: no delay, no hold, generic blocks of the wrong height, so Quick visibly flashes and text jumps. TRACE: a thin strip at the foot of the panel shows a time line for the last open: tap, data, skeleton on, skeleton off, 'shift 0.00', 'placeholder: not shown'. Keep it small and labelled as part of the lab controls. Accessibility: panel has aria-busy, skeleton hidden from assistive technology, one polite 'Loading' only if the skeleton shows and 'Loaded: headline' after; focus goes to the article heading only when opened by keyboard. Scroll position returns to the top for a new story. Phone layout: list and article are separate screens with the same gate. Preview: opens a Quick story with no flash, then a Slow one whose blocks turn into text exactly in place.",
+   "inspiration": "",
+   "related": [],
+   "created": "2026-12-28"
+  }
+ ]
+}

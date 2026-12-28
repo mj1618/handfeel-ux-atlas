@@ -1,6 +1,6 @@
 # Handfeel
 
-> An open library of 1 working UI components for 14 form factors, from watches to flight panels. Every component is one self-contained HTML file with a record of where the pattern came from and how it feels to use.
+> An open library of 13 working UI components for 14 form factors, from watches to flight panels. Every component is one self-contained HTML file with a record of where the pattern came from and how it feels to use.
 
 Paths are relative to this file. For a component at PATH: PATH/component.json has the metadata, PATH/index.html the working demo (copy what is between the handfeel:component markers), PATH/review.json the user test.
 
@@ -28,8 +28,572 @@ Avoid it when:
 - Entering an exact arbitrary number such as a code: use a keypad or dictation
 - The screen also scrolls: the crown can only do one of the two jobs
 
-Accessibility: The dial is a focusable vertical slider with a spoken value (24.5 kilograms, 2 over last time), arrow keys, Page Up/Down and Home/End. Plus and minus buttons give a path without crown or drag. When the dial is not focused, the value is announced once the crown rests. With reduced motion the number changes at once, with no roll, glide or kick. Known gaps: the undo offer disappears after 8 seconds, and there is no haptic feedback on the web except vibration on some Android phones during touch.
+Accessibility: The dial is a focusable vertical slider with a spoken value (24.5 kilograms, 2 over last time), arrow keys, Page Up/Down and Home/End. Plus and minus buttons give a path without crown or drag. When the dial is not focused, the value is announced once the crown rests. At either end the value is spoken as heaviest or lightest, and the plus or minus button is marked disabled. Holding Enter on Log set logs once. The undo offer waits while it has focus. With reduced motion the number changes at once, with no roll, glide or kick. Known gaps: the undo offer disappears after 8 seconds unless it has focus, it sits before Log set in the tab order (two Shift+Tab back), it covers the comparison with last time while it shows, and there is no haptic feedback on the web except vibration on some Android phones during touch.
 
 Native: watchOS: digitalCrownRotation(detent:from:through:by:sensitivity:) with .low sensitivity, velocity from DigitalCrownEvent and landing logic in onIdle. Keep the system haptics. Wear OS: Modifier.rotaryScrollable with a snap behaviour, or onRotaryScrollEvent for a custom value. Draw the drum in Canvas in both.
 
-Not user-tested yet.
+Tested: 3.8/5, ship. Slow notches never missed, so 24.5 took one careful turn. A hard spin always lands on a round number, but which one is a guess.
+Easy:
+- Slow turns are exact: three notches moved 23.0 to 24.5, and one notch back took off 0.5.
+- Undo names the weight it will remove. I had already turned on to 24.0, and undoing took back the set but left the dial at 24.0.
+- Pressing Log set in the middle of a glide stopped it and logged the 37.0 that was on screen.
+Hard:
+- Aiming a hard spin. From 23.0, 12 quick notches stopped at 35, 16 at 40 and 20 at 45. My second spin overshot 40 by 7.5 kg, and nothing shows where a glide will stop.
+- For 8 seconds after logging, Undo covers the comparison with last time, just when the next weight is being chosen.
+- Undo goes back one set only. After logging two sets, the first could not be taken back.
+- By keyboard, Undo is two Shift+Tab presses back from Log set, with 8 seconds to get there.
+Open issues:
+- Minor: touching the dial to catch a flick can leave a wrong spoken value. In 3 of 3 caught flicks the live region said 35 (or 50) kilograms while the dial had settled at 34.5 (or 49.5), and it was not corrected.
+- Minor: a double tap on Log set logs one set, as intended, but about half a second later the live region replaces the confirmation with just the weight.
+- Minor: Undo hides the comparison with last time for 8 seconds, and is two Shift+Tab presses away from Log set. Both known from round 1 and not fixed.
+- Not tested: how the notches feel on a real crown (haptics), reach with a sweaty or gloved finger, and glare. The crown was simulated with wheel events in a headless browser.
+
+---
+
+## Ask-or-Guess Line (ask-or-guess-line)
+
+Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess.
+
+Before starting an errand the assistant lists what it is unsure of, ranked by how much a wrong guess would cost. One draggable line sets how many of those doubts become questions; everything under it shows the guess it will make instead. A single item can be switched across, which pins it there, or answered on the spot, which removes it. Then the errand runs: questions arrive as cards and wait if they are costly or pinned, while cheap ones turn into a guess after a while; guesses are logged with the time until which they can be undone, and one doubt turns up that was not on the list.
+
+- Path: components/phone/ask-or-guess-line
+- Form factors: phone, tablet. Category: ai-agent. Domains: productivity, social. Styles: minimal, playful. Input: drag, tap, keyboard.
+- Origin: original
+- Source: Clarification Budgets: When Your Agent Should Ask Instead of Guess (https://tianpan.co/blog/2026-05-01-clarification-budgets-ask-vs-guess-agent). Proposes a per-task allowance of questions with a rule for when a question is worth spending. It is described as something a product team tunes in a policy layer, not as a control for the user.
+- Source: Ask Less, Ask Better: Allocating User Attention in Proactive LLM Agents with Interruption Budgets (https://arxiv.org/abs/2610.24411). Limits how many clarifying questions an agent may ask. The authors report that one to three questions kept most of the task reward of unlimited asking at a much lower cost in user attention.
+- Idea: Moment: you hand the planning of your father's birthday lunch to an assistant on the way into a meeting. Either it pings you nine times, or it goes silent and books a steakhouse for a table with three vegetarians. An autonomy setting of low, medium or high does not tell you which of those you will get. Hypothesis: people can judge concrete doubts far better than abstract levels of trust, so let them draw the line through the doubts themselves. Seeing the guesses in advance makes silence acceptable. Closest prior art: question budgets exist in research and in backend policy, and autonomy sliders are common; we found no control where the budget is a line through named assumptions. How it could fail: the most dangerous doubt is one the assistant does not know it has, so the list can look complete when it is not. Reading it is also work, and for a tiny errand that is worse than one question.
+
+Use it when:
+- A delegated task with several unknowns of unequal cost
+- The person will be only partly available while it runs
+- Guesses can be stated in one short line and usually reversed
+
+Avoid it when:
+- One or two unknowns: just ask
+- Irreversible or expensive steps, which should always ask
+- The system cannot estimate what a wrong guess would cost
+
+Accessibility: The line is a focusable vertical slider whose value is the number of guesses, so Up moves it up; it speaks 'Asks 3, guesses 4'. Every item has its own Ask / Guess switch, so dragging is never required. Rows sit in two lists with headings, in the order shown, and keep focus when they move. Moves, questions and guesses are announced. Questions that are pinned or marked risky, costly or hurtful wait for as long as it takes, and so does the deposit; the card says so and it is announced. Any other question waits while keyboard focus is inside its card. With reduced motion rows and line jump with no hinge or spring. Known gaps: a question marked awkward or minor that was not pinned turns into a guess after 12 seconds, a new question is announced but does not take focus, and comparing cost by ear means reading each row's 'risky, 4 of 4' label.
+
+Native: SwiftUI: a List with a custom divider using DragGesture and accessibilityAdjustableAction. Compose: draggable with AnchoredDraggable anchors at item boundaries. The agent must return structured unknowns: question, default guess, cost if wrong and reversible-until time.
+
+Tested: 4/5, ship-with-caveats. Dragging the line felt like setting a tolerance: items flipped as it passed. Then I tapped the lit Ask on diets and it became Guess.
+Easy:
+- The pill counts and the forecast follow the line while it moves, so stopping at exactly two questions took one drag.
+- Feedback is 5 because every guess says that it is one, why it was made and until when it can be undone, and an answer nobody listed says 'Not on your list'.
+- Costly and pinned questions really wait: the question about Aunt Rosalind and a pinned cake question were still there after more than ten seconds.
+- Stop is safe. I hit it by accident with the keyboard and both answers were still settled on the list.
+Hard:
+- The Ask / Guess switch flips wherever it is touched. Tapping the lit Ask on diets, to insist on it, moved diets to Guess and pinned it there. The half you touch should be the half you get.
+- An item that is already above the line cannot be pinned to Ask. Two taps only removed the pin, and with the line at the top diets was guessed. You have to raise the line first.
+- Rows slide after a switch, so a second, slower tap in the same place changes the next item. A real double tap is ignored.
+- Home sends the line to the bottom and End to the top, the opposite of what Up and Down suggest on screen.
+Open issues:
+- Major: tapping the lit half of an Ask / Guess switch selects the other half and pins it, so insisting on Ask for a risky item sets it to Guess.
+- Major: a question already above the line cannot be pinned to Ask without first moving the line past it.
+- In the demo the Undo on the time guess lasted about 4.5 seconds, because the clock runs fast.
+- The end screen still counts a guess you replaced under 'It guessed'.
+- At 320x640 the consequence text of one row runs into the next row's title. At 360x640 it fits, but moving the line to the top scrolls it out of sight.
+- The 48 px target size was measured on the planning screen. Undo, Put back and Stop are 44 px high.
+- One-thumb reach and dragging in a moving vehicle were not tested; a headless browser cannot show them.
+
+---
+
+## Predictive Back Peek (predictive-back-peek)
+
+Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay.
+
+Back becomes something you can inspect before doing. The current screen shrinks and shifts as the thumb pulls from an edge, exposing a hint of the destination; at the commit point the edge arrow turns solid and the picture changes, so the threshold can be seen. Each level previews in its own way: a booking form fades into the hut behind it, a hut comes loose as a card and lands in its row, and the list shrinks into the app icon. Release commits; going back to the edge restores everything, scroll position included.
+
+- Path: components/phone/predictive-back-peek
+- Form factors: phone. Category: navigation. Domains: travel. Styles: material. Input: swipe, drag, tap, keyboard.
+- Origin: sourced
+- Source: Predictive back design (https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back). The design spec: preview the destination, commit or cancel on release, scale to 90 percent with an 8dp margin, fade through at 35 percent progress for full-screen surfaces, a decelerating response to finger progress, and a momentary full preview when the gesture is flung.
+- Source: Add support for the predictive back gesture (https://developer.android.com/guide/navigation/predictive-back-gesture). Developer guide listing the system animations (back to home, cross-activity, cross-task) and the progress and cancellation events apps receive. It says these system animations appear for apps from Android 15.
+
+Use it when:
+- Deep stacks where people lose track of what Back will do
+- Leaving the app or a half-finished task by accident is costly
+- Any custom transition on Android that should match the system
+
+Avoid it when:
+- The edge is needed for a drawer, a slider or drawing
+- Back would discard input: block with a clear prompt instead of a pretty preview
+- Flat apps with only one level, where there is nothing to preview
+
+Accessibility: A named Back button on every screen inside the app and the Escape key do the same as the gesture. Focus moves to the new screen's heading going forward, and back to the hut, the Book button or the app icon that opened it; screens that are not on top are inert, and the new screen's name is announced. Holding Alt+Left shows the preview without a pointer. Leaving a changed form opens an alert dialog that starts on Keep editing; Escape or another Back swipe closes it without losing anything. With reduced motion the screen cross-fades in step with the finger instead of shrinking. Known gaps: the preview itself is purely visual, so a screen reader hears the destination only after going there; phone browsers with their own edge swipe may take the gesture first.
+
+Native: Android: PredictiveBackHandler (Compose) or OnBackPressedCallback handleOnBackProgressed / handleOnBackCancelled; Material components such as bottom sheets, side sheets and search have it built in. iOS: UIPercentDrivenInteractiveTransition with a screen-edge pan. Web: no access to the system gesture; build it only in installed or embedded contexts.
+
+Tested: 4/5, ship. The page came loose like a card and I could see the list waiting behind it, so Back stopped being a guess. A short, half-hearted flick just springs back.
+Easy:
+- The peek shows the real destination, and the arrow turns solid when release will go back. That is why feedback gets a 5: I never had to guess.
+- With a date entered in the form the arrow never turned solid, and a dialog asked before anything was lost.
+- It works the same from the right edge, and still catches a drag that starts 28 px in from the left.
+- Going back put me in the list where I had left it, scrolled to the same place.
+Hard:
+- Short flicks are unreliable. 60 px in 60 ms went back, but 70 px in 80 ms sprang back. A slow drag needs between 60 and 76 px.
+- Sliding back only partway still goes back: letting go 110 px in left the page, 60 px in stayed. To be sure of staying I had to return to the edge.
+- Holding the preview with Alt+Arrow Left announces nothing until release, so a screen reader is not told where Back leads.
+Open issues:
+- Minor: a flick just under the distance needed goes back only if it is very fast, though the controls promise that a quick flick goes back.
+- Minor: the held keyboard preview is silent for screen readers.
+- Minor: with reduced motion the preview is a cross-fade, so the text of two screens overlaps while you hold.
+- Minor: a date chosen by tapping a night on the hut page is dropped without asking when you go back. Only changes made inside the form are guarded.
+- On a real phone the system's own edge gesture, a case or a curved edge may get in the way. A browser cannot show that.
+
+---
+
+## Pull-Down Action Picker (pull-action-picker)
+
+Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab.
+
+Ordinary pull to refresh with a second axis. Once the page is pulled past the top, the toolbar becomes three icons with a round highlight on the middle one, reload. A small sideways slide in the same touch moves the highlight to new tab on the left or close on the right; lifting runs whichever is lit. The highlight stretches towards the finger before it jumps, so a change is visible just before it happens, and pushing back up always cancels and leaves the page where it was.
+
+- Path: components/phone/pull-action-picker
+- Form factors: phone. Category: gesture. Domains: productivity. Styles: material, playful. Input: drag, swipe, tap, keyboard.
+- Origin: sourced
+- Source: Chrome for iOS Gets Widget, New Gestures, 1Password Support (https://www.macstories.net/ios/chrome-for-ios-gets-widget-new-gestures-1password-support/). Hands-on account of the 2015 iPhone release: pulling a page past its top turns the address bar into new tab, refresh and close buttons, and short sideways swipes in the same touch move a blue indicator away from refresh, the default middle choice.
+- Source: 6 great Google Chrome gestures for Android and iOS (https://www.pcworld.com/article/427365/6-great-google-chrome-gestures-for-android-and-ios.html). Confirms the directions on iPhone: pull straight down and release to reload, drift left to open a new tab, drift right to close the current one.
+- Source: So Much Jelly: Look at This Neat Trick for Chrome Users on iOS (https://www.droid-life.com/2015/06/25/so-much-jelly-look-at-this-neat-trick-for-chrome-users-on-ios/). Shows how small the sideways movement is: a slight slide while pulling picks between add, refresh and close.
+
+Use it when:
+- A scrolling screen has two or three frequent whole-page actions and the toolbar sits out of thumb reach
+- Pull to refresh already exists and has room for neighbouring actions
+- The default action (straight down) is harmless and by far the most common
+
+Avoid it when:
+- There are more than three actions, or their order has no natural left/right meaning
+- The surface already pans sideways, such as a map or carousel
+- A side action is destructive and cannot be undone
+
+Accessibility: New tab, reload and close are also ordinary named buttons in the toolbar, and a tabs button opens a list where each tab can be opened or closed. The keyboard has its own pull (hold Up at the top of a page). What letting go would do is announced each time it changes, and so are cancelling, finishing and closing. The undo offer stops counting down while it is hovered or focused. With reduced motion the highlight and pages change without stretching, spinning or sliding; the page still follows the finger. Known gaps: a screen reader's own swipe gestures take over the pull, so those users have only the buttons; undo is gone after 5 seconds; the page scrolls through script while dragged, so it does not inherit the system's scrolling settings.
+
+Native: iOS: UIScrollView contentOffset below zero plus the pan gesture's horizontal translation, UISelectionFeedbackGenerator when the lit action changes. Compose: nestedScroll connection for overscroll with a pointerInput for the x axis. Before anything is lit, count sideways travel only while it is faster than the downward travel: the arc of a thumb then never picks, but an early slide is not lost. Web: a page that scrolls natively cannot hand a running touch over to script, so either scroll by hand as here, or claim the touch only when it starts at scrollTop 0.
+
+Tested: 3.7/5, ship. One pull and a small slide did it all; the highlight stretching to the next icon told me what release would do. Near the screen edge the slide runs out of room.
+Easy:
+- A straight pull is always reload. A loose diagonal, 85 px right over 130 px down, still reloaded instead of closing the tab.
+- I could change my mind mid-pull: right to Close tab, on to New tab, or back up to cancel, all without lifting.
+- After closing four tabs in a row, four taps on Undo brought back all four, each named before I tapped.
+- The first press of a toolbar button makes the page dip and show the three icons, which hints at the gesture.
+Hard:
+- Pulling close to a screen edge leaves no room to slide outward. From 355 px across (screen is 390) a slide to the right edge reloaded instead of closing. From 340 px it worked.
+- Backing out very quickly, before an action has lit, and pushing 50 px past the start scrolls the article by about 75 px. My next 130 px pull then did nothing.
+- By keyboard, Undo is six Tab presses away and leaves after 5 seconds, with no shortcut. My first, slower try missed it.
+Open issues:
+- Minor: a quick pull reversed before an action lights still scrolls the page (57 to 80 px in repeated tries). The earlier fix only covers pulls where an action had lit.
+- Minor: within about 35 px of a screen edge the action on that side cannot be reached by sliding. Release reloads.
+- Minor: a new pull made while a pulled reload is still running is ignored.
+- A browser cannot show whether a haptic tick at each action is needed to use this without looking.
+
+---
+
+## Two-Stage Swipe Triage (two-stage-swipe-triage)
+
+Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion.
+
+Four actions fit on one row because distance is an input as well as direction. As the row slides, colour floods in and the icon and word change at each threshold, so the finger can hover, read the outcome, and back out. Archive and delete finish at once; snooze and list hold the row aside and ask one quick follow-up. A bar at the bottom takes the same four swipes for the whole box, and everything can be undone.
+
+- Path: components/phone/two-stage-swipe-triage
+- Form factors: phone. Category: gesture. Domains: productivity. Styles: minimal, playful. Input: swipe, drag, tap, keyboard.
+- Origin: sourced
+- Source: Mailbox for iPhone Eases Email Triage but Lacks Key Features (https://tidbits.com/2013/02/22/mailbox-for-iphone-eases-email-triage-but-lacks-key-features/). Details all four gestures and their cues: green check for archive, red cross for delete, yellow clock for snooze and a brown list icon for filing. Reversing direction before release cancels, and tapping a message offers the same actions as buttons.
+- Source: Mailbox by Orchestra: The Best Email App We've Ever Used (https://www.cultofmac.com/news/mailbox-by-orchestra-the-best-email-app-weve-ever-used-review). Describes half-way versus all-the-way swipes on each side, the snooze and list choosers that appear after a left swipe, and a bar at the bottom that applies the same swipes to the entire inbox.
+- Source: A Month with Mailbox (https://www.macstories.net/reviews/a-month-with-mailbox/). Longer-term use: archive turns into delete if the swipe continues, snooze turns into list the same way, and reaching an empty inbox is rewarded with a scenic photo.
+
+Use it when:
+- People clear a long queue many times a day: mail, approvals, reports, notifications
+- There are two to four verdicts and one per side is clearly the common choice
+- Every action can be undone
+
+Avoid it when:
+- Rows sit inside something that already swipes sideways, or need edge-swipe back
+- The far action is irreversible
+- Use is occasional, so nobody will build the muscle memory
+
+Accessibility: Each message is a button: opening it shows the full text and the four actions as labelled buttons, and the bar at the bottom opens the same four for the whole box. Up and Down move between messages, single keys act on the focused one, and focus moves on to the next message afterwards. Results are announced, colours always come with an icon and a word, and undo works from the toast, which names the message, or with Z even after the toast has gone. The follow-up sheet traps focus, takes arrow keys and closes with Escape. With reduced motion the colours still change but rows fade instead of flying. Known gaps: telling a short swipe from a long one needs fine motor control; the thresholds are not adjustable; single-key shortcuts cannot be turned off; what a half-finished swipe would do is shown but not spoken.
+
+Native: iOS: UISwipeActionsConfiguration only supports one full-swipe action, so use a custom UIPanGestureRecognizer with UIImpactFeedbackGenerator at thresholds. Compose: AnchoredDraggable with four anchors, or a custom draggable; SwipeToDismissBox covers one action per side only.
+
+Tested: 3.7/5, ship. Colour and word flip under the finger, so I knew what release would do. Delete needs over half the screen, so I had to start near the left edge.
+Easy:
+- A 90 px swipe archives, and the green panel with its label is there before release.
+- Sliding all the way back from the red Delete left the message alone. Stopping halfway showed green and archived it, as the row said it would.
+- After deleting one message and then archiving another, two taps on Undo brought back both, each named.
+- The bar at the bottom clears the whole box with the same swipe. Deleting everything asks first, with Keep them focused.
+Hard:
+- Delete lit somewhere between 215 and 225 px of travel. Starting mid-screen and running to the right edge gave 185 px, which archives instead.
+- Undo is all or nothing for quick repeats: after archiving three in a row it returned all three, so I could not take back only the last.
+- There is no box for deleted mail. The Undo bar was gone about 6 seconds later, and then a deleted message cannot be found again.
+Open issues:
+- Minor: deleted mail has no box to go to, so once the Undo bar leaves a delete is final.
+- Minor: a fast long flick (240 px in 130 ms) deletes at once, with the red only briefly on screen. Undo is offered.
+- Minor: Undo cannot take back a single item from a quick run of the same action.
+- A browser cannot show whether a haptic tick where Archive turns into Delete is needed, or how far a real thumb reaches.
+
+---
+
+## Ripening Question Tray (ripening-question-tray)
+
+See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change.
+
+The agent never stops to ask; it writes down its guess and carries on. Each open question sits in a tray and grows as pages are written on top of that guess, with one block per page and the minutes a change of mind would now take. You answer when it suits you: keep the guess with one key, or pick another answer, see what would be redone, and confirm. Only the irreversible step, sending to the printer, makes the agent wait.
+
+- Path: components/desktop/ripening-question-tray
+- Form factors: desktop. Category: ai-agent. Domains: productivity, travel. Styles: minimal, editorial. Input: tap, hover, keyboard, glance.
+- Origin: original
+- Source: Cursor 2.4: Clarification questions from the agent (https://forum.cursor.com/t/cursor-2-4-clarification-questions-from-the-agent/149406). Agents can ask clarifying questions without blocking: they keep reading files, editing and running commands, then fold in the answer when it arrives. Commenters discuss how to add extra detail to an answer without seeming to start a new request.
+- Idea: Moment: you hand an agent a two-hour job and either get pinged nine times or come back to find it guessed wrong in minute four. Non-blocking questions already exist in coding agents, which is the closest prior art and solves half of it. The unsolved half is attention: which question deserves you now? Hypothesis: the true urgency of a question is the cost of changing the answer later, so show that cost growing and let people pick their moment. Borrows from fruit ripening on a windowsill and from build dependency graphs. How it could fail: the agent must know what depends on what, and a wrong estimate will mislead; and a calm tray can be ignored until rework is huge. Hence one plain-text notice when the rework passes a limit the user has set.
+
+Use it when:
+- Long agent runs with several independent judgement calls
+- When most guesses will be right and rework is possible
+- When the user is doing something else meanwhile
+
+Avoid it when:
+- Short tasks where asking first is quicker
+- Irreversible or costly actions, which need real approval
+- When the agent cannot trace what depends on a guess
+
+Accessibility: The tray is a list; each item is a button that speaks the question, the current guess, the pages resting on it and the minutes to redo. Options are toggle buttons, and choosing one announces what would be redone before anything changes. Everything works from the keyboard without focusing the tray first. Growth is not announced; crossing the limit is, once per question. The list is not reordered while the pointer or focus is inside it; a Sort by cost button appears instead. The limit notice and the printer request have places of their own, so nothing moves under the pointer when they appear. With reduced motion pages and items change at once. Known gaps: single-letter shortcuts cannot be turned off, pages cannot be focused to ask which guesses they rest on, and progress of each page is only visual.
+
+Native: Needs an agent protocol that records an assumption id on each piece of output, then a graph walk for the resting count. Web: FLIP animation on a list; native: NSCollectionView or LazyVStack with matchedGeometryEffect. Send the limit notice through the system notification centre.
+
+Tested: 4/5, ship-with-caveats. The rising minutes nagged me to settle tone first. Undo put finished pages back at once, so changing the units never felt like a gamble.
+Easy:
+- Which question to answer first needs no thought: the top one has the largest number, the longest row of blocks and a reason in words.
+- Picking miles showed 'Redo 4 pages, keep 5' before anything happened, and the affected pages were already lifted out of the grid.
+- Forgiveness is 5 because two presses of Z took back Keep all and then the unit change, with three pages restored rather than redone, and the print step waits for you.
+- Up, Down, a number, Enter, Shift+K and Z were enough for a whole run without a pointer.
+Hard:
+- After Keep all, the print request says 'every guess checked' and the final screen says 'You looked at every one', although I had opened none. It should say they were kept together.
+- Undo only goes backwards. To reopen an early answer you must first take back everything after it; the settled rows cannot be opened.
+- Cards grow while pages are written, so buttons further down drift by a few pixels as you aim.
+- The lines from a question to its pages run behind other pages and show only as fragments. The raised pages do the explaining.
+Open issues:
+- Major: after Keep all, 'every guess checked' appears on the irreversible print request and 'You looked at every one' on the final screen, even when no guess was opened.
+- Lowering the rework limit to its minimum with the button disables that button and drops keyboard focus to the page.
+- Screen readers hear 'about 1 minutes' on small guesses.
+- The smallest buttons are 28 px high: fine with a mouse, small for a touch laptop.
+- Whether the rising numbers still get noticed over a long working day cannot be judged from a run of about a minute.
+
+---
+
+## Spot-Check Until Sure (spot-check-until-sure)
+
+Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong.
+
+An AI has sorted 1,200 items and nobody can check them all. Judge a random sample with one key each: two jaws close on the span of plausible errors with every clean answer and jump open at a mistake, until the upper one clears a limit you set by dragging. If mistakes cluster in one kind of payment, set that group aside for checking by hand and the rest tightens at once. Accepting produces a receipt that says how sure you are, and never says verified.
+
+- Path: components/desktop/spot-check-until-sure
+- Form factors: desktop, tablet. Category: ai-agent. Domains: finance, productivity. Styles: dense-pro, swiss. Input: keyboard, tap, drag.
+- Origin: original
+- Source: There Is No One Size Fits All Sample Size Appropriate for TAR Validation (Part II) (https://aceds.org/there-is-no-one-size-fits-all-sample-size-appropriate-for-tar-validation-part-ii/). Explains how legal teams choose a random sample from documents a machine set aside, then use the upper end of a confidence interval to decide whether the miss rate is acceptable. The calculation is done as a formula, not as a live control.
+- Idea: Moment: a volunteer treasurer has 1,200 transactions sorted by an AI, the accounts are due tonight, and her options are to check all of them or to scroll a bit and hope. Hypothesis: people stop checking when they feel done, so tie that feeling to the evidence. Seeing the worst case shrink after each judgement gives checking a purpose, a pace and an honest end. Borrows from acceptance sampling in factories and miss-rate tests in legal review. Closest prior art keeps the statistics in a formula or report; we found no everyday control that shows the bound closing as you work. How it could fail: a bound is about counts, not cost, so one large mistake can hide in a small remainder; and people may start answering 'right' just to make the jaws close.
+
+Use it when:
+- A large batch of similar machine decisions
+- Checking one item takes seconds
+- Some residual error is acceptable and can be stated as a number
+
+Avoid it when:
+- A single error is unacceptable: check everything
+- Items differ hugely in consequence and are not split by value first
+- The batch is small enough to read in full
+
+Accessibility: Fully operable by keyboard. After each judgement the bound and the number of clean checks still needed are announced as a sentence, and the same sentence is on screen. The limit is a vertical slider with a value in items and Page Up / Page Down steps. The jaws carry numbers labelled 'at worst' and 'at best', and wrong checks are crossed as well as coloured. With reduced motion cards swap and jaws jump. Known gaps: the closing motion carries some of the reward and has no equal for screen reader users, single-key shortcuts cannot be turned off, and the arrow keys judge cards from anywhere except the limit slider, which may surprise.
+
+Native: Draw samples at random from the unchecked items, not from the top of the list. Compute the interval from a Beta posterior, which stays meaningful when people decide when to stop, and name the method in help text. Store sampled ids so the check can be audited.
+
+Tested: 4.3/5, ship. Each right answer nudged the jaw down a little and one mistake threw it back up, so I read every card more carefully than I meant to.
+Easy:
+- The next step is always in words: 'About 28 more clean checks needed', then 'That mistake added 14'.
+- Feedback is 5 because the range, the checks left and the group table all answer each key press, and the receipt lists the limit changes, the corrections and the method.
+- Setting the cash withdrawals aside took one key and cut the checks left from 49 to 3, which made the cluster worth finding.
+- Forgiveness is 5 because Z took back a judgement, a group set aside and even the acceptance, and a double click counts once.
+Hard:
+- The bar keeps its 1,200 scale and the limit stays at 120 after groups are set aside. With 232 left, a worst case of 147 is most of them but looks small.
+- With the limit focused, Right no longer means Correct: it raised the limit from 130 to 140 without judging the card. Only Up and Down should move it.
+- 'At worst' sounds absolute, but it is the 95th percentile. Only the Method line of the receipt says so, after you have accepted.
+- Set aside is offered on a group after a single mistake, which makes it tempting to remove whatever just went wrong.
+Open issues:
+- The scale and the limit do not adapt when groups are set aside, so a small remainder looks safer than it is.
+- Left and Right change the limit while it has keyboard focus, although they judge cards everywhere else.
+- Nothing on the checking screen says how sure 'at worst' is. It is the 95th percentile.
+- Five cards in half a second still counted. 'That was fast. Still reading?' appears, but nothing stops it.
+- Whether people keep reading after dozens of cards cannot be judged from an agent session.
+
+---
+
+## Wordless Control Panel (wordless-control-panel)
+
+Set a whole computer from one small panel with no labels, then draw your own desktop pattern pixel by pixel.
+
+Every setting sits in a single black-and-white window and explains itself by picture: a slider beside a speaker, a tortoise and a hare for speed, arrows that show the gap between clicks. The pattern editor pairs an enlarged 8 by 8 grid with a live preview on a tiny computer. The desktop changes only when that computer is clicked, so you can experiment safely, and undo covers drawing, browsing and the desktop itself.
+
+- Path: components/desktop/wordless-control-panel
+- Form factors: desktop. Category: controls. Domains: productivity. Styles: pixel, retro-terminal. Input: tap, double-tap, drag, hover, keyboard.
+- Origin: sourced
+- Source: Desk Ornaments (https://www.folklore.org/Desk_Ornaments.html). Andy Hertzfeld recounts a settings panel designed by Susan Kare without any text, using a rabbit and tortoise for speed. The pattern editor offered ready-made patterns or drawing your own in enlarged pixels, and Bill Atkinson argued it would lead to ugly desktops.
+- Source: A tour of the Mac desktop: Desktop accessories (https://guidebookgallery.org/articles/atourofthemacdesktop/desktopaccessories). Lists what the panel sets: speaker volume, date and time, key repeat and delay, blinking rate, mouse tracking, double-click speed and the desktop pattern. Zero turns off key repeat or blinking, and the closest arrows mean the fastest double-click.
+
+Use it when:
+- A small, stable set of settings fits on one screen
+- Each setting's effect can be shown live beside or behind the control
+- A playful or nostalgic product wants settings people will explore
+
+Avoid it when:
+- There are dozens of settings, or they need search
+- A setting has consequences that a picture cannot explain, such as privacy or billing
+- New users must find an option quickly by name
+
+Accessibility: No visible labels by design, so each control has a full accessible name and value, and a tooltip after 600 ms of hover or at once on keyboard focus. The pictures beside a setting have a tooltip too. Number rows are radio groups, the clock fields are spin buttons, volume is a slider, and the pixel grid is a grid with one tab stop. The panel can be moved with the arrow keys. Blinking stays at two per second or slower, can be turned off, and starts off with reduced motion. Known gaps: people who rely on visible labels will find it slower, which is a true cost of the original idea. Tooltips do not appear on touch. The note is a simple custom text box without a movable cursor, and typed text is not read back reliably. The pointer pad needs a pointer.
+
+Native: SwiftUI Canvas or an NSImage pattern colour for the desktop; on the web an 8 by 8 canvas used as a repeating CSS background with image-rendering: pixelated. Store a pattern as eight bytes. Keep labels available to assistive technology, and offer a show-labels option in a real product.
+
+Tested: 3.7/5, ship. You learn it by poking. The panel answers each poke with a blink, a repeat or a new desktop, and undo makes poking safe.
+Easy:
+- Every setting shows its own effect: the cursor picture blinks at the chosen speed and stops at 0, and the note repeats held keys at the chosen rate.
+- Drawing is one drag. The first pixel decides between ink and eraser, and Shift with the arrow keys does the same without a mouse.
+- Undo covers strokes, browsing and the desktop. Three presses on the pattern arrow were taken back in one step and the drawing was there again.
+- If the double-click is too slow, the chosen setting blinks, so you see what to change.
+Hard:
+- Push the panel past the right edge and Tab to a hidden control: the whole desktop slides sideways, the menu bar is cut off and tooltips land in the wrong place. It slides back once you move the panel left again.
+- The sixteen position dots and the three menu bar pictures look clickable and do nothing.
+- Text typed into the note cannot be undone. Ctrl+Z and Cmd+Z are swallowed there without a sign.
+- The panel can be dragged over the chest, and then the double-click test cannot be reached until you move it back.
+- Tooltips cover the row below, so after a pause the name of one setting hides the next one.
+Open issues:
+- Keyboard focus on a control beyond the right edge scrolls the whole desktop (up to 273 px seen).
+- The note has no undo.
+- The position dots and menu bar pictures still look like controls but do nothing.
+- The beep on release and pointer tracking could not be judged in a headless browser.
+
+---
+
+## Airflow Drag Field (airflow-drag-field)
+
+Aim cabin air by dragging glowing air waves out of a dash-wide vent; pull off-centre and the stream splits in two.
+
+A cabin seen from above, with one continuous vent and a stream of air per side. Drag a stream to aim it: near the dash is the lap, further back the face. Centred air stays a single strong stream; pulled sideways, its strands divide into a mirrored pair, so each half is visibly weaker. The body part or window being cooled lights up. Hold a stream until its ring closes and let go, or press its power button, to shut that side off and later get the same aim back. Every touch on the cabin can be undone for 5 seconds.
+
+- Path: components/car/airflow-drag-field
+- Form factors: car. Category: controls. Domains: automotive. Styles: minimal, organic. Input: drag, tap, long-press, keyboard, crown.
+- Origin: sourced
+- Source: Tesla Model 3 - Climate Controls - Using the Touchscreen (https://www.tmodel3.com/climate_controls-1688.html). The car aims its hidden face-level vent from the touchscreen: the driver touches the drawn air waves for a vent. Centred air is one stream, off-centre air becomes two mirrored streams, and the manual notes that split air is weaker in each direction.
+- Source: This First Look At The Tesla Model 3's Dash Controls Is Not At All Promising (https://www.jalopnik.com/this-first-look-at-the-tesla-model-3s-dash-controls-is-1797857601/). Describes an early version, a bar with a movable oblong thumb and a separate split button, and criticises it: no tactile feedback, needs the eyes, modal, and covers other controls.
+
+Use it when:
+- Aiming something in space where a picture explains the setting better than numbers
+- A screen used by a passenger or a parked driver
+- Two or more zones that need independent but comparable settings
+
+Avoid it when:
+- As the only way for a driver to change airflow while moving: a drag target needs the eyes
+- When a few fixed positions (face, feet, screen) would do
+- When the hardware cannot respond quickly enough to follow the finger
+
+Accessibility: Each side is a focusable slider whose spoken value says stream, place and height ('split, window and middle, chest height'). Arrow keys aim, Home centres, Enter closes. Results of pointer aiming are announced politely and can be undone with the button or Escape. Tint is always paired with a word (Cold, Cool, Mild, Warm). Power buttons and presets do the common jobs without a drag or a hold. With reduced motion the flowing air becomes still arrows whose length shows strength. Known gaps: a slider role describes one axis, so the up/down axis is only in the spoken text; the undo offer disappears after 5 seconds, and aiming with the arrow keys offers none; there is no voice route.
+
+Native: Native head units: Compose Canvas with pointerInput and detectDragGestures on Android Automotive, writing HVAC vehicle properties through CarPropertyManager (vent aiming is usually an OEM vendor property). Throttle actuator writes to about 10 Hz and animate locally. Give a hardware or voice route to the same setting. Not possible in a CarPlay or Android Auto template app.
+
+Tested: 3.8/5, ship. The air bends with my finger and splits by itself, so I aimed by looking at the seat, not at a setting. Every aim sends half the air to the middle.
+Easy:
+- One drag moved the driver air from chest to window, with a word (Around, Window, Chest) above the finger while it moved.
+- Letting go 20 px short of the seat centre still merged the streams into one.
+- Holding shows "Let go to turn off" before anything happens, and starting to drag after a 700 ms rest still aimed the air.
+- Closing a vent and opening it again kept the exact aim, by power button, by the Open label and by a tap on the seat.
+Hard:
+- The two halves always mirror each other: air for the window also goes to the middle, and there is no way to send all of it to one side.
+- Grabbing beside the handle keeps the offset: I started 40 px off, dragged to the seat centre and the streams stayed split. The second try, on the handle, merged them.
+- Escape undoes the last aim, not the last thing done: after On me and then Fan slower, Escape closed both vents and left the fan at 9.
+- Aiming with the arrow keys has no undo. Escape did nothing after a nudge.
+Open issues:
+- Arrow-key aiming offers no undo (minor, known since round 1).
+- A fan or temperature change does not replace the pending undo, so Escape can reverse an older aim or preset (minor).
+- Aiming needs a look at the screen. How far that takes the eyes off the road was not tested: a browser cannot show it.
+- Reach from the driver seat, a moving car and glare on the thin, pale split streams were not tested.
+
+---
+
+## Driving-State List (driving-state-list)
+
+Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place.
+
+An in-car list that adapts to the vehicle. In Park you get everything: full notes, all 14 stops and a keyboard. In motion, notes drop to two lines, the list is capped at the six nearest, typing gives way to voice, and going deep counts against a five-step budget. The highlighted row survives every change and keeps its height on the screen while the rows around it fold away, gliding only when it would leave a hole in the list. After browsing by finger, the first whole row in sight becomes the highlight.
+
+- Path: components/car/driving-state-list
+- Form factors: car. Category: selection. Domains: automotive, accessibility. Styles: material, native-ios. Input: tap, scroll, keyboard, crown, voice.
+- Origin: sourced
+- Source: List template (https://developers.google.com/cars/design/create-apps/apps-for-drivers/templates/list-template). Row count depends on the vehicle but is never under six, and secondary text is cut to two lines while driving yet can run longer when parked, so important words go first.
+- Source: Plan task flows (https://developers.google.com/cars/design/create-apps/apps-for-drivers/plan-task-flows). Recommends three steps or fewer and generally limits a task to five including start and end, with adaptive limits that allow more in some situations such as parked.
+- Source: Car User Experience Restrictions rules (https://source.android.com/docs/automotive/driver_distraction/car_uxr). Derives three states from gear and speed: parked is unrestricted, idling blocks video and setup screens, moving is fully restricted.
+- Source: CPLimitableUserInterface (https://developer.apple.com/documentation/carplay/cplimitableuserinterface). CarPlay tells apps which interface types the vehicle is limiting, for example the on-screen keyboard while in motion.
+
+Use it when:
+- Any in-car list a driver may touch while moving
+- Interfaces that must shed detail when attention is scarce
+- Showing teams what their content looks like under driving limits
+
+Avoid it when:
+- Passenger-only screens out of the driver's view
+- Hiding a safety-critical action: move it up instead
+- Tasks that cannot be finished in a few steps: make them parked-only
+
+Accessibility: Real buttons in a real list, with focus that follows the knob and stays on the same stop when the vehicle state changes. Shortened notes are shortened in the text itself, so a screen reader hears the same length as the eye gets. Locked controls stay focusable with aria-disabled and a description, and say why on tap. State changes, results and messages are announced politely. With reduced motion rows change size at once. Known gaps: messages that ask nothing disappear after 7 seconds, the on-screen keyboard is outside the tab order (a hardware keyboard types into the field), and the knob alone cannot reach the side rail.
+
+Native: Android: ListTemplate with ConstraintManager.getContentLimit for the row cap; mark long text and sign-in screens parked-only with ParkedOnlyOnClickListener. AAOS: CarUxRestrictionsManager. CarPlay: CPListTemplate, maximumItemCount and CPSessionConfiguration.limitedUserInterfaces. Always read the live limit, never hard-code it.
+
+Tested: 3.8/5, ship. Shifting to Drive shrank the notes around my row and the row stayed put, so I never had to search again. The five-step meter took me a while to understand.
+Easy:
+- The highlighted stop survived the shift to Drive, even row 12 of 14, which was added to the six nearest. It was there again after parking.
+- "Find a bakery", "go" started directions, with a question before and Undo after.
+- The locked magnifier says why it is locked and offers "Say it instead" on the same spot.
+- Driving off in the middle of a search kept the typed words and closed the keyboard.
+Hard:
+- Shortened notes can hide the fact that matters: Pickle Lane Deli ends with "cash only", and neither the list nor its page shows it while driving.
+- "Step 1 of 5" appears without saying what a step is. It made sense only at step 4, when a message said one step was left.
+- On a stop page the buttons sit side by side, but Right jumps to the vehicle selector. Down is what moves along them, so I opened Nearby instead of Save for later.
+- Searching again keeps the old words: "coffee" was added to "zzz" and found nothing until cleared.
+Open issues:
+- Notes are cut by length, not by importance, so a warning at the end is lost while driving. Put key facts first in real content (minor).
+- Left and Right skip the row of buttons on a stop page (minor).
+- The knob alone cannot reach the side rail, so voice, search and saved stops need a tap or the Left key.
+- Voice was sent as recognised text. Real speech in a noisy car, glance time and reach were not tested.
+
+---
+
+## Finger-Count Touch Anywhere (finger-count-touch-anywhere)
+
+Put two to five fingers anywhere on a blank screen and slide: the number of fingers picks the setting.
+
+A car control surface with no buttons to hit. Fingers land anywhere and a scale for one setting appears beneath them, hung so that the present value is exactly where the hand landed; sliding up or down rides along it. Finger count chooses volume, source, temperature or fan; a finger that lands late still counts until the hand starts to slide. Spreading the hand reaches a sibling of the same setting: balance, station or track, seat heat, air direction. Each setting has its own drag sensitivity, and the corners of the resting screen double as the legend.
+
+- Path: components/car/finger-count-touch-anywhere
+- Form factors: car, tablet. Category: gesture. Domains: automotive. Styles: minimal, playful. Input: drag, tap, keyboard, crown.
+- Origin: sourced
+- Source: A New Car UI (https://matthaeuskrenn.com/new-car-ui/). The designer's own page: the control moves to wherever the fingers land, dragging up or down adjusts it, sensitivity differs per setting, and finger count plus finger spacing reach up to eight settings.
+- Source: Proposal model of touch operation UI that can operate equipment without distracting your eyes while driving (https://gigazine.net/gsc_news/en/20140219-new-car-ui). Walks through the mapping: two fingers for volume, three for audio source, four for temperature, five for air volume, with different functions when the fingers are spread apart.
+- Source: A Brilliant In-Car Touchscreen Interface You Never Need To Look At (https://gizmodo.com/a-brilliant-in-car-touchscreen-interface-you-never-need-1526178299). Praises the no-look idea but notes the learning curve of remembering finger counts, and suggests a spoken name for the control when fingers land.
+
+Use it when:
+- Frequent, continuous adjustments made without looking
+- A single large touch surface with few, stable functions
+- Expert users who repeat the same few actions daily
+
+Avoid it when:
+- Shared or rental cars where nobody has learned the mapping
+- As the only route: some people cannot place several fingers
+- Surfaces where the system already owns multi-finger gestures, such as tablet app switching
+
+Accessibility: The whole surface is one focusable vertical slider that takes the name, range and spoken value of the setting in hand. Keys 2-5, S, arrows and Escape do everything a hand can. The setting is announced when fingers land and again with its value when they lift. People who cannot place several fingers can drag with one: it stands for the number marked in the picker. Colour is never the only sign: every setting has its name, its number of dots, and filled or ringed dots. With reduced motion the control appears and goes without scaling or flying. Known gaps: the undo offer lasts only 4 seconds, screen readers on touch devices capture multi-finger gestures themselves, and the picker hides after a real multi-finger touch until one finger taps.
+
+Native: iOS/iPadOS: a custom UIGestureRecognizer reading the full touch set; iPadOS reserves four and five finger gestures, so guide users or keep to three. Android: MotionEvent with ACTION_POINTER_DOWN, or Compose awaitPointerEventScope. Web: pointer events with touch-action none; count active pointerIds. Not available to CarPlay or Android Auto template apps.
+
+Tested: 3.3/5, ship-with-caveats. Any spot works and the scale opens under my fingers, but a slightly narrow spread gave me temperature when I meant seat heat.
+Easy:
+- No aiming: slides that began at the bottom edge and in the top right corner both worked, and the readout moved to where it could be seen.
+- Fingers that landed 250 ms apart were still counted as four.
+- Once sliding, the setting is locked: a third finger joining, a finger lifting early or the hand opening up did not change it.
+- One-finger and mouse users get the same settings from the picker, and number keys plus arrows reach everything.
+Hard:
+- Close or spread is a guess: four fingers across 360 and 380 px gave Temperature, 400 px gave Seat heat. Nothing tells the hand which one it got except the screen.
+- For about 1 second after the fingers lift, Undo and the finger picker ignore taps. A tap there is answered with a hint, or with nothing for a mouse.
+- Volume runs fast: 56 px took it from 18 to 10, and 100 px took it to 4, so an exact number needs a look.
+- Which count does what has to be learned from the corner legend, which partly hides while a hand is down.
+Open issues:
+- The line between a close and a spread hand was tuned in CSS pixels and has not been tried with real hands on a real screen. A miss changes the wrong setting (major until tuned per screen).
+- Undo and the picker cannot be tapped for about 0.95 seconds after a gesture. Undo then stays about 4 seconds (minor).
+- No vibration or sound confirms the setting, so eyes-free use is unproven. Reach, a moving car and wet or gloved fingers were not tested.
+- Screen readers on touch devices capture multi-finger gestures. Give those users another route.
+
+---
+
+## Flow Pipe Tile Swap (flow-pipe-tile-swap)
+
+Swap pipe tiles to stay one step ahead of a rising fluid, steer round the alarms, and pay to skip if it goes wrong.
+
+Cocoa creeps through a board of shuffled pipe pieces. Turn over hidden tiles and swap in the piece you need to lead the flow from boiler to cup. Full pieces lock, so every choice narrows the route. The gauge counts down to the next leak and the cell that needs a pipe is outlined. Paying to skip, leaving, and playing without a timer are offered before the valve opens.
+
+- Path: components/console/flow-pipe-tile-swap
+- Form factors: console, tablet, desktop. Category: selection. Domains: games. Styles: art-deco, luxury. Input: gamepad, dpad, tap, drag, long-press, keyboard.
+- Origin: sourced
+- Source: BioShock guide: Hacking (https://www.gamepressure.com/bioshock/hacking/z9d14). Players rearrange tubes to carry liquid from an inlet to an outlet. Tiles that contain liquid can no longer move, and others shock the player, raise an alarm, or slow or speed the flow. Players may pay cash or use a tool to finish automatically.
+- Source: BioShock featured one of the best ever mini-games (https://gamerant.com/bioshock-featured-one-of-the-best-ever-mini-games/). Tiles are swapped on a grid to build a connected path while the water advances. Failure costs health and may alert enemies; success gives cheaper vending prices or friendly turrets.
+- Source: Bioshock: Hacking (https://www.wurb.com/stack/?p=1161). Explains that a screen shows the estimated difficulty first and offers backing out, an automatic tool or a bribe. The game world pauses while the puzzle runs.
+- Source: Redesigning Rapture Week Seven: Hacking Prompt and Weapon Select (https://journal.falmouth.ac.uk/sc247065/?p=957). A design student keeps the puzzle but rebuilds its opening prompt with a named target, stated outcome, clearer difficulty meter and grouped start and exit choices, and discusses the angular Art Deco styling.
+
+Use it when:
+- A game needs a short change of pace with its own rules and a clear payoff
+- Players should weigh skill against paying to skip
+- You want to teach planning ahead under gentle time pressure
+
+Avoid it when:
+- The step is mandatory and repeated often: it soon becomes a chore
+- Real security or a real task is involved: a puzzle is only friction
+- Players cannot opt out of the time limit
+
+Accessibility: Every tile is a button named by position, shape, state and whether it is joined. All of it works by D-pad, keyboard, pointer or drag, and the board has one tab stop. Hazards differ by icon and border as well as colour. Pause stops everything, and the No timer switch removes time pressure. A finished route is served with one press, so holding a button is never required. With reduced motion the flow fills in six steps and tiles do not slide. Known gaps: the timed mode is not practical with a screen reader, the place where the next pipe is needed is outlined but not announced, and planning a route by ear is hard even without the timer.
+
+Native: Unity or Godot: keep the board as data and animate flow by a 0-1 fill value per tile. On touch platforms use drag with a swap preview. Generate boards by carving a valid path first and then shuffling, so each one can be solved.
+
+Tested: 3.8/5, ship. Each good swap buys seconds on the gauge, so building ahead calms you down. The first look at a new board is the only real rush.
+Easy:
+- The seconds left go up with every tile you join: one good swap took the gauge from 14 to 16, four took it to 27. You always know if you are ahead.
+- While you carry a tile, the target square already shows how it would join up, so wrong corners are caught before the swap.
+- Losing is free, and the leak screen says so in bold. The tiles go back and the ones you turned over stay open. Leaving after paying gives the 5 tokens back.
+- Dragging onto a face-down tile swaps in one move. An 11-swap route took 11 drags.
+Hard:
+- "No timer" mode counts "3 swaps to go" and never says what happens at zero (the cocoa moves on by one tile). It reads like a limit on swaps. One line on the switch would fix it.
+- The leak screen offers Try again, Pay or Leave, but not "No timer". That is the moment you want it. You have to try again and pause to find it.
+- By keyboard a swap across the board is a long walk: a 7-swap board took 71 key presses, against one drag per swap with a mouse.
+- The fast and slow badges and the grey plates are never explained on the board. The caption under it says "slow" or "fast" only when you are on the tile.
+- By the third jam the clock starts at 9 seconds with much of the board face down, so the first try is mostly for looking.
+Open issues:
+- "No timer" does not explain its "swaps to go" counter, and it is missing from the leak screen.
+- How a held X and the D-pad feel on a real gamepad was not tested.
+
+---
+
+## Likeness Password Terminal (likeness-password-terminal)
+
+Find the password hidden in a wall of symbols: each wrong word tells you how many letters sit in the right place.
+
+Candidate words are buried in two columns of terminal junk, and the whole word lights up as the cursor crosses it, even when it wraps to the next row. A wrong pick costs one of four tries but returns a likeness count to reason with. Letters that a lit word shares with earlier guesses are marked, so words can be ruled out by eye. Bracket pairs hidden in the junk remove a wrong word or refill the tries.
+
+- Path: components/terminal/likeness-password-terminal
+- Form factors: terminal, desktop, console. Category: input. Domains: games, security. Styles: retro-terminal, pixel. Input: keyboard, hover, tap, long-press, dpad.
+- Origin: sourced
+- Source: How to hack in Fallout 4 (https://www.digitaltrends.com/gaming/fallout-4-how-to-hack). A jumble of symbols hides possible passwords. A wrong choice returns how many letters match in the same positions. Matching brackets restore tries or remove a wrong word, and running out forces a short wait.
+- Source: Fallout 4 hacking guide (https://eip.gg/fallout4/guides/hacking/). Players get four tries, and the likeness result appears at the lower right. Bracket pairs must match, face each other and sit on one line. Harder terminals use longer words.
+- Source: Fallout 76 hacking minigame guide (https://kotaku.com/fallout-76-hacking-minigame-guide-1851619315). Hovering over a valid bracket pair highlights the entire sequence. Choosing it either resets the tries or removes a wrong word, which can narrow the list to one or two candidates.
+
+Use it when:
+- A game needs a compact deduction puzzle that suits a fictional computer
+- You want feedback from failure to be useful, not merely negative
+- Players enjoy optional secrets that reward close looking
+
+Avoid it when:
+- Real sign-in: revealing how close a password is would be a serious security flaw
+- Players are not fluent in the puzzle's language or find dense letters hard to read
+- Fast access matters more than atmosphere
+
+Accessibility: The symbol grid is hidden from assistive technology. In its place is a list of real buttons for each word and bracket pair, with its state (tried and likeness, or ruled out). Tab moves through them from wherever the cursor is and lights the same item on screen, so the lit item is the focus indicator. Guesses, rewards, lockout, success and the reason a press did nothing are announced. Past guesses stay on screen. Glow and scan lines can be turned off, and nothing flashes. Reduced motion removes the typing and the sweep. Known gaps: the visual hunt for brackets becomes an ordinary list in a screen reader and with Tab, arrow movement over single symbols is silent, letters shared with earlier guesses are only shown visually, and words are smaller than a comfortable touch target.
+
+Native: Terminal: Textual, Bubble Tea or Ratatui with reverse-video spans. Games: a monospaced text grid where each cell points to a token id. Never reuse the likeness mechanic for real authentication, where failure messages must reveal nothing.
+
+Tested: 3.7/5, ship. Crossing words out feels like pencil work: the shared letters light up, you count, press M, and the list shrinks to one word you are sure of.
+Easy:
+- The letters a word shares with your earlier guesses light up on both sides, so checking a likeness of 3 against 11 words is counting, not memory.
+- A crossed-out word cannot cost a try. Enter on it only says how to put it back.
+- Tab goes from word to word and carries on from wherever the light is. All four tasks were done without a pointer.
+- After a lockout you are told the password, wait 10 seconds, and focus is already on the button for the new one.
+Hard:
+- A bracket pair works only from its opening symbol. Clicking or tapping inside "(.)" or on the closing "]" lights a single symbol and does nothing. The whole pair should answer.
+- A click on a plain symbol says why nothing happened only once. When that line is already the last one in the log, the next dead click gets no words at all.
+- After every reload the first password is LANTERN again, with the same 12 words. Later rounds change.
+- Nothing on screen says that bracket pairs do anything. The hint "Pick a word or a bracket pair" appears only after a wrong press.
+Open issues:
+- Bracket pairs react only on the opening symbol. This matters most for touch, where one symbol is 12 px wide.
+- The first password after a reload is always the same.

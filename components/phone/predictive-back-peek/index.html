@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictive Back Peek</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pbp { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: color-mix(in srgb, var(--text) 16%, var(--bg)); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .pbp button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+  .pbp [hidden] { display: none !important; }
+  .pbp svg { display: block; }
+  .pbp-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* A layer is a rectangle that can shrink, float and be cropped. A screen is what is drawn on it. */
+  .pbp-layer, .pbp-dim, .pbp-shade { position: absolute; inset: 0; transform-origin: 0 0; }
+  .pbp-layer.is-off { visibility: hidden; }
+  .pbp-screen { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
+  .pbp-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .pbp-scroll::-webkit-scrollbar { display: none; }
+  .pbp-dim { background: #000; opacity: 0; pointer-events: none; }
+  .pbp-shade { box-shadow: 0 0 0 1px var(--border), 0 6px 30px rgb(0 0 0 / .35); right: auto; bottom: auto; pointer-events: none; opacity: 0; }
+
+  .pbp-status { position: absolute; z-index: 20; inset: 0 0 auto; height: 46px; padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .pbp-pill { position: absolute; z-index: 20; left: 50%; bottom: 8px; width: 128px; height: 4px; margin-left: -64px; border-radius: 2px; background: var(--text); pointer-events: none; }
+
+  /* ---- phone home ---- */
+  .pbp-home { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
+  .pbp-home > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; }
+  .pbp-clock { position: absolute; top: 92px; left: 30px; font-family: var(--font-display); font-size: 68px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .pbp-clock small { display: block; margin-top: 8px; font-family: var(--font-ui); font-size: 16px; font-weight: 500; }
+  .pbp-apps { position: absolute; left: 18px; right: 18px; bottom: 74px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 0; justify-items: center; }
+  .pbp-app { display: grid; justify-items: center; gap: 6px; width: 78px; font-size: 13px; line-height: 16px; font-weight: 600; }
+  .pbp-app i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--surface); color: var(--text-muted); overflow: hidden; }
+  .pbp-app i .pbp-ico { width: 28px; height: 28px; }
+  .pbp-app .pbp-mark { width: 60px; height: 60px; }
+
+  /* ---- hut list ---- */
+  #pbp-l1 { isolation: isolate; }
+  #pbp-list::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 52px; background: linear-gradient(var(--bg) 78%, transparent); pointer-events: none; } /* keeps the clock readable when huts scroll under it */
+  .pbp-top { padding: 54px 16px 12px; }
+  .pbp-top h1 { margin: 0; font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 700; }
+  .pbp-top p { margin: 2px 0 0; font-size: 15px; color: var(--text-muted); }
+  .pbp-list { margin: 0; padding: 0 16px 40px; list-style: none; display: grid; gap: 12px; }
+  .pbp .pbp-hut { display: block; width: 100%; border-radius: calc(var(--radius) + 6px); overflow: hidden; background: var(--surface); }
+  .pbp-hut > svg { width: 100%; height: 98px; }
+  .pbp-hut > span { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: baseline; padding: 10px 16px 12px; }
+  .pbp-hut b { font-size: 18px; line-height: 24px; font-weight: 650; }
+  .pbp-hut em { font-style: normal; font-size: 15px; font-weight: 650; }
+  .pbp-hut small { grid-column: 1 / -1; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .pbp-hut em.is-few { color: var(--warn); } .pbp-hut em.is-full { color: var(--bad); }
+
+  /* ---- hut detail ---- */
+  .pbp-hero svg { width: 100%; height: 236px; }
+  .pbp .pbp-round { position: absolute; z-index: 2; left: 12px; top: 50px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / .25); }
+  .pbp-body { padding: 18px 20px 110px; }
+  .pbp-body h1 { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 700; }
+  .pbp-body h2 { margin: 22px 0 10px; font-size: 17px; line-height: 24px; font-weight: 650; }
+  .pbp-body p { margin: 8px 0 0; font-size: 16px; line-height: 24px; }
+  .pbp-body .pbp-sub { margin: 2px 0 0; color: var(--text-muted); }
+  .pbp-nights { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .pbp .pbp-nights button { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: var(--radius); background: var(--surface); font-size: 13px; line-height: 16px; }
+  .pbp-nights i { width: 14px; height: 40px; display: flex; align-items: flex-end; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .pbp-nights i::after { content: ""; width: 100%; height: var(--h); background: var(--accent); }
+  .pbp-nights b { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pbp .pbp-nights button:disabled { color: var(--text-muted); cursor: default; }
+  .pbp-facts { margin: 0; padding: 0; list-style: none; font-size: 16px; }
+  .pbp-facts li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); }
+  .pbp-facts span { color: var(--text-muted); }
+  .pbp-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 28px; background: var(--bg); border-top: 1px solid var(--border); }
+  .pbp .pbp-main { width: 100%; height: 52px; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 650; text-align: center; }
+  .pbp-stay { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); font-size: 15px; font-weight: 600; }
+  .pbp-stay .pbp-ico { color: var(--good); flex: none; }
+
+  /* ---- booking ---- */
+  .pbp-bar { display: flex; align-items: center; gap: 8px; padding: 48px 12px 8px; }
+  .pbp-bar h1 { margin: 0; font-size: 21px; line-height: 28px; font-weight: 650; }
+  .pbp-bar button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; }
+  .pbp-form { padding: 8px 20px 120px; }
+  .pbp-form h2 { margin: 22px 0 10px; font-size: 16px; line-height: 22px; font-weight: 650; }
+  .pbp-dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pbp .pbp-dates button { height: 58px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-align: center; font-size: 16px; line-height: 19px; font-weight: 650; }
+  .pbp-dates small { display: block; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--text-muted); }
+  .pbp .pbp-dates button[aria-checked=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pbp-dates [aria-checked=true] small { color: inherit; }
+  .pbp-dates button:disabled { opacity: .55; cursor: default; }
+  .pbp-step { display: grid; grid-template-columns: 1fr 48px 44px 48px; align-items: center; font-size: 16px; }
+  .pbp .pbp-step button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); }
+  .pbp-step output { text-align: center; font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pbp-form textarea { width: 100%; height: 92px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); resize: none; font-size: 16px; user-select: text; -webkit-user-select: text; }
+  .pbp-form textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .pbp-say { min-height: 22px; margin: 0 0 8px; font-size: 14px; color: var(--bad); font-weight: 600; }
+
+  /* ---- the edge ---- */
+  .pbp.is-pointed :focus-visible:not(textarea) { outline: none; } /* focus moves for the keyboard; after a touch, a ring looks like a choice */
+  .pbp-edge { position: absolute; z-index: 18; top: 0; width: 64px; height: 168px; margin-top: -84px; pointer-events: none; opacity: 0; overflow: visible; }
+  .pbp-edge.is-left { left: 0; } .pbp-edge.is-right { right: 0; }
+  .pbp-edge .pbp-bulge { fill: var(--text); transition: fill var(--dur-1); }
+  .pbp-edge .pbp-arrow { fill: none; stroke: var(--bg); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; transition: stroke-width var(--dur-1), stroke var(--dur-1); }
+  .pbp-edge.is-set .pbp-bulge { fill: var(--accent); }
+  .pbp-edge.is-set .pbp-arrow { stroke: var(--on-accent); stroke-width: 4.4; }
+
+  .pbp-veil { position: absolute; z-index: 16; inset: 0; background: rgb(0 0 0 / .45); }
+  .pbp-ask { position: absolute; z-index: 17; left: 26px; right: 26px; top: 50%; transform: translateY(-50%); padding: 22px 20px 16px; border-radius: calc(var(--radius) * 2); background: var(--surface); box-shadow: var(--shadow); }
+  .pbp-ask h2 { margin: 0 0 6px; font-size: 20px; line-height: 26px; }
+  .pbp-ask p { margin: 0 0 18px; font-size: 16px; line-height: 23px; color: var(--text-muted); }
+  .pbp-ask div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pbp .pbp-ask button { height: 48px; border-radius: 24px; text-align: center; font-size: 16px; font-weight: 650; color: var(--bad); }
+  .pbp .pbp-ask button:first-child { background: var(--accent); color: var(--on-accent); }
+
+  .pbp-finger { position: absolute; z-index: 30; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); border: 2px solid color-mix(in srgb, var(--bg) 75%, transparent); pointer-events: none; transition: opacity var(--dur-2); }
+
+  @media (prefers-reduced-motion: reduce) { .pbp-edge * { transition: none; } }
+</style>
+
+<main class="pbp" id="pbp">
+  <div class="pbp-home" id="pbp-home" role="region" aria-label="Phone home screen">
+    <svg viewBox="0 0 390 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 90 60l70 70 80-110 150 170v330H0z" fill="color-mix(in srgb, var(--accent) 30%, var(--bg))"/><path d="M0 260 120 170l90 80 90-60 90 70v260H0z" fill="color-mix(in srgb, var(--accent) 24%, var(--bg))"/></svg>
+    <div class="pbp-clock">9:41<small>Wednesday 2 June</small></div>
+    <div class="pbp-apps" id="pbp-apps"></div>
+  </div>
+  <div class="pbp-layer" id="pbp-l1"><div class="pbp-screen" id="pbp-list" role="region" aria-label="Huts"></div></div>
+  <div class="pbp-dim" id="pbp-dim"></div>
+  <div class="pbp-shade" id="pbp-shade"></div>
+  <div class="pbp-layer" id="pbp-l2"><div class="pbp-screen" id="pbp-detail" role="region" aria-label="Hut"></div></div>
+  <div class="pbp-layer" id="pbp-l3"><div class="pbp-screen" id="pbp-form" role="region" aria-label="Book bunks"></div></div>
+  <svg class="pbp-edge" id="pbp-edge" viewBox="0 0 64 168" aria-hidden="true"><path class="pbp-bulge"/><path class="pbp-arrow"/></svg>
+  <div class="pbp-status" aria-hidden="true"><span id="pbp-time">9:41</span>
+    <svg width="46" height="14" viewBox="0 0 46 14"><path d="M1 13V9h3v4zM6 13V6h3v7zM11 13V3h3v10zM16 13V0h3v13z" fill="currentColor"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="27.2" y="3.7" width="10" height="6.6" rx="1.4" fill="currentColor"/><path d="M44 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="pbp-pill" aria-hidden="true"></div>
+  <div class="pbp-veil" id="pbp-veil" hidden></div>
+  <div class="pbp-ask" id="pbp-ask" role="alertdialog" aria-modal="true" aria-labelledby="pbp-ask-t" aria-describedby="pbp-ask-p" hidden>
+    <h2 id="pbp-ask-t">Leave this booking?</h2><p id="pbp-ask-p">The dates and notes you entered have not been sent.</p>
+    <div><button type="button" id="pbp-keep">Keep editing</button><button type="button" id="pbp-drop">Discard</button></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pbp-' + id);
+  const root = document.getElementById('pbp');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+
+  /* ---- tuning, in CSS pixels ---- */
+  const STRIP = 28;                 // how wide the edges are
+  const COMMIT = 72, STICK = 10;    // travel that means "go", and how far back means "stay" again
+  const FULL = .6;                  // share of the width that gives the whole preview
+  const FLING = .5;                 // px per ms
+  const MARGIN = 8, ROUND = 28;     // room always left around a shrunken screen, and its corners
+  const RESIST = .3;                // how much of the preview shows when Back is blocked
+  const HOME = 0, LIST = 1, DETAIL = 2, FORM = 3;
+
+  /* cubic-bezier for the two curves of the platform */
+  function bezier(x1, y1, x2, y2) {
+    const at = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
+    return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (at(m, x1, x2) < x) lo = m; else hi = m; } return at((lo + hi) / 2, y1, y2); };
+  }
+  const answer = bezier(0, 0, 0, 1);      // progress: the first pixels say the most
+  const travel = bezier(.1, .1, 0, 1);    // committing
+
+  /* ---- content ---- */
+  const ICON = { back: '<path d="M19 12H5M11 5.500 4.500 12l6.500 6.500"/>', check: '<path d="M5 12.500 10 17.500 19.500 7"/>', minus: '<path d="M6 12h12"/>', plus: '<path d="M12 6v12M6 12h12"/>' };
+  const ico = (k) => `<svg class="pbp-ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const HUTS = [
+    { name: 'Stonecrop Hut', up: '1,940 m', beds: [6, 4, 2, 0, 5, 9, 12], walk: '3 h 20 from Alder Bridge', text: 'Two bunk rooms under one long roof, on a shoulder that catches the last sun. The stream behind the wood store runs all summer.', facts: [['Warden', 'Until 26 September'], ['Supper', '18:30, one sitting'], ['Water', 'From the spring']], seed: 3 },
+    { name: 'Larkspur Bothy', up: '1,420 m', beds: [2, 1, 0, 0, 3, 4, 4], walk: '2 h from Mill End', text: 'One room, one stove and a visitors’ book that goes back to 1961. Bring a mat if you come on a Saturday.', facts: [['Warden', 'None'], ['Supper', 'Cook your own'], ['Water', 'Burn, 50 m below']], seed: 11 },
+    { name: 'Grey Tarn House', up: '2,180 m', beds: [14, 12, 9, 7, 15, 18, 18], walk: '4 h 40 from Alder Bridge', text: 'The big one, on the lip of the tarn. Boots off at the door, soup from noon, and a drying room that really dries.', facts: [['Warden', 'All year'], ['Supper', '18:00 and 19:30'], ['Water', 'On tap']], seed: 23 },
+    { name: 'Ptarmigan Shelter', up: '2,510 m', beds: [0, 0, 0, 0, 1, 2, 2], walk: '2 h above Grey Tarn', text: 'Six bunks bolted to a ledge, for people who want to be on the ridge before the light is.', facts: [['Warden', 'None'], ['Supper', 'Cold'], ['Water', 'Melt snow']], seed: 37 },
+    { name: 'Fernside Barn', up: '980 m', beds: [20, 16, 11, 8, 20, 22, 22], walk: '50 min from the bus', text: 'Hay loft downstairs, bunks upstairs, and a farm shop that opens when somebody rings the bell.', facts: [['Warden', 'Farm next door'], ['Supper', 'Order by 16:00'], ['Water', 'On tap']], seed: 51 }
+  ];
+  const NIGHTS = [['Fri', 4], ['Sat', 5], ['Sun', 6], ['Mon', 7], ['Tue', 8], ['Wed', 9], ['Thu', 10]];
+  const DAY = { Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday' };
+
+  function ridge(seed) { // three ranges, each from its own small random walk
+    let s = seed * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const range = (base, high, n) => { let d = `M0 240L0 ${base}`; for (let i = 0; i <= n; i++) { const x = i * 390 / n, y = base - (i % 2 ? high * (.45 + rnd() * .55) : high * rnd() * .3); d += `L${x.toFixed(0)} ${y.toFixed(0)}`; } return d + 'L390 240Z'; };
+    const near = range(180, 30, 6), sun = 60 + rnd() * 270, peak = 90 + rnd() * 190, tone = (n) => `color-mix(in srgb, var(--accent) ${n}%, var(--bg))`;
+    return `<svg viewBox="0 0 390 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="240" fill="${tone(18)}"/><circle cx="${sun.toFixed(0)}" cy="92" r="20" fill="var(--accent-2)"/><path d="${range(148, 84, 7)}" fill="${tone(36)}"/><path d="${range(166, 60, 9)}" fill="${tone(56)}"/><g transform="translate(${peak.toFixed(0)} 128)"><path d="M0 16 20 0l20 16v18H0z" fill="var(--surface)"/><path d="M-5 18 20-4l25 22" fill="none" stroke="var(--text)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 34V22h9v12z" fill="var(--accent-2)"/></g><path d="${near}" fill="${tone(80)}"/></svg>`;
+  }
+  const left = (h) => { const n = h.beds[0]; return n ? `<em class="${n < 5 ? 'is-few' : ''}">${n} beds left</em>` : '<em class="is-full">Full tonight</em>'; };
+  const cardInside = (h) => `${ridge(h.seed)}<span><b>${h.name}</b>${left(h)}<small>${h.up}, ${h.walk}</small></span>`;
+  const MARK = '<svg class="pbp-mark" viewBox="0 0 60 60" aria-hidden="true"><path d="M0 0h60v60H0z" fill="var(--accent)"/><g fill="var(--on-accent)"><rect x="14" y="42" width="32" height="8" rx="4"/><rect x="18" y="31" width="25" height="8" rx="4"/><rect x="21" y="20" width="17" height="8" rx="4"/><rect x="25" y="10" width="10" height="7" rx="3.500"/></g></svg>';
+
+  /* Phone home: only Cairn is real. */
+  const SHAPES = [['Post', '<path d="M4 7h16v11H4zM4 8l8 6 8-6"/>'], ['Notes', '<path d="M6 4h12v16H6zM9 9h6M9 13h6"/>'], ['Camera', '<path d="M4 8h4l1.500-2h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.200"/>'], ['Weather', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>'], ['Trains', '<path d="M7 4h10v12H7zM7 11h10M9 20l1.500-4M15 20l-1.500-4"/>'], ['Radio', '<path d="M4 9h16v10H4zM8 9l8-5"/><circle cx="9" cy="14" r="2"/>'], ['Maps', '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>']];
+  $('apps').innerHTML = SHAPES.map(([n, d]) => `<div class="pbp-app" aria-hidden="true"><i><svg class="pbp-ico" viewBox="0 0 24 24">${d}</svg></i>${n}</div>`).toSpliced(5, 0, `<button type="button" class="pbp-app" id="pbp-icon" aria-label="Open Cairn"><i>${MARK}</i>Cairn</button>`).join('');
+
+  $('list').innerHTML = `<div class="pbp-scroll" id="pbp-list-s"><div class="pbp-top"><h1 tabindex="-1">Huts</h1><p>Friday 4 June, one night</p></div><ul class="pbp-list">${HUTS.map((h, i) => `<li><button type="button" class="pbp-hut" data-hut="${i}">${cardInside(h)}</button></li>`).join('')}</ul></div>`;
+
+  let hut = 0;
+  const blank = () => ({ date: null, people: 2, note: '' });
+  let form = blank(), clean = blank();
+  const stays = {};
+  const dirty = () => form.date !== clean.date || form.people !== clean.people || form.note !== clean.note;
+
+  function fillDetail(i) {
+    hut = i;
+    const h = HUTS[i], top = Math.max(...h.beds);
+    $('detail').innerHTML = `<div class="pbp-scroll" id="pbp-detail-s"><div class="pbp-hero">${ridge(h.seed)}</div><div class="pbp-body"><h1 tabindex="-1">${h.name}</h1><p class="pbp-sub">${h.up}, ${h.walk}</p><div id="pbp-stay"></div><p>${h.text}</p>
+      <h2 id="pbp-nights-t">Bunks free by night</h2><div class="pbp-nights" role="group" aria-labelledby="pbp-nights-t">${NIGHTS.map(([d, n], k) => `<button type="button" data-night="${k}" style="--h:${h.beds[k] / top * 100}%" ${h.beds[k] ? '' : 'disabled'} aria-label="${DAY[d]} ${n} June, ${h.beds[k] || 'no'} bunks free">${d}<i></i><b>${h.beds[k]}</b></button>`).join('')}</div>
+      <h2>Good to know</h2><ul class="pbp-facts">${h.facts.map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join('')}</ul></div></div>
+      <button type="button" class="pbp-round" data-back aria-label="Back to huts">${ico('back')}</button><div class="pbp-foot"><button type="button" class="pbp-main" id="pbp-book">Book bunks</button></div>`;
+    paintStay();
+  }
+  function paintStay() { const s = stays[hut]; $('stay').innerHTML = s ? `<div class="pbp-stay">${ico('check')}<span>${s} held for you until 20:00</span></div>` : ''; }
+  function fillForm(night = null) {
+    form = blank(); form.date = night; clean = { ...form };
+    const h = HUTS[hut];
+    $('form').innerHTML = `<div class="pbp-scroll"><div class="pbp-bar"><button type="button" data-back aria-label="Back to ${h.name}">${ico('back')}</button><h1 tabindex="-1">${h.name}</h1></div><div class="pbp-form">
+      <h2 id="pbp-d-t">Night</h2><div class="pbp-dates" role="radiogroup" aria-labelledby="pbp-d-t">${NIGHTS.map(([d, n], k) => `<button type="button" role="radio" data-date="${k}" aria-checked="false" aria-label="${DAY[d]} ${n} June" ${h.beds[k] ? '' : 'disabled'}>${n}<small>${h.beds[k] ? d : 'Full'}</small></button>`).join('')}</div>
+      <h2 id="pbp-p-t">People</h2><div class="pbp-step" role="group" aria-labelledby="pbp-p-t"><span id="pbp-left"></span><button type="button" data-people="-1" aria-label="One person fewer">${ico('minus')}</button><output id="pbp-people" aria-live="polite"></output><button type="button" data-people="1" aria-label="One more person">${ico('plus')}</button></div>
+      <h2><label for="pbp-note">A note for the hut</label></h2><textarea id="pbp-note" placeholder="Arrival time, food, sleepwalking"></textarea></div></div>
+      <div class="pbp-foot"><p class="pbp-say" id="pbp-say" role="alert"></p><button type="button" class="pbp-main" id="pbp-send">Hold these bunks</button></div>`;
+    $('note').addEventListener('input', (e) => { form.note = e.target.value; });
+    paintForm();
+  }
+  function paintForm() {
+    const free = form.date === null ? 6 : HUTS[hut].beds[form.date];
+    form.people = clamp(form.people, 1, free);
+    if (clean.people > free) clean.people = form.people;
+    const radios = [...$('form').querySelectorAll('[data-date]')], tab = radios.find((b) => +b.dataset.date === form.date) || radios.find((b) => !b.disabled);
+    radios.forEach((b) => { b.setAttribute('aria-checked', +b.dataset.date === form.date); b.tabIndex = b === tab ? 0 : -1; });
+    $('people').textContent = form.people;
+    $('left').textContent = form.date === null ? 'Bunks' : `Bunks (${free} free)`;
+  }
+
+  /* ---- the stack and its layers ----
+     Every layer is drawn from a pose: x, y, scale, visible height h, corner radius r, opacity a. */
+  const layers = { [LIST]: $('l1'), [DETAIL]: $('l2'), [FORM]: $('l3') };
+  const NAME = () => ['Phone home', 'Huts', HUTS[hut].name, `Book ${HUTS[hut].name}`];
+  let at = DETAIL, resume = LIST;
+  const size = () => ({ W: root.clientWidth, H: root.clientHeight });
+  const rest = () => ({ x: 0, y: 0, s: 1, h: size().H, r: 0, a: 1 });
+  function place(el, p) {
+    const flat = !p.x && !p.y && p.s === 1 && p.a === 1 && !p.r;
+    const { H } = size();
+    el.style.transform = flat ? '' : `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) scale(${p.s.toFixed(4)})`;
+    el.style.clipPath = flat ? '' : `inset(0 0 ${Math.max(0, H - p.h / p.s).toFixed(1)}px 0 round ${(p.r / p.s).toFixed(1)}px)`;
+    el.style.opacity = p.a === 1 ? '' : p.a.toFixed(3);
+  }
+  function shadow(p, on) {
+    const { W } = size(), s = $('shade');
+    s.style.opacity = on;
+    if (!on) return;
+    s.style.width = W * p.s + 'px'; s.style.height = p.h + 'px'; s.style.borderRadius = p.r + 'px'; s.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  }
+  const inner = (el, scale, a) => { el.style.transform = scale === 1 ? '' : `scale(${scale})`; el.style.opacity = a === 1 ? '' : a; };
+  const blend = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), s: mix(p.s, q.s, t), h: mix(p.h, q.h, t), r: mix(p.r, q.r, t), a: mix(p.a, q.a, t) });
+
+  /* The peek. d = finger travel from the edge, v = vertical travel, over = 0..1, the change of state at the commit point. */
+  const g = { on: false, edge: 'left', d: 0, dy: 0, y: 0, over: 0, armed: false, blocked: false };
+  const progress = () => answer(clamp(g.d / (size().W * FULL), 0, 1)) * (g.blocked ? RESIST : 1);
+  function peekPose() {
+    const { W, H } = size(), q = progress(), o = g.over, away = g.edge === 'left' ? 1 : -1;
+    if (hf.reducedMotion) return { ...rest(), a: 1 - q * .4 - o * .45 };
+    let s = 1 - .1 * q, h = H * s;
+    if (at === DETAIL) { s -= .16 * o; h = mix(H * s, H * s * .58, o); }  // a card comes loose
+    if (at === LIST) { s -= .12 * o; h = H * s; }                       // the whole app gets small
+    const float = at === FORM ? 0 : o, maxX = W / 20 - MARGIN, maxY = H / 20 - MARGIN;
+    const x = (W - W * s) / 2 + away * (maxX * q + float * 22), up = Math.sign(g.dy) * answer(clamp(Math.abs(g.dy) / (H / 2), 0, 1));
+    const y = clamp((H - h) / 2 + up * mix(maxY * q, 70, float), MARGIN, H - h - MARGIN);
+    return { x: clamp(x, q ? Math.min(MARGIN * q, (W - W * s) / 2) : 0, Math.max(0, W - W * s - MARGIN * q)), y: q ? y : 0, s, h, r: ROUND * Math.min(1, q * 1.15) };
+  }
+  /* What lies underneath: a little dark, brighter once letting go would take you there. Darker, and the clock is hard to read on mid-tone themes. */
+  function under(q, o) { return q > 0 ? .24 - .12 * o : 0; }
+
+  let running = null; // a commit or an opening: runs by itself, the next gesture does not wait for it
+  function settleAll() { if (running) { const r = running; running = null; cancelAnimationFrame(r.id); r.end(); } }
+  function show(level) { // resting state
+    at = level;
+    const covered = level !== HOME;
+    for (const k of [LIST, DETAIL, FORM]) {
+      const el = layers[k];
+      place(el, rest()); inner(el.firstElementChild, 1, 1);
+      el.classList.toggle('is-off', k !== level);
+      el.inert = k !== level || asking();
+      el.querySelector('.pbp-ghost')?.remove();
+    }
+    inner($('detail').firstElementChild, 1, 1);
+    $('home').inert = covered;
+    $('home').style.visibility = covered ? 'hidden' : '';
+    $('time').style.visibility = '';
+    $('dim').style.opacity = 0; $('dim').style.zIndex = '';
+    shadow(rest(), 0);
+    cardHole(null);
+    root.style.background = '';
+  }
+  const card = () => $('list').querySelector(`[data-hut="${hut}"]`);
+  function cardHole(on) { $('list').querySelectorAll('.pbp-hut').forEach((c) => { c.style.opacity = on && c === card() ? 0 : ''; }); }
+  function reveal(from) { // make the destination visible behind the current screen
+    if (from === LIST) $('home').style.visibility = '';
+    if (from === DETAIL) { layers[LIST].classList.remove('is-off'); cardHole(true); }
+    if (from === FORM) { layers[DETAIL].classList.remove('is-off'); }
+    $('dim').style.zIndex = from === LIST ? '-1' : '';
+  }
+
+  function drawPeek() {
+    const q = progress(), o = g.over, pose = peekPose(), el = layers[at];
+    pose.a ??= 1;
+    place(el, pose);
+    if (at === FORM) {
+      // One surface, two contents: the form fades out first, then the hut fades in, never both.
+      const m = hf.reducedMotion ? 0 : o;
+      place(layers[DETAIL], hf.reducedMotion ? rest() : pose);
+      inner(layers[FORM].firstElementChild, mix(1, .9, m), 1);
+      layers[FORM].style.opacity = hf.reducedMotion ? pose.a : m ? clamp(1 - m / .35, 0, 1) : '';
+      inner($('detail').firstElementChild, hf.reducedMotion ? 1 : mix(1.1, 1, m), hf.reducedMotion ? 1 : clamp((m - .35) / .65, 0, 1));
+    } else $('dim').style.opacity = hf.reducedMotion ? 0 : under(q, o);
+    shadow(pose, hf.reducedMotion ? 0 : Math.min(1, q * 2));
+    drawEdge();
+  }
+  function drawEdge() {
+    const e = $('edge'), w = clamp(g.d / 78, 0, 1), W = 46 * (1 - (1 - w) ** 2), tall = 44 + 26 * w, right = g.edge === 'right';
+    e.classList.toggle('is-left', !right); e.classList.toggle('is-right', right);
+    e.classList.toggle('is-set', g.armed && !g.blocked && at !== HOME);
+    e.style.opacity = g.on ? clamp(g.d / 14, 0, 1) : 0;
+    if (!g.on) return;
+    const X = (v) => (right ? 64 - v : v), c = 84;
+    e.style.transform = `translateY(${clamp(g.y + g.dy, 90, size().H - 90)}px)`;
+    e.firstElementChild.setAttribute('d', `M${X(0)} ${c - tall}C${X(0)} ${c - tall * .55} ${X(W)} ${c - tall * .5} ${X(W)} ${c}C${X(W)} ${c + tall * .5} ${X(0)} ${c + tall * .55} ${X(0)} ${c + tall}Z`);
+    const ax = X(W * .5), k = g.armed ? 8 : 6.5; // Back points left from either edge
+    e.lastElementChild.setAttribute('d', at === HOME ? `M${ax - 5} ${c}h10` : `M${ax + k / 2} ${c - k}L${ax - k / 2} ${c}L${ax + k / 2} ${c + k}`);
+    e.lastElementChild.style.opacity = clamp((W - 14) / 14, 0, 1);
+  }
+
+  /* ---- small animator for things that follow the finger's state ---- */
+  let overAnim = 0;
+  function setOver(on, ms = 200) {
+    cancelAnimationFrame(overAnim);
+    const from = g.over, to = on ? 1 : 0, t0 = performance.now();
+    if (from === to) return;
+    const step = (now) => { const u = clamp((now - t0) / (hf.reducedMotion ? 1 : ms), 0, 1); g.over = mix(from, to, 1 - (1 - u) ** 3); if (g.on) drawPeek(); if (u < 1) overAnim = requestAnimationFrame(step); };
+    overAnim = requestAnimationFrame(step);
+  }
+  function tween(ms, draw, end) {
+    settleAll();
+    const r = { end, id: 0 }, t0 = performance.now();
+    running = r;
+    const step = (now) => {
+      if (running !== r) return;
+      const u = clamp((now - t0) / ms, 0, 1);
+      draw(u);
+      if (u < 1) r.id = requestAnimationFrame(step); else { running = null; end(); }
+    };
+    r.id = requestAnimationFrame(step);
+  }
+
+  /* ---- the gesture ---- */
+  function startPeek(edge, y) {
+    settleAll();
+    cancelAnimationFrame(overAnim);
+    Object.assign(g, { on: true, edge, d: 0, dy: 0, y, over: 0, armed: false, blocked: at === FORM && dirty() });
+    if (at !== HOME) reveal(at);
+  }
+  function movePeek(d, dy = 0) {
+    g.d = Math.max(0, d); g.dy = dy;
+    const was = g.armed;
+    if (!g.armed && g.d > COMMIT) g.armed = true; else if (g.armed && g.d < COMMIT - STICK) g.armed = false;
+    if (was !== g.armed) {
+      if (at !== HOME && !g.blocked) setOver(g.armed);
+      if (g.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(g.armed ? 10 : 5);
+    }
+    if (at === HOME) drawEdge(); else drawPeek();
+  }
+  function endPeek(go) {
+    flying = false;
+    if (!g.on) return;
+    cancelAnimationFrame(overAnim);
+    if (at === HOME) { g.on = false; drawEdge(); return; }
+    if (go && !g.blocked) { commit(); return; }
+    const ask = go && g.blocked, d0 = g.d, dy0 = g.dy, o0 = g.over;
+    tween(hf.reducedMotion ? 90 : 200, (u) => { const k = (1 - u) ** 3; g.d = d0 * k; g.dy = dy0 * k; g.over = o0 * k; drawPeek(); }, () => { g.on = false; g.d = 0; g.over = 0; drawEdge(); show(at); });
+    if (ask) openAsk();
+  }
+
+  function commit() {
+    const from = at, to = from - 1, start = peekPose(), o0 = g.over, dim0 = +$('dim').style.opacity || 0, el = layers[from];
+    start.a ??= 1;
+    g.on = false; drawEdge();
+    if (from === LIST) resume = LIST;
+    at = to;                      // decided: from here on the next gesture belongs to the new screen
+    arrive(to);
+    if (hf.reducedMotion) { const a0 = start.a; tween(140, (u) => { place(el, { ...rest(), a: a0 * (1 - u) }); }, () => show(to)); return; }
+    if (from === FORM) {
+      tween(320, (u) => {
+        const t = travel(u), m = mix(o0, 1, Math.min(1, u * 2.4)), p = blend(start, rest(), t);
+        place(layers[FORM], p); place(layers[DETAIL], p);
+        layers[FORM].style.opacity = clamp(1 - m / .35, 0, 1);
+        inner($('detail').firstElementChild, mix(1.1, 1, m), clamp((m - .35) / .65, 0, 1));
+        shadow(p, 1 - t);
+      }, () => show(to));
+      return;
+    }
+    const goal = from === DETAIL ? cardPose() : iconPose(), look = ghost(el, from), screen = el.firstElementChild;
+    tween(from === DETAIL ? 420 : 380, (u) => {
+      const t = travel(u), snap = from === DETAIL ? 1 + Math.sin(Math.PI * clamp((u - .3) / .7, 0, 1)) * .022 : 1; // lands with a breath
+      const p = blend(start, goal, t);
+      p.x -= size().W * p.s * (snap - 1) / 2; p.y -= p.h * (snap - 1) / 2; p.s *= snap; p.h *= snap;
+      place(el, p);
+      look.style.opacity = clamp(u * 3.4 - .2, 0, 1);
+      screen.style.opacity = 1;
+      shadow(p, 1 - t);
+      $('dim').style.opacity = dim0 * (1 - t);
+    }, () => show(to));
+  }
+  function cardPose() { const b = card().getBoundingClientRect(), o = root.getBoundingClientRect(), { W } = size(); return { x: b.left - o.left, y: b.top - o.top, s: b.width / W, h: b.height, r: parseFloat(getComputedStyle(card()).borderTopLeftRadius) || 0, a: 1 }; }
+  function iconPose() { const b = $('icon').firstElementChild.getBoundingClientRect(), o = root.getBoundingClientRect(), { W } = size(); return { x: b.left - o.left, y: b.top - o.top, s: b.width / W, h: b.height, r: 18, a: 1 }; }
+  /* What the screen turns into on its way: its own card, or the app icon, drawn at the size it will land. */
+  function ghost(el, from) {
+    el.querySelector('.pbp-ghost')?.remove();
+    const { W } = size(), n = document.createElement('div'), real = from === DETAIL ? card() : null, w = real ? real.offsetWidth : 60;
+    n.className = 'pbp-ghost pbp-hut';
+    n.setAttribute('aria-hidden', 'true');
+    n.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${real ? real.offsetHeight : 60}px;transform-origin:0 0;transform:scale(${W / w});opacity:0;border-radius:0;overflow:hidden;background:var(--surface)`;
+    n.innerHTML = real ? cardInside(HUTS[hut]) : MARK;
+    el.append(n);
+    return n;
+  }
+  function arrive(level) {
+    [LIST, DETAIL, FORM].forEach((k) => { layers[k].inert = k !== level; });
+    $('home').inert = level !== HOME;
+    hf.announce(NAME()[level]);
+    if (hf.preview) return;
+    const to = level === HOME ? $('icon') : level === LIST ? card() : $('book');
+    to?.focus({ preventScroll: true });
+  }
+
+  /* Back without a drag still shows where it goes: a quick run to the preview, then the commit. */
+  let auto = 0, flying = false;
+  // The next gesture does not wait for the flash: it is decided already, so finish it now.
+  function land() { if (auto && flying) { cancelAnimationFrame(auto); auto = 0; flying = false; endPeek(true); } }
+  function quick(edge = 'left', y, from = 0) {
+    if (at === HOME) return;
+    flying = true;
+    if (!g.on) startPeek(edge, y ?? size().H / 2);
+    if (g.blocked) { const d0 = g.d; run(90, (u) => movePeek(mix(d0, 100, u)), () => endPeek(true)); return; }
+    const d0 = Math.max(from, g.d);
+    run(hf.reducedMotion ? 1 : 90, (u) => movePeek(mix(d0, Math.max(d0, 120), u)), () => { setOver(true, 60); run(hf.reducedMotion ? 1 : 50, () => {}, () => endPeek(true)); });
+  }
+  function run(ms, draw, then) {
+    cancelAnimationFrame(auto);
+    const t0 = performance.now(), step = (now) => { const u = clamp((now - t0) / ms, 0, 1); draw(u); if (u < 1) auto = requestAnimationFrame(step); else { auto = 0; then?.(); } };
+    auto = requestAnimationFrame(step);
+  }
+  const busy = () => auto || !$('ask').hidden;
+
+  /* ---- going forward ---- */
+  function open(level, i) {
+    settleAll();
+    if (level === DETAIL) { if (i !== undefined) fillDetail(i); $('detail-s').scrollTop = 0; }
+    const from = at, el = layers[level];
+    const pose = level === DETAIL ? cardPose() : level === LIST ? iconPose() : null;
+    el.classList.remove('is-off');
+    at = level;
+    if (level === DETAIL) cardHole(true);
+    const end = () => { show(level); [LIST, DETAIL, FORM].forEach((k) => { layers[k].inert = k !== level; }); };
+    [LIST, DETAIL, FORM].forEach((k) => { layers[k].inert = k !== level; });
+    hf.announce(NAME()[level]);
+    if (!hf.preview) el.querySelector('h1').focus({ preventScroll: true });
+    if (hf.reducedMotion) { tween(140, (u) => place(el, { ...rest(), a: u }), end); return; }
+    if (!pose) { // the same surface, new content
+      tween(280, (u) => { const t = 1 - (1 - u) ** 3; layers[from].style.opacity = clamp(1 - u / .35, 0, 1); inner(el.firstElementChild, mix(.92, 1, t), 1); el.style.opacity = clamp((u - .3) / .5, 0, 1); }, () => { layers[from].style.opacity = ''; end(); });
+      return;
+    }
+    const look = ghost(el, level);
+    look.style.opacity = 1;
+    $('dim').style.zIndex = level === LIST ? '-1' : '';
+    tween(level === LIST ? 340 : 380, (u) => {
+      const t = travel(u), p = blend(pose, rest(), t);
+      p.a = .9999;
+      place(el, p); el.style.opacity = '';
+      look.style.opacity = clamp(1 - u * 3.2, 0, 1);
+      $('dim').style.opacity = .25 * t;
+      shadow(p, 1 - t);
+    }, end);
+  }
+  function openForm(night) { fillForm(night); open(FORM); }
+
+  /* ---- leaving with changes ---- */
+  let before = null;
+  const asking = () => !$('ask').hidden;
+  /* Back closes what is on top, so on the dialog the same swipe means keep editing. */
+  function moveAsk(d, dy = 0) {
+    g.d = Math.max(0, d); g.dy = dy;
+    if (!g.armed && g.d > COMMIT) g.armed = true; else if (g.armed && g.d < COMMIT - STICK) g.armed = false;
+    const q = answer(clamp(g.d / (size().W * FULL), 0, 1));
+    if (hf.reducedMotion) $('ask').style.opacity = q ? 1 - .35 * q : ''; else $('ask').style.transform = q ? `translateY(-50%) scale(${1 - .12 * q})` : '';
+    $('veil').style.opacity = q ? 1 - .5 * q : '';
+    drawEdge();
+  }
+  function endAsk(go) {
+    const d0 = g.d, dy0 = g.dy, done = () => { g.on = g.armed = false; moveAsk(0); };
+    if (go) { done(); shutAsk(false); return; }
+    tween(hf.reducedMotion ? 1 : 180, (u) => { const k = (1 - u) ** 3; moveAsk(d0 * k, dy0 * k); }, done);
+  }
+  function openAsk() {
+    before = document.activeElement;
+    $('ask').hidden = $('veil').hidden = false;
+    layers[FORM].inert = true;
+    if (!hf.reducedMotion) $('ask').animate([{ opacity: 0, scale: .94 }, { opacity: 1, scale: 1 }], { duration: 180, easing: 'ease-out' });
+    if (!hf.preview) $('keep').focus();
+  }
+  function shutAsk(discard) {
+    settleAll();
+    if (grab?.ask) { grab = null; g.on = g.armed = false; moveAsk(0); }
+    $('ask').hidden = $('veil').hidden = true;
+    layers[FORM].inert = false;
+    if (!discard) { if (before?.isConnected && before !== document.body) before.focus({ preventScroll: true }); hf.announce('Still editing'); return; }
+    clean = { ...form };
+    quick();
+  }
+  $('keep').addEventListener('click', () => shutAsk(false));
+  $('veil').addEventListener('click', () => shutAsk(false));
+  $('drop').addEventListener('click', () => shutAsk(true));
+
+  /* ---- taps ---- */
+  let swallow = false;
+  root.addEventListener('click', (e) => {
+    if (swallow && e.detail) { swallow = false; e.preventDefault(); e.stopPropagation(); return; }
+    swallow = false;
+    const b = e.target.closest('button');
+    if (!b || b.disabled || g.on || auto) return;
+    const d = b.dataset;
+    if ('back' in d) quick();
+    else if ('hut' in d && at === LIST) open(DETAIL, +d.hut);
+    else if (b.id === 'pbp-icon' && at === HOME) open(resume);
+    else if (b.id === 'pbp-book' && at === DETAIL) openForm(null);
+    else if ('night' in d && at === DETAIL) openForm(+d.night);
+    else if ('date' in d) { form.date = +d.date; $('say').textContent = ''; paintForm(); }
+    else if ('people' in d) {
+      const free = form.date === null ? 6 : HUTS[hut].beds[form.date];
+      if (form.people + +d.people > free) $('say').textContent = `Only ${free} ${free === 1 ? 'bunk is' : 'bunks are'} free that night`; else $('say').textContent = '';
+      form.people += +d.people; paintForm();
+    } else if (b.id === 'pbp-send') {
+      if (form.date === null) { $('say').textContent = 'Pick a night first'; $('form').querySelector('[data-date]:not(:disabled)').focus(); return; }
+      const [dd, n] = NIGHTS[form.date];
+      stays[hut] = `${form.people} ${form.people === 1 ? 'bunk' : 'bunks'} on ${dd} ${n} June`;
+      clean = { ...form };
+      paintStay(); $('detail-s').scrollTop = 0;
+      quick();
+      setTimeout(() => hf.announce(`${stays[hut]} held until 20:00`), 700);
+    }
+  }, true);
+
+  /* ---- finger or mouse, from either edge ---- */
+  let grab = null;
+  root.addEventListener('pointerdown', (e) => {
+    nudged();
+    root.classList.add('is-pointed');
+    swallow = false;
+    if (e.button || !e.isPrimary || grab) return;
+    land();
+    if (auto) return;
+    const x = e.clientX - root.getBoundingClientRect().left, W = size().W;
+    const edge = x <= STRIP ? 'left' : x >= W - STRIP ? 'right' : null;
+    if (!edge) return;
+    grab = { id: e.pointerId, edge, ask: asking(), x: e.clientX, y: e.clientY, on: false, v: 0, t: e.timeStamp, lx: e.clientX, touch: e.pointerType !== 'mouse' };
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const k = grab, sign = k.edge === 'left' ? 1 : -1, d = (e.clientX - k.x) * sign, dy = e.clientY - k.y, dt = e.timeStamp - k.t;
+    if (dt > 0) { k.v += ((e.clientX - k.lx) * sign / dt - k.v) * Math.min(1, dt / 35); k.t = e.timeStamp; k.lx = e.clientX; }
+    if (!k.on) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(d)) { grab = null; return; } // a scroll that happens to start at the edge
+      if (d < 5 || d < Math.abs(dy)) return;
+      k.on = true; swallow = true; k.y0 = e.clientY;
+      try { root.setPointerCapture(e.pointerId); } catch {}
+      g.touch = k.touch;
+      const y = e.clientY - root.getBoundingClientRect().top;
+      if (k.ask) { settleAll(); Object.assign(g, { on: true, edge: k.edge, y, over: 0, armed: false, blocked: false }); } else startPeek(k.edge, y);
+    }
+    (k.ask ? moveAsk : movePeek)(d, e.clientY - k.y0);
+  });
+  // Tells a touch browser that this one is ours, before it starts to scroll.
+  root.addEventListener('touchmove', (e) => { if (grab?.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  function lift(e) {
+    if (e.pointerId !== grab?.id) return;
+    const k = grab;
+    grab = null;
+    if (!k.on) return;
+    const v = e.timeStamp - k.t < 60 ? k.v : 0;
+    if (k.ask) endAsk(e.type === 'pointerup' && (v > FLING ? g.d > 14 : g.armed && v > -FLING));
+    else if (e.type !== 'pointerup') endPeek(false);
+    else if (v > FLING && g.d > 14 && at !== HOME && !(g.d > size().W * .45)) quick(k.edge, g.y, g.d);
+    else endPeek(g.armed && v > -FLING);
+  }
+  addEventListener('pointerup', lift);
+  addEventListener('pointercancel', lift);
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- keyboard ---- */
+  let held = false;
+  addEventListener('keydown', (e) => {
+    nudged();
+    root.classList.remove('is-pointed');
+    if (!e.repeat) land();
+    if (!$('ask').hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); shutAsk(false); }
+      else if (['Tab', 'ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); (document.activeElement === $('keep') ? $('drop') : $('keep')).focus(); }
+      return;
+    }
+    if (e.altKey && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (held || e.repeat || busy() || at === HOME) return;
+      held = true; g.touch = false;
+      startPeek('left', size().H / 2);
+      run(hf.reducedMotion ? 1 : 260, (u) => movePeek(118 * (1 - (1 - u) ** 3)), () => { if (!held) endPeek(true); });
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (held || grab?.on) { held = false; grab = null; cancelAnimationFrame(auto); auto = 0; endPeek(false); hf.announce('Staying'); }
+      else if (!busy()) quick();
+      return;
+    }
+    const r = document.activeElement?.closest?.('[role=radio]'), step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (r && step) {
+      e.preventDefault();
+      const all = [...$('form').querySelectorAll('[role=radio]:not(:disabled)')], n = all[(all.indexOf(r) + step + all.length) % all.length];
+      n.click(); n.focus();
+      return;
+    }
+    // Arrow keys walk the huts, and scroll the other screens.
+    if (!step || e.target.matches?.('textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (at === LIST && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const all = [...$('list').querySelectorAll('.pbp-hut')], i = all.indexOf(document.activeElement), n = all[i < 0 ? 0 : clamp(i + step, 0, all.length - 1)];
+      e.preventDefault(); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    } else if (at > LIST && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); layers[at].querySelector('.pbp-scroll').scrollBy({ top: step * 80 }); }
+  });
+  addEventListener('keyup', (e) => { if (held && (e.key === 'ArrowLeft' || e.key === 'Alt')) { held = false; if (!auto) endPeek(true); } });
+  addEventListener('blur', () => { if (held) { held = false; cancelAnimationFrame(auto); auto = 0; endPeek(false); } });
+
+  /* ---- start ---- */
+  let hint = 0, nudging = false;
+  function nudged() { clearTimeout(hint); if (nudging) { nudging = false; cancelAnimationFrame(auto); auto = 0; settleAll(); g.on = false; drawEdge(); show(at); } }
+  fillDetail(0);
+  show(DETAIL);
+  addEventListener('resize', () => { if (!g.on && !running) show(at); });
+
+  if (!hf.preview && !hf.reducedMotion) {
+    // Once, on arrival: the left edge gives a little, and the list shows behind the hut.
+    hint = setTimeout(() => {
+      if (grab || busy() || at !== DETAIL) return;
+      nudging = true;
+      startPeek('left', size().H * .56);
+      run(420, (u) => movePeek(46 * (1 - (1 - u) ** 3)), () => { hint = setTimeout(() => { if (nudging) { nudging = false; endPeek(false); } }, 360); });
+    }, 1200);
+  }
+
+  if (hf.preview) {
+    const dot = document.createElement('div');
+    dot.className = 'pbp-finger';
+    root.append(dot);
+    // time, travel from the edge, vertical drift
+    const K = [[0, 104, 0], [900, 122, 14], [2000, 122, 14], [2900, 34, 4], [3700, 34, 4], [4700, 128, -12], [5500, 128, -12]];
+    const UP = 5500, OPEN = 7300, AGAIN = 8700, END = 9700, ease = (u) => u * u * (3 - 2 * u);
+    let clock = 0, last = 0, id = 0, stage = 0;
+    const put = (d, dy) => {
+      if (!g.on) startPeek('left', size().H * .6);
+      movePeek(d, dy);
+      dot.style.opacity = 1;
+      dot.style.transform = `translate(${d + 14}px, ${size().H * .6 + dy}px)`;
+    };
+    const play = (now) => {
+      clock += Math.min(50, now - last); last = now;
+      if (clock >= END) { clock = 0; stage = 0; }
+      if (clock < UP) {
+        let i = K.findIndex((k) => k[0] > clock); if (i < 1) i = K.length - 1;
+        const [t0, a, b] = K[i - 1], [t1, c, d] = K[i], u = ease(clamp((clock - t0) / (t1 - t0), 0, 1));
+        put(mix(a, c, u), mix(b, d, u));
+      } else if (stage === 0) { stage = 1; dot.style.opacity = 0; endPeek(true); }
+      else if (stage === 1 && clock > OPEN) { stage = 2; open(DETAIL, 0); }
+      else if (clock > AGAIN) put(104 * ease((clock - AGAIN) / (END - AGAIN)), 0);
+      id = requestAnimationFrame(play);
+    };
+    put(104, 0); g.over = 1; drawPeek();
+    if (!hf.reducedMotion) {
+      const go = () => { last = performance.now(); cancelAnimationFrame(id); id = requestAnimationFrame(play); };
+      hf.on('pause', () => cancelAnimationFrame(id));
+      hf.on('resume', go);
+      if (!hf.paused) go();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

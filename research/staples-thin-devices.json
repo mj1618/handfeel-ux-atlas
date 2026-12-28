@@ -1,0 +1,902 @@
+{
+  "territory": "staples-thin-devices",
+  "candidates": [
+    {
+      "id": "time-anchored-guide-grid",
+      "name": "Time-Anchored Guide Grid",
+      "origin": "sourced",
+      "summary": "Surf a TV guide with four arrows: move up or down and you stay at the same time of night, however long the shows are.",
+      "description": "Channels run down the side, hours run across the top, and every programme is as wide as it is long. The trouble with such a grid is that Down has no obvious target when the cells never line up. This one remembers the slice of time you are browsing, narrows it as you pass through shorter shows, and only forgets it when you press Left or Right. Start on what is on now and Down keeps you on now.",
+      "formFactors": [
+        "tv"
+      ],
+      "category": "navigation",
+      "domains": [
+        "video"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "EPG",
+        "electronic program guide",
+        "TV guide",
+        "channel grid",
+        "TV listings",
+        "programme guide",
+        "what's on now"
+      ],
+      "tags": [
+        "ten-foot",
+        "remote",
+        "focus-memory",
+        "timeline",
+        "grid",
+        "variable-width-cells"
+      ],
+      "sources": [
+        {
+          "title": "ProgramGrid.java",
+          "url": "https://android.googlesource.com/platform/packages/apps/TV/+/refs/heads/main/src/com/android/tv/guide/ProgramGrid.java",
+          "product": "Live TV app for Android TV",
+          "publisher": "Android Open Source Project",
+          "howUsed": "The guide's grid keeps a left and right edge for the span being browsed. Every Up or Down press trims that span to its overlap with the focused programme, and any other focus change or a shift of the time range resets it. If the focused programme is the one on air, vertical moves stay on what is on air. The rightmost 15 minutes are excluded so that focus avoids thin slivers, and the channel list wraps at both ends.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "GuideUtils.java",
+          "url": "https://android.googlesource.com/platform/packages/apps/TV/+/refs/heads/main/src/com/android/tv/guide/GuideUtils.java",
+          "product": "Live TV app for Android TV",
+          "publisher": "Android Open Source Project",
+          "howUsed": "Holds the rule for choosing the cell in the next row: the on-air programme if that mode is active, then a programme that covers the whole remembered span, then the widest one that fits inside it, then the one with the largest partial overlap.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Learn to navigate your X1 Guide",
+          "url": "https://www.xfinity.com/support/articles/x1-guide-how-to-navigate-in-the-guide",
+          "product": "Xfinity X1",
+          "publisher": "Comcast",
+          "howUsed": "Up and Down move by one channel and the page buttons jump several. Left and Right walk through time slots, and rewind or fast forward moves the grid a whole day back or on.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "U-verse TV program guide",
+          "url": "https://www.att.com/support/article/u-verse-tv/KM1001482/",
+          "product": "U-verse TV",
+          "publisher": "AT&T",
+          "howUsed": "The show being watched carries on in the background while the guide is open. Arrows cross the grid, fast forward skips ahead 24 hours at a time, OK watches a channel, Info opens details, and Exit or Guide returns to the programme.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Combines the focus rule from the Android source with the day-skip buttons of cable guides. Fourteen fictional channels and three days of generated listings replace a live feed. The faint band that shows the remembered time span is our addition, since the source keeps it invisible. OK on a future show sets a reminder; there is no recording or conflict handling.",
+      "whenToUse": [
+        "Schedules where rows share one time axis but have items of different lengths",
+        "Viewers with a D-pad who browse by asking what else is on at this time",
+        "Room bookings, crew rotas or gate schedules on a big screen"
+      ],
+      "whenNotToUse": [
+        "Purely on-demand catalogues, where a time axis means nothing",
+        "Hundreds of channels with no filter or favourites, since row-by-row travel becomes a chore",
+        "Narrow screens, where a now-and-next list per channel is easier to read"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Previous or next channel, staying in the same time span"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Previous or next programme on this channel, which resets the span"
+        },
+        {
+          "input": "Q / E",
+          "does": "Back or forward 24 hours"
+        },
+        {
+          "input": "Enter",
+          "does": "Watch a show that is on air, or set and clear a reminder on a later one"
+        },
+        {
+          "input": "Escape",
+          "does": "Return to now; again, close the guide"
+        },
+        {
+          "input": "Click a programme",
+          "does": "Focus it; click again to act"
+        }
+      ],
+      "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape, rewind and fast forward = q/e.",
+      "portingNotes": "Android TV: a VerticalGridView of horizontal rows with a custom focusSearch; keep the time span in milliseconds and not pixels so that scrolling cannot corrupt it. tvOS: UICollectionView with a custom layout, and choose the target in indexPathForPreferredFocusedView or through UIFocusGuide. Web TV: roving tabindex in a role=grid. Virtualise both axes.",
+      "tasks": [
+        "Find what is on three channels down at 21:30, passing a film that started at 20:00",
+        "Go down through a row of five-minute shorts and carry on; check you are still at the time you started from",
+        "Set a reminder for a show tomorrow evening, then get back to what is on now",
+        "Press Left at the start of the guide, where there is no earlier listing to show"
+      ],
+      "related": [
+        "trick-play-filmstrip",
+        "immersive-focus-rail"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a living-room set at 20:47 on a Thursday, fictional service 'Harbour TV'. Fourteen channels with number and short name, for example 101 Pier One, 102 Lantern Film, 103 Tidewater News, 104 Small Hours, 105 Bramble Kids. Listings must be uneven on purpose: a 145-minute film starting 20:00, a news channel in 30s, a kids' channel of 5 and 10 minute shorts, a sports block of three hours, and one channel with a gap marked 'No listing'. Layout: top third holds the focused programme's title, times, one-line synopsis and a small window with the current channel still playing as abstract animated shapes; the lower part is the grid with the channel column pinned left and the half-hour ruler pinned on top. Show about 2 hours across and 6 rows. A thin vertical now line crosses the grid, and the elapsed part of on-air shows is tinted. Focus rule, stated exactly: keep span [a,b] in minutes and a boolean keepNow. On any Left, Right, day skip or click: span = the visible time window with the last 15 minutes removed, keepNow = whether the focused show is on air. On Up or Down: first span = span intersected with the focused show; then pick the target in the next row. If keepNow, take the on-air show. Otherwise take a show that covers the whole span, else the widest show lying completely inside it, else the largest partial overlap. Do not reset the span on vertical moves, which is the whole trick: a 5-minute short narrows it, and the way back up returns to the same film. Draw the span as a soft band on the ruler so that a studying designer can see it shrink. Scrolling: keep the focused row in the second or third position; the time axis moves in 30-minute steps, and only when the focused show starts outside the window. A long show that began before the window keeps its title pinned at the visible left edge with a small arrow for 'started earlier'. Left at the start of a show that began before the window first scrolls to its beginning. The grid never goes earlier than the current half hour; a bump of about 6 px says so. Holding Up or Down: repeat after 400 ms at 10 rows a second, and render plain cells without synopses until release. Channel list wraps, with a clear divider between 114 and 101. Edge cases: 'No listing' cells are focusable and say so; a show under 10 minutes is narrower than its title, so show its title in the header panel and no clipped letter soup in the cell; crossing midnight puts the weekday on the ruler. Enter on an on-air show closes the guide into full picture with a brief channel banner; Enter on a later show toggles a reminder with a bell in the cell and a short confirmation. Escape first jumps to now on the same channel if you have wandered, then closes. Role grid with a roving tabindex; announce 'Channel 103, Harbour Report, 21:00 to 21:30'. Text 24 px or larger, focus as a solid inverted cell and not just an outline. Preview: focus travels down five uneven rows holding 21:15, then back up to the same film."
+    },
+    {
+      "id": "short-code-tv-sign-in",
+      "name": "Short-Code TV Sign-In",
+      "origin": "sourced",
+      "summary": "Sign in to a TV without typing on it: scan or enter a short code on your phone and watch the TV let you in.",
+      "description": "The TV shows a short code, a short address and a QR image, then waits. You approve on a phone you are already signed in to, and the TV moves on by itself. The detail that makes it work is the code: eight consonants in two groups, with no vowels to spell a word and no digits to mix up with letters, and it stays on both screens so that you can check they match.",
+      "formFactors": [
+        "tv",
+        "console",
+        "phone"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "security",
+        "video"
+      ],
+      "styles": [
+        "minimal",
+        "swiss"
+      ],
+      "interactions": [
+        "dpad",
+        "tap",
+        "type",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "device code login",
+        "activate TV",
+        "TV sign in with code",
+        "QR code login",
+        "device authorization grant",
+        "pair TV with phone",
+        "enter code on TV"
+      ],
+      "tags": [
+        "second-screen",
+        "pairing",
+        "no-typing",
+        "expiring-code",
+        "anti-phishing",
+        "handoff"
+      ],
+      "sources": [
+        {
+          "title": "RFC 8628: OAuth 2.0 Device Authorization Grant",
+          "url": "https://www.rfc-editor.org/rfc/rfc8628.txt",
+          "product": "OAuth device authorization",
+          "publisher": "IETF",
+          "howUsed": "Defines the exchange. The device gets a user code, an address, a lifetime and a polling interval (5 seconds in its example). It recommends a 20-letter alphabet without vowels or digits, forgiving comparison that ignores case and dashes, a printed address and code even beside a QR image, and a check that the same code is on the device in front of the user, as a defence against remote phishing.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "OAuth 2.0 for TV and Limited-Input Device Applications",
+          "url": "https://developers.google.com/identity/protocols/oauth2/limited-input-device",
+          "product": "Google sign-in for TVs",
+          "publisher": "Google",
+          "howUsed": "The TV requests a code, displays it with an address, and polls while the person approves on another device. The response gives the lifetime of the code, and polling too often returns a slow-down error. Display space must be reserved for 15 wide characters, and here the code must be shown exactly as issued.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Sign in to the YouTube app on your smart TV or game console",
+          "url": "https://support.google.com/youtube/answer/3015415?hl=en",
+          "product": "YouTube on TV",
+          "publisher": "Google",
+          "howUsed": "Offers two routes on the sign-in screen: scan a QR image or type the on-screen code at a short address on a phone or computer, or fall back to the remote and the on-screen keyboard. The help text tells people to try the other route if one fails.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Both devices are drawn in one viewport, TV behind and phone in front, and nothing is sent anywhere. The QR image is decorative and is replaced by a Scan button on the phone. Codes last 90 seconds instead of about 30 minutes so that expiry can be tried. The people and accounts are fictional.",
+      "whenToUse": [
+        "Signing in on anything without a proper keyboard: TVs, consoles, printers, command-line tools",
+        "When people are likely to be signed in already on a phone nearby",
+        "Shared rooms, where typing a password on a big screen exposes it"
+      ],
+      "whenNotToUse": [
+        "When the phone is already on the same network and paired, where one tap to approve is quicker",
+        "Devices with a good keyboard or built-in biometrics",
+        "High-risk approvals with no device details shown, since a code can be read out to a victim over the phone"
+      ],
+      "controls": [
+        {
+          "input": "Click Scan on the phone",
+          "does": "Open the approval page with the code filled in"
+        },
+        {
+          "input": "Type in the phone's code field",
+          "does": "Enter the code by hand; case, spaces and dashes are ignored"
+        },
+        {
+          "input": "Approve / Not me",
+          "does": "Let the TV in, or refuse it"
+        },
+        {
+          "input": "Left / Right, Enter on the TV",
+          "does": "Choose New code or Use the remote instead"
+        },
+        {
+          "input": "Escape",
+          "does": "Go back a step"
+        }
+      ],
+      "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape. The phone is a second drawn device worked by pointer or Tab. Scanning is a button.",
+      "portingNotes": "Any platform: an OAuth server with the device authorization endpoint. Respect the returned interval and add 5 seconds on slow_down. tvOS: consider the system's sign-in with a nearby device first. Android TV: Credential Manager or a device-code screen. Never put the secret device_code on screen or in the QR image, only the user code.",
+      "tasks": [
+        "Sign the TV in by scanning, checking that the codes match",
+        "Sign in by typing the code in lower case without the dash",
+        "Mistype one letter, see what the phone says, and fix just that letter",
+        "Let the code expire while you look for your phone, then finish with the new one"
+      ],
+      "related": [
+        "daisywheel-text-entry"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: fictional streaming service 'Northlight' on a TV; the phone belongs to 'Ines', already signed in. Viewport 1280x720 with the TV screen filling it and a phone about 300x600 at the right, clearly a separate object with its own focus. TV layout, left to right: a two-step instruction (1 Point your phone's camera here, 2 Check this code), the QR drawing, and the code at 96 px or larger in a wide, evenly spaced face with a real gap between groups. The address, 'northlight.example/tv', sits under it in 32 px. The status line at the bottom is the soul of the TV side: 'Waiting for your phone', then 'Phone connected: check the code matches', then 'Welcome, Ines'. The middle state is ours and is triggered when the approval page opens; it tells someone on the sofa that the scan worked. Code: 8 letters from BCDFGHJKLMNPQRSTVWXZ in the form XXXX-XXXX, generated fresh. Phone, scan route: page with the code shown large, 'Is this on your TV?', device details (Northlight on Living room TV, near Leeds, just now) and two equal-weight buttons, Approve and Not me. Phone, manual route: a single field that uppercases as you type, inserts the dash itself, strips spaces and dashes on paste, and drops characters outside the alphabet with a brief note such as 'Codes have no vowels or numbers'. A complete but unknown code gives an inline error, keeps the text, and puts the caret at the end; do not say which letter is wrong, because that would help guessing. Limit to five wrong tries, then a 20 s pause with a visible countdown. Simulate polling honestly: the TV checks every 2 s, so there is a delay of 0 to 2 s after Approve; show a gentle breathing dot on the status line, never a full spinner. Expiry: 90 s life with a thin line that shortens under the code. For the last 15 s say 'New code in 12 s'. At zero swap in a new code with a cross-fade, but never while the phone page is open: opening the page claims the code and pauses the clock for 60 s, so nobody has the code pulled from under them. If the phone types an expired code, say it has expired and that the TV has a new one. Not me: the phone says the TV was refused, the TV returns to a new code with a neutral line, not an alarm. TV fallback 'Use the remote instead' can open a small panel that explains what would happen and offers Back; do not build password entry. Success: the code shrinks away, a profile row slides in with Ines focused, and a Sign out action resets the demo. Accessibility: the code is exposed as text with letters separated; live region for status; timer is not announced each second, only at 15 s. Colour is never the only state cue. Preview: code sits, phone scans, codes pulse together once, TV says welcome, loop."
+    },
+    {
+      "id": "collapsing-prompt-flow",
+      "name": "Collapsing Prompt Flow",
+      "origin": "sourced",
+      "summary": "Answer a CLI's questions one at a time; each folds to a single line, so what stays on screen reads as a receipt.",
+      "description": "A command-line setup asks its questions in order down a thin rail. The live question is bright and full height with its options and hints. When you press Enter it folds to the question and your answer in grey, and the next opens beneath. Work at the end follows the same manners: log lines roll under a spinner, vanish if the step succeeds, and stay put if it fails.",
+      "formFactors": [
+        "terminal",
+        "desktop"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "developer"
+      ],
+      "styles": [
+        "retro-terminal",
+        "minimal"
+      ],
+      "interactions": [
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "CLI prompts",
+        "terminal wizard",
+        "interactive CLI",
+        "command line spinner",
+        "create app prompts",
+        "multiselect prompt",
+        "init wizard",
+        "CLI questionnaire"
+      ],
+      "tags": [
+        "progressive-disclosure",
+        "scrollback",
+        "receipt",
+        "spinner",
+        "checkbox-list",
+        "keyboard-only"
+      ],
+      "sources": [
+        {
+          "title": "@clack/prompts README",
+          "url": "https://unpkg.com/@clack/prompts@1.7.0/README.md",
+          "product": "Clack",
+          "publisher": "Bombshell",
+          "howUsed": "A kit of terminal prompts: text, confirm, select, multi-select, grouped questions where a later one can use earlier answers, task lists with spinners, and a log for sub-processes whose output is shown live and cleared if the process succeeds.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "multi-select.ts",
+          "url": "https://raw.githubusercontent.com/bombshell-dev/clack/main/packages/prompts/src/multi-select.ts",
+          "product": "Clack",
+          "publisher": "Bombshell",
+          "howUsed": "The active state draws every option with a checkbox. Once submitted, the same prompt redraws as its title and a dim comma-separated list of what was chosen. If cancelled, the choices are struck through. Submitting with nothing selected keeps the list open and explains Space and Enter.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "task-log.ts",
+          "url": "https://raw.githubusercontent.com/bombshell-dev/clack/main/packages/prompts/src/task-log.ts",
+          "product": "Clack",
+          "publisher": "Bombshell",
+          "howUsed": "Prints dim output lines under a titled step, optionally capped to the last few lines. The code describes itself as a log that clears on success and remains on failure.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "spinner.ts",
+          "url": "https://raw.githubusercontent.com/bombshell-dev/clack/main/packages/prompts/src/spinner.ts",
+          "product": "Clack",
+          "publisher": "Bombshell",
+          "howUsed": "The spinner redraws its own line with either growing dots or an elapsed timer, then settles into a final symbol that differs for success, cancel and error. In its accessible mode it prints occasional 'still working' lines and does not animate.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The terminal is drawn in HTML and the tool, its files and its failure are invented. Our addition is going back: Up at the top of a question, or Shift+Tab, reopens the previous answer, which the source library does not offer. The closing line with the equivalent one-line command is also ours.",
+      "whenToUse": [
+        "First-run setup and scaffolding commands with two to eight questions",
+        "Tasks where the person will later scroll back to see what they chose",
+        "Anything a script may also run, as long as every question has a flag"
+      ],
+      "whenNotToUse": [
+        "Commands run many times a day, where flags or a config file are faster",
+        "Pipes, CI and other non-interactive sessions, which must not block on a question",
+        "Long forms with answers that depend on each other in both directions, which need a full-screen form"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Move between options"
+        },
+        {
+          "input": "Space",
+          "does": "Tick or untick in a multi-select"
+        },
+        {
+          "input": "A",
+          "does": "Tick all or none"
+        },
+        {
+          "input": "Type",
+          "does": "Enter text"
+        },
+        {
+          "input": "Enter",
+          "does": "Answer and move on"
+        },
+        {
+          "input": "Shift+Tab",
+          "does": "Reopen the previous question"
+        },
+        {
+          "input": "Escape or Ctrl+C",
+          "does": "Cancel"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Node: @clack/prompts or Inquirer. Go: Charm's huh with Bubble Tea. Python: questionary or Rich. Rust: inquire, or cliclack for this look. Check for a TTY, honour NO_COLOR, provide ASCII symbols, restore the cursor on every exit path, and count wrapped rows, not lines, before erasing.",
+      "tasks": [
+        "Set up a project with two add-ons and no licence",
+        "Submit the add-ons question with nothing ticked and recover",
+        "Go back and change the project name after answering two more questions",
+        "Let the install fail, find the reason in the output, and retry"
+      ],
+      "related": [
+        "fuzzy-finder-preview",
+        "plan-approval-prompt",
+        "process-tree-signal-menu"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'npx create-tern', a fictional static-site tool, run in a folder called ~/sites. Terminal 960x600, real character grid: lay everything out in ch units and one line height, and never let a transition slide text by a fraction of a row. Above the flow keep two or three lines of ordinary earlier shell history so that it is clear this is inline and has not taken over the screen. Rail: a dim vertical line at column 1 with one symbol per question: filled diamond while live, hollow diamond when answered, triangle for a validation problem, square when cancelled. Shape carries state as well as colour. Questions: 1 Project name (text, placeholder 'my-tern', validated: lower case, digits and dashes; and 'field-notes' already exists, so it offers 'field-notes-2'). 2 Template (single select of four with a dim hint for the focused row only). 3 Add-ons (multi-select of nine in a window of six with '3 more' markers; one is disabled with a reason, 'needs Node 22'). 4 Licence (select, first option None). 5 Install now? (Yes / No side by side, Left and Right, plus y and n). Collapse: on Enter replace the block with two rows, the question in normal text and the answer dim, in the same frame as the next question appears. The bottom anchors, so the flow should feel like a page rolling up, about 90 ms with stepped rows, and instant with reduced motion. Long multi-select answers wrap under the rail and never cut off. Validation: Enter on an empty add-on list, when the question is required, turns the symbol into a triangle and puts one line below: 'Pick at least one, or choose No add-ons. Space ticks, Enter confirms.' It clears on the next key. Show the key hints in one dim footer row of the live question only; collapsed questions have none. Going back: Shift+Tab reopens the previous question with its answer still filled in, and later answers are kept and shown dim below as 'kept' until confirmed again; if a changed answer invalidates a later one, mark just that one to be asked again. Install: three steps run one after another: Copy template (0.6 s), Install packages (about 4 s), First build (2 s). The running step has a braille spinner at 80 ms, title, and elapsed seconds only after 2 s. Under it a dim five-line window rolls package output. On success the window is erased and the step becomes one line with its duration. The first run of Install must fail on a believable error in the last lines (a missing 'libtide' header), and then the full log stays, the error line is brightened, the step gets its own error symbol, and a small select appears: Retry, Skip, Quit. Retry succeeds. The end: 'Done in 7.1s', next steps, and the equivalent command with flags, which can be copied. Cancel at any point: current answer struck through, one line 'Cancelled. Nothing was written.' and a normal shell prompt where Enter starts again. During install, the first Ctrl+C asks for a tidy stop and says what was left behind. Accessibility: do not make a wall of pre text. The live question is a real group with a listbox or textbox, collapsed answers are a list, spinner frames are hidden from assistive tech, and step changes go to a polite live region. Let the user select and copy text. Preview: three questions fold in turn, the log rolls, disappears, done line; loop."
+    },
+    {
+      "id": "sunrise-wave-alarm",
+      "name": "Sunrise Wave Alarm",
+      "origin": "sourced",
+      "summary": "Wake to a screen that brightens like dawn, then wave a hand over it to snooze without opening your eyes.",
+      "description": "A bedside display turns from near black through ember and amber to daylight in the minutes before the alarm, so sound comes last. When it rings, a loose wave anywhere in front of the screen snoozes it and the light sinks back to begin again. The wave can only snooze. Turning the alarm off takes a deliberate touch, so a half-asleep flail never makes you late.",
+      "formFactors": [
+        "home",
+        "phone"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "wellbeing",
+        "smart-home"
+      ],
+      "styles": [
+        "minimal",
+        "organic"
+      ],
+      "interactions": [
+        "swipe",
+        "tap",
+        "glance",
+        "keyboard"
+      ],
+      "aka": [
+        "sunrise alarm clock",
+        "wake-up light",
+        "wave to snooze",
+        "gentle alarm",
+        "smart display alarm",
+        "dawn simulator",
+        "bedside clock"
+      ],
+      "tags": [
+        "bedside",
+        "eyes-closed",
+        "ambient-light",
+        "coarse-gesture",
+        "snooze",
+        "asymmetric-actions"
+      ],
+      "sources": [
+        {
+          "title": "Set and manage alarms on your Google smart speaker or display",
+          "url": "https://support.google.com/googlehome/answer/7071598",
+          "product": "Nest Hub and Nest Hub Max",
+          "publisher": "Google",
+          "howUsed": "The screen brightens gradually until the alarm time, over a window the owner can change, with optional soft sounds such as birdsong in the last minutes and room lights that brighten too. On the second-generation Nest Hub a wave close to the display snoozes a ringing alarm; on the Hub Max it is a raised palm to the camera. The gesture has to be switched on first. The screen has both Stop and Snooze buttons, and snooze length is adjustable.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Need a better night's sleep? Meet the new Nest Hub",
+          "url": "https://blog.google/products-and-platforms/devices/google-nest/new-nest-hub-soli/",
+          "product": "Nest Hub (2nd gen)",
+          "publisher": "Google",
+          "howUsed": "Describes the bedside routine: the display dims for the night, the sunrise alarm slowly raises both brightness and volume, and a hand wave sensed by the device's motion sensing buys more sleep.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Google rolling out new Nest Hub alarms UI with 'Sunrise'",
+          "url": "https://9to5google.com/2021/01/25/new-google-nest-hub-alarms/",
+          "product": "Nest Hub",
+          "publisher": "9to5Google",
+          "howUsed": "Walks through the settings: a time picker, then repeat, sound and sunrise options, with sunrise lengths from 5 to 30 minutes in steps of five, a pre-alarm sound, a volume slider, and defaults for silence-after and snooze length.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Minutes pass in seconds, with a control to hurry the night along. A wave is a quick pointer pass across the screen, since a browser has no motion sensor. Sound is off until the user turns it on. The rising line that shows when the light began, and the undo after Stop, are our additions.",
+      "whenToUse": [
+        "Bedside displays and phones on a stand in a dark room",
+        "Any alert where postponing should be easy and cancelling should be deliberate",
+        "Hands that are wet, gloved or half asleep, where aiming is unrealistic"
+      ],
+      "whenNotToUse": [
+        "Safety alarms or medication reminders, where a stray wave must not silence anything",
+        "Rooms with pets, curtains or a partner moving close to the sensor",
+        "People who sleep facing away or need sound first, unless sound does not depend on the light"
+      ],
+      "controls": [
+        {
+          "input": "Sweep the pointer across the screen without pressing, or swipe",
+          "does": "Wave: snooze while ringing"
+        },
+        {
+          "input": "Space",
+          "does": "Snooze"
+        },
+        {
+          "input": "Hold Stop, or hold Enter on it",
+          "does": "Turn the alarm off"
+        },
+        {
+          "input": "Tap the time, then Up / Down",
+          "does": "Set the alarm in 5-minute steps"
+        },
+        {
+          "input": "Tap Skip ahead",
+          "does": "Move the night on to just before dawn"
+        }
+      ],
+      "simulates": "The motion sensor is a fast pointer pass or swipe across at least 40% of the width. Room light is the page itself.",
+      "portingNotes": "Android: AlarmManager.setAlarmClock with a full-screen intent, window brightness raised step by step, and a proximity sensor or front camera for the wave. iOS: AlarmKit for the alarm; an app can only control brightness while it is in front. Smart lights: send one long transition instead of many steps. Keep the audible alarm independent of screen, network and sensor.",
+      "tasks": [
+        "Set the alarm to 06:45 with a 20-minute sunrise",
+        "Wave to snooze when it rings, and say when it will ring next",
+        "Brush past the display before it rings and check that nothing changed",
+        "Turn it off, realise you did so by mistake, and bring it back"
+      ],
+      "related": [
+        "vanishing-disc-timer",
+        "thermostat-ring-dial",
+        "hold-count-timer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a 7-inch display on a bedside table; the owner is called Tomasz only in one line, 'Morning, Tomasz'. Screen 800x480. Night state: near black, time in very dim warm grey at about 200 px, and below it one small line 'Alarm 06:45, light from 06:25'. It still has to pass contrast rules, so give the time enough luminance in the demo and put the difference into the background. Sunrise: do not simply raise brightness. Move through a hand-picked ramp interpolated in OKLCH: near black, deep ember at the bottom edge only, rust and rose spreading up, amber, pale straw, then soft daylight. The light grows from the bottom as a wide radial glow and the time changes from light-on-dark to dark-on-light; swap the text colour at the point where both have equal contrast, over a short cross-fade, so it is never unreadable. Brightness should follow a curve that looks even (roughly a power of 2.2), otherwise it all happens at the start. Demo clock: 20 minutes of sunrise takes about 20 s; Skip ahead jumps to 30 s of demo time before the light. In the last three minutes there is a pre-alarm, represented by small bird marks along the horizon plus quiet synthesised chirps if sound is on. Ringing: full daylight, time large, a slow breathing pulse at 0.8 Hz, a soft chime that climbs in volume over 15 s, and two areas: a very large lower area 'Wave or tap to snooze, 9 min' and a smaller Stop at the top corner. Wave detection: without a button pressed, pointer moves 40% of the width or more within 500 ms, mostly horizontal; or a touch swipe with the same thresholds. Two passes back and forth count as one wave: ignore further waves for 1.5 s. It works only while ringing; in every other state a wave merely lifts the clock's visibility for 3 s and changes nothing. Response within 100 ms: the light follows the hand off the edge as if swept away, the chime stops at once, then the glow sinks to ember, and a big line says 'Snoozed. Back at 06:54.' for 4 s before shrinking to a small moon with the new time. During snooze the light climbs again, faster, reaching full at the new time. Count snoozes with small marks; after the third say plainly 'Third snooze. 27 minutes gone.' and nothing more judgemental. Stop needs a hold of 700 ms with a filling outline. A short tap on Stop shows 'Hold to turn off' and does not snooze. After stopping there is an Undo for 10 s that restores the ringing alarm. Silence-after: with no response for the demo equivalent of 10 minutes, quiet down but keep the light and leave a clear message 'Rang until 06:55. No answer.' Setting: tap the time to open a simple two-column stepper, with a row for sunrise length in fives from 5 to 30 or Off, and show the start of the light changing as you alter it. Edge cases: alarm set closer than the sunrise length starts partway up the ramp, not from black; alarm across midnight says tomorrow. Keyboard: Space snoozes only when ringing, Stop is a real button with hold on Enter and a non-hold alternative for switch users (activate, then confirm). Live region announces ringing, snoozed until, and off. Reduced motion: colour changes in slow steps, no pulse. Never flash. Preview: compress the full story into 9 s: dark, dawn, ring, hand shape sweeps across, light sinks."
+    },
+    {
+      "id": "tap-cycle-reading-footer",
+      "name": "Tap-Cycle Reading Footer",
+      "origin": "sourced",
+      "summary": "Tap the corner of an e-book page to swap 'where am I' for 'how long is left', timed by your own reading speed.",
+      "description": "One small line at the foot of the page answers a different question each time you tap it: minutes left in the chapter, time left in the book, page number, or nothing at all. The last answer you chose stays put. The estimate comes from how quickly you have been turning pages, so it settles as you read, and a thin bar with chapter ticks shows the same thing without numbers.",
+      "formFactors": [
+        "eink",
+        "tablet",
+        "phone"
+      ],
+      "category": "data-display",
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "paper",
+        "editorial",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard",
+        "swipe",
+        "long-press"
+      ],
+      "aka": [
+        "time left in chapter",
+        "reading progress bar",
+        "e-reader status bar",
+        "pages left in chapter",
+        "book progress",
+        "reading time estimate",
+        "Kindle progress"
+      ],
+      "tags": [
+        "glanceable",
+        "personal-pace",
+        "chapter-ticks",
+        "no-chrome",
+        "partial-refresh",
+        "sticky-choice"
+      ],
+      "sources": [
+        {
+          "title": "How to Move through a Book on Your Kindle Paperwhite",
+          "url": "https://www.dummies.com/article/technology/electronics/tablets-e-readers/kindles/how-to-move-through-a-book-on-your-kindle-paperwhite-157130/",
+          "product": "Kindle Paperwhite",
+          "publisher": "Dummies",
+          "howUsed": "At the foot of the page a location number sits beside the percentage read. Tapping the number steps through minutes left in the chapter, hours and minutes left in the book, and location. Whatever is showing last becomes the default. The same choice is available from a Reading Progress menu.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Progress Status Bars: Main (bottom) and Alternative (Top)",
+          "url": "https://github.com/koreader/koreader/wiki/Progress-Status-Bars:-Main-(bottom)-and-Alternative-(Top)",
+          "product": "KOReader",
+          "publisher": "KOReader",
+          "howUsed": "Tapping the bottom bar cycles through its items and finally hides it, and another tap brings it back; a lock option turns this off. Swiping along the bar jumps between chapters, and holding it opens a skim dialog. Chapter marks can be drawn on the bar. The page also explains that pages left can count the page you are on or only the turns remaining.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "readerfooter.lua",
+          "url": "https://raw.githubusercontent.com/koreader/koreader/master/frontend/apps/reader/modules/readerfooter.lua",
+          "product": "KOReader",
+          "publisher": "KOReader",
+          "howUsed": "Source of the footer. A tap advances to the next enabled item, skipping disabled ones, and saves the choice. Chapter and book time are the pages left turned into time by the reading statistics, with 'N/A' where there are none.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "What 'Loc' stands for on Kindle",
+          "url": "https://www.slashgear.com/1648033/what-loc-on-kindle-stand-for/",
+          "product": "Kindle",
+          "publisher": "SlashGear",
+          "howUsed": "Explains that readers are puzzled by the location number, lists page, chapter time and book time as the alternatives, and shows that progress can be switched off altogether for people who would rather not know.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The book is a short original text with a made-up total length, and reading speed is measured from real page turns in the demo but sped up. Pace uses a median of recent pages; the pages we read do not say how Kindle works it out. The refresh flash is simulated. Showing 'learning your pace' in place of a guess is our wording.",
+      "whenToUse": [
+        "Long reading where people decide whether to carry on to the end of a section",
+        "Low-refresh screens with no room for a permanent toolbar",
+        "Any single status slot where people differ on which number matters"
+      ],
+      "whenNotToUse": [
+        "Reference books and textbooks, where page turns say little about reading time",
+        "Several values that must be compared at the same time",
+        "Hidden tap targets as the only route: also put the choice in a menu"
+      ],
+      "controls": [
+        {
+          "input": "Tap the footer text, or T",
+          "does": "Next kind of progress, ending in hidden"
+        },
+        {
+          "input": "Tap the right or left side of the page, or Right / Left",
+          "does": "Turn the page"
+        },
+        {
+          "input": "Swipe along the bar, or Shift+Left / Right",
+          "does": "Previous or next chapter"
+        },
+        {
+          "input": "Hold the footer, or M",
+          "does": "List all the options"
+        }
+      ],
+      "simulates": "E-paper refresh is imitated: the footer updates in place, and a full-page flash comes every sixth turn. Hardware page keys = Left and Right.",
+      "portingNotes": "Kindle and Kobo supply this. KOReader: ReaderFooter with the statistics plugin. EPUB apps: Readium locators give position in chapter; keep time per screenful normalised by word count so that font changes do not spoil the estimate. On e-paper drive the footer strip with a fast partial update and leave the body alone. Announce changes only when asked.",
+      "tasks": [
+        "Find out whether you can finish this chapter in ten minutes",
+        "Hide the footer, read two pages, then bring it back",
+        "Leave the book on one page for a long while, then check that the estimate is still sensible",
+        "Jump to the next chapter by accident and get back to your page"
+      ],
+      "related": [
+        "eink-page-flip-pin",
+        "half-page-score-turn"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a 600x800 e-paper reader showing an original short novel, 'The Lamplighter's Ledger', 212 pages, 9 chapters of uneven length, open at page 87 in chapter 4. Write perhaps eight pages of real, pleasant prose and reuse them; never lorem ipsum. Greyscale by nature, using theme tokens for ink and paper. The page is the interface: book text, a running head that is just the chapter title, and at the bottom a hairline bar with chapter ticks and one line of small text (at least 14 px, 44 px high touch area over the full width of the left half). Right side always shows the percentage. Order on tap: '11 min left in chapter', '2 h 40 min left in book', 'Page 87 of 212', '6 pages left in chapter', then hidden, then round again. The text swaps with no slide or fade: e-paper redraws the strip, so imitate it with a one-frame inversion of that strip only, about 90 ms. Say nothing extra; there is no toast. The choice is stored in memory for the session and survives page turns. Hidden state: text and bar both disappear, leaving clean paper, but the tap area remains; the first time only, hiding shows 'Tap here to bring it back' until the next page turn. Pace model: keep seconds per 100 words for the last 12 pages; discard any page under 3 s (skimming) or over 4 times the median (put down). Use the median, seed the demo with plausible past data, and scale time so that one real second counts as ten. Rounding matters for trust: under 1 min show 'Less than a minute', up to 20 min whole minutes, up to an hour nearest 5, above that nearest 10. Hysteresis: a displayed number should not go up by 1 and back by 1 between turns; change it only if the new estimate differs by more than one rounding step or the page count moves it. After fewer than four measured pages show 'Learning your pace' in place of a made-up number. On the last page of a chapter say 'Last page of chapter'. Chapter ticks: heavier tick for the current chapter's ends, and the span between them slightly thicker, so that the bar answers 'how far to the next break' without numbers. Swipe along the bar jumps by chapter and leaves a small 'Back to 87' in the footer for the next three turns; that is the recovery path. Swipe threshold 60 px mostly horizontal; anything less is a tap. Hold for 500 ms opens a small paper-style list with radio choices, the current values shown live beside each, so all numbers can be compared here. Page turns: the tap zones are right 70% forward and left 30% back, excluding the footer; body swaps instantly, and every sixth turn has a full black-white flash of 250 ms (skip with reduced motion). Edge cases: end of book, first page, font size change from the hold list (page numbers change, time estimate should not). Accessibility: footer is a button whose name includes the current text and 'change progress display'; the bar is an image with a text alternative; do not announce every page. Preview: tap through the four values at a calm pace, turn a page, minutes drop by one."
+    },
+    {
+      "id": "reply-beside-message",
+      "name": "Reply Beside the Message",
+      "origin": "sourced",
+      "summary": "Write a reply on one half of a foldable while the message stays on the other, and drag facts and files across the fold.",
+      "description": "On a book-style foldable, Reply does not cover the message you are answering. The original stays on one side of the crease and the draft opens on the other, so checking a date is a glance. Anything on the reading side, such as a sentence, a file or an address, can be lifted and dropped into the draft. Holding the Reply button lets you pick which side the draft takes.",
+      "formFactors": [
+        "foldable",
+        "tablet"
+      ],
+      "category": "communication",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "material",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "long-press",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "dual screen compose",
+        "side by side reply",
+        "split view email",
+        "list detail foldable",
+        "two pane compose",
+        "drag attachment across screens",
+        "companion pane"
+      ],
+      "tags": [
+        "hinge-aware",
+        "two-pane",
+        "drag-across",
+        "keep-context",
+        "no-modal",
+        "draft-safety"
+      ],
+      "sources": [
+        {
+          "title": "Multitasking on Microsoft's Surface Duo",
+          "url": "https://www.nngroup.com/articles/surface-duo/",
+          "product": "Outlook and Gmail on Surface Duo",
+          "publisher": "Nielsen Norman Group",
+          "howUsed": "Reports that Gmail always opens a new message on the second screen, while a long press on Outlook's Compose button lets people choose the same screen or the other one. Writing with an existing message in view is named as a benefit. It also records the faults: panes that silently become separate windows, a Back button that closes the draft pane, and drag and drop that works only between certain apps, so people cannot predict it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Get started with Outlook on dual screens",
+          "url": "https://techcommunity.microsoft.com/blog/outlook/get-started-with-outlook-on-dual-screens/1636484",
+          "product": "Outlook on Surface Duo",
+          "publisher": "Microsoft",
+          "howUsed": "Shows the message list on one screen with the conversation on the other. While a message is being written on one screen, a file can be dragged in from the other as a link or an attachment, and selected text or links can be dragged into the draft.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Making Microsoft Outlook shine on Microsoft Surface Duo",
+          "url": "https://devblogs.microsoft.com/surface-duo/outlook-dual-screen/",
+          "product": "Outlook on Surface Duo",
+          "publisher": "Microsoft",
+          "howUsed": "Explains the layout work: the usual adjustable split was fixed at equal halves, and the divider was widened to a blank strip matching the hinge, so that nothing falls in it. The same list and item views rearrange when the app goes from one screen to two.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Large-screen design patterns",
+          "url": "https://devblogs.microsoft.com/surface-duo/large-screen-design-patterns/",
+          "product": "Surface Duo and Android design guidance",
+          "publisher": "Microsoft",
+          "howUsed": "Matches the dual-screen patterns to Android's list-detail and supporting-pane layouts, and advises keeping controls and focal content out of the hinge area.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Everything is in one app, so any text or file can be dragged, with no hidden rule about which app allows it. Closing the device is a button. Folding the draft down to a tab on the edge, and quoting a dropped sentence with a link back to its place, are our additions; the sources describe plain text and file drops.",
+      "whenToUse": [
+        "Replies that must quote facts, dates or figures from the original",
+        "Book-style foldables and tablets with at least two 340 px columns",
+        "Forms that are filled in from a reference document"
+      ],
+      "whenNotToUse": [
+        "Quick one-line replies on the outer screen, where an inline field is enough",
+        "Flip-style phones and narrow windows with no room for two useful panes",
+        "When the reading side holds nothing the writer needs, since half the screen is wasted"
+      ],
+      "controls": [
+        {
+          "input": "Tap Reply",
+          "does": "Open the draft on the other half"
+        },
+        {
+          "input": "Hold Reply",
+          "does": "Choose left half, right half or full"
+        },
+        {
+          "input": "Drag a sentence, file or detail across the fold",
+          "does": "Quote or attach it"
+        },
+        {
+          "input": "Tab to an item, then Enter",
+          "does": "Add it to the draft without dragging"
+        },
+        {
+          "input": "Fold / Unfold button",
+          "does": "Go to one screen and back"
+        },
+        {
+          "input": "Escape",
+          "does": "Cancel a drag, or tuck the draft away"
+        }
+      ],
+      "simulates": "The hinge is a 24 px strip down the middle in which nothing is placed. A Fold control stands in for closing the device. Long press = 450 ms hold.",
+      "portingNotes": "Android: Jetpack WindowManager FoldingFeature for the crease, and the Compose Material 3 adaptive SupportingPaneScaffold or ListDetailPaneScaffold. dragAndDropSource and dragAndDropTarget for content. Keep the draft in a ViewModel with saved state, because folding recreates the activity. iPad: UISplitViewController and drag interactions. Web: the viewport-segment media features where supported.",
+      "tasks": [
+        "Reply to the message, quoting its delivery time without retyping it",
+        "Attach the site plan from the message to your reply",
+        "Drop something on the crease or outside the draft and see where it goes",
+        "Fold the device halfway through a sentence, unfold it, and carry on typing"
+      ],
+      "related": [
+        "hinge-flex-trackpad",
+        "drag-to-place-add-button",
+        "detent-place-sheet"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a small stage-hire firm, fictional 'Pell & Row'. Message from Oksana Reid: 'Saturday load-in', four short paragraphs with facts worth quoting: the van arrives at 07:40, gate code is on the plan, 14 flight cases, ceiling height 3.1 m, call Bram if late. Two attachments: 'site-plan.pdf' and 'case-list.csv', drawn as simple thumbnails. She asks three questions, so there is a real reason to look back while replying. Viewport 720x800: two panes of 348 px with a 24 px crease zone. Draw the crease as a very soft shadow; no text, button or caret ever sits in it. Reading state: list left, message right. Tap Reply: the message slides from right to left over the crease and the list leaves, then the draft opens at right, total 320 ms. The message must keep its scroll position; that is the point. A narrow back control reads 'Inbox' so that the list is not lost. Hold Reply for 450 ms: a tiny three-part picture of the open device appears under the finger (left half, right half, full); slide to one and let go. Remember the last choice and use it for plain taps. Left-handed writers benefit, so mention it in the hint. Draft: To, subject, body textarea, attachment tray at the bottom above a drawn send bar. Do not draw a full keyboard, but reserve the lower 35% of the draft pane when the body is focused on touch, and make sure that the message pane does not shrink with it. Dragging: each paragraph splits into sentences; press and hold 250 ms (mouse: just drag 6 px) lifts a sentence as a paper slip that follows the finger, with the original left in place at 40%. Over the draft body a caret line shows exactly where it will land, between lines and never inside a word; on the attachment tray files highlight it. Drop a sentence: it becomes a quoted line with a thin bar and a small arrow; tapping the arrow scrolls and briefly marks the source sentence on the other side. Drop a file: a chip in the tray with name and size. While crossing the crease the slip stays fully visible and the nearest valid pane is chosen by the finger's x with 20 px of stickiness, so it does not flicker in the gap. Released over the crease or the reading pane: glide home in 200 ms, no change. Same file twice: the existing chip nudges and says 'Already attached'. After each drop offer Undo inline for 6 s and support Ctrl/Cmd+Z. Attachment mentioned but not attached: if the body contains 'attached' and there is no file, Send asks once, with the option to add the plan. Back and draft safety, the documented failure: the draft pane's own close control is labelled 'Tuck away', not a bare back arrow. Tucking shrinks the draft into a tab on the outer edge with its first words, the list returns, and tapping restores caret and scroll. Fold: go to a single 348 px pane showing the draft with a slim strip on top holding the message's title; pull or tap the strip to peek at the message over the draft, release or tap to return. Unfolding restores both panes, caret and scroll. Sent: draft pane folds up into the thread as the latest message, with a 5 s Undo send. Keyboard: sentences and files are focusable in a list; Enter adds them to the draft at the caret and announces it; F6 swaps panes. Preview: draft already open with one line typed, a slip lifts from the left, crosses the crease, lands as a quote, then a file chip; loop."
+    },
+    {
+      "id": "look-to-speak-search",
+      "name": "Look-to-Speak Search",
+      "origin": "sourced",
+      "summary": "Rest your eyes on the microphone in a search field, say what you want, and never pinch or type a letter.",
+      "description": "In a headset, typing on a floating keyboard is slow, so the search field listens when you look at its microphone. A brief rest of the eyes, not a passing glance, opens a listening layer in the same place, words appear as you say them, and results arrive when you stop. Anywhere else, looking only highlights; the microphone is the one spot where a look acts.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "input",
+      "domains": [
+        "accessibility"
+      ],
+      "styles": [
+        "glass",
+        "minimal"
+      ],
+      "interactions": [
+        "gaze",
+        "voice",
+        "pinch",
+        "hover",
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "look to dictate",
+        "speak to search",
+        "gaze voice search",
+        "eye tracking search",
+        "hands-free search",
+        "visionOS search field",
+        "voice search headset"
+      ],
+      "tags": [
+        "dwell",
+        "hands-free",
+        "multimodal",
+        "midas-touch",
+        "live-transcript",
+        "privacy"
+      ],
+      "sources": [
+        {
+          "title": "Design for spatial input (WWDC23)",
+          "url": "https://developer.apple.com/videos/play/wwdc2023/10073/",
+          "product": "visionOS",
+          "publisher": "Apple",
+          "howUsed": "Presents looking at the microphone in a system search field as a signal of intent: it opens a speech layer, and the search is done with eyes and voice alone. It is grouped with tooltips and tab bars that open on a longer look, and the talk stresses that apps are not told where someone is looking.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Enter text and use Dictation on Apple Vision Pro",
+          "url": "https://support.apple.com/guide/apple-vision-pro/enter-text-and-use-dictation-tana14220eef/visionos",
+          "product": "Apple Vision Pro",
+          "publisher": "Apple",
+          "howUsed": "In some fields, such as those in Safari and Messages, looking at the microphone is enough to begin speaking; elsewhere the microphone is tapped. Spoken edits such as replacing a phrase, deleting, or undoing are supported. The look trigger is called Look to Dictate and can be turned off in Settings.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Search on Apple Vision Pro",
+          "url": "https://support.apple.com/guide/apple-vision-pro/search-tan4a2dad188/visionos",
+          "product": "Apple Vision Pro",
+          "publisher": "Apple",
+          "howUsed": "System search opens from Control Center. A query can be typed, or spoken after looking at the microphone in the field or tapping the one on the keyboard, and it covers apps, app content, images and the web.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Eyes",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/eyes.md",
+          "product": "visionOS",
+          "publisher": "Apple",
+          "howUsed": "Design guidance for gaze: things highlight when looked at, items need about 16 points of margin because eyes make small involuntary jumps, and motion near the point of interest pulls the eyes away, so revealed content has to be placed with care.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The pointer stands in for the eyes and a set of phrases or the gallery's voice control stands in for speech; no microphone is opened. The dwell time and its filling ring are ours, because the Apple pages cited do not state the timing. The searchable content is a fictional photo and notes library.",
+      "whenToUse": [
+        "Headsets and glasses, where text entry is the slowest thing people do",
+        "Short, forgiving input such as search or a filter",
+        "People who cannot pinch or hold their arms up, with an adjustable dwell time"
+      ],
+      "whenNotToUse": [
+        "Destructive or costly actions, since a look is easily misread",
+        "Quiet or public places as the only route: keep the keyboard one pinch away",
+        "Codes, passwords and unusual names, which speech handles badly",
+        "Many look-triggered targets on one screen, which makes looking around feel unsafe"
+      ],
+      "controls": [
+        {
+          "input": "Rest the pointer on the microphone for half a second",
+          "does": "Start listening"
+        },
+        {
+          "input": "Voice control, or a phrase chip",
+          "does": "Say the search"
+        },
+        {
+          "input": "Look away from the field",
+          "does": "Stop listening, after a short grace period"
+        },
+        {
+          "input": "Click the field and type, or press /",
+          "does": "Use the keyboard instead"
+        },
+        {
+          "input": "Click a result, or Up / Down and Enter",
+          "does": "Open it"
+        },
+        {
+          "input": "Escape",
+          "does": "Stop, then clear"
+        }
+      ],
+      "simulates": "Gaze = pointer position, pinch = click, speech = hf voice events or the phrase chips. Keyboard: focus the microphone and press Enter.",
+      "portingNotes": "visionOS: a standard searchable field or UISearchBar provides it; custom views get only the hover effect and never the gaze position, so do not try to rebuild the trigger. Quest and Android XR: eye or head ray with your own dwell timer, plus the platform speech service. Offer an off switch and an adjustable dwell. Use hover-only visual feedback that the app cannot read.",
+      "tasks": [
+        "Find the photos from the lighthouse walk using only eyes and voice",
+        "Sweep your eyes across the microphone on the way to something else without starting it",
+        "Fix a misheard word without starting the search again",
+        "Look away in the middle of a phrase, then come back and finish it"
+      ],
+      "related": [
+        "gaze-expand-tab-rail",
+        "voice-barge-in-live",
+        "voice-attention-ring",
+        "thumb-microgesture-dpad"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Drift', a fictional personal library of photos, notes and places, as one floating glass window in a dim room drawn with CSS: a soft window light, a plant shape, a floor line. Content: 24 items drawn as small SVG scenes with titles and tags, for example 'Lighthouse walk', 'Bread, second try', 'Grey heron', 'Night ferry'. Search field centred near the top, 520x60, microphone at its left with a 60 px target and 16 px or more clear space on every side. Gaze: the pointer draws no cursor; the looked-at item brightens gently with a slight lift, about 120 ms in and 200 ms out. The highlight applies everywhere but only the microphone has a dwell. Dwell design is the study piece. 0 to 150 ms: ordinary highlight only, so that a pass-by shows nothing alarming. 150 to 550 ms: a thin ring closes around the glyph. At 550 ms it opens. Leaving before that empties the ring in 150 ms. If the pointer is moving faster than about 600 px a second across the target, do not begin the timer. After a cancel or finished search require the eyes to leave the glyph before it can arm again, or it will restart at once under a resting gaze. Listening layer: the field itself deepens and grows about 8% in place; do not pop anything up beside it, since movement at the edge pulls the eyes off the target. The glyph becomes a level meter, the placeholder becomes 'Say what to find'. Once open, the area that counts as 'still looking' is the whole field plus 40 px. Looking elsewhere does not stop it at once: a 1.5 s grace with the layer fading, and coming back restores it with the words intact. If someone is in the middle of speaking, a glance away never cuts them off. Words: play a phrase word by word at a natural pace, each word light until settled, then solid; results filter live beneath but dim, and they settle after 900 ms of silence, which is also when the search is submitted. Provide phrase chips in a small tray at the bottom edge, outside the window and labelled as a stand-in for speech: 'lighthouse walk', 'photos with birds', 'notes about bread', and one that is misheard: 'night fairy' for 'night ferry'. Correction: looking at a doubtful word (dotted underline) for the dwell time, or clicking it, offers two alternatives plus say again; support the spoken form 'change fairy to ferry' as a chip that appears when relevant. No speech for 4 s: 'Did not catch anything', field returns to rest, nothing cleared. No match: say what was heard in quotes and suggest one near term. Type route: clicking the field shows a plain text caret with real typing, and the microphone is still there. Settings: a small switch 'Look to speak' plus dwell 400, 550, 800, 1200 ms; when off, the microphone needs a click. A privacy line belongs there: 'Listening starts only here and shows when it is on'. On state must be unmistakable: the glyph is filled, the field edge glows, and the live region says listening. Reduced motion: replace the ring by three steps, no growth. Keyboard: / focuses the field, Enter on the microphone toggles listening, arrows go through results. Preview: a soft gaze dot drifts in, passes over the microphone without triggering, returns, rests, ring closes, words appear, grid settles to three results; loop."
+    }
+  ]
+}

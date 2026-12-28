@@ -1,0 +1,120 @@
+{
+  "id": "ripening-question-tray",
+  "name": "Ripening Question Tray",
+  "origin": "original",
+  "summary": "See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change.",
+  "description": "The agent never stops to ask; it writes down its guess and carries on. Each open question sits in a tray and grows as pages are written on top of that guess, with one block per page and the minutes a change of mind would now take. You answer when it suits you: keep the guess with one key, or pick another answer, see what would be redone, and confirm. Only the irreversible step, sending to the printer, makes the agent wait.",
+  "formFactors": [
+    "desktop"
+  ],
+  "category": "ai-agent",
+  "domains": [
+    "productivity",
+    "travel"
+  ],
+  "styles": [
+    "minimal",
+    "editorial"
+  ],
+  "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "glance"
+  ],
+  "aka": [
+    "non-blocking questions",
+    "agent assumptions list",
+    "async clarification",
+    "assumption tracker",
+    "human in the loop queue",
+    "agent inbox"
+  ],
+  "tags": [
+    "interruption-cost",
+    "assumptions",
+    "batching",
+    "calm",
+    "async",
+    "rework-preview"
+  ],
+  "sources": [
+    {
+      "title": "Cursor 2.4: Clarification questions from the agent",
+      "url": "https://forum.cursor.com/t/cursor-2-4-clarification-questions-from-the-agent/149406",
+      "product": "Cursor",
+      "publisher": "Cursor community forum",
+      "howUsed": "Agents can ask clarifying questions without blocking: they keep reading files, editing and running commands, then fold in the answer when it arrives. Commenters discuss how to add extra detail to an answer without seeming to start a new request.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "inspiration": "Moment: you hand an agent a two-hour job and either get pinged nine times or come back to find it guessed wrong in minute four. Non-blocking questions already exist in coding agents, which is the closest prior art and solves half of it. The unsolved half is attention: which question deserves you now? Hypothesis: the true urgency of a question is the cost of changing the answer later, so show that cost growing and let people pick their moment. Borrows from fruit ripening on a windowsill and from build dependency graphs. How it could fail: the agent must know what depends on what, and a wrong estimate will mislead; and a calm tray can be ignored until rework is huge. Hence one plain-text notice when the rework passes a limit the user has set.",
+  "whenToUse": [
+    "Long agent runs with several independent judgement calls",
+    "When most guesses will be right and rework is possible",
+    "When the user is doing something else meanwhile"
+  ],
+  "whenNotToUse": [
+    "Short tasks where asking first is quicker",
+    "Irreversible or costly actions, which need real approval",
+    "When the agent cannot trace what depends on a guess"
+  ],
+  "a11y": "The tray is a list; each item is a button that speaks the question, the current guess, the pages resting on it and the minutes to redo. Options are toggle buttons, and choosing one announces what would be redone before anything changes. Everything works from the keyboard without focusing the tray first. Growth is not announced; crossing the limit is, once per question. The list is not reordered while the pointer or focus is inside it; a Sort by cost button appears instead. The limit notice and the printer request have places of their own, so nothing moves under the pointer when they appear. With reduced motion pages and items change at once. Known gaps: single-letter shortcuts cannot be turned off, pages cannot be focused to ask which guesses they rest on, and progress of each page is only visual.",
+  "controls": [
+    {
+      "input": "Up / Down",
+      "does": "Moves between open questions and shows the pages that rest on each"
+    },
+    {
+      "input": "K, or Keep",
+      "does": "Keeps the current guess"
+    },
+    {
+      "input": "1 to 3, or tap an option",
+      "does": "Previews another answer: how many pages would be redone"
+    },
+    {
+      "input": "Enter, or Change",
+      "does": "Confirms the previewed answer. Escape drops it"
+    },
+    {
+      "input": "Hover or focus a question",
+      "does": "Raises the pages resting on it and fades the others"
+    },
+    {
+      "input": "Shift+K, or Keep all",
+      "does": "Keeps every remaining guess"
+    },
+    {
+      "input": "Z, or Undo last",
+      "does": "Takes back the last answer. Versions already written are restored, not redone"
+    },
+    {
+      "input": "Minus / plus at the bottom",
+      "does": "Sets the rework limit, in minutes, that triggers a notice"
+    },
+    {
+      "input": "Sort by cost",
+      "does": "Appears when the order has changed while you are in the tray, and applies it"
+    },
+    {
+      "input": "Send to printer / Not yet",
+      "does": "The one step the agent cannot take alone. After Not yet the request stays at the bottom until you send it"
+    }
+  ],
+  "portingNotes": "Needs an agent protocol that records an assumption id on each piece of output, then a graph walk for the resting count. Web: FLIP animation on a list; native: NSCollectionView or LazyVStack with matchedGeometryEffect. Send the limit notice through the system notification centre.",
+  "tasks": [
+    "Decide which question is most worth answering now and say why",
+    "Change the units and check what will be redone",
+    "Accept all the other guesses in one go",
+    "Undo your last answer"
+  ],
+  "related": [
+    "plan-approval-prompt",
+    "agent-filmstrip-scrubber",
+    "ask-or-guess-line"
+  ],
+  "created": "2026-12-28",
+  "simulates": "The agent's work is scripted and sped up: a page that counts as 45 seconds of work takes 2.5 seconds."
+}

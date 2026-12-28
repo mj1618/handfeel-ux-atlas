@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask-or-Guess Line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .agl {
+    position: relative; display: flex; flex-direction: column; height: 100%; max-width: 640px; margin: 0 auto; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .agl [hidden] { display: none !important; }
+  .agl button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+  .agl button:focus-visible { outline-offset: -2px; border-radius: 10px; }
+  .agl ul { list-style: none; margin: 0; padding: 0; }
+  .agl-vh { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+  .agl-head { flex: none; padding: 26px 24px 12px; }
+  .agl-head h1 { margin: 0; font: 600 29px/34px var(--font-display); letter-spacing: -.01em; outline: none; }
+  .agl-head p { margin: 2px 0 0; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+
+  /* ---- the list and its line ---- */
+  .agl-plan { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .agl-board { position: relative; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+  .agl-below { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: var(--surface-2); transform-origin: top; }
+  .agl-row { position: absolute; left: 0; right: 0; top: 0; padding: 0 16px 0 20px; will-change: transform; }
+  .agl-in { height: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) 96px; gap: 10px; align-items: center; transform-origin: 50% 50%; }
+  .agl-cost { display: grid; justify-items: start; gap: 5px; }
+  .agl-marks { display: flex; flex-direction: column-reverse; gap: 3px; height: 25px; }
+  .agl-marks i { width: 22px; height: 4px; border-radius: 1px; background: var(--accent-2); }
+  .agl-cost small { font-size: 12px; line-height: 14px; color: var(--text-muted); }
+  .agl .agl-body { display: block; height: 100%; min-width: 0; margin-left: -8px; padding-left: 8px; }
+  .agl-body b, .agl-body span { display: block; }
+  .agl-body b { font-size: 16px; line-height: 20px; font-weight: 600; }
+  .agl-body span { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .agl-row.is-guess .agl-body b { font-size: 13px; line-height: 17px; font-weight: 400; color: var(--text-muted); }
+  .agl-row.is-guess .agl-body span {
+    display: inline-block; margin-top: 1px; font: italic 400 17px/23px var(--font-display); color: var(--text);
+    text-decoration: underline dashed 1px color-mix(in srgb, var(--text) 45%, transparent); text-underline-offset: 4px;
+  }
+  .agl-row.is-guess .agl-marks i { background: none; border: 1px solid var(--text-muted); }
+
+  .agl .agl-sw { position: relative; display: grid; grid-template-columns: 42px 54px; align-items: center; justify-items: center; width: 96px; height: 48px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .agl-sw i.agl-track { position: absolute; inset: 7px 0; border-radius: 17px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .agl-sw i.agl-thumb { position: absolute; left: 3px; top: 10px; width: 40px; height: 28px; border-radius: 14px; background: var(--accent); transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out), background var(--dur-2); }
+  .agl-sw span { position: relative; z-index: 1; }
+  .agl-sw[aria-checked=true] span:first-of-type { color: var(--on-accent); }
+  .agl-sw[aria-checked=false] .agl-thumb { width: 52px; transform: translateX(38px); background: var(--text); }
+  .agl-sw[aria-checked=false] span:last-of-type { color: var(--bg); }
+  .agl-pin { position: absolute; z-index: 2; right: -5px; top: -2px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); display: grid; place-items: center; }
+
+  .agl-lock .agl-in { grid-template-columns: 52px minmax(0, 1fr) auto; font-size: 15px; }
+  .agl-lock b { font-weight: 600; }
+  .agl-lock span { font-size: 13px; color: var(--text-muted); }
+
+  .agl-pick { height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 44px; grid-template-rows: 18px 46px; gap: 2px 6px; align-content: center; }
+  .agl-pick p { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .agl .agl-chip { min-height: 46px; padding: 2px 8px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 14px; line-height: 17px; font-weight: 600; text-align: center; color: var(--text); }
+  .agl .agl-chip.is-guess { font-style: italic; font-weight: 500; }
+  .agl .agl-chip:active { background: var(--accent); color: var(--on-accent); }
+  .agl .agl-x { width: 44px; height: 46px; display: grid; place-items: center; color: var(--text-muted); }
+
+  .agl-line { position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: 52px; display: grid; place-items: center; cursor: grab; touch-action: none; will-change: transform; }
+  .agl-line:focus-visible { outline: none; }
+  .agl-line::before { content: ""; position: absolute; left: 0; right: 0; top: 24px; height: 4px; background: var(--accent); }
+  .agl-grab {
+    position: relative; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 20px 0 16px; border-radius: 22px;
+    background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums;
+    transition: box-shadow var(--dur-2), scale var(--dur-2) var(--ease-out);
+  }
+  .agl-line:focus-visible .agl-grab { outline: 3px solid var(--text); outline-offset: 3px; }
+  .agl-line.is-held { cursor: grabbing; }
+  .agl-line.is-held .agl-grab { scale: 1.05; box-shadow: var(--shadow); }
+
+  .agl .agl-set { position: absolute; left: 0; right: 0; top: 0; height: 44px; padding: 0 16px 0 20px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; will-change: transform; }
+  .agl-set b { font-weight: 600; }
+  .agl .agl-text { min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--accent); text-align: right; }
+
+  .agl-foot { flex: none; padding: 12px 24px 24px; background: var(--bg); border-top: 1px solid var(--border); position: relative; z-index: 4; }
+  .agl-foot p { margin: 0 0 12px; min-height: 42px; font-size: 15px; line-height: 21px; }
+  .agl-foot p span { display: block; color: var(--text-muted); }
+  .agl .agl-go { width: 100%; height: 52px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 650; text-align: center; transition: scale var(--dur-1); }
+  .agl .agl-go:active { scale: .98; }
+
+  /* ---- the errand running ---- */
+  .agl-run { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .agl-meter { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px 0 24px; border-block: 1px solid var(--border); font-size: 14px; }
+  .agl-pips { display: flex; align-items: center; gap: 5px; }
+  .agl-pips i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transition: background var(--dur-2), box-shadow var(--dur-2); }
+  .agl-pips i.is-spent { background: none; box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+  .agl-pips span { margin-left: 6px; }
+  .agl-log { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 8px 0 20px; }
+  .agl-log h2 { margin: 14px 24px 2px; font-size: 14px; font-weight: 650; }
+  .agl-entry { position: relative; padding: 8px 16px 8px 58px; }
+  .agl-entry::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .agl-entry:first-child::before { top: 18px; } .agl-entry:last-child::before { bottom: calc(100% - 18px); }
+  .agl-dot { position: absolute; left: 26px; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  .agl-entry.is-guess .agl-dot { background: var(--bg); box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .agl-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 44px; }
+  .agl-top small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .agl-top b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+  .agl-entry.is-guess .agl-top b { font: italic 400 18px/23px var(--font-display); }
+  .agl-entry s { color: var(--text-muted); }
+  .agl-entry .agl-text small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .agl-entry p { margin: 2px 8px 0 0; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .agl-alt { display: flex; gap: 6px; margin: 6px 8px 0 0; }
+  .agl-alt .agl-chip { flex: 1; }
+  .agl-wait { padding: 12px 24px 0 58px; font-size: 14px; color: var(--text-muted); }
+
+  .agl-card { flex: none; position: relative; margin: 0 12px 14px; padding: 16px 14px 12px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow), inset 0 0 0 1px var(--border); overflow: hidden; }
+  .agl-card.is-firm { box-shadow: var(--shadow), inset 0 0 0 2px var(--text); }
+  .agl-drain { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--accent); transform-origin: left; }
+  .agl-card small { display: block; padding: 0 4px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .agl-card h2 { margin: 2px 4px 12px; font: 600 21px/26px var(--font-display); }
+  .agl-card div.agl-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .agl-opts .agl-chip { min-height: 50px; background: var(--surface-2); box-shadow: none; font-size: 15px; }
+  .agl-opts .agl-chip.is-you { background: none; box-shadow: none; border: 1.5px dashed var(--text-muted); font-style: italic; }
+
+  @media (min-width: 620px) {
+    .agl { border-inline: 1px solid var(--border); }
+    .agl-head { padding-top: 20px; padding-bottom: 8px; }
+    .agl-plan .agl-foot { display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 20px; padding-block: 12px; }
+    .agl-plan .agl-foot p { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .agl *, .agl *::before, .agl *::after { transition: none !important; } }
+</style>
+
+<main class="agl">
+  <header class="agl-head">
+    <h1 id="agl-title" tabindex="-1">Dad’s 70th lunch</h1>
+    <p id="agl-sub"></p>
+  </header>
+
+  <section class="agl-plan" id="agl-plan" aria-label="What Errand is unsure of">
+    <div class="agl-board" id="agl-board">
+      <div class="agl-below" id="agl-below" aria-hidden="true"></div>
+      <h2 class="agl-vh">Errand will ask you</h2>
+      <ul id="agl-ask"></ul>
+      <div class="agl-line" id="agl-line" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Line between asking and guessing. Guesses allowed">
+        <div class="agl-grab"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l5-5 5 5M2 14l5 5 5-5"/></svg><span id="agl-count"></span></div>
+      </div>
+      <h2 class="agl-vh">Errand will guess</h2>
+      <ul id="agl-guess"></ul>
+      <ul id="agl-settled" aria-label="Settled by you"></ul>
+    </div>
+    <footer class="agl-foot">
+      <p id="agl-expect"></p>
+      <button type="button" class="agl-go" id="agl-go">Start</button>
+    </footer>
+  </section>
+
+  <section class="agl-run" id="agl-run" aria-label="Errand at work" hidden>
+    <div class="agl-meter"><div class="agl-pips" id="agl-pips"></div><button type="button" class="agl-text" id="agl-stop">Stop</button></div>
+    <div class="agl-log" id="agl-log" tabindex="0" role="region" aria-label="What Errand did"></div>
+    <div class="agl-card" id="agl-card" role="group" aria-labelledby="agl-cq" hidden></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('agl-' + id);
+  const board = $('board'), line = $('line');
+  const HANDLE = 52, LOCK = 50, SET = 44, WAIT = 12000;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* What an agent has to hand over for this to work: the doubt, its best guess, what a wrong guess costs,
+     and how long the guess can be taken back. opts[0] is always the guess. Times are minutes since midnight. */
+  const ITEMS = [
+    { id: 'food', topic: 'Food needs', q: 'Any diets or allergies?', cost: 4, word: 'risky', or: 'or someone goes hungry', guess: 'Three vegetarians', opts: ['Three vegetarians', 'Nobody', 'One nut allergy'], did: 'Passed on to the kitchen', until: 9e3, by: 'until Thursday' },
+    { id: 'price', topic: 'Price', q: 'Top price per person?', cost: 4, word: 'costly', or: 'or the bill is a shock', guess: 'About £45 a head', opts: ['£45 a head', '£35 a head', '£60 a head'], did: 'Four places fit', until: 1080, by: 'until 18:00 today' },
+    { id: 'aunt', topic: 'Aunt Rosalind', q: 'Is Aunt Rosalind invited?', cost: 3, word: 'hurtful', or: 'or there is a family row', guess: 'Yes, she’s coming', opts: ['Invited', 'Not invited', 'Ask Dad first'], did: 'Guest list updated', until: 9e3, by: 'until tomorrow' },
+    { id: 'secret', topic: 'Surprise', q: 'Is it a surprise?', cost: 2, word: 'awkward', or: 'or someone tells Dad', guess: 'No, he knows', opts: ['Not a surprise', 'A surprise', 'Dad knows the day'], did: 'Invitations drafted', until: 900, by: 'until 15:00 today' },
+    { id: 'time', topic: 'Time', q: '12:30 or 13:30?', cost: 2, word: 'awkward', or: 'or Gran misses her nap', guess: '13:00, in between', opts: ['13:00', '12:30', '13:30'], did: 'Table held at The Larch Room', until: 690, by: 'until 11:30 today' },
+    { id: 'cake', topic: 'Cake', q: 'Their cake or yours?', cost: 1, word: 'minor', or: 'or there are two cakes', guess: 'Theirs, lemon', opts: ['Their lemon cake', 'We bring one', 'No cake'], did: 'Added to the booking', until: 9e3, by: 'until Friday' },
+    { id: 'park', topic: 'Parking', q: 'Need any parking?', cost: 1, word: 'minor', or: 'or a walk in the rain', guess: 'Two spaces', opts: ['Two spaces', 'None', 'Four spaces'], did: 'Noted on the booking', until: 9e3, by: 'until Saturday' },
+  ].map((it, rank) => ({ ...it, rank, pin: null, open: false, settled: null }));
+  const MENU = { id: 'menu', topic: 'Set menu', q: 'They want a set menu for 14. Fine?', cost: 3, opts: ['Set menu', 'Three choices each', 'Try another place'], did: 'The Larch Room asked for this just now', until: 1080, by: 'until 18:00 today' };
+  // The errand meets its doubts in this order, one every STEP minutes from T0.
+  const ORDER = ['price', 'food', 'time', 'menu', 'aunt', 'secret', 'cake', 'park', 'deposit'], T0 = 580, STEP = 22;
+  const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const lastAsk = (up) => clock((Math.floor((T0 + STEP * Math.max(...up.map((it) => ORDER.indexOf(it.id)))) / 30) + 1) * 30);
+  // Some guesses can no longer be undone by the time the errand is over. Say so before it starts.
+  const checkBy = (down) => { const t = Math.min(...down.map((it) => it.until)); return t < T0 + STEP * (ORDER.length - 1) ? `before ${clock(t)}` : 'at the end'; };
+
+  let cut = 3;             // the line sits after this many of the ranked doubts. Pins are exceptions to it
+  let rowH = 72, held = null, raf = 0, last = 0, lineAt = null, running = false;
+  const byRank = () => ITEMS.filter((it) => it.settled === null);
+  const natural = (it, c = cut) => byRank().indexOf(it) < c;
+  const asks = (it, c = cut) => (it.pin ? it.pin === 'ask' : natural(it, c));
+  const count = (c = cut) => byRank().filter((it) => asks(it, c)).length;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // Pins make several cuts give the same count, so look for the one nearest to where the line is now.
+  function cutFor(n) {
+    let best = cut, d = Infinity;
+    for (let c = 0; c <= byRank().length; c++) { const e = Math.abs(count(c) - n) * 100 + Math.abs(c - cut); if (e < d) { d = e; best = c; } }
+    return best;
+  }
+
+  /* ---- rows ---- */
+  const PIN = '<i class="agl-pin" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 1h4l-.5 3.5L9.5 7h-7l2-2.500zM6 7v4.200" fill="currentColor" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg></i>';
+  const X = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const lock = document.createElement('li');
+  lock.className = 'agl-row agl-lock';
+  lock.style.height = LOCK + 'px';
+  lock.innerHTML = '<div class="agl-in"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="var(--text)" stroke-width="2" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2"/><path d="M6 9V6a4 4 0 018 0v3"/></svg><b>Paying the deposit</b><span>Always asks</span></div>';
+  $('ask').append(lock);
+
+  for (const it of ITEMS) {
+    it.el = document.createElement('li');
+    it.el.className = 'agl-row';
+    it.y = null; it.v = 0;
+  }
+  function face(it) {
+    const ask = asks(it), key = `${ask}|${it.pin}|${it.open}|${it.settled}`;
+    if (it.key === key) return;
+    const flipped = it.key && it.ask !== ask;
+    it.key = key; it.ask = ask;
+    it.el.className = it.settled !== null ? 'agl-set' : `agl-row${ask ? '' : ' is-guess'}`;
+    if (it.settled !== null) {
+      it.el.innerHTML = `<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="var(--good)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l5 5L17 3"/></svg><span>${it.topic}: <b>${it.opts[it.settled]}</b></span><button type="button" class="agl-text" data-do="unsettle" aria-label="Put back ${it.topic}">Put back</button>`;
+      return;
+    }
+    if (it.open) {
+      it.el.innerHTML = `<div class="agl-pick" role="group" aria-label="${it.q}"><p>${it.q}</p>${it.opts.map((o, i) => `<button type="button" class="agl-chip${i ? '' : ' is-guess'}" data-do="settle" data-i="${i}">${o}</button>`).join('')}<button type="button" class="agl-x" data-do="close" aria-label="Close without answering">${X}</button></div>`;
+      return;
+    }
+    it.el.innerHTML = `<div class="agl-in">
+      <div class="agl-cost"><div class="agl-marks" aria-hidden="true">${'<i></i>'.repeat(it.cost)}</div><small aria-label="Cost of a wrong guess: ${it.word}, ${it.cost} of 4">${it.word}</small></div>
+      <button type="button" class="agl-body" data-do="open" aria-label="${it.q} ${ask ? 'Will ask you, ' + it.or + '. Answer it now' : 'Will guess: ' + it.guess + '. Change the guess'}"><b>${it.q}</b><span>${ask ? it.or : it.guess}</span></button>
+      <button type="button" class="agl-sw" role="switch" aria-checked="${ask}" aria-label="Ask me about: ${it.topic}${it.pin ? ', pinned by you' : ''}" data-do="flip"><i class="agl-track"></i><i class="agl-thumb"></i><span>Ask</span><span>Guess</span>${it.pin ? PIN : ''}</button>
+    </div>`;
+    if (flipped && !hf.reducedMotion) it.el.firstChild.animate([{ transform: `perspective(500px) rotateX(${ask ? -62 : 62}deg)`, opacity: .2 }, { transform: 'perspective(500px) rotateX(0)', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  /* ---- layout: springs, because the line may be grabbed again while rows still travel ---- */
+  const slot = (n) => LOCK + n * rowH;
+  function layout(jump) {
+    const live = byRank(), up = live.filter((it) => asks(it)), down = live.filter((it) => !asks(it)), done = ITEMS.filter((it) => it.settled !== null);
+    const had = document.activeElement, own = ITEMS.find((it) => it.el.contains(had)), act = had?.dataset?.do;
+    ITEMS.forEach(face);
+    // Reading order follows the screen. The line itself never moves in the DOM, or it would lose the pointer.
+    const place = (ul, els) => els.forEach((el, i) => { if (ul.children[i] !== el) ul.insertBefore(el, ul.children[i] || null); });
+    place($('ask'), [lock, ...up.map((it) => it.el)]); place($('guess'), down.map((it) => it.el)); place($('settled'), done.map((it) => it.el));
+    if (own && act && document.activeElement !== had) (own.el.querySelector(`[data-do=${act}]`) || own.el.querySelector('button'))?.focus({ preventScroll: true });
+
+    up.forEach((it, i) => { it.to = slot(i); });
+    down.forEach((it, i) => { it.to = slot(up.length + i) + HANDLE; });
+    done.forEach((it, i) => { it.to = slot(live.length) + HANDLE + i * SET; });
+    ITEMS.forEach((it) => { it.el.style.height = (it.settled === null ? rowH : SET) + 'px'; if (jump || it.y === null) { it.y = it.to; it.v = 0; } });
+    line.to = slot(up.length);
+    if (jump || lineAt === null) { lineAt = line.to; line.v = 0; }
+    words(up, down);
+    wake();
+  }
+  function words(up, down) {
+    const a = up.length, g = down.length, pins = up.filter((it) => it.pin).length;
+    $('count').textContent = `Asks ${a}, guesses ${g}`;
+    line.setAttribute('aria-valuemin', byRank().length - count(99));
+    line.setAttribute('aria-valuemax', byRank().length - count(0));
+    line.setAttribute('aria-valuenow', g);
+    line.setAttribute('aria-valuetext', `Asks ${a}, guesses ${g}`);
+    $('sub').textContent = `Errand is unsure about ${plural(byRank().length, 'thing')}`;
+    const why = held?.stuck || (pins ? `${plural(pins, 'question')} pinned by you.` : '');
+    const main = !a && !g ? 'Nothing left to doubt.' : !a ? `No interruptions. Check ${plural(g, 'guess').replace('guesss', 'guesses')} ${checkBy(down)}.` : !g ? `Will ask about everything, ${plural(a, 'interruption')}.` : `Expect ${plural(a, 'interruption')}, most likely before ${lastAsk(up)}.`;
+    const text = `${main} <span>${why || 'Then one for the deposit.'}</span>`;
+    if ($('expect').innerHTML !== text) $('expect').innerHTML = text;
+  }
+  function paint() {
+    for (const it of ITEMS) it.el.style.transform = `translateY(${it.y}px)`;
+    line.style.transform = `translateY(${lineAt}px)`;
+    const top = lineAt + HANDLE / 2, end = slot(byRank().length) + HANDLE;
+    $('below').style.transform = `translateY(${top}px)`;
+    $('below').style.height = Math.max(0, end - top) + 'px';
+  }
+  function frame(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
+    let busy = false;
+    const spring = (at, v, to, k, damp) => { for (let i = 0; i < 4; i++) { v += (k * (to - at) - damp * v) * dt / 4; at += v * dt / 4; } return Math.abs(to - at) < .2 && Math.abs(v) < 4 ? [to, 0] : [at, v]; };
+    for (const it of ITEMS) if (it.y !== it.to || it.v) { [it.y, it.v] = hf.reducedMotion ? [it.to, 0] : spring(it.y, it.v, it.to, 520, 42); busy = true; }
+    if (!held && !drifting && (lineAt !== line.to || line.v)) { [lineAt, line.v] = hf.reducedMotion ? [line.to, 0] : spring(lineAt, line.v || 0, line.to, 480, 27); busy = true; }
+    paint();
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  let drifting = false;
+
+  function measure() {
+    if (running) return;
+    const settled = ITEMS.length - byRank().length;
+    rowH = clamp(Math.floor((board.clientHeight - LOCK - HANDLE - settled * SET - 4) / Math.max(1, byRank().length)), 70, 78);
+    layout(true);
+  }
+
+  /* ---- moving the line ---- */
+  const lineY = (e) => e.clientY - board.getBoundingClientRect().top + board.scrollTop;
+  function follow(y) { // y: where the top of the line wants to be
+    const lo = slot(count(0)), hi = slot(count(99)), inside = clamp(y, lo, hi), past = y - inside;
+    lineAt = inside + Math.sign(past) * 18 * (1 - Math.exp(-Math.abs(past) / 50)); // rubber band past the ends
+    const pinned = byRank().filter((it) => it.pin === (past < 0 ? 'ask' : 'guess'));
+    const stuck = Math.abs(past) > 14 && pinned.length ? `You pinned ${pinned.length === 1 ? pinned[0].topic : pinned.length} to ${past < 0 ? 'Ask' : 'Guess'}.` : '';
+    const next = cutFor(Math.round((inside - LOCK) / rowH));
+    if (held && held.stuck !== stuck) { held.stuck = stuck; if (next === cut) layout(); }
+    if (next !== cut) { cut = next; layout(); if (held?.touch) navigator.vibrate?.(6); }
+    paint();
+  }
+  line.addEventListener('pointerdown', (e) => {
+    if (e.button || held) return;
+    e.preventDefault(); // no focus from a pointer: arrow keys stay with whoever uses the keyboard
+    closeAll();
+    line.setPointerCapture(e.pointerId);
+    held = { id: e.pointerId, off: lineY(e) - lineAt, from: cut, touch: e.pointerType === 'touch', stuck: '' };
+    line.classList.add('is-held'); line.v = 0;
+  });
+  line.addEventListener('pointermove', (e) => { if (e.pointerId === held?.id) follow(lineY(e) - held.off); });
+  const drop = (e) => {
+    if (e.pointerId !== held?.id) return;
+    const { from } = held;
+    held = null;
+    line.classList.remove('is-held');
+    if (e.type === 'pointercancel') cut = from;
+    layout();
+    if (!hf.reducedMotion) line.firstElementChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out', delay: 60 });
+    if (cut !== from) hf.announce(`${$('count').textContent}. ${$('expect').textContent}`);
+  };
+  line.addEventListener('pointerup', drop);
+  line.addEventListener('pointercancel', drop);
+  line.addEventListener('keydown', (e) => {
+    const n = count(), lo = count(0), hi = count(99);
+    const to = { ArrowUp: n - 1, ArrowRight: n - 1, ArrowDown: n + 1, ArrowLeft: n + 1, PageUp: n - 3, PageDown: n + 3, End: lo, Home: hi }[e.key];
+    if (to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    if (held) return;
+    closeAll();
+    const want = clamp(to, lo, hi);
+    if (want === n) { const p = byRank().filter((it) => it.pin === (to < n ? 'ask' : 'guess')); hf.announce(p.length ? `Stops here. ${p.map((it) => it.topic).join(', ')} pinned by you.` : 'End of the list.'); line.v = to < n ? -160 : 160; wake(); return; }
+    cut = cutFor(want); layout();
+    line.scrollIntoView({ block: 'nearest' });
+  });
+
+  /* ---- single rows ---- */
+  function closeAll(but) { let any = false; for (const it of ITEMS) if (it.open && it !== but) { it.open = false; any = true; } if (any) layout(); }
+  // A tap moves or replaces the row under the finger, so the second half of a double tap would hit something else.
+  let tapped = null;
+  function echo(e) {
+    if (!e.detail) return false; // from the keyboard
+    const same = tapped && e.timeStamp - tapped.t < 450 && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 30;
+    if (!same) tapped = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+    return same;
+  }
+  function settle(it, i) {
+    it.wasAbove = natural(it);
+    if (it.wasAbove) cut--; // one doubt fewer above the line
+    it.settled = i; it.open = false; it.pin = null;
+  }
+  $('board').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), it = b && ITEMS.find((i) => i.el.contains(b));
+    if (echo(e)) return;
+    if (!it) return closeAll();
+    const go = b.dataset.do;
+    if (go === 'flip') {
+      closeAll();
+      const want = asks(it) ? 'guess' : 'ask';
+      it.pin = (want === 'ask') === natural(it) ? null : want; // going back to where the line would put it needs no pin
+      layout();
+      hf.announce(`${it.topic} moved to ${want === 'ask' ? 'questions' : 'guesses'}${it.pin ? ' and pinned' : ', pin removed'}. ${$('count').textContent}.`);
+    } else if (go === 'open') {
+      closeAll(it); it.open = true; layout(); it.el.querySelector('.agl-chip').focus({ preventScroll: true });
+    } else if (go === 'close') {
+      it.open = false; layout(); it.el.querySelector('.agl-body').focus({ preventScroll: true });
+    } else if (go === 'settle') {
+      settle(it, +b.dataset.i);
+      layout(); hf.announce(`${it.topic} settled: ${it.opts[it.settled]}. ${$('count').textContent}.`);
+    } else if (go === 'unsettle') {
+      it.settled = null;
+      if (byRank().indexOf(it) < cut + (it.wasAbove ? 1 : 0)) cut++;
+      layout(); hf.announce(`${it.topic} is back in the list as a ${asks(it) ? 'question' : 'guess'}.`);
+    }
+  });
+  board.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const it = ITEMS.find((i) => i.open); if (it) { it.open = false; layout(); it.el.querySelector('.agl-body').focus({ preventScroll: true }); } } });
+
+  /* ==== the errand itself ==== */
+  let run = null;
+
+  function start() {
+    closeAll();
+    const plan = {}; for (const it of ITEMS) plan[it.id] = it.settled !== null ? 'set' : asks(it) ? 'ask' : 'guess';
+    const budget = count();
+    run = { plan, budget, left: budget, asked: 0, step: 0, at: T0, wait: 900, log: [], card: null, done: false };
+    running = atEnd = true;
+    $('plan').hidden = true; $('run').hidden = false; $('card').hidden = true;
+    paintRun(); $('title').focus({ preventScroll: true });
+    hf.announce(`Errand has started. ${$('expect').textContent}`);
+  }
+  function stop() {
+    // What the person already decided is settled. Asking it again would waste the answer.
+    const kept = run.log.filter((l) => ITEMS.includes(l.it) && l.it.settled === null && (l.how === 'you' || l.state === 'changed'));
+    kept.forEach((l) => settle(l.it, l.i));
+    run = null; running = false;
+    $('plan').hidden = false; $('run').hidden = true; $('title').textContent = 'Dad’s 70th lunch';
+    measure(); $('go').focus({ preventScroll: true });
+    hf.announce(`Back at the list. ${kept.length ? `Kept: ${kept.map((l) => `${l.it.topic}, ${l.it.opts[l.i]}`).join('; ')}. ` : ''}${$('count').textContent}.`);
+  }
+  const itemOf = (id) => (id === 'menu' ? MENU : ITEMS.find((it) => it.id === id));
+  function record(it, i, how, note) {
+    run.log.push({ it, i, how, note, state: '' });
+    run.step++; run.at += STEP; run.wait = 1500; run.card = null;
+    paintRun(true);
+  }
+  function next() {
+    const id = ORDER[run.step];
+    if (!id) return finish();
+    if (id === 'deposit') return askCard({ id, topic: 'Deposit', q: 'Pay a £140 deposit now?', opts: ['Pay £140', 'Not yet'] }, 'Always asks. It will wait for you.');
+    const it = itemOf(id);
+    if (id === 'menu') {
+      // The honest failure: a doubt nobody listed. It may take the place of a question that matters less.
+      const ahead = ORDER.slice(run.step + 1).map(itemOf).filter((q) => q && run.plan[q.id] === 'ask');
+      const swap = ahead.filter((q) => !q.pin && q.cost < MENU.cost).pop();
+      if (swap) { run.plan[swap.id] = 'guess'; return askCard(it, `Not on your list. Uses your ${swap.topic.toLowerCase()} question.`, true); }
+      record(it, 0, 'guess', ahead.length ? `Not on your list. Your ${ahead.length > 1 ? `last ${ahead.length} questions are` : 'last question is'} saved for ${ahead.map((q) => q.topic).join(' and ')}.` : 'Not on your list, and you had no questions left.');
+      return hf.announce('Errand met a doubt that was not on your list, and guessed: set menu.');
+    }
+    if (run.plan[id] === 'ask') return askCard(it, '');
+    if (run.plan[id] === 'set') return record(it, it.settled, 'you');
+    record(it, 0, 'guess');
+  }
+  function askCard(it, note) {
+    const free = it.id === 'deposit';
+    if (!free) { run.asked++; run.left--; }
+    // Silence only counts as "go ahead" where a wrong guess is cheap and nobody pinned the question.
+    const firm = free || it.pin === 'ask' || it.cost >= 3;
+    run.card = { it, free, firm, ms: WAIT, note };
+    const c = $('card');
+    c.className = `agl-card${firm ? ' is-firm' : ''}`;
+    c.innerHTML = `${firm ? '' : '<div class="agl-drain" id="agl-drain"></div>'}<small>${free ? note : note || `Question ${run.asked} of ${run.budget}`}</small><h2 id="agl-cq">${it.q}</h2>
+      <div class="agl-opts">${it.opts.map((o, i) => `<button type="button" class="agl-chip" data-a="${i}">${o}</button>`).join('')}${free ? '' : '<button type="button" class="agl-chip is-you" data-a="you">You choose</button>'}</div>${free ? '' : `<small id="agl-left">${it.pin === 'ask' ? 'You pinned this. It will wait for you.' : 'Too costly to guess. It will wait for you.'}</small>`}`;
+    c.hidden = false;
+    if (!hf.reducedMotion) c.animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    countdown(); paintRun(true);
+    hf.announce(`${free ? '' : `Question ${run.asked} of ${run.budget}. `}${it.q}${firm ? ' It will wait for you.' : ''}`);
+  }
+  function countdown() {
+    const c = run.card; if (!c || c.firm) return;
+    $('drain').style.transform = `scaleX(${c.ms / WAIT})`;
+    const text = c.kept ? 'Waiting while you are here.' : `Busy? It will guess “${c.it.opts[0]}” in ${Math.ceil(c.ms / 1000)} s.`;
+    if ($('left').textContent !== text) $('left').textContent = text;
+  }
+  function answer(a, late) {
+    const c = run?.card; if (!c) return;
+    const inside = $('card').contains(document.activeElement);
+    $('card').hidden = true;
+    if (inside) $('log').focus({ preventScroll: true });
+    if (c.free) record({ ...c.it, did: +a ? 'Held until 18:00. Nothing was paid.' : 'Paid to The Larch Room' }, +a, 'you');
+    else if (a === 'you') { record(c.it, 0, 'guess', late ? 'No answer in time, so it guessed.' : 'You let it choose.'); hf.announce(`${late ? 'No answer. ' : ''}Errand guessed: ${c.it.opts[0]}.`); } else { record(c.it, +a, 'you'); hf.announce(`${c.it.topic}: ${c.it.opts[+a]}.`); }
+  }
+  function finish() {
+    run.done = true;
+    paintRun();
+    $('log').scrollTop = 0;
+    const g = run.log.filter((l) => l.how === 'guess').length;
+    hf.announce(`Done. ${plural(run.log.length - g, 'answer')} from you, ${g} guessed. Each guess shows how long you can undo it.`);
+  }
+
+  function entry(l, n) {
+    const { it } = l, guess = l.how === 'guess', gone = run.at > it.until && l.state !== 'open', v = it.opts[l.i];
+    let side = '', alt = '';
+    if (guess && l.state === 'open') alt = `<div class="agl-alt" role="group" aria-label="${it.topic} instead">${it.opts.map((o, i) => (i ? `<button type="button" class="agl-chip" data-n="${n}" data-i="${i}">${o}</button>` : '')).join('')}</div>`;
+    if (guess && gone) side = l.state === 'call' ? '<span class="agl-text" style="padding-top:12px;color:var(--text)">01632 960 118</span>' : `<button type="button" class="agl-text" data-n="${n}" data-i="call">Call to change<small>closed ${clock(it.until)}</small></button>`;
+    else if (guess && l.state) side = `<button type="button" class="agl-text" data-n="${n}" data-i="back">Put it back</button>`;
+    else if (guess) side = `<button type="button" class="agl-text" data-n="${n}" data-i="undo" aria-label="Undo ${it.topic}: ${v}, ${it.by}">Undo<small>${it.by}</small></button>`;
+    const changed = l.state === 'changed';
+    return `<li class="agl-entry${guess && !changed ? ' is-guess' : ''}"><i class="agl-dot" aria-hidden="true"></i><div class="agl-top"><div><small>${it.topic}${changed ? ', changed by you' : guess ? ', guessed' : ''}</small><b>${l.state === 'open' ? `<s>${v}</s>` : v}</b></div>${side}</div><p>${l.state === 'open' ? 'Reversed. Pick one, or leave it open for later.' : changed ? 'Errand passed on the change' : l.note || it.did}</p>${alt}</li>`;
+  }
+  let atEnd = true; // keep following the newest line, unless the reader scrolled up
+  $('log').addEventListener('scroll', () => { const b = $('log'); atEnd = b.scrollHeight - b.scrollTop - b.clientHeight < 60; });
+  new ResizeObserver(() => { if (atEnd && run && !run.done) $('log').scrollTop = 1e6; }).observe($('log'));
+  function paintRun(stick) {
+    const box = $('log'), had = document.activeElement?.dataset, was = box.scrollTop;
+    const val = (id) => { const l = run.log.find((x) => x.it.id === id); return l && l.it.opts[l.i]; };
+    const guests = val('aunt') === 'Not invited' ? 13 : 14;
+    if (run.done) {
+      const other = val('menu') === 'Try another place', open = run.log.filter((l) => l.state === 'open');
+      $('title').textContent = other || open.length ? 'Nearly booked' : val('deposit') === 'Not yet' ? 'Table is held' : 'Lunch is booked';
+      $('sub').textContent = `Sunday 9 May, ${open.some((l) => l.it.id === 'time') ? 'time open' : val('time')}, ${plural(guests, 'person').replace('persons', 'people')}, ${other ? 'still looking for a place' : 'The Larch Room'}`;
+      const group = (title, how) => { const ls = run.log.map((l, n) => [l, n]).filter(([l]) => l.how === how); return `<h2>${title} ${ls.length}</h2><ul>${ls.map(([l, n]) => entry(l, n)).join('')}</ul>`; };
+      box.innerHTML = (run.log.some((l) => l.how === 'guess') ? group('It guessed', 'guess') : '') + group('You decided', 'you');
+    } else {
+      $('title').textContent = 'Errand is on it';
+      $('sub').textContent = `Dad’s 70th lunch, ${clock(run.at)}`;
+      box.innerHTML = `<ul><li class="agl-entry"><i class="agl-dot" aria-hidden="true"></i><div class="agl-top"><div><small>From you, 09:40</small><b>14 people, Sunday 9 May</b></div></div></li>${run.log.map(entry).join('')}</ul>${run.card ? '' : `<div class="agl-wait">Working…</div>`}`;
+    }
+    $('stop').textContent = run.done ? 'Plan again' : 'Stop';
+    const n = run.budget;
+    $('pips').innerHTML = run.done ? (n ? `Asked ${run.asked} of ${n} allowed` : 'Asked only about the deposit') : n ? `${Array.from({ length: n }, (_, i) => `<i${i < run.asked ? ' class="is-spent"' : ''}></i>`).join('')}<span>${plural(run.left, 'question')} left</span>` : 'No interruptions, except the deposit';
+    if (stick && atEnd) box.scrollTop = box.scrollHeight; else box.scrollTop = was;
+    if (had?.n) (box.querySelector(`[data-n="${had.n}"]`) || box).focus({ preventScroll: true });
+  }
+  $('log').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-n]'); if (!b || echo(e)) return;
+    const l = run.log[+b.dataset.n], a = b.dataset.i;
+    if (a === 'undo') { l.state = 'open'; hf.announce(`${l.it.topic} reversed. Pick another, or leave it open.`); }
+    else if (a === 'back') { l.state = ''; l.i = 0; hf.announce(`${l.it.topic} is back to ${l.it.opts[0]}.`); }
+    else if (a === 'call') { l.state = 'call'; hf.announce('The Larch Room, 01632 960 118'); }
+    else { l.i = +a; l.state = 'changed'; hf.announce(`${l.it.topic} changed to ${l.it.opts[l.i]}.`); }
+    paintRun();
+    b.isConnected || $('log').querySelector(`[data-n="${b.dataset.n}"]`)?.closest('.agl-entry').scrollIntoView({ block: 'nearest' });
+  });
+  $('card').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) answer(b.dataset.a); });
+  addEventListener('keydown', (e) => {
+    if (!run?.card || e.metaKey || e.ctrlKey || e.altKey) return;
+    const b = /^[1-4]$/.test(e.key) && $('card').querySelectorAll('[data-a]')[e.key - 1];
+    if (b) { e.preventDefault(); answer(b.dataset.a); }
+  });
+  $('go').addEventListener('click', start);
+  $('stop').addEventListener('click', stop);
+  setInterval(() => {
+    if (!run || run.done || hf.paused) return;
+    if (run.card) {
+      if (run.card.firm) return;
+      run.card.kept = $('card').contains(document.activeElement); // a keyboard user inside the card is not absent
+      if (!run.card.kept) run.card.ms -= 100;
+      if (run.card.ms <= 0) answer('you', true); else countdown();
+    } else if ((run.wait -= 100) <= 0) next();
+  }, 100);
+
+  new ResizeObserver(measure).observe(board);
+  measure();
+
+  /* Gallery card: the line drifts between one question and five, and the rows it passes turn over. */
+  if (hf.preview && !hf.reducedMotion) {
+    let t = 0, before = 0, loop = 0;
+    const tick = (now) => {
+      t += Math.min(50, now - (before || now)); before = now;
+      drifting = true;
+      follow(slot(3) - Math.sin(t / 2600) * rowH * 2.02);
+      loop = requestAnimationFrame(tick);
+    };
+    const play = () => { before = 0; cancelAnimationFrame(loop); loop = requestAnimationFrame(tick); };
+    hf.on('pause', () => cancelAnimationFrame(loop));
+    hf.on('resume', play);
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

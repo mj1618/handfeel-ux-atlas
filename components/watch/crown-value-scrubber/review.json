@@ -1,0 +1,171 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "lifter between sets, out of breath, sweaty thumb, one glance to spare",
+      "tasks": [
+        {
+          "task": "Set the weight to exactly 24.5 kg",
+          "completed": true,
+          "steps": 3,
+          "note": "Three taps on plus from 23.0, also with two of them in quick succession. Three arrow presses did the same."
+        },
+        {
+          "task": "Get to 40 kg as fast as you can",
+          "completed": true,
+          "steps": 1,
+          "note": "From 25.5, one hard spin of 14 notches glided to 40.0. The same spin from 23.5 stopped at 37.5, so it takes a correction from there."
+        },
+        {
+          "task": "Log the set, notice it was the wrong weight, and undo it",
+          "completed": true,
+          "steps": 2,
+          "note": "Works after a single press. After a double press two sets were logged and Undo took back only one."
+        },
+        {
+          "task": "Say how much heavier this is than last time without touching anything",
+          "completed": true,
+          "steps": 0,
+          "note": "The text says +0.5 on last time, but the coloured dash in front of it looked like a minus sign."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Two quick taps on Log set recorded two sets (Set 2 of 4 became Set 4 of 4). Undo took back only the second; the first could not be removed.",
+          "fixed": true,
+          "fix": "A press within 0.7 s of the last one is ignored, so a double tap logs one set."
+        },
+        {
+          "severity": "major",
+          "what": "Holding Enter on Log set for 0.9 s kept logging: the header went from Set 4 of 4 to Extra set 15.",
+          "fixed": true,
+          "fix": "Key repeat no longer triggers the button. The same hold now logs one set."
+        },
+        {
+          "severity": "major",
+          "what": "Undo vanished after 8 s even while it had keyboard focus. Focus moved to Log set, so the Enter meant for Undo logged another set.",
+          "fixed": true,
+          "fix": "The offer stays while Undo has focus and gets a fresh 8 s after focus leaves. A second Enter just after undoing is ignored too."
+        },
+        {
+          "severity": "major",
+          "what": "After logging 23.0 I turned to the correct 24.5, then pressed Undo: the dial jumped back to 23.0 and the correction was lost.",
+          "fixed": true,
+          "fix": "Undo removes the logged set and leaves the dial where it is."
+        },
+        {
+          "severity": "minor",
+          "what": "A slow press on Log set during a glide recorded the weight at release, not at press: 37.0 on screen, 37.5 logged.",
+          "fixed": true,
+          "fix": "Pressing the button stops the glide, and that number is logged."
+        },
+        {
+          "severity": "minor",
+          "what": "The colour key in front of the comparison read as a minus sign: a dash, then +0.5.",
+          "fixed": true,
+          "fix": "The key now follows the text."
+        },
+        {
+          "severity": "minor",
+          "what": "The scale showed no numbers at all at and around multiples of 5 kg (25.5, 40.0, 60.0), which is where hard spins often stop.",
+          "fixed": true,
+          "fix": "The ticks sit closer together, so a numbered tick is always in view. A 40 px drag now moves 3.5 kg instead of 3."
+        },
+        {
+          "severity": "minor",
+          "what": "At 2 kg and 60 kg the button that could do nothing looked the same as ever, and a focused dial did not say it was at the end.",
+          "fixed": true,
+          "fix": "That button is now an outline and marked disabled. The spoken value adds heaviest or lightest."
+        },
+        {
+          "severity": "minor",
+          "what": "The scale and needle cut through the right side of the dial's focus ring.",
+          "fixed": true,
+          "fix": "The ring is drawn on top."
+        },
+        {
+          "severity": "minor",
+          "what": "With a finger resting on the dial, turning the crown worked until the finger moved 1 px or lifted, then the value fell back (28 to 26). Checked with synthetic pointer events.",
+          "fixed": true,
+          "fix": "The drag now continues from wherever the crown left the value."
+        },
+        {
+          "severity": "minor",
+          "what": "Undo covers the comparison with last time for 8 s, which is when the next weight is being set. Only the coloured mark on the scale is left.",
+          "fixed": false
+        },
+        {
+          "severity": "minor",
+          "what": "By keyboard, Undo is two Shift+Tab back from Log set, although it appears because of that button.",
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "lifter between sets, one free hand, crown first, then keyboard only",
+    "feel": "Slow notches never missed, so 24.5 took one careful turn. A hard spin always lands on a round number, but which one is a guess.",
+    "easy": [
+      "Slow turns are exact: three notches moved 23.0 to 24.5, and one notch back took off 0.5.",
+      "Undo names the weight it will remove. I had already turned on to 24.0, and undoing took back the set but left the dial at 24.0.",
+      "Pressing Log set in the middle of a glide stopped it and logged the 37.0 that was on screen."
+    ],
+    "hard": [
+      "Aiming a hard spin. From 23.0, 12 quick notches stopped at 35, 16 at 40 and 20 at 45. My second spin overshot 40 by 7.5 kg, and nothing shows where a glide will stop.",
+      "For 8 seconds after logging, Undo covers the comparison with last time, just when the next weight is being chosen.",
+      "Undo goes back one set only. After logging two sets, the first could not be taken back.",
+      "By keyboard, Undo is two Shift+Tab presses back from Log set, with 8 seconds to get there."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Set the weight to exactly 24.5 kg",
+        "completed": true,
+        "steps": 1,
+        "note": "One slow turn of three notches from 23.0. By keyboard: Tab, then Up three times."
+      },
+      {
+        "task": "Get to 40 kg as fast as you can",
+        "completed": true,
+        "steps": 3,
+        "note": "First try: a spin to 35, a second spin that overshot to 47.5, then 15 slow notches back. On a fresh start one spin of 16 notches hit 40. By keyboard from 24.5: Page Up three times, Up once."
+      },
+      {
+        "task": "Log the set, notice it was the wrong weight, and undo it",
+        "completed": true,
+        "steps": 2,
+        "note": "Log set, then Undo. By keyboard, Undo took two Shift+Tab and Enter after logging."
+      },
+      {
+        "task": "Say how much heavier this is than last time without touching anything",
+        "completed": true,
+        "steps": 0,
+        "note": "Reads +0.5 on last time. Not visible in the 8 seconds after logging a set."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "Minor: touching the dial to catch a flick can leave a wrong spoken value. In 3 of 3 caught flicks the live region said 35 (or 50) kilograms while the dial had settled at 34.5 (or 49.5), and it was not corrected.",
+      "Minor: a double tap on Log set logs one set, as intended, but about half a second later the live region replaces the confirmation with just the weight.",
+      "Minor: Undo hides the comparison with last time for 8 seconds, and is two Shift+Tab presses away from Log set. Both known from round 1 and not fixed.",
+      "Not tested: how the notches feel on a real crown (haptics), reach with a sweaty or gloved finger, and glare. The crown was simulated with wheel events in a headless browser."
+    ],
+    "verdict": "ship"
+  }
+}

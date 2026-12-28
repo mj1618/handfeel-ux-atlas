@@ -1,0 +1,118 @@
+{
+  "id": "predictive-back-peek",
+  "name": "Predictive Back Peek",
+  "origin": "sourced",
+  "summary": "Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay.",
+  "description": "Back becomes something you can inspect before doing. The current screen shrinks and shifts as the thumb pulls from an edge, exposing a hint of the destination; at the commit point the edge arrow turns solid and the picture changes, so the threshold can be seen. Each level previews in its own way: a booking form fades into the hut behind it, a hut comes loose as a card and lands in its row, and the list shrinks into the app icon. Release commits; going back to the edge restores everything, scroll position included.",
+  "formFactors": [
+    "phone"
+  ],
+  "category": "navigation",
+  "domains": [
+    "travel"
+  ],
+  "styles": [
+    "material"
+  ],
+  "interactions": [
+    "swipe",
+    "drag",
+    "tap",
+    "keyboard"
+  ],
+  "aka": [
+    "predictive back",
+    "back gesture",
+    "edge swipe",
+    "swipe back preview",
+    "android back animation",
+    "back to home animation"
+  ],
+  "tags": [
+    "edge-gesture",
+    "reversible",
+    "preview-before-commit",
+    "system-navigation",
+    "transition"
+  ],
+  "sources": [
+    {
+      "title": "Predictive back design",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back",
+      "product": "Android",
+      "publisher": "Google",
+      "howUsed": "The design spec: preview the destination, commit or cancel on release, scale to 90 percent with an 8dp margin, fade through at 35 percent progress for full-screen surfaces, a decelerating response to finger progress, and a momentary full preview when the gesture is flung.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Add support for the predictive back gesture",
+      "url": "https://developer.android.com/guide/navigation/predictive-back-gesture",
+      "product": "Android",
+      "publisher": "Google",
+      "howUsed": "Developer guide listing the system animations (back to home, cross-activity, cross-task) and the progress and cancellation events apps receive. It says these system animations appear for apps from Android 15.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "All layers are simulated in one page, including the phone's home screen. The arrow bubble, the 72 px commit distance, the full preview at 60 percent of the width and the extra shrink at the commit point are our own approximations; the spec page does not give a commit distance. The list and hut screens are a card transition, so only the booking form uses the documented fade-through. A form with changes resists the gesture and asks first, which is our addition.",
+  "whenToUse": [
+    "Deep stacks where people lose track of what Back will do",
+    "Leaving the app or a half-finished task by accident is costly",
+    "Any custom transition on Android that should match the system"
+  ],
+  "whenNotToUse": [
+    "The edge is needed for a drawer, a slider or drawing",
+    "Back would discard input: block with a clear prompt instead of a pretty preview",
+    "Flat apps with only one level, where there is nothing to preview"
+  ],
+  "a11y": "A named Back button on every screen inside the app and the Escape key do the same as the gesture. Focus moves to the new screen's heading going forward, and back to the hut, the Book button or the app icon that opened it; screens that are not on top are inert, and the new screen's name is announced. Holding Alt+Left shows the preview without a pointer. Leaving a changed form opens an alert dialog that starts on Keep editing; Escape or another Back swipe closes it without losing anything. With reduced motion the screen cross-fades in step with the finger instead of shrinking. Known gaps: the preview itself is purely visual, so a screen reader hears the destination only after going there; phone browsers with their own edge swipe may take the gesture first.",
+  "controls": [
+    {
+      "input": "Drag inward from the left or right edge",
+      "does": "Previews the destination"
+    },
+    {
+      "input": "Release once the arrow is solid",
+      "does": "Goes back"
+    },
+    {
+      "input": "Return to the edge and release",
+      "does": "Stays"
+    },
+    {
+      "input": "Quick flick from the edge",
+      "does": "Goes back, with a brief flash of the preview"
+    },
+    {
+      "input": "Escape or the Back button",
+      "does": "Goes back, with the same flash. In a dialog, Escape and the edge swipe both keep editing"
+    },
+    {
+      "input": "Hold Alt+Arrow Left",
+      "does": "Holds the preview; let go to go back, Escape to stay"
+    },
+    {
+      "input": "Tap a hut, a night, Book bunks or the Cairn icon",
+      "does": "Goes deeper"
+    },
+    {
+      "input": "Up / Down",
+      "does": "Walks the huts, scrolls the other screens"
+    }
+  ],
+  "simulates": "The system edge gesture is mapped to a pointer drag starting inside a 28 px strip at either side, wide enough for a mouse. The phone's home screen is part of the page.",
+  "portingNotes": "Android: PredictiveBackHandler (Compose) or OnBackPressedCallback handleOnBackProgressed / handleOnBackCancelled; Material components such as bottom sheets, side sheets and search have it built in. iOS: UIPercentDrivenInteractiveTransition with a screen-edge pan. Web: no access to the system gesture; build it only in installed or embedded contexts.",
+  "tasks": [
+    "Go from a hut's details back to the list with an edge swipe",
+    "Peek at where Back leads from the list, then stay",
+    "Go back from the right edge instead of the left",
+    "Try to leave the booking form with a date entered and keep your changes"
+  ],
+  "related": [
+    "eink-page-flip-pin",
+    "two-stage-swipe-triage",
+    "pull-action-picker"
+  ],
+  "created": "2026-12-28"
+}

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driving-State List</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dsl { position: fixed; inset: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr) 224px; background: var(--bg); color: var(--text); font-size: 18px; line-height: 25px; user-select: none; -webkit-user-select: none; overflow: hidden; }
+  .dsl button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+  .dsl svg { display: block; }
+  .dsl [hidden] { display: none !important; }
+  .dsl :focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+
+  .dsl-rail { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; }
+  .dsl-rail button { position: relative; width: 68px; height: 68px; display: grid; place-items: center; border-radius: 34px; }
+  .dsl-rail button:active { background: var(--surface-2); }
+  .dsl-rail [aria-disabled=true] > svg:first-child { opacity: .5; }
+  .dsl-rail .dsl-mic { background: var(--accent); color: var(--on-accent); }
+  .dsl-rail .dsl-mic:focus-visible { outline-color: var(--text); }
+  .dsl-lock { position: absolute; right: -2px; bottom: -2px; padding: 3px; border-radius: 50%; background: var(--surface-2); }
+  .dsl-badge { position: absolute; right: 4px; top: 4px; min-width: 26px; height: 26px; border-radius: 13px; background: var(--accent-2); color: var(--on-accent-2); font-weight: 700; text-align: center; line-height: 26px; }
+
+  .dsl-main { position: relative; display: grid; grid-template-rows: 80px minmax(0, 1fr) auto auto; min-width: 0; background: var(--surface); border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0; margin-top: 10px; overflow: hidden; }
+  .dsl-head { display: flex; align-items: center; gap: 12px; padding: 0 14px 0 24px; border-bottom: 1px solid var(--border); }
+  .dsl-head h1 { margin: 0; font-size: 24px; line-height: 28px; font-weight: 650; white-space: nowrap; }
+  .dsl-head div { flex: 1; min-width: 0; }
+  .dsl-head p { margin: 0; color: var(--text-muted); white-space: nowrap; }
+  .dsl-chip { height: 60px; padding: 0 20px !important; border-radius: 30px; background: var(--surface-2) !important; font-weight: 600; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dsl-chip i { font-style: normal; color: var(--text-muted); margin-left: 10px; }
+  .dsl-head input { flex: 1; min-width: 0; height: 60px; border-radius: 30px; border: 2px solid var(--accent); background: var(--bg); padding: 0 24px; font-size: 22px; outline-offset: 0; user-select: text; -webkit-user-select: text; }
+  .dsl-head input::placeholder { color: var(--text-muted); opacity: 1; }
+
+  .dsl-body { position: relative; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+  .dsl-body::-webkit-scrollbar { display: none; }
+  .dsl-list { list-style: none; margin: 0; padding: 6px 8px; }
+  .dsl-list li { overflow: hidden; }
+  .dsl .dsl-row { width: 100%; min-height: 84px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 16px; align-items: start; padding: 13px 16px 14px; border-radius: calc(var(--radius) + 4px); }
+  .dsl-row.is-sel { background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--accent); }
+  .dsl-row:focus-visible { outline: none !important; }
+  .dsl-ico { width: 52px; height: 52px; margin-top: 2px; border-radius: 26px; display: grid; place-items: center; background: color-mix(in oklab, var(--k) 20%, var(--surface)); }
+  .dsl-name { display: block; font-size: 22px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dsl-note { display: block; color: var(--text-muted); }
+  .dsl-far { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .dsl-far b { display: block; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--text); }
+  .dsl-far .dsl-go { display: block; margin-top: 4px; padding: 8px 18px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .dsl-end { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; color: var(--text-muted); }
+  .dsl-empty { padding: 46px 40px; text-align: center; font-size: 22px; line-height: 30px; }
+
+  .dsl-page { position: absolute; left: 0; right: 0; top: 80px; bottom: 0; background: var(--surface); overflow-y: auto; padding: 18px 24px 20px; scrollbar-width: none; }
+  .dsl-main.has-snack .dsl-page { bottom: 84px; }
+  .dsl-page:not([hidden]) { animation: dsl-in var(--dur-2) var(--ease-out); }
+  @keyframes dsl-in { from { opacity: 0; transform: translateX(24px); } }
+  .dsl-facts { display: flex; align-items: center; gap: 16px; font-size: 20px; }
+  .dsl-facts b { font-size: 30px; line-height: 34px; font-weight: 650; }
+  .dsl-page .dsl-text { margin: 14px 0; font-size: 20px; line-height: 29px; }
+  .dsl-later { display: flex; align-items: center; gap: 10px; margin: -4px 0 14px; color: var(--text-muted); }
+  .dsl-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dsl-btn { min-height: 66px; padding: 0 26px !important; border-radius: 33px; background: var(--surface-2) !important; font-size: 20px; font-weight: 600; }
+  .dsl-btn.is-main { background: var(--accent) !important; color: var(--on-accent) !important; min-width: 130px; text-align: center !important; }
+  .dsl .dsl-btn.is-main:focus-visible, .dsl-snack .is-main:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
+  .dsl-page h2 { margin: 0 0 4px; font-size: 22px; line-height: 28px; }
+  .dsl-page article { padding: 12px 0 18px; border-top: 1px solid var(--border); }
+  .dsl-code { font-size: 64px; line-height: 80px; letter-spacing: .2em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dsl-hear { display: flex; align-items: center; gap: 20px; font-size: 24px; line-height: 30px; margin-bottom: 18px; }
+  .dsl-wave { display: flex; gap: 6px; align-items: center; height: 44px; }
+  .dsl-wave i { width: 7px; height: 44px; border-radius: 4px; background: var(--accent); animation: dsl-wave 900ms ease-in-out infinite alternate; }
+  .dsl-wave i:nth-child(2) { animation-delay: -400ms; } .dsl-wave i:nth-child(3) { animation-delay: -700ms; } .dsl-wave i:nth-child(4) { animation-delay: -200ms; }
+  @keyframes dsl-wave { from { transform: scaleY(.25); } }
+  .dsl-says { display: grid; gap: 10px; }
+  .dsl-says .dsl-btn { text-align: left; }
+
+  .dsl-snack { grid-row: 3; position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 84px; padding: 10px 12px 10px 24px; background: var(--text); color: var(--bg); }
+  .dsl-snack p { flex: 1; margin: 0; font-size: 19px; line-height: 24px; font-weight: 550; }
+  .dsl-snack button { flex: none; height: 62px; padding: 0 22px !important; border-radius: 31px; font-size: 19px; font-weight: 650; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--bg) 50%, transparent); }
+  .dsl-snack .is-main { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: none; }
+  .dsl-snack button:focus-visible, .dsl .dsl-snack .is-main:focus-visible { outline-color: var(--bg); outline-offset: 2px; }
+
+  .dsl-keys { grid-row: 4; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px 3px; padding: 6px 4px 8px; background: var(--surface-2); }
+  .dsl-keys button { grid-column: span 2; height: 60px; border-radius: 8px; background: var(--surface); text-align: center; font-size: 24px; }
+  .dsl-keys button:active { background: var(--accent); color: var(--on-accent); }
+  .dsl-keys .is-3 { grid-column: span 3; font-size: 20px; }
+
+  .dsl-car { display: flex; flex-direction: column; padding: 14px 14px 14px 18px; }
+  .dsl-speed { font-size: 76px; line-height: 72px; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .dsl-speed small { font-size: 20px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+  .dsl-why { min-height: 50px; margin: 4px 0 12px; }
+  .dsl-gear { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 36px; background: var(--surface-2); }
+  .dsl-gear button { height: 62px; border-radius: 31px; text-align: center !important; font-weight: 650; font-size: 19px; }
+  .dsl-gear [aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .dsl-steps { margin-top: 22px; }
+  .dsl-steps div { display: flex; gap: 6px; margin-top: 8px; }
+  .dsl-steps i { flex: 1; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .dsl-steps i.is-on { background: var(--accent); box-shadow: none; }
+  .dsl-steps.is-low i.is-on { background: var(--warn); }
+  .dsl-dest { margin-top: auto; }
+  .dsl-dest span { color: var(--text-muted); display: block; }
+  .dsl-dest b { display: block; font-size: 20px; margin-bottom: 8px; }
+  .dsl-dest button { width: 100%; height: 60px; border-radius: 30px; background: var(--surface-2) !important; text-align: center !important; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .dsl * { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="dsl" id="dsl">
+  <nav class="dsl-rail" id="dsl-rail" aria-label="Wayside">
+    <button type="button" id="dsl-back" aria-label="Back"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M20 7L10 17l10 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="dsl-mic" class="dsl-mic" aria-label="Search by voice"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="12" y="4" width="10" height="16" rx="5"/><path d="M7 16a10 10 0 0 0 20 0M17 26v5"/></svg></button>
+    <button type="button" id="dsl-find" aria-label="Search by typing"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="15" cy="15" r="9"/><path d="M22 22l7 7"/></svg><span class="dsl-lock" hidden></span></button>
+    <button type="button" id="dsl-saved"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M10 5h14v24l-7-6-7 6z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="dsl-badge" aria-hidden="true" hidden></span></button>
+  </nav>
+
+  <section class="dsl-main" id="dsl-main">
+    <header class="dsl-head" id="dsl-head"></header>
+    <div class="dsl-body" id="dsl-body"><div id="dsl-above"></div><ul class="dsl-list" id="dsl-list"></ul><div id="dsl-below"></div></div>
+    <div class="dsl-page" id="dsl-page" hidden></div>
+    <div class="dsl-snack" id="dsl-snack" hidden></div>
+    <div class="dsl-keys" id="dsl-keys" role="group" aria-label="Keyboard" hidden></div>
+  </section>
+
+  <aside class="dsl-car" aria-label="Vehicle">
+    <div class="dsl-speed"><span id="dsl-speed">0</span><small>km/h</small></div>
+    <p class="dsl-why" id="dsl-why"></p>
+    <div class="dsl-gear" id="dsl-gear" role="group" aria-label="Vehicle state">
+      <button type="button" data-g="P" aria-label="Park">P</button><button type="button" data-g="I">Idle</button><button type="button" data-g="D">Drive</button>
+    </div>
+    <div class="dsl-steps" id="dsl-steps"><span></span><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="dsl-dest" id="dsl-dest" hidden><span>Heading to</span><b></b><button type="button">End</button></div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const tell = (text) => { if (!hf.preview) hf.announce(text); }; // a gallery card stays silent
+  const $ = (id) => document.getElementById('dsl-' + id);
+  const root = document.getElementById('dsl'), main = $('main'), body = $('body'), list = $('list'), page = $('page'), above = $('above'), below = $('below');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const LEND = 64; // blank space the list may show at an end, px
+  const CAP = 6, BUDGET = 5, STOPPED = 1400; // rows while driving, steps per task, how long to stand still before detail returns
+  const ICON = {
+    cup: ['--c4', 'M6 10h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM20 12h2a3 3 0 0 1 0 6h-2M10 4v2M16 4v2'],
+    bread: ['--c2', 'M4 15a10 7 0 0 1 20 0v6H4zM10 10l2 4M15 9l2 4'],
+    tree: ['--c3', 'M14 4l7 9h-4l5 7H6l5-7H7zM14 20v5'],
+    fork: ['--c5', 'M9 4v7a3 3 0 0 0 3 0M9 11v13M6 4v5a3 3 0 0 0 6 0V4M19 24V4c-3 2-4 7-3 11h3'],
+    bolt: ['--c6', 'M16 3L6 16h7l-1 9 10-13h-7z'],
+    eye: ['--c1', 'M3 14q11-14 22 0-11 14-22 0zM14 11a3 3 0 1 0 .01 0'],
+    wave: ['--c6', 'M3 11q4-5 7 0t7 0 8 0M3 19q4-5 7 0t7 0 8 0'],
+    book: ['--c5', 'M14 8q-4-4-10-2v15q6-2 10 2 4-4 10-2V6q-6-2-10 2zM14 8v15'],
+    ice: ['--c2', 'M8 13a6 6 0 1 1 12 0zM8 13l6 12 6-12'],
+  };
+  const LOCK = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9"/></svg>';
+  const STOPS = [
+    ['Lowtide Coffee', 2.1, 3, 'cup', 'coffee cafe tea', 'Drive-through lane, fast at any hour. Open 06:00 to 18:00. Flat whites, oat porridge and a cinnamon swirl that sells out by ten. Five tables inside, a covered bench outside, and a water bowl by the door.'],
+    ['Juniper Bakehouse', 4.8, 6, 'bread', 'bakery bread cake pastry', 'Sourdough from 07:00, closed Mondays. Cardamom buns come out at nine and again at eleven. Dog bowls on the porch, two high chairs, and a step at the front with a ramp at the side. Park behind the church, not on the bend.'],
+    ['Harbour Loo and Picnic Lawn', 6.5, 8, 'tree', 'toilet toilets loo picnic park', 'Clean toilets, open all day, step-free. Six picnic tables above the slipway, a tap for bottles and a fenced corner for small children. Gulls are bold here, so keep the lid on lunch.'],
+    ['Pickle Lane Deli', 9, 11, 'fork', 'lunch deli sandwich food', 'Sandwiches made while you wait, about five minutes. The smoked trout roll is the one people come back for. A good cheese counter, local apples in autumn, some seats in the yard, and one thing to know before you queue: cash only.'],
+    ['Gull & Anchor', 12.2, 14, 'fork', 'pub dinner lunch food', 'Hot food until 21:00, book on Fridays. Mussels, a short pie list and a proper children\u2019s menu. Large car park with two charging posts. The garden looks straight down the estuary.'],
+    ['Saltmarsh Charge Hub', 15.4, 17, 'bolt', 'charge charging charger electric', 'Eight 150 kW chargers, usually half free. Lit all night, with a covered walkway to a small shop. Toilets need the code on your receipt. Coffee from the machine is better than it looks.'],
+    ['Cutty Point Lookout', 19, 21, 'eye', 'view lookout walk photo', 'Best view on this road, five minutes on foot from the car. Free parking for twenty cars. Often windy, so hold on to hats. Seals rest on the lower rocks at low tide from May to September.'],
+    ['Brindle Farm Shop', 23.3, 25, 'tree', 'farm shop vegetables groceries', 'Groceries and vegetables, open daily until 17:00. Eggs, honey, potatoes by the sack and a freezer of ready meals. Goats to visit behind the barn. The lane is narrow, so let the tractors pass first.'],
+    ['The Tin Kettle', 27.1, 29, 'cup', 'coffee cafe tea view', 'Coffee with a sea view, open 08:00 to 16:00. Big breakfasts until noon, scones after that. Window seats go early on Sundays. It is a friendly place with slow service at weekends, no phone signal, and the machine is broken: cash only.'],
+    ['Fennel & Rye', 31.5, 33, 'bread', 'bakery bread cake pastry', 'Rye loaves and seeded rolls, 08:00 until sold out. Most days that means one o\u2019clock. Everything is baked without nuts. Parking for four cars in front, more by the village hall.'],
+    ['Pebble Cove Car Park', 36.2, 38, 'wave', 'beach swim sea toilet', 'Swimming beach, lifeguards from June to August. Flat path from the car park, outdoor showers and toilets open until dusk. Pay at the hut or by phone. Nearly full by eleven on hot days.'],
+    ['The Old Net Loft', 40, 43, 'book', 'books shop gallery', 'Second-hand books, dry and warm on a wet day. Three floors of them, with armchairs on the top one. Closed Tuesdays. Maps and sea charts are at the back, behind the stove.'],
+    ['Two Fathoms Fish Bar', 44.3, 47, 'fork', 'fish chips dinner lunch food', 'Fish and chips to take away, 12:00 to 20:00. Order at the hatch, wait on the harbour wall. Gluten-free batter on Wednesdays. The queue looks long but moves quickly.'],
+    ['Moor Lane Ices', 49.6, 53, 'ice', 'ice cream dessert', 'Ice cream from the farm next door, from noon. Twelve flavours in summer, four in winter. Try the brown bread one. Grass to sit on, and a wide gate for prams and wheelchairs.'],
+  ].map(([name, km, min, icon, tags, note], id) => ({ id, name, km, min, icon, tags: tags.split(' '), note }));
+  const SAY = ['Find a bakery', 'I need a toilet', 'Coffee with a view'];
+
+  /* ---- state ---- */
+  let gear = 'P', limited = false;         // limited: the full set of driving restrictions
+  let speed = 0;
+  let stack = [{ view: 'list' }];
+  let sel = 1, query = '', typing = false, dest = null;
+  const saved = new Set();
+  const top = () => stack[stack.length - 1];
+  const steps = () => stack.filter((s) => s.view !== 'voice').length;
+  const spent = () => limited && steps() >= BUDGET;
+
+  /* ---- rows ---- */
+  const icon = (s) => { const [k, d] = ICON[s.icon]; return `<span class="dsl-ico" style="--k:var(${k})" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>`; };
+  const inner = (s, go) => `${icon(s)}<span><span class="dsl-name">${esc(s.name)}</span><span class="dsl-note">${esc(s.note)}</span></span><span class="dsl-far">${go ? '<span class="dsl-go">Go</span>' : `<b>${s.min} min</b>${s.km.toFixed(1)} km`}</span>`;
+  const rows = STOPS.map((s) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" class="dsl-row" data-nav data-id="${s.id}">${inner(s)}</button>`;
+    list.append(li);
+    const btn = li.firstChild;
+    btn.addEventListener('click', () => { sel = s.id; openPlace(s.id); });
+    return { li, btn, note: btn.querySelector('.dsl-note'), s, short: '' };
+  });
+  const tail = document.createElement('li'); // the honest end of the list, or sign-in
+  list.append(tail);
+
+  // Cut the text itself, not just its look, so a screen reader hears the same length as the eye gets.
+  function shorten(el, text, lines = 2) {
+    const max = parseFloat(getComputedStyle(el).lineHeight) * lines + 2, words = text.split(' ');
+    el.textContent = text;
+    if (el.offsetHeight <= max) return text;
+    let lo = 1, hi = words.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      el.textContent = words.slice(0, mid).join(' ').replace(/[,.:]$/, '') + '\u2026';
+      if (el.offsetHeight <= max) lo = mid; else hi = mid - 1;
+    }
+    return el.textContent = words.slice(0, lo).join(' ').replace(/[,.:]$/, '') + '\u2026';
+  }
+
+  const matches = () => {
+    const q = query.trim().toLowerCase();
+    if (!q) return STOPS;
+    const hit = (text) => (' ' + text.toLowerCase()).includes(' ' + q); // from the start of a word
+    const named = STOPS.filter((s) => hit(s.name + ' ' + s.tags.join(' ')));
+    return named.length ? named : STOPS.filter((s) => hit(s.note));      // notes only when no name fits
+  };
+  function visible() {
+    const all = matches();
+    if (!limited || all.length <= CAP) return { all, show: all };
+    const show = all.slice(0, CAP);
+    if (!show.some((s) => s.id === sel) && all.some((s) => s.id === sel)) show[CAP - 1] = STOPS[sel]; // never lose the place
+    return { all, show };
+  }
+
+  let shape = 0, browsed = false; // browsed: a finger has scrolled since the highlight last moved
+  function catchUp() { // the place is what the eyes are on: bring the highlight to the first whole row in sight
+    if (!browsed || top().view !== 'list') return false;
+    browsed = false;
+    const from = body.scrollTop, to = from + body.clientHeight, inSight = (r) => !r.li.hidden && r.li.offsetTop >= from - 6 && r.li.offsetTop + r.li.offsetHeight <= to + 6;
+    const row = inSight(rows[sel]) ? null : rows.find(inSight);
+    if (!row) return false;
+    select(row.s.id); cursor = row.btn;
+    return true;
+  }
+  /* Redraw the list. With `glide` the rows change height while the selected one stays at the same spot on the glass. */
+  function drawList(glide) {
+    cancelAnimationFrame(shape);
+    if (glide) catchUp();
+    const { all, show } = visible();
+    if (show.length && !show.some((s) => s.id === sel)) sel = show[0].id;
+    const row = rows[sel], view = body.clientHeight;
+    const at = row.li.hidden ? 0 : clamp(row.li.offsetTop - body.scrollTop, 0, Math.max(0, view - 90));
+    const was = rows.map((r) => r.li.hidden ? 0 : r.li.offsetHeight);
+
+    above.style.height = below.style.height = '0px';
+    for (const r of rows) {
+      r.li.style.cssText = '';
+      r.li.hidden = !show.includes(r.s);
+      if (r.li.hidden) continue;
+      if (limited) r.short = shorten(r.note, r.s.note); else r.note.textContent = r.s.note;
+      r.btn.classList.toggle('is-sel', r.s.id === sel);
+    }
+    const left = all.length - show.length;
+    if (!all.length) tail.innerHTML = `<div class="dsl-empty">No stop matches \u201c${esc(query)}\u201d<br><button type="button" class="dsl-btn" data-nav data-act="clear" style="margin-top:16px">Show all stops</button></div>`;
+    else if (left > 0) tail.innerHTML = `<div class="dsl-end">${LOCK}${left} more when parked</div>`;
+    else if (!limited && !query) tail.innerHTML = `<button type="button" class="dsl-row" data-nav data-act="signin" ${gear !== 'P' ? 'aria-disabled="true" aria-description="Available in Park"' : ''}><span class="dsl-ico" style="--k:var(--text-muted)" aria-hidden="true">${gear !== 'P' ? LOCK : '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="10" r="5"/><path d="M5 24q9-12 18 0"/></svg>'}</span><span><span class="dsl-name">Sign in to sync</span><span class="dsl-note">${gear !== 'P' ? 'Available in Park' : 'Keep saved stops on your phone too'}</span></span></button>`;
+    else tail.innerHTML = '';
+
+    const now = rows.map((r) => r.li.hidden ? 0 : r.li.offsetHeight);
+    if (!glide) { hold(row, at); above.style.height = below.style.height = '0px'; return; }
+    // The row stays where it was, unless that would leave a hole in the list: then it glides just far enough.
+    const goal = row.li.offsetTop - clamp(row.li.offsetTop - at, -LEND, Math.max(0, list.offsetHeight - view) + LEND);
+    if (hf.reducedMotion || top().view !== 'list') { hold(row, goal); seen(row.btn, true); return; }
+
+    const t0 = performance.now();
+    const moving = rows.filter((r, i) => was[i] !== now[i]);
+    for (const r of moving) { r.li.hidden = false; r.note.textContent = r.s.note; }
+    const step = () => {
+      const t = clamp((performance.now() - t0) / 220, 0, 1), e = 1 - (1 - t) ** 3;
+      rows.forEach((r, i) => {
+        if (was[i] === now[i]) return;
+        r.li.style.height = was[i] + (now[i] - was[i]) * e + 'px';
+        if (!now[i]) r.li.style.opacity = 1 - e; else if (!was[i]) r.li.style.opacity = e;
+      });
+      if (t < 1) { hold(row, at + (goal - at) * e); shape = requestAnimationFrame(step); return; }
+      for (const r of moving) { r.li.style.cssText = ''; r.li.hidden = !show.includes(r.s); if (limited && r.short) r.note.textContent = r.short; }
+      hold(row, goal); seen(row.btn);
+    };
+    step();
+  }
+  // Put a row at a given height on the screen. Where scrolling alone cannot, lend some blank space at that end.
+  function hold(row, at) {
+    above.style.height = '0px';
+    const want = row.li.offsetTop - at;
+    above.style.height = Math.max(0, -want) + 'px';
+    const room = list.offsetHeight + above.offsetHeight - body.clientHeight;
+    below.style.height = Math.max(0, want - Math.max(0, room)) + 'px';
+    body.scrollTop = Math.max(0, want);
+  }
+  function giveBack() { // the borrowed space goes the next time the person moves
+    const up = above.offsetHeight;
+    if (up) {
+      above.style.height = '0px';
+      if (!hf.reducedMotion) list.animate([{ transform: `translateY(${up}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  }
+  function seen(el, jump) {
+    if (!body.contains(el)) { el.scrollIntoView({ block: 'nearest' }); return; }
+    const li = el.closest('li'), y = li.offsetTop, h = li.offsetHeight, view = body.clientHeight;
+    const to = y < body.scrollTop + 6 ? y - 6 : y + h > body.scrollTop + view - 6 ? Math.min(y - 6, y + h - view + 6) : null;
+    if (to !== null) body.scrollTo({ top: to, behavior: jump || hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+
+  /* ---- the rest of the screen ---- */
+  function paint() {
+    const v = top(), { all, show } = visible();
+    let title = 'Stops to Fennick Bay', sub = limited ? (all.length > show.length ? `Nearest ${show.length} while driving` : `${show.length} while driving`) : `${all.length} ${all.length === 1 ? 'stop' : 'stops'}`;
+    if (v.view === 'place') { title = STOPS[v.id].name; sub = `${STOPS[v.id].km.toFixed(1)} km ahead`; }
+    if (v.view === 'near') { title = 'Nearby'; sub = `Close to ${STOPS[v.id].name}`; }
+    if (v.view === 'saved') { title = 'Saved for when you park'; sub = saved.size ? `${saved.size} saved` : 'Empty'; }
+    if (v.view === 'signin') { title = 'Sign in to sync'; sub = 'Only in Park'; }
+    if (v.view === 'voice') { title = 'Voice search'; sub = 'Say where you want to stop'; }
+    if (typing) {
+      if (!$('head').querySelector('input')) {
+        $('head').innerHTML = '<input type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Search stops" placeholder="Search stops"><button type="button" class="dsl-chip" data-act="done">Done</button>';
+        const box = $('head').querySelector('input');
+        box.value = query;
+        box.addEventListener('input', () => { query = box.value; drawList(); });
+        if (!hf.preview) box.focus();
+      }
+    } else $('head').innerHTML = `<div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${v.view === 'list' && query ? `<button type="button" class="dsl-chip" data-act="clear" aria-label="Clear search ${esc(query)}">\u201c${esc(query)}\u201d<i aria-hidden="true">\u2715</i></button>` : ''}`;
+    $('keys').hidden = !typing;
+
+    $('back').setAttribute('aria-disabled', stack.length === 1 && !typing && !query);
+    $('find').setAttribute('aria-disabled', limited);
+    limited ? $('find').setAttribute('aria-description', 'Typing is available when parked') : $('find').removeAttribute('aria-description');
+    const lock = $('find').querySelector('.dsl-lock'); lock.hidden = !limited; lock.innerHTML = LOCK;
+    const badge = $('saved').querySelector('.dsl-badge'); badge.hidden = !saved.size; badge.textContent = saved.size;
+    $('saved').setAttribute('aria-label', `Saved for when you park, ${saved.size}`);
+
+    for (const b of $('gear').children) b.setAttribute('aria-pressed', b.dataset.g === gear);
+    $('why').textContent = gear === 'D' ? 'Short list, no typing' : gear === 'I' ? (limited ? 'Stopped. Still short until you park' : 'Idling. Sign-in is locked') : limited ? 'Stopping. Full list in a moment' : 'Parked. No limits';
+    const n = Math.min(steps(), BUDGET);
+    $('steps').hidden = !limited;
+    $('steps').classList.toggle('is-low', n >= BUDGET - 1);
+    $('steps').firstElementChild.textContent = `Step ${n} of ${BUDGET}`;
+    [...$('steps').querySelectorAll('i')].forEach((el, i) => el.classList.toggle('is-on', i < n));
+    $('dest').hidden = !dest;
+    if (dest) $('dest').querySelector('b').textContent = dest.name;
+  }
+
+  function drawPage() {
+    const v = top();
+    page.hidden = v.view === 'list';
+    body.inert = !page.hidden; body.style.visibility = page.hidden ? '' : 'hidden';
+    if (page.hidden) { page.innerHTML = ''; return; }
+    const s = STOPS[v.id];
+    if (v.view === 'place') {
+      page.innerHTML = `<div class="dsl-facts">${icon(s)}<b>${s.min} min</b></div>
+        <p class="dsl-text">${esc(s.note)}</p><p class="dsl-later" hidden>${LOCK}The rest opens when you park</p>
+        <div class="dsl-acts"></div>`;
+      const text = page.querySelector('.dsl-text');
+      const cut = limited && shorten(text, s.note) !== s.note;
+      page.querySelector('.dsl-later').hidden = !cut;
+      const acts = [['go', 'Go', 1], ['call', 'Call']];
+      if (!spent()) {
+        acts.push(['near', 'Nearby']);
+        if (cut) acts.push(['save', saved.has(s.id) ? 'Saved \u2713' : 'Save for later']);
+      }
+      page.querySelector('.dsl-acts').innerHTML = acts.map(([a, l, m]) => `<button type="button" class="dsl-btn${m ? ' is-main' : ''}" data-nav data-act="${a}">${l}</button>`).join('');
+      if (spent()) page.insertAdjacentHTML('beforeend', '<p style="margin:16px 0 0">That was the last step while driving, so only actions that finish are left.</p>');
+    } else if (v.view === 'near') {
+      const near = STOPS.filter((o) => o !== s).sort((a, b) => Math.abs(a.km - s.km) - Math.abs(b.km - s.km)).slice(0, 4);
+      page.innerHTML = `${spent() ? '<p style="margin:0 0 8px">Last step while driving. Pick one to start directions.</p>' : ''}<ul class="dsl-list" style="padding:0;margin:0 -16px">${near.map((o) => `<li><button type="button" class="dsl-row" data-nav data-near="${o.id}" ${spent() ? `aria-label="Go to ${esc(o.name)}, ${o.min} minutes"` : ''}>${inner(o, spent())}</button></li>`).join('')}</ul>`;
+      if (limited) page.querySelectorAll('.dsl-note').forEach((el) => shorten(el, el.textContent));
+    } else if (v.view === 'saved') {
+      const items = [...saved].map((id) => STOPS[id]);
+      page.innerHTML = !items.length ? '<div class="dsl-empty">Nothing saved yet.<br>While driving, open a stop and choose Save for later.</div>'
+        : (limited ? `<p class="dsl-later" style="margin:0 0 14px">${LOCK}Notes open when you park</p>` : '')
+          + items.map((o) => `<article><h2>${esc(o.name)}</h2>${limited ? '' : `<p class="dsl-text">${esc(o.note)}</p><div class="dsl-acts"><button type="button" class="dsl-btn is-main" data-nav data-act="go" data-id="${o.id}" aria-label="Go to ${esc(o.name)}">Go</button><button type="button" class="dsl-btn" data-nav data-act="unsave" data-id="${o.id}" aria-label="Remove ${esc(o.name)}">Remove</button></div>`}</article>`).join('');
+    } else if (v.view === 'signin') {
+      page.innerHTML = '<p class="dsl-text">Open Wayside on your phone, choose Add a car and enter this code.</p><div class="dsl-code" aria-label="Code 4 8 2 1">4821</div><div class="dsl-acts" style="margin-top:18px"><button type="button" class="dsl-btn" data-nav data-act="back">Not now</button></div>';
+    } else if (v.view === 'voice') {
+      page.innerHTML = `<div class="dsl-hear">${v.heard ? `<span>Heard \u201c${esc(v.heard)}\u201d. No stop like that ahead. You could say:</span>` : '<span class="dsl-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Listening. For example:</span>'}</div>
+        <div class="dsl-says">${(v.heard ? SAY.slice(0, 2) : SAY).map((p) => `<button type="button" class="dsl-btn" data-nav data-say="${p}">\u201c${p}\u201d</button>`).join('')}</div>`;
+    }
+  }
+
+  let cursor = null; // what the knob is on
+  const items = () => [...main.querySelectorAll('[data-nav]')].filter((el) => !el.closest('[hidden]') && !el.closest('[inert]'));
+  function put(el) {
+    if (!el) return;
+    cursor = el; browsed = false;
+    if (el.closest('#dsl-list') && el.dataset.id) select(Number(el.dataset.id));
+    main.querySelectorAll('.dsl-row').forEach((r) => r.classList.toggle('is-sel', r === el || (r.dataset.id === String(sel) && el.closest('#dsl-snack') !== null)));
+    if (!hf.preview && !typing) el.focus({ preventScroll: true });
+    seen(el);
+  }
+  function select(id) { sel = id; rows.forEach((r) => r.btn.classList.toggle('is-sel', r.s.id === sel)); }
+  function refresh(first) { // after moving between screens
+    paint(); drawPage();
+    if (top().view === 'list') { drawList(); put(rows[sel].li.hidden ? items()[0] : rows[sel].btn); }
+    else put(items()[0]);
+    if (first) tell([...$('head').querySelectorAll('h1, p')].map((el) => el.textContent).join('. '));
+  }
+  function push(view, id, extra) { typing = false; stack.push({ view, id, ...extra }); hush(); refresh(true); warn(); }
+  function reset() { stack = [stack[0]]; typing = false; hush(); }
+  function warn() { if (limited && steps() === BUDGET - 1 && top().view === 'place') snack('One step left while driving. Best to choose now.', [['Go', () => go(top().id), 1]]); }
+  function openPlace(id) { push('place', id); }
+
+  /* ---- messages at the bottom ---- */
+  let snackTimer;
+  function snack(text, acts = [], stay) {
+    clearTimeout(snackTimer);
+    const el = $('snack');
+    el.innerHTML = `<p>${esc(text)}</p>`;
+    for (const [label, fn, strong] of acts) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.dataset.nav = '';
+      if (strong) b.className = 'is-main';
+      b.addEventListener('click', fn);
+      el.append(b);
+    }
+    el.hidden = false; main.classList.add('has-snack');
+    tell(text);
+    if (top().view === 'list') seen(cursor && body.contains(cursor) ? cursor : rows[sel].btn);
+    if (!stay) snackTimer = setTimeout(() => { if (el.contains(document.activeElement)) { snack(text, acts); return; } hush(); }, 7000);
+  }
+  function hush() {
+    clearTimeout(snackTimer);
+    const had = $('snack').contains(document.activeElement);
+    $('snack').hidden = true; $('snack').innerHTML = ''; main.classList.remove('has-snack');
+    if (had) put(top().view === 'list' ? rows[sel].btn : items()[0]);
+  }
+
+  /* ---- actions ---- */
+  function go(id) {
+    const old = dest;
+    dest = STOPS[id]; sel = id; query = ''; reset(); refresh();
+    snack(`Directions to ${dest.name}, ${dest.min} min`, [['Undo', () => { dest = old; hush(); paint(); tell('Directions ended'); }]]);
+  }
+  function back() {
+    if (typing) return stopTyping();
+    if (stack.length > 1) { hush(); stack.pop(); refresh(true); return; }
+    if (!$('snack').hidden) return hush();
+    if (query) clear(); else nudge(rows[sel].btn, 0);
+  }
+  function clear() { query = ''; typing = false; hush(); refresh(); tell(`${matches().length} stops`); }
+  function startTyping() {
+    if (limited) { snack('Typing is available when parked', [['Say it instead', listen, 1]]); return; }
+    reset(); typing = true; paint(); drawPage(); drawList(); seen(rows[sel].btn, true);
+  }
+  function stopTyping() { typing = false; refresh(); tell(query ? `${matches().length} found` : 'Search closed'); }
+  function listen() { reset(); push('voice'); }
+  function save(id) {
+    if (saved.has(id)) { saved.delete(id); snack('Removed from saved'); }
+    else { saved.add(id); snack('Saved. The full notes will be waiting when you park.'); }
+    paint(); drawPage(); put(page.querySelector('[data-act=save]'));
+  }
+  function signIn() {
+    if (gear !== 'P') snack('Sign-in is available in Park. Stops still work without it.');
+    else push('signin');
+  }
+
+  main.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const { act, near, say, key } = b.dataset, id = b.dataset.id ? Number(b.dataset.id) : top().id;
+    if (near) { spent() ? go(Number(near)) : openPlace(Number(near)); }
+    else if (say) hear(say);
+    else if (key) press(key);
+    else if (act === 'go') go(id);
+    else if (act === 'call') { const s = STOPS[id]; reset(); refresh(); snack(`Calling ${s.name}\u2026`, [['End call', () => snack('Call ended'), 1]], true); }
+    else if (act === 'near') push('near', id);
+    else if (act === 'save') save(id);
+    else if (act === 'unsave') { saved.delete(id); paint(); drawPage(); put(items()[0]); }
+    else if (act === 'clear') clear();
+    else if (act === 'done') stopTyping();
+    else if (act === 'signin') signIn();
+    else if (act === 'back') back();
+  });
+  main.addEventListener('focusin', (e) => {
+    if (e.target.matches('[data-nav]') && e.target !== cursor) {
+      cursor = e.target;
+      if (cursor.closest('#dsl-list') && cursor.dataset.id) select(Number(cursor.dataset.id));
+      else if (cursor.matches('.dsl-row')) main.querySelectorAll('.dsl-row').forEach((r) => r.classList.toggle('is-sel', r === cursor));
+    }
+  });
+  $('back').addEventListener('click', back);
+  $('find').addEventListener('click', () => typing ? stopTyping() : startTyping());
+  $('mic').addEventListener('click', listen);
+  $('saved').addEventListener('click', () => { if (top().view !== 'saved') { reset(); push('saved'); } });
+  $('dest').querySelector('button').addEventListener('click', () => { const old = dest; dest = null; paint(); snack('Directions ended', [['Undo', () => { dest = old; hush(); paint(); }]]); });
+
+  /* ---- on-screen keyboard ---- */
+  $('keys').innerHTML = [...'qwertyuiopasdfghjkl'].map((k) => `<button type="button" tabindex="-1" data-key="${k}">${k}</button>`).join('')
+    + '<button type="button" tabindex="-1" data-key="del" aria-label="Delete">\u232b</button>'
+    + [...'zxcvbnm'].map((k) => `<button type="button" tabindex="-1" data-key="${k}">${k}</button>`).join('')
+    + '<button type="button" tabindex="-1" class="is-3" data-key=" ">space</button><button type="button" tabindex="-1" class="is-3" data-key="clear">clear</button>';
+  $('keys').addEventListener('pointerdown', (e) => e.preventDefault()); // focus stays in the field
+  function press(k) {
+    const box = $('head').querySelector('input');
+    query = k === 'del' ? query.slice(0, -1) : k === 'clear' ? '' : query + k;
+    box.value = query; drawList();
+  }
+
+  /* ---- voice ---- */
+  let offer = null;
+  function hear(raw) {
+    const text = raw.toLowerCase();
+    if (offer && !$('snack').hidden) {
+      if (/\b(yes|yeah|go|ok|okay|start)\b/.test(text)) return go(offer.list[offer.i].id);
+      if (/\b(next|another|other)\b/.test(text)) return suggest(offer.i + 1);
+      if (/\b(no|cancel|stop)\b/.test(text)) { offer = null; return hush(); }
+    }
+    if (/\bback\b/.test(text)) return back();
+    const words = text.split(/[^a-z]+/).map((w) => w.replace(/ies$/, 'y')), all = words.join(' ');
+    const found = STOPS.map((s) => {
+      const name = s.name.toLowerCase().replace(/^the /, '');
+      return { s, n: (all.includes(name) ? 9 : 0) + s.tags.filter((t) => words.includes(t) || words.includes(t + 's')).length };
+    }).filter((x) => x.n).sort((a, b) => b.n - a.n || a.s.km - b.s.km);
+    if (!found.length) { reset(); push('voice', undefined, { heard: raw }); tell(`Heard ${raw}. No stop like that ahead.`); return; }
+    const best = found[0].n;
+    offer = { list: found.filter((x) => x.n === best).map((x) => x.s), i: 0 };
+    query = ''; reset();
+    suggest(0);
+  }
+  function suggest(i) { // show it in the list and ask: a misheard word must not start a journey
+    offer.i = i % offer.list.length;
+    const s = offer.list[offer.i];
+    sel = s.id; refresh();
+    snack(`${s.name}, ${s.min} min. Go there?`, [['Go', () => go(s.id), 1], ...(offer.list.length > 1 ? [['Next', () => suggest(offer.i + 1)]] : []), ['No', () => { offer = null; hush(); }]], true);
+    put($('snack').querySelector('button'));
+    seen(rows[sel].btn);
+  }
+  hf.on('voice', hear);
+
+  /* ---- the vehicle ---- */
+  let ramp, still;
+  function speedTo(goal, ms, then) {
+    clearInterval(ramp);
+    const from = speed, t0 = performance.now();
+    if (from === goal) { then?.(); return; }
+    ramp = setInterval(() => {
+      const t = clamp((performance.now() - t0) / ms, 0, 1);
+      speed = Math.round(from + (goal - from) * (1 - (1 - t) ** 2));
+      $('speed').textContent = speed;
+      if (t === 1) { clearInterval(ramp); then?.(); }
+    }, 50);
+  }
+  function setGear(g) {
+    if (g === gear) return;
+    gear = g;
+    clearTimeout(still);
+    const typed = typing;
+    if (g === 'D') {
+      const fresh = !limited;
+      limited = true; typing = false;      // limits apply at once, before the car has moved
+      const left = top().view === 'signin';
+      if (left) { stack.pop(); drawPage(); }
+      speedTo(52, 1500);
+      paint();
+      if (fresh) { drawList(true); change(); }
+      if (typed) snack(query ? `Kept \u201c${query}\u201d. Typing is available when parked.` : 'Typing is available when parked', [['Say it instead', listen, 1]]);
+      if (left) snack('Sign-in is paused until you park');
+      if ((typed || left) && !hf.preview) put(rows[sel].btn);
+      if (!typed && !left) tell(`Driving. ${top().view === 'list' ? $('head').querySelector('p').textContent + '. ' : ''}Typing is locked`);
+      if (fresh && !typed) warn();
+    } else {
+      speedTo(0, 600, () => {              // standing still is not yet parked: do not flicker at traffic lights
+        if (g === 'P' && limited) still = setTimeout(() => {
+          limited = false; paint(); drawList(true); change();
+          if (saved.size && !hf.preview && top().view !== 'saved') snack(`Parked. ${saved.size} saved ${saved.size === 1 ? 'note is' : 'notes are'} ready to read`, [['Read', () => { reset(); push('saved'); }, 1]]);
+          else { hush(); tell('Parked. Full list and typing are back'); }
+        }, STOPPED);
+      });
+      if (g === 'I' && top().view === 'signin') { stack.pop(); refresh(); snack('Sign-in is paused until you park'); }
+      paint();
+      if (!limited) drawList();
+    }
+  }
+  function change() { // the page on top follows too, without losing the button in use
+    if (top().view === 'list') { if (!hf.preview && main.contains(document.activeElement)) put(rows[sel].btn); return; }
+    const act = cursor?.dataset.act;
+    page.style.animation = 'none';
+    const had = page.contains(document.activeElement);
+    drawPage();
+    const el = page.querySelector(`[data-act="${act}"]`) || items()[0];
+    if (had) put(el); else cursor = el;
+    requestAnimationFrame(() => { page.style.animation = ''; });
+  }
+  $('gear').addEventListener('click', (e) => { const g = e.target.closest('button')?.dataset.g; if (g) setGear(g); });
+
+  /* ---- knob and keys ---- */
+  function nudge(el, dir) { if (!hf.reducedMotion) el.animate([{ transform: 'none' }, { transform: dir ? `translateY(${dir * 8}px)` : 'translateX(-8px)' }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
+  function move(dir) {
+    const all = items(); if (!all.length) return;
+    if (catchUp()) { giveBack(); return put(cursor); } // after browsing by finger the first turn only wakes the highlight
+    let i = all.indexOf(cursor);
+    if (i < 0) i = all.findIndex((el) => el.classList.contains('is-sel')); // the first turn starts from the highlighted row
+    const next = clamp(i + dir, 0, all.length - 1);
+    giveBack();
+    if (next === i) nudge(all[i], dir);
+    put(all[next]);
+  }
+  let turned = 0, turnedAt = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (Math.sign(e.deltaY) !== Math.sign(turned) || now - turnedAt > 400) turned = 0;
+    turned += Math.abs(e.deltaY) % 100 === 0 ? e.deltaY * 0.4 : e.deltaY; // a mouse click sends 100, a knob detent 40
+    if (Math.abs(turned) < 40) return;
+    if (now - turnedAt < 60) { turned = clamp(turned, -80, 80); return; } // one row at a time, however hard it is spun
+    turnedAt = now;
+    const dir = Math.sign(turned); turned -= dir * 40;
+    move(dir);
+  }, { passive: false });
+  body.addEventListener('pointerdown', () => { below.style.height = '0px'; });
+  body.addEventListener('pointercancel', () => { browsed = true; }); // the browser took the finger for a scroll
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, at = document.activeElement, rail = [...$('rail').children], gears = [...$('gear').children];
+    if (k === 'Escape') { e.preventDefault(); back(); return; }
+    if (k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      const dir = k === 'ArrowUp' ? -1 : 1;
+      if (rail.includes(at)) rail[clamp(rail.indexOf(at) + dir, 0, rail.length - 1)].focus(); else move(dir);
+      return;
+    }
+    if (at?.matches?.('input')) {
+      if (k === 'Enter') { e.preventDefault(); if (visible().show.length) openPlace(sel); }
+      return;
+    }
+    if (k === 'Enter' && (!at || at === document.body)) { e.preventDefault(); (cursor || rows[sel].btn).click(); return; }
+    if (k === 'ArrowLeft' || k === 'ArrowRight') {
+      e.preventDefault();
+      const dir = k === 'ArrowLeft' ? -1 : 1, g = gears.indexOf(at), resting = () => cursor?.isConnected ? cursor : items()[0];
+      if (g >= 0) (gears[g + dir] || (dir < 0 ? resting() : at)).focus();
+      else if (rail.includes(at)) { if (dir > 0) resting().focus(); }
+      else if (dir < 0) $('mic').focus(); else gears.find((b) => b.getAttribute('aria-pressed') === 'true').focus();
+      return;
+    }
+    const g = { p: 'P', i: 'I', d: 'D' }[k.toLowerCase()];
+    if (g && !e.repeat) { e.preventDefault(); setGear(g); }
+  });
+  addEventListener('resize', () => { drawList(); if (top().view !== 'list') drawPage(); });
+
+  /* ---- start ---- */
+  paint(); drawPage(); drawList(); cursor = rows[sel].btn;
+
+  /* Gallery card: Park, Drive, Park, with the same row in hand. */
+  if (hf.preview) {
+    let timer, on = false;
+    const play = () => { timer = setTimeout(() => { on = !on; setGear(on ? 'D' : 'P'); play(); }, on ? 3000 : 4000); };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', () => { clearTimeout(timer); play(); });
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

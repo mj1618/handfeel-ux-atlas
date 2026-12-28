@@ -1,0 +1,143 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "commuter standing on a train, one thumb",
+      "tasks": [
+        {
+          "task": "Reload the page with one straight pull",
+          "completed": true,
+          "steps": 1,
+          "note": "150 px down lit Reload and the count changed from 37 to 41. A 130 px pull showed all three icons but did nothing."
+        },
+        {
+          "task": "Open a new tab without lifting your finger once you start pulling",
+          "completed": true,
+          "steps": 1,
+          "note": "Down 140 px, then 90 px left. The highlight stretched to New tab before release."
+        },
+        {
+          "task": "Start closing the tab, change your mind, and cancel without anything happening",
+          "completed": false,
+          "steps": 1,
+          "note": "No tab closed, but the article ended up scrolled down and the headline was cut off."
+        },
+        {
+          "task": "Close a tab by pulling, then bring it back",
+          "completed": false,
+          "steps": 2,
+          "note": "The first try did nothing, because the cancelled pull before it had left the page scrolled. On a fresh page, 130 px down and 70 px right reloaded instead of closing."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A sideways slide that began just before an action lit was thrown away, so a pull meant for Close tab reloaded the page.",
+          "fixed": true,
+          "fix": "A slide that is faster sideways than down now counts even before the highlight appears. A diagonal thumb arc still means reload."
+        },
+        {
+          "severity": "major",
+          "what": "Backing out of a pull with a quick push up scrolled the article by about 77 px, and the next pull then had to scroll back first.",
+          "fixed": true,
+          "fix": "Once an action has been lit, pushing back past the start cancels and the page stays put. It scrolls again only after 60 px more, and no longer coasts."
+        },
+        {
+          "severity": "major",
+          "what": "Closing several tabs quickly left Undo for the last one only. The others were gone.",
+          "fixed": true,
+          "fix": "Undo now brings back the tabs closed in a row one at a time, and names the next one."
+        },
+        {
+          "severity": "minor",
+          "what": "All three icons were fully visible at about 100 px of finger travel, but nothing lit until about 135 px, so shorter pulls felt ignored.",
+          "fixed": true,
+          "fix": "The first action now lights at about 110 px, when the icons finish appearing."
+        },
+        {
+          "severity": "minor",
+          "what": "Early in the pull the fading toolbar and the arriving icons overlapped into one muddle.",
+          "fixed": true,
+          "fix": "The toolbar fades out before the icons fade in."
+        },
+        {
+          "severity": "minor",
+          "what": "The grab handle was drawn on top of the article text once the page was scrolled.",
+          "fixed": true,
+          "fix": "The handle fades away when the page is not at its top."
+        },
+        {
+          "severity": "minor",
+          "what": "A new pull started while a pulled reload is still running (0.9 s) is ignored until the reload ends.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "night-shift nurse on a break, reading one-handed",
+    "feel": "One pull and a small slide did it all; the highlight stretching to the next icon told me what release would do. Near the screen edge the slide runs out of room.",
+    "easy": [
+      "A straight pull is always reload. A loose diagonal, 85 px right over 130 px down, still reloaded instead of closing the tab.",
+      "I could change my mind mid-pull: right to Close tab, on to New tab, or back up to cancel, all without lifting.",
+      "After closing four tabs in a row, four taps on Undo brought back all four, each named before I tapped.",
+      "The first press of a toolbar button makes the page dip and show the three icons, which hints at the gesture."
+    ],
+    "hard": [
+      "Pulling close to a screen edge leaves no room to slide outward. From 355 px across (screen is 390) a slide to the right edge reloaded instead of closing. From 340 px it worked.",
+      "Backing out very quickly, before an action has lit, and pushing 50 px past the start scrolls the article by about 75 px. My next 130 px pull then did nothing.",
+      "By keyboard, Undo is six Tab presses away and leaves after 5 seconds, with no shortcut. My first, slower try missed it."
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Reload the page with one straight pull",
+        "completed": true,
+        "steps": 1,
+        "note": "150 px down. Reload lit, and the seal count went from 37 to 41. 105 px did nothing, 115 px was enough."
+      },
+      {
+        "task": "Open a new tab without lifting your finger once you start pulling",
+        "completed": true,
+        "steps": 1,
+        "note": "130 px down, 85 px left. The highlight had moved to New tab before I let go."
+      },
+      {
+        "task": "Start closing the tab, change your mind, and cancel without anything happening",
+        "completed": true,
+        "steps": 1,
+        "note": "Close tab lit, then back up to where I began. No tab closed and the page stayed put. Only a very quick reversal scrolled the page."
+      },
+      {
+        "task": "Close a tab by pulling, then bring it back",
+        "completed": true,
+        "steps": 2,
+        "note": "Pull and slide right, then Undo. By keyboard: hold Up, Right, let go, six Tabs, Enter."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "Minor: a quick pull reversed before an action lights still scrolls the page (57 to 80 px in repeated tries). The earlier fix only covers pulls where an action had lit.",
+      "Minor: within about 35 px of a screen edge the action on that side cannot be reached by sliding. Release reloads.",
+      "Minor: a new pull made while a pulled reload is still running is ignored.",
+      "A browser cannot show whether a haptic tick at each action is needed to use this without looking."
+    ],
+    "verdict": "ship"
+  }
+}

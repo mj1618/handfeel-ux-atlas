@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finger-Count Touch Anywhere</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fct { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font-size: 18px; line-height: 22px; user-select: none; -webkit-user-select: none; --hue: var(--c1); }
+  .fct-pad { position: absolute; inset: 0; touch-action: none; cursor: none; outline-offset: -6px; border-radius: 16px; }
+  .fct-pad.is-touch { cursor: default; }
+
+  /* At rest: a clock, a song, four quiet corners that double as the legend. */
+  .fct-rest { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); text-align: center; pointer-events: none; transition: opacity var(--dur-1); }
+  .fct-time { font-size: 132px; line-height: 124px; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .fct-song { margin-top: 12px; font-size: 26px; line-height: 32px; font-weight: 600; }
+  .fct-by { color: var(--text-muted); font-size: 20px; line-height: 28px; }
+  .fct-eq { display: flex; justify-content: center; align-items: center; gap: 5px; height: 40px; margin-top: 10px; }
+  .fct-eq i { width: 6px; height: 36px; border-radius: 3px; background: var(--c1); transform: scaleY(.1); }
+  .fct.is-busy .fct-rest { opacity: 0; }
+
+  .fct-corner { position: absolute; width: 250px; pointer-events: none; display: grid; gap: 6px; transform-origin: var(--ox) var(--oy); transition: opacity var(--dur-2); }
+  .fct-corner:nth-of-type(odd) { left: 26px; } .fct-corner:nth-of-type(even) { right: 26px; }
+  .fct-c0, .fct-c1 { top: 22px; } .fct-c2, .fct-c3 { bottom: 22px; }
+  .fct-line { display: grid; grid-template-columns: 62px minmax(0, 1fr); column-gap: 14px; align-items: center; color: var(--text-muted); }
+  .fct-c1 .fct-line, .fct-c3 .fct-line { grid-template-columns: minmax(0, 1fr) 62px; text-align: right; }
+  .fct-c1 .fct-dots, .fct-c3 .fct-dots { order: 2; justify-content: flex-end; }
+  .fct-line b { display: block; font-size: 24px; line-height: 28px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .fct-line.is-second b { font-size: 18px; line-height: 22px; font-weight: 500; }
+  .fct-line.is-second div, .fct-line b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fct-line div { padding-bottom: 8px; margin-bottom: -8px; }
+  .fct-line.is-second b { display: inline; }
+  .fct-line em { font-style: normal; margin-right: 6px; }
+  .fct-line:not(.is-second) b { overflow: visible; }
+  .fct-dots { display: flex; gap: 2px; }
+  .fct-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--hue); }
+  .fct-dots.is-wide { gap: 6px; } .fct-dots.is-wide i { width: 7px; height: 7px; background: none; box-shadow: inset 0 0 0 2px var(--hue); }
+  .fct-line.is-picked b { text-decoration: underline 3px var(--hue); text-underline-offset: 6px; }
+
+  /* Under the fingers */
+  .fct-bloom { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 90ms linear; }
+  .fct-bloom.is-on { opacity: 1; }
+  .fct-scale { position: absolute; top: 0; height: 100%; left: 0; transform-origin: 50% 50%; }
+  .fct-scale svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .fct-scale text { font-size: 22px; font-weight: 600; fill: var(--text); dominant-baseline: central; }
+  .fct-hand { position: absolute; left: 0; top: 0; overflow: visible; }
+  .fct-tip { fill: var(--hue); stroke: var(--bg); stroke-width: 4; }
+  .fct-goo { fill: none; stroke: var(--hue); stroke-linejoin: round; stroke-linecap: round; opacity: .28; }
+  .fct-orbit { fill: none; stroke: var(--hue); stroke-width: 4; stroke-linecap: round; }
+  .fct-value { position: absolute; left: 0; top: 0; display: grid; justify-items: center; min-width: 176px; padding: 12px 26px 14px; border-radius: 34px; background: var(--surface); box-shadow: var(--shadow), inset 0 0 0 4px var(--hue); white-space: nowrap; }
+  .fct-value span { font-size: 20px; line-height: 24px; color: var(--text-muted); }
+  .fct-value b { font-size: 60px; line-height: 64px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fct-value.is-word b { font-size: 38px; line-height: 50px; letter-spacing: 0; }
+
+  .fct-ghost { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; transition: opacity var(--dur-2); }
+  .fct-ghost circle { fill: color-mix(in oklab, var(--hue) 22%, transparent); stroke: var(--hue); stroke-width: 3; }
+  .fct-ghost path { fill: none; stroke: var(--hue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .fct-hint { position: absolute; left: 0; top: 0; padding: 14px 22px; border-radius: 26px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 20px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+  .fct-hint.is-on { opacity: 1; }
+  .fct-ripple { position: absolute; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 3px solid var(--text-muted); pointer-events: none; animation: fct-ripple 500ms var(--ease-out) forwards; }
+  @keyframes fct-ripple { from { transform: scale(.4); } to { transform: scale(1.5); opacity: 0; } }
+
+  .fct button { border: 0; cursor: pointer; touch-action: manipulation; background: none; color: var(--text); }
+  .fct .fct-undo { position: absolute; left: 50%; top: 18px; height: 64px; padding: 0 28px; border-radius: 32px; transform: translateX(-50%); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 20px; white-space: nowrap; }
+  .fct-pick { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; transition: opacity var(--dur-2); }
+  .fct.is-busy :is(.fct-pick, .fct-undo, .fct-corner.is-under) { opacity: 0; pointer-events: none; }
+  .fct-pick button { height: 60px; min-width: 60px; padding: 0; display: grid; place-items: center; border-radius: 30px; font-weight: 600; }
+  .fct-pick button[aria-checked=true] { background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--hue); }
+  .fct-pick .fct-spread { margin-left: 8px; padding: 0 18px; min-width: 164px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .fct [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .fct *, .fct-ripple { transition: none; animation-duration: 1ms; } }
+</style>
+
+<main class="fct" id="fct">
+  <div class="fct-corner fct-c0"></div><div class="fct-corner fct-c1"></div><div class="fct-corner fct-c2"></div><div class="fct-corner fct-c3"></div>
+  <section class="fct-rest" id="fct-rest">
+    <div class="fct-time">21:46</div>
+    <div class="fct-song" id="fct-song"></div>
+    <div class="fct-by" id="fct-by"></div>
+    <div class="fct-eq" id="fct-eq" aria-hidden="true"></div>
+  </section>
+
+  <div class="fct-pad" id="fct-pad" role="slider" tabindex="0" aria-orientation="vertical" aria-describedby="fct-help"></div>
+  <span id="fct-help" hidden>Keys 2 to 5 choose the setting, S switches to its sibling, Up and Down adjust, Escape lets go and then undoes.</span>
+
+  <svg class="fct-ghost" id="fct-ghost" width="1" height="1" aria-hidden="true"></svg>
+  <div class="fct-bloom" id="fct-bloom" aria-hidden="true">
+    <div class="fct-scale" id="fct-scale"><svg width="1" height="1"></svg></div>
+    <svg class="fct-hand" id="fct-hand" width="1" height="1"></svg>
+    <div class="fct-value" id="fct-value"><span></span><b></b></div>
+  </div>
+  <div class="fct-hint" id="fct-hint"></div>
+
+  <button type="button" class="fct-undo" id="fct-undo" hidden></button>
+  <div class="fct-pick" id="fct-pick">
+    <div role="radiogroup" aria-label="Virtual fingers" style="display:flex"></div>
+    <button type="button" class="fct-spread" id="fct-spread"></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const tell = (text) => { if (!hf.preview) hf.announce(text); }; // a gallery card stays silent
+  const $ = (id) => document.getElementById('fct-' + id), root = document.getElementById('fct');
+  const pad = $('pad'), bloom = $('bloom'), scaleBox = $('scale'), card = $('value');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+  /* ---- what the car is playing ---- */
+  const PLAY = {
+    Radio: { kind: 'Station', at: 0, list: [['Slow Harbour', 'The Paper Oars', 'Lantern FM'], ['The Late Crossing', 'with Ines Vale', 'Quay 98'], ['Night Freight', 'Orla & the Points', 'Mill Radio'], ['Tide Tables', 'spoken word', 'Longwave 4']] },
+    Phone: { kind: 'Track', at: 0, list: [['Copper Kettle', 'Mina Roe', 'Phone'], ['Half a Mile of Rain', 'Mina Roe', 'Phone'], ['Paper Lanterns', 'Tall Weather', 'Phone'], ['Out by Six', 'The Verges', 'Phone']] },
+    Drive: { kind: 'Track', at: 0, list: [['Long Way Round', 'Hollis Park', 'USB drive'], ['Second Gear', 'Hollis Park', 'USB drive'], ['Lay-by', 'Hollis Park', 'USB drive']] },
+    Podcasts: { kind: 'Episode', at: 0, list: [['How Bridges Sing', 'Small Machines, 41 min', 'Podcasts'], ['The Lost Ferry', 'Small Machines, 38 min', 'Podcasts'], ['Salt Roads', 'Slow Maps, 52 min', 'Podcasts']] },
+  };
+  const SOURCES = Object.keys(PLAY);
+  const playing = () => PLAY[SOURCES[state.source]];
+
+  /* ---- eight settings: finger count picks the pair, spreading the hand picks its sibling ---- */
+  const state = { volume: 18, source: 0, temp: 41, fan: 3, balance: 0, heat: 0, air: 0 };
+  const AIR = ['Face', 'Face and feet', 'Feet', 'Windscreen'], HEAT = ['Off', 'Low', 'Medium', 'High'];
+  const plain = (key) => ({ get: () => state[key], set: (v) => { state[key] = v; } });
+  const SET = {
+    2: { hue: 'var(--c1)', close: { name: 'Volume', ...plain('volume'), min: 0, max: 40, px: 7, major: 5, say: (v) => v ? String(v) : 'Muted' },
+         wide: { name: 'Balance', ...plain('balance'), min: -6, max: 6, px: 24, major: 6, say: (v) => v ? `${v < 0 ? 'Left' : 'Right'} ${Math.abs(v)}` : 'Centre' } },
+    3: { hue: 'var(--c2)', close: { name: 'Source', ...plain('source'), ring: () => SOURCES.length, px: 74, say: (v) => SOURCES[v] },
+         wide: { get name() { return playing().kind; }, get: () => playing().at, set: (v) => { playing().at = v; }, ring: () => playing().list.length, px: 74,
+                 say: (v) => playing().list[v][playing().kind === 'Station' ? 2 : 0] } },
+    4: { hue: 'var(--c3)', close: { name: 'Temperature', ...plain('temp'), min: 32, max: 56, px: 22, major: 2, say: (v) => (v / 2).toFixed(1) + '\u00b0', tick: (v) => v % 2 ? '' : v / 2 + '\u00b0', speak: (v) => v / 2 + ' degrees' },
+         wide: { name: 'Seat heat', ...plain('heat'), min: 0, max: 3, px: 60, major: 1, say: (v) => HEAT[v] } },
+    5: { hue: 'var(--c5)', close: { name: 'Fan', ...plain('fan'), min: 0, max: 8, px: 38, major: 1, say: (v) => v ? String(v) : 'Off' },
+         wide: { name: 'Air to', ...plain('air'), ring: () => AIR.length, px: 74, say: (v) => AIR[v] } },
+  };
+  const wrap = (v, n) => ((v % n) + n) % n;
+  const isWord = (set) => !!set.ring || set.name === 'Seat heat';
+
+  /* ---- fingertips: a natural arc for hands that are not there ---- */
+  const ARC = {
+    2: [[-32, 8], [32, -8]], 3: [[-60, 14], [0, -14], [60, 0]],
+    4: [[-88, 26], [-32, -14], [28, -22], [84, 10]], 5: [[-118, 66], [-64, -10], [-6, -34], [52, -26], [104, 8]],
+  };
+  const arc = (n, wide) => ARC[n].map(([x, y]) => wide ? [x * (n === 2 ? 2.2 : 1.6), y * 2.1] : [x, y]);
+  const NEAR_WIDE = { 2: [70, 100], 3: [75, 105], 4: [95, 130], 5: [150, 195] }; // mean distance from the middle: close below, wide above
+
+  let count = 2, wide = false;            // the setting in hand, or the last one
+  let live = null;                        // { set, from, raw, v, x, y, pts, ... } while a control is summoned
+  let spot = { x: 0, y: 0 }, undo = null, doneTimer, undoTimer;
+  let chosen = false;                     // close or spread was picked for the next hand
+  const current = () => SET[count][wide ? 'wide' : 'close'];
+
+  /* ---- resting screen ---- */
+  const dots = (n, w) => `<span class="fct-dots${w ? ' is-wide' : ''}" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+  const corners = [2, 3, 4, 5].map((n, i) => {
+    const el = document.querySelector('.fct-c' + i);
+    el.style.setProperty('--hue', SET[n].hue);
+    el.style.setProperty('--ox', i % 2 ? '100%' : '0%'); el.style.setProperty('--oy', i > 1 ? '100%' : '0%');
+    el.innerHTML = [0, 1].map((w) => `<div class="fct-line${w ? ' is-second' : ''}">${dots(n, w)}<div><em></em><b></b></div></div>`).join('');
+    if (i > 1) el.append(el.firstElementChild); // the main reading sits in the corner itself
+    const lines = [...el.children];
+    return { el, close: lines.find((l) => !l.matches('.is-second')), wide: lines.find((l) => l.matches('.is-second')) };
+  });
+  const bars = Array.from({ length: 17 }, () => $('eq').appendChild(document.createElement('i')));
+
+  const radios = [2, 3, 4, 5].map((n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio');
+    b.style.setProperty('--hue', SET[n].hue);
+    b.innerHTML = `<svg width="44" height="30" viewBox="-150 -80 300 190" aria-hidden="true">${ARC[n].map(([x, y]) => `<circle cx="${x * 1.1}" cy="${y * 1.4}" r="26" fill="var(--hue)"/>`).join('')}</svg>`;
+    b.addEventListener('click', () => pick(n, wide));
+    $('pick').firstElementChild.append(b);
+    return b;
+  });
+  $('spread').addEventListener('click', () => pick(count, !wide));
+
+  function pick(n, w) { // choose the virtual hand without touching anything yet
+    count = n; wide = w; armed = chosen = true;
+    paint(); ghost();
+    tell(`${n} fingers${w ? ', spread' : ''}: ${current().name}, ${speak(current())}`);
+  }
+  const speak = (set, v = set.get()) => (set.speak || set.say)(v);
+
+  function paint() {
+    [2, 3, 4, 5].forEach((n, i) => {
+      for (const kind of ['close', 'wide']) {
+        const set = SET[n][kind], line = corners[i][kind];
+        put(line.querySelector('em'), set.name); put(line.querySelector('b'), set.say(set.get()));
+        line.classList.toggle('is-picked', n === count && wide === (kind === 'wide'));
+      }
+      radios[i].setAttribute('aria-checked', n === count);
+      radios[i].tabIndex = n === count ? 0 : -1;
+      radios[i].setAttribute('aria-label', `${n} fingers: ${SET[n][wide ? 'wide' : 'close'].name}`);
+    });
+    root.style.setProperty('--hue', SET[count].hue);
+    $('spread').innerHTML = `${dots(3, wide)}${wide ? 'Spread' : 'Together'}`;
+    $('spread').setAttribute('aria-label', `Fingers ${wide ? 'spread' : 'close together'}. Switch`);
+    const p = playing(), now = p.list[p.at];
+    put($('song'), now[0]); put($('by'), now[1] === now[2] ? now[1] : `${now[1]} \u00b7 ${now[2]}`);
+    const set = current(), v = set.get();
+    pad.setAttribute('aria-label', set.name);
+    pad.setAttribute('aria-valuemin', set.ring ? 0 : set.min); pad.setAttribute('aria-valuemax', set.ring ? set.ring() - 1 : set.max);
+    pad.setAttribute('aria-valuenow', v); pad.setAttribute('aria-valuetext', speak(set));
+    equalise(0);
+  }
+  function equalise(t) {
+    const gain = state.volume / 40;
+    bars.forEach((b, i) => {
+      const side = (i - 8) / 8, bal = clamp(1 + side * state.balance / 6, 0.12, 1.4);
+      const beat = hf.reducedMotion ? 0.7 : 0.55 + 0.45 * Math.sin(t * 5.2 + i * 1.7) * Math.sin(t * 2.3 + i * 0.6);
+      b.style.transform = `scaleY(${clamp(0.1 + gain * bal * beat * 1.5, 0.1, 1)})`;
+    });
+  }
+
+  /* ---- the control that appears under the hand ---- */
+  function summon(n, w, x, y, pts, how) {
+    if (live?.set) letGo();
+    settle(true);
+    count = n; wide = w; chosen = false;
+    const set = current(), v = set.get();
+    live = { set, from: v, raw: v, v, x, y, y0: y, pts, how, stretch: 0, changed: 0, dwelt: 0 };
+    spot = { x, y };
+    root.classList.add('is-busy'); root.style.setProperty('--hue', SET[n].hue);
+    hideHint(); ghost(true);
+    paint(); buildScale(); draw();
+    bloom.classList.add('is-on');
+    if (!hf.reducedMotion) scaleBox.animate([{ transform: 'scaleY(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 140, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (how === 'touch') buzz(n === 2 ? 12 : [10, 40, 10]);
+    if (how !== 'key' || document.activeElement !== pad) tell(`${set.name}, ${speak(set)}`);
+  }
+  const buzz = (p) => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); };
+
+  // The scale stays still and the fingers ride along it. It is hung so that the present value is exactly where the hand landed.
+  function buildScale() {
+    const { set, v, x, y0 } = live, H = root.clientHeight, half = Math.max(74, ...live.pts.map((p) => Math.abs(p[0]) + 44));
+    const list = !!set.ring, y = (n) => y0 - (n - v) * set.px;
+    const lo = list ? v - Math.ceil((H - y0) / set.px) : set.min, hi = list ? v + Math.ceil(y0 / set.px) : set.max;
+    let s = `<rect x="${-half}" y="${list ? -40 : y(hi) - 18}" width="${half * 2}" height="${list ? H + 80 : y(lo) - y(hi) + 36}" rx="${list ? 0 : 30}" fill="color-mix(in oklab, ${SET[count].hue} 13%, var(--bg))"/>`;
+    if (!list) s += `<rect id="fct-fill" x="${-half}" width="${half * 2}" rx="30" fill="color-mix(in oklab, ${SET[count].hue} 34%, var(--bg))"/>`;
+    const right = x + half + 170 < root.clientWidth, tx = right ? half + 18 : -half - 18;
+    for (let n = lo; n <= hi; n++) {
+      const yy = y(n), major = list || n % set.major === 0;
+      if (yy < -40 || yy > H + 40) continue;
+      if (!list) s += `<path d="M${half - (major ? 34 : 18)} ${yy}H${half - 8}" stroke="var(--text)" stroke-width="${major ? 4 : 2}" stroke-linecap="round" opacity="${major ? 0.9 : 0.55}"/>`;
+      const label = list ? set.say(wrap(n, set.ring())) : !major ? '' : set.tick ? set.tick(n) : set.say(n);
+      if (label !== '') s += `<text data-n="${n}" x="${tx}" y="${yy}" text-anchor="${right ? 'start' : 'end'}">${label.replace(/&/g, '&amp;')}</text>`;
+    }
+    for (const [n, d] of list ? [] : [[set.max, -18], [set.min, 18]]) s += `<path d="M${-half + 26} ${y(n) + d}H${half - 26}" stroke="var(--text-muted)" stroke-width="8" stroke-linecap="round"/>`;
+    scaleBox.firstElementChild.innerHTML = s;
+    live.side = right ? 1 : -1; live.half = half;
+    scaleBox.style.width = '1px';
+    const a = x - half - (right ? 20 : 190), b = x + half + (right ? 190 : 20); // the legend stays, except where the scale would cross it
+    corners.forEach(({ el }) => el.classList.toggle('is-under', el.offsetLeft < b && el.offsetLeft + el.offsetWidth > a));
+  }
+
+  function draw() {
+    if (!live) return;
+    const { set, x, y0, raw, v, pts, half } = live;
+    const hy = y0 - (raw - live.from) * set.px;                    // where this value sits on the scale
+    const held = live.how === 'touch' || live.how === 'mouse' || live.how === 'one';
+    const at = held ? live.y : hy + live.stretch;                  // where the hand is
+    scaleBox.style.left = x + 'px';
+    scaleBox.style.transform = at !== hy ? `translateY(${at - hy}px)` : ''; // differs only past an end: the hand drags the scale along
+    const fill = $('fill');
+    if (fill) {
+      const bottom = y0 + (live.from - set.min) * set.px + 18;
+      const top = Math.min(hy, bottom - 40);
+      fill.setAttribute('y', top); fill.setAttribute('height', bottom - top);
+    }
+    scaleBox.querySelectorAll('text').forEach((t) => {
+      const on = set.ring ? Number(t.dataset.n) === v : false;
+      t.style.fontSize = on ? '30px' : ''; t.style.opacity = !set.ring || on ? 1 : 0.8;
+    });
+    drawHand($('hand'), x, at, pts, wide);
+
+    put(card.firstElementChild, set.name);
+    put(card.lastElementChild, set.say(set.ring ? wrap(v, set.ring()) : v));
+    card.classList.toggle('is-word', isWord(set));
+    const top = at + Math.min(...pts.map((p) => p[1])) - 50, w = card.offsetWidth, h = card.offsetHeight, W = root.clientWidth;
+    let cx = x - w / 2, cy = top - h - 4;
+    if (cy < 10 || (live.beside && cy < 40)) { // no room above: beside the hand, on the side without labels
+      live.beside = true;
+      cy = clamp(at - h / 2, 10, root.clientHeight - h - 10);
+      cx = live.side > 0 ? x - half - w - 20 : x + half + 20;
+      if (cx < 10 || cx + w > W - 10) cx = live.side > 0 ? x + half + 150 : x - half - 150 - w;
+    } else live.beside = false;
+    card.style.transform = `translate(${clamp(cx, 10, W - w - 10)}px,${cy}px)`;
+  }
+
+  function drawHand(svg, x, y, pts, w) {
+    const r = Math.max(...pts.map((p) => Math.hypot(p[0], p[1]))) + 42;
+    const line = 'M' + pts.map((p) => p.join(' ')).join('L');
+    svg.innerHTML = `<g transform="translate(${x} ${y})">${w
+      ? `<circle class="fct-orbit" r="${r}" stroke-dasharray="4 18"/>`
+      : `<path class="fct-goo" d="${line}" stroke-width="86"/>`}${pts.map((p) => `<circle class="fct-tip" cx="${p[0]}" cy="${p[1]}" r="25"/>`).join('')}</g>`;
+  }
+
+  function adjust(steps) { // relative, in steps, fractional while dragging
+    const { set } = live;
+    let raw = live.raw + steps;
+    if (!set.ring) { // past the end nothing counts, so turning round answers at once
+      const end = clamp(raw, set.min, set.max);
+      if (end !== raw && !live.atEnd) { live.atEnd = true; buzz(25); }
+      if (end === raw) live.atEnd = false;
+      raw = end;
+    }
+    live.raw = raw;
+    // A little stickiness, so a value on the edge between two steps does not chatter.
+    if (Math.abs(raw - live.v) > 0.58) show(Math.round(raw));
+    draw();
+  }
+  function show(v) {
+    if (v === live.v) return;
+    const t = performance.now();
+    live.dwelt = t - live.changed; live.changed = t; live.prev = live.v;
+    live.v = v;
+    live.set.set(live.set.ring ? wrap(v, live.set.ring()) : v);
+    buzz(live.set.px > 20 ? 8 : 3);
+    paint();
+  }
+
+  /* Let go: the number stays readable, then tucks itself into its corner. */
+  function release() {
+    if (!live) return;
+    const { set, from, v } = live, key = [count, wide], now = set.ring ? wrap(v, set.ring()) : v;
+    live.raw = v; live.stretch = 0; draw();
+    if (now !== from) {
+      const name = set.name;
+      offerUndo(`${name} back to ${set.say(from)}`, () => {
+        settle(true); [count, wide] = key; set.set(from); paint(); pulse();
+        tell(`${name} back to ${speak(set)}`);
+      });
+    }
+    live.set = null;
+    if (document.activeElement !== pad || live.how !== 'key') tell(`${set.name}, ${speak(set)}`);
+    doneTimer = setTimeout(() => settle(), 900);
+  }
+  function settle(fast) {
+    clearTimeout(doneTimer);
+    if (fast) card.getAnimations().forEach((a) => a.cancel()); // it may still be on its way to the corner
+    if (!live) { if (fast) bloom.classList.remove('is-on'); return; }
+    const leave = () => { bloom.classList.remove('is-on'); $('hand').innerHTML = ''; };
+    live = null;
+    root.classList.remove('is-busy');
+    if (fast) { leave(); return; }
+    $('hand').innerHTML = '';
+    if (hf.reducedMotion) { leave(); pulse(); ghost(); return; }
+    const a = card.getBoundingClientRect(), b = corners[count - 2][wide ? 'wide' : 'close'].querySelector('b').getBoundingClientRect(), base = card.style.transform;
+    scaleBox.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+    const fly = card.animate([{ transform: base, opacity: 1 }, { transform: `translate(${b.x + b.width / 2 - a.width / 2}px,${b.y + b.height / 2 - a.height / 2}px) scale(.3)`, opacity: 0.2 }], { duration: 300, easing: 'cubic-bezier(.5,0,.3,1)' });
+    fly.onfinish = () => { leave(); scaleBox.getAnimations().forEach((x) => x.cancel()); pulse(); ghost(); };
+    fly.oncancel = () => scaleBox.getAnimations().forEach((x) => x.cancel());
+  }
+  function pulse() {
+    if (hf.reducedMotion) return;
+    corners[count - 2].el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+  }
+  function abort() { // the system took the touch away: as if it never happened
+    if (!live?.set) return;
+    const { set, from } = live;
+    set.set(from); settle(true); paint(); ghost();
+    tell(`${set.name} unchanged, ${speak(set)}`);
+  }
+  function offerUndo(label, back) {
+    clearTimeout(undoTimer);
+    undo = back && (() => { offerUndo(); back(); });
+    if (!back && document.activeElement === $('undo')) pad.focus();
+    $('undo').hidden = !back;
+    if (back) { put($('undo'), label); undoTimer = setTimeout(() => offerUndo(), 4900); }
+  }
+  $('undo').addEventListener('click', () => undo?.());
+
+  /* ---- real fingers ---- */
+  let armed = true;         // the finger picker is on show, so one pointer stands for the fingers it has marked
+  let phase = 'idle';       // idle > settling > locked | one > idle, or void until every finger is up
+  let settleTimer, landedAt = 0, lockedAt = 0, landed = 0, mute = 0;
+  const touches = new Map();
+  const middle = () => { const p = [...touches.values()]; return { x: p.reduce((s, q) => s + q.x, 0) / p.length, y: p.reduce((s, q) => s + q.y, 0) / p.length }; };
+  const where = (e) => { const r = root.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+  function lock() {
+    const n = touches.size;
+    if (!n) return;
+    const c = middle();
+    lockedAt = performance.now();
+    if (n === 1) {
+      if (armed) { phase = 'locked'; summon(count, wide, c.x, c.y, arc(count, wide), 'one'); return; }
+      phase = 'one'; hint(c, 'Use two or more fingers'); return;
+    }
+    const pts = [...touches.values()].map((p) => [p.x - c.x, p.y - c.y]).sort((a, b) => a[0] - b[0]);
+    const mean = pts.reduce((s, p) => s + Math.hypot(...p), 0) / n, [near, far] = NEAR_WIDE[n];
+    const w = mean > far || (mean >= near && n === count && wide); // in between: what this many fingers did last, else close
+    phase = 'locked'; armed = false;
+    $('pick').hidden = true;  // this hand knows how. A single finger brings the picker back
+    summon(n, w, c.x, c.y, pts, 'touch');
+  }
+
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    const p = where(e);
+    try { pad.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+    pad.classList.toggle('is-touch', e.pointerType !== 'mouse');
+    touches.set(e.pointerId, p);
+    if (e.pointerType === 'mouse') { armed = true; $('pick').hidden = hf.preview; phase = 'locked'; summon(count, wide, p.x, p.y, arc(count, wide), 'mouse'); return; }
+    if (touches.size > 5) { clearTimeout(settleTimer); abort(); phase = 'void'; return; } // a palm
+    if (phase === 'locked' && live?.set && performance.now() - lockedAt < 700 && Math.abs(live.y - live.y0) < 16) {
+      // A finger that lands late, before the hand has slid: count again.
+      live.set.set(live.from); live.raw = live.v = live.from;
+      phase = 'settling'; landedAt = performance.now();
+    }
+    if (phase === 'locked' || phase === 'void') return; // the setting is chosen until the whole hand lifts
+    if (phase === 'idle') landed = 0;
+    landed = Math.max(landed, touches.size);
+    if (phase === 'idle' || phase === 'one') { phase = 'settling'; landedAt = performance.now() + (touches.size - 1) * 60; }
+    const left = landedAt + 220 - performance.now();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(lock, clamp(touches.size === 1 ? 90 : 60, 0, Math.max(0, left)));
+  });
+  pad.addEventListener('pointermove', (e) => {
+    const p = where(e), was = touches.get(e.pointerId);
+    if (!was) { if (e.pointerType === 'mouse') { spot = p; ghost(); } return; }
+    touches.set(e.pointerId, p);
+    if (phase !== 'locked' || !live?.set) return;
+    const now = performance.now();
+    if (now < mute) return;
+    const n = touches.size;           // each finger moves the middle by its share, so a lifted one never makes it jump
+    live.x += (p.x - was.x) / n; live.y += (p.y - was.y) / n;
+    adjust(-(p.y - was.y) / n / live.set.px);
+    spot = { x: live.x, y: clamp(live.y, 90, root.clientHeight - 90) };
+  });
+  function up(e) {
+    if (!touches.delete(e.pointerId)) return;
+    if (e.type === 'pointercancel') { clearTimeout(settleTimer); abort(); phase = touches.size ? 'void' : 'idle'; return; }
+    if (phase === 'settling') { // a quick tap: count what was there
+      if (!touches.size) { clearTimeout(settleTimer); phase = 'idle'; const p = where(e); hint(p, armed || landed > 1 ? 'Hold and slide' : 'Use two or more fingers'); }
+      return;
+    }
+    if (phase === 'locked' && live?.set) {
+      if (touches.size) {           // fingers leave one by one: ignore the wobble
+        mute = performance.now() + 80;
+      } else {
+        // A step that slips in as the hand leaves, after resting on a value, was not meant.
+        if (performance.now() - live.changed < 60 && live.dwelt > 250 && live.prev !== undefined) show(live.prev);
+        release();
+      }
+    }
+    if (!touches.size) phase = 'idle';
+  }
+  pad.addEventListener('pointerup', up);
+  pad.addEventListener('pointercancel', up);
+  pad.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !touches.size) ghost(true); });
+  pad.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  let hintTimer;
+  function hint(p, text) {
+    $('pick').hidden = false; armed = true;
+    const ring = document.createElement('div');
+    ring.className = 'fct-ripple'; ring.style.left = p.x + 'px'; ring.style.top = p.y + 'px';
+    root.append(ring); setTimeout(() => ring.remove(), 520);
+    const el = $('hint');
+    put(el, text); el.classList.add('is-on');
+    const w = el.offsetWidth, y = p.y > 150 ? p.y - 120 : p.y + 70;
+    el.style.transform = `translate(${clamp(p.x - w / 2, 12, root.clientWidth - w - 12)}px,${y}px)`;
+    tell(text + ', or choose a number of fingers below, then use one');
+    clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 1600);
+  }
+  function hideHint() { $('hint').classList.remove('is-on'); }
+
+  /* Ghost fingertips: around the mouse, or waiting at the side before anything has happened. */
+  function ghost(off) {
+    const g = $('ghost');
+    g.style.opacity = off || live ? 0 : 1;
+    if (off || live) return;
+    const at = pad.matches('.is-touch') ? { x: root.clientWidth * (count === 5 ? 0.8 : 0.83), y: root.clientHeight * 0.5 } : spot; // a finger leaves nothing to follow
+    const pts = arc(count, wide), top = Math.min(...pts.map((p) => p[1])) - 46, low = Math.max(...pts.map((p) => p[1])) + 46;
+    g.innerHTML = `<g transform="translate(${at.x} ${at.y})">${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="23"/>`).join('')}<path d="M-14 ${top + 10}L0 ${top - 4}L14 ${top + 10}M-14 ${low - 10}L0 ${low + 4}L14 ${low - 10}"/></g>`;
+  }
+
+  /* ---- keyboard and knob ---- */
+  function nudge(dir) {
+    if (!live?.set) summon(count, wide, spot.x, spot.y, arc(count, wide), 'key');
+    if (live.how !== 'key') return;
+    live.raw = live.v;
+    const { set } = live, next = live.v + dir;
+    if (!set.ring && (next > set.max || next < set.min)) {
+      live.stretch = -dir * 18; draw();
+      setTimeout(() => { if (live) { live.stretch = 0; draw(); } }, 110);
+      return;
+    }
+    live.raw = next; show(next);
+    // Keep the virtual hand on the screen: when it nears an edge, hang the scale again.
+    const y = live.y0 - (next - live.from) * set.px;
+    if (y < 110 || y > root.clientHeight - 90) rehang(next);
+    draw();
+  }
+  function rehang(v) {
+    const start = live.start ?? live.from;
+    live.start = start; live.from = v; live.y0 = spot.y; live.raw = live.v = v;
+    buildScale();
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || touches.size) return;
+    const k = e.key, inPick = document.activeElement?.closest?.('#fct-pick');
+    if (k >= '2' && k <= '5' && k.length === 1) { e.preventDefault(); const w = wide && chosen; summon(Number(k), w, spot.x, spot.y, arc(Number(k), w), 'key'); } // starts close, unless S came first
+    else if (k === 's' || k === 'S') { e.preventDefault(); if (live?.set) summon(count, !wide, spot.x, spot.y, arc(count, !wide), 'key'); else pick(count, !wide); }
+    else if (inPick && inPick.contains(document.activeElement) && document.activeElement.getAttribute('role') === 'radio' && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+      e.preventDefault(); const n = clamp(count + (k === 'ArrowRight' ? 1 : -1), 2, 5); pick(n, wide); radios[n - 2].focus();
+    }
+    else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); nudge(k === 'ArrowUp' ? 1 : -1); }
+    else if (k === 'Escape') {
+      if (live?.set) { e.preventDefault(); letGo(); settle(); }
+      else if (undo) { e.preventDefault(); undo(); }
+    }
+  });
+  function letGo() { if (live.start !== undefined) live.from = live.start; release(); }
+
+  let turned = 0, knobTimer;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (touches.size) return;
+    if (Math.sign(e.deltaY) !== Math.sign(turned)) turned = 0;
+    turned += Math.abs(e.deltaY) % 100 === 0 ? e.deltaY * 0.4 : e.deltaY; // a mouse click sends 100, a knob detent 40
+    const steps = Math.trunc(turned / 40);
+    turned -= steps * 40;
+    for (let i = Math.abs(steps); i--;) nudge(-Math.sign(steps));
+    clearTimeout(knobTimer);
+    knobTimer = setTimeout(() => { if (live?.set && live.how === 'key' && !touches.size) letGo(); }, 1500);
+  }, { passive: false });
+
+  /* ---- start ---- */
+  const home = () => { spot = { x: root.clientWidth * 0.8, y: root.clientHeight * 0.5 }; };
+  home(); paint(); ghost();
+  addEventListener('resize', () => { if (!live) { home(); ghost(); } });
+
+  let raf = 0;
+  const beat = (t) => { if (!live && !hf.reducedMotion) equalise(t / 1000); raf = requestAnimationFrame(beat); };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; });
+  hf.on('resume', () => { if (!raf) raf = requestAnimationFrame(beat); });
+  if (!hf.paused) raf = requestAnimationFrame(beat);
+
+  /* Gallery card: two fingers here for volume, four there for temperature, on a 6 second loop. */
+  if (hf.preview) {
+    $('pick').hidden = true;
+    const act = (n, x, y, steps) => {
+      if (n) { summon(n, false, root.clientWidth * x, root.clientHeight * y, arc(n, false), 'show'); return; }
+      if (steps) { if (live?.set) { if (hf.reducedMotion) adjust(steps); else glide(steps, performance.now()); } return; }
+      if (live?.set) { release(); offerUndo(); }
+    };
+    let glideRaf;
+    function glide(total, t0) {
+      let done = 0;
+      const step = (now) => {
+        if (!live?.set) return;
+        const t = clamp((now - t0) / 1100, 0, 1), e = t * t * (3 - 2 * t);
+        adjust(total * e - done); done = total * e;
+        if (t < 1) glideRaf = requestAnimationFrame(step);
+      };
+      glideRaf = requestAnimationFrame(step);
+    }
+    const script = [[0, 2, .42, .62], [450, 0, 0, 0, 12], [1250, 0], [1300, 4, .5, .5], [450, 0, 0, 0, -5], [1250, 0], [1300, 2, .56, .4], [450, 0, 0, 0, -12], [1250, 0], [1300, 4, .46, .56], [450, 0, 0, 0, 5], [1250, 0], [1300]];
+    let i = 0, timer;
+    const play = () => { timer = setTimeout(() => { const s = script[i++ % script.length]; if (s.length > 1) act(...s.slice(1)); play(); }, script[i % script.length][0]); };
+    hf.on('pause', () => { clearTimeout(timer); cancelAnimationFrame(glideRaf); });
+    hf.on('resume', () => { clearTimeout(timer); play(); });
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

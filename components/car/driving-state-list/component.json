@@ -1,0 +1,143 @@
+{
+  "id": "driving-state-list",
+  "name": "Driving-State List",
+  "origin": "sourced",
+  "summary": "Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place.",
+  "description": "An in-car list that adapts to the vehicle. In Park you get everything: full notes, all 14 stops and a keyboard. In motion, notes drop to two lines, the list is capped at the six nearest, typing gives way to voice, and going deep counts against a five-step budget. The highlighted row survives every change and keeps its height on the screen while the rows around it fold away, gliding only when it would leave a hole in the list. After browsing by finger, the first whole row in sight becomes the highlight.",
+  "formFactors": [
+    "car"
+  ],
+  "category": "selection",
+  "domains": [
+    "automotive",
+    "accessibility"
+  ],
+  "styles": [
+    "material",
+    "native-ios"
+  ],
+  "interactions": [
+    "tap",
+    "scroll",
+    "keyboard",
+    "crown",
+    "voice"
+  ],
+  "aka": [
+    "driver distraction lockout",
+    "UX restrictions",
+    "distraction optimised list",
+    "driving mode list",
+    "limited list",
+    "parked-only content",
+    "task limit"
+  ],
+  "tags": [
+    "driver-distraction",
+    "adaptive-density",
+    "context-aware",
+    "lockout",
+    "glanceable",
+    "step-budget",
+    "focus-retention",
+    "rotary"
+  ],
+  "sources": [
+    {
+      "title": "List template",
+      "url": "https://developers.google.com/cars/design/create-apps/apps-for-drivers/templates/list-template",
+      "product": "Android for Cars App Library",
+      "publisher": "Google Design for Driving",
+      "howUsed": "Row count depends on the vehicle but is never under six, and secondary text is cut to two lines while driving yet can run longer when parked, so important words go first.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Plan task flows",
+      "url": "https://developers.google.com/cars/design/create-apps/apps-for-drivers/plan-task-flows",
+      "product": "Android for Cars App Library",
+      "publisher": "Google Design for Driving",
+      "howUsed": "Recommends three steps or fewer and generally limits a task to five including start and end, with adaptive limits that allow more in some situations such as parked.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Car User Experience Restrictions rules",
+      "url": "https://source.android.com/docs/automotive/driver_distraction/car_uxr",
+      "product": "Android Automotive OS",
+      "publisher": "Android Open Source Project",
+      "howUsed": "Derives three states from gear and speed: parked is unrestricted, idling blocks video and setup screens, moving is fully restricted.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "CPLimitableUserInterface",
+      "url": "https://developer.apple.com/documentation/carplay/cplimitableuserinterface",
+      "product": "CarPlay",
+      "publisher": "Apple",
+      "howUsed": "CarPlay tells apps which interface types the vehicle is limiting, for example the on-screen keyboard while in motion.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Combines Google's and Apple's rules in one neutral list. The vehicle selector, visible step meter, exact row cap of six and the 'Saved for when you park' shelf are ours. So is the timing: limits apply at once, but detail returns only in Park and about 2 seconds after stopping, so nothing flickers at traffic lights. Real restrictions are set by each vehicle and platform.",
+  "whenToUse": [
+    "Any in-car list a driver may touch while moving",
+    "Interfaces that must shed detail when attention is scarce",
+    "Showing teams what their content looks like under driving limits"
+  ],
+  "whenNotToUse": [
+    "Passenger-only screens out of the driver's view",
+    "Hiding a safety-critical action: move it up instead",
+    "Tasks that cannot be finished in a few steps: make them parked-only"
+  ],
+  "controls": [
+    {
+      "input": "P / Idle / Drive selector, or keys p, i, d",
+      "does": "Change the vehicle state"
+    },
+    {
+      "input": "Rotary knob (wheel) or Up / Down",
+      "does": "Move the highlight one row or button"
+    },
+    {
+      "input": "Tap or Enter",
+      "does": "Open a stop. While driving this uses one step"
+    },
+    {
+      "input": "Left / Right",
+      "does": "Move between the side rail, the list and the vehicle selector"
+    },
+    {
+      "input": "Escape",
+      "does": "Go back, then close a message, then clear a search"
+    },
+    {
+      "input": "Mic button or voice",
+      "does": "Search by speaking: 'find a bakery', then 'go', 'next' or 'no'"
+    },
+    {
+      "input": "Magnifier",
+      "does": "Type to search in Park. While driving it explains why not and offers voice"
+    },
+    {
+      "input": "Save for later",
+      "does": "Keep locked notes to read when parked"
+    }
+  ],
+  "simulates": "Gear and speed come from an on-screen selector. A rotary controller is the wheel (40 px of deltaY is one row, at most one row per 60 ms) or the arrow keys. Voice uses the gallery's voice event; the mic button opens a panel with sample phrases to tap and does not record sound.",
+  "portingNotes": "Android: ListTemplate with ConstraintManager.getContentLimit for the row cap; mark long text and sign-in screens parked-only with ParkedOnlyOnClickListener. AAOS: CarUxRestrictionsManager. CarPlay: CPListTemplate, maximumItemCount and CPSessionConfiguration.limitedUserInterfaces. Always read the live limit, never hard-code it.",
+  "tasks": [
+    "While parked, read a cafe's full notes and find it by typing",
+    "Shift to Drive with a row selected and check you did not lose your place",
+    "While driving, find a bakery without the keyboard and start directions",
+    "Save locked details, then read them after parking"
+  ],
+  "related": [
+    "charge-stop-balancer",
+    "hands-free-light-bar",
+    "rough-road-slider"
+  ],
+  "created": "2026-12-28",
+  "a11y": "Real buttons in a real list, with focus that follows the knob and stays on the same stop when the vehicle state changes. Shortened notes are shortened in the text itself, so a screen reader hears the same length as the eye gets. Locked controls stay focusable with aria-disabled and a description, and say why on tap. State changes, results and messages are announced politely. With reduced motion rows change size at once. Known gaps: messages that ask nothing disappear after 7 seconds, the on-screen keyboard is outside the tab order (a hardware keyboard types into the field), and the knob alone cannot reach the side rail."
+}

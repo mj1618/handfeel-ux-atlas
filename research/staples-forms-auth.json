@@ -1,0 +1,962 @@
+{
+  "territory": "staples-forms-auth",
+  "candidates": [
+    {
+      "id": "one-time-code-slots",
+      "name": "One-Time Code Slots",
+      "origin": "sourced",
+      "summary": "Paste, autofill or type a six-digit code into slots that behave like one text field, and fix a single wrong digit.",
+      "description": "Six boxes are drawn, but there is only one real text field underneath. That is why a code offered above the keyboard lands in one tap, a paste of '481 926' fills every slot, and selection, undo and arrow keys work as they do in any field. A full code submits itself. A wrong one stays put and selects, so the next keystroke replaces it.",
+      "formFactors": [
+        "phone",
+        "desktop"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "security"
+      ],
+      "styles": [
+        "minimal",
+        "native-ios"
+      ],
+      "interactions": [
+        "type",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "OTP input",
+        "verification code input",
+        "2FA code field",
+        "PIN input",
+        "SMS code autofill",
+        "six digit code boxes",
+        "one-time password field",
+        "segmented code input"
+      ],
+      "tags": [
+        "autofill",
+        "paste",
+        "auto-submit",
+        "error-recovery",
+        "two-factor",
+        "single-input",
+        "resend-timer"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 760
+      },
+      "sources": [
+        {
+          "title": "input-otp",
+          "url": "https://github.com/guilhermerodz/input-otp",
+          "product": "input-otp",
+          "publisher": "Guilherme Rodz (GitHub)",
+          "howUsed": "A React component that renders one transparent text field and lets the app draw slots over it. Its README argues that six linked inputs quietly lose SMS autofill, screen reader support, partial paste and undo, and lists the browser quirks it works around, such as password manager badges covering the last slot. Read through the raw README.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "SMS OTP form best practices",
+          "url": "https://web.dev/articles/sms-otp-form",
+          "product": "Web platform",
+          "publisher": "Google web.dev",
+          "howUsed": "Recommends one text input with a numeric keyboard hint and the one-time-code autocomplete value, and explains why type=number is wrong for codes: leading zeros are lost. Also covers messages bound to a domain.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Automatically fill in SMS passcodes on iPhone",
+          "url": "https://support.apple.com/en-mt/guide/iphone/iphc89a3a3af/ios",
+          "product": "iPhone",
+          "publisher": "Apple Support",
+          "howUsed": "When a site texts a passcode, the iPhone spots it in Messages and offers it above the keyboard; tapping it fills the field.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "One-Time Password Field",
+          "url": "https://www.radix-ui.com/primitives/docs/components/one-time-password-field",
+          "product": "Radix Primitives",
+          "publisher": "WorkOS",
+          "howUsed": "Takes the other route, one input per character, and then rebuilds single-field behaviour: paste replaces everything whichever slot has focus, Delete pulls later digits back, and completion can submit the form. Notes that WCAG has no settled pattern for separate inputs.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "There is no real SMS: a simulated message arrives and a suggestion appears on a drawn number pad. The real field keeps the correct autocomplete and inputmode values. Keeping the wrong code selected after an error is our choice; the sources do not prescribe it.",
+      "whenToUse": [
+        "Short fixed-length codes sent by text, email or an authenticator app",
+        "Codes people paste or autofill more often than they type",
+        "Pairing codes, gift codes and booking references with a known length"
+      ],
+      "whenNotToUse": [
+        "Codes of unknown or variable length: use a plain field",
+        "Passwords or recovery keys, which people need to see and edit freely",
+        "As the strongest protection available: a texted code can be phished, so offer a passkey where you can",
+        "When a mistyped code locks people out quickly, do not submit automatically on the last digit"
+      ],
+      "controls": [
+        {
+          "input": "Tap the suggested code above the keypad",
+          "does": "Fill all six slots at once"
+        },
+        {
+          "input": "Type digits, or tap the drawn keypad",
+          "does": "Fill the active slot and move on"
+        },
+        {
+          "input": "Ctrl/Cmd+V or the Paste button",
+          "does": "Take the digits out of whatever was copied, ignoring spaces and dashes"
+        },
+        {
+          "input": "Tap a slot, or Left / Right",
+          "does": "Move to that digit; typing replaces it"
+        },
+        {
+          "input": "Backspace",
+          "does": "Remove the digit before the caret"
+        },
+        {
+          "input": "Resend code",
+          "does": "Available when the countdown ends"
+        }
+      ],
+      "simulates": "The phone's system keyboard and text message are drawn in the page; a hardware keyboard and the real clipboard also work.",
+      "portingNotes": "Web: one input with autocomplete=one-time-code, inputmode=numeric, and slots painted from its value and selection. SwiftUI: a single TextField with .textContentType(.oneTimeCode) behind an HStack of slots. Compose: one BasicTextField with a decorationBox, plus SMS Retriever or autofill hints.",
+      "tasks": [
+        "Sign in using the code that arrives, without typing any digits",
+        "Paste 'Your code is 481-926' and check that only the digits land",
+        "Enter 481 962 by mistake, then correct it without starting again",
+        "Ask for a new code, then try the old one and see what you are told"
+      ],
+      "related": [],
+      "buildNotes": "Scene: sign-in step two for a fictional bike-hire app, Tandem Yard. Heading 'Enter the code we texted to the number ending 40'. Six slots split 3 + 3 with a small dash, each about 46x56, a drawn number pad filling the bottom 40 percent, and a suggestion strip above it. The correct code is 481926. After about 1.5s a message banner slides down and the strip offers 'From Messages 481926'. ONE real input: transparent text, opacity 1, positioned over the slots, 16px+ font to avoid zoom, autocomplete=one-time-code, inputmode=numeric (set to none only when the drawn pad is in use on touch, and say so in a comment), maxlength handled in script so a long paste can be cleaned rather than cut. Slots are aria-hidden drawings of its value plus selectionStart/End; show a blinking caret in the empty active slot and a solid ring on a selected, filled slot. Tapping slot n sets the selection to that digit so typing overwrites it: insert mode shifting later digits is the classic bug to avoid. Paste: strip everything except digits. Exactly six digits replace the whole code whatever is focused; fewer insert at the caret; more than six, say 'That has 8 digits, the code has 6' and change nothing. Full-width digits should normalise. Submit: 250ms after the sixth digit, show a quiet checking state on the slots for about 700ms; changing a digit cancels it. Submit automatically only once per distinct code; after an error the user's edit to a complete new code submits again. Wrong code: slots take the bad colour, one short shake (none with reduced motion), text 'That code did not match. 4 tries left', the digits remain and are all selected, so typing starts over while tapping one slot fixes one digit. The transposed code 481962 is the main test: tap slot 5, type 2, 6. Do not submit while two digits are still being swapped if avoidable: after an error wait 600ms after the last edit before submitting. Old code after resend: new code is 730518, and 481926 now says 'That was the earlier code. Use the one ending 18.' Resend countdown 30s, shown as text, not announced each second. Attempts: five, then a calm lock state offering email instead. Success: slots collapse into a tick and 'You're in', with a Start over link. Error text in a role=alert region and linked with aria-describedby. Preview: loop banner arrives, suggestion pulses, slots fill together, tick, reset after 2.5s; no focus.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "recognised-pattern-password-meter",
+      "name": "Recognised Pattern Password Meter",
+      "origin": "sourced",
+      "summary": "Type a password and see which parts an attacker would guess first, how long it would last, and what to add.",
+      "description": "A strength meter that reads a password the way a guessing program does. It splits what you type into the words, dates, keyboard runs and repeats it recognises, then estimates how many guesses the whole thing takes. 'P@ssw0rd1987!!!' scores badly with the reasons bracketed underneath, while a few unrelated words score well with no symbols at all.",
+      "formFactors": [
+        "desktop",
+        "phone"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "security"
+      ],
+      "styles": [
+        "minimal",
+        "editorial"
+      ],
+      "interactions": [
+        "type",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "password strength meter",
+        "zxcvbn",
+        "password strength indicator",
+        "crack time estimator",
+        "create password form",
+        "passphrase checker",
+        "password rules checklist alternative"
+      ],
+      "tags": [
+        "instant-feedback",
+        "explanation",
+        "passphrase",
+        "sign-up",
+        "no-composition-rules",
+        "guess-estimate"
+      ],
+      "viewport": {
+        "w": 720,
+        "h": 640
+      },
+      "sources": [
+        {
+          "title": "zxcvbn: realistic password strength estimation",
+          "url": "https://dropbox.tech/security/zxcvbn-realistic-password-strength-estimation",
+          "product": "Dropbox sign-up",
+          "publisher": "Dropbox Tech Blog",
+          "howUsed": "Explains why counting character types gives bad advice, and introduces an estimator that finds dictionary words (including common letter swaps), names, dates, sequences, repeats and keyboard runs, then converts the total into a time to crack. It rates a long run of plain words above a short symbol-heavy password that other meters liked.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "zxcvbn README",
+          "url": "https://github.com/dropbox/zxcvbn",
+          "product": "zxcvbn",
+          "publisher": "Dropbox (GitHub)",
+          "howUsed": "Documents the result object: estimated guesses, crack times for four attack scenarios, a 0 to 4 score, the list of patterns the score came from, and short warnings with suggestions that appear only for scores of 2 or lower. Sites can pass in extra words such as the person's name. Read through the raw README.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "NIST SP 800-63B-4: Authentication and Authenticator Management",
+          "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+          "product": "US federal digital identity guidelines",
+          "publisher": "NIST",
+          "howUsed": "Bars composition rules, requires at least 15 characters when a password is the only factor, asks for a blocklist check that states why a password was refused, and says password managers must be allowed and the password should be viewable while typing.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "zxcvbn's word lists are far too large for one small file, so the demo uses a few hundred common words and simplified arithmetic. Its times are illustrative. Bracketing each recognised part under the text is our way of showing the pattern list the library returns.",
+      "whenToUse": [
+        "Creating or changing a password that a person has to invent",
+        "Replacing a checklist of required character types",
+        "Master passwords and device passphrases, where strength matters most"
+      ],
+      "whenNotToUse": [
+        "Sign-in forms, where the password already exists",
+        "As the only check: also compare against known breached passwords on the server",
+        "When a passkey or a generated password would remove the problem altogether",
+        "As a promise: the time shown is an estimate for one kind of attack, and reuse makes it meaningless"
+      ],
+      "controls": [
+        {
+          "input": "Type in the field",
+          "does": "Re-reads the password on every keystroke"
+        },
+        {
+          "input": "Show / Hide",
+          "does": "Reveal the text; brackets line up under it only while it is shown"
+        },
+        {
+          "input": "Tab to a recognised part, or tap it",
+          "does": "Explain why that part is easy to guess"
+        },
+        {
+          "input": "Suggest a passphrase",
+          "does": "Fill in four random words, with Undo to restore yours"
+        },
+        {
+          "input": "Enter",
+          "does": "Continue, once it is long enough and not trivially guessable"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Use a maintained zxcvbn port (JavaScript, Swift, Kotlin, Python and others exist) and run it off the main thread for long input. On iOS set textContentType(.newPassword), on Android the newPassword autofill hint, so the system can offer a generated one.",
+      "tasks": [
+        "Enter P@ssw0rd1987!!! and find out why it is weak even though it has every character type",
+        "Improve it to the top score without adding a symbol",
+        "Use your own name or the service name in the password and see whether it is noticed",
+        "Accept a suggested passphrase, then get your own password back"
+      ],
+      "related": [
+        "likeness-password-terminal"
+      ],
+      "buildNotes": "Scene: 'Choose a master password' for a fictional notes vault, Lockhaven, signed up as Robin Ashdown, robin@example.com. Panel about 560px wide: label, one large monospace field (20px+), Show/Hide, the bracket row, a plain sentence, a four-segment bar, and Continue. All processing is local; say 'Nothing leaves this page'. Never use a real password: placeholder hint 'Try one you would never use'. The only fixed rule is '15 characters or more', shown as a quiet counter (9 of 15) separate from strength. Spaces allowed, paste allowed, autocomplete=new-password. Estimator: at each position find matches from (a) a ranked list of 400-600 common passwords and words, case-insensitive, with swaps @4=a 3=e 1!=i 0=o 5$=s 7=t; (b) user words robin, ashdown, lockhaven at rank 1; (c) years 1900-2030 and simple dates; (d) keyboard runs of 4+ on QWERTY rows; (e) sequences abc, 4321; (f) repeats aaa. Guesses per match: word = rank x (2 if capitalised) x (2 per swap); year = max(20, distance from 2026); run = 50 x length; sequence = 10 x length; repeat = 12 x length; leftover characters = 10 each to the power of length. Dynamic programme over positions minimises factorial(k) x product, where k is the number of parts (a simplification: check that P@ssw0rd1987!!! lands near 10^5 guesses, score 1, and that the five-word sample clears 10^10). Words not in the list are otherwise scored as random letters, which overrates them, so say 'words we do not know look stronger than they are' in the explanation. Score limits: under 10^3, 10^6, 10^8, 10^10, above. Time shown at 10,000 guesses a second, in friendly units: instantly, 4 minutes, 3 months, centuries. Wording: 'About 3 hours for someone with a stolen database'. Add 'about' always, and never show decimals. Brackets: while shown, a bracket sits under each match in monospace alignment with a two-word tag ('common word', 'year', 'keyboard run'). While hidden, do NOT align anything to the dots, because it would leak the structure; list the reasons without quoting the text: 'a very common word with swapped letters, then a year'. The bar must not flicker: update text after 150ms of quiet, bar immediately with a 200ms ease. Announce only the settled sentence, politely, and never read out characters. Colour never works alone: the bar has a word (Too easy, Weak, Fair, Strong, Very strong). Long passwords: analyse the first 100 characters. Continue at score 0-2 stays focusable and explains itself rather than being dead. Suggestions appear only for score 2 or below. Suggest a passphrase uses crypto.getRandomValues over a 256+ word list, five words if needed to reach 15 characters, and reports honestly that four words from 256 give about 4 billion combinations, so prefer five. Undo restores the earlier text. Preview: type P@ssw0rd1987!!! with brackets appearing one at a time, hold, clear, type 'lantern gravel otter piano sixty', bar fills, loop.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "stay-rules-range-calendar",
+      "name": "Stay Rules Range Calendar",
+      "origin": "sourced",
+      "summary": "Pick check-in and check-out on a calendar that re-marks every day as you go and tells you why a date will not work.",
+      "description": "A two-month range picker for places with booking rules. Before you choose, it shows which days you can arrive on. Once you pick an arrival, the same grid recalculates to show which days you can leave on: too short, blocked by the next guest, or fine. The day another booking begins stays open for check-out only, and any refused day explains itself.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "travel"
+      ],
+      "styles": [
+        "minimal",
+        "swiss"
+      ],
+      "interactions": [
+        "tap",
+        "hover",
+        "keyboard"
+      ],
+      "aka": [
+        "date range picker",
+        "check-in check-out calendar",
+        "hotel date picker",
+        "booking calendar",
+        "minimum stay calendar",
+        "availability calendar",
+        "date range selector",
+        "vacation rental calendar"
+      ],
+      "tags": [
+        "two-month",
+        "disabled-dates",
+        "tooltip",
+        "range-preview",
+        "constraints",
+        "half-day",
+        "explain-why"
+      ],
+      "viewport": {
+        "w": 860,
+        "h": 640
+      },
+      "sources": [
+        {
+          "title": "Booking Engine Plus Calendar: Restriction Indicators and Tooltips",
+          "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/48880044030107-Booking-Engine-Plus-Calendar-Restriction-Indicators-and-Tooltips",
+          "product": "Cloudbeds Booking Engine",
+          "publisher": "Cloudbeds",
+          "howUsed": "The guest calendar separates dates that are fully unavailable from those closed only to arrival or departure, marks length-of-stay rules with a dot, and changes its marking once check-in is chosen. Restricted dates explain themselves on hover, or on tap on a phone.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "hotel-datepicker README",
+          "url": "https://github.com/benitolopez/hotel-datepicker",
+          "product": "hotel-datepicker",
+          "publisher": "Benito Lopez (GitHub)",
+          "howUsed": "An open-source range picker with minimum and maximum nights, separate no-arrival and no-departure dates and weekdays, a tooltip counting nights on hover, and an option that lets a guest check out on the first day of a blocked run. Read through the raw README.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "vue-hotel-datepicker README",
+          "url": "https://github.com/ZestfulNation/vue-hotel-datepicker",
+          "product": "vue-hotel-datepicker",
+          "publisher": "ZestfulNation (GitHub)",
+          "howUsed": "Draws half days so one booking can end where another starts, and supports periods with their own minimum stay, price, or Saturday-to-Saturday rule, each with a tooltip message. Read through the raw README.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Date Picker design examples",
+          "url": "https://baymard.com/ecommerce-design-examples/date-picker",
+          "product": "Travel and tour booking sites",
+          "publisher": "Baymard Institute",
+          "howUsed": "Reports from usability testing that when a calendar does not communicate availability clearly, people spend extra effort checking it, get frustrated and may give up.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Prices, rules and bookings are fixed sample data for one property. The written reason in a permanent line under the calendar, and the offer to shift dates when a gap is too short, are our additions to the tooltip the products use.",
+      "whenToUse": [
+        "Bookings by the night with minimum stays, changeover days or existing reservations",
+        "Rentals of any item with a pick-up and a return day",
+        "Any range where the valid end depends on the chosen start"
+      ],
+      "whenNotToUse": [
+        "Reporting ranges such as 'last 30 days': use presets with typed dates",
+        "A single date, or dates far away such as a birthday",
+        "Flexible trips where the length matters more than the dates",
+        "Tiny screens showing two months side by side: scroll one column of months instead"
+      ],
+      "controls": [
+        {
+          "input": "Tap a day",
+          "does": "Set check-in, then check-out"
+        },
+        {
+          "input": "Hover, or move focus",
+          "does": "Preview the stay with nights and total, or read why it is refused"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move by day or week; the months follow"
+        },
+        {
+          "input": "Page Up / Page Down",
+          "does": "Previous or next month"
+        },
+        {
+          "input": "Enter or Space",
+          "does": "Choose the focused day"
+        },
+        {
+          "input": "Escape",
+          "does": "Step back: clear check-out, then check-in"
+        },
+        {
+          "input": "Check-in / Check-out boxes",
+          "does": "Change one end and keep the other when it still fits"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: a role=grid table with roving tabindex; keep refused days focusable with aria-disabled so the reason can be reached. SwiftUI's MultiDatePicker cannot express these rules, so build a LazyVGrid. Compose: DateRangePicker with SelectableDates covers simple blocking, not check-out-only days.",
+      "tasks": [
+        "Book Mon 7 June to Fri 11 June 2027, even though the night of the 11th is taken",
+        "Try to arrive on Mon 14 June and find out why you cannot",
+        "Arrive on Mon 28 June and find the longest stay you can book",
+        "Pick the wrong check-in day, then change only that end of the stay"
+      ],
+      "related": [
+        "month-duration-dial",
+        "availability-paint-heatmap"
+      ],
+      "buildNotes": "Scene: 'When would you like to stay?' for a fictional cabin, Fernhollow Bothy, opening on June and July 2027 (1 June 2027 is a Tuesday; weeks start on Monday). Treat today as 1 June 2027. Booked nights: 11, 12, 13 June and 16, 17, 18, 19 June. Rules come from the arrival date: minimum 3 nights, maximum 14; arrivals from Sat 3 July are Saturday only, minimum 7, and departures after 3 July are Saturday only too. Rate $180 a night in June and up to 2 July, $240 from the night of 3 July. A stay occupies nights from check-in up to but NOT including check-out: write one function, reason(checkIn, checkOut), that returns null or a sentence, and derive every visual from it so marks and messages can never disagree. Worked cases for a unit test: 7 to 11 June is valid, 4 nights, $720, because the 11th only needs to be free in the morning. 9 June cannot be an arrival: only 2 nights are free before the next booking. 14 June likewise: 2-night gap, minimum is 3. 20 June is a valid arrival because the last booked night is the 19th. 28 June can leave on 1, 2 or 3 July, or Saturday 10 July (12 nights: 5 x $180 + 7 x $240 = $2,580), and nothing later because of the 14-night limit. Phase one, choosing arrival: valid arrivals in full text; booked nights struck through; days that cannot be an arrival but could sit inside a stay muted without a strike; 11 June drawn as a half cell with a 'check-out only' corner (not 16 June: the 14 to 16 June gap is too short, so no allowed stay can end there). Phase two, after arrival: past days fade; days that are too short get a dotted tail from the arrival; valid departures return to full text; the first block ends the reachable area, drawn as a solid wall on that day's edge. This re-marking should cross-fade in about 180ms, all at once, not cell by cell. Hovering a valid departure stretches the range fill and shows '4 nights, $720'. Hovering a refused day shows the reason in the fixed line below the grid, never only in a floating tooltip; a tap or Enter on it does the same with a tiny nudge and no selection. Reasons are specific: 'Someone else arrives on 11 June. You can leave that day but not stay the night.' For the 14 June gap add an action: 'Next 3 free nights: 20 to 23 June', which fills the range. Tapping a day before the arrival in phase two moves the arrival if valid, otherwise explains. Editing one end: tap the Check-in box, then a new day; if the pair is still valid keep check-out, else clear only check-out and say so. Date cells are 48px or larger with the price in small text; hide prices under refused days. Selected ends are rounded on the outside, and the fill must join cleanly across week rows. Screen reader names: 'Friday 11 June, check-out only'. Selection changes announced politely, hovering not announced. Preview: arrival on 7 June, grid re-marks, preview sweeps to 11 June, reason shows for 12 June, loops slowly.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "recipient-token-field",
+      "name": "Recipient Token Field",
+      "origin": "sourced",
+      "summary": "Add people by typing or pasting a messy list, fix the ones that fail in place, and drag names between To and Cc.",
+      "description": "A text field that turns finished entries into tokens while you keep typing beside them. Suggestions follow the caret, a pasted list splits into one token per person, and anything it cannot read stays as a marked token you can open and correct. Backspace first selects the last token and only then removes it, so a held key does not eat your list.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "input",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "type",
+        "keyboard",
+        "tap",
+        "drag"
+      ],
+      "aka": [
+        "tag input",
+        "chips input",
+        "token field",
+        "multi-select combobox",
+        "email recipients field",
+        "To field autocomplete",
+        "pill input",
+        "people picker"
+      ],
+      "tags": [
+        "autocomplete",
+        "paste-splitting",
+        "inline-error",
+        "bulk-entry",
+        "undo",
+        "two-step-delete"
+      ],
+      "viewport": {
+        "w": 820,
+        "h": 600
+      },
+      "sources": [
+        {
+          "title": "Token fields",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields",
+          "product": "Mail on Mac",
+          "publisher": "Apple Human Interface Guidelines",
+          "howUsed": "Describes Mail's address fields: a typed name becomes a token when a comma is typed, suggestions appear while typing, tokens can be dragged to reorder or moved into another field, and a menu on each token offers details and editing. Warns that suggestions arriving too fast can distract. Read as the Markdown version of the page.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Tags Input",
+          "url": "https://ark-ui.com/docs/components/tags-input",
+          "product": "Ark UI",
+          "publisher": "Chakra Systems",
+          "howUsed": "Documents splitting pasted text by a delimiter into several tags, checking each against a validator, editing a tag with Enter or a double-click, a maximum count, and arrow keys that move across tags.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "ChipInput",
+          "url": "https://doc.wikimedia.org/codex/latest/components/demos/chip-input.html",
+          "product": "Wikimedia Codex",
+          "publisher": "Wikimedia Foundation",
+          "howUsed": "Backspace at the start of the text moves focus to the last chip, and a further Backspace removes it and steps to the previous one. Enter on a chip makes it editable.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "FormTokenField",
+          "url": "https://developer.wordpress.org/block-editor/reference-guides/components/form-token-field/",
+          "product": "WordPress block editor",
+          "publisher": "WordPress Developer Resources",
+          "howUsed": "Used for tags and categories. Arrow keys move the typing position between tokens when the text is empty, Tab or Enter takes the highlighted suggestion, and there are separate spoken messages for adding, removing and failing validation.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Contacts are a small fictional list and nothing is sent. The summary after a paste, with a jump to the first problem, and undo for a whole paste are additions; the sources describe splitting and validation but not that recovery step.",
+      "whenToUse": [
+        "Several values from a large or open-ended set, such as recipients, tags or skills",
+        "When people arrive with a list copied from a spreadsheet or an email",
+        "When each chosen item needs its own state, menu or error"
+      ],
+      "whenNotToUse": [
+        "Fewer than about eight known options: use checkboxes",
+        "Exactly one value: use a normal combobox",
+        "Hundreds of entries: use an import step with a table to review",
+        "Order-sensitive lists on touch, where dragging small tokens is fiddly"
+      ],
+      "controls": [
+        {
+          "input": "Type",
+          "does": "Filter suggestions by name or address"
+        },
+        {
+          "input": "Up / Down, then Enter or Tab",
+          "does": "Take a suggestion"
+        },
+        {
+          "input": "Comma, semicolon or Enter",
+          "does": "Turn typed text into a token"
+        },
+        {
+          "input": "Paste a list",
+          "does": "Create one token per address, reading 'Name <address>' too"
+        },
+        {
+          "input": "Backspace in empty text",
+          "does": "Select the last token; press again to remove it"
+        },
+        {
+          "input": "Left / Right in empty text",
+          "does": "Walk across tokens; Shift extends the selection"
+        },
+        {
+          "input": "Enter or double-click on a token",
+          "does": "Edit it in place"
+        },
+        {
+          "input": "Drag a token, or Ctrl/Cmd+Shift+C",
+          "does": "Move it between To and Cc"
+        },
+        {
+          "input": "Ctrl/Cmd+Z",
+          "does": "Undo the last add, remove, move or paste"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "AppKit has NSTokenField. On the web combine the ARIA combobox pattern for the text with a labelled list for the tokens; keep the caret in a real input. Fluent UI's TagPicker, Ark UI and Codex are starting points. Compose: InputChip in a FlowRow with a trailing BasicTextField.",
+      "tasks": [
+        "Add Priya and Tom from suggestions using only the keyboard",
+        "Paste a six-person list in which one address is broken, and repair it without retyping the rest",
+        "Hold Backspace by accident, then get back what you lost",
+        "Move one person from To to Cc"
+      ],
+      "related": [
+        "action-panel-launcher",
+        "fuzzy-finder-preview"
+      ],
+      "buildNotes": "Scene: composing a note in a fictional mail app, Postlane: To, Cc, Subject, a short body and Send. All addresses use example.com, example.org or example.net. About 24 contacts, including two called Priya (Priya Nair, Priya Holt) so suggestions need a second line with the address. A 'Copy sample list' chip near the body puts this text on the clipboard, and also inserts it directly when clipboard access is refused: 'Tom Okafor <tom@example.com>; lena@example.org, Marcus Bell <marcus@example.com>\\nsofia@example\\npriya.nair@example.com; tom@example.com'. Expected result: four good tokens, one marked token for sofia@example, and the duplicate Tom merged. The line under the field reads 'Added 4. 1 needs fixing. 1 was already there.' with a Fix button that opens the bad token for editing. Splitting: comma, semicolon, tab or new line, but never a comma inside quotes, so \"Bell, Marcus\" <marcus@example.com> is one person. A pasted single name with no separators should stay as editable text. Validation is light: something, @, a dot in the domain. The marked token uses the bad colour, an icon and a dashed edge, not colour alone; Send with a marked token moves to it and says why instead of a dialog. Backspace: with empty text, first press selects the last token (solid accent), second press removes it. A held key must stop at the selection: ignore event.repeat for the second step, so holding never deletes more than text. Removing puts a quiet 'Removed Lena. Undo' in the status line and Ctrl/Cmd+Z works across all token actions, with a paste undone as one step. Suggestions open after 120ms, at most six rows, match any word start or address part, already-added people shown as ticked rather than hidden, first row highlighted only when typing, never on focus. Tab takes the highlighted suggestion only when the list is open; otherwise it leaves the field and converts leftover valid text to a token. Editing in place swaps the token for a same-position input that grows with its text; Escape restores the old value. Wrapping: the text input keeps at least 120px and drops to a new line; the field grows to four lines, then scrolls. When it loses focus with more than two lines, collapse to one line with '+3 more', but never hide a marked token. Drag: after 6px lift the token, show a caret at the insertion gap in either field, drop to move; menu on each token offers Edit, Copy, Move to Cc, Remove as the non-drag path. Tokens are at least 28px high on desktop and 44px on tablet. Announce 'Lena added, 3 recipients'. Preview: list pastes in, splits with a 40ms stagger, the bad one is corrected to sofia@example.net, loop.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "trial-timeline-paywall",
+      "name": "Trial Timeline Paywall",
+      "origin": "sourced",
+      "summary": "See today, the reminder and the first charge as real dates before starting a trial, then use the same line to cancel.",
+      "description": "A paywall that answers 'what happens if I forget?' instead of listing features. A short vertical timeline shows what unlocks today, when a reminder will arrive and the exact day and amount of the first charge. Switching plans rewrites the last step on the spot. After you start, the same timeline becomes the status page, with cancelling on it.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "commerce",
+      "domains": [
+        "finance"
+      ],
+      "styles": [
+        "minimal",
+        "native-ios"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "free trial paywall",
+        "subscription paywall",
+        "Blinkist paywall",
+        "trial reminder",
+        "how your free trial works",
+        "plan picker",
+        "trial timeline",
+        "subscription onboarding"
+      ],
+      "tags": [
+        "pricing",
+        "transparency",
+        "permission-priming",
+        "annual-monthly",
+        "cancel",
+        "trust",
+        "dates"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "sources": [
+        {
+          "title": "How to build a Blinkist-style paywall using RevenueCat Webhooks and Zapier",
+          "url": "https://www.revenuecat.com/blog/engineering/how-to-build-a-blinkist-style-paywall-using-revenuecat-webhooks-and-zapier",
+          "product": "Blinkist",
+          "publisher": "RevenueCat",
+          "howUsed": "Breaks the paywall into three timeline steps: the trial begins without a charge, a reminder comes a few days before conversion, and the end date with the start of billing is stated up front. Then builds the reminder two days ahead, skipping people who have already cancelled.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How Blinkist's New Paywall Drove a 1,200% Increase in Notification Opt-In Rate",
+          "url": "https://b2bpricinginsights.substack.com/p/4-min-read-how-blinkists-new-paywall",
+          "product": "Blinkist",
+          "publisher": "B2B Growth Insights",
+          "howUsed": "Retells the change: a third of cancellations came on the day the trial started, so the screen was rebuilt around how the trial works and a promised reminder two days before the end. Reports more trial starts, fewer complaints and far more people allowing notifications. These are second-hand figures.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Slopes Diaries #39: Risky Business",
+          "url": "https://blog.curtisherbert.com/slopes-diaries-39-risky-business/",
+          "product": "Slopes",
+          "publisher": "Curtis Herbert",
+          "howUsed": "The maker of a ski app tried the reminder. About three quarters of trial starters opted in and day-zero cancellations fell, but he stopped the two-week test because results went the wrong way, refund requests did not change, and only one person switched renewal back on at day five. A useful counterweight.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "No payment is taken and no notification is sent. The plan switch, the fallback when notifications are refused, the 'jump to day' control and the timeline carrying on as a cancel page are our additions.",
+      "whenToUse": [
+        "Free trials that turn into a paid plan automatically",
+        "Trials long enough for a reminder to help, roughly a week or more",
+        "Products whose support inbox is full of 'I forgot to cancel'"
+      ],
+      "whenNotToUse": [
+        "Trials of two or three days, where the reminder would arrive almost at once",
+        "If you cannot guarantee the reminder will be sent: a broken promise is worse than none",
+        "One-off purchases or free tiers with no expiry",
+        "As a drop-in growth trick: one app that copied it saw results fall"
+      ],
+      "controls": [
+        {
+          "input": "Tap Yearly or Monthly, or Left / Right",
+          "does": "Switch plan; the charge step and button rewrite themselves"
+        },
+        {
+          "input": "Remind me switch",
+          "does": "Turn the reminder on or off, by notification or email"
+        },
+        {
+          "input": "Start free trial",
+          "does": "Begin, then ask about notifications if they were chosen"
+        },
+        {
+          "input": "Not now",
+          "does": "Leave without starting; same size text, always visible"
+        },
+        {
+          "input": "Jump to day",
+          "does": "Move the demo's date along the timeline"
+        },
+        {
+          "input": "Cancel trial / Undo",
+          "does": "Stop the charge and see how long access lasts"
+        }
+      ],
+      "simulates": "A labelled 'Jump to day' control stands in for real time passing; the system notification prompt is drawn in the page.",
+      "portingNotes": "iOS: read the introductory offer and price from StoreKit 2, format dates with the user's calendar, and schedule the reminder locally as well as on the server. Android: Play Billing's pricing phases hold the same facts. Never hard-code price or trial length in the timeline text.",
+      "tasks": [
+        "Find out exactly when you would first be charged, and how much, on the monthly plan",
+        "Start the trial but refuse notifications, and check how you will be reminded",
+        "Cancel on day 6 and confirm that nothing will be charged",
+        "Leave the screen without starting anything"
+      ],
+      "related": [
+        "month-duration-dial"
+      ],
+      "buildNotes": "Scene: a fictional birdsong-learning app, Dawnlark Plus. Today is Mon 28 Dec 2026; the trial lasts 7 days. Timeline, about 60 percent of the screen: 'Today, 28 Dec: everything unlocked, $0.00'; 'Sat 2 Jan: we remind you'; 'Mon 4 Jan: first payment, $48.00 for a year, unless you cancel before then'. Plans: Yearly $48.00 (works out at $4.00 a month), Monthly $7.99. Show the amount that will actually be charged largest, with the per-month figure smaller; doing the reverse is the usual dark pattern. No pre-ticked extras, no countdown, no 'No, I hate birds' wording. The primary button says 'Start free trial' with a second line '$0.00 today, then $48.00 a year from 4 Jan'. 'Not now' sits directly below as a 44px text button from the first frame, with no delay. Compute dates from a start constant with Date.UTC arithmetic; the year changes mid-trial, so include the year when it differs from today's. Timeline drawing: a 28px rail with three nodes; the solid part marks elapsed time, the rest is hollow. Switching plan: only the last node and button change, using a 180ms vertical number roll, and the change is announced once. Remind switch: on by default is acceptable because it helps the user, but make it obvious; turning it off changes the middle node to 'No reminder: it is up to you' without shame wording. Start flow: a 600ms working state, then, only if notifications were chosen, a drawn system prompt. Allow keeps 'by notification'. Refuse switches the node to 'by email to robin@example.com' and says so; never ask again. After start the screen becomes 'Your trial': the plan cards shrink away, the timeline moves up, and Cancel trial is visible as a normal button, not in a menu. 'Jump to day' is a small stepper from day 1 to day 8, clearly marked as a demo control. On day 6 (2 Jan) the reminder arrives as a banner with Cancel and Keep. On day 8 (4 Jan) trials that were not cancelled show 'Paid $48.00 today' and the page switches to the renewal date, 4 Jan 2028 for yearly, 4 Feb 2027 for monthly. Cancel: one tap, no survey; the last node changes to 'Nothing will be charged', access continues to 4 Jan, and Undo stays until then. Cancelling is still possible right up to the charge in this demo; the builder should not claim that every store works that way. Preview: plan flips from Yearly to Monthly and back, last node rolling, then the elapsed line creeps to the reminder, loop.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "scan-or-type-tv-sign-in",
+      "name": "Scan or Type TV Sign-In",
+      "origin": "sourced",
+      "summary": "Sign in on a TV by scanning a code or typing eight easy letters on your phone, and watch both screens agree.",
+      "description": "Nobody should type a password with a remote. The TV shows a QR code and, beside it, a short address with a code made of letters that are easy to read across a room. The phone repeats that code and names the device before asking for approval. The TV moves on by itself, and an expired code dims and waits for a press instead of renewing all night.",
+      "formFactors": [
+        "tv",
+        "kiosk"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "video",
+        "security"
+      ],
+      "styles": [
+        "minimal",
+        "swiss"
+      ],
+      "interactions": [
+        "dpad",
+        "tap",
+        "type",
+        "glance"
+      ],
+      "aka": [
+        "QR code login",
+        "TV activation code",
+        "device code flow",
+        "activate your TV",
+        "sign in with your phone",
+        "OAuth device grant",
+        "link TV with code",
+        "second screen sign-in"
+      ],
+      "tags": [
+        "cross-device",
+        "pairing",
+        "expiry",
+        "ten-foot",
+        "phishing-check",
+        "polling",
+        "fallback"
+      ],
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "RFC 8628: OAuth 2.0 Device Authorization Grant",
+          "url": "https://www.rfc-editor.org/rfc/rfc8628.html",
+          "product": "Device sign-in standard",
+          "publisher": "IETF",
+          "howUsed": "Defines the flow. The code must be shown even when there is a QR code, so people can check it matches on the phone. Suggests twenty consonants with no vowels or digits, a dash for reading, forgiving input, and waiting for the user before replacing an expired code. Approve and deny should both be offered.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "TV app: Easy sign-in",
+          "url": "https://help.uscreen.tv/en/articles/7974466-tv-app-easy-sign-in.md",
+          "product": "Uscreen TV apps (Roku, Apple TV, Fire TV, Android TV, Samsung)",
+          "publisher": "Uscreen Help Center",
+          "howUsed": "The sign-in screen shows a QR code that already carries the code, plus the code and a short address to type. The TV continues on its own when the phone is done. Codes ignore case, a Refresh code button replaces an expired one, and signing in with the remote remains available.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Sign in & out of the YouTube TV app",
+          "url": "https://support.google.com/youtubetv/answer/16519270",
+          "product": "YouTube TV",
+          "publisher": "Google Help",
+          "howUsed": "Offers scanning, visiting a short address with an activation code, or using the remote. Tells people stuck at the code step that it has probably expired and that they need to go back and reload to get another, which is the gap a visible expiry state closes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "OAuth 2.0 for TV and Limited-Input Device Applications",
+          "url": "https://developers.google.com/identity/protocols/oauth2/limited-input-device",
+          "product": "Google Sign-In on devices",
+          "publisher": "Google for Developers",
+          "howUsed": "Gives the working numbers: a sample response lasts 1,800 seconds with a check every five seconds, and the code area must fit fifteen wide capitals. Covers the granted, denied and still-waiting replies.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "RFC 10027: Security of Cross-Device Flows",
+          "url": "https://www.rfc-editor.org/rfc/rfc10027.html",
+          "product": "Cross-device sign-in guidance",
+          "publisher": "IETF",
+          "howUsed": "Uses signing in a smart TV by QR code as its first example, then shows the attack: someone copies the code from their own TV into an email so that a stranger approves it. Recommends short lifetimes, closeness checks and clearer screens.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Both devices are drawn on one screen and no account is contacted. Codes last 90 seconds rather than half an hour so expiry can be seen. The 'phone connected' step on the TV is our addition; the standard has no such status.",
+      "whenToUse": [
+        "Signing in on anything with a remote, a game controller or a shared screen",
+        "Kiosks and meeting-room displays where people should not type a password in public",
+        "Linking a device to an account that already exists on the phone"
+      ],
+      "whenNotToUse": [
+        "When the person is already on their phone: use a passkey there",
+        "High-risk approvals such as payments, without a check that the phone is near the screen",
+        "Audiences without a smartphone, unless the typed address and remote fallback are kept",
+        "Screens seen by crowds, where anyone could scan first: confirm who connected before continuing"
+      ],
+      "controls": [
+        {
+          "input": "Left / Right / Up / Down",
+          "does": "Move between the options on the TV"
+        },
+        {
+          "input": "Enter",
+          "does": "Get a new code, or use the remote instead"
+        },
+        {
+          "input": "Escape",
+          "does": "Go back or sign out"
+        },
+        {
+          "input": "Tap the drawn phone's Scan button",
+          "does": "Open the approval page with the code filled in"
+        },
+        {
+          "input": "Type the code on the drawn phone",
+          "does": "Same result without a camera; case and dash do not matter"
+        },
+        {
+          "input": "Approve / Not my TV",
+          "does": "Finish or refuse from the phone"
+        }
+      ],
+      "simulates": "A remote's D-pad maps to arrow keys, Enter and Escape. The second device is a drawn phone at the edge of the screen, operated by pointer or keyboard.",
+      "portingNotes": "Use the OAuth device authorization grant with verification_uri_complete in the QR code. tvOS: offer system sign-in from a nearby iPhone first (AuthenticationServices). Android TV: pair the QR code with a focusable fallback. Respect the server's polling interval and slow_down reply.",
+      "tasks": [
+        "Sign in by scanning, and check that the codes match before you approve",
+        "Sign in by typing the code in lower case without the dash",
+        "Let the code expire, then recover using only the remote",
+        "Refuse a request that is not yours and see what the TV says"
+      ],
+      "related": [],
+      "buildNotes": "Scene: a fictional film service, Marlow Reels, on a living-room TV called 'Lounge TV'. Left two thirds: heading 'Sign in with your phone', QR code at least 300px on a white tile with a 4-module quiet zone in every theme, then 'or go to marlow.example/tv and enter' with the code at 72px+ mono, for example WDTB-MKHR. Right edge: a drawn phone about 250x500, clearly a separate object, with its own page. Pressing P moves keyboard focus to the phone and back; say so in the controls, and give the phone a visible heading for screen readers. Code alphabet: BCDFGHJKLMNPQRSTVWXZ, eight letters, one dash after four. Input accepts any case, spaces and dashes, and capitalises while typing. QR: include a small byte-mode QR encoder in the file (version 3 or 4, level M) so the image really encodes https://marlow.example/tv?code=... and changes with each code; .example never resolves, so a real scan harmlessly goes nowhere, and the demo's Scan button does the work. If an encoder is too much, draw one precomputed matrix per code from a fixed list of six codes. States: waiting; phone connected; approved; denied; expired; remote fallback. Waiting: a slow ring around the time left, silent, in words 'New code in 1:12' only for the last 30 seconds. Codes live 90 seconds. Expired: QR and code fade to 25 percent, 'This code has run out' appears, and focus is already on 'Get a new code'; it must NOT renew by itself, except once within the first cycle if the user has touched the remote. If the phone page is open when the code expires, the phone also says so and offers to enter the new one. Phone connected: the TV replaces the timer with 'Check your phone. It should show WDTB-MKHR' and keeps the code large, the QR hides so nobody else can scan. Phone approval page: 'Sign in Lounge TV?', the same code, 'Asked for just now', account Robin A., and two equal buttons: 'Approve' and 'Not my TV'. Add one line: 'Only approve if you can see this code on a TV in front of you.' Denied: TV says 'The phone said no. Nothing was shared.' with Try again focused. Wrong typed code: keep the text, say 'No TV is showing that code', and suggest letters often confused only if one letter differs. Approved: TV waits about 500ms, shows 'Hello Robin' and a row of profile tiles; Escape signs out and returns to the start. Remote fallback: a simple email entry row with a letter strip is enough, and says a link will be sent rather than taking a password. Check status on a 1s fake poll so the TV reacts with a small natural delay. Announce state changes, not the timer. TV text 24px+, focus ring 4px+ with slight scale. Kiosk note for the builder: the same layout stacks vertically at 720x1080 and must reset itself after 60 idle seconds. Preview: waiting, phone lights up with the matching code, both glow together, 'Hello Robin', reset.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "taste-bubble-picker",
+      "name": "Taste Bubble Picker",
+      "origin": "sourced",
+      "summary": "Tap floating bubbles to say what you like, tap again for love, hold to dismiss, and watch your taste take shape.",
+      "description": "A first-run preference quiz that feels like play. Topics drift as bubbles; one tap makes a bubble grow for 'like', a second makes it bigger still for 'love', and holding pops it away for 'not for me'. Size carries the answer, so the finished screen is a picture of your taste. Bubbles hold still when a finger or pointer comes near.",
+      "formFactors": [
+        "tablet",
+        "phone"
+      ],
+      "category": "onboarding-auth",
+      "domains": [
+        "music"
+      ],
+      "styles": [
+        "playful",
+        "organic"
+      ],
+      "interactions": [
+        "tap",
+        "double-tap",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "interest picker",
+        "genre picker",
+        "Apple Music bubbles",
+        "preference quiz",
+        "onboarding interests",
+        "choose your topics",
+        "taste onboarding",
+        "bubble selection"
+      ],
+      "tags": [
+        "first-run",
+        "cold-start",
+        "physics",
+        "three-state",
+        "size-as-value",
+        "skippable",
+        "undo"
+      ],
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "sources": [
+        {
+          "title": "How to tell Apple Music what you like",
+          "url": "https://www.imore.com/how-tell-apple-music-what-you",
+          "product": "Apple Music",
+          "publisher": "iMore",
+          "howUsed": "Walks through the bubbles: one tap expands a genre you like, two make it larger still for love, and touch and hold, or an X on the Mac, dismisses it. A second screen then offers artists drawn from the chosen genres, with a way to ask for more or reset.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How to Choose More Music You Like in Apple Music on iPhone",
+          "url": "https://www.iphonelife.com/content/how-choose-more-music-you-apple-music",
+          "product": "Apple Music",
+          "publisher": "iPhone Life",
+          "howUsed": "Confirms the same three gestures for genres and artists, and finds the artist choice thin until you add your own by name.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Apple Music: UX Wars (Update)",
+          "url": "https://www.hypebot.com/apple-music-ux-wars-update/",
+          "product": "Apple Music",
+          "publisher": "Hypebot",
+          "howUsed": "Reports user testing in which people enjoyed the idea but hit the wrong moving bubbles, saw some drift off the screen, and lost the small X from under the cursor. Broad categories such as 'rock' also failed to describe narrower taste.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Apple Music, Pattern 10B: Avoid cold starts by eliciting user preferences",
+          "url": "https://www.microsoft.com/en-us/haxtoolkit/example/apple-music-g10-a-avoid-cold-starts-by-eliciting-user-preferences/",
+          "product": "Apple Music",
+          "publisher": "Microsoft HAX Toolkit",
+          "howUsed": "Cites the genre step as an example of asking for preferences first when a recommender knows nothing about a new person, captured in July 2020.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Fixes the reported faults: motion stops near a pointer or finger, bubbles never leave the screen, dismissed topics can be brought back, and loved topics split into narrower ones. A plain list view offers the same three answers. Sound topics are fictional programming, not a real catalogue.",
+      "whenToUse": [
+        "First run of anything that recommends: music, reading, recipes, events",
+        "About 10 to 25 options where strength of feeling is useful",
+        "Audiences with a minute to spare, on a touch screen"
+      ],
+      "whenNotToUse": [
+        "Long or precise lists: use search with checkboxes",
+        "When answers will not visibly change what comes next",
+        "Serious or sensitive questions, where floating toys feel wrong",
+        "If skipping is not allowed, or the choice cannot be changed later"
+      ],
+      "controls": [
+        {
+          "input": "Tap a bubble",
+          "does": "Neutral, like, love, then back to neutral"
+        },
+        {
+          "input": "Touch and hold for half a second",
+          "does": "Dismiss the topic; it goes to a small tray"
+        },
+        {
+          "input": "Tap the tray",
+          "does": "Bring dismissed topics back"
+        },
+        {
+          "input": "Tab or arrow keys",
+          "does": "Move between bubbles in reading order"
+        },
+        {
+          "input": "Enter or Space / Delete",
+          "does": "Step through like and love / dismiss"
+        },
+        {
+          "input": "List view",
+          "does": "Give the same answers in a still list"
+        },
+        {
+          "input": "Skip",
+          "does": "Start with a general mix"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "iOS: SpriteKit with circular physics bodies and a radial gravity field; honour Reduce Motion with a packed static layout, and expose each bubble as an adjustable accessibility element. Compose: Canvas or Layout with a small relaxation loop. Web: position with transforms, not layout.",
+      "tasks": [
+        "Say you love Field Recordings, like Jazz, and do not want Sport Talk",
+        "Dismiss a topic by mistake and bring it back",
+        "Change a love back to neutral",
+        "Finish the same choices using only the keyboard"
+      ],
+      "related": [
+        "finger-count-touch-anywhere"
+      ],
+      "buildNotes": "Scene: 'What should we play you?' for a fictional radio app, Longwave. 16 topics: Jazz, Field Recordings, Late Night Talk, Drum Machines, Folk Archive, Radio Drama, Piano, Sport Talk, Dub, World News, Choirs, Comedy, Ambient, Brass Bands, Film Scores, Science. Heading top left; Skip and List view top right; a live sentence at the bottom ('Heavy on field recordings, with some jazz. No sport talk.') beside Done. That sentence is the pay-off, and Done opens a small mock schedule of five shows that clearly reflects the answers: loved topics twice, liked once, dismissed never. Bubble radii: neutral 54, like 74, love 98 on tablet; 40, 54, 70 on phone; scale so total area stays under about 62 percent of the field, otherwise they jam. Labels 15px+ wrap to two lines and never overflow. State must be readable without size: like = filled with one ring, love = accent fill with a heart mark. Physics: a simple relaxation loop, not a library. Each bubble is pulled gently to the centre, pairs are pushed apart to radius sum + 6px, damping about 0.9, positions clamped inside the field with a 12px margin so nothing can drift off. Idle drift no more than 6px and very slow. Stillness rule, the main improvement: when any pointer is within 140px or down, or any bubble has focus, freeze drift for all bubbles and ease back 800ms after it leaves. On a tap the target itself must not move: grow it from its own centre, pin it for 400ms and push neighbours instead, so the second tap for love always lands. Growth takes 260ms with a light overshoot. Tap cycle: neutral, like, love, neutral. There is no double-tap timer: two quick taps simply pass through like to love, so nothing waits. Hold: at 150ms a ring starts to fill, at 500ms the bubble shrinks and flies to the tray, 'Sport Talk removed. Undo'. Release earlier counts as nothing, not a tap, once the ring has begun; moving more than 12px cancels. Do not let the native long-press menu appear. Tray at bottom right: 'Not for me (1)', opens a small list with Bring back. Splitting: the first time a topic reaches love, it offers up to two narrower bubbles that bud from it, such as Jazz to Big Band and Spiritual Jazz; define buds for four topics only, and remove unanswered buds if the parent returns to neutral. Keyboard: bubbles are buttons in a DOM order fixed by name, focus ring outside the bubble; accessible name 'Jazz, like'. Announce the new state only. Reduced motion: static packed layout, sizes change without spring. No minimum number of choices; Done always works. Preview: bubbles settle, Field Recordings goes like then love, Sport Talk pops to the tray, the sentence updates, loop.",
+      "created": "2026-12-28"
+    }
+  ]
+}

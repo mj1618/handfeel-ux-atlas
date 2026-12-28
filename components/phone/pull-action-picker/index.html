@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull-Down Action Picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pap {
+    --head: 104px;
+    position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden;
+    background: var(--surface-2); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .pap button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .pap [hidden] { display: none !important; }
+  .pap svg { display: block; }
+  .pap-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+  .pap-status { position: absolute; inset: 0 0 auto; height: 46px; padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* The toolbar everybody knows. It fades out of the way as the page is pulled. */
+  .pap-bar { position: absolute; left: 0; right: 0; top: 48px; height: 48px; padding: 0 6px; display: grid; grid-template-columns: 44px 1fr 44px 44px; align-items: center; }
+  .pap-bar > button { height: 44px; display: grid; place-items: center; border-radius: 22px; }
+  .pap-url { height: 44px; display: grid; grid-template-columns: 1fr 44px; align-items: center; padding-left: 14px; border-radius: 22px; background: var(--surface); font-size: 14px; min-width: 0; }
+  .pap-url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pap-url button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; }
+  .pap-url .pap-ico { width: 20px; height: 20px; }
+  .pap-count { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 7px; font-size: 12px; font-weight: 700; line-height: 1; }
+  .pap-bar button:disabled { opacity: .38; cursor: default; }
+  @media (hover: hover) { .pap-bar button:not(:disabled):hover { background: color-mix(in srgb, var(--text) 9%, transparent); } }
+
+  /* What the toolbar turns into. */
+  .pap-strip { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; opacity: 0; }
+  .pap-layer { position: absolute; inset: 0; }
+  .pap-layer.is-lit { color: var(--on-accent); background: var(--accent); }
+  .pap-layer .pap-ico { position: absolute; top: 18px; left: calc(50% - 14px + var(--k) * var(--gap)); width: 28px; height: 28px; stroke-width: 2.3; }
+  .pap-layer .is-off { opacity: .3; }
+  .pap-word { position: absolute; top: 64px; left: calc(50% - 60px + var(--k) * var(--gap)); width: 120px; text-align: center; font-size: 14px; font-weight: 650; opacity: 0; transform: translateY(-6px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .pap-word.is-on { opacity: 1; transform: none; }
+
+  /* Pages are sheets of paper lying on the toolbar. */
+  .pap-stage { position: absolute; inset: var(--head) 0 0; touch-action: none; }
+  .pap-page { position: absolute; inset: 0; background: var(--bg); border-radius: calc(var(--radius) * 1.6) calc(var(--radius) * 1.6) 0 0; overflow: hidden; box-shadow: 0 0 0 1px var(--border), var(--shadow); transform-origin: 50% 30%; }
+  .pap-page.is-away { visibility: hidden; }
+  .pap-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: none; scrollbar-width: none; touch-action: none; outline-offset: -4px; }
+  .pap-scroll::-webkit-scrollbar { display: none; }
+  .pap-grip { position: absolute; z-index: 1; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: color-mix(in srgb, var(--text) 40%, transparent); pointer-events: none; transition: opacity var(--dur-1); }
+  .pap-page.is-scrolled .pap-grip { opacity: 0; }
+
+  .pap-copy { padding: 26px 22px 60px; }
+  .pap-copy h1 { margin: 4px 0 12px; font-family: var(--font-display); font-size: 32px; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+  .pap-copy h2 { margin: 26px 0 6px; font-family: var(--font-display); font-size: 21px; line-height: 1.25; }
+  .pap-copy p { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+  .pap-kick { font-size: 13px; font-weight: 650; color: var(--accent); }
+  .pap-copy .pap-when { font-size: 13px; color: var(--text-muted); }
+  .pap-art { margin: 0 -22px 18px; }
+  .pap-art svg { width: 100%; height: auto; }
+  .pap-live { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .pap-live b { font-family: var(--font-display); font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; min-width: 1.6ch; }
+  .pap-live span { font-size: 14px; line-height: 1.35; }
+  .pap-live small { display: block; font-size: 13px; color: var(--text-muted); }
+  .pap-table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .pap-table td, .pap-table th { padding: 12px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
+  .pap-table th { font-size: 13px; color: var(--text-muted); }
+  .pap-table td:last-child, .pap-table th:last-child { text-align: right; }
+  .pap-list { margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.75; }
+
+  .pap-start { padding: 84px 22px 40px; text-align: center; }
+  .pap-start h1 { margin: 10px 0 22px; font-family: var(--font-display); font-size: 30px; line-height: 1.1; }
+  .pap-bird { width: 92px; height: 52px; margin: 0 auto; }
+  .pap-find { width: 100%; height: 54px; padding: 0 20px; border-radius: 27px; border: 2px solid var(--accent); background: var(--surface); font-size: 17px; user-select: text; -webkit-user-select: text; }
+  .pap-find::placeholder { color: var(--text-muted); opacity: 1; }
+  .pap-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; text-align: left; }
+  .pap .pap-tile { min-height: 84px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-align: left; font-size: 15px; line-height: 1.3; font-weight: 600; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .pap-tile small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .pap-none { grid-column: 1 / -1; margin: 14px 0; text-align: center; color: var(--text-muted); font-size: 15px; }
+
+  .pap-toast { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 26px; min-height: 52px; padding: 4px 6px 4px 18px; display: flex; align-items: center; gap: 10px; border-radius: calc(var(--radius) + 4px); background: var(--text); color: var(--bg); font-size: 15px; }
+  .pap-toast span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pap .pap-toast button { height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 700; background: color-mix(in srgb, var(--bg) 16%, transparent); }
+  .pap-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .pap-veil { position: absolute; inset: 0; z-index: 6; background: color-mix(in srgb, #000 45%, transparent); }
+  .pap-sheet { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 18px 12px 30px; max-height: 80%; overflow-y: auto; border-radius: calc(var(--radius) * 1.6) calc(var(--radius) * 1.6) 0 0; background: var(--surface); box-shadow: var(--shadow); }
+  .pap-sheet h2 { margin: 0 10px 8px; font-size: 18px; }
+  .pap-tab { display: grid; grid-template-columns: 1fr 48px; align-items: center; border-radius: var(--radius); }
+  .pap-tab.is-here { background: var(--surface-2); }
+  .pap .pap-tab > button:first-child { min-height: 58px; padding: 6px 10px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.3; border-radius: var(--radius); }
+  .pap-tab small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .pap .pap-tab > button:last-child { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; }
+
+  .pap-finger { position: absolute; z-index: 9; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--text) 22%, transparent); border: 2px solid color-mix(in srgb, var(--bg) 70%, transparent); pointer-events: none; transition: opacity var(--dur-2); }
+
+  .pap-sky { fill: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  .pap-far { fill: color-mix(in srgb, var(--accent) 32%, var(--bg)); }
+  .pap-sea { fill: color-mix(in srgb, var(--accent) 52%, var(--bg)); }
+  .pap-near { fill: color-mix(in srgb, var(--accent) 72%, var(--bg)); }
+  .pap-stone { fill: color-mix(in srgb, var(--text) 34%, var(--bg)); }
+  .pap-seal { fill: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+  .pap-sun { fill: var(--accent-2); }
+  .pap-pale { fill: var(--surface); }
+
+  @media (prefers-reduced-motion: reduce) { .pap-word { transition: none; transform: none; } }
+</style>
+
+<main class="pap" id="pap">
+  <div class="pap-status" aria-hidden="true"><span>9:41</span>
+    <svg width="46" height="14" viewBox="0 0 46 14"><path d="M1 13V9h3v4zM6 13V6h3v7zM11 13V3h3v10zM16 13V0h3v13z" fill="currentColor"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="27.2" y="3.7" width="10" height="6.6" rx="1.4" fill="currentColor"/><path d="M44 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="pap-strip" id="pap-strip" aria-hidden="true">
+    <div class="pap-layer" id="pap-base"></div>
+    <div class="pap-layer is-lit" id="pap-lit"></div>
+    <div class="pap-word" style="--k:-1">New tab</div><div class="pap-word" style="--k:0">Reload</div><div class="pap-word" style="--k:1">Close tab</div>
+  </div>
+
+  <div class="pap-bar" id="pap-bar" role="toolbar" aria-label="Browser">
+    <button type="button" id="pap-new" aria-label="New tab"><svg class="pap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <div class="pap-url"><span id="pap-host"></span><button type="button" id="pap-reload" aria-label="Reload page"><svg class="pap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 14.2A7.8 7.8 0 1 1 18 7.1L20 9M20 4v5h-5"/></svg></button></div>
+    <button type="button" id="pap-close" aria-label="Close tab"><svg class="pap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" id="pap-tabs" aria-haspopup="dialog"><span class="pap-count" id="pap-count" aria-hidden="true"></span></button>
+  </div>
+
+  <div class="pap-stage" id="pap-stage"></div>
+
+  <div class="pap-toast" id="pap-toast" hidden><span></span><button type="button">Undo</button></div>
+  <div class="pap-veil" id="pap-veil" hidden></div>
+  <div class="pap-sheet" id="pap-sheet" role="dialog" aria-modal="true" aria-labelledby="pap-sheet-t" hidden><h2 id="pap-sheet-t">Open tabs</h2><div id="pap-sheet-l"></div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pap-' + id);
+  const root = document.getElementById('pap'), stage = $('stage'), strip = $('strip'), lit = $('lit'), bar = $('bar'), toast = $('toast');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- tuning, in CSS pixels ---- */
+  const GAIN = 0.6, STRETCH = 210;       // how far the page follows a finger, and where it stops giving
+  const ARM = 54, DISARM = 42;           // page travel, about 110 of finger: when the icons are fully there, one is lit
+  const SWITCH = 34, BACK = 22, FAR = 58; // sideways travel: to the next icon, back again, and where the anchor starts to follow
+  const R = 27;                          // highlight radius
+  const RELOAD_MS = 900, UNDO_MS = 5000;
+  const elastic = (f) => f <= 0 ? 0 : STRETCH * (1 - Math.exp(-f * GAIN / STRETCH));
+
+  /* ---- pages ---- */
+  const SEAL = (x, y, s, flip) => `<path class="pap-seal" transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" d="M0 0C4-9 16-13 27-12 31-19 37-22 42-20 47-18 48-13 45-10 41-7 41-3 37 0ZM-1 0C-6-1-10-6-12-9-7-9-4-7 1-4Z"/>`;
+  const PAGES = {
+    seals: { title: 'How the harbour seals came back', host: 'saltmarshpost.example', html: (t) => `
+      <div class="pap-kick">Harbour life</div><h1>How the harbour seals came back</h1>
+      <p class="pap-when">${t.reloads ? 'Updated just now' : 'Updated 26 minutes ago'}</p>
+      <div class="pap-art"><svg viewBox="0 0 390 172" role="img" aria-label="Seals resting on a breakwater at low sun"><rect class="pap-sky" width="390" height="172"/><circle class="pap-sun" cx="292" cy="66" r="24"/><path class="pap-far" d="M0 88 62 66l44 14 50-26 60 30 70-12 104 20v40H0z"/><path class="pap-sea" d="M0 98h390v74H0z"/><path class="pap-pale" d="M262 108h60v3h-60zM250 118h34v3h-34zM300 126h46v3h-46z" opacity=".7"/><path class="pap-stone" d="M0 172v-34l26-8 40 3 34-7 46 5 38-4 52 9 30 3 22 33z"/><path class="pap-pale" d="M34 131h14l-3-52h-8z"/><path class="pap-sun" d="M36 72h10v8H36z"/>${SEAL(86, 128, .95)}${SEAL(190, 128, 1.1, true)}${SEAL(202, 131, .9)}<path class="pap-near" d="M0 160c40-8 70 6 120 0s80 6 130 0 90 6 140-1v13H0z"/></svg></div>
+      <div class="pap-live"><b>${[37, 41, 40, 44, 39][t.reloads % 5]}</b><span>seals on the breakwater<small>Counted by the harbour camera</small></span></div>
+      <p>For thirty winters the breakwater at Skerry Bay belonged to gulls. Then, one still morning in February, the ferry crew counted three grey heads in the water by the fuel berth, and slowed down.</p>
+      <p>Nobody had invited them. The eelgrass had been replanted for the sake of the crabs, and the crabs had brought the sand eels, and the sand eels had brought everything else.</p>
+      <h2>A rule about noise</h2>
+      <p>The harbour agreed on one change that cost nothing. Between low water and the first ferry, engines idle and radios stay off. Skippers call it the quiet hour, and most of them now arrive early to sit in it.</p>
+      <p>Pups appeared in the third summer. The school on Net Loft Lane keeps the tally in chalk on its back wall, with a new column each time the old one is full.</p>
+      <h2>What happens at spring tide</h2>
+      <p>When the water is at its highest the breakwater disappears, and the seals swim up to the slipway instead. Visitors are asked to stay behind the yellow rope and to keep dogs at the top of the steps.</p>
+      <p>The best view costs nothing. Stand by the ice house an hour before low water, look along the wall, and wait for one of the stones to yawn.</p>` },
+    tide: { title: 'Tides for Skerry Bay', host: 'tidetable.example', html: (t) => `
+      <h1>Tides for Skerry Bay</h1><p class="pap-when">${t.reloads ? 'Checked just now' : 'Checked at 8:15'}</p>
+      <div class="pap-art"><svg viewBox="0 0 390 130" role="img" aria-label="The water is falling, low at 11:52"><rect class="pap-sky" width="390" height="130"/><path class="pap-sea" d="M0 34C50 18 90 24 130 58s80 48 120 40 80-46 140-66v98H0z"/><circle class="pap-sun" cx="136" cy="63" r="9"/></svg></div>
+      <table class="pap-table"><tr><th>Today</th><th>Time</th><th>Height</th></tr><tr><td>High water</td><td>5:31</td><td>4.6 m</td></tr><tr><td>Low water</td><td>11:52</td><td>0.9 m</td></tr><tr><td>High water</td><td>17:58</td><td>4.8 m</td></tr><tr><td>Low water</td><td>0:14</td><td>0.7 m</td></tr></table>` },
+    loaf: { title: 'Rhubarb and ginger loaf', host: 'plainoven.example', html: (t) => `
+      <div class="pap-kick">One bowl</div><h1>Rhubarb and ginger loaf</h1><p class="pap-when">${t.reloads ? '213 bakers so far, updated just now' : '212 bakers so far'}</p>
+      <p>Sharp, sticky, and better on the second day.</p><h2>You need</h2>
+      <ul class="pap-list"><li>250 g rhubarb, in thumbnail pieces</li><li>200 g plain flour</li><li>140 g brown sugar</li><li>110 g butter, melted</li><li>2 eggs</li><li>1 tablespoon grated ginger</li></ul>
+      <h2>Then</h2><p>Stir the wet into the dry until it just holds. Fold in the rhubarb. Bake at 170 °C for 55 minutes and leave it alone until it is cold.</p>` },
+    ferry: { title: 'Night ferry timetable', host: 'northferry.example', html: (t) => `
+      <h1>Night ferry</h1><p class="pap-when">${t.reloads ? 'Live, updated just now' : 'Live, updated 9:20'}</p>
+      <table class="pap-table"><tr><th>Leaves</th><th>To</th><th>Berths</th></tr><tr><td>21:30</td><td>Holm</td><td>${18 - t.reloads}</td></tr><tr><td>22:10</td><td>Outer Ness</td><td>6</td></tr><tr><td>23:45</td><td>Holm</td><td>Full</td></tr></table><h2>Before you board</h2><p>Cars close 40 minutes before departure. Walk-on passengers can board until the ramp lifts, and the galley serves soup all night.</p>` },
+    start: { title: 'New tab', host: '', html: () => `
+      <div class="pap-start"><svg class="pap-bird" viewBox="0 0 92 52" aria-hidden="true"><path d="M2 14C22 6 36 14 44 27 52 10 68 0 90 2 74 8 64 18 60 30 56 42 46 48 34 50 40 46 43 41 42 36 34 24 20 16 2 14Z" fill="var(--accent)"/><path d="M34 50 20 49 38 43Z" fill="var(--accent-2)"/></svg><h1>Tern</h1>
+      <input class="pap-find" type="text" placeholder="Search saved pages" aria-label="Search saved pages" autocomplete="off" spellcheck="false"><div class="pap-tiles"></div></div>` }
+  };
+
+  /* ---- tabs ---- */
+  let tabs = [], here = null, serial = 0;
+  function makeTab(kind, reloads = 0) {
+    const t = { id: ++serial, kind, reloads, el: document.createElement('section') };
+    t.el.className = 'pap-page is-away';
+    t.el.innerHTML = '<div class="pap-grip"></div><div class="pap-scroll" tabindex="0"></div>';
+    t.scroll = t.el.lastElementChild;
+    t.scroll.addEventListener('scroll', () => t.el.classList.toggle('is-scrolled', t.scroll.scrollTop > 4)); // nothing to pull from here, and the grip would sit on the text
+    fill(t);
+    stage.append(t.el);
+    return t;
+  }
+  function fill(t) {
+    const p = PAGES[t.kind], start = t.kind === 'start';
+    t.scroll.innerHTML = start ? p.html(t) : `<article class="pap-copy">${p.html(t)}</article>`;
+    t.scroll.setAttribute('role', 'region');
+    t.scroll.setAttribute('aria-label', p.title);
+    if (!start) return;
+    const input = t.scroll.querySelector('input'), tiles = t.scroll.querySelector('.pap-tiles');
+    const paint = () => {
+      const q = input.value.trim().toLowerCase();
+      const hits = ['seals', 'tide', 'loaf', 'ferry'].filter((k) => (PAGES[k].title + PAGES[k].host).toLowerCase().includes(q));
+      tiles.innerHTML = hits.map((k) => `<button type="button" class="pap-tile" data-go="${k}">${PAGES[k].title}<small>${PAGES[k].host}</small></button>`).join('') || '<p class="pap-none">No saved page matches</p>';
+    };
+    const go = (kind) => { t.kind = kind; t.reloads = 0; fill(t); t.scroll.scrollTop = 0; paintBar(); fade(t.scroll); hf.announce(PAGES[kind].title); if (!hf.preview) t.scroll.focus({ preventScroll: true }); };
+    input.addEventListener('input', paint);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tiles.querySelector('button')?.click(); });
+    tiles.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+    paint();
+  }
+  const fade = (el, ms = 260) => el.animate([{ opacity: .15 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
+  const lonely = () => tabs.length === 1 && here.kind === 'start'; // nothing left to close
+
+  function paintBar() {
+    const p = PAGES[here.kind];
+    $('host').textContent = p.host || 'Search saved pages';
+    $('count').textContent = tabs.length;
+    $('tabs').setAttribute('aria-label', `${tabs.length} open ${tabs.length === 1 ? 'tab' : 'tabs'}`);
+    $('close').disabled = lonely();
+    strip.querySelectorAll('.pap-ico:nth-child(3)').forEach((i) => i.classList.toggle('is-off', lonely()));
+  }
+  function show(t) {
+    stopGlide();
+    if (here && here !== t) { here.el.classList.add('is-away'); here.el.style.transform = ''; }
+    here = t;
+    t.el.classList.remove('is-away');
+    tabs.forEach((o) => { o.el.style.zIndex = o === t ? 1 : 0; o.el.inert = o !== t; });
+    paintBar(); wake();
+  }
+  /* Plays a page off the screen on a layer above the new one. */
+  function leave(t, frames, ms, then) {
+    t.el.classList.remove('is-away'); t.el.style.zIndex = 2; t.el.inert = true;
+    const quiet = hf.reducedMotion;
+    const a = t.el.animate(quiet ? [{ opacity: 1 }, { opacity: 0 }] : frames, { duration: quiet ? 140 : ms, easing: 'cubic-bezier(.4, .1, .3, 1)', fill: 'forwards' });
+    a.onfinish = () => { if (t !== here) t.el.classList.add('is-away'); a.cancel(); then?.(); };
+  }
+
+  /* ---- the three actions ---- */
+  function openTab() {
+    const old = here, from = pull, t = makeTab('start');
+    dropToast();
+    tabs.splice(tabs.indexOf(old) + 1, 0, t);
+    show(t);
+    leave(old, [{ transform: `translateY(${from}px)` }, { transform: `translateY(${stage.clientHeight + 30}px)` }], 380);
+    if (!hf.reducedMotion) t.el.animate([{ scale: .92, opacity: .3 }, { scale: 1, opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    hf.announce(`New tab. ${tabs.length} open`);
+  }
+  let gone = [], undoTimer, undoLeft = 0, undoAt = 0, hovered = false; // closed tabs that can still come back, newest last
+  function closeTab(t = here) {
+    if (tabs.length === 1 && t.kind === 'start') return;
+    const at = tabs.indexOf(t), from = pull, was = t === here;
+    tabs.splice(at, 1);
+    const blank = !tabs.length;
+    if (blank) tabs.push(makeTab('start'));
+    if (was) {
+      if (blank && document.activeElement === $('close')) tabs[0].el.classList.remove('is-away'), tabs[0].scroll.focus({ preventScroll: true });
+      show(tabs[Math.max(0, at - 1)]);
+      leave(t, [{ transform: `translateY(${from}px)` }, { transform: `translate(${stage.clientWidth * 1.02}px, ${from + 60}px) scale(.7)` }], 340);
+    }
+    paintBar();
+    gone.push({ t, at, blank: blank ? tabs[0] : null, was });
+    offerUndo();
+    if (!hf.reducedMotion) toast.animate([{ transform: 'translateY(80px)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    hf.announce(`Closed ${PAGES[t.kind].title}. Undo is available`);
+  }
+  function offerUndo() {
+    toast.firstElementChild.textContent = `Closed ${PAGES[gone.at(-1).t.kind].title}`;
+    toast.hidden = false;
+    undoLeft = UNDO_MS;
+    clearTimeout(undoTimer);
+    if (!hovered && !toast.querySelector(':focus-visible')) runToast();
+  }
+  function runToast() { undoAt = performance.now(); clearTimeout(undoTimer); undoTimer = setTimeout(dropToast, undoLeft); }
+  function holdToast() { clearTimeout(undoTimer); undoLeft = Math.max(1500, undoLeft - (performance.now() - undoAt)); }
+  function dropToast() {
+    clearTimeout(undoTimer);
+    if (toast.hidden) return;
+    const had = toast.contains(document.activeElement);
+    gone.forEach(({ t }) => t.el.remove());
+    gone = []; hovered = false; toast.hidden = true;
+    if (had) here.scroll.focus({ preventScroll: true });
+  }
+  function reopen() {
+    if (!gone.length) return;
+    const { t, at, blank, was } = gone.pop();
+    tabs.splice(at, 0, t);
+    if (blank && blank.kind === 'start') { tabs.splice(tabs.indexOf(blank), 1); }
+    if (gone.length) offerUndo(); else dropToast(); // several closed in a row come back one at a time
+    if (was) {
+      const old = here;
+      show(t);
+      old.el.classList.remove('is-away');
+      const a = hf.reducedMotion ? fade(t.el, 140) : t.el.animate([{ transform: `translate(${stage.clientWidth}px, 60px) scale(.7)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      a.onfinish = () => { if (old !== here) old.el.classList.add('is-away'); if (old === blank) old.el.remove(); };
+    } else paintBar();
+    hf.announce(`${PAGES[t.kind].title} is back`);
+  }
+  let busy = false;
+  function reload(pulled) {
+    if (busy) return;
+    busy = true;
+    const t = here;
+    t.scroll.setAttribute('aria-busy', 'true');
+    const icons = pulled ? [...strip.querySelectorAll('.pap-ico:nth-child(2)')] : [$('reload').firstElementChild];
+    const spins = hf.reducedMotion ? [] : icons.map((i) => i.animate([{ rotate: '0deg' }, { rotate: '720deg' }], { duration: RELOAD_MS + 260, easing: 'cubic-bezier(.45, .05, .35, 1)' }));
+    hf.announce('Reloading');
+    setTimeout(() => {
+      busy = false;
+      t.reloads++;
+      const at = t.scroll.scrollTop;
+      if (t.kind !== 'start') { fill(t); t.scroll.scrollTop = at; fade(t.scroll, 420); }
+      t.scroll.removeAttribute('aria-busy');
+      hf.announce('Page updated');
+      if (phase === 'run') home();
+      spins.length = 0;
+    }, RELOAD_MS);
+  }
+
+  /* ---- the pull ----
+     idle > pull (page follows) > armed (highlight on, sideways picks) > run or home */
+  const NAMES = ['new tab', 'reload', 'close tab'];
+  let phase = 'idle', via = '';
+  let pull = 0, pullV = 0, want = 0;        // where the page is, and where it should be
+  let armed = false, pick = 0, handX = 0, handF = 0, anchorX = 0, lean = 0;
+  let pop = 0, popV = 0, squash = 0;        // highlight size, and the kick when the choice changes
+  let left = -R, right = R, leftV = 0, rightV = 0, heading = 1; // edges of the highlight, relative to the middle
+  let gap = 108, raf = 0, before = 0;
+
+  const ICONS = ['<path d="M12 5v14M5 12h14"/>', '<path d="M19.4 14.2A7.8 7.8 0 1 1 18 7.1L20 9M20 4v5h-5"/>', '<path d="M6 6l12 12M18 6L6 18"/>'];
+  for (const layer of [$('base'), lit]) layer.innerHTML = ICONS.map((d, i) => `<svg class="pap-ico" viewBox="0 0 24 24" style="--k:${i - 1}">${d}</svg>`).join('');
+  const words = [...strip.querySelectorAll('.pap-word')];
+
+  function tick() {
+    squash = 1;
+    if (via === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+  }
+  function choose(k) {
+    k = clamp(k, -1, 1);
+    if (k === pick) return;
+    if (k === 1 && lonely()) return;
+    heading = Math.sign(k - pick);
+    pick = k;
+    tick(); label();
+    if (via !== 'demo') hf.announce(`Release to ${k < 0 ? 'open a new tab' : k ? 'close this tab' : 'reload'}`);
+  }
+  const label = () => words.forEach((w, i) => w.classList.toggle('is-on', armed && i - 1 === pick));
+  function arm(on) {
+    if (on === armed) return;
+    armed = on;
+    if (on) {
+      pick = 0; lean = 0;
+      left = -R; right = R; leftV = rightV = 0;
+      if (via !== 'hint') tick();
+      if (via !== 'demo') hf.announce('Release to reload');
+    } else lean = 0;
+    label();
+  }
+  function begin(how, x = 0) { phase = 'pull'; via = how; handX = anchorX = x; handF = 0; armed = false; pick = 0; lean = 0; stopGlide(); wake(); }
+  let downF = 0;
+  function pullTo(f) {
+    downF = f - handF; handF = f;
+    want = elastic(f);
+    if (via === 'touch' || via === 'mouse' || via === 'demo') { pull = want; pullV = 0; checkArm(want); }
+    wake();
+  }
+  function checkArm(p) { if (!armed && p >= ARM) arm(true); else if (armed && p < DISARM) arm(false); }
+  function slideTo(x) {
+    // Before anything is lit, the arc of a thumb pulling down does not choose. A real sideways slide does, even if it comes early.
+    if (!armed && Math.abs(x - handX) <= Math.abs(downF)) anchorX += x - handX;
+    handX = x;
+    if (!armed) return;
+    anchorX = clamp(anchorX, x - FAR, x + FAR);   // overshooting never makes the way back longer
+    const dx = x - anchorX;
+    let k = pick;
+    if (k === 0) { if (dx > SWITCH) k = 1; else if (dx < -SWITCH) k = -1; }
+    else if (k * dx < BACK) k = k * dx < -SWITCH ? -k : 0;
+    choose(k);
+    lean = pick === 0 ? clamp(dx / SWITCH, -1, 1) : clamp((pick * dx - SWITCH - 6) / (SWITCH + 6 - BACK), -1, 0) * pick;
+    wake();
+  }
+  function home() { phase = 'idle'; want = 0; arm(false); wake(); }
+  function letGo() {
+    if (phase !== 'pull') return;
+    const k = pick;
+    if (!armed) { home(); return; }
+    phase = 'run';
+    lean = 0;
+    if (k === 0) { want = ARM + 4; reload(true); wake(); return; }
+    (k < 0 ? openTab : closeTab)();
+    home();
+  }
+  function cancel() { if (phase === 'pull') { const said = armed && via !== 'demo'; home(); if (said) hf.announce('Cancelled'); } }
+
+  /* ---- drawing ---- */
+  /* Two circles and the straight lines that touch both: round at rest, a drop when one edge runs ahead. */
+  function drop(cx, cy, l, r, size) {
+    const extra = Math.max(0, r - l - 2 * R);
+    const front = R * clamp(1 - extra / 74, .5, 1), rear = R * clamp(1 - Math.max(0, extra - 20) / 120, .62, 1);
+    let r1 = (heading > 0 ? rear : front) * size, r2 = (heading > 0 ? front : rear) * size;
+    const mid = (l + r) / 2, a = cx + mid + (l - mid) * size + r1, b = cx + mid + (r - mid) * size - r2, d = Math.max(.001, b - a);
+    r1 = Math.max(.01, r1); r2 = Math.max(.01, r2);
+    const c = clamp((r1 - r2) / d, -1, 1), s = Math.sqrt(1 - c * c), sq = 1 - squash * .14, y = (v) => (cy + v * sq).toFixed(2), x = (v) => v.toFixed(2);
+    if (d < .5) return `M${x(a - r1)} ${y(0)}A${x(r1)} ${x(r1 * sq)} 0 1 1 ${x(a + r1)} ${y(0)}A${x(r1)} ${x(r1 * sq)} 0 1 1 ${x(a - r1)} ${y(0)}Z`;
+    return `M${x(a + r1 * c)} ${y(-r1 * s)}L${x(b + r2 * c)} ${y(-r2 * s)}A${x(r2)} ${x(r2 * sq)} 0 ${c < 0 ? 1 : 0} 1 ${x(b + r2 * c)} ${y(r2 * s)}L${x(a + r1 * c)} ${y(r1 * s)}A${x(r1)} ${x(r1 * sq)} 0 ${c > 0 ? 1 : 0} 1 ${x(a + r1 * c)} ${y(-r1 * s)}Z`;
+  }
+  function draw() {
+    const W = root.clientWidth;
+    gap = Math.min(116, W * .285);
+    here.el.style.transform = pull > .05 ? `translateY(${pull.toFixed(2)}px)` : '';
+    const swap = clamp((pull - 4) / 20, 0, 1), up = clamp((pull - 16) / 30, 0, 1); // one row leaves before the other arrives
+    bar.style.opacity = 1 - swap;
+    bar.style.transform = swap ? `translateY(${swap * -10}px) scale(${1 - swap * .04})` : '';
+    strip.style.opacity = up;
+    if (up) {
+      strip.style.setProperty('--gap', gap + 'px');
+      const y = 48 + (56 + pull) / 2 - 32 - 10 * clamp(pull / ARM, 0, 1);
+      strip.style.transform = `translateY(${(y + (1 - up) * 16).toFixed(2)}px)`;
+      const path = drop(W / 2, 32, left, right, pop);
+      lit.style.visibility = pop > .02 ? 'visible' : 'hidden';
+      lit.style.clipPath = `path("${path}")`;
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(.032, (now - before) / 1000 || .016);
+    before = now;
+    const direct = phase === 'pull' && (via === 'touch' || via === 'mouse' || via === 'demo');
+    const still = hf.reducedMotion;
+    const out = 20 * Math.sign(lean) * Math.abs(lean) ** 1.4 * (still ? 0 : 1);
+    const wantL = pick * gap - R + Math.min(0, out), wantR = pick * gap + R + Math.max(0, out);
+    if (still) { pull = direct ? pull : want; pop = armed || phase === 'run' ? 1 : 0; left = wantL; right = wantR; squash = 0; if (phase === 'pull' && !direct) checkArm(pull); } else {
+      const quick = 1500, slow = 430; // the edge that leads is stiffer than the one that trails
+      const kl = leadL() ? quick : slow, kr = leadL() ? slow : quick;
+      for (let i = 0; i < 4; i++) {
+        const h = dt / 4;
+        if (!direct) { pullV += (300 * (want - pull) - 33 * pullV) * h; pull += pullV * h; if (pull < 0) { pull = 0; pullV = 0; } }
+        popV += (900 * ((armed ? 1 : 0) - pop) - 40 * popV) * h; pop += popV * h;
+        leftV += (kl * (wantL - left) - 2 * Math.sqrt(kl) * leftV) * h; left += leftV * h;
+        rightV += (kr * (wantR - right) - 2 * Math.sqrt(kr) * rightV) * h; right += rightV * h;
+      }
+      pop = Math.max(0, pop);
+      squash *= Math.exp(-dt * 15); if (squash < .02) squash = 0;
+      if (phase === 'pull' && !direct) checkArm(pull);
+    }
+    const calm = (direct || Math.abs(want - pull) < .1 && Math.abs(pullV) < 2) && Math.abs(popV) < .02 && Math.abs((armed ? 1 : 0) - pop) < .005 && !squash && Math.abs(leftV) + Math.abs(rightV) < 1 && Math.abs(wantL - left) + Math.abs(wantR - right) < .2;
+    if (calm) { if (!direct) pull = want; pop = armed ? 1 : 0; popV = pullV = 0; }
+    draw();
+    raf = calm ? 0 : requestAnimationFrame(frame);
+  }
+  const leadL = () => heading < 0;
+  function wake() { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  /* ---- finger or mouse on the page. The page scrolls by hand so that one touch can turn from scroll to pull. ---- */
+  let grab = null, glide = 0, blockClick = false;
+  const stopGlide = () => { cancelAnimationFrame(glide); glide = 0; };
+  function coast(v) { // px per ms
+    let t = performance.now(), pos = here.scroll.scrollTop, el = here.scroll;
+    const step = (now) => {
+      const dt = Math.min(40, now - t); t = now;
+      pos += v * dt; v *= Math.exp(-dt / 325);
+      el.scrollTop = pos;
+      const end = pos <= 0 || pos >= el.scrollHeight - el.clientHeight;
+      glide = Math.abs(v) > .02 && !end && el === here.scroll ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  }
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button || grab || !e.isPrimary) return;
+    dismissHint();
+    blockClick = !!glide;
+    stopGlide();
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, mode: '', top: here.scroll.scrollTop, v: 0, t: e.timeStamp, ly: e.clientY, type: e.pointerType === 'mouse' ? 'mouse' : 'touch' };
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab, x = e.clientX, y = e.clientY, dx = x - g.x, dy = y - g.y;
+    const dt = e.timeStamp - g.t;
+    if (dt > 0) { g.v += ((y - g.ly) / dt - g.v) * Math.min(1, dt / 40); g.t = e.timeStamp; g.ly = y; }
+    if (!g.mode) {
+      if (Math.hypot(dx, dy) < 8) return;
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+      blockClick = true;
+      g.mode = Math.abs(dy) < Math.abs(dx) ? 'side' : g.top <= 0 && dy > 0 && phase === 'idle' ? 'pull' : 'scroll';
+      g.y = y;
+      if (g.mode === 'pull') begin(g.type, x);
+      return;
+    }
+    if (g.mode === 'scroll') {
+      const to = g.top - (y - g.y);
+      here.scroll.scrollTop = to;
+      if (to > 0) return;
+      if (to < -12 && phase === 'idle') { g.mode = 'pull'; g.y = y; begin(g.type, x); } // reached the top: a fresh start
+    } else if (g.mode === 'pull') {
+      if (phase !== 'pull') return;
+      g.lit ||= armed;
+      if (y < g.y - 2) { cancel(); g.pulled = true; g.top = 0; g.mode = g.lit ? 'back' : 'scroll'; return; }
+      pullTo(y - g.y);
+      slideTo(x);
+    } else if (g.mode === 'back') { // a change of mind ends where it began: overshooting it does not scroll the page
+      if (y > g.y + 2 && phase === 'idle') { g.mode = 'pull'; begin(g.type, x); }
+      else if (y < g.y - 60) { g.mode = 'scroll'; g.y = y; }
+    }
+  });
+  function end(e) {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab;
+    grab = null;
+    if (g.mode === 'pull') { if (e.type === 'pointerup') letGo(); else cancel(); }
+    else if (g.mode === 'scroll' && !g.pulled && e.type === 'pointerup' && e.timeStamp - g.t < 60 && Math.abs(g.v) > .1) coast(clamp(-g.v, -4, 4));
+  }
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  stage.addEventListener('click', (e) => { if (blockClick && e.detail) { e.preventDefault(); e.stopPropagation(); } blockClick = false; }, true);
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- wheel and trackpad ---- */
+  let wheelF = 0, wheelTimer, scrolledAt = -1e4;
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    dismissHint();
+    const now = performance.now();
+    if (phase === 'idle' && !grab) {
+      if (here.scroll.scrollTop > 0 || e.deltaY >= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { scrolledAt = now; if (!e.isTrusted) here.scroll.scrollTop += e.deltaY; return; }
+      if (now - scrolledAt < 260) { scrolledAt = now; return; }  // the tail of a scroll is not a pull
+      begin('wheel', 0); wheelF = 0;
+    }
+    if (phase !== 'pull' || via !== 'wheel') return;
+    e.preventDefault();
+    wheelF = clamp(wheelF - e.deltaY * .5, 0, 260);
+    pullTo(wheelF);
+    slideTo(handX - e.deltaX * .5);
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { if (via === 'wheel') letGo(); }, 240);
+  }, { passive: false });
+
+  /* ---- keyboard: keep pressing Up at the top of the page to pull, Left and Right to pick, let go to run ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !$('sheet').hidden) return;
+    dismissHint();
+    if (phase === 'pull' && via === 'key') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (armed && !e.repeat) choose(pick + (e.key === 'ArrowLeft' ? -1 : 1)); wake(); }
+      else if (e.key === 'Escape') cancel();
+      else if (e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Escape') { cancel(); return; }
+    if (e.target.matches?.('input')) return;
+    const s = here.scroll, step = { ArrowUp: -70, ArrowDown: 70, PageUp: -s.clientHeight * .85, PageDown: s.clientHeight * .85, Home: -1e6, End: 1e6 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    if (e.key === 'ArrowUp' && s.scrollTop <= 0) { if (!e.repeat && phase === 'idle') { begin('key', 0); want = 86; } return; }
+    stopGlide();
+    s.scrollBy({ top: step, behavior: hf.reducedMotion || e.repeat ? 'auto' : 'smooth' });
+  });
+  addEventListener('keyup', (e) => { if (e.key === 'ArrowUp' && via === 'key') letGo(); });
+  addEventListener('blur', () => { if (via === 'key' || via === 'mouse') cancel(); });
+
+  /* ---- the same actions as plain buttons ---- */
+  $('new').addEventListener('click', () => { if (phase !== 'pull') openTab(); });
+  $('close').addEventListener('click', () => { if (phase !== 'pull') closeTab(); });
+  $('reload').addEventListener('click', () => { if (phase !== 'pull') reload(false); });
+  toast.querySelector('button').addEventListener('click', reopen);
+  toast.addEventListener('pointerenter', (e) => { hovered = e.pointerType === 'mouse'; holdToast(); });
+  toast.addEventListener('pointerleave', () => { hovered = false; if (gone.length) runToast(); });
+  toast.addEventListener('focusin', holdToast);
+  toast.addEventListener('focusout', () => { if (gone.length) runToast(); });
+
+  const behind = [bar, stage, toast];
+  function sheet(on) {
+    $('sheet').hidden = $('veil').hidden = !on;
+    behind.forEach((b) => { b.inert = on; });
+    if (!on) { $('tabs').focus(); return; }
+    listTabs();
+    $('sheet').querySelector('.is-here button')?.focus();
+    if (!hf.reducedMotion) $('sheet').animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
+  function listTabs() {
+    $('sheet-l').innerHTML = tabs.map((t) => `<div class="pap-tab${t === here ? ' is-here' : ''}"><button type="button" data-open="${t.id}"${t === here ? ' aria-current="true"' : ''}>${PAGES[t.kind].title}<small>${PAGES[t.kind].host || 'Start page'}</small></button><button type="button" data-shut="${t.id}" aria-label="Close ${PAGES[t.kind].title}"${lonely() ? ' disabled hidden' : ''}><svg class="pap-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>`).join('');
+  }
+  $('tabs').addEventListener('click', () => { if (phase !== 'pull') sheet(true); });
+  $('veil').addEventListener('click', () => sheet(false));
+  $('sheet').addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open]'), shut = e.target.closest('[data-shut]');
+    if (open) { const t = tabs.find((o) => o.id === +open.dataset.open); if (t !== here) { show(t); fade(t.el, 180); } sheet(false); hf.announce(PAGES[t.kind].title); }
+    if (shut) { closeTab(tabs.find((o) => o.id === +shut.dataset.shut)); listTabs(); $('sheet').querySelector('button')?.focus(); if (lonely()) sheet(false); }
+  });
+  $('sheet').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); sheet(false); }
+    if (e.key !== 'Tab') return;
+    const all = [...$('sheet').querySelectorAll('button:not([hidden])')], edge = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
+  });
+
+  /* ---- start ---- */
+  let hint = 0;
+  function dismissHint() { clearTimeout(hint); hint = 0; if (via === 'hint' && phase === 'pull') home(); }
+  tabs = ['tide', 'loaf', 'ferry', 'seals'].map((k) => makeTab(k));
+  show(tabs[3]);
+  draw();
+  addEventListener('resize', draw);
+  hf.on('theme', draw);
+
+  if (!hf.preview && !hf.reducedMotion) {
+    // Once, on arrival: the page dips and shows what sits behind the toolbar.
+    hint = setTimeout(() => { if (phase !== 'idle' || grab) return; begin('hint'); want = 46; wake(); hint = setTimeout(dismissHint, 620); }, 1200);
+  }
+
+  if (hf.preview) {
+    const finger = document.createElement('div');
+    finger.className = 'pap-finger';
+    root.append(finger);
+    // time in ms, finger x from the middle, finger travel. The loop starts with the page already pulled.
+    const K = [[0, 0, 150], [350, 0, 156], [850, -46, 160], [1700, -46, 160], [2300, 0, 158], [2800, 0, 158], [3400, 46, 160], [4200, 46, 160], [4800, 0, 156], [5300, 0, 154]];
+    const UP = 5300, REST = 8000, AGAIN = 9300;
+    const ease = (u) => u * u * (3 - 2 * u);
+    let clock = 0, last = 0, held = false, id = 0;
+    const put = (x, f) => {
+      const cx = root.clientWidth / 2 + 24 + x;
+      if (!held) { held = true; begin('demo', cx); }
+      pullTo(f); slideTo(cx);
+      finger.style.opacity = 1;
+      finger.style.transform = `translate(${cx}px, ${420 + f}px)`;
+    };
+    const play = (now) => {
+      clock += Math.min(50, now - last); last = now;
+      if (clock >= AGAIN) clock -= AGAIN;
+      if (clock < UP) {
+        let i = K.findIndex((k) => k[0] > clock); if (i < 1) i = K.length - 1;
+        const [t0, x0, f0] = K[i - 1], [t1, x1, f1] = K[i], u = ease(clamp((clock - t0) / (t1 - t0), 0, 1));
+        put(x0 + (x1 - x0) * u, f0 + (f1 - f0) * u);
+      } else if (clock < REST) {
+        if (held) { held = false; letGo(); }
+        finger.style.opacity = 0;
+      } else if (phase !== 'run') put(0, 150 * ease((clock - REST) / (AGAIN - REST)));
+      id = requestAnimationFrame(play);
+    };
+    put(0, 150); pop = 1;
+    if (hf.reducedMotion) put(0, 150);
+    else {
+      const go = () => { last = performance.now(); cancelAnimationFrame(id); id = requestAnimationFrame(play); };
+      hf.on('pause', () => cancelAnimationFrame(id));
+      hf.on('resume', go);
+      if (!hf.paused) go();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -26,7 +26,11 @@
   /* The dial bleeds to the right edge of the screen, right next to the crown that moves it. */
   .cvs-dial {
     position: relative; margin-right: -12px; border-radius: calc(var(--radius) * .75);
-    display: flex; align-items: center; cursor: ns-resize; touch-action: none; outline-offset: -3px;
+    display: flex; align-items: center; cursor: ns-resize; touch-action: none;
+  }
+  .cvs-dial:focus-visible { outline: 0; }
+  .cvs-dial:focus-visible::after { /* drawn over the drum, or the ticks cut through it */
+    content: ""; position: absolute; inset: -2px 0; border: 3px solid var(--accent); border-radius: inherit; pointer-events: none;
   }
   .cvs-num {
     display: flex; align-items: baseline; padding-left: 6px; will-change: transform;
@@ -51,7 +55,7 @@
   }
 
   .cvs-note { display: grid; align-items: center; padding: 0 8px; font-size: 13px; color: var(--text-muted); }
-  .cvs-note i { display: inline-block; width: 10px; height: 4px; margin-right: 6px; border-radius: 1px; background: var(--accent-2); vertical-align: middle; }
+  .cvs-note i { display: inline-block; width: 10px; height: 4px; margin-left: 6px; border-radius: 1px; background: var(--accent-2); vertical-align: middle; }
   .cvs-note b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
   .cvs-undo { height: 38px; margin: 0 -8px; color: var(--text); font-size: 14px; }
 
@@ -62,6 +66,8 @@
   }
   .cvs button:active { transform: scale(.94); filter: brightness(.92); }
   .cvs .cvs-log { background: var(--accent); color: var(--on-accent); font-size: 15px; }
+  .cvs button[aria-disabled="true"] { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); cursor: default; }
+  .cvs button[aria-disabled="true"] svg { opacity: .5; }
   .cvs-row svg { display: block; margin: auto; }
   .cvs [hidden] { display: none; }
 
@@ -104,7 +110,7 @@
   const KG = 0.5, MIN = 4, MAX = 120, ROUND = 5 /* 2.5 kg: where fast spins land */, LAST = 45, SETS = 4;
   const PX_PER_DETENT = 40;   // crown travel, in wheel pixels
   const TOP_SPEED = 90;       // detents per second, however hard the crown is spun
-  const STEP_ANGLE = 0.135;   // drum: radians between ticks
+  const STEP_ANGLE = 0.11;    // drum: radians between ticks. Tight enough that a numbered tick is always in view
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const kg = (d) => (d * KG).toFixed(1);
@@ -121,7 +127,7 @@
 
   /* ---- drawing ---- */
   const cols = [...num.querySelectorAll('.cvs-col')].map((c) => [...c.children]);
-  const ticks = Array.from({ length: 23 }, () => {
+  const ticks = Array.from({ length: 27 }, () => {
     const line = document.createElement('div'), mark = document.createElement('div');
     line.className = 'cvs-tick'; mark.className = 'cvs-mark';
     drum.insertBefore(line, needle); drum.insertBefore(mark, needle);
@@ -152,7 +158,7 @@
 
     const half = drum.clientHeight / 2;
     ticks.forEach(({ line, mark }, i) => {
-      const n = Math.round(at) + i - 11, angle = (n - at - bump * 1.4) * STEP_ANGLE;
+      const n = Math.round(at) + i - 13, angle = (n - at - bump * 1.4) * STEP_ANGLE;
       const on = n >= MIN && n <= MAX && Math.abs(angle) < 1.45;
       line.hidden = !on;
       const labelled = on && n % 10 === 0 && Math.abs(angle) < 1.2;
@@ -176,16 +182,19 @@
   function settled() {
     const v = Math.round(target);
     dial.setAttribute('aria-valuenow', v * KG);
-    dial.setAttribute('aria-valuetext', `${plain(v)} kilograms, ${versus(v)}`);
+    dial.setAttribute('aria-valuetext', `${plain(v)} kilograms${limit(v)}, ${versus(v)}`);
+    $('less').setAttribute('aria-disabled', v === MIN);
+    $('more').setAttribute('aria-disabled', v === MAX);
   }
+  const limit = (v) => v === MAX ? ', heaviest' : v === MIN ? ', lightest' : '';
   function versus(v) { return v === LAST ? 'same as last time' : `${plain(Math.abs(v - LAST))} ${v > LAST ? 'over' : 'under'} last time`; }
 
   function passed(v) {
     shown = v;
     pulse = v === LAST || v % 10 === 0 ? 1 : 0.55;
     if (lastInput === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(v === LAST ? 14 : 6);
-    const diff = v - LAST;
-    $('diff').innerHTML = diff ? `<i></i><b>${diff > 0 ? '+' : '\u2212'}${plain(Math.abs(diff))}</b> on last time` : '<i></i>Same as last time';
+    const diff = v - LAST; // the colour key goes last: in front of the number it reads as a minus sign
+    $('diff').innerHTML = diff ? `<b>${diff > 0 ? '+' : '\u2212'}${plain(Math.abs(diff))}</b> on last time<i></i>` : 'Same as last time<i></i>';
   }
 
   /* ---- motion ---- */
@@ -221,7 +230,7 @@
     // A focused slider speaks for itself. Otherwise say the value once the crown rests.
     speakTimer = setTimeout(() => {
       if (hf.preview || document.activeElement === dial || !Number.isInteger(target)) return;
-      hf.announce(`${plain(target)} kilograms${target === MAX ? ', heaviest' : target === MIN ? ', lightest' : ''}`);
+      hf.announce(`${plain(target)} kilograms${limit(target)}`);
     }, 500);
   }
   // The number the person can see is the one that counts, even mid-glide.
@@ -248,6 +257,7 @@
     budget -= step;
     if (coasting) target = Math.round(pos);              // touching a gliding crown catches it
     go(target + Math.sign(turn) * step);
+    if (grab) { grab.from = target; grab.y = grab.last; } // a finger resting on the glass must not pull the value back
     clearTimeout(restTimer);
     const speed = Math.sign(turn) * Math.min(Math.abs(rate) * gain, TOP_SPEED);
     restTimer = setTimeout(() => { release(speed); rate = 0; }, 110);
@@ -328,7 +338,9 @@
   }
 
   /* ---- logging ---- */
-  let undoTimer;
+  let undoTimer, pressedAt = -Infinity;
+  // A nervous second tap, or one that lands here as Undo goes away, must not log a set nobody did.
+  const tooSoon = () => { const now = performance.now(), soon = now - pressedAt < 700; pressedAt = now; return soon; };
   const paintSets = () => {
     const n = logged.length;
     $('set').textContent = n < SETS ? `Set ${n + 1} of ${SETS}` : `Extra set ${n - SETS + 1}`;
@@ -336,14 +348,18 @@
   };
   function offerUndo(on) {
     clearTimeout(undoTimer);
-    if (!on && document.activeElement === $('undo')) $('log').focus();
+    const focused = document.activeElement === $('undo');
     $('undo').hidden = !on;
+    if (!on && focused) $('log').focus();
     $('diff').hidden = on;
-    if (on) undoTimer = setTimeout(() => offerUndo(false), 8000);
+    if (on) undoTimer = setTimeout(() => { if (document.activeElement !== $('undo')) offerUndo(false); }, 8000);
   }
+  function freeze() { clearTimeout(restTimer); hold(); }
+  $('log').addEventListener('pointerdown', (e) => { if (!e.button) freeze(); }); // log what was on screen at the press, not at the release
+  $('log').addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }); // held Enter would log over and over
   $('log').addEventListener('click', () => {
-    clearTimeout(restTimer);
-    hold();
+    if (tooSoon()) return;
+    freeze();
     logged.push(target);
     paintSets();
     $('undo').textContent = `Undo ${kg(target)} kg`;
@@ -351,11 +367,12 @@
     hf.announce(`Logged ${plain(target)} kilograms. ${$('set').textContent}.`);
     clearTimeout(speakTimer);
   });
+  $('undo').addEventListener('blur', () => { if (!$('undo').hidden) offerUndo(true); }); // stays while focused, then a fresh 8 seconds
   $('undo').addEventListener('click', () => {
-    const back = logged.pop();
+    logged.pop();
+    pressedAt = performance.now();
     paintSets();
-    offerUndo(false);
-    go(back);
+    offerUndo(false); // the dial stays put: it may already show the corrected weight
     hf.announce(`Undone. ${$('set').textContent}.`);
     clearTimeout(speakTimer);
   });

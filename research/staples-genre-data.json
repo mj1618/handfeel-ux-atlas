@@ -1,0 +1,884 @@
+{
+  "territory": "staples-genre-data",
+  "candidates": [
+    {
+      "id": "mark-then-burn-redaction",
+      "name": "Mark, Then Burn Redaction",
+      "origin": "sourced",
+      "summary": "Mark names and numbers in a document, give each a reason code, peek under any mark, then burn them all out for good.",
+      "description": "Redaction in two separate acts. Marking is cheap and reversible: a hollow red box goes over the words, the text stays readable, and a reason code is attached. Applying is one deliberate step that deletes the words and leaves solid black with the code printed on it. The gap between the two is where reviewers catch both the name they missed and the paragraph they should not have hidden.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "legal",
+        "government"
+      ],
+      "styles": [
+        "brutalist",
+        "paper"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "hover",
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "redaction tool",
+        "redact PDF",
+        "black out text",
+        "FOIA redaction",
+        "censor document",
+        "search and redact",
+        "exemption codes",
+        "document anonymiser"
+      ],
+      "tags": [
+        "two-stage-commit",
+        "irreversible-action",
+        "reason-codes",
+        "search-and-mark",
+        "review"
+      ],
+      "sources": [
+        {
+          "title": "Adobe Acrobat X Pro: Using redaction (white paper)",
+          "url": "https://www.alnd.uscourts.gov/sites/alnd/files/Using_Redaction_in_Adobe_Acrobat_X_White_Paper.pdf",
+          "product": "Adobe Acrobat X Pro",
+          "publisher": "Adobe (hosted by the US District Court, Northern District of Alabama)",
+          "howUsed": "The Mark for Redaction tool only flags content; hovering a mark previews the finished result and Delete removes the mark. Outline, fill and opacity can be set for the mark alone. Overlay text can carry a code from ready-made FOIA and Privacy Act sets. Search finds words or patterns and marks the ticked results. Apply Redactions shows a warning, removes the covered content, then offers to look for hidden information and asks for a new file.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Segregating and Marking Documents for Release in Accordance with the OPEN Government Act",
+          "url": "https://www.justice.gov/oip/blog/foia-post-2008-oip-guidance-segregating-and-marking-documents-release-accordance-open",
+          "product": "FOIA release marking",
+          "publisher": "US Department of Justice, Office of Information Policy",
+          "howUsed": "Tells US agencies to show, on the released page, how much was deleted, under which exemption, and where, with the marking at the place of the deletion when that is technically possible. Rules out white-out because it hides that anything was removed.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Thank you to everyone who can’t redact documents properly",
+          "url": "https://www.cjr.org/analysis/manafort-mueller-redacted-document-ukraine.php",
+          "product": "Court filings released as PDF",
+          "publisher": "Columbia Journalism Review",
+          "howUsed": "The failure case: a 2019 court filing had black bars drawn over text that was never removed, so a reporter copied the covered passages into a new document and read them. Lists other releases that failed the same way.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "One invented page instead of a PDF file, so 'burning' deletes the words from the page's own data and markup. Reason codes are fictional. Codes are chosen from a short palette rather than a properties window, and the leftover check is a simple list of matching words, not a metadata scan.",
+      "whenToUse": [
+        "Something must be removed for good and another person will check the work first",
+        "Each removal has to carry a reason that a reader can challenge"
+      ],
+      "whenNotToUse": [
+        "Hiding details on screen for a moment, where a reveal toggle is the honest control",
+        "Access control: if some readers may see the text, use permissions, not a burnt copy",
+        "Any build that only paints a box over live text: the words can still be copied out"
+      ],
+      "controls": [
+        {
+          "input": "Drag across words",
+          "does": "Mark them with the current reason code"
+        },
+        {
+          "input": "Hover or focus a mark",
+          "does": "Preview it as solid black with its code"
+        },
+        {
+          "input": "1 to 4",
+          "does": "Choose the reason code, or change it on the selected mark"
+        },
+        {
+          "input": "Delete",
+          "does": "Remove the selected mark"
+        },
+        {
+          "input": "Ctrl/Cmd+F, then Mark all",
+          "does": "Find every match and mark the ticked ones"
+        },
+        {
+          "input": "Burn, then confirm",
+          "does": "Permanently delete all marked words into a new copy"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "PDF: write real redaction annotations and apply them with a library that rewrites the content stream (PDFBox, PyMuPDF, PDFKit), then re-extract the text to prove it is gone. Never flatten a drawn rectangle. Keep the original file untouched and save under a new name.",
+      "tasks": [
+        "Mark the witness's name everywhere it appears, including the one spelt with an initial",
+        "Give the bank account number a different reason code from the names",
+        "You marked a whole sentence by mistake: remove that mark and mark only the phone number",
+        "Burn the page, then try to select and copy the text under a black bar"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a disclosure officer at the fictional 'Marrow Vale Harbour Authority' prepares one page of a complaint file, ref MVH-0417, for release. About 170 words of typed letter: complainant 'Odile Farrant' (4 times, once as 'O. Farrant', once inside 'Farrant's'), a phone number, an account number, a berth address, and two sentences of ordinary fact that should stay. Brutalist look: white sheet, hard 2px black rules, one oversized grotesque or mono heading, no rounded corners, no shadow; warning red comes from --bad. Layout: page about 700px wide on the left, a 380px rail on the right with the reason palette (P1 Personal, P2 Financial, P3 Safety, P4 Legal advice), search box, and a list of marks in reading order. MARKING: pointer drag snaps to whole words by default (hold Alt for characters); on release a 2px hollow red box with a pale tint appears and the text stays legible, with the small code tab on its top-left corner. Marks that wrap lines are one mark with several boxes. Overlapping marks merge and keep the newer code; announce it. Hover or focus for 150ms turns that one mark solid black with the code in white; leaving restores it. SEARCH: typing 'Farrant' lists hits with context and checkboxes, all ticked; 'Mark 4' marks them. The near miss 'O. F.' in the sign-off must NOT be found by search, so a careful reviewer has to catch it. Undo and redo (Ctrl/Cmd+Z) cover all marking. BURN: the button shows the count, 'Burn 7 marks'. It opens a confirm step that lists counts by code, shows a leftover check ('Farrant still appears once, unmarked, line 14' with a jump link) and says the original is kept as a separate file. On confirm, replace the words in the DOM and in the data with bars, no original text in attributes, aria-labels, undo history or the search index. Bars should be a fixed small set of widths, not the exact word width, because exact width leaks the length. Animation: bars fill left to right in 180ms, staggered 40ms, none under reduced motion. After burning, undo is gone and the title gains 'RELEASE COPY'; a separate 'Open original' button returns to the marked working copy, which makes the demo repeatable and shows the two-file model honestly. A screen reader hears 'Redacted, P1 Personal'. Edge cases: burn with zero marks is disabled with the reason in text; a mark with no words in it is not created; clicking a list row scrolls to and pulses the mark. Keyboard: arrows move a word caret, Shift+arrows extend, Enter marks. Preview: loop one name being boxed, peeked and then burnt."
+    },
+    {
+      "id": "live-gap-timing-tower",
+      "name": "Live Gap Timing Tower",
+      "origin": "sourced",
+      "summary": "Follow a whole race from one column: flip between gap to the leader and gap to the car ahead, and pin the driver you care about.",
+      "description": "The strip down the side of a motor race broadcast that carries the running order all race long. Rows slide when positions change, and one switch changes what every number means: time behind the leader, or time behind the car in front. The first tells you who is winning, the second who is about to be overtaken. The header always names the current meaning, because the numbers alone cannot.",
+      "formFactors": [
+        "tv",
+        "desktop"
+      ],
+      "category": "data-display",
+      "domains": [
+        "sports"
+      ],
+      "styles": [
+        "hud",
+        "dense-pro"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap",
+        "glance"
+      ],
+      "aka": [
+        "timing tower",
+        "live leaderboard",
+        "race leaderboard",
+        "sports scoreboard",
+        "F1 timing screen",
+        "interval vs gap",
+        "live standings",
+        "scorebug"
+      ],
+      "tags": [
+        "real-time",
+        "reordering-list",
+        "mode-switch",
+        "pin-a-row",
+        "broadcast-graphics"
+      ],
+      "sources": [
+        {
+          "title": "F1 intervals explained: What does interval mean in Formula 1?",
+          "url": "https://fansided.com/2022/07/27/f1-intervals-explained-interval-mean-formula-1",
+          "product": "Formula 1 broadcast timing graphic",
+          "publisher": "FanSided",
+          "howUsed": "Explains the two readings of the same column: under the Interval label each time is the distance to the driver directly ahead, and under the Leader label each time is the distance to first place. Viewers are told to look for the label to know which one they have.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Information overload? Which motorsport series has the most effective TV graphics package?",
+          "url": "https://www.racefans.net/?p=478947",
+          "product": "Formula 1 broadcast graphics",
+          "publisher": "RaceFans",
+          "howUsed": "Reports that the tower stays on the left of the picture for the whole race with position, driver, team logo and tyre compound. Readers underneath complain about size and wide lettering, about the switch between interval and gap being distracting, and about times being dropped just when a battle makes them matter.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "You speak, we listen: the latest F1 Live Timing improvements",
+          "url": "https://www.formula1.com/en/latest/article/you-speak-we-listen-the-latest-f1-live-timing-improvements.G9HzG04abEZ7wSosVjUfg",
+          "product": "F1 app Live Timing",
+          "publisher": "Formula 1",
+          "howUsed": "Gap and interval figures refresh about every 200 metres of track. Each refresh used to fade the old value out and the new one in; users found the constant movement overwhelming, so the animation was removed.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "F1 ACADEMY - Live Timing",
+          "url": "https://f1academy.com/livetiming/index.html",
+          "product": "F1 Academy Live Timing",
+          "publisher": "F1 Academy",
+          "howUsed": "Defines gap as the difference to the leader and interval as the difference to the car directly ahead. Interval figures turn white when the driver is closing in and yellow when static or losing ground. A car entering the pits shows its number and name in red with a pit status in place of times.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional series, drivers and a simulated race that runs faster than real time. The viewer controls the mode, whereas on television the director does. The bracket around close battles and the pinned row are our additions. No tyre-wear prediction or sector times.",
+      "whenToUse": [
+        "Many competitors are ranked by a continuously changing measure and viewers drop in and out",
+        "The same figures answer two questions and there is room for only one column"
+      ],
+      "whenNotToUse": [
+        "Two-sided games, where a small score bug is enough",
+        "Final results, which want a full table that can be sorted and read slowly",
+        "Auto-flipping between modes on a timer: people read a number under the wrong heading"
+      ],
+      "controls": [
+        {
+          "input": "Left / Right",
+          "does": "Switch between Gap to leader and Interval ahead"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move focus through the drivers"
+        },
+        {
+          "input": "Enter",
+          "does": "Pin or unpin the focused driver"
+        },
+        {
+          "input": "Escape",
+          "does": "Return to the full field, then hide or show the tower"
+        },
+        {
+          "input": "Space",
+          "does": "Pause the race"
+        }
+      ],
+      "simulates": "Remote D-pad maps to the arrow keys, OK to Enter and Back to Escape. Rows can also be clicked.",
+      "portingNotes": "tvOS: a focusable List with matchedGeometryEffect for row moves; Compose for TV: LazyColumn with animateItem. Key rows by driver, never by index. Use tabular figures and update text without cross-fades; animate only position changes.",
+      "tasks": [
+        "Say who is closing on the car ahead, and by how much",
+        "Switch to gap to leader and find out how far behind sixth place is",
+        "Pin the driver in ninth and keep track of them while two cars swap places above",
+        "You looked away during a pit stop: work out why a driver dropped four places"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: lap 31 of 52 of the fictional 'Calder Ring 300', twelve drivers with three-letter codes (VEY, OKO, LUN, BRA, TSO, MAR, KIL, DEV, ASH, NOR, PEL, RUI) and six invented teams shown as a coloured bar plus a one-letter shape so colour is never the only cue. 1280x720. Tower at the left, 380px wide, 12 rows of 44px, a 56px header with lap count and the MODE NAME in words ('INTERVAL to car ahead' or 'GAP to leader'). Behind it draw a calm abstract track scene: a top-down circuit outline with twelve moving dots using the same race data, so the numbers can be checked against something. Type at least 24px, narrow and tabular; no italics or extended letterforms. Row: position, team bar, code, time, tyre letter in a ring (S, M, H). MODEL: each driver has a cumulative race time; per-lap pace varies by a seeded random walk plus tyre age. Interval = own time minus the time of the car ahead; gap = own time minus the leader's; the two must always add up. Row 1 shows 'Leader' in both modes. Values refresh on a segment tick, every 1.2s, staggered down the field as cars cross the line; swap text instantly, never fade. Closing: if the interval fell over the last three ticks show a small down chevron and --text; if static or growing show --warn without a chevron. Under 1.0s, draw a thin bracket joining the two rows. KEEP the times visible during a battle. OVERTAKE: the rows physically cross in 400ms, the gaining row passes in front, then a +1 or -1 chip holds for 3s. Several changes in one tick animate together, not in sequence. If the person has focus on a row, focus stays with the DRIVER as it moves. PIT: time is replaced by 'PIT' and the code dims; on exit show 'OUT' for one tick, then the time, with a tyre letter change and a 'Pitted lap 31' note that lasts 12s so the drop is explained. Retirement: the driver goes to the bottom with 'OUT, lap 33' and has no time. A lapped car shows '+1 lap' in gap mode. MODE SWITCH: all figures change at once with the header flipping in 160ms and flashing its underline once; never switch by itself. PIN: the pinned driver has a solid accent edge and, if the tower is collapsed with Escape to the top three, still shows as a fourth row with its true position. Announce to screen readers only overtakes for the pinned driver and mode changes, never each tick. Reduced motion: rows jump with the chip left as evidence. Preview: running race with one overtake and one mode change about every 8s."
+    },
+    {
+      "id": "top-eight-friend-shelf",
+      "name": "Top Eight Friend Shelf",
+      "origin": "sourced",
+      "summary": "Drag friends into eight ranked slots on your profile and watch who gets bumped off the end before you publish it.",
+      "description": "The public ranking of friends that defined mid-2000s profiles. Eight numbered slots sit on your page for everyone to see. Dropping someone into a slot pushes the rest along one place, and the ninth falls off. The constraint does the work: because the shelf is short, ordered and public, every small drag says something about someone.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "social"
+      ],
+      "styles": [
+        "y2k",
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "Top 8",
+        "top friends",
+        "ranked list",
+        "drag to reorder grid",
+        "social profile",
+        "profile customisation",
+        "favourites shelf",
+        "pinned friends"
+      ],
+      "tags": [
+        "fixed-slots",
+        "reorder",
+        "insert-and-shift",
+        "public-ranking",
+        "draft-then-publish"
+      ],
+      "sources": [
+        {
+          "title": "How do I change my \"top friends\" in MySpace Profile?",
+          "url": "https://www.askdavetaylor.com/?p=1152",
+          "product": "MySpace Top Friends editor",
+          "publisher": "Ask Dave Taylor",
+          "howUsed": "Walks through the editor: open it from the friends box, pick how many friends to show, then drag a picture onto one of the highlighted boxes while the other pictures shuffle along like a sliding tile puzzle. Top picks stay in place while paging through the rest, and nothing counts until the save button, which names the size of the list. Advises checking the page as a visitor would see it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "MySpace revives junior-high style drama",
+          "url": "https://www2.ljworld.com/news/2006/may/21/myspace_revives_juniorhigh_style_drama/",
+          "product": "MySpace Top 8",
+          "publisher": "Lawrence Journal-World",
+          "howUsed": "Describes people ranking eight friends in public view of everyone they left out, reading meaning into who sits where, and quietly deleting people who offend them. One user explains his order in a disclaimer above the list to head off arguments.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "MySpace 'Top 8' reveals true pals",
+          "url": "https://archives-new.honoluluadvertiser.com/article/2006/Jun/11/il/FP606110324.html",
+          "product": "MySpace Top 8",
+          "publisher": "The Honolulu Advertiser",
+          "howUsed": "Friends compare positions and check whom they outrank; being eighth can flatter one person and offend another. The list is treated as a popularity contest.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "One fixed size of eight and a single tray instead of pages of friends. Adds undo, a 'who moves' note before saving, a visitor preview, and an unranked mode, none of which the sources describe. The page style is an original turn-of-the-century look, not a copy of any site.",
+      "whenToUse": [
+        "People enjoy curating a small public set and the order is part of the message",
+        "A featured set must stay short, so adding one thing has to cost another"
+      ],
+      "whenNotToUse": [
+        "Real relationships at work or school, where a public ranking hurts people",
+        "Long lists or lists where order means nothing",
+        "When people cannot see in advance who will be told or who can look"
+      ],
+      "controls": [
+        {
+          "input": "Drag a friend to a slot",
+          "does": "Insert there and push the others along"
+        },
+        {
+          "input": "Drag a slot to the tray",
+          "does": "Take that friend off the shelf"
+        },
+        {
+          "input": "Space, arrows, Space",
+          "does": "Pick up, move and drop with the keyboard"
+        },
+        {
+          "input": "Ctrl/Cmd+Z",
+          "does": "Undo the last move"
+        },
+        {
+          "input": "View as visitor",
+          "does": "See the page as others will"
+        },
+        {
+          "input": "Save",
+          "does": "Publish the new order"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: LazyVGrid with draggable and dropDestination, and matchedGeometryEffect for the shuffle. Web: Pointer Events with a FLIP animation, not HTML5 drag and drop, so touch works. Keep a draft array apart from the published one.",
+      "tasks": [
+        "Move your sister to first place without dropping anyone",
+        "Bring a new friend in at fourth and say who fell off the end",
+        "Put the person who was bumped back in at eighth, then check the page as a visitor",
+        "Reorder two friends using only the keyboard"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a profile page on the fictional network 'Glimmerpad' for 'Juno Applecore' in 2004. 1200x760: left column with a portrait, mood line and a fake now-playing strip (no sound); right column with the shelf of 4x2 slots numbered 1 to 8 and, below, a tray of 14 more friends with a filter box. Y2K look: brushed chrome bevels, bubble highlights, lilac to ice-blue gradients made with color-mix from tokens, star glyphs, a dotted tiled background. Body text must still pass 4.5:1, so keep text on flat panels. Portraits are generated SVG blobs with distinct silhouettes and colours, plus names (Pim, Roscoe, Aunt Dot, Wilhelmina, Teo, DJ Marzipan, and so on). Slot 1 is about 15% larger. DRAG: lift after 4px of movement (150ms hold on touch), portrait tilts 3 degrees and scales to 1.06. Over a slot the others slide to open the gap at once (180ms, --ease-spring), INSERT AND SHIFT rather than swap, and the slot 8 friend visibly slides half over the edge with the caption 'Teo would drop off'. Moving away closes the gap. On drop that friend tumbles into the first place in the tray, marked 'was 8', so recovery is one drag. Reordering inside the shelf never drops anyone. Dragging a friend out leaves a dashed empty slot at the end, never a hole in the middle. Escape while dragging restores everything. DRAFT: the page starts published. Any change shows a bar, 'Not saved: Pim up 3, Teo off the shelf', with Save Top 8 and Revert. 'View as visitor' hides the tray and the bar and, if unsaved, says it is showing the OLD order until saved, with a flip to compare. An 'Unranked' switch removes numbers and the large first slot and shuffles the order on each visit; it exists because the ranking causes hurt, and the wording should be light but plain. After saving, one friendly consequence: a comment appears on the wall from the friend who moved most ('eighth?? after the canoe trip??'). Keep it gentle, never cruel, and only once per save. Keyboard: slots are a listbox-like grid; Space lifts, arrows move with the live region saying 'Pim, position 3 of 8. Teo would drop off', Space drops, Escape cancels. Edge cases: dropping on the same slot does nothing and does not mark the draft; filter text with no match shows 'Nobody by that name'; shelf with fewer than eight keeps dashed slots. Reduced motion: no tilt or tumble, instant shift. Preview: a loop of one portrait moving from the tray to slot 2 with everyone shuffling along."
+    },
+    {
+      "id": "price-histogram-range",
+      "name": "Price Histogram Range",
+      "origin": "sourced",
+      "summary": "Set a price range by dragging two handles under a skyline of stock, and see how many pieces remain before you apply it.",
+      "description": "A two-handled price slider that stands on a small histogram of what is actually for sale. The bars show where the stock is, so nobody drags into an empty stretch by accident, and the button at the bottom keeps count of the matching pieces. The scale follows the stock rather than the money, which gives the crowded low end as much room as the rare high end.",
+      "formFactors": [
+        "phone",
+        "desktop"
+      ],
+      "category": "selection",
+      "domains": [
+        "retail"
+      ],
+      "styles": [
+        "luxury",
+        "art-deco"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "price filter",
+        "price range slider",
+        "histogram slider",
+        "dual range slider",
+        "min max slider",
+        "faceted search",
+        "ecommerce filters",
+        "show results button"
+      ],
+      "tags": [
+        "live-count",
+        "non-linear-scale",
+        "explicit-apply",
+        "dead-end-prevention",
+        "filter-sheet"
+      ],
+      "sources": [
+        {
+          "title": "Filtering",
+          "url": "https://playbook.ebay.com/design-system/patterns/filtering-patterns",
+          "product": "eBay Playbook design system",
+          "publisher": "eBay",
+          "howUsed": "The price example combines quick chips, minimum and maximum fields, and a histogram with a two-handled slider. Range filters wait for an explicit apply, and the panel's main button carries the number of matches. With nothing changed it reads Done and Reset is disabled. When filters leave nothing, the controls stay visible and the shopper is offered a next step.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Bucket slider",
+          "url": "https://docs.tweakwise.com/reference/bucket-slider",
+          "product": "Tweakwise product filtering",
+          "publisher": "Tweakwise",
+          "howUsed": "Draws products grouped into price buckets as bars above a slider, highlights the bars inside the chosen range, lets a click on a bar set the range to that bucket, and updates bucket counts when other filters change. Handles remain the main control on phones because bars are hard to tap.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Improve Form Slider UX With These 5 Requirements for Slider Interfaces",
+          "url": "https://baymard.com/research-articles/slider-interfaces",
+          "product": "Ecommerce price sliders",
+          "publisher": "Baymard Institute",
+          "howUsed": "In testing, more than half of the participants took a two-handled price slider for a single one. Recommends handles that point toward each other, text fields beside the slider, a scale fitted to how products are spread instead of a linear one, and values that update while dragging.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Storefront filtering UX guidelines",
+          "url": "https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering/storefront-filtering-ux",
+          "product": "Shopify themes",
+          "publisher": "Shopify",
+          "howUsed": "Asks themes to show a count beside every filter value, disable values that would give nothing, offer From and To number fields with a two-handled price slider, and let shoppers remove filters one at a time or all together.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "A fictional dealer with 214 generated items filtered on the device, so counts are instant. The luxury and art-deco styling is ours; the sources describe ordinary shops. Two extra filters stand in for a full filter panel.",
+      "whenToUse": [
+        "Prices are spread unevenly and shoppers do not know what is normal for this category",
+        "The filter covers the results, so people need the count before they commit"
+      ],
+      "whenNotToUse": [
+        "Fewer than about 20 items, or only a few price points: use chips",
+        "Exact budgets typed from a brief, where two number fields are quicker",
+        "When counts take seconds to arrive: a stale number on the button is worse than none"
+      ],
+      "controls": [
+        {
+          "input": "Drag a handle",
+          "does": "Set the lowest or highest price"
+        },
+        {
+          "input": "Tap a bar",
+          "does": "Set the range to that price band"
+        },
+        {
+          "input": "Type in From / To",
+          "does": "Set an exact price"
+        },
+        {
+          "input": "Arrow keys on a handle",
+          "does": "Move one step; Page Up and Page Down move one band"
+        },
+        {
+          "input": "Show N pieces",
+          "does": "Apply the filter"
+        },
+        {
+          "input": "Reset",
+          "does": "Clear everything"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: two DragGesture handles over a Canvas histogram, with accessibilityAdjustableAction on each. Compose: RangeSlider with a custom track. Ask the server for bucket counts with every other filter applied except price itself, or the bars outside the range vanish.",
+      "tasks": [
+        "Narrow to pieces between 1,500 and 4,000 and read how many there are",
+        "Tap the tallest bar and see which prices most pieces fall into",
+        "Choose brass only, then notice what happened to your price range and the count",
+        "You ended up with no matching pieces: get back to some without starting again"
+      ],
+      "related": [
+        "linked-brush-histograms"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a filter sheet for 'Maison Verrou', a fictional dealer in vintage mantel clocks, 214 pieces from 180 to 46,000. Phone 390x844: a dimmed results grid behind, a full-height sheet with Price, Material (Brass 61, Walnut 48, Marble 37, Lacquer 29, Glass 39) and Era, and a fixed bottom button. Look: deep ground, fine double brass rules, fan and stepped-arch ornaments in SVG, wide-tracked capitals for headings only; take brass from --accent. Numbers use tabular lining figures. Bars are thin stepped pillars like a deco skyline, about 28 across 326px, 96px high. SCALE: position maps to price by a blend of log scale and stock quantiles, precomputed once from the full stock and never changed by filters, so handles do not move under the finger. Tick labels at 250, 1k, 4k, 15k, 46k make the uneven scale visible. Values round to neat steps (10 under 500, 50 under 2,000, 250 under 10,000, 1,000 above). HANDLES: 44px targets, drawn as two half-lozenges pointing at each other so they read as a pair; the value of the active handle shows in the From or To field above it, which grows slightly, never in a bubble under the thumb. Handles cannot cross; they stop one step apart, and if they are stacked at an end the one that can still move takes the touch. Tapping the empty track does not jump a handle; it pulses both handles once. Tapping a bar sets both ends to that band with a 180ms glide (whole column height is the target; on phones allow plus or minus one bar and choose the taller). Bars outside the range drop to 30% strength but keep their height, showing what is being left out. COUNT: the button reads 'Show 38 pieces', updates while dragging without animation, singular for 1. Unchanged state: 'Done', Reset disabled. ZERO: the button becomes 'No pieces in this range' and is aria-disabled, and a line above it offers the smallest fix: 'Nearest is 4,150. Widen to include it', one tap. OTHER FILTERS: choosing Brass shrinks bars to the brass stock with a ghost outline of the full stock behind; values with no match in the current range show 0 and are disabled, unless already chosen, so they can be unticked. Typing: accept '1500', '1,500' or '1.5k'; commit on blur or Enter; if From is above To swap them and say so; out of range clamps with a note. A handle at the extreme shows 'Any', not the number, and top stock added later still matches. Apply closes the sheet and shows a removable chip '1,500 to 4,000' on the results; reopening restores the state. Closing with X discards changes. Keyboard: each handle is a slider with value text '1,500, 38 pieces', count announced after a 500ms pause. Preview: the right handle glides in, pillars dim one by one, the count falls and settles."
+    },
+    {
+      "id": "home-power-flow",
+      "name": "Home Power Flow",
+      "origin": "sourced",
+      "summary": "See where your home's electricity comes from right now: dots stream between sun, battery, grid and house, faster as power rises.",
+      "description": "Four soft round tiles joined by wires. Dots run along each wire in the direction the power is going, quicker when there is more of it, and idle wires go quiet. It turns signed meter readings into something a child can read: sun to house, spare to battery, the rest out to the street. Tap a tile to see only its share.",
+      "formFactors": [
+        "phone",
+        "home"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "energy",
+        "smart-home"
+      ],
+      "styles": [
+        "neumorphic",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "power flow card",
+        "energy flow diagram",
+        "solar dashboard",
+        "home energy monitor",
+        "energy distribution card",
+        "battery and grid status",
+        "KPI tile",
+        "energy tracker"
+      ],
+      "tags": [
+        "animated-flow",
+        "live-reading",
+        "rate-as-speed",
+        "source-breakdown",
+        "soft-ui"
+      ],
+      "sources": [
+        {
+          "title": "Tesla Style Solar Power Card",
+          "url": "https://github.com/reptilex/tesla-style-solar-power-card",
+          "product": "Tesla-style card for Home Assistant",
+          "publisher": "reptilex on GitHub",
+          "howUsed": "A community card made to imitate the graphic in Tesla's Powerwall app. Bubbles for grid, generation, house and battery each show a value worked out from their flows, and small dots run along the lines to give direction and rate. The battery icon follows its charge, the house can take the colour of its largest supply, and idle lines can be hidden.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Energy Flow Card Plus",
+          "url": "https://github.com/flixlix/energy-flow-card-plus",
+          "product": "Energy Flow Card Plus for Home Assistant",
+          "publisher": "flixlix on GitHub",
+          "howUsed": "Circles joined by curved wires with dots whose pace depends on each line's share of the total flow, held between a fastest and a slowest limit. Wires at zero can be shown, faded, greyed or hidden. Tapping a circle opens its details.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Energy cards",
+          "url": "https://www.home-assistant.io/dashboards/energy/",
+          "product": "Home Assistant energy dashboard",
+          "publisher": "Home Assistant",
+          "howUsed": "The built-in distribution card shows how energy moved between the grid, solar panels, a battery and the house, including what went back to the grid. Separate gauges cover how much solar was used at home and how self-sufficient the house was.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Neumorphism",
+          "url": "https://en.wikipedia.org/wiki/Neumorphism",
+          "product": "HarmonyOS on the Honor Vision TV, 2019",
+          "publisher": "Wikipedia",
+          "howUsed": "Documents the soft style in a shipped product: parts share the background colour and are set apart only by light and shadow. Lists low contrast and weak accessibility as the main criticism, with use declining by 2021.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Simulated house and weather, with a day scrubber so a whole day can be seen in seconds. The segmented ring round the house and the tap-to-isolate view are our design. The sources are not neumorphic themselves; we pair the pattern with that style and add outlines and strong text to repair its known contrast problem.",
+      "whenToUse": [
+        "A few sources feed one consumer and people need direction and size at a glance",
+        "A wall display that must be understood from across the room"
+      ],
+      "whenNotToUse": [
+        "More than about six nodes: use a Sankey diagram",
+        "Billing questions, which need totals over time and not an instant",
+        "Precise comparison: speed shows more or less, not how much, so always print the number"
+      ],
+      "controls": [
+        {
+          "input": "Tap a tile",
+          "does": "Show only that tile's flows, in words"
+        },
+        {
+          "input": "Drag the day slider",
+          "does": "Move through the day"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Move the time by 15 minutes"
+        },
+        {
+          "input": "1 to 4",
+          "does": "Select sun, battery, grid or house"
+        },
+        {
+          "input": "Space",
+          "does": "Pause or resume the dots"
+        },
+        {
+          "input": "Now",
+          "does": "Return to the live reading"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: TimelineView with Canvas and one phase value per wire. Compose: a drawBehind path with animated phase. Move dots by adding speed times elapsed time to a phase; never restart the animation when the reading changes, or the dots jump. Smooth readings over a few seconds.",
+      "tasks": [
+        "Say what is powering the house at 07:30, at 13:00 and at 20:00",
+        "Find the time when the battery fills and spare power starts leaving for the grid",
+        "Tap the battery and say in words where its power is coming from",
+        "Pause the dots and check that you can still tell which way each wire is flowing"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Larkfield', a fictional house with 5.2 kW of panels, a 10 kWh battery and a grid link. Phone 390x844; a wide variant for home at 800x480 is welcome through the same component. Layout is a diamond: Sun top, Grid left, House right, Battery bottom, tiles 104px, wires as rounded curves meeting near the centre without crossing. Title line in words, always present: 'Running on sun. 1.4 kW spare is filling the battery.' Neumorphic look: tiles share the surface colour with paired light and dark shadows made by color-mix from --surface; selected tiles press IN (inset shadow). Because shadows alone fail contrast, each tile also has a 1.5px outline at 3:1 and full-strength --text figures. Source colours: Sun --c1, Battery --c2, Grid --c3, each also with its own icon and dot shape (circle, square, dash) so colour is not alone. MODEL per 15-minute step: solar is a bell from 06:15 to 19:45 with two cloud dips; load has a breakfast peak, a 2.8 kW cooker at 18:00 and a 0.3 kW base. Rules: solar feeds the house first, then charges the battery (max 3.3 kW) until 100%, then exports; a shortfall takes the battery (down to 10%), then the grid. Compute the six possible flows (sun-house, sun-battery, sun-grid, battery-house, grid-house, grid-battery) and derive every tile from them, so what goes in equals what comes out at every step to 0.01 kW. Round only for display: 1.42 kW, but under 0.1 kW use watts, '60 W'. DOTS: speed between 30 and 220 px/s from the square root of power, spacing constant at 26px. More power means faster dots and a slightly thicker wire (2 to 5px). Below 20 W a wire counts as idle: dots stop, wire goes to a thin dashed line. Changing speed must not make dots leap; keep a phase per wire. A direction change shows the dots slowing, stopping, then reversing over 400ms. A small static arrowhead sits on every active wire so pause and reduced motion still show direction. HOUSE RING: the outline of the House tile is split into arcs by where its power comes from now; the BATTERY tile fills like a level with percent and 'full in 1 h 10 min'. TAP a tile: other wires fade to 25% and a panel lists its flows in plain words with numbers, 'From the sun 1.42 kW, 100%'; tap again or Escape to leave. SLIDER: 24h strip with a small solar and load silhouette; dragging updates continuously; 'Now' (13:20) returns. When live, nudge readings a little every 2s. Edge cases: night with an empty battery (all grid, sun tile says 'Asleep' with 0 W); full battery with sun (export); battery exactly at reserve (a note says it is keeping 10% back); lost meter, reachable by a small menu item 'Simulate lost meter': freeze the dots, grey out, 'Last reading 4 min ago', never keep animating old data. Screen readers get the title sentence, updated at most every 10s or after the slider stops. Preview: the day runs through in about 14s with dots changing course."
+    },
+    {
+      "id": "error-summary-jump-form",
+      "name": "Error Summary Jump Form",
+      "origin": "sourced",
+      "summary": "Submit a form once, get every problem listed at the top in plain words, and jump straight to the exact box that needs fixing.",
+      "description": "The public-service way to handle a form that is not right yet. Nothing nags while you type. On Continue, a summary box takes focus and lists each problem as a link; following one lands the cursor in the field, or in the one part of a date that is wrong. The same sentence is repeated beside the field, and everything you typed is still there.",
+      "formFactors": [
+        "phone",
+        "desktop"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "government"
+      ],
+      "styles": [
+        "brutalist",
+        "swiss"
+      ],
+      "interactions": [
+        "tap",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "form validation",
+        "error summary",
+        "inline error message",
+        "government form",
+        "there is a problem",
+        "accessible form errors",
+        "date input validation",
+        "check your answers"
+      ],
+      "tags": [
+        "validate-on-submit",
+        "focus-management",
+        "plain-language",
+        "preserve-input",
+        "accessibility"
+      ],
+      "sources": [
+        {
+          "title": "Error summary",
+          "url": "https://design-system.service.gov.uk/components/error-summary/",
+          "product": "GOV.UK Design System",
+          "publisher": "Government Digital Service",
+          "howUsed": "Places a box at the top of the page's main content and moves keyboard focus to it. It appears even for a single error. Each entry links to the answer it concerns: the field itself, the first option of a radio group, or the wrong part of a date. The wording matches the message shown beside the field.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Recover from validation errors",
+          "url": "https://design-system.service.gov.uk/patterns/validation/",
+          "product": "GOV.UK Design System",
+          "publisher": "Government Digital Service",
+          "howUsed": "Advises checking answers when the person tries to move on, not when they leave a field, and not while they are still typing except where research shows it helps. The page comes back with everything filled in as entered.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Date input",
+          "url": "https://design-system.service.gov.uk/components/date-input/",
+          "product": "GOV.UK Design System",
+          "publisher": "Government Digital Service",
+          "howUsed": "Three separate boxes for day, month and year with no automatic jumping between them. Month names are accepted as well as numbers. If one part is missing only that box is marked and the message names it; a rule about the whole date marks all three.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Check answers",
+          "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+          "product": "GOV.UK Design System",
+          "publisher": "Government Digital Service",
+          "howUsed": "Before sending, all answers are listed with a Change link for each. Changing one shows the earlier answer filled in, and Continue returns to the list instead of walking through the form again.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Validation runs in the page instead of on a server, and the form is one page with a short check screen. The summary keeps a running state as items are fixed, which the source does not do. Service, wording and look are fictional.",
+      "whenToUse": [
+        "Forms that people fill in rarely, under stress, or with assistive technology",
+        "Several fields can be wrong at once and some are off screen"
+      ],
+      "whenNotToUse": [
+        "One or two fields, such as sign-in, where the inline message is enough",
+        "Limits people need to know while typing, such as a character count or password rules",
+        "Expert data entry, where checking each row as it is entered saves time"
+      ],
+      "controls": [
+        {
+          "input": "Continue",
+          "does": "Check the answers and show the summary"
+        },
+        {
+          "input": "Tap a problem",
+          "does": "Go to that exact field with the cursor in it"
+        },
+        {
+          "input": "Tab / Shift+Tab",
+          "does": "Move through the form in order"
+        },
+        {
+          "input": "Back to problems",
+          "does": "Return to the summary after a fix"
+        },
+        {
+          "input": "Change",
+          "does": "Edit one answer from the check screen"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "iOS: @FocusState plus AccessibilityNotification.ScreenChanged on the summary, and ScrollViewReader to the field. Android: requestFocus on the field and a pane title for the summary. Web: put the id on the input, focus it, and scroll its label into view, not the input alone.",
+      "tasks": [
+        "Press Continue on the half-filled form and say how many things are wrong without scrolling",
+        "Fix the date, where only the year is missing, using the link in the summary",
+        "Type the month as a word and see whether it is accepted",
+        "Find an answer you got wrong on the final check screen, change it, and get back without redoing the form"
+      ],
+      "related": [
+        "ballot-contest-marker",
+        "single-line-card-field"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Register a small boat', a service of the fictional 'Tarn District Waterways Office'. Phone 390x844 first, comfortable at 1200 wide in one 640px column. Fields: boat name; length in metres; date you bought it (day, month, year); where it is kept (radios: On a mooring, On land, On a trailer); phone number; notes with a 200-character limit that counts live, the one exception to checking on submit. Look: blunt public-sector brutalism. One grotesque typeface, black on white from tokens, 2px square borders, no shadows, one solid button, large left-aligned questions, thick focus block (accent fill plus a 4px bottom edge). Start partly filled with believable mistakes: length '6,4 m' (accept: normalise to 6.4), date 14 / march / blank, radios empty, phone '01632 96' (too short), name filled. VALIDATION on Continue only; pressing Enter in a field also submits. Messages say what to do, not 'invalid': 'Date you bought the boat must include a year', 'Select where the boat is kept', 'Enter a phone number with 10 or 11 digits, like 01632 960 001'. Priority: one message per field, missing first, then impossible (31 Feb), then rule breaks (a future date). SUMMARY: a 4px --bad bordered box above the h1, heading 'There is a problem' and items in page order. It receives focus (tabindex -1), scrolls to the top, and the document title starts 'Error: '. Do not also announce through a live region, or it reads twice. LINK: focus goes INTO the field, the year box for the date and the first radio for the group; scroll so the question label sits about 24px below the top, because landing on the bare input hides the question; hold the focus block and, for 600ms, thicken the left error bar. INLINE: the message sits between label and input with a 4px left bar, linked by aria-describedby and aria-invalid; only the wrong date box is marked. AFTER A FIX: do not remove the message while typing. When the field is left and the answer is now valid, strike the item through in the summary and mark it 'Looks right now', keeping its place so the list does not jump; never add NEW errors at this point. A 'Back to problems (2 left)' link sits below each field that had an error. Continue checks again; if errors remain the summary is rebuilt and focused. If all is well, go to 'Check your answers': a list of question, answer and Change (hidden text 'Change date you bought the boat'), optional blanks read 'Not provided'. Change opens the form at that field with a Continue that returns here, focus back on the changed row and 'Updated' beside it. Submit shows a reference number, TDW-4482. Never clear what was typed, never auto-advance date boxes, never disable Continue. Accept 'mar', 'March', '3' and '03' for month; spaces, dashes and +44 in phone numbers. Keyboard and screen reader order must equal visual order. Reduced motion: jumps without smooth scrolling. Preview: the summary with three problems; one is followed, the year typed, and its line struck through, then loop."
+    },
+    {
+      "id": "selection-sum-status-bar",
+      "name": "Selection Sum Status Bar",
+      "origin": "sourced",
+      "summary": "Drag over any cells in a table and read their sum, average and count at the bottom edge, then click a figure to copy it.",
+      "description": "The quiet strip under a spreadsheet that answers a question before you write a formula. Select two or more cells and their total, average and count appear at once; change the selection and they follow. Click a figure and it is on the clipboard. No dialog, no formula, no trace left in the data.",
+      "formFactors": [
+        "desktop"
+      ],
+      "category": "data-display",
+      "domains": [
+        "productivity",
+        "finance"
+      ],
+      "styles": [
+        "swiss",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard",
+        "hover"
+      ],
+      "aka": [
+        "data table",
+        "status bar sum",
+        "quick sum",
+        "selection aggregates",
+        "sum of selected cells",
+        "spreadsheet grid",
+        "range selection",
+        "cell selection statistics"
+      ],
+      "tags": [
+        "instant-answer",
+        "range-select",
+        "click-to-copy",
+        "tabular-figures",
+        "non-destructive"
+      ],
+      "sources": [
+        {
+          "title": "View summary data on the status bar",
+          "url": "https://support.microsoft.com/en-us/excel/view-summary-data-on-the-status-bar",
+          "product": "Excel for the web",
+          "publisher": "Microsoft",
+          "howUsed": "Selecting two or more cells with numbers puts their average, count and sum on the status bar, and the figures follow immediately when the values or the selection change. Clicking a figure copies it for pasting elsewhere. A menu chooses which figures appear, including minimum, maximum and a count of numbers only.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Excel status bar options",
+          "url": "https://support.microsoft.com/en-us/excel/excel-status-bar-options",
+          "product": "Excel",
+          "publisher": "Microsoft",
+          "howUsed": "Lists average, count and sum as on by default and numerical count, minimum and maximum as off. Count covers the selected cells while numerical count covers only those that contain numbers. Right-clicking the bar changes the set.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "See the sum & average",
+          "url": "https://support.google.com/docs/answer/66032",
+          "product": "Google Sheets",
+          "publisher": "Google",
+          "howUsed": "Selecting cells shows one figure, the sum by default, in the bottom right corner. Clicking it switches to average, minimum, maximum, count or count of numbers. Some number and currency formats are not supported.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Status Bar",
+          "url": "https://www.ag-grid.com/react-data-grid/status-bar.md",
+          "product": "AG Grid",
+          "publisher": "AG Grid",
+          "howUsed": "A data grid component with an aggregation panel for the selected range (count, sum, min, max, average) beside panels for total, filtered and selected rows. Numbers stored as text are counted but left out of the sum and average.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "A read-only table of 60 rows, not a full spreadsheet: no formulas or editing. The note that explains skipped cells, the mixed-unit guard and the highlight that links a figure back to its cells are ours.",
+      "whenToUse": [
+        "People check numbers in a table that somebody else made",
+        "The question is quick and one-off, so a formula or a report would be too much"
+      ],
+      "whenNotToUse": [
+        "The same total is needed every time: print it as a footer row",
+        "Touch-first screens, where dragging a range fights with scrolling",
+        "Columns of rates or percentages, where a sum has no meaning"
+      ],
+      "controls": [
+        {
+          "input": "Drag across cells",
+          "does": "Select a range and total it"
+        },
+        {
+          "input": "Shift+click or Shift+arrows",
+          "does": "Extend the range"
+        },
+        {
+          "input": "Ctrl/Cmd+click or drag",
+          "does": "Add another range"
+        },
+        {
+          "input": "Click a column header",
+          "does": "Select the column's visible rows"
+        },
+        {
+          "input": "Click a figure",
+          "does": "Copy that figure"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear the selection"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "AppKit: NSTableView does not select cells, so use NSCollectionView or a custom grid. Web: keep ranges as corner pairs and add each cell once, however many ranges cover it. Add money in integer minor units, not floats. Copy the full-precision value, not the rounded display.",
+      "tasks": [
+        "Find what the three print orders in March cost altogether",
+        "Total two separate blocks of cells at once and paste the result into the note field",
+        "Work out why the count says 9 but the average is of 8",
+        "Filter the table with cells selected and check that hidden rows are not in the sum"
+      ],
+      "related": [
+        "table-lens-grid",
+        "fill-by-example-column"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a costs table for the fictional 'Pennant Lane Press', a small publisher: 60 rows, columns Date, Supplier, Job, Qty, Unit cost, Amount, Share of budget. 1200x760. Swiss look: strict 8px grid, one grotesque face at two sizes, hairline row rules, a single accent, numbers right-aligned with tabular figures, plenty of blank paper around a dense table. Row height 28px, sticky header, sticky first two columns. A 44px status strip is ALWAYS present at the bottom so nothing shifts: with no selection it reads '60 rows. Select cells to add them up.' SELECT: press and drag gives a range with a 2px accent outline and light tint; the anchor cell stays white. Auto-scroll when the pointer is within 24px of an edge. Ctrl/Cmd adds ranges; overlapping cells count ONCE. Header click selects the visible rows of the column. One cell shows that cell's full value and no statistics. FIGURES for two or more: Sum, Average, Count, with Min and Max in a small menu of tick boxes that is remembered. Update on every pointer move without animation; digits must not shift the layout (fixed slots, right-aligned). SEED THE TRAPS: one Amount is the text 'TBC', one is blank, one is a credit of -312.40 and one Qty is '1,200' stored as text. When something is skipped, the strip says so next to Count: '9 cells, 8 numbers' with an underlined 'TBC skipped'; hovering or focusing it outlines the skipped cells. Text that merely looks like a number is skipped and named too, never quietly added. MIXED UNITS: if the selection spans Qty and Amount, the Sum slot shows a dash with 'mixed units: qty and money', and Count still works. For Share of budget, Sum is allowed (parts of a whole) with a percent sign; for Unit cost, Sum is greyed with 'adding unit costs is rarely useful' but can still be copied. TRACE: hovering Min or Max pulses the cell that holds it, scrolling to it only on click of the small target icon. COPY: clicking a figure copies the plain number at full precision ('1482.5', no currency sign or separators); the slot inverts for 900ms and reads 'Copied'. If the clipboard is refused, select the text in a small field so it can be copied by hand. A 'Note to accounts' field in the header area gives somewhere to paste. FILTER: a supplier filter (Halden Paper, Corvid Print, Ostler Freight, Mimosa Bindery) hides rows; selected hidden cells are left out and the strip says '4 hidden cells left out'; clearing the filter brings them back. Sorting clears the selection, since the block no longer means the same cells, and says so. Money is added in cents. Negative results use a true minus sign. Keyboard: a roving cell cursor, arrows, Shift to extend, Ctrl/Cmd+A for all visible cells, Tab leaves the grid for the strip. Announce the sentence 'Sum 1,482.50, average 185.31, 8 numbers of 9 cells' 400ms after the selection settles. Touch: tap a cell to show two drag handles; dragging elsewhere scrolls. Preview: a range grows down the Amount column, the figures run up, then Sum flips to 'Copied'."
+    }
+  ]
+}

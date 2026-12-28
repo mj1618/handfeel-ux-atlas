@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Pipe Tile Swap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fpt {
+    --metal: color-mix(in oklab, var(--accent) 34%, var(--surface-2));
+    --rule: color-mix(in oklab, var(--accent) 62%, var(--bg));
+    --fluid: var(--accent-2);
+    position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none;
+  }
+  .fpt-stage { position: absolute; left: 50%; top: 50%; width: 960px; height: 600px; margin: -300px 0 0 -480px; font-size: 15px; line-height: 20px; }
+  .fpt-art { position: absolute; inset: 0; width: 960px; height: 600px; pointer-events: none; }
+  .fpt-art .r1 { fill: none; stroke: var(--rule); stroke-width: 1; }
+  .fpt-art .r2 { fill: none; stroke: var(--rule); stroke-width: 3; }
+  .fpt-art .plate { fill: var(--surface); }
+  .fpt-art .ray { fill: color-mix(in oklab, var(--accent) 16%, var(--bg)); }
+
+  /* pipes: the same strokes for tiles, inlet and outlet, so the joints line up */
+  .fpt .w { fill: none; stroke: color-mix(in oklab, var(--text) 62%, var(--metal)); stroke-width: 28; }
+  .fpt .m { fill: none; stroke: var(--metal); stroke-width: 24; }
+  .fpt .c { fill: none; stroke: var(--bg); stroke-width: 13; }
+  .fpt .fl { fill: none; stroke: var(--fluid); stroke-width: 13; stroke-dasharray: 1 3; }
+  .fpt .le { fill: none; stroke: var(--text); stroke-width: 13; stroke-dasharray: .07 3; }
+  .fpt .col { fill: color-mix(in oklab, var(--accent) 60%, var(--surface-2)); stroke: color-mix(in oklab, var(--text) 62%, var(--metal)); stroke-width: 1; }
+
+  .fpt h1, .fpt h2 { margin: 0; font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+  .fpt-name { position: absolute; left: 246px; width: 468px; top: 17px; text-align: center; font-size: 25px; line-height: 32px; }
+
+  /* left: boiler, then the money */
+  .fpt-gauge { position: absolute; left: 34px; top: 103px; width: 160px; height: 160px; }
+  .fpt-gauge text { fill: var(--text); text-anchor: middle; font: 600 32px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .fpt-gauge .sub { font: 500 14px/1 var(--font-ui); fill: var(--text-muted); }
+  .fpt-needle { stroke: var(--fluid); stroke-width: 4; stroke-linecap: square; }
+  .fpt-money { position: absolute; left: 34px; top: 300px; width: 176px; }
+  .fpt-line { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 2px; border-bottom: 1px solid var(--rule); color: var(--text-muted); }
+  .fpt-line b { color: var(--text); font: 600 24px/28px var(--font-display); font-variant-numeric: tabular-nums; }
+  .fpt-line s { margin-right: 6px; font-size: 16px; color: var(--text-muted); }
+  .fpt-diff { display: flex; gap: 4px; }
+  .fpt-diff i { width: 15px; height: 18px; background: color-mix(in oklab, var(--text-muted) 45%, var(--surface-2)); clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 50% 60%, 0 100%); }
+  .fpt-diff i.on { background: var(--accent); }
+
+  /* right: what you can do about it */
+  .fpt-acts { position: absolute; right: 34px; top: 103px; width: 176px; display: grid; gap: 10px; }
+  .fpt button { cursor: pointer; touch-action: manipulation; }
+  .fpt-btn {
+    display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; text-align: left; border: 3px double var(--rule); border-radius: 0;
+    background: var(--surface); color: var(--text); font-size: 15px; line-height: 18px; font-weight: 600;
+  }
+  .fpt-btn small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .fpt-btn:hover { background: var(--surface-2); }
+  .fpt-btn:active, .fpt-btn.on { background: var(--accent); color: var(--on-accent); }
+  .fpt-btn:active small, .fpt-btn.on small, .fpt-btn.go small { color: inherit; }
+  .fpt-btn.go { background: var(--accent); color: var(--on-accent); border-color: var(--on-accent); box-shadow: 0 0 0 2px var(--accent); }
+  .fpt-btn.go:hover { background: color-mix(in oklab, var(--accent) 90%, var(--text)); }
+  .fpt-btn[disabled] { color: var(--text-muted); cursor: default; background: transparent; }
+  .fpt-key { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; font: 700 14px/1 var(--font-ui); }
+
+  /* the board */
+  .fpt-board { position: absolute; left: 246px; top: 66px; width: 468px; height: 468px; touch-action: none; }
+  .fpt-cell { position: absolute; width: 78px; height: 78px; padding: 0; border: 0; background: none; outline: none; }
+  .fpt-cell > svg { position: absolute; inset: 0; width: 78px; height: 78px; overflow: visible; }
+  .fpt-face { will-change: transform; }
+  .fpt-cell .bg { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+  .fpt-cell .in { fill: none; stroke: color-mix(in oklab, var(--rule) 45%, var(--surface)); stroke-width: 1; }
+  .fpt-cell .back { fill: color-mix(in oklab, var(--accent) 13%, var(--surface-2)); stroke: var(--rule); }
+  .fpt-cell .fan { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+  .fpt-cell .fan.f { fill: var(--rule); stroke: none; }
+  .fpt-cell.is-linked .bg { fill: color-mix(in oklab, var(--accent) 20%, var(--surface)); stroke: var(--accent); }
+  .fpt-cell.is-wet .bg { fill: color-mix(in oklab, var(--fluid) 16%, var(--surface)); }
+  .fpt-cell .plate { fill: color-mix(in oklab, var(--text-muted) 38%, var(--surface-2)); stroke: var(--text-muted); }
+  .fpt-cell .rivet { fill: var(--text-muted); }
+  .fpt-cell .slash { stroke: var(--surface); stroke-width: 5; fill: none; }
+  .fpt-cell .alarm { fill: color-mix(in oklab, var(--bad) 16%, var(--surface)); stroke: var(--bad); stroke-width: 3; }
+  .fpt-cell .bell { fill: var(--bad); }
+  .fpt-cell .tag { fill: var(--text); }
+  .fpt-cell .tagi { fill: none; stroke: var(--surface); stroke-width: 2; }
+  .fpt-cell .ring { display: none; fill: none; stroke: var(--text); stroke-width: 4; }
+  .fpt-cell .halo { display: none; fill: none; stroke: var(--bg); stroke-width: 8; }
+  .fpt.is-key .fpt-cell.is-cursor .ring, .fpt.is-key .fpt-cell.is-cursor .halo { display: block; }
+  .fpt.is-key .fpt-cell.is-cursor { z-index: 6; }
+  .fpt-cell .need { display: none; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 6 5; }
+  .fpt-cell.is-need .need { display: block; }
+  .fpt-cell.is-late .need { stroke: var(--warn); stroke-width: 5; stroke-dasharray: none; }
+  .fpt-cell.is-need { z-index: 2; }
+  .fpt-cell.is-held { z-index: 7; }
+  .fpt-cell.is-held .fpt-face { transform: translate(-3px, -6px) scale(1.07); filter: drop-shadow(0 8px 6px rgb(0 0 0 / .35)); }
+  .fpt-cell.is-held .bg { stroke: var(--accent); stroke-width: 4; }
+  .fpt-cell.is-drag { pointer-events: none; z-index: 9; }
+  .fpt-cell.is-target .fpt-face { opacity: .28; }
+  .fpt-ghost { opacity: .9; pointer-events: none; }
+  .fpt-ghost .bg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 5 4; }
+  .fpt.is-done .fpt-cell.is-linked .bg, .fpt.is-done .fpt-cell.is-wet .bg { stroke: var(--accent); stroke-width: 3; }
+  .fpt-splat { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; pointer-events: none; z-index: 10; fill: var(--fluid); stroke: var(--bg); stroke-width: 2; }
+
+  /* foot: what is under the cursor, and what A and B do to it */
+  .fpt-foot { position: absolute; left: 246px; width: 468px; top: 545px; height: 32px; display: flex; align-items: center; gap: 16px; font-size: 15px; }
+  .fpt-foot > span:first-child { flex: 1; color: var(--text); white-space: nowrap; }
+  .fpt-hint { display: flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+  .fpt.is-busy .fpt-hint { visibility: hidden; }
+  .fpt-hint .fpt-key { width: 24px; height: 24px; }
+
+  /* one plate for prompt, pause and result */
+  .fpt-dlg { position: absolute; left: 246px; top: 66px; width: 468px; height: 468px; z-index: 20; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .fpt-dlg[hidden] { display: none; }
+  .fpt-plate { position: relative; width: 420px; padding: 84px 34px 28px; text-align: center; background: var(--surface); outline: none;
+    clip-path: polygon(0 24px, 12px 24px, 12px 12px, 24px 12px, 24px 0, calc(100% - 24px) 0, calc(100% - 24px) 12px, calc(100% - 12px) 12px, calc(100% - 12px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 12px) calc(100% - 24px), calc(100% - 12px) calc(100% - 12px), calc(100% - 24px) calc(100% - 12px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 12px), 12px calc(100% - 12px), 12px calc(100% - 24px), 0 calc(100% - 24px)); }
+  .fpt-plate > svg { position: absolute; left: 0; top: 0; width: 420px; height: 78px; }
+  .fpt-plate h2 { font-size: 29px; line-height: 34px; }
+  .fpt-plate p { margin: 8px 0 0; font-size: 16px; line-height: 23px; color: var(--text-muted); text-wrap: pretty; }
+  .fpt-plate p b { color: var(--text); }
+  .fpt-opts { display: grid; gap: 9px; margin-top: 18px; }
+  .fpt-opts .fpt-btn { justify-content: center; text-align: center; min-height: 48px; }
+  .fpt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .fpt-pair .fpt-btn { padding: 6px; }
+  .fpt-sw { flex: none; width: 38px; height: 20px; border: 2px solid currentColor; position: relative; }
+  .fpt-sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 12px; background: currentColor; }
+  [aria-checked=true] .fpt-sw::after { left: 18px; }
+  [aria-checked=true] .fpt-sw { background: color-mix(in oklab, currentColor 30%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) { .fpt * { transition: none !important; } }
+</style>
+
+<main class="fpt" id="fpt">
+  <div class="fpt-stage" id="fpt-stage">
+    <svg class="fpt-art" id="fpt-art" viewBox="0 0 960 600" aria-hidden="true"></svg>
+    <h1 class="fpt-name">Marlowe Automat</h1>
+
+    <svg class="fpt-gauge" id="fpt-gauge" viewBox="0 0 160 160" role="img" aria-label="Boiler gauge"></svg>
+    <div class="fpt-money">
+      <div class="fpt-line"><span>Your tokens</span><b id="fpt-purse"></b></div>
+      <div class="fpt-line"><span>Cocoa</span><b id="fpt-price"></b></div>
+      <div class="fpt-line"><span>Jam</span><span class="fpt-diff" id="fpt-diff" role="img"></span></div>
+    </div>
+
+    <div class="fpt-board" id="fpt-board" role="group" aria-label="Pipe tiles, 6 rows by 6 columns"></div>
+
+    <div class="fpt-acts">
+      <button type="button" class="fpt-btn" id="fpt-hurry"><span class="fpt-key">X</span><span id="fpt-hurry-t"></span></button>
+      <button type="button" class="fpt-btn" id="fpt-pay"><span class="fpt-key">Y</span><span id="fpt-pay-t"></span></button>
+      <button type="button" class="fpt-btn" id="fpt-pause"><span class="fpt-key">P</span><span>Pause</span></button>
+    </div>
+
+    <div class="fpt-foot" aria-hidden="true"><span id="fpt-what"></span><span class="fpt-hint"><i class="fpt-key" style="font-style:normal">A</i><span id="fpt-a"></span></span><span class="fpt-hint"><i class="fpt-key" style="font-style:normal">B</i><span id="fpt-b"></span></span></div>
+
+    <div class="fpt-dlg" id="fpt-dlg" hidden><div class="fpt-plate" role="dialog" aria-labelledby="fpt-dt" aria-describedby="fpt-dp" tabindex="-1">
+      <svg viewBox="0 0 420 78" aria-hidden="true" id="fpt-crest"></svg>
+      <h2 id="fpt-dt"></h2><p id="fpt-dp"></p><div class="fpt-opts" id="fpt-opts"></div>
+    </div></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fpt-' + id);
+  const root = document.getElementById('fpt'), stage = $('stage'), board = $('board');
+
+  /* Sides are 0 up, 1 right, 2 down, 3 left. A pipe tile is the pair of sides it opens on. It can never rotate. */
+  const N = 6, CELL = 78, STEP = [[-1, 0], [0, 1], [1, 0], [0, -1]], SIDE = ['up', 'right', 'down', 'left'];
+  const IN = 1 * N + 0, OUT = 4 * N + 5;                 // the cocoa enters here from the left, and leaves here to the right
+  const PIPES = [[1, 3], [0, 2], [0, 1], [1, 2], [2, 3], [0, 3]];
+  const LEVEL = [ // grace s, s per tile, share face down, hazards
+    { grace: 10, tile: 4.4, down: .4, bad: 3 }, { grace: 8, tile: 3.5, down: .5, bad: 5 }, { grace: 7, tile: 3, down: .5, bad: 6 },
+    { grace: 6, tile: 2.6, down: .55, bad: 7 }, { grace: 5, tile: 2.2, down: .6, bad: 8 }];
+  const FULL = 12, FIXED = 7, SKIP = 5, FINE = 2, PURSE = 20, SWAPS = 3;
+
+  let rand = Math.random;
+  const pick = (a) => a[Math.floor(rand() * a.length)];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const next = (i, side) => { const r = Math.floor(i / N) + STEP[side][0], c = i % N + STEP[side][1]; return r < 0 || c < 0 || r >= N || c >= N ? -1 : r * N + c; };
+  const same = (t, a, b) => t.k === 'pipe' && ((t.a === a && t.b === b) || (t.a === b && t.b === a));
+  const through = (t, from) => t.k !== 'pipe' ? -1 : t.a === from ? t.b : t.b === from ? t.a : -1;
+
+  let tiles = [], fresh = [], answer = new Map();        // answer: cell -> pair of sides on the carved route
+  let phase = 'prompt', level = 0, purse = PURSE, calm = false, tries = 0;
+  let cursor = IN, held = -1, target = -1;
+  let flow = [], at = -1, p = 0;                         // flow: cells the cocoa has entered. at -1 is the inlet pipe
+  let budget = 0, swaps = 0;                             // calm mode
+  let hurry = false, finishing = false, joined = false, paid = false, outlet = 0;
+
+  /* ---- dealing a board that can always be solved ---- */
+  function carve() {
+    for (;;) {
+      const path = [IN], seen = new Set(path);
+      while (path.at(-1) !== OUT) {
+        const open = [0, 1, 2, 3].map((s) => next(path.at(-1), s)).filter((n) => n >= 0 && !seen.has(n));
+        if (!open.length || path.length > 13) break;
+        const n = pick(open); path.push(n); seen.add(n);
+      }
+      if (path.at(-1) === OUT && path.length >= 9) return path;
+    }
+  }
+  function deal() {
+    const L = LEVEL[level], path = carve(), on = new Set(path);
+    answer = new Map();
+    path.forEach((cell, i) => {
+      const from = i ? [0, 1, 2, 3].find((s) => next(cell, s) === path[i - 1]) : 3;
+      const to = i < path.length - 1 ? [0, 1, 2, 3].find((s) => next(cell, s) === path[i + 1]) : 1;
+      answer.set(cell, [from, to]);
+    });
+    tiles = Array(N * N).fill(null);
+    // Hazards never sit on the carved route, and never move.
+    shuffle([...tiles.keys()].filter((i) => !on.has(i))).slice(0, L.bad).forEach((i, n) => {
+      tiles[i] = { k: n % 5 < 3 ? 'block' : 'alarm', down: level > 2 && rand() < .4 };
+    });
+    const free = [...tiles.keys()].filter((i) => !tiles[i]);
+    const pool = free.map((i) => { const [a, b] = answer.get(i) || pick(PIPES); return { k: 'pipe', a, b, mod: '', down: rand() < L.down }; });
+    shuffle([...pool]).slice(0, 5).forEach((t, n) => { t.mod = n < 3 ? 'slow' : 'fast'; });
+    shuffle(pool);
+    free.forEach((i, n) => { tiles[i] = pool[n]; });
+    // The first move must be possible at once: a tile that fits the inlet lies face up close by.
+    tiles[IN].down = false;
+    const near = [0, 1, 2, 6, 7, 8, 12, 13, 14].filter((i) => tiles[i].k === 'pipe');
+    if (!near.some((i) => !tiles[i].down && through(tiles[i], 3) >= 0)) {
+      const from = free.find((i) => through(tiles[i], 3) >= 0), to = near.find((i) => i !== IN) ?? IN;
+      if (from !== undefined) { [tiles[from], tiles[to]] = [tiles[to], tiles[from]]; tiles[to].down = false; }
+    }
+    fresh = tiles.slice();
+  }
+  const mop = () => board.querySelectorAll('.fpt-splat').forEach((s) => s.remove());
+  function rewind() { // same board again. What you turned over stays open
+    mop(); if (paid && outlet < 1) purse += SKIP;           // paid, but never served
+    tiles = fresh.slice();
+    flow = []; at = -1; p = 0; budget = 0; swaps = 0; held = target = -1; cursor = IN;
+    hurry = finishing = joined = paid = false; outlet = 0;
+  }
+
+  /* ---- the cocoa ---- */
+  const wetCells = () => new Set(flow.map((f) => f.cell));
+  function probe(cell, side, wet) { // what happens to cocoa leaving `cell` by `side`
+    if (cell === OUT && side === 1) return { what: 'win' };
+    const to = next(cell, side);
+    if (to < 0) return { what: 'off', to: -1 };
+    const t = tiles[to], from = (side + 2) % 4;
+    if (t.down) return { what: 'down', to };
+    if (t.k !== 'pipe') return { what: t.k, to };
+    if (wet.has(to)) return { what: 'wet', to };
+    const out = through(t, from);
+    return out < 0 ? { what: 'miss', to } : { what: 'ok', to, from, out };
+  }
+  const head = () => at < 0 ? null : flow[at];
+  const ahead = (wet, cell, out) => cell === undefined
+    ? (tiles[IN].down ? { what: 'down', to: IN } : through(tiles[IN], 3) < 0 ? { what: tiles[IN].k === 'pipe' ? 'miss' : tiles[IN].k, to: IN } : { what: 'ok', to: IN, from: 3, out: through(tiles[IN], 3) })
+    : probe(cell, out, wet);
+  function route() { // everything already joined on in front of the cocoa
+    const wet = wetCells(), cells = [], h = head();
+    let step = ahead(wet, h?.cell, h?.out);
+    while (step.what === 'ok') { cells.push(step.to); wet.add(step.to); step = probe(step.to, step.out, wet); }
+    return { cells, end: step };
+  }
+  const lasts = (i) => LEVEL[level].tile * (i < 0 ? LEVEL[level].grace / LEVEL[level].tile : tiles[i].mod === 'slow' ? 6 / 3.5 : tiles[i].mod === 'fast' ? 1.6 / 3.5 : 1);
+  const now = () => at < 0 ? -1 : flow[at].cell;
+
+  let road = { cells: [], end: {} };
+  function timeLeft() { return (1 - p) * lasts(now()) + road.cells.reduce((s, c) => s + lasts(c), 0); }
+
+  function flowOn(dt) {
+    let speed = 1 / lasts(now());
+    if (finishing) speed = Math.max(speed * 9, 3);
+    else if (hurry) speed *= 5;
+    else if (calm) speed = budget > 0 ? 1.8 : 0;
+    p += dt * speed;
+    if (p < 1) return;
+    if (calm && !hurry && !finishing) { if (budget > 0 && p >= 1) { budget--; } if (budget <= 0) { p = 1; pendingEnter = true; return; } }
+    enter();
+  }
+  let pendingEnter = false;                              // calm: this tile is full and the cocoa waits at its end
+  function enter() {
+    pendingEnter = false;
+    const h = head(), step = ahead(wetCells(), h?.cell, h?.out);
+    p = Math.min(p - 1, .5);
+    if (p < 0) p = 0;
+    if (step.what === 'win') return win();
+    if (step.what !== 'ok') { p = 1; return burst(step); }
+    if (held === step.to || drag?.from === step.to) letGo('The cocoa got there first.');
+    flow.push({ cell: step.to, from: step.from, out: step.out });
+    at = flow.length - 1;
+    paint();
+  }
+
+  /* ---- endings ---- */
+  let endTimer;
+  function burst(step) {
+    phase = 'ending'; letGo(); hurry = false;
+    const h = head(), i = h ? h.cell : IN, side = h ? h.out : 3;
+    const x = (i % N + .5) * CELL + STEP[side][1] * CELL / 2, y = (Math.floor(i / N) + .5) * CELL + STEP[side][0] * CELL / 2;
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '-55 -55 110 110'); s.setAttribute('class', 'fpt-splat'); s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.innerHTML = '<path d="M0-30c9 0 9 12 18 9s19-5 20 5-11 9-9 17 13 15 5 23-17-1-24 2-7 17-16 15-7-14-14-18-22 3-25-7 12-12 13-19-13-15-6-22 16 4 23 2 6-7 15-7Z"/><circle cx="42" cy="-22" r="5"/><circle cx="-40" cy="-30" r="4"/><circle cx="-26" cy="38" r="6"/><circle cx="36" cy="34" r="4"/>';
+    board.append(s);
+    if (!hf.reducedMotion) s.animate([{ transform: 'scale(.15)' }, { transform: 'scale(1.12)', offset: .6 }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+    const alarm = step.what === 'alarm', fine = alarm ? Math.min(FINE, purse) : 0;
+    purse -= fine;
+    paint();
+    const why = { off: 'The last pipe pointed off the board.', down: 'It ran into a tile that was still face down.', miss: 'The next pipe did not line up.', block: 'It ran into a blanked plate.', wet: 'It ran back into a full pipe.', alarm: 'It ran into the bell and woke the porter.' }[step.what];
+    endTimer = setTimeout(() => {
+      tries++;
+      ask(alarm ? 'Alarm' : 'It leaked', `${why} ${fine ? `<b>That cost ${fine} tokens.</b>` : '<b>It cost you nothing.</b>'} The tiles go back to where they were, but the ones you turned over stay open.`, [
+        { t: 'Try again', go: true, f: () => { rewind(); start(); } }, payOpt(), { t: 'Leave', f: leave }]);
+    }, hf.preview ? 1800 : 950);
+  }
+  function win() {
+    phase = 'serving'; letGo(); hurry = false; p = 1; outlet = 0;
+    paint();
+  }
+  function served() {
+    phase = 'ending';
+    const cost = Math.min(FIXED, purse); purse -= cost;
+    paint();
+    endTimer = setTimeout(() => {
+      const up = !paid && level < 4;
+      if (up) level++;
+      tries = 0;
+      ask('Cocoa is served', paid ? `The porter took ${SKIP} tokens and the cup was ${cost}. <b>The same as not fixing it.</b>` : `The cup cost you <b>${cost} tokens, not ${FULL}</b>.${up ? ' The next jam will be a little worse.' : ''}`,
+        [{ t: 'Another cup', go: true, f: again }, { t: 'Leave', f: leave }]);
+    }, hf.preview ? 2200 : 900);
+  }
+  function again() { if (purse < FULL) { purse = PURSE; refilled = true; } deal(); rewind(); prompt(); }
+  let refilled = false;
+  function leave() {
+    clearTimeout(endTimer);
+    const drunk = joined && outlet >= 1, back = paid && !drunk;
+    if (back) { purse += SKIP; paid = false; }
+    phase = 'result';
+    if (drunk) return ask('Enjoy your cocoa', 'The machine is free for the next guest.', [{ t: 'Another cup', go: true, f: again }]);
+    ask('Another evening', `${back ? `The porter gave your ${SKIP} tokens back. ` : ''}The cocoa line is still jammed. A cup is <b>${FULL} tokens</b> at the counter.`, [{ t: 'Back to the machine', go: true, f: () => { if (purse < FULL) { purse = PURSE; refilled = true; } rewind(); prompt(); } }]);
+  }
+  const payOpt = () => ({ t: `Pay ${SKIP}, let the porter fix it`, key: 'y', off: purse < SKIP + FIXED, f: skip });
+  function skip() {
+    if (purse < SKIP + FIXED) return hf.announce('Not enough tokens');
+    purse -= SKIP; mop();
+    tiles = tiles.map((t) => t.down ? { ...t, down: false } : t);
+    clearTimeout(armed); armed = 0;
+    // The porter puts every piece where it belongs.
+    const before = tiles.slice();
+    flow = []; at = -1; p = 1; held = target = -1; pendingEnter = false;
+    const done = new Set();
+    for (const [cell, [a, b]] of answer) {
+      if (!same(tiles[cell], a, b)) {
+        const from = tiles.findIndex((t, i) => !done.has(i) && same(t, a, b));
+        [tiles[cell], tiles[from]] = [tiles[from], tiles[cell]];
+      }
+      done.add(cell);
+    }
+    paid = true; phase = 'play'; hide();
+    paint();
+    tiles.forEach((t, i) => { const was = before.indexOf(t); if (was !== i) slide(i, (was % N - i % N) * CELL, (Math.floor(was / N) - Math.floor(i / N)) * CELL, 420); });
+    p = 0; finishing = true;
+    hf.announce(`Paid ${SKIP} tokens. The porter joins the pipes.`);
+    run();
+  }
+
+  /* ---- drawing ---- */
+  const MID = [[39, 0], [78, 39], [39, 78], [0, 39]];
+  function line(a, b) {
+    const [x, y] = MID[a], [u, v] = MID[b];
+    return (a + b) % 2 === 0 ? `M${x} ${y}L${u} ${v}` : `M${x} ${y}A39 39 0 0 ${b === (a + 1) % 4 ? 0 : 1} ${u} ${v}`;
+  }
+  const collar = (s) => s % 2 ? `<rect class="col" x="${s === 1 ? 70 : 0}" y="22" width="8" height="34"/>` : `<rect class="col" x="22" y="${s === 2 ? 70 : 0}" width="34" height="8"/>`;
+  const FACE = 'M9 3H69V9H75V69H69V75H9V69H3V9H9Z', INNER = 'M12 7H66V12H71V66H66V71H12V66H7V12H12Z';
+  const RINGS = `<path class="need" d="M9 9H69V69H9Z"/><path class="halo" d="M4 4H74V74H4Z"/><path class="ring" d="M4 4H74V74H4Z"/>`;
+  function face(t, f) {
+    if (t.down) return `<path class="bg back" d="${FACE}"/>` + [16, 25, 34].map((r) => `<path class="fan" d="M${39 - r} 66A${r} ${r} 0 0 1 ${39 + r} 66"/>`).join('') + [-60, -30, 0, 30, 60].map((d) => `<path class="fan" transform="rotate(${d} 39 66)" d="M39 50V${d % 60 ? 28 : d ? 34 : 14}"/>`).join('') + '<path class="fan f" d="M31 66A8 8 0 0 1 47 66Z"/>';
+    if (t.k === 'block') return `<path class="bg plate" d="${FACE}"/><path class="slash" d="M18 30L39 18L60 30M18 45L39 33L60 45M18 60L39 48L60 60"/>` + [[14, 14], [64, 14], [14, 64], [64, 64]].map(([x, y]) => `<circle class="rivet" cx="${x}" cy="${y}" r="3"/>`).join('');
+    if (t.k === 'alarm') return `<path class="bg alarm" d="${FACE}"/><path class="bell" d="M39 17a4 4 0 0 1 4 4c8 2 12 8 12 16v10l5 6H18l5-6V37c0-8 4-14 12-16a4 4 0 0 1 4-4ZM33 56h12a6 6 0 0 1-12 0Z"/>`;
+    const a = f ? f.from : t.a, b = f ? f.out : t.b, d = line(a, b);
+    let s = `<path class="bg" d="${FACE}"/><path class="in" d="${INNER}"/><path class="w" d="${d}"/><path class="m" d="${d}"/>${collar(a)}${collar(b)}<path class="c" d="${d}"/>`;
+    if (f) s += `<path class="fl" pathLength="1" d="${d}" stroke-dashoffset="1"/><path class="le" pathLength="1" d="${d}" stroke-dashoffset="-3"/>`;
+    // Slow and fast sit in the corner the pipe leaves free.
+    if (t.mod) {
+      const free = [[0, 3, 6, 6], [0, 1, 50, 6], [2, 3, 6, 50], [1, 2, 50, 50]].find(([u, v]) => !same(t, u, v) && (t.a % 2 === t.b % 2 || (u !== t.a && u !== t.b && v !== t.a && v !== t.b)));
+      const [, , x, y] = free;
+      s += `<g transform="translate(${x} ${y})"><rect class="tag" width="22" height="22"/><path class="tagi" d="${t.mod === 'slow' ? 'M6 5H16L6 17H16Z' : 'M5 5L11 11L5 17M11 5L17 11L11 17'}"/></g>`;
+    }
+    return s;
+  }
+  const nameOf = (t) => t.down ? 'Face-down tile' : t.k === 'block' ? 'Blanked plate, fixed' : t.k === 'alarm' ? 'Alarm bell, fixed' :
+    `${(t.a + t.b) % 2 ? 'Bend' : 'Straight'}, ${[t.a, t.b].sort((x, y) => x % 2 - y % 2 || x - y).map((x) => SIDE[x]).join(' and ')}${t.mod ? `, ${t.mod}` : ''}`;
+
+  const cells = Array.from({ length: N * N }, (_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fpt-cell'; b.dataset.i = i; b.tabIndex = -1;
+    b.style.left = i % N * CELL + 'px'; b.style.top = Math.floor(i / N) * CELL + 'px';
+    b.innerHTML = `<svg class="fpt-face" viewBox="0 0 78 78" aria-hidden="true"></svg><svg viewBox="0 0 78 78" aria-hidden="true">${RINGS}</svg>`;
+    board.append(b);
+    return { el: b, face: b.firstChild, drawn: '' };
+  });
+  const ghost = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ghost.setAttribute('viewBox', '0 0 78 78'); ghost.setAttribute('class', 'fpt-ghost');
+
+  function paint() {
+    road = route();
+    const wasJoined = joined;
+    joined = road.end.what === 'win';
+    if (finishing && !joined && phase === 'play') finishing = false;
+    root.classList.toggle('is-done', joined);
+    if (joined && !wasJoined && phase === 'play' && !paid) { hf.announce('Route complete. Press X to serve it.'); flash(); }
+    const link = new Set(road.cells), wet = new Map(flow.map((f) => [f.cell, f]));
+    const live = phase === 'play' || phase === 'pause';
+    cells.forEach((c, i) => {
+      const t = tiles[i], f = wet.get(i), html = face(t, f);
+      if (html !== c.drawn) { c.face.innerHTML = html; c.drawn = html; }
+      if (f) fill(c.face, f === flow[at] ? p : 1);
+      const cl = c.el.classList;
+      cl.toggle('is-linked', link.has(i)); cl.toggle('is-wet', !!f);
+      cl.toggle('is-need', live && road.end.to === i && !link.has(i)); cl.toggle('is-held', held === i); cl.toggle('is-cursor', cursor === i);
+      cl.toggle('is-target', target === i);
+      c.el.tabIndex = cursor === i ? 0 : -1;
+      c.el.setAttribute('aria-label', `Row ${Math.floor(i / N) + 1}, column ${i % N + 1}. ${nameOf(t)}${f ? ', full of cocoa, locked' : link.has(i) ? ', joined' : ''}${held === i ? ', picked up' : ''}`);
+    });
+    if (target >= 0 && held >= 0) { ghost.innerHTML = face(tiles[held]); cells[target].el.append(ghost); } else ghost.remove();
+    $('purse').textContent = purse;
+    $('price').innerHTML = paid || phase === 'serving' || (joined && outlet >= 1) ? `<s>${FULL}</s>${FIXED}` : FULL;
+    [...$('diff').children].forEach((e, i) => e.classList.toggle('on', i <= level));
+    $('diff').setAttribute('aria-label', `Difficulty ${level + 1} of 5`);
+    $('hurry').disabled = $('pause').disabled = phase !== 'play';
+    $('pay').disabled = phase !== 'play' || joined || purse < SKIP + FIXED;
+    $('hurry-t').innerHTML = joined && live ? (finishing ? 'Serving<small>On its way</small>' : 'Serve it<small>Route is ready</small>') : 'Hurry<small>Hold for speed</small>';
+    $('hurry').classList.toggle('go', joined && !finishing && phase === 'play');
+    $('hurry').classList.toggle('on', hurry && !joined);
+    $('pay-t').innerHTML = armed ? `Pay ${SKIP}?<small>Press again</small>` : `Pay ${SKIP}<small>Porter fixes it</small>`;
+    $('pay').classList.toggle('on', !!armed);
+    foot(); tickArt();
+  }
+  function foot() {
+    const t = tiles[cursor], on = phase === 'play';
+    root.classList.toggle('is-busy', phase === 'serving' || phase === 'ending'); // nothing to press
+    $('what').textContent = on ? nameOf(t) : '';
+    const lock = t.k !== 'pipe' || flow.some((f) => f.cell === cursor);
+    $('a').textContent = !on ? 'Choose' : held === cursor ? 'Put back' : t.down ? (held >= 0 ? 'Swap' : 'Turn over') : lock ? 'Locked' : held >= 0 ? 'Swap' : 'Pick up';
+    $('b').textContent = on && held >= 0 ? 'Put back' : on ? 'Pause' : 'Back';
+  }
+  function fill(svg, v) {
+    const fl = svg.querySelector('.fl'), le = svg.querySelector('.le');
+    if (!fl) return;
+    if (hf.reducedMotion && v < 1) v = Math.floor(v * 6) / 6;
+    fl.setAttribute('stroke-dashoffset', 1 - v);
+    le.setAttribute('stroke-dashoffset', v > .02 && v < 1 ? -(v - .06) : -3);
+  }
+  function flash() {
+    if (hf.reducedMotion) return;
+    road.cells.forEach((c, n) => cells[c].face.animate([{ filter: 'none' }, { filter: 'brightness(1.5)' }, { filter: 'none' }], { duration: 260, delay: n * 28 }));
+  }
+
+  /* boiler, inlet, outlet and cup */
+  const rays = Array.from({ length: 13 }, (_, i) => { const a = (-90 + (i - 6) * 13.5) * Math.PI / 180, w = .055; const q = (r, d) => `${480 + Math.cos(a + d) * r} ${70 + Math.sin(a + d) * r * .9}`; return `<path class="ray" d="M${q(60, -w)}L${q(420, -w)}L${q(420, w)}L${q(60, w)}Z"/>`; }).join('');
+  const frame = (d) => `M${d + 26} ${d}H${934 - d}V${d + 13}H${947 - d}V${d + 26}H${960 - d}V${574 - d}H${947 - d}V${587 - d}H${934 - d}V${600 - d}H${d + 26}V${587 - d}H${d + 13}V${574 - d}H${d}V${d + 26}H${d + 13}V${d + 13}H${d + 26}Z`;
+  const INP = 'M186 183H246', OUTP = 'M714 417H762A39 39 0 0 1 801 456V470';
+  $('art').innerHTML = `${rays}<path class="r2" d="${frame(8)}"/><path class="r1" d="${frame(14)}"/>
+    <path class="r1" d="M60 58H238M60 64H238M722 58H900M722 64H900"/><path class="r2" d="M242 62H718V538H242Z"/><path class="plate" d="M243 63H717V537H243Z"/>
+    ${[INP, OUTP].map((d, i) => `<path class="w" d="${d}"/><path class="m" d="${d}"/><path class="c" d="${d}"/><path class="fl" id="fpt-${i ? 'outp' : 'inp'}" pathLength="1" d="${d}" stroke-dashoffset="1"/><path class="le" pathLength="1" d="${d}" stroke-dashoffset="-3"/>`).join('')}
+    <rect class="col" x="230" y="165" width="10" height="36"/><rect class="col" x="720" y="399" width="10" height="36"/><path class="col" d="M783 466H819V474H812V480H790V474H783Z"/>
+    <defs><clipPath id="fpt-clip"><path d="M766 494H836L829 546H773Z"/></clipPath></defs>
+    <path d="M766 494H836L829 546H773Z" fill="var(--surface)"/><rect id="fpt-cup" x="760" y="546" width="80" height="54" fill="var(--fluid)" clip-path="url(#fpt-clip)"/>
+    <path id="fpt-jet" d="M801 480V546" stroke="var(--fluid)" stroke-width="9" visibility="hidden"/>
+    <path d="M766 494H836L829 546H773ZM834 502H848V524H832M756 552H846M764 558H838" fill="none" stroke="var(--text)" stroke-width="2.5"/>`;
+  const TICKS = 10, DIAL = (s) => (-120 + Math.min(1, s / 30) * 240);
+  $('gauge').innerHTML = `<circle cx="80" cy="80" r="78" fill="var(--metal)" stroke="color-mix(in oklab, var(--text) 62%, var(--metal))" stroke-width="2"/><circle cx="80" cy="80" r="69" fill="var(--surface)" stroke="var(--rule)" stroke-width="2"/>` +
+    Array.from({ length: TICKS + 1 }, (_, i) => `<path d="M80 17V${i % 5 ? 24 : 29}" transform="rotate(${-120 + i * 24} 80 80)" stroke="${i < 3 ? 'var(--warn)' : 'var(--text-muted)'}" stroke-width="${i < 3 ? 4 : 2}"/>`).join('') +
+    `<g id="fpt-hand"><path class="fpt-needle" d="M80 52V20"/><path d="M75 52H85L80 42Z" fill="var(--fluid)"/></g><text x="80" y="92" id="fpt-sec"></text><text x="80" y="114" class="sub" id="fpt-sub"></text>`;
+  $('diff').innerHTML = '<i></i>'.repeat(5);
+  $('crest').innerHTML = Array.from({ length: 11 }, (_, i) => `<path d="M210 78L${210 + Math.sin((i - 5) * .26 - .06) * 90} ${78 - Math.cos((i - 5) * .26 - .06) * 62}L${210 + Math.sin((i - 5) * .26 + .06) * 90} ${78 - Math.cos((i - 5) * .26 + .06) * 62}Z" fill="var(--accent)"/>`).join('') + '<path d="M186 78A24 22 0 0 1 234 78Z" fill="var(--surface)"/><path d="M194 78A16 15 0 0 1 226 78Z" fill="var(--accent)"/><path d="M34 74H176M34 78H176M244 74H386M244 78H386" stroke="var(--rule)" fill="none"/>';
+
+  let shownSec = '';
+  function tickArt() {
+    fill({ querySelector: (s) => $('art').querySelector(s) }, at < 0 ? p : 1);
+    const o = $('outp'), v = phase === 'ending' && joined ? 1 : outlet;
+    o.setAttribute('stroke-dashoffset', 1 - Math.min(1, v * 2));
+    const c = Math.max(0, Math.min(1, v * 2 - 1));
+    $('cup').setAttribute('y', 546 - c * 42);
+    $('jet').setAttribute('visibility', c > 0 && c < 1 ? 'visible' : 'hidden');
+    const live = phase === 'play' || phase === 'pause', L = LEVEL[level];
+    let sec, sub, deg;
+    if (!live) { sec = phase === 'prompt' ? '' : joined ? 'OK' : '0'; sub = phase === 'prompt' ? 'boiler' : joined ? 'flowing' : 'leaking'; deg = phase === 'prompt' ? DIAL(L.grace) : joined ? 120 : -120; }
+    else if (joined) { sec = 'OK'; sub = 'joined up'; deg = 120; }
+    else if (calm) { sec = String(SWAPS - swaps); sub = SWAPS - swaps === 1 ? 'swap to go' : 'swaps to go'; deg = DIAL((road.cells.length * SWAPS + SWAPS - swaps) * 2); }
+    else { const t = timeLeft(); sec = String(Math.ceil(t)); sub = 'sec left'; deg = DIAL(t); }
+    $('hand').setAttribute('transform', `rotate(${deg} 80 80)`);
+    if (shownSec !== sec + sub) { shownSec = sec + sub; $('sec').textContent = sec; $('sub').textContent = sub; $('gauge').setAttribute('aria-label', `Boiler gauge: ${sec} ${sub}`); }
+    const late = live && !joined && road.end.to >= 0 && (calm ? !road.cells.length && at + p > -1 && SWAPS - swaps === 1 : !road.cells.length && (at < 0 ? p > .5 : p > .6));
+    cells.forEach((c, i) => c.el.classList.toggle('is-late', late && road.end.to === i));
+  }
+
+  /* ---- clock ---- */
+  let raf = 0, before = 0;
+  function run() { if (!raf) { before = performance.now(); raf = requestAnimationFrame(loop); } }
+  function loop(t) {
+    raf = 0;
+    const dt = Math.min(.05, (t - before) / 1000); before = t;
+    if (hf.preview && hf.paused) return;
+    if (phase === 'play') {
+      flowOn(dt);
+      if (at >= 0 && phase === 'play') fill(cells[flow[at].cell].face, p);
+      tickArt();
+    } else if (phase === 'serving') { outlet += dt / 1.3; tickArt(); if (outlet >= 1) served(); } else return;
+    run();
+  }
+
+  /* ---- hands ---- */
+  const locked = (i) => tiles[i].k !== 'pipe' || flow.some((f) => f.cell === i);
+  function slide(i, dx, dy, ms = 160) {
+    if (hf.reducedMotion || (!dx && !dy)) return;
+    const el = cells[i].el;
+    cells[i].face.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    el.style.zIndex = 5; setTimeout(() => { el.style.zIndex = ''; }, ms);
+  }
+  function refuse(i) {
+    if (!hf.reducedMotion) cells[i].face.animate([0, 3, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 160 });
+    hf.announce(tiles[i].k !== 'pipe' ? 'Fixed in place' : 'Locked, cocoa inside');
+  }
+  function open(i) {
+    const open = { ...tiles[i], down: false };
+    fresh[fresh.indexOf(tiles[i])] = open;
+    tiles[i] = open;
+  }
+  function turn(i) {
+    open(i);
+    if (!hf.reducedMotion) cells[i].face.animate([{ transform: 'scaleX(.05)' }, { transform: 'none' }], { duration: 140, easing: 'ease-out' });
+    hf.announce(nameOf(tiles[i]));
+    aim(); paint();
+  }
+  const canTake = (i) => tiles[i].down || !locked(i);      // what is under a face-down tile only shows once you try
+  const aim = () => { target = held >= 0 && !drag && cursor !== held && canTake(cursor) ? cursor : -1; };
+  function swap(a, b, dx, dy) {
+    const met = tiles[b].down;
+    if (met) open(b);
+    if (locked(b)) { target = -1; if (dx !== undefined) held = -1; paint(); if (dx !== undefined) slide(a, dx + (b % N - a % N) * CELL, dy + (Math.floor(b / N) - Math.floor(a / N)) * CELL); return refuse(b); }
+    const c = (x, y) => [(x % N - y % N) * CELL, (Math.floor(x / N) - Math.floor(y / N)) * CELL];
+    [tiles[a], tiles[b]] = [tiles[b], tiles[a]];
+    held = target = -1;
+    slide(b, ...(dx === undefined ? c(a, b) : [dx, dy])); slide(a, ...c(b, a));
+    if (calm) { if (++swaps >= SWAPS) { swaps = 0; budget++; if (pendingEnter || p >= 1) { p = 1; enter(); } } }
+    if (phase !== 'play') return;
+    const was = road.cells.length;
+    paint();
+    if (!joined) hf.announce(`Swapped${met ? ` with ${nameOf(tiles[a]).toLowerCase()}` : ''}. ${road.cells.length > was ? `${road.cells.length} joined ahead` : ''}`);
+  }
+  function letGo(say) {
+    if (drag) { cells[drag.from].el.classList.remove('is-drag'); cells[drag.from].face.style.transform = ''; drag = null; }
+    if (held < 0) return;
+    held = target = -1;
+    if (say) hf.announce(say);
+  }
+  function act(i) { // A, Enter, or a press
+    if (phase !== 'play') return;
+    if (tiles[i].down && held < 0) return turn(i);
+    if (held === i) { letGo('Put back'); return paint(); }
+    if (!canTake(i)) return refuse(i);
+    if (held >= 0) return swap(held, i);
+    held = i; hf.announce('Picked up'); aim(); paint();
+  }
+  function move(i) { cursor = i; aim(); paint(); if (!hf.preview && phase === 'play') cells[i].el.focus({ preventScroll: true }); }
+
+  /* pointer: a press acts at once. Moving on from there turns it into a drag */
+  let drag = null, scale = 1;
+  const cellAt = (e) => { const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.fpt-cell'); return c ? +c.dataset.i : -1; };
+  board.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.fpt-cell');
+    if (!el || e.button || drag || phase !== 'play') return;
+    root.classList.remove('is-key');
+    const i = +el.dataset.i, had = held;
+    cursor = i;
+    if (had === i) { drag = { id: e.pointerId, from: i, x: e.clientX, y: e.clientY, again: true }; } else {
+      act(i);
+      if (phase !== 'play' || had >= 0 || tiles[i].down || locked(i)) return;
+      drag = { id: e.pointerId, from: i, x: e.clientX, y: e.clientY };
+    }
+    board.setPointerCapture(e.pointerId);
+  });
+  board.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on && Math.hypot(dx, dy) < 7) return;
+    if (!drag.on) { drag.on = true; held = drag.from; paint(); cells[drag.from].el.classList.add('is-drag'); }
+    drag.dx = dx / scale; drag.dy = dy / scale;
+    cells[drag.from].face.style.transform = `translate(${drag.dx}px, ${drag.dy}px) scale(1.07)`;
+    const over = cellAt(e), t = over >= 0 && over !== drag.from && canTake(over) ? over : -1;
+    if (t !== target) { target = t; paint(); }
+  });
+  function drop(e) {
+    if (e.pointerId !== drag?.id) return;
+    const d = drag, over = d.on ? cellAt(e) : -1;
+    drag = null;
+    cells[d.from].el.classList.remove('is-drag'); cells[d.from].face.style.transform = '';
+    if (!d.on) { if (d.again) { letGo('Put back'); paint(); } return; }
+    target = -1;
+    const back = () => { held = -1; paint(); slide(d.from, d.dx, d.dy); };
+    if (e.type === 'pointercancel' || over < 0 || over === d.from) return back();
+    cursor = over;
+    if (!canTake(over)) { back(); return refuse(over); }
+    const cx = (over % N - d.from % N) * CELL, cy = (Math.floor(over / N) - Math.floor(d.from / N)) * CELL;
+    swap(d.from, over, d.dx - cx, d.dy - cy);
+  }
+  board.addEventListener('pointerup', drop);
+  board.addEventListener('pointercancel', drop);
+  board.addEventListener('click', (e) => { // assistive tech: a click that no pointer made
+    const el = e.target.closest('.fpt-cell');
+    if (el && !e.detail && e.isTrusted) { cursor = +el.dataset.i; act(cursor); }
+  });
+  board.addEventListener('focusin', (e) => { const el = e.target.closest('.fpt-cell'); if (el && +el.dataset.i !== cursor) { cursor = +el.dataset.i; aim(); paint(); } });
+
+  /* X, Y, P and their buttons */
+  let armed = 0;
+  function press() { if (phase !== 'play') return; if (joined) { finishing = true; hurry = false; run(); } else hurry = true; paint(); }
+  function release() { if (hurry) { hurry = false; paint(); } }
+  function payNow() {
+    if (phase !== 'play' || joined) return;
+    if (armed) return skip();
+    if (purse < SKIP + FIXED) return hf.announce('Not enough tokens');
+    armed = setTimeout(() => { armed = 0; paint(); }, 3000);
+    hf.announce(`Press again to pay ${SKIP} tokens`); paint();
+  }
+  $('hurry').addEventListener('pointerdown', (e) => { if (e.button) return; $('hurry').setPointerCapture(e.pointerId); press(); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) $('hurry').addEventListener(t, release);
+  $('hurry').addEventListener('click', (e) => { if (!e.detail && joined) press(); });
+  $('hurry').addEventListener('contextmenu', (e) => e.preventDefault());
+  $('pay').addEventListener('click', payNow);
+  $('pause').addEventListener('click', () => pause());
+
+  function pause() {
+    if (phase !== 'play') return;
+    letGo(); release(); phase = 'pause';
+    ask('Paused', 'The valve is shut. Nothing moves until you open it.', [{ t: 'Carry on', go: true, back: true, f: resume }, calmOpt(), { t: 'Start over', f: () => { rewind(); start(); } }, { t: 'Leave', f: leave }]);
+  }
+  function resume() { hide(); phase = 'play'; paint(); move(cursor); run(); }
+
+  const ARROW = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    root.classList.add('is-key');
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, inside = document.activeElement?.closest?.('.fpt-acts');
+    if (!$('dlg').hidden) return dialogKey(e, k);
+    if (k in ARROW) {
+      e.preventDefault();
+      if (inside) { const b = [...inside.children], n = b.indexOf(document.activeElement); if (ARROW[k] === 3) return move(cursor); return b[Math.max(0, Math.min(b.length - 1, n + (ARROW[k] === 2 ? 1 : ARROW[k] === 0 ? -1 : 0)))].focus(); }
+      const n = next(cursor, ARROW[k]);
+      if (n >= 0) move(n); else if (phase === 'play') cells[cursor].el.focus();
+    } else if (k === 'Enter' || k === ' ') {
+      if (inside) { if (document.activeElement === $('hurry')) { e.preventDefault(); if (!e.repeat) press(); } return; }
+      e.preventDefault();
+      if (!e.repeat) act(cursor);
+    } else if (k === 'Escape') { e.preventDefault(); if (held >= 0) { letGo('Put back'); paint(); } else pause(); } else if (k === 'p') pause();
+    else if (k === 'x') { if (!e.repeat) press(); } else if (k === 'y') { if (!e.repeat) payNow(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.closest?.('.fpt-cell')) e.preventDefault(); if (/^(x|enter| )$/i.test(e.key)) release(); });
+  addEventListener('blur', release);
+  hf.on('pause', () => { if (!hf.preview) pause(); });
+
+  /* ---- the plate ---- */
+  let opts = [];
+  const calmOpt = () => ({ t: 'No timer', sw: true, hint: '', f: () => { calm = !calm; swaps = 0; budget = 0; } });
+  function ask(title, text, list) {
+    if (phase !== 'pause') phase = phase === 'prompt' ? 'prompt' : 'result';
+    opts = list;
+    $('dt').textContent = title; $('dp').innerHTML = text;
+    const box = $('opts'), small = list.length > 2 ? list.slice(-2) : [];
+    box.innerHTML = '';
+    const pair = document.createElement('div'); pair.className = 'fpt-pair';
+    list.forEach((o) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fpt-btn' + (o.go ? ' go' : ''); b.disabled = !!o.off;
+      b.innerHTML = (o.key ? `<span class="fpt-key">${o.key.toUpperCase()}</span>` : '') + `<span>${o.t}</span>` + (o.sw ? '<span class="fpt-sw" aria-hidden="true"></span>' : '');
+      if (o.sw) { b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', calm); }
+      b.addEventListener('click', () => { o.f(); if (o.sw) b.setAttribute('aria-checked', calm); });
+      (small.includes(o) && list.length > 3 ? pair : box).append(b);
+    });
+    if (pair.children.length) box.append(pair);
+    $('dlg').hidden = false; board.inert = true;
+    document.querySelector('.fpt-acts').inert = true;
+    paint();
+    if (!hf.preview) box.querySelector('.go').focus({ preventScroll: true });
+  }
+  function hide() { $('dlg').hidden = true; board.inert = false; document.querySelector('.fpt-acts').inert = false; }
+  function dialogKey(e, k) {
+    const b = [...$('opts').querySelectorAll('button:not(:disabled)')], n = b.indexOf(document.activeElement);
+    if (k in ARROW) { e.preventDefault(); b[(n + (ARROW[k] === 1 || ARROW[k] === 2 ? 1 : -1) + b.length) % b.length].focus(); } else if (k === 'Tab') {
+      e.preventDefault(); b[(n + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+    } else if (k === 'Enter' && n < 0) { e.preventDefault(); b[0].focus(); b[0].click(); } else if (k === 'Escape' || (k === 'p' && phase === 'pause')) {
+      e.preventDefault(); const o = opts.find((x) => x.back) || opts.at(-1); if (!e.repeat) o.f();
+    } else if (k === 'y') { const o = opts.find((x) => x.key === 'y' && !x.off); if (o) o.f(); }
+  }
+  function prompt() {
+    phase = 'prompt';
+    ask('The cocoa line is jammed', `${refilled ? 'The front desk topped up your tokens. ' : ''}Swap tiles to lead the cocoa from the boiler to the cup before it leaks. Then a cup is <b>${FIXED} tokens, not ${FULL}</b>.`,
+      [{ t: 'Open the valve', go: true, f: start }, payOpt(), calmOpt(), { t: 'Leave', f: leave }]);
+    refilled = false;
+  }
+  function start() {
+    clearTimeout(endTimer);
+    hide(); phase = 'play'; paint(); move(cursor); run();
+  }
+
+  /* ---- fit, start ---- */
+  function fit() { scale = Math.min(innerWidth / 960, innerHeight / 600); stage.style.transform = `scale(${scale})`; }
+  addEventListener('resize', fit); fit();
+  if (!hf.preview) { deal(); rewind(); prompt(); return; }
+
+  /* Gallery card: a good player at work, from the fifth pipe on. */
+  let timer, seed;
+  const sort = (n) => { // put the first n pieces of the route in place
+    const list = [...answer].slice(0, n), done = new Set();
+    for (const [cell, [a, b]] of list) {
+      const from = same(tiles[cell], a, b) ? cell : tiles.findIndex((t, i) => !done.has(i) && same(t, a, b));
+      [tiles[cell], tiles[from]] = [tiles[from], tiles[cell]]; tiles[cell] = { ...tiles[cell], down: false, mod: '' }; done.add(cell);
+    }
+  };
+  function scene() {
+    seed = 77; rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    level = 1; purse = PURSE;
+    deal(); rewind(); sort(6);
+    [...answer].slice(0, 5).forEach(([cell, [from, out]]) => flow.push({ cell, from, out }));
+    at = 4; p = .35; hide(); phase = 'play'; root.classList.add('is-key');
+    cursor = [...answer.keys()][6]; paint();
+  }
+  function play() {
+    clearTimeout(timer);
+    if (hf.paused || hf.reducedMotion) return;
+    let wait = 700;
+    if (phase === 'result') { scene(); wait = 1200; run(); } else if (phase === 'play' && joined) { if (!finishing) { press(); } } else if (phase === 'play') {
+      const need = [...answer].find(([c, [a, b]]) => !same(tiles[c], a, b) || tiles[c].down);
+      if (need) {
+        const [cell, [a, b]] = need, solved = [...answer.keys()]; solved.length = solved.indexOf(cell);
+        if (tiles[cell].down) { move(cell); act(cell); } else if (held < 0) {
+          const from = tiles.findIndex((t, i) => !solved.includes(i) && same(t, a, b));
+          move(from); act(from);
+        } else { if (cursor !== cell) { move(cell); wait = 500; } else act(cell); }
+      }
+    }
+    timer = setTimeout(play, wait);
+  }
+  scene(); hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { run(); play(); });
+  if (!hf.reducedMotion) { run(); timer = setTimeout(play, 1400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

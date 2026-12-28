@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likeness Password Terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lpt { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 400 17px/24px var(--font-mono); }
+  .lpt-stage { position: absolute; left: 50%; top: 50%; width: 960px; height: 600px; margin: -300px 0 0 -480px; padding: 26px 30px 22px; }
+  .lpt.is-glow .lpt-stage { text-shadow: 0 0 9px light-dark(transparent, color-mix(in srgb, currentColor 45%, transparent)); }
+  .lpt-scan { position: absolute; inset: 0; pointer-events: none; z-index: 5; display: none; background: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, var(--bg) 14%, transparent) 2px 3px); }
+  .lpt.is-glow .lpt-scan { display: block; }
+
+  .lpt-head { display: flex; gap: 16px; align-items: center; height: 56px; }
+  .lpt-lamp { width: 40px; height: 56px; flex: none; fill: var(--text); shape-rendering: crispEdges; }
+  .lpt-lamp .ray { fill: var(--accent); visibility: hidden; }
+  .lpt.is-open .lpt-lamp .ray { visibility: visible; }
+  .lpt h1 { margin: 0; font: 700 20px/28px var(--font-mono); }
+  .lpt-head p { margin: 0; color: var(--text-muted); }
+  .lpt-tries { margin-left: auto; text-align: right; }
+  .lpt-blocks { display: flex; justify-content: flex-end; gap: 6px; height: 20px; margin-bottom: 4px; }
+  .lpt-blocks i { width: 28px; height: 20px; border: 2px solid var(--text-muted); }
+  .lpt-blocks i.on { background: var(--text); border-color: var(--text); }
+  .lpt-tries.is-last { color: var(--warn); font-weight: 700; }
+  .lpt-tries.is-last .on { background: var(--warn); border-color: var(--warn); }
+
+  .lpt-main { display: grid; grid-template: 432px / 504px 1fr; gap: 24px; margin-top: 18px; height: 432px; }
+  .lpt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 20px; line-height: 27px; cursor: default; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .lpt-row { display: flex; height: 27px; }
+  .lpt-row > b { width: 86px; font-weight: 400; color: var(--text-muted); }
+  .lpt-row > i { width: 12px; font-style: normal; text-align: center; }
+  .lpt-row > i.is-out { color: var(--text-muted); text-decoration: line-through 2px; }
+  .lpt-row > i.is-used { color: var(--text-muted); }
+  .lpt-row > i.is-on { background: var(--accent); color: var(--on-accent); text-shadow: none; }
+  .lpt-row > i.is-same { box-shadow: inset 0 -4px 0 var(--on-accent); font-weight: 700; }
+
+  .lpt-side { display: flex; flex-direction: column; min-width: 0; border-left: 2px solid var(--border); padding-left: 22px; }
+  .lpt-side h2 { margin: 0; font: inherit; color: var(--text-muted); }
+  .lpt-tried { min-height: 24px; margin: 0; padding: 0; list-style: none; }
+  .lpt-tried li { display: flex; justify-content: space-between; font-size: 19px; line-height: 27px; }
+  .lpt-tried u { text-decoration: none; }
+  .lpt-tried u.is-same { background: var(--accent); color: var(--on-accent); text-shadow: none; }
+  .lpt-log { flex: 1; min-height: 0; margin: 12px 0 0; padding-top: 10px; border-top: 2px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .lpt-log div { flex: none; white-space: pre-wrap; }
+  .lpt-log .q { color: var(--text-muted); }
+  .lpt-log .bad { color: var(--bad); }
+  .lpt-log .good { color: var(--good); }
+  .lpt-log b { font-weight: 700; }
+  .lpt-type { animation: lpt-type var(--t, 120ms) steps(var(--n, 20)) both; }
+  @keyframes lpt-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .lpt-entry { height: 27px; margin-top: 10px; font-size: 20px; line-height: 27px; white-space: pre; display: flex; }
+  .lpt-entry span { display: block; overflow: hidden; }
+  .lpt-entry .is-typing { animation: lpt-entry var(--t) steps(var(--n)) both; }
+  @keyframes lpt-entry { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
+  .lpt-entry::after { content: ""; width: 12px; height: 23px; margin-top: 2px; background: var(--accent); }
+
+  .lpt-foot { position: absolute; left: 22px; right: 30px; bottom: 16px; display: flex; gap: 6px; }
+  .lpt button { cursor: pointer; }
+  .lpt-foot button { min-height: 32px; padding: 0 8px; border: 0; background: none; color: var(--text-muted); font-size: 15px; white-space: nowrap; }
+  .lpt-foot button b { color: var(--text); font-weight: 700; }
+  .lpt-foot button:hover { background: var(--surface-2); color: var(--text); }
+  .lpt-foot button:last-child { margin-left: auto; }
+
+  /* real buttons for the words, for Tab and for screen readers. The lit word is their focus ring. */
+  .lpt-list { position: absolute; left: 30px; top: 100px; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); list-style: none; }
+
+  .lpt-view { position: absolute; inset: 100px 30px 60px; background: var(--bg); z-index: 3; }
+  .lpt-view[hidden] { display: none; }
+  .lpt-view h2 { margin: 0 0 6px; font: 700 26px/34px var(--font-mono); }
+  .lpt-view p { margin: 0 0 10px; }
+  .lpt-lock { display: grid; align-content: center; justify-items: center; text-align: center; }
+  .lpt-lock .n { font-size: 96px; line-height: 110px; font-weight: 700; color: var(--bad); }
+  .lpt-bar { display: flex; gap: 4px; margin: 10px 0 18px; }
+  .lpt-bar i { width: 28px; height: 14px; border: 2px solid var(--bad); }
+  .lpt-bar i.on { background: var(--bad); }
+  .lpt-btn { min-height: 44px; padding: 0 18px; border: 2px solid var(--accent); border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; text-shadow: none; }
+  .lpt-btn[disabled] { background: none; border-color: var(--border); color: var(--text-muted); cursor: default; }
+  .lpt-horn { width: 100%; display: grid; grid-template-columns: 180px 1fr 150px 110px; align-items: center; min-height: 48px; padding: 0 14px; border: 0; border-bottom: 2px solid var(--border); background: none; text-align: left; font-size: 18px; }
+  .lpt-horn:hover { background: var(--surface-2); }
+  .lpt-horn:focus-visible { outline: none; background: var(--accent); color: var(--on-accent); text-shadow: none; }
+  .lpt-horn .o { font-weight: 700; }
+  .lpt-horn svg { width: 128px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+  .lpt-horn[aria-checked=false] svg { opacity: .35; }
+  .lpt-end { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+  .lpt-end p { margin: 0; }
+  .lpt-sweep { position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 6; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 45%, transparent)); border-bottom: 3px solid var(--accent); animation: lpt-sweep 400ms linear both; }
+  @keyframes lpt-sweep { from { transform: translateY(-60px); } to { transform: translateY(600px); } }
+  @media (prefers-reduced-motion: reduce) { .lpt-type, .lpt-sweep, .lpt-entry .is-typing { animation: none; } .lpt-sweep { display: none; } }
+</style>
+
+<main class="lpt is-glow" id="lpt">
+  <div class="lpt-stage" id="lpt-stage">
+    <header class="lpt-head">
+      <svg class="lpt-lamp" viewBox="0 0 20 28" aria-hidden="true"><path d="M9 0h2v2h3v2H6V2h3zM7 5h1v5H7zM12 5h1v5h-1zM5 10h10v2H5zM7 12h6v4H7zM6 18h8v4H6zM5 24h10v2H5zM2 26h16v2H2zM7 16h1v2H7zM12 16h1v2h-1zM6 22h1v2H6zM13 22h1v2h-1z"/><path class="ray" d="M9 5h2v5H9zM0 5h5v1H0zM0 7h5v1H0zM0 9h5v1H0zM15 5h5v1h-5zM15 7h5v1h-5zM15 9h5v1h-5z"/></svg>
+      <div><h1>Skerry Light weather station</h1><p id="lpt-sub"></p></div>
+      <div class="lpt-tries" id="lpt-tries"><div class="lpt-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span id="lpt-left"></span></div>
+    </header>
+
+    <div class="lpt-main" id="lpt-main">
+      <div class="lpt-grid" id="lpt-grid" aria-hidden="true"></div>
+      <section class="lpt-side" aria-label="Output">
+        <h2 id="lpt-open"></h2>
+        <ul class="lpt-tried" id="lpt-tried"></ul>
+        <div class="lpt-log" id="lpt-log"></div>
+        <div class="lpt-entry" aria-hidden="true">&gt;<span id="lpt-entry"></span></div>
+      </section>
+    </div>
+    <ul class="lpt-list" id="lpt-list" aria-label="Words and bracket pairs in the dump"></ul>
+
+    <section class="lpt-view lpt-lock" id="lpt-lock" hidden aria-label="Locked">
+      <h2>Console locked</h2><p id="lpt-was"></p>
+      <div class="n" id="lpt-n" role="timer"></div><div class="lpt-bar" id="lpt-bar" aria-hidden="true"></div>
+      <button type="button" class="lpt-btn" id="lpt-retry"></button>
+    </section>
+    <section class="lpt-view" id="lpt-horns" hidden aria-label="Foghorn schedule">
+      <h2>Foghorn schedule</h2><p id="lpt-how"></p><div id="lpt-rows"></div>
+      <div class="lpt-end"><p id="lpt-sum"></p><button type="button" class="lpt-btn" id="lpt-relock">Lock the console</button></div>
+    </section>
+
+    <nav class="lpt-foot" id="lpt-foot" aria-label="Commands">
+      <button type="button" id="lpt-m"><b>M</b> Rule out</button>
+      <button type="button" id="lpt-c"></button>
+      <button type="button" id="lpt-g"></button>
+      <button type="button" id="lpt-esc"><b>Esc</b> <span id="lpt-esc-t">New password</span></button>
+    </nav>
+  </div>
+  <div class="lpt-scan"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lpt-' + id);
+  const root = document.getElementById('lpt');
+  const ROWS = 16, W = 12, SIZE = ROWS * W * 2, LEN = 7, TRIES = 4, PAIR = { '(': ')', '[': ']', '{': '}', '<': '>' };
+  const JUNK = "!@#$%^&*+-=/\\|;:',.?_", LOCKOUT = 10;
+  const FIRST = ['LANTERN', 'PATTERN', 'WESTERN', 'LASTING', 'PAINTER', 'LEATHER', 'CAVERNS', 'HUNTERS', 'MANSION', 'GARMENT', 'COUNTER', 'BANTERS'];
+  const POOLS = [
+    ['SAILING', 'FAILING', 'RAILING', 'MOORING', 'WARNING', 'MORNING', 'BEARING', 'HEARING', 'STARING', 'SOARING', 'BEACONS', 'HARBOUR', 'TRAWLER', 'CURRENT', 'GALLERY', 'HALYARD', 'WAITING', 'READING'],
+    ['STATION', 'STARTED', 'STORAGE', 'SHELTER', 'SHUTTER', 'SCATTER', 'SMARTER', 'QUARTER', 'CHARTER', 'CHATTER', 'CLUTTER', 'FLUTTER', 'PLASTER', 'CLUSTER', 'COASTAL', 'CRYSTAL', 'BLISTER', 'ISLANDS'],
+    ['CAPTAIN', 'CURTAIN', 'CERTAIN', 'FISHING', 'WISHING', 'WASHING', 'MARINER', 'BARRIER', 'CARRIER', 'COURIER', 'FARTHER', 'FURTHER', 'WEATHER', 'FEATHER', 'HEATHER', 'NEITHER', 'WHETHER', 'TWISTED']];
+
+  let rand = Math.random;
+  const pick = (a) => a[Math.floor(rand() * a.length)];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const likeness = (a, b) => [...a].filter((c, i) => c === b[i]).length;
+
+  /* cells are numbered down the left column, then down the right one */
+  const place = (i) => ({ row: Math.floor(i / W) % ROWS, col: i % W + (i >= SIZE / 2 ? W : 0) });
+  const cellAt = (row, col) => (col >= W ? SIZE / 2 : 0) + row * W + col % W;
+
+  let chars, words, pairs, secret, tries, tried, round = 0, rewards, cursor, vcol, state = 'play', compare = true;
+
+  /* ---- making a dump ---- */
+  function choose() {
+    if (round === 0) return { secret: FIRST[0], list: FIRST };
+    const pool = POOLS[(round - 1) % POOLS.length];
+    for (;;) { // an opening guess should always tell you something
+      const list = shuffle([...pool]).slice(0, 12), score = list.slice(1).map((w) => likeness(w, list[0]));
+      if (score.filter((s) => s <= 1).length >= 2 && score.filter((s) => s >= 4).length >= 2) return { secret: list[0], list };
+    }
+  }
+  function scan() { // an opening symbol, then its own closer later in the same row, with no letters in between
+    const found = [];
+    for (let i = 0; i < SIZE; i++) {
+      const close = PAIR[chars[i]];
+      if (!close) continue;
+      for (let j = i + 1; j < SIZE && Math.floor(j / W) === Math.floor(i / W) && !/[A-Z]/.test(chars[j]); j++) if (chars[j] === close) { found.push({ kind: 'pair', at: i, end: j }); break; }
+    }
+    return found;
+  }
+  function deal() {
+    const set = choose();
+    secret = set.secret;
+    const list = shuffle([...set.list]);
+    for (;;) {
+      chars = Array.from({ length: SIZE }, () => pick(JUNK));
+      const slot = SIZE / 12;
+      words = list.map((w, n) => ({ kind: 'word', word: w, at: n * slot + 1 + Math.floor(rand() * (slot - LEN - 1)), used: false, out: false, gone: false }));
+      words.forEach((w) => [...w.word].forEach((c, k) => { chars[w.at + k] = c; }));
+      const junk = (i) => !/[A-Z]/.test(chars[i]);
+      for (let n = 0; n < 4; n++) { const i = Math.floor(rand() * SIZE), gap = 1 + Math.floor(rand() * 6), o = pick(Object.keys(PAIR)); if (i % W + gap < W && Array.from({ length: gap + 1 }, (_, k) => junk(i + k)).every(Boolean)) { chars[i] = o; chars[i + gap] = PAIR[o]; } }
+      for (let n = 0; n < 22; n++) { const i = Math.floor(rand() * SIZE); if (junk(i)) chars[i] = pick([...'()[]{}<>']); }
+      pairs = scan();
+      const wraps = words.filter((w) => w.at % W > W - LEN).length;
+      if (pairs.length >= 4 && pairs.length <= 6 && wraps >= 3) break;
+    }
+    tries = TRIES; tried = []; rewards = 0; state = 'play';
+  }
+
+  /* ---- tokens and the cursor ---- */
+  const wordAt = (i) => words.find((w) => !w.gone && i >= w.at && i < w.at + LEN);
+  const tokenAt = (i) => wordAt(i) || pairs.find((p) => p.at === i) || { kind: 'junk', at: i, end: i };
+  const span = (t) => t.kind === 'word' ? [t.at, t.at + LEN - 1] : [t.at, t.end];
+  const textOf = (t) => { const [a, b] = span(t); return chars.slice(a, b + 1).join(''); };
+
+  function move(dr, dc) {
+    const t = tokenAt(cursor), here = place(cursor);
+    let { row, col } = here;
+    if (dc) {
+      const mine = (r, c) => c >= 0 && c < W * 2 && t.kind === 'word' && wordAt(cellAt(r, c)) === t;
+      do col += dc; while (mine(row, col));
+      if (col < 0 || col >= W * 2) return nudge();
+      vcol = col;
+    } else {
+      do row += dr; while (row >= 0 && row < ROWS && t.kind === 'word' && wordAt(cellAt(row, vcol)) === t);
+      if (row < 0 || row >= ROWS) return nudge();
+      col = vcol;
+    }
+    point(cellAt(row, col));
+  }
+  let btns = new Map(), quiet = false, roamed = false;   // roamed: the lit cell moved since Tab last left the wall
+  function point(i, focus = true) {
+    cursor = i; roamed = true;
+    light();
+    if (!focus || hf.preview) return;
+    const t = tokenAt(i), b = btns.get(t.kind === 'word' ? t.word : 'p' + t.at);
+    quiet = true;
+    if (b) b.focus({ preventScroll: true }); else document.activeElement?.closest?.('.lpt-list, .lpt-foot') && document.activeElement.blur();
+    quiet = false;
+  }
+
+  /* ---- drawing ---- */
+  const cells = [];
+  for (let c = 0; c < 2; c++) {
+    const box = document.createElement('div');
+    for (let r = 0; r < ROWS; r++) {
+      const row = document.createElement('div'), base = (c * ROWS + r) * W;
+      row.className = 'lpt-row';
+      row.innerHTML = `<b>0x${(0x9C40 + base).toString(16).toUpperCase()}</b>` + '<i></i>'.repeat(W);
+      [...row.querySelectorAll('i')].forEach((el, k) => { el.dataset.i = base + k; cells[base + k] = el; });
+      box.append(row);
+    }
+    $('grid').append(box);
+  }
+  function light() { // no transitions: the lit word jumps
+    const t = tokenAt(cursor), [a, b] = span(t), last = tried.at(-1);
+    cells.forEach((el, i) => {
+      const on = i >= a && i <= b;
+      el.className = on ? 'is-on' : '';
+      const w = wordAt(i);
+      if (w && w.used) el.classList.add('is-used'); else if (w && w.out) el.classList.add('is-out');
+      if (on && t.kind === 'word' && compare && last && last.word !== t.word && last.word[i - a] === chars[i]) el.classList.add('is-same');
+    });
+    const text = textOf(t), e = $('entry');
+    if (e.textContent !== text) {
+      e.textContent = text; e.className = '';
+      if (text.length > 1 && !hf.reducedMotion) { void e.offsetWidth; e.style.setProperty('--n', text.length); e.style.setProperty('--t', text.length * 9 + 'ms'); e.className = 'is-typing'; }
+    }
+    $('tried').querySelectorAll('li').forEach((li, n) => li.querySelectorAll('u').forEach((u, k) => u.classList.toggle('is-same', compare && t.kind === 'word' && t.word !== tried[n].word && t.word[k] === tried[n].word[k])));
+    $('m').innerHTML = `<b>M</b> ${t.kind === 'word' && t.out ? 'Put back' : 'Rule out'}`;
+  }
+  function paint() {
+    cells.forEach((el, i) => { if (el.textContent !== chars[i]) el.textContent = chars[i]; });
+    $('tries').classList.toggle('is-last', tries === 1);
+    [...$('tries').querySelectorAll('i')].forEach((el, i) => el.classList.toggle('on', i < tries));
+    $('left').textContent = tries === 1 ? '1 try left, then lockout' : `${tries} tries left`;
+    const open = words.filter((w) => !w.gone && !w.used && !w.out).length;
+    $('open').textContent = `${open} ${open === 1 ? 'word' : 'words'} not ruled out`;
+    $('tried').innerHTML = tried.map((g) => `<li><span>${[...g.word].map((c) => `<u>${c}</u>`).join('')}</span><span>likeness ${g.like}</span></li>`).join('');
+    if (state === 'play' || state === 'opening') trim();
+    // The list keeps its buttons, so focus survives a repaint.
+    const want = [...words.filter((w) => !w.gone), ...pairs].sort((a, b) => a.at - b.at), keep = new Map();
+    for (const t of want) {
+      const key = t.kind === 'word' ? t.word : 'p' + t.at;
+      let b = btns.get(key);
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button';
+        b.addEventListener('focus', () => { if (!quiet) { const p = place(b.token.at); vcol = p.col; point(b.token.at, false); } });
+        b.addEventListener('click', () => { cursor = b.token.at; enter(); });
+      }
+      b.token = t; keep.set(key, b);
+      const g = tried.find((x) => x.word === t.word);
+      b.textContent = t.kind === 'word' ? t.word + (g ? `, tried, likeness ${g.like} of ${LEN}` : t.out ? ', ruled out' : '') : `Bracket pair, ${t.end - t.at + 1} symbols`;
+    }
+    btns.forEach((b, k) => { if (!keep.has(k)) b.parentNode.remove(); });
+    let prev = null;
+    keep.forEach((b) => { if (!b.parentNode) document.createElement('li').append(b); const li = b.parentNode, after = prev ? prev.nextSibling : $('list').firstChild; if (after !== li) $('list').insertBefore(li, after); prev = li; });
+    btns = keep;
+    $('sub').textContent = state === 'open' ? 'Keeper signed in, night watch' : state === 'locked' ? 'Too many wrong passwords' : 'Password needed for the foghorn schedule';
+    root.classList.toggle('is-open', state === 'open');
+    $('tries').style.visibility = state === 'play' ? '' : 'hidden';
+    $('lock').hidden = state !== 'locked'; $('horns').hidden = state !== 'open';
+    $('main').style.visibility = state === 'locked' || state === 'open' ? 'hidden' : '';
+    $('main').inert = $('list').inert = state !== 'play';
+    $('m').hidden = $('c').hidden = $('esc').hidden = state !== 'play';
+    $('c').innerHTML = `<b>C</b> Compare letters: ${compare ? 'on' : 'off'}`; $('c').setAttribute('aria-pressed', compare);
+    const glow = root.classList.contains('is-glow');
+    $('g').innerHTML = `<b>G</b> Glow: ${glow ? 'on' : 'off'}`; $('g').setAttribute('aria-pressed', glow);
+    light();
+  }
+  function say(lines) {
+    let wait = 0;
+    for (const [text, cls = ''] of lines) {
+      const d = document.createElement('div');
+      d.innerHTML = text; d.className = cls + ' lpt-type';
+      const n = d.textContent.length; d.style.setProperty('--n', n); d.style.setProperty('--t', n * 6 + 'ms'); d.style.animationDelay = wait + 'ms';
+      wait += cls === 'q' ? 110 : n * 6;
+      $('log').append(d);
+    }
+    trim();
+  }
+  function trim() { // whole lines only
+    const log = $('log'), room = log.clientHeight - 10;
+    let h = [...log.children].reduce((n, d) => n + d.offsetHeight, 0);
+    while (h > room && log.children.length > 3) { h -= log.firstChild.offsetHeight; log.firstChild.remove(); }
+  }
+  function nudge() {
+    if (hf.reducedMotion) return;
+    const [a, b] = span(tokenAt(cursor));
+    for (let i = a; i <= b; i++) cells[i].animate([{ transform: 'translateX(2px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }], { duration: 90 });
+  }
+
+  /* ---- choosing ---- */
+  function hint(text) { // why nothing happened. Said once, not once per press
+    nudge(); hf.announce(text);
+    if ($('log').lastChild?.textContent !== text) say([[text, 'q']]);
+  }
+  function enter() {
+    if (state !== 'play') return;
+    const t = tokenAt(cursor);
+    if (t.kind === 'junk') return hint('Pick a word or a bracket pair');
+    if (t.used) return hint(`${t.word} already tried`);
+    if (t.out) return hint(`${t.word} ruled out. M: put back`); // a crossed-out word never costs a try
+    if (t.kind === 'pair') return reward(t);
+    if (t.word === secret) return solved(t);
+    t.used = true; tries--;
+    const like = likeness(t.word, secret);
+    tried.push({ word: t.word, like });
+    say([[`&gt;${t.word}`, 'q'], ['Entry denied', 'bad'], [`<b>Likeness ${like} of ${LEN}</b>`]]);
+    hf.announce(`${t.word} denied. Likeness ${like} of ${LEN}. ${tries === 1 ? '1 try left, then lockout' : tries + ' tries left'}.`);
+    if (!tries) lockout();
+    paint();
+  }
+  function reward(t) {
+    const text = textOf(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    for (let i = t.at; i <= t.end; i++) chars[i] = '.';
+    const duds = words.filter((w) => !w.gone && !w.used && w.word !== secret);
+    const refill = !duds.length || (tries < TRIES && rewards > 0 && rand() < .2);
+    rewards++;
+    let out;
+    if (refill) { out = tries < TRIES ? 'Tries refilled' : 'Tries already full'; tries = TRIES; } else {
+      const open = duds.filter((d) => !d.out), d = pick(open.length ? open : duds); // never waste a gift on a word you had crossed out
+      d.gone = true;
+      for (let i = 0; i < LEN; i++) chars[d.at + i] = '.';
+      out = `Wrong word removed: ${d.word}`;
+    }
+    pairs = scan();
+    say([[`&gt;${text}`, 'q'], [out, 'good']]);
+    hf.announce(out);
+    paint();
+  }
+  function mark() {
+    const t = tokenAt(cursor);
+    if (state !== 'play') return;
+    if (t.kind !== 'word') return hint('Only words can be ruled out');
+    if (t.used) return hint(`${t.word} already tried`);
+    t.out = !t.out;
+    hf.announce(`${t.word} ${t.out ? 'ruled out' : 'back in'}`);
+    paint();
+  }
+  let timer, wait = 0;
+  function solved(t) {
+    state = 'opening';
+    say([[`&gt;${t.word}`, 'q'], ['<b>Exact match</b>', 'good']]);
+    hf.announce('Exact match. Foghorn schedule open.');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const s = document.createElement('div'); s.className = 'lpt-sweep'; $('stage').append(s);
+      timer = setTimeout(() => { s.remove(); state = 'open'; const n = tried.length + 1; $('how').textContent = `Opened with ${t.word}, on try ${n}.`; paint(); if (!hf.preview) $('rows').firstChild.focus(); }, hf.reducedMotion ? 0 : 400);
+    }, 350);
+  }
+  function lockout() {
+    state = 'opening'; wait = LOCKOUT;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state = 'locked';
+      $('was').innerHTML = `The password was <b>${secret}</b>. A new one is being set.`;
+      $('retry').disabled = true; count(); paint();
+    }, 900);
+  }
+  function count() {
+    $('n').textContent = wait;
+    $('bar').innerHTML = Array.from({ length: LOCKOUT }, (_, i) => `<i class="${i < wait ? 'on' : ''}"></i>`).join('');
+    $('retry').textContent = wait ? 'Please wait' : 'Try the new password';
+    if (!wait) { $('retry').disabled = false; if (!hf.preview) $('retry').focus(); hf.announce('Console ready. A new password is set.'); return; }
+    if (wait === LOCKOUT) hf.announce(`Console locked for ${LOCKOUT} seconds. The password was ${secret}.`);
+    timer = setTimeout(() => { if (!hf.paused) wait--; count(); }, 1000);
+  }
+  function restart(first) {
+    clearTimeout(timer); clearTimeout(armed); armed = 0; $('esc-t').textContent = 'New password';
+    if (!first) round++;
+    deal(); $('log').innerHTML = '';
+    say([[first ? 'Memory dump ready.' : 'New password set.'], ['One word opens the console.']]);
+    paint();
+    if (!first) document.activeElement?.blur?.();
+    vcol = 0; point(0, !first);
+  }
+  let armed = 0;
+  function close() {
+    if (armed) return restart();
+    armed = setTimeout(() => { armed = 0; $('esc-t').textContent = 'New password'; }, 3000);
+    $('esc-t').textContent = 'Again to start over';
+    hf.announce('Press Escape again to start over with a new password');
+  }
+
+  /* ---- keys ---- */
+  function tabOn(back) { // Tab goes on from the lit cell, wherever arrows or the mouse left it
+    const [a] = span(tokenAt(cursor)), all = [...btns.values()].map((x) => x.token.at);
+    const to = back ? all.filter((i) => i < a).at(-1) : all.find((i) => i > a);
+    if (to === undefined) return false;
+    vcol = place(to).col; point(to);
+    return true;
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, el = document.activeElement;
+    if (k === 'g') { glow(); return; }
+    const dir = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[k];
+    if (state === 'open') {
+      const b = [...$('horns').querySelectorAll('button')], n = b.indexOf(el);
+      if (dir) { e.preventDefault(); b[Math.max(0, Math.min(b.length - 1, n + (dir[0] || dir[1])))].focus(); } else if (k === 'Escape' && !e.repeat) { if (el === $('relock')) restart(); else { $('relock').focus(); hf.announce('Press again to lock the console'); } }
+      return;
+    }
+    if (state === 'locked') { if (k === 'Enter' && !wait && el !== $('retry')) { e.preventDefault(); restart(); } return; }
+    if (state !== 'play') return;
+    if (k === 'Tab') {
+      if (el?.closest?.('.lpt-foot')) { roamed = false; return; }
+      if (!roamed && el === document.body) return;
+      if (tabOn(e.shiftKey)) e.preventDefault(); else if (!e.shiftKey) { e.preventDefault(); $('m').focus(); }
+      return;
+    }
+    if (dir) { e.preventDefault(); move(...dir); } else if (k === 'Enter' || k === ' ') {
+      if (el?.closest?.('.lpt-foot')) return;
+      e.preventDefault(); if (!e.repeat) enter();
+    } else if (k === 'm' || k === 'x') mark(); else if (k === 'c' || k === 'y') swapCompare(); else if (k === 'Escape' && !e.repeat) { e.preventDefault(); close(); }
+  });
+  const swapCompare = () => { compare = !compare; paint(); }, glow = () => { root.classList.toggle('is-glow'); paint(); };
+  $('m').addEventListener('click', mark); $('c').addEventListener('click', swapCompare); $('g').addEventListener('click', glow); $('esc').addEventListener('click', close);
+  $('retry').addEventListener('click', () => restart()); $('relock').addEventListener('click', () => restart());
+
+  /* ---- mouse and finger ---- */
+  function hit(e, reach) { // the cell under the pointer, or the nearest word within reach
+    const at = (x, y) => { const el = document.elementFromPoint(x, y)?.closest?.('.lpt-row > i'); return el ? +el.dataset.i : -1; };
+    const i = at(e.clientX, e.clientY);
+    if (!reach || (i >= 0 && tokenAt(i).kind !== 'junk')) return i;
+    for (const r of [reach / 2, reach]) for (const [dx, dy] of [[-r, 0], [r, 0], [0, -r], [0, r]]) { const j = at(e.clientX + dx, e.clientY + dy); if (j >= 0 && tokenAt(j).kind !== 'junk') return j; }
+    return i;
+  }
+  let hold, ready = false, downTok = null;
+  $('grid').addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || state !== 'play') return;
+    const i = hit(e); if (i < 0 || i === cursor) return;
+    vcol = place(i).col;
+    if (tokenAt(i) !== tokenAt(cursor)) point(i, false); else cursor = i;
+  });
+  $('grid').addEventListener('pointerdown', (e) => {
+    if (state !== 'play' || e.button) return;
+    const i = hit(e, e.pointerType === 'mouse' ? 0 : 10); if (i < 0) return;
+    const t = tokenAt(i), was = tokenAt(cursor);
+    ready = e.pointerType === 'mouse' || (t === was && t.kind !== 'junk'); // a finger lights a word first, then confirms it
+    downTok = t; vcol = place(i).col; point(i, false);
+    if (e.pointerType !== 'mouse') hold = setTimeout(() => { ready = false; mark(); }, 500);
+  });
+  $('grid').addEventListener('pointerup', (e) => { clearTimeout(hold); if (ready && !e.button && tokenAt(cursor) === downTok) enter(); ready = false; });
+  $('grid').addEventListener('pointercancel', () => { clearTimeout(hold); ready = false; });
+  $('grid').addEventListener('contextmenu', (e) => { e.preventDefault(); if (e.pointerType !== 'touch') { const i = hit(e); if (i >= 0) { point(i, false); mark(); } } });
+
+  /* ---- what the password was for ---- */
+  const HORNS = [['20:00-23:00', '2 blasts each minute', [0, 3], true], ['23:00-02:00', '1 long blast each minute', [0, 1, 2, 3], true], ['02:00-05:00', '3 blasts every 90 seconds', [0, 3, 6], false], ['05:00-07:30', '1 blast every 2 minutes', [0], false]];
+  HORNS.forEach((h) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lpt-horn'; b.setAttribute('role', 'switch');
+    b.innerHTML = `<span>${h[0]}</span><span>${h[1]}</span><svg viewBox="0 0 64 8" aria-hidden="true">${h[2].map((x) => `<rect x="${x * 4}" y="0" width="4" height="8"/>`).join('')}<path d="M0 7h64v1H0z"/></svg><span class="o"></span>`;
+    b.addEventListener('click', () => { h[3] = !h[3]; horns(); });
+    $('rows').append(b);
+  });
+  function horns() {
+    [...$('rows').children].forEach((b, i) => { b.setAttribute('aria-checked', HORNS[i][3]); b.querySelector('.o').textContent = HORNS[i][3] ? '[ ON ]' : '[ off ]'; });
+    const n = HORNS.filter((h) => h[3]).length;
+    $('sum').textContent = n ? `${n} of 4 watches will sound tonight.` : 'The horn stays silent tonight.';
+  }
+  horns();
+
+  /* ---- fit, start ---- */
+  const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / 960, innerHeight / 600)})`; };
+  addEventListener('resize', fit); fit();
+
+  if (!hf.preview) { restart(true); point(words[0].at); vcol = place(words[0].at).col; return; }
+
+  /* Gallery card: cross a wrapped word, open a bracket pair, make one wrong guess, think, start again. */
+  let seed, step = 0, loop;
+  function scene() {
+    seed = 4242; rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    round = 0; restart(true);
+    const g = words.find((w) => w.word === 'PAINTER'); cursor = g.at; enter();
+    const w = words.find((x) => !x.used && x.at % W > W - LEN); vcol = place(w.at).col; point(Math.max(0, w.at - 3));
+  }
+  const route = [];
+  function plan() {
+    route.length = 0;
+    const wrap = words.find((x) => !x.used && x.at % W > W - LEN), p = pairs.find((x) => x.at > wrap.at) || pairs[0], g = words.find((w) => w.word === 'WESTERN');
+    const go = (i, ms) => route.push([ms, () => { vcol = place(i).col; point(i); }]);
+    go(wrap.at - 2, 260); go(wrap.at - 1, 260); go(wrap.at, 260); go(p.at - 1 >= 0 ? p.at - 1 : 1, 1500); go(p.at, 260); route.push([900, enter]);
+    const others = words.filter((w) => !w.used && w !== wrap && w !== g).slice(0, 2);
+    others.forEach((o) => go(o.at, 1300)); go(g.at, 1100); route.push([1000, () => { if (!g.gone) enter(); }]); go(words.find((w) => w.word === secret).at, 1700); route.push([2600, scene]);
+  }
+  function play() {
+    if (hf.reducedMotion || hf.paused) return;
+    if (!route.length) plan();
+    const [ms, f] = route[0];
+    loop = setTimeout(() => { route.shift(); f(); play(); }, ms);
+  }
+  scene(); hf.on('pause', () => clearTimeout(loop)); hf.on('resume', play); play();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

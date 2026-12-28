@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Stage Swipe Triage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tst { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; display: grid; grid-template-rows: 46px auto 1fr auto; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tst button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: inherit; }
+  .tst [hidden] { display: none !important; }
+  .tst svg { display: block; }
+  .tst-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tst-status { padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .tst-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 12px; border-bottom: 1px solid var(--border); }
+  .tst .tst-tabs button { position: relative; height: 50px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+  .tst-tabs button[aria-selected=true] { color: var(--text); }
+  .tst-tabs button::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: var(--accent); transform: scaleX(0); transition: transform var(--dur-2) var(--ease-out); }
+  .tst-tabs button[aria-selected=true]::after { transform: none; }
+  .tst-tabs i { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tst-tabs button:focus-visible { outline-offset: -4px; }
+
+  .tst-view { position: relative; overflow: hidden; }
+  .tst-list { position: absolute; inset: 0; margin: 0; padding: 0 0 84px; list-style: none; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+  .tst-list::-webkit-scrollbar { display: none; }
+
+  /* A strip is one thing that can be swiped: a message, or the bar that stands for all of them. */
+  .tst-strip { position: relative; overflow: hidden; background: var(--surface-2); touch-action: pan-y; }
+  .tst-strip.is-idle > .tst-under { visibility: hidden; }
+  .tst-under { position: absolute; inset: 0; overflow: hidden; color: var(--text-muted); }
+  .tst-flood { position: absolute; inset: 0; }
+  .tst-cue { position: absolute; left: -36px; top: 50%; width: 72px; height: 46px; margin-top: -23px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 13px; line-height: 16px; font-weight: 700; will-change: transform; }
+  .tst-front { position: relative; background: var(--surface); will-change: transform; }
+
+  .tst-row { border-bottom: 1px solid var(--border); }
+  .tst .tst-msg { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; width: 100%; padding: 11px 16px 11px 30px; position: relative; font-size: 15px; line-height: 20px; }
+  .tst-msg:focus-visible { outline-offset: -4px; }
+  .tst-msg b { font-size: 16px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tst-msg time { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tst-msg span { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tst-msg .tst-snip { color: var(--text-muted); font-size: 14px; }
+  .tst-msg[aria-expanded=true] .tst-snip { white-space: normal; padding-top: 6px; font-size: 15px; line-height: 22px; color: var(--text); }
+  .tst-msg.is-new::before { content: ""; position: absolute; left: 12px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .tst-msg .tst-chip { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; padding-top: 2px; }
+  .tst-chip .tst-ico { width: 15px; height: 15px; }
+  .tst-more { overflow: hidden; }
+  .tst-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 16px 14px; }
+  .tst .tst-acts button { height: 58px; display: grid; justify-items: center; align-content: center; gap: 2px; border-radius: var(--radius); font-size: 13px; line-height: 16px; font-weight: 700; background: var(--c); color: var(--on); }
+  .tst-back { animation: tst-back 1.3s ease-out; }
+  @keyframes tst-back { 0%, 35% { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); } }
+
+  .tst-all { border-top: 1px solid var(--border); }
+  .tst-all > .tst-front { padding-bottom: 20px; }
+  .tst .tst-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; height: 58px; padding: 0 22px; font-size: 15px; font-weight: 600; }
+  .tst-bar:focus-visible { outline-offset: -4px; }
+  .tst-bar svg { width: 34px; height: 18px; fill: none; stroke: var(--text-muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .tst-bar svg:last-child { justify-self: end; }
+  .tst-all.is-none .tst-bar svg { opacity: 0; }
+
+  .tst-empty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+  .tst-empty p { position: absolute; left: 30px; right: 30px; top: 74px; margin: 0; font-size: 24px; line-height: 1.3; font-weight: 650; text-wrap: balance; }
+  .tst-empty p small { display: block; margin-top: 6px; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .tst-empty svg { width: 100%; height: 72%; }
+  .tst-sun { animation: tst-sun 1.1s var(--ease-out) both; }
+  @keyframes tst-sun { from { transform: translateY(70px); } }
+
+  .tst-toast { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 12px; min-height: 52px; padding: 4px 4px 4px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: calc(var(--radius) + 4px); background: var(--text); color: var(--bg); font-size: 15px; font-weight: 600; }
+  .tst-toast span { flex: 1; min-width: 0; line-height: 1.3; }
+  .tst-toast small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+  .tst.is-pointed :focus-visible { outline: none; } /* the sheet moves focus for the keyboard; after a touch, a ring would look like a choice already made */
+  .tst .tst-toast button { height: 44px; padding: 0 18px; border-radius: var(--radius); font-weight: 700; background: color-mix(in srgb, var(--bg) 16%, transparent); }
+  .tst-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .tst-veil { position: absolute; inset: 0; z-index: 5; background: color-mix(in srgb, #000 32%, transparent); }
+  .tst-ask { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 18px 16px 30px; border-radius: calc(var(--radius) * 1.5) calc(var(--radius) * 1.5) 0 0; background: var(--surface); box-shadow: var(--shadow); }
+  .tst-ask h2 { margin: 0 0 14px; font-size: 18px; line-height: 24px; display: flex; align-items: center; gap: 10px; }
+  .tst-ask h2 .tst-ico { padding: 5px; width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: var(--on); flex: none; }
+  .tst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tst-grid.is-dates { grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .tst-grid.is-lists { grid-template-columns: 1fr 1fr; }
+  .tst-grid.is-sure { grid-template-columns: 1fr 1fr; }
+  .tst .tst-grid button { min-height: 78px; padding: 8px; border-radius: var(--radius); background: var(--surface-2); text-align: center; font-size: 15px; line-height: 19px; font-weight: 600; }
+  .tst-grid small { display: block; margin-top: 3px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--text-muted); }
+  .tst .tst-grid.is-dates button { min-height: 60px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+  .tst .tst-grid.is-lists button { min-height: 54px; text-align: left; padding: 8px 14px; }
+  .tst .tst-grid.is-sure button { min-height: 54px; }
+  .tst .tst-grid .is-bad { background: var(--bad); color: var(--bg); }
+
+  .tst-finger { position: absolute; z-index: 9; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--text) 24%, transparent); border: 2px solid color-mix(in srgb, var(--bg) 75%, transparent); pointer-events: none; transition: opacity var(--dur-2); }
+
+  @media (prefers-reduced-motion: reduce) { .tst-back, .tst-sun { animation: none; } .tst-tabs button::after { transition: none; } }
+</style>
+
+<main class="tst" id="tst">
+  <div class="tst-status" aria-hidden="true"><span>9:41</span>
+    <svg width="46" height="14" viewBox="0 0 46 14"><path d="M1 13V9h3v4zM6 13V6h3v7zM11 13V3h3v10zM16 13V0h3v13z" fill="currentColor"/><rect x="25" y="1.5" width="17" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="27.2" y="3.7" width="10" height="6.6" rx="1.4" fill="currentColor"/><path d="M44 5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="tst-tabs" id="tst-tabs" role="tablist" aria-label="Boxes"></div>
+  <section class="tst-view" id="tst-view" role="tabpanel">
+    <ul class="tst-list" id="tst-list"></ul>
+    <div class="tst-empty" id="tst-empty" hidden></div>
+    <div class="tst-toast" id="tst-toast" hidden><span></span><button type="button">Undo</button></div>
+  </section>
+  <footer class="tst-all" id="tst-foot"></footer>
+  <div class="tst-veil" id="tst-veil" hidden></div>
+  <div class="tst-ask" id="tst-ask" role="dialog" aria-modal="true" aria-labelledby="tst-ask-t" hidden><h2 id="tst-ask-t"></h2><div class="tst-grid" id="tst-ask-g"></div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tst-' + id);
+  const root = document.getElementById('tst'), list = $('list'), view = $('view'), foot = $('foot'), toast = $('toast'), ask = $('ask');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- tuning, in CSS pixels ---- */
+  const SHORT = 60, LONG = .55, STICK = 6;  // where the first and second action start (LONG is a share of the row), and how far back undoes that
+  const OVERRUN = 44;                       // backing out may run this far past the start before the other side opens
+  const SLOP = 10, EDGE = 16;               // travel before a swipe starts; the left edge belongs to the system's Back
+  const FLICK = .45;                        // px per ms: a flick may finish the short action, never the long one
+  const TOAST_MS = 6000;
+
+  const PATH = {
+    archive: '<path d="M4.5 12.5 10 18 20 6.5"/>', delete: '<path d="M6 6l12 12M18 6 6 18"/>',
+    snooze: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/>', file: '<path d="M8 6h12M8 12h12M8 18h12M3.6 6h.1M3.6 12h.1M3.6 18h.1"/>',
+    inbox: '<path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17zM3.5 13.5H8.500c.5 2 1.700 3 3.500 3s3-1 3.500-3h5"/>'
+  };
+  const ACTS = {
+    archive: { word: 'Archive', done: 'Archived', bg: 'var(--good)', on: 'var(--bg)', key: 'e' },
+    delete: { word: 'Delete', done: 'Deleted', bg: 'var(--bad)', on: 'var(--bg)', key: '#' },
+    snooze: { word: 'Snooze', done: 'Snoozed', bg: 'var(--warn)', on: 'var(--bg)', key: 's' },
+    file: { word: 'List', done: 'Filed', bg: 'var(--info)', on: 'var(--bg)', key: 'l' },
+    inbox: { word: 'Inbox', done: 'Moved', bg: 'var(--good)', on: 'var(--bg)', key: 'e' }
+  };
+  const icon = (k) => `<svg class="tst-ico" viewBox="0 0 24 24" aria-hidden="true">${PATH[k]}</svg>`;
+
+  /* ---- messages ---- */
+  const mail = [
+    ['Kiln room sensor', 'Kiln 2 is stuck at 640 °C', 'It has held 640 for 50 minutes and the programme says 1,060. The door is still locked. Somebody should look before the noon class.', '9:12', 1],
+    ['Dana Whitlock', 'Glaze order delayed to Thursday', 'The celadon and the tenmoku are on the same van, so both slip two days. The clear glaze is already on your shelf.', '8:52', 1],
+    ['The Slow Wheel', 'Issue 41: a bowl is a room for soup', 'This week: why feet matter, three ways to lose a lid, and a reader who throws in the dark.', '7:30', 1],
+    ['Bookings', 'Two new places in Saturday beginners', 'Ines and Rafael joined the 10:00 class. That makes eight of ten. Both ticked "never touched clay".', '7:04', 1],
+    ['Fernhill Clay', 'Invoice 0318 for 200 kg stoneware', 'Thank you for the order. Payment is due on the 30th. The pallet went out on Monday with the usual driver.', 'Mon'],
+    ['Bookings', 'Private class asked for on the 21st', 'A group of six for a birthday, from 14:00 to 17:00. They would like to make mugs and take photographs.', 'Mon'],
+    ['Oskar, unit 4', 'Water off on Wednesday, 8 to 10', 'The plumber is replacing the valve under the stairs. Fill a few buckets the night before and you will not notice.', 'Mon'],
+    ['Priya N.', 'Did I leave my trimming tools?', 'Blue canvas roll, a chewed pencil inside. I think I was on wheel 3 by the window.', 'Sun'],
+    ['Marl Street Market', 'Your stall for the summer market', 'You are at number 17 again, next to the bread. Set up from 7:00, and please bring your own weights for the canopy.', 'Sun']
+  ].map(([from, subject, body, at, fresh], order) => ({ order, from, subject, body, at, fresh: !!fresh, box: 'inbox', chip: null, el: null }));
+  const BOXES = [['snoozed', 'Snoozed'], ['inbox', 'Inbox'], ['archive', 'Archive']];
+  let box = 'inbox', open = null;
+  const inBox = (b = box) => mail.filter((m) => m.box === b);
+  const byRight = () => (box === 'inbox' ? 'archive' : 'inbox');
+  const actFor = (dir, stage) => stage === 0 ? null : dir > 0 ? (stage === 1 ? byRight() : 'delete') : stage === 1 ? 'snooze' : 'file';
+
+  /* ---- one swipeable strip ---- */
+  function makeStrip(el, front, run) {
+    el.classList.add('tst-strip', 'is-idle');
+    const under = document.createElement('div');
+    under.className = 'tst-under'; under.setAttribute('aria-hidden', 'true');
+    under.innerHTML = '<div class="tst-flood"></div><div class="tst-cue"><span></span><span></span></div>';
+    front.classList.add('tst-front');
+    el.prepend(under);
+    const [flood, cue] = under.children, [pic, word] = cue.children;
+    const s = { el, front, under, run, dx: 0, dir: 0, stage: -1, kind: undefined, anim: 0, gone: false };
+
+    s.put = (dx, free) => {
+      const W = el.clientWidth || 1;
+      if (!free) { const soft = W * .92, a = Math.abs(dx); if (a > soft) dx = Math.sign(dx) * (soft + (a - soft) * .15); }
+      s.dx = dx;
+      el.classList.toggle('is-idle', !dx);
+      front.style.transform = dx ? `translateX(${dx.toFixed(1)}px)` : '';
+      if (!dx) { s.stage = -1; s.dir = 0; s.kind = undefined; return; }
+      const a = Math.abs(dx), dir = Math.sign(dx);
+      if (dir !== s.dir) { s.dir = dir; s.stage = -1; }
+      const at = [0, SHORT, W * LONG];
+      let stage = a >= at[2] ? 2 : a >= at[1] ? 1 : 0;
+      if (s.stage > stage && a > at[s.stage] - STICK) stage = s.stage;
+      const mid = clamp(a - 34, 30, W / 2), x = dir > 0 ? mid : W - mid;
+      cue.style.transform = `translateX(${x.toFixed(1)}px)`;
+      cue.style.opacity = stage ? 1 : clamp((a - 8) / 34, 0, 1);
+      if (stage !== s.stage) turn(stage, x);
+    };
+    function turn(stage, x) {
+      const first = s.stage < 0, up = stage > s.stage;
+      s.stage = stage;
+      s.kind = actFor(s.dir, stage);
+      const next = s.kind || actFor(s.dir, 1), look = s.kind ? ACTS[s.kind] : { bg: 'var(--surface-2)', on: 'var(--text-muted)', word: '' };
+      pic.innerHTML = icon(next);
+      word.textContent = look.word;
+      cue.style.color = look.on;
+      if (first && !s.kind) { under.style.background = flood.style.background = look.bg; return; }
+      under.style.background = flood.style.background || 'var(--surface-2)';
+      flood.style.background = look.bg;
+      if (hf.reducedMotion) { under.style.background = look.bg; return; }
+      flood.animate([{ clipPath: `circle(${up ? 14 : 60}px at ${x}px 50%)` }, { clipPath: `circle(430px at ${x}px 50%)` }], { duration: 170, easing: 'ease-out' });
+      if (s.kind) pic.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.32)' }, { transform: 'scale(1)' }], { duration: 210, easing: 'ease-out' });
+      if (s.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(stage === 2 ? 14 : 8);
+    }
+    s.stop = () => { cancelAnimationFrame(s.anim); s.anim = 0; };
+    /* Time-based slide of the front to x. Colours keep following, so a slide shows what it passes. */
+    s.slide = (to, ms, then, hold) => {
+      s.stop();
+      const from = s.dx, t0 = performance.now(), kept = s.kind;
+      if (hf.reducedMotion || ms <= 0) { if (hold && kept && to) freeze(to); else s.put(to, true); then?.(); return; }
+      const step = (now) => {
+        const u = clamp((now - t0) / ms, 0, 1), k = 1 - (1 - u) ** 3, x = from + (to - from) * k;
+        if (hold) freeze(x); else s.put(Math.abs(x) < .3 && u === 1 ? 0 : x, true);
+        if (u < 1) s.anim = requestAnimationFrame(step); else { s.anim = 0; then?.(); }
+      };
+      s.anim = requestAnimationFrame(step);
+    };
+    // Once decided, the row leaves without changing its mind about the colour.
+    function freeze(x) {
+      s.dx = x;
+      el.classList.remove('is-idle');
+      front.style.transform = `translateX(${x}px)`;
+      const W = el.clientWidth, mid = clamp(Math.abs(x) - 34, 30, W / 2);
+      cue.style.transform = `translateX(${x > 0 ? mid : W - mid}px)`;
+      if (s.kind) cue.style.opacity = 1;
+    }
+    s.show = (kind, dir) => { s.dir = dir; s.stage = -1; const W = el.clientWidth, far = kind === 'delete' || kind === 'file'; s.dx = dir * .01; under.style.background = flood.style.background = ''; turn(far ? 2 : 1, dir > 0 ? 30 : W - 30); under.style.background = ACTS[kind].bg; };
+    s.home = (ms = 220) => s.slide(0, ms, () => s.put(0), true);
+    el.tst = s;
+    return s;
+  }
+
+  /* ---- rows ---- */
+  function chipOf(m) { return m.chip ? `<span class="tst-chip">${icon(m.chip.kind)}${m.chip.text}</span>` : ''; }
+  function makeRow(m) {
+    const li = document.createElement('li');
+    li.className = 'tst-row';
+    li.innerHTML = `<div><button type="button" class="tst-msg${m.fresh ? ' is-new' : ''}" aria-expanded="false" tabindex="-1"><b>${m.from}</b><time>${m.at}</time><span>${m.subject}</span><span class="tst-snip">${m.body}</span>${chipOf(m)}</button><div class="tst-more" hidden></div></div>`;
+    m.el = li; li.mail = m;
+    makeStrip(li, li.firstElementChild, (kind) => decide([m], kind, li.tst));
+    li.querySelector('.tst-msg').addEventListener('click', () => toggle(m));
+    return li;
+  }
+  const buttons = () => `<div class="tst-acts">${[byRight(), 'delete', 'snooze', 'file'].map((k) => `<button type="button" data-act="${k}" style="--c:${ACTS[k].bg};--on:${ACTS[k].on}">${icon(k)}${ACTS[k].word}</button>`).join('')}</div>`;
+  function unfold(btn, panel, on) {
+    btn.setAttribute('aria-expanded', on);
+    if (on) panel.innerHTML = buttons();
+    panel.hidden = !on;
+    if (on && !hf.reducedMotion) panel.animate([{ height: 0 }, { height: panel.scrollHeight + 'px' }], { duration: 200, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
+  function toggle(m) {
+    if (!m) return;
+    if (open && open !== m && open.el) unfold(open.el.querySelector('.tst-msg'), open.el.querySelector('.tst-more'), false);
+    const on = open !== m;
+    if (!m.el) return;
+    m.fresh = false;
+    m.el.querySelector('.tst-msg').classList.remove('is-new');
+    unfold(m.el.querySelector('.tst-msg'), m.el.querySelector('.tst-more'), on);
+    open = on ? m : null;
+    if (on) m.el.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const m = b.closest('li').mail, s = m.el.tst;
+    s.show(b.dataset.act, b.dataset.act === 'snooze' || b.dataset.act === 'file' ? -1 : 1);
+    decide([m], b.dataset.act, s);
+  });
+
+  /* ---- the bar for the whole box ---- */
+  foot.innerHTML = '<div><button type="button" class="tst-bar" id="tst-bar" aria-expanded="false"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M5 4 0 9l5 5M13 4 8 9l5 5" transform="translate(2 0)"/></svg><span></span><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M21 4l5 5-5 5M29 4l5 5-5 5" transform="translate(-2 0)"/></svg></button><div class="tst-more" hidden></div></div>';
+  const bar = makeStrip(foot, foot.firstElementChild, (kind) => decide(inBox(), kind, bar));
+  const barBtn = foot.querySelector('.tst-bar'), barMore = foot.querySelector('.tst-more');
+  barBtn.addEventListener('click', () => { if (inBox().length) unfold(barBtn, barMore, barMore.hidden); });
+  barMore.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    unfold(barBtn, barMore, false); barBtn.focus();
+    decide(inBox(), b.dataset.act, bar);
+  });
+
+  /* ---- deciding ---- */
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], NOW = new Date(2027, 5, 8);   // a Tuesday
+  const LATER = [['Later today', '13:00'], ['This evening', '18:00'], ['Tomorrow', 'Wed 8:00'], ['This weekend', 'Sat 9:00'], ['Next week', 'Mon 8:00'], ['Pick a date', 'Next 14 days']];
+  const LISTS = ['Glazes and clay', 'Classes', 'Kiln room', 'Invoices', 'Building', 'Read later'];
+  let pending = null, back = null; // what the sheet is about, and where focus returns
+
+  function decide(items, kind, strip) {
+    if (!items.length) { strip.home(); return; }
+    const all = strip === bar;
+    if (kind === 'snooze' || kind === 'file') {
+      if (!all) strip.slide(-strip.el.clientWidth, 200, null, true); else strip.slide(-strip.el.clientWidth * .75, 200, null, true);
+      openAsk(items, kind, strip);
+    } else if (all && kind === 'delete') {
+      strip.slide(strip.el.clientWidth * .75, 160, null, true);
+      openAsk(items, kind, strip);
+    } else commit(items, kind, strip);
+  }
+  function openAsk(items, kind, strip) {
+    pending = { items, kind, strip };
+    back = document.activeElement;
+    const n = items.length, what = n > 1 ? `${n} messages` : '';
+    const title = { snooze: `Snooze ${what || 'until'}`, file: `Add ${what || 'it'} to a list`, delete: `Delete all ${n} messages?` }[kind];
+    ask.style.setProperty('--c', ACTS[kind].bg); ask.style.setProperty('--on', ACTS[kind].on);
+    $('ask-t').innerHTML = icon(kind) + title;
+    const g = $('ask-g');
+    g.className = 'tst-grid' + (kind === 'file' ? ' is-lists' : kind === 'delete' ? ' is-sure' : '');
+    if (kind === 'snooze') g.innerHTML = LATER.map(([t, s], i) => `<button type="button" ${i < 5 ? `data-pick="${s.length > 5 ? s : 'Today ' + s}"` : 'data-dates'}>${t}<small>${s}</small></button>`).join('');
+    else if (kind === 'file') g.innerHTML = LISTS.map((t) => `<button type="button" data-pick="${t}">${t}</button>`).join('');
+    else g.innerHTML = `<button type="button" data-no>Keep them</button><button type="button" class="is-bad" data-pick="">Delete ${n}</button>`;
+    ask.hidden = $('veil').hidden = false;
+    inertRest(true);
+    if (!hf.reducedMotion) ask.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 230, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    if (!hf.preview) g.querySelector('button').focus();
+  }
+  const inertRest = (on) => [$('tabs'), view, foot].forEach((n) => { n.inert = on; });
+  function closeAsk() { ask.hidden = $('veil').hidden = true; inertRest(false); const p = pending; pending = null; return p; }
+  function dismiss() {
+    if (!pending) return;
+    const p = closeAsk();
+    p.strip.home();
+    if (!hf.preview) (p.strip === bar ? barBtn : p.strip.el.contains(back) ? back : p.items[0].el?.querySelector('.tst-msg'))?.focus({ preventScroll: true });
+    hf.announce('Nothing changed');
+  }
+  $('veil').addEventListener('click', dismiss);
+  ask.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('dates' in b.dataset) {
+      const g = $('ask-g');
+      g.className = 'tst-grid is-dates';
+      g.innerHTML = Array.from({ length: 14 }, (_, i) => { const d = new Date(NOW); d.setDate(d.getDate() + i + 1); const s = `${DAYS[d.getDay()]} ${d.getDate()} June`; return `<button type="button" data-pick="${s}" aria-label="${s}">${d.getDate()}<small>${DAYS[d.getDay()]}</small></button>`; }).join('');
+      g.querySelector('button').focus();
+      return;
+    }
+    if ('no' in b.dataset) { dismiss(); return; }
+    const p = closeAsk();
+    commit(p.items, p.kind, p.strip, b.dataset.pick);
+  });
+  ask.addEventListener('keydown', (e) => {
+    const all = [...ask.querySelectorAll('button')], i = all.indexOf(document.activeElement);
+    const cols = getComputedStyle($('ask-g')).gridTemplateColumns.split(' ').length;
+    const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+    if (move) { e.preventDefault(); all[clamp(i + move, 0, all.length - 1)]?.focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); all[(i + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus(); }
+  });
+
+  /* ---- doing, and undoing ---- */
+  const history = [];
+  let toastTimer, toastLeft = 0, toastAt = 0, live = false;
+  function commit(items, kind, strip, choice = '') {
+    const all = strip === bar, had = !hf.preview && (document.activeElement === document.body || root.contains(document.activeElement)) && lastInput === 'key';
+    const nextUp = !all && focusAfter(items[0]);
+    const was = items.map((m) => ({ m, box: m.box, chip: m.chip, fresh: m.fresh }));
+    const top = history.at(-1);
+    if (live && !all && top && !top.all && top.kind === kind && top.choice === choice) top.was.push(...was); else history.push({ kind, choice, all, was, soon: live }); // soon: the offer for the one before was still up
+    items.forEach((m) => {
+      if (m === open) open = null;
+      m.fresh = false;
+      m.box = { archive: 'archive', inbox: 'inbox', delete: 'gone', snooze: 'snoozed', file: 'archive' }[kind];
+      m.chip = kind === 'snooze' || kind === 'file' ? { kind, text: choice } : kind === 'inbox' ? null : m.chip?.kind === 'snooze' ? null : m.chip;
+    });
+    const dir = kind === 'snooze' || kind === 'file' ? -1 : 1;
+    items.forEach((m, i) => {
+      const li = m.el, s = li?.tst;
+      if (!li) return;
+      m.el = null; s.gone = true; li.inert = true;
+      setTimeout(() => {
+        if (all) s.show(kind, dir);
+        const far = li.clientWidth * 1.02, left = far - Math.abs(s.dx);
+        s.slide(dir * far, all ? 200 : clamp(left / Math.max(.9, Math.abs(s.v || 0)), 110, 190), () => shut(li), true);
+      }, all && !hf.reducedMotion ? i * 30 : 0);
+    });
+    if (all && bar.kind !== kind) bar.show(kind, dir);
+    if (all) bar.slide(dir * bar.el.clientWidth, 160, () => setTimeout(() => bar.home(200), 120), true);
+    counts(); offer();
+    const did = history.at(-1);
+    hf.announce(`${say(did)}${what(did) && `: ${what(did)}`}. Undo with Z`);
+    if (had) (nextUp || (inBox().length ? list.querySelector('.tst-msg') : barBtn))?.focus({ preventScroll: true });
+    settle();
+  }
+  const focusAfter = (m) => { const l = inBox(), i = l.indexOf(m); return (l[i + 1] || l[i - 1])?.el?.querySelector('.tst-msg'); };
+  // The gap closes while everything else is already usable.
+  function shut(li) {
+    const done = () => { li.remove(); settle(); };
+    if (hf.reducedMotion) { const a = li.animate([{ opacity: 1 }, { opacity: 0 }], 120); a.onfinish = done; return; }
+    li.animate([{ height: li.offsetHeight + 'px' }, { height: '0px', borderBottomWidth: 0 }], { duration: 200, easing: 'cubic-bezier(.3, .1, .2, 1)', fill: 'forwards' }).onfinish = done;
+  }
+  const say = (h) => {
+    const n = h.was.length, a = ACTS[h.kind], tail = h.kind === 'inbox' ? ' to the inbox' : h.choice ? (h.kind === 'snooze' ? ` until ${h.choice}` : ` under ${h.choice}`) : '';
+    return `${a.done}${n > 1 ? ` ${n}` : ''}${tail}`;
+  };
+  const what = (h) => (h.was.length > 1 ? '' : h.was[0].m.subject);
+  function offer() {
+    const fresh = toast.hidden;
+    const h = history.at(-1), line = toast.firstElementChild, sub = document.createElement('small');
+    line.textContent = say(h); sub.textContent = what(h);
+    if (what(h)) line.append(sub);
+    toast.hidden = false; live = true;
+    if (fresh && !hf.reducedMotion) toast.animate([{ transform: 'translateY(80px)' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    toastLeft = TOAST_MS; runToast();
+  }
+  function runToast() { toastAt = performance.now(); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, toastLeft); }
+  function hideToast() { clearTimeout(toastTimer); live = false; if (toast.contains(document.activeElement)) (list.querySelector('.tst-msg') || barBtn).focus({ preventScroll: true }); toast.hidden = true; }
+  const waitToast = () => { clearTimeout(toastTimer); toastLeft = Math.max(1500, toastLeft - (performance.now() - toastAt)); };
+  toast.addEventListener('pointerenter', waitToast);
+  toast.addEventListener('focusin', waitToast);
+  for (const t of ['pointerleave', 'focusout']) toast.addEventListener(t, () => { if (live) runToast(); });
+  toast.querySelector('button').addEventListener('click', undo);
+  function undo() {
+    const h = history.pop();
+    if (!h) { hf.announce('Nothing to undo'); return; }
+    if (h.soon && history.length) offer(); else hideToast(); // several quick decisions come back one at a time
+    h.was.slice().reverse().forEach(({ m, box: b, chip, fresh }) => {
+      if (m.el) { m.el.remove(); m.el = null; }
+      m.box = b; m.chip = chip; m.fresh = fresh;
+      if (b === box) insert(m, true);
+    });
+    counts(); settle();
+    const first = h.was.map((w) => w.m).filter((m) => m.el).sort((a, b) => a.order - b.order)[0];
+    if (first) { first.el.scrollIntoView({ block: 'nearest' }); if (lastInput === 'key') first.el.querySelector('.tst-msg').focus({ preventScroll: true }); }
+    hf.announce(h.was.length > 1 ? `${h.was.length} messages are back` : `${h.was[0].m.subject} is back`);
+  }
+  function insert(m, glow) {
+    const li = makeRow(m), after = [...list.children].find((n) => !n.tst.gone && n.mail.order > m.order);
+    list.insertBefore(li, after || null);
+    if (!glow) return;
+    li.firstElementChild.classList.add('tst-back');
+    if (!hf.reducedMotion) li.animate([{ height: '0px' }, { height: li.offsetHeight + 'px' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
+
+  /* ---- boxes ---- */
+  $('tabs').innerHTML = BOXES.map(([k, t]) => `<button type="button" role="tab" id="tst-tab-${k}" data-box="${k}" aria-controls="tst-view">${t}<i></i></button>`).join('');
+  function counts() {
+    BOXES.forEach(([k]) => { $('tab-' + k).querySelector('i').textContent = inBox(k).length || ''; });
+    const n = inBox().length, name = { snoozed: 'snoozed', inbox: 'in the inbox', archive: 'archived' }[box];
+    barBtn.children[1].textContent = n ? `${n > 1 ? 'All ' : ''}${n} ${name}` : 'All done';
+    foot.classList.toggle('is-none', !n);
+    barBtn.setAttribute('aria-disabled', !n);
+    if (!n && !barMore.hidden) unfold(barBtn, barMore, false);
+  }
+  const SCENE = `<svg viewBox="0 0 390 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="tst-sun" cx="272" cy="150" r="42" fill="color-mix(in srgb, var(--warn) 62%, var(--surface))"/><path d="M0 214C60 178 110 170 170 196s130 22 220-26v290H0z" fill="color-mix(in srgb, var(--good) 26%, var(--surface))"/><path d="M0 268c80-36 150-30 214 0s120 20 176-8v200H0z" fill="color-mix(in srgb, var(--good) 48%, var(--surface))"/><path d="M96 268v-40c0-26 18-44 42-44h4v-56h20v58c20 4 34 20 34 42v44z" fill="color-mix(in srgb, var(--bad) 62%, var(--surface))"/><path d="M128 272v-22a17 17 0 0 1 34 0v24z" fill="var(--text)"/><path d="M152 116c-8-14 10-20 2-34s12-20 6-36" fill="none" stroke="var(--border)" stroke-width="7" stroke-linecap="round"/><path d="M0 334c90-40 190-34 260-8s100 12 130 2v132H0z" fill="color-mix(in srgb, var(--good) 74%, var(--surface))"/><g fill="var(--surface)"><path d="M226 330h50c2 20-8 34-14 38h-22c-6-4-16-18-14-38z"/><path d="M296 312c12 0 9 12 9 18 12 6 15 32 2 46h-22c-13-14-10-40 2-46 0-6-3-18 9-18z"/></g><path d="M226 340h50M284 344h24" stroke="var(--accent-2)" stroke-width="4"/></svg>`;
+  /* Shows the scene, or the list, once the last row has gone. */
+  function settle() {
+    const none = !inBox().length && !list.children.length, e = $('empty');
+    if (none === !e.hidden) return;
+    e.hidden = !none;
+    if (!none) return;
+    e.innerHTML = box === 'inbox' ? `<p>The table is clear<small>Nothing left to sort. Go and make something.</small></p>${SCENE}` : `<p>${box === 'snoozed' ? 'Nothing snoozed' : 'The archive is empty'}<small>${box === 'snoozed' ? 'Messages you put off wait here.' : 'Finished messages and lists end up here.'}</small></p>`;
+    if (!hf.reducedMotion) e.animate([{ opacity: 0 }, { opacity: 1 }], 300);
+  }
+  function go(b) {
+    if (b === box) return;
+    box = b; open = null;
+    mail.forEach((m) => { m.el = null; });
+    if (!barMore.hidden) unfold(barBtn, barMore, false);
+    draw();
+    hf.announce(`${BOXES.find((x) => x[0] === b)[1]}, ${inBox().length} ${inBox().length === 1 ? 'message' : 'messages'}`);
+  }
+  function draw() {
+    list.replaceChildren();
+    inBox().forEach((m) => insert(m));
+    list.scrollTop = 0;
+    BOXES.forEach(([k, t]) => { const b = $('tab-' + k), on = k === box; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { list.setAttribute('aria-label', `${t} messages`); view.setAttribute('aria-labelledby', b.id); } });
+    $('empty').hidden = true;
+    counts(); settle(); rove();
+  }
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-box]'); if (b) go(b.dataset.box); });
+  $('tabs').addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault(); e.stopPropagation();
+    const k = BOXES[clamp(BOXES.findIndex((x) => x[0] === box) + d, 0, 2)][0];
+    go(k); $('tab-' + k).focus();
+  });
+
+  /* ---- finger or mouse ---- */
+  let grab = null, lastInput = '', blockClick = false;
+  root.addEventListener('pointerdown', (e) => {
+    lastInput = 'pointer'; root.classList.add('is-pointed'); quiet();
+    blockClick = false;
+    if (e.button || !e.isPrimary || grab) return;
+    const el = e.target.closest('.tst-strip');
+    if (!el || el.tst.gone || el.tst === bar && !inBox().length || e.pointerType === 'touch' && e.clientX - root.getBoundingClientRect().left < EDGE) return;
+    grab = { id: e.pointerId, s: el.tst, x: e.clientX, y: e.clientY, from: 0, on: false, v: 0, t: e.timeStamp, lx: e.clientX };
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab, dx = e.clientX - g.x, dy = e.clientY - g.y, dt = e.timeStamp - g.t;
+    if (dt > 0) { g.v += ((e.clientX - g.lx) / dt - g.v) * Math.min(1, dt / 35); g.t = e.timeStamp; g.lx = e.clientX; }
+    if (!g.on) {
+      if (Math.abs(dy) > SLOP && Math.abs(dx) < Math.abs(dy) * 1.3) { grab = null; return; } // that is a scroll
+      if (Math.abs(dx) < SLOP || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      g.on = true; blockClick = true;
+      g.x += Math.sign(dx) * SLOP;           // start from zero, so the row does not jump
+      g.s.stop(); g.from = g.s.dx; g.s.touch = e.pointerType !== 'mouse';
+      try { g.s.el.setPointerCapture(e.pointerId); } catch {}
+    }
+    let to = g.from + e.clientX - g.x;
+    g.side ||= Math.sign(to);
+    if (to * g.side < 0) to = -g.side * Math.max(0, Math.abs(to) - OVERRUN);
+    g.s.put(to);
+  });
+  function lift(e) {
+    if (e.pointerId !== grab?.id) return;
+    const { s, on, v, t } = grab;
+    grab = null;
+    if (!on) return;
+    s.v = v;
+    const flicked = e.timeStamp - t < 60 && Math.abs(v) > FLICK && Math.sign(v) === s.dir && Math.abs(s.dx) > 20;
+    const kind = e.type !== 'pointerup' ? null : s.stage > 0 ? s.kind : flicked ? actFor(s.dir, 1) : null;
+    if (!kind) { s.home(); return; }
+    if (s.stage < 1) s.show(kind, s.dir);
+    s.run(kind);
+  }
+  addEventListener('pointerup', lift);
+  addEventListener('pointercancel', lift);
+  root.addEventListener('click', (e) => { if (blockClick && e.detail) { e.preventDefault(); e.stopPropagation(); } blockClick = false; }, true);
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- keyboard ---- */
+  function rove() { const on = list.contains(document.activeElement) ? document.activeElement.closest('li') : list.firstElementChild; [...list.children].forEach((li) => { li.querySelector('.tst-msg').tabIndex = li === on ? 0 : -1; }); }
+  list.addEventListener('focusin', rove);
+  new MutationObserver(rove).observe(list, { childList: true });
+  addEventListener('keydown', (e) => {
+    lastInput = 'key'; root.classList.remove('is-pointed'); quiet();
+    if (e.ctrlKey || e.metaKey || e.altKey) { if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey) && !pending) { e.preventDefault(); undo(); } return; }
+    if (e.key === 'Escape') { if (pending) dismiss(); else if (grab?.on) { grab.s.home(); grab = null; } else if (open) { const btn = open.el.querySelector('.tst-msg'), inside = open.el.contains(document.activeElement); toggle(open); if (inside) btn.focus({ preventScroll: true }); }
+      else if (!barMore.hidden) { if (barMore.contains(document.activeElement)) barBtn.focus(); unfold(barBtn, barMore, false); }
+      return;
+    }
+    if (pending) return;
+    const rows = [...list.children].filter((li) => !li.tst.gone), li = document.activeElement?.closest?.('.tst-row'), i = rows.indexOf(li);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const to = i < 0 ? rows[0] : rows[i + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (!to) return;
+      e.preventDefault();
+      to.querySelector('.tst-msg').focus(); to.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'z') undo();
+    else {
+      const kind = { e: byRight(), '#': 'delete', Delete: 'delete', Backspace: 'delete', s: 'snooze', l: 'file' }[e.key];
+      const s = document.activeElement === barBtn ? bar : li?.tst;
+      if (!kind || !s || s.gone || e.repeat) return;
+      e.preventDefault();
+      s.show(kind, kind === 'snooze' || kind === 'file' ? -1 : 1);
+      s.v = 0;
+      s.run(kind);
+    }
+  });
+
+  /* ---- start ---- */
+  let hintTimer = 0, hinting = null;
+  function quiet() { clearTimeout(hintTimer); if (hinting) { cancelAnimationFrame(hinting.id); hinting.s.home(160); hinting = null; } }
+  mail.push(...[['Hallam Studio Supplies', 'Your receipt: 2 loop tools', 'Paid by card. Returns within 30 days, unused.', 'Fri', 'archive'], ['Ines', 'Can I bring my nephew on Saturday?', 'He is nine and very careful. Mostly careful.', 'Fri', 'snoozed']].map(([from, subject, body, at, b], i) => ({ order: 9 + i, from, subject, body, at, fresh: false, box: b, chip: b === 'snoozed' ? { kind: 'snooze', text: 'Fri 8:00' } : null, el: null })));
+  draw();
+
+  if (!hf.preview && !hf.reducedMotion) {
+    // Once, on arrival: the first row leans both ways and shows a colour on each side.
+    hintTimer = setTimeout(() => {
+      const s = list.firstElementChild?.tst, t0 = performance.now();
+      if (!s || grab) return;
+      const step = (now) => {
+        const u = (now - t0) / 1900;
+        if (u >= 1) { s.put(0); hinting = null; return; }
+        s.put(Math.sin(u * Math.PI * 2) * 68 * Math.min(1, Math.abs(Math.sin(u * Math.PI * 2)) + .35));
+        hinting.id = requestAnimationFrame(step);
+      };
+      hinting = { s, id: requestAnimationFrame(step) };
+    }, 700);
+  }
+
+  if (hf.preview) {
+    const dot = document.createElement('div');
+    dot.className = 'tst-finger';
+    root.append(dot);
+    // time, how far the row has been dragged. Through both zones, back, and let go as archive. Then the other way.
+    const K = [[0, 118], [700, 150], [1500, 150], [2300, 268], [3300, 268], [4000, 130], [4600, 128]], K2 = [[6400, 0], [7300, -130], [8200, -130], [9000, -262], [10000, -262], [10900, 0]];
+    const END = 12200, ease = (u) => u * u * (3 - 2 * u);
+    let clock = 0, last = 0, id = 0, s = null, sent = false;
+    const along = (keys) => { let i = keys.findIndex((k) => k[0] > clock); if (i < 1) i = keys.length - 1; const [a, x] = keys[i - 1], [b, y] = keys[i]; return x + (y - x) * ease(clamp((clock - a) / (b - a), 0, 1)); };
+    const put = (i, dx) => {
+      s = list.children[i]?.tst;
+      if (!s || s.gone) return;
+      s.put(dx);
+      const r = s.el.getBoundingClientRect(), o = root.getBoundingClientRect();
+      dot.style.opacity = 1;
+      dot.style.transform = `translate(${(dx > 0 || i === 1 ? 74 : 320) + dx}px, ${r.top - o.top + r.height / 2 + 14}px)`;
+    };
+    const play = (now) => {
+      clock += Math.min(50, now - last); last = now;
+      if (clock < 4600) put(1, along(K));
+      else if (clock < 6400) { if (!sent) { sent = true; dot.style.opacity = 0; s.v = .9; s.run('archive'); } }
+      else if (clock < 10900) put(2, along(K2));
+      else if (clock < END) { if (sent) { sent = false; dot.style.opacity = 0; s?.put(0); undo(); } }
+      else { clock = -900; }
+      if (clock < 0) { /* the finger comes back */ }
+      id = requestAnimationFrame(clock < 0 ? wind : play);
+    };
+    const wind = (now) => { clock += Math.min(50, now - last); last = now; if (clock >= 0) clock = 0; put(1, 118 * ease(clamp(1 + clock / 900, 0, 1))); id = requestAnimationFrame(clock >= 0 ? play : wind); };
+    if (hf.reducedMotion) put(1, 150);
+    else {
+      put(1, 118);
+      const go = () => { last = performance.now(); cancelAnimationFrame(id); id = requestAnimationFrame(clock < 0 ? wind : play); };
+      hf.on('pause', () => cancelAnimationFrame(id));
+      hf.on('resume', go);
+      if (!hf.paused) go();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>
