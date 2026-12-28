@@ -33,7 +33,7 @@
     .ui-card { border-radius: 0; border-inline: 0; } .group > .sum { border-radius: 0 !important; }
     .sum { grid-template-columns: 16px minmax(0, 1fr); gap: 6px var(--sp-3); padding-block: 12px; }
     .sum > .roll { grid-column: 2; }
-    .part { grid-template-columns: minmax(0, 1fr); padding-block: 6px; }
+    .part { grid-template-columns: minmax(0, 1fr); padding-block: 6px; } .part:not(.part--rest) > .end { min-height: 36px; }
   }
 </style>
 </head>
@@ -85,7 +85,9 @@
         ${rest.map(([w, l]) => `<li class="part part--rest"><span>${l.length === 1 ? 'Bike' : 'Bikes'} ${runs(l.map((b) => b.n))}</span><span class="end">${paint(w, `${odd.length && rest.length === 1 ? 'The other ' : ''}${l.length} ${WORD[w]}`)}</span></li>`).join('')}</ul></div>`;
   }
   const runs = (list) => { const out = []; for (const n of list) { const last = out.at(-1); if (last && last[1] === n - 1) last[1] = n; else out.push([n, n]); } return out.map(([a, b]) => (a === b ? a : b === a + 1 ? `${a}, ${b}` : `${a} to ${b}`)).join(', '); };
-  function draw(focus) { $('rows').innerHTML = groups.map(group).join(''); if (focus) document.querySelector(focus)?.focus(); }
+  let pressed = false; // a pointer press must not scroll the page away from what was pressed, the keyboard may
+  addEventListener('click', (ev) => { pressed = ev.detail > 0; }, true);
+  function draw(focus) { $('rows').innerHTML = groups.map(group).join(''); if (focus) document.querySelector(focus)?.focus({ preventScroll: pressed }); }
 
   $('rows').onclick = (ev) => {
     const sum = ev.target.closest('.sum'), done = ev.target.closest('[data-n]');
@@ -96,7 +98,7 @@
     }
     if (!done) return;
     const g = groups.find((x) => x.id === done.dataset.g), b = g.bikes.find((x) => x.n === Number(done.dataset.n)), was = { ...b };
-    b.first ??= b.what; b.what = 'back'; b.kept = true;
+    b.first ??= b.what; b.what = 'back'; b.kept = true; b.note = 'Checked in at 2:40 pm';
     const next = g.bikes.find((x) => ODD.includes(x.what));
     draw(next ? `[data-n="${next.n}"]` : `#sum-${g.id}`);
     const s = say(g); // the group speaks again, now with its next worst

@@ -294,7 +294,7 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 **Also consider**
 
 - Single-page sign-up (`sign-up/one-short-form`): Email, password and one button. Everything else is asked later. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
-- An example, filled in (`empty-states/example-filled-in`): The page works with made-up data, marked on every side, that clears in one press or leaves with the first real record. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg)
+- Sample data state (`empty-states/example-filled-in`): Fills the page with marked sample data until the first real data arrives. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg)
 
 ### 4. Sign-up with team discovery (`sign-up/finds-your-team`)
 
@@ -467,8 +467,8 @@ The steps become a bar with only the current name. The box on the right moves un
 
 **Also consider**
 
-- multi-step-forms/check-then-send (not in the index yet)
-- multi-step-forms/numbered-steps (not in the index yet)
+- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send.jpg)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
 - Single-page sign-up (`sign-up/one-short-form`): Email, password and one button. Everything else is asked later. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
 
 ## Pitfalls
@@ -508,7 +508,7 @@ Not separate options. Vary these yourself.
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
 - first-run (not in the index yet)
 - team-members (not in the index yet)
-- multi-step-forms (not in the index yet)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 
 ## Sources

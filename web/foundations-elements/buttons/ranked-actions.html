@@ -20,11 +20,14 @@
   .acts > .ui-btn { flex-shrink: 1; min-width: 0; }
   .said { user-select: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--h-md); padding: 0 4px; font-weight: var(--fw-medium); }
   .said .ui-icon { color: var(--good); }
-  .undo { border: 0; padding: 4px 6px; margin: -4px 0; background: none; cursor: pointer; }
+  .undo { border: 0; font: inherit; padding: 4px 6px; margin: -4px 0; background: none; cursor: pointer; }
   .row__acts .ui-btn--ghost { color: var(--text-muted); } .row__acts .ui-btn--ghost:is(:hover, :focus-visible) { color: var(--text); }
   .row__acts { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
   .apart { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
   .apart p { margin: 0; color: var(--text-muted); flex: 1 1 260px; } .apart b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+  .tick { display: grid; justify-items: center; align-items: center; } .tick > * { grid-area: 1 / 1; } .tick .is-sent { visibility: hidden; color: var(--good); display: inline-flex; align-items: center; gap: 6px; }
+  .is-told .tick > :first-child { visibility: hidden; } .is-told .tick .is-sent { visibility: visible; }
+  .is-off :is(.row__acts, .ui-list .undo) { display: none; } .is-off .ui-list__row { min-height: 0 !important; } .is-off .ui-list__row { color: var(--text-muted); }
   /* A label that does not fit takes a second line. It is never cut off. */
   .long .ui-btn { height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; text-align: center; }
   .is-narrow .firing { max-width: 392px; padding: var(--sp-5) var(--sp-4) var(--sp-6); margin-block: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
@@ -46,7 +49,7 @@
 <!-- handfeel:component:start -->
 <div class="sheet" id="sheet">
   <header class="head">
-    <div class="head__text"><h1 id="title" tabindex="-1">Glaze firing, Thursday 31 December</h1><p id="lead"></p></div>
+    <div class="head__text"><h1 id="title" tabindex="-1">Glaze firing, Thursday 31&nbsp;December</h1><p id="lead"></p></div>
     <div class="acts" id="acts" role="group" aria-label="This firing"></div>
   </header>
   <section class="ui-card" aria-labelledby="slots">
@@ -75,22 +78,27 @@
   const DAYS = ['Thursday 31 December', 'Saturday 2 January', 'Monday 4 January', 'Tuesday 5 January'];
   const PEOPLE = [['OF', 'Odalys Fenwick', '6 mugs, 2 bowls', 1], ['TM', 'Tobias Marchetti-Okonkwo', '14 dinner plates', 4], ['WC', 'Wren Castellanos', 'Asks for a whole shelf instead of half', 2, 'ask'], ['PL', 'Priya Lindqvist', '3 tall vases', 5], ['BA', 'Bartholomew Achterberg-Delacroix', '1 large platter', 3], ['JR', 'Juniper Row School', '28 pinch pots', 6]];
   const LABEL = { short: { print: 'Print sheet', move: 'Move firing', confirm: 'Confirm firing' }, long: { print: 'Print kiln sheet and shelf labels', move: 'Move firing to another day', confirm: 'Confirm firing and tell all 6 people' } };
-  let day = 0, status = 'open', words = LABEL.short;
+  let day = 0, was = null, status = 'open', words = LABEL.short, wren = false; // wren: her whole shelf was accepted
+
+  const nb = (d) => d.replace(/ (?=\S+$)/, '\u00a0'); // "31 December" stays on one line
+  const tell = (b, said) => { b.classList.add('is-told'); clearTimeout(b.t); b.t = setTimeout(() => b.classList.remove('is-told'), 2500); ui.say(said); };
 
   function draw() {
     const main = $('#acts .ui-btn--primary'), width = main?.offsetWidth;
-    $('#title').textContent = `Glaze firing, ${DAYS[day]}`;
-    $('#lead').innerHTML = { open: 'Kiln 2 loads at 8:00 am. 6 people are waiting to hear.', confirmed: 'All 6 people get an email at 5:00 pm. <button class="ui-link undo" data-do="undo">Undo</button>', cancelled: 'Cancelled. All 6 people get an email at 5:00 pm.' }[status];
-    const quiet = `<button class="ui-btn ui-btn--ghost" data-do="print">${words.print}</button><button class="ui-btn" data-ui-dialog="move" id="moveBtn">${words.move}</button>`;
+    $('#title').textContent = `Glaze firing, ${nb(DAYS[day])}`;
+    const moved = was === null ? '' : `Moved from ${DAYS[was].split(' ')[0]}. `, undo = '<button class="ui-link undo" data-do="undo">Undo</button>';
+    $('#lead').innerHTML = { open: moved ? `${moved}6 people are waiting to hear. ${undo}` : 'Kiln 2 loads at 8:00 am. 6 people are waiting to hear.', confirmed: `${moved}All 6 people get an email at 5:00 pm. ${undo}`, cancelled: 'Cancelled. All 6 people get an email at 5:00 pm.' }[status];
+    const quiet = `<button class="ui-btn ui-btn--ghost" data-do="print"><span class="tick"><span>${words.print}</span><span class="is-sent">${ui.icon('check', 'sm')}Printing</span></span></button><button class="ui-btn" data-ui-dialog="move" id="moveBtn">${words.move}</button>`;
     $('#acts').innerHTML = { open: `${quiet}<button class="ui-btn ui-btn--primary" data-do="confirm">${words.confirm}</button>`,
       confirmed: `${quiet}<span class="said" tabindex="-1">${ui.icon('check-circle', 'sm')}Confirmed</span>`,
       cancelled: `<button class="ui-btn is-only" data-do="undo">Bring firing back</button>` }[status];
     if (width && $('.said')) $('.said').style.minWidth = `${width}px`; // nothing beside it moves
+    $('#sheet').classList.toggle('is-off', status === 'cancelled'); $('#taken').textContent = status === 'cancelled' ? 'Every shelf is free' : `${wren ? '7½' : 7} of 8 shelves taken`;
     $('#apart').hidden = status === 'cancelled'; $('#apart').style.display = status === 'cancelled' ? 'none' : '';
   }
-  const row = ([mark, name, what, n, ask]) => `<li class="ui-list__row${ask ? ' equal' : ''}"><span class="ui-avatar ui-avatar--${n}" aria-hidden="true">${mark}</span><span class="ui-two ui-two--wrap"><span>${name}</span><small>${what}</small></span><span class="row__acts">${ask
+  const row = ([mark, name, what, n, ask]) => `<li class="ui-list__row${ask ? ' equal' : ''}"${ask ? ' id="ask"' : ''}><span class="ui-avatar ui-avatar--${n}" aria-hidden="true">${mark}</span><span class="ui-two ui-two--wrap"><span>${name}</span><small>${what}</small></span><span class="row__acts">${ask
     ? `<button class="ui-btn ui-btn--sm" data-ask="no" aria-label="Decline, ${name}">Decline</button><button class="ui-btn ui-btn--sm" data-ask="yes" aria-label="Accept, ${name}">Accept</button>`
-    : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="label" data-who="${name}" data-ui-tip="Print label" aria-label="Print label for ${name}"><i data-ui-icon="printer sm"></i></button>`}</span></li>`;
+    : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="label" data-who="${name}" data-ui-tip="Print label" aria-label="Print label for ${name}"><span class="tick"><i data-ui-icon="printer sm"></i><span class="is-sent">${ui.icon('check', 'sm')}</span></span></button>`}</span></li>`;
   $('#list').innerHTML = PEOPLE.map(row).join('');
   const drawMove = () => { const to = +(document.querySelector('[name=day]:checked')?.value ?? 1); $('#moveGo').textContent = `Move to ${DAYS[to].split(' ')[0]}`; };
   $('#move').addEventListener('ui:open', () => {
@@ -100,20 +108,23 @@
     $('#days input').focus({ focusVisible: false });
   });
   $('#days').addEventListener('change', drawMove);
-  $('#moveGo').onclick = () => { const was = day; day = +document.querySelector('[name=day]:checked').value; ui.close('move'); draw(); $('#moveBtn').focus(); ui.toast(`Moved to ${DAYS[day]}`, { action: 'Undo', onAction: () => { day = was; draw(); $('#moveBtn').focus(); } }); };
+  $('#moveGo').onclick = () => { const to = +document.querySelector('[name=day]:checked').value; was ??= day; if (was === to) was = null; day = to; ui.close('move'); draw(); $('#title').focus({ preventScroll: true, focusVisible: false }); ui.say(`Moved to ${DAYS[day]}`); };
   $('#cancel').addEventListener('ui:open', () => { $('#cancel .ui-dialog__title').textContent = `Cancel ${DAYS[day].split(' ')[0]}’s firing?`; });
   $('#cancelGo').onclick = () => { ui.close('cancel'); status = 'cancelled'; draw(); $('#title').focus({ preventScroll: true }); ui.say('Firing cancelled'); };
   document.addEventListener('click', (e) => {
     const ask = e.target.closest('[data-ask]');
-    if (ask) { const yes = ask.dataset.ask === 'yes', li = ask.closest('li'), said = yes ? 'Accepted, whole shelf' : 'Declined, stays at half';
-      li.style.minHeight = `${li.offsetHeight}px`; li.querySelector('small').textContent = '22 glaze tests'; // the rows below stay where they are
-      if (yes) $('#taken').textContent = '7½ of 8 shelves taken';
-      const cell = ask.parentElement; cell.innerHTML = `<span class="ui-small ui-muted" tabindex="-1">${said}</span>`; cell.firstChild.focus({ focusVisible: false }); ui.say(said); return; }
+    if (ask) { const yes = ask.dataset.ask === 'yes', li = ask.closest('li'), said = yes ? 'Accepted' : 'Declined', now = yes ? 'Has a whole shelf now.' : 'Stays at half a shelf.';
+      li.style.minHeight = `${li.offsetHeight}px`; // the rows below stay where they are
+      li.querySelector('small').innerHTML = `${now} <button class="ui-link undo" data-do="unask">Undo</button>`; wren = yes; draw();
+      const cell = ask.parentElement; cell.innerHTML = `<span class="ui-small ui-muted" tabindex="-1">${said}</span>`; cell.firstChild.focus({ focusVisible: false }); ui.say(`${said}. ${now}`); return; }
     const b = e.target.closest('[data-do]'); if (!b) return;
-    if (b.dataset.do === 'confirm') { status = 'confirmed'; document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); draw(); $('.said').focus({ focusVisible: false }); ui.say('Firing confirmed'); }
-    if (b.dataset.do === 'undo') { status = 'open'; draw(); $('#acts .ui-btn--primary').focus({ focusVisible: false }); ui.say('Not confirmed yet'); }
-    if (b.dataset.do === 'print') ui.toast('Kiln sheet sent to the studio printer', { kind: 'info' });
-    if (b.dataset.do === 'label') ui.toast(`Label for ${b.dataset.who} sent to the printer`, { kind: 'info' });
+    if (b.dataset.do === 'confirm') { status = 'confirmed'; draw(); $('.said').focus({ focusVisible: false }); ui.say('Firing confirmed'); }
+    if (b.dataset.do === 'undo') { // takes back the last thing: first the answer, then the move
+      if (status === 'open') { day = was; was = null; } else status = 'open';
+      draw(); $('#acts .ui-btn--primary').focus({ focusVisible: false }); ui.say(`${$('#title').textContent}. Not confirmed yet`); }
+    if (b.dataset.do === 'unask') { wren = false; draw(); $('#ask').outerHTML = row(PEOPLE[2]); $('#ask button').focus({ focusVisible: false }); ui.say('Not answered yet'); }
+    if (b.dataset.do === 'print') tell(b, 'Kiln sheet sent to the studio printer');
+    if (b.dataset.do === 'label') tell(b, `Label for ${b.dataset.who} sent to the printer`);
   });
   document.addEventListener('ui:state', (e) => {
     document.body.classList.toggle('is-narrow', e.detail.state === 'narrow');

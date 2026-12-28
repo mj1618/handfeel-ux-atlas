@@ -1,38 +1,33 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiet, inside the text: values you can change where you read them</title>
+<title>Inline select</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .desk { max-width: 620px; margin: 0 auto; padding: 32px 16px 48px; }
-  .desk .ui-card { padding: 24px 28px 12px; }
-  .desk h1 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
-  .lead { margin: 0; font-size: var(--fs-20); line-height: 32px; letter-spacing: -.01em; text-wrap: pretty; }
-  .said { min-height: 28px; margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 28px; }
+  body { background: var(--surface); }
+  .desk { max-width: 560px; margin: 0 auto; padding: 32px 24px 48px; }
+  .desk h1 { margin: 0 0 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .said { min-height: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; }
   .said .ok, .said .no { display: inline-flex; align-items: center; gap: 6px; } .said .ok .ui-icon { color: var(--good); } .said .no { color: var(--bad); }
   .said button { position: relative; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } .said button::before { content: ""; position: absolute; inset: -4px -6px; }
 
-  /* The quiet value. A dotted line says it can be changed; the box and the arrow come when you reach for it.
-     Inside a sentence there is no arrow with a mouse: room for it would leave a hole between two words. */
+  /* The quiet value. A dotted line says it can be changed; the box and the arrow come when you reach for it. */
   .quiet { position: relative; display: inline-flex; align-items: center; max-width: 100%; margin: 0 -5px; padding: 0 5px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); letter-spacing: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-1); }
-  :not(.lead) > .quiet { min-height: 24px; }
+  .quiet { min-height: 24px; }
   .quiet > span { text-decoration: underline dotted var(--line-field) 1.5px; text-underline-offset: 5px; min-width: 0; }
   .quiet > .ui-icon { color: var(--text-muted); opacity: 0; transition: opacity var(--dur-1); }
   .quiet:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--wash-2); } .quiet:is(:hover, :focus-visible, [aria-expanded="true"]) > .ui-icon { opacity: 1; }
   .quiet[aria-expanded="true"] { background: var(--wash-3); }
-  .lead .quiet > .ui-icon { display: none; }
   .quiet:focus-visible { outline-offset: 0; }
-  @media (pointer: coarse), (max-width: 640px) { .quiet > .ui-icon, .lead .quiet > .ui-icon { display: block; opacity: 1; } .quiet { padding-right: 1px; } .quiet::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2) 0; } }
+  @media (pointer: coarse), (max-width: 640px) { .quiet > .ui-icon { opacity: 1; } .quiet { padding-right: 1px; } .quiet::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2) 0; } }
 
-  .facts { margin-top: 16px; border-top: 1px solid var(--line); } .facts .ui-dl--rows > div { grid-template-columns: 148px minmax(0, 1fr); align-items: start; } .facts dd:has(.quiet) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; } .facts .said { margin: 0; min-height: 0; line-height: 24px; }
-  .notes { margin-top: 28px; } .notes header { display: flex; align-items: baseline; gap: 6px; padding: 0 4px 8px; } .notes h2 { margin: 0; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); } .notes header .quiet { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .notes li { padding: 12px 4px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; } .notes li p { margin: 0; grid-column: 1 / -1; color: var(--text-muted); text-wrap: pretty; } .notes li b { font-weight: var(--fw-medium); } .notes li time { font-size: var(--fs-13); color: var(--text-muted); }
+  .facts { border-top: 1px solid var(--line); } .facts .ui-dl--rows > div { grid-template-columns: 148px minmax(0, 1fr); align-items: baseline; } .facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 24px; }
 
   .rows > .ui-listbox { position: relative; max-height: min(400px, 60dvh); outline: 0; min-width: 220px; background: var(--surface-float); }
   .rows .ui-option b { flex: 1; font-weight: var(--fw-regular); min-width: 0; overflow-wrap: anywhere; } .rows .ui-option b small { display: block; font-size: var(--fs-13); line-height: 18px; }
@@ -40,49 +35,32 @@
   .rows [role="group"] { background: inherit; }
   .rows > .ui-listbox:focus-visible .is-active { box-shadow: inset 0 0 0 2px var(--accent); }
   dialog.rows[open] { display: flex; flex-direction: column; overflow: hidden; } dialog.rows > .ui-listbox { flex: 1; min-height: 0; max-height: none; padding: 4px 8px 16px; } dialog.rows .ui-option { min-height: 48px; }
-  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk .ui-card { padding: 18px 16px 6px; } .facts .ui-dl--rows > div { grid-template-columns: minmax(0, 1fr); } .lead { font-size: 18px; line-height: 34px; } }
+  @media (max-width: 480px) { .desk { padding: 20px 16px 32px; } .facts .ui-dl--rows > div { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
 <main class="desk">
-  <article class="ui-card">
-    <h1>Booking K-4127</h1>
-    <p class="lead">Aria Lindqvist boards at <button class="quiet" type="button" id="board"></button> on Saturday 12 June for the night boat to Tarn Island.</p>
-    <div class="said" id="board-said" role="status"></div>
-    <div class="facts"><dl class="ui-dl ui-dl--rows">
-      <div><dt>Leaves</dt><dd id="leaves"></dd></div>
-      <div><dt>Party</dt><dd>2 adults and a car, 4.6 m</dd></div>
-      <div><dt>Cabin</dt><dd>Inside twin, C214</dd></div>
-      <div><dt>Looked after by</dt><dd><button class="quiet" type="button" id="who"></button><div class="said" id="who-said" role="status"></div></dd></div>
-    </dl></div>
-  </article>
-  <section class="notes" aria-labelledby="notes-title"><header><h2 id="notes-title">Messages</h2><button class="quiet" type="button" id="sort"></button></header><ul class="ui-list" id="notes"></ul></section>
+  <h1>Order #1048</h1>
+  <div class="facts"><dl class="ui-dl ui-dl--rows">
+    <div><dt>Customer</dt><dd>Okafor and Daughters</dd></div>
+    <div><dt>Total</dt><dd class="ui-num">$148.50</dd></div>
+    <div><dt>Assigned to</dt><dd><button class="quiet" type="button" id="who"></button><div class="said" id="who-said" role="status"></div></dd></div>
+    <div><dt>Shipping method</dt><dd><button class="quiet" type="button" id="method"></button><div class="said" id="method-said" role="status"></div></dd></div>
+    <div><dt>Status</dt><dd><button class="quiet" type="button" id="status"></button><div class="said" id="status-said" role="status"></div></dd></div>
+  </dl></div>
 </main>
 
 <script>
-/* The same boarding points are used by every option of this type. */
-const COASTS = [
-  ['North coast', [
-    { id: 'ardvane', name: 'Ardvane', leaves: '7:10 pm', by: '6:20 pm' },
-    { id: 'skellmouth', name: 'Skellmouth', leaves: '8:30 pm', by: '7:40 pm' },
-    { id: 'harrow', name: 'Port Harrow', leaves: '9:05 pm', by: '8:15 pm' }]],
-  ['West coast', [
-    { id: 'tarrin', name: 'Tarrin Bay', leaves: '7:45 pm', by: '6:55 pm' },
-    { id: 'corran', name: 'Little Corran', leaves: '8:20 pm', by: '7:50 pm', off: 'No car deck' },
-    { id: 'maren', name: 'St Maren', leaves: '10:15 pm', by: '9:25 pm' }]],
-  ['South coast', [
-    { id: 'fenwick', name: 'Fenwick Quay', leaves: '6:50 pm', by: '6:00 pm' },
-    { id: 'marrowby', name: 'Marrowby', leaves: '9:40 pm', by: '8:50 pm' },
-    { id: 'eastermouth', name: 'Eastermouth and Newhithe Harbour', leaves: '11:00 pm', by: '10:10 pm' }]],
+/* The same shipping methods are used by every option of this type that has a flat list. */
+const METHODS = [
+  { id: 'economy', name: 'Economy', note: 'Arrives 6 to 11 January', price: 5.5 },
+  { id: 'standard', name: 'Standard', note: 'Arrives 2 to 5 January', price: 9.95 },
+  { id: 'express', name: 'Express', note: 'Arrives Wednesday 30 December', price: 14.95 },
+  { id: 'sameday', name: 'Same-day courier', note: 'Arrives today by 8 pm', price: 29, off: 'Closed for today' },
+  { id: 'pickup', name: 'Pick up in store', note: 'Ready today from 3 pm', price: 0 },
 ];
-const PEOPLE = [{ id: 'nobody', name: 'Nobody yet' }, { id: 'mirren', name: 'Mirren Adeyemi' }, { id: 'tobias', name: 'Tobias Hale' }, { id: 'ines', name: 'Ines Carrow' }, { id: 'jun', name: 'Jun Watanabe-Price' }];
-const ORDERS = [{ id: 'new', name: 'newest first' }, { id: 'old', name: 'oldest first' }, { id: 'open', name: 'unanswered first' }];
-const NOTES = [
-  { at: 3, day: '27 May', from: 'Aria Lindqvist', text: 'Could we board further west? We are driving up from Marrowby and would like to stop on the way.', open: true },
-  { at: 2, day: '24 May', from: 'Mirren Adeyemi', text: 'I have put you near the front of the car deck, so you will be off early.' },
-  { at: 1, day: '21 May', from: 'Aria Lindqvist', text: 'The car has a roof box now. It is 2.1 m high with it on. Is that a problem?', open: true },
-];
-const PLACES = COASTS.flatMap(([, l]) => l);
+const STATUSES = ['New', 'Packing', 'Ready to ship', 'Shipped', 'Delivered', 'On hold'].map((name) => ({ id: name.toLowerCase().replace(/ /g, ''), name }));
+const PEOPLE = [{ id: 'nobody', name: 'Nobody yet' }, { id: 'priya', name: 'Priya Shah' }, { id: 'tom', name: 'Tom Becker' }, { id: 'ines', name: 'Ines Carrow' }, { id: 'alex', name: 'Alexandra Papadopoulos-Whitfield' }];
 
 const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const narrow = matchMedia('(max-width: 640px)');
@@ -124,7 +102,7 @@ function picker(by, { title, groups, get, set }) {
 
   function choose(i) {
     const o = opts()[i];
-    if (o.ariaDisabled === 'true') { mark(i); ui.say(`${o.textContent.trim()}. Cannot be chosen.`); return false; }
+    if (o.ariaDisabled === 'true') { mark(i); ui.say(`${o.querySelector('b').firstChild.textContent} cannot be chosen. ${o.querySelector('small').textContent}`); return false; }
     const same = o.dataset.id === get(); close(); if (!same) set(o.dataset.id); return true;
   }
   function type(key) {
@@ -151,36 +129,29 @@ function picker(by, { title, groups, get, set }) {
   return { open };
 }
 
-/* A value that saves itself. The new value shows at once; the line below says how it went, with a way back. */
+/* A value that saves itself. The new value shows at once; the message beside it says how it went, with a way back. */
 let refuse = state === 'not-saved';
-function field(id, { title, groups, value, rest, wrote = () => {} }) {
+function field(id, { title, groups, value }) {
   const all = () => groups().flatMap(([, l]) => l), name = (v) => all().find((x) => x.id === v).name, by = $(id), said = $(`${id}-said`);
   let now = value, turn = 0;
-  const show = () => { by.innerHTML = `<span>${ui.escape(name(now))}</span>${ui.icon('chevron-down', 'sm')}`; by.setAttribute('aria-label', `${title}: ${name(now)}. Change`); wrote(now); };
+  const show = () => { by.innerHTML = `<span>${ui.escape(name(now))}</span>${ui.icon('chevron-down', 'sm')}`; by.setAttribute('aria-label', `${title}: ${name(now)}. Change`); };
   const line = (html, label, act) => { said.innerHTML = html + (label ? ` <button class="ui-link" type="button">${label}</button>` : ''); if (act) said.querySelector('button').onclick = () => { act(); by.focus({ preventScroll: true }); }; };
-  const saved = (was) => line(`<span class="ok">${ui.icon('check', 'sm')}Saved</span>`, `Undo${rest ? '' : '<span class="ui-sr">'}, back to ${ui.escape(name(was))}${rest ? '' : '</span>'}`, () => save(was, true));
+  const saved = (was) => line(`<span class="ok">${ui.icon('check', 'sm')}Saved</span>`, `Undo<span class="ui-sr">, back to ${ui.escape(name(was))}</span>`, () => save(was, true));
   const fail = (v) => line(`<span class="no">${ui.icon('alert', 'sm')}${ui.escape(name(v))} was not saved.</span>`, 'Try again', () => { refuse = false; save(v); });
   function save(v, back) {
     const was = now, mine = ++turn; now = v; show(); line('<span>Saving</span>');
     setTimeout(() => { if (mine !== turn) return; if (refuse) { now = was; show(); fail(v); } else if (back) line(`<span class="ok">${ui.icon('check', 'sm')}Back to ${ui.escape(name(v))}</span>`); else saved(was); }, 500);
   }
-  show(); if (rest) said.textContent = rest;
+  show();
   return { ...picker(by, { title, groups, get: () => now, set: save }), saved: (v, was) => { now = v; show(); saved(was); }, fail };
 }
-const board = field('board', { title: 'Boarding point', groups: () => COASTS, value: 'skellmouth', rest: 'Mirren set this on 21 May',
-  wrote: (v) => { const p = PLACES.find((x) => x.id === v); $('leaves').textContent = `${p.leaves}, check in by ${p.by}`; } });
-field('who', { title: 'Looked after by', groups: () => [['', PEOPLE]], value: 'mirren' });
+const status = field('status', { title: 'Status', groups: () => [['', STATUSES]], value: 'packing' });
+field('method', { title: 'Shipping method', groups: () => [['', METHODS]], value: 'standard' });
+field('who', { title: 'Assigned to', groups: () => [['', PEOPLE]], value: 'priya' });
 
-/* Sorting is only a way of looking, so there is nothing to save and nothing to undo. */
-let order = 'new';
-const sorted = () => {
-  $('sort').innerHTML = `<span>${ORDERS.find((o) => o.id === order).name}</span>${ui.icon('chevron-down', 'sm')}`; $('sort').setAttribute('aria-label', `Order: ${ORDERS.find((o) => o.id === order).name}. Change`);
-  $('notes').innerHTML = [...NOTES].sort((a, b) => (order === 'old' ? a.at - b.at : order === 'open' ? !!b.open - !!a.open || b.at - a.at : b.at - a.at)).map((n) => `<li><b>${n.from}</b><time>${n.day}</time><p>${n.text}</p></li>`).join('');
-};
-sorted(); picker($('sort'), { title: 'Order', groups: () => [['', ORDERS]], get: () => order, set: (v) => { order = v; sorted(); ui.say(`Messages, ${ORDERS.find((o) => o.id === v).name}`); } });
-
-if (state === 'saved') board.saved('tarrin', 'skellmouth'); if (state === 'not-saved') board.fail('tarrin');
-if (state === 'open') addEventListener('DOMContentLoaded', () => setTimeout(() => board.open(false)));
+if (state === 'saved') status.saved('shipped', 'packing'); if (state === 'not-saved') status.fail('shipped');
+// Opens by itself so that the list can be seen at once. In a product it waits for a press.
+if (!['closed', 'saved', 'not-saved'].includes(state)) addEventListener('DOMContentLoaded', () => setTimeout(() => status.open(false)));
 </script>
 </body>
 </html>

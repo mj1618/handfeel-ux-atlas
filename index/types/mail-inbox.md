@@ -634,8 +634,8 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
-- bulk-actions (not in the index yet)
-- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - toasts (not in the index yet)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)

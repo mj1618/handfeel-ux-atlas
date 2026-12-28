@@ -19,7 +19,7 @@
   .foot { justify-content: space-between; gap: var(--sp-3) var(--sp-4); min-height: 60px; }
   .tell { margin: 0; flex: 1 1 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
   .is-bad { color: var(--bad) !important; }
-  .ui-list__row { align-items: center; } .ui-list__row small { white-space: normal; }
+  .ui-list__row { align-items: center; } .ui-list__row .ui-two > span { text-wrap: balance; } .ui-list__row small { white-space: normal; }
 
   /* Every label lies in the same cell, so the button is as wide as its longest one and never moves. */
   .says { display: grid; justify-items: center; align-items: center; }
@@ -40,7 +40,7 @@
 <!-- handfeel:component:start -->
 <section class="ui-card" aria-labelledby="t1">
   <div class="ui-card__body top">
-    <h1 id="t1">Glaze firing, Thursday 31 December</h1><p>Kiln 2 loads at 8:00 am. 6 people are waiting to hear.</p>
+    <h1 id="t1">Glaze firing, Thursday 31&nbsp;December</h1><p>Kiln 2 loads at 8:00 am. 6 people are waiting to hear.</p>
     <div class="ui-field note"><label class="ui-label" for="note">Note for everyone</label>
       <textarea class="ui-textarea" id="note" rows="2" style="min-height:64px">Please wipe the glaze off the base of your pieces by Wednesday night.</textarea>
       <div class="note__foot"><p class="tell" id="noteTell" role="status"></p><button class="ui-btn ui-btn--sm" id="save" data-now="idle" aria-describedby="noteTell"><span class="says"><span class="is-idle">Save note</span><span class="is-working"><i class="turn"></i>Saving</span><span class="is-done"><i data-ui-icon="check"></i>Saved</span><span class="is-failed">Try again</span></span></button></div>
@@ -52,23 +52,27 @@
   <div class="ui-card__head"><h2 class="ui-card__title" id="t2">Also to confirm this week</h2></div>
   <ul class="ui-list" id="list"></ul>
 </section>
+<div class="ui-menu ui-menu--sheet" id="days" popover aria-label="Days when Kiln 3 is free"><div class="ui-menu__label">Kiln 3 is free on</div><button class="ui-menu__item" data-day="Monday 4&nbsp;January"><span>Monday 4&nbsp;January</span></button><button class="ui-menu__item" data-day="Wednesday 6&nbsp;January"><span>Wednesday 6&nbsp;January</span></button></div>
 <!-- handfeel:component:end -->
 </main>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const TAKEN = 'Kiln 3 was taken at 2:38 pm. Nothing was confirmed.';
   const ROWS = [
-    { id: 'bisque', name: 'Bisque firing, Tuesday 29 December', sub: 'Kiln 1, 5 people', done: '5 people emailed at 2:41 pm', does: 'slow' },
-    { id: 'raku', name: 'Raku firing, Friday 1 January', sub: 'Yard kiln, 2 people', done: '2 people emailed at 2:41 pm', does: 'fails-once' },
-    { id: 'lustre', name: 'Lustre firing, Saturday 2 January', sub: 'Kiln 3, 1 person', does: 'refused' }];
+    { id: 'bisque', name: 'Bisque firing, Tuesday 29\u00a0December', sub: 'Kiln 1, 5 people', done: '5 people emailed at 2:41 pm', does: 'slow' },
+    { id: 'raku', name: 'Raku firing, Friday 1\u00a0January', sub: 'Yard kiln, 2 people', done: '2 people emailed at 2:41 pm', does: 'fails-once' },
+    { id: 'lustre', name: 'Lustre firing, Saturday 2\u00a0January', sub: 'Kiln 3, 1 person', done: '1 person emailed at 2:41 pm', does: 'refused' }];
   $('#list').innerHTML = ROWS.map((r) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span id="${r.id}-n">${r.name}</span><small id="${r.id}-t" role="status">${r.sub}</small></span>
     <button class="ui-btn ui-btn--sm" id="${r.id}" data-now="idle" aria-describedby="${r.id}-n ${r.id}-t"><span class="says"><span class="is-idle">Confirm</span><span class="is-working"><i class="turn"></i>Confirming</span><span class="is-done">${ui.icon('check')}Confirmed</span><span class="is-failed">Try again</span><span class="is-other">Pick a day</span></span></button></li>`).join('');
 
   /** One button, one job. A press while it works or once it is done does nothing. */
   function job(btn, tell, { work, done, failed, said, again }) {
     const first = tell.innerHTML;
-    const set = (now, text, bad) => { btn.dataset.now = now; if (now === 'working' || now === 'done') btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled'); if (text !== undefined) { tell.textContent = text; tell.classList.toggle('is-bad', !!bad); } };
+    const set = (now, text, bad) => { btn.dataset.now = now;
+      if (now === 'other') { btn.dataset.uiMenu = 'days'; btn.dataset.uiAlign = 'end'; btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', false); } else if (btn.dataset.uiMenu) { delete btn.dataset.uiMenu; btn.removeAttribute('aria-haspopup'); btn.removeAttribute('aria-expanded'); }
+      if (now === 'working' || now === 'done') btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled'); if (text !== undefined) { tell.textContent = text; tell.classList.toggle('is-bad', !!bad); } };
     let tries = 0, back;
     const run = async () => {
       if (/working|done/.test(btn.dataset.now) && !(again && btn.dataset.now === 'done')) return;
@@ -78,7 +82,7 @@
       if (r.ok) { set('done', done); ui.say(said.done); if (again) back = setTimeout(() => set('idle', ''), 2000); }
       else { set(r.other ? 'other' : 'failed', r.why, true); }
     };
-    btn.onclick = () => { if (btn.dataset.now === 'other') return ui.toast('Kiln 3 is free on Monday 4 and Wednesday 6 January', { kind: 'info' }); run(); };
+    btn.onclick = () => { if (btn.dataset.now !== 'other') run(); }; // then it opens the list of free days
     return { set, run, reset: () => { clearTimeout(back); if (btn.dataset.now === 'done') set('idle', ''); } };
   }
   const T = { hold: false };
@@ -88,14 +92,17 @@
   const jobs = Object.fromEntries(ROWS.map((r) => [r.id, job($(`#${r.id}`), $(`#${r.id}-t`), {
     work: async (n) => {
       await wait(r.does === 'slow' ? 7000 : 1400);
-      if (r.does === 'refused') return { other: true, why: 'Somebody booked Kiln 3 at 2:38 pm. This one needs another day.' };
+      if (r.does === 'refused') return { other: true, why: TAKEN };
       return r.does === 'fails-once' && n === 1 ? { why: 'The kiln did not answer. Nothing was confirmed.' } : { ok: true };
-    }, done: r.done, said: { working: 'Confirming', done: `${r.name} confirmed` } })]));
+    }, done: r.done, said: { working: 'Confirming', get done() { return `${r.name} confirmed`; } } })]));
+  /* Another day: the name in the row changes, and the same button carries on */
+  $('#days').addEventListener('click', (e) => { const d = e.target.closest('[data-day]'); if (!d) return; const r = ROWS[2]; r.does = 'works'; r.name = `Lustre firing, ${d.dataset.day}`;
+    setTimeout(() => { $('#lustre-n').textContent = r.name; $('#lustre').focus({ focusVisible: false }); jobs.lustre.run(); }); });
   document.addEventListener('ui:state', ({ detail: { state } }) => {
     if (hf.preview && state === 'default') { state = 'working'; jobs.bisque.set('done', ROWS[0].done); jobs.raku.set('failed', 'The kiln did not answer. Nothing was confirmed.', true); }
     if (state === 'working') { T.hold = true; main.run(); }
     if (state === 'done') { main.set('done', 'All 6 people were emailed at 2:41 pm.'); jobs.bisque.set('done', ROWS[0].done); }
-    if (state === 'failed') { main.set('failed', 'No connection, so nothing was sent. Your note is still here.', true); jobs.raku.set('failed', 'The kiln did not answer. Nothing was confirmed.', true); jobs.lustre.set('other', 'Somebody booked Kiln 3 at 2:38 pm. This one needs another day.', true); }
+    if (state === 'failed') { main.set('failed', 'No connection, so nothing was sent. Your note is still here.', true); jobs.raku.set('failed', 'The kiln did not answer. Nothing was confirmed.', true); jobs.lustre.set('other', TAKEN, true); }
   });
 })();
 </script>

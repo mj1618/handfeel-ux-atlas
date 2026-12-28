@@ -378,7 +378,7 @@ Same bar at the top edge, scrolling sideways, with the edges fading to show ther
 **Also consider**
 
 - Table of contents beside the text (`wayfinding/sticky-contents`): All headings of a long page stay beside the text. The one being read is marked, and any is one press away. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-contents.jpg)
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - product-pages (not in the index yet)
 
@@ -552,7 +552,7 @@ Same order. The list is one column with 44 px a row. Previous and Next stack at 
 **Also consider**
 
 - Table of contents beside the text (`wayfinding/sticky-contents`): All headings of a long page stay beside the text. The one being read is marked, and any is one press away. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-contents.jpg)
-- multi-step-forms (not in the index yet)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
 - pagination (not in the index yet)
 - help-centres (not in the index yet)
 
@@ -596,7 +596,7 @@ Not separate options. Vary these yourself.
 
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 - Sidebars (`sidebars`): Move between the places of a bigger product without having to remember where things are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - pagination (not in the index yet)

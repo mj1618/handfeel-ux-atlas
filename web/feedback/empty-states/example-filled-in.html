@@ -3,38 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An example, filled in: empty states</title>
+<title>Sample data state</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  body { background: var(--surface); }
-  .ui-page { gap: var(--sp-5); }
-  /* Room to scroll a button out from under a message */
-  @media (max-width: 860px) { .ui-page { padding-bottom: 104px; } }
+  /* Only the panel that is empty, large in the middle */
+  body { background: var(--bg); }
+  .stage { display: grid; align-content: center; min-height: 100dvh; max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .panel { display: flex; flex-direction: column; min-height: 520px; }
+  .panel > .ui-card__head { min-height: 56px; padding: 10px 12px 10px var(--sp-5); }
+  .panel > .ui-card__head h1 { font-size: var(--fs-16); }
+  .fill { flex: 1; display: grid; align-content: center; }
+  .fill[hidden], .panel [hidden] { display: none; }
   .ui-input::-webkit-search-cancel-button { display: none; }
-  .ui-navbar { padding-inline: var(--sp-8); }
-  .ui-pagehead { min-height: var(--h-lg); }
-  .ui-pagehead__actions { justify-content: flex-end; }
-  .ui-pagehead__actions:not(:has(> :not([hidden]))) { display: none; }
-  .ui-navbar .ui-avatar--mark { --_s: 24px; border-radius: 50% 50% 7px 7px; }
-  /* No tick boxes in these lists: the narrow form starts at the edge */
-  @container ui-table (max-width: 640px) { .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0; } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
-  @media (min-width: 861px) { .ui-page { padding-top: var(--sp-8); } }
-  /* The empty part: as big as the space it stands in */
-  .nothing { padding: clamp(24px, 9vh, 88px) 0 var(--sp-12); gap: 6px; }
-  .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-4); }
-  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* The message: picture, title, one sentence, what to do */
+  .nothing { padding: var(--sp-8) var(--sp-5); gap: 6px; }
+  .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-3); }
+  .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
   .nothing h2:focus { outline: 0; }
   .nothing p { max-width: 46ch; }
   .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
+  @container ui-table (max-width: 640px) { .panel .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: var(--sp-4); } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
+  @media (max-width: 640px) { .stage { align-content: start; padding: 12px 12px 96px; } .panel > .ui-card__head { padding-left: var(--sp-4); } }
   /* The edge says "not real" on every side, so a cropped picture of it says so too */
-  .sheet { --edge: 0px; display: grid; gap: var(--sp-6); }
-  .is-example .sheet { position: relative; padding: 0 var(--sp-6) var(--sp-6); border: 5px solid transparent; border-radius: var(--r-lg); margin-inline: calc(var(--sp-6) * -1);
-    background: linear-gradient(var(--surface), var(--surface)) padding-box, repeating-linear-gradient(-45deg, color-mix(in oklab, var(--c4) 72%, var(--surface)) 0 6px, color-mix(in oklab, var(--c4) 16%, var(--surface)) 6px 12px) border-box; }
-  .told { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 calc(var(--sp-6) * -1); padding: 12px var(--sp-6); border-bottom: 1px solid var(--line); border-radius: 2px 2px 0 0; background: var(--surface); }
   .told p { flex: 1; margin: 0; min-width: 200px; text-wrap: pretty; } .told b { font-weight: var(--fw-strong); }
   .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-8); }
   .sheet h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
@@ -43,81 +37,72 @@
   .fill { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; } .fill li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .fill .ui-spread { flex-wrap: nowrap; align-items: end; }
   .later { display: grid; align-content: center; min-height: 220px; padding: var(--sp-6); border: 1px dashed var(--line-field); border-radius: var(--r-lg); color: var(--text-muted); text-align: center; margin-top: var(--sp-3); text-wrap: balance; }
   .sheet .ui-alert:focus { outline: 0; }
-  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } .is-example .sheet { margin-inline: -8px; padding: 0 12px 16px; } .told { margin: 0 -12px; padding: 10px 12px; } .is-example .told { top: 56px; } }
+  .sheet { display: grid; gap: var(--sp-6); padding: var(--sp-5); }
+  .told { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) 0; padding: 12px var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .panel.is-example { border: 5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, repeating-linear-gradient(-45deg, color-mix(in oklab, var(--c4) 72%, var(--surface)) 0 6px, color-mix(in oklab, var(--c4) 16%, var(--surface)) 6px 12px) border-box; }
+  .nodown { margin: 0; padding: 10px var(--sp-5); border-bottom: 1px solid var(--line); }
+  .ui-card__head { gap: 8px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } .sheet { padding: var(--sp-4); } .told { margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0; padding: 10px var(--sp-4); } }
 </style>
 </head>
 <body>
-<header class="ui-navbar">
-  <a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--mark" aria-hidden="true">C</span>Cloudberry Pottery</a>
-  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Home</a><a class="ui-tab" href="#x">Classes</a><a class="ui-tab" href="#x">Students</a><a class="ui-tab" href="#x">Messages</a><a class="ui-tab" href="#x">Payments</a><a class="ui-tab" href="#x" aria-current="page">Reports</a></nav>
-  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous">SA</span></div>
-</header>
-<header class="ui-topbar">
-  <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="m-nav" aria-label="Menu"><i data-ui-icon="menu"></i></button>
-  <span class="ui-truncate">Cloudberry Pottery</span>
-  <span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Severin Aldous" style="margin-right:8px">SA</span>
-</header>
-<div class="ui-menu ui-menu--sheet" id="m-nav" popover aria-label="Main"><a class="ui-menu__item" href="#x"><i data-ui-icon="home"></i><span>Home</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="calendar"></i><span>Classes</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="users"></i><span>Students</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="chat"></i><span>Messages</span></a><a class="ui-menu__item" href="#x"><i data-ui-icon="card"></i><span>Payments</span></a><a class="ui-menu__item" href="#x" aria-current="page"><i data-ui-icon="chart"></i><span>Reports</span></a></div>
-
-<main class="ui-page">
-<div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reports</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="book" id="addb"><i data-ui-icon="plus"></i>Add a booking</button><button class="ui-btn" id="down"><i data-ui-icon="download"></i>Download</button></div></div>
-<p class="ui-help" id="nodown" style="margin-top:-12px" hidden></p>
+<main class="stage">
+<section class="ui-card panel" id="panel"><header class="ui-card__head"><h1 class="ui-card__title">Sales</h1><button class="ui-btn" data-ui-dialog="book" id="addb"><i data-ui-icon="plus"></i>Add order</button><button class="ui-btn" id="down"><i data-ui-icon="download"></i>Export</button></header>
+<p class="ui-help nodown" id="nodown" hidden></p>
 <div id="page"><div class="sheet" id="sheet"></div></div>
-<section class="ui-empty nothing" id="cleared" aria-labelledby="c-title" hidden>
+<div class="fill" id="cleared" hidden><div class="ui-empty nothing">
   <svg class="ui-art" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="106" rx="58" ry="5" fill="var(--a-shade)"/><path d="M34 22v80h92" fill="none" stroke="var(--a-line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="76" width="14" height="26" rx="2" fill="var(--a-soft)"/><rect x="64" y="62" width="14" height="40" rx="2" fill="var(--a-soft)"/><rect x="84" y="68" width="14" height="34" rx="2" fill="var(--a-soft)"/><rect x="104" y="42" width="14" height="60" rx="2" fill="none" stroke="var(--a-main)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="111" cy="28" r="5" fill="var(--a-warm)"/></svg>
-  <h2 id="c-title" tabindex="-1">No bookings yet</h2>
-  <p>Your figures start with the first one. It can come from your site, or you can add it by hand.</p>
-  <div class="ui-empty__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="book"><i data-ui-icon="plus"></i>Add a booking</button><button class="ui-btn ui-btn--lg" id="again">Show the example</button></div>
-</section>
+  <h2 id="c-title" tabindex="-1">No sales yet</h2><p>Your figures start with your first order.</p>
+  <div class="ui-empty__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="book"><i data-ui-icon="plus"></i>Add order</button><button class="ui-btn ui-btn--lg" id="again">Show sample data</button></div>
+</div></div></section>
 </main>
 <dialog class="ui-dialog ui-dialog--sheet" id="book">
   <button class="ui-sheet__grip" type="button"></button>
-  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a booking</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <form id="bookform" novalidate><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="b-who">Student</label><input class="ui-input" id="b-who" autocomplete="off" autofocus aria-describedby="b-err"><p class="ui-error" id="b-err" hidden><i data-ui-icon="alert sm"></i><span>Write who is coming</span></p></div>
-  <div class="ui-field"><label class="ui-label" for="b-class">Class</label><span class="ui-select"><select id="b-class"><option value="340|8">Wheel for beginners, evenings, $340</option><option value="295|10">Hand-building: bowls and plates, $295</option><option value="180|12">Glazing weekend, $180</option></select></span></div></div>
-  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add booking</button></div></form>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add order</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="bookform" novalidate><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="b-who">Customer</label><input class="ui-input" id="b-who" autocomplete="off" autofocus aria-describedby="b-err"><p class="ui-error" id="b-err" hidden><i data-ui-icon="alert sm"></i><span>Enter a customer name</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="b-class">Product</label><span class="ui-select"><select id="b-class"><option value="140|14">Canvas work jacket, $140</option><option value="60|48">Oxford shirt, $60</option><option value="25|120">Cotton T-shirt, $25</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add order</button></div></form>
 </dialog>
 
 <script>
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
   /* One message at a time: an old Undo must not undo something newer */
   const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
   const EXAMPLE = {
-    stats: [['Bookings in December', '38', '31 in November'], ['Paid', '$11,640', '$9,275 in November'], ['Places filled', '71%', '64 of 90'], ['Came back', '9', 'of 38 students']],
+    stats: [['Orders in December', '38', '31 in November'], ['Sales', '$3,420', '$2,790 in November'], ['Average order', '$90', '$90 in November'], ['Returning', '9', 'of 38 customers']],
     weeks: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'], counts: [4, 6, 5, 7, 8, 6, 9, 8, 10, 12, 11, 5],
-    fill: [['Wheel for beginners, evenings', 8, 8], ['Parents and children together: pinch pots, owls and other small animals', 10, 12], ['Hand-building: bowls and plates', 7, 10], ['Glazing weekend', 6, 12]],
+    fill: [['Cotton T-shirt', 16, 16], ['Canvas work jacket', 9, 16], ['Quilted winter jacket with detachable hood', 7, 16], ['Wool hat', 6, 16]],
   };
-  let mode = ui.state === 'default' ? 'example' : ui.state, own = mode === 'own' ? [{ who: 'Rosa Lindqvist', name: 'Wheel for beginners, evenings', price: 340, places: 8 }] : [];
-  const tag = () => (mode === 'example' ? '<span class="ui-badge ui-badge--outline">Example</span>' : '');
+  let mode = ui.state === 'default' ? 'example' : ui.state, own = mode === 'own' ? [{ who: 'Rosa Lindqvist', name: 'Canvas work jacket', price: 140, places: 14 }] : [];
+  const tag = () => (mode === 'example' ? '<span class="ui-badge ui-badge--outline">Sample</span>' : '');
   const stats = (list) => `<dl class="ui-stats">${list.map(([a, b, c]) => `<div class="ui-stat"><dt>${a}</dt><dd>${b} <span class="ui-delta">${c}</span></dd></div>`).join('')}</dl>`;
-  const fill = (list) => `<ul class="fill">${list.map(([name, n, of]) => `<li><div class="ui-spread"><span>${name}</span><span class="ui-num ui-muted">${n} of ${of}</span></div><progress class="ui-progress" max="${of}" value="${n}" aria-label="${name}: ${n} of ${of} places"></progress></li>`).join('')}</ul>`;
+  const fill = (list) => `<ul class="fill">${list.map(([name, n, of]) => `<li><div class="ui-spread"><span>${name}</span><span class="ui-num ui-muted">${n} sold</span></div><progress class="ui-progress" max="${of}" value="${n}" aria-label="${name}: ${n} sold"></progress></li>`).join('')}</ul>`;
   function draw(focus) {
     const ex = mode === 'example', none = mode === 'cleared';
-    $('#page').hidden = none; $('#cleared').hidden = !none; $('#page').classList.toggle('is-example', ex); $('#addb').hidden = none; $('#down').hidden = none;
+    $('#page').hidden = none; $('#cleared').hidden = !none; $('#panel').classList.toggle('is-example', ex); $('#addb').hidden = none; $('#down').hidden = none;
     ex ? $('#down').setAttribute('aria-disabled', true) : $('#down').removeAttribute('aria-disabled'); $('#nodown').hidden = true;
     if (ex) {
-      $('#sheet').innerHTML = `<div class="told"><span class="ui-badge ui-badge--warn">Example</span><p><b>These figures are made up.</b> They leave by themselves with your first booking.</p><button class="ui-btn ui-btn--sm" id="clear">Clear the example</button></div>
-        ${stats(EXAMPLE.stats)}<div class="pair"><figure class="ui-chart" id="weeks"><figcaption><span>Bookings each week</span>${tag()}</figcaption></figure><section><div class="cap"><h2>Your fullest classes</h2>${tag()}</div>${fill(EXAMPLE.fill)}</section></div>`;
-      ui.chart($('#weeks'), { type: 'bar', labels: EXAMPLE.weeks, series: [{ name: 'Bookings', values: EXAMPLE.counts }], height: 230 });
+      $('#sheet').innerHTML = `<div class="told"><span class="ui-badge ui-badge--warn">Sample</span><p><b>This is sample data.</b> It goes away with your first order.</p><button class="ui-btn ui-btn--sm" id="clear">Clear sample data</button></div>
+        ${stats(EXAMPLE.stats)}<div class="pair"><figure class="ui-chart" id="weeks"><figcaption><span>Orders per week</span>${tag()}</figcaption></figure><section><div class="cap"><h2>Best sellers</h2>${tag()}</div>${fill(EXAMPLE.fill)}</section></div>`;
+      ui.chart($('#weeks'), { type: 'bar', labels: EXAMPLE.weeks, series: [{ name: 'Orders', values: EXAMPLE.counts }], height: 230 });
     } else if (!none) {
-      const n = own.length, by = new Map(); own.forEach((b) => by.set(b.name, [b.name, (by.get(b.name)?.[1] ?? 0) + 1, b.places]));
-      $('#sheet').innerHTML = `${n === 1 ? '<div class="ui-alert ui-alert--good" tabindex="-1" id="first"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your first booking is in, and the example is gone</p><p>From here on these are your own figures.</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-dismiss aria-label="Dismiss"><i data-ui-icon="x sm"></i></button></div>' : ''}
-        ${stats([['Bookings in December', n, 'since today'], ['Expected', ui.money(own.reduce((t, b) => t + b.price, 0)).replace(/\.00$/, ''), 'not paid yet'], ['Places filled', `${n} of 30`, 'in 3 classes'], ['Came back', '0', `of ${n} student${n > 1 ? 's' : ''}`]])}<div class="pair"><section><h2>Bookings each week</h2><p class="later">This chart starts next week. One week alone says nothing about how it is going.</p></section><section><h2>Your fullest classes</h2>${fill([...by.values()])}</section></div>`;
+      const n = own.length, by = new Map(); own.forEach((b) => by.set(b.name, [b.name, (by.get(b.name)?.[1] ?? 0) + 1, own.length]));
+      $('#sheet').innerHTML = `${n === 1 ? '<div class="ui-alert ui-alert--good" tabindex="-1" id="first"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your first order is in</p><p>The sample data is gone. These are your own figures.</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-dismiss aria-label="Dismiss"><i data-ui-icon="x sm"></i></button></div>' : ''}
+        ${stats([['Orders in December', n, 'today'], ['Sales', ui.money(own.reduce((t, b) => t + b.price, 0)).replace(/\.00$/, ''), 'today'], ['Average order', ui.money(own.reduce((t, b) => t + b.price, 0) / n).replace(/\.00$/, ''), ''], ['Returning', '0', `of ${n} customer${n > 1 ? 's' : ''}`]])}<div class="pair"><section><h2>Orders per week</h2><p class="later">This chart starts after two weeks of orders.</p></section><section><h2>Best sellers</h2>${fill([...by.values()])}</section></div>`;
     }
     if (focus) $(none ? '#c-title' : focus)?.focus({ focusVisible: false });
   }
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#clear')) { mode = 'cleared'; draw(true); note('Example cleared', { action: 'Undo', onAction: () => { mode = 'example'; draw('#clear'); } }); }
+    if (e.target.closest('#clear')) { mode = 'cleared'; draw(true); note('Sample data cleared', { action: 'Undo', onAction: () => { mode = 'example'; draw('#clear'); } }); }
     if (e.target.closest('#again')) { mode = 'example'; draw('#clear'); }
-    if (e.target.closest('#down')) { if (mode === 'example') { $('#nodown').hidden = false; $('#nodown').textContent = 'You can download once there is a booking of your own. Made-up figures stay in here.'; ui.say($('#nodown').textContent); } else note('reports-december.csv is ready', { action: 'Open', kind: 'good' }); }
+    if (e.target.closest('#down')) { if (mode === 'example') { $('#nodown').hidden = false; $('#nodown').textContent = 'Sample data cannot be exported. Add an order first.'; ui.say($('#nodown').textContent); } else note('sales-december.csv is ready', { action: 'Open', kind: 'good' }); }
   });
   $('#b-who').oninput = () => { $('#b-err').hidden = true; $('#b-who').removeAttribute('aria-invalid'); };
   $('#bookform').onsubmit = (e) => {
     e.preventDefault(); const who = $('#b-who').value.trim(); if (!who) { $('#b-err').hidden = false; $('#b-who').setAttribute('aria-invalid', true); $('#b-who').focus(); return; }
     const s = $('#b-class'), [price, places] = s.value.split('|').map(Number), was = mode, b = { who, name: s.selectedOptions[0].textContent.replace(/, \$.*/, ''), price, places };
     own.push(b); mode = 'own'; ui.close('book'); e.target.reset(); draw(); setTimeout(() => ($('#first') ?? $('#addb')).focus({ focusVisible: false }), 40);
-    note(`Booking added for ${who}`, { action: 'Undo', onAction: () => { own = own.filter((x) => x !== b); mode = own.length ? 'own' : was; draw(); $('#addb').focus({ focusVisible: false }); } });
+    note(`Order added for ${who}`, { action: 'Undo', onAction: () => { own = own.filter((x) => x !== b); mode = own.length ? 'own' : was; draw(); $('#addb').focus({ focusVisible: false }); } });
   };
   draw();
 </script>

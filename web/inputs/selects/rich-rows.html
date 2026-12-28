@@ -1,24 +1,17 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rows that explain themselves: a select with details in the list</title>
+<title>Select with descriptions</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .desk { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
-  .desk .ui-card__head { padding: 14px 20px; }
-  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
-  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
-  .desk .ui-card__foot { padding: 14px 20px; justify-content: space-between; }
-  .total { display: grid; } .total b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .total small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
-  .done { margin: 12px 4px 0; min-height: 20px; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
-
+  body { background: var(--surface); }
+  .desk { max-width: 472px; margin: 0 auto; padding: 32px 16px 48px; }
   /* The closed field: name, the figure that matters, and the same arrows as every select */
   .value { text-align: left; cursor: pointer; padding-right: 8px; }
   .value > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -39,56 +32,35 @@
   .rows .trouble { padding: 16px; display: grid; gap: 12px; justify-items: start; } .rows .trouble p { margin: 0; }
   .rows .wait { padding: 12px; display: grid; gap: 20px; } .rows .wait > div { display: grid; gap: 8px; } .rows .wait .ui-skel:last-child { width: 70%; } .rows .wait .ui-skel:first-child { width: 40%; }
   dialog.rows[open] { display: flex; flex-direction: column; overflow: hidden; } dialog.rows > .ui-listbox { flex: 1; min-height: 0; max-height: none; padding: 4px 8px 16px; } dialog.rows .ui-option { padding: 11px 8px; }
-  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } }
+  @media (max-width: 480px) { .desk { padding: 20px 16px 32px; } }
 </style>
 </head>
 <body>
 <main class="desk">
-  <form class="ui-card" id="form" novalidate>
-    <div class="ui-card__head"><div><h1>Change booking K-4127</h1><p>Aria Lindqvist, 2 adults and a car. Night boat to Tarn Island, Saturday 12 June.</p></div></div>
-    <div class="ui-card__body">
-      <div class="ui-field"><span class="ui-label" id="board-label">Boarding point</span><button class="ui-control value" type="button" id="board"></button><div id="board-line"></div></div>
-      <div class="ui-field"><span class="ui-label" id="cabin-label">Cabin</span><button class="ui-control value" type="button" id="cabin"></button><div id="cabin-line"></div></div>
-    </div>
-    <div class="ui-card__foot"><div class="total"><b class="ui-num" id="sum"></b><small id="diff"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save changes</button></div>
-  </form>
-  <p class="done" id="done" role="status"></p>
+  <div class="ui-field"><span class="ui-label" id="method-label">Shipping method</span><button class="ui-control value" type="button" id="method"></button><div id="method-line"></div></div>
 </main>
 
 <script>
-/* The same boarding points and cabins are used by every option of this type. */
-const COASTS = [
-  ['North coast', [
-    { id: 'ardvane', name: 'Ardvane', leaves: '7:10 pm', by: '6:20 pm', more: -14 },
-    { id: 'skellmouth', name: 'Skellmouth', leaves: '8:30 pm', by: '7:40 pm', more: 0 },
-    { id: 'harrow', name: 'Port Harrow', leaves: '9:05 pm', by: '8:15 pm', more: 22 }]],
-  ['West coast', [
-    { id: 'tarrin', name: 'Tarrin Bay', leaves: '7:45 pm', by: '6:55 pm', more: 0 },
-    { id: 'corran', name: 'Little Corran', leaves: '8:20 pm', by: '7:50 pm', more: -30, off: 'No car deck, and this booking has a car' },
-    { id: 'maren', name: 'St Maren', leaves: '10:15 pm', by: '9:25 pm', more: 38 }]],
-  ['South coast', [
-    { id: 'fenwick', name: 'Fenwick Quay', leaves: '6:50 pm', by: '6:00 pm', more: -20 },
-    { id: 'marrowby', name: 'Marrowby', leaves: '9:40 pm', by: '8:50 pm', more: 12 },
-    { id: 'eastermouth', name: 'Eastermouth and Newhithe Harbour', leaves: '11:00 pm', by: '10:10 pm', more: 46 }]],
+/* The same shipping methods are used by every option of this type that has a flat list. */
+const METHODS = [
+  { id: 'economy', name: 'Economy', note: 'Arrives 6 to 11 January', price: 5.5 },
+  { id: 'standard', name: 'Standard', note: 'Arrives 2 to 5 January', price: 9.95 },
+  { id: 'express', name: 'Express', note: 'Arrives Wednesday 30 December', price: 14.95 },
+  { id: 'sameday', name: 'Same-day courier', note: 'Arrives today by 8 pm', price: 29, off: 'Closed for today. Next one is tomorrow at 9 am.' },
+  { id: 'pickup', name: 'Pick up in store', note: 'Ready today from 3 pm', price: 0 },
 ];
-const CABINS = [
-  { id: 'seats', name: 'Reclining seats', note: 'Two seats side by side in the quiet lounge', price: 0 },
-  { id: 'inside', name: 'Inside twin', note: '2 beds, no window', price: 84 },
-  { id: 'outside', name: 'Outside twin', note: '2 beds, window', price: 112 },
-  { id: 'access', name: 'Accessible twin', note: '2 beds, wet room, next to the lift', price: 84 },
-  { id: 'family', name: 'Family cabin', note: '4 beds, window', price: 186, off: 'Full on 12 June. Free again on 14 June.' },
-  { id: 'suite', name: 'Deck suite', note: 'Double bed, sitting room, breakfast for two', price: 264 },
+/* The long case: groups, a long name, and more rows than fit. */
+const MORE = [
+  ['Delivery', [...METHODS.slice(0, 4), { id: 'evening', name: 'Evening delivery', note: 'Arrives tomorrow, 6 to 9 pm', price: 18.5 }, { id: 'large', name: 'Two-person delivery for large and heavy items', note: 'Arrives 5 to 8 January, carried to the room you choose', price: 79 }]],
+  ['Collection', [METHODS[4], { id: 'locker', name: 'Parcel locker', note: 'Ready 2 January, open day and night', price: 6.95 }, { id: 'post', name: 'Post office', note: 'Ready 4 January, held for 10 days', price: 7.5 }]],
+  ['Overseas', [{ id: 'air', name: 'International air', note: 'Arrives 8 to 15 January, duties paid', price: 42 }, { id: 'sea', name: 'International sea', note: 'Arrives 20 February to 12 March', price: 24 }]],
 ];
-const FARE = 412;
-const PLACES = COASTS.flatMap(([, list]) => list);
-const extra = (n) => (n ? `${n > 0 ? '+' : '−'}${ui.money(Math.abs(n))}` : 'Same fare');
-const price = (n) => (n ? ui.money(n) : 'Included');
+const price = (n) => (n ? ui.money(n) : 'Free');
 
 const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const narrow = matchMedia('(max-width: 640px)');
-const state = ui.state, empty = state === 'nothing-chosen';
-const now = { board: empty ? null : 'skellmouth', cabin: empty ? null : 'inside' }, error = {};
-let saved = { ...now }, was = empty ? null : FARE + 84; // what it cost before
+const state = ui.state, empty = state === 'nothing-chosen' || state === 'error';
+let now = empty ? null : state === 'long' ? 'large' : 'standard', bad = state === 'error' ? 'Choose a shipping method' : '';
 
 /* A button and its list. Under the button on a wide screen, a sheet from the bottom edge on a phone.
    groups() returns [heading or '', options { id, name, note, end, off }]. */
@@ -113,7 +85,7 @@ function picker(by, { title, groups, get, set, load = 'ready' }) {
     const row = (r) => `<div class="ui-option" role="option" id="${by.id}-${r.id}" data-id="${r.id}" aria-selected="${r.id === get()}"${r.off ? ' aria-disabled="true"' : ''}><b>${ui.escape(r.name)}</b><span class="ui-option__end ui-num">${r.off ? '' : r.end}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}<small${r.off ? ' class="why"' : ''}>${ui.escape(r.off ?? r.note)}</small></div>`;
     list.innerHTML = groups().map(([head, l]) => (head ? `<div role="group" aria-label="${head}"><div class="ui-listbox__label" aria-hidden="true">${head}</div>${l.map(row).join('')}</div>` : l.map(row).join(''))).join('');
     list.hidden = load !== 'ready'; other.hidden = load === 'ready'; other.className = load === 'failed' ? 'trouble' : 'wait';
-    other.innerHTML = load === 'failed' ? `<p>We could not load the list. ${by.id === 'cabin' ? 'The cabin stays as it is.' : ''}</p><button class="ui-btn" type="button">Try again</button>` : load === 'busy' ? '<div><i class="ui-skel"></i><i class="ui-skel"></i></div>'.repeat(3) : '';
+    other.innerHTML = load === 'failed' ? `<p>We could not load the methods. The order stays on Standard.</p><button class="ui-btn" type="button">Try again</button>` : load === 'busy' ? '<div><i class="ui-skel"></i><i class="ui-skel"></i></div>'.repeat(3) : '';
     const again = other.querySelector('button'); if (again) again.onclick = () => { load = 'busy'; draw(); other.focus({ focusVisible: false }); ui.say('Loading'); setTimeout(() => { load = 'ready'; draw(); if (isOpen()) { if (pop.matches(':popover-open')) ui.place(pop, by, { width: true }); begin(true); } }, 900); };
   }
   /* Starts on the current choice, in the middle of the list if it has to scroll. */
@@ -167,34 +139,18 @@ function picker(by, { title, groups, get, set, load = 'ready' }) {
   return { open };
 }
 
-const boards = picker($('board'), { title: 'Boarding point', get: () => now.board, set: (v) => change('board', v),
-  groups: () => COASTS.map(([coast, l]) => [coast, l.map((p) => ({ ...p, note: `Leaves ${p.leaves}, check in by ${p.by}`, end: was === null ? ui.money(FARE + p.more) : extra(p.more - PLACES.find((x) => x.id === saved.board).more) }))]) });
-const cabins = picker($('cabin'), { title: 'Cabin', get: () => now.cabin, set: (v) => change('cabin', v), load: state === 'failed-to-load' ? 'failed' : 'ready',
-  groups: () => [['', CABINS.map((c) => ({ ...c, end: price(c.price) }))]] });
-
-function change(what, value) { now[what] = value; delete error[what]; $('done').textContent = ''; draw(); ui.say(`${[...$(what).querySelectorAll('span')].map((x) => x.textContent).join(', ')}. ${$('sum').textContent}, ${$('diff').textContent}`); }
+const groups = () => (state === 'long' ? MORE : [['', METHODS]]).map(([g, l]) => [g, l.map((m) => ({ ...m, end: price(m.price) }))]);
+const method = picker($('method'), { title: 'Shipping method', groups, get: () => now, load: state === 'failed-to-load' ? 'failed' : 'ready', set: (v) => { now = v; bad = ''; draw(); ui.say([...$('method').querySelectorAll('span')].map((x) => x.textContent).join(', ')); } });
 function draw() {
-  const p = PLACES.find((x) => x.id === now.board), c = CABINS.find((x) => x.id === now.cabin);
-  for (const [k, o, ask, end] of [['board', p, 'Choose a boarding point', p && `Leaves ${p.leaves}`], ['cabin', c, 'Choose a cabin', c && price(c.price)]]) {
-    $(k).innerHTML = `<span id="${k}-value"${o ? '' : ' class="is-empty"'}>${o ? ui.escape(o.name) : ask}</span>${o ? `<span class="ui-num" id="${k}-end">${end}</span>` : ''}${ui.icon('up-down', 'sm')}`;
-    $(k).setAttribute('aria-labelledby', `${k}-label ${k}-value${o ? ` ${k}-end` : ''}`); $(k).setAttribute('aria-describedby', `${k}-line`); $(k).classList.toggle('is-bad', !!error[k]);
-    $(`${k}-line`).innerHTML = error[k] ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${error[k]}</span></p>` : '';
-  }
-  const sum = p && c ? FARE + p.more + c.price : null, more = sum - was;
-  $('sum').textContent = sum === null ? 'No total yet' : ui.money(sum);
-  $('diff').textContent = sum === null ? 'Needs a boarding point and a cabin' : was === null ? 'Total for this booking' : more ? `${ui.money(Math.abs(more))} ${more > 0 ? 'more' : 'less'} than before` : 'Total, same as before';
+  const m = groups().flatMap(([, l]) => l).find((x) => x.id === now), by = $('method');
+  by.innerHTML = `<span id="method-value"${m ? '' : ' class="is-empty"'}>${m ? ui.escape(m.name) : 'Choose a method'}</span>${m ? `<span class="ui-num" id="method-end">${m.end}</span>` : ''}${ui.icon('up-down', 'sm')}`;
+  by.setAttribute('aria-labelledby', `method-label method-value${m ? ' method-end' : ''}`); by.setAttribute('aria-describedby', 'method-line'); by.classList.toggle('is-bad', !!bad);
+  $('method-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : m ? `<p class="ui-help">${m.note}</p>` : '';
 }
-$('form').addEventListener('submit', (e) => {
-  e.preventDefault(); if (!now.board) error.board = 'Choose a boarding point'; if (!now.cabin) error.cabin = 'Choose a cabin'; draw();
-  if (error.board || error.cabin) return $(error.board ? 'board' : 'cabin').focus();
-  const same = now.board === saved.board && now.cabin === saved.cabin; saved = { ...now };
-  was = FARE + PLACES.find((p) => p.id === now.board).more + CABINS.find((c) => c.id === now.cabin).price; draw();
-  $('done').innerHTML = same ? 'Nothing has changed, so there was nothing to save.' : `${ui.icon('check-circle')}Saved. They board at ${ui.escape(PLACES.find((p) => p.id === now.board).name)}.`;
-});
 draw();
 // Opens by itself so that the list can be seen at once. In a product it waits for a press.
 addEventListener('DOMContentLoaded', () => setTimeout(() => {
-  if (state === 'unavailable-reason') cabins.open(false, 4); else if (state === 'long') boards.open(false, 8); else if (!empty) cabins.open(false);
+  if (!empty) method.open(false, state === 'unavailable-reason' ? 3 : undefined);
 }));
 </script>
 </body>

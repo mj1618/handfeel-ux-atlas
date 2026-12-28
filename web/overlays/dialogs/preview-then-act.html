@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Wizard dialog with live preview</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+
+  /* The window: the steps change on the left, the preview never leaves the right */
+  #make { overflow: hidden; }
+  #make[open] { height: min(760px, calc(100dvh - 48px)); }
+  #make .ui-dialog__head { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .work { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minmax(0, 1fr); }
+  .panel { overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-5) var(--sp-6) var(--sp-6); display: grid; align-content: start; gap: var(--sp-5); }
+  .panel h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .panel h3:focus { outline: 0; }
+  .step { display: grid; gap: var(--sp-5); }
+  #steps button { min-height: 24px; }
+  .stage { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: var(--sp-3); padding: var(--sp-6) var(--sp-6) var(--sp-3); background: var(--bg); border-left: 1px solid var(--line); }
+  .stage > p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  #make .ui-dialog__foot { flex: none; }
+  .inks { display: flex; gap: var(--sp-2); margin: 0; padding: 0; border: 0; } .inks > legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .ink { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+  .ink > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ink::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in oklab, var(--pc) 72%, var(--text)); }
+  .ink:hover { box-shadow: inset 0 0 0 1px var(--line-press); } .ink:has(:checked) { box-shadow: inset 0 0 0 2px var(--accent); } .ink:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c-blue { --pc: var(--c1); } .c-brick { --pc: var(--c2); } .c-moss { --pc: var(--c6); } .c-dusk { --pc: var(--c3); }
+  .sent { display: grid; justify-items: start; gap: 4px; } .sent > .ui-icon { width: 28px; height: 28px; stroke-width: 1.25; color: var(--good); margin-bottom: 8px; } .sent h3 { font-size: var(--fs-16); line-height: 24px; } .sent p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .sent .ui-row { margin-top: var(--sp-4); }
+
+  /* The invoice. All sizes follow its width (cqw), so small and large look the same. */
+  .sheet { --ink: color-mix(in oklab, var(--pc) 64%, var(--text)); container-type: inline-size; position: relative; height: 100%; max-width: 100%; aspect-ratio: 210 / 297; margin: 0; padding: 0; overflow: hidden; }
+  .sheet > div { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 7cqw; font-size: 2.35cqw; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .sheet h4 { margin: 0; font-size: 6.4cqw; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; } .sheet h4.is-long { font-size: 4.6cqw; }
+  .sheet p { margin: 0; } .sheet small { font-size: inherit; color: var(--text-muted); }
+  .top { display: flex; justify-content: space-between; gap: 4cqw; } .top > :last-child { text-align: right; } .top b, .to b { display: block; font-weight: 650; }
+  .to { display: flex; justify-content: space-between; margin: 7cqw 0 6cqw; }
+  .lines { width: 100%; border-collapse: collapse; } .lines th { padding: 0 0 1.4cqw; text-align: left; font-weight: 600; border-bottom: .3cqw solid var(--ink); } .lines td { padding: 1.5cqw 0; border-bottom: 1px solid var(--line); } .lines :is(td, th):not(:first-child) { text-align: right; width: 15cqw; }
+  .sums { align-self: flex-end; width: 42cqw; margin-top: 3cqw; } .sums > p { display: flex; justify-content: space-between; padding: .5cqw 0; } .sums > .all { margin-top: 1cqw; padding-top: 1.6cqw; border-top: .3cqw solid var(--ink); font-size: 3.2cqw; font-weight: 700; }
+  .end { margin-top: auto !important; text-wrap: pretty; }
+  .l-banner > div { padding-top: 0; } .l-banner .top { margin: 0 -7cqw; padding: 7cqw; background: var(--ink); color: var(--surface); } .l-banner h4 { color: inherit; } .l-banner .to { margin-top: 6cqw; }
+  .l-total .big { display: flex; justify-content: space-between; align-items: end; gap: 3cqw; margin: 6cqw 0; padding: 4cqw 0; border-block: .3cqw solid var(--ink); } .l-total .big b { font-size: 8cqw; line-height: 1; letter-spacing: -.035em; font-weight: 720; color: var(--ink); } .l-total .to { margin: 0 0 5cqw; }
+  .l-compact > div { font-size: 2.1cqw; line-height: 1.35; } .l-compact .top { padding-bottom: 2cqw; border-bottom: .3cqw solid var(--ink); } .l-compact h4 { font-size: 4.2cqw; } .l-compact .to { margin: 2.6cqw 0; } .l-compact .lines td { padding: .7cqw 0; border: 0; } .l-compact .lines th { border-bottom-width: 1px; }
+
+  @media (max-width: 760px) {
+    #make { width: 100vw; } #make[open] { height: 100dvh; max-height: none; }
+    .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38dvh minmax(0, 1fr); }
+    .stage { order: -1; border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-3); grid-template-rows: minmax(0, 1fr); } .stage > p { display: none; }
+    .panel { padding: var(--sp-4); } #make .ui-dialog__head { padding: var(--sp-4); } #make .ui-dialog__foot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
+    @media (max-height: 520px) { .work { grid-template-rows: 26dvh minmax(0, 1fr); } }
+    #next { flex: 1; --_h: var(--h-xl); } #back { --_h: var(--h-xl); margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><h1>Website redesign</h1><button class="ui-btn ui-btn--primary" type="button" id="open"><span id="open-text">Create invoice</span></button>
+</header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="list-of-tasks" tabindex="-1"><thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col" class="is-num">Estimate</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--xl ui-dialog--full" id="make">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Create invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="work">
+    <form class="panel" id="panel" autocomplete="off">
+      <ol class="ui-steps" id="steps" aria-label="Steps"><li><button type="button" data-go="1">Layout</button></li><li><button type="button" data-go="2">Details</button></li><li><button type="button" data-go="3">Send</button></li></ol>
+      <div class="step" data-step="1">
+        <h3 tabindex="-1">Choose a layout</h3>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Layout" id="designs"></div>
+      </div>
+      <div class="step" data-step="2" hidden>
+        <h3 tabindex="-1">Fill in the details</h3>
+        <div class="ui-field"><label class="ui-label" for="head">Heading</label><input class="ui-input" id="head" maxlength="40" value="Invoice"></div>
+        <div class="ui-field"><label class="ui-label" for="line">Message</label><textarea class="ui-textarea" id="line" rows="2" maxlength="160">Thank you for working with us.</textarea></div>
+        <fieldset class="inks"><legend>Colour</legend>
+          <label class="ink c-blue"><input type="radio" name="ink" value="blue" checked aria-label="Blue"></label><label class="ink c-brick"><input type="radio" name="ink" value="brick" aria-label="Red"></label><label class="ink c-moss"><input type="radio" name="ink" value="moss" aria-label="Green"></label><label class="ink c-dusk"><input type="radio" name="ink" value="dusk" aria-label="Purple"></label>
+        </fieldset>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hours" checked><span class="ui-choice__text"><span>Show hours</span></span></label>
+      </div>
+      <div class="step" data-step="3" hidden>
+        <h3 tabindex="-1">Send it</h3>
+        <div class="ui-field"><label class="ui-label" for="where">How</label><div class="ui-select"><select id="where"><option value="mail">Email it to the customer</option><option value="pdf">Download a PDF</option></select></div></div>
+        <div class="ui-field" id="to-f"><label class="ui-label" for="to">Email</label><input class="ui-input" id="to" type="email" value="accounts@larkfield.example" aria-describedby="to-err"><p class="ui-error" id="to-err" hidden></p></div>
+        <div class="ui-field"><span class="ui-label" id="due-l">Payment due in</span><div><div class="ui-segment" role="group" aria-labelledby="due-l" id="due"><button type="button" value="7" aria-pressed="false">7 days</button><button type="button" value="14" aria-pressed="true">14 days</button><button type="button" value="30" aria-pressed="false">30 days</button></div></div></div>
+        <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The invoice was not sent</p><p>The mail server is not answering. Try again, or <button class="ui-link" type="button" id="topdf" style="min-height:24px;padding:0;border:0;background:none;cursor:pointer">download a PDF</button> and send it yourself.</p></div></div>
+      </div>
+      <div class="step sent" data-step="4" hidden><i data-ui-icon="check-circle"></i><h3 tabindex="-1" id="sent-h"></h3><p id="sent-p"></p><div class="ui-row"><button class="ui-btn" type="button" data-go="1">Change it</button></div></div>
+    </form>
+    <div class="stage"><div class="sheet ui-paper" id="sheet" role="img"></div><p>INV-2046, page 1 of 1</p></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary" type="button" id="next"><span></span></button></div>
+</dialog>
+
+<script>
+  // The tasks on the page behind
+  const tasks = [['Write the brief', '2027-01-08', 4], ['Collect logos and photos', '2027-01-13', 6], ['Design the home page', '2027-01-22', 16], ['Design the product and checkout pages', '2027-02-05', 24], ['Build and test', '2027-02-19', 60], ['Move the old content', '2027-02-26', 12]]
+    .map(([name, day, hours]) => ({ name, day, hours }));
+  let fresh = null;
+  function drawTasks() {
+    tasks.sort((a, b) => a.day.localeCompare(b.day));
+    document.getElementById('tasks').innerHTML = tasks.map((t) => `<tr class="${t === fresh ? 'is-new' : ''}"><td data-m="title">${ui.escape(t.name)}</td><td data-m="meta">${t.was ? `<s class="ui-muted">${ui.date.text(ui.date.fromIso(t.was), false)}</s> ` : ''}${ui.date.text(ui.date.fromIso(t.day), false)}</td><td class="is-num" data-m="end">${t.hours ? `${t.hours} h` : ''}</td></tr>`).join('');
+  }
+
+  /* ---- the window ---- */
+  const $ = (id) => document.getElementById(id), dlg = $('make'), esc = ui.escape;
+  const DESIGNS = [['classic', 'Classic', 'Plain, for any customer'], ['banner', 'Coloured header', 'Your colour across the top'], ['total', 'Large total', 'The amount to pay comes first'], ['compact', 'Compact', 'Fits long lists on one page']];
+  $('designs').innerHTML = DESIGNS.map(([v, n, d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="design" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span class="ui-strong">${n}</span><span class="ui-help">${d}</span></span></label>`).join('');
+  let step = 1, since = 0, busy = false, broken = ui.state === 'failed';
+  const form = $('panel'), val = (n) => form.elements[n].value;
+
+  const money = (n) => ui.money(n), DAY = ui.date;
+  function preview() {
+    const d = val('design'), hours = $('hours').checked, title = $('head').value.trim() || 'Invoice', note = esc($('line').value.trim()), due = DAY.text(DAY.addDays(DAY.today(), +$('due').querySelector('[aria-pressed="true"]').value));
+    const RATE = 130, net = tasks.reduce((n, t) => n + t.hours * RATE, 0), gst = net / 10;
+    const h = `<h4 class="${title.length > 16 ? 'is-long' : ''}">${esc(title)}</h4>`;
+    const top = `<div class="top"><div>${h}<p>INV-2046</p></div><p><b>Harrow Studio</b>12 Mill Street<br>Perth WA 6000</p></div>`;
+    const to = `<div class="to"><p><small>Bill to</small><b>Larkfield Foods Pty Ltd</b>80 Station Road<br>Fremantle WA 6160</p><p style="text-align:right"><small>Date</small><b>${DAY.text(DAY.today())}</b><small>Due</small><b>${due}</b></p></div>`;
+    const lines = `<table class="lines"><tr><th>Description</th>${hours ? '<th>Hours</th>' : ''}<th>Amount</th></tr>${tasks.map((t) => `<tr><td>${esc(t.name)}</td>${hours ? `<td>${t.hours}</td>` : ''}<td>${money(t.hours * RATE)}</td></tr>`).join('')}</table>`;
+    const sums = `<div class="sums"><p><span>Subtotal</span><span>${money(net)}</span></p><p><span>GST 10%</span><span>${money(gst)}</span></p><p class="all"><span>Total</span><span>${money(net + gst)}</span></p></div>`;
+    const big = `<div class="big"><p><small>To pay by ${due}</small><br>Account 123-456 0098 7654</p><b>${money(net + gst)}</b></div>`, end = note ? `<p class="end">${note}</p>` : '';
+    $('sheet').innerHTML = `<div>${top}${d === 'total' ? big : ''}${to}${lines}${sums}${end}</div>`;
+    $('sheet').className = `sheet ui-paper c-${val('ink')} l-${d}`;
+    $('sheet').setAttribute('aria-label', `Preview of the invoice: ${DESIGNS.find((x) => x[0] === d)[1]} layout, total ${money(net + gst)}, due ${due}`);
+  }
+  function buttons() {
+    const pdf = $('where').value === 'pdf';
+    $('next').firstElementChild.textContent = { 1: 'Next: details', 2: 'Next: send', 3: !$('failed').hidden ? 'Try again' : pdf ? 'Download PDF' : 'Send invoice', 4: 'Done' }[step];
+    $('back').hidden = step === 1 || step === 4; $('to-f').hidden = pdf;
+  }
+  function go(n, focus = true) {
+    step = n; since = performance.now(); form.querySelectorAll('[data-step]').forEach((s) => { s.hidden = +s.dataset.step !== n; });
+    $('steps').hidden = n === 4; $('failed').hidden = true; $('to-err').hidden = true; $('to').removeAttribute('aria-invalid');
+    [...$('steps').children].forEach((li, i) => { li.classList.toggle('is-done', i + 1 < n); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    buttons(); form.scrollTop = 0; if (focus) form.querySelector(`[data-step="${n}"] h3`).focus({ focusVisible: false });
+  }
+  function act() {
+    if (busy) return; const pdf = $('where').value === 'pdf', to = $('to').value.trim(), wrong = pdf || /^\S+@\S+\.\S+$/.test(to) ? '' : 'Type an email address, like name@company.com';
+    $('to-err').hidden = !wrong; $('to-err').innerHTML = wrong ? `${ui.icon('alert', 'sm')}<span>${wrong}</span>` : ''; if (wrong) { $('to').setAttribute('aria-invalid', true); return $('to').focus(); } $('to').removeAttribute('aria-invalid');
+    busy = true; $('failed').hidden = true; buttons(); form.inert = true; $('back').disabled = true; $('next').setAttribute('aria-busy', true);
+    setTimeout(() => {
+      busy = form.inert = $('back').disabled = false; $('next').removeAttribute('aria-busy');
+      if (broken && !pdf) { broken = false; $('failed').hidden = false; buttons(); $('failed').scrollIntoView({ block: 'nearest' }); $('next').focus(); return; }
+      $('sent-h').textContent = pdf ? 'The PDF is downloaded' : 'Invoice sent';
+      $('sent-p').textContent = pdf ? 'It is in your downloads as INV-2046.pdf.' : `INV-2046 went to ${to}. We tell you when it is opened or paid.`;
+      go(4); $('open-text').textContent = 'Open invoice'; ui.say(`${$('sent-h').textContent}. ${$('sent-p').textContent}`);
+    }, 1300);
+  }
+  form.addEventListener('input', preview); $('where').addEventListener('change', () => { $('failed').hidden = true; buttons(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (step < 4) $('next').click(); });
+  form.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); const d = e.target.closest('#due button'); if (d) { [...d.parentElement.children].forEach((b) => b.setAttribute('aria-pressed', b === d)); touched = true; preview(); } });
+  $('topdf').onclick = () => { $('where').value = 'pdf'; $('failed').hidden = true; act(); };
+  $('back').onclick = () => performance.now() - since > 350 && go(step - 1);
+  // The next button comes up where this one was, so the second half of a double-click must not press it
+  $('next').onclick = () => performance.now() - since > 350 && (step === 4 ? ui.close(dlg) : step === 3 ? act() : go(step + 1));
+  // Closing keeps the draft. The button on the page says so.
+  let touched = false; form.addEventListener('input', () => { touched = true; });
+  dlg.addEventListener('close', () => { if (step === 4) go(3, false); else if (touched || step > 1) $('open-text').textContent = 'Finish invoice'; });
+  $('open').onclick = (e) => { ui.open(dlg, e.currentTarget); go(step); };
+
+  drawTasks();
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; ui.open(dlg, $('open')); preview(); go(1);
+    if (s === 'details') go(2);
+    if (s === 'send' || s === 'done' || s === 'failed') go(3);
+    if (s === 'done' || s === 'failed') act();
+  });
+</script>
+</body>
+</html>

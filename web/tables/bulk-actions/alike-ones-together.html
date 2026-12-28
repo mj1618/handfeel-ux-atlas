@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch similar items: refund requests in groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .refunds { max-width: 960px; margin-inline: auto; width: 100%; }
+  .box { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .box > * + * { border-top: 1px solid var(--line); }
+  .g__head { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; gap: 0 var(--sp-4); align-items: center; padding: 14px var(--sp-4) 14px 10px; min-height: 76px; }
+  .g__head > .is-sum { text-align: right; } .g__head .ui-num { font-weight: var(--fw-strong); } .g__go .ui-btn { min-width: 128px; }
+  .g__name { display: grid; gap: 2px; min-width: 0; } .g__name > b { font-weight: var(--fw-strong); } .g__name > span { color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
+  .g__open .ui-icon { transition: rotate var(--dur-1); } .g__open[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .g__body { padding: 0 var(--sp-4) var(--sp-4) 62px; }
+  .g__limit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: var(--sp-3); } .g__limit .ui-control { width: 96px; }
+  .g.is-done .g__head { grid-template-columns: 36px minmax(0, 1fr) auto; } .g.is-done .g__head > .ui-icon { color: var(--good); justify-self: center; }
+  .o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px var(--sp-6); padding: 14px var(--sp-4); align-items: start; }
+  .o__why { display: flex; gap: 8px; margin: 0; align-items: flex-start; } .o__why > .ui-icon { color: var(--warn); flex: none; margin-top: 1px; } .o__why span { color: var(--text-muted); } .o__why b { font-weight: var(--fw-strong); }
+  .o__text { display: grid; gap: 8px; min-width: 0; } .o__end { display: grid; gap: 10px; justify-items: end; } .o__end > .ui-num { font-weight: var(--fw-strong); }
+  .o.is-done { align-items: center; } .o.is-done p { margin: 0; }
+  .ui-heading > small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  @media (max-width: 672px) {
+    .g__head { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px 4px; padding: 12px 12px 12px 4px; } .g__head > .g__go { grid-column: 2 / -1; } .g__head > .g__go .ui-btn { width: 100%; }
+    .g__body { padding: 0 0 12px; } .g__limit { padding: 0 16px 12px; }
+    .o__end { display: contents; } .o__end .ui-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page refunds">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Refund requests</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">Every request is answered</h2><p id="emptyp"></p><div class="ui-empty__actions"><button class="ui-btn" id="again">See what was decided</button></div></div>
+  <section id="alike" class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Alike, so decide them together</h2></div><div class="box" id="groups"></div></section>
+  <section id="odd" class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Look at these one by one</h2></div><div class="box" id="odds"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="no" popover aria-label="Why not"><div class="ui-menu__label">Decline because</div><button class="ui-menu__item" data-because="too late"><span>It is too late</span></button><button class="ui-menu__item" data-because="refunded already"><span>It was refunded already</span></button><button class="ui-menu__item" data-because="nothing came back"><span>Nothing came back</span></button><button class="ui-menu__item" data-because="no photo"><span>There is no photo</span></button></div>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+// 35 refund requests on shipped orders. Everything a rule can vouch for is in a group; the rest needs a look.
+const REFUNDS = (() => {
+  let s = 77; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), sent = ORDERS.filter((t) => ['Shipped', 'Invoiced'].includes(t.state)), out = [];
+  const add = (kind, amount, i, more = {}) => { out.push({ id: `R-${301 + out.length}`, kind, amount, order: sent[i], out: false, state: null, ...more }); };
+  for (let i = 0; i < 19; i++) add('returned', 38 + Math.round(rnd() * 4080) / 100, 3 + i * 4);
+  for (let i = 0; i < 7; i++) add('late', [9.95, 14.95, 9.95, 14.95, 9.95, 9.95, 14.95][i], 5 + i * 9);
+  for (let i = 0; i < 5; i++) add('damaged', 12 + Math.round(rnd() * 1800) / 100, 6 + i * 11);
+  add('returned', 214.6, 86, { odd: 'Returned after 24 days', more: 'Returns close 14 days after delivery.' });
+  add('returned', 61.2, 40, { odd: 'Refunded once already', more: 'The same item was paid back on Thursday 17 December.' });
+  add('returned', 28.5, 21, { odd: 'The parcel is not back yet', more: 'Tracking shows it with the courier.' });
+  add('damaged', 45, 13, { odd: 'No photo of the damage', more: 'We ask for one above $20.' });
+  return out;
+})();
+let limit = 80, openG = null, target = null;
+const GROUPS = [['returned', () => `Returned items up to $${limit}`, 'Each parcel is back and was checked'], ['late', () => 'Shipping fee for late delivery', 'Each arrived 3 or more days late'], ['damaged', () => 'Damaged items with a photo', 'Each has a photo and costs less than $30']];
+const KIND = { returned: 'Returned item', late: 'Late delivery', damaged: 'Damaged item' }, sum = (l) => l.reduce((a, c) => a + c.amount, 0);
+const why = (c) => c.odd ? [c.odd, c.more] : c.out ? ['You took it out of its group', ''] : c.kind === 'returned' && c.amount > limit && !c.state ? [`Over your $${limit} limit`, 'Otherwise in order: the parcel is back.'] : null;
+const inGroup = (k) => REFUNDS.filter((c) => c.kind === k && !c.odd && (c.state === 'group' || (!c.state && !c.out && !(k === 'returned' && c.amount > limit)))).sort((a, b) => b.amount - a.amount);
+const odds = () => REFUNDS.filter((c) => c.state ? c.state !== 'group' : !!why(c) && !c.held);
+const n = (x, w = 'request') => `${x} ${w}${x === 1 ? '' : 's'}`;
+let review = false;
+function draw(focus) {
+  const wait = REFUNDS.filter((c) => !c.state), alike = GROUPS.flatMap(([k]) => inGroup(k)).filter((c) => !c.state).length, ones = wait.length - alike;
+  by('lead').textContent = wait.length ? `${n(wait.length)} waiting, ${ui.money(sum(wait))}. ${alike ? `${alike} look alike${ones ? `, ${ones} need${ones === 1 ? 's' : ''} a look each` : ''}.` : 'Each needs a look.'}` : 'Nothing is waiting.';
+  const done = !wait.length && !review; by('empty').hidden = !done; by('alike').hidden = by('odd').hidden = done;
+  if (done) { const y = REFUNDS.filter((c) => c.state === 'group' || c.state === 'yes'), d = REFUNDS.filter((c) => c.state === 'declined').length, a = REFUNDS.filter((c) => c.state === 'asked').length; by('emptyp').textContent = `${y.length} approved, ${ui.money(sum(y))}, paid back to the cards within 3 days.${d ? ` ${d} declined.` : ''}${a ? ` ${a} waiting for the customer.` : ''}`; }
+  const first = GROUPS.find(([k]) => inGroup(k).some((c) => !c.state))?.[0];
+  by('groups').innerHTML = GROUPS.map(([k, name, rule]) => {
+    const l = inGroup(k), yes = l.filter((c) => c.state === 'group'), left = l.filter((c) => !c.state && !c.held);
+    if (yes.length) return `<div class="g is-done" data-g="${k}"><div class="g__head">${ui.icon('check-circle')}<span class="g__name"><b>${n(yes.length)} approved, ${ui.money(sum(yes))}</b><span>${name()}. Paid back within 3 days</span></span><button class="ui-btn ui-btn--sm" data-undo="${k}">Undo</button></div></div>`;
+    if (!l.length) return `<div class="g" data-g="${k}"><div class="g__head"><span></span><span class="g__name"><b>${name()}</b><span>Nothing in this group</span></span>${k === 'returned' ? '<button class="ui-btn ui-btn--sm" data-limit="80">Back to $80</button>' : ''}</div></div>`;
+    const is = openG === k;
+    return `<div class="g" data-g="${k}"><div class="g__head"><button class="ui-btn ui-btn--ghost ui-btn--icon g__open" data-open="${k}" aria-expanded="${is}" aria-controls="b-${k}" aria-label="See the ${n(l.length)} in ${name()}">${ui.icon('chevron-right')}</button>
+      <span class="g__name"><b>${name()}</b><span>${rule}</span></span><span class="is-sum"><span class="ui-num">${ui.money(sum(left))}</span><br><span class="ui-small ui-muted">${n(left.length)}</span></span>
+      <span class="g__go"><button class="ui-btn${k === first ? ' ui-btn--primary' : ''}" data-yes="${k}"${left.length ? '' : ' disabled'}>Approve ${left.length}</button></span></div>
+      ${is ? `<div class="g__body" id="b-${k}">${k === 'returned' ? `<form class="g__limit" novalidate><label for="limit">Group returns up to</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" inputmode="numeric" value="${limit}"></div><button class="ui-btn ui-btn--sm">Set</button><span class="ui-small ui-muted">Dearer ones move to the list below</span></form>` : ''}
+        <div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--compact" aria-label="${name()}"><thead><tr><th class="is-check"><span class="ui-sr">In the group</span></th><th>Customer</th><th>Order</th><th>Placed</th><th class="is-num">Amount</th></tr></thead><tbody>${l.map((c) => `<tr${c.held ? '' : ' class="is-in"'}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-c="${c.id}"${c.held ? '' : ' checked'} aria-label="Approve ${c.id}, ${esc(c.order.customer)}, ${ui.money(c.amount)}"></td><td data-m="title">${esc(c.order.customer)}</td><td data-m="meta">#${c.order.id}, ${pieces(c.order)}</td><td data-m="meta-end" style="white-space: nowrap">${dayText(c.order.date)}</td><td class="is-num" data-m="end">${ui.money(c.amount)}</td></tr>`).join('')}</tbody></table></div>
+        ${l.length > left.length ? `<p class="ui-small ui-muted" style="margin: 12px 16px 0 0">${n(l.length - left.length)} unticked. It goes to the list below when you approve the rest.</p>`.replace('It goes', l.length - left.length === 1 ? 'It goes' : 'They go') : ''}</div>` : ''}</div>`;
+  }).join('');
+  const o = odds(); by('odds').innerHTML = o.length ? o.map((c) => {
+    if (c.state) return `<div class="o is-done" data-o="${c.id}"><p><b>${{ yes: 'Refunded', declined: `Declined: ${c.because}`, asked: 'Asked the customer' }[c.state]}</b> <span class="ui-muted">${KIND[c.kind]} ${ui.money(c.amount)}, ${esc(c.order.customer)}</span></p><button class="ui-btn ui-btn--sm" data-back="${c.id}">Undo</button></div>`;
+    const [a, b] = why(c); return `<div class="o" data-o="${c.id}"><div class="o__text"><p class="o__why">${ui.icon('alert')}<span><b style="color: var(--text)">${a}</b>${b ? `<br>${esc(b)}` : ''}</span></p><span class="ui-small ui-muted" style="padding-left: 28px">${KIND[c.kind]}, ${esc(c.order.customer)}, order <span class="ui-num">#${c.order.id}</span></span></div>
+      <div class="o__end"><span class="ui-num">${ui.money(c.amount)}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-one="${c.id}" aria-label="Approve ${c.id}">Approve</button><button class="ui-btn ui-btn--sm" data-ui-menu="no" data-ui-align="end" data-dec="${c.id}" aria-label="Decline ${c.id}">Decline</button><button class="ui-btn ui-btn--sm" data-ask="${c.id}" aria-label="Ask the customer about ${c.id}">Ask</button></span></div></div>`;
+  }).join('') : '<p class="ui-muted" style="margin: 0; padding: 16px">Nothing odd. Every request fits a group.</p>';
+  ui.enhance(by('groups')); ui.enhance(by('odds')); if (focus) document.querySelector(focus)?.focus({ focusVisible: false });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const find = (id) => REFUNDS.find((c) => c.id === id);
+  const approve = (k) => { const l = inGroup(k), yes = l.filter((c) => !c.held); l.filter((c) => c.held).forEach((c) => { c.held = false; c.out = true; }); yes.forEach((c) => { c.state = 'group'; }); if (openG === k) openG = null; draw(`[data-undo="${k}"]`); ui.say(`${n(yes.length)} approved, ${ui.money(sum(yes))}`); };
+  let acted = 0;   // Undo appears where the button was, so the second press of a double-click must not reach it
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, input'); if (!b) return; const d = b.dataset; if ((d.undo || d.back) && e.timeStamp - acted < 600) return; if (d.yes || d.one || d.ask) acted = e.timeStamp;
+    if (d.dec) target = d.dec;
+    if (d.open) { openG = openG === d.open ? null : d.open; draw(`[data-open="${d.open}"]`); }
+    else if (d.yes) approve(d.yes);
+    else if (d.undo) { REFUNDS.forEach((c) => { if (c.kind === d.undo && c.state === 'group') c.state = null; if (c.kind === d.undo && c.out && !c.state) { c.out = false; c.held = true; } }); draw(`[data-yes="${d.undo}"]`); ui.say('Undone'); }
+    else if (d.c) { find(d.c).held = !b.checked; draw(`[data-c="${d.c}"]`); }
+    else if (d.limit) { limit = +d.limit; draw('[data-open="returned"]'); }
+    else if (d.one || d.ask) { const c = find(d.one ?? d.ask); c.state = d.one ? 'yes' : 'asked'; draw(`[data-back="${c.id}"]`); ui.say(d.one ? 'Approved' : 'Question sent to the customer'); }
+    else if (d.because) { ui.hide(by('no')); const c = find(target); c.state = 'declined'; c.because = d.because; draw(`[data-back="${c.id}"]`); ui.say(`Declined: ${d.because}`); }
+    else if (d.back) { const c = find(d.back); c.state = null; draw(`[data-one="${c.id}"]`); ui.say('Undone'); }
+    else if (b.id === 'again') { review = true; draw('[data-undo]'); }
+  });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const x = Math.round(+by('limit').value.replace(/[$,\s]/g, '')); if (!x || x < 1) { by('limit').setAttribute('aria-invalid', 'true'); return by('limit').focus(); }
+    const was = inGroup('returned').length; limit = Math.min(x, 200); draw('#limit'); const now = inGroup('returned').length; if (!now) document.querySelector('[data-limit]').focus(); ui.say(now === was ? 'No request moved' : `${n(now)} in the group now`); });
+  const s = ui.state; if (s === 'open') openG = 'returned';
+  if (s === 'odd-ones' || s === 'done') GROUPS.forEach(([k]) => inGroup(k).forEach((c) => { c.state = 'group'; }));
+  if (s === 'done') REFUNDS.filter((c) => c.odd).forEach((c, i) => { c.state = ['asked', 'declined', 'yes', 'yes'][i]; c.because = 'refunded already'; });
+  draw();
+});
+</script>
+</body>
+</html>

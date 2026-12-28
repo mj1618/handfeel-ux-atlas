@@ -283,7 +283,7 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 
 - Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
 - Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
-- multi-step-forms/one-question-at-a-time (not in the index yet)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 
 ### 4. Product picker (`line-items/pick-from-price-list`)
 

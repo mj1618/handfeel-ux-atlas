@@ -209,7 +209,7 @@ The list fills the width and each line is at least 44 px high with a rule betwee
 **Also consider**
 
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
-- multi-step-forms/check-then-send (not in the index yet)
+- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send.jpg)
 - Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
 
 ### 3. Rules that tick off as you type (`form-validation/rules-that-tick-off`)
@@ -575,7 +575,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- multi-step-forms (not in the index yet)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
 - Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)

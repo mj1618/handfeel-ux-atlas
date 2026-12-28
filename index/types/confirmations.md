@@ -207,8 +207,8 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 - Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
 - Type its name (`confirmations/type-its-name`): The button stays locked until you have typed the name of the thing that will be gone. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/type-its-name.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/type-its-name.jpg)
 - Give everything a new home first (`confirmations/move-things-first`): What is inside must go somewhere before the container can be removed, and one step moves it and deletes the rest. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/move-things-first.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/move-things-first.jpg)
-- bulk-actions/some-cannot (not in the index yet)
-- dialogs/one-thing-to-know (not in the index yet)
+- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
+- Alert dialog (`dialogs/one-thing-to-know`): One important message in the middle, with a button to answer it. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-thing-to-know.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-thing-to-know.jpg)
 
 ### 3. Ask beside the button (`confirmations/ask-beside-the-button`)
 
@@ -596,8 +596,8 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - toasts (not in the index yet)
-- dialogs (not in the index yet)
-- bulk-actions (not in the index yet)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 - menus (not in the index yet)
 - approvals (not in the index yet)
 - change-history (not in the index yet)

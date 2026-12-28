@@ -112,7 +112,7 @@ The same outline in the phone's own form: weather first, then two-line rows with
 
 - Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old.jpg)
 - Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
-- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 
 ### 2. Keep the old, mark it (`loading/keep-the-old`)
@@ -425,7 +425,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Empty states (`empty-states`): Understand why there is nothing here, and what to do about it, if anything. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - long-jobs (not in the index yet)

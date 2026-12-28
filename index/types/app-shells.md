@@ -539,14 +539,14 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 
 **The same job elsewhere**
 
-- phone: The same frame with one question per screen. See multi-step-forms/one-question-at-a-time (not in the index yet)
+- phone: The same frame with one question per screen. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - tablet: The same column with the keypad on screen beside it, for a tablet on a trolley.
 - watch: One item per screen, turn to set the number, tap for the next.
 - kiosk: The usual form of a kiosk: one task, large buttons, and a reset when nobody is there.
 
 **Also consider**
 
-- multi-step-forms/numbered-steps (not in the index yet)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
 - Full-screen editor layout (`app-shells/full-screen-tool`): The document fills the screen, with tools around it that you can hide. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/full-screen-tool.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/full-screen-tool.jpg)
 - Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
 

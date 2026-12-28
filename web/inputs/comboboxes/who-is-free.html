@@ -3,28 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pick by who is free: search and pick fields</title>
+<title>Assignee picker with availability</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The booking card. On a phone it is the page itself. */
-  .desk { max-width: 600px; margin: 0 auto; padding: 32px 20px 48px; }
-  .desk h1 { font-size: var(--fs-16); line-height: 24px; }
-  .desk .ui-card__head { padding-right: var(--sp-4); }
-  .desk .ui-card__foot { min-height: 60px; }
-  .desk .ui-card__foot p { flex: 1; margin: 0; }
-  .desk .ui-help { min-height: 18px; }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .desk { padding: 0; } .desk > .ui-card { border: 0; border-radius: 0; }
-    .desk .ui-card__foot { background: none; } .desk .ui-help { min-height: 36px; }
-  }
+  body { background: var(--surface); }
+  .stage { max-width: 480px; margin: 0 auto; padding: 40px 20px 48px; }
+  .ui-combo > :is(.ui-help, .ui-error) { min-height: 18px; margin-top: 6px; }
+  .ui-combo > .ui-control > input { text-overflow: ellipsis; }
   /* The list: a thin busy line, the rows, and one line that says how many there are */
   .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); }
-  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(400px, calc(100dvh - 16px)); overflow: hidden; }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(var(--tall, 400px), var(--room, 100dvh)); overflow: hidden; }
   .pick[popover]:not(:popover-open) { display: none; }
   .ui-combo:has(> .pick:popover-open) > :is(.ui-help, .ui-error) { visibility: hidden; }
   .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
@@ -33,6 +25,7 @@
   .pick .ui-option { min-height: 48px; }
   .pick .ui-option[aria-disabled="true"]:hover { background: none; }
   .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .ui-option__end { max-width: 44%; white-space: normal; text-align: right; line-height: 18px; }
   /* A row that is always in sight, whatever the list above it does */
   .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
   .pick [role="group"]:first-child.pick__last { margin-top: -4px; border-top: 0; }
@@ -46,86 +39,37 @@
   .full .ui-command__head { padding-left: 4px; }
   /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
   @media (max-width: 640px) {
+    .stage { padding: 24px 16px 40px; }
     .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
     .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
   }
-  .case { display: grid; gap: 2px; }
-  .case p { margin: 0; }
-  .pick[popover] { max-height: min(470px, calc(100dvh - 16px)); }
+  .stage { min-height: 700px; }
+  .pick[popover] { --tall: 600px; }
   .pick .ui-option__end { justify-items: end; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
-  /* Cases open today, all on the same scale of ten, so two people can be compared by eye */
+  /* Open tickets, all on the same scale of ten, so two people can be compared by eye */
   .load { display: block; width: 60px; height: 4px; border-radius: 2px; background: var(--wash-3); overflow: hidden; }
   .load > i { display: block; height: 100%; background: var(--text-muted); }
   .load--full > i { background: var(--warn); }
-  .ui-help button { margin: -4px 0; padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; }
-  .ask { margin-top: 4px; } .ask__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .ask { margin-top: var(--sp-2); } .ask__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
   .ask .ui-btn { height: auto; min-height: var(--_h); white-space: normal; }
 </style>
 </head>
 <body>
-<main class="desk">
-  <form class="ui-card" id="visit" novalidate aria-labelledby="title">
-    <header class="ui-card__head"><h1 class="ui-card__title" id="title">Hand over a walk-in</h1><span class="ui-muted ui-small">Hill branch, 1:52 pm</span></header>
-    <div class="ui-card__body ui-stack">
-      <div class="case"><p class="ui-strong">Biscuit is limping on the left front leg</p><p class="ui-muted ui-small">Beagle, 6 years. In the waiting room with Priya Mehta since 1:46 pm.</p></div>
-      <div class="ui-field"><label class="ui-label" for="vet">Vet</label>
-        <div class="ui-combo" id="vet-field">
-          <div class="ui-control"><i data-ui-icon="user"></i><input class="ui-input" id="vet" placeholder="Name, team or skill"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear the vet" hidden><i data-ui-icon="x sm"></i></button></div>
-          <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="vet-list" aria-label="Vets and teams"></div><p class="pick__foot"></p></div>
-          <p class="ui-help" id="vet-help"></p>
-          <dialog class="ui-dialog ui-dialog--command full" aria-label="Choose a vet">
-            <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form"><i data-ui-icon="arrow-left"></i></button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="Name, team or skill" aria-label="Choose a vet"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden><i data-ui-icon="x"></i></button></div>
-            <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="vet-full" aria-label="Vets and teams"></div><p class="pick__foot"></p></div>
-          </dialog>
-        </div>
-        <div class="ui-alert ui-alert--warn ask" id="ask" role="alert" hidden></div>
-      </div>
-      <div class="ui-field"><label class="ui-label" for="note-in">Note for the vet <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note-in" autocomplete="off"></div>
-    </div>
-    <footer class="ui-card__foot"><p id="note" class="ui-small"></p><button class="ui-btn ui-btn--primary" id="give">Hand over</button></footer>
-  </form>
+<main class="stage">
+  <div class="ui-field"><label class="ui-label" for="person">Assignee</label><div class="ui-combo" id="field"></div>
+    <div class="ui-alert ui-alert--warn ask" id="ask" role="alert" hidden></div></div>
 </main>
 <script>
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = ui.escape, D = ui.date;
-
-  /* ---------- Records: 24 written by hand, the rest made up from word lists so that a long list is really long ---------- */
-  const BRANCHES = ['Hill', 'Harbour', 'Station', 'Mill'];
-  const animal = (name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, more) => ({ name, kind, breed, born, owner, phone, postcode, branch, last, tag, chip, ...more });
-  const ANIMALS = [
-    animal('Biscuit', 'dog', 'Beagle', 2020, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-11-14', 'MB-4071-K', '956 000 012 840 713'),
-    animal('Biscuit', 'cat', 'Domestic shorthair', 2015, 'Joan Castellano', '0491 570 157', '3188', 'Harbour', '2026-09-02', 'MB-2216-D', '956 000 009 118 204'),
-    animal('Biscuit', 'rabbit', 'Mini lop', 2024, 'Leo Ferreira', '0491 570 158', '3067', 'Mill', '2026-12-19', 'MB-5530-R', '956 000 015 330 962'),
-    animal('Biscotti', 'dog', 'Miniature dachshund', 2023, 'Anya Kowalczyk-Reid', '0491 570 159', '3041', 'Hill', '2026-12-28', 'MB-4988-T', '956 000 014 702 335'),
-    animal('Bandit', 'ferret', 'Ferret', 2024, 'Priya Mehta', '0491 570 156', '3041', 'Hill', '2026-10-06', 'MB-5102-C', '956 000 015 019 447'),
-    animal('Pepper', 'dog', 'Kelpie', 2017, 'Duc Pham', '0491 570 110', '3012', 'Station', '2026-12-28', 'MB-3340-H', '956 000 010 556 081'),
-    animal('Pepper', 'cat', 'Russian Blue', 2009, 'Marguerite O’Shaughnessy', '0491 570 313', '3041', 'Hill', '2026-03-03', 'MB-1187-A', '956 000 004 200 318', { stop: 'Died 3 March 2026' }),
-    animal('Sir Reginald Fluffington of Little Marrowbone', 'cat', 'Persian', 2018, 'Gwendolyn Harcourt-Pemberton-Oyelaran', '0491 570 737', '3142', 'Harbour', '2026-12-28', 'MB-3702-V', '956 000 011 094 550'),
-    animal('Miso', 'cat', 'Siamese', 2026, 'Zoë Lindqvist', '0491 571 266', '3067', 'Mill', '2026-12-22', 'MB-5611-B', '956 000 015 877 120'),
-    animal('Juniper', 'dog', 'Border collie', 2021, 'Rosalind Achtenberg', '0491 571 491', '3041', 'Hill', '2026-12-28', 'MB-4215-N', '956 000 013 101 876'),
-    animal('Ranger', 'dog', 'German shepherd', 2019, 'Harbour Search and Rescue', '0491 571 804', '3207', 'Harbour', '2026-12-11', 'MB-3909-S', '956 000 011 640 027', { stop: 'Only Harbour can open this record' }),
-    animal('Mochi', 'cat', 'Ragdoll', 2022, 'Oluwaseun Bankole', '0491 572 549', '3012', 'Station', '2026-12-28', 'MB-4460-F', '956 000 013 779 612'),
-    animal('Waffles', 'guinea pig', 'Guinea pig', 2025, 'Théo Marchetti', '0491 572 665', '3067', 'Mill', '2026-08-17', 'MB-5388-J', '956 000 015 204 893'),
-  ].map((r, i) => ({ ...r, id: i }));
-  {
-    let seed = 41; const any = (list) => list[(seed = (seed * 16807) % 2147483647) % list.length], num = (n) => (seed = (seed * 16807) % 2147483647) % n;
-    const names = 'Alfie Archie Banjo Basil Bella Bento Billie Bluey Bonnie Boots Button Charlie Chester Cleo Clover Coco Cooper Daisy Dexter Dolly Dusty Edith Ernie Felix Fern Finn Frankie Ginger Gus Hazel Henry Honey Hugo Indie Iris Jasper Jet Kiki Kip Lenny Lola Louie Lulu Luna Mabel Maggie Marlow Maple Max Milo Minnie Monty Nala Ned Nellie Nutmeg Olive Oscar Otis Peaches Penny Pickle Pip Poppy Quincy Ralph Remy Rosie Ruby Rufus Rusty Sage Scout Sooty Stella Sunny Teddy Tilly Toast Toby Treacle Truffle Walter Willow Winnie Ziggy'.split(' ');
-    const first = 'Aaron Abena Alice Amara Andre Beatriz Ben Bronte Camille Carlos Chidi Claire Colin Dana Deepa Dimitri Elena Emeka Esther Fatima Felicity Fraser Grace Hamish Hanna Hiro Imogen Ivan Jade Jorge Kavya Keiko Lachlan Leila Lars Magda Marcus Mina Nadia Nikhil Noor Oscar Paloma Petra Quentin Rania Ruth Samir Sofia Stuart Tala Tess Uma Victor Wanda Xavier Yasmin Yusuf Zara Zeke'.split(' ');
-    const last = 'Abara Aldous Bakshi Barlow Beaumont Calloway Cardoso Chaudhry Dacosta Delacroix Eastwick Ekwueme Falkner Fontaine Galloway Ghosh Hallstrom Haddad Ibarra Inglis Jankowski Joshi Kaplan Kettering Langley Lombardi Macready Mbeki Mehrotra Nakagawa Norwood Okonjo Osterman Pascoe Petrov Quill Ramanathan Rosales Sandoval Schumann Takahashi Thibault Underhill Valdez Vance Whitlam Wickham Yilmaz Zielinski'.split(' ');
-    const breeds = [['dog', 'Labrador'], ['dog', 'Cavoodle'], ['dog', 'Staffordshire bull terrier'], ['dog', 'Greyhound'], ['dog', 'Beagle'], ['dog', 'Kelpie'], ['dog', 'Border collie'], ['dog', 'Jack Russell'], ['cat', 'Domestic shorthair'], ['cat', 'Domestic longhair'], ['cat', 'Burmese'], ['cat', 'Maine Coon'], ['rabbit', 'Netherland dwarf'], ['bird', 'Cockatiel']];
-    for (let i = ANIMALS.length; i < 48216; i++) {
-      const [kind, breed] = any(breeds), day = D.addDays(D.today(), -5 - num(1400)), n = String(num(1e9)).padStart(9, '0');
-      ANIMALS.push(animal(any(names), kind, breed, 2010 + num(16), `${any(first)} ${any(last)}`, `(03) 5550 ${String(num(1e4)).padStart(4, '0')}`, String(3000 + num(260)), any(BRANCHES), D.iso(day), `MB-${String(10000 + i)}-${'ABCDFHJKNRST'[i % 12]}`, `956 001 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, { id: i }));
-    }
-  }
+  const esc = ui.escape, D = ui.date, at = (id) => document.getElementById(id);
 
   /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
   const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const split = (q) => fold(q).split(/[\s\-,.·]+/).filter(Boolean);
+  const split = (q) => fold(q).split(/[\s\-,.·’'&]+/).filter(Boolean);
   const digits = (s) => s.replace(/\D/g, '');
-  const NUMBERS = /\d/;
-  for (const r of ANIMALS) { r.text = ` ${fold(`${r.name} ${r.owner} ${r.breed} ${r.kind} ${r.branch}`).replace(/-/g, ' ')} ${fold(r.owner).replace(/.*[’']/, '')} `; r.nums = `${digits(r.phone)} ${digits(r.chip)} ${r.postcode}`; }
+  /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
+  const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
   /** The text as safe HTML with the matching word starts in <mark>. */
   function hit(text, q) {
     const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
@@ -134,28 +78,20 @@
     for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
     return out + esc(text.slice(from));
   }
-  const HERE = 'Hill';
-  function find(q, max = 8) {
-    const w = split(q), numbers = w.every((x) => !/[a-z]/.test(x)) ? digits(q) : '';
-    const rows = ANIMALS.filter((r) => (numbers ? r.nums.replace(/ /g, '|').includes(numbers) : w.every((x) => r.text.includes(` ${x}`) || (NUMBERS.test(x) && r.nums.includes(x)))));
-    const score = (r) => { const n = fold(r.name); return (r.stop ? 8 : 0) + (n === w.join(' ') ? 0 : n.startsWith(w[0]) ? 1 : w.some((x) => n.includes(x)) ? 2 : 4); };
-    return { total: rows.length, rows: rows.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || (b[1].branch === HERE) - (a[1].branch === HERE) || (a[1].last < b[1].last ? 1 : -1)).slice(0, max).map((x) => x[1]) };
-  }
-  /** How many letters must change to get from one word to the other. */
-  function apart(a, b) {
-    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } }
-    return row[b.length];
-  }
   const count = (n) => n.toLocaleString('en-AU');
-  const age = (r) => { const y = 2026 - r.born; return y < 1 ? 'under a year' : `${y} ${y === 1 ? 'year' : 'years'}`; };
-  const kindOf = (r) => `${r.breed}, ${age(r)}`;
-  const day = (iso) => (iso === D.iso(D.today()) ? 'today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
 
   /* ---------- The field. A list under it on a wide screen, a full screen with its own text box on a phone. ----------
      o.search(q) answers { rows, total }; o.view(q, answer) says what to show: [{ label, rows: [{ html, off, run }] }] and a foot line. */
   function combo(root, o) {
-    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
+    const id = o.id;
+    root.innerHTML = `<div class="ui-control${o.small ? ' ui-control--sm' : ''}">${o.icon ? ui.icon(o.icon) : ''}<input class="ui-input" id="${id}" placeholder="${esc(o.placeholder)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear ${esc(o.name)}" hidden>${ui.icon('x', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-arrow tabindex="-1" aria-label="Show ${esc(o.many)}">${ui.icon('chevron-down', 'sm')}</button></div>
+      <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-list" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      <p class="ui-help" id="${id}-help"></p>
+      <dialog class="ui-dialog ui-dialog--command full" aria-label="Choose ${esc(o.name)}">
+        <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form">${ui.icon('arrow-left')}</button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="${esc(o.placeholder)}" aria-label="Choose ${esc(o.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden>${ui.icon('x')}</button></div>
+        <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-full" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      </dialog>`;
+    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), arrow = $('[data-arrow]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
     let value = null, typed = false, kept = '', live = null; // live: the surface that is open; kept: words typed on the full screen and not used yet
     const surface = (text, wrap) => {
       const list = $('[role="listbox"]', wrap), foot = $('.pick__foot', wrap), busy = $('.pick__busy', wrap);
@@ -168,7 +104,7 @@
           return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
         }).join('');
         foot.textContent = line; list.scrollTop = 0; nav.set(first ? nav.all()[0] : null, false);
-        if (me.popup) ui.place(wrap, box, { width: true });
+        if (me.popup) fit();
         clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
         const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
       };
@@ -192,18 +128,20 @@
       return me;
     };
 
+    /** The list never covers the field: it is as tall as the larger space above or below it, and it has a limit. */
+    const fit = () => { const b = box.getBoundingClientRect(); under.wrap.style.setProperty('--room', `${Math.max(innerHeight - b.bottom, b.top) - 16}px`); ui.place(under.wrap, box, { width: true }); };
     const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
-    const name = help.id; input.setAttribute('aria-describedby', name);
+    input.setAttribute('aria-describedby', help.id);
     const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
-    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; };
-    const words = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
-    wipe.addEventListener('click', () => { words(''); over.text.focus(); over.ask('', true); });
-    const tell = (text, bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
+    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; arrow.hidden = !!input.value; };
+    const put = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
+    wipe.addEventListener('click', () => { put(''); over.text.focus(); over.ask('', true); });
+    const tell = (text = '', bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
 
-    function open(q = '') {
+    function open(q = '', quiet) {
       if (live) return; input.setAttribute('aria-expanded', true);
-      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); words(q); over.text.select(); over.text.focus(); over.ask(q, true); return; }
-      live = under; ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
+      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); put(q); if (!quiet) over.text.select(); over.text.focus(); over.ask(q, true); return; }
+      live = under; fit(); ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
     }
     function shut() {
       const was = live; if (!was) return; live = null; was.stop(); input.setAttribute('aria-expanded', false);
@@ -214,109 +152,104 @@
       tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record);
     }
     under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
-    over.text.addEventListener('input', () => { words(over.text.value); over.ask(kept); });
+    over.text.addEventListener('input', () => { put(over.text.value); over.ask(kept); });
     input.addEventListener('keydown', (e) => {
       if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); e.stopImmediatePropagation(); open(typed ? input.value : ''); }
       else if (narrow.matches && !live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(''); }
       else if (e.key === 'Escape' && live) { e.preventDefault(); shut(); }
       else if (e.key === 'Escape' && typed) { e.preventDefault(); set(value, true); }
     }, true);
-    box.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) return; if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : ''); });
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clear]')) return; const by = e.target.closest('[data-arrow]');
+      if (by && live) { shut(); input.focus(); return; }
+      if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : '');
+    });
     clear.addEventListener('click', () => { set(null); input.focus(); });
+    for (const b of [clear, arrow]) b.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the focus in the text box
     input.addEventListener('blur', () => { if (live === over || document.activeElement === input) return; if (live) shut(); leave(); });
+    document.addEventListener('pointerdown', (e) => { if (live === under && document.activeElement !== input && !root.contains(e.target)) { shut(); leave(); } });
     /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
     const leave = () => { if (!typed) return; if (!input.value.trim()) set(null); else { const m = o.unfinished(input.value.trim()); if (m) tell(m, true); } };
     dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });
     for (const s of [under, over]) for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-autocomplete': 'list', 'aria-controls': s.list.id })) s.text.setAttribute(k, v);
     over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
+    addEventListener('resize', () => { if (live === under) fit(); });
     narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
-    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, get value() { return value; }, type(q) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) words(q); else { typed = true; input.value = q; } live.ask(q, true); } };
+    return { set, hold(q) { value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
+      /** As if somebody typed q. quiet: when the page opens with it. */
+      type(q, quiet) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q, quiet); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) put(q); else { typed = true; input.value = q; } live.ask(q, true); } };
   }
+  /** The first look at the page: the list is already open. On a phone that would cover everything, so there it waits for a press. */
+  const showing = (state) => hf.preview || state !== 'default' || !matchMedia('(max-width: 640px)').matches;
 
-  /* ---------- After the button: say what happened next to it, with a way back. The button stays where it was, so a second press does nothing. ---------- */
-  function finish(button, note, text, undo) {
-    const was = button.textContent; button.setAttribute('aria-disabled', true); button.textContent = 'Done';
-    note.innerHTML = `${esc(text)} <button type="button" class="ui-btn ui-btn--link">Undo</button>`; hf.announce(text);
-    $('button', note).onclick = () => { note.textContent = ''; button.removeAttribute('aria-disabled'); button.textContent = was; button.focus(); undo?.(); };
-  }
-  const isDone = (button) => button.getAttribute('aria-disabled') === 'true';
-
-  /* ---------- Who works here, and how their day looks right now ---------- */
-  const state = hf.preview && ui.state === 'default' ? 'open' : ui.state;
-  const vet = (name, short, tint, skill, cases, more) => ({ name, short, tint, skill, cases, free: 0, back: '', ...more });
+  /* ---------- The team, and how their day looks right now ---------- */
+  const state = ui.state;
+  const person = (name, short, tint, team, open, more) => ({ name, short, tint, team, open, free: 0, back: '', ...more });
   const STAFF = [
-    vet('Dr Ines Valcourt', 'IV', 1, 'General', 3, { knows: 'saw Biscuit in November' }),
-    vet('Dr Joss Penhallow', 'JP', 4, 'Surgery', 1),
-    vet('Dr Mei-Lin Sørensen', 'MS', 5, 'Cats and teeth', 2),
-    vet('Dr Callum Whitlock', 'CW', 6, 'Surgery', 4, { free: 1445, why: 'In surgery' }),
-    vet('Dr Tomas Adeyemi-Clarke', 'TA', 2, 'General', 9, { free: 1610, why: 'With a patient' }),
-    vet('Dr Hana Brix', 'HB', 3, 'Bones and joints', 0, { back: 'Thursday 31 December', soon: 'Back Thursday' }),
-    vet('Dr Beatriz Nakamura-Holt', 'BN', 1, 'General', 0, { back: 'Monday 11 January', soon: 'Back 11 Jan' }),
+    person('James Chen', 'JC', 1, 'Support', 1), person('Priya Patel', 'PP', 4, 'Billing', 2), person('Emma Wilson', 'EW', 5, 'Support', 4),
+    person('Emma Wilkinson', 'EW', 6, 'Technical', 5, { free: 1400, why: 'On a call' }), person('Tom Baker', 'TB', 2, 'Support', 9, { free: 1530, why: 'In a meeting' }),
+    person('Olivia Garcia', 'OG', 3, 'Billing', 0, { back: 'Thursday 31 December', soon: 'Back Thu 31 Dec' }), person('Liam O’Brien', 'LO', 1, 'Technical', 0, { back: 'Monday 11 January', soon: 'Back Mon 11 Jan' }),
   ];
-  if (state === 'all-busy') { const until = [1410, 1435, 1500]; STAFF.slice(0, 3).forEach((p, i) => Object.assign(p, { free: until[i], why: 'With a patient', cases: p.cases + 3 })); }
+  if (state === 'all-busy') { const until = [1410, 1435, 1500]; STAFF.slice(0, 3).forEach((p, i) => Object.assign(p, { free: until[i], why: 'On a call', open: p.open + 3 })); }
   const clock = (n) => { const h = Math.floor(n / 100), m = String(n % 100).padStart(2, '0'); return `${h > 12 ? h - 12 : h}:${m} pm`; };
-  const isFree = (p) => !p.free && !p.back, here = () => STAFF.filter((p) => !p.back), free = () => STAFF.filter(isFree).sort((a, b) => a.cases - b.cases);
-  const TEAMS = [{ team: true, name: 'Anyone at Hill', skill: 'team everyone general', who: () => here() }, { team: true, name: 'Surgery team', skill: 'surgery team', who: () => here().filter((p) => p.skill === 'Surgery') }];
-  for (const p of [...STAFF, ...TEAMS]) p.text = ` ${fold(`${p.name} ${p.skill}`).replace(/ø/g, 'o').replace(/-/g, ' ')}`;
+  const isFree = (p) => !p.free && !p.back, here = () => STAFF.filter((p) => !p.back), byFree = (a, b) => (!!a.back - !!b.back) || a.free - b.free || a.open - b.open;
+  const free = () => STAFF.filter(isFree).sort(byFree);
+  const TEAMS = ['Support', 'Billing', 'Technical'].map((t) => ({ group: true, name: `${t} team`, team: t, who: () => STAFF.filter((p) => p.team === t) }));
+  for (const p of [...STAFF, ...TEAMS]) p.text = words(p.group ? p.name : `${p.name} ${p.team}`);
 
-  const cases = (n) => `${n} ${n === 1 ? 'case' : 'cases'}`;
-  const status = (p) => (p.back ? 'Away' : p.free ? `${p.why} until about ${clock(p.free)}` : 'Free now');
-  const load = (p) => (p.back ? esc(p.soon) : `${cases(p.cases)}<span class="load${p.cases > 7 ? ' load--full' : ''}" aria-hidden="true"><i style="width:${Math.min(100, p.cases * 10)}%"></i></span>`);
-  const face = (p) => (p.team ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('users', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${p.tint}" aria-hidden="true">${p.short}${isFree(p) ? '<i class="ui-avatar__dot"></i>' : p.back ? '<i class="ui-avatar__dot ui-avatar__dot--away"></i>' : ''}</span>`);
-  const inTeam = (t) => { const all = t.who(), n = all.filter(isFree).length; return n ? `${n} of ${all.length} free. Goes to the first who takes it.` : `Nobody is free. Waits for the first who is.`; };
-  const body = (p, q = '', why = '') => `${face(p)}<span class="ui-two"><span>${hit(p.name, q)}</span><small>${p.team ? esc(inTeam(p)) : why ? esc(why) : `${status(p)} · ${hit(p.skill, q)}`}</small></span>${p.team ? '' : `<span class="ui-option__end">${load(p)}</span>`}`;
+  const tickets = (n) => `${n} open`;
+  const status = (p) => (p.back ? 'Away' : p.free ? `${p.why} until ${clock(p.free)}` : 'Available');
+  const load = (p) => (p.back ? esc(p.soon) : `${tickets(p.open)}<span class="load" aria-hidden="true"><i style="width:${Math.min(100, p.open * 10)}%"></i></span>`.replace('"load"', p.open > 7 ? '"load load--full"' : '"load"'));
+  const face = (p) => (p.group ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('users', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${p.tint}" aria-hidden="true">${p.short}${isFree(p) ? '<i class="ui-avatar__dot"></i>' : p.back ? '<i class="ui-avatar__dot ui-avatar__dot--away"></i>' : ''}</span>`);
+  const inTeam = (t) => { const all = t.who(), n = all.filter(isFree).length; return `${n || 'None'} of ${all.length} available`; };
+  const body = (p, q = '', why = '') => `${face(p)}<span class="ui-two"><span>${hit(p.name, q)}</span><small>${p.group ? esc(inTeam(p)) : why ? esc(why) : `${status(p)} · ${hit(p.team, q)}`}</small></span><span class="ui-option__end">${p.group ? '' : load(p)}${field.value === p ? ui.icon('check', 'sm') : ''}</span>`;
   const row = (p, q, why) => ({ record: p, on: field.value === p, run: () => { field.set(p); check(p); }, q, why, html: body(p, q, why) });
 
   /** One name first, with the reason in words. Nobody free: the one who is free soonest. */
-  const suggestion = () => { const now = free(); if (now.length) { const p = now.find((x) => x.knows) ?? now[0]; return [p, p.knows ? `Free now, and ${p.knows}` : 'Free now, with the fewest cases']; } const p = here().sort((a, b) => a.free - b.free)[0]; return [p, `Free first, at about ${clock(p.free)}${p.knows ? `. Also ${p.knows}` : ''}`]; };
-  const byFree = (a, b) => (!!a.back - !!b.back) || a.free - b.free || a.cases - b.cases;
+  const suggestion = () => { const now = free(); if (now.length) return [now[0], 'Available, fewest open tickets']; const p = here().sort((a, b) => a.free - b.free)[0]; return [p, `Free first, at ${clock(p.free)}`]; };
 
-  const field = combo(document.getElementById('vet-field'), {
+  const field = combo(at('field'), {
+    id: 'person', name: 'assignee', many: 'People and teams', placeholder: 'Search people or teams', icon: 'user', hint: '',
     search: (q) => new Promise((yes) => setTimeout(() => yes([...STAFF].sort(byFree).concat(TEAMS).filter((p) => split(q).every((w) => p.text.includes(` ${w}`)))), 40)),
-    hint: 'The list shows who is free and how full their day is.',
     label: (p) => p.name,
-    after: (p) => (p.team ? esc(inTeam(p)) : p.back ? `Away. Back ${p.back}.` : p.free ? `${p.why} until about ${clock(p.free)}, then ${cases(p.cases)} waiting.` : `Free now, ${cases(p.cases)} today.${p.knows ? ` ${p.knows[0].toUpperCase()}${p.knows.slice(1)}.` : ''}`),
-    unfinished: (q) => `“${esc(q)}” is not a vet or a team here. Choose one from the list, or clear the box.`,
+    after: (p) => (p.group ? `${esc(inTeam(p))}. The first to take it gets it.` : p.back ? `Away. Back ${p.back}.` : `${status(p)} · ${tickets(p.open)}`),
+    unfinished: () => 'Choose a person or a team from the list',
     before() {
       const [best, why] = suggestion(), rest = STAFF.filter((p) => p !== best), now = rest.filter(isFree).sort(byFree), busy = rest.filter((p) => p.free).sort(byFree), away = rest.filter((p) => p.back);
-      return { foot: '', say: free().length ? `${free().length} free now. Suggested: ${best.name}. ${why}.` : `Nobody is free. ${best.name} is free first.`, groups: [
-        { label: free().length ? 'Suggested' : 'Nobody is free right now', rows: [row(best, '', why)] }, ...(now.length ? [{ label: 'Free now', rows: now.map((p) => row(p)) }] : []),
-        { label: 'Leave it to a team', rows: TEAMS.map((p) => row(p)) }, { label: 'Busy', rows: busy.map((p) => row(p)) }, { label: 'Away', rows: away.map((p) => row(p)) }] };
+      return { foot: '', say: free().length ? `${free().length} available. Suggested: ${best.name}. ${why}.` : `Nobody is available. ${best.name} is free first.`, groups: [
+        { label: free().length ? 'Suggested' : 'Nobody is available right now', rows: [row(best, '', why)] }, ...(now.length ? [{ label: 'Available', rows: now.map((p) => row(p)) }] : []),
+        { label: 'Busy', rows: busy.map((p) => row(p)) }, { label: 'Away', rows: away.map((p) => row(p)) }, { label: 'Teams', rows: TEAMS.map((p) => row(p)) }] };
     },
-    view: (q, found) => (found.length ? { groups: [{ rows: found.map((p) => row(p, q)) }], say: `${found.length} found` } : { say: 'Nobody matches', groups: [{ rows: [{ note: true, html: `<span class="ui-option__text">No vet or team at Hill matches “${esc(q.trim())}”</span>` }] }] }),
-    failed: () => ({ groups: [{ rows: [{ note: true, html: 'The list did not load.' }] }] }),
+    view: (q, found) => (found.length ? { groups: [{ rows: found.map((p) => row(p, q)) }], say: `${found.length} found` } : { say: 'No match', groups: [{ rows: [{ note: true, html: `<span class="ui-option__text">No people or teams match “${esc(q.trim())}”</span>` }] }] }),
+    failed: () => ({ groups: [{ rows: [{ note: true, html: 'Search failed' }] }] }),
     change: () => { ask.hidden = true; },
   });
 
   /* ---------- Somebody who is away can still be the right answer, but not by accident ---------- */
-  const ask = document.getElementById('ask');
+  const ask = at('ask');
   function check(p) {
     ask.hidden = !p.back; if (!p.back) return; const [best] = suggestion();
-    ask.innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(p.name)} is back on ${p.back}</p><p>Biscuit is in the waiting room now.</p><div class="ask__do"><button type="button" class="ui-btn" data-best>Give to ${esc(best.name)}</button><button type="button" class="ui-btn ui-btn--ghost" data-keep>Keep ${esc(p.name)}</button></div></div>`;
+    ask.innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(p.name)} is away until ${p.back}</p><div class="ask__do"><button type="button" class="ui-btn" data-best>Assign ${esc(best.name)}</button><button type="button" class="ui-btn ui-btn--ghost" data-keep>Keep ${esc(p.name)}</button></div></div>`;
+    field.tell('');
     $('[data-best]', ask).onclick = () => { field.set(best); field.input.focus(); };
-    $('[data-keep]', ask).onclick = () => { ask.hidden = true; field.tell(`Will wait for ${esc(p.name)} until ${p.back}.`); field.input.focus(); };
+    $('[data-keep]', ask).onclick = () => { ask.hidden = true; field.tell(`Away. Back ${p.back}.`); field.input.focus(); };
   }
 
   /* ---------- The day goes on while the list is open: the row changes where it is, nobody moves ---------- */
   let started = false;
-  document.getElementById('vet-field').addEventListener('click', () => {
+  at('field').addEventListener('click', () => {
     if (started || hf.preview || state === 'all-busy') return; started = true;
-    setTimeout(() => { const p = STAFF[1]; Object.assign(p, { free: 1420, why: 'With a patient', cases: 2 }); field.patch(p, (r) => body(p, r.q, r.why ? status(p) : '')); for (const t of TEAMS) field.patch(t, (r) => body(t, r.q)); if (field.value === p && !isDone(give)) { field.tell(field_after(p)); hf.announce(`${p.name} has just taken another case`); } }, 9000);
-  });
-  const field_after = (p) => `Has just taken another case. Free at about ${clock(p.free)}.`;
-
-  const give = document.getElementById('give'), note = document.getElementById('note');
-  document.getElementById('visit').addEventListener('submit', (e) => {
-    e.preventDefault(); if (isDone(give)) return;
-    if (!field.value) { field.tell('Choose who looks after Biscuit.', true); field.input.focus(); return; }
-    if (!ask.hidden) { $('[data-best]', ask).focus(); return; }
-    finish(give, note, field.value.team ? `Offered to ${field.value.name.replace('Anyone', 'everyone').replace('Surgery', 'the surgery')} at 1:52 pm.` : `Given to ${field.value.name} at 1:52 pm.`);
+    setTimeout(() => { const p = STAFF[1]; Object.assign(p, { free: 1420, why: 'On a call', open: 3 }); field.patch(p, (r) => body(p, r.q, r.why ? status(p) : '')); for (const t of TEAMS) field.patch(t, (r) => body(t, r.q)); if (field.value === p) { field.tell(`${status(p)} · ${tickets(p.open)}`); hf.announce(`${p.name} is now on a call`); } }, 9000);
   });
 
   addEventListener('DOMContentLoaded', () => {
-    if (state === 'open' || state === 'all-busy') { if (!hf.preview) field.input.focus({ preventScroll: true }); else $('.ui-control').classList.add('is-focus'); field.open(); }
     if (state === 'away') { field.set(STAFF[5]); check(STAFF[5]); }
+    if (state === 'chosen') field.set(STAFF[0]);
     if (state === 'team') field.set(TEAMS[0]);
+    if (state === 'filtered') { field.input.focus({ preventScroll: true }); field.type('emma', true); }
+    if (!['default', 'all-busy'].includes(state) || !showing(state)) return;
+    if (hf.preview) field.box.classList.add('is-focus'); else if (state !== 'default') field.input.focus({ preventScroll: true });
+    field.open('', true);
   });
 </script>
 </body>

@@ -16,7 +16,7 @@ It takes more time and tokens, so it is the user's choice: you could ask them on
 - If one small extra explanation belongs to one field, figure or button: **Show details link** (`details-link`). A quiet link at the spot costs one line. A whole accordion for one item looks like a page section.
 - If it is one piece of running text, such as a description, review or comment: **Show more text** (`show-the-rest`). People read the beginning and then decide. A heading would hide the part that tells them.
 - If each closed part holds a setting or an answer already given: **Accordion with value summary** (`heading-with-an-answer`). The value is readable without opening, so opening means changing.
-- If people move back and forth between two or three long parts: **In one row** (`tabs/in-one-row`). The parts keep one place on the page, and nothing moves up or down.
+- If people move back and forth between two or three long parts: **Horizontal tabs** (`tabs/in-one-row`). The parts keep one place on the page, and nothing moves up or down.
 
 ## Compare
 
@@ -122,8 +122,8 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 
 - Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link.jpg)
 - Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
-- In one row (`tabs/in-one-row`): Every part is named in one line above its content, so everything is one press away and nothing is hidden. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- Becomes a fold-out list (`tabs/becomes-a-list-on-phone`): Tabs when there is room, stacked headings that open in place when there is not, and what is open stays open. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 - faq-pages/open-question-list (not in the index yet)
 
 ### 2. Show details link (`accordions/details-link`)
@@ -384,8 +384,8 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg)
 - Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - description-lists/edit-the-group (not in the index yet)
-- multi-step-forms/folds-as-you-go (not in the index yet)
-- Becomes a fold-out list (`tabs/becomes-a-list-on-phone`): Tabs when there is room, stacked headings that open in place when there is not, and what is open stays open. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
+- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 
 ## Pitfalls
 
@@ -424,7 +424,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - description-lists (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)

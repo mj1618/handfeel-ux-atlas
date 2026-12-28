@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite by email: type or paste any list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .invite { width: min(var(--w, 560px), 100%); margin-inline: auto; }
+  .invite form { display: grid; gap: var(--sp-6); }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  .note, .result, .said { align-items: center; } @media (min-width: 641px) and (pointer: fine) { .note .ui-btn, .result .ui-btn, .said .ui-btn { height: 24px; min-height: 0; font-size: inherit; } }
+  .done { outline: 0; } .done p { margin: 0; } .done ul { margin: 0; padding: 0; list-style: none; columns: 2 200px; color: var(--text-muted); } .done li { padding: 2px 0; break-inside: avoid; }
+  .invite { --w: 960px; } .invite form { gap: var(--sp-5); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: var(--sp-8); align-items: start; }
+  .field { height: auto; min-height: var(--h-lg); flex-wrap: wrap; gap: 4px; padding: 4px; cursor: text; max-height: 218px; overflow-y: auto; }
+  .field > .ui-input.ui-input.ui-input { flex: 1 1 140px; width: 140px; min-width: 60px; height: 26px; padding-left: 6px; }
+  .field.is-over { border-color: var(--accent); background: var(--wash-accent); }
+  .chip { max-width: min(100%, 260px); padding: 0; } .chip > .chip__name { width: auto; max-width: 100%; min-width: 0; display: block; padding: 0 2px 0 8px; overflow: hidden; text-overflow: ellipsis; color: inherit; font: inherit; line-height: 26px; } .chip > button { flex: none; } .chip > .chip__name { flex: 0 1 auto; }
+  .chip:has(:focus-visible), .chip:has([aria-expanded="true"]) { background: var(--primary); color: var(--on-primary); } .chip > button:is(:focus-visible, [aria-expanded="true"]) { outline: 0; } .chip:has(:focus-visible) > button, .chip:has([aria-expanded="true"]) > button { color: inherit; background: none; }
+  .lab { display: flex; align-items: center; gap: 8px; min-height: 28px; } .lab > .ui-btn { margin-left: auto; }
+  .held { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .held > li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .held b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .held .ui-row { flex-wrap: wrap; } .held p { margin: 0; }
+  .sort > h3 { margin: 0 0 8px; font-size: 14px; font-weight: var(--fw-strong); }
+  .result { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; } .result:empty { display: none; }
+  .mail { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .mail header { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .mail h2 { margin: 0; font-size: 14px; font-weight: var(--fw-strong); }
+  .mail pre { margin: 0; font: inherit; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px), (pointer: coarse) { .field { max-height: 290px; } .field > .ui-input.ui-input.ui-input { height: 36px; } .chip > .chip__name { line-height: 36px; } .chip > button::before { inset: -4px 0 !important; } #send { width: 100%; } #list .ui-option { min-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page invite">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>An evening with Odalys Brennock</h1></div>
+    <p class="ui-pagehead__lead">Thursday 21 January, 6:30 pm. 12 tables, one for each group.</p></header>
+<div class="sides">
+<form id="form" novalidate>
+  <div class="ui-field">
+    <div class="lab"><label class="ui-label" for="to">To</label><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="paste"><i data-ui-icon="list sm"></i>Paste a list</button></div>
+    <div class="ui-control field" data-box="to"><input class="ui-input" id="to" type="text" inputmode="email" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="to-h"></div>
+    <p class="ui-help" id="to-h">Names or addresses, typed or pasted in any order.</p>
+    <p class="result ui-small" id="result"></p>
+  </div>
+  <section class="sort" id="sort" aria-labelledby="sort-h" hidden><h3 id="sort-h"></h3><ul class="held" id="held"></ul></section>
+  <div class="ui-field">
+    <div class="lab"><label class="ui-label" for="copy">Copy to <span class="ui-label__hint">Optional</span></label></div>
+    <div class="ui-control field" data-box="copy"><input class="ui-input" id="copy" type="text" inputmode="email" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+  </div>
+  <p class="ui-error" id="error" hidden></p>
+  <div><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</form>
+<aside class="mail" id="mail" aria-labelledby="mail-h"><header><h2 id="mail-h">From Imogen, 9:12 am</h2><button class="ui-btn ui-btn--sm" type="button" id="take"><i data-ui-icon="copy sm"></i><span>Copy</span></button></header><pre id="note"></pre></aside>
+</div>
+<section class="done ui-stack" id="done" hidden tabindex="-1" aria-live="off">
+  <h2 class="ui-title"></h2>
+  <p>The emails go at 5:00 pm today. Until then you can change who gets one.</p>
+  <ul></ul>
+  <div><button class="ui-btn" type="button" id="again">Change who is invited</button></div>
+</section>
+</main>
+<div class="ui-listbox" id="list" popover="manual" role="listbox" aria-label="People"></div>
+<div class="ui-menu" id="menu" popover><div class="ui-menu__label" id="menu-l"></div><button class="ui-menu__item" id="m-move"><i data-ui-icon="arrow-right"></i><span></span></button><button class="ui-menu__item" id="m-edit"><i data-ui-icon="edit"></i><span>Edit the address</span></button><button class="ui-menu__item" id="m-off"><i data-ui-icon="x"></i><span>Take off</span></button></div>
+<script>
+(() => {
+  // name, who runs it, people, when they meet
+  const GROUPS = [
+    ['Attic Poets', 'Wren Halvorsen', 6, 'Tuesday evenings'], ['Baby and Book', 'Tamsin Adeyemi', 14, 'Wednesday mornings'], ['Backroom Biographies', 'Casper Lindqvist', 9, 'Thursday evenings'],
+    ['Between Shifts', 'Nuria Valcourt', 7, 'Online, any day'], ['Bilingual Bedtime', 'Mirela Stanciu', 11, 'Friday afternoons'], ['Bread and Novels', 'Hamish Okonkwo', 10, 'Saturday mornings'],
+    ['Canal Street Classics', 'Odette Farrow', 8, 'Monday evenings'], ['Commuter Chapters', 'Idris Penhaligon', 12, 'Online, weekdays'], ['Crossbank Memoir Circle', 'Petra Vasquez', 6, 'Thursday afternoons'],
+    ['Dockside Crime Club', 'Rafferty Nwosu', 12, 'Tuesday evenings'], ['Eastfield Audiobooks', 'Solveig Marsh', 9, 'Monday afternoons'], ['First Chapter Fathers', 'Dermot Achterberg', 5, 'Sunday mornings'],
+    ['Footnotes', 'Yusra Templeton', 8, 'Wednesday evenings'], ['Friends of the Fitzwilliam-Abernathy Memorial Reading Room and Garden', 'Cordelia Abernathy', 10, 'First Friday of the month'], ['Garden Shed Readers', 'Bram Oduya', 4, 'Saturday afternoons'],
+    ['Graphic Novel Night', 'Kit Marchetti', 15, 'Friday evenings'], ['Harbour Haiku', 'Sakura Lindgren', 6, 'Sunday evenings'], ['Hill Road Teens', 'Zadie Kowalczyk', 13, 'Thursday afternoons'],
+    ['History on Tap', 'Lorcan Whitfield', 16, 'Monday evenings'], ['In Translation', 'Anneliese Duarte', 9, 'Wednesday evenings'], ['Kiln Lane Readers', 'Maeve Osterberg', 7, 'Tuesday afternoons'],
+    ['Large Print Lunch', 'Winifred Acheampong', 11, 'Thursday lunchtimes'], ['Late Shelf', 'Jonah Brightwater', 8, 'Thursday evenings'], ['Lighthouse Fantasy', 'Elowen Sato', 14, 'Saturday evenings'],
+    ['Listening Hour', 'Gideon Prakash', 6, 'Friday mornings'], ['Market Square Mysteries', 'Bettina Corrigan', 10, 'Wednesday afternoons'], ['New Arrivals Reading', 'Farida Holmqvist', 12, 'Saturday mornings'],
+    ['Night Owls', 'Silas Montague', 9, 'Online, after 9 pm'], ['Northside Nonfiction', 'Greta Ibekwe', 8, 'Tuesday evenings'], ['Old Mill Readers', 'Fergus Delacroix', 10, 'Monday mornings'],
+    ['One Book a Year', 'Philippa Stroud', 3, 'Every December'], ['Peppercorn Lane Readers', 'Imogen Kettleworth', 10, 'First Thursday of the month'], ['Poetry Kitchen', 'Lucian Brandvold', 7, 'Friday evenings'],
+    ['Quillpen Society', 'Ambrose Tully', 5, 'Stopped meeting in November', true], ['River Walk Readers', 'Saoirse Mbeki', 9, 'Saturday mornings'], ['Science Fiction Sundays', 'Otis Vandermeer', 13, 'Sunday evenings'],
+    ['Short Story Sprint', 'Noor Castellanos', 8, 'Wednesday lunchtimes'], ['Slow Sunday Readers', 'Hester Quigley', 6, 'Sunday afternoons'], ['Sunday Slow Readers', 'Milo Achebe', 8, 'Sunday mornings'],
+    ['Tidewater Book Circle', 'Rosalind Ferreira', 9, 'Thursday evenings'], ['Under 26', 'Tobias Lund', 17, 'Friday evenings'], ['Walk and Talk Books', 'Ines Thorburn', 10, 'Sunday mornings'], ['Yarn and Chapters', 'Delphine Okoro', 12, 'Monday afternoons'],
+  ].map(([name, lead, people, when, gone]) => ({ name, lead, people, when, gone }));
+  const byName = (name) => GROUPS.find((g) => g.name === name), LIVE = GROUPS.filter((g) => !g.gone);
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const many = (n, one = 'group', more = `${one}s`) => `${n} ${n === 1 ? one : more}`, sum = (list) => list.reduce((n, g) => n + g.people, 0);
+  // After sending: what happened, for whom, and the way back
+  function finish(title, names) {
+    $('#done h2').textContent = title; $('#done ul').innerHTML = names.map((x) => `<li>${ui.escape(x)}</li>`).join('');
+    $('#form').hidden = true; $('#done').hidden = false; $('#done').focus({ focusVisible: false });
+  }
+  $('#again').onclick = () => { $('#done').hidden = true; $('#form').hidden = false; $('#send').focus(); };
+  async function busy(btn) { if (btn.getAttribute('aria-busy') === 'true') return false; btn.setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, 600)); btn.removeAttribute('aria-busy'); return true; }
+  const NOTE = `Wren Halvorsen <wren@atticpoets.example>; "Nwosu, Rafferty" <rafferty@docksidecrimeclub.example>
+- Maeve Osterberg maeve@kilnlanereaders.example
+- silas@nightowls.example, milo@sundayslowreaders.example
+Tidewater Book Circle
+Hester Quigley (hester@slowsundayreaders.example)
+GRETA@NORTHSIDENONFICTION.EXAMPLE
+kit@graphicnovelnight.example
+fergus@oldmillreadersexample
+silas@nightowls.example
+orla.finnegan@harrowgatebooks.example
+Noor Castellanos <noor@shortstorysprint.example>; lucian@poetrykitchen.example
+mailto:saoirse@riverwalkreaders.example`;
+  const BOOK = LIVE.map((g) => ({ name: g.lead, group: g.name, mail: `${g.lead.split(' ')[0].toLowerCase()}@${g.name.toLowerCase().replace(/[^a-z0-9]/g, '')}.example` }));
+  const INVITED = { 'kit@graphicnovelnight.example': 'Monday 21 December' };
+  const box = { to: [], copy: [] }; let held = [], result = '', undo = null, clip = '', at = null, uid = 0;
+  const input = (k) => document.getElementById(k), field = (k) => $(`[data-box="${k}"]`), other = (k) => (k === 'to' ? 'copy' : 'to'), all = () => [...box.to, ...box.copy];
+  $('#note').textContent = NOTE;
+
+  /* ---- reading a list somebody else wrote ---- */
+  const KNOWN = (mail) => BOOK.find((p) => p.mail === mail), good = (m) => /^[^@\s]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(m) && !m.includes('..');
+  function far(a, b) { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; }
+  function read(text) {
+    const parts = []; let cur = '', quote = false, angle = false;
+    for (const ch of text) { if (ch === '"') quote = !quote; if (ch === '<') angle = true; if (ch === '>') angle = false; if (/[\n;\t]/.test(ch) || (ch === ',' && !quote && !angle)) { parts.push(cur); cur = ''; quote = angle = false; } else cur += ch; }
+    parts.push(cur); const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      let p = parts[i].replace(/^\s*(?:[-*•]+|\d+[.)])\s+/, '').replace(/mailto:/gi, '').trim(); if (!p || p.endsWith(':')) continue;
+      const known = (s) => BOOK.find((b) => [b.name, b.group].some((x) => x.toLowerCase() === s.toLowerCase()));
+      if (!p.includes('@') && !p.includes('"') && /^[^@]+<\S+@/.test((parts[i + 1] ?? '').trim()) && !known(p)) { p = `"${p}, ${parts[++i].trim().replace(/\s*</, '" <')}`; }   // Nwosu, Rafferty <rafferty@...>
+      const mails = p.match(/[^\s<>()"',]+@[^\s<>()"',]*/g);
+      if (!mails) { const b = known(p.replace(/["'.]/g, '').trim()); out.push(b ? { ...b } : { typed: p, why: 'name' }); continue; }
+      for (const raw of mails) {
+        const m = raw.replace(/[.:]+$/, '').toLowerCase(), b = KNOWN(m); let name = mails.length > 1 ? '' : p.replace(raw, '').replace(/[<>()"]/g, '').replace(/\s+/g, ' ').trim(); if (/^[^,]+, [^,]+$/.test(name)) name = name.split(', ').reverse().join(' ');
+        if (good(m)) out.push({ mail: m, name: b?.name ?? name, group: b?.group }); else out.push({ typed: raw, why: !/@.+/.test(m) ? 'after' : m.split('@').length > 2 ? 'two' : m.includes('..') ? 'dots' : 'ending', name });
+      }
+    }
+    return out;
+  }
+  const WHY = { name: 'Nobody in the address book has that name.', after: 'There is nothing after the @.', two: 'It has two @ signs.', dots: 'It has two dots in a row.', ending: 'The ending is missing, such as .example or .com.' };
+  const guess = (t) => BOOK.map((b) => [b, Math.min(...(t.includes('@') ? [b.mail] : [b.name, b.group]).map((x) => far(x.toLowerCase(), t.toLowerCase())))]).filter(([b, d]) => d <= 3 && !all().some((p) => p.mail === b.mail)).sort((a, b) => a[1] - b[1])[0]?.[0];
+
+  function take(text, k, pasted) {
+    const was = snap(), found = read(text); let put = 0; const before = new Set(all().map((x) => x.mail)), twice = new Set(), had = new Set(), sent = [], bad = [];
+    for (const p of found) {
+      if (p.why) { if (!held.some((h) => h.typed === p.typed)) { bad.push({ ...p, k, id: ++uid }); } continue; }
+      if (all().some((x) => x.mail === p.mail)) { (before.has(p.mail) ? had : twice).add(p.mail); if (!pasted) flash(p.mail); continue; }
+      if (INVITED[p.mail] && !p.again) { if (!held.some((h) => h.mail === p.mail)) sent.push({ ...p, why: 'sent', k, id: ++uid }); continue; }
+      const person = { mail: p.mail, name: p.name || (at?.k === k ? at.name : ''), group: p.group }; if (at && at.k === k) box[k].splice(at.i++, 0, person); else box[k].push(person); put++;
+    }
+    held.push(...bad, ...sent); at = null;
+    const were = (n) => (n === 1 ? 'One was' : `${n} were`), says = !pasted ? (had.size ? 'That person is there already.' : '') : [put ? `Added ${put}.` : 'Nobody new.', twice.size && `${were(twice.size)} in the list twice.`, had.size && `${were(had.size)} there already.`].filter(Boolean).join(' ');
+    if (says) { result = says; undo = pasted && (put || bad.length || sent.length) ? was : null; } else { result = ''; undo = null; }
+    draw(); ui.say([put && !pasted ? `${found[0].name || found[0].mail} added.` : says, bad.length + sent.length ? `${bad.length + sent.length} to sort out.` : ''].filter(Boolean).join(' ')); return found.length;
+  }
+  const snap = () => ({ to: [...box.to], copy: [...box.copy], held: [...held] });
+  const flash = (mail) => setTimeout(() => $$('.chip').find((c) => c.title.includes(mail))?.animate([{ outline: '2px solid var(--accent)' }, { outline: '2px solid transparent' }], 1200));
+
+  /* ---- drawing ---- */
+  function draw() {
+    for (const k of ['to', 'copy']) {
+      $$('.chip', field(k)).forEach((c) => c.remove());
+      box[k].forEach((p, i) => { const name = ui.escape(p.name || p.mail); input(k).insertAdjacentHTML('beforebegin', `<span class="ui-token chip" draggable="true" data-i="${i}" title="${ui.escape([p.name, p.mail, p.group].filter(Boolean).join(', '))}"><button class="chip__name" type="button" tabindex="-1" aria-haspopup="menu" aria-label="${name}, ${ui.escape(p.mail)}">${name}</button><button type="button" tabindex="-1" data-x aria-label="Take off ${name}">${ui.icon('x', 'sm')}</button></span>`); });
+      input(k).placeholder = box[k].length ? '' : k === 'to' ? 'Name or email' : '';
+    }
+    $('#result').innerHTML = result ? `<span>${ui.escape(result)}</span>${undo ? '<button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>' : ''}` : ''; $('#to-h').hidden = !!result;
+    $('#sort').hidden = !held.length; $('#sort-h').textContent = `${held.length} to sort out`;
+    const keep = $('#held input'), text = keep && { id: keep.closest('li').dataset.id, v: keep.value };
+    $('#held').innerHTML = held.map((h) => {
+      if (h.edit) return `<li data-id="${h.id}"><label class="ui-label" for="fix">Address</label><div class="ui-row"><input class="ui-input" id="fix" style="flex:1 1 220px" value="${ui.escape(text && +text.id === h.id ? text.v : h.typed ?? h.mail)}" autocomplete="off" spellcheck="false" inputmode="email"><button class="ui-btn" type="button" data-do="save">Add</button><button class="ui-btn ui-btn--ghost" type="button" data-do="stop">Cancel</button></div>${h.still ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${WHY[h.why]}</span></p>` : ''}</li>`;
+      if (h.why === 'sent') return `<li data-id="${h.id}"><p><b>${ui.escape(h.name || h.mail)}</b> was already invited on ${INVITED[h.mail]}.</p><div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-do="again">Invite again</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-do="drop">Leave out</button></div></li>`;
+      const g = guess(h.typed); return `<li data-id="${h.id}"><div><b>${ui.escape(h.typed)}</b><p class="ui-error">${ui.icon('alert', 'sm')}<span>${WHY[h.why]}</span></p></div><div class="ui-row">${g ? `<button class="ui-btn ui-btn--sm" type="button" data-do="use" data-mail="${g.mail}">Use ${g.mail}</button>` : ''}<button class="ui-btn ui-btn--sm${g ? ' ui-btn--ghost' : ''}" type="button" data-do="edit">Edit</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-do="drop">Leave out</button></div></li>`; }).join('');
+    const n = all().length; $('#send').textContent = n ? `Invite ${many(n, 'person', 'people')}` : 'Invite people'; if (!held.some((h) => h.why !== 'sent') && n) $('#error').hidden = true;
+  }
+  const stop = (t) => { $('#error').hidden = false; $('#error').innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(t)}</span>`; };
+  const step = (k, i) => { const b = $$('.chip__name', field(k))[i]; b ? b.focus({ focusVisible: true }) : input(k).focus(); };
+  function off(k, i, to) { const was = snap(), [p] = box[k].splice(i, 1); result = `Took off ${p.name || p.mail}.`; undo = was; draw(); ui.say(result); if (to !== undefined) step(k, to); }
+  function move(k, i) { const was = snap(), [p] = box[k].splice(i, 1); box[other(k)].push(p); result = `Moved ${p.name || p.mail} to ${other(k) === 'to' ? 'To' : 'Copy'}.`; undo = was; draw(); ui.say(result); }
+
+  /* ---- typing ---- */
+  const list = $('#list'); let navs = {};
+  for (const k of ['to', 'copy']) {
+    const el = input(k), nav = navs[k] = ui.listbox(el, list, { first: false, pick: (o) => { if (document.activeElement !== el) return; el.value = ''; take(o.dataset.mail, k); shut(); } });
+    const shut = () => { ui.hide(list); el.setAttribute('aria-expanded', false); nav.set(null); };
+    const suggest = () => {
+      const q = el.value.trim(), hits = q ? BOOK.filter((b) => !all().some((p) => p.mail === b.mail) && ui.matches(`${b.name} ${b.group} ${b.mail}`, q)).slice(0, 6) : []; if (!hits.length) return shut();
+      list.innerHTML = hits.map((b) => `<div class="ui-option" role="option" data-mail="${b.mail}"><span class="ui-two"><span>${ui.mark(b.name, q)}</span><small>${ui.mark(b.group, q)}, ${ui.escape(b.mail)}</small></span></div>`).join('');
+      if (!list.matches(':popover-open')) ui.show(list, field(k), { width: true, manual: true }); el.setAttribute('aria-expanded', true); ui.place(list, field(k), { width: true }); nav.refresh(); nav.set(nav.all()[0], false);
+    };
+    const commit = () => { const t = el.value.trim(); if (!t) return; el.value = ''; shut(); take(t, k); };
+    el.addEventListener('input', () => { $('#error').hidden = true; suggest(); });
+    el.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/[\n,;\t]|\S@\S+\s+\S/.test(t.trim())) return; e.preventDefault(); shut(); take(t, k, true); });
+    el.addEventListener('keydown', (e) => {
+      const empty = !el.value, n = box[k].length;
+      if (e.key === 'Escape' && list.matches(':popover-open')) { e.preventDefault(); shut(); }
+      else if (e.key === ',' || e.key === ';' || (e.key === 'Enter' && (!nav.active || !list.matches(':popover-open'))) || (e.key === ' ' && good(el.value.trim()))) { e.preventDefault(); commit(); }
+      else if ((e.key === 'Backspace' && empty && !e.repeat || e.key === 'ArrowLeft' && el.selectionEnd === 0) && n) { e.preventDefault(); shut(); step(k, n - 1); }
+      else if (ui.isKey(e, 'mod+z') && empty && undo) { e.preventDefault(); back(); }
+    }, true);
+    el.addEventListener('blur', () => { shut(); commit(); });
+    const f = field(k);
+    f.addEventListener('keydown', (e) => {
+      const chip = e.target.closest('.chip'); if (!chip) return; const i = +chip.dataset.i;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(k, Math.max(0, i - 1)); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(k, i + 1); }
+      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (!e.repeat) off(k, i, e.key === 'Delete' ? i : i ? i - 1 : 0); }
+      else if (e.key === 'Escape') { e.preventDefault(); el.focus(); } else if (ui.isKey(e, 'mod+z') && undo) { e.preventDefault(); back(); el.focus(); }
+      else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) el.focus();
+    });
+    f.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip'); if (!chip) return el.focus(); const i = +chip.dataset.i;
+      if (e.target.closest('[data-x]')) return off(k, i, e.detail ? undefined : i);
+      const p = box[k][i], b = $('.chip__name', chip); on = { k, i }; $('#menu-l').textContent = p.mail; $('#m-move > span').textContent = k === 'to' ? 'Move to Copy' : 'Move to To';
+      ui.show($('#menu'), b); b.setAttribute('aria-expanded', true); $('#m-move').focus({ focusVisible: false });
+    });
+    // dragging a chip is an extra: the menu does the same
+    f.addEventListener('dragstart', (e) => { const c = e.target.closest?.('.chip'); if (!c) return; on = { k, i: +c.dataset.i }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', box[k][on.i].mail); });
+    f.addEventListener('dragover', (e) => { if (on && on.k !== k) { e.preventDefault(); f.classList.add('is-over'); } }); f.addEventListener('dragleave', () => f.classList.remove('is-over'));
+    f.addEventListener('drop', (e) => { e.preventDefault(); f.classList.remove('is-over'); if (on && on.k !== k) move(on.k, on.i); on = null; }); f.addEventListener('dragend', () => { on = null; });
+  }
+  let on = null;
+  $('#menu').addEventListener('toggle', (e) => { if (e.newState === 'closed') { const b = $('.chip__name[aria-expanded]'); b?.removeAttribute('aria-expanded'); if (document.activeElement === document.body) b?.focus(); } });
+  $('#m-move').onclick = () => { const { k, i } = on; move(k, i); step(other(k), box[other(k)].length - 1); };
+  $('#m-off').onclick = () => off(on.k, on.i, on.i);
+  $('#m-edit').onclick = () => { const { k, i } = on, [p] = box[k].splice(i, 1); draw(); at = { k, i, name: p.name }; const el = input(k); setTimeout(() => { el.value = p.mail; el.focus(); el.setSelectionRange(el.value.length, el.value.length); }); };
+  function back() { Object.assign(box, { to: undo.to, copy: undo.copy }); held = undo.held; undo = null; result = ''; draw(); ui.say('Undone'); }
+  $('#result').addEventListener('click', (e) => { if (e.target.closest('#undo')) { back(); $('#to').focus(); } });
+
+  $('#held').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const id = +b.closest('li').dataset.id, h = held.find((x) => x.id === id), act = b.dataset.do;
+    if (act === 'edit') { h.edit = true; draw(); const f = $('#fix'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
+    if (act === 'stop') { h.edit = h.still = false; draw(); return next(); }
+    if (act === 'save') return fix(h);
+    held = held.filter((x) => x !== h); result = ''; undo = null;
+    if (act === 'use') take(b.dataset.mail, h.k); else if (act === 'again') { box[h.k].push({ mail: h.mail, name: h.name, group: h.group }); draw(); } else draw(); next();
+  });
+  function fix(h) { const t = $('#fix').value.trim(), [p] = read(t); if (!p || p.why) { h.still = true; h.why = p?.why ?? 'after'; draw(); $('#fix').focus(); ui.say(WHY[h.why]); return; } held = held.filter((x) => x !== h); take(t, h.k); next(); }
+  $('#held').addEventListener('keydown', (e) => { if (e.target.id !== 'fix') return; const h = held.find((x) => x.edit); if (e.key === 'Enter') { e.preventDefault(); fix(h); } if (e.key === 'Escape') { e.preventDefault(); h.edit = h.still = false; draw(); next(); } });
+  const next = () => ($('#held button') ?? $('#send')).focus({ focusVisible: false });
+
+  $('#take').onclick = () => { clip = NOTE; navigator.clipboard?.writeText(NOTE).catch(() => {}); $('#take > span').textContent = 'Copied'; ui.say('Copied'); setTimeout(() => { $('#take > span').textContent = 'Copy'; }, 2000); };
+  $('#paste').onclick = async () => {
+    let t = '', no = false; try { t = await navigator.clipboard.readText(); } catch { t = clip; no = true; }   // where the browser says no, use what was copied here
+    if (t.trim()) return take(t, 'to', true);
+    result = no ? 'This browser does not hand over what you copied. Press in the field and paste there.' : 'Nothing is copied yet. Copy a list first.'; undo = null; draw(); ui.say(result);
+  };
+  $('#form').onsubmit = async (e) => {
+    e.preventDefault(); const bad = held.filter((h) => h.why !== 'sent').length;
+    if (bad) { stop(`${bad === 1 ? 'One address is' : `${bad} addresses are`} not ready. Fix ${bad === 1 ? 'it' : 'them'} or leave ${bad === 1 ? 'it' : 'them'} out.`); next(); ui.say($('#error').textContent); return; }
+    if (!all().length) { stop('Add at least one person.'); $('#to').focus(); return; }
+    if (await busy($('#send'))) { $('#mail').hidden = true; finish(`Invited ${many(all().length, 'person', 'people')}`, [...box.to.map((p) => p.name || p.mail), ...box.copy.map((p) => `${p.name || p.mail}, copy`)]); }
+  };
+  $('#again').addEventListener('click', () => { $('#mail').hidden = false; });
+  if (ui.state === 'many') take(BOOK.map((b) => b.mail).join('\n'), 'to', true); else if (ui.state !== 'empty') take(NOTE, 'to', true);
+  if (ui.state === 'duplicates') take(NOTE, 'to', true);
+  draw();
+})();
+</script>
+</body>
+</html>

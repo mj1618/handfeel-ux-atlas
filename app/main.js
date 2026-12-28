@@ -38,7 +38,7 @@ const detail = createDetail({
 /* ---- Static furniture ---- */
 
 const total = data.items.length;
-$('mini').textContent = `Your agent picks what fits and builds it in your own code. These are the ${total} components it can choose from.`;
+$('mini').textContent = `${total} components for every kind of page, already researched and compared, so your agent does not start from scratch.`;
 if (innerWidth < 960) el.q.placeholder = 'Search';
 
 const formFacet = data.facets[0];

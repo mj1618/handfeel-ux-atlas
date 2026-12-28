@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk edit form for 8 orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-crumbs a { display: inline-flex; align-items: center; min-height: 24px; }
+  .ui-pagehead > :is(nav, .ui-pagehead__lead) { flex: 0 0 100%; }
+  html { scroll-padding-bottom: 96px; }
+  .both { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .fields { display: grid; }
+  .f { display: grid; gap: 6px; padding: var(--sp-4) 0; border: 0; border-bottom: 1px solid var(--line); margin: 0; min-width: 0; }
+  .f:first-child { padding-top: 0; } .f:last-child { border-bottom: 0; }
+  .f__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 24px; }
+  .f__top > .ui-label, .f__top > b { margin: 0; font-weight: var(--fw-strong); }
+  .f__now { margin: 0 0 2px; font-size: var(--fs-13); color: var(--text-muted); }
+  .f__top > small { flex: 1; font-size: var(--fs-13); color: var(--accent); }
+  .f__back { min-height: 24px; height: 24px; white-space: nowrap; }
+  .f__pair { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px; } .f__pair:not(.is-two) { grid-template-columns: 1fr; }
+  .f.is-on select { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .f:not(.is-on) select { color: var(--text-muted); } .f option { color: var(--text); }
+  .lab { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .lab > span { flex: 1; } .lab > small { font-size: var(--fs-13); color: var(--text-muted); } .lab.is-on > small { color: var(--accent); }
+  .labs { display: grid; }
+  .side { position: sticky; top: var(--sp-6); }
+  .t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .t__d { grid-column: 1 / -1; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 2px 12px; margin: 4px 0 2px; font-size: var(--fs-13); }
+  .t__d dt { color: var(--text-muted); } .t__d dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .t__d s { color: var(--text-muted); text-decoration-thickness: 1px; } .t__d b { font-weight: var(--fw-strong); }
+  .t .ui-btn { margin: 2px 0; }
+  @media (min-width: 1000px) { .t { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 2px 20px; } .t__d { grid-column: 2; grid-row: 1; margin: 0; } .t > .ui-btn, .t > span:nth-child(2) { grid-column: 3; } }
+  .side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); }
+  .save { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 8px; margin: 0 calc(var(--sp-8) * -1) calc(var(--sp-12) * -1); padding: 12px var(--sp-8); background: var(--surface); border-top: 1px solid var(--line-press); }
+  .save p { margin: 0; flex: 1; }
+  .ui-toasts { bottom: 84px; }
+  @media (max-width: 860px) {
+    .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; }
+    .save { margin: 0 -16px calc(var(--sp-10) * -1); padding: 10px 16px; flex-wrap: wrap; } .save p { flex: 1 1 100%; } .save .ui-btn { flex: 1; }
+    .lab { min-height: 44px; } .f__back { height: 44px; margin: -10px 0; } .ui-toasts { bottom: 124px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width: 1160px; margin-inline: auto">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Open orders</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h1"></h1></div>
+    <p class="ui-pagehead__lead">Only the fields you touch are changed. Everything else stays as it is on each order.</p></header>
+  <div class="ui-alert ui-alert--good" id="done" hidden tabindex="-1"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="donet"></p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>
+  <div class="both">
+    <form class="fields" id="form" novalidate>
+      <div class="f" data-f="who"><div class="f__top"><label class="ui-label" for="who">Assigned to</label><small></small></div><p class="f__now" id="n-who"></p>
+        <span class="ui-select"><select id="who" aria-describedby="n-who"></select></span></div>
+      <div class="f" data-f="wh"><div class="f__top"><label class="ui-label" for="wh">Warehouse</label><small></small></div><p class="f__now" id="n-wh"></p>
+        <span class="ui-select"><select id="wh" aria-describedby="n-wh"></select></span></div>
+      <div class="f" data-f="ship"><div class="f__top"><label class="ui-label" for="ship">Ship by</label><small></small></div><p class="f__now" id="n-ship"></p>
+        <div class="f__pair"><span class="ui-select"><select id="ship" aria-describedby="n-ship"><option value="">Leave as it is</option><option value="later">Later by</option><option value="sooner">Earlier by</option><option value="set">Set to</option></select></span>
+          <div class="ui-control" id="daybox" hidden><input class="ui-input ui-input--num" id="amount" inputmode="numeric" aria-label="How many days" aria-describedby="e-ship"><span class="ui-control__affix">days</span></div>
+          <div class="ui-control" id="datebox" data-ui-date hidden><input class="ui-input" id="onday" aria-label="Ship by date" data-value="2027-01-08" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <p class="ui-error" id="e-ship" hidden></p></div>
+      <fieldset class="f" data-f="tags" aria-describedby="n-tags"><legend class="ui-sr">Tags</legend><div class="f__top"><b>Tags</b><small></small></div><p class="f__now" id="n-tags">A dash means some of the orders have it.</p><div class="labs" id="labs"></div></fieldset>
+      <div class="f" data-f="note"><div class="f__top"><label class="ui-label" for="note">Note</label><small></small></div><p class="f__now" id="n-note"></p>
+        <span class="ui-select"><select id="note" aria-describedby="n-note"><option value="">Leave as it is</option><option value="add">Add to the end</option><option value="set">Replace with</option><option value="none">Remove the notes</option></select></span>
+        <textarea class="ui-textarea" id="notetext" rows="2" aria-label="Note" hidden></textarea></div>
+    </form>
+    <section class="side" aria-label="What will change"><div class="ui-heading"><h2 id="sideh">The orders</h2></div><ul id="list"></ul></section>
+  </div>
+  <div class="save" role="region" aria-label="Save"><p id="sum" aria-live="polite"></p><button class="ui-btn" type="button" id="reset">Discard changes</button><button class="ui-btn ui-btn--primary" type="submit" form="form" id="save"><span></span></button></div>
+</main>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+const TAGS = ['Wholesale', 'Retail', 'Express', 'Gift', 'Fragile', 'On hold'];
+let set = ORDERS.filter((t) => ['To pack', 'Packed'].includes(t.state)).filter((t, i) => [0, 2, 3, 5, 9, 12, 14, 19].includes(i));
+set.forEach((t, i) => { if (i === 2) t.label = true; if (i === 4 || i === 6) t.who = null; if ([1, 5, 6].includes(i)) t.tags = [...t.tags, 'Express']; if (i === 3) t.tags = [...t.tags, 'Gift']; t.note = ['', 'Leave at reception', '', 'Gift wrap', '', '', 'Call on arrival', ''][i]; });
+const val = (id) => by(id).value, NOBODY = 'Nobody yet';
+let tags = {}, tried = false, day = '2027-01-08';
+const tally = (get) => { const m = new Map(); set.forEach((t) => { const v = get(t); m.set(v, (m.get(v) ?? 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); };
+const now = (get) => { const l = tally(get); return l.length === 1 ? `Now: ${l[0][0]}${set.length > 1 ? ', all of them' : ''}` : `Now: ${l.slice(0, 2).map(([k, n]) => `${k} ${n}`).join(', ')}${l.length > 2 ? `, others ${l.slice(2).reduce((a, [, n]) => a + n, 0)}` : ''}`; };
+const amount = () => { const x = val('amount').trim(); return /^\d{1,3}$/.test(x) && +x > 0 ? +x : null; };
+function newShip(t) {
+  const v = val('ship'); if (!v || t.label) return t.ship; if (v === 'set') return ui.date.fromIso(day) ?? t.ship;
+  return amount() === null ? t.ship : ui.date.addDays(t.ship, v === 'later' ? amount() : -amount());
+}
+function after(t) {
+  const n = { ...t }; if (val('who')) n.who = val('who') === NOBODY ? null : val('who'); if (val('wh')) n.wh = val('wh'); n.ship = newShip(t);
+  n.tags = TAGS.concat(t.tags.filter((l) => !TAGS.includes(l))).filter((l) => tags[l] ?? t.tags.includes(l));
+  const v = val('note'), text = val('notetext').trim(); if (v === 'none') n.note = ''; else if (v === 'set' && text) n.note = text; else if (v === 'add' && text) n.note = t.note ? `${t.note}. ${text}` : text; return n;
+}
+const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+function diffs(t) {
+  const n = after(t), out = [];
+  if (n.who !== t.who) out.push(['who', 'Assigned', t.who ?? NOBODY, n.who ?? NOBODY]);
+  if (n.wh !== t.wh) out.push(['wh', 'Warehouse', t.wh, n.wh]);
+  if (+n.ship !== +t.ship) out.push(['ship', 'Ship by', dayText(t.ship), dayText(n.ship)]);
+  if (!same(n.tags, t.tags)) { const more = n.tags.filter((l) => !t.tags.includes(l)), less = t.tags.filter((l) => !n.tags.includes(l)); out.push(['tags', 'Tags', less.join(', '), more.join(', '), t.tags.filter((l) => n.tags.includes(l)).join(', ')]); }
+  if (n.note !== t.note) out.push(val('note') === 'add' ? ['note', 'Note', '', val('notetext').trim(), t.note] : ['note', 'Note', t.note, n.note]);
+  return out;
+}
+const touched = (f) => (f === 'tags' ? Object.keys(tags).length > 0 : !!val(f));
+function shipError() {
+  const v = val('ship'); if (!v || v === 'set') return ''; if (amount() === null) return tried || val('amount') ? 'Type a number of days, such as 2' : '';
+  const past = set.filter((t) => !t.label && newShip(t) < TODAY), first = set.filter((t) => !t.label).reduce((a, t) => Math.min(a, +t.ship), Infinity); return past.length ? `That puts ${orders(past.length)} before today. The earliest is ${dayText(new Date(first))}` : '';
+}
+function draw() {
+  const all = set.map((t) => [t, diffs(t)]), hit = all.filter(([, d]) => d.length), n = hit.length, err = shipError();
+  by('h1').textContent = `Edit ${orders(set.length)}`;
+  by('n-who').textContent = now((t) => t.who ?? NOBODY); by('n-wh').textContent = now((t) => t.wh);
+  const p = set.map((t) => +t.ship), a = new Date(Math.min(...p)), z = new Date(Math.max(...p)), fixed = set.filter((t) => t.label).length;
+  by('n-ship').textContent = `Now: ${dayText(a)}${+z > +a ? ` to ${dayText(z)}` : ''}${fixed ? `. ${fixed} has its label printed, so its date stays` : ''}`;
+  const w = set.filter((t) => t.note).length; by('n-note').textContent = w ? `Now: ${w} of ${set.length} have a note` : 'Now: no notes';
+  document.querySelectorAll('.f').forEach((f) => {
+    const k = f.dataset.f, on = touched(k), c = all.filter(([, d]) => d.some((x) => x[0] === k)).length; f.classList.toggle('is-on', on);
+    let b = f.querySelector('.f__back'); if (on && !b) { b = document.createElement('button'); b.type = 'button'; b.className = 'ui-btn ui-btn--link ui-btn--sm f__back'; b.textContent = 'Leave as it is'; b.setAttribute('aria-label', `${f.querySelector('.f__top > *').textContent}: leave as it is`); f.querySelector('.f__top').append(b); }
+    if (!on) b?.remove();
+    if (k !== 'tags') f.querySelector('select').options[0].textContent = 'Leave as it is';
+    f.querySelector('.f__top > small').textContent = on && c ? `Changes ${c} of ${set.length}` : '';
+  });
+  const kind = val('ship'); by('daybox').hidden = !kind || kind === 'set'; by('datebox').hidden = kind !== 'set'; by('daybox').parentElement.classList.toggle('is-two', !!kind);
+  by('e-ship').hidden = !err; by('e-ship').innerHTML = err ? `${ui.icon('alert', 'sm')}<span>${err}</span>` : ''; if (err) by('amount').setAttribute('aria-invalid', 'true'); else by('amount').removeAttribute('aria-invalid');
+  by('notetext').hidden = !['add', 'set'].includes(val('note'));
+  TAGS.forEach((l, i) => {
+    const had = set.filter((t) => t.tags.includes(l)).length, to = tags[l], c = by(`l${i}`); c.checked = to ?? (had === set.length); c.indeterminate = to === undefined && had > 0 && had < set.length;
+    c.closest('.lab').classList.toggle('is-on', to !== undefined); by(`l${i}n`).textContent = to === true ? `Added to ${set.length - had}` : to === false ? `Taken off ${had}` : had === set.length ? 'All' : had ? `${had} of ${set.length}` : '';
+  });
+  const any = ['who', 'wh', 'ship', 'tags', 'note'].some(touched), fields = new Set(hit.flatMap(([, d]) => d.map((x) => x[0]))).size;
+  by('sideh').textContent = n ? 'What will change' : 'The orders';
+  by('list').innerHTML = all.map(([t, d]) => `<li class="t"><span class="ui-two"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${pieces(t)}, ${ui.money(t.total)}</small></span>
+    ${set.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out="${t.id}" aria-label="Leave ${t.id}, ${esc(t.customer)}, out"><i data-ui-icon="x sm"></i></button>` : '<span></span>'}
+    <dl class="t__d">${d.length || any ? d.map(([, k, a, b, stays]) => `<dt>${k}</dt><dd>${stays ? `${esc(stays)}${b ? (k === 'Note' ? '.' : ',') : ''} ` : ''}${a ? `<s><span class="ui-sr">not </span>${esc(a)}</s> ` : ''}${b ? `<span class="ui-sr">now </span><b>${esc(b)}</b>` : ''}</dd>`).join('') || (t.label && val('ship') ? '' : '<dt></dt><dd style="grid-column:1/-1" class="ui-muted">Nothing changes here</dd>') : `<dt>Assigned</dt><dd>${esc(t.who ?? NOBODY)}</dd><dt>Warehouse</dt><dd>${t.wh}</dd><dt>Ship by</dt><dd>${dayText(t.ship)}</dd>`}
+      ${any && t.label && val('ship') ? '<dt>Ship by</dt><dd class="ui-muted">Stays, the label is printed</dd>' : ''}</dl></li>`).join('');
+  ui.enhance(by('list'));
+  by('sum').innerHTML = n ? `<b>${fields} field${fields === 1 ? '' : 's'}</b> in <b>${orders(n)}</b>${n < set.length ? `. ${set.length - n} stay${set.length - n === 1 ? 's' : ''} the same` : ''}` : any ? 'These orders are like that already' : 'Nothing changed yet';
+  by('save').querySelector('span').textContent = n ? `Change ${orders(n)}` : 'Change orders'; by('save').disabled = !any; by('reset').hidden = !any;
+}
+function wipe(f) {
+  if (!f || f === 'tags') tags = {}; ['who', 'wh', 'ship', 'note'].forEach((k) => { if (!f || f === k) by(k).value = ''; });
+  if (!f || f === 'ship') by('amount').value = ''; if (!f || f === 'note') by('notetext').value = ''; tried = false;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const opts = (l) => `<option value="">Leave as it is</option>${l.map((x) => `<option>${esc(x)}</option>`).join('')}`;
+  by('who').innerHTML = opts([...STAFF, NOBODY]); by('wh').innerHTML = opts(WAREHOUSES);
+  by('labs').innerHTML = TAGS.map((l, i) => `<label class="lab"><input class="ui-check" type="checkbox" id="l${i}" data-label="${l}" aria-describedby="l${i}n"><span>${l}</span><small id="l${i}n"></small></label>`).join('');
+  by('form').addEventListener('input', (e) => { if (!e.target.dataset.label) { by('done').hidden = true; draw(); } });
+  by('form').addEventListener('change', (e) => { if (e.target.id === 'ship' && val('ship')) by(val('ship') === 'set' ? 'onday' : 'amount').focus(); if (e.target.id === 'note' && !by('notetext').hidden) by('notetext').focus(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, input[data-label]'); if (!b) return;
+    if (b.dataset.label) { // some: add to all, take off all, as it was. All or none: there and back.
+      const l = b.dataset.label, had = set.filter((t) => t.tags.includes(l)).length, some = had > 0 && had < set.length, to = tags[l];
+      if (some) { if (to === undefined) tags[l] = true; else if (to) tags[l] = false; else delete tags[l]; } else if (to === undefined) tags[l] = !had; else delete tags[l];
+      by('done').hidden = true; draw(); ui.say(`${l}: ${by(`${b.id}n`).textContent || 'none'}`);
+    } else if (b.matches('.f__back')) { const f = b.closest('.f'); wipe(f.dataset.f); draw(); (f.querySelector('select') ?? f.querySelector('input')).focus(); }
+    else if (b.dataset.out) { const t = set.find((x) => x.id === +b.dataset.out), i = set.indexOf(t); set = set.filter((x) => x !== t); draw(); (document.querySelectorAll('[data-out]')[Math.min(i, set.length - 1)] ?? by('who')).focus(); ui.toast(`${t.id} left out`, { action: 'Put it back', onAction() { set.splice(i, 0, t); draw(); } }); }
+    else if (b.id === 'reset') { const keep = { l: tags, v: ['who', 'wh', 'ship', 'note', 'amount', 'notetext'].map((k) => [k, val(k)]) }; wipe(); draw(); by('who').focus(); ui.toast('Changes discarded', { action: 'Bring back', onAction() { tags = keep.l; keep.v.forEach(([k, v]) => { by(k).value = v; }); draw(); } }); }
+  });
+  let undo; by('datebox').addEventListener('ui:change', (e) => { if (e.detail.value) { day = e.detail.value; draw(); } });
+  by('undo').addEventListener('click', () => { undo(); by('done').hidden = true; draw(); by('who').focus(); ui.toast('Undone. The orders are as they were.'); });
+  by('form').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (by('save').getAttribute('aria-busy')) return; tried = true; draw();
+    if (shipError()) return by('amount').focus();
+    const list = set.filter((t) => diffs(t).length); if (['add', 'set'].includes(val('note')) && !val('notetext').trim()) return by('notetext').focus(); if (!list.length) return;
+    by('save').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 600)); by('save').removeAttribute('aria-busy');
+    const was = list.map((t) => [t, { who: t.who, wh: t.wh, ship: t.ship, tags: t.tags, note: t.note }]), next = list.map(after); list.forEach((t, i) => Object.assign(t, next[i]));
+    undo = () => was.forEach(([t, w]) => Object.assign(t, w)); wipe(); by('donet').textContent = `Changed ${orders(list.length)}`; by('done').hidden = false; draw(); by('done').focus({ focusVisible: false }); by('done').scrollIntoView({ block: 'nearest' }); ui.say(`Changed ${orders(list.length)}`);
+  });
+  const s = ui.state ?? (document.documentElement.hasAttribute('data-preview') ? 'changed' : null);   // the picture shows the form in use
+  if (['changed', 'saved'].includes(s)) { by('wh').value = 'Melbourne'; by('ship').value = 'later'; by('amount').value = '2'; tags = { 'On hold': true }; by('note').value = 'add'; by('notetext').value = 'Back in stock on 6 January'; }
+  if (s === 'refused') { by('ship').value = 'sooner'; by('amount').value = '14'; tried = true; }
+  draw(); if (s === 'saved') by('form').requestSubmit();
+});
+</script>
+</body>
+</html>

@@ -183,15 +183,15 @@ Name and main button in one row, the parts in a scrolling row below. Four short 
 
 **The same job elsewhere**
 
-- phone: Up to three parts become a segmented control under the title. More become a list you step into. See Becomes a fold-out list (`tabs/becomes-a-list-on-phone`): Tabs when there is room, stacked headings that open in place when there is not, and what is open stays open. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
-- tablet: In landscape the parts may stand at the side, with the content beside them. See Down the side (`tabs/down-the-side`): Names stand under one another beside the panel, with room for long names, groups and a mark on each. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
-- tv: A row of words at the top. Moving onto a word shows its content, without a press. See Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- phone: Up to three parts become a segmented control under the title. More become a list you step into. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- tablet: In landscape the parts may stand at the side, with the content beside them. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
+- tv: A row of words at the top. Moving onto a word shows its content, without a press. See Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 
 **Also consider**
 
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 - The title is the menu (`page-headers/title-is-a-menu`): The heading says which view and which period you see, and each of its two parts opens a list to change it. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-is-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-is-a-menu.jpg)
-- In one row (`tabs/in-one-row`): Every part is named in one line above its content, so everything is one press away and nothing is hidden. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
 - wayfinding/parts-under-the-header (not in the index yet)
 
 ### 3. Title with key figures (`page-headers/title-with-figures`)
@@ -358,7 +358,7 @@ The heading takes the whole width and up to two lines. Reason below, then the bu
 
 - Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
 - attention-insights/do-this-next (not in the index yet)
-- All done (`empty-states/all-done`): Empty is the good result, so the page says so, says when the next thing comes, and lets people go. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/all-done.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done.jpg)
+- All caught up state (`empty-states/all-done`): Says that everything is done, and asks for nothing. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/all-done.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done.jpg)
 
 ### 5. Shrinks and stays (`page-headers/shrinks-and-stays`)
 
@@ -567,7 +567,7 @@ Not separate options. Vary these yourself.
 
 - record-pages (not in the index yet)
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Know where this page sits, step up a level or across to the next record, and jump to a part of a long page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
 - toolbars (not in the index yet)
 - table-filters (not in the index yet)

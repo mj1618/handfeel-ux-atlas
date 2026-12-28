@@ -498,7 +498,7 @@ Not separate options. Vary these yourself.
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
 - profile-security (not in the index yet)
 - saving-changes (not in the index yet)
-- dialogs (not in the index yet)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 
 ## Sources
 

@@ -13,7 +13,9 @@
   .demo { max-width: 944px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
   .demo > p { margin: 0; }
   .ui-table td { height: 52px; }
-  .set-cell { width: 216px; }
+  .set-cell { width: 216px; } th.c-bike { width: 208px; } th.c-due { width: 128px; }
+  thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
+  .until { display: none; } td[data-m="meta"] { overflow-wrap: anywhere; }
   /* A label you can press: same words and marks as a plain label, plus the arrow. The arrow is always there. */
   .set { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 176px; height: 32px; margin-left: -10px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
   .set:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
@@ -34,7 +36,7 @@
     .ui-pagehead, .demo > p { padding-inline: var(--sp-4); }
     .ui-card { border-radius: 0; border-inline: 0; }
     .set { width: auto; height: 44px; margin: -10px -8px -10px 0; }
-    .set-cell { width: auto; }
+    .set-cell { width: auto; } .until { display: inline; }
     .ui-table--reflow tbody td { height: auto; }
     .ui-table--reflow tbody tr { min-height: 64px; }
     .ui-menu { width: 100vw; }
@@ -49,7 +51,7 @@
   <p class="ui-muted" id="readonly" hidden>You can see every status. Only shop staff can change one, ask Imogen Kerr.</p>
   <div class="ui-card"><div class="ui-tablewrap">
     <table class="ui-table ui-table--card ui-table--reflow">
-      <thead><tr><th>Bike</th><th>Where it is</th><th>Due back</th><th>Status</th></tr></thead>
+      <thead><tr><th class="c-bike">Bike</th><th>Where it is</th><th class="c-due">Due back</th><th>Status</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div></div>
@@ -95,7 +97,7 @@
     const control = readonly ? `<span class="plain">${label(b)}</span>`
       : `<button type="button" class="set" id="set-${b.n}" ${b.saving ? 'aria-busy="true"' : `data-ui-menu="menu-${b.n}"`} aria-label="Bike ${b.n}, ${WORD[b.what]}${b.saving ? ', saving' : ', change status'}">${label(b)}${b.saving ? '<span class="ui-spinner"></span>' : ui.icon('chevron-down', 'sm')}</button>`;
     return `<td data-m="title"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span></td>
-      <td data-m="meta">${b.who ? e(b.who) : `<span class="ui-muted">${e(b.where)}</span>`}</td><td class="ui-num">${b.due ?? ''}</td>
+      <td data-m="meta">${b.who ? `${e(b.who)}${b.what === 'out' ? `<span class="until ui-num">, until ${b.due}</span>` : ''}` : `<span class="ui-muted">${e(b.where)}</span>`}</td><td class="ui-num">${b.due ?? ''}</td>
       <td class="set-cell" data-m="end">${control}${b.failed ? `<div class="failed"><span>Not saved as ${WORD[b.failed].toLowerCase()}</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-retry="${b.n}">Try again</button></div>` : ''}</td>`;
   }
   const menu = (b) => `<div class="ui-menu ui-menu--sheet" id="menu-${b.n}" popover aria-label="Change status of bike ${b.n}"><div class="ui-menu__label">Bike ${b.n} is ${WORD[b.what].toLowerCase()}. Change to</div>
@@ -131,7 +133,7 @@
   const bad = (is) => { $('seenErr').hidden = !is; $('seen').setAttribute('aria-invalid', is); };
   $('reportForm').onsubmit = (ev) => {
     ev.preventDefault(); const v = $('seen').value.trim(); if (!v) { bad(true); return $('seen').focus(); }
-    ui.close('report'); change($('report').bike, 'missing', { where: `Last seen at ${v}` });
+    ui.close('report'); change($('report').bike, 'missing', { where: `Last seen: ${v}` });
   };
   $('rows').onclick = (ev) => { const n = Number(ev.target.closest('[data-retry]')?.dataset.retry); if (n) { const b = bikes.find((x) => x.n === n); change(b, b.failed); } };
 

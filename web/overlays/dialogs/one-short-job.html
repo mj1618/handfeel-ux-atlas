@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Small form dialog</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  /* The window */
+  .form .ui-dialog__body { padding-top: var(--sp-4); gap: var(--sp-5); }
+  .echo { min-height: 18px; }
+  .echo.is-warn { color: var(--warn); }
+  /* The question takes the place of the buttons, so the window keeps its size and the typed words stay in sight */
+  .foot { position: sticky; bottom: 0; background: inherit; border-radius: inherit; }
+  .ask p { margin: 0 auto 0 0; font-weight: var(--fw-medium); }
+  .slow { margin: 0 auto 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .ask, .act { flex-wrap: wrap; } .ask p, .slow { flex: 1 0 100%; padding-bottom: 4px; } }
+
+  /* The usual states next to each other: copies of the real window, not in use */
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--sp-6); max-width: 1080px; margin: 0 auto; padding: var(--sp-6); }
+  .states > header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  .states h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .states figure { display: grid; align-content: start; gap: 10px; margin: 0; min-width: 0; }
+  .states figcaption { color: var(--text-muted); font-size: var(--fs-13); }
+  .states .ui-dialog { position: static; display: block; width: 100%; max-height: none; margin: 0; opacity: 1; translate: 0; border-radius: calc(var(--r-lg) + 2px); padding-bottom: 0; }
+  .states .is-focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  body:has(#states:not([hidden])) { background: var(--bg); }
+  @media (max-width: 640px) { .states { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><h1>Website redesign</h1><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="plus"></i>Add task</button>
+</header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="list-of-tasks" tabindex="-1"><thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col" class="is-num">Estimate</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</main>
+<section class="states" id="states"><header><h1>Small form dialog</h1><button class="ui-btn ui-btn--primary" type="button" id="try">Open the dialog</button></header></section>
+
+<dialog class="ui-dialog ui-dialog--sheet form" id="add" data-ui-strict>
+  <form id="form" novalidate autocomplete="off">
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add task</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body" id="fields">
+      <div class="ui-field">
+        <label class="ui-label" for="name">Task name</label>
+        <input class="ui-input" id="name" maxlength="60" enterkeyhint="next" autofocus aria-describedby="name-err">
+        <p class="ui-error" id="name-err" hidden></p>
+      </div>
+      <div class="ui-fields">
+        <div class="ui-field is-half is-keep">
+          <label class="ui-label" for="date">Due date</label>
+          <div class="ui-control" id="datebox" data-ui-date><input class="ui-input" id="date" placeholder="Like 14 mar" enterkeyhint="next" aria-describedby="date-say date-err"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+          <p class="ui-error" id="date-err" hidden></p>
+          <p class="ui-help echo" id="date-say"></p>
+        </div>
+        <div class="ui-field is-half is-keep">
+          <label class="ui-label" for="dist">Estimate</label>
+          <div class="ui-control"><input class="ui-input ui-input--num" id="dist" inputmode="decimal" enterkeyhint="done" aria-describedby="dist-err"><span class="ui-control__affix">hours</span></div>
+          <p class="ui-error" id="dist-err" hidden></p>
+        </div>
+      </div>
+      <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">The task was not added</p><p>We could not reach the server. What you typed is still here.</p></div></div>
+    </div>
+    <div class="foot">
+      <div class="ui-dialog__foot act" id="act"><p class="slow" id="slow" role="status" hidden>Still adding. The connection is slow.</p><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save"><span>Add task</span></button></div>
+      <div class="ui-dialog__foot ask" id="ask" role="group" aria-labelledby="ask-q" hidden><p id="ask-q">Discard what you typed?</p><button class="ui-btn ui-btn--primary" type="button" id="keep" aria-describedby="ask-q">Keep editing</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="toss">Discard</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), { date } = ui;
+  // The tasks on the page behind
+  const tasks = [['Write the brief', '2027-01-08', 4], ['Collect logos and photos', '2027-01-13', 6], ['Design the home page', '2027-01-22', 16], ['Design the product and checkout pages', '2027-02-05', 24], ['Build and test', '2027-02-19', 60], ['Move the old content', '2027-02-26', 12]]
+    .map(([name, day, hours]) => ({ name, day, hours }));
+  let fresh = null;
+  function drawTasks() {
+    tasks.sort((a, b) => a.day.localeCompare(b.day));
+    document.getElementById('tasks').innerHTML = tasks.map((t) => `<tr class="${t === fresh ? 'is-new' : ''}"><td data-m="title">${ui.escape(t.name)}</td><td data-m="meta">${t.was ? `<s class="ui-muted">${ui.date.text(ui.date.fromIso(t.was), false)}</s> ` : ''}${ui.date.text(ui.date.fromIso(t.day), false)}</td><td class="is-num" data-m="end">${t.hours ? `${t.hours} h` : ''}</td></tr>`).join('');
+  }
+
+  /* ---- the window ---- */
+  const dlg = $('add'), form = $('form'), f = { name: $('name'), date: $('date'), dist: $('dist') };
+  let saving = false, failNext = ui.state === 'failed', wait = ui.state === 'saving' ? 9000 : 900;
+  const typed = () => Object.values(f).some((i) => i.value.trim());
+  const asking = (yes, focus = true) => {
+    if ($('ask').hidden === !yes) return;
+    $('ask').hidden = !yes; $('act').hidden = yes; asking.at = performance.now();
+    if (yes) { asking.from = dlg.contains(document.activeElement) ? document.activeElement : f.name; $('keep').focus(); }
+    else if (focus) (f[asking.from?.id] ?? f.name).focus();
+  };
+  function clear() { form.reset(); $('datebox').uiSet(''); Object.keys(f).forEach((k) => fault(k)); $('failed').hidden = true; $('save').firstElementChild.textContent = 'Add task'; echo(); asking(false, false); }
+  /** Every way out comes through here: Cancel, the cross, Escape and a press outside. */
+  function leave() {
+    if (saving) return;
+    if (!$('ask').hidden) return asking(false);
+    if (typed()) return asking(true);
+    ui.close(dlg);
+  }
+  $('open').onclick = (e) => { clear(); ui.open(dlg, e.currentTarget); };
+  $('x').onclick = $('cancel').onclick = leave;
+  $('keep').onclick = () => asking(false);
+  $('toss').onclick = () => { if (performance.now() - asking.at < 400) return; clear(); // the second press of a double-click is not an answer
+    ui.close(dlg); };
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.querySelector('.ui-popover:popover-open')) { e.preventDefault(); leave(); } });
+  dlg.addEventListener('cancel', (e) => { if (e.target === dlg) { e.preventDefault(); leave(); } });
+  let outside = false; const isOut = (e) => { const r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  dlg.addEventListener('pointerdown', (e) => { outside = isOut(e); });
+  dlg.addEventListener('click', (e) => { if (outside && isOut(e)) leave(); });
+  // Going back to a field is an answer too
+  $('fields').addEventListener('focusin', () => asking(false, false));
+
+  /* ---- checks: when you press Add, and again as you put it right ---- */
+  function fault(key, text) {
+    const p = $(`${key}-err`); p.hidden = !text; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : '';
+    if (text) f[key].setAttribute('aria-invalid', true); else f[key].removeAttribute('aria-invalid');
+    if (key === 'date') $('date-say').hidden = !!text;
+  }
+  // Due dates lie ahead, so "2 jan" in December means the coming January. This runs before the date field reads the text.
+  dlg.addEventListener('change', (e) => { if (e.target !== f.date) return; const d = date.parse(f.date.value); if (d && d < date.today() && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(f.date.value.trim())) f.date.value = date.iso(date.addMonths(d, 12)); }, true);
+  const number = () => +f.dist.value.trim().replace(',', '.').replace(/\s*h(ours?)?$/i, '');
+  const checks = {
+    name: () => (f.name.value.trim() ? '' : 'Give the task a name'),
+    date: () => { const d = date.parse(f.date.value); return !f.date.value.trim() ? 'Pick a date' : !d ? 'Write it like 14 mar' : d < date.today() ? 'That day has passed' : ''; },
+    dist: () => { const n = number(); return !f.dist.value.trim() ? 'How many hours?' : !(n > 0) ? 'Use a number, like 10' : n > 400 ? 'That is over 400 hours' : ''; },
+  };
+  for (const [k, i] of Object.entries(f)) i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !checks[k]()) fault(k); });
+  function echo() {
+    let d = date.parse(f.date.value); if (d && d < date.today()) d = null;
+    const p = $('date-say'), off = d && [0, 6].includes(d.getDay());
+    p.className = `ui-help echo${off ? ' is-warn' : ''}`; p.hidden = f.date.getAttribute('aria-invalid') === 'true';
+    p.textContent = !d ? '' : `${date.DAYS[d.getDay()]}${off ? ', a day off' : ''}`;
+  }
+  $('datebox').addEventListener('ui:change', () => { if (!checks.date()) fault('date'); echo(); });
+  f.date.addEventListener('input', echo);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (saving) return;
+    document.querySelectorAll('#datebox ~ .ui-error:not([id^="date"])').forEach((x) => { x.hidden = true; }); // one message for the date, not two
+    const bad = Object.keys(f).filter((k) => { const t = checks[k](); fault(k, t); return t; });
+    if (bad.length) return f[bad[0]].focus();
+    saving = true; $('failed').hidden = true; $('fields').inert = true; $('cancel').disabled = $('x').disabled = true;
+    $('save').setAttribute('aria-busy', true); ui.say('Adding the task');
+    const slow = setTimeout(() => { $('slow').hidden = false; }, 3000);
+    setTimeout(() => {
+      clearTimeout(slow); saving = false; $('slow').hidden = true; $('fields').inert = false; $('cancel').disabled = $('x').disabled = false; $('save').removeAttribute('aria-busy');
+      if (failNext) { failNext = false; $('failed').hidden = false; $('save').firstElementChild.textContent = 'Try again'; $('save').focus(); return; }
+      const r = fresh = { day: date.iso(date.parse(f.date.value)), name: f.name.value.trim(), hours: number() };
+      tasks.push(r); drawTasks(); clear(); ui.close(dlg);
+      document.querySelector('tr.is-new').scrollIntoView({ block: 'nearest' });
+      ui.toast(`“${r.name}” added.`, { action: 'Undo', onAction: () => { tasks.splice(tasks.indexOf(r), 1); fresh = null; drawTasks(); $('open').focus(); } });
+    }, wait);
+  });
+
+  // On a phone the keyboard covers the bottom of the page: lift the window above it
+  window.visualViewport?.addEventListener('resize', () => { const v = visualViewport; dlg.style.marginBottom = innerWidth <= 640 && innerHeight - v.height > 80 ? `${innerHeight - v.height - v.offsetTop}px` : ''; });
+
+  /* ---- the first screen: the usual states next to each other ---- */
+  function overview(fill) {
+    $('page').hidden = true;
+    const add = (caption, set) => {
+      clear(); set(); const c = dlg.cloneNode(true), fields = c.querySelectorAll('input');
+      dlg.querySelectorAll('input').forEach((i, n) => { fields[n].setAttribute('value', i.value); });
+      c.querySelectorAll('[id], [for], [aria-describedby], [aria-labelledby], [autofocus], [popover]').forEach((e) => { if (e.matches('label')) e.htmlFor = `${e.htmlFor}-${caption.length}`; if (e.id) e.id += `-${caption.length}`; ['aria-describedby', 'aria-labelledby', 'autofocus'].forEach((a) => e.removeAttribute(a)); });
+      c.querySelectorAll('[data-ui-date]').forEach((e) => e.removeAttribute('data-ui-date')); c.querySelectorAll('[role]').forEach((e) => e.removeAttribute('role')); // a picture of a date box, not another one
+      const box = document.createElement('div'); box.className = c.className; box.inert = true; box.append(...c.childNodes); clear();
+      const fig = document.createElement('figure'); fig.innerHTML = `<figcaption>${caption}</figcaption>`; fig.append(box); $('states').append(fig); return box;
+    };
+    add('Just opened', () => {}).querySelector('input').classList.add('is-focus');
+    add('Something is missing or wrong', () => { fill('', '2026-12-20', 'ten'); Object.keys(f).forEach((k) => fault(k, checks[k]())); });
+    add('Saving failed', () => { fill('Write the page texts', '2027-01-15', '8'); $('failed').hidden = false; $('save').firstElementChild.textContent = 'Try again'; });
+    add('Closing with unsaved text', () => { fill('Write the page texts', '', ''); $('ask').hidden = false; $('act').hidden = true; });
+  }
+  $('try').onclick = () => { $('states').hidden = true; $('page').hidden = false; $('open').click(); };
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state, fill = (n, d, k) => { f.name.value = n; f.date.value = ''; if (d) $('datebox').uiSet(d); f.dist.value = k; echo(); };
+    drawTasks();
+    if (s === 'default') { overview(fill); clear(); return; }
+    $('page').hidden = false; $('states').hidden = true; ui.open(dlg, $('open'));
+    if (s === 'filled' || s === 'saving' || s === 'failed' || s === 'unsaved') fill('Write the page texts', '2027-01-15', '8');
+    if (s === 'error') { fill('', '2026-12-20', 'ten'); form.requestSubmit(); }
+    if (s === 'saving' || s === 'failed') form.requestSubmit();
+    if (s === 'unsaved') { f.dist.value = ''; leave(); }
+  });
+</script>
+</body>
+</html>

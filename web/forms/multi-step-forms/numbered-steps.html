@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a business account: stepper wizard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+  .col { width: min(var(--col, 640px), 100%); margin-inline: auto; padding: var(--sp-10) var(--sp-4) var(--sp-16); }
+  .col h1, .over h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .qs { display: grid; gap: var(--sp-6); max-width: 520px; }
+  .qs .ui-label { justify-content: start; }
+  .qs [role="radiogroup"] .ui-choices, .qs [role="group"] .ui-choices { margin-top: 2px; }
+  .ui-choices--list > .ui-choice { min-height: 44px; }
+  .ui-choices--list > .ui-choice:first-child { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .ui-choices--list > .ui-choice:last-child { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
+  .linkbtn { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; min-height: 24px; }
+  .linkbtn:hover { text-decoration-color: currentColor; }
+  .over { display: grid; gap: var(--sp-6); }
+  .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) {
+    html { scroll-padding: 16px 0 96px; }
+    .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
+    .col { padding-top: var(--sp-6); padding-bottom: var(--sp-10); }
+    .linkbtn { min-height: 44px; }
+    .qs .ui-choices:not(.ui-choices--list) > .ui-choice { min-height: 28px; align-items: center; }
+  }
+  /* ---------- This option ---------- */
+  .col { --col: 792px; }
+  .ui-steps { margin-bottom: var(--sp-8); min-height: 48px; }
+  .ui-steps > li { align-items: flex-start; line-height: 20px; }
+  .ui-steps > li.is-done::before { margin-top: 3px; flex: none; }
+  .step { display: grid; min-width: 0; white-space: nowrap; }
+  .step small { font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); }
+  .ui-steps button { min-height: 24px; margin-top: -2px; font: inherit; }
+  .where { display: none; }
+  .step-of { margin: 0 0 var(--sp-1); font-size: var(--fs-13); color: var(--text-muted); }
+  #form > .qs { margin-top: var(--sp-6); }
+  .tell:empty { display: none; } .tell { margin-top: calc(-1 * var(--sp-3)); }
+  .foot { display: flex; gap: var(--sp-2); margin-top: var(--sp-8); }
+  .sum { border-top: 1px solid var(--line); padding: var(--sp-4) 0; }
+  .sum__head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; } .sum__head h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .sum .ui-dl { grid-template-columns: 200px minmax(0, 1fr); } .sum dd.is-bad { color: var(--bad); }
+  .sums { margin-top: var(--sp-6); max-width: 640px; } .sums > .ui-alert { margin-bottom: var(--sp-6); }
+  @media (max-width: 640px) {
+    main { display: flex; flex-direction: column; min-height: calc(100dvh - 56px); } .col { width: 100%; padding-top: 0; padding-bottom: 0; flex: 1; display: flex; flex-direction: column; }
+    #form { flex: 1; display: flex; flex-direction: column; padding-top: var(--sp-5); }
+    .step-of { display: none; }
+    .ui-steps { display: none; }
+    .where { display: grid; gap: 0; margin: 0 calc(-1 * var(--sp-4)); border-bottom: 1px solid var(--line); }
+    .where button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 48px; padding: 0 var(--sp-4); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .where button > span { flex: 1; } .where .is-bad { color: var(--bad); } .where button b { font-weight: var(--fw-strong); }
+    .where .ui-progress { border-radius: 0; }
+    .foot { position: sticky; bottom: 0; margin: auto calc(-1 * var(--sp-4)) 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn--primary { flex: 1; }
+    .qs, .sums { padding-bottom: var(--sp-8); } .sum .ui-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .sum dt { font-size: var(--fs-13); } .sum dd { text-align: left; margin-bottom: var(--sp-2); }
+    .away { padding-top: var(--sp-6); }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span><div class="bar__end"><button class="ui-btn ui-btn--ghost" type="button" id="leave">Save and leave</button></div></header>
+<main><div class="col" id="col"></div></main>
+<div class="ui-menu ui-menu--sheet" id="allsteps" popover aria-label="Steps"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- The application itself: the same questions and answers in every option of this type ---------- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const esc = ui.escape, ICON = (n, sm = 'sm') => ui.icon(n, sm);
+  const KEPT = 'Mon 25 January 2027';
+  const Q = {
+    name: { label: 'Full name', auto: 'name', none: 'Enter your full name', ask: 'What is your full name?', why: 'As it is on your passport or driver licence.' },
+    email: { label: 'Email', type: 'email', auto: 'email', none: 'Enter your email address', ask: 'What is your email address?', why: 'We send your call time and a copy of your answers here.' },
+    phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
+    company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
+    place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of it?', why: 'By law we have to know everybody who owns a large part.' },
+    oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
+    omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
+    volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
+    abroad: { label: 'Will you send money abroad?', row: 'Money abroad', opts: [['no', 'No'], ['yes', 'Yes'], ['unsure', 'I am not sure yet']], none: 'Choose yes, no or not sure', why: 'You can switch this on later as well.' },
+    team: { label: 'Who else needs access?', row: 'Access', many: true, opts: [['accountant', 'Accountant'], ['bookkeeper', 'Bookkeeper'], ['staff', 'Staff with cards'], ['none', 'Nobody else']], none: 'Choose who needs access, or Nobody else', why: 'Tick all that apply. Nobody is invited yet.' },
+    rights: { label: 'Can your accountant make payments?', row: 'Accountant can', opts: [['view', 'No, only view'], ['pay', 'Yes, view and pay'], ['unsure', 'I am not sure yet']], none: 'Choose what your accountant can do', why: 'If you are not sure, we start with view only.' },
+    plan: { label: 'Which plan do you want?', row: 'Plan', list: true, opts: [['starter', 'Starter', 'Free. Up to $10,000 in each month, 1 card.'], ['business', 'Business', '$15 a month. No limit, 5 cards.'], ['plus', 'Plus', '$49 a month. No limit, 25 cards, payments with two approvals.']], none: 'Choose a plan', why: 'You can change it at any time.' },
+    call: { label: 'When can we call you?', row: 'Video call', list: true, opts: [['tue10', 'Tue 29 December, 10:00 am'], ['tue14', 'Tue 29 December, 2:30 pm'], ['wed9', 'Wed 30 December, 9:15 am'], ['mon11', 'Mon 4 January, 11:15 am']], none: 'Choose a time for the call', ask: 'When can we call you to check your ID?', why: 'A video call of about 10 minutes. Have your passport or driver licence with you.', help: 'About 10 minutes, on video. Have your passport or driver licence with you.' },
+    note: { label: 'Anything we should know before the call?', row: 'Note', area: true, optional: true },
+  };
+  const ORDER = Object.keys(Q);
+  const ME = { name: 'Dana Whitlock', email: 'dana@whitlockdesign.example', phone: '0491 570 156', company: 'Whitlock Design Studio', place: 'au', others: 'yes', oname: 'Rafael Moreno', omail: 'rafael@whitlockdesign.example', volume: 'low', abroad: 'no', team: ['accountant'], rights: 'view', plan: 'business', call: 'tue10', note: 'Rafael can join the call from 10:15.' };
+  const some = (...ids) => Object.fromEntries(ids.map((id) => [id, ME[id]]));
+  /* Some questions only exist because of another answer. */
+  const shown = (id, a) => id === 'oname' || id === 'omail' ? a.others === 'yes' : id === 'rights' ? !!a.team?.includes('accountant') : true;
+  const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
+  const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
+  function fault(id, a) {
+    const v = a[id], q = Q[id];
+    if (!shown(id, a)) return '';
+    if (!has(v)) return q.optional ? '' : q.none;
+    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
+    if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
+    return id === 'plan' ? clash(a) : '';
+  }
+  const faults = (ids, a) => ids.filter((id) => fault(id, a));
+  const word = (id, v) => (Q[id].opts.find((o) => o[0] === v) ?? [])[1] ?? '';
+  const says = (id, a) => { const v = a[id]; if (!has(v)) return ''; if (!Q[id].opts) return Q[id].type === 'tel' ? v.replace(/ /g, '\u00a0') : v; return Array.isArray(v) ? v.map((x) => word(id, x)).join(', ') : word(id, v); };
+  /* One question as a field. `bare` leaves out the label and help, for a page that already has them in its heading. */
+  function field(id, a, o = {}) {
+    const q = Q[id], v = a[id] ?? (q.many ? [] : ''), help = o.bare ? '' : q.help ?? '', d = (help ? 'h-' + id + ' ' : '') + (o.bare ? 'why ' : '') + 'e-' + id;
+    const list = o.bare || q.list, lab = o.bare ? 'ask' : 'l-' + id, hint = q.optional ? ' <span class="ui-label__hint">Optional</span>' : '';
+    const err = '<p class="ui-error" id="e-' + id + '" hidden>' + ICON('alert') + '<span></span></p>', hp = help ? '<p class="ui-help" id="h-' + id + '">' + esc(help) + '</p>' : '';
+    if (q.opts) return '<div class="ui-field" data-f="' + id + '" role="' + (q.many ? 'group' : 'radiogroup') + '" aria-labelledby="' + lab + '" aria-describedby="' + d + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<span class="ui-label" id="l-' + id + '">' + esc(q.label) + '</span>') + hp + '<div class="ui-choices' + (list ? ' ui-choices--list' : '') + '">' + q.opts.map(([val, t, sub]) => '<label class="ui-choice"><input class="' + (q.many ? 'ui-check' : 'ui-radio') + '" type="' + (q.many ? 'checkbox' : 'radio') + '" name="' + id + '" value="' + val + '"' + ((q.many ? v.includes(val) : v === val) ? ' checked' : '') + '>' + (sub ? '<span class="ui-choice__text"><span>' + esc(t) + '</span><span class="ui-small ui-muted">' + esc(sub) + '</span></span>' : '<span>' + esc(t) + '</span>') + '</label>').join('') + '</div>' + err + '</div>';
+    const at = ' id="f-' + id + '" name="' + id + '" aria-describedby="' + d + '"' + (q.auto ? ' autocomplete="' + q.auto + '"' : '') + (o.bare ? ' aria-labelledby="ask"' : '');
+    return '<div class="ui-field" data-f="' + id + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<label class="ui-label" for="f-' + id + '">' + esc(q.label) + hint + '</label>') + (q.area ? '<textarea class="ui-textarea"' + at + '>' + esc(v) + '</textarea>' : '<input class="ui-input' + (o.bare ? ' ui-input--xl' : '') + '" type="' + (q.type ?? 'text') + '"' + at + ' value="' + esc(v) + '">') + hp + err + '</div>';
+  }
+  function mark(id, msg, root = document) {
+    const box = $('[data-f="' + id + '"]', root); if (!box) return;
+    const p = $('.ui-error', box); p.hidden = !msg; $('span', p).textContent = msg;
+    const t = box.getAttribute('role') === 'radiogroup' ? box : $('.ui-input, .ui-textarea', box);
+    if (t) msg ? t.setAttribute('aria-invalid', true) : t.removeAttribute('aria-invalid');
+  }
+  const goTo = (id, root = document) => { const b = $('[data-f="' + id + '"]', root), i = b && ($('input:checked', b) || $('input, textarea, select', b)); if (i) { b.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } };
+  /* Answers are kept at every key press. Nothing turns red until somebody leaves a wrong address or presses the button. */
+  function listen(root, a, after = () => {}) {
+    const take = (e) => {
+      const t = e.target, id = t.name, q = Q[id]; if (!q) return;
+      if (q.many) { if (t.checked) $$('input', t.closest('[data-f]')).forEach((x) => { if (x !== t && (t.value === 'none' || x.value === 'none')) x.checked = false; }); a[id] = $$('input:checked', t.closest('[data-f]')).map((x) => x.value); }
+      else if (q.opts) a[id] = t.value; else a[id] = t.value.trim();
+      $$('[data-f]', root).forEach((b) => { b.hidden = !shown(b.dataset.f, a); });
+      const p = by('e-' + id); if (p && !p.hidden && !fault(id, a)) mark(id, '', root);
+      if (!clash(a)) { const c = by('e-plan'); if (c && !c.hidden && a.plan) mark('plan', '', root); }
+      after(id, e.type);
+    };
+    root.addEventListener('input', take);
+    root.addEventListener('change', (e) => {
+      const id = e.target.name, q = Q[id]; if (!q) return;
+      if (q.type === 'tel' && /^0\d{9}$/.test(digits(e.target.value))) { a[id] = e.target.value = digits(e.target.value).replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'); }
+      if (q.type && a[id]) mark(id, fault(id, a), root);
+    });
+  }
+  const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
+  /* The browser's Back button walks through the steps, never out of them with the answers lost. */
+  const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
+  const callDay = (a) => says('call', a) || 'Tue 29 December, 10:00 am';
+  function sentPage(a) {
+    return '<div class="over"><div class="over__say">' + ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good') + '<div><h1 tabindex="-1">We have your application</h1><p class="lead">Your number is <b class="ui-num">NB-2046</b>. A copy is on its way to ' + esc(a.email || ME.email) + '.</p></div></div><section><div class="ui-heading"><h2>What happens now</h2></div><ol class="ui-timeline" style="margin-top:12px"><li class="is-done"><span>You sent it</span><time>Today, Mon 28 December</time></li><li class="is-next"><span>ID check on a video call</span><time>' + esc(callDay(a)) + '</time></li><li class="is-next"><span>Your account opens</span><time>Within 2 working days after the call</time></li></ol></section><p class="ui-muted" style="margin:0">Something changed? Reply to the email. You do not need to apply again.</p></div>';
+  }
+  function awayPage(a, where, line) {
+    return '<div class="over"><div class="over__say">' + ui.icon('clock') + '<div><h1 tabindex="-1">Your answers are kept until ' + KEPT + '</h1><p class="lead">' + (a.email && mailOk(a.email) ? 'The link we sent to ' + esc(a.email) + ' brings you back here, on any device.' : 'Come back to this page on this device. Add your email in the form and we send you a link for any other.') + ' ' + esc(line) + '</p></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="resume">Carry on with ' + esc(where) + '</button></div></div>';
+  }
+
+  /* ---------- This option ---------- */
+  const STEPS = [
+    { id: 'you', name: 'Details', title: 'Your details', lead: 'So we know who is opening the account.', f: ['name', 'email', 'phone'], min: 1 },
+    { id: 'biz', name: 'Business', title: 'Your business', lead: 'As it is on your registration papers.', f: ['company', 'place', 'others'], min: 1 },
+    { id: 'owner', name: 'Owners', title: 'The other owner', lead: 'By law we have to know everybody who owns 25% or more.', f: ['oname', 'omail'], min: 1, when: (a) => a.others === 'yes' },
+    { id: 'money', name: 'Payments', lead: 'A guess is fine. It decides which plans fit you.', f: ['volume', 'abroad'], min: 1 },
+    { id: 'plan', name: 'Plan', title: 'Plan and access', lead: 'You can change both at any time.', f: ['plan', 'team', 'rights'], min: 2 },
+    { id: 'call', name: 'ID check', lead: 'The last thing we need before the account opens.', f: ['call', 'note'], min: 1 },
+    { id: 'check', name: 'Review', title: 'Review and send', lead: 'Nothing has been sent yet.', f: [], min: 1 },
+  ];
+  let a = {}, at = 'you', seen = new Set(['you']), tried = new Set(), fresh = '';
+  const steps = () => STEPS.filter((s) => !s.when || s.when(a)), idx = (id) => steps().findIndex((s) => s.id === id), step = () => steps()[idx(at)];
+  const wrong = (s) => faults(s.f, a);
+  const needs = (s) => s.id !== 'check' && (!seen.has(s.id) || wrong(s).length > 0);
+  /* Open to a press: everything seen before, and everything in front of the furthest point. */
+  const far = () => Math.max(...steps().map((s, i) => seen.has(s.id) ? i : 0));
+  const note = (s) => s.id === at || s.id === 'check' || (seen.has(s.id) && !tried.has(s.id) && !has(a[s.f[0]])) || steps().indexOf(s) === far() ? '' : seen.has(s.id) && wrong(s).length ? (s.f.includes('plan') && clash(a) ? 'Look again' : wrong(s).length + ' to answer') : !seen.has(s.id) && steps().indexOf(s) < far() ? 'New' : '';
+  /* Next goes on in order. Once the last step has been reached, it goes to whatever still needs an answer, then back to it. */
+  const nextOf = () => { const l = steps(), i = idx(at); return seen.has('check') ? l.find((s) => s.id !== at && needs(s)) ?? l.at(-1) : l[i + 1]; };
+
+  function head() {
+    const l = steps(), f = far(), i = idx(at);
+    const li = l.map((s, n) => { const bad = note(s), done = seen.has(s.id) && !needs(s) && s.id !== at && s.id !== 'check', open = n <= f && s.id !== at; const t = '<span class="step">' + s.name + (bad ? '<small>' + bad + '</small>' : '') + (done ? '<span class="ui-sr"> done</span>' : '') + '</span>'; return '<li' + (s.id === at ? ' aria-current="step"' : bad && bad !== 'New' ? ' class="is-bad"' : done ? ' class="is-done"' : '') + '>' + (open ? '<button type="button" data-to="' + s.id + '">' + t + '</button>' : t) + '</li>'; }).join('');
+    $('.ui-steps').innerHTML = li;
+    const left = l.slice(i).reduce((n, s) => n + (seen.has(s.id) && s.id !== at && !needs(s) ? 0 : s.min), 0);
+    const bads = l.filter((x) => note(x) && note(x) !== 'New').length;
+    $('.where').innerHTML = '<button type="button" data-ui-menu="allsteps"><span>Step ' + (i + 1) + ' of ' + l.length + ' <b>' + l[i].name + '</b></span><small class="ui-small' + (bads ? ' is-bad' : ' ui-muted') + '">' + (bads ? bads + ' to look at' : at === 'check' ? '' : left + ' min left') + '</small>' + ICON('chevron-down') + '</button><progress class="ui-progress" max="' + l.length + '" value="' + (i + 1) + '" aria-label="Step ' + (i + 1) + ' of ' + l.length + '"></progress>';
+    by('allsteps').innerHTML = '<div class="ui-menu__label">' + l.length + ' steps</div>' + l.map((s, n) => { const bad = note(s), open = n <= f; return '<button class="ui-menu__item" data-to="' + s.id + '"' + (open ? '' : ' disabled') + '>' + (s.id === at ? ICON('arrow-right') : seen.has(s.id) && !needs(s) && s.id !== 'check' ? ICON('check') : bad && bad !== 'New' ? ICON('alert') : ICON('circle')) + '<span>' + s.name + '</span><small class="ui-muted">' + (s.id === at ? 'You are here' : bad || (open ? '' : 'Later')) + '</small></button>'; }).join('');
+    const so = $('.step-of'); if (so) so.textContent = 'Step ' + (i + 1) + ' of ' + l.length + (at === 'check' ? '' : ', about ' + left + (left === 1 ? ' minute' : ' minutes') + ' to go');
+    const n = by('next'); if (n) n.textContent = at === 'check' ? 'Send application' : seen.has('check') && nextOf().id === 'check' ? 'Save and go to Review' : 'Next: ' + nextOf().name;
+  }
+  function check() {
+    const bad = steps().filter(needs);
+    return '<div class="sums">' + (bad.length ? '<div class="ui-alert ui-alert--bad" id="stop" tabindex="-1">' + ui.icon('alert') + '<div class="ui-alert__body"><p class="ui-alert__title">' + (bad.length === 1 ? 'One step needs you before this can go' : bad.length + ' steps need you before this can go') + '</p>' + bad.map((s) => '<p><button class="linkbtn" type="button" data-to="' + s.id + '">' + s.name + '</button> ' + (s.f.includes('plan') && clash(a) ? 'does not fit the amount any more' : seen.has(s.id) ? wrong(s).length + ' to answer' : 'is new, because there is another owner') + '</p>').join('') + '</div></div>' : '') +
+      steps().slice(0, -1).map((s) => '<section class="sum"><div class="sum__head"><h2>' + s.name + '</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + s.id + '" aria-label="Change ' + s.name + '">Change</button></div><dl class="ui-dl ui-dl--start">' + s.f.filter((id) => shown(id, a) && (has(a[id]) || !Q[id].optional)).map((id) => '<dt>' + (Q[id].row ?? Q[id].label) + '</dt><dd' + (fault(id, a) ? ' class="is-bad"' : '') + '>' + (esc(says(id, a)) || 'Not answered') + '</dd>').join('') + '</dl></section>').join('') + '</div>';
+  }
+  function tell() {
+    const t = $('.tell'); if (!t) return;
+    /* A changed answer says at once which later answer it touches. */
+    const c = at === 'money' && seen.has('plan') && clash(a);
+    const msg = c ? '<div class="ui-alert ui-alert--warn">' + ui.icon('alert') + '<div class="ui-alert__body"><p class="ui-alert__title">This changes a later answer</p><p>You chose Starter, and it takes up to $10,000 a month. We ask you about the plan again.</p></div></div>' : at === 'biz' && a.others === 'yes' && fresh ? '<p class="ui-help">This adds one short step about the other owner.</p>' : '';
+    if (t.innerHTML !== msg) t.innerHTML = msg;
+  }
+  function draw(focus = true) {
+    seen.add(at); const s = step();
+    by('col').innerHTML = '<ol class="ui-steps" aria-label="Steps"></ol><div class="where"></div><form id="form" novalidate><p class="step-of"></p><h1 tabindex="-1">' + (s.title ?? s.name) + '</h1><p class="lead">' + s.lead + '</p>' + (at === 'check' ? check() : '<div class="qs">' + s.f.map((id) => field(id, a) + (id === 'others' || id === 'volume' ? '<div class="tell" role="status"></div>' : '')).join('') + '</div>') + '<div class="foot">' + (idx(at) ? '<button class="ui-btn ui-btn--lg" type="button" id="back">Back</button>' : '') + '<button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button></div></form>';
+    head(); tell(); if (tried.has(at) || (at === 'plan' && clash(a))) s.f.forEach((id) => (tried.has(at) || id === 'plan') && mark(id, fault(id, a)));
+    if (focus) land($('h1'));
+  }
+  function to(id, push = true) { by('allsteps').hidePopover?.(); tried.add(at); at = id; fresh = ''; if (push) past.go({ at }); draw(); }
+  by('col').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (at === 'check') { if (steps().some(needs)) { const s = by('stop'); s.scrollIntoView({ block: 'center' }); s.focus({ preventScroll: true }); return; } return send(); }
+    tried.add(at); const bad = wrong(step()); step().f.forEach((id) => mark(id, fault(id, a)));
+    if (bad.length) return goTo(bad[0]);
+    to(nextOf().id);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]'); if (b) return to(b.dataset.to);
+    if (e.target.closest('#back')) { const l = steps(); to(l[idx(at) - 1].id); }
+  });
+  listen(by('col'), a, (id) => { if (id === 'others') { const n = steps().length; if (a.others === 'yes' && !seen.has('owner')) fresh = 1; head(); ui.say(n + ' steps now'); } else head(); tell(); });
+  function send() { at = 'sent'; past.go({ at }); by('leave').hidden = true; by('col').innerHTML = '<div class="away">' + sentPage(a) + '</div>'; land($('h1')); }
+  by('leave').onclick = () => { const s = step(), l = steps(); by('leave').hidden = true; by('col').innerHTML = '<div class="away">' + awayPage(a, s.name, l.filter((x) => x.id !== 'check' && seen.has(x.id) && !needs(x)).length + ' of ' + l.length + ' steps are done.') + '</div>'; land($('h1')); by('resume').onclick = () => { by('leave').hidden = false; draw(); }; };
+  addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); const id = e.state?.at ?? 'you'; if (idx(id) >= 0) { by('leave').hidden = false; to(id, false); } });
+
+  const st = ui.state;
+  if (st === 'default' || st === 'middle') { Object.assign(a, some('name', 'email', 'phone')); at = 'biz'; seen = new Set(['you']); }
+  if (st === 'error-behind') { Object.assign(a, ME, { plan: 'starter', volume: 'mid', call: '', note: '' }); at = 'call'; seen = new Set(['you', 'biz', 'owner', 'money', 'plan']); }
+  if (st === 'review') { Object.assign(a, ME); at = 'check'; seen = new Set(STEPS.map((s) => s.id)); }
+  if (st === 'done') { Object.assign(a, ME); past.go({ at }, true); return send(); }
+  past.go({ at }, true); draw(false);
+});
+</script>
+</body>
+</html>

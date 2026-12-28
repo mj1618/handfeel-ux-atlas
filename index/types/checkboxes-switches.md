@@ -201,9 +201,9 @@ Groups stack with full-width rows of at least 44 px. The foot sticks to the bott
 
 - None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
 - Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- multi-selects/ticks-with-a-count (not in the index yet)
-- multi-selects/two-lists (not in the index yet)
-- bulk-actions/bar-over-the-list (not in the index yet)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - permissions/grid-of-rights (not in the index yet)
 
 ### 3. Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`)
@@ -461,7 +461,7 @@ One column, with whole rows as targets of at least 44 px. The line about the ans
 - Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
 - Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
-- multi-step-forms/one-question-at-a-time (not in the index yet)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
 
 ## Pitfalls
@@ -502,9 +502,9 @@ Not separate options. Vary these yourself.
 - saving-changes (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
-- multi-selects (not in the index yet)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
-- bulk-actions (not in the index yet)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 - form-layouts (not in the index yet)
 
 ## Sources

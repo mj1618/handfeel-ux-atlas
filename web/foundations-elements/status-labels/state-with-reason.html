@@ -21,6 +21,7 @@
   .reason { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty; }
   .late { color: var(--warn); font-weight: var(--fw-medium); }
   .pop { width: min(340px, calc(100vw - 32px)); }
+  .of { display: none; }
   .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
   .pop p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
   .pop .ui-dl { margin-top: var(--sp-3); }
@@ -29,7 +30,7 @@
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
   .pop form .acts { margin-top: 0; }
   @media (max-width: 640px) {
-    .demo { padding: var(--sp-5) 0; }
+    .demo { padding: var(--sp-5) 0; } .pop p.of { display: block; margin: 0; font-size: var(--fs-13); }
     .ui-pagehead { padding-inline: var(--sp-4); }
     .ui-card { border-radius: 0; border-inline: 0; }
     .row { grid-template-columns: minmax(0, 1fr); padding: 10px var(--sp-4) 4px; }
@@ -76,7 +77,7 @@
     $('rows').innerHTML = bikes.map((b) => `<div class="row"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span>
       <button type="button" class="why" id="why-${b.n}" data-ui-popover="pop-${b.n}" aria-label="Bike ${b.n}: ${e(word[b.state])}, ${e(b.reason ? sentence(b) : `no reason given, since ${b.since}`)}${b.late ? `, ${b.late}` : ''}">${mark(b)}
       <span class="reason">${b.reason ? e(cap(sentence(b))) : `<span class="late">No reason given</span>, since ${b.since}`}${b.late ? `. <span class="late">${cap(b.late)}</span>` : ''}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
-    $('pops').innerHTML = bikes.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Bike ${b.n}">
+    $('pops').innerHTML = bikes.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Bike ${b.n}"><p class="of">Bike ${b.n}, ${word[b.state].toLowerCase()}</p>
       <h2>${b.reason ? e(cap(b.reason)) : 'Why is it off the road?'}</h2><p>${e(b.more)}</p>
       <dl class="ui-dl"><dt>Since</dt><dd>${/\d/.test(b.since) ? b.since : `${b.since}`}</dd>${b.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
       ${b.ask ? `<form data-n="${b.n}" novalidate><div class="ui-field"><label class="ui-label" for="ask-${b.n}">${b.ask.label}</label><input class="ui-input" id="ask-${b.n}" autocomplete="off"><p class="ui-error" id="err-${b.n}" hidden>Type the number from the police email.</p></div><div class="acts"><button class="ui-btn ui-btn--primary">${b.ask.button}</button></div></form>` : ''}

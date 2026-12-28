@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text fields: checks as you type</title>
+<title>Live availability check</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -80,7 +80,12 @@ const ask = (name, saving) => new Promise((yes, no) => setTimeout(() => {
 const title = $('#title'), addr = $('#addr'), msg = $('#addr-msg'), box = $('#addr-answer'), go = $('#go');
 const known = new Map(); // answers of this visit, so going back to a name is instant
 let ticket = 0, timer, slow, now = 'idle', own = false, last = '';
-const clean = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').replace(/[\s_./]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-/, '').slice(0, MAX);
+const clean = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').replace(/[\s_./]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-/, '');
+/* A whole address pasted in loses its first part, which already stands in front */
+const bare = (s) => s.replace(/^\s*(https?:\/\/)?(www\.)?larkrise\.example\//i, '');
+/** A long page name is shortened at a word. What somebody types here is never cut. */
+const short = (s) => (s.length <= MAX ? s : s.slice(0, MAX + 1).replace(/-[^-]*$/, '').slice(0, MAX));
+const tooLong = (n) => `An address has up to ${MAX} characters. Take out ${n - MAX}.`;
 
 function rule(error) { msg.className = error ? 'ui-error' : 'ui-help'; if (error) msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; else msg.textContent = HINT; if (error) addr.setAttribute('aria-invalid', 'true'); }
 function answer(kind, name, more = {}) {
@@ -110,21 +115,31 @@ async function check(name, { saving, quiet } = {}) {
 }
 function later() {
   ++ticket; clearTimeout(timer); rule(); answer('idle'); $('#said').textContent = ''; const name = addr.value;
+  if (name.length > MAX) return rule(tooLong(name.length)); // this is sure without asking
   if (name.replace(/-$/, '').length >= MIN) timer = setTimeout(() => check(name.replace(/-$/, '')), PAUSE);
 }
+/* What cannot stand in an address is changed on its way in, through the browser's own typing, so undo keeps working */
+const put = (text) => document.execCommand('insertText', false, text);
+addr.onbeforeinput = (e) => {
+  if (e.isComposing || !/^insert(Text|FromPaste)$/.test(e.inputType) || !e.data) return;
+  const before = addr.value.slice(0, addr.selectionStart), whole = clean(before + (before ? e.data : bare(e.data)));
+  const piece = whole.startsWith(before) ? whole.slice(before.length) : e.data; if (piece === e.data) return;
+  e.preventDefault(); if (piece) put(piece);
+};
 addr.oninput = () => {
   const at = clean(addr.value.slice(0, addr.selectionStart)).length, v = clean(addr.value); if (v !== addr.value) { addr.value = v; addr.setSelectionRange(at, at); }
   own = !!v; later();
 };
 addr.onblur = () => { addr.value = addr.value.replace(/-$/, ''); if (addr.value && addr.value.length < MIN) { rule(`Use at least ${MIN} characters.`); hf.announce(`Use at least ${MIN} characters.`); } };
-title.oninput = () => { if (!own) { addr.value = clean(title.value).replace(/-$/, ''); later(); } }; // follows the name until somebody writes their own
+title.oninput = () => { if (!own) { addr.value = short(clean(title.value)).replace(/-$/, ''); later(); } }; // follows the name until somebody writes their own
 box.onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return; addr.focus();
-  if (b.dataset.name) { addr.value = b.dataset.name; own = true; check(addr.value); } else { reach = true; check(addr.value); }
+  if (b.dataset.name) { const name = b.dataset.name; addr.select(); if (!put(name)) addr.value = name; own = true; check(name); } else { reach = true; check(addr.value); }
 };
 $('form').onsubmit = async (e) => {
   e.preventDefault(); if (go.getAttribute('aria-busy') === 'true') return; const name = addr.value.replace(/-$/, ''); addr.value = name;
   if (name.length < MIN) { rule(name ? `Use at least ${MIN} characters.` : 'Choose an address for the page.'); return addr.focus(); }
+  if (name.length > MAX) { rule(tooLong(name.length)); return addr.focus(); }
   if (now === 'taken') return addr.focus();
   go.setAttribute('aria-busy', 'true'); await check(name, { saving: true, quiet: true }); go.removeAttribute('aria-busy');
   if (now === 'taken') { addr.focus(); return; }

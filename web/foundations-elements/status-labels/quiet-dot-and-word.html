@@ -14,14 +14,16 @@
   .bar { display: flex; align-items: center; gap: var(--sp-2); }
   .bar .ui-small { margin-left: auto; }
   .ui-status--unknown::before { border-style: dashed; background: none; }
-  td .ui-badge { vertical-align: middle; }
-  col.c-bike { width: 27%; } col.c-with { width: 29%; } col.c-due { width: 16%; }
+  td .ui-badge { vertical-align: middle; margin-left: -6px; }
+  col.c-bike { width: 27%; } col.c-with { width: 29%; } col.c-due { width: 16%; } col.c-st { width: 17%; }
+  thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
+  .until { display: none; }
   td.act { text-align: right; padding-right: 8px; }
   .foot { justify-content: space-between; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-5) 0; }
-    .head, .bar { padding-inline: var(--sp-4); }
-    .ui-card { border-radius: 0; border-inline: 0; }
+    .head, .bar { padding-inline: var(--sp-4); } #offline { margin-inline: var(--sp-4); }
+    .ui-card { border-radius: 0; border-inline: 0; } td .ui-badge { margin-left: 0; } .until { display: inline; }
     .ui-table--reflow tbody [data-m="act"] { grid-column: 3; grid-row: 2; align-self: end; }
     .ui-table--reflow tbody tr { min-height: 64px; }
     .ui-table--reflow tbody tr [data-m="act"]:empty { display: none; }
@@ -43,7 +45,7 @@
   <div class="ui-card">
     <div class="ui-tablewrap">
       <table class="ui-table ui-table--card ui-table--reflow">
-        <colgroup><col class="c-bike"><col class="c-with"><col class="c-due"><col><col></colgroup>
+        <colgroup><col class="c-bike"><col class="c-with"><col class="c-due"><col class="c-st"><col></colgroup>
         <thead><tr><th>Bike</th><th>Who has it</th><th>Due back</th><th>Status</th><th><span class="ui-sr">Action</span></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
@@ -98,6 +100,8 @@
   }
   const fleet = () => (everyone ? [...near, ...far].sort((a, b) => a.n - b.n) : near);
 
+  let pressed = false; // a pointer press must not scroll the page away from what was pressed, the keyboard may
+  addEventListener('click', (e) => { pressed = e.detail > 0; }, true);
   function draw(focus) {
     const all = fleet(), shown = all.filter((b) => only === 'all' || loud(b) || stay.has(b.n));
     $('title').textContent = everyone ? 'All bikes' : 'Bikes at Hill Road';
@@ -106,8 +110,8 @@
     $('offline').hidden = !offline;
     $('rows').innerHTML = shown.map((b) => `<tr>
       <td data-m="title"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span></td>
-      <td data-m="meta">${b.who ? ui.escape(b.who) : `<span class="ui-muted">${b.where}</span>`}</td>
-      <td class="ui-num">${b.due !== undefined && b.what === 'out' ? date(b.due) : ''}</td>
+      <td data-m="meta">${b.who ? `${ui.escape(b.who)}${loud(b) ? '' : `<span class="until ui-num">, until ${date(b.due)}</span>`}` : `<span class="ui-muted">${b.where}</span>`}</td>
+      <td class="ui-num">${b.who ? date(b.due) : ''}</td>
       <td data-m="end">${label(b)}</td>
       <td class="act" data-m="act">${loud(b) ? `<button type="button" class="ui-btn ui-btn--sm" data-back="${b.n}" aria-label="${b.what === 'missing' ? 'Found' : 'It is back'}, bike ${b.n}">${b.what === 'missing' ? 'Found' : 'It is back'}</button>` : ''}</td></tr>`).join('');
     document.querySelector('table').hidden = !shown.length;
@@ -116,7 +120,7 @@
     $('foot').hidden = only !== 'all';
     $('footText').textContent = everyone ? 'All 60 bikes, both shops' : '12 of 60 bikes';
     $('more').textContent = everyone ? 'Hill Road only' : 'Show all 60';
-    if (focus) (document.querySelector(focus) ?? $('title')).focus?.();
+    if (focus) (document.querySelector(focus) ?? $('title')).focus?.({ preventScroll: pressed });
   }
 
   document.addEventListener('ui:change', (e) => { only = e.detail.value; stay.clear(); draw(); });

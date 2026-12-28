@@ -524,7 +524,7 @@ Not separate options. Vary these yourself.
 
 - data-tables (not in the index yet)
 - table-filters (not in the index yet)
-- bulk-actions (not in the index yet)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 - record-pages (not in the index yet)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
 - pagination (not in the index yet)

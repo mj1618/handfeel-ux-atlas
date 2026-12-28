@@ -459,7 +459,7 @@ The same bar: mark, two or three links, More and the account. The list under Mor
 **Also consider**
 
 - Links and account (`navbars/links-and-account`): Four to six plain links that are always in view, the current one marked, and your account at the end. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- The rest under More (`tabs/rest-under-more`): Tabs that do not fit wait in a menu, and the one you pick moves into the row and stays there. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
 - toolbars/folds-into-more (not in the index yet)
 
 ### 6. Slims down as you read (`navbars/slims-down`)

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading groups: a dropdown with ticks and a count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .invite { width: min(var(--w, 560px), 100%); margin-inline: auto; }
+  .invite form { display: grid; gap: var(--sp-6); }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  .note, .result, .said { align-items: center; } @media (min-width: 641px) and (pointer: fine) { .note .ui-btn, .result .ui-btn, .said .ui-btn { height: 24px; min-height: 0; font-size: inherit; } }
+  .done { outline: 0; } .done p { margin: 0; } .done ul { margin: 0; padding: 0; list-style: none; columns: 2 200px; color: var(--text-muted); } .done li { padding: 2px 0; break-inside: avoid; }
+  .box { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-field); border-radius: min(var(--r-sm), 5px); background: var(--surface); color: transparent; }
+  .box > .ui-icon { width: 14px; height: 14px; stroke-width: 2.2; }
+  [aria-selected="true"] > .box, .is-some > .box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  [aria-disabled="true"] > .box { background: var(--surface-2); border-color: var(--line-press); }
+  .pick { padding: 0; gap: 0; }
+  .pick__open { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .pick__open > span { flex: 1; } .pick__open.is-none { color: var(--text-muted); } .pick__open > .ui-icon { color: var(--text-muted); }
+  .pick > .ui-btn { margin-right: 3px; }
+  .panel { width: min(400px, calc(100vw - 16px)); }
+  .panel:popover-open { display: flex; flex-direction: column; }
+  .panel__title { display: none; margin: 0; padding: 16px 16px 0; font-size: var(--fs-16); font-weight: var(--fw-strong); outline: 0; }
+  .panel__top { display: grid; gap: 10px; padding: 12px 12px 10px; }
+  .panel__top > .ui-segment { justify-self: start; }
+  .panel__all { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-block: 1px solid var(--line); cursor: pointer; } .panel__all > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
+  .panel__list { height: clamp(140px, 100dvh - 410px, 286px); } .panel__list .ui-option { min-height: 46px; }
+  .panel__none { padding: 28px 16px; text-align: center; color: var(--text-muted); } .panel__none p { margin: 0 0 12px; overflow-wrap: anywhere; }
+  .panel__foot { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-top: 1px solid var(--line); } .panel__foot > p { flex: 1; margin: 0; }
+  #error .ui-btn { height: auto; min-height: 0; padding-block: 0; font-size: inherit; line-height: inherit; vertical-align: baseline; }
+  .note { display: flex; flex-wrap: wrap; gap: 0 8px; min-height: 20px; }
+  @media (max-width: 640px) {
+    #error .ui-btn { padding-block: 12px; margin-block: -12px; }
+    .panel[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; height: 88dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+    .panel::backdrop { background: color-mix(in oklab, var(--strong) 44%, transparent); }
+    .panel__title { display: block; } .panel__top { padding: 12px 16px; } .panel__all { min-height: 48px; padding-inline: 16px; } .panel__list { flex: 1; height: auto; padding-inline: 8px; } .panel__list .ui-option { min-height: 56px; }
+    .panel__foot { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); } .panel__foot > #close { min-width: 40%; }
+    #send { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page invite">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>An evening with Odalys Brennock</h1></div>
+    <p class="ui-pagehead__lead">Thursday 21 January, 6:30 pm. 12 tables, one for each group.</p></header>
+<form id="form" novalidate>
+  <div class="ui-field">
+    <span class="ui-label" id="lab">Reading groups to invite</span>
+    <div class="ui-control pick">
+      <button class="pick__open" type="button" id="open" data-ui-popover="panel" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lab open-text" aria-describedby="note"><span id="open-text"></span><i data-ui-icon="chevron-down sm"></i></button>
+    </div>
+    <div class="note ui-help" id="note"></div>
+    <p class="ui-error" id="error" hidden></p>
+  </div>
+  <div><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</form>
+<section class="done ui-stack" id="done" hidden tabindex="-1" aria-live="off">
+  <h2 class="ui-title"></h2>
+  <p>The emails go at 5:00 pm today. Until then you can change who gets one.</p>
+  <ul></ul>
+  <div><button class="ui-btn" type="button" id="again">Change who is invited</button></div>
+</section>
+</main>
+<div class="ui-popover ui-popover--flush panel" id="panel" popover role="dialog" aria-label="Choose reading groups">
+  <h2 class="panel__title" tabindex="-1">Reading groups to invite</h2>
+  <div class="panel__top">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" autocomplete="off" placeholder="Name, day or person" aria-label="Find a group"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-view="all"></button><button type="button" aria-pressed="false" data-view="chosen"></button></span>
+  </div>
+  <label class="panel__all" id="all-row"><input class="ui-check" type="checkbox" id="all"><span id="all-text"></span><span id="all-n"></span></label>
+  <div class="ui-listbox panel__list" id="list" role="listbox" aria-multiselectable="true" aria-label="Reading groups"></div>
+  <div class="panel__none" id="none" hidden><p></p><button class="ui-btn ui-btn--sm" type="button" id="none-btn"></button></div>
+  <div class="panel__foot"><p><button class="ui-btn ui-btn--ghost" type="button" id="clear"></button></p><button class="ui-btn" type="button" id="close" data-ui-close>Done</button></div>
+</div>
+<script>
+(() => {
+  // name, who runs it, people, when they meet
+  const GROUPS = [
+    ['Attic Poets', 'Wren Halvorsen', 6, 'Tuesday evenings'], ['Baby and Book', 'Tamsin Adeyemi', 14, 'Wednesday mornings'], ['Backroom Biographies', 'Casper Lindqvist', 9, 'Thursday evenings'],
+    ['Between Shifts', 'Nuria Valcourt', 7, 'Online, any day'], ['Bilingual Bedtime', 'Mirela Stanciu', 11, 'Friday afternoons'], ['Bread and Novels', 'Hamish Okonkwo', 10, 'Saturday mornings'],
+    ['Canal Street Classics', 'Odette Farrow', 8, 'Monday evenings'], ['Commuter Chapters', 'Idris Penhaligon', 12, 'Online, weekdays'], ['Crossbank Memoir Circle', 'Petra Vasquez', 6, 'Thursday afternoons'],
+    ['Dockside Crime Club', 'Rafferty Nwosu', 12, 'Tuesday evenings'], ['Eastfield Audiobooks', 'Solveig Marsh', 9, 'Monday afternoons'], ['First Chapter Fathers', 'Dermot Achterberg', 5, 'Sunday mornings'],
+    ['Footnotes', 'Yusra Templeton', 8, 'Wednesday evenings'], ['Friends of the Fitzwilliam-Abernathy Memorial Reading Room and Garden', 'Cordelia Abernathy', 10, 'First Friday of the month'], ['Garden Shed Readers', 'Bram Oduya', 4, 'Saturday afternoons'],
+    ['Graphic Novel Night', 'Kit Marchetti', 15, 'Friday evenings'], ['Harbour Haiku', 'Sakura Lindgren', 6, 'Sunday evenings'], ['Hill Road Teens', 'Zadie Kowalczyk', 13, 'Thursday afternoons'],
+    ['History on Tap', 'Lorcan Whitfield', 16, 'Monday evenings'], ['In Translation', 'Anneliese Duarte', 9, 'Wednesday evenings'], ['Kiln Lane Readers', 'Maeve Osterberg', 7, 'Tuesday afternoons'],
+    ['Large Print Lunch', 'Winifred Acheampong', 11, 'Thursday lunchtimes'], ['Late Shelf', 'Jonah Brightwater', 8, 'Thursday evenings'], ['Lighthouse Fantasy', 'Elowen Sato', 14, 'Saturday evenings'],
+    ['Listening Hour', 'Gideon Prakash', 6, 'Friday mornings'], ['Market Square Mysteries', 'Bettina Corrigan', 10, 'Wednesday afternoons'], ['New Arrivals Reading', 'Farida Holmqvist', 12, 'Saturday mornings'],
+    ['Night Owls', 'Silas Montague', 9, 'Online, after 9 pm'], ['Northside Nonfiction', 'Greta Ibekwe', 8, 'Tuesday evenings'], ['Old Mill Readers', 'Fergus Delacroix', 10, 'Monday mornings'],
+    ['One Book a Year', 'Philippa Stroud', 3, 'Every December'], ['Peppercorn Lane Readers', 'Imogen Kettleworth', 10, 'First Thursday of the month'], ['Poetry Kitchen', 'Lucian Brandvold', 7, 'Friday evenings'],
+    ['Quillpen Society', 'Ambrose Tully', 5, 'Stopped meeting in November', true], ['River Walk Readers', 'Saoirse Mbeki', 9, 'Saturday mornings'], ['Science Fiction Sundays', 'Otis Vandermeer', 13, 'Sunday evenings'],
+    ['Short Story Sprint', 'Noor Castellanos', 8, 'Wednesday lunchtimes'], ['Slow Sunday Readers', 'Hester Quigley', 6, 'Sunday afternoons'], ['Sunday Slow Readers', 'Milo Achebe', 8, 'Sunday mornings'],
+    ['Tidewater Book Circle', 'Rosalind Ferreira', 9, 'Thursday evenings'], ['Under 26', 'Tobias Lund', 17, 'Friday evenings'], ['Walk and Talk Books', 'Ines Thorburn', 10, 'Sunday mornings'], ['Yarn and Chapters', 'Delphine Okoro', 12, 'Monday afternoons'],
+  ].map(([name, lead, people, when, gone]) => ({ name, lead, people, when, gone }));
+  const byName = (name) => GROUPS.find((g) => g.name === name), LIVE = GROUPS.filter((g) => !g.gone);
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const many = (n, one = 'group', more = `${one}s`) => `${n} ${n === 1 ? one : more}`, sum = (list) => list.reduce((n, g) => n + g.people, 0);
+  // After sending: what happened, for whom, and the way back
+  function finish(title, names) {
+    $('#done h2').textContent = title; $('#done ul').innerHTML = names.map((x) => `<li>${ui.escape(x)}</li>`).join('');
+    $('#form').hidden = true; $('#done').hidden = false; $('#done').focus({ focusVisible: false });
+  }
+  $('#again').onclick = () => { $('#done').hidden = true; $('#form').hidden = false; $('#send').focus(); };
+  async function busy(btn) { if (btn.getAttribute('aria-busy') === 'true') return false; btn.setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, 600)); btn.removeAttribute('aria-busy'); return true; }
+  const find = $('#find'), list = $('#list'), panel = $('#panel'), phone = matchMedia('(max-width: 640px)');
+  const START = ['Dockside Crime Club', 'Kiln Lane Readers', 'Night Owls', 'Sunday Slow Readers', 'Tidewater Book Circle', 'Under 26'];
+  const chosen = new Set((ui.state === 'none' ? [] : ui.state === 'all' ? LIVE.map((g) => g.name) : ui.state === 'gone' ? [...START, 'Quillpen Society'] : START).map(byName));
+  let view = 'all', frozen = [], cleared = null, walked = false;
+
+  const pool = () => view === 'chosen' ? frozen : GROUPS.filter((g) => !g.gone || chosen.has(g) || frozen.includes(g));
+  const shown = () => pool().filter((g) => ui.matches(`${g.name} ${g.when} ${g.lead}`, find.value));
+  const row = (g) => `<div class="ui-option" role="option" data-name="${ui.escape(g.name)}" aria-selected="${chosen.has(g)}"${g.gone && !chosen.has(g) ? ' aria-disabled="true"' : ''}><span class="box">${ui.icon('check')}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(g.name, find.value)}</span><small>${g.gone ? ui.escape(g.when) : `${g.people} people, ${ui.escape(g.when)}`}</small></span></div>`;
+  const nav = ui.listbox(find, list, { first: false, pick: (o) => flip(byName(o.dataset.name)) });
+
+  function flip(g) {
+    cleared = null; const on = !chosen.has(g); on ? chosen.add(g) : chosen.delete(g); if (!on && g.gone && !frozen.includes(g)) frozen.push(g);
+    const o = $$('[role=option]', list).find((x) => x.dataset.name === g.name); o.setAttribute('aria-selected', on); if (g.gone) o.setAttribute('aria-disabled', !on);
+    counts(); ui.say(`${g.name} ${on ? 'ticked' : 'unticked'}. ${many(chosen.size)} chosen.`);
+  }
+  function rows() {
+    const now = shown(), q = find.value.trim(); $('[data-ui-clear]').hidden = !find.value;
+    list.innerHTML = now.map(row).join(''); list.hidden = !now.length; $('#none').hidden = !!now.length;
+    $('#none p').textContent = q ? `No ${view === 'chosen' ? 'chosen ' : ''}group matches “${q}”` : 'No groups chosen yet'; $('#none-btn').textContent = q ? 'Clear the search' : 'Show all groups';
+    nav.refresh(); if (q) nav.set(nav.all()[0] ?? null, false); walked = false; counts();
+  }
+  function counts() {
+    const n = chosen.size, live = shown().filter((g) => !g.gone), on = live.filter((g) => chosen.has(g)).length, whole = n === LIVE.length && ![...chosen].some((g) => g.gone);
+    const [all, some] = $$('[data-view]'); all.textContent = `All ${LIVE.length}`; some.textContent = `Chosen ${n}`;
+    all.setAttribute('aria-pressed', view === 'all'); some.setAttribute('aria-pressed', view === 'chosen');
+    $('#all-row').hidden = !live.length || view === 'chosen'; $('#all').checked = on === live.length; $('#all').indeterminate = on > 0 && on < live.length;
+    $('#all-text').textContent = find.value.trim() ? `Select the ${live.length} that match` : `Select all ${live.length}`; $('#all-n').textContent = `${on} of ${live.length}`;
+    $('#clear').textContent = cleared ? `Bring back ${cleared.length}` : `Clear all ${n}`; $('#clear').hidden = !n && !cleared;
+    // the closed control
+    const open = $('#open'); open.classList.toggle('is-none', !n);
+    $('#open-text').textContent = !n ? 'Choose groups' : whole ? `All ${n} groups` : n === 1 ? [...chosen][0].name : `${n} groups chosen`;
+    const x = $('.pick > .ui-btn'); if (n && !x) open.insertAdjacentHTML('afterend', `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="empty" aria-label="Clear all chosen groups">${ui.icon('x', 'sm')}</button>`); else if (!n) x?.remove();
+    const note = $('#note'), gone = [...chosen].find((g) => g.gone);
+    note.innerHTML = cleared ? `<span>No groups chosen.</span><button class="ui-btn ui-btn--link" type="button" id="back">Bring back ${cleared.length}</button>`
+      : n > 12 ? `<span>${many(n)} for 12 tables. The first 12 to say yes get one.</span>` : n ? `<span>${sum([...chosen].filter((g) => !g.gone))} people</span>` : '<span>Pick as many as you like.</span>';
+    $('#send').textContent = n ? `Invite ${many(n)}` : 'Invite groups';
+    const err = $('#error'); if (gone) say(`${gone.name} stopped meeting in November.`, 'Take it off'); else if (n || err.dataset.kind === 'gone') err.hidden = true;
+    err.dataset.kind = gone ? 'gone' : '';
+  }
+  function say(text, act) { const err = $('#error'); err.hidden = false; err.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}${act ? ` <button class="ui-btn ui-btn--link" type="button" id="drop">${act}</button>` : ''}</span>`; }
+  function clear() { cleared = [...chosen]; chosen.clear(); rows(); ui.say('No groups chosen.'); }
+  function back() { cleared.forEach((g) => chosen.add(g)); cleared = null; rows(); ui.say(`${many(chosen.size)} chosen.`); }
+
+  find.addEventListener('input', rows);
+  find.addEventListener('keydown', (e) => {
+    if (/^Arrow(Up|Down)$/.test(e.key)) walked = true;
+    else if (e.key === ' ' && walked && nav.active) { e.preventDefault(); flip(byName(nav.active.dataset.name)); }
+    else if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; rows(); }
+  }, true);
+  $('#none-btn').onclick = () => { if (find.value) find.value = ''; else view = 'all'; rows(); if (!phone.matches) find.focus(); };
+  $$('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; frozen = GROUPS.filter((g) => chosen.has(g)); find.value = ''; rows(); }));
+  $('#all').onchange = (e) => { cleared = null; for (const g of shown()) if (!g.gone) e.target.checked ? chosen.add(g) : chosen.delete(g); const top = list.scrollTop; rows(); list.scrollTop = top; ui.say(`${many(chosen.size)} chosen.`); };
+  $('#clear').onclick = () => { cleared ? back() : clear(); $('#clear').hidden ? find.focus() : 0; };
+  panel.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return;
+    $('.panel__title').toggleAttribute('autofocus', phone.matches); find.toggleAttribute('autofocus', !phone.matches);
+    view = 'all'; frozen = []; find.value = ''; cleared = null; rows();
+  });
+  $('#form').addEventListener('click', (e) => {
+    if (e.target.closest('#empty')) { clear(); $('#back').focus({ focusVisible: false }); }
+    if (e.target.closest('#back')) { back(); $('#open').focus(); }
+    if (e.target.closest('#drop')) { [...chosen].filter((g) => g.gone).forEach((g) => chosen.delete(g)); rows(); $('#open').focus(); }
+  });
+  $('#form').onsubmit = async (e) => {
+    e.preventDefault(); const gone = [...chosen].find((g) => g.gone);
+    if (!chosen.size) { say('Choose at least one group.'); $('#open').focus(); return; }
+    if (gone) { $('#drop').focus(); ui.say(`${gone.name} stopped meeting in November. Take it off first.`); return; }
+    if (await busy($('#send'))) finish(`Invited ${many(chosen.size)}`, GROUPS.filter((g) => chosen.has(g)).map((g) => g.name));
+  };
+  rows();
+  const show = () => { ui.show(panel, $('#open')); $('#open').setAttribute('aria-expanded', true); };
+  if (ui.state === 'search') { show(); find.value = 'sunday'; rows(); }
+  else if (hf.preview) show();
+})();
+</script>
+</body>
+</html>

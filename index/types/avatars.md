@@ -203,7 +203,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 - Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
 - Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
 - menus/with-search-inside (not in the index yet)
-- bulk-actions/change-many-at-once (not in the index yet)
+- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
 
 ### 3. Avatar stack with list (`avatars/stack-that-opens`)
 
@@ -287,7 +287,7 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 - Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
 - Live presence avatars (`avatars/who-is-here-now`): Shows who has the page open right now; press an avatar to follow them. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/who-is-here-now.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/who-is-here-now.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
-- multi-selects/chips-in-the-field (not in the index yet)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
 
 ### 4. Profile hover card (`avatars/card-on-hover-or-press`)
 

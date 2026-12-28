@@ -374,7 +374,7 @@ It fills the screen. First the four topics as rows with the line “Only for you
 **Also consider**
 
 - Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- dialogs/floats-beside-the-work (not in the index yet)
+- Floating window (non-modal) (`dialogs/floats-beside-the-work`): A small window you can move and minimise while you keep using the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/floats-beside-the-work.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/floats-beside-the-work.jpg)
 - profile-security/look-by-eye (not in the index yet)
 
 ### 5. Set for all, changed here (`settings-pages/set-for-everyone-or-here`)

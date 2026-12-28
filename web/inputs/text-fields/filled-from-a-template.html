@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text fields: starts from a template</title>
+<title>Text field with templates</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -85,7 +85,7 @@ const BLANK = new RegExp(`\\[(${LABELS.join('|')})\\]`, 'g'); // brackets that s
 const HINT = 'Write it yourself or fill in a template.';
 
 const area = $('#note'), copy = $('.grow > div'), box = $('.grow'), below = $('#below'), msg = $('#note-msg');
-let fresh = null, refused = false; // fresh: the text as a template left it, so that another one may replace it
+let fresh = null, refused = false, used = false; // fresh: the text as a template left it, so that another one may replace it
 const blanks = () => [...area.value.matchAll(BLANK)].map((m) => ({ from: m.index, to: m.index + m[0].length, label: m[1] }));
 const current = () => (document.activeElement === area || below.contains(document.activeElement) ? blanks().find((b) => area.selectionStart >= b.from && area.selectionEnd <= b.to) : null);
 /** Through the browser's own typing, so that undo takes it back step by step. */
@@ -112,7 +112,7 @@ function foot() {
   $('#note-left').textContent = all.length ? `${all.length} blanks left. Tab goes to the next one.` : '';
   if (options) below.innerHTML = `<span>${b.label[0].toUpperCase()}${b.label.slice(1)}</span>${options.map((o) => `<button type="button" class="ui-btn ui-btn--sm" data-say="${o}">${o}</button>`).join('')}`;
   else if (all.length) below.innerHTML = `<span>${all.length} ${all.length === 1 ? 'blank' : 'blanks'} left</span><button type="button" class="ui-btn ui-btn--sm" data-next>Next blank<kbd class="ui-kbd">Tab</kbd></button>`;
-  else below.innerHTML = '';
+  else below.innerHTML = used && area.value.trim() ? `${ui.icon('check', 'sm')}<span>No blanks left</span>` : '';
   if (options) hf.announce(`${b.label}: ${options.join(', ')}. Arrow down to choose, or type your own.`);
 }
 function insert(text) {
@@ -121,7 +121,7 @@ function insert(text) {
   else { // among other words: only the middle part, as a paragraph of its own after the line the caret is in
     const end = v.indexOf('\n', to); from = to = end < 0 ? v.length : end; add = `\n\n${text.replace(/^Hello.*\n\n/, '').replace(SIGN, '')}`;
   }
-  write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
+  used = true; write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
   const first = blanks().find((b) => b.from >= from); if (first) go(first);
 }
 area.oninput = () => { $('#said').textContent = ''; paint(); };
@@ -151,11 +151,11 @@ $('#tpl').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui
 function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write something first, or pick a template.'); if (all.length) go(all[0]); else area.focus(); }
 $('form').onsubmit = (e) => {
   e.preventDefault(); if (blanks().length || !area.value.trim()) return refuse();
-  area.value = ''; fresh = null; say(); paint(); $('#said').innerHTML = `${ui.icon('check-circle')}<span>Sent to Odile Marsh.</span>`; hf.announce('Sent to Odile Marsh.');
+  area.value = ''; fresh = null; used = false; say(); paint(); $('#said').innerHTML = `${ui.icon('check-circle')}<span>Sent to Odile Marsh.</span>`; hf.announce('Sent to Odile Marsh.');
 };
 
 /* Demo states */
-say(); const state = new URLSearchParams(location.search).get('state') ?? 'inserted', routine = TEMPLATES[0][2];
+say(); const state = new URLSearchParams(location.search).get('state') ?? 'inserted', routine = TEMPLATES[0][2]; used = state !== 'empty';
 if (state === 'inserted') area.value = fresh = routine;
 if (state === 'missing-value') { area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch'); say(list(blanks())); }
 if (state === 'finished') area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch').replace('[next job]', 'spread compost').replace('[when]', 'in early spring');

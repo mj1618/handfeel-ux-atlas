@@ -513,7 +513,7 @@ The same. The button is 36 px high with a 44 px touch area, and both presses lan
 
 - Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
 - Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
-- bulk-actions/bar-over-the-list (not in the index yet)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 
 ## Pitfalls
 
@@ -542,7 +542,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- dialogs (not in the index yet)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - form-layouts (not in the index yet)
 - data-tables (not in the index yet)
 - record-pages (not in the index yet)
@@ -551,7 +551,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - menus (not in the index yet)
-- dialogs (not in the index yet)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - toasts (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)

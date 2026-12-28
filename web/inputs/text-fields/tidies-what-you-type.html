@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text fields: tidies what you type</title>
+<title>Auto-formatting text field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -114,6 +114,11 @@ function readVat(raw) {
   return { text: `GB ${chunk(d, [3, 4, 2])}`, as: 'UK VAT number, the check digits match' };
 }
 
+/* A message can move what is below it. So when a press ends the typing, the press lands first and the answer is shown right after. */
+let down = false, last = -1e9; addEventListener('pointerdown', () => { down = true; last = performance.now(); }, true);
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { down = false; last = performance.now(); }, true);
+const landed = (then) => { if (down) addEventListener('pointerup', () => setTimeout(then, 30), { once: true }); else if (performance.now() - last < 500) setTimeout(then, 30); else then(); };
+
 /* ---- One behaviour for all three ---- */
 const plain = (s) => s.normalize('NFKC').toUpperCase().replace(/[\s().\-–/]/g, '');
 function tidy(id, hint, read) {
@@ -124,8 +129,8 @@ function tidy(id, hint, read) {
   /* On leaving the box, or straight after pasting into an empty one */
   function leave(quiet) {
     const raw = el.value.trim(); if (!raw) { el.value = ''; line.replaceChildren(); if (!el.hasAttribute('aria-invalid')) say(); return false; }
-    if (raw === kept || (asTyped && raw === asTyped.text)) return true;
-    const r = read(raw);
+    if (raw === kept || (asTyped && raw === asTyped.text)) { line.style.visibility = ''; return true; }
+    const r = read(raw); line.style.visibility = '';
     if (r.error) { line.replaceChildren(); const was = msg.textContent; say(r.error); if (!quiet && was !== r.error) hf.announce(r.error); return false; }
     const before = asTyped && r.text === asTyped.text ? asTyped.raw : raw; // coming back and leaving again keeps the first text
     el.value = r.text; asTyped = { raw: before, text: r.text }; say();
@@ -139,10 +144,10 @@ function tidy(id, hint, read) {
     if (!quiet) hf.announce(`${r.text}. ${r.as ?? ''}`);
     return true;
   }
-  el.onblur = () => leave();
+  el.onblur = () => landed(() => { if (document.activeElement !== el) leave(); });
   el.onpaste = () => { if (!el.value || el.selectionEnd - el.selectionStart === el.value.length) setTimeout(() => leave()); };
-  // While typing nothing is moved. An error is only taken away, as soon as the text can be read.
-  el.oninput = () => { $('#said').textContent = ''; if (el.value.trim() !== kept) kept = null; if (!asTyped || el.value !== asTyped.text) line.replaceChildren(); if (el.hasAttribute('aria-invalid') && (!el.value.trim() || !read(el.value).error)) say(); };
+  // While typing nothing is moved, on the page either: what was said is hidden and keeps its place. An error is only taken away, as soon as the text can be read.
+  el.oninput = () => { $('#said').textContent = ''; if (el.value.trim() !== kept) kept = null; if (!asTyped || el.value !== asTyped.text) line.style.visibility = 'hidden'; if (el.hasAttribute('aria-invalid') && (!el.value.trim() || !read(el.value).error)) say(); };
   el.onchange = () => { if (document.activeElement !== el) leave(); }; // the browser filled it in
   say();
   return { el, leave, require(text) { if (!el.value.trim()) { say(text); return false; } return leave(true); }, set(v, go) { el.value = v; if (go) leave(true); } };

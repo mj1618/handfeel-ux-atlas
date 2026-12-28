@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch run: choose the job, then the orders that are ready</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .job { max-width: 1040px; margin-inline: auto; width: 100%; }
+  .run { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .run__top { display: flex; align-items: center; gap: var(--sp-3) var(--sp-4); flex-wrap: wrap; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line-press); }
+  .run__top > label:first-child { display: flex; align-items: center; gap: 12px; margin-right: auto; min-height: 32px; font-weight: var(--fw-strong); cursor: pointer; }
+  .pair { display: flex; align-items: center; gap: 8px; } .pair .ui-control { width: 160px; }
+  .grp { border-bottom: 1px solid var(--line); }
+  .grp__row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 110px 32px; gap: 12px; align-items: center; min-height: 52px; padding: 6px 10px 6px var(--sp-4); }
+  .grp__row .ui-num, .in .ui-num { text-align: right; }
+  .grp.is-off .ui-num, .grp.is-off .ui-two { color: var(--text-muted); }
+  .grp__open[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .in { list-style: none; margin: 0; padding: 0 0 8px; } .in label { display: grid; grid-template-columns: 20px minmax(0, 1fr) 110px 32px; gap: 12px; align-items: center; min-height: 36px; padding: 0 10px 0 48px; font-size: var(--fs-13); cursor: pointer; } .in label:hover { background: var(--wash-1); }
+  .not { padding: 12px var(--sp-4); } .not summary { cursor: pointer; color: var(--text-muted); min-height: 24px; } .not ul { margin: 8px 0 0; padding: 0; list-style: none; } .not li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); } .not li > span:last-child { color: var(--text-muted); text-align: right; }
+  .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: var(--sp-4); padding: 12px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .go p { margin: 0; flex: 1; } .go b { font-weight: var(--fw-strong); }
+  .res { padding: var(--sp-6) var(--sp-6) var(--sp-4); } .res h2 { margin: 0; display: flex; gap: 10px; align-items: center; } .res h2 .ui-icon { color: var(--good); }
+  .res ul { list-style: none; margin: var(--sp-4) 0; padding: 0; border-top: 1px solid var(--line); } .res li { display: flex; gap: 16px; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .ui-toasts { bottom: 84px; }
+  #last { margin: 0; }
+  @media (max-width: 672px) {
+    .run { margin-inline: -16px; border-inline: 0; border-radius: 0; } .run__top > * { flex: 1 1 100%; } .pair > label { flex: 1; } .pair .ui-control, .pair .ui-select { width: 180px; }
+    .grp__row { grid-template-columns: 20px minmax(0, 1fr) auto 44px; padding-right: 4px; min-height: 60px; } .grp__out { display: none; } .in label { grid-template-columns: 20px minmax(0, 1fr) auto; padding-right: 60px; min-height: 48px; }
+    .go { flex-wrap: wrap; padding: 10px 16px; border-radius: 0; } .go p { flex: 1 1 100%; } .go .ui-btn { flex: 1; } main.ui-page { padding-bottom: 0; } .not summary { min-height: 44px; line-height: 44px; }
+    .res { padding: 20px 16px; } .ui-toasts { bottom: 124px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page job">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Batch jobs</h1></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Which job" id="jobs">
+    <button class="ui-fig" role="tab" data-value="invoice"><b id="f-invoice"></b><span>To invoice</span></button>
+    <button class="ui-fig" role="tab" data-value="pack"><b id="f-pack"></b><span>To pack</span></button>
+    <button class="ui-fig" role="tab" data-value="remind"><b id="f-remind"></b><span>Overdue</span></button>
+  </div>
+  <div id="panel" role="tabpanel" aria-label="Orders for this job" tabindex="-1" style="outline: 0"></div>
+  <p class="ui-small ui-muted" id="last"></p>
+</main>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+const day = (t) => dayText(t.date), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// A job knows which orders it is about, which of those are not ready and why, how they are grouped, and what comes out.
+const JOBS = {
+  invoice: { about: (t) => t.state === 'Shipped', block: (t) => t.hold, group: (t) => t.customer, which: 'shipped and not invoiced', last: 'Last run on Monday 14 December by Jack: 31 orders, 8 invoices.',
+    out: (g, n) => (per === 'order' ? many(n, 'invoice') : '1 invoice'), units: (gs) => many(per === 'order' ? gs.reduce((a, [, l]) => a + l.length, 0) : gs.length, 'invoice'), verb: (u) => `Create ${u}`, done: (u) => `${u} made as draft${u.startsWith('1 ') ? '' : 's'}`, money: true, state: 'Invoiced', none: ['Nothing to invoice', 'Orders turn up here the moment they are shipped.'] },
+  pack: { about: (t) => t.state === 'To pack' && t.ship <= ui.date.addDays(TODAY, 3), block: (t) => (t.who ? null : 'Nobody assigned'), group: (t) => t.who, which: 'to ship by Thursday', last: 'Last run on Thursday 24 December by you: 22 orders.',
+    out: () => '', units: (gs) => orders(gs.reduce((a, [, l]) => a + l.length, 0)), verb: (u) => `Mark ${u} as packed`, done: (u) => `${u} marked as packed`, state: 'Packed', none: ['Everything for this week is packed', 'The next orders turn up here tomorrow.'] },
+  remind: { about: (t) => t.state === 'Invoiced' && t.day <= -24 && !t.sent, block: (t) => (t.email ? null : 'No email address'), group: (t) => t.customer, which: 'with an overdue invoice', last: 'Last run on Monday 21 December by Jack: 5 emails.', fixed: 'Emails cannot be called back',
+    out: () => '1 email', units: (gs) => many(gs.length, 'reminder'), verb: (u) => `Send ${u}`, done: (u) => `${u} sent`, money: true, sent: true, none: ['Nobody needs a reminder', 'Customers turn up here the day after an invoice is due.'] },
+};
+let job = 'invoice', per = 'customer', off = new Set(), open = new Set(), result = null, no = 2258, dated = ui.date.iso(TODAY);
+const ready = (j = job) => ORDERS.filter((t) => JOBS[j].about(t) && !JOBS[j].block(t)), blocked = () => ORDERS.filter((t) => JOBS[job].about(t) && JOBS[job].block(t));
+const groups = (l) => { const m = new Map(); l.forEach((t) => { const k = JOBS[job].group(t); m.set(k, [...(m.get(k) ?? []), t]); }); return [...m].sort(([a], [b]) => (a.localeCompare(b))); };
+const sum = (l) => l.reduce((a, t) => a + t.total, 0), slug = (s) => s.replace(/\W+/g, '-');
+function counts() { for (const j in JOBS) by(`f-${j}`).textContent = ready(j).length; }
+function draw() {
+  counts(); const J = JOBS[job], all = ready(), on = all.filter((t) => !off.has(t.id)), gs = groups(on), not = blocked(), p = by('panel'); by('last').textContent = result ? '' : J.last;
+  if (result) { p.innerHTML = result; return ui.enhance(p); }
+  const left = not.length ? `<details class="not"><summary>${orders(not.length)} ${not.length === 1 ? 'is' : 'are'} not in this list</summary><ul>${not.map((t) => `<li><span>${esc(t.customer)}, #${t.id}, ${day(t)}</span><span>${J.block(t)}</span></li>`).join('')}</ul></details>` : '';
+  if (!all.length) { p.innerHTML = `<div class="run"><div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">${J.none[0]}</h2><p>${J.none[1]}</p></div>${left}</div>`; return ui.enhance(p); }
+  p.innerHTML = `<div class="run"><div class="run__top"><label><input class="ui-check" type="checkbox" data-all><span id="alltext"></span></label>${job === 'invoice' ? `
+      <span class="pair"><label for="per">One invoice per</label><span class="ui-select ui-select--sm"><select id="per"><option value="customer">customer</option><option value="order"${per === 'order' ? ' selected' : ''}>order</option></select></span></span>
+      <span class="pair"><label for="dated">Dated</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="dated" data-value="${dated}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></span>` : ''}</div>
+    ${groups(all).map(([k, l]) => `<div class="grp" data-g="${slug(k)}"><div class="grp__row"><input class="ui-check" type="checkbox" data-group="${slug(k)}" aria-label="All orders of ${esc(k)}">
+      <span class="ui-two"><span title="${esc(k)}">${esc(k)}</span><small>${orders(l.length)}: ${[...new Set(l.map((t) => `${t.date.getDate()} ${ui.date.MONTHS[t.date.getMonth()].slice(0, 3)}`))].reverse().join(', ')}</small></span>
+      <span class="ui-small ui-muted grp__out"></span><span class="ui-num" data-sum></span><button class="ui-btn ui-btn--ghost ui-btn--icon grp__open" data-open="${slug(k)}" aria-expanded="${open.has(slug(k))}" aria-label="See the orders of ${esc(k)}">${ui.icon('chevron-down', 'sm')}</button></div>
+      <ul class="in"${open.has(slug(k)) ? '' : ' hidden'}>${l.map((t) => `<li><label><input class="ui-check" type="checkbox" data-t="${t.id}"><span>#${t.id}, ${job === 'pack' ? `${esc(t.customer)}, ` : ''}${day(t)}, ${pieces(t)}</span><span class="ui-num">${J.money ? ui.money(t.total) : ''}</span></label></li>`).join('')}</ul></div>`).join('')}
+    ${left}<div class="go"><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"><span></span></button></div></div>`;
+  ui.enhance(p); ticks();
+}
+function ticks() {
+  const J = JOBS[job], all = ready(), on = all.filter((t) => !off.has(t.id)), gs = groups(on), units = J.units(gs);
+  document.querySelectorAll('[data-t]').forEach((c) => { c.checked = !off.has(+c.dataset.t); });
+  groups(all).forEach(([k, l]) => { const g = document.querySelector(`[data-g="${slug(k)}"]`), y = l.filter((t) => !off.has(t.id)), c = g.querySelector('[data-group]'); c.checked = y.length === l.length; c.indeterminate = y.length > 0 && y.length < l.length; g.classList.toggle('is-off', !y.length);
+    g.querySelector('.grp__out').textContent = !y.length ? 'Not this time' : y.length < l.length ? `${y.length} of ${l.length}${J.out(k, y.length) ? `, ${J.out(k, y.length)}` : ''}` : J.out(k, y.length); g.querySelector('[data-sum]').textContent = J.money ? ui.money(sum(y)) : ''; });
+  const a = document.querySelector('[data-all]'); a.checked = on.length === all.length; a.indeterminate = on.length > 0 && on.length < all.length; by('alltext').textContent = `${on.length === all.length ? (all.length > 1 ? 'All ' : '') : `${on.length} of `}${orders(all.length)} ${J.which}`;
+  by('sum').innerHTML = on.length ? `<b>${orders(on.length)}</b>${J.money ? `, <b class="ui-num">${ui.money(sum(on))}</b>` : ''}${J.fixed ? `<br><span class="ui-small ui-muted">${J.fixed}</span>` : ''}` : 'Tick at least one order';
+  by('go').disabled = !on.length; by('go').querySelector('span').textContent = on.length ? J.verb(units) : J.verb('').trim();
+}
+async function go(wait = 700) {
+  const J = JOBS[job], on = ready().filter((t) => !off.has(t.id)), gs = groups(on), units = J.units(gs), was = on.map((t) => [t, t.state, t.sent]), from = job, start = no; if (!on.length) return;
+  if (wait) { if (by('go').getAttribute('aria-busy')) return; by('go').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, wait)); }
+  on.forEach((t) => { if (J.sent) t.sent = true; else t.state = J.state; });
+  const lines = job === 'invoice' ? (per === 'order' ? on.map((t) => [t.customer, [t]]) : gs) : gs;
+  const next = Object.keys(JOBS).find((j) => j !== job && ready(j).length), all = ready();
+  result = `<div class="run res"><h2 class="ui-title" id="rt" tabindex="-1" style="outline: 0">${ui.icon('check-circle')}${J.done(units)}</h2>
+    <ul>${lines.map(([k, l]) => `<li><span class="ui-two"><span>${esc(k)}</span><small>${job === 'invoice' ? `INV-${no++}, ${orders(l.length)}` : orders(l.length)}</small></span><span class="ui-num">${J.money ? ui.money(sum(l)) : ''}</span></li>`).join('')}</ul>
+    <div class="ui-row ui-row--wrap">${from === 'invoice' ? '<button class="ui-btn ui-btn--primary" id="look">Check and send the drafts</button>' : ''}${all.length ? `<button class="ui-btn" data-again>Back to the ${all.length} left</button>` : next ? `<button class="ui-btn" data-next="${next}">${{ invoice: 'Invoice', pack: 'Pack', remind: 'Send reminders for' }[next]} ${orders(ready(next).length)} next</button>` : ''}${J.sent ? '' : '<button class="ui-btn ui-btn--ghost" id="undo">Undo this run</button>'}</div></div>`;
+  draw(); by('rt').focus({ focusVisible: false }); scrollTo(0, 0); ui.say(J.done(units));
+  by('undo')?.addEventListener('click', () => { was.forEach(([t, s, x]) => { t.state = s; t.sent = x; }); no = start; result = null; job = from; draw(); by('go').focus({ focusVisible: false }); ui.toast(`Undone. ${orders(on.length)} are back in the list.`); });
+  by('look')?.addEventListener('click', () => ui.toast('The drafts are open in Invoices'));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  by('jobs').addEventListener('ui:change', (e) => { if (e.detail.value === job && !result) return; job = e.detail.value; off = new Set(); open = new Set(); result = null; draw(); });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('[data-ui-date]') && e.detail.value) dated = e.detail.value; });
+  document.addEventListener('change', (e) => {
+    const d = e.target.dataset, flip = (l) => { const on = l.some((t) => off.has(t.id)); l.forEach((t) => (on ? off.delete(t.id) : off.add(t.id))); };
+    if (e.target.id === 'per') per = e.target.value; else if ('all' in d) flip(ready()); else if (d.group) flip(groups(ready()).find(([k]) => slug(k) === d.group)[1]); else if (d.t) (e.target.checked ? off.delete(+d.t) : off.add(+d.t)); else return;
+    ticks();
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open) { const k = b.dataset.open, on = !open.has(k); on ? open.add(k) : open.delete(k); b.setAttribute('aria-expanded', on); b.closest('.grp').querySelector('.in').hidden = !on; }
+    else if (b.id === 'go') go(); else if ('again' in b.dataset) { result = null; off = new Set(); draw(); by('panel').focus({ focusVisible: false }); }
+    else if (b.dataset.next) document.querySelector(`#jobs [data-value="${b.dataset.next}"]`).click();
+  });
+  if (ui.state === 'some-out') { const g = groups(ready()); g[0][1].forEach((t) => off.add(t.id)); const two = g.slice(1).find(([, l]) => l.length > 2); off.add(two[1][0].id); open.add(slug(two[0])); }
+  if (ui.state === 'nothing-ready') ready().forEach((t) => { t.state = 'Invoiced'; t.sent = true; });
+  draw(); if (ui.state === 'result') go(0);
+});
+</script>
+</body>
+</html>

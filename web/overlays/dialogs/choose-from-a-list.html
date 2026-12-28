@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Picker dialog</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  /* The window keeps its height, so the list never jumps while you type */
+  #pick { width: min(560px, calc(100vw - 32px)); overflow: hidden; }
+  #pick[open] { display: flex; flex-direction: column; height: min(640px, calc(100dvh - 48px)); }
+  #pick:focus { outline: 0; }
+  .find { flex: none; padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); }
+  #list { flex: 1; min-height: 0; padding: 0 0 8px; }
+  #list .ui-listbox__label { position: sticky; top: 0; padding: 10px var(--sp-6) 6px; background: var(--surface-float); font-size: var(--fs-13); }
+  .ui-option { gap: 12px; min-height: 52px; padding: 6px var(--sp-6); border-radius: 0; scroll-margin-block: 40px 8px; }
+  .ui-option[aria-disabled="true"] .ui-avatar { opacity: .55; }
+  .ui-option[aria-disabled="true"] .box { visibility: hidden; }
+  .ui-option.is-active { box-shadow: inset 2px 0 var(--accent); }
+  .box { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--line-field); border-radius: min(var(--r-sm), 5px); background: var(--surface); color: var(--on-primary); }
+  .box > .ui-icon { width: 12px; height: 12px; stroke-width: 3; opacity: 0; }
+  .ui-option:hover .box { border-color: var(--text-muted); }
+  [aria-selected="true"] > .box { border-color: var(--primary); background: var(--primary); }
+  [aria-selected="true"] > .box > .ui-icon { opacity: 1; }
+  .bones { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px var(--sp-6); }
+  .bones > span:last-child { display: grid; gap: 8px; flex: 1; }
+  #none { flex: 1; align-content: center; }
+  #count { flex: 1; display: flex; align-items: center; gap: 0 6px; min-width: 0; font-variant-numeric: tabular-nums; }
+  #count.is-over { color: var(--warn); }
+  @media (max-width: 640px) {
+    #pick { width: 100vw; } #pick[open] { height: 100dvh; }
+    .find, #list .ui-listbox__label, .ui-option, .bones { padding-inline: var(--sp-4); }
+    .ui-dialog__head { padding-left: var(--sp-4); }
+    .ui-option { min-height: 60px; } .box { width: 20px; height: 20px; } .box > .ui-icon { width: 15px; height: 15px; }
+    #pick .ui-dialog__foot { flex-wrap: wrap; padding: var(--sp-2) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
+    #count { flex: 1 0 100%; min-height: 36px; } #count .ui-btn { margin-left: auto; align-self: start; } #cancel { display: none; } #add { flex: 1; --_h: var(--h-xl); }
+  }
+</style>
+</head>
+<body>
+<main class="back">
+  <header><h1>People in Website redesign <span class="ui-muted ui-num" id="taken" style="font-weight:400"></span></h1><button class="ui-btn" type="button" id="open"><i data-ui-icon="user-plus"></i>Add people</button>
+</header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Office</th></tr></thead><tbody id="team"></tbody></table></div>
+  <button class="ui-btn ui-btn--link" type="button" id="more" style="margin-top:8px"></button>
+</main>
+
+<dialog class="ui-dialog ui-dialog--full" id="pick" tabindex="-1">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add people to Website redesign</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="text" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" aria-label="Search people" placeholder="Name, role or office" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="clear" aria-label="Clear the search" hidden><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="ui-listbox" id="list" role="listbox" aria-multiselectable="true" aria-label="People"></div>
+  <div class="ui-empty" id="none" hidden></div>
+  <div class="ui-dialog__foot"><div id="count" role="status"></div><button class="ui-btn" type="button" id="cancel" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="add"><span>Add people</span></button></div>
+</dialog>
+
+<script>
+  // The people at the company: name, role, office, and 1 = already in the project, 2 = worked with you recently
+  const PEOPLE = `Abel Marchetti,Designer,Sydney,1|Adaeze Okonjo,Copywriter,Remote,1|Agnes Lindqvist,Account manager,Remote,0|Amara Whitlock,Project manager,Perth,2|Anna Kowal,Developer,Hobart,1|Anna Kowalczyk,Developer,Sydney,2|Arjun Pillai,Tester,Remote,1|Beatriz Fontes,Designer,Remote,1|Bram de Wilde,Copywriter,Perth,0|Callum Orr,Account manager,Hobart,1|Celeste Aubin,Project manager,Sydney,0|Chidi Nwosu,Developer,Remote,1|Clara Voss,Developer,Remote,2|Dai Prosser,Tester,Perth,1|Delphine Roy,Designer,Hobart,0|Dimitri Kalas,Copywriter,Sydney,1|Edith Marlow,Account manager,Remote,0|Elif Aydin,Project manager,Remote,1|Emeka Balogun,Developer,Perth,1|Erin Tallis,Developer,Hobart,0|Farah Siddiqui,Tester,Sydney,1|Felix Baumann,Designer,Remote,2|Freya Halloran,Copywriter,Remote,1|Gareth Pell,Account manager,Perth,0|Giulia Serra,Project manager,Hobart,1|Hana Morimoto,Developer,Sydney,1|Hugo Lestrange,Developer,Remote,0|Ines Caldeira,Tester,Remote,0|Isla Drummond,Designer,Perth,1|Jae-won Seo,Copywriter,Hobart,0|Jonas Eklund,Account manager,Sydney,1|Josephine Achterberg,Project manager,Remote,0|Kaito Arakawa,Developer,Remote,1|Kirsten Boyle,Developer,Perth,0|Lachlan Moss,Tester,Hobart,0|Leila Farrokh,Designer,Sydney,1|Lorcan Dunne,Copywriter,Remote,0|Luz Maldonado,Account manager,Remote,1|Maeve Corrigan,Project manager,Perth,0|Malik Traore,Developer,Hobart,1|Marguerite Oyelaran-Featherstone,Developer,Sydney,0|Mateus Prado,Tester,Remote,0|Mina Rahimi,Designer,Remote,1|Niamh Tully,Copywriter,Perth,0|Nikhil Verma,Account manager,Hobart,1|Oksana Bilyk,Project manager,Sydney,0|Oscar Penhale,Developer,Remote,0|Pilar Quintana,Developer,Remote,1|Priya Raman,Tester,Perth,1|Quentin Hale,Designer,Hobart,0|Rasmus Thorne,Copywriter,Sydney,0|Rosa Benedetti,Account manager,Remote,0|Sam Reid,Project manager,Remote,1|Sam Reid,Developer,Perth,0|Sione Tavita,Developer,Hobart,1|Sofia Lindgren,Tester,Sydney,0|Tamsin Yeo,Designer,Remote,0|Thabo Molefe,Copywriter,Remote,1|Ursula Brandt,Account manager,Perth,0|Viktor Sokol,Project manager,Hobart,0|Wren Abernathy,Developer,Sydney,0|Yusuf Demir,Developer,Remote,0`
+    .split('|').map((l, i) => { const [name, role, office, k] = l.split(','); return { id: i, name, role, office, inside: k === '1', recent: k === '2' }; });
+  const initials = (n) => n.split(' ').map((w) => w[0]).filter((c) => /[A-Z]/.test(c)).slice(0, 2).join('') || n[0].toUpperCase();
+  const face = (m, size = '') => `<span class="ui-avatar ${size} ui-avatar--${(m.id % 6) + 1}" aria-hidden="true">${initials(m.name)}</span>`;
+  // The people table on the page
+  let showAll = false, news = [];
+  const team = PEOPLE.filter((m) => m.inside);
+  function drawTeam() {
+    const n = showAll ? team.length : Math.max(9, news.length + 4), $m = document.getElementById('more');
+    document.getElementById('team').innerHTML = team.slice(0, n).map((m) => `<tr data-id="${m.id}" class="${news.includes(m.id) ? 'is-new' : ''}"><td data-m="title"><span class="ui-person">${face(m, 'ui-avatar--sm')}${typeof NAME === 'function' ? NAME(m) : `<span>${ui.escape(m.name)}</span>`}</span></td><td data-m="meta">${m.guest ? 'Guest, invited' : m.role}</td><td data-m="end">${m.office ?? ''}</td></tr>`).join('');
+    $m.hidden = team.length <= n; $m.textContent = `Show all ${team.length}`; document.getElementById('taken').textContent = team.length;
+  }
+  document.getElementById('more').onclick = () => { showAll = true; drawTeam(); };
+
+  /* ---- the window ---- */
+  const $ = (id) => document.getElementById(id), dlg = $('pick'), q = $('q'), list = $('list');
+  const LIMIT = 40, picked = new Set();
+  let only = false, ready = !['loading', 'failed'].includes(ui.state), anchor = null;
+  const isIn = (id) => team.some((m) => m.id === id);
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  function option(m) {
+    const there = isIn(m.id), text = q.value.trim(), about = m.guest ? 'Guest, gets an invitation by email' : `${m.role}, ${m.office}`;
+    return `<div class="ui-option" role="option" id="m${m.id}" data-id="${m.id}" aria-selected="${picked.has(m.id)}" ${there ? 'aria-disabled="true"' : ''}><span class="box" aria-hidden="true">${ui.icon('check')}</span>${face(m)}<span class="ui-two"><span>${ui.mark(m.name, text)}</span><small>${ui.mark(about, text)}</small></span>${there ? '<span class="ui-option__end">Already added</span>' : ''}</div>`;
+  }
+  /** People you worked with recently come first, because they are the likeliest. Everyone else follows by first name. */
+  function draw() {
+    if (!ready) return waiting();
+    const text = q.value.trim(), hit = PEOPLE.filter((m) => (!only || picked.has(m.id)) && ui.matches(`${m.name} ${m.role} ${m.office}`, text));
+    const guests = hit.filter((m) => m.guest), ran = hit.filter((m) => m.recent && !isIn(m.id)), rest = hit.filter((m) => !m.guest && !ran.includes(m));
+    list.innerHTML = (only ? [['Chosen', hit]] : [['Guests', guests], ['Worked with you recently', ran], [ran.length ? 'Everyone else' : 'People', rest]]).filter(([, l]) => l.length)
+      .map(([name, l], i) => `<div role="group" aria-labelledby="g${i}"><div class="ui-listbox__label" id="g${i}">${name} <span class="ui-num">${l.length}</span></div>${l.map(option).join('')}</div>`).join('');
+    list.hidden = !hit.length; $('none').hidden = !!hit.length; $('clear').hidden = !text;
+    if (!hit.length) $('none').innerHTML = only ? '<h3>Nobody chosen yet</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" data-do="all">Show everyone</button></div>'
+      : `<h3>Nobody found for “${ui.escape(text)}”</h3>${/^\S+@\S+\.\S+$/.test(text) ? `<p>They are not in your company. You can invite them to this project only.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-do="guest">${ui.icon('mail')}Invite as a guest</button></div>` : '<p>Check the spelling, or type an email address to invite a guest.</p>'}`;
+    nav.refresh(); if (matchMedia('(pointer: coarse)').matches && !text) nav.set(null);
+    if (text) ui.say(hit.length ? `${plural(hit.length, 'person', 'people')} found` : 'Nobody found');
+  }
+  function waiting() {
+    const failed = ui.state === 'failed'; list.hidden = failed; $('none').hidden = !failed; $('clear').hidden = true;
+    list.innerHTML = Array.from({ length: 8 }, (_, i) => `<div class="bones" aria-hidden="true"><span class="ui-skel ui-skel--circle"></span><span><span class="ui-skel" style="width:${[34, 46, 28, 40][i % 4]}%"></span><span class="ui-skel" style="width:${[52, 44, 58][i % 3]}%"></span></span></div>`).join('');
+    list.setAttribute('aria-busy', !failed);
+    if (failed) $('none').innerHTML = `${ui.icon('offline')}<h3>The list did not load</h3><p>We could not reach the server.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-do="retry">Try again</button></div>`;
+  }
+  function count(hint) {
+    const n = picked.size, left = LIMIT - team.length, over = n - left, c = $('count');
+    c.classList.toggle('is-over', over > 0 || !!hint);
+    c.innerHTML = hint ?? (!n ? `<span class="ui-muted">${plural(left, 'seat')} left</span>` : `<span>${over > 0 ? `${n} chosen, but only ${plural(left, 'seat')} left. Take ${over} off.` : `<b class="ui-strong">${n} chosen</b>, ${plural(left - n, 'seat')} left`}</span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-do="only" aria-pressed="${only}">${only ? 'Show all' : 'Show them'}</button>`);
+    $('add').firstElementChild.textContent = n ? `Add ${plural(n, 'person', 'people')}` : 'Add people';
+    $('add').setAttribute('aria-disabled', !n || over > 0);
+  }
+  const mark = (id, on) => { if (on) picked.add(id); else picked.delete(id); $(`m${id}`)?.setAttribute('aria-selected', on); };
+  function pick(o, e) {
+    const id = +o.dataset.id, on = !picked.has(id), all = nav.all(), from = all.findIndex((x) => x.id === `m${anchor}`);
+    if (e.shiftKey && from >= 0) { const at = all.indexOf(o); all.slice(Math.min(from, at), Math.max(from, at) + 1).forEach((x) => mark(+x.dataset.id, true)); } else mark(id, on);
+    anchor = id; count(); ui.say(`${PEOPLE[id].name} ${on ? 'chosen' : 'not chosen'}`);
+    if (e.type === 'keydown' && q.value) q.select(); // the next name replaces this one
+  }
+  const nav = ui.listbox(q, list, { pick });
+  q.addEventListener('input', () => { only = false; draw(); count(); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && q.value) { e.preventDefault(); e.stopPropagation(); q.value = ''; draw(); }
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.stopPropagation(); $('add').click(); }
+  }, true);
+  $('clear').onclick = () => { q.value = ''; draw(); q.focus(); };
+  dlg.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-do]')?.dataset.do;
+    if (act === 'only') { only = !only; q.value = ''; draw(); count(); dlg.querySelector('[data-do="only"]')?.focus(); }
+    if (act === 'all') { only = false; draw(); count(); q.focus(); }
+    if (act === 'retry') { ui.state = 'loading'; waiting(); setTimeout(() => { ready = true; list.removeAttribute('aria-busy'); draw(); q.focus(); }, 900); }
+    if (act === 'guest') { const m = { id: PEOPLE.length, name: q.value.trim(), role: 'Guest', office: '', guest: true }; PEOPLE.push(m); picked.add(m.id); q.value = ''; draw(); count(); ui.say(`${m.name} chosen as a guest`); q.focus(); }
+  });
+
+  $('add').onclick = () => {
+    if (!picked.size) { count('<span>Tick at least one person first.</span>'); return q.focus(); }
+    if (picked.size > LIMIT - team.length) { ui.say($('count').textContent); return; }
+    $('add').setAttribute('aria-busy', true); list.inert = q.disabled = true;
+    setTimeout(() => {
+      $('add').removeAttribute('aria-busy'); list.inert = q.disabled = false;
+      news = [...picked]; team.unshift(...news.map((id) => PEOPLE[id]));
+      const n = news.length; picked.clear(); only = false; ui.close(dlg); drawTeam();
+      ui.toast(`${plural(n, 'person', 'people')} added to Website redesign.`, { action: 'Undo', onAction: () => { team.splice(0, n).forEach((m) => picked.add(m.id)); news = []; drawTeam(); $('open').focus(); } });
+    }, 700);
+  };
+  // Ticks survive closing: coming back finds them as they were, so nobody has to be asked "are you sure?"
+  function openIt(by) {
+    q.value = ''; only = false; ui.open(dlg, by); draw(); count();
+    (matchMedia('(pointer: coarse)').matches ? dlg : q).focus({ focusVisible: false }); // on a phone the keyboard would hide the list
+  }
+  $('open').onclick = (e) => openIt(e.currentTarget);
+
+  drawTeam();
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state, some = [3, 12, 21];
+    if (s === 'several' || hf.preview) some.forEach((id) => picked.add(id));
+    if (s === 'full') PEOPLE.filter((m) => !m.inside).slice(0, 14).forEach((m) => picked.add(m.id));
+    openIt($('open'));
+    if (s === 'searching') { q.value = 'anna'; draw(); }
+    if (s === 'none') { q.value = 'zed@harrow.example'; draw(); }
+    if (s === 'loading') setTimeout(() => { ready = true; list.removeAttribute('aria-busy'); draw(); }, 6000);
+  });
+</script>
+</body>
+</html>

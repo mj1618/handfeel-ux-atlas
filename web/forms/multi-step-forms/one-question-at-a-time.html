@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a business account: one question per page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .bar__brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
+  .col { width: min(var(--col, 640px), 100%); margin-inline: auto; padding: var(--sp-10) var(--sp-4) var(--sp-16); }
+  .col h1, .over h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .lead { margin: var(--sp-1) 0 0; color: var(--text-muted); max-width: 60ch; text-wrap: pretty; }
+  .qs { display: grid; gap: var(--sp-6); max-width: 520px; }
+  .qs .ui-label { justify-content: start; }
+  .qs [role="radiogroup"] .ui-choices, .qs [role="group"] .ui-choices { margin-top: 2px; }
+  .ui-choices--list > .ui-choice { min-height: 44px; }
+  .ui-choices--list > .ui-choice:first-child { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .ui-choices--list > .ui-choice:last-child { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
+  .linkbtn { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; min-height: 24px; }
+  .linkbtn:hover { text-decoration-color: currentColor; }
+  .over { display: grid; gap: var(--sp-6); }
+  .over__say { display: flex; gap: 10px; align-items: flex-start; } .over__say > .ui-icon { margin-top: 6px; } .over__say > .ui-icon.is-good { color: var(--good); }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) {
+    html { scroll-padding: 16px 0 96px; }
+    .bar { padding: 0 var(--sp-2) 0 var(--sp-4); } .bar__more, .bar__saved { display: none; }
+    .col { padding-top: var(--sp-6); padding-bottom: var(--sp-10); }
+    .linkbtn { min-height: 44px; }
+    .qs .ui-choices:not(.ui-choices--list) > .ui-choice { min-height: 28px; align-items: center; }
+  }
+  /* ---------- This option ---------- */
+  main { display: flex; flex-direction: column; min-height: calc(100dvh - 56px); }
+  .col { --col: 592px; flex: 1; display: flex; flex-direction: column; }
+  .rail { height: 4px; border-radius: 0; } .rail::-webkit-progress-value { transition: inline-size var(--dur-3) var(--ease-out); }
+  .top { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; margin-bottom: var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); }
+  .top > span { white-space: nowrap; } .top .ui-btn { color: var(--text); } .top > :first-child.ui-btn { margin-left: -10px; } .top > .ui-btn:last-child:not(:first-child) { margin-left: auto; margin-right: -10px; }
+  .added { margin: 0 0 var(--sp-3); display: flex; gap: 8px; font-size: var(--fs-13); line-height: 20px; } .added .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  #form h1 { font-weight: var(--fw-strong); }
+  #form .lead { margin-bottom: var(--sp-6); }
+  #form .ui-field { gap: var(--sp-2); }
+  #form .ui-choices--list > .ui-choice { padding: 13px 14px; font-size: 16px; line-height: 24px; align-items: flex-start; } #form .ui-choice > :is(.ui-check, .ui-radio) { margin-top: 4px; }
+  #form .ui-choice > span { flex: 1; } #form .ui-choice > .ui-kbd { flex: none; margin-top: 2px; }
+  .foot { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+  .rows { margin: var(--sp-4) 0 0; } .rows .ui-btn { margin: -4px -8px -4px 0; }
+  .rows dt, .rows dd { align-self: center; overflow-wrap: anywhere; }
+  .rows > div { grid-template-columns: 160px minmax(0, 1fr) auto; }
+  #sofar > div { grid-template-columns: 128px minmax(0, 1fr) auto; }
+  .stop__ways { display: grid; gap: var(--sp-3); justify-items: start; margin-top: var(--sp-6); }
+  @media (max-width: 640px) {
+    .col { width: 100%; padding-top: var(--sp-3); padding-bottom: 0; } .top { margin-bottom: var(--sp-5); min-height: 44px; }
+    #form { flex: 1; display: flex; flex-direction: column; } #form .ui-field { padding-bottom: var(--sp-8); }
+    #form .ui-choice > .ui-kbd, .foot .ui-muted { display: none; } #form .ui-choice > :is(.ui-check, .ui-radio) { margin-top: 2px; }
+    .foot { position: sticky; bottom: 0; margin: auto calc(-1 * var(--sp-4)) 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { flex: 1; }
+    .rows > div, #sofar > div { grid-template-columns: minmax(0, 1fr) auto; } .rows dt { grid-column: 1; } .rows dd { grid-column: 1; } .rows > div > :last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0 -8px 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="bar__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northfield<span class="bar__more"> Business Accounts</span></span></span><div class="bar__end"><button class="ui-btn ui-btn--ghost" type="button" id="leave">Save and leave</button></div></header>
+<progress class="ui-progress rail" id="rail" max="100" value="0" aria-label="How far you are"></progress>
+<main><div class="col" id="col"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="answers"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Your answers so far</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows rows" style="margin-top:0" id="sofar"></dl></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- The application itself: the same questions and answers in every option of this type ---------- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const esc = ui.escape, ICON = (n, sm = 'sm') => ui.icon(n, sm);
+  const KEPT = 'Mon 25 January 2027';
+  const Q = {
+    name: { label: 'Full name', auto: 'name', none: 'Enter your full name', ask: 'What is your full name?', why: 'As it is on your passport or driver licence.' },
+    email: { label: 'Email', type: 'email', auto: 'email', none: 'Enter your email address', ask: 'What is your email address?', why: 'We send your call time and a copy of your answers here.' },
+    phone: { label: 'Phone', type: 'tel', auto: 'tel', none: 'Enter your phone number', ask: 'What is your phone number?', why: 'Only for the ID check, if the video call drops out.', help: 'Only for the ID check, if the video call drops out.' },
+    company: { label: 'Business name', auto: 'organization', none: 'Enter the name of the business', ask: 'What is the business called?', why: 'It is printed on your cards and statements.' },
+    place: { label: 'Where is it registered?', row: 'Registered in', opts: [['au', 'Australia'], ['nz', 'New Zealand'], ['other', 'Another country']], none: 'Choose the country', ask: 'Where is your business registered?', why: 'We can open accounts in Australia and New Zealand.' },
+    others: { label: 'Does anyone else own 25% or more?', row: 'Other owner', opts: [['no', 'No, only me'], ['yes', 'Yes']], none: 'Choose yes or no', ask: 'Does anyone else own 25% or more of it?', why: 'By law we have to know everybody who owns a large part.' },
+    oname: { label: 'Other owner’s full name', row: 'Owner’s name', none: 'Enter the other owner’s full name', ask: 'What is the other owner’s full name?', why: 'As it is on their passport or driver licence.' },
+    omail: { label: 'Other owner’s email', row: 'Owner’s email', type: 'email', none: 'Enter the other owner’s email address', ask: 'What is the other owner’s email?', why: 'We write to them once, to confirm who they are.', help: 'We write to them once, to confirm who they are.' },
+    volume: { label: 'How much will come in each month?', row: 'Monthly turnover', opts: [['low', 'Up to $10,000'], ['mid', '$10,000 to $50,000'], ['high', 'More than $50,000']], none: 'Choose an amount', why: 'A guess is fine. It decides which plans fit you.' },
+    abroad: { label: 'Will you send money abroad?', row: 'Money abroad', opts: [['no', 'No'], ['yes', 'Yes'], ['unsure', 'I am not sure yet']], none: 'Choose yes, no or not sure', why: 'You can switch this on later as well.' },
+    team: { label: 'Who else needs access?', row: 'Access', many: true, opts: [['accountant', 'Accountant'], ['bookkeeper', 'Bookkeeper'], ['staff', 'Staff with cards'], ['none', 'Nobody else']], none: 'Choose who needs access, or Nobody else', why: 'Tick all that apply. Nobody is invited yet.' },
+    rights: { label: 'Can your accountant make payments?', row: 'Accountant can', opts: [['view', 'No, only view'], ['pay', 'Yes, view and pay'], ['unsure', 'I am not sure yet']], none: 'Choose what your accountant can do', why: 'If you are not sure, we start with view only.' },
+    plan: { label: 'Which plan do you want?', row: 'Plan', list: true, opts: [['starter', 'Starter', 'Free. Up to $10,000 in each month, 1 card.'], ['business', 'Business', '$15 a month. No limit, 5 cards.'], ['plus', 'Plus', '$49 a month. No limit, 25 cards, payments with two approvals.']], none: 'Choose a plan', why: 'You can change it at any time.' },
+    call: { label: 'When can we call you?', row: 'Video call', list: true, opts: [['tue10', 'Tue 29 December, 10:00 am'], ['tue14', 'Tue 29 December, 2:30 pm'], ['wed9', 'Wed 30 December, 9:15 am'], ['mon11', 'Mon 4 January, 11:15 am']], none: 'Choose a time for the call', ask: 'When can we call you to check your ID?', why: 'A video call of about 10 minutes. Have your passport or driver licence with you.', help: 'About 10 minutes, on video. Have your passport or driver licence with you.' },
+    note: { label: 'Anything we should know before the call?', row: 'Note', area: true, optional: true },
+  };
+  const ORDER = Object.keys(Q);
+  const ME = { name: 'Dana Whitlock', email: 'dana@whitlockdesign.example', phone: '0491 570 156', company: 'Whitlock Design Studio', place: 'au', others: 'yes', oname: 'Rafael Moreno', omail: 'rafael@whitlockdesign.example', volume: 'low', abroad: 'no', team: ['accountant'], rights: 'view', plan: 'business', call: 'tue10', note: 'Rafael can join the call from 10:15.' };
+  const some = (...ids) => Object.fromEntries(ids.map((id) => [id, ME[id]]));
+  /* Some questions only exist because of another answer. */
+  const shown = (id, a) => id === 'oname' || id === 'omail' ? a.others === 'yes' : id === 'rights' ? !!a.team?.includes('accountant') : true;
+  const clash = (a) => a.plan === 'starter' && a.volume && a.volume !== 'low' ? 'Starter takes up to $10,000 a month, and you expect ' + (a.volume === 'mid' ? '$10,000 to $50,000' : 'more than $50,000') + '. Choose another plan, or change the amount.' : '';
+  const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
+  const mailOk = (v) => /^\S+@\S+\.[a-z]{2,}$/i.test(v);
+  const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
+  function fault(id, a) {
+    const v = a[id], q = Q[id];
+    if (!shown(id, a)) return '';
+    if (!has(v)) return q.optional ? '' : q.none;
+    if (q.type === 'email' && !mailOk(v)) return v.includes('@') ? 'Add the ending, such as .com' : 'An email address has an @ in it';
+    if (q.type === 'tel' && !/^0\d{9}$/.test(digits(v))) return 'A phone number has 10 digits, such as 0491 570 156';
+    if (id === 'place' && v === 'other') return 'We can only open accounts in Australia and New Zealand for now';
+    return id === 'plan' ? clash(a) : '';
+  }
+  const faults = (ids, a) => ids.filter((id) => fault(id, a));
+  const word = (id, v) => (Q[id].opts.find((o) => o[0] === v) ?? [])[1] ?? '';
+  const says = (id, a) => { const v = a[id]; if (!has(v)) return ''; if (!Q[id].opts) return Q[id].type === 'tel' ? v.replace(/ /g, '\u00a0') : v; return Array.isArray(v) ? v.map((x) => word(id, x)).join(', ') : word(id, v); };
+  /* One question as a field. `bare` leaves out the label and help, for a page that already has them in its heading. */
+  function field(id, a, o = {}) {
+    const q = Q[id], v = a[id] ?? (q.many ? [] : ''), help = o.bare ? '' : q.help ?? '', d = (help ? 'h-' + id + ' ' : '') + (o.bare ? 'why ' : '') + 'e-' + id;
+    const list = o.bare || q.list, lab = o.bare ? 'ask' : 'l-' + id, hint = q.optional ? ' <span class="ui-label__hint">Optional</span>' : '';
+    const err = '<p class="ui-error" id="e-' + id + '" hidden>' + ICON('alert') + '<span></span></p>', hp = help ? '<p class="ui-help" id="h-' + id + '">' + esc(help) + '</p>' : '';
+    if (q.opts) return '<div class="ui-field" data-f="' + id + '" role="' + (q.many ? 'group' : 'radiogroup') + '" aria-labelledby="' + lab + '" aria-describedby="' + d + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<span class="ui-label" id="l-' + id + '">' + esc(q.label) + '</span>') + hp + '<div class="ui-choices' + (list ? ' ui-choices--list' : '') + '">' + q.opts.map(([val, t, sub]) => '<label class="ui-choice"><input class="' + (q.many ? 'ui-check' : 'ui-radio') + '" type="' + (q.many ? 'checkbox' : 'radio') + '" name="' + id + '" value="' + val + '"' + ((q.many ? v.includes(val) : v === val) ? ' checked' : '') + '>' + (sub ? '<span class="ui-choice__text"><span>' + esc(t) + '</span><span class="ui-small ui-muted">' + esc(sub) + '</span></span>' : '<span>' + esc(t) + '</span>') + '</label>').join('') + '</div>' + err + '</div>';
+    const at = ' id="f-' + id + '" name="' + id + '" aria-describedby="' + d + '"' + (q.auto ? ' autocomplete="' + q.auto + '"' : '') + (o.bare ? ' aria-labelledby="ask"' : '');
+    return '<div class="ui-field" data-f="' + id + '"' + (shown(id, a) ? '' : ' hidden') + '>' + (o.bare ? '' : '<label class="ui-label" for="f-' + id + '">' + esc(q.label) + hint + '</label>') + (q.area ? '<textarea class="ui-textarea"' + at + '>' + esc(v) + '</textarea>' : '<input class="ui-input' + (o.bare ? ' ui-input--xl' : '') + '" type="' + (q.type ?? 'text') + '"' + at + ' value="' + esc(v) + '">') + hp + err + '</div>';
+  }
+  function mark(id, msg, root = document) {
+    const box = $('[data-f="' + id + '"]', root); if (!box) return;
+    const p = $('.ui-error', box); p.hidden = !msg; $('span', p).textContent = msg;
+    const t = box.getAttribute('role') === 'radiogroup' ? box : $('.ui-input, .ui-textarea', box);
+    if (t) msg ? t.setAttribute('aria-invalid', true) : t.removeAttribute('aria-invalid');
+  }
+  const goTo = (id, root = document) => { const b = $('[data-f="' + id + '"]', root), i = b && ($('input:checked', b) || $('input, textarea, select', b)); if (i) { b.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } };
+  /* Answers are kept at every key press. Nothing turns red until somebody leaves a wrong address or presses the button. */
+  function listen(root, a, after = () => {}) {
+    const take = (e) => {
+      const t = e.target, id = t.name, q = Q[id]; if (!q) return;
+      if (q.many) { if (t.checked) $$('input', t.closest('[data-f]')).forEach((x) => { if (x !== t && (t.value === 'none' || x.value === 'none')) x.checked = false; }); a[id] = $$('input:checked', t.closest('[data-f]')).map((x) => x.value); }
+      else if (q.opts) a[id] = t.value; else a[id] = t.value.trim();
+      $$('[data-f]', root).forEach((b) => { b.hidden = !shown(b.dataset.f, a); });
+      const p = by('e-' + id); if (p && !p.hidden && !fault(id, a)) mark(id, '', root);
+      if (!clash(a)) { const c = by('e-plan'); if (c && !c.hidden && a.plan) mark('plan', '', root); }
+      after(id, e.type);
+    };
+    root.addEventListener('input', take);
+    root.addEventListener('change', (e) => {
+      const id = e.target.name, q = Q[id]; if (!q) return;
+      if (q.type === 'tel' && /^0\d{9}$/.test(digits(e.target.value))) { a[id] = e.target.value = digits(e.target.value).replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'); }
+      if (q.type && a[id]) mark(id, fault(id, a), root);
+    });
+  }
+  const land = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true, focusVisible: false }); };
+  /* The browser's Back button walks through the steps, never out of them with the answers lost. */
+  const past = { go(s, swap) { try { history[swap ? 'replaceState' : 'pushState'](s, ''); } catch { } } };
+  const callDay = (a) => says('call', a) || 'Tue 29 December, 10:00 am';
+  function sentPage(a) {
+    return '<div class="over"><div class="over__say">' + ui.icon('check-circle').replace('ui-icon', 'ui-icon is-good') + '<div><h1 tabindex="-1">We have your application</h1><p class="lead">Your number is <b class="ui-num">NB-2046</b>. A copy is on its way to ' + esc(a.email || ME.email) + '.</p></div></div><section><div class="ui-heading"><h2>What happens now</h2></div><ol class="ui-timeline" style="margin-top:12px"><li class="is-done"><span>You sent it</span><time>Today, Mon 28 December</time></li><li class="is-next"><span>ID check on a video call</span><time>' + esc(callDay(a)) + '</time></li><li class="is-next"><span>Your account opens</span><time>Within 2 working days after the call</time></li></ol></section><p class="ui-muted" style="margin:0">Something changed? Reply to the email. You do not need to apply again.</p></div>';
+  }
+  function awayPage(a, where, line) {
+    return '<div class="over"><div class="over__say">' + ui.icon('clock') + '<div><h1 tabindex="-1">Your answers are kept until ' + KEPT + '</h1><p class="lead">' + (a.email && mailOk(a.email) ? 'The link we sent to ' + esc(a.email) + ' brings you back here, on any device.' : 'Come back to this page on this device. Add your email in the form and we send you a link for any other.') + ' ' + esc(line) + '</p></div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="resume">Carry on with ' + esc(where) + '</button></div></div>';
+  }
+
+  /* ---------- This option ---------- */
+  /* The order never changes. Which questions are on the path does. */
+  const PATH = ['place', 'others', 'oname', 'omail', 'volume', 'abroad', 'plan', 'team', 'rights', 'call', 'company', 'name', 'email', 'phone'];
+  let a = {}, at = 'place', left = [], why = '';
+  const path = () => PATH.filter((id) => shown(id, a)), open = () => path().filter((id) => fault(id, a)), stuck = () => a.place === 'other';
+  const cleaned = () => { for (const id of PATH) if (!shown(id, a)) delete a[id]; };
+  /* Fewest and most questions still to come, counted from the answers and not guessed. */
+  const range = () => { const n = open().filter((id) => id !== at).length, more = (a.others ? 0 : 2) + (a.team?.length ? 0 : 1); return [n, n + more]; };
+  const total = () => { const lo = path().length, [n, m] = range(), hi = lo + m - n; return lo === hi ? lo : lo + ' to ' + hi; };
+  const nth = () => path().indexOf(at) + 1;
+  const rows = () => path().filter((id) => has(a[id]) && !fault(id, a)).map((id) => '<div><dt>' + (Q[id].row ?? Q[id].label) + '</dt><dd>' + esc(says(id, a)) + '</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-to="' + id + '" aria-label="Change ' + (Q[id].row ?? Q[id].label).toLowerCase() + '">Change</button></div>').join('');
+  const back = (label = 'Back') => '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="back">' + ICON('arrow-left') + label + '</button>';
+  function rail() { const [, hi] = range(), n = at === 'end' ? 1 : path().filter((id) => !fault(id, a) && id !== at).length / (path().filter((id) => !fault(id, a) && id !== at).length + hi + 1); by('rail').value = Math.round(n * 100); }
+  function draw(focus = true) {
+    by('leave').hidden = false; by('rail').hidden = false; const c = by('col'); rail();
+    if (at === 'end') {
+      c.innerHTML = '<div class="top">' + back() + '</div><h1 tabindex="-1">That was the last question</h1><p class="lead">Read your answers once more. Nothing has been sent yet.</p><dl class="ui-dl ui-dl--rows rows">' + rows() + '</dl><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="send">Send application</button></div>';
+      if (focus) land($('h1')); return;
+    }
+    if (at === 'stop') {
+      by('rail').hidden = true;
+      c.innerHTML = '<div class="top">' + back() + '</div><h1 tabindex="-1">We cannot open your account yet</h1><p class="lead">Our accounts are for businesses registered in Australia or New Zealand, so we stop here and do not take more of your time.</p><div class="stop__ways"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="tellme">Tell me when this changes</button><button class="linkbtn" type="button" data-to="place">Change my answer</button></div>';
+      if (focus) land($('h1')); return;
+    }
+    const q = Q[at], done = path().filter((id) => has(a[id]) && id !== at).length;
+    c.innerHTML = '<form id="form" novalidate><div class="top">' + (path().indexOf(at) ? back() : '') + '<span>Question ' + nth() + ' of ' + total() + '</span>' + (done ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-dialog="answers">Your answers</button>' : '') + '</div>' + (why ? '<p class="added" role="status">' + ICON('info') + '<span>' + why + '</span></p>' : '') +
+      '<h1 id="ask" tabindex="-1">' + (q.ask ?? q.label) + '</h1><p class="lead" id="why">' + q.why + '</p>' + field(at, a, { bare: true }) + '<div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" id="next">Continue</button><span class="ui-small ui-muted">or press Enter</span></div></form>';
+    $$('.ui-choice', c).forEach((l, i) => l.insertAdjacentHTML('beforeend', '<kbd class="ui-kbd" aria-hidden="true">' + (i + 1) + '</kbd>'));
+    if (clash(a) && at === 'plan') mark(at, clash(a));
+    if (focus) { land($('h1')); if (!q.opts && matchMedia('(pointer: fine)').matches) $('.ui-input', c).focus({ preventScroll: true }); }
+  }
+  function to(id, push = true) { ui.close('answers'); at = id; if (push) past.go({ at }); draw(); why = ''; }
+  /* What an answer did to the rest of the path, said once, on the next page. */
+  function effect(before, id) {
+    const now = path(), more = now.filter((x) => !before.includes(x)).length, less = before.filter((x) => !now.includes(x)).length;
+    if (id === 'others' && a.others === 'yes' && !before.includes('oname')) return 'You are not the only owner, so there are 2 short questions about the other one.';
+    if (id === 'others' && less) return 'You are the only owner, so the questions about the other one are gone.';
+    if (id === 'team' && more) return 'You chose your accountant, so there is 1 more question.';
+    if (id === 'volume' && clash(a)) return 'You changed the amount, so your plan needs another look.';
+    return '';
+  }
+  let was = path();
+  by('col').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (e.target.id === 'notify') { const m = by('nmail'); if (!mailOk(m.value.trim())) { m.setAttribute('aria-invalid', true); return m.focus(); } e.target.outerHTML = '<p style="margin:0" role="status">We write to ' + esc(m.value.trim()) + ' once, when it changes.</p>'; return; }
+    if (stuck()) return to('stop');
+    const bad = at === 'plan' ? (has(a.plan) ? clash(a) : Q.plan.none) : fault(at, a); mark(at, bad);
+    if (bad) return goTo(at);
+    const old = was; cleaned(); why = effect(old, at); was = path();
+    to(open()[0] ?? 'end');
+  });
+  const prev = () => { const p = path(); return at === 'end' ? p.at(-1) : at === 'stop' ? 'place' : p[p.indexOf(at) - 1]; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]'); if (b) return to(b.dataset.to);
+    if (e.target.closest('#back')) return to(prev());
+    if (e.target.closest('#send')) return send();
+    if (e.target.closest('#tellme')) e.target.closest('#tellme').outerHTML = '<form id="notify" class="ui-row ui-row--wrap" novalidate><label class="ui-sr" for="nmail">Email</label><input class="ui-input" id="nmail" type="email" placeholder="Your email" autocomplete="email" style="width:240px"><button class="ui-btn ui-btn--primary">Tell me</button></form>', by('nmail').focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!by('form') || by('answers').open || e.metaKey || e.ctrlKey || e.altKey) return;
+    const typing = e.target.matches('input:not([type=radio]):not([type=checkbox]), textarea');
+    if (!typing && /^[1-9]$/.test(e.key)) { const i = $$('.ui-choice input', by('form'))[e.key - 1]; if (i) { e.preventDefault(); i.focus(); i.click(); } }
+    else if (e.key === 'Enter' && !e.target.closest('button, a')) { e.preventDefault(); by('form').requestSubmit(); }
+  });
+  by('answers').addEventListener('ui:open', () => { by('sofar').innerHTML = rows(); });
+  listen(by('col'), a, () => {});
+  function send() { at = 'sent'; past.go({ at }); by('leave').hidden = true; by('rail').hidden = true; by('col').innerHTML = sentPage(a); land($('h1')); }
+  by('leave').onclick = () => { by('leave').hidden = true; by('rail').hidden = true; const n = nth(); by('col').innerHTML = awayPage(a, at === 'end' ? 'your answers' : at === 'stop' ? 'where you are registered' : 'question ' + n, path().filter((id) => !fault(id, a)).length + ' answers so far.'); land($('h1')); by('resume').onclick = () => draw(); };
+  addEventListener('popstate', (e) => { if (at === 'sent') return past.go({ at }); const id = e.state?.at ?? 'place'; if (id === 'end' || id === 'stop' ? id === 'end' ? !open().length : stuck() : path().includes(id)) to(id, false); });
+
+  const st = ui.state;
+  if (st === 'default' || st === 'question') { Object.assign(a, some('place')); at = 'others'; }
+  if (st === 'branch') { Object.assign(a, some('place', 'others')); at = 'oname'; why = 'You are not the only owner, so there are 2 short questions about the other one.'; }
+  if (st === 'back') { Object.assign(a, some('place', 'others', 'oname', 'omail', 'volume', 'abroad', 'team', 'rights'), { plan: 'starter' }); at = 'volume'; }
+  if (st === 'stopped') { a.place = 'other'; at = 'stop'; }
+  if (st === 'finished') { Object.assign(a, ME); delete a.note; at = 'end'; }
+  was = path(); past.go({ at }, true); draw(false); why = '';
+});
+</script>
+</body>
+</html>

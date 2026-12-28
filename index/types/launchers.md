@@ -536,7 +536,7 @@ The same order in one column. The two buttons share the width, days are listed o
 **Also consider**
 
 - prompt-boxes/start-from-examples (not in the index yet)
-- bulk-actions (not in the index yet)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 - Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 7. Multi-step command (`launchers/step-by-step-command`)
@@ -612,14 +612,14 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 
 **The same job elsewhere**
 
-- phone: One question per screen with large answers. See multi-step-forms/one-question-at-a-time (not in the index yet)
+- phone: One question per screen with large answers. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - voice: The assistant asks for whatever is missing, then reads the whole thing back.
 - terminal: A command that asks for each missing argument in turn.
 
 **Also consider**
 
 - Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- multi-step-forms/one-question-at-a-time (not in the index yet)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ## Pitfalls

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Scrollable dialog with sticky footer</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  /* Title and buttons stay, the middle scrolls. A shadow falls only from the end that hides something. */
+  #rules { width: min(600px, calc(100vw - 32px)); overflow: hidden; }
+  #rules[open] { display: flex; flex-direction: column; max-height: min(720px, calc(100dvh - 48px)); }
+  #rules .ui-dialog__head, #rules .ui-dialog__foot { position: relative; z-index: 1; flex: none; transition: box-shadow var(--dur-2); }
+  #rules .ui-dialog__head { padding-bottom: var(--sp-3); }
+  #rules .ui-dialog__foot { border-top-color: transparent; }
+  .is-past > .ui-dialog__head { box-shadow: 0 1px var(--line), 0 6px 14px -4px color-mix(in srgb, var(--text) 20%, transparent); }
+  .is-more > .ui-dialog__foot { box-shadow: 0 -1px var(--line), 0 -6px 14px -4px color-mix(in srgb, var(--text) 20%, transparent); }
+  #middle { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--sp-6) var(--sp-6); scroll-padding-block: 16px; }
+  #middle:focus-visible { outline-offset: -2px; }
+  .text { max-width: 62ch; line-height: 22px; }
+  .text h3 { margin: var(--sp-5) 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; }
+  .text > :first-child { margin-top: 0; }
+  .text p, .text ul { margin: 0 0 8px; text-wrap: pretty; }
+  .text ul { padding-left: 18px; } .text li { margin-bottom: 4px; }
+  #sos { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-4); }
+  #sos h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  #sos h3 + p { margin: 2px 0 0; color: var(--text-muted); }
+  #rest { margin-right: auto; } #rest .ui-btn { margin-left: -10px; font-variant-numeric: tabular-nums; }
+  #rest .is-end { color: var(--text-muted); }
+  @media (max-width: 640px) {
+    #rules { width: 100vw; } #rules[open] { height: 100dvh; max-height: none; }
+    #middle { padding-inline: var(--sp-4); } #rules .ui-dialog__head { padding-left: var(--sp-4); }
+    .text { font-size: 16px; line-height: 25px; } .text h3, #sos h3 { font-size: 16px; line-height: 24px; }
+    #rules .ui-dialog__foot { flex-wrap: wrap; padding: 4px var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); } #rest { flex: 1 0 100%; min-height: 40px; display: flex; align-items: center; } #no { display: none; } #yes { flex: 1; --_h: var(--h-xl); }
+  }
+  /* A phone on its side, or the keyboard open: the title scrolls away and only the buttons stay */
+  @media (max-height: 460px) { #rules[open] { max-height: 100dvh; overflow-y: auto; } #middle { overflow: visible; flex: none; } #rules .ui-dialog__foot { position: sticky; bottom: 0; flex-wrap: nowrap; padding-block: 6px; } #rest { flex: 1; } #rules .ui-dialog__head { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><h1>Website redesign</h1><div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" id="open">Review terms</button><span class="ui-status ui-status--done ui-status--good" id="mine" tabindex="-1" hidden>Terms accepted</span></div>
+</header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="list-of-tasks" tabindex="-1"><thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col" class="is-num">Estimate</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--full" id="rules">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Terms for Website redesign</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div id="middle" tabindex="0" role="region" aria-label="Terms and your name">
+    <div class="text">
+      <p>These terms cover the new website and nothing else. They apply from the day you accept them.</p>
+      <h3 data-part>1. What we do</h3>
+      <p>We design and build a new website of up to 30 pages, move your current content and test it on phones and computers. Hosting and photography are not part of this.</p>
+      <h3 data-part>2. Dates</h3>
+      <p>Work starts on 4 January and the website is ready on 26 February 2027. If we get texts or pictures from you late, the last date moves by the same number of days.</p>
+      <h3 data-part>3. Price</h3>
+      <p>The price is $15,860 plus GST. It is fixed. We only charge more for work that you asked for and approved in writing.</p>
+      <h3 data-part>4. Payment</h3>
+      <ul><li>40% when the work starts.</li><li>40% when you approve the design.</li><li>20% when the website is live.</li></ul>
+      <p>Invoices are due after 14 days.</p>
+      <h3 data-part>5. Changes</h3>
+      <p>Two rounds of changes to the design are included. After that we send you a price first, and start when you say yes.</p>
+      <h3 data-part>6. Who owns the work</h3>
+      <p>Everything we make for you is yours once the last invoice is paid. We may show the finished website as an example of our work.</p>
+      <h3 data-part>7. Privacy</h3>
+      <p>We only use your customers’ data to build and test the website. We delete our copies within 30 days after it is live.</p>
+      <h3 data-part>8. Stopping early</h3>
+      <p>Either of us can stop with 14 days’ notice in writing. You pay for the work done until then, and get everything that is finished.</p>
+    </div>
+    <form id="sos" novalidate autocomplete="off">
+      <div data-part><h3>Accept as</h3><p class="ui-small">We email you a copy with your name and the date.</p></div>
+      <div class="ui-fields">
+        <div class="ui-field is-half"><label class="ui-label" for="who-name">Full name</label><input class="ui-input" id="who-name" autocomplete="name" enterkeyhint="next" aria-describedby="who-name-err"><p class="ui-error" id="who-name-err" hidden></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="who-role">Job title</label><input class="ui-input" id="who-role" autocomplete="organization-title" enterkeyhint="done" aria-describedby="who-role-err"><p class="ui-error" id="who-role-err" hidden></p></div>
+      </div>
+      <button hidden></button>
+    </form>
+  </div>
+  <div class="ui-dialog__foot"><div id="rest"></div><button class="ui-btn" type="button" id="no" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" type="button" id="yes"><span>Accept terms</span></button></div>
+</dialog>
+
+<script>
+  // The tasks on the page behind
+  const tasks = [['Write the brief', '2027-01-08', 4], ['Collect logos and photos', '2027-01-13', 6], ['Design the home page', '2027-01-22', 16], ['Design the product and checkout pages', '2027-02-05', 24], ['Build and test', '2027-02-19', 60], ['Move the old content', '2027-02-26', 12]]
+    .map(([name, day, hours]) => ({ name, day, hours }));
+  let fresh = null;
+  function drawTasks() {
+    tasks.sort((a, b) => a.day.localeCompare(b.day));
+    document.getElementById('tasks').innerHTML = tasks.map((t) => `<tr class="${t === fresh ? 'is-new' : ''}"><td data-m="title">${ui.escape(t.name)}</td><td data-m="meta">${t.was ? `<s class="ui-muted">${ui.date.text(ui.date.fromIso(t.was), false)}</s> ` : ''}${ui.date.text(ui.date.fromIso(t.day), false)}</td><td class="is-num" data-m="end">${t.hours ? `${t.hours} h` : ''}</td></tr>`).join('');
+  }
+
+  /* ---- the window ---- */
+  const $ = (id) => document.getElementById(id), dlg = $('rules'), mid = $('middle'), parts = [...mid.querySelectorAll('[data-part]')];
+  const scroller = () => (mid.scrollHeight > mid.clientHeight + 1 || getComputedStyle(mid).overflowY === 'auto' ? mid : dlg);
+  const f = { name: $('who-name'), role: $('who-role') };
+  const smooth = () => (hf.reducedMotion ? 'auto' : 'smooth');
+  /** Shadows and the line at the bottom left: how many parts are still out of sight below. */
+  function look() {
+    const s = scroller(), left = s.scrollHeight - s.clientHeight - s.scrollTop, floor = s.getBoundingClientRect().bottom - (s === dlg ? 60 : 0);
+    dlg.classList.toggle('is-past', s.scrollTop > 2); dlg.classList.toggle('is-more', left > 2);
+    const below = parts.filter((p) => p.getBoundingClientRect().top + 12 > floor).length;
+    const text = left <= 2 ? '' : below ? `${below} more below` : 'More below';
+    if (look.text !== text) { look.text = text; $('rest').innerHTML = text ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="down">${ui.icon('arrow-down', 'sm')}${text}</button>` : '<span class="ui-small is-end">That is everything</span>'; }
+  }
+  mid.addEventListener('scroll', look, { passive: true }); dlg.addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
+  // One press moves on by a screen less two lines, so the eye keeps its place
+  $('rest').onclick = (e) => { if (!e.target.closest('#down')) return; const s = scroller(); s.scrollBy({ top: s.clientHeight - 60, behavior: smooth() }); if (s === mid) mid.focus({ focusVisible: false, preventScroll: true }); };
+
+  const checks = {
+    name: () => (f.name.value.trim() ? '' : 'Type your full name'),
+    role: () => (f.role.value.trim() ? '' : 'Type your job title'),
+  };
+  function fault(k, text) { const p = $(`who-${k}-err`); p.hidden = !text; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; if (text) f[k].setAttribute('aria-invalid', true); else f[k].removeAttribute('aria-invalid'); }
+  for (const k in f) f[k].addEventListener('input', () => { if (f[k].getAttribute('aria-invalid') && !checks[k]()) fault(k); });
+
+  function agree() {
+    const bad = Object.keys(f).filter((k) => { const t = checks[k](); fault(k, t); return t; });
+    // What is missing may be far out of sight: go there, do not only turn it red
+    if (bad.length) { f[bad[0]].focus({ preventScroll: true }); $('sos').scrollIntoView({ block: 'center', behavior: smooth() }); return; }
+    $('yes').setAttribute('aria-busy', true); mid.inert = true; $('no').disabled = true;
+    setTimeout(() => {
+      $('yes').removeAttribute('aria-busy'); mid.inert = false; $('no').disabled = false; ui.close(dlg);
+      $('open').hidden = true; $('mine').hidden = false; $('mine').focus({ focusVisible: false }); ui.toast('Terms accepted. We sent you a copy by email.');
+    }, 800);
+  }
+  $('yes').onclick = agree; $('sos').onsubmit = (e) => { e.preventDefault(); agree(); };
+  // Closing keeps the place you had read to and what you typed, so there is nothing to ask about
+  let place = 0; dlg.addEventListener('close', () => { place = mid.scrollTop; });
+  const openIt = (by) => { ui.open(dlg, by); dlg.scrollTop = 0; mid.scrollTop = place; mid.focus({ focusVisible: false, preventScroll: true }); look(); };
+  $('open').onclick = (e) => openIt(e.currentTarget);
+
+  drawTasks();
+  addEventListener('DOMContentLoaded', () => {
+    openIt($('open')); const s = ui.state;
+    if (s === 'scrolled') mid.scrollTop = 260;
+    if (s === 'end' || s === 'filled') { if (s === 'filled') { f.name.value = 'Noor Haddad'; f.role.value = 'Head of marketing'; } mid.scrollTop = mid.scrollHeight; }
+    if (s === 'error') { f.name.value = 'Noor Haddad'; agree(); }
+    look();
+  });
+</script>
+</body>
+</html>

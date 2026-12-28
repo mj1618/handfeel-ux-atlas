@@ -280,7 +280,7 @@ The label sits at the right of the row, 44 px high. The menu comes up from the b
 **Also consider**
 
 - State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
-- Rows that explain themselves (`selects/rich-rows`): Every row carries the facts that decide: a line of detail, a price, or the reason it is off. The choice is made inside the list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
 - menus/short-action-list (not in the index yet)
 
 ### 4. The worst one speaks for all (`status-labels/worst-one-speaks`)

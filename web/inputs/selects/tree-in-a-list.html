@@ -1,23 +1,17 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2027-06-12">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tree in a list: the whole hierarchy folded into one select</title>
+<title>Tree select</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .desk { max-width: 560px; margin: 0 auto; padding: 32px 16px 48px; }
-  .desk .ui-card__head { padding: 14px 20px; }
-  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
-  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
-  .desk .ui-card__foot { padding: 14px 20px; justify-content: flex-end; }
-  .done { margin: 0 auto 0 0; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
-
+  body { background: var(--surface); }
+  .desk { max-width: 472px; margin: 0 auto; padding: 32px 16px 48px; }
   /* The closed field: the end of the path never gives way, the way there is cut first */
   .value { text-align: left; cursor: pointer; padding-right: 8px; }
   .value .way { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
@@ -49,86 +43,70 @@
   dialog.panel .find { flex: none; margin: 8px 16px 0; border: 1px solid var(--line-field); border-radius: var(--r-md); } dialog.panel .find:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   dialog.panel .scroll { flex: 1; min-height: 0; height: auto; padding: 8px 8px 16px; } dialog.panel .node { min-height: 48px; } dialog.panel .fold { width: 40px; height: 44px; } dialog.panel .node { padding-left: calc(var(--d) * 18px); }
   @media (max-width: 640px) { .find > input { font-size: 16px; } }
-  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } .desk .ui-card__foot { flex-wrap: wrap; } }
+  @media (max-width: 480px) { .desk { padding: 20px 16px 32px; } }
 </style>
 </head>
 <body>
 <main class="desk">
-  <form class="ui-card" id="form" novalidate>
-    <div class="ui-card__head"><div><h1 id="title">Notice for the screens</h1><p id="lead">Saturday 12 June. Shown at the berths until you take it down.</p></div></div>
-    <div class="ui-card__body">
-      <div class="ui-field"><label class="ui-label" for="text" id="text-label">Message</label><input class="ui-input" id="text" value="High swell from 6 pm. Boarding may start late."></div>
-      <div class="ui-field"><span class="ui-label" id="place-label">Where it shows</span><button class="ui-control value" type="button" id="place" aria-haspopup="dialog" aria-expanded="false" aria-describedby="place-line"></button><div id="place-line"></div></div>
-    </div>
-    <div class="ui-card__foot"><p class="done" id="done" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Show notice</button></div>
-  </form>
+  <div class="ui-field"><span class="ui-label" id="cat-label">Category</span><button class="ui-control value" type="button" id="cat" aria-haspopup="dialog" aria-expanded="false" aria-describedby="cat-line"></button><div id="cat-line"></div></div>
 </main>
 
 <script>
-/* The same harbours are used by every option of this type. Coast, harbour, quay, berth. The numbers are metres, not needed here. */
-const TEXT = `North coast
- Ardvane
-  North Pier: Berth 1 110, Berth 2 84
-  Old Slip: Ramp 60
- Skellmouth
-  Ferry Pier: Berth 1 130, Berth 2 110, Berth 3 84
-  Fish Quay: Berth 4 70, Berth 5 70
- Port Harrow
-  Long Quay: Berth 1 120, Berth 2 120
-  Inner Basin: Berth 3 64
-West coast
- Tarrin Bay
-  South Pier: Berth 1 115, Berth 2 100
-  Boatyard Quay: Berth 3 58
- Little Corran
-  Passenger Pier: Berth 1 45
-  Stone Jetty: Berth 2 38
- St Maren
-  Harbour Wall: Berth 1 140, Berth 2 125, Berth 3 90
-  Marina Quay: Berth 4 52
-South coast
- Fenwick Quay
-  East Quay: Berth 1 105, Berth 2 80
-  West Quay: Berth 3 80
- Marrowby
-  Town Quay: Berth 1 118, Berth 2 118
-  Coal Pier: Berth 3 150, Berth 4 150
- Eastermouth and Newhithe Harbour
-  Commercial Wharf: Berth 11 190, Berth 12 190, Berth 14 160
-  Passenger Terminal: Berth 1 135, Berth 2 135
-  Newhithe Side: Berth 21 75`;
-const LEVELS = ['coast', 'harbour', 'quay', 'berth'], MANY = { harbour: 'harbours', quay: 'quays', berth: 'berths' };
+/* The same product categories are used by both options with levels. The number is how many products are in it. */
+const TEXT = `Home and kitchen
+ Cookware: Frying pans 24, Saucepans 18, Baking dishes 11, Kettles 9
+ Tableware: Plates 32, Bowls 21, Glasses 27, Cutlery 14
+ Kitchen tools: Knives 16, Chopping boards 12, Scales 6
+ Bedding: Sheets 28, Pillows 13, Blankets 19
+Clothing
+ Women: Dresses 64, Shirts 48, Jackets 31, Shoes 57
+ Men: Shirts 52, Trousers 39, Jackets 26, Shoes 44
+ Children: T-shirts 36, Jackets 15, Shoes 22
+Office
+ Furniture: Desks 12, Chairs 17, Shelves 8
+ Paper and notebooks: Notebooks 34, Printer paper 7, Envelopes and mailing boxes 19
+ Printing: Printers 6, Ink and toner 41
+Sports and outdoors
+ Camping: Tents 14, Sleeping bags 11, Camp kitchen 23
+ Cycling: Helmets 18, Lights 16, Locks 9
+ Fitness: Weights 13, Yoga mats 8
+Beauty and health
+ Skin care: Cleansers 29, Moisturisers 33, Sunscreen 12
+ Hair care: Shampoo 26, Brushes and combs 15
+Electronics
+ Audio: Headphones 38, Speakers 21
+ Chargers and cables: Chargers 27, Cables 45, Batteries 10`;
 const root = { kids: [], level: -1, id: '' }, all = [];
 {
-  const add = (up, name) => { const n = { name, up, level: up.level + 1, kids: [], id: `${up.id}${up.id && '-'}${name.toLowerCase().replace(/ /g, '')}` }; up.kids.push(n); all.push(n); return n; };
-  let coast, harbour;
+  const add = (up, name, m) => { const n = { name, up, m, level: up.level + 1, kids: [], id: `${up.id}${up.id && '-'}${name.toLowerCase().replace(/ /g, '')}` }; up.kids.push(n); all.push(n); return n; };
+  let top;
   for (const l of TEXT.split('\n')) {
-    if (l[0] !== ' ') coast = add(root, l); else if (l[1] !== ' ') harbour = add(coast, l.trim());
-    else { const [quay, berths] = l.trim().split(': '), q = add(harbour, quay); for (const b of berths.split(', ')) add(q, b.replace(/ \d+$/, '')); }
+    if (l[0] !== ' ') { top = add(root, l); continue; }
+    const [mid, ends] = l.trim().split(': '), m = add(top, mid);
+    for (const e of ends.split(', ')) { const [, name, n] = /^(.*) (\d+)$/.exec(e); add(m, name, +n); }
   }
 }
 const way = (n) => { const l = []; for (; n?.up; n = n.up) l.unshift(n); return l; };
-const ends = (n) => (n.kids.length ? n.kids.flatMap(ends) : [n]);
-const count = (n) => { const what = LEVELS[n.level + 1], k = n.kids.length; return `${k} ${k === 1 ? what : MANY[what]}`; };
+const count = (n) => (n.kids.length ? n.kids.reduce((t, x) => t + count(x), 0) : n.m);
+
 
 const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
-const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('place');
+const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('cat');
 const endsOnly = state === 'ends-only'; // the other rule: branches only open, and just the last level can be chosen
-let now = state === 'collapsed' || endsOnly ? null : all.find((n) => n.id === 'northcoast-skellmouth'), bad = '';
-if (endsOnly) { $('title').textContent = 'Report a fault'; $('lead').textContent = 'The harbour team sees it at once.'; $('text-label').textContent = 'What is wrong'; $('text').value = 'Bollard on the north side is loose'; $('place-label').textContent = 'Berth'; $('go').textContent = 'Send report'; }
-const ASK = endsOnly ? 'Choose a berth' : 'Choose a coast, harbour, quay or berth';
+let now = state === 'collapsed' || state === 'error' || endsOnly ? null : all.find((n) => n.name === 'Cookware'), bad = state === 'error' ? 'Choose a category' : '';
+const ASK = endsOnly ? 'Choose a product type' : 'Choose a category';
 
 /* ---- the panel ---- */
 const inside = make(`<div style="display:contents">
-  <label class="find">${ui.icon('search', 'sm')}<input type="search" id="find" placeholder="Search places" aria-label="Search places" autocomplete="off"><output id="hits"></output><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="wipe" aria-label="Clear search" hidden>${ui.icon('x', 'sm')}</button></label>
-  <div class="scroll"><ul class="tree" role="tree" aria-label="Places"></ul><p class="none" id="none" hidden></p></div></div>`);
-const pop = make('<div class="ui-popover ui-popover--flush panel" popover="auto" role="dialog" aria-label="Places"></div>');
-const sheet = make(`<dialog class="ui-dialog ui-dialog--sheet panel"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${endsOnly ? 'Berth' : 'Where it shows'}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div></dialog>`);
+  <label class="find">${ui.icon('search', 'sm')}<input type="search" id="find" placeholder="Search categories" aria-label="Search categories" autocomplete="off"><output id="hits"></output><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="wipe" aria-label="Clear search" hidden>${ui.icon('x', 'sm')}</button></label>
+  <div class="scroll"><ul class="tree" role="tree" aria-label="Categories"></ul><p class="none" id="none" hidden></p></div></div>`);
+const pop = make('<div class="ui-popover ui-popover--flush panel" popover="auto" role="dialog" aria-label="Category"></div>');
+const sheet = make(`<dialog class="ui-dialog ui-dialog--sheet panel"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Category</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div></dialog>`);
 document.body.append(pop, sheet); pop.append(inside);
 const find = $('find'), tree = inside.querySelector('.tree'), scroll = inside.querySelector('.scroll');
 const isOpen = () => sheet.open || pop.matches(':popover-open');
 
-const row = (n) => `<li role="treeitem" id="n-${n.id}" tabindex="-1" aria-level="${n.level + 1}"${n.kids.length ? ' aria-expanded="false"' : ''} aria-label="${ui.escape(n.name)}${n.kids.length ? `, ${count(n)}` : ''}" style="--d:${n.level}"><div class="node">${n.kids.length ? `<button class="fold" type="button" tabindex="-1" aria-label="Open or close ${ui.escape(n.name)}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="fold"></span>'}<b>${ui.escape(n.name)}</b>${n.kids.length ? `<small>${count(n)}</small>` : ''}${ui.icon('check')}</div>${n.kids.length ? `<ul role="group" hidden>${n.kids.map(row).join('')}</ul>` : ''}</li>`;
+const row = (n) => `<li role="treeitem" id="n-${n.id}" tabindex="-1" aria-level="${n.level + 1}"${n.kids.length ? ' aria-expanded="false"' : ''} aria-label="${ui.escape(n.name)}${`, ${count(n)} products`}" style="--d:${n.level}"><div class="node">${n.kids.length ? `<button class="fold" type="button" tabindex="-1" aria-label="Open or close ${ui.escape(n.name)}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="fold"></span>'}<b>${ui.escape(n.name)}</b><small class="ui-num">${count(n)}</small>${ui.icon('check')}</div>${n.kids.length ? `<ul role="group" hidden>${n.kids.map(row).join('')}</ul>` : ''}</li>`;
 tree.innerHTML = root.kids.map(row).join('');
 const el = new Map(all.map((n) => [n, tree.querySelector(`#n-${n.id}`)])), nodeOf = new Map([...el].map(([n, e]) => [e, n]));
 const isUnfolded = (n) => el.get(n).getAttribute('aria-expanded') === 'true';
@@ -139,7 +117,7 @@ function reveal(n) { const li = el.get(n), top = li.offsetTop, bottom = top + li
 function focus(n, opt) { for (const e of el.values()) e.tabIndex = -1; const e = el.get(n); e.tabIndex = 0; e.focus({ preventScroll: true, ...opt }); const r = e.firstElementChild, s = scroll.getBoundingClientRect(), b = r.getBoundingClientRect(); if (b.top < s.top + 4) scroll.scrollTop -= s.top + 4 - b.top; else if (b.bottom > s.bottom - 4) scroll.scrollTop += b.bottom - s.bottom + 4; }
 function choose(n) {
   if (endsOnly && n.kids.length) { fold(n); reveal(n); return; }
-  now = n; bad = ''; $('done').textContent = ''; close(); draw(); ui.say(`${way(n).map((x) => x.name).join(', ')}. ${$('place-line').textContent}`);
+  now = n; bad = ''; close(); draw(); ui.say(`${way(n).map((x) => x.name).join(', ')}. ${$('cat-line').textContent}`);
 }
 
 function open(quiet) {
@@ -175,7 +153,7 @@ tree.addEventListener('keydown', (e) => {
   else if (/^\S$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) find.focus(); // the letter lands in the search
 });
 
-/* ---- search: a place is found when every word is in its path and at least one is in its own name ---- */
+/* ---- search: a category is found when every word is in its path and at least one is in its own name ---- */
 let before = null; // what was folded before the search began
 const words = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
 function search(q) {
@@ -191,7 +169,7 @@ function search(q) {
   }
   if (!q) before = null;
   $('hits').textContent = q && found.length ? `${found.length} found` : ''; $('wipe').hidden = !q; tree.hidden = !!q && !found.length;
-  $('none').hidden = !tree.hidden; $('none').textContent = `No place is called “${q}”. Check the spelling, or clear the search and look by coast.`;
+  $('none').hidden = !tree.hidden; $('none').textContent = `No category matches “${q}”. Check the spelling, or clear the search and look by department.`;
   if (q) { scroll.scrollTop = 0; ui.say(found.length ? `${found.length} found` : 'Nothing found'); }
   return found;
 }
@@ -207,25 +185,16 @@ find.addEventListener('keydown', (e) => {
 $('wipe').addEventListener('click', () => { find.value = ''; search(''); find.focus(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen() && !e.defaultPrevented) { e.preventDefault(); close(); } });
 
-/* ---- the form ---- */
-function reach() { // what the choice means, in the terms of the job
-  if (!now) return endsOnly ? 'The berth with the fault.' : 'A coast covers all its harbours. A harbour covers all its berths.';
-  if (endsOnly) return `At ${way(now)[1].name}, ${now.up.name}.`;
-  const b = ends(now).length, h = now.level ? 1 : now.kids.length;
-  return b === 1 ? 'Shows on the screen at this berth only.' : `Shows on ${b} berth screens${h > 1 ? ` in ${h} harbours` : ''}.`;
-}
+/* ---- the field ---- */
+const reach = () => (!now ? (endsOnly ? 'Open a category to see its product types' : 'Any level can be chosen') : `${count(now)} products${now.kids.length ? `, everything in ${now.name.toLowerCase()}` : ''}`);
 function draw() {
-  const l = way(now); by.setAttribute('aria-labelledby', 'place-label place-value'); by.classList.toggle('is-bad', !!bad);
-  by.innerHTML = `<span id="place-value" style="display:contents">${now ? `${l.length > 1 ? `<span class="way">${l.slice(0, -1).map((n) => ui.escape(n.name)).join(' / ')} /</span> ` : ''}<span class="end">${ui.escape(now.name)}</span>` : `<span class="is-empty">${ASK}</span>`}</span>${ui.icon('up-down', 'sm')}`;
-  $('place-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${ui.escape(reach())}</p>`;
+  const l = way(now); by.setAttribute('aria-labelledby', 'cat-label cat-value'); by.classList.toggle('is-bad', !!bad);
+  by.innerHTML = `<span id="cat-value" style="display:contents">${now ? `${l.length > 1 ? `<span class="way">${l.slice(0, -1).map((n) => ui.escape(n.name)).join(' / ')} /</span> ` : ''}<span class="end">${ui.escape(now.name)}</span>` : `<span class="is-empty">${ASK}</span>`}</span>${ui.icon('up-down', 'sm')}`;
+  $('cat-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${ui.escape(reach())}</p>`;
 }
 draw();
-$('form').addEventListener('submit', (e) => {
-  e.preventDefault(); if (!now) { bad = ASK; draw(); return by.focus(); }
-  const b = ends(now).length; $('done').innerHTML = `${ui.icon('check-circle')}${endsOnly ? 'Report sent.' : `Now showing on ${b} ${b === 1 ? 'screen' : 'screens'}.`}`;
-});
 // Opens by itself so that the tree can be seen at once. In a product it waits for a press.
-addEventListener('DOMContentLoaded', () => setTimeout(() => { open(true); if (state === 'searching') { find.value = 'pier'; found = search(find.value); } }));
+addEventListener('DOMContentLoaded', () => setTimeout(() => { if (state === 'error') return; open(true); if (state === 'searching') { find.value = 'shoes'; found = search(find.value); } }));
 </script>
 </body>
 </html>

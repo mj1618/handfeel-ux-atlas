@@ -112,8 +112,8 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 **Also consider**
 
 - Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`): A row of choices when there is room; one dropdown button when there is not. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/folds-to-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg)
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
 
 ### 2. Multi-select toggle group (`segmented-controls/many-on-at-once`)
@@ -197,7 +197,7 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
 - Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
-- multi-selects (not in the index yet)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
 
 ### 3. Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`)
 
@@ -279,8 +279,8 @@ At 390 px four choices like these are always one 44 px button, and the menu come
 **Also consider**
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- The rest under More (`tabs/rest-under-more`): Tabs that do not fit wait in a menu, and the one you pick moves into the row and stays there. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
 - toolbars (not in the index yet)
 
 ### 4. Preset values with custom option (`segmented-controls/with-own-value`)
@@ -366,7 +366,7 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 
 ### 5. Cycle button (click for the next value) (`segmented-controls/press-to-cycle`)
 
@@ -443,7 +443,7 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 **Also consider**
 
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 
 ## Pitfalls
@@ -486,8 +486,8 @@ Not separate options. Vary these yourself.
 - trend-charts (not in the index yet)
 - table-filters (not in the index yet)
 - toolbars (not in the index yet)
-- Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
 - calendars (not in the index yet)
 
 ## Sources

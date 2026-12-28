@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text fields: hint first, error after</title>
+<title>Text field with hint and error</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -76,14 +76,21 @@ const $ = (s, r = document) => r.querySelector(s);
 const MAX = 24, letters = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
+/* A message can move what is below it. So when a press ends the typing, the press lands first and the answer is shown right after. */
+let down = false, last = -1e9; addEventListener('pointerdown', () => { down = true; last = performance.now(); }, true);
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { down = false; last = performance.now(); }, true);
+const landed = (then) => { if (down) addEventListener('pointerup', () => setTimeout(then, 30), { once: true }); else if (performance.now() - last < 500) setTimeout(then, 30); else then(); };
+
 /* One entry per field: the hint, what it becomes once the form is sent, and a check that returns the way to fix it, or nothing. */
 const FIELDS = {
-  tag: { hint: `Up to ${MAX} letters. We engrave it in brass, exactly as you type it.`, sent: 'At the engraver. Ring us before Friday 8 January to change it.',
+  tag: { hint: `Up to ${MAX} letters with spaces. We engrave it in brass, exactly as you type it.`, sent: 'At the engraver. You can change it until Friday 8 January.',
     check(v) {
       if (!v) return 'Enter the name you want on the tag.';
       const all = letters(v), odd = [...new Set(all.filter((c) => !/^[\p{L}\p{M}\p{Nd} .,&'’-]+$/u.test(c)))];
-      if (odd.length) return `The engraver cannot cut ${odd.slice(0, 4).join(' ')}. Use letters, numbers and simple signs such as & or -.`;
-      if (all.length > MAX) return `This is ${all.length} letters and the tag holds ${MAX}. Take out ${all.length - MAX}.`;
+      const signs = odd.slice(0, 4).map((c) => `“${c}”`).join(' '), extra = all.length - MAX;
+      if (odd.length && extra > 0) return `The engraver cannot cut ${signs}, and this is ${plural(extra, 'letter')} too long.`;
+      if (odd.length) return `The engraver cannot cut ${signs}. Use letters, numbers and simple signs such as & or -.`;
+      if (extra > 0) return `This is ${all.length} letters and the tag holds ${MAX}. Take out ${extra}.`;
     } },
   email: { hint: 'For visit days and the harvest letter, nothing else.', sent: 'We have sent a confirmation here.',
     check(v) {
@@ -118,14 +125,14 @@ for (const id of ['tag', 'email', 'ring']) {
   const el = $(`#${id}`); let before = '';
   el.onfocus = () => { before = el.value; };
   // Leaving is the first moment to say something, and only when something was typed. An empty box waits for the button.
-  el.onblur = () => {
-    if (sent) return; el.value = el.value.trim();
+  el.onblur = () => landed(() => {
+    if (sent || document.activeElement === el) return; el.value = el.value.trim();
     if (!el.value && !wrong.has(id)) return;
     const had = wrong.has(id), error = judge(id);
     if (error && !had) hf.announce(`${$(`label[for=${id}]`).textContent.trim()}: ${error}`);
-  };
-  // Once a field is marked, it is looked at again on every key, so the error goes the moment it is right.
-  el.oninput = () => { if (wrong.has(id)) { if (!judge(id)) hf.announce('Fixed.'); } else if (el.dataset.fixed) { delete el.dataset.fixed; show(id); } };
+  });
+  // Once a field is marked, it is looked at again on every key, so the error goes the moment it is right. The tick stays while it stays right.
+  el.oninput = () => { if (wrong.has(id)) { if (!judge(id)) hf.announce('Fixed.'); } else if (el.dataset.fixed && FIELDS[id].check(el.value.trim())) { delete el.dataset.fixed; show(id); } };
 }
 $('form').onsubmit = (e) => {
   e.preventDefault();
@@ -144,8 +151,8 @@ function lock(is) {
   if (!is) $('#tag').focus();
 }
 $('#copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#ref').value); $('#ref-msg').textContent = 'Copied.'; }
-  catch { $('#ref').select(); $('#ref-msg').textContent = 'Selected. Press copy on your keyboard.'; }
+  let done = true; try { await navigator.clipboard.writeText($('#ref').value); } catch { $('#ref').select(); done = document.execCommand('copy'); }
+  $('#ref-msg').textContent = done ? 'Copied.' : 'We could not copy it. It is selected, so you can.';
   hf.announce($('#ref-msg').textContent); setTimeout(() => show('ref'), 2500);
 };
 

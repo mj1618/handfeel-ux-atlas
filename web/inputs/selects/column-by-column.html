@@ -1,23 +1,17 @@
 <!doctype html>
-<html lang="en-AU" data-theme="plain" data-today="2027-05-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Column by column: each choice opens the next column</title>
+<title>Cascading select</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .desk { max-width: 794px; margin: 0 auto; padding: 32px 16px 48px; }
-  .desk .ui-card__head { padding: 14px 20px; }
-  .desk h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
-  .desk .ui-card__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .desk .ui-card__body { display: grid; gap: 20px; padding: 20px; }
-  .desk .ui-card__foot { padding: 14px 20px; justify-content: flex-end; }
-  .done { margin: 0 auto 0 0; display: flex; gap: 8px; align-items: center; color: var(--text-muted); } .done .ui-icon { color: var(--good); }
-
+  body { background: var(--surface); }
+  .desk { max-width: 712px; margin: 0 auto; padding: 32px 16px 48px; }
   /* The closed field: the end of the path never gives way, the way there is cut first */
   .value { text-align: left; cursor: pointer; padding-right: 8px; }
   .value .way { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
@@ -26,10 +20,10 @@
   .value[aria-expanded="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .value.is-bad:not([aria-expanded="true"]) { border-color: var(--bad); }
 
-  .panel { overflow: hidden; } .panel.ui-popover { width: min(720px, calc(100vw - 16px)); max-width: none; }
+  .panel { overflow: hidden; } .panel.ui-popover { width: min(680px, calc(100vw - 16px)); max-width: none; }
   .find { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); flex: none; }
   .find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); appearance: none; } .find > input::placeholder { color: var(--text-muted); opacity: 1; } .find > input::-webkit-search-cancel-button { display: none; }
-  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 288px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 288px; }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .col + .col { border-left: 1px solid var(--line); }
   .col h3 { margin: 0; padding: 10px 12px 4px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
   .col .ui-listbox { flex: 1; min-height: 0; }
@@ -54,79 +48,65 @@
   @media (max-width: 640px) { .find > input { font-size: 16px; } }
   @media (max-width: 640px) and (prefers-reduced-motion: no-preference) { .in > .is-here { animation: in var(--dur-2) var(--ease-out); } .out > .is-here { animation: out var(--dur-2) var(--ease-out); } }
   @keyframes in { from { translate: 32px 0; opacity: 0; } } @keyframes out { from { translate: -32px 0; opacity: 0; } }
-  @media (max-width: 480px) { .desk { padding: 16px 12px 32px; } .desk :is(.ui-card__head, .ui-card__body, .ui-card__foot) { padding-inline: 16px; } .desk .ui-card__foot { flex-wrap: wrap; } }
+  @media (max-width: 480px) { .desk { padding: 20px 16px 32px; } }
 </style>
 </head>
 <body>
 <main class="desk">
-  <form class="ui-card" id="form" novalidate>
-    <div class="ui-card__head"><div><h1>Night boat to Tarn Island</h1><p>Saturday 12 June, leaves 8:30 pm. Sula, 96 m long, 212 people and 61 cars booked.</p></div></div>
-    <div class="ui-card__body">
-      <div class="ui-field"><span class="ui-label" id="berth-label">Berth</span><button class="ui-control value" type="button" id="berth" aria-haspopup="dialog" aria-expanded="false"></button><div id="berth-line"></div></div>
-      <div class="ui-field"><label class="ui-label" for="note">Note for the harbour team <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" value="Two coaches to load first"></div>
-    </div>
-    <div class="ui-card__foot"><p class="done" id="done" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg">Save changes</button></div>
-  </form>
+  <div class="ui-field"><span class="ui-label" id="cat-label">Category</span><button class="ui-control value" type="button" id="cat" aria-haspopup="dialog" aria-expanded="false"></button><div id="cat-line"></div></div>
 </main>
 
 <script>
-/* The same harbours are used by every option of this type. Coast, harbour, quay, berth and the longest ship it takes, in metres. */
-const TEXT = `North coast
- Ardvane
-  North Pier: Berth 1 110, Berth 2 84
-  Old Slip: Ramp 60
- Skellmouth
-  Ferry Pier: Berth 1 130, Berth 2 110, Berth 3 84
-  Fish Quay: Berth 4 70, Berth 5 70
- Port Harrow
-  Long Quay: Berth 1 120, Berth 2 120
-  Inner Basin: Berth 3 64
-West coast
- Tarrin Bay
-  South Pier: Berth 1 115, Berth 2 100
-  Boatyard Quay: Berth 3 58
- Little Corran
-  Passenger Pier: Berth 1 45
-  Stone Jetty: Berth 2 38
- St Maren
-  Harbour Wall: Berth 1 140, Berth 2 125, Berth 3 90
-  Marina Quay: Berth 4 52
-South coast
- Fenwick Quay
-  East Quay: Berth 1 105, Berth 2 80
-  West Quay: Berth 3 80
- Marrowby
-  Town Quay: Berth 1 118, Berth 2 118
-  Coal Pier: Berth 3 150, Berth 4 150
- Eastermouth and Newhithe Harbour
-  Commercial Wharf: Berth 11 190, Berth 12 190, Berth 14 160
-  Passenger Terminal: Berth 1 135, Berth 2 135
-  Newhithe Side: Berth 21 75`;
-const LEVELS = ['Coast', 'Harbour', 'Quay', 'Berth'], SHIP = 96;
+/* The same product categories are used by both options with levels. The number is how many products are in it. */
+const TEXT = `Home and kitchen
+ Cookware: Frying pans 24, Saucepans 18, Baking dishes 11, Kettles 9
+ Tableware: Plates 32, Bowls 21, Glasses 27, Cutlery 14
+ Kitchen tools: Knives 16, Chopping boards 12, Scales 6
+ Bedding: Sheets 28, Pillows 13, Blankets 19
+Clothing
+ Women: Dresses 64, Shirts 48, Jackets 31, Shoes 57
+ Men: Shirts 52, Trousers 39, Jackets 26, Shoes 44
+ Children: T-shirts 36, Jackets 15, Shoes 22
+Office
+ Furniture: Desks 12, Chairs 17, Shelves 8
+ Paper and notebooks: Notebooks 34, Printer paper 7, Envelopes and mailing boxes 19
+ Printing: Printers 6, Ink and toner 41
+Sports and outdoors
+ Camping: Tents 14, Sleeping bags 11, Camp kitchen 23
+ Cycling: Helmets 18, Lights 16, Locks 9
+ Fitness: Weights 13, Yoga mats 8
+Beauty and health
+ Skin care: Cleansers 29, Moisturisers 33, Sunscreen 12
+ Hair care: Shampoo 26, Brushes and combs 15
+Electronics
+ Audio: Headphones 38, Speakers 21
+ Chargers and cables: Chargers 27, Cables 45, Batteries 10`;
+const LEVELS = ['Department', 'Category', 'Product type'];
 const state0 = ui.state, root = { kids: [], level: -1, id: '' }, leaves = [];
 {
   const add = (up, name, more) => { const n = { name, up, level: up.level + 1, kids: [], id: `${up.id}${up.id && '-'}${name.toLowerCase().replace(/ /g, '')}`, ...more }; up.kids.push(n); return n; };
-  let coast, harbour;
+  let top;
   for (const l of TEXT.split('\n')) {
-    if (l[0] !== ' ') coast = add(root, l); else if (l[1] !== ' ') harbour = add(coast, l.trim());
-    else { const [quay, berths] = l.trim().split(': '), q = add(harbour, quay); for (const b of berths.split(', ')) { const [, name, m] = /^(.*) (\d+)$/.exec(b); leaves.push(add(q, name, { m: +m })); } }
+    if (l[0] !== ' ') { top = add(root, l); continue; }
+    const [mid, ends] = l.trim().split(': '), m = add(top, mid);
+    for (const e of ends.split(', ')) { const [, name, n] = /^(.*) (\d+)$/.exec(e); leaves.push(add(m, name, { m: +n })); }
   }
 }
 const way = (n) => { const l = []; for (; n?.up; n = n.up) l.unshift(n); return l; };
-leaves.find((n) => n.id.includes('coalpier-berth4')).closed = 'Closed for repairs until 18 June';
-if (state0 === 'branch-failed') root.kids[2].load = 'todo';
-const why = (n) => n.closed ?? (n.m < SHIP ? `${n.m} m, too short for Sula` : '');
+leaves.find((n) => n.name === 'Knives').closed = 'Restricted. Ask an admin to add it.';
+if (state0 === 'branch-failed') root.kids[1].load = 'todo';
+const why = (n) => n.closed ?? '';
 
 const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
-const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('berth');
-let now = state === 'first' || state === 'branch-failed' ? null : leaves.find((n) => n.id === 'northcoast-skellmouth-ferrypier-berth2'), saved = now, bad = '';
+const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('cat');
+let now = state === 'first' || state === 'branch-failed' || state === 'error' ? null : leaves.find((n) => n.name === 'Saucepans'), bad = state === 'error' ? 'Choose a category' : '';
 
 /* ---- the panel ---- */
 const inside = make(`<div style="display:contents">
-  <label class="find">${ui.icon('search', 'sm')}<input type="search" id="find" placeholder="Search, for example skell 2" aria-label="Search berths" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="wipe" aria-label="Clear search" hidden>${ui.icon('x', 'sm')}</button></label>
+  <label class="find">${ui.icon('search', 'sm')}<input type="search" id="find" placeholder="Search, for example women shoes" aria-label="Search categories" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="wipe" aria-label="Clear search" hidden>${ui.icon('x', 'sm')}</button></label>
   <div class="cols" id="cols">${LEVELS.map((l, i) => `<section class="col" data-level="${i}"><h3>${l}</h3><div class="ui-listbox" role="listbox" aria-label="${l}"></div><div class="wait" hidden></div></section>`).join('')}</div>
-  <div class="ui-listbox hits" id="hits" role="listbox" aria-label="Berths found" hidden></div></div>`);
-const pop = make('<div class="ui-popover ui-popover--flush panel" popover="auto" role="dialog" aria-label="Berth"></div>');
+  <div class="ui-listbox hits" id="hits" role="listbox" aria-label="Categories found" hidden></div></div>`);
+const pop = make('<div class="ui-popover ui-popover--flush panel" popover="auto" role="dialog" aria-label="Category"></div>');
 const sheet = make(`<dialog class="ui-dialog ui-dialog--sheet panel"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><button class="ui-btn ui-btn--ghost ui-btn--icon back" type="button" id="back">${ui.icon('chevron-left')}</button><h2 class="ui-dialog__title"><span id="ask"></span><span class="trail" id="trail"></span></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div></dialog>`);
 document.body.append(pop, sheet); pop.append(inside);
 const find = $('find'), cols = $('cols'), hits = $('hits'), boxes = [...cols.querySelectorAll('.ui-listbox')], waits = [...cols.querySelectorAll('.wait')];
@@ -141,14 +121,14 @@ function drawColumn(i) {
   if (load) { boxes[i].innerHTML = ''; return; }
   boxes[i].innerHTML = (from?.kids ?? []).map((n) => {
     const off = n.m && why(n);
-    return `<div class="ui-option${path[i] === n ? ' is-path' : ''}" role="option" id="n-${n.id}" tabindex="-1" aria-selected="${chosen.includes(n)}"${off ? ' aria-disabled="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ui.escape(n.name)}</span>${n.m ? `<small>${off || `Up to ${n.m} m`}</small>` : ''}</span>${n.m ? ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ui-option__check') : ui.icon('chevron-right', 'sm')}</div>`;
+    return `<div class="ui-option${path[i] === n ? ' is-path' : ''}" role="option" id="n-${n.id}" tabindex="-1" aria-selected="${chosen.includes(n)}"${off ? ' aria-disabled="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ui.escape(n.name)}</span>${n.m ? `<small>${off || `${n.m} products`}</small>` : ''}</span>${n.m ? ui.icon('check', 'sm').replace('ui-icon', 'ui-icon ui-option__check') : ui.icon('chevron-right', 'sm')}</div>`;
   }).join('');
   boxes[i].setAttribute('aria-label', from?.up ? `${LEVELS[i]}, in ${from.name}` : LEVELS[i]);
 }
 function see(level) { // which column is the current one: only visible on a phone
   cols.className = `cols ${level > view ? 'in' : level < view ? 'out' : ''}`; view = level;
   cols.querySelectorAll('.col').forEach((c, i) => c.classList.toggle('is-here', i === view));
-  $('ask').textContent = `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = path.slice(0, view).map((n) => n.name).join(' / ') || 'Kestrel Ferry Company';
+  $('ask').textContent = `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = path.slice(0, view).map((n) => n.name).join(' / ') || 'All products';
   $('back').hidden = !view || !cols.checkVisibility(); if (view) $('back').setAttribute('aria-label', `Back to ${LEVELS[view - 1].toLowerCase()}`);
 }
 /* Opens a branch: the columns after it change, the ones before it stay where they were scrolled. */
@@ -156,9 +136,9 @@ function enter(n) {
   if (path[n.level] === n && path.length === n.level + 1) return;
   path = way(n); boxes[n.level].querySelectorAll('.is-path').forEach((o) => o.classList.remove('is-path')); el(n).classList.add('is-path');
   if (n.load === 'todo') fetchKids(n);
-  for (let i = n.level + 1; i < 4; i++) { drawColumn(i); boxes[i].scrollTop = 0; }
+  for (let i = n.level + 1; i < 3; i++) { drawColumn(i); boxes[i].scrollTop = 0; }
 }
-/* A branch that is not here yet. In this demo South coast fails once, then answers. */
+/* A branch that is not here yet. In this demo Clothing fails once, then answers. */
 function fetchKids(n) {
   const again = n.load === 'failed'; n.load = 'busy'; ui.say(`Loading ${n.name}`);
   setTimeout(() => {
@@ -172,13 +152,13 @@ cols.addEventListener('keydown', (e) => { if (e.target.closest('.wait button') &
 function focus(n, opt) { if (!el(n)) return; cols.querySelectorAll('[tabindex="0"]').forEach((o) => { o.tabIndex = -1; }); el(n).tabIndex = 0; el(n).focus(opt); }
 function choose(n) {
   if (why(n)) { ui.say(`${n.name} cannot be chosen. ${why(n)}`); return; }
-  now = n; bad = ''; $('done').textContent = ''; close(); draw(); ui.say(way(n).map((x) => x.name).join(', '));
+  now = n; bad = ''; close(); draw(); ui.say(way(n).map((x) => x.name).join(', '));
 }
 const act = (n) => { if (n.kids.length) { enter(n); see(n.level + 1); if (!n.load) ui.say(`${n.name}, ${n.kids.length} to choose from`); } else choose(n); };
 
 function open(quiet) {
   const host = narrow.matches ? sheet : pop; host.append(inside); search(find.value = '');
-  path = now ? way(now).slice(0, 3) : []; for (let i = 0; i < 4; i++) drawColumn(i);
+  path = now ? way(now).slice(0, 2) : []; for (let i = 0; i < 3; i++) drawColumn(i);
   view = path.length; see(view);
   if (host === sheet) sheet.showModal(); else ui.show(pop, by);
   by.setAttribute('aria-expanded', true); see(view);
@@ -213,35 +193,32 @@ const nav = ui.listbox(find, hits, { pick: (o) => choose(nodes.get(o.dataset.id)
 function search(q) {
   q = q.trim(); const found = leaves.filter((n) => ui.matches(way(n).map((x) => x.name).join(' '), q));
   cols.hidden = !!q; cols.style.display = q ? 'none' : ''; hits.hidden = !q; $('wipe').hidden = !q; find.setAttribute('aria-expanded', !!q);
-  if (sheet.open) { $('back').hidden = !!q || !view; $('ask').textContent = q ? `${found.length} ${found.length === 1 ? 'berth' : 'berths'} found` : `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = q ? 'Showing the whole path' : path.slice(0, view).map((n) => n.name).join(' / ') || 'Kestrel Ferry Company'; }
+  if (sheet.open) { $('back').hidden = !!q || !view; $('ask').textContent = q ? `${found.length} ${found.length === 1 ? 'category' : 'categories'} found` : `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = q ? 'Showing the whole path' : path.slice(0, view).map((n) => n.name).join(' / ') || 'All products'; }
   if (!q) return;
   found.sort((a, b) => !!why(a) - !!why(b)); // the ones you can choose come first
-  hits.innerHTML = found.map((n) => `<div class="ui-option" role="option" data-id="n-${n.id}" aria-selected="${n === now}"${why(n) ? ' aria-disabled="true"' : ''}><span class="hit">${way(n.up).map((x) => ui.mark(x.name, q)).join(' / ')} / <b>${ui.mark(n.name, q)}</b></span><span class="ui-num">${why(n) || `Up to ${n.m} m`}</span></div>`).join('')
-    || `<p class="none">No berth has “${ui.escape(q)}” in its path. Try a harbour or a quay.</p>`;
-  nav.refresh(); ui.say(found.length ? `${found.length} found` : 'No berth found');
+  hits.innerHTML = found.map((n) => `<div class="ui-option" role="option" data-id="n-${n.id}" aria-selected="${n === now}"${why(n) ? ' aria-disabled="true"' : ''}><span class="hit">${way(n.up).map((x) => ui.mark(x.name, q)).join(' / ')} / <b>${ui.mark(n.name, q)}</b></span><span class="ui-num">${why(n) || `${n.m} products`}</span></div>`).join('')
+    || `<p class="none">No category matches “${ui.escape(q)}”. Try a department, such as clothing.</p>`;
+  nav.refresh(); ui.say(found.length ? `${found.length} found` : 'No category found');
 }
 find.addEventListener('input', () => search(find.value));
 find.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && find.value) { e.preventDefault(); e.stopPropagation(); find.value = ''; search(''); }
+  else if (e.key === 'Enter' && hits.childElementCount && !hits.querySelector('[role="option"]:not([aria-disabled])')) { const o = hits.querySelector('[role="option"]'); if (o) choose(nodes.get(o.dataset.id)); } // only unavailable ones: says why
   else if (e.key === 'ArrowDown' && !find.value) { e.preventDefault(); const o = cols.querySelector('.is-here [tabindex="0"]') ?? cols.querySelector('[tabindex="0"]'); o?.focus(); }
   else if (e.key === 'Tab' && (e.shiftKey || find.value)) close();
 });
 $('wipe').addEventListener('click', () => { find.value = ''; search(''); find.focus(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen() && !e.defaultPrevented) { e.preventDefault(); close(); } });
 
-/* ---- the form ---- */
+/* ---- the field ---- */
 function draw() {
-  const l = way(now); by.setAttribute('aria-labelledby', 'berth-label berth-value'); by.setAttribute('aria-describedby', 'berth-line'); by.classList.toggle('is-bad', !!bad);
-  by.innerHTML = `<span id="berth-value" style="display:contents">${now ? `<span class="way">${l.slice(0, 3).map((n) => ui.escape(n.name)).join(' / ')} /</span> <span class="end">${ui.escape(now.name)}</span>` : '<span class="is-empty">Choose a berth</span>'}</span>${ui.icon('up-down', 'sm')}`;
-  $('berth-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${now ? `Takes ships up to ${now.m} m. Sula is ${SHIP} m.` : `Sula needs a berth of ${SHIP} m or more.`}</p>`;
+  const l = way(now); by.setAttribute('aria-labelledby', 'cat-label cat-value'); by.setAttribute('aria-describedby', 'cat-line'); by.classList.toggle('is-bad', !!bad);
+  by.innerHTML = `<span id="cat-value" style="display:contents">${now ? `<span class="way">${l.slice(0, -1).map((n) => ui.escape(n.name)).join(' / ')} /</span> <span class="end">${ui.escape(now.name)}</span>` : '<span class="is-empty">Choose a category</span>'}</span>${ui.icon('up-down', 'sm')}`;
+  $('cat-line').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help">${now ? `${now.m} products in ${ui.escape(now.name.toLowerCase())}` : 'Department, category, then product type'}</p>`;
 }
 draw();
-$('form').addEventListener('submit', (e) => {
-  e.preventDefault(); if (!now) { bad = 'Choose a berth'; draw(); return by.focus(); }
-  $('done').innerHTML = now === saved ? 'Nothing has changed, so there was nothing to save.' : `${ui.icon('check-circle')}Saved. Sula goes to ${now.name}, ${ui.escape(now.up.up.name)}.`; saved = now;
-});
 // Opens by itself so that the columns can be seen at once. In a product it waits for a press.
-addEventListener('DOMContentLoaded', () => setTimeout(() => { if (state === 'closed') return; open(true); if (state === 'branch-failed') act(root.kids[2]); if (state === 'path-search') { find.value = 'skell ferry'; search(find.value); } }));
+addEventListener('DOMContentLoaded', () => setTimeout(() => { if (state === 'closed' || state === 'error') return; open(true); if (state === 'branch-failed') act(root.kids[1]); if (state === 'path-search') { find.value = 'shoes'; search(find.value); } }));
 </script>
 </body>
 </html>

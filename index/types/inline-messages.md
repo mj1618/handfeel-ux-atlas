@@ -379,7 +379,7 @@ The line keeps count and 'Show', and the causes wrap below. Each case is stacked
 **Also consider**
 
 - long-jobs/partly-done (not in the index yet)
-- bulk-actions/some-cannot (not in the index yet)
+- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
 - imports-exports/match-check-import (not in the index yet)
 - On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/on-the-thing-itself.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/on-the-thing-itself.jpg)
 
@@ -415,7 +415,7 @@ Not separate options. Vary these yourself.
 - order-handling (not in the index yet)
 - bills-expenses (not in the index yet)
 - imports-exports (not in the index yet)
-- bulk-actions (not in the index yet)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
 
 ## Goes with
 

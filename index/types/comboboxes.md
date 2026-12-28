@@ -121,7 +121,7 @@ The field opens a full screen: back arrow, the text box with the keyboard up, th
 
 **Also consider**
 
-- Rows that explain themselves (`selects/rich-rows`): Every row carries the facts that decide: a line of detail, a price, or the reason it is off. The choice is made inside the list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
 - Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
 - Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
 - Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
@@ -214,7 +214,7 @@ The search is a full screen with the add row under the results. Adding closes it
 **Also consider**
 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- multi-selects/shared-tags (not in the index yet)
+- Tag picker with near-match check (`multi-selects/shared-tags`): Pick from the team's tags or make a new one, after seeing those that nearly match. Works on one record or on many. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/shared-tags.jpg)
 - form-layouts/quick-then-more (not in the index yet)
 
 ### 3. Pick by who is free (`comboboxes/who-is-free`)
@@ -388,7 +388,7 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - data-tables (not in the index yet)
 - table-filters/row-of-dropdowns (not in the index yet)
-- multi-selects/two-lists (not in the index yet)
+- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg)
 
 ### 5. Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`)
 
@@ -515,10 +515,10 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Selects (`selects`): Pick exactly one thing from a list we already know, without having to spell it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- multi-selects (not in the index yet)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- dialogs (not in the index yet)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
 - address-fields (not in the index yet)
 - search-boxes (not in the index yet)
 

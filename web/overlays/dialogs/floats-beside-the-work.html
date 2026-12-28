@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Floating window (non-modal)</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  .run { display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; background: none; font-weight: var(--fw-strong); text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .run:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+
+  /* The window. Not modal: no veil, and the page stays in use. */
+  .win { position: fixed; z-index: 20; width: 400px; max-height: calc(100dvh - 32px); margin: 0; inset: auto; }
+  .win__bar { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 6px 0 var(--sp-4); border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; }
+  .win__bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .win__bar h2 > span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .win.is-held { transition: none; } .win.is-held .win__bar { cursor: grabbing; }
+  .win.is-small .win__bar { border-bottom-color: transparent; } .win.is-small .win__body { display: none; }
+  .msg { display: grid; }
+  .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 7px var(--sp-4); border-bottom: 1px solid var(--line); max-height: 112px; overflow-y: auto; } .to > span:first-child { color: var(--text-muted); }
+  .to > .ui-muted { padding-left: 2px; }
+  .msg :is(input, textarea) { width: 100%; padding: 12px var(--sp-4); border: 0; background: none; font: inherit; color: inherit; } .msg :is(input, textarea)::placeholder { color: var(--text-muted); } .msg :is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg > input { border-bottom: 1px solid var(--line); } .msg > textarea { display: block; height: 180px; resize: none; line-height: 22px; }
+  .msg > footer { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .msg > footer > p { margin: 0; color: var(--bad); font-size: var(--fs-13); }
+  /* On a phone nothing floats: it docks to the bottom edge, and the page can scroll clear of it */
+  @media (max-width: 640px) {
+    .win { --_from: 0 48px; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .win__bar { height: 56px; cursor: default; touch-action: auto; } #corners-b { display: none; }
+    .msg > textarea { height: 104px; } .msg :is(input, textarea) { font-size: 16px; } .msg > footer > .ui-btn { flex: 1; }
+    body.has-win .back { padding-bottom: calc(var(--win, 0px) + 24px); }
+  }
+</style>
+</head>
+<body>
+<main class="back">
+  <header><h1>People in Website redesign <span class="ui-muted ui-num" id="taken" style="font-weight:400"></span></h1><button class="ui-btn ui-btn--primary" type="button" id="open" aria-expanded="false" aria-controls="calc"><i data-ui-icon="mail"></i>New message</button>
+</header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Office</th></tr></thead><tbody id="team"></tbody></table></div>
+  <button class="ui-btn ui-btn--link" type="button" id="more" style="margin-top:8px"></button>
+</main>
+
+<dialog class="ui-dialog win" id="calc" data-ui-strict aria-label="New message">
+  <div class="win__bar" id="bar">
+    <h2 id="title">New message</h2>
+    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="corners-b" data-ui-menu="corners" data-ui-align="end" data-ui-tip="Move to a corner"><i data-ui-icon="grid sm"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="small" aria-label="Make it small"><i data-ui-icon="minus sm"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x sm"></i></button>
+  </div>
+  <form class="win__body msg" id="body" novalidate autocomplete="off">
+    <div class="to" id="to" role="group" aria-label="To"></div>
+    <input id="subject" aria-label="Subject" placeholder="Subject" maxlength="120">
+    <textarea id="t" aria-label="Message" placeholder="Write your message"></textarea>
+    <footer><button class="ui-btn ui-btn--primary" id="send"><span>Send</span></button><p id="err" role="alert"></p></footer>
+  </form>
+  <div class="ui-menu" id="corners" popover>
+    <button class="ui-menu__item" data-corner="left top"><span>Top left</span></button><button class="ui-menu__item" data-corner="right top"><span>Top right</span></button><button class="ui-menu__item" data-corner="left bottom"><span>Bottom left</span></button><button class="ui-menu__item" data-corner="right bottom"><span>Bottom right</span></button>
+  </div>
+</dialog>
+
+<script>
+  // The people at the company: name, role, office, and 1 = already in the project, 2 = worked with you recently
+  const PEOPLE = `Abel Marchetti,Designer,Sydney,1|Adaeze Okonjo,Copywriter,Remote,1|Agnes Lindqvist,Account manager,Remote,0|Amara Whitlock,Project manager,Perth,2|Anna Kowal,Developer,Hobart,1|Anna Kowalczyk,Developer,Sydney,2|Arjun Pillai,Tester,Remote,1|Beatriz Fontes,Designer,Remote,1|Bram de Wilde,Copywriter,Perth,0|Callum Orr,Account manager,Hobart,1|Celeste Aubin,Project manager,Sydney,0|Chidi Nwosu,Developer,Remote,1|Clara Voss,Developer,Remote,2|Dai Prosser,Tester,Perth,1|Delphine Roy,Designer,Hobart,0|Dimitri Kalas,Copywriter,Sydney,1|Edith Marlow,Account manager,Remote,0|Elif Aydin,Project manager,Remote,1|Emeka Balogun,Developer,Perth,1|Erin Tallis,Developer,Hobart,0|Farah Siddiqui,Tester,Sydney,1|Felix Baumann,Designer,Remote,2|Freya Halloran,Copywriter,Remote,1|Gareth Pell,Account manager,Perth,0|Giulia Serra,Project manager,Hobart,1|Hana Morimoto,Developer,Sydney,1|Hugo Lestrange,Developer,Remote,0|Ines Caldeira,Tester,Remote,0|Isla Drummond,Designer,Perth,1|Jae-won Seo,Copywriter,Hobart,0|Jonas Eklund,Account manager,Sydney,1|Josephine Achterberg,Project manager,Remote,0|Kaito Arakawa,Developer,Remote,1|Kirsten Boyle,Developer,Perth,0|Lachlan Moss,Tester,Hobart,0|Leila Farrokh,Designer,Sydney,1|Lorcan Dunne,Copywriter,Remote,0|Luz Maldonado,Account manager,Remote,1|Maeve Corrigan,Project manager,Perth,0|Malik Traore,Developer,Hobart,1|Marguerite Oyelaran-Featherstone,Developer,Sydney,0|Mateus Prado,Tester,Remote,0|Mina Rahimi,Designer,Remote,1|Niamh Tully,Copywriter,Perth,0|Nikhil Verma,Account manager,Hobart,1|Oksana Bilyk,Project manager,Sydney,0|Oscar Penhale,Developer,Remote,0|Pilar Quintana,Developer,Remote,1|Priya Raman,Tester,Perth,1|Quentin Hale,Designer,Hobart,0|Rasmus Thorne,Copywriter,Sydney,0|Rosa Benedetti,Account manager,Remote,0|Sam Reid,Project manager,Remote,1|Sam Reid,Developer,Perth,0|Sione Tavita,Developer,Hobart,1|Sofia Lindgren,Tester,Sydney,0|Tamsin Yeo,Designer,Remote,0|Thabo Molefe,Copywriter,Remote,1|Ursula Brandt,Account manager,Perth,0|Viktor Sokol,Project manager,Hobart,0|Wren Abernathy,Developer,Sydney,0|Yusuf Demir,Developer,Remote,0`
+    .split('|').map((l, i) => { const [name, role, office, k] = l.split(','); return { id: i, name, role, office, inside: k === '1', recent: k === '2' }; });
+  const initials = (n) => n.split(' ').map((w) => w[0]).filter((c) => /[A-Z]/.test(c)).slice(0, 2).join('') || n[0].toUpperCase();
+  const face = (m, size = '') => `<span class="ui-avatar ${size} ui-avatar--${(m.id % 6) + 1}" aria-hidden="true">${initials(m.name)}</span>`;
+  const NAME = (m) => `<button class="run" type="button" data-run="${m.id}" aria-label="${ui.escape(m.name)}, add to the message">${ui.escape(m.name)}</button>`;
+  // The people table on the page
+  let showAll = false, news = [];
+  const team = PEOPLE.filter((m) => m.inside);
+  function drawTeam() {
+    const n = showAll ? team.length : Math.max(9, news.length + 4), $m = document.getElementById('more');
+    document.getElementById('team').innerHTML = team.slice(0, n).map((m) => `<tr data-id="${m.id}" class="${news.includes(m.id) ? 'is-new' : ''}"><td data-m="title"><span class="ui-person">${face(m, 'ui-avatar--sm')}${typeof NAME === 'function' ? NAME(m) : `<span>${ui.escape(m.name)}</span>`}</span></td><td data-m="meta">${m.guest ? 'Guest, invited' : m.role}</td><td data-m="end">${m.office ?? ''}</td></tr>`).join('');
+    $m.hidden = team.length <= n; $m.textContent = `Show all ${team.length}`; document.getElementById('taken').textContent = team.length;
+  }
+  document.getElementById('more').onclick = () => { showAll = true; drawTeam(); };
+
+  /* ---- the message ---- */
+  const $ = (id) => document.getElementById(id), win = $('calc'), phone = matchMedia('(max-width: 640px)');
+  const to = new Set();
+  function draw() {
+    $('to').innerHTML = `<span>To</span>${[...to].map((id) => `<span class="ui-token">${ui.escape(PEOPLE[id].name)}<button type="button" data-off="${id}" aria-label="Remove ${ui.escape(PEOPLE[id].name)}">${ui.icon('x', 'sm')}</button></span>`).join('') || '<span class="ui-muted">Click a name on the page</span>'}`;
+    const small = win.classList.contains('is-small'), n = to.size;
+    $('title').innerHTML = small && n ? `${ui.escape($('subject').value.trim() || 'New message')} <span>to ${n === 1 ? ui.escape(PEOPLE[[...to][0]].name) : `${n} people`}</span>` : 'New message';
+    document.querySelectorAll('#team tr').forEach((tr) => tr.classList.toggle('is-selected', win.open && to.has(+tr.dataset.id)));
+    fit();
+  }
+  $('to').onclick = (e) => { const b = e.target.closest('[data-off]'); if (!b) return; to.delete(+b.dataset.off); draw(); ($('to').querySelector('button') ?? $('subject')).focus(); };
+  $('body').onsubmit = (e) => {
+    e.preventDefault(); const why = !to.size ? 'Add at least one person' : !$('t').value.trim() ? 'The message is empty' : '';
+    $('err').textContent = why; if (why) return to.size && $('t').focus();
+    $('send').setAttribute('aria-busy', true);
+    setTimeout(() => { const n = to.size; $('send').removeAttribute('aria-busy'); to.clear(); $('body').reset(); shut(); ui.toast(`Message sent to ${n} ${n === 1 ? 'person' : 'people'}.`); }, 700);
+  };
+  $('body').oninput = () => { $('err').textContent = ''; };
+
+  /* ---- where it is: held by its nearest corner, so it stays put when the window or its own height changes ---- */
+  let pos = { x: 'right', y: 'bottom', dx: 24, dy: 24 };
+  try { pos = JSON.parse(sessionStorage.getItem('demo-message-window')) ?? pos; } catch { /* storage may be off */ }
+  const keep = () => { try { sessionStorage.setItem('demo-message-window', JSON.stringify(pos)); } catch { /* fine without */ } };
+  function set() {
+    const w = win.offsetWidth, h = win.offsetHeight, dx = Math.max(8, Math.min(pos.dx, innerWidth - w - 8)), dy = Math.max(8, Math.min(pos.dy, innerHeight - h - 8));
+    Object.assign(win.style, { left: '', right: '', top: '', bottom: '' }); win.style[pos.x] = `${dx}px`; win.style[pos.y] = `${dy}px`;
+  }
+  const fit = () => { set(); document.body.style.setProperty('--win', `${win.offsetHeight}px`); };
+  const corner = (x, y) => { pos = { x, y, dx: 24, dy: 24 }; keep(); set(); };
+  addEventListener('resize', fit);
+  $('bar').addEventListener('pointerdown', (e) => {
+    if (e.button || phone.matches || e.target.closest('button')) return;
+    const r = win.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top; let l = r.left, t = r.top, moved = false;
+    $('bar').setPointerCapture(e.pointerId); win.classList.add('is-held');
+    const move = (m) => {
+      moved = true; l = Math.max(8, Math.min(m.clientX - ox, innerWidth - r.width - 8)); t = Math.max(8, Math.min(m.clientY - oy, innerHeight - r.height - 8));
+      Object.assign(win.style, { left: `${l}px`, top: `${t}px`, right: 'auto', bottom: 'auto' });
+    };
+    const end = () => {
+      $('bar').removeEventListener('pointermove', move); win.classList.remove('is-held'); if (!moved) return;
+      const right = innerWidth - r.width - l, bottom = innerHeight - r.height - t, snap = (n) => (n < 32 ? 24 : n); // close to an edge it lines up with it
+      pos = { x: l <= right ? 'left' : 'right', y: t <= bottom ? 'top' : 'bottom', dx: snap(Math.min(l, right)), dy: snap(Math.min(t, bottom)) }; keep(); set();
+    };
+    $('bar').addEventListener('pointermove', move); $('bar').addEventListener('pointerup', end, { once: true }); $('bar').addEventListener('pointercancel', end, { once: true });
+  });
+  $('corners').addEventListener('click', (e) => { const b = e.target.closest('[data-corner]'); if (b) corner(...b.dataset.corner.split(' ')); });
+  const small = (yes) => { win.classList.toggle('is-small', yes); $('small').innerHTML = ui.icon(yes ? 'maximize' : 'minus', 'sm'); $('small').setAttribute('aria-label', yes ? 'Open it again' : 'Make it small'); draw(); };
+  $('small').onclick = () => small(!win.classList.contains('is-small'));
+  $('bar').ondblclick = (e) => { if (!e.target.closest('button')) small(!win.classList.contains('is-small')); };
+
+  /* ---- open, close, and going between the window and the page ---- */
+  let back = null; // where on the page you were
+  function show(focus = true) {
+    if (!win.open) { const was = document.activeElement; win.show(); if (!focus) { document.activeElement.blur(); if (was !== document.body) was.focus({ preventScroll: true }); } $('open').setAttribute('aria-expanded', true); document.body.classList.add('has-win'); }
+    draw(); if (focus) $('t').focus({ focusVisible: false, preventScroll: true });
+  }
+  function shut() { win.close(); $('open').setAttribute('aria-expanded', false); document.body.classList.remove('has-win'); draw(); (back?.isConnected ? back : $('open')).focus({ preventScroll: true }); }
+  $('open').onclick = () => { back = $('open'); if (win.open && !win.classList.contains('is-small')) shut(); else { small(false); show(); } };
+  $('x').onclick = shut;
+  win.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !win.querySelector('[popover]:popover-open:not(.ui-tooltip)')) { e.preventDefault(); shut(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'F6' || !win.open) return; e.preventDefault();
+    if (win.contains(document.activeElement)) (back?.isConnected ? back : $('open')).focus(); else (win.classList.contains('is-small') ? $('small') : $('t')).focus();
+  });
+  document.addEventListener('focusin', (e) => {
+    if (win.contains(e.target)) return; back = e.target;
+    if (!win.open || e.target === document.body) return;
+    // Never cover what the keyboard has just reached: step aside, or on a phone scroll it into view
+    const a = e.target.getBoundingClientRect(), b = win.getBoundingClientRect();
+    if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom || !e.target.matches(':focus-visible')) return;
+    if (phone.matches) scrollBy({ top: a.bottom - b.top + 24 }); else { pos.x = pos.x === 'left' ? 'right' : 'left'; keep(); set(); }
+  });
+
+  /* ---- the page: a press on a name feeds the window ---- */
+  $('team').addEventListener('click', (e) => {
+    const b = e.target.closest('.run'); if (!b) return; const id = +b.dataset.run;
+    if (win.open && to.has(id)) to.delete(id); else to.add(id);
+    $('err').textContent = ''; show(false); ui.say(`${PEOPLE[id].name} ${to.has(id) ? 'added to' : 'removed from'} the message`);
+  });
+  $('more').onclick = () => { showAll = true; drawTeam(); draw(); };
+
+  drawTeam();
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state; if (s !== 'default') try { sessionStorage.removeItem('demo-message-window'); } catch { /* fine */ }
+    if (s === 'moved') pos = { x: 'left', y: 'bottom', dx: 40, dy: 60 }; else if (s === 'minimised' || s === 'empty') pos = { x: 'right', y: 'bottom', dx: 24, dy: 24 };
+    if (s !== 'empty') { to.add(team[1].id); to.add(team[3].id); $('subject').value = 'Home page design'; $('t').value = 'Hi both,\n\nThe home page design is ready. Could you have a look before Friday?'; }
+    show(false); if (s === 'minimised') small(true);
+  });
+</script>
+</body>
+</html>

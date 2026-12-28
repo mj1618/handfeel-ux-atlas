@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Alert dialog</title>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 960px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 36px; margin-bottom: var(--sp-3); }
+  .back > header > h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  tr.is-new { animation: arrived 5s var(--ease-out); }
+  @keyframes arrived { 0%, 60% { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .back .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .back tbody tr { padding-left: 16px !important; column-gap: 0; } .back tr.is-selected > * { box-shadow: none !important; } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  .note { margin-bottom: var(--sp-4); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .note > p { flex: 1 1 240px; margin: 0; text-wrap: pretty; }
+  .note > .ui-icon { color: var(--text-muted); }
+  .note.is-unread { border-color: color-mix(in oklab, var(--warn) 34%, var(--surface)); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); }
+  .note.is-unread > .ui-icon { color: var(--warn); }
+  #list-of-tasks:focus { outline: 0; }
+  #list-of-tasks.is-shown { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The message */
+  #news .ui-dialog__head { padding-right: var(--sp-6); }
+  #news .ui-dialog__title:focus-visible { outline: 0; }
+  #news .ui-dialog__body { padding-top: var(--sp-1); }
+  .diff { margin: 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .diff > div { display: grid; grid-template-columns: 96px 1fr; padding: 8px 0; }
+  .diff > div + div { border-top: 1px solid var(--line); }
+  .diff dt { color: var(--text-muted); }
+  .diff dd { margin: 0; }
+  .diff b { font-weight: var(--fw-strong); white-space: nowrap; }
+  .diff s { margin-right: 8px; color: var(--text-muted); }
+  @media (max-width: 640px) {
+    #news { width: calc(100vw - 32px); }
+    #news .ui-dialog__head, #news .ui-dialog__body, #news .ui-dialog__foot { padding-inline: var(--sp-5); }
+    #news .ui-dialog__foot > .ui-btn { flex: 1; }
+    #news.has-choice .ui-dialog__foot { flex-direction: column-reverse; align-items: stretch; }
+    #news.has-choice .ui-dialog__foot > .ui-btn { flex: none; width: 100%; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><h1>Website redesign</h1></header>
+<div class="note is-unread" id="note"><i data-ui-icon="alert"></i><p id="note-text" role="status"></p><button class="ui-btn ui-btn--sm" type="button" id="again">Read the message</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="list-of-tasks" tabindex="-1"><thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col" class="is-num">Estimate</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</main>
+
+<dialog class="ui-dialog" id="news" data-ui-strict role="alertdialog" aria-describedby="news-text">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="news-title" tabindex="-1" autofocus></h2></div>
+  <div class="ui-dialog__body" id="news-text"></div>
+  <div class="ui-dialog__foot" id="news-foot"></div>
+</dialog>
+
+<script>
+  // The tasks on the page behind
+  const tasks = [['Write the brief', '2027-01-08', 4], ['Collect logos and photos', '2027-01-13', 6], ['Design the home page', '2027-01-22', 16], ['Design the product and checkout pages', '2027-02-05', 24], ['Build and test', '2027-02-19', 60], ['Move the old content', '2027-02-26', 12]]
+    .map(([name, day, hours]) => ({ name, day, hours }));
+  let fresh = null;
+  function drawTasks() {
+    tasks.sort((a, b) => a.day.localeCompare(b.day));
+    document.getElementById('tasks').innerHTML = tasks.map((t) => `<tr class="${t === fresh ? 'is-new' : ''}"><td data-m="title">${ui.escape(t.name)}</td><td data-m="meta">${t.was ? `<s class="ui-muted">${ui.date.text(ui.date.fromIso(t.was), false)}</s> ` : ''}${ui.date.text(ui.date.fromIso(t.day), false)}</td><td class="is-num" data-m="end">${t.hours ? `${t.hours} h` : ''}</td></tr>`).join('');
+  }
+
+  /* ---- the message ---- */
+  const $ = (id) => document.getElementById(id), dlg = $('news'), choice = ui.state === 'with-choice';
+  const rows = (l) => `<dl class="diff">${l.map(([k, was, now]) => `<div><dt>${k}</dt><dd>${was ? `<s>${was}</s>` : ''}${was ? `<b>${now}</b>` : now}</dd></div>`).join('')}</dl>`;
+  const message = choice ? {
+    title: 'The kick-off meeting has moved. Can you still come?',
+    body: `<p>The customer asked for a later day.</p>${rows([['When', 'Tue 5 Jan, 10:00 am', 'Thu 7 Jan, 2:00 pm'], ['Where', '', 'Meeting room 2, no change']])}<p>Please answer by Monday at 5:00 pm.</p>`,
+    foot: '<button class="ui-btn ui-btn--ghost is-start" type="button" data-answer="later">Decide later</button><button class="ui-btn" type="button" data-answer="out">I can’t come</button><button class="ui-btn ui-btn--primary" type="button" data-answer="in">I’ll be there</button>',
+  } : {
+    title: 'The deadline is now two weeks earlier',
+    body: `<p>The customer wants the new website before their autumn sale. Three of your tasks have new due dates.</p>${rows([['Deadline', '26 Feb', '12 Feb'], ['Budget', '', '$15,860, no change']])}`,
+    foot: '<button class="ui-btn" type="button" data-answer="show">View tasks</button><button class="ui-btn ui-btn--primary" type="button" data-answer="read">Got it</button>',
+  };
+  $('news-title').textContent = message.title; $('news-text').innerHTML = message.body; $('news-foot').innerHTML = message.foot; dlg.classList.toggle('has-choice', choice);
+
+  /** What stays on the page: loud until it is answered, then a quiet line that opens the message again. */
+  function note(answer) {
+    const open = !answer || answer === 'later', where = $('note');
+    where.classList.toggle('is-unread', open);
+    where.firstElementChild.outerHTML = ui.icon(open ? 'alert' : 'info');
+    $('note-text').innerHTML = { in: 'Kick-off meeting: Thursday 7 January, 2:00 pm. You are coming.', out: 'Kick-off meeting: Thursday 7 January, 2:00 pm. You are not coming.' }[answer] ?? (!open ? 'The deadline was moved to 12 February today.' : choice ? '<b class="ui-strong">Can you come to the kick-off meeting on Thursday?</b> Answer by Monday at 5:00 pm.' : '<b class="ui-strong">The deadline has changed.</b>');
+    $('again').textContent = answer === 'in' || answer === 'out' ? 'Change my answer' : open && choice ? 'Answer' : open ? 'Read the message' : 'Read it again';
+  }
+  let last, opened = 0;
+  function answer(a) {
+    // A key or a click that was already on its way must not answer something nobody has read
+    if (performance.now() - opened < 500) return;
+    last = a === 'show' ? 'read' : a; ui.close(dlg); note(last);
+    if (a === 'show') { const r = $('list-of-tasks'); r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); r.classList.add('is-shown'); setTimeout(() => r.classList.remove('is-shown'), 2600); }
+  }
+  const show = (by) => { ui.open(dlg, by); opened = performance.now(); };
+  $('news-foot').onclick = (e) => { const b = e.target.closest('[data-answer]'); if (b) answer(b.dataset.answer); };
+  // Escape puts it off. It does not count as read, and a press outside does nothing.
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (performance.now() - opened < 500) return; ui.close(dlg); if (!last || last === 'later') note(last = 'later'); });
+  $('again').onclick = (e) => show(e.currentTarget);
+
+  if (!choice) for (const t of tasks.slice(3)) { t.was = t.day; t.day = ui.date.iso(ui.date.addDays(ui.date.fromIso(t.day), -14)); }
+  drawTasks(); note();
+  addEventListener('DOMContentLoaded', () => show($('again')));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text fields: reads as text, edits in place</title>
+<title>Inline edit field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -49,7 +49,7 @@
   .box[aria-invalid="true"] { border-color: var(--bad); } .box[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1px var(--bad); }
   /* Save, Cancel and an error float under the box: nothing below is pushed down, so the next press still lands */
   .float { position: absolute; z-index: 3; top: calc(100% + 4px); right: 0; max-width: 100%; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); }
-  .float .ui-error { padding: 0 6px; }
+  .float p { padding: 0 6px; }
   .tree .val, .tree .box { font-size: var(--fs-20); font-weight: var(--fw-strong); line-height: 28px; letter-spacing: -.012em; padding-block: 4px; } .tree .val > .ui-icon { top: 10px; } .tree .state { min-height: 0; }
   .tree h1 { font: inherit; } .under { display: flex; flex-wrap: wrap; gap: 0 14px; min-height: 20px; }
   .foot { padding: 14px 24px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
@@ -67,12 +67,7 @@
 <section class="ui-card" aria-label="Tree 14">
   <header class="tree">
     <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">@@@SUB</h1><p>@@@BODY
-<section class="ui-card" aria-label="Tree 14">
-@@TREE@@
-  <div class="rows" id="rows"></div>
-  <p class="foot" id="foot"></p>
-</section></p></div>
+    <div></div>
   </header>
   <div class="rows" id="rows"></div>
   <p class="foot" id="foot"></p>
@@ -88,13 +83,13 @@ const letters = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' })
 
 const FACTS = [
   { id: 'page', label: 'Name of the tree', value: 'Grandad’s Bramley', head: true, check: (v) => (!v ? 'The tree needs a name.' : letters(v) > 40 ? `Take out ${letters(v) - 40}. A name has up to 40 characters.` : '') },
-  { id: 'tag', label: 'Name on the tag', value: 'Marsh & Okonedo', check: (v) => (!v ? 'The tag needs a name.' : letters(v) > 24 ? `Take out ${letters(v) - 24}. The tag holds 24.` : '') },
-  { id: 'words', label: 'Dedication', long: true, value: 'For Granny Wren, who said an apple stolen before breakfast never counts. Sit down, take one, and tell somebody a story about her.', check: (v) => (letters(v) > 180 ? `Take out ${letters(v) - 180}. The plaque holds 180.` : '') },
+  { id: 'tag', label: 'Name on the tag', value: 'Marsh & Okonedo', limit: 'Up to 24 letters', check: (v) => (!v ? 'The tag needs a name.' : letters(v) > 24 ? `Take out ${letters(v) - 24}. The tag holds 24.` : '') },
+  { id: 'words', label: 'Dedication', long: true, limit: 'Up to 180 characters', value: 'For Granny Wren, who said an apple stolen before breakfast never counts. Sit down, take one, and tell somebody a story about her.', check: (v) => (letters(v) > 180 ? `Take out ${letters(v) - 180}. The plaque holds 180.` : '') },
   { id: 'ring', label: 'Ring after a storm', value: '', add: 'Add a name and a number', check: () => '' },
   { id: 'kind', label: 'Tree', value: 'Number 14, a Bramley apple, planted 1968', fixed: true },
   { id: 'paid', label: 'Adopted until', value: '31 December 2027', fixed: true },
 ];
-const head = $('.tree > div'); head.innerHTML = '';
+const head = $('.tree > div');
 for (const f of FACTS) {
   const row = document.createElement('div'); row.className = f.head ? 'title' : 'row';
   row.innerHTML = f.head ? `<h1 id="h"><span class="ui-sr" id="k-${f.id}">${f.label}</span><div class="v"></div></h1><div class="under"><p>Tree 14, beside the beehives</p><div class="state"></div></div>`
@@ -116,11 +111,11 @@ function wire(f, row) {
   function edit(draft = f.value, focus = true) {
     editing = true; leaving = null; if (!status.classList.contains('is-bad')) say('');
     v.innerHTML = `<textarea class="box" rows="1" aria-labelledby="k-${f.id}" aria-describedby="e-${f.id}" spellcheck="${!!f.long}" autocomplete="off"${f.long ? '' : ' enterkeyhint="done"'}></textarea>
-      <div class="float"><p class="ui-error" id="e-${f.id}" hidden></p><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button type="button" class="ui-btn ui-btn--sm">Cancel</button></div>`;
+      <div class="float"><p id="e-${f.id}"></p><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button type="button" class="ui-btn ui-btn--sm">Cancel</button></div>`;
     const el = $('.box', v), [save, cancel] = v.querySelectorAll('.float button'); el.value = draft;
     const size = () => { if (CSS.supports('field-sizing: content')) return; el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; };
-    const error = (text) => { const p = $('.ui-error', v); p.hidden = !text; p.textContent = text; if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
-    size(); v.onpointerdown = (e) => { if (e.target.closest('.float')) e.preventDefault(); }; // the box keeps the focus while a button is pressed
+    const error = (text) => { const p = $('.float p', v); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || f.limit || ''; p.hidden = !p.textContent; if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+    size(); error(''); v.onpointerdown = (e) => { if (e.target.closest('.float')) e.preventDefault(); }; // the box keeps the focus while a button is pressed
     if (focus) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
     const done = (back) => {
       const next = el.value.trim(), wrong = f.check(next);
@@ -128,7 +123,12 @@ function wire(f, row) {
       v.onpointerdown = null; const old = f.value; f.value = next; read(); if (back) $('button', v).focus();
       if (next !== old) keep(old);
     };
-    const leave = () => { v.onpointerdown = null; read(); $('button', v).focus(); hf.announce('Not changed.'); };
+    const leave = () => {
+      const lost = el.value; v.onpointerdown = null; read(); $('button', v).focus(); hf.announce('Not changed.');
+      if (lost.trim() === f.value) return; // Escape is pressed by mistake too, so what was typed can be had back for a while
+      say(`<span>Cancelled</span><button type="button" class="ui-btn ui-btn--link" aria-label="Bring back what you typed in ${f.label.toLowerCase()}">Bring back</button>`);
+      $('.ui-btn', status).onclick = () => edit(lost); timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
+    };
     el.oninput = () => { if (!f.long && /\n/.test(el.value)) el.value = el.value.replace(/\s*\n\s*/g, ' '); size(); if (el.hasAttribute('aria-invalid')) error(f.check(el.value.trim())); };
     el.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Escape') { e.preventDefault(); leave(); } else if (e.key === 'Enter' && (!f.long || e.metaKey || e.ctrlKey)) { e.preventDefault(); done(true); } };
     // Going elsewhere on the page keeps the change. Going to another window leaves the box open.
@@ -140,7 +140,7 @@ function wire(f, row) {
     try {
       await store(); if (f.value !== mine) return;
       say(`<span class="ui-row" style="gap:4px">${ui.icon('check', 'sm')}Saved</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`);
-      hf.announce(`${f.label} saved.`); $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Put back'); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
+      hf.announce(`${f.label} saved.`); $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Undone'); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
       timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
     } catch { failed(old); }
   }

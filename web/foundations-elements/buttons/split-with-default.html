@@ -51,10 +51,11 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   const WAYS = [
-    { id: 'email', label: 'Confirm and email', info: (p) => `${p} gets the day and what to bring`, said: (p) => `${p} was emailed.` },
+    { id: 'email', label: 'Confirm and email', info: (p) => `${p} gets the day and what to bring`, said: (p) => `${p} gets the email at 5:00 pm.` },
     { id: 'quiet', label: 'Confirm quietly', info: (p) => `No email. You tell ${p} yourself`, said: () => 'Nobody was emailed.' },
-    { id: 'print', label: 'Confirm and print card', info: () => 'Emails, and prints the card for the shelf', said: (p) => `${p} was emailed. The card is printing.` }];
+    { id: 'print', label: 'Confirm and print card', info: () => 'Emails, and prints the card for the shelf', said: (p) => `${p} gets the email at 5:00 pm. The card is printing.` }];
   const SLOTS = [['Odalys Fenwick', '6 mugs, 2 bowls', 'Kiln 2, half a shelf', 1], ['Tobias Marchetti-Okonkwo', '14 dinner plates', 'Kiln 2, 2 shelves', 4], ['Priya Lindqvist', '3 tall vases', 'Kiln 2, 1 shelf', 5], ['Bartholomew Achterberg-Delacroix', '1 large platter', 'Kiln 2, 1 shelf', 3], ['Wren Castellanos', '22 glaze tests', 'Kiln 2, half a shelf', 2], ['Juniper Row School', '28 pinch pots', 'Kiln 2, 2 shelves', 6]];
+  let ran = -1e3; // when the last confirm ran: a double Enter must not skip past the result
   let at = 0, usual = 'email', keep = true, changed = false; const done = {};
   const way = (id) => WAYS.find((w) => w.id === id), first = () => SLOTS[at][0] === 'Juniper Row School' ? 'The school' : SLOTS[at][0].split(' ')[0];
 
@@ -71,17 +72,19 @@
   function confirm(id, quietly) {
     if (done[at]) return; done[at] = id;
     if (keep && id !== usual) { usual = id; changed = true; }
-    draw(); if (quietly) return;
+    draw(); if (quietly) return; ran = performance.now();
     $('#next').disabled ? $('#undo').focus({ focusVisible: false }) : $('#next').focus({ focusVisible: false });
   }
   $('#face').onclick = () => confirm(usual);
   document.addEventListener('click', (e) => {
     const w = e.target.closest('[data-way]'); if (w) return setTimeout(() => confirm(w.dataset.way));
-    if (e.target.closest('#keep')) { keep = $('#keep').getAttribute('aria-checked') === 'true'; return; }
+    if (e.target.closest('#keep')) { keep = $('#keep').getAttribute('aria-checked') === 'true';
+      if (!keep && usual !== 'email') { usual = 'email'; changed = false; draw(); $('#keep').focus({ focusVisible: false }); ui.say('The button emails again'); } return; }
     if (e.target.closest('#undo')) { delete done[at]; draw(); $('#face').focus({ focusVisible: false }); ui.say('Not confirmed yet'); }
     if (e.target.closest('#back')) { usual = 'email'; changed = false; draw(); $('#face').focus({ focusVisible: false }); ui.say('The button emails again'); }
   });
-  const go = (by) => { at += by; draw(); ui.say(`Slot ${at + 1} of ${SLOTS.length}, ${SLOTS[at][0]}`); const b = by > 0 ? $('#next') : $('#prev'); if (b.disabled) (by > 0 ? $('#prev') : $('#next')).focus(); };
+  const go = (by) => { if (performance.now() - ran < 500) return; at += by; draw(); ui.say(`Slot ${at + 1} of ${SLOTS.length}, ${SLOTS[at][0]}`); const b = by > 0 ? $('#next') : $('#prev'); if (b.disabled) (by > 0 ? $('#prev') : $('#next')).focus(); };
+  document.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.matches('button')) e.preventDefault(); }); // a held key counts once
   $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
   document.addEventListener('ui:state', ({ detail: { state } }) => {
     draw();
