@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List in a headset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lx { position: relative; width: 100%; height: 100%; min-height: 760px; overflow: hidden; color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none;
+    background: linear-gradient(color-mix(in oklab, var(--bg) 84%, var(--text)) 0 66%, color-mix(in oklab, var(--bg) 74%, var(--text)) 66% 100%); }
+  .lx-room { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); opacity: .13; }
+  .lx button { border: 0; margin: 0; background: none; cursor: pointer; text-align: left; }
+  .lx button:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+  .lx-glass { background: color-mix(in oklab, var(--surface) 93%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--text) 16%, transparent), 0 30px 70px -20px rgb(0 0 0 / .45); backdrop-filter: blur(24px); }
+  .lx-win { position: absolute; left: 50px; top: 56px; width: 520px; height: 560px; border-radius: 44px; }
+  .lx-win header { display: flex; justify-content: space-between; align-items: baseline; padding: 30px 40px 14px; }
+  .lx-win h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; } .lx-win header span { font-size: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lx-list { position: absolute; left: 0; right: 0; top: 82px; bottom: 0; padding: 4px 24px 40px; overflow: hidden; list-style: none; margin: 0; border-radius: 0 0 44px 44px; }
+  .lx-list li + li { margin-top: 8px; }
+  .lx-row { width: 100%; height: 76px; padding: 0 24px !important; border-radius: 26px; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+  .lx-row b { font-size: 21px; line-height: 27px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lx-row > span { min-width: 0; display: grid; } .lx-row small { font-size: 17px; line-height: 23px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lx-row em { font-style: normal; font-size: 18px; color: var(--text-muted); } .lx-row.is-out em { color: var(--accent); font-weight: 600; } .lx-row.is-done b { color: var(--text-muted); } .lx-row.is-done em { color: var(--good); }
+  /* Looking at something only lights it up. Nothing appears beside the eyes, nothing starts by itself. */
+  .lx-row:hover, .lx-row:focus-visible, .lx-row.is-look { background: color-mix(in oklab, var(--text) 11%, transparent); }
+  .lx-row:active { transform: scale(.98); }
+  .lx-jog { position: absolute; right: -52px; top: 220px; width: 60px; height: 140px; display: grid; place-items: center; cursor: ns-resize; border-radius: 30px; }
+  .lx-jog[hidden] { display: none; }
+  .lx-jog i { width: 9px; height: 60px; border-radius: 5px; background: var(--text); opacity: .75; transition: height var(--dur-1), width var(--dur-1); }
+  .lx-jog:hover i, .lx-jog.is-on i { width: 16px; height: 76px; border-radius: 8px; opacity: 1; }
+  .lx-orn { position: absolute; left: 0; bottom: -84px; right: 0; height: 76px; border-radius: 38px; padding: 6px 8px; display: flex; gap: 2px; justify-content: space-between; }
+  .lx-orn button { flex: 1; min-width: 0; height: 64px; padding: 0; border-radius: 32px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; } .lx-orn small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .lx-orn button:hover { background: color-mix(in oklab, var(--text) 11%, transparent); }
+  .lx-orn button[aria-pressed=true] { background: var(--text); color: var(--bg); } .lx-orn button[aria-pressed=true] small { color: inherit; }
+  .lx-msg { padding: 24px 16px; font-size: 19px; line-height: 27px; } .lx-msg b { display: block; font-size: 24px; line-height: 32px; }
+  .lx-btn { height: 60px; padding: 0 28px !important; border-radius: 30px; font-size: 19px; font-weight: 600; background: color-mix(in oklab, var(--text) 10%, transparent) !important; } .lx-btn.main { background: var(--accent) !important; color: var(--on-accent); }
+  .lx-btn:hover { box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--text) 40%, transparent); }
+  .lx-msg .lx-btn { margin-top: 20px; }
+  .lx-skel { height: 76px; border-radius: 26px; background: color-mix(in oklab, var(--text) 8%, transparent); }
+  .lx-card { position: absolute; width: 276px; }
+  .lx-card.is-new { animation: lx-pop var(--dur-3) var(--ease-out); } @keyframes lx-pop { from { transform: scale(.7); opacity: 0; } }
+  .lx-face { min-height: 244px; border-radius: 36px; padding: 26px 24px 20px; display: flex; flex-direction: column; }
+  .lx-face h2 { margin: 0 0 4px; font-size: 23px; line-height: 28px; overflow-wrap: anywhere; } .lx-face h2.long { font-size: 17px; line-height: 21px; }
+  .lx-face p { margin: 0; font-size: 17px; line-height: 23px; color: var(--text-muted); } .lx-face p.note { color: var(--text); margin: 6px 0 12px; } .lx-face h2.long ~ p { font-size: 15px; line-height: 19px; }
+  .lx-face .lx-btn { flex: none; margin-top: auto; width: 100%; text-align: center; }
+  .lx-bar { display: flex; align-items: center; justify-content: center; gap: 0; height: 60px; }
+  .lx-bar button { height: 60px; } .lx-x { width: 60px; display: grid; place-items: center; } .lx-x span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); } .lx-x svg { width: 16px; height: 16px; }
+  .lx-grip { width: 150px; display: grid; place-items: center; cursor: grab !important; } .lx-grip span { width: 120px; height: 10px; border-radius: 5px; background: var(--surface); box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 30%, transparent); }
+  .lx-grip:hover span, .lx-x:hover span { background: var(--text); color: var(--bg); }
+  .lx-ghost { position: absolute; z-index: 90; width: 276px; height: 76px; border-radius: 26px; padding: 0 24px; display: flex; align-items: center; font-size: 20px; font-weight: 600; pointer-events: none; } .lx-ghost.is-in { opacity: .6; }
+  .lx-hint { position: absolute; left: 640px; top: 300px; width: 500px; text-align: center; font-size: 20px; line-height: 28px; margin: 0; padding: 18px 28px; border-radius: 34px; } .lx-hint[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .lx-card.is-new { animation: none; } }
+</style>
+<main class="lx" id="lx">
+  <svg class="lx-room" viewBox="0 0 1200 760" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M0 502h1200M640 90v412M1150 90v412M640 90h510M640 230h510M640 366h510"/><path fill="currentColor" stroke="none" d="M670 160h90v68h-90zM776 176h62v52h-62zM900 140h110v88h-110zM1030 170h84v58h-84zM670 290h130v74H670zM830 310h70v54h-70zM980 280h130v84H980zM690 420h84v80h-84zM800 440h120v60H800zM960 410h150v90H960zM610 640h560l40 120H570z"/></svg>
+  <section class="lx-win lx-glass" aria-labelledby="title">
+    <header><h1 id="title">Orders to pack</h1><span id="count" role="status"></span></header>
+    <ul class="lx-list" id="list"></ul>
+    <div class="lx-jog" id="jog" role="scrollbar" aria-controls="list" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll the list"><i></i></div>
+    <nav class="lx-orn lx-glass" id="orn" aria-label="Days"></nav>
+  </section>
+  <p class="lx-hint lx-glass" id="hint">Pinch an order to open it here, or pull it to where you want it.</p>
+</main>
+<script>
+/* An online shop's orders, the same as in the web type.
+   customer | items | delivery note | delivery day | total | already packed */
+const DAYS = [['Today', 'Mon 28 Dec'], ['Tomorrow', 'Tue 29 Dec'], ['Wednesday', 'Wed 30 Dec'], ['Thursday', 'Thu 31 Dec'], ['Saturday', 'Sat 2 Jan'], ['Monday', 'Mon 4 Jan'], ['Tuesday', 'Tue 5 Jan']];
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00
+Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the front desk before delivery and use the side door on Maple Street|6|12845.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
+});
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id), lx = $('lx'), list = $('list');
+const SLOTS = [[630, 52], [918, 52], [630, 384], [918, 384]];
+let day = 0, rows = [], cards = [], z = 10, lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, wait = 0, listening = 0;
+const open = (d) => ORDERS.filter((o) => o.day === d && !o.done);
+const left = () => rows.filter((o) => !o.done).length;
+const cardOf = (o) => cards.find((c) => c.o === o);
+
+function paintDays() {
+  $('orn').innerHTML = DAYS.map(([w, d], i) => `<button data-d="${i}" aria-pressed="${i === day}" aria-label="${w}, ${open(i).length} to pack">${i ? d.slice(0, 3) : 'Today'}<small>${open(i).length || '–'}</small></button>`).join('')
+    + '<button id="mic" aria-label="Talk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>';
+}
+function row(o, i) {
+  const out = cardOf(o);
+  return `<li><button class="lx-row${out ? ' is-out' : ''}${o.done ? ' is-done' : ''}" data-i="${i}"><span><b>${o.name}</b>${o.note ? `<small>${o.note}</small>` : ''}</span><em>${o.done ? 'Packed' : out ? 'Open' : items(o.items)}</em></button></li>`;
+}
+function paint(state) {
+  $('title').textContent = `${DAYS[day][0]}, ${DAYS[day][1].replace(/^\w+ /, '')}`;
+  $('count').textContent = state || !rows.length ? '' : left() ? `${left()} to pack` : 'All packed';
+  list.innerHTML = state === 'loading' ? '<li class="lx-skel"></li>'.repeat(5)
+    : state === 'error' ? '<li class="lx-msg"><b>Monday did not load</b>There was no answer from the shop. Orders you have open stay open.<br><button class="lx-btn" id="again">Try again</button></li>'
+    : rows.length ? rows.map(row).join('') : `<li class="lx-msg"><b>Nothing to pack</b>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</li>`;
+  $('jog').hidden = list.scrollHeight <= list.clientHeight + 4;
+}
+function repaint() { const y = list.scrollTop, f = document.activeElement?.dataset?.i; paint(); list.scrollTop = y; if (f && !hf.preview) list.querySelector(`[data-i="${f}"]`)?.focus({ preventScroll: true }); }
+function load(d) {
+  day = d; clearTimeout(wait); paintDays(); list.scrollTop = 0;
+  if (lit[d]) { rows = open(d); paint(); hf.announce(`${DAYS[d][0]}, ${rows.length} to pack`); return; }
+  rows = []; paint('loading');
+  wait = setTimeout(() => { if (d === 5 && failOnce) { failOnce = false; paint('error'); hf.announce('Monday did not load'); } else { lit[d] = 1; load(d); } }, 1000);
+}
+/* An order that is open is a small window of its own. It stays where it is put, whatever the list does. */
+function place(o, x, y) {
+  let c = cardOf(o); if (c) { front(c); if (x !== undefined) move(c, x, y); return c; }
+  $('hint').hidden = true;
+  if (cards.length === 4) { const old = cards[0]; shut(old); setTimeout(() => tell(`${old.o.name} closed. Four stay open`), 0); }
+  if (x === undefined) [x, y] = SLOTS.map((s) => [s, cards.reduce((n, k) => n + Math.max(0, 276 - Math.abs(k.x - s[0])) * Math.max(0, 304 - Math.abs(k.y - s[1])), 0)]).sort((a, b) => a[1] - b[1])[0][0];
+  const el = document.createElement('section'); el.className = 'lx-card is-new'; el.setAttribute('aria-label', o.name);
+  c = { o, el, x, y }; cards.push(c); lx.append(el); face(c); move(c, x, y); front(c); repaint(); return c;
+}
+function face(c) {
+  const o = c.o, long = o.name.length > 40;
+  c.el.innerHTML = `<div class="lx-face lx-glass"><h2${long ? ' class="long"' : ''}>${o.name}</h2><p>#${o.id}, ${items(o.items)}</p>${o.note ? `<p class="note">${o.note}</p>` : ''}<button class="lx-btn${o.done ? '' : ' main'}" data-a="pack">${o.done ? 'Packed. Undo' : 'Mark packed'}</button></div>
+    <div class="lx-bar"><button class="lx-x" data-a="shut" aria-label="Close ${o.name}"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></span></button><button class="lx-grip" data-a="grip" aria-label="Move ${o.name}. Use the arrow keys"><span></span></button></div>`;
+}
+function move(c, x, y) { c.x = Math.max(8, Math.min(1200 - 284, x)); c.y = Math.max(8, Math.min(760 - 306, y)); c.el.style.left = c.x + 'px'; c.el.style.top = c.y + 'px'; }
+function front(c) { c.el.style.zIndex = ++z; }
+function shut(c) { cards = cards.filter((k) => k !== c); c.el.remove(); repaint(); }
+function pack(c) { c.o.done = !c.o.done; face(c); repaint(); paintDays(); hf.announce(c.o.done ? `${c.o.name} packed` : `${c.o.name} is back on the list`); }
+
+/* Pinch = press. A pinch that moves along the list scrolls it, a pinch that moves out of the list takes the order along. */
+let grab = null, fling = 0;
+lx.addEventListener('pointerdown', (e) => {
+  cancelAnimationFrame(fling); const r = e.target.closest('.lx-row'), g = e.target.closest('.lx-grip'), c = cards.find((k) => k.el.contains(e.target));
+  if (c) front(c);
+  if (g) grab = { kind: 'card', c, dx: e.clientX - c.x, dy: e.clientY - c.y };
+  else if (e.target.closest('#jog')) { grab = { kind: 'jog', y: e.clientY, v: 0 }; $('jog').classList.add('is-on'); jogging(); }
+  else if (e.target.closest('.lx-list')) grab = { kind: 'list', o: r ? rows[+r.dataset.i] : null, x: e.clientX, y: e.clientY, last: e.clientY, v: 0, moved: false };
+});
+addEventListener('pointermove', (e) => {
+  if (!grab) return; e.preventDefault();
+  if (grab.kind === 'card') return move(grab.c, e.clientX - grab.dx, e.clientY - grab.dy);
+  if (grab.kind === 'jog') { grab.v = (e.clientY - grab.y) / 8; $('jog').firstElementChild.style.transform = `translateY(${Math.max(-28, Math.min(28, e.clientY - grab.y))}px)`; return; }
+  const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+  if (grab.kind === 'list' && !grab.axis && Math.hypot(dx, dy) > 10) { grab.axis = Math.abs(dx) > Math.abs(dy) && grab.o ? 'out' : 'scroll'; grab.moved = true; if (grab.axis === 'out') { grab.ghost = document.createElement('div'); grab.ghost.className = 'lx-ghost lx-glass'; grab.ghost.textContent = grab.o.name.slice(0, 40); lx.append(grab.ghost); } }
+  if (grab.axis === 'scroll') { list.scrollTop -= e.clientY - grab.last; grab.v = e.clientY - grab.last; grab.last = e.clientY; }
+  if (grab.axis === 'out') { grab.ghost.style.left = e.clientX - 138 + 'px'; grab.ghost.style.top = e.clientY - 38 + 'px'; grab.ghost.classList.toggle('is-in', e.clientX < 570); }
+});
+function drop(e, ok) {
+  if (!grab) return; const g = grab; grab = null;
+  if (g.kind === 'jog') { $('jog').classList.remove('is-on'); $('jog').firstElementChild.style.transform = ''; }
+  if (g.ghost) { g.ghost.remove(); if (ok && e.clientX >= 570) place(g.o, e.clientX - 138, e.clientY - 40); }
+  if (g.axis === 'scroll' && !hf.reducedMotion) { let v = g.v; const run = () => { v *= .94; list.scrollTop -= v; if (Math.abs(v) > .4) fling = requestAnimationFrame(run); }; run(); }
+  if (g.moved) { const eat = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 60); }
+}
+addEventListener('pointerup', (e) => drop(e, true)); addEventListener('pointercancel', (e) => drop(e, false));
+function jogging() { if (grab?.kind !== 'jog') return; list.scrollTop += grab.v; requestAnimationFrame(jogging); }
+lx.addEventListener('dragstart', (e) => e.preventDefault());
+lx.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'again') return load(day); if (b.id === 'mic') return listen(); if (b.dataset.d) { load(+b.dataset.d); $('orn').children[day].focus({ preventScroll: true }); return; }
+  if (b.dataset.i) { const o = rows[+b.dataset.i], had = cardOf(o); place(o); if (!had) hf.announce(`${o.name} is open beside the list`); return; }
+  const c = cards.find((k) => k.el.contains(b)); if (!c) return;
+  if (b.dataset.a === 'pack') { if (Date.now() - (c.at || 0) < 600) return; c.at = Date.now(); pack(c); if (!hf.preview) c.el.querySelector('[data-a=pack]').focus({ preventScroll: true }); }
+  if (b.dataset.a === 'shut') { const i = rows.indexOf(c.o); shut(c); list.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }); }
+});
+lx.addEventListener('wheel', (e) => { e.preventDefault(); list.scrollTop += e.deltaY; }, { passive: false });
+list.addEventListener('scroll', () => $('jog').setAttribute('aria-valuenow', Math.round(100 * list.scrollTop / Math.max(1, list.scrollHeight - list.clientHeight))));
+addEventListener('keydown', (e) => {
+  const a = document.activeElement, g = cards.find((k) => a?.dataset?.a === 'grip' && k.el.contains(a)), d = { ArrowUp: [0, -24], ArrowDown: [0, 24], ArrowLeft: [-24, 0], ArrowRight: [24, 0] }[e.key];
+  if (d) { e.preventDefault(); if (g) return move(g, g.x + d[0], g.y + d[1]); if (!d[1]) return; const all = [...list.querySelectorAll('.lx-row')], i = all.indexOf(a), b = all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + Math.sign(d[1])))]; if (!b) return; b.focus({ preventScroll: true }); const y = b.parentElement.offsetTop; if (y < list.scrollTop) list.scrollTop = y - 4; else if (y + 130 > list.scrollTop + list.clientHeight) list.scrollTop = y + 130 - list.clientHeight; }
+  if (e.key === 'Escape' && cards.length) { const c = cards.find((k) => k.el.contains(a)) || cards.at(-1), i = rows.indexOf(c.o); shut(c); list.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }); }
+});
+let hintT = 0;
+function tell(t) { clearTimeout(hintT); Object.assign($('hint').style, cards.length ? { left: '630px', top: '686px', zIndex: 999 } : { left: '', top: '' }); $('hint').textContent = t; $('hint').hidden = false; hf.announce(t); hintT = setTimeout(() => { if (cards.length) $('hint').hidden = true; else $('hint').textContent = 'Pinch an order to open it here, or pull it to where you want it.'; }, 4500); }
+function listen() { tell('Listening. Say a customer or a day.'); }
+hf.on('voice', (text) => {
+  const t = text.toLowerCase().trim(), d = DAYS.findIndex((x) => t.includes(x[0].toLowerCase()));
+  if (/close all|close everything/.test(t)) { [...cards].forEach(shut); return tell('All closed'); }
+  if (/^(mark )?packed$/.test(t) && cards.length) { const c = cards.reduce((a, b) => +a.el.style.zIndex > +b.el.style.zIndex ? a : b); if (!c.o.done) pack(c); return tell(`${c.o.name} is packed`); }
+  if (d >= 0) return load(d);
+  const w = t.replace(/^(open|show|close)( me)? /, ''), o = w && ORDERS.find((x) => !x.done && x.name.toLowerCase().includes(w));
+  if (!o) return tell(`No order for “${text}”`); if (/^close/.test(t)) { const c = cardOf(o); if (c) shut(c); return; }
+  place(o); tell(`${o.name}, ${DAYS[o.day][0].toLowerCase()}`);
+});
+load(0);
+if (hf.preview) {
+  place(rows[1]); place(rows[0]); const s = [() => list.children[3].firstElementChild.classList.add('is-look'), () => place(rows[3]), () => pack(cardOf(rows[3])), () => { rows[3].done = false; shut(cardOf(rows[3])); }, () => {}]; let k = 0;
+  setInterval(() => { if (!hf.paused) s[k++ % s.length](); }, 1700);
+}
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -37,6 +37,7 @@ Rebuild it with the product's own components.
 - The change is a number first, then a percentage. The percentage is left out when the earlier value is under 20
 - Bars for days and weeks, a line for the 28 days of 4 weeks
 - Changing period, location or figure clears a chosen day
+- Counts have a scale of whole numbers only: no "1.5 full classes"
 - The table shows 8 rows, then "Show all 14". A press on a column head sorts, a second press turns it round
 - Every block loads and fails alone
 

@@ -30,7 +30,7 @@
 
   .facts { border-top: 1px solid var(--line); } .facts .ui-dl--rows > div { grid-template-columns: 148px minmax(0, 1fr); align-items: baseline; } .facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 24px; }
 
-  .rows > .ui-listbox { position: relative; max-height: min(400px, 60dvh); outline: 0; min-width: 220px; background: var(--surface-float); }
+  .rows > .ui-listbox { position: relative; max-height: min(400px, var(--room, 60dvh)); outline: 0; min-width: 220px; background: var(--surface-float); }
   .rows .ui-option b { flex: 1; font-weight: var(--fw-regular); min-width: 0; overflow-wrap: anywhere; } .rows .ui-option b small { display: block; font-size: var(--fs-13); line-height: 18px; }
   .rows .ui-option[aria-selected="true"] b { font-weight: var(--fw-medium); }
   .rows [role="group"] { background: inherit; }
@@ -90,6 +90,7 @@ function picker(by, { title, groups, get, set }) {
   }
   function open(focus = true) {
     draw(); const host = narrow.matches ? sheet : pop; host.append(list);
+    { const b = by.getBoundingClientRect(); pop.style.setProperty('--room', `${Math.max(200, Math.max(innerHeight - b.bottom, b.top) - 14)}px`); } // no taller than the larger side, so it never covers the field
     if (host === sheet) sheet.showModal(); else ui.show(pop, by, { width: true });
     by.setAttribute('aria-expanded', true);
     const l = opts(), here = Math.max(0, l.findIndex((o) => o.dataset.id === get()));

@@ -33,7 +33,7 @@
   .way > button > .ui-icon:last-child { transition: transform var(--dur-2); color: var(--text-muted); } .way > button[aria-expanded="true"] > .ui-icon:last-child { transform: rotate(180deg); }
   .way b { font-weight: var(--fw-medium); } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
   .way .soon { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
-  .panel { display: grid; gap: var(--sp-4); justify-items: start; padding: 4px 8px var(--sp-6) 44px; }
+  .panel { display: grid; gap: var(--sp-4); justify-items: start; padding: var(--sp-3) 8px var(--sp-6) 44px; }
   .panel form { display: grid; gap: var(--sp-4); width: 100%; justify-items: start; } .panel .ui-field, .panel .slots { width: 100%; }
   .none { display: grid; gap: var(--sp-1); justify-items: start; color: var(--text-muted); }
   .places { width: 100%; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .places li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .places span:last-child { text-align: right; }
@@ -87,7 +87,7 @@
   @media (max-width: 960px) {
     .split { grid-template-columns: minmax(0, 1fr); } .split > aside { display: none; }
     .split > main { width: min(520px, calc(100% - 32px)); padding: var(--sp-6) 0 96px; }
-    .way > button { padding: 12px 0; grid-template-columns: 24px minmax(0, 1fr) 16px; } .way .soon { grid-column: 2; grid-row: 2; margin-top: 2px; } .way > button > .ui-icon:last-child { grid-column: 3; grid-row: 1; } .panel { padding: 4px 0 var(--sp-6); }
+    .way > button { padding: 12px 0; grid-template-columns: 24px minmax(0, 1fr) 16px; } .way .soon { grid-column: 2; grid-row: 2; margin-top: 2px; } .way > button > .ui-icon:last-child { grid-column: 3; grid-row: 1; } .panel { padding: var(--sp-3) 0 var(--sp-6); }
     .open-have { position: fixed; inset: auto 0 0; display: flex; justify-content: center; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
     #outside[hidden] ~ .open-have { display: none; }
   }
@@ -112,6 +112,13 @@
           <div class="panel" id="p-branch" hidden><p>We check your ID and connect a new phone while you wait. It takes about 10 minutes.</p><ul class="places"><li><span class="ui-two"><span>Fitzroy</span><small>214 Brunel Street</small></span><span>Open until 4:30 pm</span></li><li><span class="ui-two"><span>Northcote</span><small>8 Tarn Road, beside the library</small></span><span>Closed today, opens Tue 9:30 am</span></li></ul></div></div>
       </div>
       <div class="none"><button class="ui-btn ui-btn--link" id="none" style="margin-left:-3px">I have none of these</button><p class="ui-small">You can still get back in. It takes 2 days.</p></div>
+      <span><button class="ui-btn ui-btn--link" id="leave" style="margin-left:-3px">Cancel sign-in</button></span>
+    </section>
+
+    <section class="view" id="v-gone" hidden>
+      <div><h1 tabindex="-1">You are not signed in</h1><p class="lead">We stopped before anything was opened.</p></div>
+      <span><button class="ui-btn ui-btn--primary" type="button" data-restart>Sign in again</button></span>
+      <p class="ui-small ui-muted">Did somebody else start this? Then they know your password. Change it, or call us on <span class="nb">1800 555 014.</span></p>
     </section>
 
     <section class="view" id="v-no-access" hidden>
@@ -127,7 +134,7 @@
       <ol class="ui-timeline"><li class="is-done"><span>You asked, and we told your email and mobile</span><time>Today, <span data-asked></span></time></li><li class="is-now"><b>Waiting</b><time>2 days left</time></li><li class="is-next"><span>We email you a link</span><time>Wednesday 30 December, <span data-link></span></time></li></ol>
       <dl class="ui-dl ui-dl--start"><dt>Your request</dt><dd class="ui-num">PC-7741</dd><dt>Can staff speed it up?</dt><dd>No, not by phone and not for anybody. Only a branch can, with your photo ID.</dd></dl>
       <span class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-back>I found my phone or a code</button><button class="ui-btn" id="stop">Stop this request</button></span>
-      <p class="ui-small ui-muted">Email changed too? Then the link cannot reach you. Go to a branch, or call 1800 555 014.</p>
+      <p class="ui-small ui-muted">Email changed too? Then the link cannot reach you. Go to a branch, or call <span class="nb">1800 555 014.</span></p>
     </section>
   </main>
   <aside aria-label="What you have with you"><div class="have" data-have></div></aside>
@@ -222,8 +229,9 @@
 
   /* ---- the rows ---- */
   const CALM = { app: 'You are signed in as soon as all six are there.', text: '', printed: 'Capitals and the dash do not matter.' };
+  const calm = (way) => (fields[way]?.full() ? (busy ? 'Checking the code.' : 'Press Sign in when all six are right.') : way === 'text' && sent ? `Sent at ${clock(sent)}. It works for 10 minutes.` : CALM[way]);
   function say(way, text, bad) {
-    const p = id('s-' + way), i = id('c-' + way); text ||= way === 'text' && sent ? `Sent at ${clock(sent)}. It works for 10 minutes.` : CALM[way];
+    const p = id('s-' + way), i = id('c-' + way); text ||= calm(way);
     p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad) ui.say(text);
   }
   const fields = {}; for (const w of ['app', 'text']) fields[w] = codeField($(`[data-way=${w}] .slots`), { done: (c) => check(w, c), edit: () => say(w) });
@@ -240,8 +248,8 @@
   function check(way, code) {
     if (busy || !left) return; const f = $(`[data-way=${way}]`), go = $('.ui-btn--primary', f), six = fields[way];
     const no = (text) => { six?.tone('bad'); say(way, text, true); focusOn(way); };
-    if (six ? !six.full() : !bare(code)) return no(six ? (code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.') : 'Enter a code from your page.');
-    busy = true; go.setAttribute('aria-busy', 'true');
+    if (six ? !six.full() : bare(code).length !== 8) return no(six ? (code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.') : bare(code) ? 'A printed code has 8 letters and digits. Compare it with your page.' : 'Enter a code from your page.');
+    busy = true; go.setAttribute('aria-busy', 'true'); say(way);
     setTimeout(() => {
       busy = false; go.removeAttribute('aria-busy'); const hit = CODES.find((c) => bare(c) === bare(code));
       if (way === 'printed' && USED[hit]) return no(`That code was used on ${USED[hit]}. Each works once, so take the next one.`);
@@ -262,9 +270,12 @@
     document.querySelectorAll('[data-link], [data-asked]').forEach((t) => { t.textContent = clock(asked || now()); });
   }
   id('none').onclick = () => show('no-access');
-  document.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => show('list'); });
+  const tidy = () => { open(null); id('c-printed').value = ''; for (const w in fields) fields[w].set(''); if (left) for (const w in CALM) say(w); };
+  document.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => { tidy(); show('list'); }; });
+  id('leave').onclick = () => show('gone');
+  document.querySelector('[data-restart]').onclick = () => { start(); $('h1', id('v-list')).focus(); };
   id('begin').onclick = () => { id('begin').setAttribute('aria-busy', 'true'); setTimeout(() => { id('begin').removeAttribute('aria-busy'); asked = now(); show('support'); }, 600); };
-  id('stop').onclick = () => { asked = 0; show('list'); ui.toast('Stopped. We told your email and mobile.'); };
+  id('stop').onclick = () => { asked = 0; tidy(); show('list'); ui.toast('Stopped. We told your email and mobile.'); };
 
   function start(state) {
     sent = 0; left = 5; asked = 0; busy = false; id('outside').hidden = false; id('inside').hidden = true; id('send').hidden = false; $('[data-way=text]').hidden = true; id('c-printed').value = '';

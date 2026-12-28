@@ -4,7 +4,7 @@
 All choices sit in one row; click one and the view changes at once.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to five short choices that show the same data another way or narrow a list: Day, Week, Month; List, Board, Calendar; All, Open, Refunded.
 - Avoid when: The choices lead to different content (use tabs), there are more than five, or the words are long (use the one that becomes a dropdown).
@@ -87,3 +87,12 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: every choice is in front of you, and the raised part and the figures below change together.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.6 of 7
+- Easy: One press there, one press back, with the total, the dates and the bars all changing; All choices can be read without a press; Keyboard: Tab enters at the chosen part, arrows change the view, Home and End work, and they go round at the ends
+- Hard: Only one at a time: a press on a second part replaces the first; A choice that is not available is struck through, but nothing says why
+- Still open: The struck-through choice in the demo gives no reason. In a product, say why next to it.
+- Verdict: ship

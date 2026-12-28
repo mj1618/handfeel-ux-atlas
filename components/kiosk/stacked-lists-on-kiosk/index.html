@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lk { position: relative; width: 100%; height: 100%; min-height: 1080px; background: var(--bg); color: var(--text); display: grid; grid-template-rows: auto auto auto 1fr auto; padding: 48px 48px 40px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .lk button { border: 0; margin: 0; cursor: pointer; }
+  .lk button:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .lk h1 { margin: 0; font-size: 52px; line-height: 60px; letter-spacing: -.02em; font-weight: 750; }
+  .lk-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .lk-top time { font-size: 30px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+  .lk-tabs button { height: 76px; border-radius: 16px; font-size: 24px; font-weight: 600; background: var(--surface-2); color: var(--text); }
+  .lk-tabs button[aria-pressed=true], .lk-abc button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .lk-abc { display: flex; gap: 10px; margin-top: 14px; }
+  .lk-abc[hidden] { display: none; }
+  .lk-abc button { flex: 1; height: 68px; padding: 0; border-radius: 14px; font-size: 22px; font-weight: 600; background: transparent; box-shadow: inset 0 0 0 2px var(--border); color: var(--text); }
+  .lk-list { grid-row: 4; list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; align-content: start; }
+  .lk-row { width: 100%; height: 88px; padding: 0 28px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 3px 0 var(--border); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; text-align: left; color: var(--text); }
+  .lk-row:active { transform: translateY(3px); box-shadow: 0 0 0 1px var(--border); background: var(--surface-2); }
+  .lk-row b { font-size: 30px; line-height: 38px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lk-row b.long { font-size: 24px; line-height: 28px; white-space: normal; }
+  .lk-row span { font-size: 22px; color: var(--text-muted); text-align: right; }
+  .lk-row span.in { color: var(--good); font-weight: 600; }
+  .lk-skel { height: 88px; border-radius: 18px; background: var(--surface-2); }
+  .lk-msg { padding: 40px 8px; font-size: 26px; line-height: 36px; }
+  .lk-msg b { display: block; font-size: 36px; line-height: 44px; margin-bottom: 8px; }
+  .lk-big { height: 88px; padding: 0 36px; border-radius: 20px; font-size: 28px; font-weight: 650; background: var(--accent); color: var(--on-accent); }
+  .lk-big.quiet { background: var(--surface-2); color: var(--text); }
+  .lk-msg .lk-big { margin-top: 28px; }
+  .lk-foot { grid-row: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
+  .lk-foot > button { height: 80px; padding: 0 26px; border-radius: 18px; background: transparent; font-size: 24px; font-weight: 600; color: var(--accent); box-shadow: inset 0 0 0 2px var(--border); }
+  .lk-pages { display: flex; align-items: center; gap: 14px; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .lk-pages[hidden] { display: none; }
+  .lk-pages button { width: 92px; height: 80px; border-radius: 18px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; }
+  .lk-pages button[aria-disabled=true] { color: var(--text-muted); background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
+  .lk-pages svg { width: 38px; height: 38px; }
+  .lk-one { position: absolute; inset: 0; z-index: 3; background: var(--bg); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .lk-one[hidden] { display: none; }
+  .lk-one h2 { margin: 0 0 14px; font-size: 64px; line-height: 70px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .lk-one p { margin: 0 0 12px; font-size: 30px; line-height: 40px; color: var(--text-muted); }
+  .lk-one p.strong { color: var(--text); }
+  .lk-one div { display: grid; gap: 18px; margin-top: 44px; }
+  .lk-one .lk-big { height: 120px; font-size: 36px; }
+  .lk-one .lk-big.quiet { height: 96px; font-size: 28px; }
+  .lk-tick { width: 120px; height: 120px; color: var(--good); margin-bottom: 20px; }
+</style>
+<main class="lk" id="lk">
+  <header class="lk-top"><h1 id="title" tabindex="-1" style="outline:0">Tap your name</h1><time>8:57 am</time></header>
+  <div class="lk-tabs" id="tabs" role="group" aria-label="Which list"></div>
+  <div class="lk-abc" id="abc" role="group" aria-label="First letter of your first name" hidden></div>
+  <ul class="lk-list" id="list"></ul>
+  <footer class="lk-foot"><button id="help">My name is not here</button><div class="lk-pages" id="pages"><button id="prev" aria-label="Names before these"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button><span id="where"></span><button id="next" aria-label="More names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></div></footer>
+  <section class="lk-one" id="one" role="dialog" aria-modal="true" aria-label="Your shift" hidden></section>
+</main>
+<script>
+/* Staff of an online shop: name | team | shift today (m morning, e evening) | working since */
+const STAFF = `Aaron Webb|Warehouse
+Aisha Rahman|Warehouse|m
+Anders Holm|Delivery
+Bea Carter|Customer service
+Blake Morrison|Warehouse
+Callum Reid|Delivery
+Carmen Ortiz|Warehouse
+Daniel Osei|Packing|m
+Dina Farouk|Accounts
+Elise Nolan|Warehouse
+Emma Lindgren|Packing|m
+Fergus Boyle|Delivery|m|8:41 am
+Grace Whitfield|Customer service
+Gus Parker|Warehouse
+Hana Kim|Accounts|m
+Hugo Bauer|Packing
+Isla Fraser|Customer service
+Ivy Chen|Packing
+Jasmine Patel|Warehouse|m
+Jon Mitchell|Delivery
+Kira Adams|Packing
+Leo Rivera|Warehouse
+Liam O'Connor|Delivery
+Marguerite Osei|Owner|m|8:15 am
+Maximiliana Featherstonehaugh-Wojciechowska de la Cruz|Customer service
+Mina Tran|Packing
+Noah Bennett|Warehouse
+Oliver Grant|Warehouse
+Omar Haddad|Packing
+Priya Raman|Customer service
+Priyanka Nair|Accounts|m
+Quinn Taylor|Delivery
+Rosa Silva|Packing
+Ruth Farrow|Customer service
+Sam Archer|Warehouse
+Sofia Alvarez|Packing
+Taylor Hughes|Delivery
+Tobias Lindqvist|Warehouse|m|8:52 am
+Uma Desai|Accounts
+Victor Lange|Security|e
+Wen Jia Lau|Packing|m
+Will Turner|Delivery`.split('\n').map((l) => { const [name, team, shift = '', since = ''] = l.split('|'); return { name, team, shift, since }; });
+const HOURS = { m: '9:00 am to 5:00 pm', e: '5:00 pm to 11:00 pm' };
+const ABC = ['A-C', 'D-F', 'G-I', 'J-L', 'M-O', 'P-S', 'T-W', 'X-Z'];
+const $ = (id) => document.getElementById(id);
+let tab = 'm', letters = 0, page = 0, loaded = false, failed = false, idle = 0, busy = 0;
+const pool = () => tab === 'all' ? STAFF.filter((s) => s.name[0] >= ABC[letters][0] && s.name[0] <= ABC[letters][2]) : STAFF.filter((s) => s.shift === tab);
+const size = () => tab === 'all' ? 6 : 7;
+
+function paint(state) {
+  const all = pool(), n = size(), last = Math.max(0, Math.ceil(all.length / n) - 1); page = Math.min(page, last);
+  $('tabs').innerHTML = [['m', 'This morning'], ['e', 'This evening'], ['all', 'Everybody']].map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === tab}">${t}</button>`).join('');
+  $('abc').hidden = tab !== 'all' || state === 'loading' || state === 'error';
+  $('abc').innerHTML = ABC.map((l, i) => `<button data-l="${i}" aria-pressed="${i === letters}" aria-label="${l.replace('-', ' to ')}">${l}</button>`).join('');
+  $('pages').hidden = !!state || last === 0;
+  $('where').textContent = `${page + 1} of ${last + 1}`;
+  $('prev').setAttribute('aria-disabled', page === 0); $('next').setAttribute('aria-disabled', page === last);
+  $('list').innerHTML = state === 'loading' ? '<li class="lk-skel"></li>'.repeat(6)
+    : state === 'error' ? '<li class="lk-msg"><b>The full list did not load</b>The names for this morning and this evening still work.<br><button class="lk-big" id="again">Try again</button></li>'
+    : all.length ? all.slice(page * n, page * n + n).map((s) => `<li><button class="lk-row" data-n="${STAFF.indexOf(s)}"><b${s.name.length > 28 ? ' class="long"' : ''}>${s.name}</b><span class="${s.since ? 'in' : ''}">${s.since ? 'Since ' + s.since : tab === 'all' ? s.team : HOURS[s.shift].split(' to ')[0]}</span></button></li>`).join('')
+    : `<li class="lk-msg"><b>No names with ${ABC[letters][0]}, Y or Z</b>Look under the first letter of your first name.</li>`;
+}
+function load() {
+  paint('loading'); clearTimeout(busy);
+  busy = setTimeout(() => { if (tab !== 'all') return; if (!failed) { failed = true; paint('error'); hf.announce('The full list did not load'); } else { loaded = true; paint(); } }, 1100);
+}
+function pick(s) {
+  const first = s.name.split(' ')[0];
+  $('one').hidden = false;
+  $('one').innerHTML = `<h2>${s.since ? '' : 'Good morning, '}${first}</h2><p class="strong">${s.name}, ${s.team.toLowerCase()}</p><p>${s.since ? `Working since ${s.since}` : s.shift ? `Your shift is ${HOURS[s.shift]}` : 'You are not on the roster today. You can still start.'}</p>
+    <div><button class="lk-big" id="go">${s.since ? 'Finish work now, 8:57 am' : 'Start work now, 8:57 am'}</button><button class="lk-big quiet" id="no">This is not me</button></div>`;
+  $('no').onclick = home;
+  const at = Date.now(); $('go').onclick = () => { if (Date.now() - at < 400) return; const was = s.since; s.since = was ? '' : '8:57 am'; finish(first, was, s); };
+  look('#go'); hf.announce(`${s.name}, ${s.team}`); rest();
+}
+function finish(first, was, s) {
+  $('one').innerHTML = `<svg class="lk-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><h2>${was ? `Goodbye, ${first}` : `You are in, ${first}`}</h2><p class="strong">${was ? `Finished at 8:57 am. You started at ${was}.` : 'Started at 8:57 am.'}</p><div><button class="lk-big quiet" id="done">Done</button><button class="lk-big quiet" id="undo">Undo</button></div>`;
+  $('undo').onclick = () => { s.since = was; home(); hf.announce('Undone'); };
+  $('done').onclick = home; look('#done'); hf.announce(was ? 'Finished at 8:57 am' : 'Started at 8:57 am'); rest(7000);
+}
+function look(sel) { if (!hf.preview) document.querySelector(sel).focus({ preventScroll: true, focusVisible: false }); }
+function home() { clearTimeout(idle); $('one').hidden = true; tab = 'm'; page = 0; letters = 0; paint(); look('#title'); }
+/* Strangers walk away. After a while the screen goes back to the start, so nobody acts for the last person. */
+function rest(ms = 30000) { clearTimeout(idle); if (hf.preview) return; idle = setTimeout(home, ms); }
+addEventListener('pointerdown', () => { if (!$('done')) rest(); }); addEventListener('keydown', () => { if (!$('done')) rest(); });
+
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; page = 0; letters = 0; if (tab === 'all' && !loaded) load(); else paint(); $('tabs').querySelector(`[data-t=${tab}]`).focus({ preventScroll: true }); };
+$('abc').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; letters = +b.dataset.l; page = 0; paint(); $('abc').children[letters].focus({ preventScroll: true }); hf.announce(`${pool().length} names`); };
+$('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'again') load(); else pick(STAFF[b.dataset.n]); };
+const turn = (d) => { const to = page + d; if (to < 0 || to * size() >= pool().length) return; page = to; paint(); hf.announce($('where').textContent); };
+$('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+$('help').onclick = () => {
+  $('one').hidden = false; $('one').innerHTML = '<h2>Not on the list?</h2><p class="strong">Look under Everybody first. New people are added by the office.</p><p>Marguerite is at the front desk, or call extension 14.</p><div><button class="lk-big" id="every">Show everybody</button><button class="lk-big quiet" id="no">Back</button></div>';
+  $('no').onclick = home; $('every').onclick = () => { $('one').hidden = true; tab = 'all'; page = 0; loaded ? paint() : load(); look('#title'); }; look('#every'); rest();
+};
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') return home();
+  const inOne = !$('one').hidden;
+  if (inOne && e.key === 'Tab') { const b = [...$('one').querySelectorAll('button')], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); return; }
+  if (inOne) return;
+  if (e.key === 'PageDown') turn(1); if (e.key === 'PageUp') turn(-1);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const b = [...$('list').querySelectorAll('button')], i = b.indexOf(document.activeElement); if (!b.length) return; const to = i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1); if (to >= b.length) { turn(1); $('list').querySelector('button')?.focus(); } else if (to < 0) { if (page) { turn(-1); [...$('list').querySelectorAll('button')].pop().focus(); } } else b[to].focus(); }
+});
+paint();
+if (hf.preview) {
+  const s = [() => turn(1), () => turn(-1), () => pick(STAFF[7]), () => { home(); loaded = true; tab = 'all'; paint(); }, () => { letters = 5; paint(); }, () => home()];
+  let k = 0; setInterval(() => { if (!hf.paused) s[k++ % s.length](); }, 1900);
+}
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

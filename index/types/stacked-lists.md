@@ -83,6 +83,10 @@ Goals:
 | Feed with new-posts button | 3/5 | 1 | 4/5 | 4.8 | 3/5 | 1 | 4/5 | 4.8 | 0 |
 | Swipe actions list | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.4 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/stacked-lists-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/stacked-lists-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stacked-lists-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/stacked-lists-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/stacked-lists-on-eink/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/stacked-lists-on-panel/component.json)
+
 ## Often used with it
 
 [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)

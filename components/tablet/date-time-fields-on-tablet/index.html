@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date and time on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtt { height: 100%; min-height: 768px; display: grid; grid-template-columns: 372px 1fr; background: var(--surface); color: var(--text); font-variant-numeric: tabular-nums; }
+  .dtt button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .dtt-form { padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 18px; background: var(--bg); border-right: 1px solid var(--border); }
+  .dtt h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+  .dtt label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+  .dtt input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--text-muted); border-radius: var(--radius); background: var(--surface); font-size: 17px; font-weight: 400; }
+  .dtt input[aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .dtt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dtt-sum { margin: -8px 0 0; min-height: 44px; font-size: 16px; color: var(--text-muted); }
+  .dtt-sum b { color: var(--text); } .dtt-sum .is-warn { display: block; color: var(--warn); font-weight: 600; } .dtt-sum .is-bad { color: var(--bad); font-weight: 600; }
+  .dtt .dtt-save { margin-top: auto; height: 52px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 650; }
+  .dtt-saved { margin-top: auto; height: 52px; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; } .dtt-saved span { flex: 1; color: var(--good); }
+  .dtt-saved button { height: 48px; padding: 0 18px; border-radius: var(--radius); background: var(--surface-2); font-weight: 600; }
+  .dtt [hidden] { display: none; }
+
+  .dtt-day { min-width: 0; display: flex; flex-direction: column; }
+  .dtt-week { flex: none; display: grid; grid-template-columns: 48px repeat(7, 1fr) 48px; align-items: center; height: 104px; padding: 26px 12px 6px; position: relative; border-bottom: 1px solid var(--border); }
+  .dtt-week p { position: absolute; left: 20px; top: 8px; margin: 0; font-size: 15px; font-weight: 650; }
+  .dtt-week button { height: 60px; border-radius: 14px; font-size: 19px; font-weight: 600; line-height: 22px; }
+  .dtt-week button small { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted); }
+  .dtt-week .is-today { color: var(--accent); }
+  .dtt-week button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); } .dtt-week button[aria-pressed=true] small { color: inherit; }
+  .dtt-week button:disabled { color: var(--text-muted); font-weight: 400; }
+  .dtt-week svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .dtt-col { position: relative; flex: 1; margin: 18px 28px 18px 76px; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .dtt-col u { position: absolute; left: 0; right: 0; height: 1px; background: var(--border); }
+  .dtt-col small { position: absolute; left: -62px; width: 50px; margin-top: -9px; text-align: right; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .dtt-item { position: absolute; left: 0; right: 0; padding: 6px 66% 6px 12px; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); font-size: 14px; line-height: 18px; overflow: hidden; pointer-events: none; }
+  .dtt-item span { color: var(--text-muted); white-space: nowrap; }
+  .dtt-new { position: absolute; left: 36%; right: 0; padding: 0 16px; border-radius: 10px; background: color-mix(in oklab, var(--accent) 20%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); cursor: grab; touch-action: none; display: flex; align-items: center; font-size: 15px; font-weight: 650; }
+  .dtt-new.is-hit { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); box-shadow: inset 0 0 0 2px var(--warn); }
+  .dtt-new span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dtt-new em { margin-left: auto; padding-left: 12px; font-style: normal; font-weight: 500; white-space: nowrap; }
+  .dtt-grip { position: absolute; width: 56px; height: 44px; cursor: ns-resize; touch-action: none; }
+  .dtt-grip::after { content: ""; position: absolute; left: 20px; top: 14px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3px var(--accent); }
+  .is-hit .dtt-grip::after { box-shadow: 0 0 0 3px var(--warn); }
+  .dtt-grip.is-top { right: 4px; top: -22px; } .dtt-grip.is-end { left: 4px; bottom: -22px; }
+</style>
+
+<main class="dtt">
+  <form class="dtt-form" id="dtt-form" autocomplete="off">
+    <h1>New booking</h1>
+    <label>Customer<input value="Northgate Dental" name="customer"></label>
+    <label>Service<input value="Boiler service" name="service"></label>
+    <label>Day<input id="dtt-date" name="day" aria-describedby="dtt-sum"></label>
+    <div class="dtt-two">
+      <label>Starts<input id="dtt-start" name="start" aria-describedby="dtt-sum"></label>
+      <label>Ends<input id="dtt-end" name="end" aria-describedby="dtt-sum"></label>
+    </div>
+    <p class="dtt-sum" id="dtt-sum" role="status"></p>
+    <button class="dtt-save" id="dtt-save">Save booking</button>
+    <div class="dtt-saved" id="dtt-saved" hidden><span>Booking saved</span><button type="button" id="dtt-undo">Undo</button></div>
+  </form>
+  <section class="dtt-day" aria-label="The day">
+    <div class="dtt-week" id="dtt-week"></div>
+    <div class="dtt-col" id="dtt-col">
+      <div class="dtt-new" id="dtt-new" role="slider" tabindex="0" aria-label="Booking, start" aria-orientation="vertical"><span>Boiler service</span><em id="dtt-len"></em>
+        <div class="dtt-grip is-top" data-g="start"></div><div class="dtt-grip is-end" data-g="end"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  /* Dates and times in words. Returns { date, timed, loose, choices, error, left }.
+     loose: an hour without am or pm. choices: more than one day fits. left: words that were not used. */
+  const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
+  const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', monthOf = (w) => MO.findIndex((m) => m.toLowerCase().startsWith(w.slice(0, 3)));
+  function understand(raw) {
+    let s = ' ' + raw.toLowerCase().replace(/[,!?]|\.(?=\s|$)|o'?clock/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBER[w] || w) + ' ';
+    const take = (re) => { const m = re.exec(s); if (m) s = s.replace(m[0], ' '); return m; };
+    const today = midnight(NOW), many = (w) => /^an?$/.test(w) ? 1 : +w;
+    let day = null, mins = null, loose = false, half = '', choices = null, m;
+    const fail = (error) => ({ error });
+    if (take(/\bin half an hour\b/)) return { date: new Date(+NOW + 18e5), timed: true, left: '' };
+    if ((m = take(/\bin (an?|\d+) ?(hours?|hr|h|minutes?|mins?|m)\b/))) return { date: new Date(+NOW + many(m[1]) * (m[2][0] === 'h' ? 36e5 : 6e4)), timed: true, left: '' };
+    if (take(/\btonight\b|\bthis evening\b/)) { day = today; half = 'pm'; }
+    if (take(/\bthis afternoon\b/)) { day = today; half = 'pm'; }
+    if (take(/\b(in the |tomorrow )?(evening|afternoon|night)\b/)) { half = 'pm'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
+    if (take(/\b(in the |tomorrow )?morning\b/)) { half = 'am'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
+    if (take(/\bday after tomorrow\b/)) day = addDays(today, 2);
+    else if (take(/\btomorrow\b|\btom\b/)) day = addDays(today, 1);
+    else if (take(/\btoday\b/)) day = today;
+    else if (take(/\bend of( the)? month\b|\beom\b/)) day = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0);
+    else if ((m = take(/(?:\bin |\+)(an?|\d+) ?(days?|d|weeks?|w|months?)?(?=\s)/))) {
+      const n = many(m[1]), u = (m[2] || 'd')[0];
+      day = u === 'm' ? new Date(today.getFullYear(), today.getMonth() + n, today.getDate()) : addDays(today, n * (u === 'w' ? 7 : 1));
+    } else if ((m = take(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))) { day = make(+m[3], m[2] - 1, +m[1]); if (day.error) return day; }
+    else if ((m = take(new RegExp('\\b(\\d{1,2}) (?:of )?' + MON + '(?: (\\d{4}))?(?=\\s)')))) { day = make(+m[1], monthOf(m[2]), m[3] && +m[3]); if (day.error) return day; }
+    else if ((m = take(new RegExp('\\b' + MON + ' (\\d{1,2})(?=\\s)')))) { day = make(+m[2], monthOf(m[1])); if (day.error) return day; }
+    else if ((m = take(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?=\s)/))) {
+      const a = make(+m[1], m[2] - 1, m[3] && +m[3]), b = make(+m[2], m[1] - 1, m[3] && +m[3]);
+      if (a.error && b.error) return a;
+      if (!a.error && !b.error && +a !== +b) choices = [a, b].sort((x, y) => x - y);
+      day = a.error ? b : a;
+    } else if ((m = take(/\b(next )?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/))) {
+      const w = WD.findIndex((x) => x.toLowerCase().startsWith(m[2]));
+      day = addDays(today, (w - today.getDay() + 7) % 7 || 7);
+      if (m[1]) choices = [day, addDays(day, 7)];
+    }
+    if (day && !choices && (m = take(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/)) && !WD[day.getDay()].toLowerCase().startsWith(m[1])) return fail(day.getDate() + ' ' + MO[day.getMonth()] + ' is a ' + WD[day.getDay()] + '.');
+    if (take(/\bnoon\b|\bmidday\b/)) mins = 720;
+    else if (take(/\bmidnight\b/)) mins = 0;
+    else {
+      const about = /\b(half past|quarter past|quarter to) (\d{1,2})\b(?: ?(am|pm))?/.exec(s);
+      m = about || /\b(?:at )?(\d{1,2})(?:[:.](\d\d))? ?(am|pm)\b/.exec(s) || /\b(\d{1,2}):(\d\d)\b/.exec(s) || /\bat (\d{1,2})(?: (\d\d))?\b/.exec(s) || (day || half ? /\b(\d{1,2})\b/.exec(s) : null);
+      if (m) {
+        s = s.replace(m[0], ' ');
+        let h = +(about ? m[2] : m[1]), min = about ? ({ h: 30, p: 15, t: 45 })[m[1][0] === 'h' ? 'h' : m[1][8]] : +(m[2] || 0);
+        const ap = m[3] || half;
+        if (h > 23 || min > 59) return fail('That is not a time.');
+        if (h > 12 && ap === 'am') return fail('That is not a time.');
+        if (ap === 'pm' && h < 12) h += 12; else if (ap === 'am' && h === 12) h = 0;
+        loose = !ap && h > 0 && h < 13;
+        if (about && min === 45) h = (h + 23) % 24;
+        mins = h * 60 + min;
+      }
+    }
+    const left = s.replace(/\b(on|the|at|of|for|by|to|me|remind|wake|up|set|an?|alarm|reminder|please|make|it|then|in)\b/g, ' ').trim().replace(/\s+/g, ' ');
+    if (day === null && mins === null) return { left, error: 'That does not read as a date.' };
+    const on = (d, min) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min || 0);
+    let date = on(day || today, mins);
+    if (day === null && date <= NOW) date = on(addDays(today, 1), mins);
+    return { date, timed: mins !== null, loose, dayGiven: day !== null, choices: choices && choices.map((d) => on(d, mins)), left };
+  }
+  function make(d, mo, y) {
+    if (mo < 0 || mo > 11) return { error: 'There is no month ' + (mo + 1) + '.' };
+    const at = (yy) => new Date(yy, mo, d), last = new Date(y || NOW.getFullYear(), mo + 1, 0).getDate();
+    if (d < 1 || d > last) return { error: MO[mo] + ' has ' + last + ' days.' };
+    return y ? at(y) : at(NOW.getFullYear()) < midnight(NOW) ? at(NOW.getFullYear() + 1) : at(NOW.getFullYear());
+  }
+  /* What is already in the diary. Minutes from midnight, length, name. */
+  const DIARY = [[], [[540, 60, 'Team meeting'], [780, 90, 'Boiler service, 14 Mill Lane'], [960, 60, 'Quote for Harbour Bakery']], [[510, 120, 'Boiler service, Oak Street School'], [840, 60, 'Call with supplier']],
+    [[600, 45, 'Repair, 3 Station Road'], [900, 90, 'Boiler service, Village Hall']], [[540, 150, 'New radiators, Willow House'], [840, 60, 'Team meeting']], [[660, 60, 'Site visit, Park Hotel'], [870, 90, 'Repair, 22 Elm Close']], []];
+  const diaryOf = (d) => DIARY[d.getDay()];
+  const clash = (d, from, len) => diaryOf(d).find(([a, l]) => from < a + l && from + len > a);
+  /* Gallery card only: a calm hand that goes there and back. */
+  function idleLoop(list, ms, fn) {
+    if (!hf.preview || hf.reducedMotion) return;
+    let i = 0, t; const play = () => { clearInterval(t); t = setInterval(() => fn(list[i++ % list.length]), ms); };
+    hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+  const $ = (id) => document.getElementById('dtt-' + id), col = $('col'), block = $('new');
+  const FROM = 480, TO = 1080, SNAP = 15; // 8 am to 6 pm
+  const s = { day: addDays(midnight(NOW), 3), start: 750, end: 840 };
+  let week = addDays(s.day, -((s.day.getDay() + 6) % 7)), error = null;
+  const at = (m) => { const d = new Date(s.day); d.setMinutes(m); return d; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), snap = (m) => Math.round(m / SNAP) * SNAP;
+
+  function draw(typing) {
+    const put = (id, text) => { if (typing !== id) { $(id).value = text; } $(id).setAttribute('aria-invalid', error?.id === id); };
+    put('date', longDay(s.day)); put('start', clock(at(s.start))); put('end', clock(at(s.end)));
+    const len = s.end - s.start, hit = clash(s.day, s.start, len), past = at(s.start) <= NOW, y = (m) => (m - FROM) / (TO - FROM) * 100 + '%';
+    $('sum').innerHTML = error ? `<span class="is-bad">${error.text}</span>` : `<b>${span(len)}</b>, ${away(s.day)}. ` + (past ? '<span class="is-warn">That time has passed.</span>' : hit ? `<span class="is-warn">Overlaps ${hit[2]}, ${clock(at(hit[0]))}.</span>` : '');
+    const first = week <= midnight(NOW);
+    $('week').innerHTML = `<p>${MO[addDays(week, 3).getMonth()]} ${week.getFullYear()}</p><button type="button" data-w="-7" aria-label="Week before" ${first ? 'disabled' : ''}><svg width="20" height="20" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button>`
+      + Array.from({ length: 7 }, (_, i) => { const d = addDays(week, i); return `<button type="button" data-d="${+d}" aria-pressed="${+d === +s.day}" aria-label="${longDay(d)}" class="${dayGap(d) ? '' : 'is-today'}" ${dayGap(d) < 0 ? 'disabled' : ''}><small>${WD[d.getDay()].slice(0, 3)}</small>${d.getDate()}</button>`; }).join('')
+      + '<button type="button" data-w="7" aria-label="Week after"><svg width="20" height="20" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button>';
+    col.querySelectorAll('.dtt-item, u, small').forEach((n) => n.remove());
+    let html = '';
+    for (let h = FROM / 60; h <= TO / 60; h++) html += `<u style="top:${y(h * 60)}"></u><small style="top:${y(h * 60)}">${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}</small>`;
+    for (const [a, l, t] of diaryOf(s.day)) html += `<div class="dtt-item" style="top:${y(a)};height:calc(${l / (TO - FROM) * 100}% - 2px)">${t} <span>${clock(at(a))}</span></div>`;
+    col.insertAdjacentHTML('afterbegin', html);
+    block.style.top = y(s.start); block.style.height = len / (TO - FROM) * 100 + '%';
+    block.classList.toggle('is-hit', !!hit);
+    $('len').textContent = clock(at(s.start)) + ' to ' + clock(at(s.end));
+    block.setAttribute('aria-valuemin', FROM); block.setAttribute('aria-valuemax', TO - SNAP); block.setAttribute('aria-valuenow', s.start);
+    block.setAttribute('aria-valuetext', `${clock(at(s.start))} to ${clock(at(s.end))}, ${span(len)}${hit ? ', overlaps ' + hit[2] : ''}`);
+    $('saved').hidden = true; $('save').hidden = false;
+  }
+
+  /* Drag the block to move it, a grip to change one end, or the empty column to draw a new time. */
+  let grab = null;
+  const minuteAt = (e) => { const r = col.getBoundingClientRect(); return FROM + (e.clientY - r.top) / r.height * (TO - FROM); };
+  col.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    const m = minuteAt(e), g = e.target.closest('.dtt-grip')?.dataset.g, on = block.contains(e.target);
+    col.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, kind: g || (on ? 'move' : 'draw'), m, y: e.clientY, was: { ...s }, moved: false };
+    error = null;
+  });
+  col.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    if (!grab.moved && Math.abs(e.clientY - grab.y) < 5) return;
+    grab.moved = true;
+    const m = minuteAt(e), len = grab.was.end - grab.was.start;
+    if (grab.kind === 'move') { s.start = clamp(snap(grab.was.start + m - grab.m), FROM, TO - len); s.end = s.start + len; }
+    else if (grab.kind === 'start') s.start = clamp(snap(grab.was.start + m - grab.m), FROM, s.end - SNAP);
+    else if (grab.kind === 'end') s.end = clamp(snap(grab.was.end + m - grab.m), s.start + SNAP, TO);
+    else { const a = clamp(Math.floor(grab.m / SNAP) * SNAP, FROM, TO), b = clamp(snap(m), FROM, TO); s.start = Math.min(a, b); s.end = Math.max(a, b, s.start + SNAP); }
+    draw();
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab; grab = null;
+    if (e.type === 'pointercancel') { Object.assign(s, g.was); draw(); }
+    else if (!g.moved && g.kind === 'draw') { const len = s.end - s.start; s.start = clamp(Math.floor(g.m / 30) * 30, FROM, TO - len); s.end = s.start + len; draw(); } // a tap moves the booking there
+    hf.announce(block.getAttribute('aria-valuetext'));
+  };
+  col.addEventListener('pointerup', drop); col.addEventListener('pointercancel', drop);
+  block.addEventListener('keydown', (e) => {
+    const n = { ArrowUp: -SNAP, ArrowDown: SNAP, PageUp: -60, PageDown: 60 }[e.key]; if (!n) return;
+    e.preventDefault(); const len = s.end - s.start;
+    if (e.shiftKey) s.end = clamp(s.end + n, s.start + SNAP, TO); else { s.start = clamp(s.start + n, FROM, TO - len); s.end = s.start + len; }
+    error = null; draw();
+  });
+  $('week').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.w) week = addDays(week, +b.dataset.w); else s.day = new Date(+b.dataset.d);
+    const key = b.dataset.w ? `[data-w="${b.dataset.w}"]` : `[data-d="${b.dataset.d}"]`;
+    draw(); $('week').querySelector(key + ':not(:disabled)')?.focus();
+  });
+
+  /* The fields can be typed in: "thu", "9.30", "2pm". */
+  function take(id) {
+    const text = $(id).value.trim(), r = understand(id === 'date' ? text : text.replace(/^(\d{1,2})(?:[.:]?(\d\d))?\s*(am|pm)?$/i, (_, h, m, ap) => `at ${h}:${m || '00'}${ap || ''}`));
+    error = null;
+    if (id === 'date') {
+      if (r.error || r.left) error = { id, text: r.left || !r.error ? 'That does not read as a day. Try fri or 28 may.' : r.error };
+      else if (r.date < midnight(NOW)) error = { id, text: shortDay(r.date) + ' has passed.' };
+      else { s.day = midnight(r.date); week = addDays(s.day, -((s.day.getDay() + 6) % 7)); }
+    } else {
+      if (r.error || !r.timed || r.left) error = { id, text: 'That does not read as a time. Try 9, 9.30 or 2pm.' };
+      else {
+        let m = r.date.getHours() * 60 + r.date.getMinutes();
+        if (r.loose && m < 420) m += 720; // 2 means 2 pm, not 2 am
+        if (m < FROM || m > TO) error = { id, text: 'We work from 8 am to 6 pm.' };
+        else if (id === 'start') { const len = s.end - s.start; s.start = Math.min(m, TO - SNAP); s.end = Math.min(TO, s.start + len); }
+        else if (m <= s.start) error = { id, text: `The end must be after ${clock(at(s.start))}.` };
+        else s.end = m;
+      }
+    }
+    draw(error ? id : undefined);
+  }
+  for (const id of ['date', 'start', 'end']) {
+    $(id).addEventListener('focus', (e) => e.target.select());
+    $(id).addEventListener('change', () => take(id));
+  }
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.activeElement?.id?.slice(4);
+    if (['date', 'start', 'end'].includes(id)) { if (!error) $(id).select(); return; } // the change event has read it already
+    if (error) return $(error.id).focus();
+    $('save').hidden = true; $('saved').hidden = false; $('undo').focus(); hf.announce('Booking saved, ' + longDay(s.day) + ', ' + block.getAttribute('aria-valuetext'));
+  });
+  $('undo').onclick = () => { $('saved').hidden = true; $('save').hidden = false; $('save').focus(); hf.announce('Booking taken back'); };
+  draw();
+  idleLoop([15, 15, -15, -30, 15], 1700, (n) => { s.start += n; s.end += n; draw(); });
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

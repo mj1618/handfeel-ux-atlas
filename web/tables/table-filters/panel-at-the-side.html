@@ -16,7 +16,7 @@
   .count h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
   :is(#count, #title):focus { outline: 0; }
   .count h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-14); margin-left: 2px; }
-  .count .sort { display: none; margin-left: auto; width: 150px; }
+  .count .sort { display: none; margin-left: auto; width: 150px; } #note:empty { display: none; }
   .results { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
   .bar { height: 2px; margin-bottom: -10px; } .bar > .ui-progress { height: 2px; }
   .ui-tablewrap[aria-busy="true"] tbody :is(th, td, span) { color: var(--text-muted); font-weight: var(--fw-regular); }
@@ -52,7 +52,7 @@
   .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); flex: none; } .ends .ui-label { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .ends .ui-field { gap: 4px; }
   .ends .ui-control { gap: 4px; }
   @media (max-width: 640px) {
-    .count .sort { display: block; width: 156px; }
+    .count { column-gap: 8px; } .count h2 span { font-size: var(--fs-13); margin-left: 0; } .count .sort { display: block; width: 156px; }
     .pop[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
     .pop:popover-open { max-height: 80dvh; animation: ui-sheet var(--dur-3) var(--ease-out); } .pop[popover]::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); }
     .pop__head { display: flex; } .pop .ui-option { min-height: 48px; padding-inline: 12px; } .pop__foot { padding: 8px 12px; } .find { height: 48px; padding-inline: 16px; } .find > input { font-size: 16px; } .ends { padding-inline: 16px; }
@@ -75,6 +75,7 @@
   .group .ui-control--sm { margin-bottom: 6px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .two .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .two .ui-field { gap: 4px; } .two .ui-control { margin: 0; gap: 4px; }
   .group .ui-btn--link { margin-top: 4px; padding-left: 0; } .group:first-child > summary { min-height: 32px; } .nothing { margin: 4px 0; color: var(--text-muted); font-size: var(--fs-13); }
   .top { display: grid; gap: 12px; margin-bottom: 4px; } .top:not(:has(.ui-chip)) { display: none; } #toggle { margin-left: auto; }
+  #sheet > .ui-dialog__head { align-items: center; padding-bottom: 8px; } @media (max-width: 640px) { #sheet[open] { display: flex; flex-direction: column; } #sheet > * { flex: none; } #sheet > .ui-dialog__body { flex: 0 1 auto; min-height: 0; overflow-y: auto; } }
   .side { display: grid; gap: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .phone-only { display: none; }
   @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 12px; } .split > .panel, #toggle { display: none; } .phone-only { display: inline-flex; justify-self: start; } .group label.v { min-height: 44px; } }
 </style>
@@ -131,13 +132,13 @@
     status: { name: 'Status', kind: 'list', values: ['Lead', 'Trial', 'Customer', 'Lost'] },
     city: { name: 'City', kind: 'list', values: [...CITIES].sort(), many: 'cities' },
     value: { name: 'Yearly value', kind: 'number', show: pounds, sign: '£', bands: [[null, 1000], [1000, 5000], [5000, 20000], [20000, null]] },
-    employees: { name: 'Employees', kind: 'number', show: whole, bands: [[null, 10], [11, 50], [51, 250], [251, null]] },
+    employees: { name: 'Employees', kind: 'number', show: whole, words: ['or more', 'or fewer'], bands: [[null, 10], [11, 50], [51, 250], [251, null]] },
     founded: { name: 'Founded', kind: 'number', show: (n) => `${n}`, words: ['or later', 'or earlier'], bands: [[null, 1979], [1980, 1999], [2000, 2014], [2015, null]] },
     call: { name: 'Next call', kind: 'date' },
     plan: { name: 'Plan', kind: 'list', values: ['Free', 'Basic', 'Team', 'Business', 'Enterprise'] },
     source: { name: 'Source', kind: 'list', values: ['Website', 'Referral', 'Event', 'Advert', 'Partner'] },
     payment: { name: 'Payment', kind: 'list', values: ['Card', 'Direct debit', 'Invoice', 'None'] },
-    seats: { name: 'Seats', kind: 'number', show: whole, bands: [[null, 5], [6, 20], [21, 100], [101, null]] },
+    seats: { name: 'Seats', kind: 'number', show: whole, words: ['or more', 'or fewer'], bands: [[null, 5], [6, 20], [21, 100], [101, null]] },
     contract: { name: 'Contract', kind: 'list', values: ['Signed', 'Sent', 'Missing'] },
     owner: { name: 'Owner', kind: 'list', values: ['Anna', 'Ben', 'Chloe', 'Daniel'] },
     q: { name: 'Name', kind: 'text' },
@@ -165,8 +166,9 @@
   function facet(f, list = F) { const n = {}, rest = any ? [] : live(list).filter((c) => c.f !== f); for (const b of COMPANIES) if (pass(b, rest)) n[b[f]] = (n[b[f]] ?? 0) + 1; return n; }
   const rangeText = (f, [a, b]) => { const { show, unit = '', words = ['or more', 'or less'] } = FIELDS[f]; return a != null && b != null ? (a === b ? show(a) + unit : `${show(a)} to ${show(b)}${unit}`) : a != null ? `${show(a)}${unit} ${words[0]}` : `${show(b)}${unit} ${words[1]}`; };
   function dateText(v) { if (v in DATES) return DATES[v][0]; const [a, b] = dateSpan(v).map((x) => x && D.text(D.fromIso(x))); return a && b ? (a === b ? a : `${a} to ${b}`) : a ? `from ${a}` : `until ${b}`; }
-  /** The choice in words: "Retail", "Retail, Legal", "Retail +2", "11 to 50". */
-  function valueText(c, max = 2) { if (blank(c)) return 'any'; const k = FIELDS[c.f].kind; return k === 'list' ? (c.v.length <= max ? c.v.join(', ') : `${c.v[0]} +${c.v.length - 1}`) : k === 'number' ? rangeText(c.f, c.v) : k === 'date' ? dateText(c.v) : `“${c.v}”`; }
+  /** The choice in words: "Retail", "Retail, Legal", "Retail +2", "11 to 50". All values but one: "not Lost". */
+  const butOne = (c) => { const left = c.op === 'is' && FIELDS[c.f].kind === 'list' ? FIELDS[c.f].values.filter((v) => !c.v.includes(v)) : []; return left.length === 1 && c.v.length > 2 ? left[0] : ''; };
+  function valueText(c, max = 2) { if (blank(c)) return 'any'; const k = FIELDS[c.f].kind; return k === 'list' ? (c.v.length <= max ? c.v.join(', ') : butOne(c) ? `not ${butOne(c)}` : `${c.v[0]} +${c.v.length - 1}`) : k === 'number' ? rangeText(c.f, c.v) : k === 'date' ? dateText(c.v) : `“${c.v}”`; }
   const opText = (c) => (c.op === 'near' ? 'within 40 km of ' : c.op === 'not' ? 'not ' : '');
   const whatText = (c, max) => `${FIELDS[c.f].name}: ${opText(c)}${valueText(c, max)}`;
   const many = (n) => `${n ? whole(n) : 'No'} ${n === 1 ? 'company' : 'companies'}`;
@@ -239,7 +241,7 @@
   /** Bands you press, and two boxes for anything else. */
   function range(host, f, { read = () => get(f)?.v ?? [null, null], write = (v) => put(f, v, undefined, true), from = () => F } = {}) {
     const field = FIELDS[f], base = live(from()).filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || base.every((c) => test(b, c))), num = (v) => (v == null ? '' : v);
-    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="${field.name}" tabindex="0"${phone() ? '' : ' autofocus'}>${field.bands.map((b, i) => `<div class="ui-option${pool.some((x) => within(x[f], b)) ? '' : ' is-zero'}" role="option" data-i="${i}"><span class="ui-option__text">${rangeText(f, b)}</span><span class="ui-option__end ui-num">${whole(pool.filter((x) => within(x[f], b)).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" value="${num(read()[i])}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>`;
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="${field.name}" tabindex="0" autofocus>${field.bands.map((b, i) => `<div class="ui-option${pool.some((x) => within(x[f], b)) ? '' : ' is-zero'}" role="option" data-i="${i}"><span class="ui-option__text">${rangeText(f, b)}</span><span class="ui-option__end ui-num">${whole(pool.filter((x) => within(x[f], b)).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" value="${num(read()[i])}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>`;
     const box = $('.vals', host), ins = $$('input', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', JSON.stringify(field.bands[o.dataset.i]) === JSON.stringify(read())));
     const value = (i) => { const t = i.value.replace(/[^\d.]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
     arrows(box, box, (o) => { const b = field.bands[o.dataset.i], off = o.getAttribute('aria-selected') === 'true', v = off ? [null, null] : [...b]; write(v); ins.forEach((x, i) => { x.value = num(v[i]); }); paint(); });
@@ -248,7 +250,7 @@
   }
   function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true) } = {}) {
     const rest = live().filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || rest.every((c) => test(b, c))), own = read() && !(read() in DATES) ? read().split('..') : ['', ''];
-    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0"${phone() ? '' : ' autofocus'}>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0" autofocus>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
     const box = $('.vals', host), ds = $$('[data-ui-date]', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', o.dataset.k === read()));
     arrows(box, box, (o) => { write(o.getAttribute('aria-selected') === 'true' ? '' : o.dataset.k); ds.forEach((d) => d.uiSet?.('')); paint(); });
     ds.forEach((d) => d.addEventListener('ui:change', () => { let v = ds.map((x) => x.uiValue ?? ''); if (v[0] && v[1] && v[0] > v[1]) { v = [v[1], v[0]]; ds.forEach((x, i) => x.uiSet(v[i])); } write(v.join('') ? v.join('..') : ''); paint(); }));
@@ -282,12 +284,12 @@
   const paintChip = (el, c) => { $('.f', el).textContent = FIELDS[c.f].name; $('b', el).textContent = opText(c) + valueText(c); $('[data-x]', el).setAttribute('aria-label', `Remove ${whatText(c)}`); };
 
   /* ================================================================ this option */
-  const GROUPS = [['status', 1], ['industry', 1], ['employees', 1], ['value', 1], ['city', 1], ['plan', 0], ['source', 0], ['founded', 0]], FIRST = 6, panel = $('#panel'), more = {}, typed = {};
+  const GROUPS = [['status', 1], ['industry', 1], ['employees', 1], ['value', 1], ['call', 0], ['city', 1], ['plan', 0], ['source', 0], ['founded', 0]], FIRST = 6, panel = $('#panel'), more = {}, typed = {};
   const overall = Object.fromEntries(GROUPS.map(([f]) => [f, facet(f, [])]));
   const rank = (f) => (f === 'status' ? FIELDS[f].values : [...FIELDS[f].values].sort((a, b) => (overall[f][b] ?? 0) - (overall[f][a] ?? 0) || (a < b ? -1 : 1)));
   const RANK = Object.fromEntries(GROUPS.filter(([f]) => FIELDS[f].kind === 'list').map(([f]) => [f, rank(f)]));
   panel.innerHTML = GROUPS.map(([f, open]) => { const field = FIELDS[f];
-    return `<details class="group" data-g="${f}"${open ? ' open' : ''}><summary>${field.name}<span class="said"></span>${icon('chevron-down', 'sm')}</summary><div>${field.kind === 'number' ? `<div class="two">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" data-end="${i}" aria-label="${field.name} ${w.toLowerCase()}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>` : `${field.many ? `<div class="ui-control ui-control--sm">${icon('search', 'sm')}<input class="ui-input" type="text" data-find placeholder="Search ${field.values.length} ${field.many}" aria-label="Search ${field.many}" autocomplete="off"></div>` : ''}<ul></ul><p class="nothing" hidden></p>${field.values.length > FIRST + 1 ? '<button class="ui-btn ui-btn--link ui-btn--sm" data-more></button>' : ''}`}</div></details>`; }).join('');
+    return `<details class="group" data-g="${f}"${open ? ' open' : ''}><summary>${field.name}<span class="said"></span>${icon('chevron-down', 'sm')}</summary><div>${field.kind === 'date' ? `<ul>${[['', 'Any day'], ...Object.entries(DATES).map(([k, [t]]) => [k, t])].map(([k, t]) => `<li><label class="v"><input type="radio" class="ui-radio" name="g-${f}" data-day="${k}"><span>${t}</span><span class="n ui-num"></span></label></li>`).join('')}</ul>` : field.kind === 'number' ? `<div class="two">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" data-end="${i}" aria-label="${field.name} ${w.toLowerCase()}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>` : `${field.many ? `<div class="ui-control ui-control--sm">${icon('search', 'sm')}<input class="ui-input" type="text" data-find placeholder="Search ${field.values.length} ${field.many}" aria-label="Search ${field.many}" autocomplete="off"></div>` : ''}<ul></ul><p class="nothing" hidden></p>${field.values.length > FIRST + 1 ? '<button class="ui-btn ui-btn--link ui-btn--sm" data-more></button>' : ''}`}</div></details>`; }).join('');
   const line = (f, v) => `<li><label class="v"><input type="checkbox" class="ui-check" data-v="${esc(v)}"><span>${esc(v)}</span><span class="n ui-num"></span></label></li>`;
   /* The order never changes while you tick: most companies first, over the whole list. Chosen values that would be folded away stay in sight. */
   function drawValues(f) {
@@ -295,10 +297,13 @@
     $('ul', g).innerHTML = top.map((v) => line(f, v)).join(''); $('ul', g).classList.toggle('all', top.length > 14); $('.nothing', g).hidden = top.length > 0; $('.nothing', g).textContent = `No ${FIELDS[f].name.toLowerCase()} called “${q}”`;
     const b = $('[data-more]', g); if (b) { b.hidden = !!q; b.textContent = more[f] ? 'Show fewer' : `Show all ${all.length}`; b.setAttribute('aria-expanded', !!more[f]); } count(f);
   }
+  /** Days: one choice, with a count beside each. */
+  function countDays(f) { const g = $(`[data-g="${f}"]`), rest = live().filter((c) => c.f !== f), pool = found(rest), now = get(f)?.v ?? ''; for (const i of $$('[data-day]', g)) { const k = i.dataset.day, n = k ? pool.filter((b) => test(b, { f, op: 'is', v: k })).length : pool.length; i.checked = k === now; i.disabled = !n && !i.checked; $('.n', i.parentElement).textContent = whole(n); } }
   function count(f) { const g = $(`[data-g="${f}"]`), n = facet(f), on = get(f)?.v ?? []; for (const i of $$('[data-v]', g)) { const v = i.dataset.v; i.checked = on.includes(v); i.disabled = !n[v] && !i.checked; $('.n', i.parentElement).textContent = whole(n[v] ?? 0); } }
   panel.addEventListener('change', (e) => {
     const i = e.target, f = i.closest('[data-g]')?.dataset.g;
-    if (i.dataset.v) { const cur = get(f)?.v ?? []; put(f, i.checked ? [...cur, i.dataset.v] : cur.filter((x) => x !== i.dataset.v)); }
+    if ('day' in i.dataset) put(f, i.dataset.day);
+    else if (i.dataset.v) { const cur = get(f)?.v ?? []; put(f, i.checked ? [...cur, i.dataset.v] : cur.filter((x) => x !== i.dataset.v)); }
     else if (i.dataset.end) { const two = $$('[data-end]', i.closest('.two')), v = two.map(num); if (v[0] != null && v[1] != null && v[0] > v[1]) v.reverse(); put(f, v); two.forEach((x, k) => { x.value = v[k] ?? ''; }); }
   });
   const num = (i) => { const t = i.value.replace(/[^\d.]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
@@ -308,7 +313,7 @@
   let before = '';
   onApply = () => {
     keep($('#chips'), lead, paintChip, live(), $('#clear')); const n = live().length;
-    for (const [f] of GROUPS) { const g = $(`[data-g="${f}"]`), c = get(f); $('.said', g).textContent = blank(c) ? '' : valueText(c, 1); if (FIELDS[f].kind === 'number') $$('[data-end]', g).forEach((i, k) => { if (i !== document.activeElement) i.value = c?.v[k] ?? ''; }); else count(f); }
+    for (const [f] of GROUPS) { const g = $(`[data-g="${f}"]`), c = get(f); $('.said', g).textContent = blank(c) ? '' : valueText(c, 1); if (FIELDS[f].kind === 'number') $$('[data-end]', g).forEach((i, k) => { if (i !== document.activeElement) i.value = c?.v[k] ?? ''; }); else if (FIELDS[f].kind === 'date') countDays(f); else count(f); }
     const folded = ['industry', 'city'].filter((f) => (get(f)?.v ?? []).some((v) => !$$(`[data-g="${f}"] [data-v]`).some((i) => i.dataset.v === v))); folded.forEach(drawValues);
     $('#open span').textContent = n ? `Filters: ${n} on` : 'Filters'; $('#see').textContent = found().length ? `Show ${many(found().length)}` : 'No companies match'; $('#clear-2').disabled = !n;
   };

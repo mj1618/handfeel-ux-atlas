@@ -40,7 +40,7 @@
 
   .bar { display: flex; align-items: stretch; height: 44px; flex: none; border-bottom: 1px solid var(--line); background: var(--bg); }
   .docs { position: relative; display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-bottom: -1px; }
-  .doc { position: relative; display: flex; align-items: center; width: 200px; min-width: 132px; border-right: 1px solid var(--line); touch-action: pan-x; user-select: none; }
+  .doc { position: relative; display: flex; align-items: center; width: 200px; min-width: 160px; border-right: 1px solid var(--line); touch-action: pan-x; user-select: none; }
   .doc__tab { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; padding: 0 34px 0 12px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
   .doc__tab > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .doc:hover { background: var(--wash-1); } .doc:hover .doc__tab { color: var(--text); }
@@ -60,14 +60,14 @@
   .again { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; padding: 4px var(--sp-4) 4px var(--sp-8); border-bottom: 1px solid var(--line); } .again p { margin: 0; color: var(--text-muted); }
   .none { height: 100%; align-content: center; }
 
-  .ptop { display: none; }
+  .ptop, .none #choose { display: none; }
   .sheetlist { padding: 0 var(--sp-2) var(--sp-5); } .sheetlist li { display: flex; align-items: center; } .sheetlist ul { margin: 0; padding: 0; list-style: none; } .sheetlist .rowb { flex: 1; min-width: 0; min-height: 52px; }
   .badge.is-un { position: relative; } .badge.is-un::after { content: ''; position: absolute; top: -5px; right: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
   .badge { min-width: 24px; height: 24px; display: inline-grid; place-items: center; padding: 0 5px; border: 1.5px solid currentColor; border-radius: 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 1; }
   @media (max-width: 760px) {
     .app { display: block; height: auto; } .shelf, .bar { display: none; } .page { overflow: visible; }
     .ptop { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; height: 56px; padding: 0 var(--sp-2) 0 var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); } .ptop b { flex: 1; font-weight: var(--fw-strong); }
-    .again { padding-left: var(--sp-4); } .none { min-height: 60vh; } .doc-in { padding: var(--sp-4); }
+    .again { padding-left: var(--sp-4); } .none { min-height: 60vh; } .none #choose { display: inline-flex; } .doc-in { padding: var(--sp-4); }
   }
 </style>
 </head>
@@ -206,7 +206,7 @@
   const seen = {};
   function body() {
     const d = DOCS[on];
-    if (!on) { page.removeAttribute('aria-labelledby'); page.removeAttribute('tabindex'); page.innerHTML = `<div class="ui-empty none"><i data-ui-icon="folder"></i><h3>Nothing is open</h3><p>Choose a customer, invoice or product. Each one opens in its own tab.</p>${past.length ? `<div class="ui-empty__actions"><button type="button" class="ui-btn" id="last">Reopen ${DOCS[past[0]].tab}</button></div>` : ''}</div>`; return; }
+    if (!on) { page.removeAttribute('aria-labelledby'); page.removeAttribute('tabindex'); page.innerHTML = `<div class="ui-empty none"><i data-ui-icon="folder"></i><h3>Nothing is open</h3><p>Choose a customer, invoice or product. Each one opens in its own tab.</p><div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary" id="choose">Choose a record</button>${past.length ? `<button type="button" class="ui-btn" id="last">Reopen ${DOCS[past[0]].tab}</button>` : ''}</div></div>`; return; }
     page.setAttribute('role', 'tabpanel'); page.setAttribute('aria-labelledby', `tab-${on}`); page.tabIndex = 0;
     const label = { customer: 'Note', invoice: 'Message on the invoice', product: 'Note' }[d.kind];
     const field = `<div class="ui-field"><label class="ui-label" for="text">${label}</label><textarea class="ui-textarea" id="text" rows="3">${ui.escape(d.draft)}</textarea></div><div class="keepline"><button type="button" class="ui-btn" id="save">Save</button><p role="status" id="kept"></p></div>`;
@@ -252,6 +252,7 @@
     if (c) { const inSheet = c.closest('#sheet'); shut([c.dataset.close], inSheet && 'sheet'); if (inSheet && !open.length) ui.close('sheet'); else if (inSheet) $('#sheet [data-ui-close]').focus({ focusVisible: false }); }
     if (o) { ui.hide($('#allmenu')); ui.close('sheet'); go(o.dataset.open, o.closest('#allmenu')); if (o.closest('#shelf')) $(`#shelf [data-open="${on}"]`).focus({ focusVisible: false }); }
     if (e.target.closest('#last')) reopen();
+    if (e.target.closest('#choose')) ui.open('sheet', $('#choose'));
     if (e.target.closest('#fresh')) shut(open.map((x) => x[0]));
     if (e.target.closest('#save')) { DOCS[on].note = DOCS[on].draft; tabs(); saved('Saved'); $('#text').focus({ focusVisible: false }); }
   });

@@ -22,11 +22,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | KPI overview dashboard | Four key figures | Yes, at once | No | One at a time | Yes, one press | Good |
 | Task-first dashboard | Things to do, by deadline | Yes, at the bottom | Yes, solved on the page | No | No | Very good |
-| Dashboard with tabs by area | The first area | Yes, per tab | A mark on the tab | Yes, in a tab | Only down to the location | Good |
+| Dashboard with tabs by area | The first area | Yes, per tab | Orange mark on the tab | Yes, in a tab | Only down to the location | Good |
 | Customisable widget dashboard | Whatever you put there | Yes, at once | In red, links away | Yes, with a widget | No, opens a report | Good, own order |
 | Cross-filter dashboard | One figure, split four ways | No | No | Yes, one measure | Yes, down to one class | Works, long page |
-| Table of all locations | Sites with something wrong | Yes, per site | In red, links away | Yes, best of all | Only down to the site | Good, as a list |
-| Written daily summary | The answer in a headline | Yes, for one day | Said last, links away | Only for one day | No | Very good |
+| Table of all locations | Sites with something wrong | Yes, per site | In red, links away | Yes, best of all | Down to the day | Good, as a list |
+| Written daily summary | The answer in a headline | Yes, for one day | Own heading, links away | Only for one day | No | Very good |
 | Wall display dashboard | One huge number | No | In red, nothing to press | No | No | Only for a check |
 
 ## Options
@@ -76,12 +76,13 @@ A few very large numbers that update by themselves, for a screen on the wall. Be
 - A figure alone. 469 says nothing until it stands beside 496.
 - Everything that can be measured. Ask what somebody would do differently because of a block. If nothing, leave it out.
 - Zeros and flat charts in a new account. Show the first steps instead.
-- One slow or broken source that keeps the whole page blank. Each block loads and fails alone.
+- One slow or broken source that keeps the whole page blank. Each block loads and fails alone, with its own Try again.
 - A period that moves some blocks and not others, without saying so.
 - Red and green for up and down. Fewer returns is good, and many people cannot tell the two apart.
 - Big percentages from small numbers: 2 instead of 1 is not "+100%".
 - Totals that do not match the table below them.
 - A failed check that looks like "nothing to do".
+- Small charts beside each other with a scale each: 7.7% drawn as long as 9.0%. Shares need one scale.
 
 ## Test results
 

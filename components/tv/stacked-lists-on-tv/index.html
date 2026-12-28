@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lt { position: relative; width: 100%; height: 100%; min-height: 720px; background: var(--bg); color: var(--text); overflow: hidden; display: grid; grid-template-columns: 392px 1fr; user-select: none; -webkit-user-select: none; }
+  .lt button { border: 0; margin: 0; background: none; text-align: left; cursor: pointer; }
+  .lt button:focus, .lt button:focus-visible { outline: 0; }
+  .lt-days { padding: 48px 24px 40px 40px; display: flex; flex-direction: column; gap: 6px; }
+  .lt-days h1 { margin: 0 0 22px 24px; font-size: 40px; line-height: 48px; font-weight: 700; }
+  .lt-day { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; border-radius: 14px; font-size: 28px; font-weight: 500; }
+  .lt-day span { font-size: 26px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lt-day.is-open { background: var(--surface-2); font-weight: 650; }
+  .lt-mic { margin-top: auto; height: 64px; padding: 0 24px; border-radius: 14px; display: flex; align-items: center; gap: 14px; font-size: 24px; color: var(--text-muted); }
+  .lt-mic svg { width: 28px; height: 28px; flex: none; }
+  .lt .is-focus { background: var(--text); color: var(--bg); box-shadow: var(--shadow); }
+  .lt .is-focus span, .lt .is-focus small, .lt .is-focus em { color: inherit; }
+  .lt-pane { position: relative; overflow: hidden; }
+  .lt-head { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 112px; padding: 50px 88px 0 40px; background: var(--bg); display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; line-height: 40px; }
+  .lt-head b { font-weight: 650; } .lt-head span { color: var(--text-muted); font-size: 26px; }
+  .lt-rows { position: absolute; left: 16px; right: 64px; top: 116px; transition: transform var(--dur-2) var(--ease-out); }
+  .lt-row { width: 100%; display: grid; grid-template-columns: 1fr auto; column-gap: 28px; align-content: center; min-height: 84px; padding: 16px 24px; border-radius: 16px; }
+  .lt-row b { font-size: 32px; line-height: 42px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lt-row em { font-style: normal; font-size: 28px; line-height: 42px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lt-row small { display: none; grid-column: 1 / -1; font-size: 26px; line-height: 36px; padding-top: 4px; }
+  .lt-row.is-focus b { white-space: normal; font-weight: 650; }
+  .lt-row.is-focus small { display: block; }
+  .lt-row.is-done b { color: var(--text-muted); } .lt-row.is-done em { color: var(--good); } .lt-row.is-done.is-focus b, .lt-row.is-done.is-focus em { color: inherit; }
+  .lt-more { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .lt-msg { padding: 24px; font-size: 28px; line-height: 40px; max-width: 700px; }
+  .lt-msg b { display: block; font-size: 36px; line-height: 48px; margin-bottom: 6px; }
+  .lt-btn { height: 72px; padding: 0 32px !important; border-radius: 36px; font-size: 28px; font-weight: 600; background: var(--surface-2) !important; }
+  .lt-btn.is-focus { background: var(--text) !important; }
+  .lt-msg .lt-btn { margin-top: 26px; }
+  .lt-skel { height: 60px; margin: 12px 24px; border-radius: 14px; background: var(--surface-2); }
+  .lt-open { position: absolute; z-index: 5; inset: 0 0 0 auto; width: 640px; background: var(--surface); box-shadow: var(--shadow); padding: 72px 64px 56px 56px; display: flex; flex-direction: column; animation: lt-in var(--dur-2) var(--ease-out); }
+  .lt-open[hidden] { display: none; }
+  @keyframes lt-in { from { transform: translateX(80px); opacity: 0; } }
+  .lt-open h2 { margin: 0 0 22px; font-size: 44px; line-height: 52px; overflow-wrap: anywhere; }
+  .lt-open dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 14px 20px; font-size: 28px; line-height: 38px; }
+  .lt-open dt { color: var(--text-muted); } .lt-open dd { margin: 0; }
+  .lt-acts { margin-top: auto; display: flex; gap: 20px; }
+  .lt-dim { position: absolute; z-index: 4; inset: 0; background: color-mix(in oklab, var(--bg) 60%, transparent); } .lt-dim[hidden] { display: none; }
+  .lt-say { position: absolute; z-index: 9; right: 64px; top: 32px; max-width: 760px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 16px 32px; border-radius: 40px; background: var(--text); color: var(--bg); font-size: 28px; line-height: 36px; } .lt-say[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .lt-rows { transition: none; } .lt-open { animation: none; } }
+</style>
+<main class="lt" id="lt">
+  <nav class="lt-days" id="days" aria-label="Days"></nav>
+  <section class="lt-pane" id="pane" aria-label="Orders">
+    <header class="lt-head"><b id="when"></b><span id="count" role="status"></span></header>
+    <div class="lt-rows" id="rows"></div>
+    <div class="lt-more"></div>
+  </section>
+  <div class="lt-dim" id="dim" hidden></div>
+  <section class="lt-open" id="open" role="dialog" aria-modal="true" aria-labelledby="oName" hidden></section>
+  <p class="lt-say" id="say" hidden style="margin:0"></p>
+</main>
+<script>
+/* An online shop's orders, the same as in the web type.
+   customer | items | delivery note | delivery day | total | already packed */
+const DAYS = [['Today', 'Mon 28 Dec'], ['Tomorrow', 'Tue 29 Dec'], ['Wednesday', 'Wed 30 Dec'], ['Thursday', 'Thu 31 Dec'], ['Saturday', 'Sat 2 Jan'], ['Monday', 'Mon 4 Jan'], ['Tuesday', 'Tue 5 Jan']];
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00
+Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the front desk before delivery and use the side door on Maple Street|6|12845.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
+});
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id);
+const LONG = ['Today', 'Tomorrow', 'Wednesday', 'Thursday', 'Saturday', 'Monday 4 January', 'Tuesday 5 January'];
+/* zone: days | rows | open. place remembers the row of every day. */
+let zone = 'rows', day = 0, dayAt = 0, place = {}, act = 0, failOnce = true, ready = { 0: 1, 1: 1, 2: 1 }, state = '', wait = 0, sayT = 0, opened = null;
+let lists = {};
+const rowsOf = (d) => (lists[d] ??= ORDERS.filter((o) => o.day === d && !o.done));
+const left = (d) => rowsOf(d).filter((o) => !o.done).length;
+
+function paintDays() {
+  $('days').innerHTML = '<h1>Orders to pack</h1>' + DAYS.map((d, i) => `<button class="lt-day${i === day ? ' is-open' : ''}" data-d="${i}" tabindex="-1" aria-label="${LONG[i]}, ${left(i)} to pack"${i === day ? ' aria-current="true"' : ''}>${i < 5 ? d[0] : d[1]}<span>${left(i) || (rowsOf(i).length ? 'Done' : 'None')}</span></button>`).join('')
+    + `<button class="lt-mic" data-d="7" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Say a customer</button>`;
+}
+function load(d) {
+  day = d; clearTimeout(wait);
+  if (ready[d]) { state = ''; paintRows(); return; }
+  state = 'loading'; paintRows();
+  wait = setTimeout(() => {
+    if (d === 5 && failOnce) { failOnce = false; state = 'error'; } else { ready[d] = 1; state = ''; }
+    paintRows(); focus();
+  }, 900);
+}
+function paintRows() {
+  const all = rowsOf(day), box = $('rows');
+  $('when').textContent = DAYS[day][0] + ', ' + DAYS[day][1].replace(/^\w+ /, '');
+  $('count').textContent = state || !all.length ? '' : left(day) ? `${left(day)} to pack` : 'All packed';
+  if (state === 'loading') box.innerHTML = '<div class="lt-skel"></div>'.repeat(5);
+  else if (state === 'error') box.innerHTML = '<div class="lt-msg"><b>This list did not load</b>The TV lost its connection to the shop. No orders were changed.<br><button class="lt-btn" data-i="0" tabindex="-1">Try again</button></div>';
+  else if (!all.length) box.innerHTML = `<div class="lt-msg"><b>Nothing to pack</b>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</div>`;
+  else box.innerHTML = all.map((o, i) => `<button class="lt-row${o.done ? ' is-done' : ''}" data-i="${i}" tabindex="-1"><b>${o.name}</b><em>${o.done ? 'Packed' : items(o.items)}</em><small>#${o.id}${o.note ? '. ' + o.note : ', ' + money(o.total)}</small></button>`).join('');
+  box.style.transform = 'none';
+}
+const target = () => zone === 'open' ? $('open').querySelectorAll('.lt-btn')[act] : zone === 'days' ? $('days').querySelectorAll('button')[dayAt] : $('rows').querySelectorAll('button')[place[day] || 0];
+function focus(real = true) {
+  document.querySelectorAll('.is-focus').forEach((e) => e.classList.remove('is-focus'));
+  let t = target(); if (!t && zone === 'rows') { if (state !== 'loading') { zone = 'days'; dayAt = day; t = target(); } }
+  if (!t) return;
+  t.classList.add('is-focus'); if (real && !hf.preview) t.focus({ preventScroll: true });
+  if (zone === 'rows' && t.classList.contains('lt-row')) {
+    /* The row in focus stays on the same line of the screen and the list moves, so eyes can rest there. */
+    const box = $('rows'), i = +t.dataset.i, lead = i > 1 ? t.offsetTop - 170 : 0;
+    const most = Math.max(0, box.scrollHeight - (720 - 116 - 60));
+    box.style.transform = `translateY(${-Math.min(lead, most)}px)`;
+  }
+}
+function openOrder(o) {
+  opened = o; zone = 'open'; act = 0; $('open').hidden = $('dim').hidden = false;
+  $('open').innerHTML = `<h2 id="oName">${o.name}</h2><dl><dt>Order</dt><dd>#${o.id}, ${money(o.total)}</dd><dt>Pack</dt><dd>${items(o.items)}</dd><dt>Deliver</dt><dd>${LONG[o.day]}</dd>${o.note ? `<dt>Note</dt><dd>${o.note}</dd>` : ''}</dl><div class="lt-acts"><button class="lt-btn" tabindex="-1">${o.done ? 'Not packed yet' : 'Mark as packed'}</button><button class="lt-btn" tabindex="-1">Close</button></div>`;
+  focus();
+}
+function close() { zone = 'rows'; $('open').hidden = $('dim').hidden = true; focus(); }
+function toggle() {
+  const o = opened; o.done = !o.done; const keep = $('rows').style.transform;
+  paintDays(); paintRows(); $('rows').style.transform = keep; close(); say(o.done ? `${o.name} is packed` : `${o.name} is back on the list`);
+}
+function say(t, ms = 3200) { clearTimeout(sayT); $('say').textContent = t; $('say').hidden = false; hf.announce(t); sayT = setTimeout(() => { $('say').hidden = true; }, ms); }
+function ok() {
+  if (zone === 'open') return act ? close() : toggle();
+  if (zone === 'days') { if (dayAt === 7) return say('Listening. Say a customer or a day', 5000); return right(); }
+  if (state === 'error') return load(day);
+  const o = rowsOf(day)[place[day] || 0]; if (o && !state) openOrder(o);
+}
+function right() { if (zone === 'days' && dayAt < 7 && state !== 'loading' && (state === 'error' || rowsOf(day).length)) { zone = 'rows'; focus(); } }
+function move(key) {
+  if (zone === 'open') { act = key === 'ArrowLeft' ? 0 : key === 'ArrowRight' ? 1 : act; return focus(); }
+  if (key === 'ArrowRight') return right();
+  if (key === 'ArrowLeft') { if (zone === 'rows') { zone = 'days'; dayAt = day; focus(); } return; }
+  const d = key === 'ArrowDown' ? 1 : -1;
+  if (zone === 'days') { const to = Math.max(0, Math.min(7, dayAt + d)); if (to === dayAt) return; dayAt = to; if (to < 7) { load(to); paintDays(); } }
+  else if (!state) place[day] = Math.max(0, Math.min(rowsOf(day).length - 1, (place[day] || 0) + d));
+  focus();
+}
+addEventListener('keydown', (e) => {
+  if (e.key.startsWith('Arrow')) { e.preventDefault(); move(e.key); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) ok(); }
+  else if (e.key === 'Escape') { if (zone === 'open') close(); else if (zone === 'rows') move('ArrowLeft'); }
+  else if (e.key === 'Tab') { e.preventDefault(); if (zone === 'open') act = 1 - act; else if (zone === 'rows') { zone = 'days'; dayAt = day; } else return right(); focus(); }
+});
+$('lt').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.closest('#open')) { act = [...$('open').querySelectorAll('.lt-btn')].indexOf(b); return ok(); }
+  if (b.dataset.d) { zone = 'days'; dayAt = +b.dataset.d; if (dayAt < 7) { load(dayAt); paintDays(); focus(); } else { focus(); ok(); } return; }
+  zone = 'rows'; place[day] = +b.dataset.i; focus(); ok();
+});
+hf.on('voice', (text) => {
+  const t = text.toLowerCase().replace(/^(show|open|find|go to)( me)? /, '').trim(); if (zone === 'open') { if (/pack/.test(t)) return toggle(); close(); }
+  const d = LONG.findIndex((x) => t.includes(x.toLowerCase().split(' ')[0]));
+  if (d >= 0) { zone = 'days'; dayAt = d; load(d); paintDays(); right(); focus(); return say(`${LONG[d]}, ${left(d) || 'nothing'} to pack`); }
+  const o = t && ORDERS.find((x) => !x.done && x.name.toLowerCase().includes(t));
+  if (!o) return say(`No order for “${text}”`);
+  ready[o.day] = 1; dayAt = o.day; load(o.day); place[o.day] = rowsOf(o.day).indexOf(o); zone = 'rows'; paintDays(); focus(); say(`${o.name}, ${LONG[o.day].toLowerCase()}`);
+});
+place[0] = hf.preview ? 1 : 0;
+paintDays(); paintRows(); focus();
+if (hf.preview) {
+  const keys = ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowUp', 'ArrowUp', 'ArrowUp']; let k = 0;
+  setInterval(() => { if (!hf.paused) move(keys[k++ % keys.length]); }, 1500);
+}
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

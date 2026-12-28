@@ -72,6 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else input.removeAttribute('aria-invalid');
     p.hidden = !message;
   }
+  /* A day typed without its year is the next one coming, not one that has long passed. This runs before the date box reads it. */
+  document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
   document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });

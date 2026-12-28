@@ -3,7 +3,7 @@
 
 Switch between a few close choices, or turn several on and off.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: segmented control, toggle group, toggle button group, button group, content switcher, view switcher, pill switch, cycle button, day week month switch, preset buttons.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Single-select segmented control (`choose-one-view`)
 
-All choices sit in one row; click one and the view changes at once. Best for: Two to five short choices that show the same data another way or narrow a list: Day, Week, Month; List, Board, Calendar; All, Open, Refunded. Avoid when: The choices lead to different content (use tabs), there are more than five, or the words are long (use the one that becomes a dropdown).
+All choices sit in one row; click one and the view changes at once. Best for: Two to five short choices that show the same data another way or narrow a list: Day, Week, Month; List, Board, Calendar; All, Open, Refunded. Avoid when: The choices lead to different content (use tabs), there are more than five, or the words are long (use the one that becomes a dropdown). In the test: Nothing to learn: every choice is in front of you, and the raised part and the figures below change together.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html)
 
 ### 2. Multi-select toggle group (`many-on-at-once`)
 
-Each button turns on or off by itself, so several can be on together. Best for: Three to seven things people combine: lines on a chart, weekdays, text styles, columns, quick filters. Avoid when: Only one can be true at a time, the choice waits for Save (use checkboxes), or there are more than about seven (use a menu with ticks).
+Each button turns on or off by itself, so several can be on together. Best for: Three to seven things people combine: lines on a chart, weekdays, text styles, columns, quick filters. Avoid when: Only one can be true at a time, the choice waits for Save (use checkboxes), or there are more than about seven (use a menu with ticks). In the test: The tick boxes say at once that things add up. Good for combining, slower for swapping.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html)
 
 ### 3. Segmented control that becomes a dropdown (`folds-to-a-menu`)
 
-A row of choices when there is room; one dropdown button when there is not. Best for: Longer words, translated products, and panels or cards that change width. Avoid when: The choices always fit (keep the plain control), or people switch all the time on a narrow screen (shorten the words).
+A row of choices when there is room; one dropdown button when there is not. Best for: Longer words, translated products, and panels or cards that change width. Avoid when: The choices always fit (keep the plain control), or people switch all the time on a narrow screen (shorten the words). In the test: The plain control where there is room, an ordinary dropdown where there is not. Nothing is cut in either form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/folds-to-a-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/folds-to-a-menu.html)
 
 ### 4. Preset values with custom option (`with-own-value`)
 
-Usual values are one click; “Custom” turns into a field for any other. Best for: Payment terms, reminders, durations, discounts, tips and zoom, where three values cover most people. Avoid when: Everybody has a different number (use a plain field), or nearby numbers feel the same (use a slider).
+Usual values are one click; “Custom” turns into a field for any other. Best for: Payment terms, reminders, durations, discounts, tips and zoom, where three values cover most people. Avoid when: Everybody has a different number (use a plain field), or nearby numbers feel the same (use a slider). In the test: Fast for the usual values, and the only one that lets you say something else. The date below removes the doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/with-own-value.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/with-own-value.html)
 
 ### 5. Cycle button (click for the next value) (`press-to-cycle`)
 
-One button shows the current value; each click moves to the next one. Best for: Two to four values of a small, harmless preference in a tight spot: row height, theme, units, repeat. Avoid when: There are more than four values, a wrong value on the way does harm or costs time, or newcomers must see what is possible.
+One button shows the current value; each click moves to the next one. Best for: Two to four values of a small, harmless preference in a tight spot: row height, theme, units, repeat. Avoid when: There are more than four values, a wrong value on the way does harm or costs time, or newcomers must see what is possible. In the test: Tiny and quick for two values. With three you press on until the right one comes by.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/press-to-cycle.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/press-to-cycle.html)
 
 ## Pitfalls
@@ -63,6 +63,32 @@ One button shows the current value; each click moves to the next one. Best for: 
 - Waiting for the server before the highlight moves, so people click twice.
 - Mixing in an action, such as Day, Week, Print.
 - Letting the row scroll sideways on a phone, which hides choices.
+- A line of help that still describes the old value while somebody types a new one: 45 days, due in 14. Preview the new value or say what still applies.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A few short choices, exactly one on: **Single-select segmented control**. One press there and one back at both widths, and every choice readable with none.
+- Best for Things people combine: **Multi-select toggle group**. The only option where a second thing could be added, in one press. Swapping took two.
+- Best for Long words, translations, panels that change width: **Segmented control that becomes a dropdown**. One press when wide and two at 390 px, with no word cut in English or German.
+- Best for Numbers with a few usual values: **Preset values with custom option**. The only option that took a value in between: Custom, type, Enter. The usual values stayed one press.
+- Best for Two harmless values and room for one button: **Cycle button (click for the next value)**. With two values it is one press each way. With three, going back took two, and seeing all values took a full round.
+
+Goals:
+1. Switch this to something else, and be sure it took.
+2. No, go back to how it was.
+3. What else could it be? Tell me before I change anything.
+4. I want a second one as well, next to the one I have.
+5. None of those suits me, I need something in between.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Single-select segmented control | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 0.6 | 3/5 | 4.6 | 2 |
+| Multi-select toggle group | 4/5 | 1 | 4/5 | 5 | 4/5 | 1 | 4/5 | 5 | 0 |
+| Segmented control that becomes a dropdown | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 1.2 | 3/5 | 3.8 | 2 |
+| Preset values with custom option | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 1 | 4/5 | 5.6 | 2 |
+| Cycle button (click for the next value) | 3/5 | 1.4 | 2/5 | 2.8 | 3/5 | 1.4 | 2/5 | 2.8 | 2 |
 
 ## Often used with it
 

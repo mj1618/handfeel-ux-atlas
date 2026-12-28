@@ -54,7 +54,7 @@ const FACTS = [
   ['zone', 'Contact', 'Time zone', 'Sydney, UTC+11'], ['source', 'Contact', 'Lead source', 'Referral'], ['since', 'Contact', 'Customer since', '2021-03-08', 'date'],
   ['notes', 'Contact', 'Notes', 'Prefers email. Hannah is away on Fridays, so call reception and ask for Ravi. Deliveries go to the back entrance before 11 am, and somebody has to sign for them.', 'long'],
   ['plan', 'Billing', 'Plan', 'Team', 'pick', { opts: PLANS, must: 'Choose a plan.' }], ['seats', 'Billing', 'Seats', '25', 'num', { unit: 'seats' }], ['renews', 'Billing', 'Renews', '2027-01-17', 'date'], ['terms', 'Billing', 'Payment terms', '30 days', 'pick', { opts: TERMS }],
-  ['pays', 'Billing', 'Payment method', 'Bank transfer'], ['billto', 'Billing', 'Invoice email', 'accounts@northgatedental.example', 'email'], ['last', 'Billing', 'Last invoice', 'INV-2046, $180.00'], ['owes', 'Billing', 'Balance', '$180.00'], ['tax', 'Billing', 'Tax number', '51 000 417 829'],
+  ['pays', 'Billing', 'Payment method', 'Bank transfer'], ['billto', 'Billing', 'Invoice email', 'accounts@northgatedental.example', 'email', { must: 'Write an address. Every invoice goes there.' }], ['last', 'Billing', 'Last invoice', 'INV-2046, $180.00'], ['owes', 'Billing', 'Balance', '$180.00'], ['tax', 'Billing', 'Tax number', '51 000 417 829'],
   ['currency', 'Billing', 'Currency', 'Australian dollar'], ['credit', 'Billing', 'Credit limit', '$5,000.00'], ['discount', 'Billing', 'Discount', '10%'], ['po', 'Billing', 'Purchase order', ''],
   ['street', 'Address', 'Street', '18 Market Street, level 2'], ['suburb', 'Address', 'Suburb', 'Newcastle'], ['state', 'Address', 'State', 'New South Wales', 'pick', { opts: STATES, must: 'Choose a state.' }], ['postcode', 'Address', 'Postcode', '2300'], ['country', 'Address', 'Country', 'Australia'], ['shipto', 'Address', 'Deliver to', 'Back entrance, Dock Lane'], ['shipby', 'Address', 'Delivery method', 'Standard, 3 to 5 days'],
   ['number', 'Account', 'Customer number', 'C-10482'], ['status', 'Account', 'Status', 'Active'], ['signed', 'Account', 'Contract signed', '2024-01-17', 'date'], ['ends', 'Account', 'Contract ends', '2028-01-17', 'date'], ['support', 'Account', 'Support level', 'Priority, reply in 4 hours'], ['seen', 'Account', 'Last login', '2026-12-28', 'date'], ['made', 'Account', 'Created by', 'Maya Chen'], ['parent', 'Account', 'Parent company', ''],
@@ -124,8 +124,10 @@ $('#form').addEventListener('submit', async (e) => {
   yes.setAttribute('aria-busy', true); await new Promise((ok) => setTimeout(ok, 600)); yes.removeAttribute('aria-busy');
   if (!online) { online = true; complain('Not saved. Check your connection and try again.'); $('#answer')?.removeAttribute('aria-invalid'); ui.say('Not saved'); return; }
   const was = f.value; Object.keys(said).forEach((k) => { delete said[k]; }); if (from > D.iso(D.today())) later[f.id] = { value: v, from }; else { f.value = v; delete later[f.id]; said[f.id] = { text: 'Changed just now', undo: true, was }; }
-  ui.close('ask'); draw(); back(f.id); ui.say(from ? `${f.label} changes to ${v} on ${D.text(D.fromIso(from))}` : `${f.label} changed to ${read(f)}`);
+  ui.close('ask'); draw(); back(f.id); ui.say(from ? `${f.label} changes to ${v} on ${D.text(D.fromIso(from))}` : read(f) ? `${f.label} changed to ${read(f)}` : `${f.label} removed`);
 });
+/* A double press lands on the dimmed page: the field keeps the focus */
+$('#ask').addEventListener('mousedown', (e) => { if (e.target === e.currentTarget) e.preventDefault(); });
 const back = (id) => $(`[data-id="${id}"] [data-do=ask]`)?.focus({ focusVisible: false });
 $('#rows').addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('.row').dataset.id;

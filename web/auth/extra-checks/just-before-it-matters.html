@@ -32,15 +32,17 @@
   .rows { border-top: 1px solid var(--line); }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 96px; gap: 0 var(--sp-5); align-items: center; min-height: 68px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
-  .row .val { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .row .act { justify-self: end; }
+  .row .val { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .row .act { justify-self: end; } .row label.act { display: grid; place-items: center end; min-width: 44px; min-height: 28px; }
   .row.is-new .val { font-weight: var(--fw-strong); } .row .did { color: var(--text); }
   .row .asks { display: flex; align-items: center; gap: 4px; }
-  .row form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); padding: var(--sp-4) 0 var(--sp-2); } .row form .ui-field { flex: 0 1 260px; }
+  .row form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); padding: var(--sp-4) 0 var(--sp-2); } .row form .ui-field { flex: 0 1 260px; } .row form .ui-btn { min-height: var(--h-lg); }
 
   /* The act itself, inside the question */
   .deed { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); overflow-wrap: anywhere; } .deed small { color: var(--text-muted); font-size: var(--fs-13); } .deed b { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .deed s { color: var(--text-muted); font-weight: var(--fw-regular); }
   #check .ui-dialog__body { display: grid; gap: var(--sp-4); } #check .ui-btn--block + .ui-btn--block { margin-top: calc(-1 * var(--sp-2)); }
   #check form { display: grid; gap: var(--sp-4); }  #check #fail { color: var(--bad); }
+  .instead { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin-top: calc(-1 * var(--sp-2)); } .instead .ui-btn--link { margin-left: -3px; }
+  #check:has(~ #system[open]) { visibility: hidden; } /* one window at a time: the system's covers ours */
   .system { text-align: center; } .system .ui-dialog__body { display: grid; justify-items: center; gap: var(--sp-3); padding-top: var(--sp-8); } .system h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .print { width: 56px; height: 56px; color: var(--accent); }
   .system.is-reading .print { animation: read 700ms ease-in-out infinite alternate; } @keyframes read { to { transform: scale(1.08); } }
   #sms { inset: 16px 16px auto auto; width: min(340px, calc(100vw - 32px)); margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
@@ -88,7 +90,7 @@
   <section class="group"><h2>Names and statements</h2><div class="rows">
     <div class="row" data-row="name"><span>Name of your savings</span><span class="val" id="v-name">Holiday saver</span><button class="ui-btn ui-btn--sm act" data-edit="name">Rename</button>
       <form data-form="name" hidden novalidate><div class="ui-field"><label class="ui-label" for="in-name">New name</label><input class="ui-input" id="in-name" maxlength="40"></div><button class="ui-btn">Save name</button><button class="ui-btn ui-btn--ghost" type="button" data-shut>Cancel</button></form></div>
-    <div class="row"><label for="mails">Monthly statement by email</label><span class="val"></span><span class="act"><input class="ui-switch" type="checkbox" role="switch" id="mails" checked></span></div>
+    <div class="row"><label for="mails">Monthly statement by email</label><span class="val"></span><label class="act"><input class="ui-switch" type="checkbox" role="switch" id="mails" checked></label></div>
   </div></section>
   <section class="group"><h2>Money and security</h2><div class="rows">
     <div class="row" data-row="limit"><span>Most you can pay in a day<small class="asks" data-asks></small></span><span class="val" id="v-limit">$2,000</span><button class="ui-btn ui-btn--sm act" data-edit="limit">Change</button>
@@ -108,7 +110,7 @@
     <div class="deed"><small id="deed-l"></small><b id="deed-v"></b></div>
     <p class="ui-error" id="fail" hidden></p>
     <div id="ways" class="ui-stack"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="use" autofocus><i data-ui-icon="key"></i><span>Use your passkey</span></button><button class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" id="use-code">Text me a code instead</button></div>
-    <form id="f" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Code we sent to your mobile ending 41</label><div class="slots" id="slots"><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="say"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="say"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"><span>Confirm</span></button></form>
+    <form id="f" hidden novalidate><div class="ui-field"><label class="ui-label" for="code">Code we sent to your mobile ending 41</label><div class="slots" id="slots"><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="say"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="say"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"><span>Confirm</span></button><div class="instead"><button class="ui-btn ui-btn--link" type="button" id="resend">Send a new text</button><button class="ui-btn ui-btn--link" type="button" id="use-key">Use your passkey instead</button></div></form>
     <p class="ui-small ui-muted" id="after"></p>
   </div>
 </dialog>
@@ -180,7 +182,7 @@
   }
 
   const LASTS = 10, CODE = '480216', dollars = (n) => '$' + Number(n).toLocaleString('en-AU');
-  let confirmed = null, limit = 2000, act = null, busy = false, left = 5;
+  let confirmed = null, limit = 2000, act = null, busy = false, left = 5, off = 0;
   const inWindow = () => confirmed != null && now() < confirmed + LASTS;
 
   function drawSince() {
@@ -194,26 +196,35 @@
   /* ---- the question. `deed` is what will happen, `run` does it ---- */
   function guard(next) {
     if (inWindow() && !next.always) { next.run(); return; }
-    act = next; id('why').hidden = !next.why; id('why').textContent = next.why || ''; id('deed-l').textContent = next.label; id('deed-v').innerHTML = next.deed; fail(''); left = 5;
-    id('ways').hidden = false; id('f').hidden = true; id('sms').hidePopover(); id('after').textContent = next.always ? 'We ask for this one every time.' : 'After this we do not ask again for 10 minutes.'; ui.open('check', next.by);
+    act = next; id('why').hidden = !next.why; id('why').textContent = next.why || ''; id('deed-l').textContent = next.label; id('deed-v').innerHTML = next.deed; fail(''); if (off && now() >= off) { off = 0; left = 5; }
+    ways(); ui.open('check', next.by);
+  }
+  function ways() {
+    id('ways').hidden = false; id('f').hidden = true; id('sms').hidePopover(); id('use-code').hidden = !!off; id('after').textContent = act.always ? 'We ask for this one every time.' : 'After this we do not ask again for 10 minutes.';
+    if (off) fail(`5 wrong codes. Codes work again at ${clock(off)}. Your passkey still works.`);
   }
   const fail = (text) => { const p = id('fail'); p.hidden = !text; p.innerHTML = text ? ui.icon('alert', 'sm') + `<span>${text}</span>` : ''; if (text) ui.say(text); };
-  function passed() { const did = act; act = null; if (!did.always) confirmed = now(); ui.close('check'); drawSince(); did.run(); }
+  function passed() { const did = act; act = null; left = 5; if (!did.always) confirmed = now(); ui.close('check'); drawSince(); did.run(); }
   id('use').onclick = () => { fail(''); id('system').classList.remove('is-reading'); ui.open('system', id('use')); };
   id('touch').onclick = () => { if (busy) return; busy = true; id('system').classList.add('is-reading'); setTimeout(() => { busy = false; ui.close('system', 'ok'); }, 700); };
   id('system').addEventListener('close', () => { if (id('system').returnValue === 'ok') passed(); else fail('Your passkey was not used. Nothing has changed.'); id('system').returnValue = ''; });
   id('check').addEventListener('close', () => { id('sms').hidePopover(); if (act) { ui.toast('Nothing has changed'); act = null; } });
 
   const field = codeField(id('slots'), { done: check, edit: () => say() });
-  function say(text = 'The text says what it is for. Check that it matches.', bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
+  const calm = () => (busy ? 'Checking the code.' : field.full() ? 'Press Confirm when all six are right.' : 'The text says what it is for. Check that it matches.');
+  function say(text = calm(), bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
   id('use-code').onclick = () => {
-    fail(''); id('ways').hidden = true; id('f').hidden = false; field.set(''); say(); field.input.focus();
-    setTimeout(() => { if (!act || id('f').hidden) return; id('sms').innerHTML = `<div class="note"><span class="note__top">${ui.icon('chat', 'sm')}<span>Text from Pebblecroft</span><span>now</span></span><span><b>480\u00a0216</b> is your code to ${act.sms}. Not you? Call 1800 555 014.</span></div>`; id('sms').showPopover(); }, 700);
+    fail(''); id('ways').hidden = true; id('f').hidden = false; field.set(''); say(); field.input.focus(); id('after').textContent = 'No passkey and no phone? A branch can do this with photo ID.'; text();
   };
+  id('use-key').onclick = () => { ways(); id('use').click(); };
+  id('resend').onclick = () => { id('sms').hidePopover(); field.set(''); say(`Sent again at ${clock(now())}. It can take a minute.`); ui.say(id('say').textContent); field.input.focus(); text(); };
+  function text() {
+    setTimeout(() => { if (!act || id('f').hidden) return; id('sms').innerHTML = `<div class="note"><span class="note__top">${ui.icon('chat', 'sm')}<span>Text from Pebblecroft</span><span>now</span></span><span><b>480\u00a0216</b> is your code to ${act.sms}. Not you? Call 1800 555 014.</span></div>`; id('sms').showPopover(); }, 700);
+  }
   function check(code) {
     if (busy) return; if (!field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.', true); field.tone('bad'); field.input.focus(); return; }
-    busy = true; id('go').setAttribute('aria-busy', 'true');
-    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (code === CODE) return passed(); left--; if (!left) { ui.close('check'); return; } field.tone('bad'); say(`That is not the code we sent. Press a digit to fix it, or type it again. ${left} ${left === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 500);
+    busy = true; id('go').setAttribute('aria-busy', 'true'); say();
+    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (code === CODE) return passed(); left--; if (!left) { off = now() + 5; ways(); id('use').focus(); return; } field.tone('bad'); say(`That is not the code we sent. Press a digit to fix it, or type it again. ${left} ${left === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 500);
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(field.text); };
 
@@ -244,7 +255,7 @@
   id('keep').onclick = () => { changed('close', '$9,750.00 in it', 'Kept open. Nothing was moved.'); id('keep').hidden = true; id('shut').hidden = false; id('shut').focus(); };
 
   function start(state) {
-    document.querySelectorAll('.did').forEach((d) => d.remove()); confirmed = null; limit = 2000; id('v-limit').textContent = '$2,000'; for (const n of ['name', 'limit', 'mobile']) { form(n).hidden = true; editor(n).hidden = false; } drawSince();
+    document.querySelectorAll('.did').forEach((d) => d.remove()); confirmed = null; left = 5; off = 0; limit = 2000; id('v-limit').textContent = '$2,000'; for (const n of ['name', 'limit', 'mobile']) { form(n).hidden = true; editor(n).hidden = false; } drawSince();
     if (['default', 'asked', 'code'].includes(state)) { edit('limit', true, '5,000'); saveLimit(); if (state === 'code') id('use-code').click(); }
     if (state === 'passed') { confirmed = now(); limit = 5000; changed('limit', '$5,000', `Changed from $2,000 at ${clock(now())}. We emailed you about it.`); drawSince(); }
     if (state === 'expired') { edit('limit', true, '5,000'); saveLimit('Your 10 minutes ran out while you were typing. What you typed is still here.'); }

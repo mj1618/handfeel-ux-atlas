@@ -4,12 +4,12 @@
 Usual values are one click; “Custom” turns into a field for any other.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Payment terms, reminders, durations, discounts, tips and zoom, where three values cover most people.
 - Avoid when: Everybody has a different number (use a plain field), or nearby numbers feel the same (use a slider).
 - Gains: No typing for most people, and no dead end for the rest; The presets show what a normal value is; The answer is always in one place, typed or not
-- Costs: Limits, errors and the unit must fit in a small part; You need to know which values people really choose; Custom takes a second step
+- Costs: Limits, errors and the unit must fit in a small part; You need to know which values people really choose; Custom takes a second step, and once it holds a value, changing it from a preset takes one click more
 - Seen in: Square, Figma
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/with-own-value.html (add `?state=custom`, `?state=invalid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg)
@@ -19,32 +19,32 @@ Rebuild it with the product's own components. Not tested yet.
 1. The question above: “Payment due in”
 2. A segmented control with three usual values, smallest first, unit included: 7 days, 14 days, 30 days
 3. The last part: “Custom”. Once it holds a value it shows that value, and a pencil while it is chosen
-4. While typing, the same part is a field with the unit fixed after it
-5. Under it, one line with what the choice means: “Due Mon 11 Jan 2027”
+4. While typing, the same part is a field with the unit fixed after it. The unit goes away as soon as somebody types one, such as “6 weeks”
+5. Under it, one line with what the choice means: “Due Mon 11 Jan 2027”. While typing it already answers for the number in the field
 
 ## Flow
 
 1. Click 30 days: it is chosen and the date changes at once
-2. Click Custom: the part becomes a field with the cursor in it. Nothing else moves, and the earlier value stays in force
-3. Type 45 and press Enter, or click elsewhere: the part reads “45 days” with a pencil and is chosen
+2. Click Custom: the part becomes a field with the cursor in it. Nothing else moves, and the line below says “Still set to 14 days” until there is a number
+3. Type 45: the line below shows the new date at once. Press Enter, or click elsewhere: the part reads “45 days” with a pencil and is chosen
 4. Click 7 days: it is chosen, and “45 days” stays as the last part, so going back is one click
 5. Click “45 days” when it is not chosen: it is chosen. Click it when it is chosen: the field opens with the number selected
 
 ## Behaviour
 
-- Everything applies at once. Enter and leaving the field both count as done
+- Presets apply at once. A typed value applies on Enter or on leaving the field; the date below is a preview until then
 - Escape, or leaving the field empty, goes back to the value before
 - Clicking a preset while typing drops what was typed
 - The field understands 45, 45 days and 6 weeks, and shows the result in days
 - A typed value equal to a preset chooses that preset
 - Limits: 1 to 180 whole days. A value outside stays in the field with a message. It is not corrected silently
-- Check on Enter or on leaving, never while typing. The message goes away with the next key
+- Check on Enter or on leaving. While typing there is no error, only “Still set to 14 days” when the number cannot be used. After an error on Enter the text is selected, so the next key replaces it
 - Only the last own value is kept. The last part has a fixed width that fits three digits and the unit, so the row never jumps
 
 ## States
 
 - A preset is chosen (the start)
-- custom: the field is open, and the line below still describes the old value
+- custom: the field is open with 45 in it, and the line below shows the date for 45 days
 - Your own value is chosen: “45 days” with a pencil
 - invalid: red line, “The longest is 180 days” and “Still set to 14 days.”
 - Not saved: put the earlier value back and say so under the control
@@ -71,7 +71,7 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 
 - “Custom” or “Other”, never “…”
 - The error gives the limit in the same unit: “The longest is 180 days”
-- Say the result, not only the setting: “Due Mon 11 Jan 2027”
+- Say the result, not only the setting: “Due Mon 11 Jan 2027”. It must always belong to the number on screen
 
 ## The same job elsewhere
 
@@ -85,3 +85,12 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
+
+## Tested by agents, not by people
+
+- Feel: Fast for the usual values, and the only one that lets you say something else. The date below removes the doubt.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: The date changes with each press, and while typing too; An own value stays in the row, so going back to it is one press; Too large a number gets the limit and what still applies, and the text is ready to be replaced
+- Hard: Once Custom holds 21 days, the word Custom is gone: from a preset, another own value takes a press to choose it and a press to edit it; On a phone the number keyboard may have no Enter: the value is taken when you tap elsewhere, and nothing says so
+- Still open: The word Custom disappears once it holds a value.
+- Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Chains, agencies, landlords and bookkeepers who look after five or more
 - Avoid when: There is only one site, or the sites are so different that the same figures mean nothing.
 - Gains: Finds the odd one out in seconds; Grows from 5 to 200 rows without a new design; Every site is judged by the same figures
-- Costs: Dense: needs somebody who comes back to it; Names the site, not the cause: the site page has no split by class; Unfair to small or new sites if totals are compared, so a share is needed too
+- Costs: Dense: needs somebody who comes back to it; Names the site and the day, not the cause: the site page has no split by class; Unfair to small or new sites if totals are compared, so a share is needed too
 - Seen in: Oracle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title and one line: the period, what it is compared with, how many need a look
 2. Table: name, a share with a small bar, two totals each with its change, one count of what went wrong, and "Needs a look" in words
 3. First row: all together
-4. Page of one site: back link, place in the list with up and down, what is wrong, four figures, a chart
+4. Page of one site: back link, place in the list with up and down, what is wrong, four figures, and a chart of the figure the warning is about
 
 ## Flow
 
@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 - Starts sorted by "Needs a look", then by name. Money and counts start with the highest, names and the share with the lowest
 - The row for all together stays on top in every order
 - "Needs a look" is empty for most rows. Red only for what cannot wait
+- A warning about no-shows opens on no-shows by day, not on bookings: the proof stands under the claim
 - A percentage of places booked stands before the totals, so small sites can be compared with large ones
 - Order and scroll place are kept when coming back. The browser’s back button works too
 - Sites without figures go last when sorting by a figure
@@ -42,7 +43,7 @@ Rebuild it with the product's own components.
 - Default: those with something wrong first
 - Sorted: the arrow stands at the column
 - One site open
-- One site sends nothing: dashes instead of zeros, "Nothing received since Sunday 14 March", and the first row says "11 of 12"
+- One site sends nothing: dashes instead of zeros, "Nothing received since Sunday 14 March", and the first row says "11 of 12". Its page has Check again and says that the totals leave it out
 
 ## Keyboard
 

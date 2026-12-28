@@ -29,6 +29,8 @@
   .switch { display: flex; gap: var(--sp-4); padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
   @media (max-width: 860px) { .topped { display: none; } .ui-section:first-of-type { border: 0; margin: 0; padding-top: 0; } .ui-page { padding-bottom: 0; } .ui-section__intro { gap: var(--sp-1); } }
   @media (max-width: 480px) { .ui-savebar { flex-wrap: wrap; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .ui-savebar > :is(p, .ui-error) { flex: 1 0 100%; } .ui-savebar > .ui-btn { flex: 1; } .ui-savebar > #say { display: none; } }
+  .ui-toasts { bottom: 84px; } @media (max-width: 480px) { .ui-toasts { bottom: 92px; } }
+  .done { display: grid; gap: var(--sp-6); } .done__say { display: flex; gap: 10px; align-items: flex-start; } .done__say > .ui-icon { color: var(--good); margin-top: 4px; } .done h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; outline: 0; }
 </style>
 </head>
 <body>
@@ -54,7 +56,9 @@
 <div id="money-shut" hidden><p class="lock"><i data-ui-icon="lock"></i><span>Only the office can change prices. Ask Dara Quinn if this is wrong.</span></p><dl class="ui-dl ui-dl--rows" id="money-list"></dl></div></section>
 
 <div class="ui-savebar"><p class="ui-muted" id="say">Nothing is created until you press the button.</p><p class="ui-error" id="left" hidden><i data-ui-icon="alert sm"></i><button type="button" class="ui-link" id="next"></button></p><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-leave>Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Create project</button></div>
-</form></main>
+</form>
+<section class="wrap done" id="done" hidden aria-labelledby="done-h"><div class="done__say"><i data-ui-icon="check-circle"></i><div><h1 id="done-h" tabindex="-1"></h1><p class="ui-muted" style="margin:4px 0 0" id="done-p"></p></div></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="another">Add another project</button><button class="ui-btn ui-btn--lg" type="button" id="again">Change this one</button></div></section>
+</main>
 <div class="ui-popover" id="mail" aria-label="The first email"><div class="mail"><b class="ui-strong" id="m-sub"></b><p id="m-body"></p><p class="ui-muted">Lakeside Studio</p></div></div>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -71,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else input.removeAttribute('aria-invalid');
     p.hidden = !message;
   }
+  /* A day typed without its year is the next one coming, not one that has long passed. This runs before the date box reads it. */
+  document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
   document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
@@ -107,13 +113,29 @@ document.addEventListener('DOMContentLoaded', () => {
   by('next').onclick = jump;
   const put = (v) => { IDS.forEach((id) => fill(id, v[id] ?? (id === 'deposit' ? '30% before we start' : ''))); facts(); };
   const reset = () => { tried = false; paint({}); put({}); by('mails').checked = true; $('[name=rest]').checked = true; facts(); };
+  /* Create or save, then say what happened. From there: another one, or change this one. */
+  let editing = null, made = null, number = 1064;
+  const title = (h) => { by('heading').textContent = by('crumb').textContent = by('back-title').textContent = h; };
+  function view(mode, v) {
+    editing = mode; reset(); if (v) put(v); blank = JSON.stringify(all());
+    by('form').hidden = false; by('done').hidden = true; title(mode ? 'Change ' + mode : 'New project'); by('save').textContent = mode ? 'Save changes' : 'Create project';
+    by('say').textContent = mode ? 'Nothing changes until you save.' : 'Nothing is created until you press the button.'; scrollTo(0, 0);
+  }
   by('form').addEventListener('submit', (e) => {
-    e.preventDefault(); tried = true; if (paint(problems())) return jump();
-    const v = all(), b = by('save'); b.setAttribute('aria-busy', true);
-    setTimeout(() => { b.removeAttribute('aria-busy'); reset(); scrollTo(0, 0); by('who').focus({ focusVisible: false, preventScroll: true }); ui.toast('P-1064 is on the project list', { action: 'Undo', ms: 10000, onAction: () => put(v) }); }, 500);
+    e.preventDefault(); const b = by('save'); if (b.getAttribute('aria-busy')) return; tried = true; if (paint(problems())) return jump();
+    b.setAttribute('aria-busy', true);
+    setTimeout(() => {
+      b.removeAttribute('aria-busy'); made = all(); const was = editing, no = was ?? 'P-' + number++; by('done').dataset.no = no; by('form').hidden = true; by('done').hidden = false; by('back-title').textContent = no;
+      by('done-h').textContent = no + (was ? ' is saved' : ' is on the project list'); by('done-p').textContent = made.name + ' for ' + made.who + ', due ' + dateWords(made.due) + '.'; scrollTo(0, 0); by('done-h').focus({ focusVisible: false, preventScroll: true });
+    }, 500);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); by('form').requestSubmit(); } });
-  $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); const v = all(), dirty = JSON.stringify(v) !== blank; reset(); scrollTo(0, 0); ui.toast(dirty ? 'This project was not saved' : 'Nothing to save', { kind: 'info', ...(dirty && { action: 'Bring it back', ms: 10000, onAction: () => put(v) }) }); }));
+  by('another').onclick = () => { view(null); by('who').focus(); };
+  by('again').onclick = () => { view(by('done').dataset.no, made); by('name').focus({ preventScroll: true }); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !by('form').hidden) { e.preventDefault(); by('form').requestSubmit(); } });
+  $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault(); if (!by('done').hidden) return view(null); const v = all(), mode = editing, was = blank, dirty = JSON.stringify(v) !== was; view(null);
+    ui.toast(!dirty ? 'Nothing to save' : mode ? 'Your changes were not saved' : 'This project was not saved', { kind: 'info', ...(dirty && { action: 'Bring it back', ms: 10000, onAction: () => { view(mode, v); blank = was; } }) });
+  }));
 
   put({}); blank = JSON.stringify(all());
   if (ui.state !== 'default' && ui.state !== 'errors') put(FULL);

@@ -83,6 +83,10 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 - Treating a cancelled passkey or provider window as an error in red. It was a choice.
 - Links that sign in as soon as they are opened: mail scanners open them first. Let the page ask for one press, or accept only the browser that asked.
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/sign-in-on-watch/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/sign-in-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/sign-in-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/sign-in-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/sign-in-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/sign-in-on-eink/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/sign-in-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/sign-in-on-panel/component.json)
+
 ## Often used with it
 
 [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)

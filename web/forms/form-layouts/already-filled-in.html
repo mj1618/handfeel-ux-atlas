@@ -18,7 +18,7 @@
   .lead { margin: 0; color: var(--text-muted); } .lead .ui-link { border: 0; background: none; padding: 2px 0; cursor: pointer; font: inherit; }
   .bar { display: flex; align-items: baseline; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 2px solid var(--text); } .bar h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; flex: 1; outline: 0; }
   .asks { margin: 0; padding: 0; list-style: none; }
-  .ask { border-bottom: 1px solid var(--line); } .ask h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; }
+  .ask { border-bottom: 1px solid var(--line); } .ask:last-child { border-bottom: 0; } .ask h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; }
   .ask__open { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-5) 0; } .ask:first-child .ask__open { padding-top: var(--sp-3); } .ask__open > * { min-width: 0; }
   .ask blockquote { margin: 0; padding-left: var(--sp-3); border-left: 2px solid var(--line-press); color: var(--text); } .ask .why { margin: -4px 0 0; color: var(--text-muted); font-size: var(--fs-13); padding-left: 14px; }
   .ask__in { width: 100%; } .ask__in .ui-field { max-width: 240px; } .ask__in .ui-label { position: absolute; clip-path: inset(50%); }
@@ -68,6 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
     else input.removeAttribute('aria-invalid');
     p.hidden = !message;
   }
+  /* A day typed without its year is the next one coming, not one that has long passed. This runs before the date box reads it. */
+  document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
   document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });

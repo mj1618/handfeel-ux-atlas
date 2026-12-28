@@ -21,7 +21,7 @@
   .value .is-empty { color: var(--text-muted); }
 
   /* The list: name and price share a baseline, so prices can be compared by running down the edge */
-  .rows > .ui-listbox { position: relative; max-height: min(400px, 60dvh); outline: 0; background: var(--surface-float); }
+  .rows > .ui-listbox { position: relative; max-height: min(400px, var(--room, 60dvh)); outline: 0; background: var(--surface-float); }
   .rows .ui-option { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 10px; align-items: baseline; padding: 8px; }
   .rows .ui-option b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .rows .ui-option small { grid-column: 1 / 3; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
   .rows .ui-option__check { align-self: center; }
@@ -97,6 +97,7 @@ function picker(by, { title, groups, get, set, load = 'ready' }) {
   }
   function open(focus = true, i) {
     draw(); const host = narrow.matches ? sheet : pop; host.append(list, other);
+    { const b = by.getBoundingClientRect(); pop.style.setProperty('--room', `${Math.max(200, Math.max(innerHeight - b.bottom, b.top) - 14)}px`); } // no taller than the larger side, so it never covers the field
     if (host === sheet) sheet.showModal(); else ui.show(pop, by, { width: true });
     by.setAttribute('aria-expanded', true); begin(focus || (host === sheet && 'quiet'), i);
   }

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .siv { position: relative; width: 100%; height: 100%; min-height: 720px; padding: 60px 80px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 26px; line-height: 36px; user-select: none; -webkit-user-select: none; }
+  .siv button { border: 0; font: inherit; color: inherit; cursor: pointer; background: none; }
+  .siv h1 { margin: 0; font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -.015em; } .siv h1:focus { outline: 0; }
+  .siv p { margin: 0; color: var(--text-muted); }
+  .siv-two { display: grid; grid-template-columns: 400px 1fr; gap: 72px; align-items: start; margin-top: 44px; }
+  .siv-qr { position: relative; width: 400px; height: 400px; padding: 0; border-radius: 24px; background: #fff !important; overflow: hidden; } .siv-qr svg { display: block; width: 100%; height: 100%; } .siv-qr.is-off svg { opacity: .08; }
+  .siv-qr span { position: absolute; inset: 0; display: grid; place-content: center; padding: 40px; color: #111; font-size: 34px; line-height: 42px; font-weight: 600; text-align: center; }
+  .siv-steps { margin: 0; padding: 0; list-style: none; counter-reset: n; } .siv-steps li { display: flex; gap: 24px; counter-increment: n; font-size: 30px; line-height: 40px; } .siv-steps li + li { margin-top: 28px; }
+  .siv-steps li::before { content: counter(n); flex: none; width: 48px; height: 48px; margin-top: -4px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 600; font-size: 26px; }
+  .siv-code { display: block; font-family: var(--font-mono); font-size: 84px; line-height: 96px; font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+  .siv-steps strong { font-weight: 600; white-space: nowrap; }
+  .siv-foot { position: absolute; left: 80px; right: 80px; bottom: 56px; display: flex; gap: 24px; align-items: center; } .siv-foot p { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .siv-btn { min-height: 72px; padding: 0 36px !important; border-radius: 36px; background: var(--surface-2) !important; font-weight: 600 !important; transition: transform var(--dur-1) var(--ease-out); }
+  .siv button:focus { outline: 0; } .siv .siv-btn:focus, .siv .siv-key:focus { background: var(--accent) !important; color: var(--on-accent) !important; transform: scale(1.06); outline: 0; } .siv-qr:focus-visible { box-shadow: 0 0 0 8px var(--accent); }
+  .siv-mid { display: grid; justify-items: center; align-content: center; height: 100%; text-align: center; gap: 16px; } .siv-mid svg { width: 120px; color: var(--good); }
+  .siv-field { height: 84px; margin-top: 24px; padding: 0 28px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); display: flex; align-items: center; font-size: 38px; } .siv-field i { width: 4px; height: 44px; margin-left: 3px; background: var(--accent); } .siv-field span { color: var(--text-muted); }
+  .siv-err { min-height: 36px; margin-top: 10px !important; color: var(--bad) !important; font-weight: 600; }
+  .siv-keys { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin-top: 8px; } .siv-key { min-height: 66px; padding: 0 !important; border-radius: 14px; background: var(--surface-2) !important; font-size: 30px !important; font-weight: 500 !important; white-space: nowrap; transition: transform var(--dur-1) var(--ease-out); } .siv-key.is-2 { grid-column: span 2; font-size: 26px !important; } .siv-key.is-3 { grid-column: span 3; font-size: 26px !important; } .siv-key.is-4 { grid-column: span 4; font-size: 26px !important; font-weight: 600 !important; }
+  .siv-films { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 40px; } .siv-films .siv-btn { height: 340px; border-radius: 20px; padding: 24px !important; display: flex; align-items: flex-end; text-align: left; font-size: 28px; line-height: 34px; background: radial-gradient(circle at 68% 34%, color-mix(in srgb, var(--c) 45%, var(--text)) 0 62px, transparent 63px), linear-gradient(200deg, color-mix(in srgb, var(--c) 70%, var(--bg)), color-mix(in srgb, var(--c) 18%, var(--surface))) !important; } .siv .siv-films .siv-btn:focus { color: var(--text) !important; background: radial-gradient(circle at 68% 34%, color-mix(in srgb, var(--c) 45%, var(--text)) 0 62px, transparent 63px), linear-gradient(200deg, color-mix(in srgb, var(--c) 70%, var(--bg)), color-mix(in srgb, var(--c) 18%, var(--surface))) !important; box-shadow: 0 0 0 6px var(--bg), 0 0 0 12px var(--accent); }
+  .siv-top { display: flex; justify-content: space-between; align-items: center; }
+  @media (prefers-reduced-motion: reduce) { .siv * { transition: none !important; } }
+</style>
+
+<main class="siv" id="siv"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('siv');
+  const QR = `<svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#111" d="M2 2h7v1h-7zM12 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h3v1h-3zM20 5h3v1h-3zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM20 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h4v1h-4zM17 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h6v1h-6zM2 10h3v1h-3zM6 10h5v1h-5zM14 10h1v1h-1zM17 10h8v1h-8zM28 10h1v1h-1zM2 11h3v1h-3zM9 11h3v1h-3zM13 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM12 12h5v1h-5zM18 12h2v1h-2zM23 12h2v1h-2zM26 12h1v1h-1zM28 12h3v1h-3zM2 13h2v1h-2zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM14 13h4v1h-4zM19 13h3v1h-3zM23 13h1v1h-1zM25 13h2v1h-2zM29 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM12 14h2v1h-2zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM10 15h4v1h-4zM17 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM2 16h2v1h-2zM5 16h2v1h-2zM8 16h4v1h-4zM15 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM2 17h1v1h-1zM4 17h2v1h-2zM9 17h5v1h-5zM18 17h2v1h-2zM21 17h1v1h-1zM23 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM6 18h4v1h-4zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h2v1h-2zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h3v1h-3zM9 19h7v1h-7zM17 19h4v1h-4zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h2v1h-2zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM7 21h1v1h-1zM11 21h2v1h-2zM14 21h6v1h-6zM21 21h2v1h-2zM25 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM5 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h5v1h-5zM10 23h4v1h-4zM16 23h3v1h-3zM20 23h3v1h-3zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM10 24h1v1h-1zM15 24h1v1h-1zM18 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM18 26h2v1h-2zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM12 27h4v1h-4zM17 27h3v1h-3zM21 27h2v1h-2zM25 27h2v1h-2zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM16 28h1v1h-1zM19 28h3v1h-3zM23 28h1v1h-1zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM14 29h10v1h-10zM25 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h2v1h-2zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h2v1h-2zM22 30h1v1h-1zM25 30h1v1h-1zM29 30h2v1h-2z"/></svg>`, QR2 = `<svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#111" d="M2 2h7v1h-7zM12 2h1v1h-1zM15 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h2v1h-2zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h5v1h-5zM20 5h3v1h-3zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h3v1h-3zM20 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h11v1h-11zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h6v1h-6zM2 10h3v1h-3zM6 10h5v1h-5zM14 10h1v1h-1zM17 10h8v1h-8zM28 10h1v1h-1zM2 11h1v1h-1zM5 11h2v1h-2zM9 11h3v1h-3zM13 11h2v1h-2zM16 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h5v1h-5zM18 12h2v1h-2zM23 12h2v1h-2zM26 12h1v1h-1zM28 12h3v1h-3zM3 13h2v1h-2zM6 13h1v1h-1zM10 13h3v1h-3zM14 13h2v1h-2zM19 13h3v1h-3zM23 13h1v1h-1zM25 13h2v1h-2zM29 13h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM7 14h2v1h-2zM10 14h1v1h-1zM12 14h2v1h-2zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM5 15h1v1h-1zM11 15h3v1h-3zM17 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM2 16h2v1h-2zM6 16h3v1h-3zM11 16h2v1h-2zM15 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM2 17h1v1h-1zM4 17h3v1h-3zM10 17h1v1h-1zM12 17h2v1h-2zM17 17h3v1h-3zM21 17h1v1h-1zM23 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h2v1h-2zM27 18h1v1h-1zM29 18h2v1h-2zM6 19h1v1h-1zM12 19h4v1h-4zM17 19h4v1h-4zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h6v1h-6zM13 20h2v1h-2zM16 20h1v1h-1zM19 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM5 21h3v1h-3zM10 21h2v1h-2zM14 21h6v1h-6zM21 21h2v1h-2zM25 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM6 22h5v1h-5zM12 22h2v1h-2zM16 22h5v1h-5zM22 22h5v1h-5zM10 23h4v1h-4zM16 23h3v1h-3zM20 23h3v1h-3zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h3v1h-3zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h5v1h-5zM17 27h3v1h-3zM21 27h2v1h-2zM25 27h2v1h-2zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM16 28h1v1h-1zM19 28h3v1h-3zM23 28h1v1h-1zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM14 29h10v1h-10zM25 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM16 30h2v1h-2zM19 30h2v1h-2zM22 30h1v1h-1zM25 30h1v1h-1zM29 30h2v1h-2z"/></svg>`;
+  const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>';
+  const CODES = [['BDWP-HQPK', QR], ['KMTR-VXLZ', QR2]], LIFE = 60;
+  let at = '', n = 0, left = LIFE, tick = 0, timer = 0, mail = '', err = '', me = false, lastKey = 'a';
+  const b = (go, t) => `<button type="button" class="siv-btn" data-go="${go}">${t}</button>`;
+  const time = () => `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  const ends = ['@postbox.example', '@keller.example'];
+  const PAGES = {
+    code: () => `<h1 tabindex="-1">Sign in with your phone</h1><div class="siv-two"><button type="button" class="siv-qr" data-go="scan" aria-label="Code to scan with your phone">${CODES[n][1]}</button>
+      <ol class="siv-steps"><li><span>Point your phone camera at the square, or open <strong>nightjar.example/tv</strong></span></li><li><span>Check that your phone shows this code<b class="siv-code">${CODES[n][0]}</b></span></li><li><span>Say yes. This screen moves on by itself.</span></li></ol></div>
+      <div class="siv-foot">${b('type', 'Use the remote instead')}${b('guest', 'Look around first')}<p id="siv-t" aria-hidden="true">Code works for ${time()}</p></div>`,
+    found: () => `<h1 tabindex="-1">Now say yes on your phone</h1><div class="siv-two"><div class="siv-qr is-off">${CODES[n][1]}<span>Phone found</span></div><div><p style="font-size:30px">Both screens show this code</p><b class="siv-code">${CODES[n][0]}</b></div></div><div class="siv-foot">${b('no', 'That is not my phone')}</div>`,
+    ended: () => `<h1 tabindex="-1">${err || 'This code has run out'}</h1><div class="siv-two"><div class="siv-qr is-off">${CODES[n][1]}<span>Nobody is signed in</span></div><div><p style="font-size:30px;line-height:42px;margin-bottom:36px">${err ? 'It cannot sign in here. A new code works for one phone only.' : 'Codes stop after a while, so that nobody uses one that was left on the screen.'}</p>${b('new', 'Show a new code')}</div></div><div class="siv-foot">${b('type', 'Use the remote instead')}${b('guest', 'Look around first')}</div>`,
+    type: () => `<h1 tabindex="-1">Your email address</h1><div class="siv-field" id="siv-f" aria-live="polite"></div><p class="siv-err" id="siv-e"></p><div class="siv-keys">${[...'1234567890qwertyuiopasdfghjkl-zxcvbnm._@'].map((k) => `<button type="button" class="siv-key" data-k="${k}">${k}</button>`).join('')}
+      <button type="button" class="siv-key is-3" data-end="0">${ends[0]}</button><button type="button" class="siv-key is-3" data-end="1">${ends[1]}</button><button type="button" class="siv-key is-2" data-k="del">Delete</button><button type="button" class="siv-key is-2" data-go="mail" style="font-weight:600!important">Next</button></div>`,
+    mail: () => `<div class="siv-mid"><h1 tabindex="-1">Open the mail we sent you</h1><p style="font-size:32px;line-height:44px">Press the button in it, on any device.<br>It went to <b style="color:var(--text)">${mail}</b></p><div style="display:flex;gap:24px;margin-top:28px">${b('type', 'Change the address')}${b('code', 'Back to the code')}</div></div>`,
+    done: () => `<div class="siv-mid">${TICK}<h1 tabindex="-1">Welcome, Anna</h1><p>You are signed in on this TV.</p></div>`,
+    home: () => `<div class="siv-top"><h1 tabindex="-1">${me ? 'Keep watching' : 'Free to watch'}</h1>${me ? b('out', 'Sign out') : b('code', 'Sign in')}</div><div class="siv-films">${(me ? [['The Long Coast', 1], ['Paper Planets', 5], ['Night Ferry', 3], ['City of Doors', 4]] : [['Trailer: The Long Coast', 1], ['Paper Planets, episode 1', 5], ['Live news', 6], ['Cooking for two', 2]]).map((f) => `<button type="button" class="siv-btn" data-go="film" style="--c:var(--c${f[1]})">${f[0]}</button>`).join('')}</div>`,
+  };
+  const FIRST = { code: '[data-go="type"]', ended: '[data-go="new"]', type: '[data-k="q"]', mail: '[data-go="code"]', home: '.siv-films button', found: '[data-go="no"]' };
+  function show(next) {
+    clearTimeout(timer); clearInterval(tick);
+    at = next; root.innerHTML = PAGES[at]();
+    if (at === 'type') paint();
+    if (!hf.preview) (root.querySelector(FIRST[at]) || root.querySelector('h1')).focus({ preventScroll: true });
+    if (at === 'code') tick = setInterval(() => { left--; if (left <= 0) { err = ''; show('ended'); hf.announce('This code has run out'); } else document.getElementById('siv-t').textContent = `Code works for ${time()}`; }, 1000);
+    if (at === 'found') timer = setTimeout(welcome, 4000);
+    if (at === 'mail') timer = setTimeout(welcome, 7000);
+    if (at === 'done') timer = setTimeout(() => show('home'), 2000);
+  }
+  function welcome() { me = true; show('done'); hf.announce('Welcome, Anna. You are signed in.'); }
+  function paint() { document.getElementById('siv-f').innerHTML = (mail ? mail : '<span>name@example.com</span>') + (mail ? '<i></i>' : ''); document.getElementById('siv-e').textContent = err; }
+  function type(k) { err = ''; if (k === 'del') mail = mail.slice(0, -1); else if (mail.length < 40) mail += k; paint(); }
+  root.addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.k) return type(el.dataset.k);
+    if (el.dataset.end) { mail = mail.split('@')[0] + ends[el.dataset.end]; err = ''; paint(); root.querySelector('[data-go="mail"]').focus({ preventScroll: true }); return; }
+    const go = el.dataset.go;
+    if (go === 'scan') { show('found'); hf.announce('Phone found. Now say yes on your phone.'); }
+    else if (go === 'no') { err = 'We sent that phone away'; show('ended'); }
+    else if (go === 'new' || go === 'code') { if (go === 'new' || left <= 0) { n = 1 - n; left = LIFE; } err = ''; show('code'); }
+    else if (go === 'guest') show('home');
+    else if (go === 'mail') { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err = mail ? 'Something is missing after or before the @.' : 'Type your address first.'; paint(); hf.announce(err); } else { err = ''; show('mail'); } }
+    else if (go === 'out') { me = false; mail = ''; n = 1 - n; left = LIFE; show('code'); }
+    else if (go === 'film') return;
+    else { err = ''; show(go); }
+  });
+  /* Four-way focus: the nearest button in the direction pressed. */
+  function move(dx, dy) {
+    const all = [...root.querySelectorAll('button')].filter((x) => x.dataset.go !== 'scan'), a = document.activeElement;
+    if (!all.includes(a)) return all[0]?.focus({ preventScroll: true });
+    const r = a.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2; let best, score = 1e9;
+    for (const el of all) { if (el === a) continue; const q = el.getBoundingClientRect(), x = q.x + q.width / 2 - cx, y = q.y + q.height / 2 - cy; const on = dx ? x * dx : y * dy; if (on < 8 || (dx && Math.abs(y) > r.height / 2 + q.height / 2)) continue; const gap = dx ? Math.abs(y) : Math.max(0, Math.abs(x) - (r.width + q.width) / 2 + 12) + Math.abs(x) * .05; const s = on + gap * 3; if (s < score) { score = s; best = el; } }
+    best?.focus({ preventScroll: true });
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) { e.preventDefault(); move(...d); }
+    else if (e.key === 'Escape') { if (at === 'type' || at === 'mail' || at === 'home' && !me) { show(left > 0 ? 'code' : 'ended'); } else if (at === 'found') { err = 'We sent that phone away'; show('ended'); } else if (at === 'code' || at === 'ended') show('home'); }
+    else if (at === 'type' && (e.key === 'Backspace' || /^[a-z0-9@._-]$/i.test(e.key))) type(e.key === 'Backspace' ? 'del' : e.key.toLowerCase());
+  });
+  hf.on('voice', (t) => { if (at === 'type') { mail = t.toLowerCase().replace(/\s+at\s+/, '@').replace(/\s+dot\s+/g, '.').replace(/[^a-z0-9@._-]/g, '').slice(0, 40); err = ''; paint(); hf.announce(mail); } else if (/phone|code/i.test(t)) show('code'); else if (/around|skip/i.test(t)) show('home'); });
+  hf.on('pause', () => clearInterval(tick));
+  hf.on('resume', () => { if (at === 'code' && !hf.preview) show('code'); });
+  show('code');
+  if (hf.preview) clearInterval(tick);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

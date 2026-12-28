@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Busy owners who read it once, often on a phone, and do not like charts
 - Avoid when: People compare many figures, or need numbers during the day.
 - Gains: Short enough to read in one go, by anybody; Says what was unusual and leaves the rest out; Works the same in an email or read aloud
-- Costs: Covers one day: a problem that built up over a week is not mentioned; One wrong sentence costs all trust; Rules, or a careful writer, are needed for every sentence
+- Costs: Covers one day: a problem that built up over a week is not mentioned, and "fuller than usual" can still be less than last Monday; One wrong sentence costs all trust; Rules, or a careful writer, are needed for every sentence
 - Seen in: Power BI, Tableau
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Day, then a headline that is the answer: "Monday was fuller than usual"
-2. Three short paragraphs in large text: people, money and places, what needs somebody
+2. Two short paragraphs in large text, people and money, then what has to be settled under its own small heading "To sort out today"
 3. Underlined phrases: each number or claim that can be checked
 4. The proof, a small box right under its paragraph: title, table or bars, one line on how it is counted, a link to the full page
 5. How and when this was written, in one line
@@ -38,10 +38,11 @@ Rebuild it with the product's own components.
 - One class is named as the cause only if it makes up half of the change. If not, the text says that no single class explains it
 - Only what differs gets a sentence: a studio from 20% away, no-shows from one and a half times the usual number
 - At most three paragraphs of two or three sentences
+- What has to be settled is sorted by when it runs out: tonight before Friday
 
 ## States
 
-- Usual day: headline, three paragraphs
+- Usual day: headline, two paragraphs, and what has to be settled
 - Quiet day: shorter, and it says "Nothing to do today."
 - Proof open: the phrase is shaded
 - A source is missing: the text says so and leaves the subject out, with Try again. It never guesses

@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: One page serves many roles; People keep what they use and drop the rest; New widgets can be added without a redesign
 - Costs: Most people never change it, so the default still has to be right; Colleagues see different pages, which makes help harder; Dragging, sizes, phone order and undo are a lot to build; A widget says that a number moved. The reason is on another page
 - Seen in: Azure portal, Grafana
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`, `?state=part-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg)
 
 ## Anatomy
@@ -49,10 +49,11 @@ Rebuild it with the product's own components.
 - Reset: a note says that nothing is saved until Done, with Undo
 - No widgets: says so, offers Add widget and the default dashboard
 - No access: the widget stays and says who can see it, so a shared layout does not break
+- One source failed: only its widgets say "Could not load", each with Try again. The rest of the grid stands and works
 
 ## Keyboard
 
-- Enter or Space on a handle: lift the widget. Arrows: move it. Enter: put it down. Escape: put it back
+- Enter or Space on a handle: lift the widget. Left and Right: one place back or on. Up and Down: on until it really stands higher or lower, because a filled gap can hide a move. Enter: put it down. Escape: put it back
 - The menu button beside it does the same without lifting
 - Escape during a drag with the mouse puts the widget back
 
@@ -66,6 +67,7 @@ Two columns for small widgets, one for all others. Customising becomes a plain l
 - Every move is announced with its place: "place 4 of 10"
 - Content of widgets is inert while customising, so tabbing goes from handle to menu to handle
 - Moves are animated in 200 ms, and not at all with reduced motion
+- A focused handle is never hidden under the bar on top: the page scrolls it clear
 
 ## Wording
 

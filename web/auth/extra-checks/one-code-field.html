@@ -20,16 +20,17 @@
 
   .form { width: min(344px, calc(100% - 40px)); display: grid; gap: var(--sp-6); align-content: center; }
   .form form { display: grid; gap: var(--sp-5); }
+  .view { display: grid; gap: var(--sp-6); } .view[hidden] { display: none; }
   .say { min-height: 40px; }
   .again { display: grid; justify-items: start; gap: var(--sp-1); padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .again .ui-btn--link { min-height: 28px; margin-left: -3px; }
+  .again .ui-btn--link { min-height: 28px; margin-left: -3px; } #wait { display: grid; align-items: center; min-height: 28px; } #wait[hidden] { display: none; }
   .ui-signin__pic { display: grid; place-items: center; }
   #banner { display: none; }
   @media (max-width: 860px) {
     .ui-signin__pic { display: none; }
     .ui-signin__form { margin: 0 auto; padding: 116px 0 var(--sp-8); align-content: start; }
     #banner { position: fixed; z-index: 5; inset: 8px 8px auto; display: grid; max-width: 420px; margin: 0 auto; }
-    .again .ui-btn--link { min-height: 44px; }
+    .again .ui-btn--link, #wait { min-height: 44px; }
   }
 
   /* One real input, drawn as six places */
@@ -74,6 +75,7 @@
 <div class="ui-signin" id="outside">
   <main class="ui-signin__form form">
     <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft Credit Union</div>
+    <section class="view" id="ask">
     <div><h1 tabindex="-1" id="t"></h1><p class="lead" id="lead"></p></div>
     <form id="f" novalidate>
       <div class="ui-field" id="six"><label class="ui-label" for="code">6-digit code</label>
@@ -84,7 +86,19 @@
       <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"><span>Sign in</span></button>
     </form>
     <div class="again"><p id="wait" hidden></p><button class="ui-btn ui-btn--link" type="button" id="resend" hidden>Send a new code</button>
-      <button class="ui-btn ui-btn--link" type="button" id="other" data-ui-menu="ways">Use another way</button></div>
+      <button class="ui-btn ui-btn--link" type="button" id="other" data-ui-menu="ways">Use another way</button>
+      <button class="ui-btn ui-btn--link" type="button" id="leave">Cancel sign-in</button></div>
+    </section>
+    <section class="view" id="stuck" hidden>
+      <div><h1 tabindex="-1">Get back in without a code</h1><p class="lead">This is slower, so that nobody else can do it in your name.</p></div>
+      <dl class="ui-dl ui-dl--start"><dt>At a branch</dt><dd>Today, with your passport or driver licence</dd><dt>By phone</dt><dd>In 2 days. Call <span class="nb">1800 555 014</span></dd></dl>
+      <span><button class="ui-btn" type="button" id="unstick">Back to the code</button></span>
+    </section>
+    <section class="view" id="gone" hidden>
+      <div><h1 tabindex="-1">You are not signed in</h1><p class="lead">We stopped before anything was opened.</p></div>
+      <span><button class="ui-btn ui-btn--primary" type="button" data-restart>Sign in again</button></span>
+      <p class="ui-small ui-muted">Did somebody else start this? Then they know your password. Change it, or call us on <span class="nb">1800 555 014.</span></p>
+    </section>
   </main>
   <aside class="ui-signin__pic" aria-label="Your phone"><div class="phone"><div class="screen screen--lock"><p class="lock-time"><b id="ph-time"></b>Monday 28 December</p><div class="notes" id="notes"></div></div></div></aside>
   <div class="notes" id="banner"></div>
@@ -93,6 +107,7 @@
   <button class="ui-menu__item" data-way="text"><i data-ui-icon="chat"></i><span>Text to your mobile ending 41</span></button>
   <button class="ui-menu__item" data-way="app"><i data-ui-icon="mobile"></i><span>Code from your authenticator app</span></button>
   <button class="ui-menu__item" data-way="printed"><i data-ui-icon="file"></i><span>One of your printed codes</span></button>
+  <button class="ui-menu__item" id="none"><i data-ui-icon="help"></i><span>I have none of these</span></button>
 </div>
 <div class="inside" id="inside" hidden>
   <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div><button class="ui-btn ui-btn--ghost" id="out">Sign out</button></header>
@@ -190,7 +205,7 @@
 
   /* ---- the page ---- */
   const field = codeField(id('slots'), { done: check, edit: () => say() });
-  const calm = () => (way === 'printed' ? 'Capitals, spaces and the dash do not matter.' : 'You are signed in as soon as all six are there.');
+  const calm = () => (way === 'printed' ? 'Capitals, spaces and the dash do not matter.' : busy ? 'Checking the code.' : field.full() ? 'Press Sign in when all six are right.' : 'You are signed in as soon as all six are there.');
   function say(text, bad) {
     text ||= calm();
     const p = id('say'); p.className = 'say ' + (bad ? 'ui-error' : 'ui-help');
@@ -198,13 +213,18 @@
     if (bad) ui.say(p.textContent);
   }
   function show(next) {
-    way = next; say(); field.set(''); id('printed').value = '';
+    way = next; part('ask'); field.set(''); say(); id('printed').value = '';
     id('six').hidden = way === 'printed'; id('long').hidden = way !== 'printed';
     id('t').textContent = { text: 'Enter the code we sent you', app: 'Enter the code from your app', printed: 'Enter one of your printed codes' }[way];
     id('lead').innerHTML = { text: 'We sent a text to your mobile <span class="nb">ending 41.</span>', app: 'Open your authenticator app and find Pebblecroft. It works without signal.', printed: 'From the page of ten you saved in March. Each one works once.' }[way];
     document.querySelectorAll('[data-way]').forEach((b) => { b.hidden = b.dataset.way === way; });
     drawPhone(); resend();
   }
+  function part(name, move) { for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== name; if (move) document.querySelector('#' + name + ' h1').focus(); }
+  id('none').onclick = () => { clearInterval(timer); busy = false; id('go').removeAttribute('aria-busy'); id('banner').innerHTML = ''; setTimeout(() => part('stuck', true), 30); };
+  id('unstick').onclick = () => { part('ask'); drawPhone(); resend(); input().focus(); };
+  id('leave').onclick = () => { clearInterval(timer); busy = false; id('banner').innerHTML = ''; part('gone', true); };
+  document.querySelector('[data-restart]').onclick = () => start();
   const input = () => (way === 'printed' ? id('printed') : field.input);
   function resend(quiet) {
     clearInterval(timer); const last = texts.at(-1), link = id('resend'), wait = id('wait'); link.hidden = wait.hidden = true;
@@ -218,11 +238,11 @@
   id('resend').onclick = () => { send(NEXT[texts.length - 1] || NEXT[0]); field.set(''); say(`New code sent at ${clock(now())}. The one before still works too.`); ui.say(id('say').textContent); field.input.focus(); };
 
   function check(code) {
-    if (busy || left < 1) return;
+    if (busy || left < 1 || id('ask').hidden) return;
     if (way !== 'printed' && !field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.', true); field.tone('bad'); field.input.focus(); return; }
     busy = true; id('go').setAttribute('aria-busy', 'true'); say();
     setTimeout(() => {
-      busy = false; id('go').removeAttribute('aria-busy');
+      if (id('ask').hidden) return; busy = false; id('go').removeAttribute('aria-busy');
       const text = way === 'text' && texts.find((t) => t.code === code);
       const ok = way === 'text' ? text && now() < text.at + LIVE : way === 'app' ? code === APP : code === PRINTED;
       if (ok) { field.tone('good'); id('banner').innerHTML = ''; ui.say('Signed in'); setTimeout(enter, 450); return; }
@@ -239,14 +259,14 @@
   function lock() {
     left = 0; const at = clock(now() + 5); clearInterval(timer); id('wait').hidden = id('resend').hidden = true; id('go').disabled = field.input.disabled = id('printed').disabled = true; id('banner').innerHTML = '';
     say(`5 wrong codes. You can try again at ${at}. Your money and your payments are not affected.`, true); id('other').hidden = true;
-    const w = id('wait'); w.hidden = false; w.innerHTML = 'Was it not you? Call us on 1800 555 014, day and night.'; id('t').tabIndex = -1; id('t').textContent = 'Wait 5 minutes'; id('lead').textContent = 'This stops anybody who is guessing.'; id('t').focus();
+    const w = id('wait'); w.hidden = false; w.innerHTML = 'Was it not you? Call us on <span class="nb">1800 555 014,</span> day and night.'; id('t').tabIndex = -1; id('t').textContent = 'Wait 5 minutes'; id('lead').textContent = 'This stops anybody who is guessing.'; id('t').focus();
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(way === 'printed' ? id('printed').value.toUpperCase().replace(/[^A-Z0-9]/g, '') : field.text); };
   id('ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) { show(b.dataset.way); setTimeout(() => input().focus(), 30); } });
 
-  function enter() { id('outside').hidden = true; id('inside').hidden = false; id('home-lead').textContent = `You signed in at ${clock(now())}.`; id('home-t').focus(); }
+  function enter() { if (id('ask').hidden) return; id('outside').hidden = true; id('inside').hidden = false; id('home-lead').textContent = `You signed in at ${clock(now())}.`; id('home-t').focus(); }
   function start(state) {
-    texts = []; left = TRIES; busy = false; wrongInApp = 0; for (const i of [id('go'), field.input, id('printed')]) i.disabled = false; id('other').hidden = false;
+    texts = []; left = TRIES; busy = false; wrongInApp = 0; id('go').removeAttribute('aria-busy'); for (const i of [id('go'), field.input, id('printed')]) i.disabled = false; id('other').hidden = false;
     id('outside').hidden = false; id('inside').hidden = true; show('text');
     if (state === 'typing') { send('480216'); field.set('480'); }
     else if (state === 'wrong') { send('480216'); field.set('480261'); left = 4; say('That is not the code we sent. Press a digit to fix it, or type it again. 4 tries left.', true); field.tone('bad'); }

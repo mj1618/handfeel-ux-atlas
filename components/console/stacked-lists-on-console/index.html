@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on a game console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lc { position: relative; width: 100%; height: 100%; min-height: 600px; background: var(--bg); color: var(--text); display: grid; grid-template-rows: 76px 1fr 60px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .lc button { border: 0; margin: 0; background: none; text-align: left; cursor: pointer; }
+  .lc button:focus, .lc button:focus-visible { outline: 0; }
+  .lc-top { display: flex; align-items: center; gap: 10px; padding: 0 28px; }
+  .lc-top h1 { margin: 0 auto 0 0; font-size: 28px; font-weight: 750; letter-spacing: -.01em; }
+  .lc-new { height: 44px; padding: 0 16px !important; border-radius: 22px; background: var(--surface-2) !important; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .lc-new[hidden] { display: none; }
+  .lc-list { position: relative; overflow: hidden; margin: 0 28px; }
+  .lc-in { position: relative; transition: transform var(--dur-2) var(--ease-out); padding-top: 2px; }
+  .lc-group { display: flex; align-items: baseline; gap: 10px; height: 40px; padding: 9px 14px 0; font-size: 17px; font-weight: 650; }
+  .lc-group span { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .lc-pin { position: absolute; z-index: 2; left: 0; right: 0; top: 0; background: var(--bg); }
+  .lc-row { width: 100%; height: 68px; padding: 0 16px 0 14px !important; display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; border-radius: 12px; }
+  .lc-row b { display: block; font-size: 19px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lc-row small { display: block; font-size: 16px; line-height: 21px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lc-row > span:nth-child(2) { min-width: 0; }
+  .lc-row em { font-style: normal; font-size: 16px; color: var(--text-muted); }
+  .lc-row em.good { color: var(--good); font-weight: 600; }
+  .lc-face { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; font-weight: 750; color: var(--bg); position: relative; }
+  .lc-off .lc-face { background: var(--surface-2) !important; color: var(--text-muted); }
+  .lc-off b { font-weight: 500; }
+  .lc .is-focus { background: var(--surface) !important; box-shadow: inset 0 0 0 4px var(--accent); }
+  .lc-row.is-bump { animation: lc-bump 160ms; } @keyframes lc-bump { 50% { transform: translateY(4px); } }
+  .lc-foot { display: flex; align-items: center; gap: 6px; padding: 0 20px; border-top: 1px solid var(--border); }
+  .lc-foot button { height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 550; border-radius: 10px; }
+  .lc kbd { font: 700 15px/1 var(--font-ui); min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; display: inline-grid; place-items: center; background: var(--text); color: var(--bg); }
+  .lc kbd.sh { border-radius: 8px 8px 4px 4px; }
+  .lc-skel { height: 48px; margin: 10px 14px; border-radius: 12px; background: var(--surface-2); }
+  .lc-dim { position: absolute; z-index: 5; inset: 0 0 60px; background: color-mix(in oklab, var(--bg) 65%, transparent); display: grid; place-items: center end; } .lc-dim[hidden] { display: none; }
+  .lc-menu { width: 400px; height: 100%; background: var(--surface); box-shadow: var(--shadow); padding: 34px 24px; animation: lc-in var(--dur-2) var(--ease-out); overflow: hidden; }
+  @keyframes lc-in { from { transform: translateX(60px); opacity: 0; } }
+  .lc-menu h2 { margin: 14px 14px 4px; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; } .lc-menu p { margin: 0 14px 20px; font-size: 17px; line-height: 24px; color: var(--text-muted); }
+  .lc-menu .lc-face { width: 72px; height: 72px; font-size: 30px; margin-left: 14px; }
+  .lc-menu button { width: 100%; height: 56px; padding: 0 14px; border-radius: 12px; font-size: 19px; font-weight: 550; }
+  @media (prefers-reduced-motion: reduce) { .lc-in { transition: none; } .lc-menu, .lc-row.is-bump { animation: none; } }
+</style>
+<main class="lc" id="lc">
+  <header class="lc-top"><h1>Friends</h1><button class="lc-new" id="new" tabindex="-1" hidden></button></header>
+  <section class="lc-list" id="view" aria-label="Friends"><div class="lc-group lc-pin" id="pin" aria-hidden="true"></div><div class="lc-in" id="in"></div></section>
+  <footer class="lc-foot" id="foot"></footer>
+  <div class="lc-dim" id="dim" hidden></div>
+</main>
+<script>
+/* name | group | what they are doing | can be joined */
+const F = `Wen Jia Lau|0|Wants to be your friend|
+Tobias Lindqvist|1|Harbour Racing, race 3 of 5|join
+Priyanka Nair|1|Castle Builders, in the lobby|join
+Fergus Boyle|1|Night Garden, playing alone|
+Hana Kim|1|Harbour Racing, race 3 of 5|join
+Daniel Osei|2|On the home screen|
+Emma Lindgren|2|Watching a video|
+Jasmine Patel|2|On the home screen|
+Marguerite Osei|2|In the store|
+Featherstonehaugh-Wojciechowska Maximilian the Extremely Unbeatable|2|On the home screen|
+Oliver Grant|2|On the home screen|
+Blake Morrison|3|Online 2 hours ago|
+Grace Whitfield|3|Online 3 hours ago|
+Priya Raman|3|Online 5 hours ago|
+Sofia Alvarez|3|Online yesterday|
+Taylor Hughes|3|Online yesterday|
+Anders Holm|3|Online 2 days ago|
+Bea Carter|3|Online 2 days ago|
+Callum Reid|3|Online 3 days ago|
+Dina Farouk|3|Online 4 days ago|
+Elise Nolan|3|Online 6 days ago|
+Gus Parker|3|Online last week|
+Ivy Chen|3|Online last week|
+Jon Mitchell|3|Online 2 weeks ago|
+Kira Adams|3|Online 2 weeks ago|
+Leo Rivera|3|Online last month|
+Mina Tran|3|Online last month|
+Noah Bennett|3|Online last month|
+Ruth Farrow|3|Online 3 months ago|
+Sam Archer|3|Online 5 months ago|`.split('\n').map((l, i) => { const [name, g, doing, join] = l.split('|'); return { id: i, name, g: +g, doing, join: !!join, sent: '' }; });
+const G = ['Friend requests', 'Playing now', 'Online', 'Offline', 'Players you met'];
+const $ = (id) => document.getElementById(id);
+let cur = 1, menu = -1, recent = '', y = 0, waiting = false, opened = null, k0 = 0;
+const face = (f) => `<span class="lc-face" style="background:var(--c${f.id % 6 + 1})" aria-hidden="true">${f.name[0]}</span>`;
+/* Rows are friends plus, in the last group, one row that says how loading went. */
+const rows = () => { const r = [...F].sort((a, b) => a.g - b.g || a.id - b.id); r.push({ id: 99, g: 4, note: recent || 'load' }); return r; };
+const main = (f) => f.note ? (f.note === 'error' ? 'Try again' : '') : f.sent ? 'Take back' : f.g === 0 ? 'Accept' : f.join ? 'Join' : f.g < 3 ? 'Invite' : '';
+const end = (f) => f.sent || (f.join ? 'Can be joined' : '');
+function paint() {
+  const r = rows(); let html = '';
+  G.forEach((g, i) => {
+    const mine = r.filter((f) => f.g === i); if (!mine.length && i < 4) return;
+    html += `<div class="lc-group" data-g="${i}" role="heading" aria-level="2">${g}${i < 4 ? `<span>${mine.length}</span>` : ''}</div>`;
+    html += mine.map((f) => f.note === 'loading' || f.note === 'load' ? `<button class="lc-row" tabindex="-1" data-r="${r.indexOf(f)}" aria-label="Loading players you met"><span class="lc-skel" style="grid-column: 1 / -1; margin: 0"></span></button>` : f.note
+      ? `<button class="lc-row lc-off" tabindex="-1" data-r="${r.indexOf(f)}"><span class="lc-face" aria-hidden="true">${f.note === 'none' ? '0' : '!'}</span><span><b>${f.note === 'none' ? 'Nobody new this week' : f.note === 'error' ? 'This part did not load' : ''}</b><small>${f.note === 'none' ? 'People from online games show up here for 7 days' : 'No answer from the server. Your friends are not affected'}</small></span><em></em></button>`
+      : `<button class="lc-row${f.g === 3 ? ' lc-off' : ''}" tabindex="-1" data-r="${r.indexOf(f)}">${face(f)}<span><b>${f.name}</b><small>${f.doing}</small></span><em class="${f.sent || f.join ? 'good' : ''}">${end(f)}</em></button>`).join('');
+  });
+  $('in').innerHTML = html; focus();
+}
+function focus(real = true) {
+  document.querySelectorAll('.is-focus').forEach((e) => e.classList.remove('is-focus'));
+  if (menu >= 0) { const b = $('dim').querySelectorAll('button')[menu]; b.classList.add('is-focus'); if (!hf.preview) b.focus({ preventScroll: true }); return legend(); }
+  const all = $('in').querySelectorAll('.lc-row'); cur = Math.max(0, Math.min(cur, all.length - 1));
+  const b = all[cur], h = $('view').clientHeight, inner = $('in').scrollHeight;
+  b.classList.add('is-focus'); if (real && !hf.preview) b.focus({ preventScroll: true });
+  /* Keep two rows of what comes next in sight, and leave room for the pinned heading. */
+  y = Math.max(0, Math.min(inner - h, Math.min(Math.max(y, b.offsetTop + 68 + 80 - h), b.offsetTop - 44 - (cur && rows()[cur - 1].g === rows()[cur].g ? 40 : 0))));
+  if (cur === 0) y = 0;
+  $('in').style.transform = `translateY(${-y}px)`;
+  let head = null; $('in').querySelectorAll('.lc-group').forEach((g) => { if (g.offsetTop <= y + 6) head = g; }); $('pin').innerHTML = head ? head.innerHTML : ''; $('pin').hidden = !head;
+  if (rows()[cur].g === 4 || cur > all.length - 4) meet();
+  legend();
+}
+function legend() {
+  const f = rows()[cur], a = menu >= 0 ? [['a', 'A', 'Choose'], ['b', 'B', 'Back']] : [['a', 'A', f.note ? main(f) : 'Open'], ['x', 'X', f.note ? '' : main(f)], ['lr', 'L', 'Previous group'], ['rr', 'R', 'Next group']];
+  $('foot').innerHTML = a.filter((x) => x[2]).map(([id, key, t]) => `<button tabindex="-1" data-k="${id}"><kbd class="${/L|R/.test(key) ? 'sh' : ''}">${key}</kbd>${t}</button>`).join('');
+}
+function meet(again) {
+  if (recent && !again) return; recent = 'loading'; const at = cur;
+  setTimeout(() => paint(), 0);
+  setTimeout(() => { recent = again ? 'none' : 'error'; paint(); }, 1100);
+}
+function doMain() {
+  const f = rows()[cur], what = main(f); if (!what) return;
+  if (f.note) return meet(true);
+  if (what === 'Accept') { f.g = 2; f.doing = 'On the home screen'; cur = rows().indexOf(f); hf.announce(`${f.name} is now your friend`); f.sent = ''; paint(); return; }
+  f.sent = f.sent ? '' : f.join ? 'Asked to join' : 'Invited';
+  hf.announce(f.sent ? `${f.sent}: ${f.name}` : `Taken back: ${f.name}`); paint();
+}
+function openMenu() {
+  const f = rows()[cur]; if (f.note) return doMain(); opened = f; menu = 0;
+  $('dim').hidden = false;
+  $('dim').innerHTML = `<section class="lc-menu" role="dialog" aria-modal="true" aria-label="${f.name}">${face(f)}<h2>${f.name}</h2><p>${f.doing}</p>${[main(f), 'Send a message', 'See profile', 'Close'].filter(Boolean).map((t) => `<button tabindex="-1">${t}</button>`).join('')}</section>`;
+  focus();
+}
+function closeMenu() { menu = -1; $('dim').hidden = true; focus(); }
+function choose() {
+  const t = $('dim').querySelectorAll('button')[menu].textContent; const has = main(opened); 
+  closeMenu(); if (t === has) doMain(); else if (t !== 'Close') hf.announce(t);
+}
+function jump(d) {
+  const r = rows(), g = r[cur].g; let i;
+  if (d > 0) i = r.findIndex((f) => f.g > g);
+  else { const first = r.findIndex((f) => f.g === g); i = cur > first ? first : r.findIndex((f) => f.g === (r[first - 1]?.g ?? g)); }
+  if (i >= 0) { cur = i; y = 1e6; focus(); hf.announce(G[r[i].g]); }
+}
+function arrive() { if (waiting || F[13].g !== 3) return; waiting = true; $('new').hidden = false; $('new').innerHTML = '<kbd>Y</kbd>1 more friend is online'; hf.announce('1 more friend is online'); }
+function update() { if (!waiting) return; waiting = false; $('new').hidden = true; const keep = rows()[cur]; F[13].g = 2; F[13].doing = 'On the home screen'; paint(); cur = Math.max(0, rows().findIndex((f) => f.id === keep.id)); focus(); hf.announce(`${F[13].name} is online`); }
+function press(k) {
+  if (menu >= 0) { const n = $('dim').querySelectorAll('button').length; if (k === 'ArrowDown') menu = Math.min(n - 1, menu + 1); else if (k === 'ArrowUp') menu = Math.max(0, menu - 1); else if (k === 'Enter') return choose(); else if (k === 'Escape') return closeMenu(); return focus(); }
+  if (k === 'ArrowDown' || k === 'ArrowUp') { const to = cur + (k === 'ArrowDown' ? 1 : -1); if (to < 0 || to >= rows().length) { const b = document.querySelector('.is-focus'); b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); return; } cur = to; focus(); }
+  else if (k === 'e' || k === 'PageDown') jump(1); else if (k === 'q' || k === 'PageUp') jump(-1);
+  else if (k === 'x') doMain(); else if (k === 'y') update(); else if (k === 'Enter') openMenu();
+}
+addEventListener('keydown', (e) => { if (/^(Arrow|Page|Enter|Escape|[qexy]$|Tab)/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (e.repeat && !e.key.startsWith('Arrow')) return; press(e.key === 'Tab' ? (e.shiftKey ? 'ArrowUp' : 'ArrowDown') : e.key); } });
+$('lc').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) { if (e.target === $('dim')) closeMenu(); return; }
+  if (b.id === 'new') return update();
+  if (b.dataset.k) return press({ a: 'Enter', b: 'Escape', x: 'x', lr: 'q', rr: 'e' }[b.dataset.k]);
+  if (menu >= 0) { menu = [...$('dim').querySelectorAll('button')].indexOf(b); return choose(); }
+  cur = +b.dataset.r; focus(); openMenu();
+});
+/* Wheel and finger move the list by whole rows. */
+let turn = 0, drag = null;
+$('view').addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 60) { press(turn > 0 ? 'ArrowDown' : 'ArrowUp'); turn -= Math.sign(turn) * 60; } }, { passive: false });
+$('view').style.touchAction = 'none';
+$('view').addEventListener('pointerdown', (e) => { drag = { y: e.clientY, moved: false }; });
+addEventListener('pointermove', (e) => { if (!drag) return; const d = drag.y - e.clientY; if (Math.abs(d) >= 40) { drag.moved = true; drag.y = e.clientY; press(d > 0 ? 'ArrowDown' : 'ArrowUp'); } });
+addEventListener('pointercancel', () => { drag = null; });
+addEventListener('pointerup', () => { if (drag?.moved) { const eat = (e) => e.stopPropagation(); addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 60); } setTimeout(() => { drag = null; }, 0); });
+paint();
+if (hf.preview) { arrive(); const s = ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'e', 'ArrowDown', 'q', 'q', 'q']; setInterval(() => { if (!hf.paused) press(s[k0++ % s.length]); }, 1400); }
+else setTimeout(arrive, 8000);
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

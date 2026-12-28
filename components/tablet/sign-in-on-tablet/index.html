@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on a shared tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sit { width: 100%; height: 100%; min-height: 700px; display: grid; grid-template-columns: 1fr 420px; background: var(--bg); color: var(--text); font-size: 16px; line-height: 22px; user-select: none; -webkit-user-select: none; overflow: hidden; }
+  .sit.is-left { grid-template-columns: 420px 1fr; } .sit.is-left .sit-side { order: -1; }
+  .sit.is-open { grid-template-columns: 1fr 360px; } .sit.is-open .sit-side { order: 0; }
+  .sit button { border: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; }
+  .sit h1, .sit h2 { margin: 0; font-weight: 650; letter-spacing: -.01em; } .sit h1:focus { outline: 0; } .sit h1 { font-size: 28px; line-height: 34px; } .sit h2 { font-size: 17px; line-height: 24px; }
+  .sit p { margin: 0; color: var(--text-muted); }
+  .sit-room { padding: 40px; display: flex; flex-direction: column; min-width: 0; }
+  .sit-clock { font-size: 88px; line-height: 92px; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .sit-room h2 { margin: 48px 0 6px; }
+  .sit-on { margin: 0; padding: 0; list-style: none; }
+  .sit-on li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .sit-face { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: var(--bg); font-weight: 650; }
+  .sit-on b { display: block; font-weight: 600; } .sit-on small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .sit-on em { margin-left: auto; padding: 4px 12px; border-radius: 14px; background: var(--surface-2); font-style: normal; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .sit-side { display: flex; flex-direction: column; padding: 36px 40px 24px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .sit-pin { text-align: center; }
+  .sit-dots { display: flex; justify-content: center; gap: 20px; margin: 26px 0 14px; }
+  .sit-dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--text-muted); } .sit-dots i.is-in { background: var(--text); border-color: var(--text); }
+  .sit-dots.is-bad { animation: sit-no 320ms; } .sit-dots.is-bad i { border-color: var(--bad); }
+  @keyframes sit-no { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+  .sit-say { min-height: 24px; } .sit-say.is-bad { color: var(--bad); font-weight: 600; }
+  .sit-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .sit-pad button { height: 84px; border-radius: 18px; background: var(--surface-2); font-size: 32px; font-weight: 500; transition: background var(--dur-1), transform var(--dur-1); }
+  .sit-pad button:active, .sit-pad button.is-hit { background: var(--accent); color: var(--on-accent); transform: scale(.96); }
+  .sit-pad button:disabled { opacity: .4; cursor: default; } .sit-pad .is-word { font-size: 17px; font-weight: 600; background: none; }
+  .sit-foot { display: flex; justify-content: space-between; margin-top: auto; } .sit-foot button { min-height: 48px; padding: 0 12px; margin: 0 -12px; color: var(--accent); font-weight: 600; }
+  .sit-ask { display: grid; justify-items: center; gap: 12px; margin: auto 0; text-align: center; } .sit-ask .sit-face { width: 96px; height: 96px; font-size: 34px; margin-bottom: 8px; }
+  .sit-main { min-height: 60px; width: 100%; border-radius: 16px; background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 650 !important; font-size: 18px !important; }
+  .sit-second { min-height: 56px; width: 100%; border-radius: 16px; background: var(--surface-2) !important; font-weight: 600 !important; }
+
+  .sit-bar { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 24px; background: var(--surface); box-shadow: 0 1px 0 var(--border); }
+  .sit-bar b { display: block; font-weight: 650; } .sit-bar small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .sit-lock { display: flex; align-items: center; gap: 10px; height: 52px; margin-left: auto; padding: 0 22px !important; border-radius: 14px; background: var(--text) !important; color: var(--bg) !important; font-weight: 650 !important; } .sit-lock svg { width: 20px; }
+  .sit-goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px; }
+  .sit-goods button { display: flex; flex-direction: column; justify-content: space-between; height: 128px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; font-weight: 600; } .sit-goods button:active { background: var(--surface-2); } .sit-goods span { color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .is-open .sit-side { padding: 24px; }
+  .sit-bill { flex: 1; margin: 12px 0; padding: 0; list-style: none; overflow-y: auto; } .sit-bill li { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .sit-sum { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 24px; line-height: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .sit * { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sit" id="sit"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('sit');
+  /* One PIN belongs to one person on this tablet, so the PIN alone says who it is. */
+  const TEAM = {
+    1234: { name: 'Anna Keller', ini: 'AK', c: 'var(--accent)', in: '08:02', bill: [['Desk lamp', 45], ['Notebook, A5', 6.5]] },
+    2580: { name: 'Ben Fischer', ini: 'BF', c: 'var(--accent-2)', in: '', bill: [] },
+    1470: { name: 'Maria Lindqvist', ini: 'ML', c: 'var(--good)', in: '08:30', bill: [], role: 'Manager' },
+  };
+  const GOODS = [['Notebook, A5', 6.5], ['Desk lamp', 45], ['Ballpoint pens, 10', 8.9], ['Paper, 500 sheets', 5.2], ['Desk organiser', 24], ['Monthly planner', 12.8], ['Sticky notes', 3.4], ['Headphones', 59], ['Gift card', 25]];
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const eur = (n) => '€' + n.toFixed(2);
+  const total = (p) => p.bill.reduce((s, r) => s + r[1], 0);
+  let pin = '', who = null, left = false, say = '', bad = false, wrong = 0, rest = 0, tick = 0, busy = false;
+  const face = (p) => `<span class="sit-face" style="--c:${p.c}" aria-hidden="true">${p.ini}</span>`;
+
+  function lock(message = '') {
+    who = null; pin = ''; say = message; bad = false; busy = false;
+    const on = Object.values(TEAM).filter((p) => p.in);
+    root.className = 'sit' + (left ? ' is-left' : '');
+    root.innerHTML = `<section class="sit-room"><p>Counter 1</p><div class="sit-clock">10:42</div><p>Monday 28 December</p>
+      <h2>On shift</h2><ul class="sit-on">${on.map((p) => `<li>${face(p)}<span><b>${p.name}</b><small>${p.role ? p.role + ', since' : 'Since'} ${p.in}</small></span>${p.bill.length ? `<em>Open sale, ${p.bill.length} ${p.bill.length === 1 ? 'item' : 'items'}</em>` : ''}</li>`).join('')}</ul></section>
+      <section class="sit-side sit-pin"><h1 tabindex="-1">Enter your PIN</h1><div class="sit-dots" id="sit-dots" role="img"></div><p class="sit-say" id="sit-say" role="status"></p>
+      <div class="sit-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="is-word" data-go="clear">Clear</button><button type="button" data-n="0">0</button><button type="button" class="is-word" data-n="del">Delete</button></div>
+      <div class="sit-foot"><button type="button" data-go="side">Keypad on the ${left ? 'right' : 'left'}</button><button type="button" data-go="forgot">Forgot PIN?</button></div></section>`;
+    paint();
+    if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
+  }
+  function paint() {
+    const d = document.getElementById('sit-dots'), s = document.getElementById('sit-say'); if (!d) return;
+    d.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-in' : ''}"></i>`).join('');
+    d.setAttribute('aria-label', `${pin.length} of 4 digits`); d.classList.toggle('is-bad', bad);
+    s.textContent = say || (pin ? '' : 'Four digits. No name needed.'); s.classList.toggle('is-bad', bad);
+    root.querySelectorAll('.sit-pad button').forEach((b) => { b.disabled = rest > 0; });
+  }
+  function digit(n) {
+    if (who || rest || busy || !document.getElementById('sit-dots')) return;
+    bad = false; say = '';
+    pin = n === 'del' ? pin.slice(0, -1) : (pin + n).slice(0, 4);
+    const key = root.querySelector(`[data-n="${n}"]`); key?.classList.add('is-hit'); setTimeout(() => key?.classList.remove('is-hit'), 110);
+    paint();
+    if (pin.length === 4) { busy = true; setTimeout(() => { busy = false; check(); }, 160); }
+  }
+  function check() {
+    const p = TEAM[pin]; pin = '';
+    if (p) { wrong = 0; who = p; return p.in ? sell() : clockIn(); }
+    wrong++; bad = true;
+    if (wrong >= 5) { wrong = 0; rest = 20; const count = () => { bad = rest > 0; say = rest ? `Too many tries. Wait ${rest} seconds.` : 'Ready again'; paint(); if (rest) tick = setTimeout(() => { rest--; count(); }, 1000); }; hf.announce('Too many tries. Wait 20 seconds.'); return count(); }
+    say = wrong === 4 ? 'Nobody has this PIN. One try left.' : 'Nobody has this PIN. Try again.';
+    paint();
+  }
+  function clockIn() {
+    root.querySelector('.sit-side').innerHTML = `<div class="sit-ask">${face(who)}<h1 tabindex="-1">Good morning, ${who.name.split(' ')[0]}</h1><p>You are not clocked in yet.</p><button type="button" class="sit-main" data-go="clock" style="margin-top:20px">Clock in at 10:42 and start</button><button type="button" class="sit-second" data-go="sell">Only open the till</button><button type="button" class="sit-second" style="background:none!important" data-go="lock">Not ${who.name.split(' ')[0]}</button></div>`;
+    root.querySelector('h1').focus({ preventScroll: true });
+  }
+  function sell() {
+    const p = who;
+    root.className = 'sit is-open';
+    root.innerHTML = `<section style="min-width:0"><header class="sit-bar">${face(p)}<span><b>${p.name}</b><small>${p.in ? 'On shift since ' + p.in : 'Not clocked in'}</small></span><button type="button" class="sit-lock" data-go="lock">${LOCK}Lock</button></header>
+      <div class="sit-goods">${GOODS.map((g, i) => `<button type="button" data-add="${i}">${g[0]}<span>${eur(g[1])}</span></button>`).join('')}</div></section>
+      <section class="sit-side"><h1 tabindex="-1" style="font-size:20px;line-height:26px">${p.bill.length ? `Sale by ${p.name.split(' ')[0]}` : 'New sale'}</h1><ul class="sit-bill">${p.bill.map((r) => `<li><span>${r[0]}</span><span>${eur(r[1])}</span></li>`).join('') || '<li style="border:0"><span style="color:var(--text-muted)">Tap an item to add it.</span></li>'}</ul>
+      <div class="sit-sum"><span>Total</span><span>${eur(total(p))}</span></div><button type="button" class="sit-main" data-go="pay">Take payment</button></section>`;
+    const l = root.querySelector('.sit-bill'); l.scrollTop = l.scrollHeight;
+  }
+  root.addEventListener('click', (e) => {
+    const n = e.target.closest('[data-n]'); if (n) return digit(n.dataset.n);
+    const add = e.target.closest('[data-add]');
+    if (add) { who.bill.push(GOODS[add.dataset.add]); const i = add.dataset.add; sell(); root.querySelector(`[data-add="${i}"]`).focus({ preventScroll: true }); return; }
+    const go = e.target.closest('[data-go]')?.dataset.go;
+    if (go === 'side') { left = !left; lock(); }
+    else if (go === 'clear') { pin = ''; say = ''; bad = false; paint(); }
+    else if (go === 'forgot') { pin = ''; bad = false; say = 'Ask Maria. Managers can set a new PIN.'; paint(); }
+    else if (go === 'clock') { who.in = '10:42'; sell(); hf.announce(`${who.name} is clocked in`); }
+    else if (go === 'sell') sell();
+    else if (go === 'pay') { if (!who.bill.length) return hf.announce('Add an item first'); const t = eur(total(who)); who.bill = []; lock(`${t} paid. Ready for the next person.`); }
+    else if (go === 'lock') lock();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape') lock();
+  });
+  lock();
+  if (hf.preview) { pin = '12'; paint(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

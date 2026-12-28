@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date and time on a foldable</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtf { position: relative; height: 100%; min-height: 800px; display: grid; grid-template-rows: 1fr 1fr; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+  .dtf button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .dtf section { position: relative; min-height: 0; overflow: hidden; }
+  /* The crease. Nothing to press within 24 px of it. */
+  .dtf-up { padding: 20px 32px 24px; display: flex; flex-direction: column; }
+  .dtf-low { padding: 28px 32px 20px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+  .dtf.is-half .dtf-up { background: linear-gradient(to top, color-mix(in oklab, var(--text) 12%, var(--bg)), var(--bg) 22%); }
+  .dtf.is-half .dtf-low { background: linear-gradient(to bottom, color-mix(in oklab, var(--text) 9%, var(--surface)), var(--surface) 16%); }
+  .dtf h1 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+  .dtf-read { margin: 2px 0 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; }
+  .is-half .dtf-read { font-size: 40px; line-height: 46px; margin-top: 6px; }
+  .is-half .dtf-read span { display: block; }
+  .dtf-note { margin: 4px 0 0; font-size: 17px; color: var(--text-muted); }
+  .dtf-note.is-bad { color: var(--warn); font-weight: 600; }
+
+  .dtf-line { position: relative; height: 156px; margin-top: auto; }
+  .dtf-line u { position: absolute; top: 0; bottom: 22px; width: 1px; background: var(--border); text-decoration: none; }
+  .dtf-line small { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .dtf-line div { position: absolute; top: 10px; height: 112px; padding: 6px 4px; border-radius: 6px; overflow: hidden; font-size: 13px; line-height: 18px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .dtf-line .is-new { top: 0; height: 132px; background: color-mix(in oklab, var(--accent) 24%, transparent); box-shadow: inset 0 0 0 2px var(--accent); pointer-events: none; }
+  .dtf-line .is-new.is-bad { background: color-mix(in oklab, var(--warn) 22%, transparent); box-shadow: inset 0 0 0 2px var(--warn); }
+
+  .dtf-cal { display: none; margin-top: auto; }
+  .is-flat .dtf-cal { display: block; } .is-flat .dtf-line { display: none; }
+  .dtf-cal header { display: flex; align-items: center; } .dtf-cal header b { flex: 1; font-size: 17px; }
+  .dtf-cal header button { width: 48px; height: 36px; color: var(--accent); min-height: 44px; border-radius: 10px; }
+  .dtf-cal header button:disabled { color: var(--text-muted); opacity: .5; }
+  .dtf svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dtf-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dtf-days span { font-size: 13px; text-align: center; color: var(--text-muted); height: 22px; }
+  .dtf-days button { height: 48px; padding: 0; border-radius: 10px; font-size: 17px; }
+  .dtf-days button.is-today { color: var(--accent); font-weight: 700; }
+  .dtf-days button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .dtf-days button:disabled { color: var(--text-muted); text-decoration: line-through; }
+
+  .dtf-heads, .dtf-wheels { display: grid; grid-template-columns: 2.1fr 1fr 1fr 1.1fr 1.7fr; column-gap: 10px; }
+  .dtf-heads { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: -6px; }
+  .dtf-wheels { position: relative; }
+  .dtf-wheels::before { content: ""; position: absolute; left: 0; right: 0; top: 84px; height: 42px; border-radius: 12px; background: var(--surface-2); }
+  .dtf-wheels > div { position: relative; overflow: hidden; border-radius: 12px; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .dtf-wheels i { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; place-items: center; font-style: normal; font-size: 19px; color: var(--text-muted); white-space: nowrap; }
+  .dtf-wheels i.is-now { color: var(--text); font-weight: 650; font-size: 22px; }
+  .dtf .dtf-save { margin-top: auto; height: 56px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; }
+  .dtf-saved { display: flex; align-items: center; gap: 12px; margin-top: auto; height: 56px; font-size: 18px; font-weight: 600; }
+  .dtf-saved[hidden], .dtf-save[hidden] { display: none; }
+  .dtf-saved svg { margin: 0; color: var(--good); } .dtf-saved span { flex: 1; }
+  .dtf-saved button { height: 48px; padding: 0 20px; border-radius: 14px; background: var(--surface-2); font-weight: 650; }
+</style>
+
+<main class="dtf is-half" id="dtf">
+  <section class="dtf-up" aria-label="What you have chosen">
+    <h1>Boiler service, Northgate Dental</h1>
+    <p class="dtf-read" id="dtf-read"></p>
+    <p class="dtf-note" id="dtf-note" role="status"></p>
+    <div class="dtf-line" id="dtf-line" role="img"></div>
+    <div class="dtf-cal" id="dtf-cal"></div>
+  </section>
+  <section class="dtf-low" aria-label="Day, time and length">
+    <div class="dtf-heads" aria-hidden="true"><span>Day</span><span>Hour</span><span>Min</span><span></span><span>Length</span></div>
+    <div class="dtf-wheels" id="dtf-wheels"><div></div><div></div><div></div><div></div><div></div></div>
+    <button type="button" class="dtf-save" id="dtf-save">Book it</button>
+    <div class="dtf-saved" id="dtf-saved" hidden><svg width="28" height="28" viewBox="0 0 18 18"><path d="m4 9.6 3.2 3.2L14 5.6"/></svg><span>Booked</span><button type="button" id="dtf-undo">Undo</button></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  /* What is already in the diary. Minutes from midnight, length, name. */
+  const DIARY = [[], [[540, 60, 'Team meeting'], [780, 90, 'Boiler service, 14 Mill Lane'], [960, 60, 'Quote for Harbour Bakery']], [[510, 120, 'Boiler service, Oak Street School'], [840, 60, 'Call with supplier']],
+    [[600, 45, 'Repair, 3 Station Road'], [900, 90, 'Boiler service, Village Hall']], [[540, 150, 'New radiators, Willow House'], [840, 60, 'Team meeting']], [[660, 60, 'Site visit, Park Hotel'], [870, 90, 'Repair, 22 Elm Close']], []];
+  const diaryOf = (d) => DIARY[d.getDay()];
+  const clash = (d, from, len) => diaryOf(d).find(([a, l]) => from < a + l && from + len > a);
+  function makeWheel(el, o) {
+    const row = o.row || 40, half = o.half || 2, count = o.count, wrap = o.wrap !== false;
+    const mod = (n) => wrap ? ((n % count) + count) % count : Math.min(count - 1, Math.max(0, n));
+    const cells = Array.from({ length: half * 2 + 3 }, () => { const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); el.append(i); return i; });
+    el.setAttribute('role', 'spinbutton'); el.tabIndex = 0; el.setAttribute('aria-label', o.label);
+    el.style.height = row * (half * 2 + 1) + 'px';
+    let pos = o.get(), raf = 0, grab = null, typed = '', typedAt = 0;
+    function draw() {
+      const base = Math.round(pos);
+      cells.forEach((c, k) => {
+        const n = base + k - half - 1, off = n - pos, on = wrap || (n >= 0 && n < count);
+        c.textContent = on ? o.text(mod(n)) : '';
+        c.style.transform = 'translateY(' + (off + half) * row + 'px) scale(' + (1 - Math.min(3, Math.abs(off)) * .09) + ')';
+        c.className = n === base ? 'is-now' : '';
+      });
+      const v = mod(base);
+      el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', count - 1);
+      el.setAttribute('aria-valuetext', (o.say || o.text)(v));
+    }
+    const tell = () => { const v = mod(Math.round(pos)); if (v !== o.get()) o.set(v); };
+    function glide(to) {
+      if (!wrap) to = mod(to);
+      cancelAnimationFrame(raf);
+      if (hf.reducedMotion) { pos = to; draw(); tell(); return; }
+      const from = pos, t0 = performance.now(), ms = Math.min(500, 160 + Math.abs(to - from) * 40);
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        pos = from + (to - from) * (1 - (1 - p) ** 3);
+        draw(); tell();
+        if (p < 1) raf = requestAnimationFrame(step); else pos = to;
+      };
+      raf = requestAnimationFrame(step);
+    }
+    const goal = () => Math.round(pos);
+    let aim = null, aimAt = 0;
+    const by = (n) => { const now = performance.now(); aim = (aim !== null && now - aimAt < 400 ? aim : goal()) + n; if (!wrap) aim = mod(aim); aimAt = now; glide(aim); };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || grab) return;
+      cancelAnimationFrame(raf); el.setPointerCapture(e.pointerId);
+      grab = { id: e.pointerId, y: e.clientY, from: pos, v: 0, last: e.clientY, t: e.timeStamp, moved: false };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== grab?.id) return;
+      if (Math.abs(e.clientY - grab.y) > 4) grab.moved = true;
+      if (!grab.moved) return;
+      const dt = Math.max(1, e.timeStamp - grab.t);
+      grab.v += ((e.clientY - grab.last) / dt - grab.v) * .5; grab.last = e.clientY; grab.t = e.timeStamp;
+      pos = grab.from - (e.clientY - grab.y) / row;
+      if (!wrap) pos = Math.min(count - .6, Math.max(-.4, pos));
+      draw(); tell();
+    });
+    const drop = (e) => {
+      if (e.pointerId !== grab?.id) return;
+      const g = grab; grab = null; aim = null;
+      if (e.type === 'pointerup' && !g.moved) return glide(goal() + Math.floor((e.clientY - el.getBoundingClientRect().top) / row) - half);
+      const speed = e.type === 'pointerup' && e.timeStamp - g.t < 60 ? g.v : 0;
+      glide(Math.round(pos - speed * 160 / row));
+    };
+    el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    let turn = 0;
+    el.addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY / (Math.abs(e.deltaY) >= 100 ? 100 : 40); const n = Math.trunc(turn); if (n) { turn -= n; by(n); } }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const n = { ArrowUp: -1, ArrowDown: 1, PageUp: -(o.leap || 5), PageDown: o.leap || 5 }[e.key];
+      if (n) { e.preventDefault(); return by(n); }
+      if (/^[0-9]$/.test(e.key)) {
+        const now = performance.now(); typed = (now - typedAt < 900 ? typed : '') + e.key; typedAt = now;
+        const list = Array.from({ length: count }, (_, i) => o.text(i).replace(/^0(?=\d)/, ''));
+        const want = typed.replace(/^0(?=\d)/, '');
+        const here = mod(goal()), far = (k) => { const d = Math.abs(k - here); return wrap ? Math.min(d, count - d) : d; };
+        const nearest = (test) => list.reduce((best, x, k) => test(x) && (best < 0 || far(k) < far(best)) ? k : best, -1);
+        let i = nearest((x) => x === want); if (i < 0) i = nearest((x) => x.startsWith(want));
+        if (i >= 0) { e.preventDefault(); aim = null; let d = i - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; glide(goal() + d); }
+      }
+    });
+    draw();
+    return { el, sync() { const v = o.get(); if (grab || v === mod(goal())) { draw(); return; } let d = v - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; aim = null; glide(goal() + d); } };
+  }
+  const $ = (id) => document.getElementById('dtf-' + id), root = document.getElementById('dtf');
+  const STEP = 15, LENS = [15, 30, 45, 60, 90, 120, 180, 240], DAYS = 105, FROM = 480, TO = 1080; // the line shows 8 am to 6 pm
+  const s = { day: 1, min: 840, len: 3 };
+  const date = (n = s.day) => addDays(midnight(NOW), n), at = (m) => { const d = date(); d.setMinutes(m); return d; };
+  let page = 0; // four weeks per page in the flat posture
+
+  const PARTS = [
+    { label: 'Day', count: DAYS, wrap: false, leap: 7, text: (n) => nearDay(date(n)) || shortDay(date(n)), say: (n) => longDay(date(n)), get: () => s.day, set: (n) => { s.day = n; } },
+    { label: 'Hour', count: 24, leap: 3, text: (n) => String(n % 12 || 12), say: (n) => (n % 12 || 12) + (n < 12 ? ' am' : ' pm'), get: () => Math.floor(s.min / 60), set: (n) => { s.min = n * 60 + s.min % 60; } }, // 24 stops: past 11 it turns to pm
+    { label: 'Minute', count: 60 / STEP, leap: 2, text: (n) => two(n * STEP), get: () => s.min % 60 / STEP, set: (n) => { s.min += n * STEP - s.min % 60; } },
+    { label: 'am or pm', count: 2, wrap: false, text: (n) => ['am', 'pm'][n], get: () => +(s.min >= 720), set: (n) => { s.min = s.min % 720 + n * 720; } },
+    { label: 'Length', count: LENS.length, wrap: false, leap: 2, text: (n) => span(LENS[n]), get: () => s.len, set: (n) => { s.len = n; } },
+  ];
+  let wheels = [];
+
+  const pct = (m) => (m - FROM) / (TO - FROM) * 100;
+  function draw() {
+    const d = date(), len = LENS[s.len], hit = clash(d, s.min, len), past = at(s.min) <= NOW;
+    const bad = past || hit;
+    $('read').innerHTML = `<span>${nearDay(d) ? nearDay(d) + ', ' + shortDay(d) : longDay(d)}</span> <span>${clock(at(s.min))} to ${clock(at(s.min + len))}</span>`;
+    $('note').textContent = past ? 'That time has passed.' : hit ? `At the same time as ${hit[2]}, ${clock(at(hit[0]))}.` : 'You are free then.';
+    $('note').classList.toggle('is-bad', !!bad);
+    const list = diaryOf(d);
+    $('line').setAttribute('aria-label', 'Already in your diary: ' + (list.length ? list.map(([a, l, t]) => `${t}, ${clock(at(a))}, ${span(l)}`).join('; ') : 'nothing'));
+    const l = Math.max(0, pct(s.min)), r = Math.min(100, pct(s.min + len));
+    $('line').innerHTML = [8, 10, 12, 14, 16, 18].map((h) => `<u style="left:${pct(h * 60)}%"></u><small style="left:${pct(h * 60)}%">${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}</small>`).join('')
+      + list.map(([a, m, t]) => `<div style="left:${pct(a)}%;width:calc(${m / 6}% - 2px)">${m > 60 ? t : t.split(',')[0]}</div>`).join('')
+      + (r > l ? `<div class="is-new ${bad ? 'is-bad' : ''}" style="left:${l}%;width:${r - l}%"></div>` : '');
+    calendar();
+    wheels.forEach((w) => w.sync());
+    if (!$('saved').hidden) { $('saved').hidden = true; $('save').hidden = false; }
+  }
+  function calendar() {
+    const monday = addDays(midnight(NOW), -((NOW.getDay() + 6) % 7) + page * 28), last = addDays(monday, 27);
+    const focused = document.activeElement?.dataset?.key;
+    $('cal').innerHTML = `<header><b>${shortDay(monday)} to ${shortDay(last)}</b><button type="button" data-key="-1" aria-label="Four weeks before" ${page ? '' : 'disabled'}><svg width="20" height="20" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-key="1" aria-label="Four weeks after" ${page > 2 ? 'disabled' : ''}><svg width="20" height="20" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></header><div class="dtf-days">`
+      + Array.from({ length: 7 }, (_, i) => `<span aria-hidden="true">${WD[(i + 1) % 7].slice(0, 2)}</span>`).join('')
+      + Array.from({ length: 28 }, (_, i) => { const d = addDays(monday, i), n = dayGap(d); return `<button type="button" data-key="d${n}" aria-label="${longDay(d)}" aria-pressed="${n === s.day}" class="${n ? '' : 'is-today'}" ${n < 0 ? 'disabled' : ''}>${d.getDate()}</button>`; }).join('') + '</div>';
+    if (focused) $('cal').querySelector(`[data-key="${focused}"]:not(:disabled)`)?.focus();
+  }
+  $('cal').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.key; if (!k) return; if (k[0] === 'd') s.day = +k.slice(1); else page += +k; draw(); });
+  $('save').onclick = () => {
+    if (at(s.min) <= NOW) return hf.announce('That time has passed.');
+    $('save').hidden = true; $('saved').hidden = false; $('undo').focus();
+    hf.announce(`Booked, ${longDay(date())}, ${clock(at(s.min))}.`);
+  };
+  $('undo').onclick = () => { $('saved').hidden = true; $('save').hidden = false; $('save').focus(); hf.announce('Booking taken back.'); };
+
+  wheels = PARTS.map((p, i) => { const set = p.set; return makeWheel($('wheels').children[i], { ...p, row: 42, set: (n) => { set(n); draw(); } }); });
+  draw();
+  root.addEventListener('dtf-posture', (e) => { root.className = 'dtf is-' + e.detail; page = Math.floor((s.day + (NOW.getDay() + 6) % 7) / 28); draw(); });
+})();
+</script>
+<!-- handfeel:component:end -->
+
+<!-- Demo only: a real app reads the posture from the system. -->
+<style>
+  .posture { position: absolute; top: 14px; right: 24px; display: flex; border-radius: 12px; background: var(--surface-2); padding: 2px; }
+  .posture button { height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .posture button[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  html[data-preview] .posture { display: none; }
+</style>
+<div class="posture" role="group" aria-label="Posture of the device"><button type="button" aria-pressed="true" data-p="half">Half open</button><button type="button" aria-pressed="false" data-p="flat">Flat</button></div>
+<script>
+  document.querySelector('.posture').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);
+    document.getElementById('dtf').dispatchEvent(new CustomEvent('dtf-posture', { detail: b.dataset.p }));
+  });
+</script>
+</body>
+</html>

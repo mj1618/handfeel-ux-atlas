@@ -88,7 +88,7 @@
 </head>
 <body>
 
-<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div><span>Odile Fairweather</span></header>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft</div><span id="who">Odile Fairweather</span></header>
 <div class="split">
   <main>
     <section class="view" id="v-review" hidden>
@@ -112,12 +112,13 @@
       <div><h1 tabindex="-1">Enter the code from your app</h1><p class="lead">Open the Pebblecroft app and press “Code without signal”. It works with no reception.</p></div>
       <form id="f" class="ui-stack ui-stack--lg" novalidate><div class="ui-field"><label class="ui-label" for="code">6-digit code for this payment</label><div class="slots" id="slots"><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="say"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><i aria-hidden="true"></i><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div><p class="ui-help" id="say"></p></div>
         <span class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>Pay $420.00</span></button><button class="ui-btn ui-btn--lg same" type="button" id="see-code">Open the app</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-do="cancel">Cancel payment</button></span></form>
+      <p class="ui-small ui-muted">No phone at all? Pay at a branch with photo ID, or call us on <span class="nb">1800 555 014.</span></p>
     </section>
 
     <section class="view" id="v-approved" hidden>
-      <div><h1 tabindex="-1">Paid $420.00 to Fennel Garage</h1><p class="lead">You approved it on your phone at <span data-at></span>. It should arrive today.</p></div>
+      <div><h1 tabindex="-1">Paid $420.00 to Fennel Garage</h1><p class="lead"><span id="how">You approved it on your phone</span> at <span data-at></span>. It should arrive today.</p></div>
       <dl class="ui-dl ui-dl--start"><dt>Receipt</dt><dd class="ui-num">PC-20938</dd><dt>Reference</dt><dd>Brakes, white van</dd><dt>Everyday now</dt><dd class="ui-num">$1,894.88</dd></dl>
-      <span class="ui-row"><button class="ui-btn" data-do="review">Back to the payment</button></span>
+      <span class="ui-row"><button class="ui-btn" data-do="review">Pay Fennel Garage again</button></span>
     </section>
 
     <section class="view" id="v-wrong" hidden>
@@ -134,7 +135,7 @@
 
     <section class="view" id="v-refused" hidden>
       <div><h1 tabindex="-1">We stopped everything</h1><p class="lead"><span id="cause">Somebody pressed “This was not me” on your phone</span> at <span data-at></span>.</p></div>
-      <dl class="ui-dl ui-dl--start"><dt>This payment</dt><dd>Stopped. $420.00 never left Everyday.</dd><dt>Other payments</dt><dd>Nobody can pay online. Bills that are set up still go out.</dd><dt>This computer</dt><dd>Signed out</dd></dl>
+      <dl class="ui-dl ui-dl--start"><dt>This payment</dt><dd>Stopped. $420.00 never left Everyday.</dd><dt>Other payments</dt><dd>Nobody can pay online. Bills that are set up still go out.</dd><dt><span class="diff">This computer</span><span class="same">This phone</span></dt><dd>Signed out</dd></dl>
       <p>Was it you after all? Unlock payments in the app on your phone.</p>
       <p class="ui-small ui-muted">Not sure? Call us on 1800 555 014, day and night.</p>
     </section>
@@ -211,23 +212,23 @@
   /* ---- the phone: lock screen, the request, and what became of it ---- */
   const MARK = $('.mark').outerHTML;
   function drawPhone() {
-    const facts = '<dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Fennel Garage</dd><dt>From</dt><dd>Everyday</dd><dt>Asked by</dt><dd>A computer near Fitzroy, just now</dd></dl>';
+    const facts = (here) => `<dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Fennel Garage</dd><dt>From</dt><dd>Everyday</dd><dt>Asked by</dt><dd>${here ? 'This phone' : 'A computer near Fitzroy'}, just now</dd></dl>`;
     const end = (icon, title, text, more = '') => `<div class="app"><div class="app__mark">${ui.icon(icon)}</div><h3>${title}</h3><p class="quiet">${text}</p>${more}</div>`;
     const screens = (here) => ({
       lock: () => `<p class="lock-time"><b>${clock(now()).replace(/\s?[ap]m$/, '')}</b>Monday 28 December</p><div class="notes">${view === 'waiting' ? `<button class="note" data-ph="open"><span class="note__top">${ui.icon('bank', 'sm')}<span>Pebblecroft</span><span>now</span></span><span><b>Pay $420.00 to Fennel Garage?</b><br>Press to check it and answer.</span></button>` : ''}</div>`,
-      ask: () => `<div class="app"><div class="brand">${MARK}Pebblecroft</div><div><h3>Pay $420.00 to Fennel Garage?</h3></div>${facts}${here ? '' : `<p>Which number is on the screen where you pay?</p><div class="nums">${ask().of.map((n) => `<button class="ui-btn" data-n="${n}">${n}</button>`).join('')}</div>`}<div class="app__end">${here ? '<button class="ui-btn ui-btn--primary ui-btn--xl" data-ph="yes">Pay $420.00</button>' : ''}<button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div></div>`,
+      ask: () => `<div class="app"><div class="brand">${MARK}Pebblecroft</div><div><h3>Pay $420.00 to Fennel Garage?</h3></div>${facts(here)}${here ? '' : `<p>Which number is on the screen where you pay?</p><div class="nums">${ask().of.map((n) => `<button class="ui-btn" data-n="${n}">${n}</button>`).join('')}</div>`}<div class="app__end">${here ? '<button class="ui-btn ui-btn--primary ui-btn--xl" data-ph="yes">Pay $420.00</button>' : ''}<button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div></div>`,
       code: () => `<div class="app"><div class="brand">${MARK}Pebblecroft</div><h3>Code without signal</h3><p class="quiet">For one payment of $420.00 to Fennel Garage. Type it on the screen where you pay, and tell it to nobody.</p><b class="offline">${pretty(CODE)}</b>${here ? '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="copy">Copy and go back</button></div>' : ''}</div>`,
       yes: () => end('check', 'Approved', '$420.00 to Fennel Garage. You can go back to the other screen.'),
       wrong: () => end('x', 'The numbers did not match', 'Nothing was paid. If you are not paying anybody now, press the button below.', '<div class="app__end"><button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div>'),
       out: () => end('clock', 'This request ran out', 'Nothing was paid. Nothing to do here.'),
-      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and the computer that asked is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me. Unlock payments</button></div>')
+      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and the screen that asked is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me. Unlock payments</button></div>')
     })[phone]();
     id('desk').className = 'screen' + (phone === 'lock' ? ' screen--lock' : ''); id('desk').innerHTML = screens(false); id('hand').innerHTML = phone === 'lock' ? '' : screens(true);
   }
 
   /* ---- the page ---- */
   function show(next, ph, quiet) {
-    view = next; if (ph) phone = ph; for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + next;
+    view = next; if (ph) phone = ph; id('who').textContent = next === 'refused' ? 'Signed out' : 'Odile Fairweather'; if (next === 'approved') id('how').textContent = ph === 'lock' ? 'You confirmed it with a code' : 'You approved it on your phone'; for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + next;
     document.querySelectorAll('[data-at]').forEach((t) => { t.textContent = clock(now()); }); drawPhone();
     if (id('pocket').open && !['ask', 'code', 'notme'].includes(phone)) setTimeout(() => ui.close('pocket'), 900);
     if (!quiet) { const h = [...document.querySelectorAll('#v-' + next + ' h1')].find((x) => x.offsetParent); if (id('pocket').open) ui.say(h?.textContent || ''); else { h?.focus(); } }
@@ -242,13 +243,14 @@
   }
   setInterval(tick, 500);
   const field = codeField(id('slots'), { done: check, edit: () => say() });
-  function say(text = 'The code is only good for this payment.', bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
+  const calm = () => (busy ? 'Checking the code.' : field.full() ? 'Press Pay when all six are right.' : 'The code is only good for this payment.');
+  function say(text = calm(), bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
   function stopped(cause = 'Somebody pressed “This was not me” on your phone') { id('cause').textContent = cause; show('refused', 'notme'); }
   function code() { field.set(''); say(); show('code', 'code', true); field.input.focus(); }
   function check(c) {
     if (busy) return; if (!field.full()) { say(c ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits from the app.', true); field.tone('bad'); field.input.focus(); return; }
-    busy = true; id('go').setAttribute('aria-busy', 'true');
-    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (c === CODE) { show('approved', 'yes'); return; } tries--; if (!tries) { tries = 5; stopped('5 wrong codes were typed here'); return; } field.tone('bad'); say(`That is not the code in your app. Press a digit to fix it, or type it again. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 600);
+    busy = true; id('go').setAttribute('aria-busy', 'true'); say();
+    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (c === CODE) { show('approved', 'lock'); return; } tries--; if (!tries) { tries = 5; stopped('5 wrong codes were typed here'); return; } field.tone('bad'); say(`That is not the code in your app. Press a digit to fix it, or type it again. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 600);
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(field.text); };
   id('pay').onclick = () => { sent = 0; send(); };

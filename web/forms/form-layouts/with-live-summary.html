@@ -20,6 +20,7 @@
   .form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .form legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
   .end { margin-left: auto; }
   .size { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .side { align-self: stretch; }
   .sum { position: sticky; top: var(--sp-6); }
   .plan { display: block; width: 100%; height: 176px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
   .plan .stage { fill: var(--accent); } .plan .is-blank { fill: none; stroke: var(--line-field); stroke-dasharray: 4 4; }
@@ -38,6 +39,7 @@
     .bar__what { flex: 1; min-width: 0; display: grid; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; min-height: 44px; } .bar__what b { font-size: 18px; line-height: 24px; letter-spacing: -.012em; } .bar__what > span { display: flex; align-items: center; gap: 2px; font-size: var(--fs-13); color: var(--text-muted); }
     dialog .sum { position: static; border: 0; background: none; } dialog .sum .ui-card__body { padding: var(--sp-4) 0 0; } dialog .plan { border: 0; border-radius: var(--r-lg); } dialog .sum .go { display: none; }
   }
+  @media (max-width: 860px) { .ui-toasts { bottom: 84px; } }
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault(); tried = true; const p = paint(true), first = Object.keys(p)[0];
     if (first) { const el = by(first) ?? $('[name=' + first + ']'); el.closest('fieldset').scrollIntoView({ block: 'center' }); return el.focus({ preventScroll: true }); }
     const keep = snap(), t = by('lines').querySelector('.ui-totals__sum dd').textContent;
-    tried = false; set({}); scrollTo(0, 0); ui.toast('P-1064 created for ' + keep.who + ', ' + t, { action: 'Undo', ms: 10000, onAction: () => set(keep) });
+    tried = false; set({}); scrollTo(0, 0); if (innerWidth > 860) $('[name=type]').focus({ focusVisible: false, preventScroll: true }); ui.toast('P-1064 created for ' + keep.who + ', ' + t, { action: 'Undo', ms: 10000, onAction: () => set(keep) });
   });
   const snap = () => ({ type: pick('type'), support: pick('support'), pages: by('pages').value, langs: by('langs').value, extra: $$('[name=extra]:checked').map((x) => x.value), who: read('who') });
   const set = (v) => { $$('#form input[type=radio]').forEach((r) => { r.checked = v[r.name] === r.value; }); $$('[name=extra]').forEach((x) => { x.checked = !!v.extra?.includes(x.value); }); by('pages').value = v.pages ?? ''; by('langs').value = v.langs ?? ''; fill('who', v.who ?? ''); paint(true); };

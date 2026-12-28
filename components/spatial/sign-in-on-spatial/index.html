@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on a headset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sis { position: relative; width: 100%; height: 100%; min-height: 760px; overflow: hidden; color: var(--text); font-size: 18px; line-height: 26px; user-select: none; -webkit-user-select: none; background: linear-gradient(color-mix(in srgb, var(--text) 6%, var(--surface-2)) 0 66%, color-mix(in srgb, var(--c4) 16%, var(--surface-2)) 66%); }
+  .sis button { border: 0; font: inherit; color: inherit; background: none; cursor: pointer; padding: 0; }
+  .sis h1 { margin: 0; font-size: 34px; line-height: 42px; font-weight: 600; letter-spacing: -.01em; } .sis h1:focus { outline: 0; }
+  .sis p { margin: 0; color: var(--text-muted); }
+  /* The real room, seen through the glasses */
+  .sis-room { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(3px); }
+  .sis-win { position: absolute; left: 50%; top: 46%; width: 620px; min-height: 480px; margin-left: -310px; transform: translateY(-50%); padding: 44px 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 44px; background: color-mix(in srgb, var(--surface) 95%, transparent); box-shadow: inset 0 0 0 1.500px color-mix(in srgb, var(--text) 18%, transparent), 0 50px 90px -20px rgb(0 0 0 / .45); }
+  .sis-face { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); font-size: 38px; font-weight: 600; margin-bottom: 18px; }
+  .sis-btn { min-width: 340px; min-height: 72px; border-radius: 36px; background: var(--surface-2) !important; font-weight: 600 !important; font-size: 20px !important; transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2); display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 28px !important; }
+  .sis-btn.is-main { background: var(--accent) !important; color: var(--on-accent) !important; } .sis-btn svg { width: 32px; }
+  .sis-btn:hover, .sis-btn:focus-visible, .sis-key:hover, .sis-key:focus-visible { transform: scale(1.05); box-shadow: 0 0 0 4px var(--surface), 0 0 0 8px color-mix(in srgb, var(--accent) 80%, transparent); outline: 0; }
+  .sis-stack { display: grid; gap: 18px; margin-top: 30px; }
+  .sis-low { position: absolute; left: 50%; top: calc(100% + 26px); transform: translateX(-50%); display: flex; gap: 14px; padding: 10px; border-radius: 46px; background: color-mix(in srgb, var(--surface) 95%, transparent); box-shadow: inset 0 0 0 1.500px color-mix(in srgb, var(--text) 18%, transparent), 0 20px 40px -10px rgb(0 0 0 / .4); } .sis-low .sis-btn { min-width: 0; min-height: 64px; font-size: 18px !important; white-space: nowrap; background: transparent !important; }
+  .sis-eye { position: relative; width: 210px; height: 210px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); margin: 0 auto 26px; }
+  .sis-eye svg { position: absolute; inset: 0; width: 100%; height: 100%; } .sis-eye .is-track { stroke: var(--border); } .sis-eye .is-run { stroke: var(--accent); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0)); transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .sis-eye.is-off { color: var(--text-muted); }
+  .sis-eye.is-done, .sis-eye.is-done .is-run { color: var(--good); stroke: var(--good); }
+  .sis-dots { display: flex; justify-content: center; gap: 18px; margin: 18px 0 8px; } .sis-dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-muted); } .sis-dots i.is-in { background: var(--text); border-color: var(--text); }
+  .sis-keys { display: grid; grid-template-columns: repeat(3, 84px); gap: 12px; margin-top: 10px; } .sis-key { width: 84px; height: 72px; border-radius: 24px; background: var(--surface-2) !important; font-size: 28px !important; font-weight: 500 !important; transition: transform var(--dur-1), box-shadow var(--dur-1); } .sis-key.is-word { font-size: 17px !important; font-weight: 600 !important; }
+  .sis-say { min-height: 26px; } .sis-say.is-bad { color: var(--bad); font-weight: 600; }
+  .sis-table { width: 100%; margin-top: 22px; display: grid; gap: 12px; } .sis-table div { display: flex; justify-content: space-between; padding: 18px 22px; border-radius: 20px; background: var(--surface-2); text-align: left; } .sis-table b { display: block; font-weight: 600; } .sis-table small { font-size: 16px; color: var(--text-muted); }
+  .sis-gaze { position: absolute; width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 3px solid var(--text); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; opacity: 0; transition: opacity var(--dur-1); } .sis-gaze.is-on { opacity: .75; }
+  @media (prefers-reduced-motion: reduce) { .sis * { transition: none !important; } }
+</style>
+
+<main class="sis" id="sis">
+  <svg class="sis-room" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70 90h250v270H70z" fill="var(--info)" opacity=".28"/><path d="M190 90v270M70 225h250" stroke="var(--surface)" stroke-width="12"/><path d="M880 330h260v16H880z" fill="var(--c4)" opacity=".5"/><path d="M905 220h26v110h-26zM936 240h20v90h-20zM962 210h30v120h-30zM1060 262h40v68h-40z" fill="var(--c3)" opacity=".5"/><path d="M0 560h1200v40H0z" fill="var(--c4)" opacity=".45"/><path d="M80 600h40v160H80zM1080 600h40v160h-40z" fill="var(--c4)" opacity=".5"/><path d="M960 500h90l-10 60h-70z" fill="var(--surface)" opacity=".8"/><circle cx="1005" cy="450" r="56" fill="var(--good)" opacity=".45"/></svg>
+  <section class="sis-win" id="sis-win"></section><span class="sis-gaze" id="sis-gaze" aria-hidden="true"></span>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('sis-' + id), root = document.getElementById('sis'), win = $('win');
+  const EYE = '<path d="M8 50q42-46 84 0q-42 46-84 0z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="13" fill="none" stroke="currentColor" stroke-width="5"/>';
+  const eye = `<svg viewBox="0 0 100 100" aria-hidden="true">${EYE}</svg>`, PIN = '2468';
+  let at = '', p = 0, raf = 0, before = 0, on = false, slips = 0, pin = '', say = '', bad = false, tries = 5, who = 'anna';
+  const b = (go, t, c = '') => `<button type="button" class="sis-btn ${c}" data-go="${go}">${t}</button>`;
+  const PAGES = {
+    ask: () => `<span class="sis-face" aria-hidden="true">AK</span><h1 tabindex="-1">Anna Keller</h1><p>anna@keller.example</p><div class="sis-stack">${b('eyes', eye + 'Sign in with your eyes', 'is-main')}</div><div class="sis-low">${b('pin', 'Use a PIN')}${b('guest', 'I am not Anna')}</div>`,
+    eyes: () => `<div class="sis-eye" id="sis-eye" data-look><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="is-track" cx="50" cy="50" r="47" fill="none" stroke-width="3"/><circle class="is-run" pathLength="100" cx="50" cy="50" r="47" fill="none" stroke-width="4" stroke-linecap="round"/><g transform="translate(24 24) scale(.52)">${EYE}</g></svg></div><h1 tabindex="-1">Keep looking here</h1><p class="sis-say" id="sis-m" role="status">It takes about a second</p><div class="sis-low">${b('pin', 'Use a PIN')}${b('ask', 'Cancel')}</div>`,
+    pin: () => `<h1 tabindex="-1">Your four-digit PIN</h1><p class="sis-say ${bad ? 'is-bad' : ''}" id="sis-m" role="status">${say || 'Only you can see this window'}</p><div class="sis-dots" id="sis-d" role="img"></div><div class="sis-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" class="sis-key" data-n="${n}">${n}</button>`).join('')}<button type="button" class="sis-key is-word" data-go="ask">Back</button><button type="button" class="sis-key" data-n="0">0</button><button type="button" class="sis-key is-word" data-n="del">Delete</button></div>`,
+    guest: () => `<h1 tabindex="-1">Look around as a guest</h1><p style="margin-top:8px">You can open the sample projects. Anna’s work stays closed, and nothing you do is kept.</p><div class="sis-stack">${b('try', 'Start as a guest', 'is-main')}${b('ask', 'Back to Anna')}</div>`,
+    home: () => `<h1 tabindex="-1">${who === 'anna' ? 'Good morning, Anna' : 'Sample projects'}</h1><p>${who === 'anna' ? 'Signed in until you take the headset off' : 'You are a guest'}</p><div class="sis-table">${(who === 'anna' ? [['Website redesign', 'Harbour Craft', '14 tasks'], ['Office move', 'Northfield Dental', '6 tasks'], ['Yearly report', 'Riverside Property', '21 tasks']] : [['Sample website', 'Try everything', '8 tasks'], ['Sample event', 'Try everything', '5 tasks']]).map((r) => `<div><span><b>${r[0]}</b><small>${r[1]}</small></span><span>${r[2]}</span></div>`).join('')}</div><div class="sis-low">${b('out', who === 'anna' ? 'Sign out' : 'Leave')}</div>`,
+  };
+  function show(next) {
+    cancelAnimationFrame(raf); raf = 0; at = next; p = 0; on = false;
+    win.innerHTML = PAGES[at](); if (at === 'pin') paint();
+    if (!hf.preview) (win.querySelector('.is-main') || win.querySelector('h1')).focus({ preventScroll: true });
+    if (at === 'eyes') { before = performance.now(); raf = requestAnimationFrame(scan); }
+  }
+  /* The ring only fills while the gaze rests on the mark. Looking away drains it, and nothing is lost. */
+  function scan(now) {
+    const dt = Math.min(50, now - before); before = now;
+    const was = on; on = !!look || held;
+    const e = $('eye'); if (!e) return;
+    if (was && !on && p > 0) { slips++; $('m').textContent = slips > 2 ? 'Hard today? Use a PIN instead.' : 'Look back at the mark'; }
+    if (!was && on) $('m').textContent = 'Reading…';
+    p = Math.max(0, Math.min(100, p + (on ? dt / 11 : -dt / 18)));
+    e.style.setProperty('--p', p); e.classList.toggle('is-off', !on);
+    if (p >= 100) { e.classList.add('is-done'); $('m').textContent = 'Hello, Anna'; slips = 0; who = 'anna'; hf.announce('Signed in as Anna Keller'); setTimeout(() => at === 'eyes' && show('home'), 620); return; }
+    raf = requestAnimationFrame(scan);
+  }
+  let look = false, held = false;
+  addEventListener('pointermove', (e) => { const g = $('gaze'), r = root.getBoundingClientRect(); g.style.left = e.clientX - r.left + 'px'; g.style.top = e.clientY - r.top + 'px'; g.classList.add('is-on'); look = !!e.target.closest?.('[data-look]'); });
+  document.addEventListener('pointerleave', () => { look = false; $('gaze').classList.remove('is-on'); });
+  addEventListener('pointerdown', (e) => { if (e.target.closest('[data-look]')) look = true; });
+  addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') look = false; });
+  function paint() { const d = $('d'); if (!d) return; d.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-in' : ''}"></i>`).join(''); d.setAttribute('aria-label', `${pin.length} of 4 digits`); const m = $('m'); m.textContent = say || 'Only you can see this window'; m.classList.toggle('is-bad', bad); }
+  function digit(n) {
+    if (at !== 'pin' || pin.length > 3) return; bad = false; say = ''; pin = n === 'del' ? pin.slice(0, -1) : pin + n; paint();
+    if (pin.length === 4) setTimeout(() => { if (pin === PIN) { pin = ''; tries = 5; who = 'anna'; show('home'); hf.announce('Signed in as Anna Keller'); } else { pin = ''; bad = true; tries--; say = tries > 0 ? `That is not your PIN. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Reset your PIN on your phone, or use your eyes.'; if (tries <= 0) tries = 5; paint(); } }, 200);
+  }
+  root.addEventListener('click', (e) => {
+    const n = e.target.closest('[data-n]'); if (n) return digit(n.dataset.n);
+    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
+    pin = ''; say = ''; bad = false;
+    if (go === 'try') { who = 'guest'; show('home'); } else if (go === 'out') { who = 'anna'; show('ask'); } else { if (go === 'eyes') slips = 0; show(go); }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (at === 'pin' && /^\d$/.test(e.key)) digit(e.key); else if (at === 'pin' && e.key === 'Backspace') digit('del');
+    else if (e.key === ' ' && at === 'eyes' && !e.target.closest('button')) { e.preventDefault(); held = true; }
+    else if (e.key === 'Escape' && at !== 'home' && at !== 'ask') show('ask');
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ') held = false; });
+  hf.on('voice', (t) => { if (/guest|not anna/i.test(t)) show('guest'); else if (/pin/i.test(t)) show('pin'); else if (/sign (me )?in/i.test(t)) show('eyes'); });
+  show('ask');
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

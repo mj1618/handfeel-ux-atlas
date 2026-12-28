@@ -4,7 +4,7 @@
 A row of choices when there is room; one dropdown button when there is not.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Longer words, translated products, and panels or cards that change width.
 - Avoid when: The choices always fit (keep the plain control), or people switch all the time on a narrow screen (shorten the words).
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Default: the same control twice, in a wide panel as a row and in a narrow panel as a dropdown. They share one value
+- Default: the same control twice, in a wide panel as a row and in a narrow panel as a dropdown. They share one value. On a phone: a control with two choices as a row, and the one with four as a dropdown
 - narrow: both panels narrow
 - open: the menu under the button, with a tick
 - long-words: the same in German. The width that was enough for English now folds
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-At 390 px four choices like these are always one 44 px button, and the menu comes up from the bottom as a sheet with 48 px lines. Two or three short words can stay a row.
+Go by the width of the words, not by the device. At 390 px two choices like these stay a row, 44 px high. Four become one button, 48 px high, and its menu comes up from the bottom as a sheet with 48 px lines.
 
 ## Accessibility
 
@@ -83,3 +83,11 @@ At 390 px four choices like these are always one 44 px button, and the menu come
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+
+## Tested by agents, not by people
+
+- Feel: The plain control where there is room, an ordinary dropdown where there is not. Nothing is cut in either form.
+- Reached 6 of 10 goals, 0.9 presses on average, ease 4.2 of 7
+- Easy: The change of form keeps the choice, the place and the height; The dropdown opens at the chosen line, and Escape changes nothing; On a phone the choices come up from the bottom, large enough to press
+- Hard: Every switch costs a second press in the narrow form; In the narrow form the other choices cannot be seen without opening it; A panel that is being resized swaps one control for another
+- Verdict: ship

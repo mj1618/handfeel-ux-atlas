@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lw { position: relative; width: 100%; height: 100%; min-height: 248px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .lw button { border: 0; background: none; margin: 0; padding: 0; cursor: pointer; text-align: left; }
+  .lw button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .lw-view { position: absolute; inset: 0; display: grid; grid-template-rows: 52px 1fr; }
+  .lw-view[hidden] { display: none; }
+  .lw-head { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px 0 10px; }
+  .lw-head button { height: 40px; min-width: 60px; padding: 0 8px; font-size: 17px; font-weight: 650; color: var(--accent); display: flex; align-items: center; gap: 3px; border-radius: 20px; }
+  .lw-head svg { width: 14px; height: 14px; }
+  .lw-head span { font-size: 13px; line-height: 40px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lw-head .lw-undo { justify-content: flex-end; }
+  .lw-list { list-style: none; margin: 0; padding: 0 12px 18px 8px; overflow-y: auto; scrollbar-width: none; display: grid; gap: 4px; align-content: start; }
+  .lw-list::-webkit-scrollbar { display: none; }
+  .lw-row { width: 100%; min-height: 56px; padding: 7px 10px !important; border-radius: 14px; background: var(--surface) !important; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 6px; }
+  .lw-row b { font-size: 16px; line-height: 19px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .lw-row small { grid-column: 1; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .lw-row em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 15px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lw-row em svg { width: 18px; height: 18px; display: block; color: var(--good); }
+  .lw-row.is-cur { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lw-row.is-done { background: transparent !important; }
+  .lw-row.is-done b { color: var(--text-muted); font-weight: 500; }
+  .lw-msg { padding: 6px 8px; font-size: 15px; line-height: 20px; }
+  .lw-msg b { display: block; font-size: 17px; line-height: 21px; margin-bottom: 4px; }
+  .lw-big { width: 100%; height: 44px; border-radius: 22px; background: var(--accent) !important; color: var(--on-accent); font-weight: 650; font-size: 17px; text-align: center !important; }
+  .lw-msg .lw-big { margin-top: 12px; }
+  .lw-skel { height: 56px; border-radius: 14px; background: var(--surface-2); }
+  .lw-bar { position: absolute; right: 3px; top: 78px; width: 4px; height: 92px; border-radius: 2px; background: color-mix(in oklab, var(--text) 18%, transparent); }
+  .lw-bar i { position: absolute; left: 0; width: 4px; border-radius: 2px; background: var(--text); }
+  .lw-one { padding: 0 14px 0 16px; overflow-y: auto; scrollbar-width: none; }
+  .lw-one h2 { margin: 2px 0 2px; font-size: 20px; line-height: 23px; font-weight: 700; overflow-wrap: anywhere; }
+  .lw-one .lw-long { font-size: 16px; line-height: 18px; hyphens: auto; }
+  .lw-one p { margin: 0; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .lw-one .lw-note { margin-top: 7px; padding-left: 9px; border-left: 3px solid var(--warn); color: var(--text); font-size: 15px; line-height: 19px; }
+  .lw-page { display: grid; grid-template-rows: 1fr auto; min-height: 0; padding-bottom: 14px; }
+  .lw-foot { padding: 6px 12px 0; }
+  .lw-ok { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px; font-weight: 650; color: var(--good); }
+  .lw-ok svg { width: 20px; height: 20px; }
+  .lw-page.up { animation: lw-up var(--dur-2) var(--ease-out); } .lw-page.down { animation: lw-down var(--dur-2) var(--ease-out); }
+  @keyframes lw-up { from { transform: translateY(60px); opacity: .2; } } @keyframes lw-down { from { transform: translateY(-60px); opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .lw-page { animation: none !important; } }
+</style>
+<main class="lw" id="lw">
+  <section class="lw-view" id="listView" aria-labelledby="dayBtn">
+    <header class="lw-head"><button id="dayBtn"></button><span id="count" role="status"></span></header>
+    <ul class="lw-list" id="list"></ul>
+  </section>
+  <section class="lw-view" id="oneView" hidden>
+    <header class="lw-head"><button id="back"></button><span id="pos"></span></header>
+    <div class="lw-page" id="page"></div>
+  </section>
+  <div class="lw-bar" id="bar" aria-hidden="true"><i></i></div>
+</main>
+<script>
+/* An online shop's orders, the same as in the web type.
+   customer | items | delivery note | delivery day | total | already packed */
+const DAYS = [['Today', 'Mon 28 Dec'], ['Tomorrow', 'Tue 29 Dec'], ['Wednesday', 'Wed 30 Dec'], ['Thursday', 'Thu 31 Dec'], ['Saturday', 'Sat 2 Jan'], ['Monday', 'Mon 4 Jan'], ['Tuesday', 'Tue 5 Jan']];
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00
+Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the front desk before delivery and use the side door on Maple Street|6|12845.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
+});
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id);
+const TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV = (d) => `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let view = 'list', day = 0, cur = 0, shown = false, one = 0, packedAt = 0, failOnce = true, lit = { 2: 1 }, wait = 0, fits = true;
+/* The orders of a day, as they were when the day was opened: a packed one keeps its place until next time. */
+const open = (d) => ORDERS.filter((o) => o.day === d && !o.done);
+let rows = open(0);
+const left = () => rows.filter((o) => !o.done).length;
+
+function paintList(state) {
+  view = state === 'days' ? 'days' : 'list';
+  $('listView').hidden = false; $('oneView').hidden = true;
+  const list = $('list');
+  if (state === 'days') {
+    $('dayBtn').innerHTML = 'Pick a day'; $('count').textContent = '';
+    list.innerHTML = DAYS.map(([w, d], i) => `<li><button class="lw-row" data-day="${i}"><b>${w}</b><small>${d}</small><em>${open(i).length || 'None'}</em></button></li>`).join('');
+    cur = day; mark(); return;
+  }
+  $('dayBtn').innerHTML = (day < 2 ? DAYS[day][0] : DAYS[day][1]) + CHEV('M3 5l4 4 4-4');
+  $('dayBtn').setAttribute('aria-label', `Orders for ${DAYS[day].join(', ')}. Pick another day`);
+  if (state === 'loading') { $('count').textContent = ''; list.innerHTML = '<li class="lw-skel"></li>'.repeat(3); list.setAttribute('aria-busy', 'true'); paintBar(); return; }
+  list.removeAttribute('aria-busy');
+  if (state === 'error') {
+    $('count').textContent = '';
+    list.innerHTML = '<li class="lw-msg"><b>Your phone is out of reach</b>Monday is not on this watch yet.<button class="lw-big" id="retry">Try again</button></li>';
+    $('retry').onclick = () => load(day); hf.announce('Your phone is out of reach'); paintBar(); return;
+  }
+  $('count').textContent = rows.length ? (left() ? `${left()} to pack` : 'All packed') : '';
+  list.innerHTML = rows.length ? rows.map((o, i) => `<li><button class="lw-row${o.done ? ' is-done' : ''}" data-i="${i}"><b>${o.name}</b><small>${o.done ? 'Packed' : items(o.items) + (o.note ? ', has a note' : '')}</small><em>${o.done ? TICK : ''}</em></button></li>`).join('')
+    : `<li class="lw-msg"><b>Nothing to pack</b>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</li>`;
+  mark();
+}
+function mark() {
+  const all = [...$('list').querySelectorAll('.lw-row')];
+  cur = Math.max(0, Math.min(cur, all.length - 1));
+  all.forEach((b, i) => b.classList.toggle('is-cur', shown && i === cur));
+  if (all[cur]) { const l = $('list'), b = all[cur]; l.scrollTo({ top: cur ? b.offsetTop - l.offsetTop - 60 : 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  paintBar();
+}
+function paintBar() {
+  const n = $('bar').firstElementChild, l = $('list');
+  let size, at;
+  if (view === 'one') { size = 1 / rows.length; at = one / rows.length; }
+  else { size = l.clientHeight / l.scrollHeight; at = l.scrollTop / l.scrollHeight; }
+  $('bar').hidden = size > .98;
+  size = Math.max(size, .16); n.style.height = size * 100 + '%'; n.style.top = Math.min(at, 1 - size) * 100 + '%';
+}
+$('list').addEventListener('scroll', paintBar, { passive: true });
+
+function load(d) {
+  day = d; cur = 0; clearTimeout(wait);
+  if (d < 2 || lit[d]) { rows = open(d); paintList(); focusTop(); return; }
+  rows = []; paintList('loading');
+  wait = setTimeout(() => {
+    if (d === 5 && failOnce) { failOnce = false; paintList('error'); return; }
+    lit[d] = true; rows = open(d); paintList(); hf.announce(`${DAYS[d][0]}, ${rows.length} to pack`);
+  }, 900);
+}
+function focusTop() { hf.announce(`${DAYS[day][0]}, ${rows.length ? left() + ' to pack' : 'nothing to pack'}`); }
+
+/* One order. The crown goes to the next one, so nobody has to go back to the list in between. */
+function paintOne(dir) {
+  const o = rows[one]; view = 'one';
+  $('listView').hidden = true; $('oneView').hidden = false;
+  $('back').innerHTML = CHEV('M9 2L4 7l5 5') + (day < 2 ? DAYS[day][0] : DAYS[day][1]);
+  $('back').setAttribute('aria-label', 'Back to the list');
+  $('pos').outerHTML = o.done ? '<button class="lw-undo" id="pos">Undo</button>' : `<span id="pos">${one + 1} of ${rows.length}</span>`;
+  if (o.done) $('pos').onclick = undo;
+  $('page').className = 'lw-page' + (dir ? (dir > 0 ? ' up' : ' down') : ''); void $('page').offsetWidth;
+  $('page').innerHTML = `<div class="lw-one"${o.name.length > 40 ? ' tabindex="0" role="group" aria-label="Order"' : ''}><h2${o.name.length > 40 ? ' class="lw-long"' : ''} lang="en">${o.name}</h2><p>#${o.id}, ${items(o.items)}</p>${o.note ? `<p class="lw-note">${o.note}</p>` : ''}</div>
+    <div class="lw-foot">${o.done ? `<div class="lw-ok">${TICK}Packed</div>` : '<button class="lw-big" id="pack">Mark packed</button>'}</div>`;
+  if (!o.done) $('pack').onclick = pack;
+  const t = $('page').firstElementChild; fits = t.scrollHeight <= t.clientHeight + 1; t.style.touchAction = fits ? 'none' : 'pan-y';
+  paintBar();
+}
+function pack() { const o = rows[one]; o.done = true; packedAt = Date.now(); paintOne(); if (!hf.preview) $('pos').focus({ preventScroll: true, focusVisible: false }); hf.announce(`${o.name} packed. ${left()} left`); }
+function undo() { rows[one].done = false; paintOne(); if (!hf.preview) $('pack').focus({ preventScroll: true, focusVisible: false }); hf.announce('Back on the list'); }
+function openOne(i) { one = cur = i; paintOne(); hf.announce(`${rows[i].name}, ${items(rows[i].items)}. ${rows[i].note}`); if (!hf.preview) $('back').focus({ preventScroll: true, focusVisible: false }); }
+function back() { cur = one; paintList(); if (!hf.preview) $('list').querySelectorAll('.lw-row')[cur]?.focus({ preventScroll: true, focusVisible: shown }); }
+function step(d) {
+  if (view === 'one') {
+    const to = one + d; if (to < 0 || to >= rows.length) return;
+    one = to; paintOne(d); hf.announce(`${rows[one].name}, ${items(rows[one].items)}`); return;
+  }
+  const all = $('list').querySelectorAll('.lw-row'); if (!all.length) return;
+  if (!shown) { shown = true; if (d > 0 && cur === 0 && !document.activeElement.closest?.('.lw-list')) { mark(); return; } }
+  cur += d; mark();
+  if (!hf.preview) all[cur].focus({ preventScroll: true, focusVisible: false });
+}
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('.lw-row'); if (!b) return;
+  if (b.dataset.day) load(+b.dataset.day); else openOne(+b.dataset.i);
+});
+$('list').addEventListener('focusin', (e) => { const b = e.target.closest('.lw-row'); if (b) { cur = +(b.dataset.i ?? b.dataset.day); if (shown) [...$('list').querySelectorAll('.lw-row')].forEach((x) => x.classList.toggle('is-cur', x === b)); } });
+$('dayBtn').onclick = () => { if (view === 'days') { paintList(); return; } paintList('days'); hf.announce('Pick a day'); };
+$('back').onclick = back;
+
+let turn = 0;
+addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn -= Math.sign(turn) * 40; } }, { passive: false });
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
+  else if (e.key === 'Escape' || e.key === 'ArrowLeft') { if (view === 'one') back(); else if (view === 'days') paintList(); }
+  else if (e.key === 'Enter' && document.activeElement === document.body) {
+    if (view === 'one') $('pack')?.click(); else { shown = true; $('list').querySelectorAll('.lw-row')[cur]?.click(); }
+  }
+});
+/* A finger swipe up or down on an order also goes to the next one, unless the text itself scrolls. */
+let from = null;
+$('page').addEventListener('pointerdown', (e) => { from = fits ? { y: e.clientY, x: e.clientX } : null; });
+addEventListener('pointerup', (e) => { if (!from) return; const y = e.clientY - from.y, x = e.clientX - from.x; from = null; if (view !== 'one') return; if (Math.abs(y) > 40 && Math.abs(y) > Math.abs(x)) step(y < 0 ? 1 : -1); else if (x > 60) back(); });
+addEventListener('pointercancel', () => { from = null; });
+$('page').style.touchAction = 'none';
+
+if (hf.preview) { shown = true; cur = 1; }
+paintList();
+if (hf.preview) {
+  const script = [() => step(1), () => step(-1), () => openOne(1), () => step(1), () => pack(), () => { rows[one].done = false; back(); cur = 1; mark(); }];
+  let k = 0; setInterval(() => { if (!hf.paused) script[k++ % script.length](); }, 1700);
+}
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

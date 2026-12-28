@@ -16,7 +16,7 @@
   .count h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
   :is(#count, #title):focus { outline: 0; }
   .count h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-14); margin-left: 2px; }
-  .count .sort { display: none; margin-left: auto; width: 150px; }
+  .count .sort { display: none; margin-left: auto; width: 150px; } #note:empty { display: none; }
   .results { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
   .bar { height: 2px; margin-bottom: -10px; } .bar > .ui-progress { height: 2px; }
   .ui-tablewrap[aria-busy="true"] tbody :is(th, td, span) { color: var(--text-muted); font-weight: var(--fw-regular); }
@@ -52,7 +52,7 @@
   .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); flex: none; } .ends .ui-label { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .ends .ui-field { gap: 4px; }
   .ends .ui-control { gap: 4px; }
   @media (max-width: 640px) {
-    .count .sort { display: block; width: 156px; }
+    .count { column-gap: 8px; } .count h2 span { font-size: var(--fs-13); margin-left: 0; } .count .sort { display: block; width: 156px; }
     .pop[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
     .pop:popover-open { max-height: 80dvh; animation: ui-sheet var(--dur-3) var(--ease-out); } .pop[popover]::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); }
     .pop__head { display: flex; } .pop .ui-option { min-height: 48px; padding-inline: 12px; } .pop__foot { padding: 8px 12px; } .find { height: 48px; padding-inline: 16px; } .find > input { font-size: 16px; } .ends { padding-inline: 16px; }
@@ -64,8 +64,8 @@
   @media (max-width: 640px) { .ui-chip > button:last-child { width: 44px; padding: 0; justify-content: center; } .ui-chip > button::before { content: ""; position: absolute; inset: -3px 0; } }
 
   /* this option */
-  .tools { display: flex; align-items: center; gap: 8px; } #said { min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #sheet > .ui-dialog__body { gap: 0; padding-top: 4px; } .block { padding: 16px 0; border-bottom: 1px solid var(--line); min-width: 0; } .block:last-child { border-bottom: 0; } .block > h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .block > h3 > span { margin-left: auto; font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } #said { min-width: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; } @media (max-width: 640px) { #said { order: 1; flex: 1 0 100%; } }
+  #sheet > .ui-dialog__body { gap: 0; padding-top: 4px; } .block { padding: 16px 0; border-bottom: 1px solid var(--line); min-width: 0; } .block:last-child { border-bottom: 0; } .block h3 { margin: 0 0 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .block__head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--text-muted); } .block__head > h3 { flex: 1; margin: 0; color: var(--text); } .block__head > .ui-control { width: 84px; gap: 2px; padding-inline: 8px; } .block__head .ui-input { font-variant-numeric: tabular-nums; text-align: right; } #sheet > .ui-dialog__head { align-items: center; }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; } .picks .ui-btn { font-weight: var(--fw-regular); } .picks .ui-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); }
   .go { display: flex; align-items: center; gap: 12px; width: calc(100% + 16px); min-height: 52px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .go:hover { background: var(--wash-1); } .go b { font-weight: var(--fw-strong); flex: none; } .go .now { flex: 1; min-width: 0; text-align: right; color: var(--text-muted); } .go .ui-icon { color: var(--text-muted); } .block--rows { padding: 4px 0; }
   .hist { display: flex; align-items: flex-end; gap: 2px; height: 48px; margin: 0 9px; } .hist > i { flex: 1; min-height: 1px; border-radius: 2px 2px 0 0; background: var(--wash-3); } .hist > i.is-in { background: color-mix(in oklab, var(--accent) 55%, var(--surface)); } .hist + .ui-range2 { margin-top: -12px; }
@@ -127,13 +127,13 @@
     status: { name: 'Status', kind: 'list', values: ['Lead', 'Trial', 'Customer', 'Lost'] },
     city: { name: 'City', kind: 'list', values: [...CITIES].sort(), many: 'cities' },
     value: { name: 'Yearly value', kind: 'number', show: pounds, sign: '£', bands: [[null, 1000], [1000, 5000], [5000, 20000], [20000, null]] },
-    employees: { name: 'Employees', kind: 'number', show: whole, bands: [[null, 10], [11, 50], [51, 250], [251, null]] },
+    employees: { name: 'Employees', kind: 'number', show: whole, words: ['or more', 'or fewer'], bands: [[null, 10], [11, 50], [51, 250], [251, null]] },
     founded: { name: 'Founded', kind: 'number', show: (n) => `${n}`, words: ['or later', 'or earlier'], bands: [[null, 1979], [1980, 1999], [2000, 2014], [2015, null]] },
     call: { name: 'Next call', kind: 'date' },
     plan: { name: 'Plan', kind: 'list', values: ['Free', 'Basic', 'Team', 'Business', 'Enterprise'] },
     source: { name: 'Source', kind: 'list', values: ['Website', 'Referral', 'Event', 'Advert', 'Partner'] },
     payment: { name: 'Payment', kind: 'list', values: ['Card', 'Direct debit', 'Invoice', 'None'] },
-    seats: { name: 'Seats', kind: 'number', show: whole, bands: [[null, 5], [6, 20], [21, 100], [101, null]] },
+    seats: { name: 'Seats', kind: 'number', show: whole, words: ['or more', 'or fewer'], bands: [[null, 5], [6, 20], [21, 100], [101, null]] },
     contract: { name: 'Contract', kind: 'list', values: ['Signed', 'Sent', 'Missing'] },
     owner: { name: 'Owner', kind: 'list', values: ['Anna', 'Ben', 'Chloe', 'Daniel'] },
     q: { name: 'Name', kind: 'text' },
@@ -161,8 +161,9 @@
   function facet(f, list = F) { const n = {}, rest = any ? [] : live(list).filter((c) => c.f !== f); for (const b of COMPANIES) if (pass(b, rest)) n[b[f]] = (n[b[f]] ?? 0) + 1; return n; }
   const rangeText = (f, [a, b]) => { const { show, unit = '', words = ['or more', 'or less'] } = FIELDS[f]; return a != null && b != null ? (a === b ? show(a) + unit : `${show(a)} to ${show(b)}${unit}`) : a != null ? `${show(a)}${unit} ${words[0]}` : `${show(b)}${unit} ${words[1]}`; };
   function dateText(v) { if (v in DATES) return DATES[v][0]; const [a, b] = dateSpan(v).map((x) => x && D.text(D.fromIso(x))); return a && b ? (a === b ? a : `${a} to ${b}`) : a ? `from ${a}` : `until ${b}`; }
-  /** The choice in words: "Retail", "Retail, Legal", "Retail +2", "11 to 50". */
-  function valueText(c, max = 2) { if (blank(c)) return 'any'; const k = FIELDS[c.f].kind; return k === 'list' ? (c.v.length <= max ? c.v.join(', ') : `${c.v[0]} +${c.v.length - 1}`) : k === 'number' ? rangeText(c.f, c.v) : k === 'date' ? dateText(c.v) : `“${c.v}”`; }
+  /** The choice in words: "Retail", "Retail, Legal", "Retail +2", "11 to 50". All values but one: "not Lost". */
+  const butOne = (c) => { const left = c.op === 'is' && FIELDS[c.f].kind === 'list' ? FIELDS[c.f].values.filter((v) => !c.v.includes(v)) : []; return left.length === 1 && c.v.length > 2 ? left[0] : ''; };
+  function valueText(c, max = 2) { if (blank(c)) return 'any'; const k = FIELDS[c.f].kind; return k === 'list' ? (c.v.length <= max ? c.v.join(', ') : butOne(c) ? `not ${butOne(c)}` : `${c.v[0]} +${c.v.length - 1}`) : k === 'number' ? rangeText(c.f, c.v) : k === 'date' ? dateText(c.v) : `“${c.v}”`; }
   const opText = (c) => (c.op === 'near' ? 'within 40 km of ' : c.op === 'not' ? 'not ' : '');
   const whatText = (c, max) => `${FIELDS[c.f].name}: ${opText(c)}${valueText(c, max)}`;
   const many = (n) => `${n ? whole(n) : 'No'} ${n === 1 ? 'company' : 'companies'}`;
@@ -235,7 +236,7 @@
   /** Bands you press, and two boxes for anything else. */
   function range(host, f, { read = () => get(f)?.v ?? [null, null], write = (v) => put(f, v, undefined, true), from = () => F } = {}) {
     const field = FIELDS[f], base = live(from()).filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || base.every((c) => test(b, c))), num = (v) => (v == null ? '' : v);
-    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="${field.name}" tabindex="0"${phone() ? '' : ' autofocus'}>${field.bands.map((b, i) => `<div class="ui-option${pool.some((x) => within(x[f], b)) ? '' : ' is-zero'}" role="option" data-i="${i}"><span class="ui-option__text">${rangeText(f, b)}</span><span class="ui-option__end ui-num">${whole(pool.filter((x) => within(x[f], b)).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" value="${num(read()[i])}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>`;
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="${field.name}" tabindex="0" autofocus>${field.bands.map((b, i) => `<div class="ui-option${pool.some((x) => within(x[f], b)) ? '' : ' is-zero'}" role="option" data-i="${i}"><span class="ui-option__text">${rangeText(f, b)}</span><span class="ui-option__end ui-num">${whole(pool.filter((x) => within(x[f], b)).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" value="${num(read()[i])}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>`;
     const box = $('.vals', host), ins = $$('input', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', JSON.stringify(field.bands[o.dataset.i]) === JSON.stringify(read())));
     const value = (i) => { const t = i.value.replace(/[^\d.]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
     arrows(box, box, (o) => { const b = field.bands[o.dataset.i], off = o.getAttribute('aria-selected') === 'true', v = off ? [null, null] : [...b]; write(v); ins.forEach((x, i) => { x.value = num(v[i]); }); paint(); });
@@ -244,7 +245,7 @@
   }
   function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true) } = {}) {
     const rest = live().filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || rest.every((c) => test(b, c))), own = read() && !(read() in DATES) ? read().split('..') : ['', ''];
-    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0"${phone() ? '' : ' autofocus'}>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0" autofocus>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
     const box = $('.vals', host), ds = $$('[data-ui-date]', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', o.dataset.k === read()));
     arrows(box, box, (o) => { write(o.getAttribute('aria-selected') === 'true' ? '' : o.dataset.k); ds.forEach((d) => d.uiSet?.('')); paint(); });
     ds.forEach((d) => d.addEventListener('ui:change', () => { let v = ds.map((x) => x.uiValue ?? ''); if (v[0] && v[1] && v[0] > v[1]) { v = [v[1], v[0]]; ds.forEach((x, i) => x.uiSet(v[i])); } write(v.join('') ? v.join('..') : ''); paint(); }));
@@ -283,8 +284,10 @@
   const read = (f, empty) => () => get(f, draft)?.v ?? empty, write = (f) => (v) => { const c = get(f, draft); if (c) c.v = v; else draft.push({ f, op: 'is', v }); draft = live(draft); tally(); };
   const STEPS = { value: [0, 500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000, null], employees: [0, 5, 10, 20, 30, 50, 75, 100, 150, 250, 350, 500, null] };
   const bins = Object.fromEntries(['value', 'employees'].map((f) => [f, STEPS[f].slice(0, -1).map((a, i) => COMPANIES.filter((b) => b[f] >= a && b[f] < (STEPS[f][i + 1] ?? Infinity)).length)]));
-  const slider = (f) => { const s = STEPS[f], top = Math.max(...bins[f]), v = read(f, [null, null])(), at = [v[0] == null ? 0 : s.findLastIndex((x) => x != null && x <= v[0]), v[1] == null ? s.length - 1 : s.findIndex((x) => x == null || x >= v[1])];
-    return `<section class="block" data-s="${f}"><h3>${FIELDS[f].name}<span></span></h3><div class="hist" aria-hidden="true">${bins[f].map((n) => `<i style="height:${Math.round((n / top) * 100)}%"></i>`).join('')}</div><div class="ui-range2" data-ui-range2><input type="range" class="ui-range" min="0" max="${s.length - 1}" value="${at[0]}" aria-label="${FIELDS[f].name}, least"><input type="range" class="ui-range" min="0" max="${s.length - 1}" value="${at[1]}" aria-label="${FIELDS[f].name}, most"></div></section>`; };
+  const place = (s, v) => { const a = v[0] == null ? 0 : s.findLastIndex((x) => x != null && x <= v[0]), b = v[1] == null ? s.length - 1 : s.findIndex((x) => x == null || x >= v[1]); return [Math.min(a, s.length - 2), Math.max(b, Math.min(a, s.length - 2) + 1)]; };
+  const fill = (el, at, s) => { const two = $('.ui-range2', el); two.style.setProperty('--a', `${(at[0] / (s.length - 1)) * 100}%`); two.style.setProperty('--b', `${(at[1] / (s.length - 1)) * 100}%`); };
+  const slider = (f) => { const s = STEPS[f], top = Math.max(...bins[f]), v = read(f, [null, null])(), at = place(s, v);
+    return `<section class="block" data-s="${f}"><div class="block__head"><h3>${FIELDS[f].name}</h3>${['from', 'to'].map((w, i) => `${i ? '<span>to</span>' : ''}<span class="ui-control ui-control--sm">${FIELDS[f].sign ? `<span class="ui-control__affix">${FIELDS[f].sign}</span>` : ''}<input class="ui-input" inputmode="numeric" autocomplete="off" data-end="${i}" placeholder="${i ? 'Max' : 'Min'}" aria-label="${FIELDS[f].name} ${w}" value="${v[i] ?? ''}"></span>`).join('')}</div><div class="hist" aria-hidden="true">${bins[f].map((n) => `<i style="height:${Math.round((n / top) * 100)}%"></i>`).join('')}</div><div class="ui-range2" data-ui-range2><input type="range" class="ui-range" min="0" max="${s.length - 1}" value="${at[0]}" aria-label="${FIELDS[f].name}, least"><input type="range" class="ui-range" min="0" max="${s.length - 1}" value="${at[1]}" aria-label="${FIELDS[f].name}, most"></div></section>`; };
   const goRow = (f) => { const c = get(f, draft); return `<button class="go" data-go="${f}"><b>${FIELDS[f].name}</b><span class="now ui-truncate">${blank(c) ? 'Any' : valueText(c)}</span>${icon('chevron-right', 'sm')}</button>`; };
   function levelOne(focus) {
     level = null; $('#back').hidden = true; $('#title').textContent = 'Filters';
@@ -293,16 +296,21 @@
   }
   function levelTwo(f) { level = f; $('#back').hidden = false; $('#title').textContent = FIELDS[f].name; inside.innerHTML = '<div id="level2"></div>'; editor($('#level2'), f, { read: read(f, FIELDS[f].kind === 'list' ? [] : FIELDS[f].kind === 'number' ? [null, null] : ''), write: write(f), from: () => draft }); if (phone()) $('#title').focus({ focusVisible: false }); else $('[autofocus]', inside)?.focus({ focusVisible: false }); tally(); }
   function paintSlider(f) {
-    const s = STEPS[f], el = $(`[data-s="${f}"]`), [a, b] = $$('input', el).map((i) => +i.value), v = [a === 0 ? null : s[a], s[b]]; $('h3 span', el).textContent = blank({ f, v }) ? 'Any' : rangeText(f, v);
-    $$('.hist i', el).forEach((i, k) => i.classList.toggle('is-in', k >= a && k < b)); $$('input', el).forEach((i, k) => i.setAttribute('aria-valuetext', (k ? s[b] : a) ? `${FIELDS[f].show(k ? s[b] : s[a])}${FIELDS[f].unit ?? ''}` : `no ${k ? 'most' : 'least'}`)); return v;
+    const s = STEPS[f], el = $(`[data-s="${f}"]`), [a, b] = $$('[type="range"]', el).map((i) => +i.value), v = [a === 0 ? null : s[a], s[b]];
+    $$('.hist i', el).forEach((i, k) => i.classList.toggle('is-in', k >= a && k < b)); $$('[type="range"]', el).forEach((i, k) => i.setAttribute('aria-valuetext', (k ? s[b] : a) ? `${FIELDS[f].show(k ? s[b] : s[a])}${FIELDS[f].unit ?? ''}` : `no ${k ? 'most' : 'least'}`)); return v;
   }
-  inside.addEventListener('input', (e) => { const el = e.target.closest('[data-s]'); if (!el) return; const [a, b] = $$('input', el); if (+a.value === +b.value) { if (e.target === a) a.value = Math.max(0, b.value - 1); else b.value = +a.value + 1; } write(el.dataset.s)(paintSlider(el.dataset.s)); });
+  inside.addEventListener('input', (e) => { const el = e.target.closest('[data-s]'); if (!el) return; const f = el.dataset.s, [a, b] = $$('[type="range"]', el); if (e.target.dataset.end) return typedEnds(el, f);
+    if (+a.value === +b.value) { if (e.target === a) a.value = Math.max(0, b.value - 1); else b.value = +a.value + 1; } const v = paintSlider(f); $$('[data-end]', el).forEach((i, k) => { i.value = v[k] ?? ''; }); write(f)(v); });
+  /* The handles move in steps. The two boxes take any number, and the handles go to the nearest step around it. */
+  const endOf = (i) => { const t = i.value.replace(/[^\d]/g, ''); return t === '' ? null : +t; };
+  function typedEnds(el, f) { const v = $$('[data-end]', el).map(endOf), s = STEPS[f]; if (v[0] != null && v[1] != null && v[0] > v[1]) return; const at = place(s, v); $$('[type="range"]', el).forEach((i, k) => { i.value = at[k]; }); fill(el, at, s); paintSlider(f); write(f)(v); }
+  inside.addEventListener('change', (e) => { const el = e.target.closest('[data-s]'); if (!el || !e.target.dataset.end) return; const ends = $$('[data-end]', el), v = ends.map(endOf); if (v[0] != null && v[1] != null && v[0] > v[1]) { v.reverse(); ends.forEach((i, k) => { i.value = v[k]; }); typedEnds(el, el.dataset.s); } });
   inside.addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'), g = e.target.closest('[data-go]'); if (p) { const cur = read('status', [])(), v = p.dataset.pick, next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]; p.setAttribute('aria-pressed', next.includes(v)); write('status')(next); } if (g) levelTwo(g.dataset.go); });
   let slow, told;
   /** The button always says what pressing it will show. When counting takes long it says so without a number, and still works. */
   function tally() {
     const n = found(draft).length, paint = () => { $('#go').textContent = n ? `Show ${many(n)}` : 'No companies match'; $('#go').setAttribute('aria-disabled', !n); };
-    $('#reset').disabled = !draft.length; clearTimeout(slow); if (ui.state === 'slow') { $('#go').textContent = 'Show boats'; $('#go').setAttribute('aria-disabled', false); slow = setTimeout(paint, 1500); } else paint();
+    $('#reset').textContent = level ? 'Clear' : 'Clear all'; $('#reset').disabled = level ? blank(get(level, draft)) : !draft.length; clearTimeout(slow); if (ui.state === 'slow') { $('#go').textContent = 'Show companies'; $('#go').setAttribute('aria-disabled', false); slow = setTimeout(paint, 1500); } else paint();
     const l = live(draft), best = n ? null : l.map((c) => [c, found(l.filter((x) => x !== c)).length]).sort((a, b) => b[1] - a[1])[0]; $('#blame').hidden = !best;
     if (best) { $('#blame p').textContent = best[1] ? `${whatText(best[0], 1)} leaves nothing. Without it: ${many(best[1])}.` : 'Nothing matches, whichever one you take out.'; $('#blame button').textContent = best[1] ? 'Take it out' : 'Clear all'; $('#blame button').onclick = () => { draft = best[1] ? draft.filter((c) => c !== best[0]) : []; levelOne(); $('#title').focus({ focusVisible: false }); }; }
     clearTimeout(told); if (sheet.open) told = setTimeout(() => ui.say(n ? many(n) : 'No companies match'), 600);
@@ -310,10 +318,10 @@
   const openSheet = (by) => { draft = copy(live()); levelOne(); ui.open(sheet, by); inside.scrollTop = 0; $('#title').focus({ focusVisible: false }); };
   $('#open').onclick = (e) => openSheet(e.currentTarget); $('#back').onclick = () => levelOne(level);
   $('#go').onclick = () => { if ($('#go').getAttribute('aria-disabled') === 'true') return; F = copy(live(draft)); apply(); sheet.close('show'); $('#count').focus({ focusVisible: false }); scrollTo(0, 0); };
-  $('#reset').onclick = () => { draft = []; levelOne(); $('#title').focus({ focusVisible: false }); };
+  $('#reset').onclick = () => { if (level) { draft = draft.filter((c) => c.f !== level); return levelTwo(level); } draft = []; levelOne(); $('#title').focus({ focusVisible: false }); };
   sheet.addEventListener('close', () => { if (sheet.returnValue === 'show' || same()) return; const kept = copy(live(draft)); ui.toast('Closed. The list has not changed.', { kind: 'info', action: 'Use the changes', onAction: () => { F = kept; apply(); $('#count').focus({ focusVisible: false }); } }); });
   sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape' && level) { e.preventDefault(); levelOne(level); } });
-  onApply = () => { const l = live(); $('#open span').textContent = l.length ? `Filters: ${l.length}` : 'Filters'; $('#said').textContent = l.map((c) => opText(c) + valueText(c, 1)).join(', '); $('#said').hidden = $('#clear').hidden = !l.length; };
+  onApply = () => { const l = live(); $('#open span').textContent = l.length ? `Filters: ${l.length}` : 'Filters'; $('#said').textContent = l.map((c) => opText(c) + valueText(c, 4)).join(' · '); $('#said').hidden = $('#clear').hidden = !l.length; };
   $('#clear').onclick = () => { clearAll(); $('#open').focus({ focusVisible: false }); };
   begin({ open: 'status=Customer&employees=10..100', closed: 'status=Customer&employees=10..100', 'none-left': 'status=Trial&employees=500..&value=..1000', slow: 'status=Customer' });
   if (ui.state !== 'closed') addEventListener('load', () => { if (ui.state === 'none-left') { const d = copy(F); F = d.slice(0, 1); apply({ quiet: true }); openSheet($('#open')); draft = d; levelOne(); } else openSheet($('#open')); });

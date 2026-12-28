@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on e-paper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .le { position: relative; width: 100%; height: 100%; min-height: 800px; background: var(--surface); color: var(--text); display: grid; grid-template: 88px 1fr 84px / 1fr 76px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .le button { border: 0; margin: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
+  .le button:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .le-head { padding: 22px 16px 0 32px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--text); }
+  .le-head h1 { margin: 0; font: 700 32px/40px var(--font-display); } .le-head span { font-size: 18px; }
+  .le-list { list-style: none; margin: 0; padding: 0 0 0 20px; }
+  .le-row { position: relative; height: 88px; display: grid; grid-template-columns: 68px 1fr auto; align-items: center; border-bottom: 1px solid var(--text); padding-right: 16px; }
+  .le-row:last-child { border-bottom: 0; }
+  .le-box { width: 64px; height: 76px; display: grid; place-items: center; touch-action: none; }
+  .le-box i { width: 34px; height: 34px; border: 2.5px solid var(--text); border-radius: 3px; }
+  .le-ink { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .le-row p { margin: 0; font-size: 17px; line-height: 21px; }
+  .le-row b { font: 650 22px/27px var(--font-ui); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; } .le-row b.long { font-size: 17px; line-height: 20px; } .le-row b.long + p { font-size: 15px; line-height: 18px; }
+   .le-row em { font-style: normal; font-size: 16px; padding-left: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+  .le-tabs { grid-column: 2; grid-row: 1 / span 3; border-left: 3px solid var(--text); display: grid; grid-template-rows: repeat(7, 1fr); }
+  .le-tabs button { width: 100%; text-align: center; font-size: 18px; line-height: 22px; font-weight: 600; border-bottom: 1px solid var(--text); } .le-tabs button:last-child { border: 0; }
+  .le-tabs small { display: block; font-size: 15px; font-weight: 400; }
+  .le-tabs [aria-current=true] { background: var(--text); color: var(--surface); } .le-tabs [aria-current=true]:focus-visible { outline-color: var(--surface); }
+  .le-foot { grid-column: 1; display: grid; grid-template-columns: 116px 1fr 116px; align-items: center; border-top: 3px solid var(--text); text-align: center; font-size: 16px; line-height: 21px; }
+  .le-foot button { height: 100%; display: grid; place-items: center; } .le-foot svg { width: 40px; height: 40px; } .le-foot button[aria-disabled=true] svg { visibility: hidden; }
+  .le-foot b { display: block; font-size: 18px; }
+  .le-msg { padding: 44px 24px 0 12px; font-size: 20px; line-height: 29px; } .le-msg b { display: block; font: 700 28px/36px var(--font-display); margin-bottom: 6px; }
+  .le-msg button { display: block; margin-top: 24px; height: 60px; padding: 0 28px; border: 3px solid var(--text); border-radius: 6px; font-weight: 650; }
+  /* What a full refresh of the panel looks like */
+  .le-flash { position: absolute; inset: 0; z-index: 9; background: var(--text); } .le-flash[hidden] { display: none; }
+</style>
+<main class="le" id="le">
+  <header class="le-head"><h1 id="title"></h1><span id="count" role="status"></span></header>
+  <ul class="le-list" id="list"></ul>
+  <nav class="le-tabs" id="tabs" aria-label="Days"></nav>
+  <footer class="le-foot"><button id="prev" aria-label="Page before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 4l-8 8 8 8"/></svg></button><div><b id="where"></b><span id="as"></span></div><button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 4l8 8-8 8"/></svg></button></footer>
+  <div class="le-flash" id="flash" hidden></div>
+</main>
+<script>
+/* An online shop's orders, the same as in the web type.
+   customer | items | delivery note | delivery day | total | already packed */
+const DAYS = [['Today', 'Mon 28 Dec'], ['Tomorrow', 'Tue 29 Dec'], ['Wednesday', 'Wed 30 Dec'], ['Thursday', 'Thu 31 Dec'], ['Saturday', 'Sat 2 Jan'], ['Monday', 'Mon 4 Jan'], ['Tuesday', 'Tue 5 Jan']];
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00
+Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the front desk before delivery and use the side door on Maple Street|6|12845.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
+});
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id), N = 7;
+const TICK = 'M22 44l11 13 21-31';
+let day = 0, page = 0, turns = 0, have = { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 6: 1 }, failOnce = true, state = '';
+/* A page never changes by itself: what is on it stays on it, ticked or not. */
+const all = (d) => ORDERS.filter((o) => o.day === d && !o.gone);
+ORDERS.forEach((o) => { o.gone = o.done; });
+const pages = (d) => Math.max(1, Math.ceil((d === 5 && !have[5] ? 0 : all(d).length) / N));
+const left = (d) => all(d).filter((o) => !o.done).length;
+function paint() {
+  const here = all(day).slice(page * N, page * N + N);
+  $('title').textContent = DAYS[day][0]; $('count').textContent = `${DAYS[day][1].replace(/^\w+ /, '')}${state || !have[day] || !all(day).length ? '' : left(day) ? `, ${left(day)} to pack` : ', all packed'}`;
+  $('tabs').innerHTML = DAYS.map(([w, d], i) => `<button data-d="${i}" aria-current="${i === day}" aria-label="${w}, ${left(i)} to pack">${d.slice(0, 3)}<small>${d.slice(4, 6).trim()}</small></button>`).join('');
+  $('where').textContent = `Page ${page + 1} of ${pages(day)}`; $('as').textContent = have[day] ? 'Copied at 8:40 am' : 'Not copied yet';
+  $('prev').setAttribute('aria-disabled', !day && !page); $('next').setAttribute('aria-disabled', day === 6 && page === pages(6) - 1);
+  $('list').innerHTML = !have[day] ? `<li class="le-msg">${state === 'wait' ? '<b>Copying Monday…</b>You can keep reading other pages.' : state === 'error' ? '<b>No Wi-Fi here</b>Monday could not be copied. The other days are still on this device.<button id="get">Try again</button>' : '<b>Monday is not on this device yet</b>It has 10 orders to pack.<button id="get">Copy it now</button>'}</li>`
+    : here.length ? here.map((o) => `<li class="le-row" data-id="${o.id}"><button class="le-box" role="checkbox" aria-checked="${o.done}" aria-label="${o.name}, packed"><i></i></button><div><b${o.name.length > 40 ? ' class="long"' : ''}>${o.name}</b>${o.note ? `<p>${o.note}</p>` : ''}</div><em>${items(o.items)}<br>#${o.id}</em><svg class="le-ink" aria-hidden="true"><path d="${o.done ? o.ink || TICK : ''}"/></svg></li>`).join('')
+    : '<li class="le-msg"><b>Nothing to pack</b>We are closed on Wednesday.</li>';
+  if ($('get')) $('get').onclick = copy;
+}
+/* Whole pages, no sliding. Every sixth turn the panel is cleaned with one dark flash. */
+function show(d, p) {
+  day = d; page = p; paint(); hf.announce(`${DAYS[d][0]}, page ${p + 1} of ${pages(d)}`);
+  if (++turns % 6 === 0 && !hf.reducedMotion) { $('flash').hidden = false; setTimeout(() => { $('flash').hidden = true; }, 130); }
+}
+function turn(s) {
+  if (page + s >= 0 && page + s < pages(day)) return show(day, page + s);
+  if (day + s >= 0 && day + s <= 6) show(day + s, s > 0 ? 0 : pages(day + s) - 1);
+}
+function copy() {
+  state = 'wait'; paint();
+  setTimeout(() => { state = failOnce ? 'error' : ''; if (!failOnce) have[5] = 1; failOnce = false; if (day === 5) paint(); hf.announce(state ? 'No Wi-Fi here' : 'Monday is copied'); if (day === 5 && !hf.preview) ($('get') || $('list').querySelector('button'))?.focus({ preventScroll: true }); }, 1200);
+}
+function tick(o, ink) {
+  o.done = !o.done; o.ink = ink; const li = $('list').querySelector(`[data-id="${o.id}"]`); if (!li) return;
+  li.querySelector('path').setAttribute('d', o.done ? ink || TICK : ''); li.querySelector('button').setAttribute('aria-checked', o.done);
+  $('count').textContent = `${DAYS[day][1].replace(/^\w+ /, '')}, ${left(day) ? left(day) + ' to pack' : 'all packed'}`; hf.announce(`${o.name} ${o.done ? 'packed' : 'not packed'}`);
+}
+/* The pen leaves its own mark. A finger tap prints a tick. */
+let pen = null, swipe = null, skip = 0;
+$('list').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.le-box'); swipe = b ? null : { x: e.clientX, y: e.clientY }; if (!b) return;
+  const li = b.parentElement, r = li.getBoundingClientRect(), o = ORDERS.find((x) => x.id === +li.dataset.id); b.setPointerCapture(e.pointerId);
+  pen = { o, r, path: li.querySelector('path'), pts: [[e.clientX - r.left, e.clientY - r.top]], len: 0 };
+});
+addEventListener('pointermove', (e) => {
+  if (!pen) return; const p = [Math.max(-12, Math.min(110, e.clientX - pen.r.left)), Math.max(-14, Math.min(100, e.clientY - pen.r.top))], q = pen.pts.at(-1); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 2) return;
+  pen.len += d; pen.pts.push(p.map((v) => Math.round(v * 10) / 10)); if (!pen.o.done) pen.path.setAttribute('d', 'M' + pen.pts.map((x) => x.join(' ')).join('L'));
+});
+addEventListener('pointerup', (e) => {
+  if (pen) { const p = pen; pen = null; if (p.len > 14 && !p.o.done) { skip = Date.now(); tick(p.o, 'M' + p.pts.map((x) => x.join(' ')).join('L')); } return; }
+  if (swipe) { const x = e.clientX - swipe.x; swipe = null; if (Math.abs(x) > 60) turn(x < 0 ? 1 : -1); }
+});
+addEventListener('pointercancel', () => { if (pen && !pen.o.done) pen.path.setAttribute('d', ''); pen = swipe = null; });
+$('list').style.touchAction = 'none';
+$('list').addEventListener('click', (e) => { const b = e.target.closest('.le-box'); if (!b || Date.now() - skip < 80) return; tick(ORDERS.find((x) => x.id === +b.parentElement.dataset.id)); });
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { show(+b.dataset.d, 0); $('tabs').children[day].focus({ preventScroll: true, focusVisible: false }); } };
+$('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turn(1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); const b = [...$('list').querySelectorAll('button')], i = b.indexOf(document.activeElement), s = e.key === 'ArrowDown' ? 1 : -1, to = i < 0 ? (s > 0 ? 0 : b.length - 1) : i + s;
+    if (b[to]) b[to].focus(); else { turn(s); const n = $('list').querySelectorAll('button'); n[s > 0 ? 0 : n.length - 1]?.focus(); }
+  } else if (e.key === 'Enter' && document.activeElement?.matches?.('.le-box')) { e.preventDefault(); document.activeElement.click(); }
+});
+if (hf.preview) { day = 1; ORDERS[9].done = ORDERS[10].done = true; ORDERS[10].ink = 'M19 40l12 19 27-36'; }
+paint();
+if (hf.preview) { const s = [() => tick(ORDERS[11]), () => turn(1), () => turn(-1), () => tick(ORDERS[11])]; let k = 0; setInterval(() => { if (!hf.paused) s[k++ % s.length](); }, 2400); }
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

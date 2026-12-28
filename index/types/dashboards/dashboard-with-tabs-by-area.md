@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title at the left, period at the right on the same line: it belongs to all tabs
-2. Row of tabs. A tab with something waiting says how much and what: "Money 4 to collect", "Teachers 2 missing"
+2. Row of tabs. A tab with something waiting carries a small orange mark that says how much and what: "Money 4 to collect", "Teachers 2 missing"
 3. In each tab the same order: three figures, then a chart, then one short list or table that belongs to it
 
 ## Flow
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 
 - Default: the first tab
 - Another tab: its own figures and list, same period
-- One area failed: its tab carries "!", its page says what failed and that the others are fine, with Try again. The other tabs work
+- One area failed: its tab carries a red "!", its page says what failed and that the others are fine, with Try again. The other tabs work
 
 ## Keyboard
 
@@ -48,7 +48,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The period fills its own row, then the tabs. Marks shrink to the number. If the tabs do not fit, the strip scrolls and shows a cut-off name. Chart and list stand under each other.
+The period fills its own row, then the tabs. Marks shrink to the number, and stay orange so that it reads as a warning and not as a total. If the tabs do not fit, the strip scrolls and shows a cut-off name. Chart and list stand under each other.
 
 ## Accessibility
 

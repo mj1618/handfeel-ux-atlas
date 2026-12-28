@@ -4,12 +4,12 @@
 Each button turns on or off by itself, so several can be on together.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to seven things people combine: lines on a chart, weekdays, text styles, columns, quick filters.
 - Avoid when: Only one can be true at a time, the choice waits for Save (use checkboxes), or there are more than about seven (use a menu with ticks).
 - Gains: Any combination in a few clicks; What is on and what is off are both visible; Can double as the legend of a chart
-- Costs: Wider than a segmented control, because each button needs a tick box; Everything can be off, which needs its own message; To see one thing alone, people have to turn the others off
+- Costs: Wider than a segmented control, because each button needs a tick box; Everything can be off, which needs its own message; Swapping one thing for another takes two clicks, and seeing one alone means turning the others off
 - Seen in: Visual Studio Code, Apple Keynote, Bootstrap, Adobe React Aria
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html (add `?state=all`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg)
@@ -83,3 +83,11 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+
+## Tested by agents, not by people
+
+- Feel: The tick boxes say at once that things add up. Good for combining, slower for swapping.
+- Reached 8 of 10 goals, 1 presses on average, ease 5 of 7
+- Easy: Adding a line is one press, and the box has the colour of the line; With everything off there is a clear message, and Show all brings it back; Keyboard: arrows only move, Space or Enter turns one on or off
+- Hard: Swapping one thing for another is two presses, and two more to go back; A double click turns it on and off again, so nothing seems to happen; The scale of the chart jumps when the largest line is turned off
+- Verdict: ship

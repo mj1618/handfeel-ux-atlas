@@ -76,7 +76,7 @@ The same page at full width with the whole list, no scrolling box. In the app a 
 
 - phone: The same list as the first screen, and the back gesture returns to it.
 - tv: Large pictures in a row: choose who is watching.
-- console: Who is playing, before anything else.
+- console: Who is playing, before anything else. See [Sign-in on a game console](https://mj1618.github.io/handfeel-ui-library/components/console/sign-in-on-console/component.json): Pick your picture, press your four buttons, play. Children and guests go straight in. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/sign-in-on-console/)
 - kiosk: Choose the site once, when the device is set up, never by visitors.
 
 ## Also consider

@@ -24,7 +24,7 @@
   .find { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
   .find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); appearance: none; } .find > input::placeholder { color: var(--text-muted); opacity: 1; } .find > input::-webkit-search-cancel-button { display: none; }
   .find output { font-size: var(--fs-13); white-space: nowrap; }
-  .scroll { position: relative; height: 336px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+  .scroll { position: relative; height: min(336px, var(--room, 100dvh) - 46px); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
   .none { margin: 0; padding: 12px 8px; color: var(--text-muted); }
 
   /* A row has one target: a branch opens or closes, an end is chosen */
@@ -129,6 +129,7 @@ function open(quiet) {
   const host = narrow.matches ? sheet : pop; host.append(inside);
   find.value = ''; before = null; search('');
   const is = rowOf(now), path = way(is?.up); all.forEach((n) => { fold(n, path.includes(n)); if (!n.kids.length) el.get(n).setAttribute('aria-selected', n === is); }); // opens on the way to the current choice, nothing else
+  { const b = by.getBoundingClientRect(); pop.style.setProperty('--room', `${Math.max(200, Math.max(innerHeight - b.bottom, b.top) - 14)}px`); } // no taller than the larger side, so it never covers the field
   if (host === sheet) sheet.showModal(); else { pop.style.width = `${by.offsetWidth}px`; ui.show(pop, by); }
   by.setAttribute('aria-expanded', true); const start = is ?? root.kids[0];
   scroll.scrollTop = 0; if (!quiet || host === sheet) focus(start, quiet && { focusVisible: false }); else el.get(start).tabIndex = 0;

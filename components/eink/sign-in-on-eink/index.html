@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on an e-reader</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* No motion, no grey text on grey, no filled colour. The page changes only when there is something new to say. */
+  .sie { position: relative; width: 100%; height: 100%; min-height: 800px; padding: 20px 40px 32px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font-size: 20px; line-height: 28px; user-select: none; -webkit-user-select: none; }
+  .sie button { font: inherit; color: inherit; background: none; border: 2px solid var(--text); border-radius: 10px; min-height: 56px; padding: 0 20px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .sie button.is-main { background: var(--text); color: var(--bg); } .sie button.is-bare { border-color: transparent; text-decoration: underline; text-underline-offset: 5px; padding: 0 4px; }
+  .sie button:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+  .sie h1 { margin: 0; font-family: var(--font-display); font-size: 38px; line-height: 46px; font-weight: 600; } .sie h1:focus { outline: 0; }
+  .sie p { margin: 0; }
+  .sie-bar { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin: 0 -8px 18px; font-size: 17px; } .sie-bar button { min-height: 48px; border-color: transparent; font-size: 17px; padding: 0 8px; }
+  .sie-go { display: grid; grid-template-columns: 236px 1fr; gap: 30px; align-items: center; margin: 26px 0 22px; } .sie-go .sie-qr { width: 236px; height: 236px; padding: 0; overflow: hidden; border-radius: 10px; } .sie-qr svg { display: block; }
+  .sie-code { margin: 30px 0 0; text-align: center; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); padding: 18px 0; } .sie-code b { display: block; font-family: var(--font-mono); font-size: 62px; line-height: 74px; letter-spacing: .06em; font-weight: 600; white-space: nowrap; }
+  .sie-end { display: grid; gap: 14px; margin-top: auto; } .sie-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sie-note { min-height: 28px; margin-top: 16px !important; font-weight: 600; }
+  .sie-field { height: 64px; margin-top: 24px; padding: 0 16px; border: 2px solid var(--text); border-radius: 10px; font-size: 26px; line-height: 60px; white-space: nowrap; overflow: hidden; } .sie-field::after { content: "|"; }
+  .sie-keys { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 0 -18px; } .sie-keys button { min-height: 54px; padding: 0; border-width: 1.500px; font-size: 22px; font-weight: 500; } .sie-keys .is-w { grid-column: span 4; font-size: 17px; font-weight: 600; } .sie-keys .is-d { grid-column: span 2; font-size: 17px; font-weight: 600; } .sie-keys.is-num { grid-template-columns: repeat(3, 1fr); margin: 0; } .sie-keys.is-num button { min-height: 72px; font-size: 28px; } .sie-keys.is-num .is-d { grid-column: auto; }
+  .sie-books { margin: 22px 0 0; padding: 0; list-style: none; } .sie-books li { display: flex; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 2px solid var(--text); } .sie-books i { flex: none; width: 56px; height: 78px; border: 2px solid var(--text); border-radius: 4px; background: repeating-linear-gradient(var(--r), var(--text) 0 2px, var(--bg) 2px var(--g)); } .sie-books b { display: block; font-weight: 600; font-size: 22px; line-height: 28px; } .sie-books span:last-child { margin-left: auto; text-align: right; }
+  .sie-flash { position: absolute; inset: 0; background: var(--text); }
+</style>
+
+<main class="sie" id="sie"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('sie');
+  const QR = `<svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#111" d="M2 2h7v1h-7zM12 2h1v1h-1zM15 2h2v1h-2zM19 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM17 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h2v1h-2zM17 5h2v1h-2zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h3v1h-3zM20 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h3v1h-3zM16 7h3v1h-3zM20 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM19 9h4v1h-4zM2 10h3v1h-3zM6 10h5v1h-5zM14 10h1v1h-1zM19 10h1v1h-1zM21 10h4v1h-4zM28 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM13 11h3v1h-3zM17 11h2v1h-2zM22 11h3v1h-3zM27 11h1v1h-1zM30 11h1v1h-1zM2 12h2v1h-2zM7 12h2v1h-2zM12 12h3v1h-3zM16 12h1v1h-1zM18 12h2v1h-2zM22 12h3v1h-3zM26 12h1v1h-1zM28 12h3v1h-3zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h4v1h-4zM14 13h4v1h-4zM19 13h3v1h-3zM29 13h1v1h-1zM2 14h1v1h-1zM7 14h4v1h-4zM12 14h2v1h-2zM16 14h5v1h-5zM23 14h2v1h-2zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h2v1h-2zM5 15h2v1h-2zM9 15h1v1h-1zM12 15h2v1h-2zM16 15h3v1h-3zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h5v1h-5zM15 16h1v1h-1zM19 16h1v1h-1zM24 16h4v1h-4zM29 16h2v1h-2zM4 17h2v1h-2zM9 17h2v1h-2zM13 17h1v1h-1zM17 17h9v1h-9zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM8 18h5v1h-5zM14 18h1v1h-1zM17 18h3v1h-3zM21 18h2v1h-2zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h2v1h-2zM11 19h5v1h-5zM19 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM8 20h3v1h-3zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h3v1h-3zM23 20h1v1h-1zM25 20h2v1h-2zM29 20h2v1h-2zM3 21h1v1h-1zM5 21h3v1h-3zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h4v1h-4zM19 21h3v1h-3zM23 21h2v1h-2zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h5v1h-5zM10 22h2v1h-2zM13 22h1v1h-1zM16 22h1v1h-1zM19 22h2v1h-2zM22 22h5v1h-5zM10 23h4v1h-4zM16 23h3v1h-3zM20 23h3v1h-3zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM18 25h3v1h-3zM22 25h1v1h-1zM26 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h5v1h-5zM17 27h3v1h-3zM21 27h1v1h-1zM25 27h2v1h-2zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h5v1h-5zM16 28h1v1h-1zM18 28h3v1h-3zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h3v1h-3zM14 29h6v1h-6zM22 29h1v1h-1zM25 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h2v1h-2zM13 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM21 30h4v1h-4zM26 30h2v1h-2zM29 30h2v1h-2z"/></svg>`, RIGHT = '481902';
+  let at = '', wifi = true, note = '', min = 42, mail = '', code = '', timer = 0, me = false, waiting = false;
+  const b = (go, t, c = '') => `<button type="button" data-go="${go}" class="${c}">${t}</button>`;
+  const PAGES = {
+    code: () => wifi ? `<h1 tabindex="-1">Sign in to your library</h1><div class="sie-go"><button type="button" class="sie-qr" data-go="scan" aria-label="Code to scan with your phone">${QR}</button><p>Scan this with your phone.<br><br>Or open <b>reader.example/go</b> on any phone or computer and enter the letters below.</p></div>
+      <div class="sie-code" style="margin-top:0"><b>BDWP-HQPK</b>Works until 11:12, also with the cover closed</div><p class="sie-note" role="status">${note}</p><div class="sie-end">${b('check', 'I have entered it', 'is-main')}<div class="sie-two">${b('mail', 'Type it on this reader')}${b('guest', 'Read without account')}</div></div>`
+      : `<h1 tabindex="-1">No Wi-Fi</h1><p style="margin-top:14px">Signing in needs a connection. The books on this reader open without one.</p><div class="sie-end">${b('wifi', 'Connect to Home Wi-Fi', 'is-main')}${b('guest', 'Read without account')}</div>`,
+    mail: () => `<h1 tabindex="-1">Your email address</h1><p style="margin-top:8px">No password. We mail you six digits.</p><div class="sie-field" id="sie-f"></div><p class="sie-note" id="sie-n" role="status"></p><div class="sie-end"><div class="sie-keys">${[...'1234567890qwertyuiopasdfghjkl-zxcvbnm._@'].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" class="is-w" data-k="@postbox.example">@postbox.example</button><button type="button" class="is-w" data-k="@keller.example">@keller.example</button><button type="button" class="is-d" data-k="del">Delete</button></div><div class="sie-two">${b('code', 'Back')}${b('send', 'Mail me the digits', 'is-main')}</div></div>`,
+    digits: () => `<h1 tabindex="-1">Six digits from your mail</h1><p style="margin-top:8px">Sent to ${mail}</p><div class="sie-field" id="sie-f" style="font-size:40px;letter-spacing:.2em"></div><p class="sie-note" id="sie-n" role="status"></p><div class="sie-end"><div class="sie-keys is-num">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" class="is-d" data-go="mail">Back</button><button type="button" data-k="0">0</button><button type="button" class="is-d" data-k="del">Delete</button></div></div>`,
+    books: () => `<h1 tabindex="-1">${me ? 'Anna’s library' : 'On this reader'}</h1><p style="margin-top:6px">${me ? '12 books. They arrive while you read.' : '2 books that need no account.'}</p><ul class="sie-books">${(me ? [['The Long Coast', 'M. Andersen', 'Page 142', 45, 7], ['Small Gardens', 'P. Whitlock', 'Ready', 0, 9], ['A Short History of Maps', 'J. Okafor', 'Arriving', 90, 5], ['Simple Suppers', 'R. Lindgren', 'Arriving', 135, 12]] : [['How to use this reader', 'User guide', 'Ready', 0, 12], ['Twelve short stories', 'Free sampler', 'Ready', 45, 6]]).map((r) => `<li><i style="--r:${r[3]}deg;--g:${r[4]}px" aria-hidden="true"></i><span><b>${r[0]}</b>${r[1]}</span><span>${r[2]}</span></li>`).join('')}</ul><div class="sie-end">${me ? b('out', 'Sign out of this reader') : b('code', 'Sign in for all your books', 'is-main')}</div>`,
+  };
+  /* A new page clears the panel once, black then paper, the way these screens do. Small changes redraw only their own spot. */
+  function show(next, flash = true) {
+    at = next;
+    const draw = () => {
+      root.innerHTML = `<header class="sie-bar"><span>Reader</span><span>${b('wifi', wifi ? 'Wi-Fi on' : 'Wi-Fi off')} 10:${min}</span></header>${PAGES[at]()}`;
+      paint(); if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
+    };
+    if (!flash || hf.reducedMotion || hf.preview) return draw();
+    root.insertAdjacentHTML('beforeend', '<div class="sie-flash"></div>'); setTimeout(draw, 110);
+  }
+  function paint(msg = '') { const f = document.getElementById('sie-f'); if (!f) return; f.textContent = at === 'mail' ? mail : code; document.getElementById('sie-n').textContent = msg; }
+  function key(k) {
+    if (at === 'mail') { if (k === 'del') mail = mail.slice(0, -1); else if (k.length > 1) mail = mail.split('@')[0] + k; else if (mail.length < 32) mail += k; paint(); }
+    else if (at === 'digits' && /^\d$|^del$/.test(k)) {
+      code = k === 'del' ? code.slice(0, -1) : (code + k).slice(0, 6); paint();
+      if (code.length === 6) { const ok = code === RIGHT; code = ''; if (ok) enter(); else paint('Those are not the digits. Check the newest mail.'); }
+    }
+  }
+  function enter() { clearTimeout(timer); waiting = false; me = true; note = ''; show('books'); hf.announce('Signed in as Anna Keller. 12 books are arriving.'); }
+  root.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-k]'); if (k) return key(k.dataset.k);
+    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return;
+    if (go === 'scan') { waiting = true; clearTimeout(timer); timer = setTimeout(() => at === 'code' && wifi && enter(), 3000); hf.announce('Your phone has the code'); }
+    else if (go === 'check') { if (waiting) return enter(); min++; note = `Not yet. Checked at 10:${min}.`; const n = root.querySelector('.sie-note'); n.textContent = note; }
+    else if (go === 'wifi') { wifi = !wifi; if (at === 'code') show('code'); else { root.querySelector('.sie-bar button').textContent = wifi ? 'Wi-Fi on' : 'Wi-Fi off'; } }
+    else if (go === 'guest') show('books');
+    else if (go === 'send') { if (!wifi) return paint('No Wi-Fi. Turn it on at the top.'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return paint(mail ? 'This address is not complete.' : 'Type your address first.'); code = ''; show('digits'); }
+    else if (go === 'out') { me = false; note = ''; mail = ''; show('code'); }
+    else show(go);
+  });
+  /* Page keys walk through the buttons, Enter presses. */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), row = all[i]?.closest('.sie-keys'), n = row && !d.x && /Up|Down/.test(e.key) ? (row.classList.contains('is-num') ? 3 : 10) : 1; (i < 0 ? root.querySelector('.is-main') || all[1] : all[Math.min(all.length - 1, Math.max(0, i + d * n))]).focus({ preventScroll: true }); }
+    else if (e.key === 'Escape') { if (at === 'digits') show('mail'); else if (at === 'mail') show('code'); else if (at === 'code') show('books'); }
+    else if (e.key === 'Backspace') key('del'); else if (/^[a-z0-9@._-]$/i.test(e.key)) key(e.key.toLowerCase());
+  });
+  show('code', false);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

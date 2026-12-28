@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lh { position: relative; width: 100%; height: 100%; min-height: 480px; background: var(--bg); color: var(--text); display: grid; grid-template-rows: 80px 1fr 92px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .lh button { border: 0; margin: 0; background: none; cursor: pointer; text-align: left; }
+  .lh button:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+  .lh-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px 0; font-size: 22px; }
+  .lh-top b { font-weight: 650; } .lh-top span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lh-list { list-style: none; margin: 0; padding: 4px 20px; display: grid; grid-template-rows: repeat(3, 98px); gap: 2px; }
+  .lh-row { width: 100%; height: 98px; padding: 0 16px 0 12px !important; border-radius: 22px; display: grid; grid-template-columns: 68px 1fr auto; column-gap: 18px; align-items: center; }
+  .lh-row i { width: 60px; height: 60px; margin-left: 4px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 34px; font-weight: 650; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+  .lh-row > span { min-width: 0; }
+  .lh-row b { display: block; font-size: 32px; line-height: 40px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lh-row b.long { font-size: 24px; line-height: 28px; white-space: normal; }
+  .lh-row small { display: block; font-size: 20px; line-height: 26px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lh-row em { font-style: normal; font-size: 24px; color: var(--text-muted); } .lh-row.is-done em { color: var(--good); }
+  .lh-row.is-done b { color: var(--text-muted); }
+  .lh-row.is-on { background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .lh-row.is-on i { background: var(--accent); color: var(--on-accent); }
+  .lh-one { padding: 6px 36px; } .lh-one h2 { margin: 0 0 10px; font-size: 52px; line-height: 56px; letter-spacing: -.02em; overflow-wrap: anywhere; } .lh-one h2.long { font-size: 34px; line-height: 38px; }
+  .lh-one p { margin: 0 0 8px; font-size: 26px; line-height: 34px; } .lh-one p.dim { color: var(--text-muted); }
+  .lh-acts { display: flex; gap: 14px; margin-top: 18px; }
+  .lh-btn { height: 64px; padding: 0 30px !important; border-radius: 32px; background: var(--surface-2) !important; font-size: 22px; font-weight: 600; }
+  .lh-btn.main { background: var(--accent) !important; color: var(--on-accent); }
+  .lh-skel { height: 82px; margin: 8px 0; border-radius: 22px; background: var(--surface-2); }
+  .lh-talk { display: flex; align-items: center; gap: 18px; padding: 0 20px 14px 32px; min-width: 0; }
+  .lh-said { flex: 1; min-width: 0; font-size: 20px; line-height: 26px; color: var(--text-muted); margin: 0; }
+  .lh-said b { color: var(--text); font-weight: 600; }
+  .lh-hints { flex: 1; display: flex; gap: 10px; min-width: 0; } .lh-hints[hidden], .lh-said[hidden] { display: none; }
+  .lh-hints button { height: 52px; padding: 0 18px; border-radius: 26px; background: var(--surface-2); font-size: 18px; white-space: nowrap; }
+  .lh-mic { flex: none; width: 68px; height: 68px; border-radius: 50%; background: var(--text) !important; color: var(--bg); display: grid; place-items: center; }
+  .lh-mic svg { width: 32px; height: 32px; }
+  .lh.is-listening .lh-mic { background: var(--accent) !important; color: var(--on-accent); box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 28%, transparent); }
+</style>
+<main class="lh" id="lh">
+  <header class="lh-top"><b id="when"></b><span id="count"></span></header>
+  <section id="body" aria-label="Orders to pack"></section>
+  <footer class="lh-talk"><p class="lh-said" id="said" role="status"></p><div class="lh-hints" id="hints" hidden></div>
+    <button class="lh-mic" id="mic" aria-label="Talk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></footer>
+</main>
+<script>
+/* An online shop's orders, the same as in the web type.
+   customer | items | delivery note | delivery day | total | already packed */
+const DAYS = [['Today', 'Mon 28 Dec'], ['Tomorrow', 'Tue 29 Dec'], ['Wednesday', 'Wed 30 Dec'], ['Thursday', 'Thu 31 Dec'], ['Saturday', 'Sat 2 Jan'], ['Monday', 'Mon 4 Jan'], ['Tuesday', 'Tue 5 Jan']];
+const ORDERS = `
+Bennett Dental|2||0|96.40|y
+Harbour Cafe|6||0|412.00|y
+Kingsley Legal|3||0|178.90|y
+Adams Accounting|5|Leave at reception|0|248.50
+Maple Street Physiotherapy|4|Call before delivery, use the side door|0|1284.00
+Parker Architects|7||0|639.20
+Tran Family Pharmacy|1||0|42.00
+Westside Gym|4||0|315.75
+Nolan Interiors|2|Signature needed|0|1890.00
+Archer Plumbing|4||1|204.30
+Carter and Sons|5||1|356.00
+Daniel Osei|1|Leave at the door|1|38.50
+Elm Park Primary School|12|Deliver to the office|1|1046.80
+Farrow Travel|3||1|129.00
+Green Lane Florist|4||1|187.60
+Ivy House Bakery|5|Before 8 am|1|274.10
+Jasmine Patel|2||1|64.00
+Lakeside Veterinary Clinic|3||1|421.90
+Mitchell Motors|1||1|89.00
+Northgate Library|6|Loading dock at the back|1|508.25
+Oakwood Hotel|14||1|2310.00
+Rivera Studio|1||1|55.00
+Valley Child Care|5|Ring the bell|1|236.45
+Atlas Couriers|7||3|468.00
+Blake Morrison|1||3|24.90
+Clearwater Pools|5||3|392.40
+Dunbar Electrical|4||3|266.00
+Emma Lindgren|1|Leave with a neighbour|3|47.80
+Garden Room Cafe|3||3|158.00
+Highfield Medical Centre|9|Signature needed|3|1122.60
+Kirby Printing|4||3|303.20
+Lewis Tailoring|2||3|74.00
+Morgan Property Group|5||3|680.00
+Orchard Early Learning|7|Deliver to the office|3|519.95
+Priya Raman|3||3|112.30
+Redwood Brewing|6||3|742.00
+Summit Outdoor|4||3|398.60
+Taylor Hughes|1||3|31.00
+Windsor Theatre|5|Stage door|3|287.00
+Anchor Marine|3||4|214.70
+Bayside Yoga|1||4|58.00
+Copper Kettle Tea Rooms|4||4|196.20
+Donovan Roofing|5||4|433.00
+Grace Whitfield|2||4|69.90
+Hopkins Hardware|6||4|577.40
+Juniper Skin Clinic|4||4|348.00
+Lantern Books|3||4|143.50
+Meadow Farm Shop|5||4|262.00
+Pinewood Dental|4||4|311.80
+Sofia Alvarez|1||4|27.50
+Young and Partners|5||4|604.00
+Ashford Cleaning|3||5|138.60
+Bridge Street Deli|2||5|92.00
+Fairview Aged Care|9|Loading dock at the back|5|1405.00
+Hudson Freight|4||5|326.90
+Ingram Surveyors|5||5|451.00
+Newton Tutoring|6||5|218.40
+Oliver Grant|1||5|36.00
+Stone Bridge Builders|8||5|987.50
+Union Square Dentists|3|Before 9 am|5|254.00
+Zenith Cycles|4||5|379.00
+Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the front desk before delivery and use the side door on Maple Street|6|12845.00`.trim().split('\n').map((line, i) => {
+  const [name, items, note, day, total, done] = line.split('|');
+  return { id: 1040 + i, name, items: +items, note, day: +day, total: +total, done: !!done };
+});
+const items = (n) => (n === 1 ? '1 item' : `${n} items`);
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+const $ = (id) => document.getElementById(id);
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, first: 1, second: 2, third: 3 };
+let day = 0, rows = ORDERS.filter((o) => o.day === 0 && !o.done), at = 0, one = null, state = '', lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, reading = 0, listenT = 0, wait = 0, lastDone = null, doneAt = 0;
+const page = () => Math.floor(at / 3) * 3;
+const left = () => rows.filter((o) => !o.done).length;
+const dayWord = () => day < 2 ? DAYS[day][0].toLowerCase() : `on ${DAYS[day][0]}`;
+
+function paint() {
+  const p = page();
+  $('when').textContent = `${DAYS[day][0]}, ${DAYS[day][1].replace(/^\w+ /, '')}`;
+  $('count').textContent = state || !rows.length ? '' : one ? `Number ${rows.indexOf(one) + 1} of ${rows.length}` : left() ? `${left()} to pack` : 'All packed';
+  const b = $('body');
+  if (state === 'loading') { b.innerHTML = '<div class="lh-list"><div class="lh-skel"></div><div class="lh-skel"></div><div class="lh-skel"></div></div>'; return; }
+  if (state === 'error') { b.innerHTML = '<div class="lh-one"><h2 class="long">I could not get Monday</h2><p>The shop did not answer. Nothing was changed.</p><div class="lh-acts"><button class="lh-btn main" data-say="try again">Try again</button><button class="lh-btn" data-say="today">Today</button></div></div>'; return; }
+  if (!rows.length) { b.innerHTML = `<div class="lh-one"><h2>Nothing to pack</h2><p>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</p><div class="lh-acts"><button class="lh-btn" data-say="today">Today</button></div></div>`; return; }
+  if (one) {
+    b.innerHTML = `<div class="lh-one"><h2${one.name.length > 40 ? ' class="long"' : ''}>${one.name}</h2><p>${items(one.items)}${one.done ? ', packed' : ''} <span style="color:var(--text-muted)">#${one.id}</span></p>${one.note ? `<p>${one.note}</p>` : ''}<div class="lh-acts">${one.done ? '<button class="lh-btn" data-say="undo">Undo</button>' : '<button class="lh-btn main" data-say="packed">Mark packed</button>'}<button class="lh-btn" data-say="back">Back to the list</button></div></div>`;
+    return;
+  }
+  b.innerHTML = `<ol class="lh-list" start="${p + 1}">${rows.slice(p, p + 3).map((o, i) => `<li><button class="lh-row${o.done ? ' is-done' : ''}${p + i === at ? ' is-on' : ''}" data-i="${p + i}"><i>${p + i + 1}</i><span><b${o.name.length > 34 ? ' class="long"' : ''}>${o.name}</b>${o.note && o.name.length <= 34 ? `<small>${o.note}</small>` : ''}</span><em>${o.done ? 'Packed' : items(o.items)}</em></button></li>`).join('')}</ol>`;
+}
+/* What it says out loud, shown as text as well. */
+function speak(t) { $('said').hidden = false; $('hints').hidden = true; $('said').innerHTML = ''; $('said').append(t); }
+function read() {
+  clearInterval(reading); const p = page(), n = Math.min(3, rows.length - p); let i = 0;
+  const say = () => { at = p + i; paint(); const o = rows[at], more = p + n < rows.length; speak(`${at + 1}. ${o.name}, ${items(o.items)}.${i === n - 1 ? (more ? ' Say “more”, or a number to open.' : ' That is all.') : ''}`); };
+  say(); reading = setInterval(() => { if (hf.paused) return; if (++i >= n) return clearInterval(reading); say(); }, 1900);
+}
+function load(d) {
+  day = d; at = 0; one = null; clearTimeout(wait); clearInterval(reading);
+  const go = () => { state = ''; rows = ORDERS.filter((o) => o.day === d && !o.done); paint(); rows.length ? read() : speak(d === 2 ? 'Nothing on Wednesday. We are closed.' : `Nothing to pack ${dayWord()}.`); };
+  if (lit[d]) return go();
+  state = 'loading'; rows = []; paint(); speak(`Getting ${DAYS[d][0]}`);
+  wait = setTimeout(() => { if (d === 5 && failOnce) { failOnce = false; state = 'error'; paint(); speak('I could not get Monday. Say “try again” or “today”.'); } else { lit[d] = 1; go(); } }, 1000);
+}
+function open(o) { clearInterval(reading); one = o; at = rows.indexOf(o); paint(); speak(`${o.name}. ${items(o.items)}. ${o.note ? o.note + '. ' : ''}${o.done ? 'It is packed.' : 'Say “packed” when it is done.'}`); }
+function hear(text) {
+  stop(); const t = text.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/\b(please|open|show me|show|number|the|go)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const d = DAYS.findIndex((x) => t.includes(x[0].toLowerCase()));
+  if (/try again/.test(t) && state) return load(day);
+  if (d >= 0) return load(d);
+  if (state) return speak('Say “try again” or “today”.');
+  if (/undo|not packed/.test(t)) { const o = one?.done ? one : lastDone; if (!o) return speak('There is nothing to undo.'); o.done = false; lastDone = null; paint(); return speak(`${o.name} is back on the list.`); }
+  if (/^(packed|done|mark packed|.* (is )?packed)$/.test(t)) {
+    const who = t.replace(/ ?(is )?packed| ?mark ?| ?done/g, '').trim(); const o = who ? find(who) : one; if (!o) return speak(who ? `I do not see “${who}” ${dayWord()}.` : 'Which one? Say its number first.');
+    o.done = true; lastDone = o; doneAt = Date.now(); paint(); return speak(`${o.name} is packed. ${left() ? left() + ' left' : 'That was the last one'}. Say “undo” if that is wrong.`);
+  }
+  if (/how many/.test(t)) return speak(`${left()} to pack ${dayWord()}.`);
+  if (/^(more|next)/.test(t)) { if (one) { const n = rows[at + 1]; return n ? open(n) : speak('That was the last one.'); } if (page() + 3 >= rows.length) return speak('That is all. Say “back” for the ones before.'); at = page() + 3; paint(); return read(); }
+  if (/back|before|previous|list/.test(t)) { if (one) { one = null; paint(); return speak('Say a number to open one.'); } if (!page()) return speak('These are the first ones.'); at = page() - 3; paint(); return read(); }
+  if (/read|again|repeat/.test(t)) { return one ? open(one) : read(); }
+  if (/stop|thank/.test(t)) { clearInterval(reading); return speak('Say a number to open one.'); }
+  const o = find(t); if (o) return open(o);
+  speak(`I do not see “${text}” ${dayWord()}. Say a number or a customer.`);
+}
+function find(t) { const w = t.split(' ').find((x) => NUM[x] || /^\d+$/.test(x)); const n = w && (NUM[w] || +w); if (n && t.split(' ').length < 3) return rows[n - 1] || ORDERS.find((o) => o.id === n && o.day === day); return t.length > 1 && rows.find((o) => o.name.toLowerCase().includes(t)); }
+function listen() {
+  clearInterval(reading); $('lh').classList.add('is-listening'); $('mic').setAttribute('aria-pressed', 'true');
+  const h = state ? ['Try again', 'Today'] : one ? [one.done ? 'Undo' : 'Packed', 'Next', 'Back'] : [page() + 3 < rows.length ? 'More' : 'Back', `Number ${page() + 2 <= rows.length ? page() + 2 : page() + 1}`, day ? 'Today' : 'Tomorrow', 'Monday', 'How many?'];
+  $('said').hidden = true; $('hints').hidden = false; $('hints').innerHTML = h.map((x) => `<button data-say="${x}">“${x}”</button>`).join(''); hf.announce('Listening');
+  clearTimeout(listenT); listenT = setTimeout(() => { stop(); speak('Say a number to open one.'); }, 8000);
+}
+function stop() { clearTimeout(listenT); $('lh').classList.remove('is-listening'); $('mic').setAttribute('aria-pressed', 'false'); $('hints').hidden = true; $('said').hidden = false; }
+hf.on('voice', hear);
+$('mic').onclick = () => $('lh').classList.contains('is-listening') ? (stop(), speak('Say a number to open one.')) : listen();
+$('lh').addEventListener('click', (e) => { const b = e.target.closest('[data-say], [data-i]'); if (!b) return; if (/^undo$/i.test(b.dataset.say) && Date.now() - doneAt < 600) return; b.dataset.say ? hear(b.dataset.say) : open(rows[+b.dataset.i]); });
+function step(d) {
+  clearInterval(reading); if (state || !rows.length) return; const to = at + d; if (to < 0 || to >= rows.length) return;
+  at = to; if (one) return open(rows[at]); const o = rows[at]; paint(); speak(`${at + 1}. ${o.name}, ${items(o.items)}.`);
+}
+let turn = 0;
+addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn -= Math.sign(turn) * 40; } }, { passive: false });
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if ($('body').contains(document.activeElement)) document.activeElement.blur(); step(e.key === 'ArrowDown' ? 1 : -1); }
+  else if (e.key === 'Escape') { if ($('lh').classList.contains('is-listening')) $('mic').click(); else if (one) hear('back'); }
+  else if (e.key === 'Enter' && document.activeElement === document.body) { if (one) $('body').querySelector('.lh-btn')?.click(); else if (rows[at]) open(rows[at]); }
+  else if (e.key === 'm') listen();
+});
+/* A swipe up is “more”, a swipe down is “back”. */
+let from = null; $('body').style.touchAction = 'none';
+$('body').addEventListener('pointerdown', (e) => { from = e.clientY; });
+addEventListener('pointerup', (e) => { if (from === null) return; const y = e.clientY - from; from = null; if (Math.abs(y) < 60) return; const eat = (c) => c.stopPropagation(); addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 60); hear(y < 0 ? 'more' : 'back'); });
+addEventListener('pointercancel', () => { from = null; });
+paint();
+if (hf.preview) { read(); const s = ['more', 'number 5', 'packed', 'undo', 'back', 'back']; let k = 0; setInterval(() => { if (!hf.paused) hear(s[k++ % s.length]); }, 6200); }
+else read();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

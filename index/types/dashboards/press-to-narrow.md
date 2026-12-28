@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: The question can change with every press, without a filter form; Shows causes that hide in averages; Always clear how the part differs from the whole
 - Costs: Has no earlier period, so it cannot say if things got better or worse; Shows no work to do; Needs all rows at hand, and a limit for small groups
 - Seen in: Power BI, Metabase
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`, `?state=load-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
 
 ## Anatomy
@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 - Choices in one chart add up (Monday or Tuesday). Choices in different charts all apply (Monday and before 8 am)
 - A chart is never narrowed by its own choice, so its other bars stay there to compare and to press. They turn pale
 - The value without the choices stays visible: a grey bar behind for amounts, a mark for percentages
+- For percentages all four charts share one scale, so a longer bar is always a higher share. Amounts keep a scale for each chart
 - Rows keep their order and place, only the bars move (200 ms). Sorting again would lose the place
 - A percentage from fewer than 8 classes is not shown: the row says "Too few"
 - A row with nothing says "None" and cannot be pressed
@@ -44,6 +45,7 @@ Rebuild it with the product's own components.
 - Narrowed: chips, a mark for all classes, a key under the charts
 - Too few: the figure is given, with "Only 5 classes: too few to judge"
 - Nothing matches (from an old link): says which choices together give nothing and offers to remove each
+- Could not load: one message in place of the charts, says that the filters are kept, with Try again
 
 ## Keyboard
 

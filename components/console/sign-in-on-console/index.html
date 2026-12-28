@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on a game console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sig { position: relative; width: 100%; height: 100%; min-height: 600px; overflow: hidden; background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--accent) 20%, var(--bg)), var(--bg) 70%); color: var(--text); font-size: 18px; line-height: 26px; user-select: none; -webkit-user-select: none; }
+  .sig button { border: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; padding: 0; }
+  .sig h1 { margin: 0; font-size: 38px; line-height: 46px; font-weight: 700; letter-spacing: -.01em; text-align: center; } .sig h1:focus { outline: 0; }
+  .sig p { margin: 0; color: var(--text-muted); text-align: center; }
+  .sig-page { height: calc(100% - 68px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px 32px 0; }
+  .sig-row { display: flex; gap: 18px; margin-top: 34px; }
+  .sig-who { position: relative; width: 152px; text-align: center; } .sig-who:focus { outline: 0; }
+  .sig-pic { display: grid; place-items: center; width: 136px; height: 136px; margin: 0 auto 14px; border-radius: 34px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, var(--surface)), color-mix(in srgb, var(--c) 34%, var(--surface))); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-1); overflow: hidden; }
+  .sig-pic svg { width: 100%; height: 100%; } .sig-who:focus .sig-pic { transform: translateY(-8px) scale(1.08); box-shadow: 0 0 0 5px var(--bg), 0 0 0 10px var(--text); }
+  .sig-who b { display: block; font-weight: 650; font-size: 20px; } .sig-who small { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; line-height: 20px; color: var(--text-muted); } .sig-who small svg { width: 15px; }
+  .sig-legend { position: absolute; left: 0; right: 0; bottom: 0; height: 68px; padding: 0 28px; display: flex; align-items: center; gap: 10px; background: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .sig-legend button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px 0 6px; border-radius: 24px; font-weight: 600; } .sig-legend button:hover { background: var(--surface-2); } .sig-legend span { margin-left: auto; color: var(--text-muted); }
+  .sig-g { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 17px; background: var(--text); color: var(--bg); font-style: normal; font-weight: 700; font-size: 17px; }
+  .sig-slots { display: flex; gap: 18px; margin: 28px 0 8px; } .sig-slots i { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .sig-slots i.is-in::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--text); } .sig-slots i.is-at { box-shadow: inset 0 0 0 4px var(--accent); }
+  .sig-slots.is-bad { animation: sig-no 300ms; } .sig-slots.is-bad i { box-shadow: inset 0 0 0 3px var(--bad); } @keyframes sig-no { 25%, 75% { transform: translateX(-12px); } 50% { transform: translateX(12px); } }
+  .sig-say { min-height: 26px; } .sig-say.is-bad { color: var(--bad); font-weight: 600; }
+  .sig-btns { display: grid; grid-template-columns: repeat(8, 60px); gap: 12px; margin-top: 18px; } .sig-btns button { height: 60px; border-radius: 50%; background: var(--surface-2); font-weight: 700; font-size: 20px; } .sig-btns button.is-hit, .sig-btns button:active { background: var(--accent); color: var(--on-accent); } .sig-btns .is-wide { border-radius: 16px; }
+  .sig-small { width: 84px !important; height: 84px !important; border-radius: 24px !important; }
+  .sig-code { font-family: var(--font-mono); font-size: 56px; line-height: 68px; font-weight: 700; letter-spacing: .06em; min-height: 0; }
+  .sig-qr { width: 210px; height: 210px; border-radius: 16px; overflow: hidden; } .sig-qr svg { display: block; } .sig-qr:focus-visible, .sig-btns button:focus-visible { outline-offset: 4px; }
+  .sig-games { display: flex; gap: 16px; margin-top: 26px; } .sig-games button { width: 208px; height: 250px; padding: 18px; border-radius: 22px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; font-weight: 650; font-size: 20px; background: linear-gradient(200deg, color-mix(in srgb, var(--c) 64%, var(--surface)), color-mix(in srgb, var(--c) 14%, var(--surface))); } .sig-games small { font-weight: 500; font-size: 15px; } .sig-games button:focus { outline: 5px solid var(--text); outline-offset: 5px; }
+  .sig-chip { align-self: flex-start; display: flex; align-items: center; gap: 14px; } .sig-chip .sig-pic { width: 56px; height: 56px; margin: 0; border-radius: 16px; } .sig-chip h1 { font-size: 28px; line-height: 34px; text-align: left; } .sig-chip p { text-align: left; }
+  @media (prefers-reduced-motion: reduce) { .sig * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="sig" id="sig"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('sig');
+  const QR = `<svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#111" d="M2 2h7v1h-7zM12 2h1v1h-1zM19 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h3v1h-3zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM19 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h4v1h-4zM17 7h2v1h-2zM21 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h3v1h-3zM21 9h2v1h-2zM2 10h3v1h-3zM6 10h5v1h-5zM14 10h1v1h-1zM17 10h3v1h-3zM21 10h4v1h-4zM28 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h2v1h-2zM13 11h2v1h-2zM22 11h3v1h-3zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM5 12h4v1h-4zM10 12h1v1h-1zM12 12h5v1h-5zM18 12h2v1h-2zM22 12h5v1h-5zM28 12h3v1h-3zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM14 13h4v1h-4zM19 13h3v1h-3zM23 13h1v1h-1zM25 13h1v1h-1zM29 13h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h1v1h-1zM12 14h2v1h-2zM16 14h1v1h-1zM19 14h1v1h-1zM23 14h2v1h-2zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h2v1h-2zM5 15h1v1h-1zM11 15h3v1h-3zM17 15h2v1h-2zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM15 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM27 16h1v1h-1zM29 16h2v1h-2zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h4v1h-4zM18 17h5v1h-5zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM3 18h2v1h-2zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h2v1h-2zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM6 19h1v1h-1zM10 19h6v1h-6zM17 19h2v1h-2zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM7 20h5v1h-5zM13 20h2v1h-2zM16 20h1v1h-1zM18 20h2v1h-2zM23 20h1v1h-1zM29 20h2v1h-2zM3 21h2v1h-2zM6 21h1v1h-1zM10 21h1v1h-1zM14 21h6v1h-6zM21 21h1v1h-1zM23 21h3v1h-3zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h2v1h-2zM7 22h3v1h-3zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h5v1h-5zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h3v1h-3zM20 23h3v1h-3zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM10 24h2v1h-2zM15 24h1v1h-1zM18 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM18 26h2v1h-2zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM12 27h4v1h-4zM17 27h3v1h-3zM21 27h1v1h-1zM26 27h1v1h-1zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h5v1h-5zM16 28h1v1h-1zM19 28h2v1h-2zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h3v1h-3zM14 29h7v1h-7zM22 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h4v1h-4zM16 30h2v1h-2zM19 30h6v1h-6zM26 30h1v1h-1zM29 30h2v1h-2z"/></svg>`;
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const head = (skin, hair, shirt) => `<svg viewBox="0 0 136 136" aria-hidden="true"><path d="M20 136c0-28 20-40 48-40s48 12 48 40z" fill="${shirt}"/><path d="M56 82h24v20a12 12 0 0 1-24 0z" fill="${skin}"/><circle cx="68" cy="62" r="29" fill="${skin}"/>${hair}<circle cx="58" cy="64" r="3.500" fill="#2a1d1a"/><circle cx="78" cy="64" r="3.500" fill="#2a1d1a"/><path d="M60 76q8 6 16 0" fill="none" stroke="#2a1d1a" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const WHO = {
+    anna: { name: 'Anna', note: 'Buttons', lock: ['ArrowUp', 'ArrowUp', 'x', 'y'], c: 'var(--c1)', pic: head('#f0c3a0', '<path d="M36 66c-4-34 14-46 32-46s38 12 32 50c-6-10-8-22-14-26-14 8-34 8-42 2-4 6-6 12-8 20z" fill="#5a2f22"/>', '#fff') },
+    ben: { name: 'Ben', note: 'Buttons', lock: ['ArrowLeft', 'q', 'e', 'x'], c: 'var(--c4)', pic: head('#c98d63', '<path d="M38 52c0-20 14-32 30-32s32 10 30 32c-10-8-14-12-30-12s-22 4-30 12z" fill="#1f1714"/>', '#24324a') },
+    leo: { name: 'Leo', note: 'Child', c: 'var(--c6)', pic: head('#f0c3a0', '<path d="M38 56c-4-22 12-36 28-36 20 0 36 12 32 36-8-4-10-12-14-16-10 8-34 6-46 16z" fill="#c98a3a"/>', '#d9483a') },
+    guest: { name: 'Guest', note: 'Nothing is saved', c: 'var(--text-muted)', pic: '<svg viewBox="0 0 136 136" fill="var(--bg)" aria-hidden="true"><circle cx="68" cy="54" r="24"/><path d="M26 118c2-26 18-34 42-34s40 8 42 34z"/></svg>' },
+    add: { name: 'Add', note: 'With a phone', c: 'var(--surface-2)', pic: '<svg viewBox="0 0 136 136" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path d="M68 42v52M42 68h52"/></svg>' },
+  };
+  const SEQ = [['ArrowUp', '↑', 'Up'], ['ArrowDown', '↓', 'Down'], ['ArrowLeft', '←', 'Left'], ['ArrowRight', '→', 'Right'], ['x', 'X', 'X'], ['y', 'Y', 'Y'], ['q', 'L', 'Left shoulder'], ['e', 'R', 'Right shoulder']];
+  let at = 'who', who = 'anna', seq = [], tries = 0, timer = 0, rest = 0;
+  const g = (k) => `<i class="sig-g" aria-hidden="true">${k}</i>`;
+  const legend = (items, note = '') => `<footer class="sig-legend">${items.map(([k, go, t]) => `<button type="button" tabindex="-1" data-go="${go}">${g(k)}${t}</button>`).join('')}<span>${note}</span></footer>`;
+  const PAGES = {
+    who: () => `<div class="sig-page"><h1 tabindex="-1">Who is playing?</h1><p>Your saves, friends and settings come with you.</p><div class="sig-row">${Object.entries(WHO).map(([k, p]) => `<button type="button" class="sig-who" data-who="${k}"><span class="sig-pic" style="--c:${p.c}">${p.pic}</span><b>${p.name}</b><small>${p.lock ? LOCK : ''}${p.note}</small></button>`).join('')}</div></div>${legend([['A', 'pick', 'Choose']], 'Controller 1')}`,
+    lock: () => `<div class="sig-page"><span class="sig-pic sig-small" style="--c:${WHO[who].c}">${WHO[who].pic}</span><h1 tabindex="-1">Press your four buttons, ${WHO[who].name}</h1><div class="sig-slots" id="sig-s" role="img"></div><p class="sig-say" id="sig-m" role="status"></p><div class="sig-btns">${SEQ.map(([k, t, n]) => `<button type="button" tabindex="-1" data-b="${k}" aria-label="${n}" class="${k === 'q' || k === 'e' ? 'is-wide' : ''}">${t}</button>`).join('')}</div></div>${legend([['B', 'who', 'Back']], 'Forgot them? Reset in the phone app')}`,
+    add: () => `<div class="sig-page"><h1 tabindex="-1">Scan to add your account</h1><p>Sign in on your phone. Your picture appears here.</p><div style="display:flex;align-items:center;gap:44px;margin-top:24px"><button type="button" class="sig-qr" data-go="scan" aria-label="Code to scan with your phone">${QR}</button><div><p style="text-align:left">or open <b style="color:var(--text)">arcade.example/join</b></p><div class="sig-code">BDWP-HQPK</div></div></div></div>${legend([['B', 'who', 'Back']])}`,
+    wait: () => `<div class="sig-page"><h1 tabindex="-1">Now say yes on your phone</h1><div class="sig-code">BDWP-HQPK</div><p>Both screens show this code.</p></div>${legend([['B', 'who', 'Cancel']])}`,
+    home: () => `<div class="sig-page"><div class="sig-chip"><span class="sig-pic" style="--c:${WHO[who].c}">${WHO[who].pic}</span><div><h1 tabindex="-1">${who === 'guest' ? 'Playing as a guest' : `Hello, ${WHO[who].name}`}</h1><p>${who === 'guest' ? 'Nothing is saved when you stop' : who === 'leo' ? 'Until 18:00 today' : 'Signed in on controller 1'}</p></div></div><div class="sig-games">${(who === 'guest' ? [['Street Football', 'New game', 6], ['Kart Cup', 'New game', 2], ['Word Party', 'New game', 5]] : [['Street Football', 'Continue, match 12', 6], ['Kart Cup', 'Continue, cup 3', 2], ['Word Party', 'Continue, round 5', 5]].concat(who === 'leo' ? [] : [['Night City', 'Continue, chapter 8', 3]])).map((x) => `<button type="button" data-go="play" style="--c:var(--c${x[2]})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div></div>${legend([['Y', 'who', 'Switch player']], 'Controller 1')}`,
+  };
+  function show(next, focus = '') {
+    clearTimeout(timer); at = next; seq = [];
+    root.innerHTML = PAGES[at]();
+    if (at === 'lock') paint();
+    if (at === 'wait') timer = setTimeout(() => { WHO.mia = { name: 'Mia', note: 'New', c: 'var(--c5)', pic: WHO.anna.pic.replace('#5a2f22', '#2b2b38').replace('#fff"/>', '#f2c14e"/>') }; const { guest, add, ...rest } = WHO; for (const k in WHO) delete WHO[k]; Object.assign(WHO, rest, { guest }); who = 'mia'; show('home'); hf.announce('Mia is added and signed in'); }, 2600);
+    if (hf.preview) return;
+    (root.querySelector(at === 'who' ? `[data-who="${focus || who}"]` : at === 'home' ? '.sig-games button' : 'h1') || root.querySelector('[data-who]')).focus({ preventScroll: true });
+  }
+  function paint(msg = '', bad = false) {
+    const s = document.getElementById('sig-s'); if (!s) return;
+    s.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < seq.length ? 'is-in' : i === seq.length ? 'is-at' : ''}"></i>`).join('');
+    s.setAttribute('aria-label', `${seq.length} of 4 pressed`); s.classList.toggle('is-bad', bad);
+    const m = document.getElementById('sig-m'); m.textContent = msg; m.classList.toggle('is-bad', bad);
+  }
+  function press(k) {
+    if (rest > performance.now()) return;
+    seq.push(k); const el = root.querySelector(`[data-b="${k}"]`); el?.classList.add('is-hit'); setTimeout(() => el?.classList.remove('is-hit'), 130);
+    paint();
+    if (seq.length < 4) return;
+    const right = seq.every((x, i) => x === WHO[who].lock[i]); rest = performance.now() + 260;
+    setTimeout(() => { if (at !== 'lock') return; if (right) { tries = 0; show('home'); hf.announce(`Hello, ${WHO[who].name}`); return; } tries++; seq = []; if (tries >= 5) { tries = 0; who = 'guest'; show('who', 'guest'); hf.announce('Too many tries. Reset the buttons in the phone app, or play as a guest.'); } else paint(tries === 4 ? 'Not the right buttons. One try left.' : 'Not the right buttons. Start again.', true); }, 240);
+  }
+  function choose(k) { who = k; if (k === 'add') { who = 'anna'; show('add'); } else show(WHO[k].lock ? 'lock' : 'home'); }
+  root.addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.who) return choose(el.dataset.who);
+    if (el.dataset.b) return press(el.dataset.b);
+    const go = el.dataset.go;
+    if (go === 'pick') choose(root.querySelector('[data-who]:focus')?.dataset.who || who); else if (go === 'scan') show('wait'); else if (go !== 'play') show(go);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (at === 'lock' && SEQ.some((s) => s[0] === k)) { e.preventDefault(); if (!e.repeat) press(k); return; }
+    if (k === 'Escape' && at !== 'who') return show('who', at === 'add' ? 'add' : who);
+    if (k === 'y' && at === 'home') return show('who');
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { const all = [...root.querySelectorAll('.sig-who, .sig-games button')], i = all.indexOf(document.activeElement); if (!all.length) return; e.preventDefault(); all[Math.min(all.length - 1, Math.max(0, i + (k === 'ArrowRight' ? 1 : -1)))].focus({ preventScroll: true }); }
+    if (/^Arrow(Up|Down)$/.test(k)) e.preventDefault();
+  });
+  show('who');
+  if (hf.preview) root.querySelector('[data-who="anna"] .sig-pic').style.cssText += 'transform:translateY(-8px) scale(1.08);box-shadow:0 0 0 5px var(--bg),0 0 0 10px var(--text)';
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

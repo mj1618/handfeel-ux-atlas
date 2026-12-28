@@ -4,7 +4,7 @@
 One button shows the current value; each click moves to the next one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to four values of a small, harmless preference in a tight spot: row height, theme, units, repeat.
 - Avoid when: There are more than four values, a wrong value on the way does harm or costs time, or newcomers must see what is possible.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. One button: what it sets in grey (“Rows:”), the current value in full strength (“Regular”), then one small dot per value with the current one filled
-2. On hover or focus, a tooltip with the next value: “Click for Roomy”
+2. On hover or focus, a tooltip above the button with the next value: “Click for Roomy”. It must not cover the value or the content that changes
 3. Icon form, for well-known sets such as sun, moon, laptop: the icon of the current value, with its name beside it
 4. The line “Compact, Regular, Roomy, and round again” in the demo explains the order. A product can leave it out
 5. The content it changes, here a short list of orders
@@ -78,3 +78,12 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+
+## Tested by agents, not by people
+
+- Feel: Tiny and quick for two values. With three you press on until the right one comes by.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 2.8 of 7
+- Easy: The button never moves or changes width, so quick presses all land; With a mouse or the keyboard, the tooltip says what comes next
+- Hard: Going back with three values means going round; On a phone there is no tooltip: dots are the only sign of more values; Every value on the way is really applied; A double click skips a value
+- Still open: The other values stay unknown unless the order is printed beside the button.
+- Verdict: ship-with-caveats

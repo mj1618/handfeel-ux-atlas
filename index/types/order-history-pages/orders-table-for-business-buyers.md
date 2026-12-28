@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Only if there are any: "2 orders wait for your approval". A row each: who and reference, what and why it needs approval, sum, Decline, Approve.
 3. One row of filters: search, Ordered by, Status, Placed, and Clear filters once one is set.
 4. Table, 44 px rows: tick box, Order, Placed, Ordered by, Reference, Delivered to, Status, Total (right-aligned), Invoice.
-5. Under it: "149 orders, $21,573.40 less $354.50 refunded", for what the filters leave. At the right "1 to 20 of 149" with arrows.
+5. Under it: "149 orders, $21,572.70 less $354.50 refunded", for what the filters leave. At the right "1 to 20 of 149" with arrows.
 6. With ticks, a dark bar takes the place of the table head: number selected, Invoices, Export these.
 
 ## Flow

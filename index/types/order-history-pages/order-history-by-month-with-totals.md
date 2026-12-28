@@ -80,7 +80,7 @@ Years across the full width. Month, number and sum on one line, the bar under th
 - phone: The same folding months. A widget can show the sum of this month. See [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
 - tablet: Months at the left, the orders of the chosen month at the right.
 - email: A mail on the first of the month: spent, number of orders, refunds, link to the month.
-- voice: "You spent $460.90 in November, on three orders." Then offer the month before.
+- voice: "You spent $460.20 in November, on three orders." Then offer the month before.
 
 ## Also consider
 

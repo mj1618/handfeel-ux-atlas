@@ -13,7 +13,7 @@
   body { background: var(--surface); }
   .ui-crumbs a { padding-block: 2px; }
   /* what gets focus is never under a bar that stays */
-  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  html { scroll-padding-block: 72px 24px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-5); max-width: 1040px; width: 100%; margin-inline: auto; align-items: start; }
   body { background: var(--bg); }
   .two > .ui-pagehead { grid-column: 1 / -1; padding-bottom: var(--sp-1); }
@@ -22,11 +22,12 @@
   .ui-card h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .in { display: grid; gap: var(--sp-4); padding: var(--sp-5); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: start; }
-  .change { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 8px max(var(--sp-6), calc((100% - 1040px) / 2)); border-bottom: 1px solid var(--line-press); background: var(--surface); }
+  .change[hidden] { display: none; } .change { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: var(--sp-2); min-height: 53px; padding: 6px max(var(--sp-6), calc((100% - 1040px) / 2)); border-bottom: 1px solid var(--line-press); background: var(--surface); }
   .change > p { flex: 1; margin: 0; min-width: 0; } .change .ui-error { align-items: center; } .change .ui-link { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; min-height: 24px; font: inherit; }
   .by { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
-  @media (max-width: 860px) { .topped > nav, .topped h1 { display: none; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .stack { gap: var(--sp-4); } .change { top: auto; bottom: 0; position: fixed; inset-inline: 0; border-top: 1px solid var(--line-press); border-bottom: 0; padding-inline: var(--sp-4); } main.ui-page { padding-bottom: 96px; } }
+  @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } .topped > nav, .topped h1 { display: none; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .stack { gap: var(--sp-4); } .change { top: auto; bottom: 0; position: fixed; inset-inline: 0; border-top: 1px solid var(--line-press); border-bottom: 0; padding-inline: var(--sp-4); } main.ui-page { padding-bottom: 96px; } }
   @media (max-width: 480px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .ui-toasts { bottom: 80px; } }
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@
 <header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title">Website redesign</span></header>
 <div class="change" id="change" hidden><p id="say">Unsaved changes</p><p class="ui-error" id="left" hidden><i data-ui-icon="alert sm"></i><button type="button" class="ui-link" id="next"></button></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary" id="save" form="form">Save</button></div>
 <main class="ui-page"><form class="two" id="form" novalidate aria-labelledby="heading">
-<div class="ui-pagehead topped"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects" data-leave>Projects</a></li><li aria-current="page" id="crumb">P-1064</li></ol></nav><div class="ui-pagehead__title"><h1 id="heading">Website redesign</h1><span class="ui-badge" id="badge"></span></div></div>
+<div class="ui-pagehead topped"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects" data-leave>Projects</a></li><li aria-current="page" id="crumb">P-1064</li></ol></nav><div class="ui-pagehead__title"><h1 id="heading" tabindex="-1" style="outline:0">Website redesign</h1><span class="ui-badge" id="badge"></span></div></div>
 <div class="stack">
   <section class="ui-card in" aria-labelledby="c1"><h2 id="c1">Details</h2><div class="ui-field"><label class="ui-label" for="name">Project name</label><input class="ui-input" id="name" aria-describedby="name-e" maxlength="80" autocomplete="off"><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="who">Customer</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a new customer"><div class="ui-control"><input class="ui-input" id="who" aria-describedby="who-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--1">MD</span><span class="ui-two"><span>Maple Street Dental</span><small>Customer since 2024</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--2">OA</span><span class="ui-two"><span>Okafor Accounting</span><small>6 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--3">BP</span><span class="ui-two"><span>Bellbird Primary School</span><small>3 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--5">JC</span><span class="ui-two"><span>Juniper Café</span><small>2 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--4">FN</span><span class="ui-two"><span>Fitzgerald-Nakamura Property Management Group</span><small>New in December</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--6">HG</span><span class="ui-two"><span>Harrow Street Gym</span><small>1 project</small></span></div></div></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="note">Description <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" aria-describedby="note-e" rows="5"></textarea><p class="ui-error" id="note-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></section>
   <section class="ui-card in" aria-labelledby="c2"><h2 id="c2">Price</h2><div class="pair"><div class="ui-field"><label class="ui-label" for="price">Price before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" data-money autocomplete="off" aria-describedby="price-h price-e"></div><p class="ui-help" id="price-h"><span id="tax"></span></p><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="deposit">Deposit</label><span class="ui-select"><select id="deposit" aria-describedby="deposit-e"><option>No deposit</option><option>30% before we start</option><option>50% before we start</option></select></span><p class="ui-error" id="deposit-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></section>
@@ -61,13 +62,15 @@ document.addEventListener('DOMContentLoaded', () => {
     else input.removeAttribute('aria-invalid');
     p.hidden = !message;
   }
+  /* A day typed without its year is the next one coming, not one that has long passed. This runs before the date box reads it. */
+  document.addEventListener('change', (e) => { const t = e.target, d = t.closest?.('[data-ui-date]') && ui.date.parse(t.value), y = d?.getFullYear(); if (d && !new RegExp('\\b(' + y + '|' + y % 100 + ')$').test(t.value.trim()) && /^\d{1,2}\D/.test(t.value.trim()) && ui.date.addDays(d, 31) < ui.date.today()) t.value = ui.date.text(d, false) + ' ' + (y + 1); }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
   document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
   const IDS = ['name', 'who', 'note', 'price', 'deposit', 'status', 'start', 'due', 'type', 'owner'], fresh = ui.state === 'new';
   const RECORD = { name: 'Website redesign', who: 'Maple Street Dental', note: 'New look for all 12 pages, with online booking on every page.\nThe old pages stay online until the new ones are ready.', price: '4,850.00', deposit: '30% before we start', status: 'Not started', start: '2027-01-11', due: '2027-02-12', type: 'Website', owner: 'Ada Lindqvist' };
-  let saved = fresh ? { deposit: 'No deposit', status: 'Draft' } : RECORD, tried = false, first, isNew = fresh;
+  let saved = fresh ? { deposit: 'No deposit', status: 'Draft' } : RECORD, tried = false, first, isNew = fresh, no = 'P-1064';
   const all = () => Object.fromEntries(IDS.map((id) => [id, read(id)])), put = (v) => IDS.forEach((id) => fill(id, v[id] ?? '')), dirty = () => JSON.stringify(all()) !== first || strayDate('start') || strayDate('due');
   const problems = () => {
     const v = all(), out = {};
@@ -86,14 +89,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return n;
   }
   /* The title and the badge show what is saved, not what is being typed */
-  const head = () => { by('heading').textContent = $('.ui-topbar .ui-truncate').textContent = isNew ? 'New project' : saved.name; by('crumb').textContent = isNew ? 'New project' : 'P-1064'; by('badge').textContent = saved.status; by('badge').className = 'ui-badge' + KIND[saved.status]; by('by').hidden = isNew; };
-  const jump = () => { const id = Object.keys(problems())[0]; if (id) { by(id).closest('.ui-field').scrollIntoView({ block: 'center' }); by(id).focus({ preventScroll: true }); } };
+  const head = () => { by('heading').textContent = $('.ui-topbar .ui-truncate').textContent = isNew ? 'New project' : saved.name; by('crumb').textContent = isNew ? 'New project' : no; by('badge').textContent = saved.status; by('badge').className = 'ui-badge' + KIND[saved.status]; by('by').hidden = isNew; };
+  const jump = () => { const id = Object.keys(problems())[0]; if (id) { by(id).closest('.ui-field').scrollIntoView({ block: 'nearest' }); by(id).focus({ preventScroll: true }); } };
   const load = (v) => { put(v); first = JSON.stringify(all()); tried = false; paint(); };
   for (const k of ['input', 'change', 'ui:change']) by('form').addEventListener(k, () => setTimeout(paint));
   by('next').onclick = jump;
   by('form').addEventListener('submit', (e) => {
     e.preventDefault(); if (!isNew && !dirty()) return; tried = true; if (paint()) return jump();
-    const made = isNew; isNew = false; saved = all(); load(saved); head(); ui.toast(made ? 'P-1064 created' : 'Saved');
+    const made = isNew, onBar = by('change').contains(document.activeElement); isNew = false; saved = all(); load(saved); head(); if (onBar) by('heading').focus({ focusVisible: false, preventScroll: true });
+    ui.toast(made ? no + ' created' : 'Saved', made ? { action: 'Add another', ms: 10000, onAction: () => { isNew = true; no = 'P-' + (+no.slice(2) + 1); saved = { deposit: 'No deposit', status: 'Draft' }; load(saved); head(); scrollTo(0, 0); by('name').focus({ preventScroll: true }); } } : {});
   });
   by('discard').onclick = () => { const v = all(); if (isNew && !dirty()) return ui.toast('Nothing to discard', { kind: 'info', ms: 3000 }); load(saved); by('name').focus({ focusVisible: false }); ui.toast('Changes discarded', { kind: 'info', action: 'Undo', ms: 10000, onAction: () => { put(v); paint(); } }); };
   document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && ['s', 'Enter'].includes(e.key)) { e.preventDefault(); by('form').requestSubmit(); } });

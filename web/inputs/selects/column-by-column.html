@@ -23,7 +23,7 @@
   .panel { overflow: hidden; } .panel.ui-popover { width: min(680px, calc(100vw - 16px)); max-width: none; }
   .find { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); flex: none; }
   .find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); appearance: none; } .find > input::placeholder { color: var(--text-muted); opacity: 1; } .find > input::-webkit-search-cancel-button { display: none; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 288px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: min(288px, var(--room, 100dvh) - 46px); }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .col + .col { border-left: 1px solid var(--line); }
   .col h3 { margin: 0; padding: 10px 12px 4px; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
   .col .ui-listbox { flex: 1; min-height: 0; }
@@ -34,7 +34,7 @@
   .col .ui-option[aria-disabled="true"] small { color: var(--text); }
   .wait { padding: 8px 12px; display: grid; gap: 12px; justify-items: start; } .wait p { margin: 0; } .wait .ui-skel { width: 70%; margin: 8px 0; } .wait .ui-skel:nth-child(2) { width: 50%; }
   dialog.panel .wait { padding: 16px; }
-  .hits { height: 288px; } .hits .ui-option { min-height: 40px; align-items: flex-start; flex-wrap: wrap; gap: 0 8px; padding: 10px 8px; } .hits .ui-option .hit { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); } .hits .ui-option .hit b { font-weight: var(--fw-medium); color: var(--text); } .hits .ui-option .ui-num { font-size: var(--fs-13); color: var(--text-muted); white-space: normal; } .hits .ui-option .hit b { display: inline-block; } .hits .ui-option[aria-disabled] .hit b { color: var(--text-muted); } .hits .ui-option[aria-disabled] .ui-num { color: var(--text); }
+  .hits { height: min(288px, var(--room, 100dvh) - 46px); } .hits .ui-option { min-height: 40px; align-items: flex-start; flex-wrap: wrap; gap: 0 8px; padding: 10px 8px; } .hits .ui-option .hit { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); } .hits .ui-option .hit b { font-weight: var(--fw-medium); color: var(--text); } .hits .ui-option .ui-num { font-size: var(--fs-13); color: var(--text-muted); white-space: normal; } .hits .ui-option .hit b { display: inline-block; } .hits .ui-option[aria-disabled] .hit b { color: var(--text-muted); } .hits .ui-option[aria-disabled] .ui-num { color: var(--text); }
   .hits .none { margin: 0; padding: 12px 8px; color: var(--text-muted); }
 
   /* Phone: the same columns, one per screen, with the way back in the head */
@@ -160,6 +160,7 @@ function open(quiet) {
   const host = narrow.matches ? sheet : pop; host.append(inside); search(find.value = '');
   path = now ? way(now).slice(0, 2) : []; for (let i = 0; i < 3; i++) drawColumn(i);
   view = path.length; see(view);
+  { const b = by.getBoundingClientRect(); pop.style.setProperty('--room', `${Math.max(200, Math.max(innerHeight - b.bottom, b.top) - 14)}px`); } // no taller than the larger side, so it never covers the field
   if (host === sheet) sheet.showModal(); else ui.show(pop, by);
   by.setAttribute('aria-expanded', true); see(view);
   way(now).forEach((n) => el(n).scrollIntoView({ block: 'nearest' }));
@@ -193,7 +194,7 @@ const nav = ui.listbox(find, hits, { pick: (o) => choose(nodes.get(o.dataset.id)
 function search(q) {
   q = q.trim(); const found = leaves.filter((n) => ui.matches(way(n).map((x) => x.name).join(' '), q));
   cols.hidden = !!q; cols.style.display = q ? 'none' : ''; hits.hidden = !q; $('wipe').hidden = !q; find.setAttribute('aria-expanded', !!q);
-  if (sheet.open) { $('back').hidden = !!q || !view; $('ask').textContent = q ? `${found.length} ${found.length === 1 ? 'category' : 'categories'} found` : `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = q ? 'Showing the whole path' : path.slice(0, view).map((n) => n.name).join(' / ') || 'All products'; }
+  if (sheet.open) { $('back').hidden = !!q || !view; $('ask').textContent = q ? `${found.length || 'No'} ${found.length > 1 ? 'categories' : 'category'} found` : `Choose a ${LEVELS[view].toLowerCase()}`; $('trail').textContent = q ? (found.length ? 'Showing the whole path' : 'Looked in all products') : path.slice(0, view).map((n) => n.name).join(' / ') || 'All products'; }
   if (!q) return;
   found.sort((a, b) => !!why(a) - !!why(b)); // the ones you can choose come first
   hits.innerHTML = found.map((n) => `<div class="ui-option" role="option" data-id="n-${n.id}" aria-selected="${n === now}"${why(n) ? ' aria-disabled="true"' : ''}><span class="hit">${way(n.up).map((x) => ui.mark(x.name, q)).join(' / ')} / <b>${ui.mark(n.name, q)}</b></span><span class="ui-num">${why(n) || `${n.m} products`}</span></div>`).join('')
