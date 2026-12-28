@@ -144,9 +144,11 @@
   $('pay').onclick = () => { if (!busy()) go('pay'); };
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && view !== 'items') { e.preventDefault(); if (view === 'find' && text) { type(''); focus($('in')); } else if (view === 'find' && draft) { by = draft.name ? 'name' : 'num'; text = draft.name || draft.phone; draft = null; go('find'); } else act('items'); return; }
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); /* a held key answers one step, not the next one too */
     if (view !== 'find') return; const l = [...$('hits').querySelectorAll('button')], at = l.indexOf(document.activeElement);
     if (e.key === 'ArrowDown') { e.preventDefault(); focus(l[Math.min(l.length - 1, at + 1)]); l[at + 1]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'ArrowUp') { e.preventDefault(); focus(at > 0 ? l[at - 1] : $('in')); }
-    else if (e.key === 'Enter' && document.activeElement === $('in') && l[0]) { e.preventDefault(); if (l.length === 1 && (l[0].dataset.i || l[0].dataset.a === 'save') && !busy()) l[0].click(); else focus(l[0]); }
+    else if (e.key === 'Enter' && document.activeElement === $('in') && l[0]) { e.preventDefault(); if (l.length === 1 && (l[0].dataset.i || l[0].dataset.a !== 'bare') && !busy()) l[0].click(); else focus(l[0]); }
+    else if (at >= 0 && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) focus($('in')); /* typing goes on in the field, wherever the outline is */
   });
   draw();
   if (hf.preview) { view = 'find'; const seq = ['', '1', '15', '156', '156', '156']; let k = 3; text = '156'; draw(); setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = (k + 1) % seq.length; text = seq[k]; $('in').value = text; hits(); }, 1000); }

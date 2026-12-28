@@ -111,7 +111,8 @@
   root.addEventListener('pointerdown', (e) => { if (e.target.closest('#staff')) press(); }); addEventListener('pointerup', let_go); addEventListener('pointercancel', let_go); root.addEventListener('contextmenu', (e) => { if (e.target.closest('#staff')) e.preventDefault(); });
   addEventListener('keyup', () => { if (heldKey) { let_go(); setTimeout(() => { heldKey = false; }); } });
   addEventListener('keydown', (e) => {
-    const a = document.activeElement; if (a?.id === 'staff' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.repeat) { heldKey = true; press(); } return; }
+    const a = document.activeElement; if (e.repeat && a?.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault(); /* A held key presses once, also when the page changes under it. */
+    if (a?.id === 'staff' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); heldKey = true; press(); return; }
     if (a?.id !== 'draw' || locked()) return; const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], c = $('#cross');
     if (m) { e.preventDefault(); cross = cross ? [Math.max(20, Math.min(580, cross[0] + m[0] * 20)), Math.max(20, Math.min(460, cross[1] + m[1] * 20))] : [300, 240]; c.removeAttribute('hidden'); c.setAttribute('cx', cross[0]); c.setAttribute('cy', cross[1]); }
     if (e.key === 'Enter' && cross) { e.preventDefault(); ink[pic].push(ring(...cross, 46)); lastInk = []; draw('#draw'); tell('Ring added'); } if ((e.ctrlKey || e.metaKey) && e.key === 'z' && ink[pic].length) { e.preventDefault(); takeOff(); draw('#draw'); }

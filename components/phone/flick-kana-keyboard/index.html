@@ -240,7 +240,8 @@
   }
   function undo() {
     if (!past.length) return refuse(util.undo, 'Nothing to undo');
-    [done, comp] = past.pop(); sel = -1; rom = ''; endCycle();
+    if (sel < 0) [done, comp] = past.pop();      // a conversion that is not confirmed yet is the last change: only that goes back
+    sel = -1; rom = ''; endCycle();
     hf.announce(done + comp ? `Undone. ${done + comp}` : 'Undone. Empty'); paint();
   }
   function space() {

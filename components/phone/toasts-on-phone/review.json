@@ -75,20 +75,63 @@
           "fix": "Line inset and rounded, ring inside the tab, no text selection"
         }
       ]
+    },
+    {
+      "round": 2,
+      "date": "2026-12-28",
+      "tester": "the fixer, repeating the faults of the final test before and after the repair",
+      "tasks": [
+        {
+          "task": "Stop while all six are sending",
+          "completed": true,
+          "steps": 2,
+          "note": "Twelve runs, each with one press at another moment of the first counts. All twelve stopped. Before the repair 4 of the 7 runs that were tried did nothing"
+        },
+        {
+          "task": "Stop with a press that is held while the count changes",
+          "completed": true,
+          "steps": 2,
+          "note": "It stopped. With the keyboard the focus stayed on Stop through the counts, and Enter stopped it"
+        },
+        {
+          "task": "Try the failed receipt again from its row while the rest is sending",
+          "completed": true,
+          "steps": 2,
+          "note": "Six sent, and the bar says so, with Undo"
+        },
+        {
+          "task": "Take a sent receipt back under Sent while the rest is sending",
+          "completed": true,
+          "steps": 3,
+          "note": "The count went from 6 to 5, and the result matched the list"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Stop was ignored for about half a second after each count, because the button was made new and the guard against accidental presses started again. Reproduced",
+          "fixed": true,
+          "fix": "The button stays the same one while its words stay the same. The guard starts only when the words change: Try again was still ignored 200 ms after it replaced Stop, and worked after 600 ms"
+        },
+        {
+          "severity": "major",
+          "what": "Try again on the failed row during Send all counted the receipt twice. It ended in “6 sent, 1 not sent, 0 receipts: no signal” with a button that did nothing. Reproduced",
+          "fixed": true,
+          "fix": "A receipt that is sent again gives up its old result first. The same goes for one that is taken back while the rest is sending"
+        }
+      ]
     }
   ],
   "final": {
     "date": "2026-12-28",
     "tester": "sales rep on a train sending receipts with one thumb, bad signal",
-    "feel": "One receipt and its Undo sit right under the thumb. With all six on the way, Stop often ignored me and a retry ended in a false alarm.",
+    "feel": "One receipt and its Undo sit right under the thumb, also with the keyboard open.",
     "easy": [
       "The bar rides on the keyboard: search, send and Undo went through without the keyboard closing",
       "After leaving the app the result came at the top with its own Try again, and the app icon kept a number",
       "A result swiped away is not lost: the receipt is under Sent with Take back"
     ],
     "hard": [
-      "Stop did nothing in 6 of 12 presses spread over the first two counts. The button is made new at each count, which starts the guard against accidental presses again. Start that guard only when the words on the button change",
-      "The Try again on the failed row appears while the others are still sending. Pressing it then ended with all six sent and a bar that said 6 sent, 1 not sent, 0 receipts: no signal",
       "A keyboard user who takes a receipt back under Sent finds the focus on the To send tab, while Sent stays open"
     ],
     "scores": {
@@ -110,7 +153,7 @@
         "task": "Send all receipts and deal with the one that fails",
         "completed": true,
         "steps": 2,
-        "note": "Fine when I waited for the end and used the bar. My first try used the button on the row while the rest was sending, and that gave the false message"
+        "note": "Fine when I waited for the end and used the bar. My first try used the button on the row while the rest was sending, and that gave a false message, repaired afterwards"
       },
       {
         "task": "Start sending all, leave the app, and find out how it went",
@@ -132,11 +175,10 @@
       "minContrast": 5.02
     },
     "openIssues": [
-      "Major: Stop is ignored without any answer for about half a second after each count, so the batch goes on",
-      "Major: trying the failed receipt again from its row during Send all leaves a message that contradicts the list. It stays until it is swiped away, and its Try again does nothing",
       "Minor: after Take back by keyboard under Sent the focus goes to the wrong tab",
       "No blind first-use result exists yet. An everyday piece needs one before it can be marked ship",
-      "The vibration and the reach of a thumb cannot be judged in a browser"
+      "The vibration and the reach of a thumb cannot be judged in a browser",
+      "Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it."
     ],
     "verdict": "ship-with-caveats"
   }

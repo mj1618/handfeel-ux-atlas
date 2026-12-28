@@ -116,11 +116,11 @@
     col.innerHTML = (c.pages ? '<div class="ctp-old" id="ctp-old">Older messages</div>' : c.id === 'malik' ? '<div class="ctp-old">You and Malik started writing on 15 December</div>' : '') + c.msgs.map(bubble).join('') + (c.typing ? `<div class="ctp-m run"><span class="ctp-typing" role="img" aria-label="${c.typing} is writing"><i></i><i></i><i></i></span></div>` : '');
     const l = [...col.querySelectorAll('.ctp-b:not(:disabled)')].at(-1); if (l) l.tabIndex = 0;
   }
-  function redraw(stick) { const f = flow(), y = f?.scrollTop, h = document.activeElement?.dataset?.b; draw(); const b = h && $(`[data-b="${h}"]:not(:disabled)`); if (b) { app.querySelectorAll('.ctp-b').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ preventScroll: true, focusVisible: kb }); } if (f) { f.scrollTop = stick ? f.scrollHeight : y; scrolled(); } }
+  function redraw(stick, from) { const f = flow(), y = f?.scrollTop, h = document.activeElement?.dataset?.b; draw(); const b = h && $(`[data-b="${h}"]:not(:disabled)`); if (b) { app.querySelectorAll('.ctp-b').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ preventScroll: true, focusVisible: kb }); } if (f) { f.scrollTop = from ? f.scrollHeight - from : stick ? f.scrollHeight : y; scrolled(); } }
   function scrolled() {
     const f = flow(), d = $('.ctp-down'); if (!f || !d) return; const at = near(); if (at) fresh = 0;
     d.hidden = at || f.scrollHeight - f.scrollTop - f.clientHeight < 260 && !fresh; d.innerHTML = (fresh ? `${fresh} new` : '') + I(P.down, 22); d.setAttribute('aria-label', fresh ? `${fresh} new, go to the newest message` : 'Go to the newest message');
-    if (f.scrollTop < 40 && c.pages && !busy && c.broken === undefined) { busy = true; const k = c; $('#ctp-old').textContent = 'Loading older messages'; setTimeout(() => { busy = false; if (c !== k) return; k.pages--; const from = f.scrollHeight - f.scrollTop; k.msgs.unshift(...OLD[k.pages].map(([w, t], i) => M(w, `${1 + i % 4}:${12 + i * 4} pm`, t, i ? {} : { d: ['Tuesday 15 December', 'Tuesday 22 December'][k.pages] }))); draw(); f.scrollTop = f.scrollHeight - from; /* what you were reading stays where it was */ }, 700); }
+    if (f.scrollTop < 40 && c.pages && !busy && c.broken === undefined) { busy = true; const k = c; $('#ctp-old').textContent = 'Loading older messages'; setTimeout(() => { busy = false; if (c !== k) return; k.pages--; const from = f.scrollHeight - f.scrollTop; k.msgs.unshift(...OLD[k.pages].map(([w, t], i) => M(w, `${1 + i % 4}:${12 + i * 4} pm`, t, i ? {} : { d: ['Tuesday 15 December', 'Tuesday 22 December'][k.pages] }))); redraw(false, from); /* what you were reading stays where it was, and so does the focus */ }, 700); }
   }
   /* ---- writing ---- */
   function bar() {

@@ -9,7 +9,7 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .lcc { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .lcc { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; outline: 0; }
   .lcc button { border: 0; padding: 0; background: none; cursor: pointer; }
   .lcc-board { position: absolute; inset: 0; touch-action: none; background-image: radial-gradient(circle, var(--border) 1.2px, transparent 1.6px); }
   .lcc-board.is-pan, .lcc-board.is-pan * { cursor: grabbing !important; }
@@ -80,14 +80,16 @@
   .lcc .lcc-go:hover { background: var(--accent); filter: brightness(1.06); }
   .lcc kbd { font: 600 12px/20px var(--font-ui); min-width: 20px; padding: 0 5px; text-align: center; border-radius: 6px; box-shadow: inset 0 0 0 1.500px currentColor; display: inline-block; }
   .lcc-keys { display: flex; align-items: center; gap: 7px; padding: 0 12px 0 14px; color: var(--text-muted); }
-  .lcc-keys kbd { color: var(--text); } .lcc-keys kbd:not(:first-child) { margin-left: 9px; }
+  .lcc-keys kbd { color: var(--text); } 
+  .lcc-keys button { display: flex; align-items: center; gap: 7px; padding: 0 8px; } .lcc-keys button + button { margin-left: -7px; }
+  @media (hover: none) { .lcc-keys button { height: 44px; color: var(--text); } .lcc-keys button kbd { display: none; } }
   .lcc-sep { width: 1px; height: 22px; margin: 0 5px; background: var(--border); }
   .lcc-zoom { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
   .lcc [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .lcc *, .lcc *::before { animation: none !important; transition: none !important; } }
 </style>
 
-<main class="lcc" id="lcc">
+<main class="lcc" id="lcc" tabindex="-1">
   <div class="lcc-board" id="lcc-board">
     <div class="lcc-world" id="lcc-world">
       <svg class="lcc-plan" viewBox="0 0 1200 760" fill="none" stroke="currentColor" aria-hidden="true">
@@ -111,7 +113,7 @@
   <div class="lcc-crew" id="lcc-crew" role="group" aria-label="On this board"></div>
   <div class="lcc-tools" id="lcc-tools" role="toolbar" aria-label="Board">
     <button class="lcc-go" id="lcc-go" type="button" aria-keyshortcuts="/"><span id="lcc-lead">Cursor chat</span> <kbd>/</kbd></button>
-    <div class="lcc-keys" id="lcc-keys" hidden><kbd>Enter</kbd>next<kbd id="lcc-mod">Ctrl Enter</kbd>keep as comment<kbd>Esc</kbd>leave</div>
+    <div class="lcc-keys" id="lcc-keys" hidden><kbd>Enter</kbd>next<button type="button" id="lcc-keep"><kbd id="lcc-mod">Ctrl Enter</kbd>keep as comment</button><button type="button" id="lcc-leave"><kbd>Esc</kbd>leave</button></div>
     <span class="lcc-sep"></span>
     <button type="button" id="lcc-fade"></button>
     <span class="lcc-sep"></span>
@@ -223,8 +225,8 @@
   }
   function closeChat(back = true) {
     if (!chat.on) return; const v = value(); if (v) { leave(v, 1800); heard(v, true); }
-    chat.on = false; const inside = root.contains(document.activeElement) && document.activeElement === input; bub.hidden = true; $('go').hidden = false; $('keys').hidden = true; kb(you.kb);
-    if (inside) { input.blur(); if (back && you.kb) $('go').focus({ preventScroll: true }); }
+    chat.on = false; const inside = document.activeElement === input || $('keys').contains(document.activeElement); bub.hidden = true; $('go').hidden = false; $('keys').hidden = true; kb(you.kb);
+    if (inside) { document.activeElement.blur(); if (back && you.kb) (at(toWorld(you.x, you.y)) ? root : $('go')).focus({ preventScroll: true }); } // over a note, Space and Enter belong to the note
   }
   /* It faded while you were thinking. For half a minute the next letter still opens a bubble, and the button says so. */
   const WARM = 30000; let cooling = 0;
@@ -399,7 +401,7 @@
 
   /* ================= keyboard: the same cursor, driven by arrows ================= */
   const DIR = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, down = new Map();
-  function step(dx, dy) { if (!you.kb) kb(true); const W = root.clientWidth, H = root.clientHeight, x = you.x + dx, y = you.y + dy, cx = clamp(x, 40, W - 60), cy = clamp(y, 60, H - 90); if (x !== cx || y !== cy) pan(cx - x, cy - y); moved(cx, cy); follow(); }
+  function step(dx, dy) { if (!you.kb) kb(true); if (document.activeElement.closest('.lcc-tools, .lcc-crew')) root.focus({ preventScroll: true }); /* steering lets go of the button, so Space means the note under the cursor */ const W = root.clientWidth, H = root.clientHeight, x = you.x + dx, y = you.y + dy, cx = clamp(x, 40, W - 60), cy = clamp(y, 60, H - 90); if (x !== cx || y !== cy) pan(cx - x, cy - y); moved(cx, cy); follow(); }
   function steer(dt) { let x = 0, y = 0, held = 0; for (const [k, t0] of down) { const h = now() - t0; if (h < 170) continue; held = Math.max(held, h); x += DIR[k][0]; y += DIR[k][1]; } if (x || y) { const v = Math.min(880, 260 + held * .5) * dt; step(x * v, y * v); } }
   addEventListener('keydown', (e) => {
     const typing = e.target.matches?.('input, textarea'), onNote = e.target.classList?.contains('lcc-note'), loose = e.target === document.body || onNote || e.target === root;
@@ -407,6 +409,7 @@
     if (e.key === '/') { e.preventDefault(); openChat(); }
     else if (chat.warm && (e.key.length === 1 && now() - chat.gone < 2500 || /^[\p{L}1-9]$/u.test(e.key))) openChat(); // the letter lands in the new bubble. Later on, space and the zoom keys mean themselves again
     else if (chat.warm && e.key === 'Enter' && loose && !mine && now() - chat.gone < 2500) e.preventDefault(); // meant for the bubble that just went, not for the note underneath
+    else if (chat.on && e.key === 'Escape') closeChat(); // from the Keep and Leave buttons
     else if (chat.warm && e.key === 'Escape' && !mine) warm(false);
     else if (DIR[e.key]) { e.preventDefault(); if (!down.has(e.key)) { down.set(e.key, now()); const m = e.shiftKey ? 40 : 8; step(DIR[e.key][0] * m, DIR[e.key][1] * m); } }
     else if ((e.key === ' ' || e.key === 'Enter') && loose) { e.preventDefault(); if (e.repeat) return; if (mine) { say(`${mine.n.name} put down`); drop(); } else { const n = at(toWorld(you.x, you.y)); if (n) { if (!you.kb) kb(true); take(n); say(`${n.name} picked up. Arrow keys move it`); } } }
@@ -417,7 +420,7 @@
   for (const n of notes) n.el.addEventListener('focus', () => { if (!n.el.matches(':focus-visible') || mine) return; const s = toScreen(n.x + NW * .6, n.y + NH * .7); kb(true); if (s.x < 40 || s.x > root.clientWidth - 60 || s.y < 60 || s.y > root.clientHeight - 90) { glide(...fit()); return; } moved(s.x, s.y); });
 
   /* ================= chrome ================= */
-  $('go').addEventListener('click', openChat);
+  $('go').addEventListener('click', openChat); $('keep').addEventListener('click', keep); $('leave').addEventListener('click', () => closeChat());
   const fadeText = () => { $('fade').textContent = `Fades after ${LIVES[life]} s`; $('fade').setAttribute('aria-label', `Messages fade after ${LIVES[life]} seconds. Change`); };
   $('fade').addEventListener('click', () => { life = (life + 1) % LIVES.length; fadeText(); say(`Messages fade after ${LIVES[life]} seconds`); chat.at = now(); });
   $('out').addEventListener('click', () => zoom(1 / 1.2)); $('inn').addEventListener('click', () => zoom(1.2)); $('fit').addEventListener('click', () => glide(...fit()));

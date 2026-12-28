@@ -96,7 +96,10 @@
     if (p.a > TODAY || p.b < OPEN) v = undefined; else v = p.a === p.b ? day(p.a) : S(Math.max(p.a, OPEN), end);
     const wa = s().back === 364 ? p.a - 364 : t(D(p.a).getUTCFullYear() - 1, D(p.a).getUTCMonth(), D(p.a).getUTCDate()), wb = p.a === p.b ? wa : t(D(p.a).getUTCFullYear() - 1, D(p.a).getUTCMonth(), D(end).getUTCDate());
     const w = wa < OPEN ? undefined : p.a === p.b ? day(wa) : S(wa, wb);
-    return { ...p, v, w, open: p.b >= TODAY && p.a <= TODAY };
+    /* For comparing, day by day in every view: a day counts only when it is over and has a number in both years. */
+    let c = v, cw = w, days = 1, miss = v === null ? 1 : 0;
+    if (p.a !== p.b) { c = cw = days = 0; for (let n = p.a; n <= end; n++) { const a = day(n), b = day(wa + n - p.a); if (a === null) miss++; else if (n < TODAY && a !== undefined && b !== undefined && b !== null) { c += a; cw += b; days++; } } }
+    return { ...p, v, w, c, cw, days, miss, open: p.b >= TODAY && p.a <= TODAY };
   });
   const first = () => { let q = 0; while (pts(q - 1).some((p) => p.v !== undefined)) q--; return q; };
   const far = () => sp < 2 && k * (sp ? 1 : .23) < loaded;   // days older than four months come from the server
@@ -119,6 +122,7 @@
     if (i !== null && p[i].v !== undefined) h += `<line class="tcp-rule" x1="${X(i, n)}" x2="${X(i, n)}" y1="8" y2="${bot()}"/>` + (p[i].v === null ? '' : `<circle class="tcp-dot" cx="${X(i, n)}" cy="${Y(p[i].v)}" r="8"/>`);
     return `<svg class="${q === k ? 'is-here' : ''}" style="left:${(q - k) * W()}px">${g}${compare ? `<path class="tcp-was" d="${line(q, 'w')[0]}"/>` : ''}<path class="tcp-now" d="${d}"/>${dash ? `<path class="tcp-now" stroke-dasharray="1 7" d="${dash}"/>` : ''}${h}</svg>`;
   }
+  const lost = (n) => n ? `, ${n} ${n === 1 ? 'day' : 'days'} missing` : '';
   const whole = (q) => { const p = pts(q).filter((o) => o.v !== undefined); return { p, sum: p.reduce((a, o) => a + (o.v || 0), 0) }; };
   /* Only like with like: days without a number, a day that is not over and days before the opening count on neither side. */
   function against(q) {
@@ -126,12 +130,12 @@
     if (!done.length) return 'Today is not over yet';
     if (!both.length) return 'No year before to compare with';
     const add = (key) => both.reduce((a, o) => a + o[key], 0), a = both[0], late = done[0].w === undefined, year = D(a.a).getUTCFullYear() - 1;
-    if (late) return `From ${sp === 2 ? MON[a.m] : short(a.a)}, ${pct(add('v'), add('w'), `in ${year}`).replace(/^A/, 'a')}`;
-    return pct(add('v'), add('w'), q === 0 ? 'the same days in 2025' : both.length < done.length ? `the same ${both.length} days in ${year}` : `the same ${s().one} a year before`);
+    if (late) return `From ${sp === 2 ? MON[a.m] : short(a.a)}, ${pct(add('c'), add('cw'), `in ${year}`).replace(/^A/, 'a')}`;
+    return pct(add('c'), add('cw'), q === 0 ? 'the same days in 2025' : both.length < done.length ? `the same ${both.length} days in ${year}` : `the same ${s().one} a year before`);
   }
   function words() {
-    if (at !== null) { const o = pts(k)[at]; return [label(o), o.v === null ? 'No number' : usd(o.v), o.v === null ? 'The till was offline' : o.open && o.a === o.b ? 'So far today' : o.v === 0 ? 'Closed' : o.w ? pct(o.v, o.w, yb(o)) : 'No year before to compare with']; }
-    return [s().name(k, pts(k)), usd(whole(k).sum), against(k)];
+    if (at !== null) { const o = pts(k)[at]; return [label(o) + (o.a === o.b ? '' : lost(o.miss)), o.v === null ? 'No number' : usd(o.v), o.v === null ? 'The till was offline' : o.open && o.a === o.b ? 'So far today' : o.v === 0 ? 'Closed' : o.cw ? pct(o.c, o.cw, o.a !== o.b && (o.open || o.miss) ? `the same ${o.days} days in ${yb(o)}` : yb(o)) : 'No year before to compare with']; }
+    return [s().name(k, pts(k)) + lost(pts(k).reduce((a, o) => a + o.miss, 0)), usd(whole(k).sum), against(k)];
   }
   function draw() {
     const p = pts(k), low = first(), wait = far();
@@ -210,7 +214,7 @@
   $('all').onclick = () => {
     if (far()) return; const p = pts(k).filter((o) => o.v !== undefined).reverse();
     $('h2').textContent = s().name(k, pts(k));
-    $('table').innerHTML = `<table><thead><tr><th scope="col">${sp === 2 ? 'Month' : 'Day'}</th><th scope="col">Sales</th><th scope="col">Year before</th></tr></thead><tbody>${p.map((o) => `<tr><th scope="row">${sp === 2 ? MON[o.m] : `${WD[D(o.a).getUTCDay()].slice(0, 3)} ${D(o.a).getUTCDate()} ${MON[D(o.a).getUTCMonth()].slice(0, 3)}`}${o.open ? ' so far' : ''}</th><td>${o.v === null ? 'No number' : usd(o.v)}</td><td>${o.w === undefined || o.w === null ? '–' : usd(o.w)}</td></tr>`).join('')}</tbody></table>`;
+    $('table').innerHTML = `<table><thead><tr><th scope="col">${sp === 2 ? 'Month' : 'Day'}</th><th scope="col">Sales</th><th scope="col">Year before</th></tr></thead><tbody>${p.map((o) => `<tr><th scope="row">${sp === 2 ? MON[o.m] : `${WD[D(o.a).getUTCDay()].slice(0, 3)} ${D(o.a).getUTCDate()} ${MON[D(o.a).getUTCMonth()].slice(0, 3)}`}${o.open ? ' so far' : ''}${o.a !== o.b && o.miss ? `<br><small>${lost(o.miss).slice(2)}</small>` : ''}</th><td>${o.v === null ? 'No number' : usd(o.v)}</td><td>${o.w === undefined || o.w === null ? '–' : usd(o.w)}</td></tr>`).join('')}</tbody></table>`;
     $('table').scrollTop = 0; $('sheet').style.transition = ''; $('sheet').style.visibility = 'visible'; $('sheet').classList.remove('off'); $('shade').classList.remove('off'); others().forEach((x) => { x.inert = true; }); $('sheet').focus({ preventScroll: true }); opened = performance.now();
   };
   let opened = 0;

@@ -76,7 +76,7 @@
     chat(); const f = flow(), n = $('.ctw-new'); if (n) f.scrollTop = n.offsetTop - 6; else seek(); c.un = 0; more();
   }
   /* the end of the talk: the last message in view, its answers just under it */
-  function seek(soft) { const f = flow(), l = [...app.querySelectorAll('.ctw-m')].at(-1); if (l) f.scrollTo({ top: Math.max(0, Math.min(l.offsetTop - 34, l.offsetTop + l.offsetHeight + 62 - f.clientHeight + Math.max(0, l.offsetHeight - 60))), behavior: soft && !hf.reducedMotion ? 'smooth' : 'instant' }); }
+  function seek(soft) { const f = flow(), l = [...app.querySelectorAll('.ctw-m')].at(-1); if (l) f.scrollTo({ top: Math.max(0, l.querySelector('[data-undo]') ? l.offsetTop + l.offsetHeight + 8 - f.clientHeight : 0, /* Undo is always whole, also under a long answer */ Math.min(l.offsetTop - 34, l.offsetTop + l.offsetHeight + 62 - f.clientHeight + Math.max(0, l.offsetHeight - 60))), behavior: soft && !hf.reducedMotion ? 'smooth' : 'instant' }); }
   function chat(stay) {
     const y = flow()?.scrollTop, all = c.msgs, group = c.id === 'group', mine = all.filter((m) => m.who === 'me').at(-1), at = document.activeElement?.dataset || {}, held = at.b || at.undo || at.again, shown = !!app.querySelector(':focus-visible');
     const html = top(c.name) + `<button class="ctw-down" data-do="down" hidden></button><div class="ctw-flow"><div role="list" aria-label="Messages">${all.map((m, i) => { const me = m.who === 'me';

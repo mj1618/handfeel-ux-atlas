@@ -89,10 +89,12 @@
   /* The row that was pressed keeps its place, and the focus, until the tab changes, so the next row never slides under the thumb. */
   function redraw(here) { const id = document.activeElement?.dataset?.id; draw(here); if (id && !hf.preview && !root.contains(document.activeElement)) ($('list').querySelector(`[data-id="${id}"]`) ?? $('list').querySelector('button') ?? $('t0')).focus({ preventScroll: true }); }
 
+  /* A receipt that is sent again or taken back while the rest is on the way no longer counts with its old result. */
+  function forget(v) { const i = batch ? batch.list.indexOf(v) : -1; if (i < 0) return; batch.list.splice(i, 1); if (v.s === 'failed') batch.bad--; else if (v.s === 'sent') batch.done--; }
   function send(list) {
     list = list.filter((v) => v.s === 'new' || v.s === 'failed'); if (!list.length) return;
     if (!batch) { batch = { list: [], done: 0, bad: 0 }; setTimeout(work, 0); }
-    batch.list.push(...list); list.forEach((v) => { v.s = 'busy'; v.fresh = true; }); redraw(); tell();
+    list.forEach(forget); batch.list.push(...list); list.forEach((v) => { v.s = 'busy'; v.fresh = true; }); redraw(); tell();
   }
   function work() {
     const b = batch, v = b?.list.find((x) => x.s === 'busy');
@@ -105,7 +107,7 @@
   }
   function finish() { last = batch; batch = null; if (out) { badge = items.filter((v) => v.s === 'failed').length; icons(); system(last); } else { if (!hf.preview) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(last.bad ? [30, 60, 30] : 15); tell(); } }
   function halt() { const b = batch; clearTimeout(b.t); b.list.filter((v) => v.s === 'busy').forEach((v) => { v.s = 'new'; v.fresh = false; }); batch = null; last = null; redraw(); say('ok', b.done ? `Stopped. ${many(b.done)} sent` : 'Stopped. Nothing was sent', b.bad ? `${b.bad} failed: no signal. The rest is still here` : 'The rest is still here', null, 5000); }
-  function takeBack(list) { list.filter((v) => v.s === 'sent').forEach((v) => { v.s = 'new'; v.fresh = false; }); last = null; redraw(); say('ok', list.length === 1 ? `${list[0].name} is back` : `${many(list.length)} are back`, 'Laura no longer sees it'.replace('it', list.length === 1 ? 'it' : 'them'), null, 5000); }
+  function takeBack(list) { list.filter((v) => v.s === 'sent').forEach((v) => { forget(v); v.s = 'new'; v.fresh = false; }); last = null; redraw(); say('ok', list.length === 1 ? `${list[0].name} is back` : `${many(list.length)} are back`, 'Laura no longer sees it'.replace('it', list.length === 1 ? 'it' : 'them'), null, 5000); }
 
   function tell() {
     if (batch) { const n = batch.list.length, i = batch.done + batch.bad + 1; return say('busy', n === 1 ? 'Sending' : `Sending ${Math.min(i, n)} of ${n}`, n === 1 ? batch.list[0].name : 'You can leave the app', n > 1 ? ['Stop', halt] : null, 0, n > 1 ? (i - 1) / n : null); }
@@ -114,10 +116,11 @@
     say('ok', done === 1 ? 'Sent to Laura' : `${many(done)} sent to Laura`, done === 1 ? sent[0].name : '', ['Undo', () => takeBack(sent)], 7000);
   }
   function say(kind, title, text, act, ms, part) {
-    const fresh = toast.hidden, focused = toast.contains(document.activeElement); clearInterval(clockId);
-    toast.innerHTML = `${icon(kind)}<div><b></b><small></small></div>${act ? '<button type="button" class="top-do"></button>' : '<span></span>'}${part == null ? '' : `<i style="width:calc((100% - 32px) * ${part})"></i>`}`;
+    const fresh = toast.hidden, focused = toast.contains(document.activeElement), same = !fresh && act && toast.dataset.act === act[0]; clearInterval(clockId);
+    /* While the button says the same, it stays the same button: a new count neither drops a press nor starts the guard again. */
+    if (same) { const i = toast.querySelector(':scope > i'); if (i) i.style.width = `calc((100% - 32px) * ${part})`; } else toast.innerHTML = `${icon(kind)}<div><b></b><small></small></div>${act ? '<button type="button" class="top-do"></button>' : '<span></span>'}${part == null ? '' : `<i style="width:calc((100% - 32px) * ${part})"></i>`}`;
     toast.querySelector('b').textContent = title; const s = toast.querySelector('small'); s.textContent = text; s.hidden = !text;
-    const b = toast.querySelector('button'); if (b) { if (b.textContent !== act[0] || toast.dataset.act !== act[0]) changed = performance.now(); b.textContent = act[0]; b.onclick = () => { if (press - changed > 450) act[1](); }; if (focused) b.focus({ preventScroll: true }); } else if (focused) $('t' + tab).focus({ preventScroll: true }); toast.dataset.act = act?.[0] ?? '';
+    const b = toast.querySelector('button'); if (b) { if (!same) changed = performance.now(); b.textContent = act[0]; b.onclick = () => { if (press - changed > 450) act[1](); }; if (focused) b.focus({ preventScroll: true }); } else if (focused) $('t' + tab).focus({ preventScroll: true }); toast.dataset.act = act?.[0] ?? '';
     toast.hidden = out; toast.dataset.kind = kind; if (part == null || !toast.dataset.told) hf.announce([title, text].filter(Boolean).join('. ')); toast.dataset.told = part == null ? '' : 1;
     if (fresh && !out && !hf.reducedMotion) toast.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
     if (ms) { let left = ms; clockId = setInterval(() => { if (!hf.paused && !held && !out && !toast.matches(':hover') && !toast.contains(document.activeElement)) left -= 100; if (left <= 0) close(); }, 100); }

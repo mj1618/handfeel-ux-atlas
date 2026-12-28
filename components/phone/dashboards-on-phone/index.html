@@ -45,7 +45,7 @@
   .dph-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 8px 14px !important; }
   .dph-row time, .dph-row em { font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; } .dph-row em { text-align: right; } .dph-row small { display: block; font-size: 14px; color: var(--text-muted); } .dph-row small.down { font-weight: 600; }
   .dph-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 82px; padding: 6px 6px 22px; display: flex; gap: 2px; background: var(--surface); border-top: 1px solid var(--border); }
-  .dph-bar button { flex: 1 1 auto; position: relative; padding: 0 7px; border-radius: 14px; font-size: 14px; font-weight: 550; text-align: center; white-space: nowrap; color: var(--text-muted); }
+  .dph-bar button { flex: 1 1 auto; position: relative; padding: 0 4px; border-radius: 14px; font-size: 14px; font-weight: 550; text-align: center; white-space: nowrap; color: var(--text-muted); }
   .dph-bar [aria-selected=true] { background: var(--surface-2); color: var(--text); font-weight: 700; }
   .dph-bar i { display: inline-block; min-width: 20px; height: 20px; margin-left: 5px; padding: 0 5px; border-radius: 10px; background: var(--bad); color: var(--bg); font: 700 13px/20px var(--font-ui); }
   .dph-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .45); transition: opacity var(--dur-2); } .dph-shade.shut { opacity: 0; pointer-events: none; }
@@ -108,7 +108,7 @@
     { at: 0, title: 'Answer Theo’s leave request', why: 'By Monday. 29 March to 4 April, 8 classes. Somebody is free for 6 of them.', go: 'Approve leave', said: 'Approved. 2 classes still need a teacher.' },
   ];
   const TODAY = [['12:15 pm', 'Lunchtime yoga', 2, '11 of 16'], ['5:45 pm', 'Evening vinyasa', 1, '16 of 18', 0], ['6:00 pm', 'Evening stretch', 2, 'Full'], ['7:15 pm', 'Beginners', 3, '10 of 12', 1], ['7:30 pm', 'Yin yoga', 1, '12 of 18']];
-  let page = 0, all = false, clock = 550, checks = 0, fail = false, busy = false, day = 6, open = null, from = null, stamp = 0, goal = -1, openedAt = 0;
+  let page = 0, all = false, clock = 550, checks = 0, fail = false, busy = false, day = 6, open = null, from = null, home = 0, stamp = 0, goal = -1, openedAt = 0;
   const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')} am`;
   const mine = (p) => T.map((t, i) => [t, i]).filter(([t]) => p === 0 || t.at === p), left = (p) => mine(p).filter(([t]) => !t.done).length;
 
@@ -151,10 +151,10 @@
   /* ---- the sheet: a figure day by day, or the people who are free ---- */
   const top = (t) => `<div class="dph-grab"><h3>${t}</h3><button type="button" data-shut>Close</button></div>`;
   function sheet(html, name, what) {
-    if (!open) { from = document.activeElement; openedAt = performance.now(); } open = what; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').scrollTop = 0; $('sheet').style.transform = '';
+    if (!open) { from = document.activeElement; home = page; openedAt = performance.now(); } open = what; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').scrollTop = 0; $('sheet').style.transform = '';
     $('sheet').classList.remove('shut'); $('shade').classList.remove('shut'); $('sheet').inert = false; $('pager').inert = $('bar').inert = true; if (!hf.preview) $('sheet').focus({ preventScroll: true });
   }
-  function shut() { if (!open) return; const key = open.fig !== undefined ? `[data-fig="${open.fig}"]` : `[data-who="${open.who}"]`; open = null; $('sheet').style.transform = ''; $('sheet').classList.add('shut'); $('shade').classList.add('shut'); $('sheet').inert = true; $('pager').inert = $('bar').inert = false; if (!hf.preview) (from?.isConnected ? from : $('p' + page).querySelector(key))?.focus({ preventScroll: true }); }
+  function shut() { if (!open) return; const key = open.fig !== undefined ? `[data-fig="${open.fig}"]` : `[data-who="${open.who}"]`; open = null; $('sheet').style.transform = ''; $('sheet').classList.add('shut'); $('shade').classList.add('shut'); $('sheet').inert = true; $('pager').inert = $('bar').inert = false; if (page !== home) go(home, false); /* a studio chosen in the sheet was a look, not a move */ if (!hf.preview) (from?.isConnected ? from : $('p' + page).querySelector(key))?.focus({ preventScroll: true }); }
   function read(m) { const p = P[page], a = p.d[day][m], b = p.w[day][m], wd = DAYS[day].split(' ')[0]; return `<b>${DAYS[day]} March: ${show(m, a)}</b><small><u></u>The ${wd} before: ${show(m, b)}</small>`; }
   function sheetFig(m) {
     const p = P[page], now = add(p.d)[m], was = add(p.w)[m], [tone, word] = verdict(m, now, was), peak = Math.max(1, ...p.d.map((d) => d[m]), ...p.w.map((d) => d[m]));

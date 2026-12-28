@@ -355,7 +355,7 @@
       if (face) {
         Object.entries(slider(q)).forEach(([k, v]) => el.setAttribute(k, v));
       } else if (inFan) {
-        for (const k of ['aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext', 'aria-roledescription']) el.removeAttribute(k);
+        for (const k of ['aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext', 'aria-roledescription', 'aria-keyshortcuts']) el.removeAttribute(k);
         el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Take ${L.name} out`);
       }
       el.tabIndex = face || inFan ? 0 : -1;
@@ -372,7 +372,7 @@
     }
   }
   const slider = (p) => ({
-    role: 'slider', 'aria-roledescription': 'colour pin', 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-valuenow': Math.round(hueAt(p.x, p.y)) % 360,
+    role: 'slider', 'aria-keyshortcuts': 'Plus -', 'aria-roledescription': 'colour pin', 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-valuenow': Math.round(hueAt(p.x, p.y)) % 360,
     'aria-label': p.sealed ? `Group: ${p.ids.map((id) => lamps[id].name).join(', ')}` : p.ids.length > 1 ? `${lamps[top(p)].name}, on top of ${p.ids.length - 1} more` : lamps[p.ids[0]].name,
     'aria-valuetext': `${called(p.x, p.y)}, ${Math.round(satAt(p.x, p.y) * 100)} percent saturation`
   });
@@ -635,6 +635,9 @@
       Object.assign(q, spot(h, s), { ox: 0, oy: 0 });
       nudged = sel = q; clearTimeout(nudgeTimer); nudgeTimer = setTimeout(() => { nudged = null; }, 900);
       settle();
+    } else if (e.key === '+' || e.key === '=' || e.key === '-') { // brightness from the counter itself: on the way to the slider Tab selects the other lamps
+      e.preventDefault(); sel = p; dimBy(e.key === '-' ? -5 : 5);
+      hf.announce(`${names(p)}, brightness ${$('dim').getAttribute('aria-valuetext')}`);
     } else if (k === 'g') {
       const near = pins.filter((q) => q !== p).sort((a, b) => Math.hypot(px(a) - px(p), py(a) - py(p)) - Math.hypot(px(b) - px(p), py(b) - py(p)))[0];
       if (!near) return;
@@ -643,13 +646,13 @@
     } else if (k === 'u' && p.ids.length > 1) split(p);
     else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (p.sealed) { fan = fan === p ? null : p; settle(); if (fan) { lamps[p.ids[0]].el.focus(); hf.announce('Group open. Choose a lamp to take out, Escape to close'); } } else if (p.ids.length > 1) lock([p]);
+      if (p.sealed) { fan = fan === p ? null : p; settle(); if (fan) { lamps[p.ids[0]].el.focus(); hf.announce('Group open. Choose a lamp to take out, Escape to close'); } } else if (p.ids.length > 1) lock([p]); else dim.focus({ preventScroll: true }); // one lamp: straight to its brightness
     }
   });
 
   /* ---- brightness: lamps in a group keep their ratio ---- */
   const dim = $('dim');
-  let dimming = null, dimmed = 0;
+  let dimming = null, dimmed = 0, dimmedPin = null;
   function setLevel(v) {
     const p = sel, now = level(p), next = clamp(v, 0.01, 1);
     p.ids.forEach((id) => { lamps[id].b *= next / now; });
@@ -666,7 +669,7 @@
   });
   dim.addEventListener('pointermove', (e) => { if (e.pointerId === dimming?.id) setLevel(dimAt(e) - dimming.off); });
   for (const t of ['pointerup', 'pointercancel']) dim.addEventListener(t, (e) => { if (e.pointerId === dimming?.id) { dimming = null; if (t === 'pointercancel') undo(); else tell(); } });
-  function dimBy(d) { if (note === 'globe') note = ''; const now = performance.now(); if (now - dimmed > 900) remember(); dimmed = now; setLevel(Math.round(level(sel) * 100 + d) / 100); }
+  function dimBy(d) { if (note === 'globe') note = ''; const now = performance.now(); if (now - dimmed > 900 || dimmedPin !== sel) remember(); dimmed = now; dimmedPin = sel; setLevel(Math.round(level(sel) * 100 + d) / 100); }
   dim.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 20, PageDown: -20, Home: -100, End: 100 }[e.key];
     if (d && !e.ctrlKey && !e.metaKey) { e.preventDefault(); dimBy(d); }

@@ -2,12 +2,9 @@
 
 Most useful first. The rule for the order is in [decisions.md](decisions.md). Before building anything, search for it: `node scripts/find.mjs <words>`.
 
-## 0. Page designs for marketing pages (asked for by the owner, 2026-12-28)
+## 0. More visual page designs (asked for by the owner)
 
-The owner feels that page designs such as landing pages and hero headers are missing. By structure they are here: 11 types and 66 options in `web/marketing`, all of them live. But seen side by side, the 6 landing pages and 7 heroes look like one design: white, one blue, small type, no pictures. On a marketing page the look is part of the choice, and our rule "a different look is not an option" leaves that out.
-
-Proposal: for landing pages and heroes first, complete pages in clearly different visual directions (for example picture-led, big type, dark product, warm and local, editorial, playful), each with when it fits and what it costs. Original artwork, nothing taken from a kit. This needs a small exception in `docs/webkit-spec.md` for marketing pages. The owner has not decided yet: ask before building.
-Also cheap: marketing pages are hard to find on the site, because the list starts with the most useful elements and "Pages" holds several hundred.
+The owner found the marketing pages all alike: right structure, one look. The first six designs are built and tested: `web/marketing/landing-page-designs`, under the exception in `docs/webkit-spec.md` 4.2. The owner asked to start small and to watch token use, so ask before adding more. If they want more: the same for whole sites of other kinds (shop home, event, app download, portfolio), and other directions (Swiss grid, luxury with much space, retro, photo with real photos if the owner can supply some). Each design took about 100,000 tokens to build and 45,000 to test.
 
 ## 1. Found by comparing with Tailwind Plus (2026-12-28)
 

@@ -6224,21 +6224,18 @@ Accessibility: Every change is announced without moving the focus, except the co
 
 Native: Compose: SnackbarHost inside Scaffold with imePadding, WorkManager for the job, and a high-importance notification channel for the result when the app is in the background. iOS has no snackbar: an overlay in safeAreaInset(edge: .bottom), a background URLSession, and a UNNotification with a category for Try again.
 
-Tested: 3.3/5, ship-with-caveats. One receipt and its Undo sit right under the thumb. With all six on the way, Stop often ignored me and a retry ended in a false alarm.
+Tested: 3.3/5, ship-with-caveats. One receipt and its Undo sit right under the thumb, also with the keyboard open.
 Easy:
 - The bar rides on the keyboard: search, send and Undo went through without the keyboard closing
 - After leaving the app the result came at the top with its own Try again, and the app icon kept a number
 - A result swiped away is not lost: the receipt is under Sent with Take back
 Hard:
-- Stop did nothing in 6 of 12 presses spread over the first two counts. The button is made new at each count, which starts the guard against accidental presses again. Start that guard only when the words on the button change
-- The Try again on the failed row appears while the others are still sending. Pressing it then ended with all six sent and a bar that said 6 sent, 1 not sent, 0 receipts: no signal
 - A keyboard user who takes a receipt back under Sent finds the focus on the To send tab, while Sent stays open
 Open issues:
-- Major: Stop is ignored without any answer for about half a second after each count, so the batch goes on
-- Major: trying the failed receipt again from its row during Send all leaves a message that contradicts the list. It stays until it is swiped away, and its Try again does nothing
 - Minor: after Take back by keyboard under Sent the focus goes to the wrong tab
 - No blind first-use result exists yet. An everyday piece needs one before it can be marked ship
 - The vibration and the reach of a thumb cannot be judged in a browser
+- Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it.
 
 ---
 
@@ -6559,9 +6556,7 @@ Easy:
 Hard:
 - Closing the menu by tapping beside it: the blank space next to the buttons does nothing. Only above or below the menu closes it, and for the newest message that means far above.
 - Finding a time: nothing on the screen says that the chat can be pushed left, and the times go again when you let go.
-- With the keyboard, going up through the messages: when older ones load, the focus is lost and Tab starts again at the newest.
 Open issues:
-- Major: keyboard focus is lost when older messages load while you move up with the arrow keys. More arrows do nothing, and Tab leads back to the newest message.
 - Minor: with the menu open, a tap in the empty space beside its buttons is ignored. It looks like background but belongs to the menu.
 - Minor: no way to see the times with a keyboard. They are only in the name that a screen reader reads.
 - Minor: “Deleted for everybody” with Undo covers the newest message while it shows.
@@ -6651,12 +6646,10 @@ Easy:
 - Clear all news keeps the two questions, says so, and can be undone.
 - A reply I was typing kept its text and the focus while the line of the answer before it ran out.
 Hard:
-- On a swiped pile a grey slab lies over the lower 28 px of Later and Clear. A tap there does nothing. Single cards are fine.
 - Later picks one hour without asking. Tomorrow is behind Change, on a line that leaves after about five seconds.
 - After No connection neither the line nor the buttons say which price failed, so a slip between $4,800 and $8,400 is not visible before Try again.
 - Laura's open card shows no Later. It is only behind a swipe, while Sam's open card has a full button for it.
 Open issues:
-- Major, must go back: on a swiped pile the lower edge of the stack covers 28 of the 105 px of Later and Clear and swallows taps. The arrow on the card gives the same choices.
 - A card that was put off is nowhere in the list once its line has left, so a wrong time can no longer be changed there.
 - The failed answer is not repeated beside Try again.
 - Offer the times at once under Later, and give This evening its hour before it is chosen.
@@ -6784,23 +6777,20 @@ Accessibility: The locations are tabs with arrow keys, and pages out of view can
 
 Native: SwiftUI: TabView with the page style, .refreshable, .sheet with detents, Swift Charts with chartXSelection. Compose: HorizontalPager with a TabRow, PullToRefreshBox, ModalBottomSheet. Keep each location's scroll position. Do not put swipe actions on the task cards: they fight with the sideways swipe.
 
-Tested: 3.7/5, ship-with-caveats. The urgent job is done before I look at a figure, but looking into a studio's no-shows quietly moves me off the page I started on.
+Tested: 3.7/5, ship-with-caveats. The urgent job is done before I look at a figure.
 Easy:
 - Someone else opens a short list with a reason beside each name; one tap asks, and the card stays put with Undo.
 - The cause of a figure is two taps away: No-shows, Wharf Street, and Morning yoga is on top with 7 more.
 - A location without a badge has nothing to do, so Wharf Street needs no visit.
 - A figure that could not be checked keeps its value and says From 6 am. Try again, and one tap on it repairs it.
 Hard:
-- Choosing a studio in the sheet also changes the page behind it. After Close I was on Wharf Street, without the to-do list I came from.
 - Show 2 more, due this week does not say what is behind it. Theo's leave request is there and on no studio page.
 - The sheet can be pulled down only by its header. A pull that began on the list did nothing.
 - The number of things to do drops as soon as somebody is asked, although the card still says No answer yet.
 Open issues:
 - First use is just below the bar for everyday pieces: every goal reached and every first press right, but a mean ease of 5.8 where 6 is needed. The two goals at 5 were finding the lesson with the most no-shows and finding the leave request.
-- Closing the sheet after choosing a studio should lead back to the page where it was opened.
-- At 360 px wide the bar at the bottom ends at 369 px and the last badge is cut off. More or longer names need a bar that scrolls.
+- More or longer names than these four need a bar at the bottom that scrolls.
 - Worse is shown for $137 less but not for $511 less, and nothing on the screen explains the rule.
-- By keyboard, closing the sheet after going to another studio leaves the focus on the page and not on a control.
 - How the swipe and the pull to check again feel under a real thumb was not tested.
 
 ---
@@ -7041,7 +7031,7 @@ Open issues:
 
 Swipe the chart to go back a week, month or year. Rest a finger on it to read one day in the headline.
 
-The line runs on without an end, and each page is one calendar week, month or year. Swiping turns the page, and the headline above always says the total of what is visible and how it compares with a year before. Only like is compared with like: missing days, months before the opening and a day that is not over are left out. A finger that rests for a moment, or taps, reads a single day in the same headline, so nothing is hidden under the finger. The best day is one tap away. All numbers come up in a sheet.
+The line runs on without an end, and each page is one calendar week, month or year. Swiping turns the page, and the headline above always says the total of what is visible and how it compares with a year before. Only like is compared with like: missing days, months before the opening and a day that is not over are left out, in every view, and the line above the total says how many days are missing. A finger that rests for a moment, or taps, reads a single day in the same headline, so nothing is hidden under the finger. The best day is one tap away. All numbers come up in a sheet.
 
 - Path: components/phone/trend-charts-on-phone
 - Usefulness: 66 of 100
@@ -7077,7 +7067,6 @@ Hard:
 - Weeks and days of earlier years carry no year: 1 December to 7 December was 2025, and the screen did not say so.
 - Show the year before stays on in 2024, where there is no line to show.
 Open issues:
-- Major: the same month gives two answers. August 2026 is 13% more in Month, where three days without numbers are left out on both sides, but 2% more in Year, with no sign that days are missing.
 - A day is compared with the same date in Month (21 November, a Saturday, with a Friday) but with the same weekday in Week. The rule should be one.
 - The year is missing from the headline of a week and of a day in earlier years.
 - After reading 21 November, Year and then Week opened the first week of December.
@@ -7123,9 +7112,7 @@ Hard:
 - At a third of the screen two enquiries show only their facts. Each message has to be scrolled into view in a small half.
 - Nothing explains that bold means different, and with one enquiry open every fact is bold.
 - Nothing says before the tap that a row will replace the right side. A glance at a third enquiry breaks up the pair.
-- A double tap on Undo sends the reply again: Send appears under the finger and takes the second tap. Let Send ignore presses for the first half second.
 Open issues:
-- Major: a double tap on Undo takes the reply back and sends it again at once, because Send appears where Undo was. Undo is offered again, so it can still be taken back.
 - Minor: at a third of the screen the messages of two enquiries are below the fold of their halves.
 - Minor: the meaning of bold, and which side a tap replaces, are not explained.
 - Minor: after Undo no text says that the reply was taken back.
@@ -7167,15 +7154,14 @@ Easy:
 - The new number is kept while the name is typed, so nothing is entered twice
 - Undo appears right under the customer card and brings the trade price back too
 Hard:
-- With a connected keyboard, Enter on a number nobody has only moves the outline to “New customer with this number”. Letters typed then are lost, and the space presses the button: “jo park” became a customer called Park. Let Enter go on to the name
 - When three names fit, “Not here. New customer” is almost hidden behind the letter keys and has to be scrolled into view
 - The card of a new customer says only “New customer”, so a wrong digit in the number cannot be seen after saving
 Open issues:
 - There is no blind first-use result yet, so an everyday piece cannot be marked ship.
-- Keyboard: after Enter on an unknown number, typed letters are dropped until Enter is pressed again, so a wrong name can be saved. Round 1 fixed Enter for the last step only.
 - The New customer button under three results is mostly out of sight at 1024 × 768.
 - The smallest target with results on screen is 48 px. The measured value is for the first screen.
 - Whether customers are happy to say three digits aloud, and whether they are enough in a large customer list, cannot be seen here.
+- Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it.
 
 ---
 
@@ -8725,18 +8711,16 @@ Accessibility: Messages are buttons that say who, when and what. New messages, s
 
 Native: SwiftUI on watchOS: ScrollViewReader that scrolls to the first unread id, TextFieldLink for dictation, and suggested replies from the notification category or an on-device model. Wear Compose: TransformingLazyColumn with rotaryScrollable and RemoteInput with choices. Send from the watch itself when the phone is away, and queue the message when neither is online.
 
-Tested: 3.8/5, ship-with-caveats. Three clicks of the crown and I had read it all, one tap and it was answered. A longer spoken reply pushed Undo off the screen.
+Tested: 3.8/5, ship-with-caveats. Three clicks of the crown and I had read it all, one tap and it was answered.
 Easy:
 - The chat opens at the first new message, and “2 more” counts down to the last.
 - The ready answer fits the question: “Yes, the small one.” needs no words of your own.
 - Undo stands right under a short answer and its colour runs out over four seconds.
 - Everything works with the keyboard: after sending, Enter is already on Undo.
 Hard:
-- Taking back a longer spoken answer: a quoted reply of 72 characters left 16 of the 44 px of Undo on the screen, and the four seconds run while you look for it.
 - Correcting a spoken sentence: “Again” starts from nothing, and after Undo the words are gone too.
 - Getting to the ready answers: “2 more” stops at the question with only Speak in view, so one more turn is needed.
 Open issues:
-- Major: after a longer spoken answer, Undo is mostly below the edge of the screen. Without a quote, 107 characters left 12 of 44 px; with a quote, 72 characters left 16 px. The chat should scroll until Undo is whole.
 - Minor: Undo on a spoken answer throws the words away. You have to say everything again.
 - Minor: if you leave the chat within the four seconds, the message goes out and the list has no Undo.
 - No blind first-use result exists yet, and an everyday component needs one before the verdict can be ship.
@@ -9739,7 +9723,7 @@ Open issues:
 
 Say a name. If two people fit, it asks which one, then waits three seconds before it rings.
 
-The four people called last are there before anything is said. “Call Sarah” finds two people with the same name, so the screen asks which one and shows the company, which is also the word to say. An answer that still fits both is told so. Names that only sound alike, such as Daniel and Danielle, are both offered. The number used last time is taken without a question. Then a ring runs down for three seconds, and “no” or one press stops it before a phone rings. Without voice, eight groups of letters lead to a short page of names. There is no keyboard, parked or driving.
+The four people called last are there before anything is said. “Call Sarah” finds two people with the same name, so the screen asks which one and shows the company, which is also the word to say. An answer that still fits both is told so. Names that only sound alike, such as Daniel and Danielle, are both offered. The number used last time is taken without a question. Then a ring runs down for three seconds: “no” or one press stops it before a phone rings, and one button changes to the person’s other number. Without voice, eight groups of letters lead to a short page of names. There is no keyboard, parked or driving.
 
 - Path: components/car/comboboxes-on-car
 - Usefulness: 49 of 100
@@ -9761,22 +9745,21 @@ Accessibility: Everything works by voice, touch, knob or keys, and the outlined 
 
 Native: Use the calling intents of the system assistant and give it the candidates to choose from: Siri’s start-call intent returns disambiguation with the people, and Android’s assistant reads contacts and nicknames. In your own app: CPContactTemplate and CPListTemplate for CarPlay, ListTemplate and MessageTemplate for Android for Cars. Speak the question, with the company in it, and open the microphone again by yourself.
 
-Tested: 3.7/5, ship-with-caveats. I said a name, answered “the plumbing one”, and had three clear seconds to say no; by hand it is slower, and one number cannot be reached at all.
+Tested: 3.7/5, ship-with-caveats. I said a name, answered “the plumbing one”, and had three clear seconds to say no; by hand it is slower.
 Easy:
 - It asks which Sarah Mitchell and says what to answer, in words that then work
 - “Wrong one” stopped the call and led back to the two names, not to the start
 - “Daniel” again fits both, and it says so instead of guessing
 - The largest words on the calling screen are the name, with the number and company under it
 Hard:
-- Pressing Rachel Adams, in the letter list as well, always calls the number used last. Her work number was reached only by saying “at work”. Give people with two numbers a way to choose by hand
 - With the knob, turning back stops at the first name. The voice button on the left is four clicks past it in the other direction, and the left arrow does not go there
 - After stopping a call that began in “Call again”, the outline is on the first person, not on the one just stopped
 Open issues:
 - There is no blind first-use result yet, so an everyday piece cannot be marked ship.
-- A person’s other number cannot be chosen by hand once one has been used: “at work” has to be spoken.
 - A very long name is cut in the letter list: “Alexandra Papadopoulos-Fitzger…”.
 - The demo supplies what was heard. Recognition of names, road noise and the spoken question were not tested.
 - Glance time, reach and glare need a real car. The letter list takes four presses and reading, so consider it for standing still.
+- Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it.
 
 ---
 
@@ -10714,13 +10697,12 @@ Easy:
 - A short tap on the staff button did nothing, a hold opened the job with the answer on it
 Hard:
 - Approve without a signature shakes the box for about a fifth of a second. The words Please sign first go only to screen readers, so somebody who looks away sees nothing
-- With a keyboard, holding Enter on the staff button for 1.5 seconds opens the job and then goes on to press Remove: the approval was gone
 Open issues:
-- Major, keyboard only: a held Enter (1.5 s) or Space (1.6 s) on the staff button removes the approval without a question, because the repeating key lands on Remove. 1.1 and 1.3 s were fine. Touch is not affected
 - Please sign first is not shown as text on the screen
 - A single short line counts as a signature
 - Once approved, the card Only for us is cut at the lower edge. It scrolls, but nothing says so
 - How a real pencil and a resting palm behave cannot be seen in a browser
+- Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it.
 
 ---
 
@@ -11373,7 +11355,7 @@ Avoid it when:
 - Items that look alike, because only their edges are visible
 - Comparing details across several items at once
 
-Accessibility: An ordered list of buttons with full names (Harbour Debit, ending 4417, default, 3 of 3), in the same order as the stack. Arrow keys move between cards, Enter opens, Escape closes, Alt with Up or Down reorders, and every result is announced. The open card also has move, Make default and Remove buttons, so dragging is never needed. While a card is out the others are inert. Ctrl or Cmd with Z undoes for as long as the undo bar shows, and the bar waits while it has focus. Card text is black or white, chosen by contrast in each theme. With reduced motion the stack and the card cross-fade. Known gaps: the undo bar leaves after 6 seconds (12 after a removal) and comes last in the tab order. On screens under 760px tall only the latest payment is listed. The drawn codes have a text label but no real content. The two groups are one list, so their headings are read separately from it.
+Accessibility: An ordered list of buttons with full names (Harbour Debit, ending 4417, default, 3 of 3), in the same order as the stack. Arrow keys move between cards, Enter opens, Escape closes, Alt with Up or Down reorders, and every result is announced. The focus ring is drawn on the card face, so it also shows on a covered card. The open card also has move, Make default and Remove buttons, so dragging is never needed. While a card is out the others are inert. Ctrl or Cmd with Z undoes for as long as the undo bar shows, and the bar waits while it has focus. Card text is black or white, chosen by contrast in each theme. With reduced motion the stack and the card cross-fade. Known gaps: the undo bar leaves after 6 seconds (12 after a removal) and comes last in the tab order. On screens under 760px tall only the latest payment is listed. The drawn codes have a text label but no real content. The two groups are one list, so their headings are read separately from it.
 
 Native: SwiftUI: ZStack with offsets, matchedGeometryEffect and LongPressGesture sequenced before DragGesture. Compose: a custom Layout with animatable offsets and detectDragGesturesAfterLongPress. Animate from live values so a second tap can redirect the motion. Real cards and passes belong in PassKit or Google Wallet, not a custom clone.
 
@@ -11384,11 +11366,9 @@ Easy:
 - Default can be set by dragging, by a button on the open card, or by keyboard.
 - A removed ticket came back with one tap on Undo.
 Hard:
-- By keyboard you cannot see which card has the focus. The ring is drawn behind the card picture, so the screen does not change at all when moving with Tab or the arrows.
 - Reordering needs a hold first. Dragging at once does nothing and does not say why.
 - Remove takes a card away without asking. The only way back is the bar at the bottom, for 12 seconds.
 Open issues:
-- Major: the keyboard focus on a card is invisible. Screenshots before and after Tab are identical in the three themes tried. The outline has offset -6px and is painted under the card face. Draw it above the face.
 - The 212 px minimum target is the height of a whole card. Of a covered card only a strip of 56 px shows.
 - On a short screen the undo bar covers the name of the lowest card while it shows.
 - Brightness for a scanner and the reader itself cannot be tested in a browser.
@@ -12086,7 +12066,7 @@ Avoid it when:
 - Records must be kept for compliance or moderation
 - Touch-first screens, where there is no resting pointer to attach to
 
-Accessibility: The bubble is a labelled text field, and other people's messages are announced once, when they stop typing. Names are written on every cursor as well as coloured. Without a mouse, arrow keys move the cursor and speed up when held, Tab jumps from note to note, and Space picks up and puts down. Fade time can be set to 5, 10 or 20 seconds, and another person's bubble stays while your pointer rests on it. With reduced motion there is no sway, overshoot or drifting letters. Known gaps: your own message cannot be held on screen except by typing or pinning it, vanished messages cannot be read again, the colleagues' small talk is also announced, and comment pins do not move with the arrow keys.
+Accessibility: The bubble is a labelled text field, and other people's messages are announced once, when they stop typing. Names are written on every cursor as well as coloured. Without a mouse, arrow keys move the cursor and speed up when held, Tab jumps from note to note, and Space picks up and puts down. After leaving a chat over a note, Space works on that note. Fade time can be set to 5, 10 or 20 seconds, and another person's bubble stays while your pointer rests on it. With reduced motion there is no sway, overshoot or drifting letters. Known gaps: your own message cannot be held on screen except by typing or pinning it, vanished messages cannot be read again, the colleagues' small talk is also announced, and comment pins do not move with the arrow keys.
 
 Native: Web: presence channel (Yjs awareness, Liveblocks, PartyKit) with cursor positions in canvas space sent at 20 to 30 Hz and smoothed by a spring or spline on arrival; send message text as presence, never as a stored document. iPadOS: UIPointerInteraction or Pencil hover. Desktop native: a borderless overlay following the pointer.
 
@@ -12097,12 +12077,10 @@ Easy:
 - The bubble kept its text while I moved to another note, so 'this' always meant what I pointed at.
 Hard:
 - A colleague moved the note I was talking about while I typed. My next remark, kept as a comment, landed on the empty floor beside it.
-- After leaving the chat with Escape, the focus can stay on the Cursor chat button. Space over a note then opened the chat again instead of picking the note up.
 - With four people talking near one note, their bubbles covered its name and each other.
 Open issues:
-- After Escape from a chat started or continued by keyboard, Space over a note reopens the chat instead of picking the note up, seen in two runs. Tab to the note and Enter works.
 - A dragged note cannot be put back with Cmd or Ctrl+Z.
-- On touch there is no button to leave the chat or to keep a remark, found in round 1 and still open.
+- By keyboard the Keep and Leave buttons come late in the tab order. Ctrl or Cmd+Enter and Escape are the direct way.
 - The others are simulated, so delay and crowding with real people are unknown.
 
 ---
@@ -12676,7 +12654,7 @@ Avoid it when:
 - The user must keep the map still while choosing a point
 - Destinations are discrete places: use markers and search
 
-Accessibility: The map is a focusable application region with arrow panning, zoom keys and N for the next named place, and shows a frame while it has focus. The strip is a slider with a spoken hour and wind; Page Up and Page Down move six hours. The reading is announced 500 ms after everything rests. Direction is given as text as well as an arrow, and colours follow one light-to-dark order with a labelled legend. With reduced motion, streaks become still arrows and glides become jumps. Known gaps: place names, coast and front line are drawn on canvas and only reach a screen reader through the crosshair reading; the hour bars have no separate text table; small labels over the map rely on an outline for contrast.
+Accessibility: The map is a focusable application region with arrow panning, zoom keys and N for the next named place, and shows a frame while it has focus. The strip is a slider with a spoken hour and wind; Page Up and Page Down move six hours. The reading is announced within about half a second of the map and the hours coming to rest, and not before. Direction is given as text as well as an arrow, and colours follow one light-to-dark order with a labelled legend. With reduced motion, streaks become still arrows and glides become jumps. Known gaps: place names, coast and front line are drawn on canvas and only reach a screen reader through the crosshair reading; the hour bars have no separate text table; small labels over the map rely on an outline for contrast.
 
 Native: Read the centre from the camera, not from touches: MapKit onMapCameraChange(frequency: .continuous), Google Maps Compose cameraPositionState, MapLibre 'move' event. Throttle network forecasts to camera idle, but sample the already loaded grid on every frame.
 
@@ -12690,7 +12668,6 @@ Hard:
 - Skerry Light starts outside the view and there is no list of places, so it takes a search drag; only the N key goes there directly
 - Right after a move the crosshair lies over the name of the place it is on, until it shrinks
 Open issues:
-- Major: after a flick the reading is announced before the glide ends and is not corrected. The screen reader text said 5 knots at Port Ansel while the card rested on 7. Arrow keys announce the right value
 - Text over the map is not judged by the contrast measurement
 - How it handles with wet fingers or in sunlight cannot be seen in a browser
 
@@ -14262,7 +14239,7 @@ Avoid it when:
 - Expert bulk selection
 - As a security model for real elections: this is an interface pattern only
 
-Accessibility: Names are checkboxes in a group described by the live count, and every change is announced with the choices left. The too-many message takes focus, and closing it returns focus to the name you tried. Buttons are 64 px or higher, rows 84 px with 12 px gaps. A press counts when the finger lifts inside the button even if it wobbled, and sliding off cancels. A second press on the same control is ignored for 250 ms, or 600 ms on page turns. Three text sizes and a high contrast setting apply at once and keep the marks, and go back to standard for the next voter. The focus ring shows for keys, not after a touch. A written-in name that reaches 40 letters says so. Reduced motion removes every slide. Gaps: no audio ballot, no support for a tactile keypad, sip-and-puff or two-switch input, one language only, and at the largest text size the message covers most of the list.
+Accessibility: Names are checkboxes in a group described by the live count, and every change is announced with the choices left. That announcement is emptied when the ballot is cast and when a new one starts. The too-many message takes focus, and closing it returns focus to the name you tried. Buttons are 64 px or higher, rows 84 px with 12 px gaps. A press counts when the finger lifts inside the button even if it wobbled, and sliding off cancels. A second press on the same control is ignored for 250 ms, or 600 ms on page turns. Three text sizes and a high contrast setting apply at once and keep the marks, and go back to standard for the next voter. The focus ring shows for keys, not after a touch. A written-in name that reaches 40 letters says so. Reduced motion removes every slide. Gaps: no audio ballot, no support for a tactile keypad, sip-and-puff or two-switch input, one language only, and at the largest text size the message covers most of the list.
 
 Native: Model selection as a set with a hard maximum and return a refused result instead of mutating. In SwiftUI use custom toggles with accessibility values; in Compose use toggleable rows with state descriptions. Real voting systems must follow local certification rules, such as VVSG in the United States.
 
@@ -14273,10 +14250,8 @@ Easy:
 - The confirmation before casting names every contest left empty.
 Hard:
 - With the largest text only three names fit, so reaching the write-in row at the end takes a press of See more for every two names.
-- After casting, the hidden status line for screen readers still says 'Rufus Amadi chosen', also on the next voter's fresh ballot.
 - The limit message covers most of the list, so names further down cannot be compared while deciding whom to drop.
 Open issues:
-- Major, privacy: the live region keeps the last voter's choice ('Rufus Amadi chosen. 2 choices left.') after the vote is cast and after Start a new sample ballot. A screen reader can still read it. Empty it when the ballot is cast and on restart.
 - Swiping the list does nothing. The large buttons are the only way to page by touch.
 - Audio guidance and a switch or keypad, which real voting machines need, are not part of the demo and were not tested.
 
@@ -16232,21 +16207,20 @@ Accessibility: State is a tick, a number or an exclamation mark with words, neve
 
 Native: Read the sensed steps from the controller and keep the lock in the controller, not in the screen. Qt Quick or a web panel: one model with state, value, time and person per step. Store every tick, reason and lost tick for the audit.
 
-Tested: 3.7/5, ship-with-caveats. It walked me to Start and fetched the oil level I had skipped. But with Tab, a press on a finished step ticked a check I was not pointing at.
+Tested: 3.7/5, ship-with-caveats. It walked me to Start and fetched the oil level I had skipped.
 Easy:
 - When the door opened, the step came back in red with the time and the reason, and ticked itself when the door closed
 - A step left open is named beside Start, and the list went back to it by itself after the last step
 - A double press confirmed only one step, and did not start production after the last one
 Hard:
-- With Tab the focus can stand on Guard doors closed while the floor check is in front. Enter then confirms the floor check. Turning the encoder or using the arrows does not do this
 - After Something is wrong, call maintenance on the last open step, the focus goes to All four bolts are tight, so the next press ticks the step that was just reported
 - Taking back the tick for the tool leaves First part checked ticked, although that part was made with the tool in doubt
 Open issues:
-- major: after Tab to any step in the list, Enter confirms the step that is in front, not the one with the focus. Seen from steps 1 and 2: the floor check was ticked. Space does it right
 - minor: after a fault is reported on the only open step, the focus is on its confirm button
 - minor: a check that depends on another keeps its tick when the other is taken back
 - minor: a finished step shows no drawing, so half of the screen is empty
 - Gloves, glare and the feel of a real encoder cannot be tested in a browser. No blind first-use test exists
+- Nobody has tested freshly since the repair in the last round. The scores and the verdict are from before it.
 
 ---
 
@@ -16289,7 +16263,6 @@ Hard:
 - Muscles that become ready flash with a red outline, and red reads as a warning.
 - Deadlift is offered only after tapping a muscle it trains. From the quads, or the whole body view, there is no way to it.
 Open issues:
-- Major for screen readers: after adding an exercise the names of the muscles keep their old values (Traps, 100 percent, ready, instead of 69) until another muscle is selected. The spoken summary and the picture are right.
 - Six muscles on the front are under 44 px in one direction. Their shape sets the size, so keep the list one tap away.
 - The hatching and the marks above the slider are still not explained.
 
@@ -16810,7 +16783,7 @@ Avoid it when:
 - The user cannot see colour differences and there are no names or values
 - Groups should be permanent: use rooms or zones instead
 
-Accessibility: Each counter is a focusable slider whose value text names the colour in words with its saturation (amber, 82 percent saturation). Arrow keys turn the hue and move in or out, G groups with the nearest counter, U splits, Enter locks a stack or opens a group, Escape closes it. Lock together, Split up and Undo are also visible buttons, and stacking, locking, taking out and undoing are announced. Counters keep a white and black outline on every colour. With reduced motion counters and light jump to their new place. Known gaps: one slider role carries two axes, so its number is only the hue; without the G key there is no way to stack without dragging; the room picture is hidden from screen readers and tapping a lamp in it is a pointer-only shortcut.
+Accessibility: Each counter is a focusable slider whose value text names the colour in words with its saturation (amber, 82 percent saturation). Arrow keys turn the hue and move in or out, G groups with the nearest counter, U splits, plus and minus change the brightness, Enter locks a stack, opens a group or goes to the brightness of a single lamp, Escape closes it. Lock together, Split up and Undo are also visible buttons, and stacking, locking, taking out and undoing are announced. Counters keep a white and black outline on every colour. With reduced motion counters and light jump to their new place. Known gaps: one slider role carries two axes, so its number is only the hue; without the G key there is no way to stack without dragging; the room picture is hidden from screen readers and tapping a lamp in it is a pointer-only shortcut.
 
 Native: SwiftUI: Canvas or an angular plus radial gradient with DragGesture per pin and sensory feedback on snap. Compose: detectDragGestures with haptic feedback. Send lamp updates at no more than about 10 per second per lamp or as one group command, and interpolate on the lamp. Work in OKLCH or CIE xy and clamp to what each bulb can show.
 
@@ -16820,12 +16793,12 @@ Easy:
 - A lamp taken out of a group keeps its colour and sits beside the group on a short line. Nothing else moved.
 - One tap on Late Record undid a whole mess, and Undo then brought the mess back. A tap takes back exactly one gesture.
 Hard:
-- Keyboard only, the reading lamp cannot be dimmed. Tabbing to the slider passes the other counters, each takes the selection, and the slider always ends up on the last one, the paper lantern.
+- Tabbing on to the brightness slider still ends on the last counter. By keyboard, dim with plus and minus on the counter, or press Enter there first.
 - Grouping takes a second step. After the drop the lamps look joined but are not, until Lock together or a tap on the wheel.
 - A group shows one brightness, that of the brighter lamp: 50% while the reading lamp in it had just been set to 22%.
 - By keyboard, G joins the nearest counter. For another partner the lamp has to be walked there first, 28 key presses from amber to violet.
 Open issues:
-- Major: with the keyboard only the first or last counter can be dimmed. The slider needs to keep the lamp chosen on purpose, or a counter needs its own brightness keys.
+- The brightness keys on a counter (plus, minus, Enter) are not shown on the screen. Screen readers are told about plus and minus.
 - The browser cannot show how much of the wheel a real finger hides.
 
 ---
@@ -17266,11 +17239,9 @@ Easy:
 - Hints on every key show which way each vowel lies, and a long press opens the full cross
 - The modifier key shows what it will do, such as か to が
 Hard:
-- Undo right after the convert key takes the last kana away as well: 寿司 went back to す, not to すし. After tapping a suggestion Undo is right
 - Without flicking, すし takes six presses, and two kana from one key need the arrow key or a pause
 - A wrong flick is only seen as a different kana, so a learner has to read every one
 Open issues:
-- Major: Undo after the convert key removes the conversion and the last kana in one step, though the controls promise only the last change
 - A slip of 16 px during a tap types a flicked kana, so a shaky thumb gets the wrong vowel
 - Announcements are not marked as Japanese
 

@@ -286,7 +286,7 @@
   const buzz = (n) => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(n); };
   function setTime(t, quiet) {
     T = clamp(t, 0, SPAN);
-    paintBody(); paintTag(); paintTime(); paintCard(false); paintHead(); if (listing) paintBars();
+    paintBody(); paintTag(); paintTime(); paintCard(false); paintHead(); paintNames(); if (listing) paintBars();
     const now = new Set(muscles.filter((m) => rec(m, T) >= READY).map((m) => m.id));
     if (wasReady && !quiet) { // each muscle that comes back says so, on the body and under the finger
       const back = [...now].filter((id) => !wasReady.has(id));
@@ -447,14 +447,15 @@
     if (id && !focus) hf.announce(label(M[id]));
   }
   const label = (m) => { const pc = rec(m, T), at = readyAt(m, T); return `${m.name}, ${pc} percent recovered, ${pc >= READY ? 'ready' : `ready in ${ahead(at - T)}`}`; };
+  function paintNames() { for (const p of parts) p.el.setAttribute('aria-label', label(p.m)); } // the names carry the numbers, so they follow time and lifts
   function paintSel() {
     const s = goal(), here = parts.filter((p) => p.side === s), stop = here.find((p) => p.m.id === sel) || here[0];
     for (const p of parts) {
       p.el.classList.toggle('is-on', p.m.id === sel);
       p.el.setAttribute('aria-pressed', p.m.id === sel);
-      p.el.setAttribute('aria-label', label(p.m));
       p.el.tabIndex = p === stop ? 0 : -1;
     }
+    paintNames();
     for (const r of root.querySelectorAll('[data-row]')) { r.classList.toggle('is-on', r.dataset.row === sel); r.setAttribute('aria-pressed', r.dataset.row === sel); }
     paintSide();
   }

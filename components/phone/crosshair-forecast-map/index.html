@@ -293,7 +293,7 @@
 
   /* ================= Motion ================= */
   const busyNow = () => { touched = performance.now(); if (idle) { idle = false; root.classList.remove('is-idle'); } wake(); };
-  let sayT; const say = () => { clearTimeout(sayT); if (hf.preview) return; sayT = setTimeout(() => { if (document.activeElement === $('strip') || playing) return; hf.announce(here.s < 1 ? `Calm. ${$('where').textContent}` : `${Math.round(here.s)} knots, gusts ${Math.round(here.g)}, from ${spoken(here.d)}. ${$('where').textContent}${pin ? '. ' + $('vstext').textContent : ''}`); }, 500); };
+  let sayT, moving = false; const say = (ms = 500) => { clearTimeout(sayT); if (hf.preview) return; sayT = setTimeout(() => { if (moving || drag || scrub) return say(ms); /* still gliding: wait for the value it rests on */ if (document.activeElement === $('strip') || playing) return; hf.announce(here.s < 1 ? `Calm. ${$('where').textContent}` : `${Math.round(here.s)} knots, gusts ${Math.round(here.g)}, from ${spoken(here.d)}. ${$('where').textContent}${pin ? '. ' + $('vstext').textContent : ''}`); }, 500); };
   const wake = () => { if (!raf && !hf.paused) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   function flyTo(x, y, z) { x = clamp(x, BOX.x0, BOX.x1); y = clamp(y, BOX.y0, BOX.y1); vel.x = vel.y = 0; if (hf.reducedMotion) { cam.x = x; cam.y = y; } else { const d = Math.hypot(x - cam.x, y - cam.y) * cam.z; glide = { x0: cam.x, y0: cam.y, x, y, t: 0, len: clamp(.26 + d / 1300, .28, .75) }; } if (z) zTo = z; busyNow(); say(); }
   function frame(now) {
@@ -312,7 +312,7 @@
       else if (time !== Math.round(clamp(time, 0, HOURS))) { tVel = 0; tTo = Math.round(clamp(time, 0, HOURS)); busy = true; } // rests on a whole hour
     }
     if (busy) touched = Math.max(touched, now - 400);
-    const swinging = read(dt), settling = sampleBars(dt);
+    const swinging = read(dt), settling = sampleBars(dt); moving = busy;
     if (!idle && !drag && !scrub && now - touched > 1500) { idle = true; root.classList.add('is-idle'); }
     drawMap(dt); drawStrip(); place(); chip();
     const alive = !hf.reducedMotion || busy || drag || scrub || swinging || settling || !idle; // the wind keeps blowing unless motion is unwelcome
