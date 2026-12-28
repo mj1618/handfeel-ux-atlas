@@ -85,3 +85,4 @@ The sentence breaks into rows: the direction, then number and unit, then where i
 
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.

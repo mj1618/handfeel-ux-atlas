@@ -77,7 +77,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 ## The same job elsewhere
 
-- phone: One level at a time, with the way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a Back link on top.
+- phone: One level at a time, with the way back on top. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: The same panel opened by a tap. In portrait three columns and no picture.
 - kiosk: The groups become large picture buttons on the first screen.
 - voice: "What kinds of furniture are there?" reads the links of one heading.

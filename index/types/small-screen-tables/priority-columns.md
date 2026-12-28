@@ -4,12 +4,12 @@
 The table keeps the columns that fit. Press a row to unfold the others.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tables that are scanned by two columns, with details needed now and then: stock, members, payments
 - Avoid when: People need three or more figures of every row, or the details are large enough for their own page
 - Gains: Still a table with heads that sort; Details open under the row, so the place in the list is never lost and two rows can be open together; One rule covers every width: as room grows, columns come back one by one
-- Costs: The hidden columns are easy to miss without a clear sign on the row; An opened row pushes the others down; Somebody has to rank the columns, and will not please everybody
+- Costs: Showing and then sorting by a hidden column takes five presses, the most of these options; The hidden columns are easy to miss without a clear sign on the row; An opened row pushes the others down; Somebody has to rank the columns, and will not please everybody
 - Seen in: DataTables (Responsive extension)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/priority-columns.html (add `?state=one-open`, `?state=several-open`, `?state=other-columns`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/priority-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/priority-columns-phone.jpg)
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Loading: eight grey rows in the shape of two lines, search and filter stay usable
 - Failed: “The invoices did not load. The connection dropped. Nothing is lost.” and Try again. Never the empty state
 - No invoices at all: a picture and “Invoices you create on any device appear here.”
-- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60
+- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60. A very long search is cut after 40 characters. When only filters are on it says “No invoice matches these filters” and to take one away
 - Long names: two lines, then dots. Opening the row shows the whole name
 - More room: at about 480 px status joins date and total, and so on
 
@@ -88,3 +88,12 @@ This is the phone form: two columns beside the customer at 360 to 430 px. From a
 - [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+
+## Tested by agents, not by people
+
+- Feel: A real table that fits, with the rest folded under each row. Pleasant until the wanted column is a hidden one.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.2 of 7
+- Easy: Two or three rows open together, in place; Overdue shows although its column is folded
+- Hard: Ranking by a hidden column: five presses; Three open rows are taller than the screen
+- Still open: The two column lists are the device’s own select. The test set them by script, once by keyboard at 1280 px, and counted two presses for each change
+- Verdict: ship

@@ -35,9 +35,12 @@
   .q__bad { display: flex; align-items: flex-start; gap: 6px; margin-top: var(--sp-2); color: var(--bad); } .q__bad .ui-icon { margin-top: 2px; }
   .q__form { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); max-width: 520px; } .q__form textarea { min-height: 64px; }
   .q__quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-  .n__go { display: flex; gap: var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; line-height: 20px; } .n__go:hover { background: var(--wash-1); }
+  .n { position: relative; display: flex; align-items: flex-start; border-top: 1px solid var(--line); } .n > .ui-btn { margin: 6px 0 0 4px; } .n__sub { display: block; }
+  .n.is-unread::before { content: ""; position: absolute; left: -13px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); } .n.is-unread .n__go b { font-weight: var(--fw-strong); }
+  .n__go { flex: 1; min-width: 0; display: flex; gap: var(--sp-3); padding: 10px 0; color: inherit; text-decoration: none; line-height: 20px; } .n__go:hover { background: var(--wash-1); }
   .n__go b { font-weight: var(--fw-medium); } .n__text { flex: 1; min-width: 0; } .n__go > time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .n__sub { color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 640px) {
+    .n__go { flex-wrap: wrap; gap: 0 var(--sp-3); } .n__go > .n__text { flex-basis: calc(100% - 60px); } .n__go > time { flex-basis: 100%; padding-left: 44px; } .n__sub { white-space: normal; }
     .q__head { display: grid; gap: 0; }
     .q__do.is-asked { display: grid; grid-template-columns: 1fr 1fr; } .q__do.is-asked > .is-wide, .q__do.is-asked:has(.is-wide) > [data-no], .q__do.is-asked > [data-ask] { grid-column: 1 / -1; } .q__do.is-asked { grid-column: 1 / -1; }
     .q__do .ui-btn, .q__said { --_h: var(--h-lg); min-height: var(--h-lg); }
@@ -47,6 +50,7 @@
 </head>
 <body>
 <main class="ui-page" id="view" style="max-width:784px;margin-inline:auto"></main>
+<div class="ui-menu" id="newsMenu" popover aria-label="This news"><button class="ui-menu__item" data-do="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-do="mute"><i data-ui-icon="bell"></i><span></span></button></div>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
@@ -63,7 +67,7 @@
       body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
       talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
     design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
-      body: 'Version 3, with the new header and the booking button.',
+      body: 'Version 4, with the new header and the booking button.',
       talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
     leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
     proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
@@ -145,8 +149,8 @@
   THINGS.access = { kind: 'task', title: 'Access to Bright Dental website', status: ['Waiting for an answer', ''], facts: [['Name', 'Alexandra Montgomery-Fitzgerald'], ['Role', 'Designer, starts Monday 4 January'], ['Can see', 'Tasks and files of this project']], body: 'She takes over the photos and the blog pages.', talk: [] };
   let ASKS = [
     { id: 'leave', thing: 'leave', who: 'laura', at: '2026-12-28T10:21', q: 'Can Laura Bennett take leave from 4 to 8 January?', why: '5 days, and she has 12 left. Nobody else in the team is away.', yes: ['Approve', 'You approved it'], no: ['Decline', 'You declined it'], reasons: ['Too many people away', 'Please choose other days'], first: 'Laura' },
-    { id: 'call', thing: 'call', who: 'bright', at: '2026-12-28T09:05', q: 'Which time suits you for the kick-off call with Bright Dental?', why: 'One hour, by video. Both times are free in your calendar.', pick: ['Tue 5 Jan, 10 am', 'Wed 6 Jan, 2 pm'], no: ['Neither', 'You said neither'], reasons: ['Mornings only', 'Not that week'], first: 'Bright Dental' },
-    { id: 'access', thing: 'access', who: 'alex', at: '2026-12-28T08:47', q: 'Can Alexandra Montgomery-Fitzgerald join the project Bright Dental website?', why: 'She starts on 4 January as a designer. She would see its tasks and files.', yes: ['Give access', 'You gave access'], no: ['Decline', 'You declined it'], reasons: ['Ask the project lead', 'Not before she starts'], first: 'Alexandra' },
+    { id: 'access', thing: 'access', who: 'alex', at: '2026-12-28T08:47', q: 'Can Alexandra Montgomery-Fitzgerald join the project Bright Dental website?', why: 'She starts on this project on 4 January, as its designer. She would see its tasks and files.', yes: ['Give access', 'You gave access'], no: ['Decline', 'You declined it'], reasons: ['Ask the project lead', 'Not before she starts'], first: 'Alexandra' },
+    { id: 'price', thing: 'proposal', who: 'sam', at: '2026-12-28T08:15', q: 'Is the price for Oakline Furniture $4,800 or $8,400?', why: 'The proposal says both, and it goes out on Wednesday.', pick: ['$4,800', '$8,400'], no: ['Neither', 'You said neither'], reasons: ['I will send you the price today', 'Leave the price out for now'], first: 'Sam' },
     { id: 'planning', thing: 'planning', who: 'james', at: '2026-12-27T19:20', q: 'Will you come to Quarterly planning on Thursday 21 January, 2 pm?', why: 'Two hours, large meeting room. 6 of 9 people are coming.', yes: ['Yes', 'You said yes'], no: ['No', 'You said no'], reasons: ['I am away', 'I have another meeting'], first: 'James' },
     { id: 'laptops', thing: 'laptops', who: 'priya', at: '2026-12-27T18:30', q: 'Approve $4,860.00 for two laptops?', why: 'Above $1,000 you see the details before you decide.', look: 'View expense', first: 'Priya' }];
   const waitingFor = () => ASKS.filter((a) => !a.said && !a.closed).length;
@@ -159,13 +163,29 @@
     if (a.look) return `<div class="q__do"><a class="ui-btn" href="#thing/${a.thing}">${esc(a.look)}</a></div>`;
     return `${a.bad ? `<p class="q__bad" role="alert">${ui.icon('alert', 'sm')}<span>${esc(a.bad)}</span></p>` : ''}<div class="q__do is-asked">${a.pick ? a.pick.map((p) => `<button class="ui-btn is-wide" data-yes="${esc(p)}"><span>${esc(p)}</span></button>`).join('') : `<button class="ui-btn" data-yes><span>${esc(a.yes[0])}</span></button>`}<button class="ui-btn" data-no>${esc(a.no[0])}</button><button class="ui-btn ui-btn--ghost" data-ask>Ask something</button></div>`;
   }
-  const ask = (a) => `<li class="q" data-ask-id="${a.id}">${avatar(a.who)}<div><div class="q__head"><span id="q-${a.id}" tabindex="-1">${esc(a.q)}</span>${when(a.at)}</div>${a.closed || a.old ? '' : `<p class="q__why">${esc(a.why)}${a.look || a.said ? '' : ` <a class="ui-link ui-link--quiet" href="#thing/${a.thing}">Details</a>`}</p>`}<div role="group" aria-labelledby="q-${a.id}">${answer(a)}</div></div></li>`;
+  const ask = (a) => `<li class="q" data-ask-id="${a.id}">${avatar(a.who)}<div><div class="q__head"><span id="q-${a.id}" tabindex="-1">${esc(a.q)}</span>${when(a.at)}</div>${a.closed || a.old ? '' : `<p class="q__why">${esc(a.why)}${a.look || a.said ? '' : ` <a class="ui-link" href="#thing/${a.thing}">Details</a>`}</p>`}<div role="group" aria-labelledby="q-${a.id}">${answer(a)}</div></div></li>`;
+  /* News can be marked as read and muted, but never answered */
+  const mutedNews = new Set();
+  const NEWS = EVENTS.filter((e) => ['checkout', 'design', 'privacy', 'domain', 'prices'].includes(e.thing) && e.id !== 4);
+  const newsHtml = (news) => `<div class="ui-heading"><h2>News</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-allread ${news.some((e) => e.unread) ? '' : 'disabled'}>Mark all as read</button></div><ul class="rows">${news.map((e) => `<li class="n ${e.unread ? 'is-unread' : ''}" data-news="${e.id}"><a class="n__go" href="#thing/${e.thing}">${avatar(e.who)}<span class="n__text">${e.unread ? '<span class="ui-sr">Unread. </span>' : ''}${sentence(e)}${e.more || mutedNews.has(e.thing) ? `<span class="n__sub ui-truncate">${mutedNews.has(e.thing) ? 'Muted. ' : ''}${esc(e.more)}</span>` : ''}</span>${when(e.at)}</a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="newsMenu" data-ui-align="end" aria-label="More for: ${esc(PEOPLE[e.who][0])}, ${esc(THINGS[e.thing].title)}">${ui.icon('more', 'sm')}</button></li>`).join('')}</ul>`;
+  const drawNews = (focus) => { $('#news').innerHTML = newsHtml(NEWS); if (focus) $(focus)?.focus({ preventScroll: true }); };
+  let newsFor = null;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu="newsMenu"]'); if (!b) return; newsFor = NEWS.find((x) => x.id === +b.closest('.n').dataset.news); const [read, mute] = $$('#newsMenu span'); read.textContent = newsFor.unread ? 'Mark as read' : 'Mark as unread'; mute.textContent = mutedNews.has(newsFor.thing) ? 'Hear about this again' : `Mute this ${KIND[THINGS[newsFor.thing].kind][0].toLowerCase()}`; }, true);
+  document.addEventListener('click', (e) => {
+    const go = e.target.closest('.n__go'), it = e.target.closest('#newsMenu [data-do]');
+    if (go) { NEWS.find((x) => x.id === +go.parentElement.dataset.news).unread = false; return; }
+    if (e.target.closest('[data-allread]')) { const was = NEWS.filter((x) => x.unread); was.forEach((x) => { x.unread = false; }); drawNews(); $('#view h1').focus({ preventScroll: true }); ui.toast('News marked as read', { action: 'Undo', onAction: () => { was.forEach((x) => { x.unread = true; }); if ($('#news')) drawNews('[data-allread]'); } }); return; }
+    if (!it) return; const ev = newsFor; document.body.append($('#newsMenu'));
+    if (it.dataset.do === 'read') { ev.unread = !ev.unread; drawNews(`[data-news="${ev.id}"] > .ui-btn`); return; }
+    const on = !mutedNews.has(ev.thing), flip = () => { mutedNews.has(ev.thing) ? mutedNews.delete(ev.thing) : mutedNews.add(ev.thing); if ($('#news')) drawNews(`[data-news="${ev.id}"] > .ui-btn`); };
+    flip(); ui.toast(on ? `Muted: ${THINGS[ev.thing].title}` : `You hear about it again: ${THINGS[ev.thing].title}`, { action: 'Undo', onAction: flip });
+  });
   function list() {
-    const n = waitingFor(), news = EVENTS.filter((e) => ['checkout', 'design', 'privacy', 'domain', 'prices'].includes(e.thing) && e.id !== 4);
+    const n = waitingFor(), news = NEWS;
     return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div></header>
       <section><div class="ui-heading"><h2 id="waitHead">${headText(n)}</h2></div>${ASKS.some((a) => !a.old) ? `<ul class="qs">${ASKS.filter((a) => !a.old).map(ask).join('')}</ul>` : '<p class="ui-muted" style="margin:0">Nobody is waiting for you. Leave, invitations and access requests turn up here.</p>'}</section>
       ${ASKS.some((a) => a.old) ? `<section><div class="ui-heading"><h2>Answered</h2></div><ul class="qs">${ASKS.filter((a) => a.old).map(ask).join('')}</ul></section>` : ''}
-      <section><div class="ui-heading"><h2>News</h2></div><ul class="rows">${news.map((e) => `<li><a class="n__go" href="#thing/${e.thing}">${avatar(e.who)}<span class="n__text">${sentence(e)}${e.more ? `<span class="n__sub ui-truncate" style="display:block">${esc(e.more)}</span>` : ''}</span>${when(e.at)}</a></li>`).join('')}</ul></section></div>`;
+      <section id="news">${newsHtml(news)}</section></div>`;
   }
   const headText = (n) => (n ? `${n} waiting for your answer` : 'Nothing waits for your answer');
   function bell() { const n = waitingFor(); const h = $('#waitHead'); if (h) h.textContent = headText(n); }
@@ -198,14 +218,20 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('[data-cancel]', e.target.closest('.q__form') ?? document.createElement('i'))?.click(); });
   /* The expense is decided on its own page, next to the figures */
   function decide() {
-    const a = ASKS.find((x) => `thing/${x.thing}` === route); if (!a?.look) return; const box = document.createElement('div'); box.className = 'ui-row ui-row--wrap'; const done = a.said;
-    box.innerHTML = done ? `<span class="q__said">${esc(done.words)}</span><button class="ui-btn ui-btn--ghost" data-q="undo">Undo</button>` : '<button class="ui-btn ui-btn--primary" data-q="yes">Approve $4,860.00</button><button class="ui-btn" data-q="no">Decline</button>';
-    $('.rec .ui-dl').after(box); box.onclick = (e) => { const v = e.target.closest('[data-q]')?.dataset.q; if (!v) return; a.said = v === 'undo' ? null : { yes: v === 'yes', told: true, words: v === 'yes' ? 'You approved $4,860.00' : 'You declined $4,860.00' }; a.old = !!a.said; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec h1').focus({ preventScroll: true }); };
+    const a = ASKS.find((x) => `thing/${x.thing}` === route); if (!a || a.closed) return;
+    const box = document.createElement('div'); box.className = 'ui-row ui-row--wrap'; const yes = a.look ? ['Approve $4,860.00'] : a.pick ?? [a.yes[0]], no = a.look ? 'Decline' : a.no[0];
+    box.innerHTML = a.said ? `<span class="q__said ${a.said.yes ? 'is-yes' : ''}">${ui.icon(a.said.yes ? 'check' : a.said.asked ? 'chat' : 'x')}${esc(a.said.words)}</span><button class="ui-btn ui-btn--ghost" data-q="undo">${a.said.told ? 'Change' : 'Undo'}</button>` : `${yes.map((w) => `<button class="ui-btn ${a.pick ? '' : 'ui-btn--primary'}" data-q="yes" data-w="${esc(w)}">${esc(w)}</button>`).join('')}<button class="ui-btn" data-q="no">${esc(no)}</button>`;
+    $('.rec .ui-dl').after(box);
+    box.onclick = (e) => {
+      const b = e.target.closest('[data-q]'); if (!b) return; const v = b.dataset.q; clearTimeout(a.timer);
+      a.said = v === 'undo' ? null : { yes: v === 'yes', told: true, words: a.look ? (v === 'yes' ? 'You approved $4,860.00' : 'You declined $4,860.00') : v === 'no' ? a.no[1] : a.pick ? `You chose ${b.dataset.w}` : a.yes[1] };
+      a.old = !!a.said; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec [data-q]')?.focus({ preventScroll: true });
+    };
   }
 
   /* ---------- Start ---------- */
   const s = ui.state, get = (id) => ASKS.find((a) => a.id === id);
-  if (s === 'answered') { get('leave').said = { yes: true, told: true, words: 'You approved it' }; get('call').said = { yes: true, words: 'You chose Tue 5 Jan, 10 am' }; get('access').said = { asked: true, told: true, words: 'You asked: “Who is the project lead?”' }; }
+  if (s === 'answered') { get('leave').said = { yes: true, told: true, words: 'You approved it' }; get('price').said = { yes: true, words: 'You chose $8,400' }; get('access').said = { asked: true, told: true, words: 'You asked: “Who is the project lead?”' }; }
   if (s === 'saying-no') get('leave').form = 'no';
   if (s === 'too-late') { get('leave').closed = ['check', 'James Whitlock approved it at 10:31 am. Nothing left for you to do']; get('planning').closed = ['clock', 'Answers closed yesterday at 9 pm. You are listed as not coming']; taken = 'access'; }
   if (s === 'not-sent') { sendFails = 1; get('leave').bad = 'Not sent, there is no connection. Your answer is not lost: press it again.'; }

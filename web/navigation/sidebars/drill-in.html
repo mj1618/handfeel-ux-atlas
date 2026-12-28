@@ -273,15 +273,16 @@ const plainCount = countOf; countOf = (id) => (id.startsWith('in:') ? pagesIn(id
 start = { inside: 's-company', deeper: 'kitchen', search: 'orders' }[state] ?? (hf.preview ? 's-shipping' : 'orders');
 
 /* ---- the menu always belongs to the page on screen ---- */
-const cameFrom = {}; let level = null; // the page you left when you went into a section
+let level = null, cameFrom = {}; // the page you left when you went into a section; still known after a reload
+const plain = ['default', 'root'].includes(state) && !hf.preview; try { if (plain) cameFrom = JSON.parse(sessionStorage.getItem('fernhill-from')) ?? {}; } catch { /* private window */ }
 function rowOf(p) {
   if (p[0] !== '>') return `<li>${link(p, { icon: level === 'root' ? undefined : false, name: own[p] })}</li>`;
   const k = p.slice(1), s = IN[k]; return `<li><a class="ui-nav__item into" href="#${firstOf(k)}" data-in="${k}" data-key="in-${k}">${level === 'root' ? pic(s.icon) : ''}<span>${esc(s.name)}</span>${count(`in:${k}`)}</a></li>`;
 }
-function backTo(k) { const up = IN[k].up, id = cameFrom[k] && levelOf(cameFrom[k]) === up ? cameFrom[k] : up === 'root' ? 'home' : firstOf(up); return { id, name: up === 'root' ? PLACES[id].name : IN[up].name }; }
+function backTo(k) { const up = IN[k].up, id = cameFrom[k] && levelOf(cameFrom[k]) === up ? cameFrom[k] : up === 'root' ? 'home' : firstOf(up); return { id, name: up === 'root' ? 'Main menu' : IN[up].name, page: up === 'root' ? `, back to ${PLACES[id].name}` : '' }; }
 function draw(how) {
   const m = level === 'root' ? MENU : IN[level], back = level === 'root' ? null : backTo(level);
-  $('#list').innerHTML = `<div class="level ${how}">${back ? `<a class="goback" href="#${back.id}" data-back data-key="back">${ui.icon('chevron-left', 'sm')}<span>Back to ${esc(back.name)}</span></a><h2 id="lname">${esc(m.name)}</h2>` : ''}${m.lists.map(([name, ids], i) => `${name ? `<h3 class="ui-nav__label" id="n${i}">${esc(name)}</h3>` : ''}<ul class="ui-nav"${name ? ` aria-labelledby="n${i}"` : back ? ' aria-labelledby="lname"' : ' aria-label="Main"'}>${ids.map(rowOf).join('')}</ul>`).join('')}</div>`;
+  $('#list').innerHTML = `<div class="level ${how}">${back ? `<a class="goback" href="#${back.id}" data-back data-key="back">${ui.icon('chevron-left', 'sm')}<span>${esc(back.name)}<span class="ui-sr">${esc(back.page)}</span></span></a><h2 id="lname">${esc(m.name)}</h2>` : ''}${m.lists.map(([name, ids], i) => `${name ? `<h3 class="ui-nav__label" id="n${i}">${esc(name)}</h3>` : ''}<ul class="ui-nav"${name ? ` aria-labelledby="n${i}"` : back ? ' aria-labelledby="lname"' : ' aria-label="Main"'}>${ids.map(rowOf).join('')}</ul>`).join('')}</div>`;
   $('#list').scrollTop = 0; mark();
 }
 let quietGo = false;
@@ -289,8 +290,9 @@ document.addEventListener('app:go', (e) => {
   const { id, before } = e.detail, to = levelOf(id), old = level, inMenu = side.contains(document.activeElement) || drawer.open; if (find.value) { find.value = ''; searching(); }
   if (to === old && !quietGo) return;
   for (const k of pathOf(to)) if (before && !pathOf(levelOf(before)).includes(k)) cameFrom[k] = before;
+  try { if (plain) sessionStorage.setItem('fernhill-from', JSON.stringify(cameFrom)); } catch { /* private window */ }
   level = to; draw(old === null ? 'is-still' : depth(to) < depth(old) ? 'is-back' : '');
-  if (old === null) return; hf.announce(to === 'root' ? `${PLACES[id].name}. Main menu` : `${IN[to].name}, ${IN[to].lists.flatMap((l) => l[1]).length} places`);
+  if (old === null) return; hf.announce(to === 'root' ? `${PLACES[id].name}. Main menu` : `${IN[to].name}, ${IN[to].lists.flatMap((l) => l[1]).length} pages`);
   if (inMenu && document.activeElement !== find) ((depth(to) < depth(old) && $(`[data-in="${pathOf(old)[depth(to)]}"]`)) || $('#list [aria-current="page"]'))?.focus({ focusVisible: !pointer });
 });
 let pointer = false; addEventListener('pointerdown', () => { pointer = true; }, true); addEventListener('keydown', () => { pointer = false; }, true);

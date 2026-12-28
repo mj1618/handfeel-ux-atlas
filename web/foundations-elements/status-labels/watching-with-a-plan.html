@@ -3,137 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watch status with a condition</title>
+<title>Watch status with review date</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
-  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-4); }
-  .top h1 { margin: 0 auto 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  /* One step larger than the kit's badge, here and in every option of this type. */
-  .ui-badge { height: 28px; padding: 0 10px; font-size: var(--fs-14); line-height: 28px; }
-  .top .ui-status { font-size: var(--fs-14); }
-  .top p { flex-basis: 100%; margin: 0; color: var(--text-muted); }
-  .part { padding: var(--sp-5); border-top: 1px solid var(--line); }
-  .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
-  .part h2:focus { outline: 0; }
-  .part > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; max-width: 60ch; }
-  .part > .ui-btn { margin-top: var(--sp-4); }
-  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
-  /* One square per order: empty is still to come, a tick had no problem, a filled one had it */
-  .beads { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
-  .beads li { display: grid; place-items: center; width: 36px; height: 36px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); color: var(--text-muted); }
-  .beads .no { border-style: solid; border-color: var(--line-press); } .beads .yes { border: 0; background: var(--warn); color: var(--surface); }
-  .beads .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
-  .key { margin: var(--sp-2) 0 0 !important; font-size: var(--fs-13); }
-  .ask { background: var(--bg); }
-  .part:last-child { border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); }
-  form.part { display: grid; gap: var(--sp-5); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-4); align-items: start; }
-  form .ui-stepper { justify-self: start; } form .acts { margin-top: 0; }
-  .plan { margin: 0; padding-left: var(--sp-3); border-left: 2px solid var(--line-press); text-wrap: pretty; }
-  .decide { background: color-mix(in oklab, var(--warn) 6%, var(--surface)); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-4); min-height: 64px; padding: 8px var(--sp-5); border-top: 1px solid var(--line); } .row:first-child { border-top: 0; }
+  .end { display: flex; align-items: center; gap: var(--sp-4); }
+  /* The badge is the button: an eye while it is watched, amber with a flag when somebody must decide. */
+  .tag { --_c: var(--info); display: inline-flex; align-items: center; gap: 6px; width: 232px; height: 32px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--_c) 12%, var(--surface)); color: var(--_c); font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .tag.is-due { --_c: var(--warn); }
+  .tag:is(:hover, [aria-expanded="true"]) { background: color-mix(in oklab, var(--_c) 20%, var(--surface)); }
+  .tag > :last-child { margin-left: auto; }
+  .pop { width: min(368px, calc(100vw - 32px)); }
+  .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .pop p:not(.ui-error) { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
+  .pop .ui-dl { margin-top: var(--sp-3); } .pop .ui-dl dd { text-align: left; }
+  .pop form { display: grid; gap: var(--sp-4); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } form .acts { margin-top: 0; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
-    .top, .part { padding-inline: var(--sp-4); }
-    .two { grid-template-columns: 1fr; } .part .acts > .ui-btn { flex: 1 1 auto; }
-    .top h1 { flex-basis: 100%; }
+    .row { padding: 12px var(--sp-4); } .row .ui-two > * { white-space: normal; }
+    .row:has(.tag) { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+    .tag { width: 100%; height: 44px; }
   }
 </style>
 </head>
 <body>
 <main class="demo">
-  <article class="ui-card" id="who"></article>
+  <h1 class="ui-sr">Customers</h1>
+  <div class="ui-card" id="rows"></div>
 </main>
+<div id="pops"></div>
 
 <script>
   const $ = (id) => document.getElementById(id), e = ui.escape;
-  // orders: how many to wait for. log: one entry per order since, true when the problem showed. by: the date it can never go past.
-  const THEN = { upfront: ['Ask for payment up front', 'upfront'], stop: ['Stop new orders', 'stop'], call: ['Call the customer', 'call'] };
-  const BY = [['in two weeks', 'Monday 11 January'], ['in a month', 'Thursday 28 January'], ['in three months', 'Sunday 28 March']];
-  const entry = (who, when, yes) => ({ who, when, yes });
+  // A plan ends after a number of orders or on a date, and always on the date at the latest. seen: how many of the orders so far had the problem.
+  const THEN = { call: ['Call the customer', 'To be called'], upfront: ['Ask for payment up front', 'Pays up front'], stop: ['Stop new orders', 'No new orders'] };
+  const MONTH = 'Thursday 28 January';
+  const AGAIN = { o3: ['After 3 orders', 3, MONTH], o5: ['After 5 orders', 5, MONTH], o10: ['After 10 orders', 10, MONTH], d2: ['In two weeks', 0, 'Monday 11 January'], d4: ['In a month', 0, MONTH], d13: ['In three months', 0, 'Sunday 28 March'] };
   const customers = [
-    { n: 1, name: 'Thornbury School', about: 'Customer since 2021, 31 orders', state: 'ok', watch: { what: 'complaints', orders: 5, by: BY[1][1], then: 'call', log: [entry('1018', '2 December', false), entry('1027', '9 December', true), entry('1035', '15 December', false)] } },
-    { n: 3, name: 'Hana Takahashi', about: 'Customer since August, 4 orders', state: 'ok', watch: { what: 'card disputes', orders: 5, by: 'Sunday 27 December', passed: true, then: 'upfront', log: [entry('1009', '27 November', true)] } },
+    { n: 1, name: 'Aroha Ngata', about: '12 orders', state: 'Active' },
+    { n: 2, name: 'Bartholomew Fitzgerald-Nakamura', about: '3 orders', state: 'Active' },
+    { n: 3, name: 'Hana Takahashi', state: 'Active', watch: { what: 'card disputes', again: 'o5', by: 'Sunday 27 December', then: 'upfront', since: '27 November', done: 2, seen: 1, up: true } },
+    { n: 4, name: 'Mei-Ling Castellanos', state: 'Active', watch: { what: 'late payments', again: 'd2', by: 'Monday 11 January', then: 'upfront', since: '14 December', done: 2, seen: 0 } },
+    { n: 5, name: 'Thornbury School', state: 'Active', watch: { what: 'complaints', again: 'o5', by: MONTH, then: 'call', since: '1 December', done: 3, seen: 1 } },
   ];
-  const next = ['1046', '1049', '1052', '1058', '1061'];
-  const STATE = { ok: ['Active', ''], upfront: ['Pays up front', 'ui-status--stopped'], stop: ['No new orders', 'ui-status--stopped'], call: ['To be called', 'ui-status--part'] };
-  let now = 1, form = false;
-  const cur = () => customers.find((b) => b.n === now);
-  const heard = (w) => w.log.filter((x) => x.yes).length;
-  const due = (w) => w && (w.passed || w.log.length >= w.orders);
-  const cap = (s) => s[0].toUpperCase() + s.slice(1), orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
-  const plan = (what, n, by, then) => `After ${orders(n)}, or on ${by} if that comes first, decide whether to ${THEN[then][0].toLowerCase()}.`;
+  const by = (n) => customers.find((c) => c.n === n), cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`, found = (w) => (w.done ? `On ${w.seen} of ${orders(w.done)}` : 'No orders yet');
+  const says = (w) => (w.up ? 'Decide now' : AGAIN[w.again][1] ? `Watching, ${w.done} of ${orders(AGAIN[w.again][1])}` : `Watching until ${w.by.replace(/^\w+ /, '')}`);
 
-  /* The badge says watching and how far along the plan is. It gets loud when the plan is up. */
-  function label(b) {
-    const w = b.watch; if (!w) return `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>`;
-    if (due(w)) return `<span class="ui-badge ui-badge--warn">${ui.icon('flag')}Decide now</span>`;
-    return `<span class="ui-badge ui-badge--info">${ui.icon('eye')}Watching, ${w.log.length} of ${orders(w.orders)}</span>`;
+  function row(c) {
+    const w = c.watch, open = `data-ui-popover="pop-${c.n}" data-ui-align="end" id="tag-${c.n}"`;
+    return `<div class="row"><span class="ui-two"><span>${e(c.name)}</span><small>${w ? e(cap(w.what)) : e(c.about)}</small></span><span class="end">${w
+      ? `<button type="button" class="tag${w.up ? ' is-due' : ''}" ${open} aria-label="${e(c.name)}, ${e(w.what)}: ${says(w)}">${ui.icon(w.up ? 'flag' : 'eye', 'sm')}<span>${says(w)}</span>${ui.icon('chevron-down', 'sm')}</button>`
+      : `<span class="ui-status${c.state === 'Active' ? ' ui-status--done' : ''}">${c.state}</span><button type="button" class="ui-btn ui-btn--sm" ${open} aria-label="Watch ${e(c.name)}">Watch</button>`}</span></div>`;
   }
-
+  const pick = (id, label, list, now) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}">${Object.entries(list).map(([k, [t]]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`;
+  function inside(c, form) {
+    const w = c.watch;
+    if (form || !w) return `<form novalidate data-n="${c.n}"><h2>${w ? 'Change the plan' : `Watch ${e(c.name)}`}</h2>
+      <div class="ui-field"><label class="ui-label" for="what-${c.n}">What to watch for</label><input class="ui-input" id="what-${c.n}" autocomplete="off" maxlength="40" placeholder="Such as complaints" value="${e(w?.what ?? '')}"><p class="ui-error" id="err-${c.n}" hidden>Say what to watch for, such as complaints.</p></div>
+      ${pick(`again-${c.n}`, 'Look again', AGAIN, w?.again ?? 'o5')}${pick(`then-${c.n}`, 'Then decide whether to', THEN, w?.then ?? 'call')}
+      <div class="acts"><button class="ui-btn ui-btn--primary">${w ? 'Save plan' : 'Start watching'}</button><button type="button" class="ui-btn" data-do="${w ? 'back' : 'close'}">Cancel</button></div></form>`;
+    const [step] = THEN[w.then], many = AGAIN[w.again][1], facts = `<dl class="ui-dl"><dt>${cap(e(w.what))}</dt><dd>${found(w)}</dd><dt>Watched since</dt><dd>${w.since}</dd></dl>`;
+    if (w.up) return `<h2>${step}?</h2><p>${many && w.done >= many ? `The ${orders(many)} are done.` : `${w.by} has passed${many ? `, with ${w.done} of ${orders(many)}` : ''}.`} Time to decide.</p>${facts}<div class="acts"><button type="button" class="ui-btn${w.seen ? ' ui-btn--primary' : ''}" data-do="then">${step}</button><button type="button" class="ui-btn${w.seen ? '' : ' ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="form">Watch longer</button></div>`;
+    return `<h2>Watching for ${e(w.what)}</h2><p>${many ? `After ${orders(many)}, or on ${w.by} at the latest,` : `On ${w.by},`} decide whether to ${step.toLowerCase()}.</p>${facts}<div class="acts"><button type="button" class="ui-btn" data-do="form">Change plan</button><button type="button" class="ui-btn" data-do="fine">Stop watching</button></div>`;
+  }
   function draw(focus) {
-    const b = cur(), w = b.watch, up = due(w); let part;
-    if (form) part = `<form class="part" id="set" novalidate><h2>${w ? 'Change the plan' : `Watch ${e(b.name)}`}</h2>
-      <div class="ui-field"><label class="ui-label" for="what">What are you watching for?</label><input class="ui-input" id="what" autocomplete="off" maxlength="40" value="${e(w?.what ?? '')}" aria-describedby="whatErr"><p class="ui-error" id="whatErr" hidden>Say what to look for, such as complaints.</p></div>
-      <div class="two"><div class="ui-field"><label class="ui-label" for="count">Look again after</label><div class="ui-row"><span class="ui-stepper"><button type="button" class="ui-btn ui-btn--icon" id="less" aria-label="One order fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="count" inputmode="numeric" value="${w?.orders ?? 5}"><button type="button" class="ui-btn ui-btn--icon" id="more" aria-label="One order more">${ui.icon('plus', 'sm')}</button></span><span>orders</span></div></div>
-      <div class="ui-field"><label class="ui-label" for="by">But no later than</label><span class="ui-select"><select id="by">${[...(w && !w.passed && !BY.some((x) => x[1] === w.by) ? [['', w.by]] : []), ...BY].map(([t, d]) => `<option value="${d}" ${(w?.by ?? BY[1][1]) === d ? 'selected' : ''}>${d}${t ? `, ${t}` : ''}</option>`).join('')}</select></span></div></div>
-      <div class="ui-field"><label class="ui-label" for="then">Then decide whether to</label><span class="ui-select"><select id="then">${Object.entries(THEN).map(([k, [t]]) => `<option value="${k}" ${(w?.then ?? 'call') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
-      <p class="plan" id="plan" aria-live="polite"></p>
-      <div class="acts"><button class="ui-btn ui-btn--primary">${w ? 'Save plan' : 'Start watching'}</button><button type="button" class="ui-btn" data-do="cancel">Cancel</button></div></form>`;
-    else if (!w) part = `<div class="part"><h2 tabindex="-1" id="head">${b.said ? e(b.said[0]) : 'Nothing is being watched'}</h2><p>${b.said ? e(b.said[1]) : 'Not sure about this customer? Watch them, and be asked again after a few orders.'}</p>${b.state === 'ok' ? '<button type="button" class="ui-btn" data-do="form">Watch this customer</button>' : '<button type="button" class="ui-btn" data-do="ready">Make active again</button>'}</div>`;
-    else {
-      const beads = `<ul class="beads" aria-label="${w.log.length} of ${orders(w.orders)}">${w.log.map((x) => `<li class="${x.yes ? 'yes' : 'no'}" title="Order ${x.who}, ${x.when}">${ui.icon(x.yes ? 'alert' : 'check')}<span class="ui-sr">Order ${x.who}, ${x.when}: ${x.yes ? 'yes' : 'no'}</span></li>`).join('')}${Array.from({ length: Math.max(0, w.orders - w.log.length) }, () => '<li><span class="ui-sr">Still to come</span></li>').join('')}</ul>
-        <p class="key">${cap(e(w.what))} on ${heard(w)} of ${orders(w.log.length)}${up ? "" : " so far"}.</p>`;
-      if (up) {
-        const [text] = THEN[w.then], still = heard(w) > 0;
-        part = `<div class="part decide"><h2 tabindex="-1" id="head">${cap(e(w.what))}: ${still ? `${text.toLowerCase()}?` : 'is it over?'}</h2><p>${w.log.length >= w.orders ? `The ${orders(w.orders)} are done.` : `${w.by} has passed with ${w.log.length} of ${orders(w.orders)}, so there is less to go on.`}</p>${beads}
-          <div class="acts"><button type="button" class="ui-btn ${still ? 'ui-btn--primary' : ''}" data-do="then">${text}</button><button type="button" class="ui-btn ${still ? '' : 'ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="again">Watch ${w.orders} more ${w.orders === 1 ? 'order' : 'orders'}</button></div></div>`;
-      } else part = `<div class="part"><h2 tabindex="-1" id="head">Watching for ${e(w.what)}</h2><p>${e(plan(w.what, w.orders, w.by, w.then))}</p>${beads}
-          <div class="acts"><button type="button" class="ui-btn" data-do="form">Change the plan</button><button type="button" class="ui-btn ui-btn--ghost" data-do="fine">Stop watching</button></div></div>
-        <div class="part ask"><h2>Any ${e(w.what)} on order ${next[w.log.length % next.length]}?</h2><p>Asked after each order.</p><div class="acts"><button type="button" class="ui-btn" data-do="yes">Yes</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`;
-    }
-    $('who').innerHTML = `<header class="top"><h1>${e(b.name)}</h1>${label(b)}<p>${b.about}</p></header>${part}`;
-    if (form) { sum(); }
-    if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+    $('rows').innerHTML = customers.map(row).join('');
+    $('pops').innerHTML = customers.map((c) => `<div class="ui-popover pop" id="pop-${c.n}" data-n="${c.n}" popover aria-label="${e(c.name)}">${inside(c)}</div>`).join('');
+    if (focus) $(`tag-${focus}`).focus();
   }
-  const count = () => Number($('count').value), sum = () => { const n = count(); $('plan').textContent = ($('what').value.trim() ? `${cap($('what').value.trim())}. ` : '') + plan($('what').value.trim() || 'problem', n || 1, $('by').value, $('then').value); $('less').disabled = n <= 1; $('more').disabled = n >= 20; };
-
-  const keep = (b) => ({ ...b, watch: b.watch && { ...b.watch, log: [...b.watch.log] }, said: b.said });
-  function change(text, run, focus = '#head') {
-    const b = cur(), was = keep(b); run(b); form = false; draw(focus);
+  // Swap plan and form inside the open panel. The resize event makes the kit put the panel where it fits.
+  function swap(c, form, focus) { const p = $(`pop-${c.n}`); p.innerHTML = inside(c, form); dispatchEvent(new Event('resize')); p.querySelector(focus)?.focus(); }
+  function change(c, text, run) {
+    const was = { ...c, watch: c.watch && { ...c.watch } }; run(c); draw(c.n);
     document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
-    ui.toast(text, { action: 'Undo', onAction: () => { Object.assign(b, was); now = b.n; form = false; draw('#head'); } });
+    ui.toast(text, { action: 'Undo', onAction: () => { Object.assign(c, was); draw(c.n); } });
   }
-  let last = 0;
-  $('who').onclick = (ev) => {
-    if (ev.target.closest('#less, #more')) { $('count').value = Math.max(1, Math.min(20, (count() || 1) + (ev.target.closest('#more') ? 1 : -1))); return sum(); }
-    const what = ev.target.closest('[data-do]')?.dataset.do, b = cur(), w = b.watch; if (!what) return;
-    if (ev.timeStamp - last < 400) return; last = ev.timeStamp; // the second press of a double click must not answer for the next order
-    if (what === 'ready') return change(`${b.name} is active`, (x) => { x.state = 'ok'; x.said = null; });
-    if (what === 'form') { form = true; return draw('#what'); }
-    if (what === 'cancel') { form = false; return draw('[data-do="form"]'); }
-    const facts = w && `${cap(w.what)} on ${heard(w)} of ${orders(w.log.length)}.`;
-    if (what === 'yes' || what === 'no') change(`Order ${next[w.log.length % next.length]}: ${what === 'yes' ? 'yes' : 'no'}, saved`, (x) => { x.watch.log.push(entry(next[w.log.length % next.length], 'today', what === 'yes')); }, null), draw(due(cur().watch) ? '#head' : `[data-do="${what}"]`);
-    if (what === 'then') change(`${b.name}: ${STATE[THEN[w.then][1]][0].toLowerCase()}`, (x) => { x.state = THEN[w.then][1]; x.watch = null; x.said = [STATE[x.state][0], facts]; });
-    if (what === 'fine') change(`${b.name} is active`, (x) => { x.state = 'ok'; x.watch = null; x.said = ['No longer watched', facts]; });
-    if (what === 'again') change(`Watching ${b.name} for ${w.orders} more orders`, (x) => { x.watch = { ...x.watch, orders: x.watch.log.length + w.orders, by: BY[1][1], passed: false }; });
+  $('pops').onclick = (ev) => {
+    const what = ev.target.closest('[data-do]')?.dataset.do; if (!what) return;
+    const c = by(Number(ev.target.closest('.pop').dataset.n)), w = c.watch;
+    if (what === 'form') swap(c, true, 'input');
+    if (what === 'back') swap(c, false, '[data-do="form"]');
+    if (what === 'close') $(`pop-${c.n}`).hidePopover();
+    const end = (state) => () => { c.state = state; c.about = w.done ? `${cap(w.what)} on ${w.seen} of ${orders(w.done)}` : 'No orders while watched'; c.watch = null; };
+    if (what === 'then') change(c, `${c.name}: ${THEN[w.then][1].toLowerCase()}`, end(THEN[w.then][1]));
+    if (what === 'fine') change(c, `${c.name} is no longer watched`, end('Active'));
   };
-  $('who').oninput = () => form && sum();
-  $('who').onsubmit = (ev) => {
-    ev.preventDefault(); const what = $('what').value.trim();
-    if (!what) { $('whatErr').hidden = false; $('what').setAttribute('aria-invalid', true); return $('what').focus(); }
-    const n = Math.max(1, Math.min(20, Math.round(count()) || 1)), made = { what: what[0].toLowerCase() + what.slice(1), orders: n, by: $('by').value, then: $('then').value };
-    change(cur().watch ? 'Plan changed' : `Watching ${cur().name}`, (b) => { b.watch = { log: b.watch?.log ?? [], ...made }; b.state = 'ok'; });
+  $('pops').onsubmit = (ev) => {
+    ev.preventDefault(); const n = Number(ev.target.dataset.n), i = $(`what-${n}`), typed = i.value.trim();
+    if (!typed) { i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `err-${n}`); $(`err-${n}`).hidden = false; return i.focus(); }
+    const what = typed[0].toLowerCase() + typed.slice(1), again = $(`again-${n}`).value, then = $(`then-${n}`).value, c = by(n), old = c.watch, [label, many, date] = AGAIN[again];
+    change(c, `${old ? 'Plan saved' : `Watching ${c.name}`}, ${many ? `${label.toLowerCase()} or on ${date}` : `until ${date}`}`, () => {
+      const kept = old?.what === what && !old.up ? { since: old.since, done: old.done, seen: old.seen } : { since: 'today', done: 0, seen: 0 }; // another subject, or watching longer after the end, starts the count again
+      c.watch = { what, again, then, by: date, ...kept, up: many > 0 && kept.done >= many };
+    });
   };
+  // A panel that is closed half way opens with the plan the next time, not with the form.
+  $('pops').addEventListener('toggle', (ev) => { if (ev.newState === 'closed' && ev.target.isConnected) ev.target.innerHTML = inside(by(Number(ev.target.dataset.n))); }, true);
 
-  if (ui.state === 'setting') { cur().watch = null; form = true; }
-  if (ui.state === 'decide') cur().watch.log.push(entry('1041', '21 December', true), entry('1046', 'today', false));
-  if (ui.state === 'date-passed') now = 3;
   draw();
+  const first = { open: 5, decide: 3, setting: 1 }[ui.state] ?? (window.hf?.preview && ui.state === 'default' && innerWidth > 640 ? 5 : 0);
+  if (first) addEventListener('load', () => $(`tag-${first}`).click());
 </script>
 </body>
 </html>

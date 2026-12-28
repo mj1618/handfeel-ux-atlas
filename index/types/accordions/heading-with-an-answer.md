@@ -4,14 +4,14 @@
 Each closed row shows its current value; open it to change that value.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already.
 - Avoid when: There is nothing to change (use a description list), or everything is filled in for the first time (use a form).
 - Gains: Everything can be checked without opening anything; Only the part being changed shows fields; Each part is saved alone, so one mistake does not block the rest
-- Costs: Changing five things means five times open and save; Needs rules for work that was started and not saved
+- Costs: Changing five things means five times open and save; Two parts cannot be open together; Opening a lower row closes the one above it, so the rows move; Needs rules for work that was started and not saved
 - Seen in: Material Design, Android Settings
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg)
 
 ## Anatomy
@@ -31,16 +31,19 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- One row is open at a time, because each has its own Save
+- One row is open at a time, because each has its own Save. The other closes in the same 180 ms as the new one opens
 - The row goes on showing the saved value while it is open, never the half-typed one
+- For half a second after opening, Save or Cancel, a second press on the same spot is ignored: another row may have slid under it. A press anywhere else works at once
 - Leaving a changed row, by opening another, by Escape or by pressing its heading, keeps what was typed. The row says Not saved, and opening it brings the change back
 - Leaving a row without a change closes it without a word
 - Saved stays until that row is opened again
-- For half a second after Save or Cancel, a press on a row is ignored. The rows below have just moved up under the pointer
+- If a row above closes, the page scrolls along, so the pressed row stays under the pointer. Near the top of the page there is nothing to scroll, and the row slides up
 - The value is written as people would say it: Thu 7 Jan, 8 am to 12 pm. If it depends on two fields, join them with a comma
 - Long values wrap. They are never cut, because checking them is the point
 - A missing answer that is needed is in words (Not set. The driver needs somebody to call) with the mark Needed. A missing one that is optional says None
 - If the save fails, the row stays open with a message above the buttons, and nothing typed is lost
+- The browser’s own search finds the labels and choices inside closed rows, and opens the row it lands in
+- On paper only the names and values are printed
 
 ## States
 
@@ -52,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Not set: what is missing and why, with the mark Needed
 - Wrong entry: message under the field, cursor in the first wrong one, row stays open
 - Failed: message Not saved above the buttons
-- May not change it: no arrow, the row cannot be pressed, and one line says who can
+- May not change it: no arrow, the row does not open, and one line under the value says who can (Only Dana Whitlock in accounts can change this)
 
 ## Keyboard
 
@@ -73,6 +76,7 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 - The form is named after its row
 - Saved is announced once, through the message
 - The marks are words, not only colours
+- A row that may not be changed has aria-disabled, and the reason is part of its description
 
 ## Wording
 
@@ -96,3 +100,12 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 - [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+
+## Tested by agents, not by people
+
+- Feel: Checking takes no press at all. Changing is safe, but the rows move when another one closes.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: All six values are checked without opening anything; Enter saves, Escape leaves and marks the row Not saved; Undo puts the old value back; A half-typed change is still there on return
+- Hard: Seeing the fields of two rows together is not possible; Near the top of the page the pressed row still slides away from the pointer
+- Still open: Near the top of the page there is nothing to scroll, so a row still slides up when an open row above it closes
+- Verdict: ship-with-caveats

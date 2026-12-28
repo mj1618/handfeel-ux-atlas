@@ -77,7 +77,8 @@ function readInvoice(raw) {
   return { text: `INV-${d}` };
 }
 function readWeb(raw) {
-  const s = raw.trim().toLowerCase().replace(/^[a-z]+:\/+/, '').replace(/^www\./, '').replace(/\/+$/, '');
+  // Only the name of the site loses its capitals: after the first slash they can matter
+  const s = raw.trim().replace(/^[a-z]+:\/+/i, '').replace(/^www\./i, '').replace(/\/+$/, '').replace(/^[^/?#]+/, (host) => host.toLowerCase());
   if (/@/.test(s)) return { error: 'This looks like an email address. Enter a website.' };
   if (/\s/.test(s)) return { error: 'Take out the space.' };
   if (!/^[^./]+(\.[^./]+)+(\/.*)?$/.test(s)) return { error: 'Add the ending, such as .com' };

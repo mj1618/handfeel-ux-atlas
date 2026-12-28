@@ -86,3 +86,4 @@ One column. After the purpose comes one row with the state and the launch date, 
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md): The newest signed update is the page: On track or At risk, one sentence, the reasons.
 - [Files with a readme](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md): Folders and files come first, and the readme below them explains where to start.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.

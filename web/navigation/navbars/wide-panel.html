@@ -193,7 +193,7 @@
     $$('[data-place]').forEach((a) => { const is = a.dataset.place === place; if (is) a.setAttribute('aria-current', a.getAttribute('href') === address ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     $$('[data-address]').forEach((a) => { if (a.getAttribute('href') === address) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => route(!location.hash)); // Back to the address without a page is the first page again
   /* Signed in or not. Both forms of the bar are in the page, and one of them shows. */
   function sign(is, say) {
     signedIn = is; $$('[data-when]').forEach((el) => { el.hidden = (el.dataset.when === 'in') !== is; });
@@ -223,12 +223,12 @@
     <a class="pick" href="#products/home-office">${pic('scene')}<b>Set up a home office</b><small>Desk, chair, monitor, lamp and keyboard</small></a></div>
     <div class="all"><div class="wrap"><a href="#products" data-address>All ${ITEMS.length} products ${ui.icon('arrow-right', 'sm')}</a></div></div>`;
   const REST = 500, AFTER = 500; // ms the pointer must rest before the panel opens, and must be away before it closes
-  let timer, byHover = false, openedAt = 0;
+  let timer, byHover = false;
   const isOpen = () => !panel.hidden;
-  function openPanel(hover) { clearTimeout(timer); if (isOpen()) return; panel.hidden = false; byHover = hover; openedAt = performance.now(); btn.setAttribute('aria-expanded', true); }
+  function openPanel(hover) { clearTimeout(timer); if (isOpen()) return; panel.hidden = false; byHover = hover; btn.setAttribute('aria-expanded', true); }
   function closePanel(back) { clearTimeout(timer); if (!isOpen()) return; panel.hidden = true; btn.setAttribute('aria-expanded', false); if (back) btn.focus({ focusVisible: false }); }
-  // A press just after the hover opened it means "open", not "close"
-  btn.addEventListener('click', () => { clearTimeout(timer); if (isOpen() && !(byHover && performance.now() - openedAt < 600)) closePanel(); else { openPanel(false); byHover = false; } });
+  // The first press on a panel that hovering opened means "keep it open", not "close"
+  btn.addEventListener('click', () => { clearTimeout(timer); if (isOpen() && !byHover) closePanel(); else { openPanel(false); byHover = false; } });
   const mouse = (fn) => (e) => { if (e.pointerType === 'mouse') fn(e); };
   btn.addEventListener('pointerenter', mouse(() => { clearTimeout(timer); if (!isOpen()) timer = setTimeout(openPanel, REST, true); }));
   btn.addEventListener('pointerleave', mouse(() => { clearTimeout(timer); if (isOpen() && byHover) timer = setTimeout(closePanel, AFTER); }));

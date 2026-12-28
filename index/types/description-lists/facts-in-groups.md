@@ -4,7 +4,7 @@
 Labels and values in titled groups. One Edit button opens a form.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Nearly every record page: customer, order, product, employee. People look up more than they change.
 - Avoid when: There are only one or two values (put them under the title), or people change values all day.
@@ -90,3 +90,11 @@ Two columns. Email, website and long text take the full width. The drawer fills 
 - [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md): Five key details first, a button to show all 41, and a search box.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
+
+## Tested by agents, not by people
+
+- Feel: Everything is answered in one look. Changing one thing feels like filling in a form about the whole customer.
+- Reached 9 of 9 goals, 2.7 presses on average, ease 5.6 of 7
+- Easy: 19 values in three groups fit on one screen at 1280; Add beside an empty value goes straight to its field; Changed values are tinted after Save
+- Hard: The form has 19 fields and has to be scrolled for anything below Notes; At 390 the toast covers the bottom of the card for a few seconds
+- Verdict: ship

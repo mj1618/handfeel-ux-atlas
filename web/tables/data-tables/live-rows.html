@@ -37,6 +37,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
 .frame { overflow: visible; }
 /* One line of fixed height: what the table is doing, and what is waiting. Nothing below it ever moves because of it */
 .strip { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); height: 52px; padding: 0 8px 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; font-variant-numeric: tabular-nums; }
+#pause { min-width: 76px; } /* the same width for Pause and Resume, first in the strip: a second press lands on it */
 .strip > .now { min-width: 0; } .strip .wait { display: flex; align-items: center; gap: var(--sp-3); margin-left: auto; white-space: nowrap; } .strip .wait.is-none { visibility: hidden; }
 .strip.is-off { background: color-mix(in oklab, var(--bad) 8%, var(--surface)); }
 .strip.is-paused { background: var(--bg); }
@@ -54,7 +55,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
   .frame .live-t.ui-table--reflow tbody td[data-m="meta"] { text-align: left; }
   .live-t.ui-table--reflow td.is-new { background: none; } .live-t.ui-table--reflow tr:has(.is-new) { background: color-mix(in oklab, var(--accent) 12%, transparent); } .live-t.ui-table--reflow tr { transition: background-color 1.6s; }
 }
-@media (max-width: 640px) { .strip { border-radius: 0; padding: 0 12px 0 16px; gap: 8px; } .strip .wait { gap: 8px; } .strip:is(.is-paused, .is-off) .wait { display: none; } }
+@media (max-width: 640px) { .strip { border-radius: 0; padding: 0 12px 0 16px; gap: 8px; } .strip .wait { gap: 8px; } .strip.is-off .wait, .strip.is-paused #wait-t { display: none; } }
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
   <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Sales today</h1></div>
     <div class="ui-pagehead__actions"><span class="ui-select"><select id="order" aria-label="Order"><option value="sold">Most sold first</option><option value="sales">Highest sales first</option><option value="stock">Lowest stock first</option><option value="name">Name, A to Z</option></select></span></div></header>
   <section class="frame" aria-label="Sales today by product">
-    <div class="strip" id="strip"><span class="now ui-truncate" id="now"></span><button class="ui-btn ui-btn--sm" id="pause"></button>
+    <div class="strip" id="strip"><button class="ui-btn ui-btn--sm" id="pause"></button><span class="now ui-truncate" id="now"></span>
       <span class="wait is-none" id="wait"><span id="wait-t" class="ui-muted"></span><button class="ui-btn ui-btn--sm" id="put">Sort again</button></span></div>
     <div class="ui-tablewrap"><table class="ui-table ui-table--reflow live-t" id="table">
       <caption class="ui-sr">Sales today by product. Figures change by themselves; rows only move when you press Sort again.</caption>
@@ -162,7 +163,7 @@ function update(p) {
   c[2].textContent = p.sold; c[3].innerHTML = rise(p); c[4].textContent = money(p.sold * p.price); c[5].innerHTML = stock(p); c[6].textContent = time(p.last); tr.classList.toggle('is-shut', p.stock <= 0);
   three.forEach((x) => x.classList.add('is-new'));
   clearTimeout(tr.tint); clearTimeout(tr.gone);
-  tr.tint = setTimeout(() => three.forEach((x) => x.classList.remove('is-new')), TINT); tr.gone = setTimeout(() => { c[3].textContent = ''; }, RISE);
+  tr.tint = setTimeout(() => three.forEach((x) => x.classList.remove('is-new')), TINT); tr.gone = setTimeout(() => { if (mode === 'live') c[3].textContent = ''; }, RISE); // paused means paused: the marks stay too
 }
 function strip() {
   const s = $('strip'); s.classList.toggle('is-off', mode === 'off'); s.classList.toggle('is-paused', mode === 'paused');
@@ -171,7 +172,7 @@ function strip() {
       : `<span class="ui-status ui-status--done ui-status--good">Live</span><span class="ui-muted desk">&ensp;last sale ${time(lastSale, 1)}</span>`;
   if ($('now').innerHTML !== html) $('now').innerHTML = html;
   const word = { live: 'Pause', paused: 'Resume', off: 'Try again' }[mode]; if ($('pause').textContent !== word) $('pause').textContent = word;
-  const n = mode === 'live' ? outOfPlace() : 0; $('wait').classList.toggle('is-none', !n);
+  const n = mode === 'off' ? 0 : outOfPlace(); $('wait').classList.toggle('is-none', !n);
   if (n) $('wait-t').innerHTML = `${n}<span class="desk"> ${n === 1 ? 'row' : 'rows'}</span> out of order`;
 }
 /* Somebody buys one to three of a product */

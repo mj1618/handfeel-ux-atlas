@@ -3,61 +3,84 @@
 
 Let people skim what there is and open only what they need.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 4 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: accordion, disclosure, collapse, collapsible, expander, expansion panel, FAQ, expandable section, show more, read more, see more, details summary, show details, toggle section.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If most people need most of the text: **Accordion** (`questions-that-open`). Only its open form: show everything under plain headings. Pressing eight times is worse than scrolling.
 - If there are four or more separate topics, and each person needs one or two: **Accordion** (`questions-that-open`). The headings work as a table of contents, and several can stay open to compare.
 - If one small extra explanation belongs to one field, figure or button: **Show details link** (`details-link`). A quiet link at the spot costs one line. A whole accordion for one item looks like a page section.
 - If it is one piece of running text, such as a description, review or comment: **Show more text** (`show-the-rest`). People read the beginning and then decide. A heading would hide the part that tells them.
-- If each closed part holds a setting or an answer already given: **Accordion with value summary** (`heading-with-an-answer`). The value is readable without opening, so opening means changing.
+- If each closed part holds a setting or an answer already given: **Accordion with value summary** (`heading-with-an-answer`). The value can be read without opening, so people only open what they want to change.
+- If most people need most of the text: **Sticky table of contents** (`wayfinding/sticky-table-of-contents`). Hide nothing: show everything under plain headings, with a list of contents beside it.
 - If people move back and forth between two or three long parts: **Horizontal tabs** (`tabs/in-one-row`). The parts keep one place on the page, and nothing moves up or down.
 
 ## Compare
 
-| Option | You see when closed | Best number of them | Opens | Prominence | Easy to overlook | Work to build |
+| Option | You see when closed | Best number of them | Opens | Prominence | Closing it again | Work to build |
 |---|---|---|---|---|---|---|
-| Accordion | Headings only | 4 to 10 in a stack | Several at once | High: a page section | No | Low |
-| Show details link | One short link | 1, at the spot | Each alone | Low: reads as help text | Yes, on purpose | Very low: a native element |
-| Show more text | The first 4 lines | 1 per text | Each alone | Medium: the text itself | Rarely, the text stops short | Medium: has to measure lines |
-| Accordion with value summary | Heading and current value | 3 to 8 rows | One at a time | High: a page section | No | High: save, undo, drafts |
+| Accordion | Headings only | 4 to 10 in a stack | Several at once | High: a page section | Same spot | Low |
+| Show details link | One short link | 1, at the spot | Each alone | Low: reads as help text | Same spot | Very low: a native element |
+| Show more text | The first 4 lines | 1 per text | Each alone | Medium: the text itself | At the end of the text | Medium: has to measure lines |
+| Accordion with value summary | Heading and current value | 3 to 8 rows | One at a time | High: a page section | Same row, which may have moved | High: save, undo, drafts |
 
 ## Options
 
 ### 1. Accordion (`questions-that-open`)
 
-A stack of headings. Press one to open its text below it; several can be open. Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help. Avoid when: People need most of the text, there is only one item, or the text is short enough to show.
+A stack of headings. Press one to open its text below it; several can be open. Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help. Avoid when: People need most of the text, there is only one item, or the text is short enough to show. In the test: Predictable: the headings say it all, one press opens, the same spot closes, and nothing above it moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html)
 
 ### 2. Show details link (`details-link`)
 
-One small link in the page; press it and a short explanation opens right below. Best for: One extra piece at one spot: where to find a number, how a price is made up, a rarely used field. Avoid when: Most people need it (print it in the page), or there are several in a row (use an accordion).
+One small link in the page; press it and a short explanation opens right below. Best for: One extra piece at one spot: where to find a number, how a price is made up, a rarely used field. Avoid when: Most people need it (print it in the page), or there are several in a row (use an accordion). In the test: Quiet and quick: the help opens right where the question comes up, and closes at the same spot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html)
 
 ### 3. Show more text (`show-the-rest`)
 
-The first lines are there to read; Show more opens the rest below them. Best for: Texts of unknown length that people skim: descriptions, reviews, comments, notes. Avoid when: The end matters most, people must read it all (terms, warnings), or it is a list of records.
+The first lines are there to read; Show more opens the rest below them. Best for: Texts of unknown length that people skim: descriptions, reviews, comments, notes. Avoid when: The end matters most, people must read it all (terms, warnings), or it is a list of records. In the test: Natural to read on, because the first lines never move. Closing means finding the button again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html)
 
 ### 4. Accordion with value summary (`heading-with-an-answer`)
 
-Each closed row shows its current value; open it to change that value. Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already. Avoid when: There is nothing to change (use a description list), or everything is filled in for the first time (use a form).
+Each closed row shows its current value; open it to change that value. Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already. Avoid when: There is nothing to change (use a description list), or everything is filled in for the first time (use a form). In the test: Checking takes no press at all. Changing is safe, but the rows move when another one closes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html)
 
 ## Pitfalls
 
 - Hiding what everybody needs: prices, deadlines, conditions, the thing that went wrong.
 - Headings that say nothing, such as More information. The heading has to let people decide not to open it.
-- Closing the other items by itself. The page jumps, and people lose the answer they were comparing with.
+- Closing the other items by itself. The page jumps, a double press hits the wrong row, and people lose the answer they were comparing with.
 - A form error inside a closed part. Open the part and put the focus on the field.
 - Closed text that the browser's own search cannot find, and that is missing on paper.
 - Show more that reveals half a line. Do not cut unless at least three lines are saved.
 - A link in the heading. A press then either opens or leaves, and nobody knows which.
 - Accordions inside accordions. Split the page or use a side menu.
 - Only the small arrow can be pressed. The whole row has to work.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Many topics, each person needs one or two: **Accordion**. All five goals reached at both widths without a wrong turn, and the only option made for comparing several parts: two answers in two presses, also on a phone.
+- Best for One explanation or optional field at one spot: **Show details link**. One press opens it and the same spot closes it. It says least about the page as a whole (ease 5), so do not use it for a list of topics.
+- Best for One long text among others, such as a review: **Show more text**. The only one where the beginning can be read without a press. Closing took a wrong turn at both widths, because the button moves to the end.
+- Best for Checking and changing answers already given: **Accordion with value summary**. Every value was read with no press at all (ease 7). It failed at showing two open parts together, so do not use it for text to compare.
+
+Goals:
+1. Know what is covered here before reading any of it
+2. Read one thing that is tucked away
+3. Put it away again and carry on from there
+4. Have two tucked-away things in sight together
+5. Hard: only one word of it is remembered, and that word is out of sight. Get to it with the browser’s own search
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Accordion | 5/5 | 1 | 5/5 | 6.8 | 5/5 | 1 | 5/5 | 6.6 | 0 |
+| Show details link | 5/5 | 0.8 | 5/5 | 6.2 | 5/5 | 0.8 | 5/5 | 6.2 | 0 |
+| Show more text | 5/5 | 1.2 | 4/5 | 5.6 | 4/5 | 1 | 4/5 | 4.6 | 2 |
+| Accordion with value summary | 4/5 | 1 | 5/5 | 5.2 | 4/5 | 1 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

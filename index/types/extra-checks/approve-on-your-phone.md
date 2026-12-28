@@ -46,11 +46,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Waiting: number, bar, time left
 - Phone open: the question and three numbers
-- Approved: receipt on the screen
+- Approved: receipt on the screen, which says whether the phone or a code confirmed it
 - Wrong number: "Nothing was paid", try again
 - Ran out: "We did not hear from your phone", send it again or use a code
 - Refused: "We stopped everything", what is locked, what still goes on
-- Code without signal: 6-digit field, code in the app
+- Code without signal: 6-digit field, code in the app, and a branch or a call for people with no phone at all
 - Phone after "This was not me": "Payments are locked", with a way to unlock
 
 ## Keyboard
@@ -77,6 +77,7 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - The question on the phone names the act: "Pay $420.00 to Fennel Garage?", not "Sign-in request".
 - "This was not me", not "Deny".
 - After any failure say first: "Nothing was paid".
+- Paid and ready for another: "Pay Fennel Garage again", so nobody goes back and pays twice.
 
 ## The same job elsewhere
 

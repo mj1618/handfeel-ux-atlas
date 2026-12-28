@@ -99,7 +99,7 @@ const RULES = {
       { id: 'b', set: { b: `${r2(100 - a)}` }, label: `Elm Street Cafe ${r2(100 - a)}%`, said: `Elm Street Cafe changed from ${b}% to ${r2(100 - a)}%.` }] };
   } },
 };
-const KEYS = Object.keys(RULES), touched = { time: 'to', money: 'total', share: 'b' }, undo = {}, now = {};
+const KEYS = Object.keys(RULES), touched = { time: 'to', money: 'deposit', share: 'b' }, undo = {}, now = {};
 const pairOf = (id) => KEYS.find((k) => RULES[k].ids.includes(id)), box = (k) => $(`[data-pair="${k}"]`);
 const setValue = (id, v) => { el(id).value = v; el(id).closest('[data-ui-date]')?.uiSet?.(ui.date.iso(parse(v))); };
 
@@ -112,7 +112,7 @@ function paint(k) {
   RULES[k].ids.forEach((id) => { r.one === id || bad ? el(id).setAttribute('aria-invalid', 'true') : el(id).removeAttribute('aria-invalid'); bad || r.fits ? el(id).setAttribute('aria-describedby', `${k}-say`) : el(id).removeAttribute('aria-describedby'); });
   j.hidden = !!r.one;
   if (r.one) { el(r.one).closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="${r.one}-err">${ui.icon('alert', 'sm')}<span>${r.text}</span></p>`); el(r.one).setAttribute('aria-describedby', `${r.one}-err`); return r; }
-  if (r.fits) { j.innerHTML = `<p class="fits ui-num" style="white-space:normal" id="${k}-say">${ui.icon('check', 'sm')}<span>${undo[k] ? undo[k].said : r.fits}</span>${undo[k] ? `<button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-undo="${k}">Undo</button>` : ''}</p>`; return r; }
+  if (r.fits) { const line = `<p class="fits ui-num" style="white-space:normal" id="${k}-say">${ui.icon('check', 'sm')}<span>${undo[k] ? undo[k].said : r.fits}</span>${undo[k] ? `<button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-undo="${k}">Undo</button>` : ''}</p>`; if (j.src !== line || !$('.fits', j)) j.innerHTML = j.src = line; $('.fits', j).style.visibility = ''; return r; } // the same line keeps its Undo, and the focus on it
   delete undo[k];
   const order = r.ways.map((w, i) => [w, i]).sort(([x], [y]) => (x.id === touched[k]) - (y.id === touched[k])); // change the other one first
   const html = `<div class="clash" style="display:grid" role="group" tabindex="-1" aria-labelledby="${k}-say"><p id="${k}-say">${r.text}</p><div>${order.map(([w, i]) => `<button type="button" class="ui-btn ui-btn--sm" data-way="${i}">${w.label}</button>`).join('<span class="or">or</span>')}</div></div>`;

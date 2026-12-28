@@ -76,4 +76,5 @@ Same order. Avatars are left out and the role select is narrower, so name and em
 
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.

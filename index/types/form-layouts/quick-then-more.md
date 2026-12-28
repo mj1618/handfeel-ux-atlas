@@ -82,3 +82,4 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.

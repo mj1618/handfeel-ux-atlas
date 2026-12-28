@@ -82,8 +82,8 @@ The same block at full width. The form opens as a sheet from the bottom.
 - [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md): Offers three cards: import a file, use a template, or start from scratch.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
-- [No-access page with request form](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: It names who can open the door, shows the account you are using, and lets you ask or switch without leaving.
-- [Error inside one section](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working.
+- [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 
 ## Tested by agents, not by people
 

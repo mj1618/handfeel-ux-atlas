@@ -4,12 +4,12 @@
 Each row becomes a two-line list item. Press it to see every field.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finding one record among many and opening it: orders, invoices, contacts, bookings
 - Avoid when: People compare three or more figures between rows, or no two fields are enough to recognise a record
 - Gains: About nine records on a screen, read at a glance; Feels like any list on a phone, so nothing has to be learned; Selecting and acting on many rows still works
-- Costs: Half the columns are a press away; Values have no labels, so the row must explain itself; Only one figure can be compared at a time
+- Costs: Half the columns are a press away; Values have no labels, so the row must explain itself; Only one figure can be compared at a time: tax on three invoices took six presses
 - Seen in: Shopify Polaris (condensed index table)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html (add `?state=sorted-by-owing`, `?state=open`, `?state=selected`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows-phone.jpg)
@@ -44,14 +44,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Only overdue has colour. Paid is grey
 - In selection a press anywhere on the row ticks it. Cancel or Escape ends it and keeps nothing
 - Mark as paid ends the selection and offers Undo: “2 invoices marked as paid, 1 left as it was”. Drafts and paid invoices are left alone. When nothing chosen can be paid it says so and keeps the selection
-- The record has its own address, so the back button of the phone works as the button Invoices does
+- Give the record its own address, so the back button of the phone does what the button Invoices does. The demo does not do this
+- The message with Undo stands above the bottom bar, so it never covers the button or the sum
 
 ## States
 
 - Loading: eight grey rows in the shape of two lines, search and filter stay usable
 - Failed: “The invoices did not load. The connection dropped. Nothing is lost.” and Try again. Never the empty state
 - No invoices at all: a picture and “Invoices you create on any device appear here.”
-- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60
+- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60. A very long search is cut after 40 characters. When only filters are on it says “No invoice matches these filters” and to take one away
 - Long names wrap to two lines and then end in dots; the figure stays whole on the first line
 - Nothing selected yet: “Press the invoices you want”, button off
 - First or last record: the arrow that leads nowhere is off
@@ -95,3 +96,11 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
 - [Table as stacked cards](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/labelled-cards.md): Each row becomes a card that lists every field with its label.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+
+## Tested by agents, not by people
+
+- Feel: Like the list in any phone app. Quick to read, and the record is one press away; comparing two figures is slow.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
+- Easy: Finding one record: nine rows on a screen, and the search says which field matched; Going through records with the arrows and coming back to the same place; Ticking several rows and undoing Mark as paid
+- Hard: Two figures of several invoices are never on one screen; Ticked rows can be out of sight behind a search; only the number in the title tells
+- Verdict: ship

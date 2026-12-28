@@ -4,12 +4,12 @@
 The first lines are there to read; Show more opens the rest below them.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Texts of unknown length that people skim: descriptions, reviews, comments, notes.
 - Avoid when: The end matters most, people must read it all (terms, warnings), or it is a list of records.
 - Gains: People judge by the real beginning, not by a heading; One long text does not push the others off the screen; Short texts look normal, without a button
-- Costs: The cut falls anywhere, also in the middle of a sentence; The number of lines has to be measured again at each width
+- Costs: The cut falls anywhere, also in the middle of a word; The button moves to the end when the text opens, so closing it means finding it again; The number of lines has to be measured again at each width
 - Seen in: ServiceTitan Anvil, Dynatrace Strato
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html (add `?state=open`, `?state=nothing-more`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The whole text is in the page from the start. If the browser's own Find lands in the hidden part, the text opens
 - Lists and pictures after the cut stay out of sight until it opens
 - Pressing on the text does nothing, so people can select and copy it
-- If the rest has to be fetched, keep the first lines, show a spinner in the button, and on failure say The rest did not load, with Try again
+- In a product that has to fetch the rest (not in the demo): keep the first lines, show a spinner in the button, and on failure say The rest did not load, with Try again
 - On paper the whole text is printed
 - For a list of records use load more instead
 
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same 4 lines, which hold about half as many words, so more texts get a button. The button is 44 px high.
+The same 4 lines, which hold about half as many words, so more texts get a button: a review of 5 lines on a desk is cut on a phone. The button is 44 px high. An opened text can be taller than the screen, so two of them cannot be compared.
 
 ## Accessibility
 
@@ -83,3 +83,12 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
 - [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+
+## Tested by agents, not by people
+
+- Feel: Natural to read on, because the first lines never move. Closing means finding the button again.
+- Reached 9 of 10 goals, 1.1 presses on average, ease 5.1 of 7
+- Easy: Reading on: the lines already read stay where they are; Short texts look normal, without a button; After closing, the page is back at the beginning of the text
+- Hard: The button is not where it was pressed once the text is open; Two long texts do not fit on a phone together; The cut can fall inside a word
+- Still open: Links after the cut cannot be reached with Tab until the text is opened. This is on purpose: the focus would be invisible
+- Verdict: ship

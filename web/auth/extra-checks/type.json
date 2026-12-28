@@ -44,7 +44,7 @@
       "because": "It ends with a code that was checked and recovery codes that were saved, so the first real sign-in is not the first test."
     },
     {
-      "if": "You offer more than one method, or none and people lose phones",
+      "if": "People have more than one method, and sometimes lose the phone",
       "use": "choose-another-way",
       "because": "A code screen without another way is a locked door. This is the page behind \"Use another way\", so ship it together with the code field."
     },
@@ -251,7 +251,7 @@
           "Label \"6-digit code\", then six places in two groups of three with a short dash. One real input lies over them",
           "One line under the field with room for two rows of text, for the hint or the error, so nothing below moves",
           "Full-width button \"Sign in\"",
-          "A line, then quiet links: the wait for a new code or \"Send a new code\", and \"Use another way\""
+          "A line, then quiet links: the wait for a new code or \"Send a new code\", \"Use another way\" and \"Cancel sign-in\""
         ],
         "flow": [
           "The page opens with the caret in the first place. The text has been sent.",
@@ -260,7 +260,8 @@
           "If wrong, all six digits stay and are selected. Typing starts over. Pressing one place selects only that digit, and the next key replaces it.",
           "After a fix the person presses \"Sign in\" or Enter. A repaired code is not sent by itself, because a second digit may be wrong too.",
           "Nothing came: after 20 seconds the countdown turns into \"Send a new code\". The page says when it was sent, and that the one before still works.",
-          "\"Use another way\" opens a menu: text, authenticator app, printed code. The same page changes its title, line and field."
+          "\"Use another way\" opens a menu: text, authenticator app, printed code. The same page changes its title, line and field. The last item, \"I have none of these\", says what a branch does today with photo ID and what a call does in 2 days.",
+          "\"Cancel sign-in\" ends on \"You are not signed in\": nothing was opened, \"Sign in again\", and what to do if somebody else started this."
         ],
         "behaviour": [
           "One input with autocomplete=\"one-time-code\" and inputmode=\"numeric\". Never type=\"number\", never six inputs.",
@@ -279,10 +280,13 @@
           "Typing: filled places, the caret in the next one",
           "Checking: the button is busy, a second press does nothing",
           "Wrong: red borders, digits kept and selected, tries left",
+          "Repaired: all six are there but nothing is sent, so the hint changes to \"Press Sign in when all six are right.\"",
           "Ran out: says at what time, and that a new code was just sent",
           "Resend: \"Send a new code\" in place of the countdown",
           "Too many tries: field and button off, the time they come back, and a phone number for \"this was not me\"",
-          "No other phone at hand: printed code in one plain wide field"
+          "No other phone at hand: printed code in one plain wide field",
+          "Nothing at hand: the branch and the call, with a way back to the code",
+          "Left: \"You are not signed in\""
         ],
         "keyboard": [
           "0 to 9: fill the place and go on",
@@ -359,7 +363,7 @@
       "id": "set-it-up",
       "name": "Two-factor setup",
       "usefulness": 66,
-      "idea": "Scan a square with your app, type one code to test it, save ten recovery codes.",
+      "idea": "Scan a QR code with your app, type one code to test it, save ten recovery codes.",
       "bestFor": "Turning the second step on, and moving it to another phone",
       "avoidWhen": "An administrator hands out keys, or a passkey can do the job without any set-up",
       "tradeoffs": {
@@ -384,14 +388,14 @@
           "Bar with the logo and \"Cancel\"",
           "Title, and one line: \"Three steps, about two minutes. Nothing changes until the last one is done.\"",
           "Three numbered steps in one column, joined by a thin line. Only the current step is open. Finished ones shrink to one line with a tick, coming ones show their title",
-          "Step 1: one sentence, the square code (188 px, dark on white in every theme), the link \"Cannot scan it? Type a key instead\", the button \"I have added it\", and a line for people without an app",
+          "Step 1: one sentence, the QR code (188 px, dark on white in every theme), the link \"Cannot scan it? Type a key instead\", the button \"I have added it\", and a line for people without an app",
           "The typed key: groups of four, a copy button, and what to choose in the app",
-          "Step 2: a 6-digit code field, \"Check the code\", \"Back to the square\"",
-          "Step 3: ten numbered codes in two columns, then Download, Print, Copy, and a box \"I wrote them down\". Button \"Turn on two-step sign-in\"",
+          "Step 2: a 6-digit code field, \"Check the code\", \"Back to the QR code\"",
+          "Step 3: ten numbered codes in two columns, then Download, Print, Copy, and a box \"I wrote them down\". One line with room for two rows says that the codes are not saved yet, or how they were. Button \"Turn on two-step sign-in\"",
           "Result: \"Two-step sign-in is on\", with a row each for the app (\"Change phone\"), the recovery codes (\"Make new ones\") and the text to the mobile"
         ],
         "flow": [
-          "The person scans the square with the app on the phone, or types the key.",
+          "The person scans the QR code with the app on the phone, or types the key.",
           "They press \"I have added it\". The page cannot know that, so it never moves on by itself.",
           "They type the code the app shows. At six digits it is checked. If right, step 3 opens and gets the focus.",
           "They download, print, copy or write down the ten codes. The page says which, and when.",
@@ -403,19 +407,20 @@
           "First wrong code: \"It changes every 30 seconds, so type the newest one.\" Second: check that the clock on the phone is set by itself, or add it again.",
           "The last button is never greyed out. Pressed too early it says what is missing and puts the focus on Download.",
           "Downloaded is a plain text file with the name of the service, the member, the date and the codes. Printing prints only the codes.",
-          "\"Cancel\" asks once and says what stays as it was: nothing is turned on, or the old phone keeps working.",
+          "\"Cancel\" asks once and says what stays as it was: nothing is turned on, or the old phone keeps working. After \"Stop\" the page says \"Two-step sign-in is off\" and offers \"Set it up\". It does not go back to step 1.",
           "Each recovery code works once. New ones end all old ones, and the page says so before.",
           "The key is shown only during set-up and never again."
         ],
         "states": [
           "Scan: step 1 open",
-          "Key by hand: the key under the square",
+          "Key by hand: the key under the QR code",
           "Code: step 2 open, field focused",
           "Wrong code twice: error with the advice about the clock",
           "Save codes: step 3 open, nothing saved yet",
           "Saved: a green tick with how and when, \"Move it off this computer if others use it.\"",
           "On: the summary with the three rows",
-          "Changing phone: the same steps under the title \"Move your codes to another phone\""
+          "Changing phone: the same steps under the title \"Move your codes to another phone\"",
+          "Stopped: \"Two-step sign-in is off\", and one button to start again"
         ],
         "keyboard": [
           "Tab: through the open step only",
@@ -423,11 +428,11 @@
           "Space: tick \"I wrote them down\"",
           "Escape: close the question about stopping"
         ],
-        "phone": "Nobody can scan their own screen. Step 1 is a full-width button \"Open my authenticator app\" that hands the key over with a link. \"My app is on another device\" brings the square back. In step 2 \"Open my app\" goes there, and copying the code brings it along. The ten codes stay in two columns.",
+        "phone": "Nobody can scan their own screen. Step 1 is a full-width button \"Open my authenticator app\" that hands the key over with a link. \"My app is on another device\" brings the QR code back. In step 2 \"Open my app\" goes there, and copying the code brings it along. The ten codes stay in two columns.",
         "a11y": [
           "The steps are an ordered list, the open one has aria-current=\"step\".",
           "The focus goes to the heading or the field of the next step.",
-          "The square has a text alternative that points to the key.",
+          "The QR code has a text alternative that points to the key.",
           "What was saved is announced in a status line.",
           "The codes are real text that can be selected, not a picture."
         ],
@@ -442,7 +447,7 @@
         {
           "formFactor": "phone",
           "ref": "",
-          "how": "A link opens the app with the key filled in, no square to scan"
+          "how": "A link opens the app with the key filled in, no QR code to scan"
         },
         {
           "formFactor": "tablet",
@@ -452,17 +457,16 @@
         {
           "formFactor": "desktop",
           "ref": "",
-          "how": "Password managers read the square from the screen or take the key"
+          "how": "Password managers read the QR code from the screen or take the key"
         },
         {
           "formFactor": "kiosk",
           "ref": "",
-          "how": "At a counter: staff check the ID and the member scans a square on the screen that faces them"
+          "how": "At a counter: staff check the ID and the member scans a QR code on the screen that faces them"
         }
       ],
       "alternatives": [
-        "sign-in/passkey-first",
-        "connect-and-verify"
+        "sign-in/passkey-first"
       ],
       "states": [
         "scan",
@@ -508,7 +512,7 @@
           "Title \"Choose how to sign in\", and one line that says the password was right",
           "One row per method: icon, name, what you need, how long it takes, and an arrow",
           "A row opens in place and holds its own field and button",
-          "Under the list, apart from it: \"I have none of these\", and \"You can still get back in. It takes 2 days.\"",
+          "Under the list, apart from it: \"I have none of these\", and \"You can still get back in. It takes 2 days.\", then \"Cancel sign-in\"",
           "Recovery page: why it takes 2 days, a four-step timeline with dates and times, what works meanwhile, \"Start the 2 days\" and \"Back to all ways\"",
           "Waiting page: the date in the title, the timeline, a request number, what staff can and cannot do, \"I found my phone or a code\" and \"Stop this request\""
         ],
@@ -524,11 +528,12 @@
           "Order: the method used last, then by how fast it is. A branch or a person comes last.",
           "Show only methods that are set up. A method that was changed in the last days is left out, or an attacker just adds their own.",
           "Contacts are masked: \"ending 41\", \"o•••@fairweather.example\".",
-          "A printed code may be typed in small letters, with or without the dash. One that was used says when: \"That code was used on 19 November. Each works once, so take the next one.\"",
+          "A printed code may be typed in small letters, with or without the dash. One that is too short is answered without costing a try. One that was used says when: \"That code was used on 19 November. Each works once, so take the next one.\"",
           "5 wrong codes in all, not per row, stop codes for 5 minutes. The branch row stays.",
           "Starting recovery tells every known email and mobile at once. Each message can stop it.",
           "During the 2 days nobody can move money online. Cards and planned bills go on.",
-          "Staff cannot shorten it by phone. A branch can, with photo ID."
+          "Staff cannot shorten it by phone. A branch can, with photo ID.",
+          "Coming back to the list, every row is closed and empty again. No old error waits there."
         ],
         "states": [
           "List: all rows closed",
@@ -538,7 +543,8 @@
           "Nothing at hand: the recovery page",
           "Waiting: date, request number, two ways out",
           "Too many tries: fields off with the time they come back",
-          "Signed in with a printed code: 7 left, connect a phone"
+          "Signed in with a printed code: 7 left, connect a phone",
+          "Left: \"You are not signed in\", nothing was opened"
         ],
         "keyboard": [
           "Tab: from row to row",
@@ -628,7 +634,7 @@
         "anatomy": [
           "A normal settings page: rows with name, value and a button",
           "Risky rows say it before the press, in small text with a key: \"Asks for your passkey\"",
-          "Dialog \"Confirm it is you\": a box with the act and both values (\"$2,000 to $5,000\"), the button \"Use your passkey\", the quiet \"Text me a code instead\", and \"After this we do not ask again for 10 minutes.\"",
+          "Dialog \"Confirm it is you\": a box with the act and both values (\"$2,000 to $5,000\"), the button \"Use your passkey\", the quiet \"Text me a code instead\", and \"After this we do not ask again for 10 minutes.\" With the code: \"Send a new text\", \"Use your passkey instead\", and who helps when both are gone",
           "The passkey window of the system, which you do not design",
           "A strip at the top of the page while the check counts: \"You confirmed it is you at 9:12 am. We do not ask again until 9:22 am.\" with \"Ask me again\"",
           "The result inside the row: \"Changed from $2,000 at 9:12 am. We emailed you about it.\""
@@ -650,23 +656,25 @@
           "Closing the dialog, or the passkey window, changes nothing and says that. The form is still open with its value.",
           "The code by text names the act: \"480 216 is your code to raise your daily limit to $5,000.\"",
           "After a change of contact, the old contact is told as well.",
-          "The check is made on the server with the act attached. The strip only shows what the server said."
+          "The check is made on the server with the act attached. The strip only shows what the server said.",
+          "5 wrong codes stop codes for 5 minutes, also when the dialog is closed and opened again. The passkey still works."
         ],
         "states": [
           "Everyday: no strip, risky rows marked",
           "Asked: the dialog with the act",
           "Passkey closed: \"Your passkey was not used. Nothing has changed.\"",
-          "Code by text: the field in the same dialog, tries left when wrong",
+          "Code by text: the field in the same dialog, tries left when wrong, a new text and a way back to the passkey",
           "Passed: strip on top, row changed, other rows free",
           "Ran out while typing: the dialog opens with one line about it",
-          "Not possible: \"The most you can set here is $20,000. A branch can set more.\" comes before any check"
+          "Not possible: \"The most you can set here is $20,000. A branch can set more.\" comes before any check",
+          "Too many tries: \"5 wrong codes. Codes work again at 9:17 am. Your passkey still works.\""
         ],
         "keyboard": [
           "Enter in the form: save, which opens the check",
           "Enter: \"Use your passkey\" has the focus when the dialog opens",
           "Escape: close without changing anything, the focus goes back to Save"
         ],
-        "phone": "The dialog is a sheet from below with full-width buttons, near the thumb and the sensor. Rows put the value under the name.",
+        "phone": "The dialog is a sheet from below with full-width buttons, near the thumb and the sensor. Rows put the value under the name. While the window of the system is open, the sheet behind it is hidden.",
         "a11y": [
           "A real dialog, named by its title. The act is read right after it.",
           "The focus returns to the button that asked, or to the row that changed.",
@@ -774,11 +782,11 @@
         "states": [
           "Waiting: number, bar, time left",
           "Phone open: the question and three numbers",
-          "Approved: receipt on the screen",
+          "Approved: receipt on the screen, which says whether the phone or a code confirmed it",
           "Wrong number: \"Nothing was paid\", try again",
           "Ran out: \"We did not hear from your phone\", send it again or use a code",
           "Refused: \"We stopped everything\", what is locked, what still goes on",
-          "Code without signal: 6-digit field, code in the app",
+          "Code without signal: 6-digit field, code in the app, and a branch or a call for people with no phone at all",
           "Phone after \"This was not me\": \"Payments are locked\", with a way to unlock"
         ],
         "keyboard": [
@@ -798,7 +806,8 @@
           "The title is the thing to do: \"Choose 73 on your phone\".",
           "The question on the phone names the act: \"Pay $420.00 to Fennel Garage?\", not \"Sign-in request\".",
           "\"This was not me\", not \"Deny\".",
-          "After any failure say first: \"Nothing was paid\"."
+          "After any failure say first: \"Nothing was paid\".",
+          "Paid and ready for another: \"Pay Fennel Garage again\", so nobody goes back and pays twice."
         ]
       },
       "equivalents": [

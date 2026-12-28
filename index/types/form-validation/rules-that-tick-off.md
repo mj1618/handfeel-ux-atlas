@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: New passwords, and any single value that must meet three or more rules.
 - Avoid when: One or two simple limits: a line of help under the field does it.
 - Gains: No failed first try; Shows how far off, so the next try is the last; Good news comes at once
-- Costs: Takes room under the field; Moving ticks can distract; Needs care with screen readers: live lists are easily too chatty
+- Costs: Takes about a quarter of a phone screen for one field; Moving ticks can distract; Needs care with screen readers: live lists are easily too chatty
 - Seen in: Password rules shown up front, as recommended by Nielsen Norman Group, U.S. Web Design System had it as a component and is withdrawing it after accessibility tests
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html (add `?state=untouched`, `?state=not-met`, `?state=all-met`, `?state=sent-empty`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Label and password field, with an eye button to show or hide it
 2. Under it a quiet box, Your password needs, with one line per rule
-3. Each line: a mark, the rule in words, and while it is not met the distance to it: 8 so far, 4 to go
+3. Each line: a mark, the rule in words, and at the right end what is still missing: 4 to go, Take out imogen
 4. Three marks: empty circle for not met yet, green tick for met, red cross for not met after leaving
 5. Save password, always active, with 1 rule is not met yet beside it after a failed try
 
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Before typing, all four rules are there with empty circles.
 2. Type a capital letter: that rule gets its tick with the same key.
-3. The length counts along: 8 so far, 4 to go.
+3. The length counts down: 4 to go, 3 to go.
 4. Leave the field with a rule open: its circle becomes a red cross and the edge turns red.
 5. Go back and type. The tick comes with the last key needed.
 6. Save with open rules puts the cursor back in the field.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 
 - Good is shown on every key. Bad waits until the field is left or Save is pressed. After that the rules follow every key both ways.
 - Pressing the eye does not count as leaving. The focus returns to the field.
-- The rules never move, change order or disappear.
+- The rules never move, change order or disappear. What is missing has its own column, so the box keeps one height and Save stays under the pointer.
 - Say what to take out: Take out imogen. Compare with the name, the email and a list of common passwords, without regard to capitals.
 - Count characters as people see them, and allow spaces and pasting.
 - An emptied field goes back to empty circles until Save.
@@ -70,7 +70,7 @@ The same order. The rules sit right under the field, so both are in view above t
 ## Wording
 
 - Say the rule as what is needed: At least 12 characters
-- Then the distance: 8 so far, 4 to go
+- Then the distance, in two or three words: 4 to go
 - Never a score such as weak or strong without the rule behind it
 
 ## The same job elsewhere
@@ -82,7 +82,7 @@ The same order. The rules sit right under the field, so both are in view above t
 ## Also consider
 
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins them and offers a fix on either side.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 
 ## Tested by agents, not by people

@@ -88,6 +88,7 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md): A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 
 ## Tested by agents, not by people
 

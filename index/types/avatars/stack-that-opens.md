@@ -82,4 +82,5 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
 - [Live presence avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md): Shows who has the page open right now; press an avatar to follow them.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.

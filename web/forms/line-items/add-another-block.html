@@ -18,9 +18,10 @@
   .ui-totals dd, .ui-totals dt { min-width: 0; } .ui-totals dd { white-space: nowrap; }
   .bar b { font-variant-numeric: tabular-nums; } .bar__sum { white-space: nowrap; color: var(--text-muted); margin-right: var(--sp-2); } .bar__sum b { color: var(--text); font-weight: var(--fw-strong); }
   .bar p { color: var(--text-muted); } .bar p.is-bad { color: var(--bad); } .bar p button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-  .ui-toasts { bottom: 76px; }
+  .ui-toasts { bottom: 76px; } html { scroll-padding-bottom: 76px; }
+  .ui-page { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: 0; } .ui-page > .bar { margin-top: auto; }
   #picks { width: 380px; max-width: calc(100vw - 16px); }
-  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { margin-top: 2px; }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .ui-dialog .err { color: var(--bad); } .err .ui-icon { margin-top: 2px; }
   @media (max-width: 800px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-totals { grid-column: 1; } }
   @media (max-width: 800px) { .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
   @media (max-width: 480px) { #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
@@ -138,7 +139,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* ---- save bar: shows the total once the sums are out of sight ---- */
   function saveBar({ lines, show, count = (s) => plural(s.n, 'line') }) {
     const say = by('bar-say'), btn = by('save');
-    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting; }, { rootMargin: '0px 0px -60px' }).observe(by('totals'));
+    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting && e.boundingClientRect.bottom <= e.rootBounds.bottom + 1; }, { rootMargin: '0px 0px -60px', threshold: [0, .25, .5, .75, .9, 1] }).observe(by('totals'));
     const bad = () => lines().filter((l) => fault(l));
     const dirty = () => { const b = bad().filter((l) => l.seen); say.className = b.length ? 'is-bad' : ''; const t = b.length ? `${plural(b.length, 'line')} to fix` : 'Not saved yet'; if (say.textContent !== t) say.innerHTML = b.length ? `<button type="button">${t}</button>` : t; };
     say.onclick = (e) => { if (e.target.closest('button')) show(bad()[0]); };
@@ -189,6 +190,8 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* A name that was typed and not chosen: the price list if it is the same word, otherwise a one-off item. */
   const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== item(l.code)?.name) l.code = l.unit = ''; } };
   const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? fixed(n) : String(n); };
+  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor. */
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-input--num')) e.target.select(); });
   const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
   /* ---- this option: the same small form, as many times as needed, everything in view ---- */

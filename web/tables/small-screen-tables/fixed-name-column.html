@@ -25,6 +25,7 @@
 .phone :focus-visible { outline-offset: -2px; }
 .phone .ui-control :focus-visible { outline: 0; }
 .notset { color: var(--text-muted); font-size: 13px; }
+.phone .ui-empty { grid-template-columns: minmax(0, 1fr); } .phone .ui-empty h3 { max-width: 100%; overflow-wrap: anywhere; }
 .phone__find input::-webkit-search-cancel-button { display: none; }
 .wait { display: grid; gap: 20px; padding: 16px; } .wait > div { display: grid; gap: 8px; }
 
@@ -56,8 +57,10 @@
 .g tbody tr:is(:hover) > * { background: color-mix(in srgb, var(--text) 4%, var(--surface)); } .g tbody tr[aria-selected="true"] > * { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
 .g__open { display: block; width: 100%; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; } .g__open::after { content: ""; position: absolute; inset: -4px -8px; }
 .g__open:hover .g__name { text-decoration: underline; text-underline-offset: 3px; }
-.g__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; font-size: 13px; line-height: 16px; overflow-wrap: anywhere; } .g__open small { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.g__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; font-size: 13px; line-height: 16px; overflow-wrap: anywhere; } .g__name mark { text-underline-offset: 1px; text-decoration-thickness: 1.5px; } .g__open small { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); }
 .g .ui-status, .g .txt { font-size: 13px; } .g .txt { line-height: 16px; }
+/* Drawn over the frozen cells, which would hide an outline on the box itself */
+.grid:focus-visible { outline: 0; } .has-grid:has(> .grid:focus-visible)::after { content: ""; position: absolute; inset: 0; z-index: 6; outline: 2px solid var(--accent); outline-offset: -2px; pointer-events: none; }
 .edge { position: absolute; top: 0; bottom: 0; width: 20px; pointer-events: none; z-index: 5; opacity: 0; transition: opacity var(--dur-2); }
 .edge--r { right: 0; background: linear-gradient(to left, color-mix(in srgb, var(--text) 16%, transparent), transparent); } .edge--l { left: 120px; width: 12px; background: linear-gradient(to right, color-mix(in srgb, var(--text) 14%, transparent), transparent); }
 .more-l .edge--l, .more-r .edge--r { opacity: 1; }
@@ -196,7 +199,7 @@ function table(root, sfx, state) {
     if (S.mode === 'loading') return `<div class="wait" role="status" aria-label="Loading invoices">${Array(8).fill('<div><span class="ui-skel" style="width:58%"></span><span class="ui-skel" style="width:34%"></span></div>').join('')}</div>`;
     if (S.mode === 'failed') return `<div class="ui-empty">${ui.icon('offline')}<h3>The invoices did not load</h3><p>The connection dropped. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" data-retry>Try again</button></div></div>`;
     if (S.mode === 'empty') return `<div class="ui-empty">${ui.art('money')}<h3>No invoices yet</h3><p>Invoices you create on any device appear here.</p></div>`;
-    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches${S.q ? ` “${esc(S.q)}”` : ''}</h3><p>Search looks at customer, city, contact, number, status and due date.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
+    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches ${S.q ? `“${esc(S.q.length > 40 ? S.q.slice(0, 40) + '…' : S.q)}”` : 'these filters'}</h3><p>${S.q ? `Search looks at customer, city, contact, number, status and due date.${filters() ? ' The filters are on as well.' : ''}` : 'Every filter that is on has to fit. Take one away to see more.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
   };
 
   const find = $('#find'), body = $('#body');
@@ -244,6 +247,7 @@ function table(root, sfx, state) {
 
   /* Figures first, words last. The first three fit beside the customer, and the fourth is cut off so it is plain that there is more. */
   const COLS = [['subtotal', 82], ['shipping', 76], ['tax', 76], ['total', 82], ['owing', 82], ['status', 96], ['no', 90], ['city', 110]], PIN = 120;
+  const hit = (r) => { const k = S.q && !ui.matches(r.customer, S.q) ? ['contact', 'city', 'no', 'status'].find((x) => ui.matches(r[x], S.q)) : null; return k ? `<small>${LABEL[k]}: ${ui.mark(r[k], S.q)}</small>` : ''; }; // found by something that is not in view: say so
   let grid, chosen = null, left = 0;
   function option(list, other) {
     body.classList.toggle('has-grid', !other); $('#prev').hidden = $('#next').hidden = $('#where').hidden = !!other;
@@ -251,9 +255,9 @@ function table(root, sfx, state) {
     const top = grid?.isConnected ? grid.scrollTop : 0, head = ([k, w]) => `<th scope="col" style="width:${w}px"${MONEY.includes(k) ? ' class="is-num"' : ''} aria-sort="${S.sort === k ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="${k}">${LABEL[k]}${ui.icon('arrow-down')}</button></th>`;
     const by = S.sort === 'date' ? 'date' : 'customer';
     body.innerHTML = `<div class="grid" id="grid${sfx}" tabindex="0" role="region" aria-label="Invoices table. Arrow left and right move by a column."><table class="g" style="width:${PIN + COLS.reduce((t, c) => t + c[1], 0)}px"><caption class="ui-sr">Invoices, amounts in Australian dollars</caption>
-    <thead><tr><th class="pin" scope="col" style="width:${PIN}px" aria-sort="${['customer', 'date'].includes(S.sort) ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="hall"><span>Customer${by === 'date' ? '<small>by due date</small>' : ''}</span>${ui.icon('arrow-down')}</button></th>${COLS.map(head).join('')}</tr></thead>
-    <tbody>${list.map((r) => `<tr data-no="${r.no}"${r.no === chosen ? ' aria-selected="true"' : ''}><th class="pin" scope="row"><button class="g__open"><span class="g__name">${S.q ? ui.mark(r.customer, S.q) : esc(r.customer)}</span><small>Due ${day(r.date)}</small></button></th>${COLS.map(([k]) => MONEY.includes(k) ? `<td class="is-num">${money(r[k], '')}</td>` : `<td>${k === 'status' ? status(r) : `<span class="txt">${S.q ? ui.mark(r[k], S.q) : esc(r[k])}</span>`}</td>`).join('')}</tr>`).join('')}</tbody>
-    <tfoot><tr><th class="pin" scope="row">Total<small>${plural(sum(list, 'total').set, 'invoice')}</small></th>${COLS.map(([k]) => MONEY.includes(k) ? `<td class="is-num">${ui.money(sum(list, k).total, '')}</td>` : `<td>${k === 'status' && sum(list, k).open ? `<small>${sum(list, k).open} ${sum(list, k).open === 1 ? 'draft' : 'drafts'} left out</small>` : ''}</td>`).join('')}</tr></tfoot></table></div><span class="edge edge--l"></span><span class="edge edge--r"></span>`;
+    <thead><tr><th class="pin" scope="col" style="width:${PIN}px" aria-sort="${['customer', 'date'].includes(S.sort) ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="ui-sort" data-sort="customer"><span>Customer${by === 'date' ? '<small>by due date</small>' : ''}</span>${ui.icon('arrow-down')}</button></th>${COLS.map(head).join('')}</tr></thead>
+    <tbody>${list.map((r) => `<tr data-no="${r.no}"${r.no === chosen ? ' aria-selected="true"' : ''}><th class="pin" scope="row"><button class="g__open"><span class="g__name">${S.q ? ui.mark(r.customer, S.q) : esc(r.customer)}</span><small>Due ${day(r.date)}</small>${hit(r)}</button></th>${COLS.map(([k]) => MONEY.includes(k) ? `<td class="is-num">${money(r[k], '')}</td>` : `<td>${k === 'status' ? status(r) : `<span class="txt">${S.q ? ui.mark(r[k], S.q) : esc(r[k])}</span>`}</td>`).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><th class="pin" scope="row">Total<small>${plural(sum(list, 'total').set, 'invoice')}</small></th>${COLS.map(([k]) => MONEY.includes(k) ? `<td class="is-num">${sum(list, k).set ? ui.money(sum(list, k).total, '') : '<span class="notset">Not set</span>'}</td>` : `<td>${k === 'status' && sum(list, k).open ? `<small>${sum(list, k).open} ${sum(list, k).open === 1 ? 'draft' : 'drafts'} left out</small>` : ''}</td>`).join('')}</tr></tfoot></table></div><span class="edge edge--l"></span><span class="edge edge--r"></span>`;
     grid = $('#grid'); lastStop(); grid.scrollLeft = left; grid.scrollTop = top; grid.addEventListener('scroll', edges, { passive: true }); edges();
   }
   /* The last column grows until the far end of the scroll is a column edge too */

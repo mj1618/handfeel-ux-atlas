@@ -6,10 +6,10 @@ Every page in a few named groups, always open.
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
-- Best for: Most business applications with up to about 18 places, and people who do not come every day.
+- Best for: Most business applications with up to about 18 pages, and people who do not come every day.
 - Avoid when: The list no longer fits a normal window, or the work needs every pixel of width.
-- Gains: Nothing to learn, open or remember; Every place is one press away; Places keep their position, so people find them without reading
-- Costs: 248 pixels are always gone; Every new feature makes it longer for everybody; Past about 18 places the last group falls below the edge of a normal window
+- Gains: Nothing to learn, open or remember; Every page is one press away; Pages keep their position, so people find them without reading
+- Costs: 248 pixels are always gone; Every new feature makes it longer for everybody; Past about 18 pages the last group falls below the edge of a normal window
 - Seen in: IBM Carbon left panel, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html (add `?state=long-names`, `?state=short-window`, `?state=limited`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Top, fixed: the shop as a button with its logo, name and an up-down arrow. It opens a menu of the shops this person can open. With one shop it is plain text.
-2. Middle, scrolls by itself: first a group without a heading for what everybody uses daily (Home, Orders, Inbox), then three to five groups with a one-word heading (Products, Customers, Marketing, Finance) of two to four places each.
+2. Middle, scrolls by itself: first a group without a heading for what everybody uses daily (Home, Orders, Inbox), then three to five groups with a one-word heading (Products, Customers, Marketing, Finance) of two to four pages each.
 3. A row: 20 px icon, name, and at the right a number if somebody must act. 32 px high, 8 px padding, the whole row is the link.
 4. Bottom, fixed: Settings, then a button with avatar, name and role that opens Your profile and Sign out.
 
@@ -32,18 +32,19 @@ Rebuild it with the product's own components.
 
 - Order: daily things first, then groups in the order of the work, not of the alphabet. Settings is always last.
 - Exactly one row is marked: a grey fill, medium weight and a coloured icon. Never colour alone.
+- A page that is not in the menu, such as Shipping inside Settings, marks the row it belongs to, and a breadcrumb above its title names both.
 - Counts show only work that waits for this person: unanswered messages, orders to ship, overdue invoices. Not totals. No number at zero. Above 99 write 99+.
 - Only the middle scrolls. A hairline appears under the top part when something is hidden above, and over the bottom part when something is hidden below.
 - On load the current row is scrolled into view, near the middle of the list if it was out of sight.
 - A name that does not fit wraps to a second line. It is never cut.
-- Places a person may not open are left out, together with a heading that would be empty.
+- Pages a person may not open are left out, together with a heading that would be empty.
 - The menu is 248 px wide and turns into a drawer below 768 px, which is also what a 1280 px window becomes at 200 percent zoom.
 
 ## States
 
 - Normal: one row marked, numbers where somebody must act.
 - Loading: the names are there at once, from the last visit; small grey bars stand where the numbers will come, so nothing moves later. The page shows its own grey lines.
-- Many places and long names: the middle scrolls, long names take two lines, the current row is in view.
+- Many pages and long names: the middle scrolls, long names take two lines, the current row is in view.
 - Short window: the list may shrink to three rows; shop, Settings and account stay.
 - No access: the group is missing. A shared link to such a page opens "You cannot open Invoices", with one line on who manages access, a Request access button, and a link to a page that does open. After that: "Request sent. You will get an email when Helen answers."
 - Signed out: the menu and the page go, and "You are signed out" offers Sign in again.
@@ -51,25 +52,25 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: skip link first, then every row in order
-- Enter: opens the place; focus stays on the row
+- Enter: opens the page; focus stays on the row
 - Arrow up and down, Home, End: move through the rows, as an extra
 - Skip to the page: moves focus to the title of the page
 
 ## On a phone
 
-Below 768 px a 56 px bar holds a menu button and the shop name. The button opens the same list in a drawer from the left, 300 px wide, with rows of 44 px and a close button. Choosing a place closes the drawer and moves focus to the title of the page.
+Below 768 px a 56 px bar holds a menu button and the shop name. The button opens the same list in a drawer from the left, 300 px wide, with rows of 44 px and a close button. Choosing a page closes the drawer and moves focus to the title of the page.
 
 ## Accessibility
 
 - nav with the name "Main", an unordered list per group, and each heading an h2 that names its list with aria-labelledby.
-- The current link has aria-current="page".
+- The current link has aria-current="page". The row of a page that holds the current one has aria-current="true".
 - A number is read as "2 to do", not as a bare 2.
 - The title of the new page is announced and set as the document title, because focus stays in the menu.
 - The drawer is a modal dialog: focus moves to the current row, Escape and the backdrop close it, and focus returns to the menu button.
 
 ## Wording
 
-- Name places with the noun people use for the things in it: Orders, Payouts. No verbs, no product names, no "Manage".
+- Name pages with the noun people use for the things in it: Orders, Payouts. No verbs, no product names, no "Manage".
 - One or two words. If two rows start with the same word, change the words: Tax, Tax reports.
 - Headings are one word and are not links.
 

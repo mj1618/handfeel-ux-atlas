@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Deliver to: the company’s places with delivery hours. No free typing
 4. Payment on account: terms and due date, where the invoice goes, credit left after this order
 5. Approval: who, why ("Orders over $500.00 need her yes") and a note to that person. Only there when it applies
-6. Main button: "Send to Sidonie for approval" or "Place order for $217.80"
+6. Main button: "Send to Sidonie for approval" or "Place order for $360.80"
 7. Summary with quantities that can still be changed, prices without tax, delivery, tax, total
 
 ## Flow

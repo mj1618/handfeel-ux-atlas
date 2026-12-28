@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>General access selector</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus { outline: 0; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  #share { width: min(520px, calc(100vw - 32px)); }
+  /* The sentence: who can open it. Everything below changes it. */
+  .now { display: flex; gap: 14px; align-items: flex-start; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); }
+  .now.is-wide { background: color-mix(in oklab, var(--warn) 11%, var(--surface)); } .now.is-wide > .ui-icon { color: var(--warn); }
+  .now > .ui-icon { flex: none; width: 24px; height: 24px; } .now p { margin: 0; } .now b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .now small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 18px; }
+  .aud { min-width: 0; margin: 0; padding: 0; border: 0; } .aud legend { padding: 0; margin-bottom: 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .opt { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .opt:last-child { border: 0; }
+  .opt > label { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; cursor: pointer; } .opt > label > .ui-two { flex: 1; } .opt .ui-two > small { white-space: normal; }
+  .opt > label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); }
+  .opt > .ui-select { flex: none; width: 134px; } .opt .ui-avatars { flex: none; }
+  .change { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .change li { display: flex; gap: 8px; } .change .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .hold { min-height: 0; } #note { margin: 0 auto 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { #share { width: 100vw; } .opt { flex-wrap: wrap; } .opt > label { flex: 1 0 100%; } .opt > .ui-select { width: calc(100% - 32px); margin: 0 0 6px 32px; } .ui-dialog__foot { flex-wrap: wrap; } #note { flex: 1 0 100%; order: -1; } .opt .ui-avatars { display: none; } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website</span><h1>Website proposal</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="users"></i>Share</button></header>
+  <article class="doc">
+    <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p>
+    <h2>What we will do</h2>
+    <p>We plan the pages with your team in January, design them in February and build them in March. You get a working version to try from week six.</p>
+    <h2>Price</h2>
+    <table class="ui-table"><tbody><tr><td>Planning and design</td><td class="is-num">$14,200.00</td></tr><tr><td>Building and testing</td><td class="is-num">$21,600.00</td></tr><tr><td>Moving the old content</td><td class="is-num">$3,400.00</td></tr></tbody></table>
+  </article>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-labelledby="share-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t" tabindex="-1">Share “Website proposal”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="now" id="now"><span id="now-i" hidden></span><p role="status"><b id="now-b"></b><small id="now-s"></small></p></div>
+    <fieldset class="aud"><legend>Who can open it</legend><div id="opts"></div></fieldset>
+    <div class="hold" id="what" hidden><p class="ui-label" style="margin:0 0 6px" id="what-t"></p><ul class="change" id="change"></ul></div>
+    <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">Nothing has changed</p><p id="failed-p"></p></div></div>
+  </div>
+  <div class="ui-dialog__foot" id="f-now"><button class="ui-btn is-start" type="button" id="copy"><i data-ui-icon="link"></i><span>Copy link</span></button><p id="note"></p><button class="ui-btn ui-btn--primary" type="button" id="done">Done</button></div>
+  <div class="ui-dialog__foot" id="f-new" hidden><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="save"><span></span></button></div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  const face = (n, more = '') => `<span class="ui-avatar ui-avatar--${tint(n)} ${more}" aria-hidden="true">${initials(n)}</span>`;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const COMPANY = 'Northfield Studio', STAFF = 64, ADDED = ['Imogen Kerr', 'Malik Osei', 'Priya Raghunathan', 'Tomas Lindqvist', 'Clara Voss', 'Hana Sato', 'Grace Whitlock']; // Grace is outside
+  const DO = { view: ['view', 'Can view'], comment: ['view and comment', 'Can comment'], edit: ['change', 'Can edit'] };
+  const AUD = {
+    added: { icon: 'lock', name: 'Only people you added', help: '7 people, 1 of them outside the company', size: 7 },
+    company: { icon: 'building', name: `Everyone at ${COMPANY}`, help: `${STAFF} people. They can also find it in search`, size: 65 },
+    anyone: { icon: 'globe', name: 'Anyone with the link', help: 'No sign-in. The link can be passed on', size: 1e9 },
+  };
+  const now = { who: 'added', company: 'view', anyone: 'view', by: '' }; let next = { ...now }, failNext = false, blocked = false;
+  const role = (s) => (s.who === 'added' ? '' : s[s.who]);
+  /** The sentence. Now it can; after saving it will be able to. */
+  function sentence(s, later) {
+    const can = later ? 'will be able to' : 'can', v = DO[role(s) || 'view'][0];
+    if (s.who === 'added') return [`Only the 7 people you added ${can} open this`, '6 at Northfield Studio, and Grace Whitlock at Bellbird Foods.'];
+    if (s.who === 'company') return [`Everyone at ${COMPANY} ${can} ${v} this`, `${STAFF} people. Grace Whitlock at Bellbird Foods ${later ? 'keeps' : 'has'} access too.`];
+    return [`Anyone with the link ${can} ${v} this`, 'Also people outside the company, without signing in.'];
+  }
+  const same = () => next.who === now.who && role(next) === role(now);
+  function effects() {
+    const from = now.who, to = next.who, li = (icon, t) => `<li>${ui.icon(icon, 'sm')}<span>${t}</span></li>`, out = [];
+    if (to === 'company' && from === 'added') out.push(li('plus', '58 more people can open it'), li('search', 'It appears when they search. Nobody gets a message'));
+    if (to === 'anyone') { if (from !== 'anyone') out.push(li('send', 'Whoever gets the link can open it and pass it on'), li('eye-off', 'You will not see their names')); out.push(li('cash', 'The page shows prices')); if (next.anyone === 'edit') out.push(li('edit', '<b>Strangers can change the text</b>')); }
+    if (from === 'anyone' && to !== 'anyone') out.push(li('lock', 'The link stops working for everybody else, at once'), li('copy', 'Copies people have made stay with them'));
+    if (from === 'company' && to === 'added') out.push(li('minus', '58 people can no longer open it'));
+    if (from === to && to === 'company') out.push(li('users', `This changes it for ${STAFF} people`));
+    if (to !== 'anyone') out.push(li('check', from === to ? 'People you added keep the access they have' : 'The 7 people you added keep the access they have'));
+    return out.join('');
+  }
+  function draw(focus) {
+    const s = same() ? now : next, later = !same(), [b, small] = sentence(s, later);
+    $('now').className = `now${s.who === 'anyone' ? ' is-wide' : ''}`; $('now').querySelector('svg')?.remove(); $('now').insertAdjacentHTML('afterbegin', ui.icon(AUD[s.who].icon));
+    $('now-b').textContent = b; $('now-s').textContent = !later && now.by && now.who === 'anyone' ? now.by : small;
+    $('opts').innerHTML = Object.entries(AUD).map(([k, a]) => { const off = k === 'anyone' && blocked;
+      return `<div class="opt"><label><input class="ui-radio" type="radio" name="who" value="${k}" ${next.who === k ? 'checked' : ''} ${off ? 'disabled' : ''}><span class="ui-two"><span>${a.name}${!same() && now.who === k ? ' <span class="ui-badge">Now</span>' : ''}</span><small>${off ? 'Switched off by your admin, Clara Voss' : a.help}</small></span></label>${k === 'added'
+        ? `<span class="ui-avatars" aria-hidden="true">${ADDED.slice(0, 3).map((n) => face(n, 'ui-avatar--sm')).join('')}<span class="ui-avatar ui-avatar--sm">+4</span></span>`
+        : next.who === k ? `<span class="ui-select ui-select--sm"><select data-role="${k}" aria-label="${a.name}: they">${Object.entries(DO).map(([r, [, t]]) => `<option value="${r}" ${next[k] === r ? 'selected' : ''}>${t}</option>`).join('')}</select></span>` : ''}</div>`; }).join('');
+    $('what').hidden = !later; if (later) { $('what-t').textContent = 'What this changes'; $('change').innerHTML = effects(); }
+    $('f-now').hidden = later; $('f-new').hidden = !later; $('failed').hidden = true;
+    $('save').firstElementChild.textContent = next.who === 'anyone' ? (now.who === 'anyone' ? `Let anyone ${DO[next.anyone][0]}` : 'Open to anyone with the link') : next.who === 'company' ? (now.who === 'company' ? 'Change for everyone' : AUD[now.who].size > AUD.company.size ? `Limit to ${COMPANY}` : `Open to ${COMPANY}`) : 'Limit to people you added';
+    $('note').textContent = { added: 'Works for the 7 people you added', company: `Works for ${STAFF} people, and Grace`, anyone: 'Works for anyone' }[now.who];
+    if (focus) document.querySelector(focus)?.focus();
+  }
+  $('opts').addEventListener('change', (e) => {
+    if (e.target.name === 'who') { next = { ...next, who: e.target.value }; draw(`[value="${next.who}"]`); }
+    else { next = { ...next, [e.target.dataset.role]: e.target.value }; draw('[data-role]'); }
+  });
+  $('cancel').onclick = () => { next = { ...now }; draw(`[value="${now.who}"]`); };
+  $('save').onclick = () => {
+    if ($('save').ariaBusy === 'true') return; $('save').setAttribute('aria-busy', true); $('failed').hidden = true; $('opts').inert = true;
+    setTimeout(() => {
+      $('save').removeAttribute('aria-busy'); $('opts').inert = false;
+      if (failNext) { failNext = false; $('failed').hidden = false; $('failed-p').textContent = `We could not reach the server. ${sentence(now)[0]}.`; $('save').firstElementChild.textContent = 'Try again'; $('save').focus(); return; }
+      Object.assign(now, next, { by: '' }); draw(); $('share-t').focus(); ui.say(`Saved. ${sentence(now)[0]}`); setTimeout(() => $('copy').focus(), 0);
+    }, 700);
+  };
+  $('open').onclick = (e) => { next = { ...now }; draw(); ui.open($('share'), e.currentTarget); $('share-t').focus(); };
+  $('x').onclick = $('done').onclick = () => ui.close($('share'));
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText('https://app.northfield.example/d/website-proposal'); } catch { /* not allowed here */ } $('copy').lastElementChild.textContent = 'Copied'; ui.say(`Link copied. ${$('note').textContent}`); setTimeout(() => { $('copy').lastElementChild.textContent = 'Copy link'; }, 1600); };
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state;
+    if (s === 'company') now.who = 'company';
+    if (s === 'anyone') Object.assign(now, { who: 'anyone', by: 'Opened to everyone by Malik Osei on 22 Dec. 14 visits since then.' });
+    if (s === 'not-allowed') blocked = true;
+    $('open').click();
+    if (s === 'changing' || s === 'failed') { next.who = 'anyone'; draw('[value="anyone"]'); }
+    if (s === 'closing') { Object.assign(now, { who: 'anyone' }); next = { ...now, who: 'added' }; draw('[value="added"]'); }
+    if (s === 'failed') { failNext = true; $('save').click(); }
+  });
+</script>
+</body>
+</html>

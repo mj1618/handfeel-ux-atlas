@@ -92,14 +92,14 @@
         <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="rel">Type of business</label><span class="ui-select"><select id="rel"><option>Company</option><option>Sole trader</option><option>Partnership</option><option>Charity</option></select></span></div>
         <div class="ui-field is-half"><label class="ui-label" for="tel">Business phone</label><input class="ui-input" id="tel" type="tel" autocomplete="tel" aria-describedby="tel-e"><p class="ui-error" id="tel-e" hidden></p></div></div>
         <div class="ui-field"><label class="ui-label" for="med">What do you sell? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="med" rows="3" aria-describedby="med-h"></textarea><p class="ui-help" id="med-h">One line is enough. It helps us answer faster.</p></div>
+        <div class="ui-field"><span class="ui-label" id="pay-l">How often we pay you</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="pay-l">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="one" checked><span class="ui-choice__text"><span>Every day</span><span class="ui-small ui-muted">Money arrives two days after each sale</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="four"><span class="ui-choice__text"><span>Every Friday</span><span class="ui-small ui-muted">One payment for the whole week</span></span></label></div></div>
         <div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-prev>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Next: check and send</button></div>
       </form>
 
       <form class="step" data-step="3" novalidate hidden>
         <div class="review" id="review"></div>
-        <div class="ui-field"><span class="ui-label" id="pay-l">How often we pay you</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="pay-l">
-          <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="one" checked><span class="ui-choice__text"><span>Every day</span><span class="ui-small ui-muted">Money arrives two days after each sale</span></span></label>
-          <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="four"><span class="ui-choice__text"><span>Every Friday</span><span class="ui-small ui-muted">One payment for the whole week</span></span></label></div></div>
         <div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-prev>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="apply-go"><span>Send application</span></button></div>
       </form>
     </div>
@@ -116,7 +116,8 @@
         <div class="need__pair"><figure><svg class="paper" viewBox="0 0 200 140" role="img" aria-label="Your photo of the licence. The bottom edge with the expiry date is missing"><rect width="200" height="140" fill="var(--surface-2)"/><g transform="rotate(-4 100 80)"><rect x="18" y="34" width="168" height="124" rx="9" fill="var(--surface)" stroke="var(--line-press)"/><path d="M18 56V43a9 9 0 0 1 9-9h150a9 9 0 0 1 9 9v13z" fill="var(--c1)"/><rect x="30" y="68" width="46" height="56" rx="3" fill="var(--surface-2)" stroke="var(--line-field)"/><circle cx="53" cy="88" r="9" fill="var(--line-field)"/><path d="M37 123c0-11 7-18 16-18s16 7 16 18z" fill="var(--line-field)"/><path d="M88 76h68M88 90h50" stroke="var(--text)" stroke-width="4"/><path d="M88 106h78M88 118h60" stroke="var(--line-field)" stroke-width="2"/></g></svg><figcaption class="fine">licence.jpg, the photo you sent</figcaption></figure>
           <div style="display:grid;gap:8px"><div id="needbox" hidden></div><label class="ui-drop" id="needdrop"><i data-ui-icon="upload"></i><b>Add the new photo</b><span>or a PDF, up to 10 MB</span><input type="file" accept="image/*,.pdf" aria-label="Add the new photo"></label></div></div>
         <p class="ui-error" id="need-e" hidden></p>
-        <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="need-go"><span>Send to Priya</span></button><button class="ui-btn ui-btn--lg" type="button" id="need-call">Book a video call instead</button></div>
+        <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="need-go"><span>Send to Priya</span></button><button class="ui-btn ui-btn--lg" type="button" id="need-call" aria-expanded="false" aria-controls="callbox">Book a video call instead</button></div>
+        <div class="ui-row ui-row--wrap" id="callbox" style="align-items:end" hidden><div class="ui-field"><label class="ui-label" for="when2">Time of the call</label><span class="ui-select"><select id="when2"><option>Wed 30 Dec, 9:00 am</option><option>Wed 30 Dec, 2:30 pm</option><option>Thu 31 Dec, 11:00 am</option></select></span></div><button class="ui-btn ui-btn--lg" type="button" id="call-go">Book this time</button></div>
       </form>
     </div>
     <section class="ui-stack ui-stack--sm" id="meanwhile"><h2 class="h2" id="mean-t"></h2><div class="rows" id="rows"></div></section>
@@ -127,26 +128,30 @@
 <script>
   const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
   const STEPS = [['You', 'Apply for card payments', 'Four short steps. We check every application, so it can take a few days.'], ['Photo ID', 'How can we check who you are?', 'The law asks us to do this for everyone who takes card payments.'], ['Your business', 'Tell us about your business', 'Customers see the business name on their card statement.'], ['Check and send', 'Check your answers', 'Applying is free.']];
-  const data = { full: '', mail: '', dob: '', proof: '', file: '', later: false, when: '', who: '', rel: 'Company', tel: '', med: '' };
+  const data = { full: '', mail: '', dob: '', proof: '', file: '', later: false, when: '', who: '', rel: 'Company', tel: '', med: '', pay: 'one' };
   let at = 0, reached = 0;
+  document.querySelectorAll('[name=pay]').forEach((r) => r.addEventListener('change', () => { keep(); saveNote(); }));
   const forms = [...document.querySelectorAll('form.step')];
   function err(f, text, field = id(f)) { const e = id(`${f}-e`), h = id(`${f}-h`); e.hidden = !text; if (text) e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; if (field) { if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid'); } if (h) h.hidden = !!text; return !text; }
   const STORE = 'plainbook-application', asked = new URLSearchParams(location.search).get('state');
   const saveNote = () => { const any = data.full || data.mail || reached; id('saved').textContent = any ? 'Saved' : ''; if (!asked) try { sessionStorage.setItem(STORE, JSON.stringify({ data, at, reached, born: ['dd', 'mm', 'yy'].map((k) => id(k).value) })); } catch { /* private window */ } };
 
   /* ---- steps ---- */
-  function go(n, focus = true) {
-    at = n; reached = Math.max(reached, n);
+  /* Every part is a step in the browser's history: Back goes to the part before, with its answers. Once sent, Back stays on the status page */
+  let sent = '';
+  addEventListener('popstate', (e) => { const n = e.state?.n; if (sent || n === undefined) return; keep(); go(Math.min(n, reached), true, false); });
+  function go(n, focus = true, push = true) {
+    if (push && (n !== at || !history.state)) history[history.state ? 'pushState' : 'replaceState']({ n }, ''); at = n; reached = Math.max(reached, n);
     forms.forEach((f, i) => { f.hidden = i !== n; });
     id('steps').innerHTML = STEPS.map(([t], i) => i === n ? `<li aria-current="step"><span>${t}</span></li>` : i <= reached ? `<li class="${i < reached || n > i ? 'is-done' : ''}"><button type="button" data-go="${i}">${t}</button></li>` : `<li><span>${t}</span></li>`).join('');
     id('step-t').textContent = STEPS[n][1]; id('step-l').textContent = STEPS[n][2]; if (n === 3) review(); saveNote(); scrollTo(0, 0); if (focus) id('step-t').focus();
   }
   const proofText = () => ({ paper: data.file && !data.later ? data.file : 'Passport or licence, to be sent later', call: `Video call, ${data.when}`, no: 'No photo ID. Needs the list of other papers' })[data.proof] ?? '';
-  const facts = () => [[0, 'You', [['Name', data.full], ['Email', data.mail], ['Born', data.dob]]], [1, 'Photo ID', [['ID', proofText()]]], [2, 'Your business', [['Name', data.who], ['Type', data.rel], ['Phone', data.tel], ['Sells', data.med || 'Not filled in']]]];
+  const facts = () => [[0, 'You', [['Name', data.full], ['Email', data.mail], ['Born', data.dob]]], [1, 'Photo ID', [['ID', proofText()]]], [2, 'Your business', [['Name', data.who], ['Type', data.rel], ['Phone', data.tel], ['Sells', data.med || 'Not filled in'], ['Paid', data.pay === 'four' ? 'Every Friday' : 'Every day']]]];
   const dl = (list) => list.map(([k, v]) => `<div><dt>${k}</dt><dd>${ui.escape(v)}</dd></div>`).join('');
   function review() { id('review').innerHTML = facts().map(([i, t, list]) => `<section><header><h2 class="h2">${t}</h2><button class="ui-btn ui-btn--sm" type="button" data-go="${i}" aria-label="Change: ${t}">Change</button></header><dl class="ui-dl ui-dl--rows">${dl(list)}</dl></section>`).join(''); }
   document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { if (+g.dataset.go > at) { if (check(at)) go(+g.dataset.go); } else { keep(); go(+g.dataset.go); } } if (e.target.closest('[data-prev]')) { keep(); go(at - 1); } });
-  function keep() { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) data[k] = id(k).value.trim(); data.proof = $('[name=proof]:checked')?.value ?? ''; data.later = id('later').checked; }
+  function keep() { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) data[k] = id(k).value.trim(); data.proof = $('[name=proof]:checked')?.value ?? ''; data.later = id('later').checked; data.pay = $('[name=pay]:checked').value; }
 
   const MONTHS = 'January February March April May June July August September October November December'.split(' ');
   function dob(insist) {
@@ -169,7 +174,7 @@
 
   function check(n) {
     keep(); let bad = null; const need = (ok, el) => { if (!ok && !bad) bad = el; };
-    if (n === 0) { need(err('full', data.full ? '' : 'Type your name as it is on your ID.'), id('full')); need(err('mail', !data.mail ? 'Type your email.' : /^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(data.mail) ? '' : 'Type a whole address, such as name@company.example'), id('mail')); need(dob(true), id('young').hidden ? ['dd', 'mm', 'yy'].map(id).find((x) => !x.value) ?? id(id('yy').value.length < 4 ? 'yy' : 'dd') : $('button', id('young'))); }
+    if (n === 0) { need(err('full', data.full ? '' : 'Type your name as it is on your ID.'), id('full')); need(err('mail', !data.mail ? 'Type your email.' : /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(data.mail) ? '' : 'Type a whole address, such as name@company.example'), id('mail')); need(dob(true), id('young').hidden ? ['dd', 'mm', 'yy'].map(id).find((x) => !x.value) ?? id(id('yy').value.length < 4 ? 'yy' : 'dd') : $('button', id('young'))); }
     if (n === 1) { const t = !data.proof ? 'Choose one.' : data.proof === 'paper' && !data.file && !data.later ? 'Add a photo, or tick that you will send it later.' : data.proof === 'call' && !data.when ? 'Choose a time for the call.' : ''; need(err('proof', t, null), data.proof === 'call' ? id('when') : data.proof === 'paper' ? $('input', id('drop')) : $('[name=proof]')); }
     if (n === 2) { need(err('who', data.who ? '' : 'Type the name of your business.'), id('who')); need(err('tel', data.tel.replace(/\D/g, '').length >= 8 ? '' : data.tel ? 'That number looks too short.' : 'Type a phone number.'), id('tel')); }
     bad?.focus(); return !bad;
@@ -181,9 +186,9 @@
   id('proof').addEventListener('change', (e) => { if (e.target.name === 'proof') nest(); else err('proof', '', null); keep(); saveNote(); });
   function take(file, box, drop, errId, set) {
     const text = !/\.(jpe?g|png|heic|webp|pdf)$/i.test(file.name) ? `${file.name} is not a photo or a PDF.` : file.size > 10e6 ? `${file.name} is over 10 MB. A photo from your phone is small enough.` : '';
-    if (!err(errId, text, null)) return; set(file.name); box.hidden = false; drop.hidden = true;
+    if (!err(errId, text, null)) return; set(file.name); box.hidden = false; drop.hidden = true; const wait = drop.id === 'drop' && id('later').closest('label'); if (wait) { wait.hidden = true; id('later').checked = false; }
     box.innerHTML = `<div class="filerow">${ui.icon('image')}<span class="ui-two"><span>${ui.escape(file.name)}</span><small>${file.size > 1e6 ? `${(file.size / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(file.size / 1e3))} KB`}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Remove ${ui.escape(file.name)}">${ui.icon('x', 'sm')}</button></div>`;
-    $('button', box).onclick = () => { set(''); box.innerHTML = ''; box.hidden = true; drop.hidden = false; $('input', drop).value = ''; $('input', drop).focus(); };
+    $('button', box).onclick = () => { set(''); box.innerHTML = ''; box.hidden = true; drop.hidden = false; if (wait) wait.hidden = false; $('input', drop).value = ''; $('input', drop).focus(); };
     $('button', box).focus(); ui.say(`${file.name} added`);
   }
   const listen = (drop, box, errId, set) => $('input', id(drop)).addEventListener('change', (e) => { if (e.target.files[0]) take(e.target.files[0], id(box), id(drop), errId, set); });
@@ -194,10 +199,11 @@
   const FIRST = [{ name: 'Connect your bank account', sub: 'Takes about two minutes', act: 'Connect', said: 'Bank account connected' }, { name: 'Add a Pay button to your invoices', sub: 'Customers pay by card from the email', act: 'Add', said: 'Pay button added to new invoices' }];
   let rows = VISIT;
   const drawRows = () => { id('rows').innerHTML = rows.map((r, i) => `<div class="row"><div><b>${r.name}</b><small>${r.sub}</small></div>${r.mine ? '<span class="ui-status ui-status--done ui-status--good">Done</span>' : `<button class="ui-btn ${rows === FIRST && !i && !rows.some((x) => x.mine) ? 'ui-btn--primary' : ''}" data-r="${i}" aria-label="${r.act}: ${r.name}">${r.act}</button>`}</div>`).join(''); };
-  id('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const r = rows[+b.dataset.r], from = rows; r.mine = true; drawRows(); ui.toast(r.said, { action: 'Undo', onAction: () => { r.mine = false; if (rows === from) drawRows(); } }); });
+  id('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const r = rows[+b.dataset.r], from = rows; r.mine = true; drawRows(); ($('[data-r]') ?? id('after-t')).focus(); ui.toast(r.said, { action: 'Undo', onAction: () => { r.mine = false; if (rows === from) drawRows(); } }); });
   const LINE = (sent, reading, fee) => `<li class="is-done"><span>Sent</span><time>Monday 28 December</time></li>${reading}${fee}`;
   const li = (c, t, s) => `<li class="${c}"><span>${t}</span><time>${s}</time></li>`;
   function after(state, focus = true) {
+    sent = state;
     if (!asked) try { sessionStorage.setItem(STORE, JSON.stringify({ data, at: 3, reached: 3, born: ['dd', 'mm', 'yy'].map((k) => id(k).value), sent: state })); } catch { /* private window */ }
     id('apply').hidden = true; id('after').hidden = false; id('saved').textContent = 'Application 2291'; id('sentlist').innerHTML = dl(facts().flatMap((f) => f[2])); id('need').hidden = state !== 'more-needed';
     const first = data.full.split(' ')[0], say = (t, l) => { id('after-t').textContent = t; id('after-l').textContent = l; };
@@ -206,20 +212,21 @@
     if (state === 'in-review') { say('We are checking your application', `You get an answer by Thursday 31 December, at ${data.mail}. You can close this page.`); id('line').innerHTML = LINE('', li('is-now', 'Priya Shah reads it', 'Answer by Thursday 31 December'), feeNext); }
     if (state === 'more-needed') { say('We need one more thing', 'Send it by Monday 11 January. Your application stays open until then.'); id('line').innerHTML = LINE('', li('is-done', 'Read by Priya Shah', 'Today') + li('is-now', 'You send a new photo', 'By Monday 11 January'), feeNext); }
     if (state === 'waiting-list') { say('Approved. You are number 6 in the queue', 'We open new accounts in order, and yours should be ready by Monday 4 January. We email you when it is.'); id('line').innerHTML = LINE('', li('is-done', 'Read by Priya Shah', 'Tuesday 29 December') + li('is-now', 'Waiting for your account to open', 'About Monday 4 January'), li('is-next', 'You take your first card payment', 'The day it opens')); $('#withdraw').textContent = 'Leave the queue'; }
-    if (state === 'approved') { say(`You are approved, ${first}`, 'You can take card payments from today. Connect your bank account, so the money can reach you.'); rows = FIRST; id('mean-t').textContent = 'Start here'; id('leave').hidden = true; id('line').innerHTML = LINE('', li('is-done', 'Approved by Priya Shah', 'Wednesday 30 December'), li('is-now', 'You connect your bank account', $('[name=pay]:checked').value === 'four' ? 'We pay you every Friday' : 'We pay you every day')); }
+    if (state === 'approved') { say(`You are approved, ${first}`, 'You can take card payments from today. Connect your bank account, so the money can reach you.'); rows = FIRST; id('mean-t').textContent = 'Start here'; id('leave').hidden = true; id('line').innerHTML = LINE('', li('is-done', 'Approved by Priya Shah', 'Wednesday 30 December'), li('is-now', 'You connect your bank account', data.pay === 'four' ? 'We pay you every Friday' : 'We pay you every day')); }
     drawRows(); scrollTo(0, 0); if (focus) id('after-t').focus();
   }
   id('need-f').addEventListener('submit', (e) => { e.preventDefault(); if (!fresh) { err('need', 'Add the new photo first.', null); return $('input', id('needdrop')).focus(); } const b = id('need-go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); data.file = fresh; after('in-review'); ui.toast('Sent to Priya'); }, 700); });
-  id('need-call').addEventListener('click', () => { data.proof = 'call'; data.when = 'Wed 30 Dec, 9:00 am'; after('in-review'); ui.toast('Video call booked for Wed 30 Dec, 9:00 am', { action: 'Undo', onAction: () => { data.proof = 'paper'; after('more-needed'); } }); });
-  id('withdraw').addEventListener('click', () => { const back = id('after-t').textContent.includes('queue') ? 'waiting-list' : id('need').hidden ? 'in-review' : 'more-needed'; id('after').hidden = true; id('apply').hidden = false; go(3); ui.toast('Withdrawn. Your answers are still here', { action: 'Undo', onAction: () => after(back) }); });
+  id('need-call').addEventListener('click', () => { const open = id('callbox').hidden; id('callbox').hidden = !open; id('need-call').setAttribute('aria-expanded', open); if (open) id('when2').focus(); });
+  id('call-go').addEventListener('click', () => { data.proof = 'call'; data.when = id('when2').value; after('in-review'); ui.toast(`Video call booked for ${data.when}`, { action: 'Undo', onAction: () => { data.proof = 'paper'; after('more-needed'); } }); });
+  id('withdraw').addEventListener('click', () => { const back = id('after-t').textContent.includes('queue') ? 'waiting-list' : id('need').hidden ? 'in-review' : 'more-needed'; sent = ''; id('after').hidden = true; id('apply').hidden = false; go(3); ui.toast('Withdrawn. Your answers are still here', { action: 'Undo', onAction: () => after(back) }); });
 
   document.addEventListener('DOMContentLoaded', () => {
-    const s = asked, fill = (born) => { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) id(k).value = data[k]; ['dd', 'mm', 'yy'].forEach((k, i) => { id(k).value = born[i]; }); id('later').checked = data.later; if (data.proof) { $(`[value=${data.proof}]`).checked = true; nest(); } if (data.file) take({ name: data.file, size: 1840000 }, id('filebox'), id('drop'), 'proof', (n) => { data.file = n; }); document.activeElement?.blur?.(); };
+    const s = asked, fill = (born) => { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) id(k).value = data[k]; ['dd', 'mm', 'yy'].forEach((k, i) => { id(k).value = born[i]; }); id('later').checked = data.later; $(`[name=pay][value=${data.pay ?? 'one'}]`).checked = true; if (data.proof) { $(`[value=${data.proof}]`).checked = true; nest(); } if (data.file) take({ name: data.file, size: 1840000 }, id('filebox'), id('drop'), 'proof', (n) => { data.file = n; }); document.activeElement?.blur?.(); };
     if (s) { Object.assign(data, { full: 'Emma Walsh', mail: 'emma.walsh@brightside.example', dob: '14 March 1991', proof: 'paper', file: 'licence.jpg', who: 'Brightside Studio', rel: 'Company', tel: '0491 570 156', med: 'Websites and photos for small businesses' }); fill([14, 3, 1991]); }
     let old; if (!s) try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
-    if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; have(); go(old.at, false); if (old.sent) after(old.sent, false); return; }
+    if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; have(); at = old.at; go(old.at, false); if (old.sent) after(old.sent, false); return; }
     go(0, false);
-    if (s === 'check') go(3, false); if (['in-review', 'more-needed', 'waiting-list', 'approved'].includes(s)) after(s, false);
+    if (s === 'check') { at = 3; go(3, false); } if (['in-review', 'more-needed', 'waiting-list', 'approved'].includes(s)) after(s, false);
   });
 </script>
 </body>

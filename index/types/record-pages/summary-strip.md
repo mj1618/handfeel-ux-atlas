@@ -4,7 +4,7 @@
 Six key details in a strip under the title. Click one to see more or change it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records opened for one quick fact, often while the customer is on the phone.
 - Avoid when: The facts are long texts, or every record needs different ones.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Header: breadcrumb, name, customer and phone number, and the actions at the right with the main one last before the menu
 2. The strip: one ruled box with six equal cells. Each has the question in small grey type, the answer at 18 px, and one line that gives it meaning: "In 8 days", "Not agreed yet", "$85.00 paid"
 3. Order of the cells: where it stands, when it is wanted, price, still to pay, where the thing is, who looks after it
-4. Below, two columns: the last three things that happened, and the other details
+4. Below, two columns: a line to add a note with the last three things that happened, and the other details, earlier repairs among them
 
 ## Flow
 
@@ -36,7 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Values wrap, they are never cut. All cells grow with the tallest
 - Under 1100 px there are three in a row, under 600 px two
 - Only one panel is open at a time, and pressing outside closes it without a change
-- "All 8, back to 6 March" opens the rest of the activity in place
+- "Show all 8" opens the rest of the activity in place
+- A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
 
 ## States
 
@@ -84,3 +85,11 @@ Two columns and three rows, all visible under the name and the two buttons, with
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md): The steps of the work across the top, with what the current step still needs.
 - [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+
+## Tested by agents, not by people
+
+- Feel: Quickest to read out. The six answers are the first thing on the page at both widths.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
+- Easy: Status, date, price, balance, place and person need no scroll at 390 px; Handing over is two presses on the fact itself
+- Hard: Facts outside the six are at the foot of the page on a phone; The button to record the answer is in the header, away from the price it is about
+- Verdict: ship

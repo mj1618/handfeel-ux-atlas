@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch invoicing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  .ui-page { max-width: 1120px; margin: 0 auto; gap: var(--sp-6); padding-top: var(--sp-6); padding-bottom: 0; }
+  .run { display: grid; grid-template-columns: minmax(220px, 300px) 200px auto; gap: var(--sp-4); align-items: end; } .run p { margin: 0 0 8px; color: var(--text-muted); justify-self: end; }
+  .sect { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-3); } .sect h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .sect .ui-control { margin-left: auto; width: 260px; }
+  .odd { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .odd li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px var(--sp-5); align-items: center; padding: 14px var(--sp-4); } .odd li + li { border-top: 1px solid var(--line); } .odd p { margin: 0; } .odd .why { color: var(--text-muted); } .odd .why b { color: var(--text); font-weight: var(--fw-medium); } .odd .amt { text-align: right; min-width: 88px; } .odd .act { display: flex; gap: var(--sp-2); justify-content: flex-end; width: 296px; } .odd .ui-input { flex: 1; min-width: 0; } h2[tabindex]:focus { outline: none; }
+  .ui-table td.same { color: var(--text-muted); } .det { padding: 4px 0 8px; } .det table { width: 100%; max-width: 520px; border-collapse: collapse; } .det td { padding: 4px 0; border: 0; height: auto; } .det td:last-child { text-align: right; } [data-open] svg { transition: transform var(--dur-1); } [data-open][aria-expanded="true"] svg { transform: rotate(90deg); }
+  body:has(#list:not([hidden])) .ui-toasts { bottom: 84px; } .bar { margin-top: 0; min-height: 64px; } .bar b { color: var(--text); } .bar p { color: var(--text-muted); } .hold { padding: 24px 0; }
+  .go { max-width: 560px; margin: 12vh auto 0; display: grid; gap: var(--sp-4); } .go h2, .res h2.big { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .go p { margin: 0; color: var(--text-muted); } .res { display: grid; gap: var(--sp-6); }
+  .ui-dl { gap: 8px var(--sp-6); }
+  @media (max-width: 760px) { .run { grid-template-columns: minmax(0, 1fr); } .run p { display: none; } .sect { flex-wrap: wrap; } .sect .ui-control { width: 100%; margin: 0; } .odd li { grid-template-columns: minmax(0, 1fr) auto; } .odd li > p { grid-row: 1; grid-column: 2; align-self: start; } .odd li > div:first-child { grid-row: 1; grid-column: 1; } .odd .act { grid-column: 1 / -1; width: auto; margin-top: 10px; } .odd .act > .ui-btn { flex: 1; } .odd .act > .ui-input { flex: 1 1 100%; } .odd .act:has(.ui-input) { flex-wrap: wrap; } .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .bar .hide { display: none; } .go { margin-top: 48px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to invoices"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">January invoices</h1></header>
+<main class="ui-page" id="list">
+  <div class="run"><div class="ui-field"><label class="ui-label" for="what">Bill for</label><span class="ui-select"><select id="what"><option value="all">All monthly support plans</option><option value="Standard">Standard plan only</option><option value="Plus">Plus plan only</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="date">Invoice date</label><div class="ui-control" data-ui-date id="datebox"><input class="ui-input" id="date" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p>Due by each customer's own terms</p></div>
+  <section id="oddbox"><div class="sect"><h2 id="odd-t"></h2></div><ul class="odd" id="odd"></ul></section>
+  <section><div class="sect"><h2 id="ready-t"></h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a customer" placeholder="Find a customer"></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="table"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all"></th><th>Customer</th><th>For</th><th class="is-num">December</th><th class="is-num">January</th><th class="is-num">Change</th><th style="width:44px"><span class="ui-sr">Lines</span></th></tr></thead><tbody id="rows"></tbody></table></div><div class="hold"><button class="ui-btn" type="button" id="rest"></button></div></section>
+  <div class="ui-savebar bar"><p id="bar-say"></p><button class="ui-btn ui-btn--primary" type="button" id="send"></button></div>
+</main>
+<main class="ui-page" id="going" hidden><div class="go"><h2 id="go-t" tabindex="-1">Sending</h2><progress class="ui-progress ui-progress--thick" id="go-p" max="48" value="0" aria-label="Sending invoices"></progress><p id="go-s"></p><p>You can close this page. Sending goes on, and the result is kept in Invoices.</p><button class="ui-btn" type="button" id="stop" style="justify-self:start">Stop after this one</button></div></main>
+<main class="ui-page" id="done" hidden><div class="res"><div><h2 class="big" id="res-t" tabindex="-1"></h2><p class="ui-muted" style="margin:4px 0 0" id="res-s"></p></div><section id="failbox"><div class="sect"><h2 id="fail-t"></h2></div><ul class="odd" id="fail"></ul></section><section id="waitbox"><div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="wait-t"></p><p id="wait-s"></p></div><button class="ui-btn ui-btn--sm" type="button" id="back">Look now</button></div></section>
+  <section style="padding-bottom:48px"><div class="sect"><h2>Sent</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Number</th><th>Customer</th><th>Due</th><th class="is-num">Amount</th></tr></thead><tbody id="sent"></tbody></table></div></section></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="sure-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><dl class="ui-dl" id="sure-d"></dl><p class="ui-muted" style="margin:0">Each customer gets their own email with their own invoice.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep checking</button><button class="ui-btn ui-btn--primary" type="button" id="sure-go"></button></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- this option: everybody at once, with the unusual ones first ---- */
+  const NAMES = `Bellbird Primary School|Alder and Finch Architects|Ashgrove Dental|Banksia Early Learning|Barrow Street Physiotherapy|Beacon Freight|Blue Door Bakery|Boronia Veterinary Hospital|Brightwater Swim School|Calder Joinery|Carlisle Accountants|Cedar Lane Medical Centre|Clifton Hill Cycles|Corella Books|Dalton Electrical|Eastgate Pharmacy|Elm Park Kindergarten|Fernbank Nursery|Fitzgibbon Legal|Glenlyon Print Works|Greenline Landscapes|Harbour Row Hotel|Hazel Street Optometry|Inkwell Stationers|Ironbark Timber|Jacana Community House|Juniper Catering|Kelso Plumbing|Kingfisher Travel|Larch Interiors|Linden Aged Care|Lockwood Insurance Brokers|Maple Row Music School|Merri Creek Brewing|Northern Metropolitan Community Health and Housing Association|Oakleigh Tiles|Orchard Hill Primary School|Parkside Montessori|Pender Street Gallery|Quarry Road Motors|Redgum Outdoor Education|Rowan and Pike Surveyors|Silverlight Cinema|Station Street Clinic|Tallow Candle Company|Thornbury Tennis Club|Wattle Lane Childcare|Westbourne Recruitment`.split('|');
+  const PLAN = { Basic: 24000, Standard: 48000, Plus: 79000 }, gst = (c) => Math.round(c * 1.1), slug = (n) => n.toLowerCase().split(/\W+/).filter((w) => w !== 'and').slice(0, 2).join('');
+  const make = (name, plan, extra, o = {}) => ({ id: ++ids, name, plan, mail: `accounts@${slug(name)}.example`, days: [14, 14, 30, 7][ids % 4], lines: [[`Support plan, ${plan.toLowerCase()}`, PLAN[plan]], ...extra], was: gst(PLAN[plan]), on: true, open: false, ...o });
+  const total = (c) => gst(c.lines.reduce((s, l) => s + l[1], 0));
+  let list, odd, date, q, more, stopped, timer, results, only;
+  function fill() { ids = 0;
+    list = NAMES.map((n, i) => make(n, i === 0 ? 'Standard' : ['Standard', 'Basic', 'Standard', 'Plus', 'Basic'][i % 5], i % 11 === 6 ? [['Remote help, 1 hour', 9500]] : i % 17 === 9 ? [['Office licence, 1 person', 19800]] : [])); Object.assign(list[0], { mail: 'office@bellbird.example', days: 14 });
+    odd = [make('Hartwell Property Group', 'Standard', [['On-site visits, 16 hours', 192000]], { why: 'big', mail: 'invoices@hartwell.example', days: 30 }), make('Mill Lane Veterinary Clinic', 'Standard', [], { why: 'mail', mail: '', days: 7 }), make('Okafor and Daughters', 'Plus', [], { why: 'ended', mail: 'accounts@okafor.example', days: 30 })]; }
+  const WHY = { big: (c) => `<b>${(total(c) / c.was).toFixed(0)} times as much as in December.</b> 16 hours of on-site visits were added on 22 December.`, mail: () => '<b>No email address.</b> Add one, or print this invoice.', ended: () => '<b>The plan ends on 31 December.</b> Nobody has renewed it yet.' };
+  const ACT = { big: '<button class="ui-btn ui-btn--sm" type="button" data-a="see">See lines</button><button class="ui-btn ui-btn--sm" type="button" data-a="ok">It is right</button>', mail: '<input class="ui-input ui-input--sm" type="email" aria-label="Email for Mill Lane Veterinary Clinic" placeholder="name@company.example"><button class="ui-btn ui-btn--sm" type="button" data-a="mail">Save</button><button class="ui-btn ui-btn--sm" type="button" data-a="print">Print</button>', ended: '<button class="ui-btn ui-btn--sm" type="button" data-a="bill">Bill anyway</button><button class="ui-btn ui-btn--sm" type="button" data-a="out">Leave out</button>' };
+  const scope = () => list.filter((c) => only === 'all' || c.plan === only), chosen = () => scope().filter((c) => c.on), oddNow = () => odd.filter((c) => only === 'all' || c.plan === only);
+  const linesOf = (c) => `<div class="det"><table>${c.lines.map(([t, a]) => `<tr><td>${esc(t)}</td><td class="ui-num">${cash(a)}</td></tr>`).join('')}<tr><td class="ui-muted">GST 10%</td><td class="ui-num">${cash(total(c) - c.lines.reduce((s, l) => s + l[1], 0))}</td></tr></table></div>`;
+  function drawOdd() { const o = oddNow(); by('oddbox').hidden = !o.length; by('odd-t').textContent = `Look at ${o.length === 1 ? 'this one' : `these ${o.length}`} first`; by('odd').innerHTML = o.map((c) => `<li data-id="${c.id}"><div><p class="ui-strong">${esc(c.name)}</p><p class="why">${WHY[c.why](c)}</p>${c.open ? linesOf(c) : ''}<p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Check the address. It needs an @ and an ending, such as .com</span></p></div><p class="amt ui-num">${cash(total(c))}</p><div class="act">${ACT[c.why]}</div></li>`).join(''); }
+  function drawRows() {
+    const all = scope().filter((c) => ui.matches(c.name, q)), some = q || more ? all : all.slice(0, 8);
+    by('rows').innerHTML = some.map((c) => { const t = total(c), d = t - c.was; return `<tr data-id="${c.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Send to ${esc(c.name)}"${c.on ? ' checked' : ''}></td><td data-m="title"><span class="ui-two"><span>${ui.mark(c.name, q)}</span><small>${esc(c.mail || 'Printed, no email')}</small></span></td><td data-m="meta">${c.plan} plan${c.lines.length > 1 ? ', extras' : ''}</td><td class="is-num same">${cash(c.was)}</td><td class="is-num" data-m="end">${cash(t)}</td><td class="is-num${d ? '' : ' same'}" data-m="meta-end">${d ? `+${cash(d)}` : 'Same'}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-open aria-expanded="${c.open}" aria-label="Lines for ${esc(c.name)}"><i data-ui-icon="chevron-right sm"></i></button></td></tr>${c.open ? `<tr class="ui-table__expand"><td></td><td colspan="6" data-m="title">${linesOf(c)}</td></tr>` : ''}`; }).join('') || `<tr><td colspan="7" data-m="title">${q ? `Nobody called “${esc(q)}” is ready` : 'Nobody else is ready yet'}</td></tr>`;
+    by('rest').hidden = q || more || all.length <= 8; by('rest').textContent = `Show all ${all.length}`; sum(); }
+  function sum() { const s = scope(), c = chosen(), n = c.length; by('ready-t').textContent = `${s.length} ready`; by('all').checked = n > 0 && n === s.length; by('all').indeterminate = n > 0 && n < s.length;
+    by('bar-say').innerHTML = `<b class="ui-num">${money(c.reduce((t, x) => t + total(x), 0))}</b> on ${plural(n, 'invoice')}${oddNow().length ? `<span class="hide">. ${oddNow().length} ${oddNow().length === 1 ? 'waits' : 'wait'} until you have looked</span>` : ''}`; by('send').textContent = `Send ${plural(n, 'invoice')}`; by('send').disabled = !n; }
+  const draw = () => { drawOdd(); drawRows(); };
+  const of = (el, l = list) => { const r = el.closest('[data-id]'); return r && l.find((c) => c.id === +r.dataset.id); };
+  by('rows').addEventListener('change', (e) => { const c = of(e.target); c.on = e.target.checked; sum(); }); by('all').onchange = () => { scope().forEach((c) => { c.on = by('all').checked; }); drawRows(); };
+  let from = null; by('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) { const c = of(b); c.open = !c.open; drawRows(); $(`tr[data-id="${c.id}"] [data-open]`).focus(); return; } const x = e.target.closest('.ui-check'); if (!x) return; if (e.shiftKey && from) { const all = $$('.ui-check', by('rows')), ids2 = all.map((y) => of(y).id), [a, z] = [ids2.indexOf(from), ids2.indexOf(of(x).id)].sort((m, n) => m - n); all.slice(a, z + 1).forEach((y) => { y.checked = x.checked; of(y).on = x.checked; }); sum(); } from = of(x).id; });
+  by('find').oninput = () => { q = by('find').value.trim(); drawRows(); }; by('rest').onclick = () => { more = true; drawRows(); $('.ui-check', by('rows')).focus(); }; by('what').onchange = () => { only = by('what').value; more = false; draw(); };
+  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(date); date = detail.value; by('h1').textContent = `${D.MONTHS[D.fromIso(date).getMonth()]} invoices`; });
+  /* an answer moves the customer to the ready list, or out */
+  by('odd').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a, c = a && of(e.target, odd); if (!c) return; if (a === 'see') { c.open = !c.open; drawOdd(); $(`#odd [data-id="${c.id}"] [data-a=see]`).focus(); return; }
+    if (a === 'mail') { const x = $('input', e.target.closest('li')), ok = /^\S+@\S+\.\S+$/.test(x.value.trim()); $('.ui-error', e.target.closest('li')).hidden = ok; if (!ok) { x.setAttribute('aria-invalid', true); return x.focus(); } c.mail = x.value.trim(); }
+    const i = odd.indexOf(c), was = [...list]; odd.splice(i, 1); c.open = false; if (a === 'print') c.mail = ''; if (a !== 'out') list = [c, ...list]; draw(); (oddNow().length ? $('#odd button') : by('send')).focus(); ui.toast(a === 'out' ? `${c.name} is left out this month` : a === 'print' ? `${c.name} is ready, to print` : `${c.name} is ready`, { action: 'Undo', onAction() { odd.splice(i, 0, c); list = was; draw(); } }); });
+  by('odd').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('[data-a=mail]', e.target.closest('li')).click(); } });
+  /* ---- send: one last look, progress in numbers, then what did not work ---- */
+  by('send').onclick = () => { const c = chosen(); by('sure-t').textContent = `Send ${plural(c.length, 'invoice')}?`; by('sure-go').textContent = `Send ${plural(c.length, 'invoice')}`; const print = c.filter((x) => !x.mail).length; by('sure-d').innerHTML = `<dt>Together</dt><dd class="ui-num ui-strong">${money(c.reduce((t, x) => t + total(x), 0))}</dd><dt>Invoice date</dt><dd>${day(date)}</dd><dt>Numbers</dt><dd class="ui-num">INV-2046 to INV-${2045 + c.length}</dd><dt>Emails go out</dt><dd>Now</dd>${print ? `<dt>To print</dt><dd>${print}</dd>` : ''}`; ui.open('sure'); by('sure-go').focus(); };
+  const show = (id) => { for (const x of ['list', 'going', 'done']) by(x).hidden = x !== id; scrollTo(0, 0); };
+  function go(at = 0, hold) { hush(); const all = chosen(); results = []; stopped = false; show('going'); by('stop').disabled = false; by('go-t').focus(); by('go-p').max = all.length; let i = at; all.slice(0, at).forEach((c, k) => results.push(c)); const tick = () => { by('go-t').textContent = `Sending ${Math.min(i + 1, all.length)} of ${all.length}`; by('go-p').value = i; by('go-s').textContent = all[i]?.name ?? ''; if (hold) return; timer = setTimeout(() => { results.push(all[i]); i++; if (i < all.length && !stopped) tick(); else finish(); }, 90); }; tick(); }
+  by('sure-go').onclick = () => { ui.close('sure'); go(); }; by('stop').onclick = () => { stopped = true; by('stop').disabled = true; if (!timer) finish(); };
+  let bad = [];
+  function finish() { clearTimeout(timer); timer = null; const n = results.length; bad = results.filter((c, i) => i === 13 || i === 28).map((c, i) => ({ ...c, err: i ? 'full' : 'typo' })); list.filter((c) => results.includes(c)).forEach((c) => { c.on = false; c.no = `INV-${2046 + results.indexOf(c)}`; }); show('done'); drawDone(); by('res-t').focus(); ui.say(by('res-t').textContent); }
+  function drawDone() { const ok = results.filter((c) => !bad.some((b) => b.id === c.id)), left = list.filter((c) => !results.includes(c)).length; by('res-t').textContent = `${plural(ok.length, 'invoice')} sent${bad.length ? `, ${bad.length} did not arrive` : ''}`; by('res-s').textContent = `${money(ok.reduce((t, c) => t + total(c), 0))} to be paid${left ? `. Stopped early: ${left} were not started` : ''}`;
+    by('failbox').hidden = !bad.length; by('fail-t').textContent = `Try ${bad.length === 1 ? 'this one' : `these ${bad.length}`} again`; by('fail').innerHTML = bad.map((c) => `<li data-id="${c.id}"><div><p class="ui-strong">${esc(c.name)}</p><p class="why"><b>${c.err === 'typo' ? 'The address does not exist.' : 'Their mailbox is full.'}</b> The invoice itself is saved.</p><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Check the address. It needs an @ and an ending, such as .com</span></p></div><p class="amt ui-num">${cash(total(c))}</p><div class="act"><input class="ui-input ui-input--sm" type="email" aria-label="Email for ${esc(c.name)}" value="${esc(c.mail)}"><button class="ui-btn ui-btn--sm" type="button">Send again</button></div></li>`).join('');
+    by('waitbox').hidden = !odd.length && !left; by('wait-s').textContent = left ? `${plural(left, 'invoice')} not started${odd.length ? `, ${odd.length} to look at first` : ''}.` : 'Not sent, because nobody has looked yet.'; by('wait-t').textContent = left ? `${plural(left + odd.length, 'invoice')} not sent yet` : `${plural(odd.length, 'invoice')} still ${odd.length === 1 ? 'waits' : 'wait'} for you`; by('sent').innerHTML = ok.map((c) => `<tr><td data-m="meta">${c.no ?? 'INV-2046'}</td><td data-m="title">${esc(c.name)}</td><td data-m="meta-end">${day(plus(date, c.days), true)}</td><td class="is-num" data-m="end">${cash(total(c))}</td></tr>`).join(''); }
+  by('fail').addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), x = $('input', li), ok = /^\S+@\S+\.\S+$/.test(x.value.trim()); $('.ui-error', li).hidden = ok; if (!ok) return x.focus(); b.innerHTML = '<span>Send again</span>'; await busy(b); const c = of(b, bad); bad = bad.filter((y) => y !== c); drawDone(); ($('#fail button') ?? by('res-t')).focus(); ui.toast(`Sent again to ${x.value.trim()}`); });
+  by('back').onclick = () => { list = list.filter((c) => !results.includes(c)); list.forEach((c) => { c.on = true; }); show('list'); draw(); };
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; clearTimeout(timer); timer = null; fill(); date = '2027-01-01'; q = ''; more = false; only = 'all'; by('datebox').uiSet(date); if (s === 'all-ready') odd = []; show('list'); draw(); if (s === 'sending') go(30, true); if (s === 'result') { results = chosen(); finish(); } });
+}
+</script>
+</body>
+</html>

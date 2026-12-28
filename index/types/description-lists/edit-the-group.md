@@ -4,7 +4,7 @@
 Edit turns one section into a form, with Save and Cancel for that section.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Values that belong together: an address, bank details, a plan with its seats.
 - Avoid when: People change single values all day, or a section holds only one value.
@@ -84,4 +84,12 @@ Labels stand above the fields. Save and Cancel share a bar that stays at the bot
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md): Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins them and offers a fix on either side.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+
+## Tested by agents, not by people
+
+- Feel: A small form about one subject. The fields that belong together stand together, so the hard goal stayed simple.
+- Reached 9 of 9 goals, 2.9 presses on average, ease 6 of 7
+- Easy: The message about the seats went away as soon as the package was right; Hints follow the answer: choosing Victoria changes the postcode hint; One Undo brings back the whole section
+- Hard: Three presses for one letter; The section grows and pushes the ones below down
+- Verdict: ship

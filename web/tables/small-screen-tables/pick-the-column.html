@@ -25,6 +25,7 @@
 .phone :focus-visible { outline-offset: -2px; }
 .phone .ui-control :focus-visible { outline: 0; }
 .notset { color: var(--text-muted); font-size: 13px; }
+.phone .ui-empty { grid-template-columns: minmax(0, 1fr); } .phone .ui-empty h3 { max-width: 100%; overflow-wrap: anywhere; }
 .phone__find input::-webkit-search-cancel-button { display: none; }
 .wait { display: grid; gap: 20px; padding: 16px; } .wait > div { display: grid; gap: 8px; }
 
@@ -49,6 +50,7 @@
 .bar { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 5px 0; align-items: center; width: 100%; padding: 10px 16px 11px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .bar:hover { background: var(--wash-1); } .bar:active { background: var(--wash-3); } .bar[aria-current="true"] { background: var(--wash-accent); }
 .bar__name { grid-column: 1 / 3; font-weight: 500; font-size: 15px; padding-right: 12px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; } .bar__fig { font-size: 15px; align-self: start; text-align: right; }
 .bar small { font-size: 13px; line-height: 18px; color: var(--text-muted); } .bar__track { grid-column: 2 / 4; height: 8px; } .bar__track > span { display: block; height: 100%; min-width: 2px; border-radius: 0 3px 3px 0; background: var(--c1); }
+.bar__hit { grid-column: 1 / -1; font-size: 13px; line-height: 18px; color: var(--text-muted); }
 .bars__rest { margin: 0; padding: 16px 16px 6px; font-size: 13px; line-height: 20px; font-weight: 400; color: var(--text-muted); } .bars__rest b { color: var(--text); font-weight: 600; }
 .colmenu .ui-menu__item { min-height: 44px; } .colmenu .ui-menu__item > .ui-num { flex: none; color: var(--text-muted); }
 </style>
@@ -189,7 +191,7 @@ function table(root, sfx, state) {
     if (S.mode === 'loading') return `<div class="wait" role="status" aria-label="Loading invoices">${Array(8).fill('<div><span class="ui-skel" style="width:58%"></span><span class="ui-skel" style="width:34%"></span></div>').join('')}</div>`;
     if (S.mode === 'failed') return `<div class="ui-empty">${ui.icon('offline')}<h3>The invoices did not load</h3><p>The connection dropped. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" data-retry>Try again</button></div></div>`;
     if (S.mode === 'empty') return `<div class="ui-empty">${ui.art('money')}<h3>No invoices yet</h3><p>Invoices you create on any device appear here.</p></div>`;
-    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches${S.q ? ` “${esc(S.q)}”` : ''}</h3><p>Search looks at customer, city, contact, number, status and due date.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
+    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches ${S.q ? `“${esc(S.q.length > 40 ? S.q.slice(0, 40) + '…' : S.q)}”` : 'these filters'}</h3><p>${S.q ? `Search looks at customer, city, contact, number, status and due date.${filters() ? ' The filters are on as well.' : ''}` : 'Every filter that is on has to fit. Take one away to see more.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
   };
 
   const find = $('#find'), body = $('#body');
@@ -239,26 +241,27 @@ function table(root, sfx, state) {
   let col = 'total', order = 'high';
   const ORDERS = { high: 'Highest first', low: 'Lowest first', date: 'By date' };
   const apply = () => { S.sort = order === 'date' ? 'date' : col; S.dir = order === 'high' ? -1 : 1; };
-  const bar = (r, top) => `<li><button class="bar" data-no="${r.no}"${r.no === current ? ' aria-current="true"' : ''}><span class="bar__name">${S.q ? ui.mark(r.customer, S.q) : esc(r.customer)}</span><span class="bar__fig">${money(r[col])}</span><small>Due ${day(r.date)}</small>${r[col] === null ? '' : `<span class="bar__track" aria-hidden="true"><span style="width:${r[col] ? Math.max(.6, r[col] / top * 100) : 0}%"></span></span>`}</button></li>`;
+  const hit = (r) => { const k = S.q && !ui.matches(r.customer, S.q) ? ['contact', 'city', 'no', 'status'].find((x) => ui.matches(r[x], S.q)) : null; return k ? `<span class="bar__hit">${LABEL[k]}: ${ui.mark(r[k], S.q)}</span>` : ''; }; // found by something the row does not show: say so
+  const bar = (r, top) => `<li><button class="bar" data-no="${r.no}"${r.no === current ? ' aria-current="true"' : ''}><span class="bar__name">${S.q ? ui.mark(r.customer, S.q) : esc(r.customer)}</span><span class="bar__fig">${money(r[col])}</span><small>Due ${day(r.date)}</small>${r[col] === null ? '' : `<span class="bar__track" aria-hidden="true"><span style="width:${r[col] ? Math.max(.6, r[col] / top * 100) : 0}%"></span></span>`}${hit(r)}</button></li>`;
   function option(list, other) {
     $('.choose').style.display = $('#sums').style.display = $('#order-b').style.display = other ? 'none' : '';
     if (other) { body.innerHTML = other; return; }
     const set = list.filter((r) => r[col] !== null), not = list.filter((r) => r[col] === null), total = set.reduce((t, r) => t + r[col], 0), top = Math.max(...set.map((r) => r[col]), 1);
     const i = MONEY.indexOf(col), at = (d) => MONEY[(i + d + MONEY.length) % MONEY.length];
     $('#col-t').textContent = LABEL[col]; $('#order').textContent = ORDERS[order]; $('#prev').setAttribute('aria-label', `Show ${LABEL[at(-1)].toLowerCase()}`); $('#next').setAttribute('aria-label', `Show ${LABEL[at(1)].toLowerCase()}`);
-    $('#sums').innerHTML = `<div><dt>${LABEL[col]}, ${plural(set.length, 'invoice')}</dt><dd>${set.length ? ui.money(total) : 'Not set'}</dd></div><div><dt>Average invoice</dt><dd>${set.length ? ui.money(total / set.length) : 'Not set'}</dd></div>`;
+    $('#sums').innerHTML = `<div><dt>${LABEL[col]}, ${plural(set.length, 'invoice')}</dt><dd>${set.length ? ui.money(total) : 'Not set'}</dd></div><div><dt>Average per invoice</dt><dd>${set.length ? ui.money(total / set.length) : 'Not set'}</dd></div>`;
     body.innerHTML = `${set.length ? `<ul class="bars">${set.map((r) => bar(r, top)).join('')}</ul>` : ''}${not.length ? `<h2 class="bars__rest"><b>Not set yet</b> ${plural(not.length, 'invoice')}, not in the figures above</h2><ul class="bars">${not.map((r) => bar(r, top)).join('')}</ul>` : ''}`;
   }
   const choose = (k) => { col = k; apply(); body.scrollTop = 0; draw(`${LABEL[col]}, ${ORDERS[order].toLowerCase()}`); };
   const item = (id, words, on, end = '') => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-id="${id}"><i data-ui-icon="check"></i><span>${words}</span>${end}</button>`;
   const menus = () => {
-    $('#cols').innerHTML = `<div class="ui-menu__label">Show beside each customer</div>` + MONEY.map((k) => item(k, LABEL[k], k === col, `<small class="ui-num">${ui.money(shown.reduce((t, r) => t + (r[k] ?? 0), 0))}</small>`)).join('');
+    $('#cols').innerHTML = `<div class="ui-menu__label">Show beside each customer</div>` + MONEY.map((k) => item(k, LABEL[k], k === col, `<small class="ui-num">${sum(shown, k).set ? ui.money(sum(shown, k).total) : 'Not set'}</small>`)).join('');
     $('#orders').innerHTML = Object.entries(ORDERS).map(([k, t]) => item(k, t, k === order)).join('');
   };
   $('#cols').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { choose(b.dataset.id); setTimeout(menus, 300); } });
   $('#orders').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { order = b.dataset.id; apply(); body.scrollTop = 0; draw(ORDERS[order]); setTimeout(menus, 300); } });
   for (const [id, d] of [['#prev', -1], ['#next', 1]]) $(id).addEventListener('click', () => { choose(MONEY[(MONEY.indexOf(col) + d + MONEY.length) % MONEY.length]); menus(); });
-  for (const id of ['#col', '#order-b']) $(id).addEventListener('pointerdown', menus);
+  for (const id of ['#col', '#order-b']) for (const type of ['pointerdown', 'focus']) $(id).addEventListener(type, menus); // the sums follow search and filters
   body.addEventListener('click', (e) => { const b = e.target.closest('.bar'); if (b) { $$('.bar[aria-current]').forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); openRecord(b.dataset.no, b); } });
   function begin(s) {
     if (s === 'shipping') col = 'shipping';

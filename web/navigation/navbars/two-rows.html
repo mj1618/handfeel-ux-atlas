@@ -38,6 +38,8 @@
   .two-row .links { overflow-x: auto; scrollbar-width: none; margin: 0; padding-bottom: 1px; margin-bottom: -1px; scroll-padding-inline: 48px; } .two-row .links::-webkit-scrollbar { display: none; } .two-row .links .ui-tab::after { bottom: 0; }
   /* The name of the area. While the first row is in view it is a label; once that has gone it is the way to the other areas. */
   .area { display: flex; align-items: center; gap: 2px; width: 112px; height: 32px; margin: auto 8px auto -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .area .ui-icon { color: var(--text-muted); opacity: 0; transition: opacity var(--dur-2); } .is-stuck .area .ui-icon { opacity: 1; } .area:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  /* The account comes along when the first row leaves. On a wide screen its place is empty until then; on a phone the pages make room for it. */
+  #account-2 { align-self: center; flex: none; opacity: 0; transition: opacity var(--dur-1); } .is-stuck #account-2 { opacity: 1; }
   .areas-menu small { white-space: nowrap; } .areas-menu .ui-menu__item[aria-current] { font-weight: var(--fw-medium); background: var(--wash-2); }
 
   .page { padding-block: 24px 64px; outline: 0; } .page h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .page h1 + p { margin: 4px 0 16px; color: var(--text-muted); }
@@ -49,7 +51,7 @@
 
   /* Narrow: the areas fold into that name, and the pages scroll sideways beside it */
   @media (max-width: 760px) {
-    .brand { min-height: 44px; } .wrap { padding-inline: 16px; } .areas, .end .help { display: none; } .account { width: 44px; height: 44px; margin-right: -6px; }
+    .brand { min-height: 44px; } .wrap { padding-inline: 16px; } .areas, .end .help { display: none; } .account { width: 44px; height: 44px; margin-right: -6px; } .bar:not(.is-stuck) #account-2 { display: none; } #account-2 { margin: 0 4px 0 0; }
     .area { width: auto; height: 44px; gap: 4px; margin: auto 4px auto -8px; } .area .ui-icon { opacity: 1; } .two-row { padding-right: 0; } .two-row nav { border-left: 1px solid var(--line); margin-block: 0; }
     .two-row nav::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 32px; background: linear-gradient(to right, transparent, var(--surface)); pointer-events: none; opacity: 0; transition: opacity var(--dur-1); } .two-row nav.has-more::after { opacity: 1; } .two-row .links .ui-tab { padding: 0 12px; } .two-row .links .ui-tab::after { inset-inline: 12px; }
     .page { padding-block: 20px 48px; } .ui-tablewrap { margin-inline: -16px; }
@@ -71,13 +73,14 @@
   <div class="two-row wrap">
     <button type="button" class="area" id="area" data-ui-menu="areas-menu" aria-label="Area"><span id="area-name"></span><i data-ui-icon="chevron-down sm"></i></button>
     <nav id="pages-nav"><ul class="links" id="pages"></ul></nav>
+    <button type="button" class="account" id="account-2" data-ui-menu="me" data-ui-align="end" aria-label="Sara Lind, your account" inert><span class="ui-avatar ui-avatar--5" aria-hidden="true">SL</span></button>
   </div>
 </header>
 <div class="ui-menu areas-menu" id="areas-menu" popover aria-label="Areas"></div>
 <div class="ui-menu" id="me" popover aria-label="Your account">
   <div class="ui-person" style="padding:8px"><span class="ui-avatar ui-avatar--5" aria-hidden="true">SL</span><span class="ui-two"><b class="ui-strong">Sara Lind</b><small>sara@northline.example</small></span></div>
   <div class="ui-menu__sep" role="separator"></div>
-  <button type="button" class="ui-menu__item" onclick="ui.toast('Opens your profile')"><i data-ui-icon="user"></i><span>Your profile</span></button>
+  <button type="button" class="ui-menu__item" onclick="location.hash = '#profile'"><i data-ui-icon="user"></i><span>Your profile</span></button>
   <button type="button" class="ui-menu__item" onclick="ui.toast('Opens the settings of the shop')"><i data-ui-icon="settings"></i><span>Settings</span></button>
   <div class="ui-menu__sep" role="separator"></div>
   <button type="button" class="ui-menu__item" id="sign-out"><i data-ui-icon="logout"></i><span>Sign out</span></button>
@@ -117,6 +120,7 @@
   let area = '', out = false;
   function route(first) {
     if (out) return;
+    if (location.hash === '#profile' && first !== true) return profile();
     const [a, p] = location.hash.slice(1).split('/'), found = AREAS.find(([id]) => id === a); if (!found && first !== true) return;
     const held = first !== true && scrollY >= 48;
     const A = found ?? AREAS[0], P = A[2].find(([id]) => id === p) ?? A[2][0]; last[A[0]] = P[0];
@@ -134,11 +138,17 @@
     $('#main').style.minHeight = held ? 'calc(100dvh - var(--row2))' : '';
     if (first !== true) { if (held) scrollTo(0, 48); hf.announce(`${A[1]}, ${name}`); }
   }
+  // Your own page belongs to no area: both rows stay as they are, with nothing marked
+  function profile() {
+    $$('[aria-current]', bar).concat($$('[aria-current]', $('#areas-menu'))).forEach((x) => x.removeAttribute('aria-current'));
+    $('#main').innerHTML = '<h1>Your profile</h1><p>Your team sees this.</p><dl class="ui-dl ui-dl--rows" style="max-width:560px"><div><dt>Name</dt><dd>Sara Lind</dd></div><div><dt>Role</dt><dd>Sales</dd></div><div><dt>Email</dt><dd>sara@northline.example</dd></div><div><dt>Phone</dt><dd>5550 0119</dd></div></dl>';
+    $('#main').style.minHeight = ''; document.title = 'Your profile, Northline'; scrollTo(0, 0); hf.announce('Your profile');
+  }
   // The current page is always in view, in the middle when there is room
   function reveal() { const c = $('[aria-current]', pages); if (c) pages.scrollLeft = c.offsetLeft - (pages.clientWidth - c.offsetWidth) / 2; more(); }
   const more = () => $('#pages-nav').classList.toggle('has-more', pages.scrollLeft + pages.clientWidth < pages.scrollWidth - 4);
   pages.addEventListener('scroll', more, { passive: true });
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => route(!location.hash)); // Back to the address without a page is the first page again
   /* Signed out, a tool for work has no places to show: both rows give way to one page with Sign in */
   function sign(is) {
     out = !is; document.documentElement.classList.toggle('is-out', out); ui.toast(is ? 'Signed in as Sara Lind' : 'You are signed out', { kind: is ? 'good' : 'info' });
@@ -150,7 +160,7 @@
   $('#sign-out').addEventListener('click', () => sign(false));
   $('#areas').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { const id = a.dataset.area; addEventListener('hashchange', () => $(`#areas [data-area="${id}"]`)?.focus({ focusVisible: false }), { once: true }); } });
   $('#areas-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
-  function stuck() { const is = scrollY > 40; bar.classList.toggle('is-stuck', is); $('#area').inert = !is && !small.matches; $('.one-row').inert = scrollY >= 48; }
+  function stuck() { const is = scrollY > 40, was = bar.classList.contains('is-stuck'); bar.classList.toggle('is-stuck', is); $('#area').inert = !is && !small.matches; $('.one-row').inert = scrollY >= 48; $('#account-2').inert = !is; if (was !== is) reveal(); }
   addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', () => { stuck(); reveal(); });
 
   if (/phone/.test(ui.state) && !small.matches && window.name !== 'part') {

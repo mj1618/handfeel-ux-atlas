@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people compare a price, a date or a limit before choosing: **Select with descriptions** (`rich-rows`). The fact that decides stands beside the name, so nobody has to try options one by one
 - If one value on a details page changes now and then, such as a status or an owner: **Inline select** (`quiet-in-the-sentence`). The page stays easy to read, with no edit mode and no Save button
 - If there are three or more levels and only the last one counts, such as a product type: **Cascading select** (`column-by-column`). People see everything beside each step, so a wrong turn is corrected in one press
-- If A whole branch is an answer too, such as all of Clothing: **Tree select** (`tree-in-a-list`). Any level can be chosen, and the number beside it shows what it covers
+- If A whole branch is an answer too, such as all of Clothing: **Tree select** (`tree-in-a-list`). Each open branch starts with a row for the whole of it, All in Clothing, and the number shows what it covers
 - If there are more than about fifteen options, or people know the name: **Autocomplete combobox** (`comboboxes/filter-as-you-type`). Typing three letters is faster than scrolling. With four options or fewer, show radio buttons instead
 
 ## Compare
@@ -30,17 +30,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Native select (`system-list`)
 
-A styled field that opens the device's own list. Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself. Avoid when: The options differ in more than their name, or people need to see why one is off. In the test: An ordinary field that never surprises. Type two letters and it is done, but the closed field tells you nothing about the other options.
+A styled field that opens the device's own list. Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself. Avoid when: The options differ in more than their name, or people need to see why one is off. In the test: An ordinary field that never surprises. Quick for somebody who knows the word, silent about everything else in the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html)
 
 ### 2. Select with descriptions (`rich-rows`)
 
-Each option shows a second line, a price, or why it is unavailable. Best for: 5 to 15 options that differ in price, time, size or availability. Avoid when: The names are enough, or the choice is so big that people compare for minutes; show cards on the page then. In the test: Everything needed to decide is in the list, so the first look settles it. The calmest of the five for a choice with a price.
+Each option shows a second line, a price, or why it is unavailable. Best for: 5 to 15 options that differ in price, time, size or availability. Avoid when: The names are enough, or the choice is so big that people compare for minutes; show cards on the page then. In the test: Everything needed to decide is in the list, so one look settles it. The calmest of the five for a choice with a price.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html)
 
 ### 3. Inline select (`quiet-in-the-sentence`)
 
-Looks like text; click it, pick another value, and it is saved. Best for: Status, owner or priority on a details page, and sort orders in headings. Avoid when: The change costs money, sends something or needs several answers together; use a form with Save. In the test: Reads like a page, changes like a field. Saved and Undo beside the value make it safe to press.
+Looks like text; click it, pick another value, and it is saved. Best for: Status, owner or priority on a details page, and sort orders in headings. Avoid when: The change costs money, sends something or needs several answers together; use a form with Save. In the test: Reads like a page, changes like a field. The only one that takes back a slip in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html)
 
 ### 4. Cascading select (`column-by-column`)
@@ -50,7 +50,7 @@ Pick a level and the next one opens in a column beside it. Best for: Three to fi
 
 ### 5. Tree select (`tree-in-a-list`)
 
-A folder tree inside a dropdown; pick any level, wide or exact. Best for: Departments, regions, categories and accounts, where the answer may be wide or exact. Avoid when: More than five levels, or hundreds of children in one branch. In the test: Quick once you know that the arrow opens and the name chooses. Until then the first press can pick far too much.
+A folder tree inside a dropdown; pick any level, wide or exact. Best for: Departments, regions, categories and accounts, where the answer may be wide or exact. Avoid when: More than five levels, or hundreds of children in one branch. In the test: Press anything, nothing goes wrong: names open, and the first row inside takes the lot. It gets long after two or three branches.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html)
 
 ## Pitfalls
@@ -67,31 +67,33 @@ A folder tree inside a dropdown; pick any level, wide or exact. Best for: Depart
 - Opening at the top of the list and not at the current choice
 - A home-made list that ignores typing, Home, End and Escape
 - Changing the options of a second field without saying so when the first one changes
+- In a tree, a branch name that chooses the whole branch and closes the list, when people only wanted to look inside
+- A list so tall that it covers its own field on a low window
 
 ## Test results
 
-agent-driven browser session (Chromium), same goals on every option, each on the option's own list. Presses count clicks, taps and command keys from the closed field, not typed letters or scrolling. The keys-only goal starts with the focus on the field and was done at 1280 only. First press right means the first press inside the list. Rows were pressed partly by position, partly by name. The open list of the native select is drawn by the operating system: this browser could neither show it nor press in it, so its two mouse and touch goals have no result., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session (Chromium), same goals on every option, each on the option's own list. Presses count clicks, taps and command keys from the closed field, not typed letters or scrolling. The far-away goal was done with the keys only at 1280 and by touch at 390. First press right means the first press inside the list. Rows were pressed partly by position, partly by name. The open list of the native select is drawn by the operating system: this browser could neither show it nor press in it, so it was tested by typing only and has no result for looking around or for most touch goals., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Plain names such as country, unit or payment terms: **Native select**. The value changed with a few typed letters and no press, and it needs no code of your own. Its open list could not be tested here.
+- Best for Plain names such as country, unit or payment terms: **Native select**. The value changed with three typed letters and no press, and it needs no list of your own. Its open list could not be tested here.
 - Best for Options that differ in price, time or availability: **Select with descriptions**. Two presses for every ordinary change at both widths, no wrong turns, and the reason for the closed option was readable before pressing it.
-- Best for A status or owner on a details page: **Inline select**. Two presses changed and saved it, one more undid it, and a refused change put itself back.
-- Best for Three levels on a wide screen where only the last one counts: **Cascading select**. No wrong turns, and looking around never changed the choice. On a phone a far branch took six presses.
-- Best for A whole branch can be the answer, or three levels on a phone: **Tree select**. A far branch took four presses on a phone against six in the columns. The price was one wrong turn at each width: a name chooses, it does not open.
+- Best for A status or owner on a details page: **Inline select**. Two presses changed and saved it, and one press took a slip back. Every other option needed the old row to be found again.
+- Best for Three levels on a wide screen where only the last one counts: **Cascading select**. No wrong turns, all neighbours in sight, and looking around never changed the choice. On a phone a far branch took six presses.
+- Best for A whole branch can be the answer, or three levels on a phone: **Tree select**. A far branch took four presses on a phone against six in the columns, and all of Clothing took three. No wrong turns since names open instead of choosing.
 
 Goals:
-1. That is the wrong one. Swap it for a different one.
+1. That is the wrong one. Put a similar one there instead.
 2. Look at what else there is, then leave everything as it was.
-3. You know the word. Do the swap with the keys only.
-4. Get one that sits far away from the one picked now.
+3. Oops, that was a slip. Put back what was there before.
+4. Get one that sits far away from the one picked now. At a desk, without touching the mouse.
 5. Hard: what you want cannot be had. Find out why and end up with the next best.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Native select | 3/3 | 0.7 | 3/3 | 6.3 | 1/1 | 2 | 1/1 | 5 | 0 |
-| Select with descriptions | 5/5 | 2.4 | 5/5 | 6.6 | 4/4 | 2.3 | 4/4 | 6.8 | 0 |
-| Inline select | 5/5 | 2.2 | 5/5 | 6.8 | 4/4 | 2.3 | 4/4 | 6.8 | 0 |
-| Cascading select | 5/5 | 3 | 5/5 | 6.4 | 4/4 | 4.5 | 4/4 | 5.3 | 0 |
-| Tree select | 5/5 | 3.8 | 4/5 | 5.6 | 4/4 | 4 | 3/4 | 5.3 | 2 |
+| Native select | 4/4 | 0.5 | 4/4 | 6.3 | 1/1 | 2 | 1/1 | 6 | 0 |
+| Select with descriptions | 5/5 | 2.2 | 5/5 | 7 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
+| Inline select | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.8 | 0 |
+| Cascading select | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 3.8 | 5/5 | 5.6 | 0 |
+| Tree select | 5/5 | 3 | 5/5 | 6.6 | 5/5 | 3.4 | 5/5 | 6.4 | 0 |
 
 ## Often used with it
 

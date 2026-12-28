@@ -4,7 +4,7 @@
 The header stays; messages, parts, files and money each get a tab.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records that own four or more kinds of things: messages, parts, files, money, other jobs.
 - Avoid when: People need two of the parts at the same time, or most tabs would hold two lines.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Header: breadcrumb, name, state mark, customer, date it is wanted back, menu with the rare actions
 2. Row of tabs under it: Overview first, then the parts from most to least used, History last. A number after the name where counting makes sense
 3. A small dot on a tab with something to do in it
-4. Overview: the next step across the full width, then six short parts in two columns: last message, the job, parts, money, last photos, latest activity. Each has a link to its tab
+4. Overview: the next step across the full width, then six short parts in two columns: last message, the job (with who has it, changed by a press), parts, money, last photos, latest activity with a line to add a note. Parts with a tab of their own link to it
 5. Every other tab: the full list with its own tools and its own main action
 
 ## Flow
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Search in that tab filters as you type over thing, fault, number and year, and the line beside it says "31 of 412"
 - A tab with nothing in it stays and shows 0, so its place never moves
 - A locked tab stays too, with a padlock
+- A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
 
 ## States
 
@@ -88,3 +89,11 @@ The tabs become one row that scrolls sideways and stays under the top bar. The c
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+
+## Tested by agents, not by people
+
+- Feel: Calm start page with the main points of every part. Real lists are one press away.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
+- Easy: All five goals were done on the overview, without another tab; 412 other jobs can be searched, and nothing found says what to try
+- Hard: The place to write is the last part of the overview on a phone; Later tabs are off screen on a phone
+- Verdict: ship

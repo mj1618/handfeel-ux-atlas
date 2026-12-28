@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title "Choose how to sign in", and one line that says the password was right
 2. One row per method: icon, name, what you need, how long it takes, and an arrow
 3. A row opens in place and holds its own field and button
-4. Under the list, apart from it: "I have none of these", and "You can still get back in. It takes 2 days."
+4. Under the list, apart from it: "I have none of these", and "You can still get back in. It takes 2 days.", then "Cancel sign-in"
 5. Recovery page: why it takes 2 days, a four-step timeline with dates and times, what works meanwhile, "Start the 2 days" and "Back to all ways"
 6. Waiting page: the date in the title, the timeline, a request number, what staff can and cannot do, "I found my phone or a code" and "Stop this request"
 
@@ -37,11 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: the method used last, then by how fast it is. A branch or a person comes last.
 - Show only methods that are set up. A method that was changed in the last days is left out, or an attacker just adds their own.
 - Contacts are masked: "ending 41", "o•••@fairweather.example".
-- A printed code may be typed in small letters, with or without the dash. One that was used says when: "That code was used on 19 November. Each works once, so take the next one."
+- A printed code may be typed in small letters, with or without the dash. One that is too short is answered without costing a try. One that was used says when: "That code was used on 19 November. Each works once, so take the next one."
 - 5 wrong codes in all, not per row, stop codes for 5 minutes. The branch row stays.
 - Starting recovery tells every known email and mobile at once. Each message can stop it.
 - During the 2 days nobody can move money online. Cards and planned bills go on.
 - Staff cannot shorten it by phone. A branch can, with photo ID.
+- Coming back to the list, every row is closed and empty again. No old error waits there.
 
 ## States
 
@@ -53,6 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Waiting: date, request number, two ways out
 - Too many tries: fields off with the time they come back
 - Signed in with a printed code: 7 left, connect a phone
+- Left: "You are not signed in", nothing was opened
 
 ## Keyboard
 

@@ -35,7 +35,7 @@ Section names in one row; press one to show its content below. Best for: Two to 
 
 ### 2. Tabs with a More menu (`rest-under-more`)
 
-Tabs that do not fit go into a More menu at the end of the row. Best for: Seven or more parts, or a width that changes, such as a page with a side panel. Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones. In the test: Like a plain row until you need the eighth part. Then one more press, and that part stays in the row.
+Tabs that do not fit go into a More menu at the end of the row. Best for: Seven or more parts, or a width that changes, such as a page with a side panel. Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones. In the test: Like a plain row until you need a part that is not in it. Then one more press, and that part stays in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html)
 
 ### 3. Tabs that become an accordion (`becomes-a-list-on-phone`)
@@ -59,7 +59,7 @@ Each record you open gets a tab you can close, pin, move and reopen. Best for: P
 - Two rows of tabs, where the chosen one no longer touches its panel
 - Losing typed text or the scroll position when somebody looks into another tab
 - A lost press: leaving a field redraws the tabs or shifts the page while the pointer is down, so the press on a tab does nothing. Redraw only what changed, and show the error after the press ends
-- A mistake in a hidden tab that nobody is told about: the button simply does nothing
+- A mistake or a half-typed value in a hidden tab that nobody is told about. Mark its tab as soon as the field is left
 - The page jumps to the top, or the row moves, on every change
 - The chosen tab is not in the address, so a link or a reload lands on the first one
 - A disabled tab without a reason. Leave it out, or let it open and explain
@@ -70,26 +70,26 @@ Each record you open gets a tab you can close, pin, move and reopen. Best for: P
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most records and pages with two to six parts: **Horizontal tabs**. Every goal took the fewest or near the fewest presses, 1 to 3, at both widths, with nothing to learn
-- Best for Records that are read on phones: **Tabs that become an accordion**. The only one that answered a goal with no press: the late amount stands under the closed heading. Checking another part took 2 presses, against 3 to 5
-- Best for Seven or more parts, or a row next to a side panel: **Tabs with a More menu**. Eleven parts on one line at any width, for one extra press, and only for parts under More
-- Best for Long parts that each have to be completed, on a desk: **Vertical tabs**. The unfinished part was named, with its reason, in the list itself. Not when people switch a lot on a phone: 5 presses there and back
-- Best for Working on several records at once, all day: **Closable document tabs**. Half-finished work was marked by a dot and one press away. For finding a sum over records it was the slowest
+- Best for Most records and pages with two to six parts: **Horizontal tabs**. Every part took 1 press at both widths, with no wrong turn and nothing to learn
+- Best for Records that are read on phones as much as on desks: **Tabs that become an accordion**. On a phone the amount owed took 0 presses, and checking another part while typing took 3, against 4 to 7 in the others
+- Best for Seven or more parts, or a row next to a side panel: **Tabs with a More menu**. Eleven parts on one line at any width. Only parts under More cost one extra press, and the one picked stays in the row
+- Best for Long parts that each have to be completed, on a desk: **Vertical tabs**. The unfinished part was named in the list with its reason. Not for much switching on a phone: 7 presses there and back
+- Best for Working on several records at once, all day: **Closable document tabs**. Unfinished work had a dot, was 1 press away and survived a reload. For finding out about one customer it was the weakest
 
 Goals:
-1. See what this customer bought last
-2. Find out how much of their money is late
-3. Half-write something, check another part, come back and find it intact
-4. Give a colleague a link to exactly this part
-5. Something was left unfinished in a part that is not showing: find it and finish it
+1. Find out how much this client still owes us
+2. See what happened last with this client, and when
+3. Half-write something, check another part, come back and carry on where you stopped
+4. Hard: something left behind in a part that is not showing is wrong or unfinished. Find it and put it right
+5. Reload the page and be back in the same place
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Horizontal tabs | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.8 | 0 |
-| Tabs with a More menu | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6.2 | 0 |
-| Tabs that become an accordion | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 6.8 | 0 |
-| Vertical tabs | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
-| Closable document tabs | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
+| Horizontal tabs | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
+| Tabs with a More menu | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.2 | 0 |
+| Tabs that become an accordion | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1 | 5/5 | 7 | 0 |
+| Vertical tabs | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
+| Closable document tabs | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

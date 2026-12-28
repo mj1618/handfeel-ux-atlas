@@ -40,7 +40,7 @@
 
   .bar { display: flex; align-items: stretch; height: 44px; flex: none; border-bottom: 1px solid var(--line); background: var(--bg); }
   .docs { position: relative; display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-bottom: -1px; }
-  .doc { position: relative; display: flex; align-items: center; width: 200px; min-width: 160px; border-right: 1px solid var(--line); touch-action: pan-x; user-select: none; }
+  .doc { position: relative; display: flex; align-items: center; width: 200px; min-width: 176px; border-right: 1px solid var(--line); touch-action: pan-x; user-select: none; }
   .doc__tab { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; padding: 0 34px 0 12px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
   .doc__tab > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .doc:hover { background: var(--wash-1); } .doc:hover .doc__tab { color: var(--text); }
@@ -104,7 +104,7 @@
 
   /* What each part says in one line, and what it holds */
   const LINE = {
-    details: () => `Greenway Landscaping. ${half() ? 'Billing email is not complete.' : missing() ? 'No billing email.' : email}`,
+    details: () => (half() ? 'Billing email is not complete.' : `Greenway Landscaping. ${missing() ? 'No billing email.' : email}`),
     orders: () => '4 orders this quarter, $4,538.45 in all.',
     invoices: () => '$1,924.50 to be paid, $640.00 of it overdue.',
     files: () => '3 files. The last was added on 3 June.',
@@ -250,7 +250,10 @@
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-close]'), o = e.target.closest('[data-open]');
     if (c) { const inSheet = c.closest('#sheet'); shut([c.dataset.close], inSheet && 'sheet'); if (inSheet && !open.length) ui.close('sheet'); else if (inSheet) $('#sheet [data-ui-close]').focus({ focusVisible: false }); }
-    if (o) { ui.hide($('#allmenu')); ui.close('sheet'); go(o.dataset.open, o.closest('#allmenu')); if (o.closest('#shelf')) $(`#shelf [data-open="${on}"]`).focus({ focusVisible: false }); }
+    if (o) { // drawing again replaces the pressed row, so ask first where it was, and put the focus back
+      const shelf = o.closest('#shelf'), key = !e.detail; ui.hide($('#allmenu')); ui.close('sheet'); go(o.dataset.open, o.closest('#allmenu'));
+      if (shelf) $(`#shelf [data-open="${on}"]`).focus({ focusVisible: key }); else if (document.activeElement === document.body) page.focus({ focusVisible: false });
+    }
     if (e.target.closest('#last')) reopen();
     if (e.target.closest('#choose')) ui.open('sheet', $('#choose'));
     if (e.target.closest('#fresh')) shut(open.map((x) => x[0]));

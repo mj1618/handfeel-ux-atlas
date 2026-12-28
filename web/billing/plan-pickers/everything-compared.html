@@ -48,7 +48,7 @@
   .pickers { display: none; }
   .end { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
   @media (max-width: 720px) {
-    .tools .ui-choice { min-height: 44px; } .tools .period { width: 100%; display: flex; } .tools .period > button { flex: 1; } .tools .ui-muted { margin: 0; }
+    .tools { column-gap: var(--sp-3); } .tools .ui-choice { min-height: 44px; } .cmp tbody tr:not(:first-child) th { display: flex; justify-content: space-between; gap: var(--sp-3); line-height: 20px; } .third { color: var(--text); font-weight: var(--fw-medium); } .tools .period { width: 100%; display: flex; } .tools .period > button { flex: 1; } .tools .ui-muted { margin: 0; }
     /* Two plans at a time. The fact stands above its two values. */
     .cmp, .cmp :is(thead, tbody) { display: block; } .cmp colgroup, .cmp .off { display: none !important; }
     .cmp tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--sp-4); border-bottom: 1px solid var(--line); padding: 10px 0; }
@@ -70,7 +70,7 @@
   <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
 </header>
 <main class="ui-page ui-page--wide">
-  <header><h1>Compare plans</h1><p class="lead">All features of all plans. Prices are in Australian dollars and include GST.</p></header>
+  <header><h1>Compare plans</h1><p class="lead">You have 12 members and 6 projects. Prices are in Australian dollars and include GST.</p></header>
   <div class="tools">
     <span class="ui-segment period" role="group" aria-label="Pay by" id="period"><button value="month" aria-pressed="true">Pay monthly</button><button value="year" aria-pressed="false">Pay yearly</button></span>
     <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff"><span>Show only differences</span></label>
@@ -131,7 +131,7 @@ $('#pay-go').addEventListener('click', (e) => {
 // name, starter, pro, business, explanation. true: included. false: not in this plan.
 const y = true, n = false;
 const GROUPS = [
-  ['Limits', [['Members included', '10', '24', '60', 'People with a login. Guests are free.'], ['Each extra member', [4], [4], [1.5]], ['Active projects', '3', '8', 'Unlimited', 'Archived projects do not count.'], ['Workspaces', '1', '1', 'Up to 5'], ['Guests', 'Unlimited', 'Unlimited', 'Unlimited'], ['File storage', '10 GB', '200 GB', '2 TB']]],
+  ['Limits', [['Members included', '10', '24', '60', 'People with a login. Guests are free.'], ['Each extra member', [4], [4], [1.5]], ['Price for your 12 members', ...PLANS.map((p) => [priceOf(p, 'month', US.members)])], ['Active projects', '3', '8', 'Unlimited', 'Archived projects do not count.'], ['Workspaces', '1', '1', 'Up to 5'], ['Guests', 'Unlimited', 'Unlimited', 'Unlimited'], ['File storage', '10 GB', '200 GB', '2 TB']]],
   ['Planning', [['Board and list view', y, y, y], ['Calendar view', y, y, y], ['Timeline view', n, y, y, 'Tasks as bars over time, with links between tasks that wait for each other.'], ['Workload by person', n, n, y], ['Project templates', '5', 'Unlimited', 'Unlimited'], ['Custom fields', n, y, y]]],
   ['Work', [['Comments and files', y, y, y], ['Mobile app', y, y, y], ['Time tracking', n, y, y], ['Automations', n, '2,000 runs a month', '25,000 runs a month', 'Rules such as: when a task is done, tell the project owner. Each time a rule acts is one run.'], ['Request forms', n, y, y]]],
   ['Security', [['Two-step sign-in', y, y, y], ['Private projects', n, y, y], ['Single sign-on', n, n, y, 'Your team signs in with your company account, through SAML.'], ['Audit log', n, n, 'Kept for 1 year']]],
@@ -144,6 +144,8 @@ const same = (row) => String(row[1]) === String(row[2]) && String(row[2]) === St
 const narrow = matchMedia('(max-width: 720px)');
 const sameHere = (row) => { if (!narrow.matches) return same(row); const [a, b] = pair.map((id) => PLANS.findIndex((p) => p.id === id) + 1); return String(row[a]) === String(row[b]); };
 
+// On a phone the third plan is out of sight. A line that neither of the two has says so when the third one does.
+const elsewhere = (r) => { if (!narrow.matches) return ''; const i = PLANS.findIndex((p) => !pair.includes(p.id)); return r[i + 1] !== false && PLANS.every((p, k) => k === i || r[k + 1] === false) ? `<span class="third">Only in ${PLANS[i].name}</span>` : ''; };
 function draw() {
   const held = document.activeElement?.id;
   const cls = (id) => `${id === fit ? 'is-fit' : ''}${pair.includes(id) ? '' : ' off'}`.trim();
@@ -159,9 +161,9 @@ function draw() {
     const show = rows.filter((r) => !(diff && sameHere(r))), open = !folded.has(title); hidden += rows.length - show.length;
     if (!show.length) return;
     $('#cmp').insertAdjacentHTML('beforeend', `<tbody class="is-group"><tr><th colspan="4" scope="rowgroup"><button class="fold" id="fold-${g}" aria-expanded="${open}">${ui.icon('chevron-down', 'sm')}${title}${open ? '' : ` <small>${count(show.length, 'line')}</small>`}</button></th></tr>
-      ${show.map((r) => `<tr${open ? '' : ' hidden'}><th scope="row"><span class="name">${r[0]}${r[4] ? `<button type="button" data-more="${ui.escape(r[4])}" aria-label="What is ${ui.escape(r[0].toLowerCase())}?">${ui.icon('info', 'sm')}</button>` : ''}</span></th>${PLANS.map((p, i) => `<td class="${cls(p.id)}"${ord(p.id)}>${cell(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>`);
+      ${show.map((r) => `<tr${open ? '' : ' hidden'}><th scope="row"><span class="name">${r[0]}${r[4] ? `<button type="button" data-more="${ui.escape(r[4])}" aria-label="What is ${ui.escape(r[0].toLowerCase())}?">${ui.icon('info', 'sm')}</button>` : ''}</span>${elsewhere(r)}</th>${PLANS.map((p, i) => `<td class="${cls(p.id)}"${ord(p.id)}>${cell(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>`);
   });
-  $('#hid').textContent = diff ? (hidden ? `${count(hidden, 'line')} the same in ${narrow.matches ? 'both' : 'all three'}, hidden` : 'Every line differs') : '';
+  $('#hid').textContent = diff ? (hidden ? `${count(hidden, 'same line')} hidden` : 'Every line differs') : '';
   if (held) document.getElementById(held)?.focus();
   measure();
 }

@@ -75,11 +75,11 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 ## The same job elsewhere
 
 - phone: The same card in the app, and a notification an hour before, only to people who work at that time.
-- desktop: The whole page, when nothing can be used at all. See [Maintenance page with live status](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: It gives a time to come back, lets people read and write on their device meanwhile, and opens by itself when the work is over.
+- desktop: The whole page, when nothing can be used at all. See [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - tv: A card on the home screen the evening before, with the hour in large figures.
 - voice: Said once, at the first question of the day: "Invoicing is off from two to five on Sunday".
 
 ## Also consider
 
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
-- [Maintenance page with live status](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: It gives a time to come back, lets people read and write on their device meanwhile, and opens by itself when the work is over.
+- [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.

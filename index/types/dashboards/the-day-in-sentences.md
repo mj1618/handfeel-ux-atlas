@@ -84,9 +84,9 @@ The same text at 18 px. The proof opens under the paragraph in full width, so th
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a message from a colleague. Good for one day, silent about anything slower than that.
-- Reached 4 of 8 goals, 0.8 presses on average, ease 3.4 of 7
-- Easy: The headline and the income sentence need no press; The numbers open right under the sentence they belong to
-- Hard: It covers yesterday only: the week’s rise in no-shows is not mentioned; The urgent line, two classes without a teacher, stands last
-- Still open: The most urgent sentence comes last, after yesterday’s results
+- Feel: Reads like a message from a colleague. Good for one day, silent about anything slower.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.2 of 7
+- Easy: Headline and income need no press; What has to be settled has its own heading and is seen at once; If payments are missing, the text says so and leaves them out
+- Hard: It covers yesterday only: the week's rise in no-shows is not mentioned; "Fuller than usual" is true against the average, yet the two Mondays before were fuller
+- Still open: One day only: slow problems are not mentioned
 - Verdict: ship-with-caveats

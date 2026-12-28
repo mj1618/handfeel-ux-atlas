@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Access check in a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .stage { max-width: 640px; margin: 0 auto; padding: var(--sp-8) var(--sp-4); }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .mail > header { padding: var(--sp-4) var(--sp-5) 0; } .mail h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .mail .main { display: grid; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+  .mail footer { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .mail footer p { flex: 1; margin: 0; }
+  #names > .ui-control > input.ui-input.ui-input.ui-input { min-width: 24px; flex-basis: 24px; } /* no empty line under the names */
+  /* The linked document, and right under it who cannot open it */
+  .linkbox { border: 1px solid var(--line); border-radius: var(--r-md); }
+  .linkbox > .head { display: flex; align-items: center; gap: 12px; padding: 10px 12px; } .linkbox > .head > .ui-icon { flex: none; color: var(--text-muted); } .linkbox > .head > .ui-two { flex: 1; }
+  .check { padding: 10px 12px; border-top: 1px solid var(--line); } .check p { margin: 0; }
+  .say { display: flex; align-items: center; gap: 8px; } .say > .ui-icon, .say > .ui-spinner { flex: none; } .say.is-ok { color: var(--text-muted); } .say.is-warn { font-weight: var(--fw-medium); } .say.is-warn > .ui-icon { color: var(--warn); }
+  .cant { margin: 6px 0 0; padding: 0; list-style: none; } .cant li { display: flex; align-items: center; gap: 10px; min-height: 48px; } .cant .ui-two { flex: 1; } .cant .name { display: flex; align-items: center; gap: 6px; } .cant .ui-select { flex: none; width: 150px; }
+  .sent { display: grid; gap: var(--sp-3); padding: var(--sp-5); } .sent p { margin: 0; } .sent ul { margin: 0; padding: 0; list-style: none; } .sent li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); } .sent li > span:nth-child(2) { flex: 1; min-width: 0; } .sent h1:focus { outline: 0; }
+  @media (max-width: 640px) { body { background: var(--surface); } .stage { padding: 0; } .mail { border: 0; border-radius: 0; } .mail .main, .sent { padding-inline: var(--sp-4); } .mail > header { padding-inline: var(--sp-4); }
+    .mail footer { position: sticky; bottom: 0; flex-wrap: wrap; padding-inline: var(--sp-4); background: var(--surface); } .mail footer p { flex: 1 0 100%; } .mail footer p:empty { display: none; } .mail footer .ui-btn { flex: 1; } .cant .ui-select { width: 138px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <form class="mail" id="mail" novalidate>
+    <header><h1>New message</h1></header>
+    <div class="main">
+      <div class="ui-field"><label class="ui-label" for="to">To</label><div class="ui-combo" id="names" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="to" autocapitalize="none"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div><p class="ui-error" id="to-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="text">Message</label><textarea class="ui-textarea" id="text" rows="4"></textarea></div>
+      <div class="linkbox" id="box" hidden>
+        <div class="head"><i data-ui-icon="file"></i><span class="ui-two"><span>Website proposal</span><small id="own">Bellbird website, owned by you</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="unlink" aria-label="Take the document out"><i data-ui-icon="x sm"></i></button></div>
+        <div class="check" id="check"></div>
+      </div>
+      <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">Nothing was sent</p><p>Access could not be changed, so the message waits. Everything is still here.</p></div></div>
+    </div>
+    <footer><button class="ui-btn" type="button" id="attach"><i data-ui-icon="link"></i><span>Add “Website proposal”</span></button><p class="ui-small ui-muted" id="hint"></p><button class="ui-btn ui-btn--primary" id="send"><span>Send</span></button></footer>
+  </form>
+  <section class="mail sent" id="sent" hidden></section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  const face = (n, more = '') => `<span class="ui-avatar ui-avatar--${tint(n)} ${more}" aria-hidden="true">${initials(n)}</span>`;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const PEOPLE = [['Malik Osei', 'malik@northfield.example', 'edit'], ['Priya Raghunathan', 'priya@northfield.example', 'comment'], ['Hana Sato', 'hana@northfield.example', 'view'], ['Tomas Lindqvist', 'tomas@northfield.example', ''], ['Daniel Okafor', 'daniel@northfield.example', ''], ['Clara Voss', 'clara@northfield.example', ''], ['Maximiliana Featherstone-Papadopoulos', 'maximiliana@northfield.example', ''], ['Grace Whitlock', 'grace@bellbird.example', ''], ['Oliver Tran', 'oliver@bellbird.example', '']]
+    .map(([name, mail, has]) => ({ name, mail, has, give: 'view', out: mail.endsWith('bellbird.example') }));
+  const URL_ = 'https://app.northfield.example/d/website-proposal', first = (p) => p.name.split(' ')[0], names = $('names');
+  let linked = false, checked = false, timer, owner = true, failNext = false;
+  names.querySelector('.ui-listbox').innerHTML = PEOPLE.map((p) => `<div class="ui-option" role="option" data-value="${p.mail}" data-label="${p.name}">${face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span>${p.name}</span><small>${p.mail}</small></span></div>`).join('');
+  const to = () => (names.uiValue ?? []).map((v) => PEOPLE.find((p) => p.mail === v)), cant = () => to().filter((p) => !p.has), giving = () => (owner && linked && checked ? cant().filter((p) => p.give) : []);
+
+  function draw() {
+    const all = to(), no = cant(), C = $('check'), a = document.activeElement?.dataset?.who;
+    $('box').hidden = !linked; $('attach').hidden = linked; C.hidden = !all.length;
+    if (!checked) C.innerHTML = '<p class="say is-ok"><span class="ui-spinner" aria-hidden="true"></span><span>Checking who can open it</span></p>';
+    else if (!no.length) C.innerHTML = `<p class="say is-ok">${ui.icon('check', 'sm')}<span>${all.length === 1 ? `${first(all[0])} can open this` : `All ${all.length} people can open this`}</span></p>`;
+    else C.innerHTML = `<p class="say is-warn">${ui.icon('lock', 'sm')}<span>${no.length === 1 ? `${no[0].name} cannot open this yet` : `${no.length} of ${all.length} people cannot open this yet`}</span></p>`
+      + (owner ? `<ul class="cant">${no.map((p) => `<li>${face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span class="name"><span class="ui-truncate">${p.name}</span>${p.out ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${p.mail}</small></span><span class="ui-select ui-select--sm"><select data-who="${p.mail}" aria-label="${p.name}: access">${[['view', 'Can view'], ['comment', 'Can comment'], ['edit', 'Can edit'], ['', 'No access']].map(([v, t]) => `<option value="${v}" ${p.give === v ? 'selected' : ''}>${t}</option>`).join('')}</select></span></li>`).join('')}</ul>`
+        : `<p class="ui-small ui-muted" style="margin:6px 0 0 24px">Only Imogen Kerr can let them in. If you send this now, we ask her for you.</p>`);
+    if (a) C.querySelector(`[data-who="${a}"]`)?.focus();
+    const g = giving(); $('send').firstElementChild.textContent = g.length ? `Send and let ${g.length === 1 ? first(g[0]) : `${g.length} people`} in` : linked && checked && !owner && no.length ? 'Send and ask Imogen' : 'Send';
+    const left = owner && linked && checked ? no.filter((p) => !p.give) : []; $('hint').textContent = left.length ? `${left.map(first).join(' and ')} will not be able to open it` : '';
+  }
+  /** Looks again whenever the people or the link change. The rows stay while it looks, so nothing jumps. */
+  function look() {
+    clearTimeout(timer); if (!linked || !to().length) { checked = false; draw(); return; }
+    if (!checked) draw(); timer = setTimeout(() => { checked = true; draw(); const n = cant().length; ui.say(n ? `${n} cannot open the document yet` : 'Everybody can open the document'); }, checked ? 0 : 700);
+  }
+  names.addEventListener('ui:change', () => { $('to-e').hidden = true; $('to').removeAttribute('aria-invalid'); look(); });
+  $('check').addEventListener('change', (e) => { PEOPLE.find((p) => p.mail === e.target.dataset.who).give = e.target.value; draw(); });
+  const link = (on) => { linked = on; checked = false; look(); };
+  $('attach').onclick = () => { link(true); $('unlink').focus(); };
+  $('unlink').onclick = () => { link(false); $('attach').focus(); };
+  // A pasted or typed address of a document counts as well
+  $('text').addEventListener('input', () => { if (!linked && $('text').value.includes('northfield.example/d/website-proposal')) { $('text').value = $('text').value.replace(/(https:\/\/)?(app\.)?northfield\.example\/d\/website-proposal/, '“Website proposal”'); link(true); } });
+  $('mail').onsubmit = (e) => {
+    e.preventDefault(); if ($('send').ariaBusy === 'true') return;
+    if (!to().length) { $('to-e').hidden = false; $('to-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Add at least one person</span>`; $('to').setAttribute('aria-invalid', true); $('to').focus(); return; }
+    if (linked && !checked) { clearTimeout(timer); checked = true; draw(); if (cant().length) { ui.say('Some people cannot open this yet'); return; } } // sent before the answer was there: show it first
+    $('send').setAttribute('aria-busy', true); $('failed').hidden = true;
+    setTimeout(() => { $('send').removeAttribute('aria-busy'); if (failNext) { failNext = false; $('failed').hidden = false; $('send').focus(); return; } done(); }, 800);
+  };
+  function done() {
+    const g = giving(), rest = owner && linked ? cant().filter((p) => !p.give) : [], asked = !owner && linked ? cant() : []; g.forEach((p) => { p.has = p.give; p.new = true; });
+    const S = $('sent'), show = () => { S.innerHTML = `<h1 tabindex="-1">Sent to ${to().length === 1 ? to()[0].name : `${to().length} people`}</h1>${g.length + rest.length ? `<p class="ui-muted">${g.length ? 'New on “Website proposal”:' : 'Not everybody can open “Website proposal”:'}</p><ul>${[...g, ...rest].map((p) => `<li>${face(p.name, 'ui-avatar--sm')}<span class="ui-truncate">${p.name} <span class="ui-muted">${p.has ? { view: 'can view', comment: 'can comment', edit: 'can edit' }[p.has] : 'has no access'}</span></span><button class="ui-btn ui-btn--sm" type="button" data-back="${p.mail}">${p.has ? 'Take access back' : 'Let in'}</button></li>`).join('')}</ul>` : asked.length ? `<p class="ui-muted">We asked Imogen to let ${asked.map(first).join(' and ')} in. You get a message when she answers.</p>` : ''}<div><button class="ui-btn" type="button" id="again">New message</button></div>`; };
+    show(); $('mail').hidden = true; S.hidden = false; S.querySelector('h1').focus();
+    S.onclick = (e) => { const b = e.target.closest('[data-back]'); if (b) { const p = PEOPLE.find((x) => x.mail === b.dataset.back); p.has = p.has ? '' : p.give || 'view'; show(); S.querySelector(`[data-back="${p.mail}"]`).focus(); } if (e.target.id === 'again') { S.hidden = true; $('mail').hidden = false; $('text').value = ''; names.uiSet([]); link(false); $('to').focus(); } };
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state, set = (...m) => names.uiSet(PEOPLE.filter((p) => m.includes(first(p))).map((p) => p.mail));
+    $('text').value = 'Hi, this is the proposal for the new website. Can you read it before our call on Wednesday?';
+    set('Malik', 'Priya', 'Tomas', 'Grace'); linked = true; checked = true;
+    if (s === 'everyone-can') set('Malik', 'Priya', 'Hana');
+    if (s === 'no-link') linked = checked = false;
+    if (s === 'one-without') PEOPLE.find((p) => p.name === 'Grace Whitlock').give = '';
+    if (s === 'not-yours') { owner = false; $('own').textContent = 'Bellbird website, owned by Imogen Kerr'; }
+    draw();
+    if (s === 'failed') { failNext = true; $('send').click(); }
+    if (s === 'sent') done();
+  });
+</script>
+</body>
+</html>

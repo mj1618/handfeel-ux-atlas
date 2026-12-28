@@ -25,6 +25,7 @@
 .phone :focus-visible { outline-offset: -2px; }
 .phone .ui-control :focus-visible { outline: 0; }
 .notset { color: var(--text-muted); font-size: 13px; }
+.phone .ui-empty { grid-template-columns: minmax(0, 1fr); } .phone .ui-empty h3 { max-width: 100%; overflow-wrap: anywhere; }
 .phone__find input::-webkit-search-cancel-button { display: none; }
 .wait { display: grid; gap: 20px; padding: 16px; } .wait > div { display: grid; gap: 8px; }
 
@@ -42,6 +43,8 @@
 .foot2 { display: grid; line-height: 18px; } .foot2 small { font-size: 12px; line-height: 16px; color: var(--text-muted); }
 .sort__dir { display: grid; grid-template-columns: 1fr 1fr; }
 
+/* The message stands above the bottom bar of its own phone, so it never covers the button or the sum */
+.ui-toasts { inset: auto auto var(--t-b, 68px) var(--t-l, 16px); } .ui-toast { width: var(--t-w, 360px); }
 /* This option */
 .phone__body { background: var(--bg); }
 .cards { list-style: none; margin: 0; padding: 12px 12px 0; display: grid; gap: 12px; }
@@ -196,7 +199,7 @@ function table(root, sfx, state) {
     if (S.mode === 'loading') return `<div class="wait" role="status" aria-label="Loading invoices">${Array(8).fill('<div><span class="ui-skel" style="width:58%"></span><span class="ui-skel" style="width:34%"></span></div>').join('')}</div>`;
     if (S.mode === 'failed') return `<div class="ui-empty">${ui.icon('offline')}<h3>The invoices did not load</h3><p>The connection dropped. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" data-retry>Try again</button></div></div>`;
     if (S.mode === 'empty') return `<div class="ui-empty">${ui.art('money')}<h3>No invoices yet</h3><p>Invoices you create on any device appear here.</p></div>`;
-    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches${S.q ? ` “${esc(S.q)}”` : ''}</h3><p>Search looks at customer, city, contact, number, status and due date.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
+    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches ${S.q ? `“${esc(S.q.length > 40 ? S.q.slice(0, 40) + '…' : S.q)}”` : 'these filters'}</h3><p>${S.q ? `Search looks at customer, city, contact, number, status and due date.${filters() ? ' The filters are on as well.' : ''}` : 'Every filter that is on has to fit. Take one away to see more.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
   };
 
   const find = $('#find'), body = $('#body');
@@ -231,6 +234,7 @@ function table(root, sfx, state) {
   addEventListener('resize', reseat); addEventListener('scroll', reseat, { passive: true }); root.addEventListener('ui:open', (e) => { if (e.target.matches('dialog')) seat(e.target); });
   /* Marking as paid is the one action. Only sent and overdue invoices can be paid; it gives back what is needed to undo. */
   const pay = (list) => { const was = list.filter((r) => ['Sent', 'Overdue'].includes(r.status)).map((r) => [r, r.status, r.owing]); was.forEach(([r]) => { r.status = 'Paid'; r.owing = 0; }); return { n: was.length, undo: () => was.forEach(([r, s, o]) => { r.status = s; r.owing = o; }) }; };
+  const say = (text, o) => { const b = $('#phone').getBoundingClientRect(), f = $('#foot').getBoundingClientRect(), set = (k, v) => document.documentElement.style.setProperty('--t-' + k, v + 'px'); set('l', b.left + 16); set('w', b.width - 32); set('b', Math.max(12, innerHeight - f.top + 12)); ui.toast(text, o); };
   function start() {
     if (['loading', 'failed', 'empty'].includes(state)) S.mode = state;
     if (state === 'long-names') rows = longRows();
@@ -254,9 +258,10 @@ function table(root, sfx, state) {
   const FACTS = ['no', 'date', 'city', 'contact', 'subtotal', 'shipping', 'tax', 'total', 'owing'], STEP = 10;
   const on = new Set(FACTS), opened = new Set(); let limit = STEP;
   const val = (r, k) => k === 'date' ? day(r.date, true) : MONEY.includes(k) ? money(r[k]) : S.q ? ui.mark(r[k], S.q) : esc(r[k]);
-  const pair = (r, k) => `<dt${k === 'total' ? ' class="is-total"' : ''}>${LABEL[k]}</dt><dd${k === 'total' ? ' class="is-total"' : ''}>${val(r, k)}</dd>`;
+  const strong = () => MONEY.includes(S.sort) ? S.sort : 'total', shows = (k) => on.has(k) || k === S.sort; // the figure the list is sorted by is bold and never folded away
+  const pair = (r, k) => { const c = k === strong() ? ' class="is-total"' : ''; return `<dt${c}>${LABEL[k]}</dt><dd${c}>${val(r, k)}</dd>`; };
   const card = (r) => {
-    const open = opened.has(r.no), folded = FACTS.filter((k) => !on.has(k)), list = FACTS.filter((k) => on.has(k) || open), words = list.filter((k) => !MONEY.includes(k)), sums = list.filter((k) => MONEY.includes(k));
+    const open = opened.has(r.no), folded = FACTS.filter((k) => !shows(k)), list = FACTS.filter((k) => shows(k) || open), words = list.filter((k) => !MONEY.includes(k)), sums = list.filter((k) => MONEY.includes(k));
     return `<li class="card" data-no="${r.no}"><div class="card__head"><h3 id="c-${r.no}${sfx}">${S.q ? ui.mark(r.customer, S.q) : esc(r.customer)}</h3>${status(r)}</div>
     <dl aria-labelledby="c-${r.no}${sfx}">${words.map((k) => pair(r, k)).join('')}${words.length && sums.length ? '<div class="is-line"></div>' : ''}${sums.map((k) => pair(r, k)).join('')}</dl>
     ${folded.length ? `<button class="ui-btn ui-btn--ghost card__more" data-more aria-expanded="${open}">${open ? 'Fewer fields' : plural(folded.length, 'more field')}<i data-ui-icon="chevron-${open ? 'up' : 'down'} sm"></i></button>` : ''}
@@ -274,13 +279,13 @@ function table(root, sfx, state) {
     const c = e.target.closest('.card'), no = c?.dataset.no;
     if (e.target.closest('[data-next]')) { const n = limit; limit += STEP; again(); const h = $$('.card h3')[n]; if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } ui.say(`${$$('.card').length} of ${shown.length} shown`); }
     else if (e.target.closest('[data-more]')) { opened[opened.has(no) ? 'delete' : 'add'](no); $('[data-more]', again(no)).focus({ preventScroll: true }); }
-    else if (e.target.closest('[data-pay]')) { const r = rows.find((x) => x.no === no), { undo } = pay([r]); const li = again(no), h = li && $('h3', li); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } mark(no); ui.toast(`${r.no} marked as paid`, { action: 'Undo', onAction() { undo(); again(); } }); }
+    else if (e.target.closest('[data-pay]')) { const r = rows.find((x) => x.no === no), { undo } = pay([r]); const li = again(no), h = li && $('h3', li); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } mark(no); say(`${r.no} marked as paid`, { action: 'Undo', onAction() { undo(); again(); } }); }
   });
   find.addEventListener('input', () => { limit = STEP; });
-  const drawFields = () => { $('#fields-list').innerHTML = FACTS.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${on.has(k) ? ' checked' : ''}><span>${LABEL[k]}</span></label>`).join(''); };
+  const drawFields = () => { $('#fields-list').innerHTML = FACTS.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${shows(k) ? ' checked' : ''}${k === S.sort ? ' disabled' : ''}><span>${LABEL[k]}</span>${k === S.sort ? '<span class="ui-small ui-muted">Sorted by this</span>' : ''}</label>`).join(''); };
   $('#fields').addEventListener('ui:open', drawFields);
   $('#fields').addEventListener('change', (e) => { on[e.target.checked ? 'add' : 'delete'](e.target.value); opened.clear(); again(); });
-  $('#fields-all').addEventListener('click', () => { FACTS.forEach((k) => on.add(k)); drawFields(); again(); });
+  $('#fields-all').addEventListener('click', () => { FACTS.forEach((k) => on.add(k)); opened.clear(); drawFields(); again(); });
   function begin(s) {
     if (s === 'folded-fields') { ['city', 'contact', 'subtotal', 'shipping', 'tax'].forEach((k) => on.delete(k)); opened.add('INV-2042'); }
     if (s === 'many') { limit = 40; setTimeout(() => { body.scrollTop = body.scrollHeight; }); }

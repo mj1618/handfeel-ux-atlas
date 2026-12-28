@@ -4,12 +4,12 @@
 The name column stays in place while the other columns scroll sideways.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Comparing figures over rows and columns: reports, price lists, budgets, statistics
 - Avoid when: Columns hold sentences, or people only want to find one record
 - Gains: Rows, columns, heads and totals keep their meaning; Sorting works as on a computer: press the head; Takes ten columns or forty without a new design; Little to build, and safe for screen readers
-- Costs: Only three columns are seen at a time, so comparing the first with the last needs memory; The frozen column takes a third of the width, so names wrap; Scrolls both ways, which can trap the page scroll
+- Costs: Only three columns are seen at a time, so a column further on takes a press or a drag first, and it is easy to pass it; The frozen column takes a third of the width, so names wrap; Scrolls both ways, which can trap the page scroll
 - Seen in: Workday Canvas Kit (fixed column), Fidelity (described by Nielsen Norman Group), Officeworks (described by Nielsen Norman Group)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/fixed-name-column.html (add `?state=scrolled`, `?state=end`, `?state=sorted`, `?state=long-names`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column-phone.jpg)
@@ -39,11 +39,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Because customers repeat, the due date is part of the frozen column, and it is what the list is sorted by at first
 - Sorting, searching and filtering go back to the top but keep the sideways position
 - Search looks at every column and the contact, also the ones that are not on screen. It filters while the person types; the count reads “1 of 60” with a Clear button beside it
+- When the match is in a word column, the customer cell says where, in small print: “Contact: Emma Rowe”, because that column may be out of view
 - Filter opens a bottom sheet: tick boxes for status and city, each with its count. The list behind follows at once, and the button in the sheet only closes it: “Show 14 invoices”, or “Nothing matches”. The Filter button then carries the number of filters that are on
 - A value that is not known yet reads “Not set”, never 0.00, is left out of every sum, and sorts last in both directions
 - Only the table scrolls sideways, never the page
 - Amounts have no currency sign in the cells; the table’s caption says Australian dollars
 - Leave tick boxes out: a second frozen column would leave room for two figures
+- A sum with nothing in it reads “Not set”, as when only drafts are shown
 
 ## States
 
@@ -53,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Loading: eight grey rows in the shape of two lines, search and filter stay usable
 - Failed: “The invoices did not load. The connection dropped. Nothing is lost.” and Try again. Never the empty state
 - No invoices at all: a picture and “Invoices you create on any device appear here.”
-- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60
+- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60. A very long search is cut after 40 characters. When only filters are on it says “No invoice matches these filters” and to take one away
 - Long names: two lines, then dots; the full name is in the sheet
 - Few rows: the total row sits right under the last one
 
@@ -76,6 +78,7 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 - Heads have a scroll margin as wide as the frozen column, so a focused head is never hidden under it
 - The arrows do by press what dragging does
 - The shade is decoration: the text “Columns 4 to 5 of 8” says the same
+- The focus ring of the scrolling box is drawn over the frozen cells, which would otherwise hide it
 
 ## Wording
 
@@ -93,3 +96,11 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 
 - [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md): Shows names and one figure. A menu switches which figure.
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
+
+## Tested by agents, not by people
+
+- Feel: The table people know, seen through a narrow window. The best one for figures, a little cramped for names.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: Sorting: press the head, highest comes first; Reading down a column with the customer always beside it; A pressed row stays marked while the columns move
+- Hard: Two presses on the arrow in a row went past the wanted column on the first try; Names have 120 px: long ones end in dots, and a match in the contact makes the row taller
+- Verdict: ship

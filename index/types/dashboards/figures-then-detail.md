@@ -88,8 +88,8 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete. The figure, its chart and its table move together, so one press explains a number.
-- Reached 6 of 8 goals, 1.8 presses on average, ease 4.4 of 7
-- Easy: Income and its change are readable without a press; Pressing No-shows also sorts the table: Morning yoga, 10 of 28, is the first row
-- Hard: Nothing on the page says that two classes tonight have no teacher; Comparing three locations took three trips through the select, and the numbers had to be remembered
+- Feel: Calm. Figure, chart and table move together, so one press explains a number.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.7 of 7
+- Easy: Income and its change are read without a press; No-shows sorts the table too: Morning yoga, 10 of 28, is the first row; When payments fail, only the income figure is missing and it says so
+- Hard: Nothing on the page says that two classes tonight have no teacher; Three studios take three trips through the select, and the figures have to be remembered; Pressing a bar narrows the table, but nothing visible says so
 - Verdict: ship

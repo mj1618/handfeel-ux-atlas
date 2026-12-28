@@ -40,6 +40,8 @@
 
   .page { max-width: 1360px; }
   .page h1:focus { outline: 0; }
+  .page tr:has(.opens) { position: relative; }
+  .page .opens::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the page */
   .page .ui-table td:first-child { min-width: 200px; }
   .page .did { display: inline-flex; align-items: center; gap: 6px; }
   .page .did > .ui-icon { color: var(--good); }
@@ -140,6 +142,7 @@ const PLACES = {
   taxreport: { name: 'Tax', icon: 'percent', lead: 'Tax you collected, per quarter.', cols: ['Quarter', '#Sales', '#Tax'], rows: [['October to December', 'Until today', '$100,835.00', '$9,166.80'], ['July to September', 'Paid on 21 October', '$74,110.00', '$6,737.27']] },
   returnrate: { name: 'Returns', icon: 'undo', lead: 'How often products come back.', cols: ['Product', '#Sold', '#Returned'], rows: [['Linen duvet cover, queen', 'Most common reason: colour', '28', '4'], ['Enamel mug', 'Most common reason: broken', '96', '3']] },
   settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home'], ['Currency', 'For all prices', 'US dollar'], ['Shipping', 'Free above $75', '3 zones']] },
+  shipping: { name: 'Shipping', icon: 'gear', inside: 'settings', lead: 'What customers pay for delivery.', cols: ['Zone', 'Delivery', '#Price'], rows: [['Domestic', 'Free above $75.00', '2 to 3 days', '$5.90'], ['Domestic express', 'Order before 14:00', 'Next day', '$12.90'], ['International', '31 countries', '5 to 9 days', '$18.50']] },
   profile: { name: 'Your profile', icon: 'user', lead: 'What your team and customers see.', cols: ['Detail', 'Now'], rows: [['Name', 'On every message you send', 'Helen Marsh'], ['Email', 'For signing in', 'helen@fernhill.example'], ['Language', 'Of the menus', 'English']] },
 };
 const GROUPS = [
@@ -149,7 +152,7 @@ const GROUPS = [
   { id: 'g-marketing', name: 'Marketing', icon: 'send', places: ['campaigns', 'discounts'] },
   { id: 'g-finance', name: 'Finance', icon: 'bank', places: ['invoices', 'payouts', 'refunds'] },
 ];
-PLACES.products.name = 'All products'; PLACES.customers.name = 'All customers';
+PLACES.products.name = 'All products'; PLACES.customers.name = 'All customers'; PLACES.settings.rows[2].to = 'shipping'; // this row opens a page that is not in the menu; the menu then marks the page it is inside
 /* Inside a category: its product types. A product that runs out is the same row here and under Stock, so ordering it in one place counts in both. */
 const low = (n) => PLACES.stock.rows[n], TYPES = {
   kitchen: { cookware: ['Cookware', [low(0), ['Saucepan 18 cm', 'Kitchen', '5', '41', 'ok|Enough for 8 weeks'], ['Roasting tin', 'Kitchen', '3', '36', 'ok|Enough for 12 weeks']]], knives: ['Knives', [low(1), ['Bread knife', 'Kitchen', '4', '29', 'ok|Enough for 7 weeks']]], mugs: ['Mugs and cups', [low(5), ['Espresso cup', 'Kitchen', '8', '74', 'ok|Enough for 9 weeks']]], boards: ['Boards and tools', [['Chopping board', 'Kitchen', '6', '54', 'ok|Enough for 9 weeks'], ['Pepper mill', 'Kitchen', '3', '27', 'ok|Enough for 9 weeks']]] },
@@ -190,11 +193,11 @@ function tableOf(p) {
     return `<td class="${right ? 'is-num' : ''}"${m ? ` data-m="${m}"` : ''}${label}>${last ? lastCell(row) : esc(v)}</td>`;
   };
   return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${p.cols.map((c) => `<th class="${c.startsWith('#') ? 'is-num' : ''}">${c ? esc(c.replace('#', '')) : '<span class="ui-sr">Next step</span>'}</th>`).join('')}</tr></thead>
-    <tbody>${p.rows.map((r) => `<tr><td data-m="title"><span class="ui-two"><span class="ui-strong">${esc(r[0])}</span><small>${esc(r[1])}</small></span></td>${p.cols.slice(1).map((c, n) => cell(r[n + 2], c, n + 1, r)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${p.rows.map((r) => `<tr><td data-m="title"><span class="ui-two"><span class="ui-strong">${r.to ? `<a class="ui-link opens" href="#${r.to}">${esc(r[0])}</a>` : esc(r[0])}</span><small>${esc(r[1])}</small></span></td>${p.cols.slice(1).map((c, n) => cell(r[n + 2], c, n + 1, r)).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 let pageOf = (id) => {
   const p = PLACES[id];
-  return `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(p.title ?? p.name)}</h1></div>${p.button ? `<div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-new>${ui.icon('plus')}${esc(p.button)}</button></div>` : ''}<p class="ui-pagehead__lead">${esc(p.lead)}</p></header>${tableOf(p)}`;
+  return `<header class="ui-pagehead">${p.inside ? `<ol class="ui-crumbs"><li><a href="#${p.inside}">${esc(PLACES[p.inside].name)}</a></li><li aria-current="page">${esc(p.name)}</li></ol>` : ''}<div class="ui-pagehead__title"><h1 tabindex="-1">${esc(p.title ?? p.name)}</h1></div>${p.button ? `<div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-new>${ui.icon('plus')}${esc(p.button)}</button></div>` : ''}<p class="ui-pagehead__lead">${esc(p.lead)}</p></header>${tableOf(p)}`;
 };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b || e.detail > 1) return; // the second press of a double-click must not undo the first
@@ -216,7 +219,7 @@ function show(focus) {
 }
 /** Marks where you are and fills in the counts, wherever they are drawn. */
 function mark() {
-  $$('[data-place]').forEach((a) => (a.dataset.place === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $$('[data-place]').forEach((a) => (a.dataset.place === at ? a.setAttribute('aria-current', 'page') : a.dataset.place === PLACES[at]?.inside ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   $$('[data-count]').forEach((c) => { const n = countOf(c.dataset.count); c.hidden = !n; c.innerHTML = n ? `${n}<span class="ui-sr"> to do</span>` : ''; });
   ui.emit(document, 'app:mark'); edges();
 }

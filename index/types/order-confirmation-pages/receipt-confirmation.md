@@ -98,4 +98,5 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md): Your tickets with their codes, or your download, are right on the page.
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md): Says it is not paid yet, how to pay or what we wait for, and until when.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
+- [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.

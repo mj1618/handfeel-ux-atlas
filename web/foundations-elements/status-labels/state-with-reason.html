@@ -48,35 +48,37 @@
 
 <script>
   const $ = (id) => document.getElementById(id), e = ui.escape, NOW = '2:40 pm';
-  // since: today is a time, this week a day, older a date. late: the promised date has gone by.
+  // since: a day this week, older a date. at: a change made just now, with its time. days: how long the promised date has gone by.
   let orders = [
-    { n: 1045, who: 'Mei-Ling Castellanos', state: 'late', reason: 'waiting for the courier', since: 'Saturday', more: 'The parcel is packed. A new pick-up is booked for 4 pm.', facts: [['Promised', 'Saturday 26 December']],
+    { n: 1045, who: 'Mei-Ling Castellanos', state: 'late', reason: 'waiting for the courier', since: 'Saturday', days: 2, more: 'The parcel is packed. A new pick-up is booked for 4 pm.', facts: [['Promised', 'Saturday 26 December']],
       acts: [['It has shipped', (o) => set(o, 'shipped', 'picked up by the courier', 'Tracking was sent to Mei-Ling Castellanos.')]] },
     { n: 1046, who: 'Thornbury School', state: 'hold', reason: 'waiting for a purchase order number', since: 'Wednesday', more: 'The school cannot pay the invoice without one. Asked by email on Wednesday.', facts: [['Total', '$980.00'], ['Looking after it', 'Imogen Kerr']], ask: { label: 'Purchase order number', button: 'Save number', done: (o, v) => { set(o, 'packing', 'released', `Purchase order ${v}.`); } }, acts: [] },
     { n: 1047, who: 'Aroha Ngata', state: 'hold', reason: 'waiting for stock', since: 'Friday', more: 'Desk lamp, black. 40 are on their way from the supplier.', facts: [['Expected', 'Wednesday 30 December'], ['Looking after it', 'Malik Osei']],
       acts: [['The stock has come', (o) => { set(o, 'packing', 'released', 'Desk lamp, black.'); }]] },
-    { n: 1039, who: 'Hana Takahashi', state: 'hold', reason: 'waiting for the supplier', since: '2 December', late: 'promised by 18 December', more: 'The supplier has not written since 9 December.', facts: [['Promised', 'Friday 18 December'], ['Looking after it', 'Malik Osei']],
-      acts: [['Mark as chased', (o) => { o.late = null; o.reason = 'supplier reminded'; o.since = NOW; o.more = 'Waiting for an answer. Look again on Thursday.'; o.facts = [['Look again', 'Thursday 31 December']]; o.acts = [shipped]; }]] },
+    { n: 1039, who: 'Hana Takahashi', state: 'late', days: 10, reason: 'waiting for the supplier', since: '2 December', more: 'The supplier has not written since 9 December.', facts: [['Promised', 'Friday 18 December'], ['Looking after it', 'Malik Osei']],
+      acts: [['Mark as chased', (o) => { o.reason = 'supplier reminded'; o.since = NOW; o.at = true; o.more = 'Waiting for an answer. Look again on Thursday.'; o.facts = [['Look again', 'Thursday 31 December']]; o.acts = [shipped]; }]] },
     { n: 1036, who: 'Oskar Lindgren', state: 'hold', reason: '', since: '14 December', more: 'Put on hold by Tobias Lindqvist without a note.', facts: [], acts: [],
       pick: ['Waiting for stock', 'Waiting for payment', 'Waiting for the customer'] },
   ];
   const shipped = ['It has shipped', (o) => set(o, 'shipped', 'picked up by the courier', 'Tracking was sent to the customer.')];
-  function set(o, state, reason, more) { Object.assign(o, { state, reason, more, since: NOW, late: null, facts: [], ask: null, pick: null, acts: state === 'shipped' ? [] : [shipped] }); }
+  function set(o, state, reason, more) { Object.assign(o, { state, reason, more, since: NOW, at: true, days: 0, facts: [], ask: null, pick: null, acts: state === 'shipped' ? [] : [shipped] }); }
 
   const STATE = { packing: ['Packing', 'ui-status--part'], shipped: ['Shipped', 'ui-status--done'] };
   const word = { ...Object.fromEntries(Object.entries(STATE).map(([k, v]) => [k, v[0]])), hold: 'On hold', late: 'Late' };
-  const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--${b.state === 'late' ? 'bad' : 'warn'}">${ui.icon(b.state === 'late' ? 'clock' : 'pause')}${word[b.state]}</span>`);
+  const says = (b) => (b.state === 'late' ? `Late ${b.days} days` : word[b.state]);
+  const when = (b) => (b.at ? ` at ${b.since}` : `, since ${b.since}`);
+  const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--${b.state === 'late' ? 'bad' : 'warn'}">${ui.icon(b.state === 'late' ? 'clock' : 'pause')}${says(b)}</span>`);
   const short = (s) => (s.length <= 84 ? s : `${s.slice(0, 84).replace(/\s+\S*$/, '')}...`); // the reason is cut, never the date
-  const sentence = (b) => (b.reason ? `${short(b.reason)}, since ${b.since}` : '');
+  const sentence = (b) => (b.reason ? `${short(b.reason)}${when(b)}` : '');
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
   function draw(focus) {
     $('rows').innerHTML = orders.map((b) => `<div class="row"><span class="ui-two"><span>${e(b.who)}</span><small>#${b.n}</small></span>
-      <button type="button" class="why" id="why-${b.n}" data-ui-popover="pop-${b.n}" aria-label="Order ${b.n}: ${e(word[b.state])}, ${e(b.reason ? sentence(b) : `no reason given, since ${b.since}`)}${b.late ? `, ${b.late}` : ''}">${mark(b)}
-      <span class="reason">${b.reason ? e(cap(sentence(b))) : `<span class="late">No reason given</span>, since ${b.since}`}${b.late ? `. <span class="late">${cap(b.late)}</span>` : ''}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
-    $('pops').innerHTML = orders.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Order ${b.n}"><p class="of">Order ${b.n}, ${word[b.state].toLowerCase()}</p>
+      <button type="button" class="why" id="why-${b.n}" data-ui-popover="pop-${b.n}" aria-label="Order ${b.n}: ${e(says(b))}, ${e(b.reason ? sentence(b) : `no reason given, since ${b.since}`)}">${mark(b)}
+      <span class="reason">${b.reason ? e(cap(sentence(b))) : `<span class="late">No reason given</span>, since ${b.since}`}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
+    $('pops').innerHTML = orders.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Order ${b.n}"><p class="of">Order ${b.n}, ${says(b).toLowerCase()}</p>
       <h2>${b.reason ? e(cap(b.reason)) : 'Why is it on hold?'}</h2><p>${e(b.more)}</p>
-      <dl class="ui-dl"><dt>Since</dt><dd>${b.since}</dd>${b.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      <dl class="ui-dl"><dt>${b.at ? 'Changed' : 'Since'}</dt><dd>${b.at ? 'Today, ' : ''}${b.since}</dd>${b.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
       ${b.ask ? `<form data-n="${b.n}" novalidate><div class="ui-field"><label class="ui-label" for="ask-${b.n}">${b.ask.label}</label><input class="ui-input" id="ask-${b.n}" autocomplete="off"><p class="ui-error" id="err-${b.n}" hidden>Type the number from the customer’s purchase order.</p></div><div class="acts"><button class="ui-btn ui-btn--primary">${b.ask.button}</button></div></form>` : ''}
       ${b.pick ? `<div class="acts">${b.pick.map((p) => `<button type="button" class="ui-btn ui-btn--block" data-n="${b.n}" data-pick="${p}">${p}</button>`).join('')}</div>` : ''}
       ${b.acts.length ? `<div class="acts">${b.acts.map(([t], i) => `<button type="button" class="ui-btn${i ? '' : ' ui-btn--primary'}" data-n="${b.n}" data-act="${i}">${t}</button>`).join('')}</div>` : ''}</div>`).join('');

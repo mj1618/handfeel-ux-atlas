@@ -91,9 +91,10 @@ function paint(id) {
   shown[id] = r; box.classList.toggle('is-doubt', !!r?.odd && !ok);
   r?.wrong ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid');
   r ? i.setAttribute('aria-describedby', `${id}-say`) : i.removeAttribute('aria-describedby');
-  out.innerHTML = !r ? '' : r.wrong ? `<p class="ui-error">${ui.icon('x-circle', 'sm')}<span>${ui.escape(r.wrong)}</span></p>`
+  const html = !r ? '' : r.wrong ? `<p class="ui-error">${ui.icon('x-circle', 'sm')}<span>${ui.escape(r.wrong)}</span></p>`
     : ok ? `<div class="kept">${ui.icon('check', 'sm')}<span>${ui.escape(r.note)}</span></div>`
     : `<div class="doubt" role="group" tabindex="-1" aria-label="${ui.escape(r.odd)}"><p>${ui.icon('alert', 'sm')}<span><b>${ui.escape(r.odd)}</b> ${ui.escape(r.why)}</span></p><div><button type="button" class="ui-btn ui-btn--sm" data-change="${id}">${ui.escape(r.change[0])}</button><button type="button" class="ui-btn ui-btn--sm" data-keep="${id}">${ui.escape(r.keep)}</button></div></div>`;
+  if (out.src !== html || !out.firstChild) out.innerHTML = out.src = html; // the same question is not drawn again, so it keeps the focus Save gave it
   return r;
 }
 const atEnd = (i) => { i.focus(); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part

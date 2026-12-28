@@ -86,6 +86,7 @@
   .pick { display: inline-flex; align-items: center; gap: 4px; margin: -4px -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .pick .ui-icon { color: var(--text-muted); }
   @media (max-width: 860px) { .pick { min-height: 44px; margin-block: -12px; } }
   .head__meta > span:has(> .ui-link) { display: flex; gap: 4px; min-width: 0; } .head__meta .ui-link { overflow-wrap: anywhere; }
+  .ev__h { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
     const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('#door h2') ?? $('h1'))?.focus({ preventScroll: true }), 60);
-    noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
+    noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); setTimeout(() => ($(focus) ?? $('#main') ?? $('#door h2') ?? $('h1'))?.focus({ preventScroll: true }), 60); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
 

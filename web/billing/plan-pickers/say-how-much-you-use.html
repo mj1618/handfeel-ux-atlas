@@ -168,16 +168,16 @@ function draw() {
   const held = document.activeElement?.closest?.('.band__part')?.dataset.from;
   const least = innerWidth < 640 ? .18 : .06;
   $('#band').innerHTML = all.map((b) => {
-    const left = b.from === 1 ? 0 : (b.from - 1.5) / 99, right = b.to === 100 ? 1 : (b.to - .5) / 99, name = b.p ? b.p.name : 'Contact sales', range = b.p ? `${b.from} to ${b.to}` : `Over ${b.from - 1}`;
-    return `<button type="button" class="band__part${b === at ? ' is-on' : ''}" data-from="${b.from}" aria-pressed="${b === at}" aria-label="${name}, ${range} members" style="width:calc(${(right - left) * 100}% - 2px)"><span>${right - left > least ? (b.p ? name : 'Sales') : ''}</span><small>${right - left > least ? range : ''}</small></button>`;
+    const left = b.from === 1 ? 0 : (b.from - 1.5) / 99, right = b.to === 100 ? 1 : (b.to - .5) / 99, name = b.p ? b.p.name : 'Contact sales', range = b.p ? `${b.from} to ${b.to}` : b.from > 1 ? `Over ${b.from - 1}` : 'Any number of';
+    return `<button type="button" class="band__part${b === at ? ' is-on' : ''}" data-from="${b.from}" aria-pressed="${b === at}" aria-label="${name}, ${range} members" style="width:calc(${(right - left) * 100}% - 2px)"><span>${right - left > least ? (b.p ? name : 'Sales') : ''}</span><small>${right - left > least ? (range === 'Any number of' ? 'Any size' : range) : ''}</small></button>`;
   }).join('');
   if (held) $(`.band__part[data-from="${held}"]`)?.focus();
 
   if (!p) {
-    const what = size.members > MOST.members ? `${size.members} members` : `${size.workspaces} workspaces`;
-    $('#answer').innerHTML = `<div><h2>${what} is above our largest plan</h2></div>
-      <p>Plans go up to 90 members and 5 workspaces. Above that you get your own price.</p>
-      <dl class="made"><dt>Answer by email</dt><dd>Within one working day</dd><dt>As a guide</dt><dd>From $123.00 a month</dd></dl>
+    const what = [size.members > MOST.members && `${size.members.toLocaleString('en-AU')} members`, size.workspaces > MOST.workspaces && `${size.workspaces} workspaces`].filter(Boolean).join(' and ');
+    $('#answer').innerHTML = `<div><h2>Larger than our plans</h2></div>
+      <p>You need ${what}. Plans go up to 90 members and 5 workspaces. Above that you get your own price.</p>
+      <dl class="made"><dt>Answer by email</dt><dd>Within one working day</dd><dt>To compare: 90 members</dt><dd>${money(priceOf(plan('business'), period, 90))} ${per(period)}</dd></dl>
       <div class="act">${askBtn('ui-btn--block')}</div><p class="ui-small ui-muted">We send it to imogen@harrowfinch.example.</p>`;
     $('#others').innerHTML = '';
     $('#bar').innerHTML = `<p>Answer within one working day</p>${askBtn()}`;
@@ -205,6 +205,7 @@ $('#slide').addEventListener('input', (e) => change({ members: +e.target.value }
 $('#members').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n) change({ members: Math.min(n, 5000) }); });
 $('#members').addEventListener('blur', (e) => { e.target.value = size.members; });
 $('#members').addEventListener('focus', (e) => e.target.select());
+for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('focus', (e) => e.target.select());
 for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('input', (e) => { const n = Math.round(+e.target.value); if (n > 0) change({ [k]: n }); });
 for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('change', (e) => { const n = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)); if (n !== size[k]) change({ [k]: n }); e.target.value = n; });
 $('#band').addEventListener('click', (e) => { const b = e.target.closest('[data-from]'); if (b) { change({ members: +b.dataset.from }); $(`.band__part[data-from="${b.dataset.from}"]`)?.focus(); } });
@@ -212,6 +213,7 @@ $('#period').addEventListener('ui:change', (e) => { period = e.detail.value; cha
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return;
   if (b.dataset.do === 'ask') {
+    if (b.getAttribute('aria-busy') === 'true') return;
     b.setAttribute('aria-busy', 'true');
     setTimeout(() => { asked = true; draw(); ui.toast('Sent. You get a price by email within one working day.', { kind: 'good' }); }, 600);
     return;

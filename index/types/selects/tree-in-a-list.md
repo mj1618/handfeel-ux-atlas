@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Departments, regions, categories and accounts, where the answer may be wide or exact
 - Avoid when: More than five levels, or hundreds of children in one branch
-- Gains: Broad and exact answers in the same field; Fits a narrow form and works the same way on a phone; Several branches can be open at once, to look before choosing
-- Costs: Two targets in one row, the arrow and the name, and people press the wrong one; A long scroll as soon as a few branches are open; People have to understand that a parent covers everything under it, so you must say it
+- Gains: Broad and exact answers in the same field, and a press on a branch name is never a mistake; Fits a narrow form and works the same way on a phone; Several branches can be open at once, to look before choosing
+- Costs: One extra row in every branch, and one extra press to take a whole branch; A long scroll as soon as a few branches are open; People have to understand that a parent covers everything under it, so you must say it
 - Seen in: Ant Design (TreeSelect), KendoReact (DropDownTree), Mantine (TreeSelect)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
@@ -18,37 +18,43 @@ Rebuild it with the product's own components.
 
 1. The field: way in grey, chosen level in normal colour: Home and kitchen / Cookware
 2. Under the field, what the choice covers: 62 products, everything in cookware
-3. The panel, as wide as the field and always 380 px high
+3. The panel, as wide as the field and up to 380 px high. On a low window it is only as high as the larger free side, so it never covers the field
 4. A search line on top. While searching, the number found stands at its end
-5. Row: arrow if it has children (its own 28 px target), name, the number of products in it at the right in grey (62), tick for the current choice
-6. 20 px of indent per level. No lines and no folder icons
+5. Row: arrow if it has children, name, the number of products in it at the right in grey (62), tick for the current choice. The whole row is one target
+6. The first row inside every branch stands for the whole of it: All in Cookware, with the same number
+7. A row that cannot be used: grey name, no number, reason below it in normal colour: Restricted. Ask an admin to add it
+8. 20 px of indent per level. No lines and no folder icons
 
 ## Flow
 
 1. Press the field. Only the branches on the way to the current choice are open, everything else is folded
-2. Press an arrow: that branch opens or closes. Nothing is chosen
-3. Press a name: that is the answer, at any level. The panel closes, and the line under the field says how much it covers
-4. Or search: type shoes, and Shoes shows three times, under Women, Men and Children
-5. Escape or a press outside: closed, nothing changed
+2. Press a branch, on the arrow or the name: it opens or closes. Nothing is chosen
+3. Press a row without an arrow: that is the answer. The panel closes, and the line under the field says how much it covers
+4. To take a whole branch, open it and press its first row, All in Clothing. The field then shows only Clothing
+5. Or search: type shoes, and Shoes shows three times, under Women, Men and Children
+6. Escape or a press outside: closed, nothing changed
 
 ## Behaviour
 
-- Decide on one rule per field and keep it. Any level: the name chooses, the arrow opens. Only ends: the whole row of a branch opens it, only the last level has a choice, and the empty field says Choose a product type
+- A branch only ever opens or closes. Do not let its name choose it: in our test that picked all of Cookware when only a look inside was wanted
+- If only the last level may be chosen, leave out the All in rows. Nothing else changes, and the empty field says Choose a product type
+- A double press on a branch opens it. It does not open and close it again
 - Opening a branch near the bottom scrolls its children into view, but never the branch itself out at the top
 - Branches people opened stay open while the panel is open. The next time it starts again from the current choice
 - Children in the order of the business (by sales, by account number), not by alphabet
-- Search: every word must occur in the path, and at least one in the name itself. Parents of a match are shown in grey and opened, and can still be chosen. A matching branch stays folded and can be opened
+- Search: every word must occur in the path, and at least one in the name itself. Parents of a match are shown in grey and opened. When the only match is a branch, it opens too, so its All in row is one press away. The All in rows are not counted as matches
 - Clearing the search folds everything back as it was before
 - Never list a match without its parents: Shoes exists three times here
 - Load up to a few hundred entries at once. Above that, load a branch when it is opened, with grey rows and Try again as in column by column
 
 ## States
 
-- Partial: opened on the way to the current choice
+- Partial: opened on the way to the current choice. A chosen branch is open, with the tick on its All in row
 - Collapsed: nothing chosen yet, only the top level
 - Searching: parents grey, matches marked, 3 found at the end of the search line
 - No match: No category matches “qqq”. Check the spelling, or clear the search and look by department
-- Ends only: pressing a branch opens it, and the tick only ever stands at the last level
+- Ends only: the same tree without the All in rows
+- Unavailable: the reason in the row. Pressing it leaves the panel open and says why
 - Error on save: red border and what to choose under the field
 
 ## Keyboard
@@ -57,27 +63,28 @@ Rebuild it with the product's own components.
 - Down and Up: next and previous visible row. After a search they go from match to match and pass the grey parents
 - Right: open the branch, then go to its first child
 - Left: close the branch, then go to the parent. After a search this is the way to a grey parent
-- Enter or Space: choose, or open where only ends count
+- Enter or Space: open or close a branch, choose anything else
 - Home and End: first and last visible row, or first and last match. *: open all branches of this level
-- Any letter: goes to the search. Down goes from the search to the first match. Enter takes it when there is only one, and otherwise goes to the first match so that you can pick
+- Any letter: goes to the search. Down goes from the search to the first match. Enter takes it when there is only one. If that one is a branch, Enter goes to its All in row and a second Enter takes it. With several, Enter goes to the first match so that you can pick
 - Escape: first clears the search, then closes without a change
 - Tab: closes and goes to the next field
 
 ## On a phone
 
-The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 px high, the arrow has a target of 40 by 44 px, and the indent is 18 px, so that four levels fit beside a count. Long names wrap. The keyboard only comes up when the search is pressed.
+The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 px high and pressed anywhere, and the indent is 18 px, so that four levels fit beside a count. Long names wrap. The keyboard only comes up when the search is pressed.
 
 ## Accessibility
 
 - role=tree with treeitems, aria-level, aria-expanded and aria-selected. One item can be reached with Tab
 - Item names carry the number: Cookware, 62 products
-- The arrow is only for the pointer; the keyboard uses Left and Right on the row itself
+- The arrow is only a sign. Branches carry aria-expanded and never aria-selected, because they cannot be the choice
 - The number of matches and the reach of the choice are announced: Home and kitchen, Cookware. 62 products, everything in cookware
 
 ## Wording
 
 - Say what a level covers: 250 products, everything in home and kitchen
-- Before the first choice: Any level can be chosen
+- Before the first choice: A whole department, a category or a product type
+- All in Women, not All women: it stays right for every name
 - The number beside a row is always the same thing (products). Say which in the line under the field
 
 ## The same job elsewhere
@@ -96,9 +103,8 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 
 ## Tested by agents, not by people
 
-- Feel: Quick once you know that the arrow opens and the name chooses. Until then the first press can pick far too much.
-- Reached 9 of 9 goals, 3.9 presses on average, ease 5.4 of 7
-- Easy: Searching shoes showed all three with their parents, so they could not be mixed up; The line under the field said how much was chosen: 62 products, everything in cookware; Another branch on a phone took four presses, two fewer than the columns
-- Hard: Pressing the name of a branch to look inside chooses the whole branch and closes the list; A few open branches fill the panel and the rest is out of sight
-- Still open: Where any level counts, the first press on a branch name is easily wrong. If only the last level is an answer, use the ends only rule: there a press on the name opens it
-- Verdict: ship-with-caveats
+- Feel: Press anything, nothing goes wrong: names open, and the first row inside takes the lot. It gets long after two or three branches.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.5 of 7
+- Easy: A press on a branch name now shows what is in it and leaves the choice alone; Taking a whole branch is a plain row, All in Clothing 434, three presses from the closed field; Searching shoes showed all three with their parents, so they could not be mixed up
+- Hard: With two branches open the other departments are out of sight; The same number stands twice, on Cookware and on All in Cookware; A whole branch costs one press more than it would if the name chose it
+- Verdict: ship

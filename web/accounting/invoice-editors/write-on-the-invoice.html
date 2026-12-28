@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYSIWYG invoice editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  body { background: var(--bg); } main { padding: var(--sp-4) var(--sp-4) var(--sp-12); }
+  .tip { max-width: 794px; margin: 0 auto var(--sp-4); min-height: 20px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ui-paper { padding: 0; } .doc { padding: 48px 56px 56px; font-size: var(--fs-14); }
+  /* everything that can be changed is set like the printed page, on a pale tint that goes away in the preview */
+  .ed { margin: -2px -6px; padding: 2px 6px; border: 0; border-radius: 4px; background: color-mix(in oklab, var(--accent) 6%, var(--surface)); color: inherit; font: inherit; text-align: inherit; letter-spacing: inherit; line-height: 20px; font-variant-numeric: inherit; cursor: text; min-width: 0; }
+  button.ed { cursor: pointer; } .ed:hover { box-shadow: 0 0 0 1px var(--line-field); } .ed:focus, .ed[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: 0; background: var(--surface); box-shadow: none; }
+  input.ed, textarea.ed { width: calc(100% + 12px); display: block; resize: none; field-sizing: content; } .ed::placeholder { color: var(--text-muted); opacity: 1; } .ed.n { text-align: right; } .is-blank .ed:placeholder-shown { background: none; } .is-blank input.ed[data-f=name] { background: color-mix(in oklab, var(--accent) 6%, var(--surface)); }
+  .ed[aria-invalid="true"] { box-shadow: 0 0 0 1px var(--bad); } .ghost { color: var(--text-muted); }
+  .doc__who .ed { display: block; } .doc__facts { gap: 6px var(--sp-4); } .doc__facts .ed { width: auto; margin-left: auto; } .doc__facts input.ed { width: 132px; field-sizing: fixed; }
+  .doc th.n, .doc td.n { width: 88px; } .doc :is(th, td).q { width: 58px; } .doc :is(th, td).g { width: 74px; } .doc td { padding: 9px 0; position: relative; } .doc .note { font-size: var(--fs-13); color: var(--text-muted); margin-top: 0; }
+  select.ed { appearance: none; text-align-last: right; cursor: pointer; width: calc(100% + 12px); display: block; }
+  .kill { position: absolute; left: calc(100% + 10px); top: 5px; } tr:not(:hover, :focus-within) .kill { clip-path: inset(50%); } .kill .ui-btn { background: var(--surface); }
+  .add { margin: 10px 0 0 -8px; } .totals-more { width: min(100%, 300px); margin: 8px 0 0 auto; display: grid; justify-items: start; } .totals-more .ui-btn { margin-left: -8px; }
+  .ui-totals .ed { width: auto; } .bad { color: var(--bad); font-size: var(--fs-13); } .is-off :is(.ghost, .add, .totals-more, .kill, .is-blank) { display: none; } .is-off .ed { pointer-events: none; background: none; }
+  .rowb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: calc(100% + 12px); padding: 8px 6px; margin: 0 -6px; border-radius: 4px; } .rowb small { color: var(--text-muted); font-size: var(--fs-13); } .phone-lines { border-top: 1px solid var(--text); } .phone-lines > div { border-bottom: 1px solid var(--line); }
+  .strip { max-width: 794px; margin: 0 auto var(--sp-4); }
+  #pop { width: 320px; } #pop .ui-stack { gap: var(--sp-3); } .days { display: flex; flex-wrap: wrap; gap: 6px; } .pick-list { max-height: 280px; overflow-y: auto; margin: 0 -8px -4px; }
+  .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 860px) { .doc { padding: 32px 24px; } .kill { position: static; } }
+  @media (max-width: 640px) { main { padding: var(--sp-3) 0 0; background: var(--surface); } .ui-paper { box-shadow: none; border-radius: 0; } .doc { padding: 8px 16px 32px; } .ed, .ed.ed { min-height: 44px; } input.ed, textarea.ed { font-size: 16px; } textarea.ed { padding-block: 12px; } .tip { padding: 0 var(--sp-4); } .strip { margin-inline: var(--sp-4); } .bar { display: flex; padding-inline: var(--sp-4); } .top .d-only { display: none; } .doc__facts { align-items: center; gap: 0 var(--sp-4); } .doc__facts .ed, .doc__facts input.ed { margin-left: -6px; text-align: left; } .doc .ui-totals { align-items: center; } #pop { width: calc(100vw - 32px); } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to invoices"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">New invoice</h1><span class="ui-status" id="stat">Draft</span>
+  <div class="top__end" id="tools"><span class="top__say" id="say" role="status">Saved</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon d-only" type="button" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button><button class="ui-btn" type="button" id="plain" aria-pressed="false">Preview</button><button class="ui-btn ui-btn--primary d-only" type="button" data-send>Review and send</button></div></header>
+<main><div id="top-note"></div><article class="ui-paper" id="page"><div class="doc" id="doc"></div></article></main>
+<div class="ui-savebar bar" id="bar"><p style="flex:1">Due <b class="ui-num" id="bar-sum"></b></p><button class="ui-btn ui-btn--primary" type="button" data-send>Review and send</button></div>
+<div class="ui-popover" id="pop" popover role="dialog"></div>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- product search for every box marked data-item: on(input, product or null, text) ---- */
+  const same = (t) => LIST.find((x) => [x.code, x.name].some((v) => v.toLowerCase() === t.trim().toLowerCase()));
+  const picks = (() => {
+    const box = Object.assign(document.createElement('div'), { id: 'picks', className: 'ui-listbox' }); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Products and services'); box.setAttribute('popover', 'manual'); document.body.append(box);
+    let input = null, on = null, at = -1;
+    const isOpen = () => box.matches(':popover-open'), opts = () => $$('[role=option]', box);
+    const mark = (i) => { opts().forEach((o, n) => { o.classList.toggle('is-active', n === i); if (n === i) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); } }); at = i; };
+    const close = () => { if (isOpen()) box.hidePopover(); if (input) { input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); } };
+    function open(el) {
+      input = el; const q = el.value.trim(), hits = q ? LIST.filter((x) => ui.matches(`${x.code} ${x.name} ${x.words}`, q)) : LIST.slice(0, 6);
+      box.innerHTML = (q ? '' : '<div class="ui-listbox__label">Used most</div>') + hits.slice(0, 7).map((x, i) => `<div class="ui-option" role="option" id="pk${i}" data-code="${x.code}"><span class="ui-two"><span>${ui.mark(x.name, q)}</span><small>${esc(x.note)}</small></span><span class="ui-option__end ui-num">${cash(x.price * 100)}</span></div>`).join('')
+        + (q && !same(q) ? `<div class="ui-option" role="option" id="pkx">${ui.icon('plus')}<span class="ui-two"><span>Use “${esc(q)}”</span><small>One-off line, you set the price</small></span></div>` : '');
+      ui.show(box, el, { manual: true }); ui.place(box, el); el.setAttribute('aria-expanded', true); mark(q ? 0 : -1);
+    }
+    const choose = (o) => { const el = input, x = o.dataset.code ? product(o.dataset.code) : null; close(); el.uiPicked = true; on(el, x, x ? x.name : el.value.trim()); };
+    box.addEventListener('pointerdown', (e) => e.preventDefault());
+    box.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o); });
+    document.addEventListener('input', (e) => { if (e.target.matches('[data-item]')) { e.target.uiPicked = false; open(e.target); } });
+    document.addEventListener('click', (e) => { if (e.target.matches('[data-item]') && !e.target.value.trim() && !isOpen()) open(e.target); });
+    document.addEventListener('focusout', (e) => { if (e.target === input) close(); });
+    return { attach(fn) { on = fn; }, close, open, isOpen,
+      key(e) { /* true when the key was used here */
+        if (!e.target.matches('[data-item]')) return false;
+        if (!isOpen()) { if (e.key === 'ArrowDown' && !e.altKey && !e.target.value.trim()) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
+        const n = opts().length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
+        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
+        return false;
+      } };
+  })();
+  const ITEM = 'data-item role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="picks" autocomplete="off" spellcheck="false"';
+  /* A name that was typed and not chosen: the product if it is the same word, otherwise a one-off line. */
+  const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== product(l.code)?.name) l.code = ''; } };
+  const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? cash(Math.round(n * 100)) : String(n); };
+  const customerOptions = (sel) => CUSTOMERS.map((c) => `<div class="ui-option" role="option" aria-selected="${c.id === sel}" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.mail || 'No email address')}</small></span></div>`).join('');
+  /* ---- the last look before it goes. The email is held for ten seconds, so Undo really stops it. ---- */
+  function sender({ inv, sent, undone }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="send-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><form class="ui-stack" id="send-f" novalidate><p class="ui-muted" id="send-sum" style="margin:0"></p>
+        <div class="ui-field"><label class="ui-label" for="send-to">To</label><input class="ui-input" id="send-to" type="email" autocomplete="off" aria-describedby="send-h"><p class="ui-help" id="send-h"></p><p class="ui-error" id="send-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field"><label class="ui-label" for="send-m">Message</label><textarea class="ui-textarea" id="send-m" rows="5"></textarea></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Attach the invoice as a PDF</span></label></form></div>
+      <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="send-pdf">Download PDF instead</button><button class="ui-btn ui-btn--primary" type="submit" form="send-f" id="send-go"><span>Send invoice</span></button></div></dialog>`);
+    const say = (t) => { by('send-e').hidden = !t; $('span', by('send-e')).textContent = t; t ? by('send-to').setAttribute('aria-invalid', true) : by('send-to').removeAttribute('aria-invalid'); };
+    const done = (how, to) => { ui.close('send'); hush(); sent(how, to); if (how === 'mail') ui.toast(`${inv().no} is on its way to ${to}`, { ms: 10000, action: 'Undo', onAction: undone }); else ui.toast('PDF saved. The invoice is marked as sent.', { action: 'Undo', onAction: undone }); };
+    by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
+    by('send-pdf').onclick = () => done('pdf');
+    return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
+  }
+  /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
+  function lineSheet({ changed, remove, closed }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="s-name">Product or service</label><input class="ui-input" id="s-name" data-f="name" ${ITEM} placeholder="Search or type"></div>
+        <div class="ui-field"><label class="ui-label" for="s-note">Detail <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="s-note" data-f="note" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-qty">Quantity</label><input class="ui-input ui-input--num" id="s-qty" data-f="qty" inputmode="decimal" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-price">Price before GST</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="s-price" data-f="price" inputmode="decimal" autocomplete="off"></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-disc">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="s-disc" data-f="disc" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">%</span></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-tax">GST</label><span class="ui-select"><select id="s-tax" data-f="tax"><option value="gst">10%</option><option value="free">No GST</option></select></span></div>
+      </div><p class="err" id="s-err" hidden></p><div class="ui-spread"><span class="ui-muted">Line total before GST</span><b class="ui-num" id="s-sum"></b></div></div>
+      <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="s-del">Remove line</button><button class="ui-btn ui-btn--primary" type="button" id="s-done">Done</button></div></dialog>`);
+    const d = by('sheet'); let l = null;
+    const paint = () => { const a = amount(l), f = l.seen && fault(l), p = by('s-err'); by('s-sum').textContent = a === null ? '–' : cash(a); p.hidden = !f; if (f) p.innerHTML = errHtml(f.say);
+      $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
+    const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
+    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
+    d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
+    by('s-done').onclick = () => { if (ok()) d.close(); };
+    by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
+    d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+      picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
+  }
+  /* ---- this option: the page that will be sent is the form ---- */
+  CUSTOMERS.splice(CUSTOMERS.findIndex((c) => c.id === 'koru'), 1); // this option bills in one currency
+  const doc = by('doc'), pop = by('pop'), small = matchMedia('(max-width: 640px)');
+  let inv, sent = false, plain = false, past = [], ahead = [], saveT;
+  const snap = () => JSON.stringify(inv); let last = '';
+  /* one step in the history for each finished change */
+  function commit() { const now = snap(); if (now === last) return; past.push(last); ahead = []; last = now; tools(); by('say').textContent = 'Saving'; clearTimeout(saveT); saveT = setTimeout(() => { by('say').textContent = 'Saved'; }, 700); }
+  const tools = () => { by('undo').disabled = sent || !past.length; by('redo').disabled = sent || !ahead.length; };
+  const step = (from, to, word) => { if (!from.length || sent) return; to.push(last); last = from.pop(); inv = JSON.parse(last); draw(); tools(); ui.say(word); };
+  by('undo').onclick = () => step(past, ahead, 'Undone'); by('redo').onclick = () => step(ahead, past, 'Done again');
+  document.addEventListener('keydown', (e) => { if ($('dialog[open]')) return; const t = e.target, typing = t.matches('input, textarea') && t.dataset.was !== undefined && t.value !== t.dataset.was;
+    if (!typing && ui.isKey(e, 'mod+z')) { e.preventDefault(); step(past, ahead, 'Undone'); } else if (!typing && ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); step(ahead, past, 'Done again'); } else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); go(); } });
+
+  const ln = (el) => { const r = el.closest('[data-id]'); return r && inv.lines.find((l) => l.id === +r.dataset.id); };
+  const btn = (k, text, ghost) => `<button class="ed${ghost ? ' ghost' : ''}" type="button" data-pop="${k}" aria-haspopup="dialog" aria-expanded="false">${text}</button>`;
+  const NAMES = { cust: 'Customer', date: 'Invoice date', due: 'Due date', tax: 'GST', paid: 'Deposit', us: 'Your details' };
+  const row = (l, i) => { const f = l.seen && fault(l), bad = (k) => (f && f.field === k ? ' aria-invalid="true"' : ''), a = amount(l);
+    return `<tr data-id="${l.id}" class="${blank(l) ? 'is-blank' : ''}"><td><input class="ed" data-f="name" data-k="n${l.id}" ${ITEM} aria-label="Product or service, line ${i + 1}" placeholder="Add a product or service" value="${esc(l.name)}"${bad('name')}>${blank(l) ? '' : `<input class="ed note${l.note ? '' : ' ghost'}" data-f="note" data-k="d${l.id}" autocomplete="off" aria-label="Detail, line ${i + 1}" placeholder="Add a detail" value="${esc(l.note)}">`}<span class="bad" ${f ? '' : 'hidden'}>${f ? esc(f.say) : ''}</span></td>
+      <td class="n q"><input class="ed n" data-f="qty" data-k="q${l.id}" inputmode="decimal" autocomplete="off" aria-label="Quantity, line ${i + 1}" value="${esc(l.qty)}"${bad('qty')}></td><td class="n"><input class="ed n" data-f="price" data-k="p${l.id}" inputmode="decimal" autocomplete="off" aria-label="Price, line ${i + 1}" value="${esc(l.price)}"${bad('price')}></td>
+      <td class="n g">${blank(l) ? '' : `<select class="ed n" data-f="tax" data-k="t${l.id}" aria-label="GST, line ${i + 1}"><option value="gst"${l.tax === 'gst' ? ' selected' : ''}>10%</option><option value="free"${l.tax === 'free' ? ' selected' : ''}>None</option></select>`}</td>
+      <td class="n"><span data-sum>${a === null ? '' : cash(a)}</span>${blank(l) ? '' : `<span class="kill"><button class="ui-btn ui-btn--sm ui-btn--icon" type="button" data-kill aria-label="Remove ${esc(l.name || `line ${i + 1}`)}"><i data-ui-icon="x sm"></i></button></span>`}</td></tr>`; };
+  const totals = () => totalsHtml(inv).replace(/<dt data-part="(tax|paid)">([^<]*)<\/dt>/g, (_, k, t) => `<dt>${btn(k, t)}</dt>`);
+  function draw(focus) {
+    const c = customer(inv.cust); if (!small.matches && !sent && !plain && (!inv.lines.length || !blank(inv.lines.at(-1)))) inv.lines.push(fresh()); if (small.matches || sent) inv.lines = inv.lines.filter((l) => !blank(l));
+    doc.innerHTML = `<div class="doc__top">${btn('us', `<span class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</span>`)}<h2 class="doc__title">Tax invoice</h2></div>
+      <div class="doc__who"><div><h3>To</h3>${btn('cust', c ? `<span class="ui-strong">${esc(c.name)}</span><br>${esc(c.who)}${c.addr.map((a) => `<br>${esc(a)}`).join('')}` : 'Choose a customer', !c)}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd><input class="ed n" data-f="no" data-k="no" autocomplete="off" aria-label="Invoice number" value="${esc(inv.no)}"${USED[inv.no] || !inv.no ? ' aria-invalid="true"' : ''}></dd><dt>Date</dt><dd>${btn('date', day(inv.date))}</dd><dt>Due</dt><dd>${btn('due', day(inv.due))}</dd><dt class="${inv.ref ? '' : 'ghost'}">Your reference</dt><dd class="${inv.ref ? '' : 'ghost'}"><input class="ed n" data-f="ref" data-k="ref" autocomplete="off" aria-label="Customer's reference" placeholder="Add" value="${esc(inv.ref)}"></dd></dl></div>
+      ${USED[inv.no] ? `<p class="bad" role="alert" style="margin:-12px 0 16px;text-align:right">${esc(inv.no)} is already used for ${USED[inv.no]}. The next free one is INV-2046.</p>` : ''}
+      ${small.matches ? `<div class="phone-lines">${inv.lines.map((l) => { const f = l.seen && fault(l), a = amount(l); return `<div><button class="ed rowb" type="button" data-id="${l.id}" data-line><span>${esc(l.name)}</span><span class="ui-num">${a === null ? '–' : cash(a)}</span><small class="${f ? 'bad' : ''}">${f ? esc(f.say) : esc([l.note, `${l.qty} × ${l.price}`, l.tax === 'free' ? 'no GST' : ''].filter(Boolean).join(', '))}</small></button></div>`; }).join('')}</div>`
+      : `<table><thead><tr><th>Description</th><th class="n q">Qty</th><th class="n">Price</th><th class="n g">GST</th><th class="n">Amount</th></tr></thead><tbody>${inv.lines.map(row).join('')}</tbody></table>`}
+      ${small.matches ? '<button class="ui-btn ui-btn--ghost add" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button>' : ''}
+      <dl class="ui-totals">${totals()}</dl>${inv.paid.length ? '' : `<div class="totals-more"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-pop="paid" aria-haspopup="dialog" aria-expanded="false"><i data-ui-icon="plus sm"></i>Take off a deposit</button></div>`}
+      <div class="doc__foot"><textarea class="ed${inv.note ? '' : ' ghost'}" data-f="note-all" data-k="note" rows="1" aria-label="Note on the invoice" placeholder="Add a note for your customer">${esc(inv.note)}</textarea><div class="is-two t-small"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+    by('page').classList.toggle('is-off', sent || plain); by('page').inert = sent || plain; by('bar-sum').textContent = cash(sums(inv).due);
+    if (focus) { const x = $(`[data-k="${focus}"]`, doc); x?.focus(); x?.select?.(); }
+  }
+  const money2 = () => { $('.ui-totals', doc).innerHTML = totals(); by('bar-sum').textContent = cash(sums(inv).due); };
+  doc.addEventListener('focusin', (e) => { const t = e.target; if (t.matches('[data-f]')) { t.dataset.was = t.value; if (t.matches('input')) t.select(); } });
+  doc.addEventListener('input', (e) => { const t = e.target, f = t.dataset.f, l = ln(t); if (!f) return; if (l) { l[f] = t.value; const a = amount(l); $('[data-sum]', t.closest('tr')).textContent = a === null ? '' : cash(a); money2(); } else if (f === 'note-all') inv.note = t.value; else inv[f] = f === 'no' ? t.value.trim().toUpperCase() : t.value; });
+  /* leaving a part finishes it. The page is redrawn only when its shape has to change, and the focus goes where it was going. */
+  doc.addEventListener('focusout', (e) => { const t = e.target, f = t.dataset.f, l = ln(t); if (!f || t.dataset.was === undefined) return; const changed = t.value !== t.dataset.was; if (f === 'name' && !t.uiPicked && changed) typedName(l, t.value); if (['qty', 'price'].includes(f)) { tidy(l, f); t.value = l[f]; } t.uiPicked = false;
+    const to = e.relatedTarget, k = to?.closest?.('#doc') ? to.dataset.k : null, leaves = l && (!to || ln(to) !== l); if (leaves && !blank(l) && (changed || l.touched)) l.seen = true; if (l && changed) l.touched = true;
+    if (changed || (leaves && l.touched)) { commit(); if (!to || k) setTimeout(() => { if (!document.activeElement.closest?.('#doc') || k) draw(k); }, to ? 0 : 160); } });
+  doc.addEventListener('change', (e) => { if (e.target.dataset.f === 'tax') { ln(e.target).tax = e.target.value; e.target.dataset.was = e.target.value; money2(); commit(); } });
+  doc.addEventListener('keydown', (e) => { if (picks.key(e)) return; const t = e.target, f = t.dataset.f, l = ln(t); if (e.key === 'Escape' && t.dataset.was !== undefined && t.value !== t.dataset.was) { t.value = t.dataset.was; t.dispatchEvent(new Event('input', { bubbles: true })); t.select?.(); } else if (e.key === 'Enter' && l && t.matches('input')) { e.preventDefault(); const i = inv.lines.indexOf(l); if (f === 'name' && l.name) $(`[data-k="q${l.id}"]`)?.focus(); else if (inv.lines[i + 1]) $(`[data-k="n${inv.lines[i + 1].id}"]`)?.focus(); else t.blur(); } else if (e.key === 'Enter' && t.matches('input')) t.blur(); });
+  picks.attach((el, x, text) => { if (el.closest('#sheet')) return sheet.picked(x, text); const l = ln(el); if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } l.touched = true; delete el.dataset.was; commit(); draw((x ? 'q' : 'p') + l.id); });
+  function kill(l) { const i = inv.lines.indexOf(l); inv.lines.splice(i, 1); commit(); draw(); ui.toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction: () => step(past, ahead, 'Undone') }); }
+  const sheet = lineSheet({ changed() { }, remove(l) { kill(l); }, closed(l) { if (blank(l)) inv.lines = inv.lines.filter((x) => x !== l); commit(); draw(); } });
+
+  /* ---- what cannot be typed in place opens beside it ---- */
+  const DAYS = [[0, 'On receipt'], [7, '7 days'], [14, '14 days'], [30, '30 days'], [45, '45 days']];
+  const POP = {
+    us: () => '<div class="ui-stack"><p style="margin:0">Your name, logo, ABN and bank details are the same on every invoice. Change them in Settings.</p><button class="ui-btn" type="button" data-ui-close>Open settings</button></div>',
+    cust: () => `<div class="ui-stack"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="pop-q" type="search" role="combobox" aria-expanded="true" aria-controls="pop-l" aria-label="Find a customer" placeholder="Find a customer" autocomplete="off"></div><div class="pick-list" id="pop-l" role="listbox" aria-label="Customers"></div></div>`,
+    date: () => `<div class="ui-cal" data-ui-calendar data-value="${inv.date}"></div>`,
+    due: () => `<div class="ui-stack"><div class="days">${DAYS.map(([n, t]) => `<button class="ui-btn ui-btn--sm" type="button" data-days="${n}" aria-pressed="${between(inv.date, inv.due) === n}">${t}</button>`).join('')}</div><div class="ui-cal" data-ui-calendar data-value="${inv.due}" data-min="${inv.date}"></div></div>`,
+    tax: () => { const r = inv.lines.filter((l) => !blank(l)), all = r.every((l) => l.tax === 'gst'), none = r.every((l) => l.tax === 'free'); return `<fieldset class="ui-choices"><legend>GST on this invoice</legend>${[['gst', '10% on every line', all], ['free', 'No GST on any line', none], ['mix', 'As set on each line', !all && !none]].map(([v, t, on]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="tax" value="${v}"${on ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${v === 'mix' ? '<span class="ui-small ui-muted">Change it in the GST column</span>' : ''}</span></label>`).join('')}</fieldset>`; },
+    paid: () => `<form class="ui-stack" id="pop-f"><div class="ui-field"><label class="ui-label" for="pop-a">Deposit already paid</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pop-a" inputmode="decimal" autocomplete="off" value="${inv.paid.length ? cash(inv.paid[0].cents) : ''}"></div><p class="ui-error" id="pop-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Take it off</button>${inv.paid.length ? '<button class="ui-btn ui-btn--danger-quiet" type="button" id="pop-x">Remove deposit</button>' : ''}</div></form>` };
+  let opener = '';
+  const shut = (k) => { ui.hide(pop); commit(); draw(); (k ? $(`[data-k="${k}"]`, doc) : $(`[data-pop="${opener}"]`, doc))?.focus(); };
+  function openPop(k, at) {
+    opener = k; pop.setAttribute('aria-label', NAMES[k]); pop.innerHTML = POP[k](); ui.enhance(pop); at.setAttribute('aria-expanded', true); ui.show(pop, at, { align: small.matches || k === 'cust' || k === 'us' ? 'start' : 'end' });
+    if (k === 'cust') { const q = by('pop-q'), l = by('pop-l'), hits = () => { l.innerHTML = CUSTOMERS.filter((c) => ui.matches(`${c.name} ${c.who} ${c.mail}`, q.value)).map((c) => `<div class="ui-option" role="option" data-value="${c.id}" aria-selected="${c.id === inv.cust}"><span class="ui-two"><span>${ui.mark(c.name, q.value)}</span><small>${esc(c.mail || 'No email address')}</small></span></div>`).join('') + (q.value.trim() && !CUSTOMERS.some((c) => c.name.toLowerCase() === q.value.trim().toLowerCase()) ? `<div class="ui-option" role="option" data-new>${ui.icon('plus')}<span>Add “${esc(q.value.trim())}” as a customer</span></div>` : ''); };
+      hits(); const nav = ui.listbox(q, l, { pick(o) { if ('new' in o.dataset) { const name = q.value.trim(); CUSTOMERS.push({ id: name, name, who: 'Accounts payable', mail: '', addr: [], days: 14, owes: 0 }); inv.cust = name; } else inv.cust = o.dataset.value; inv.due = plus(inv.date, customer(inv.cust).days); shut(inv.lines.length > 1 ? '' : `n${inv.lines[0]?.id}`); } }); q.oninput = () => { hits(); nav.refresh(); }; q.focus(); }
+    else ($('[aria-pressed="true"], input:checked', pop) ?? $('input', pop) ?? $('.ui-cal__day[tabindex="0"]', pop) ?? $('button', pop))?.focus();
+  }
+  pop.addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('[data-pop]', doc).forEach((b) => b.setAttribute('aria-expanded', false)); });
+  pop.addEventListener('ui:change', (e) => { const v = e.detail.from; if (!e.detail.done || !v) return; if (opener === 'date') { const n = between(inv.date, inv.due); inv.date = v; inv.due = plus(v, n); } else inv.due = v; shut(); });
+  pop.addEventListener('change', (e) => { if (e.target.name === 'tax' && e.target.value !== 'mix') { inv.lines.forEach((l) => { l.tax = e.target.value; }); shut(); } });
+  pop.addEventListener('submit', (e) => { e.preventDefault(); const n = Math.round(num(by('pop-a').value) * 100), max = sums({ ...inv, paid: [] }).total, t = isNaN(n) || n <= 0 ? 'Type an amount, such as 500.00.' : n > max ? `That is more than the total of ${cash(max)}.` : ''; by('pop-e').hidden = !t; $('span', by('pop-e')).textContent = t; if (t) return by('pop-a').focus(); inv.paid = [{ text: inv.paid[0]?.text ?? 'Deposit', cents: n }]; shut(); });
+  pop.addEventListener('click', (e) => { const d = e.target.closest('[data-days]'); if (d) { inv.due = plus(inv.date, +d.dataset.days); shut(); } if (e.target.id === 'pop-x') { inv.paid = []; shut(); } });
+  doc.addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (b) return openPop(b.dataset.pop, b); if (e.target.closest('[data-kill]')) return kill(ln(e.target)); const r = e.target.closest('[data-line]'); if (r) { const l = ln(r); return sheet.open(l, 'Change line', 'qty'); } if (e.target.closest('#add')) { const l = fresh(); inv.lines.push(l); sheet.open(l, 'New line'); } });
+
+  /* ---- preview, send, correct ---- */
+  by('plain').onclick = () => { plain = !plain; by('plain').setAttribute('aria-pressed', plain); by('plain').textContent = plain ? 'Go on editing' : 'Preview'; inv.lines = inv.lines.filter((l) => !blank(l)); draw(); note(); };
+  function note() { const c = customer(inv.cust); by('top-note').innerHTML = sent ? `<div class="ui-alert strip"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${c?.mail ? `Sent to ${esc(c.mail)}` : 'Marked as sent'} at 2:41 pm</p><p>It can no longer be changed. Correct a copy instead: sending it cancels this one with a credit note.</p></div><button class="ui-btn ui-btn--sm" type="button" id="copy">Correct a copy</button></div>` : `<p class="tip">${plain ? 'This is what your customer gets.' : inv.replaces ? `Replaces ${esc(inv.replaces)}. Press anything on the page to change it.` : 'Press anything on the page to change it.'}</p>`;
+    if (sent) by('copy').onclick = () => { inv = { ...structuredClone(inv), no: 'INV-2047', replaces: inv.no }; begin(false); ui.toast(`Draft ${inv.no} replaces ${inv.replaces}`); }; }
+  function check() { const c = $('[data-pop="cust"]', doc); if (!inv.cust) { ui.toast('Choose who this invoice is for', { kind: 'warn' }); openPop('cust', c); return false; } if (!inv.no || USED[inv.no]) { draw('no'); return false; } const r = inv.lines.filter((l) => !blank(l)); r.forEach((l) => { l.seen = true; }); const bad = r.find(fault); if (!r.length || bad) { draw(bad ? { name: 'n', qty: 'q', price: 'p', disc: 'p' }[fault(bad).field] + bad.id : `n${inv.lines.at(-1)?.id}`); ui.toast(bad ? 'One line needs fixing first' : 'Add at least one line first', { kind: 'warn' }); return false; } return true; }
+  const openSend = sender({ inv: () => inv, sent() { begin(true); }, undone() { begin(false); } });
+  const go = () => { if (sent) { inv = blankInvoice(); inv.no = 'INV-2047'; return begin(false); } if (plain) by('plain').click(); if (check()) openSend(); };
+  $$('[data-send]').forEach((b) => { b.onclick = go; });
+  function begin(isSent) { sent = isSent; plain = false; by('plain').hidden = sent; by('plain').textContent = 'Preview'; by('plain').setAttribute('aria-pressed', false); by('undo').hidden = by('redo').hidden = sent; by('say').textContent = sent ? '' : 'Saved'; by('h1').textContent = sent ? inv.no : 'New invoice'; by('stat').textContent = sent ? 'Sent' : 'Draft'; by('stat').className = `ui-status${sent ? ' ui-status--part' : ''}`; $$('[data-send]').forEach((b) => { b.textContent = sent ? 'New invoice' : 'Review and send'; }); past = []; ahead = []; draw(); last = snap(); tools(); note(); scrollTo(0, 0); }
+  small.addEventListener('change', () => draw());
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; inv = s === 'empty' ? blankInvoice() : seed(); begin(s === 'sent');
+    if (s === 'preview') { by('plain').click(); }
+    if (s === 'adding') { if (small.matches) { by('add').click(); const x = by('s-name'); x.value = 'dock'; x.dispatchEvent(new Event('input', { bubbles: true })); } else { const x = $(`[data-k="n${inv.lines.at(-1).id}"]`, doc); x.focus(); x.value = 'dock'; x.dispatchEvent(new Event('input', { bubbles: true })); } }
+    if (s === 'tax') { const b = $('[data-pop="tax"]', doc); b.scrollIntoView({ block: 'center' }); openPop('tax', b); } });
+}
+</script>
+</body>
+</html>

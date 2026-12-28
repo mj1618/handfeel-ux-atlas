@@ -122,7 +122,7 @@
   "Two rows of tabs, where the chosen one no longer touches its panel",
   "Losing typed text or the scroll position when somebody looks into another tab",
   "A lost press: leaving a field redraws the tabs or shifts the page while the pointer is down, so the press on a tab does nothing. Redraw only what changed, and show the error after the press ends",
-  "A mistake in a hidden tab that nobody is told about: the button simply does nothing",
+  "A mistake or a half-typed value in a hidden tab that nobody is told about. Mark its tab as soon as the field is left",
   "The page jumps to the top, or the row moves, on every change",
   "The chosen tab is not in the address, so a link or a reload lands on the first one",
   "A disabled tab without a reason. Leave it out, or let it open and explain",
@@ -261,7 +261,7 @@
      "The first tab is open: the part most people came for",
      "Press a name: line and panel change at once. The row and the page do not move",
      "Read, type or scroll in one tab, look into another, come back: it is as you left it",
-     "Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field"
+     "Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field. Pressing the same thing again puts the focus on that button"
     ],
     "behaviour": [
      "One line only. It never wraps to a second row, because then the chosen tab no longer touches its panel",
@@ -270,7 +270,7 @@
      "The row sticks to the top while a long panel scrolls. Changing tab while it is stuck shows the new panel from its top, or from where it was left",
      "The chosen tab is written into the address (#parts) by replacing the entry, so a link opens the same tab and Back leaves the record. If the tabs are pages with an address of their own, make them links and let Back go from tab to tab",
      "A count says how many things are inside, for every tab in the row or only where the number matters (Invoices 3). It means the same in the whole row. Counts arrive together, so names shift once at most",
-     "The red mark appears only after somebody tried to go on and could not, not while they are still filling in. It goes the moment the cause is fixed, while typing, without leaving the field",
+     "The red mark appears when somebody tried to go on and could not, or left a half-typed value behind. Not while they are typing, and not for a field they never touched. It goes the moment the cause is fixed, without leaving the field",
      "A small dot marks a tab with text that has not been sent or saved",
      "A value typed halfway is kept. After leaving the field it is marked with the reason below it (This address is not complete), and the press that left the field still counts"
     ],
@@ -409,7 +409,7 @@
      "If all fit without More, More is not there",
      "Fixed order. Fill from the first name; the part picked last from More gets the last place, however wide it is",
      "A tab that is open is never put away. When the row gets narrower the open one takes the last place",
-     "One picked part is kept at a time, for the session. The next pick from More replaces it",
+     "One picked part is kept at a time, for the session, also after a reload while another tab is open. The next pick from More replaces it",
      "A part opened by a link to it is treated like a pick, so the open tab can always be seen",
      "The label is More, always the same. It does not become the name of the hidden part",
      "A problem in a hidden part puts the mark on More as well. When the part moves into the row, the mark moves with it",
@@ -545,7 +545,7 @@
      "Default: the first section open. The demo shows the wide and the narrow form of the same record next to each other, and a slider changes the width of the first",
      "Several open",
      "All closed: five headings that sum up the record",
-     "Problem inside: triangle on the closed heading, its line says what is wrong"
+     "Problem inside: triangle on the heading and, when wide, on the tab. The line under the heading then says only what is wrong, so that it is not cut off (Billing email is not complete.)"
     ],
     "keyboard": [
      "Narrow: Tab goes from heading to heading and into open parts. Enter or Space opens and closes",
@@ -635,7 +635,7 @@
     ],
     "costs": [
      "Takes about 260 px from the content on every part",
-     "People take it for the main menu when the app already has one at the side",
+     "People may take it for the main menu when the app already has one at the side",
      "Names at the side are overlooked more easily than names on top",
      "On a phone every change of part goes through the list: two presses"
     ]
@@ -768,7 +768,7 @@
      "Another thing to look after: tabs pile up",
      "Competes with the tabs of the browser itself",
      "Closing, pinning, moving and overflow all have to be built",
-     "Nothing adds up over records: what a customer owes has to be found invoice by invoice"
+     "What belongs to one customer is spread over several records, so each record has to carry its own totals"
     ]
    },
    "seenIn": [
@@ -780,7 +780,7 @@
     "anatomy": [
      "Left: the list of records to open, with a line that says who it is for and first what matters (Overdue), or Not saved",
      "On top of the work area a bar, 44 px: pinned tabs first, then the others in the order they were opened",
-     "A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 132 px when many are open. The one in front has the colour of the page and a dark line on top",
+     "A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 176 px when many are open, so that a normal name can still be read. The one in front has the colour of the page and a dark line on top",
      "A dot in place of the close button when something in it is not saved. Pointing at it shows the close button again",
      "A pinned tab: a pin in place of the icon, as wide as its name, no close button",
      "After the last tab, always in view: 4 open with an arrow, which lists all open records by full name, and below them the recently closed",
@@ -798,11 +798,11 @@
      "After closing the one in front, the one used before it comes to the front, not the neighbour",
      "Closing never loses anything, so it never asks. Unsaved text stays with the record, and the list on the left says Not saved until it is saved. If text cannot be kept, then ask: Save, Do not save, Cancel",
      "Pinned tabs stand first, stay through Close the others, and cannot be mixed with the rest when dragging. A pinned one that was closed comes back pinned",
-     "Tabs get narrower down to 132 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view",
+     "Tabs get narrower down to 176 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view",
      "Right click on a tab: Pin, Move left, Move right, Close, Close the others, Close those to the right, Reopen",
      "A press with the middle button closes",
      "The last ten closed are kept, and the list shows five",
-     "On the next visit the same tabs are open in the same order, with a line that says so and offers to close them all.",
+     "A reload brings back the same tabs, order, pins and unsaved text. On the next visit too, with a line that says so and offers to close them all",
      "Only one message at a time: closing three in a row shows the last",
      "The record in front is in the address, so a link opens it. The other tabs belong to the person and are not in the link"
     ],
@@ -811,7 +811,7 @@
      "Not saved: dot on the tab, Not saved in the list, in the menu and beside Save",
      "Too many: the bar scrolls, 10 open shows them all",
      "Open again after a break: one line under the bar, with Close them all",
-     "None open: Nothing is open, what to press, and a button that reopens the last one"
+     "None open: Nothing is open, what to press, and a button that reopens the last one. On a phone also Choose a record, because the list is not in view"
     ],
     "keyboard": [
      "Tab: enters the bar at the tab in front, the next Tab goes to the list of all open",
@@ -906,31 +906,32 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "Claude, web test agent (not the builder)",
+  "tester": "Claude, second web test agent (not the builder, not the first tester)",
   "goals": [
-   "See what this customer bought last",
-   "Find out how much of their money is late",
-   "Half-write something, check another part, come back and find it intact",
-   "Give a colleague a link to exactly this part",
-   "Something was left unfinished in a part that is not showing: find it and finish it"
+   "Find out how much this client still owes us",
+   "See what happened last with this client, and when",
+   "Half-write something, check another part, come back and carry on where you stopped",
+   "Hard: something left behind in a part that is not showing is wrong or unfinished. Find it and put it right",
+   "Reload the page and be back in the same place"
   ],
   "options": {
    "in-one-row": {
     "feel": "Nothing to learn. One press, the content changes, the row stays still. All five names also fit a phone.",
     "easy": [
      "Every section was one press away at both widths",
-     "The alert led straight to the missing field in the other tab",
-     "Arrows, Home and End work and wrap at both ends"
+     "A half-typed address left behind put a red mark on its tab, which led straight back to it",
+     "Arrows, Home and End open tabs and run round at the ends"
     ],
     "hard": [
-     "With no mark on a tab, nothing says what is inside the ones that are closed"
+     "Without a mark, nothing says what is in the tabs that are closed",
+     "After a reload the same tab is open, but text not yet saved is gone"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1.4,
+     "presses": 1.6,
      "wrongTurns": 0,
      "firstPressRight": 10,
      "ease": 6.8,
@@ -938,7 +939,7 @@
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.4,
+       "presses": 1.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.8
@@ -946,7 +947,7 @@
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.4,
+       "presses": 1.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.8
@@ -955,15 +956,95 @@
     }
    },
    "rest-under-more": {
-    "feel": "Like a plain row until you need the eighth part. Then one more press, and that part stays in the row.",
+    "feel": "Like a plain row until you need a part that is not in it. Then one more press, and that part stays in the row.",
     "easy": [
-     "The mark on More and on the line in the menu led to the failed payment",
-     "A part picked from More stays one press away",
+     "The mark on More and on the line in the menu led to the failed payment in two presses",
+     "A part picked from More stays one press away, also after a reload",
      "At full width all eleven names stand in the row and More is gone"
     ],
     "hard": [
-     "With no mark, you must open More to learn what is there",
-     "On a phone 7 of 11 parts are under More"
+     "On a phone 7 of 11 parts are under More, also the one that said what happened last",
+     "A long name such as Subscriptions pushes two others out of the row on a phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "becomes-a-list-on-phone": {
+    "feel": "On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.",
+    "easy": [
+     "What the client owes could be read on a phone with no press at all",
+     "Two parts open together, so the half-typed text stayed in view while checking another part",
+     "The line under the heading said what was wrong: Billing email is not complete"
+    ],
+    "hard": [
+     "With several parts open the page gets long, and the next headings move far down",
+     "After a reload only the part opened last is open, not all that were"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.3,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 7
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "down-the-side": {
+    "feel": "A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.",
+    "easy": [
+     "The list itself says which part is unfinished and why",
+     "Eleven long names and three groups can be read at once",
+     "After fixing the address, Mark as complete raised the count to 7 of 11"
+    ],
+    "hard": [
+     "On a phone, looking at another part and coming back took 7 presses, the most of all options",
+     "Eleven names have to be read before the first press"
     ],
     "verdict": "ship",
     "openIssues": [],
@@ -973,54 +1054,15 @@
      "presses": 2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.2,
+     "ease": 6.3,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 2,
+       "presses": 2.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.2
-      }
-     }
-    }
-   },
-   "becomes-a-list-on-phone": {
-    "feel": "On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.",
-    "easy": [
-     "The late amount could be read on a phone with no press at all",
-     "Two parts open together, so half-typed text stayed in view",
-     "The line No billing email under the heading showed what was missing"
-    ],
-    "hard": [
-     "With several parts open the page gets long, and the next headings move far down"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 1.4,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.7,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.8
+       "ease": 6
       },
       "1280": {
        "goals": 5,
@@ -1033,31 +1075,32 @@
      }
     }
    },
-   "down-the-side": {
-    "feel": "A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.",
+   "open-documents": {
+    "feel": "Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.",
     "easy": [
-     "The list itself says which part is unfinished and why",
-     "Eleven long names and three groups can be read at once",
-     "Pressing Mark as complete too early puts the cursor in the missing field"
+     "A dot, and Not saved in the list, led straight to unfinished work",
+     "The only one where half-written text was still there after a reload, together with all open tabs",
+     "Opening, closing down to none and reopening worked with keys only"
     ],
     "hard": [
-     "On a phone, looking at another part and returning took 5 presses, against 2 to 4 in the other tabs for fixed parts",
-     "Eleven names have to be read before the first press"
+     "What happened last had to be read from the orders. No record collects everything about one customer",
+     "On a phone every change of record goes through the sheet",
+     "From about six tabs on the bar scrolls, and only the longest names are cut"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1.9,
+     "presses": 2.1,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5.7,
+     "ease": 5.8,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 2.2,
+       "presses": 2.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5.4
@@ -1068,49 +1111,7 @@
        "presses": 1.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6
-      }
-     }
-    }
-   },
-   "open-documents": {
-    "feel": "Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.",
-    "easy": [
-     "A dot, and Not saved in the list, led straight to unfinished work",
-     "Closing never asked, and Reopen brought the text back",
-     "Closing, reopening and pinning all worked with keys only"
-    ],
-    "hard": [
-     "No place adds up what a customer owes",
-     "On a phone every change of record goes through the sheet"
-    ],
-    "verdict": "ship-with-caveats",
-    "openIssues": [
-     "Reloading the demo keeps the record in front but not the other open tabs or unsaved text. Restoring is only shown as a prepared state"
-    ],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 2.2,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.8,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 5.6
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.4
+       "ease": 6.2
       }
      }
     }
@@ -1118,29 +1119,29 @@
   },
   "best": [
    {
+    "for": "Most records and pages with two to six parts",
     "option": "in-one-row",
-    "why": "Every goal took the fewest or near the fewest presses, 1 to 3, at both widths, with nothing to learn",
-    "for": "Most records and pages with two to six parts"
+    "why": "Every part took 1 press at both widths, with no wrong turn and nothing to learn"
    },
    {
+    "for": "Records that are read on phones as much as on desks",
     "option": "becomes-a-list-on-phone",
-    "why": "The only one that answered a goal with no press: the late amount stands under the closed heading. Checking another part took 2 presses, against 3 to 5",
-    "for": "Records that are read on phones"
+    "why": "On a phone the amount owed took 0 presses, and checking another part while typing took 3, against 4 to 7 in the others"
    },
    {
+    "for": "Seven or more parts, or a row next to a side panel",
     "option": "rest-under-more",
-    "why": "Eleven parts on one line at any width, for one extra press, and only for parts under More",
-    "for": "Seven or more parts, or a row next to a side panel"
+    "why": "Eleven parts on one line at any width. Only parts under More cost one extra press, and the one picked stays in the row"
    },
    {
+    "for": "Long parts that each have to be completed, on a desk",
     "option": "down-the-side",
-    "why": "The unfinished part was named, with its reason, in the list itself. Not when people switch a lot on a phone: 5 presses there and back",
-    "for": "Long parts that each have to be completed, on a desk"
+    "why": "The unfinished part was named in the list with its reason. Not for much switching on a phone: 7 presses there and back"
    },
    {
+    "for": "Working on several records at once, all day",
     "option": "open-documents",
-    "why": "Half-finished work was marked by a dot and one press away. For finding a sum over records it was the slowest",
-    "for": "Working on several records at once, all day"
+    "why": "Unfinished work had a dot, was 1 press away and survived a reload. For finding out about one customer it was the weakest"
    }
   ],
   "fixed": [
@@ -1221,6 +1222,66 @@
     "severity": "minor",
     "what": "On a phone nothing showed that another open record was not saved",
     "fix": "A dot on the number button, and words for screen readers"
+   },
+   {
+    "option": "open-documents",
+    "severity": "major",
+    "what": "A reload lost the open tabs and the unsaved text, although the message had just said the text is kept",
+    "fix": "Tabs, order, pins and text are kept through a reload"
+   },
+   {
+    "option": "all",
+    "severity": "major",
+    "what": "A half-typed address left behind in a hidden part had no mark on its tab, so nobody would know",
+    "fix": "Leaving the field marks the tab, the heading or the name in the list. The mark goes when the address is whole. Document tabs already had their dot"
+   },
+   {
+    "option": "open-documents",
+    "severity": "major",
+    "what": "With keys, opening a record from the list lost the focus. So did closing a tab with the mouse",
+    "fix": "The focus stays on the pressed line, or goes to the tab that comes to the front"
+   },
+   {
+    "option": "down-the-side",
+    "severity": "minor",
+    "what": "Invoices and billing email did not say what is owed. It stood under Payment terms",
+    "fix": "Moved to Invoices and billing email, where it was looked for first"
+   },
+   {
+    "option": "open-documents",
+    "severity": "minor",
+    "what": "What a customer owes could only be added up from the invoices",
+    "fix": "The customer record has a line Owed now"
+   },
+   {
+    "option": "open-documents",
+    "severity": "minor",
+    "what": "On a phone, Nothing is open told people to choose a record but showed no list",
+    "fix": "Added a button Choose a record"
+   },
+   {
+    "option": "open-documents",
+    "severity": "minor",
+    "what": "With ten tabs even short names such as LED desk lamp were cut to a few letters",
+    "fix": "Tabs are at least 176 px wide, then the bar scrolls"
+   },
+   {
+    "option": "becomes-a-list-on-phone",
+    "severity": "minor",
+    "what": "When wide, a problem had no mark on the tab. When narrow, its reason was cut off and the focus ring was half covered",
+    "fix": "Mark on the tab, a shorter line, and the ring lies on top"
+   },
+   {
+    "option": "rest-under-more",
+    "severity": "minor",
+    "what": "The part picked from More was gone from the row after a reload with another tab open",
+    "fix": "It is remembered for the session"
+   },
+   {
+    "option": "all",
+    "severity": "minor",
+    "what": "Pressing Send reminder a second time while the email was missing did nothing visible",
+    "fix": "The second press puts the focus on Add email"
    }
   ]
  }

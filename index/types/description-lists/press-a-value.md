@@ -4,11 +4,11 @@
 Click a value to edit it in place. It saves by itself, with Undo in the row.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with small corrections all day: contacts, tasks, tickets, deals.
 - Avoid when: Values must change together, or a change costs money or affects other people.
-- Gains: One correction is two clicks; The rest of the record stays in view; Several corrections without a Save at the end
+- Gains: One correction is a click and Enter; The rest of the record stays in view; Several corrections without a Save at the end
 - Costs: No moment to check before it saves, so Undo is a must; One row and one pencil per value: less fits; Values that depend on each other must be changed in the right order
 - Seen in: Atlassian (inline edit), PatternFly (field-specific edit), HubSpot (edit icon on each property)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html (add `?state=rest`, `?state=choosing`, `?state=saved`, `?state=refused`, `?state=not-saved`, `?state=view-only`)
@@ -83,7 +83,7 @@ Label right above the value. The value is a button over the full width, 44 px hi
 - phone: The same. A choice from a long list can open as a bottom sheet. See [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - watch: One value per screen, set by turning the crown. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
 - tablet: The same, with the keyboard only for text.
-- desktop: In a table each cell is the field.
+- desktop: In a table each cell is the field. See [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - voice: "Make Daniel the owner of Northgate Dental." It repeats the change and offers to undo it.
 
 ## Also consider
@@ -91,3 +91,12 @@ Label right above the value. The value is a button over the full width, 44 px hi
 - [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md): Edit turns one section into a form, with Save and Cancel for that section.
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md): Each row has a Change link. It opens a small dialog for that one value.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to put one thing right. Two values that depend on each other turn it into a puzzle of order.
+- Reached 9 of 9 goals, 2.4 presses on average, ease 6.1 of 7
+- Easy: The field opens where the value was, with everything selected; Saved and Undo are in the row that changed; Several corrections in a row without looking for a button
+- Hard: Values that depend on each other must be changed in the right order; At 390 fewer than ten rows fit on a screen
+- Verdict: ship

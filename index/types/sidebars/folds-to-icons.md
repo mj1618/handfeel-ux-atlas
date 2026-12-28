@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas.
 - Avoid when: People visit now and then. They have to rest on icon after icon to find anything.
-- Gains: Each person picks words or width, and it stays that way; Narrow laptops get a usable table without losing the menu; Places keep their order, so the hand finds them in both forms
+- Gains: Each person picks words or width, and it stays that way; Narrow laptops get a usable table without losing the menu; Pages keep their order, so the hand finds them in both forms
 - Costs: Icons alone are guesses until they are learned; Groups cost a second step when folded; Every top-level group needs an icon that is clearly different from the others
 - Seen in: Slack (icons only, or icons and text), Jira, Notion (hides completely), ICDS side navigation
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html (add `?state=icons`, `?state=hover-label`, `?state=flyout`)
@@ -16,28 +16,29 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Wide: the grouped list. The shop name on top is a link to Home, with a fold button (a small picture of a sidebar) at its right.
-2. Folded, 57 px: the same button on top, then one 40 px square per daily place, a line, one square per group, and at the bottom Settings and your initials.
+1. Wide: the grouped list. The shop name on top is a link to Home, with a collapse button (a small picture of a sidebar) at its right.
+2. Collapsed, 57 px: the same button on top, then one 40 px square per daily page, a line, one square per group, and at the bottom Settings and your initials.
 3. Label: a dark tooltip 12 px to the right of the icon with the name and, if something waits, "5 to do".
 4. Fly-out: a 232 px list beside a group icon, with a thin outline so it stands out on a dark page too, the name of the group on top and the same rows as in the wide menu, numbers included.
 5. Edge: an 8 px wide strip on the border that shows a coloured line when you rest on it.
 
 ## Flow
 
-1. Press the fold button, or Command or Control and B. The menu narrows in 180 ms and the page takes the room.
+1. Press the collapse button, or Command or Control and B. The menu narrows in 180 ms and the page takes the room.
 2. Rest on an icon: its name appears at once. Move on: the next name replaces it without a pause.
-3. Rest on a group icon for a moment, or press it: its places fly out beside it. Press one: the page changes and the list closes.
+3. Rest on a group icon for a moment, or press it: its pages fly out beside it. Press one: the page changes and the list closes.
 4. Press the button again, or the shortcut, to get the words back at the width you had.
 5. Drag the edge for a width between 200 and 360 px. Drag it in past 140 px and it folds; drag it out past 110 px and it unfolds. A double-click on the edge gives the normal 248 px.
 
 ## Behaviour
 
-- Folded or not, and the width, are remembered per person and device.
+- Collapsed or not, and the width, are remembered per person and device.
 - Without a remembered choice it starts folded in windows between 768 and 1024 px, and wide above that.
 - Names appear without delay. A fly-out opens after 120 ms, after 60 ms when another one is already open, and closes 250 ms after the pointer left both the icon and the list. The gap between them counts as inside.
-- Something waits inside: an 8 px dot on the icon, for a group the sum of its places. No numbers on icons.
+- Something waits inside: an 8 px dot on the icon, for a group the sum of its pages. No numbers on icons.
 - The icon of the group you are in is marked as the current one.
 - After a choice from a fly-out by keyboard or pointer, focus is on the group icon again.
+- A page that is not in the menu marks the icon it belongs to: Shipping marks Settings.
 
 ## States
 
@@ -49,9 +50,9 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Command or Control and B: fold and unfold, from anywhere
+- Command or Control and B: collapse and expand, from anywhere
 - Tab onto an icon: shows its name
-- Enter or arrow right on a group: opens its list and moves into it, to the current place or the first
+- Enter or arrow right on a group: opens its list and moves into it, to the current page or the first
 - Arrow up and down in the list: move and wrap around
 - Escape or arrow left: closes the list, focus back on the group
 - Tab in the list: closes it and goes to the next icon
@@ -59,11 +60,11 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Never folded: there is nowhere to rest a pointer. Below 768 px it is a drawer with all words, and the fold button and the edge are not there.
+Never collapsed: there is nowhere to rest a pointer. Below 768 px it is a drawer with all words, and the collapse button and the edge are not there.
 
 ## Accessibility
 
-- The fold button has aria-expanded and changes its name: "Fold the menu to icons", "Unfold the menu".
+- The collapse button has aria-expanded and changes its name: "Collapse sidebar", "Expand sidebar".
 - The words stay in the page for screen readers when they are hidden from view, so each link keeps its name.
 - A group icon is a button with aria-expanded; its dot is read as "3 to do inside".
 - The edge is a separator with a value, a range and "248 pixels" or "Icons only" as text.
@@ -72,7 +73,7 @@ Never folded: there is nowhere to rest a pointer. Below 768 px it is a drawer wi
 ## Wording
 
 - The label is exactly the name of the row, never a longer explanation.
-- Tooltip on the button: "Fold to icons" and the shortcut.
+- Tooltip on the button: "Collapse sidebar" or "Expand sidebar", and the shortcut.
 
 ## The same job elsewhere
 

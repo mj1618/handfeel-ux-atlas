@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Page title with one sentence that adds up: 197 sent today, 3 held because they look wrong.
+1. Page title with one sentence that adds up: 197 sent, 3 held because they look wrong. It stays on one line on a phone, so nothing below it moves
 2. While it runs: a progress bar and Stop sending
 3. 3 held for you: one row each with the customer, invoice number and amount, the question, the fact to compare with, and its own buttons
 4. The last button on every row is Leave out
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - An answered row stays in its place and keeps its height, so the next row's button does not slide under the pointer. The spare height goes a few seconds after the last answer.
 - Stop and Send take the same place on the screen. A press within 0.6 seconds of the first is ignored, so a double-click on Send does not stop it.
 - Draw Stop once and leave it alone while the count runs. Redrawing it at each step loses presses.
-- Undo works for 6 seconds, before it is really sent. Leave out can be put back at any time.
+- Undo works for 6 seconds, before it is really sent. A typed address is still in its box after Undo. Leave out can be put back at any time.
 - Stop ends after the current ones; what is sent stays sent, and Send the other 80 goes on from there.
 - Searching for somebody who is held says so and points up.
 - Nothing is sent twice: every row is sent, held, left out or not sent yet, and the four add up to the total.

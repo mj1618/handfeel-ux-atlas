@@ -100,5 +100,7 @@ Tabs stay in one line that scrolls and fades at the right edge; a button beside 
 
 ## Also consider
 
+- [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
 - [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md): Totals over the list. Click one to see the rows behind it.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md): A search box, one Filter button and plain rows. Nothing to set up.

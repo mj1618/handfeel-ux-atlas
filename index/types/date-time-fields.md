@@ -121,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
+[Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=date-time-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.json

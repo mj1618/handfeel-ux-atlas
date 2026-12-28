@@ -3,17 +3,17 @@
 
 Let someone find a record or compare figures from a wide table on a phone.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 81 of 100, which is how likely a normal product needs this. Also called: responsive table, mobile table, stacked table, card table, table to cards, horizontal scroll table, collapsing table, frozen column, sticky first column, column toggle, narrow table, table reflow.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people come to find one record and open it: **Two-line mobile rows** (`two-line-rows`). Name and figure read like a contact list, about nine records fit on a screen, and the rest is one press away.
-- If people compare several figures across rows, or read down columns and check totals: **Horizontal scroll with fixed column** (`fixed-name-column`). It is the only form that keeps rows, columns, heads and totals as they are. It is also the least work, so it is a sound first step for a table nobody has designed for a phone.
+- If people compare several figures across rows, or read down columns and check totals: **Horizontal scroll with fixed column** (`fixed-name-column`). It is the only form that keeps rows, columns, heads and totals as they are, and it needed the fewest presses to rank by a figure. It is also the least work, so it is a sound first step for a table nobody has designed for a phone.
 - If somebody handles a short list and needs most fields of each record, such as today’s jobs: **Table as stacked cards** (`labelled-cards`). Every value has its label beside it and the action is on the card. Above about 30 records the scrolling costs more than it gives.
-- If two columns are enough to decide which row matters, and then a few details are needed without leaving the list: **Priority columns with expandable rows** (`priority-columns`). The heads stay, so sorting works as on a computer, and two opened rows can be checked against each other.
-- If the question is “which is highest?” and the table has several figures: **Column picker table** (`pick-the-column`). The chosen figure sorts the list and draws the bars, so the answer is the first row.
+- If two columns are enough to decide which row matters, and then a few details are needed without leaving the list: **Priority columns with expandable rows** (`priority-columns`). The heads stay, so sorting by a visible column is one press, and opened rows stay open together. Ranking by a hidden column took five presses.
+- If the question is always “which is highest?”, asked of one figure at a time: **Column picker table** (`pick-the-column`). The chosen figure sorts the list, draws the bars and gives the average. For two figures side by side take the frozen table.
 - If you cannot tell whether people look up or compare: **Two-line mobile rows** (`two-line-rows`). Most phone visits are look-ups. Offer the frozen table as a second view for the people who compare.
 
 ## Compare
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Two-line mobile rows (`two-line-rows`)
 
-Each row becomes a two-line list item. Press it to see every field. Best for: Finding one record among many and opening it: orders, invoices, contacts, bookings. Avoid when: People compare three or more figures between rows, or no two fields are enough to recognise a record.
+Each row becomes a two-line list item. Press it to see every field. Best for: Finding one record among many and opening it: orders, invoices, contacts, bookings. Avoid when: People compare three or more figures between rows, or no two fields are enough to recognise a record. In the test: Like the list in any phone app. Quick to read, and the record is one press away; comparing two figures is slow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html)
 
 ### 2. Horizontal scroll with fixed column (`fixed-name-column`)
 
-The name column stays in place while the other columns scroll sideways. Best for: Comparing figures over rows and columns: reports, price lists, budgets, statistics. Avoid when: Columns hold sentences, or people only want to find one record.
+The name column stays in place while the other columns scroll sideways. Best for: Comparing figures over rows and columns: reports, price lists, budgets, statistics. Avoid when: Columns hold sentences, or people only want to find one record. In the test: The table people know, seen through a narrow window. The best one for figures, a little cramped for names.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/fixed-name-column.html)
 
 ### 3. Table as stacked cards (`labelled-cards`)
 
-Each row becomes a card that lists every field with its label. Best for: Short lists where each record is read in full and then acted on: today’s deliveries, approvals, open tickets. Avoid when: There are more than about 30 records, or people compare one figure between them.
+Each row becomes a card that lists every field with its label. Best for: Short lists where each record is read in full and then acted on: today’s deliveries, approvals, open tickets. Avoid when: There are more than about 30 records, or people compare one figure between them. In the test: Calm and complete: nothing to open and nothing to guess. A lot of scrolling for sixty records.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/labelled-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/labelled-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/labelled-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/labelled-cards.html)
 
 ### 4. Priority columns with expandable rows (`priority-columns`)
 
-The table keeps the columns that fit. Press a row to unfold the others. Best for: Tables that are scanned by two columns, with details needed now and then: stock, members, payments. Avoid when: People need three or more figures of every row, or the details are large enough for their own page.
+The table keeps the columns that fit. Press a row to unfold the others. Best for: Tables that are scanned by two columns, with details needed now and then: stock, members, payments. Avoid when: People need three or more figures of every row, or the details are large enough for their own page. In the test: A real table that fits, with the rest folded under each row. Pleasant until the wanted column is a hidden one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/priority-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/priority-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/priority-columns.html)
 
 ### 5. Column picker table (`pick-the-column`)
 
-Shows names and one figure. A menu switches which figure. Best for: Ranking questions over many figures: who is highest, what is the average, where is the exception. Avoid when: People read across a row, or most columns hold words.
+Shows names and one figure. A menu switches which figure. Best for: Ranking questions over many figures: who is highest, what is the average, where is the exception. Avoid when: People read across a row, or most columns hold words. In the test: One question, one answer: pick a figure and the highest is on top. Everything else needs another press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/pick-the-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/pick-the-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/pick-the-column.html)
 
 ## Pitfalls
@@ -61,11 +61,37 @@ Shows names and one figure. A menu switches which figure. Best for: Ranking ques
 - Sorting that disappears together with the column heads
 - A list sorted by a figure that is not shown on the row
 - A problem hidden with its column. If the status column folds, “Overdue” still has to show
+- A message with Undo that covers the button or the total at the bottom of the screen
 - Two rows with the same name: show the date or number that tells them apart in the part that stays
 - Sideways scrolling that nothing announces. A column cut in half, an edge shade and an arrow are the signs
 - The whole page scrolling sideways instead of the table alone
 - Asking people to turn the phone. It gains columns and loses most rows
 - Turning table rows into blocks with CSS. Some browsers then stop announcing it as a table: write a list, or put the roles back
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Finding one record and opening it: **Two-line mobile rows**. Two presses to the amount and the contact, with nine records on a screen and arrows to the next one. Cards needed one press, but show two records at a time.
+- Best for Comparing figures between rows, or a table nobody has designed for a phone yet: **Horizontal scroll with fixed column**. One or two presses to rank by any figure, and the only option that showed tax beside the three biggest bills in one view, in three presses.
+- Best for A short list where every field is read and then acted on: **Table as stacked cards**. The only option that answered the look-up without opening anything. The three-bill goal was its worst: ease 3, by scrolling and remembering.
+- Best for Two known columns with details now and then: **Priority columns with expandable rows**. Rows unfold in place and stay open together. It is the wrong choice when people rank by many columns: five presses against one or two.
+- Best for Ranking by one figure and seeing the gaps: **Column picker table**. Two presses, and the bars and the average say how far ahead the first is. The frozen table ranks in as few presses, and also shows the neighbouring figures.
+
+Goals:
+1. The vet rings: what did we charge them before Christmas, and who is our person there?
+2. Who do we still have to get the most money from?
+3. Which two jobs cost us the most to send out?
+4. How much money should be in by now but is not?
+5. Hard: on our three biggest bills, how much GST is in each?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Two-line mobile rows | 5/5 | 3.4 | 5/5 | 5.8 | 5/5 | 3.4 | 5/5 | 5.8 | 0 |
+| Horizontal scroll with fixed column | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 1 |
+| Table as stacked cards | 5/5 | 2.6 | 5/5 | 5.4 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
+| Priority columns with expandable rows | 5/5 | 3.8 | 5/5 | 5.2 | 5/5 | 3.8 | 5/5 | 5.2 | 0 |
+| Column picker table | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

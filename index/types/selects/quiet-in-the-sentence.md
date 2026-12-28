@@ -102,8 +102,8 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a page, changes like a field. Saved and Undo beside the value make it safe to press.
-- Reached 9 of 9 goals, 2.2 presses on average, ease 6.8 of 7
-- Easy: Two presses changed and saved a value, and one press on Undo put it back; A refused change went back by itself, said Shipped was not saved, and Try again worked; Tab after a change reached Undo
-- Hard: With a mouse only a dotted line says that a value can be changed; the arrow comes on hover; It saves at once, so a slip is live until you press Undo
+- Feel: Reads like a page, changes like a field. The only one that takes back a slip in one press.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.8 of 7
+- Easy: Two presses changed and saved a value, and one press on Undo put it back; A refused change went back by itself, said Shipped was not saved, and Try again worked; Rows that cannot be changed look different from those that can: no dotted line
+- Hard: With a mouse only a dotted line says that a value can be changed; the arrow comes on hover; It saves at once, so a slip is live until you press Undo; Only names in the list: no price or date to decide by
 - Verdict: ship

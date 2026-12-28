@@ -86,3 +86,4 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.

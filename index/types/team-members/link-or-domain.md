@@ -84,3 +84,5 @@ The link gets the full width with two buttons below. The lists stand two in a ro
 
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md): Paste a list of addresses, check who it found, and send all invitations at once.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+- [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
+- [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.

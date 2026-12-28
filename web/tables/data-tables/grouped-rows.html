@@ -55,8 +55,9 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
 .sets tfoot > tr > :first-child { padding-left: 36px; border-bottom-left-radius: var(--r-lg); } .sets tfoot > tr > :last-child { border-bottom-right-radius: var(--r-lg); }
 .sets tbody:last-of-type tr:last-child > * { border-bottom: 0; }
 @media (min-width: 641px) { .sets { table-layout: fixed; min-width: 640px; } .sets th:nth-child(1) { width: 32%; } .sets th:nth-child(3) { width: 140px; } .sets th:nth-child(4) { width: 104px; } .sets th:nth-child(5) { width: 128px; } .sets th:nth-child(6) { width: 112px; } }
+.sets .nil td { height: 120px; } .sets .nil:hover { background: none !important; }
 .sets small.phone { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } @media (max-width: 640px) { .sets small.phone { display: block; line-height: 18px; } }
-.by { display: flex; align-items: center; gap: var(--sp-2); }
+.by { display: flex; align-items: center; gap: var(--sp-2); } @media (min-width: 641px) { .by { margin-left: var(--sp-2); } }
 @container ui-table (max-width: 640px) {
   .sets.ui-table--reflow tfoot, .sets.ui-table--reflow tfoot tr { display: block; }
   .sets.ui-table--reflow tfoot tr { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; min-height: 48px; background: var(--surface); border-top: 1px solid var(--line-press); }
@@ -78,13 +79,14 @@ tr[data-n]:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline
 <main class="ui-page ui-page--wide">
   <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1></div></header>
   <div class="ui-toolbar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
     <div class="by"><span class="ui-muted" id="by-l">Group by</span><span class="ui-segment" role="group" aria-labelledby="by-l" id="by"><button type="button" data-value="category" aria-pressed="true">Category</button><button type="button" data-value="state" aria-pressed="false">Status</button><button type="button" data-value="supplier" aria-pressed="false">Supplier</button><button type="button" data-value="month" aria-pressed="false"><span>Month<span class="desk"> added</span></span></button></span></div>
     <div class="ui-toolbar__end"><button class="ui-btn ui-btn--ghost" id="shut" data-ui-tip="Alt and a click on one group does the same"><span id="shut-l">Collapse all</span></button></div>
   </div>
   <section class="frame" aria-label="Products in groups">
     <div class="ui-tablewrap"><table class="ui-table ui-table--reflow sets" id="table">
       <caption class="ui-sr">Products in groups. Each group has its own count, stock and sales.</caption>
-      <thead><tr><th scope="col">Product</th><th scope="col" id="second">Supplier</th><th scope="col" id="third">Status</th><th scope="col" class="is-num">In stock</th><th scope="col" class="is-num">Sold, 30 days</th><th scope="col" class="is-num">Sales $</th></tr></thead>
+      <thead><tr><th scope="col" data-k="name"><button class="ui-sort">Product<i data-ui-icon="arrow-down"></i></button></th><th scope="col" id="second">Supplier</th><th scope="col" id="third">Status</th><th scope="col" class="is-num" data-k="stock"><button class="ui-sort">In stock<i data-ui-icon="arrow-down"></i></button></th><th scope="col" class="is-num" data-k="sold"><button class="ui-sort">Sold, 30 days<i data-ui-icon="arrow-down"></i></button></th><th scope="col" class="is-num" data-k="sales"><button class="ui-sort">Sales $<i data-ui-icon="arrow-down"></i></button></th></tr></thead>
     </table></div>
   </section>
 </main>
@@ -161,22 +163,27 @@ const BY = {
   month: { of: (l) => ui.date.iso(l.added).slice(0, 7), fixed: [], name: (k) => `${ui.date.MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`, order: (a, b) => b.key.localeCompare(a.key), none: '' },
 };
 let by = ui.state === 'empty-group' ? 'state' : 'category';
-const shut = new Set(), full = new Set(); // remembered for each grouping: "category/Kitchen"
+let shut = new Set(); const full = new Set(); // remembered for each grouping: "category/Kitchen"
+let q = '', kept = null; // while something is searched every group with a match is open; what was collapsed before comes back after
+let sort = { k: 'sales', down: true }; // the order inside every group
+const compare = (a, b) => { const x = a[sort.k], y = b[sort.k]; if (x == null || y == null) return (x == null) - (y == null) || b.n - a.n; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (sort.down ? -1 : 1) || a.name.localeCompare(b.name); };
+const found = () => PRODUCTS.filter((l) => ui.matches(words(l), q));
 const sum = (list, k) => list.reduce((a, l) => a + (l[k] ?? 0), 0);
 function groups() {
-  const g = BY[by], map = new Map(g.fixed.map((k) => [k, []]));
-  PRODUCTS.forEach((l) => { const k = g.of(l); map.has(k) ? map.get(k).push(l) : map.set(k, [l]); });
-  return [...map].map(([key, list]) => { return { key, id: `${by}/${key}`, list: list.sort((a, b) => b.n - a.n), stock: sum(list, 'stock'), sold: sum(list, 'sold'), sales: sum(list, 'sales') }; }).sort(g.order);
+  const g = BY[by], map = new Map(q ? [] : g.fixed.map((k) => [k, []]));
+  (q ? [...found()].sort((a, b) => g.fixed.indexOf(g.of(a)) - g.fixed.indexOf(g.of(b))) : PRODUCTS).forEach((l) => { const k = g.of(l); map.has(k) ? map.get(k).push(l) : map.set(k, [l]); });
+  return [...map].map(([key, list]) => { return { key, id: `${by}/${key}`, list: list.sort(compare), stock: sum(list, 'stock'), sold: sum(list, 'sold'), sales: sum(list, 'sales') }; }).sort(g.order);
 }
 if (ui.state === 'collapsed') groups().forEach((g) => shut.add(g.id));
 if (ui.state === 'empty-group') groups().slice(0, 3).forEach((g) => shut.add(g.id));
 
 function row(l) {
-  return `<tr data-n="${l.n}"><td data-m="title"><button class="opens" type="button">${esc(l.name)}</button></td><td class="ui-truncate" data-m="meta">${by === 'supplier' ? l.category : esc(l.supplier)}</td><td class="ui-truncate" data-m="status">${by === 'state' ? l.category : stateMark(l)}</td>
+  return `<tr data-n="${l.n}"><td data-m="title"><button class="opens" type="button">${ui.mark(l.name, q)}</button></td><td class="ui-truncate" data-m="meta">${ui.mark(by === 'supplier' ? l.category : l.supplier, q)}</td><td class="ui-truncate" data-m="status">${by === 'state' ? l.category : stateMark(l)}</td>
     <td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td><td class="is-num">${l.sold == null ? none('Not on sale yet') : num(l.sold)}</td><td class="is-num" data-m="end">${l.sales == null ? none('Not on sale yet') : `<span class="phone">$</span>${num(l.sales)}<span class="phone"> sales</span>`}</td></tr>`;
 }
 function draw() {
-  const all = groups();
+  const all = groups(), list = q ? found() : PRODUCTS;
+  document.querySelectorAll('#table th[data-k]').forEach((th) => th.setAttribute('aria-sort', th.dataset.k !== sort.k ? 'none' : sort.down ? 'descending' : 'ascending'));
   $('second').textContent = by === 'supplier' ? 'Category' : 'Supplier';
   $('third').textContent = by === 'state' ? 'Category' : 'Status';
   document.querySelectorAll('#table > :is(tbody, tfoot)').forEach((x) => x.remove());
@@ -186,7 +193,9 @@ function draw() {
     return `<tbody data-i="${i}" data-id="${esc(g.id)}"><tr class="set${open ? '' : ' is-shut'}"><th scope="rowgroup" colspan="3" data-m="title"><button class="fold" type="button" aria-expanded="${open}">${ui.icon('chevron-right', 'sm')}<span>${name}</span><small>${products(g.list.length)}</small></button></th>
       <td class="is-num">${num(g.stock)}</td><td class="is-num">${num(g.sold)}</td><td class="is-num" data-m="end"><span class="phone">$</span>${num(g.sales)}<span class="phone"> sales</span><small class="phone">${num(g.stock)} in stock</small></td></tr>
       ${open ? some.map(row).join('') + (some.length < g.list.length ? `<tr class="rest"><td colspan="6" data-m="title"><button class="ui-btn ui-btn--link ui-btn--sm" type="button">Show ${g.list.length - some.length} more<span class="ui-sr"> from ${name}</span></button></td></tr>` : '') : ''}</tbody>`;
-  }).join('') + `<tfoot><tr><th scope="row" colspan="3">${products(PRODUCTS.length)}</th><td class="is-num">${num(sum(PRODUCTS, 'stock'))}</td><td class="is-num">${num(sum(PRODUCTS, 'sold'))}</td><td class="is-num"><span class="phone">$</span>${num(sum(PRODUCTS, 'sales'))}<span class="phone"> sales</span><small class="phone">${num(sum(PRODUCTS, 'stock'))} in stock</small></td></tr></tfoot>`);
+  }).join('') + (list.length ? `<tfoot><tr><th scope="row" colspan="3">${products(list.length)}</th><td class="is-num">${num(sum(list, 'stock'))}</td><td class="is-num">${num(sum(list, 'sold'))}</td><td class="is-num"><span class="phone">$</span>${num(sum(list, 'sales'))}<span class="phone"> sales</span><small class="phone">${num(sum(list, 'stock'))} in stock</small></td></tr></tfoot>`
+    : '<tbody><tr class="nil"><td colspan="6" data-m="title">No product matches. <button class="ui-btn ui-btn--sm" type="button" id="clear">Show every product</button></td></tr></tbody>'));
+  $('shut').disabled = !list.length;
   $('shut-l').textContent = all.some((g) => g.list.length && !shut.has(g.id)) ? 'Collapse all' : 'Expand all';
 }
 const bodyOf = (id) => [...document.querySelectorAll('#table > tbody')].find((b) => b.dataset.id === id);
@@ -199,6 +208,9 @@ function keep(id, change) {
 }
 function setAll(fold) { groups().forEach((g) => (fold ? shut.add(g.id) : shut.delete(g.id))); ui.say(fold ? 'All groups collapsed' : 'All groups expanded'); }
 $('table').addEventListener('click', (e) => {
+  if (e.target.id === 'clear') { $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); return $('q').focus(); }
+  const th = e.target.closest('.ui-sort')?.closest('th');
+  if (th) { sort = { k: th.dataset.k, down: th.dataset.k === sort.k ? !sort.down : th.dataset.k !== 'name' }; draw(); return ui.say(`Inside each group: ${th.textContent}, ${sort.k === 'name' ? (sort.down ? 'Z to A' : 'A to Z') : sort.down ? 'high to low' : 'low to high'}`); }
   const body = e.target.closest('tbody[data-id]'); if (!body) return; const id = body.dataset.id;
   if (e.target.closest('.rest button')) {
     full.add(id); draw(); const next = bodyOf(id).querySelectorAll('tr[data-n]')[FIRST]; next.querySelector('.opens').focus({ preventScroll: true, focusVisible: false });
@@ -213,6 +225,10 @@ $('table').addEventListener('keydown', (e) => {
   if ((e.key === 'ArrowLeft' && !shut.has(id)) || (e.key === 'ArrowRight' && shut.has(id))) { e.preventDefault(); keep(id, () => (e.key === 'ArrowLeft' ? shut.add(id) : shut.delete(id))); }
 });
 $('shut').addEventListener('click', () => { setAll($('shut-l').textContent === 'Collapse all'); draw(); scrollTo(0, 0); });
+$('q').addEventListener('input', () => {
+  const next = $('q').value.trim(); if (next && !q) { kept = shut; shut = new Set(); } else if (!next && q) { shut = kept; }
+  q = next; draw(); scrollTo(0, 0); clearTimeout(draw.t); if (q) draw.t = setTimeout(() => ui.say(products(found().length)), 400);
+});
 $('by').addEventListener('click', (e) => { const to = e.target.closest('button')?.dataset.value; if (!to || to === by) return; by = to; draw(); scrollTo(0, 0); ui.say(`${groups().length} groups`); });
 document.querySelectorAll('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by));
 draw();

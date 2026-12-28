@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Eight to twenty parts with long names, above all when each has to be completed
 - Avoid when: The content needs the full width, or there are fewer than six parts
 - Gains: All names can be read at once, whatever their length; Groups make a long list quick to search; Room for a tick, a problem or a second line at each name
-- Costs: Takes about 260 px from the content on every part; People take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top; On a phone every change of part goes through the list: two presses
+- Costs: Takes about 260 px from the content on every part; People may take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top; On a phone every change of part goes through the list: two presses
 - Seen in: IBM Carbon, Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg)
@@ -91,7 +91,7 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 ## Tested by agents, not by people
 
 - Feel: A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.7 of 7
-- Easy: The list itself says which part is unfinished and why; Eleven long names and three groups can be read at once; Pressing Mark as complete too early puts the cursor in the missing field
-- Hard: On a phone, looking at another part and returning took 5 presses, against 2 to 4 in the other tabs for fixed parts; Eleven names have to be read before the first press
+- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
+- Easy: The list itself says which part is unfinished and why; Eleven long names and three groups can be read at once; After fixing the address, Mark as complete raised the count to 7 of 11
+- Hard: On a phone, looking at another part and coming back took 7 presses, the most of all options; Eleven names have to be read before the first press
 - Verdict: ship

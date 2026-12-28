@@ -78,7 +78,7 @@
 
   <section class="ui-stack ui-stack--lg" id="v-in" hidden>
     <div><h1 tabindex="-1" id="in-t"></h1><p class="lead" id="in-l"></p></div>
-    <div class="ui-stack ui-stack--sm" id="in-list"><div class="ui-heading"><h2>Waiting for somebody</h2></div><div class="jobs" id="jobs"></div></div>
+    <div class="ui-stack ui-stack--sm" id="in-list"><div class="ui-heading"><h2>To do</h2></div><div class="jobs" id="jobs"></div></div>
     <div class="ui-card ui-empty" id="in-empty"><i data-ui-art="people"></i><h3>You are the first one here</h3><p>Send this link to your team. It works for 7 days.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="https://plainbook.example/join/7f4k-92"><i data-ui-icon="link"></i>Copy the link</button></div></div>
     <div><button class="ui-btn ui-btn--ghost" id="in-back" style="margin-left:-12px"><i data-ui-icon="arrow-left"></i><span id="in-back-t">See the other teams</span></button></div>
   </section>
@@ -104,16 +104,19 @@
     { id: 'events', name: 'Brightside Events and Exhibitions (New Zealand)', mark: 'BE', tone: 5, sub: '9 people', why: 'Priya Shah approves new people', how: 'ask', act: 'Ask to join', boss: 'Priya Shah' }];
   let TEAMS = COLLEAGUES;
   const st = { own: 'in' }; /* team id -> 'writing' | 'asked' | 'in' */
-  function view(v, focus = true) { VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
+  /* Back in the browser goes back one page of the sign-up. A code that was used is not a place to go back to */
+  let now = '', last;
+  addEventListener('popstate', (e) => { const v = e.state?.v; if (v === 'v-code' && place()) toCode(false); else if (v === 'v-found') { view(v, true, false); draw(); } else if (v === 'v-none') none(true, false); else if (v === 'v-in' && last) enter(last, true, false); else restart(false); });
+  function view(v, focus = true, push = true) { if (push && v !== now) history[!now || now === 'v-code' ? 'replaceState' : 'pushState']({ v, from: now, mail, person, st }, ''); now = v; VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
   const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const set = (f, text) => { const i = id(f), e = id({ 'team-name': 'team-e' }[f] ?? `${f}-e`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; i.focus(); } else i.removeAttribute('aria-invalid'); if (f === 'mail') id('mail-h').hidden = !!text; };
 
   /* 1. the address */
   id('mail').addEventListener('input', () => set('mail', ''));
-  id('start').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail').value.trim(); if (!/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return set('mail', m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); mail = m; busy(id('start-go'), 600, toCode); });
+  id('start').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail').value.trim(); if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return set('mail', m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); mail = m; busy(id('start-go'), 600, () => toCode()); });
   /* Going to the mailbox often reloads the page: come back to the code, not to the start */
-  const PLACE = 'plainbook-finding', place = (m) => { try { if (m) sessionStorage.setItem(PLACE, m); else sessionStorage.removeItem(PLACE); } catch { /* private window */ } };
-  function toCode() { place(mail); id('code-to').textContent = mail; id('code').value = ''; set('code', ''); tries = 5; view('v-code', false); id('code').focus(); arrive(); }
+  const PLACE = 'plainbook-finding', place = (m) => { try { if (m === undefined) return sessionStorage.getItem(PLACE); if (m) sessionStorage.setItem(PLACE, m); else sessionStorage.removeItem(PLACE); } catch { /* private window */ } };
+  function toCode(push) { place(mail); id('code-to').textContent = mail; id('code').value = ''; set('code', ''); tries = 5; view('v-code', false, push); id('code').focus(); arrive(); }
   function arrive() { mailToast?.remove(); setTimeout(() => { if (id('v-code').hidden) return; mailToast = ui.toast(`New mail from Plainbook: your code is ${CODE.slice(0, 3)} ${CODE.slice(3)}`, { kind: 'info', ms: 0, action: 'Use it', onAction: () => { id('code').value = CODE; check(); } }); }, 1200); }
   /* 2. the code */
   id('code').addEventListener('input', () => { set('code', ''); const d = id('code').value.replace(/\D/g, '').slice(0, 6); if (d !== id('code').value) id('code').value = d; if (d.length === 6) check(); });
@@ -121,13 +124,14 @@
   function check() { const v = id('code').value; if (v.length < 6) return set('code', v ? `${6 - v.length} more to go.` : 'Type the six digits from the email.');
     busy(id('code-go'), 500, () => { if (v !== CODE) { tries--; id('code').select(); return set('code', tries > 0 ? `That is not the code we sent. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code to go on.'); } mailToast?.remove(); place(''); person = home() ? 'Emma Walsh' : guess(mail); TEAMS = home() ? OWN : COLLEAGUES; if (some()) { draw(); view('v-found'); } else none(); }); }
   id('code-again').addEventListener('click', () => { tries = 5; set('code', ''); id('code').value = ''; id('code').focus(); ui.say('New code sent'); arrive(); });
-  document.querySelectorAll('[data-restart]').forEach((b) => b.addEventListener('click', restart));
-  function restart() { place(''); mailToast?.remove(); view('v-start', false); id('mail').value = mail; id('mail').focus(); id('mail').select(); }
+  document.querySelectorAll('[data-restart]').forEach((b) => b.addEventListener('click', () => restart()));
+  function restart(push) { if (push !== false && now === 'v-code' && history.state?.from === 'v-start') return history.back(); place(''); mailToast?.remove(); view('v-start', false, push); id('mail').value = mail; id('mail').focus(); id('mail').select(); }
   const guess = (m) => { const w = m.split('@')[0].split(/[._-]+/).filter((x) => /^[a-z]{2,}$/i.test(x)); return w.length > 1 ? w.map((x) => x[0].toUpperCase() + x.slice(1)).join(' ') : ''; };
-  function none(focus) { id('none-dom').textContent = dom(); view('v-none', focus); }
+  function none(focus, push) { id('none-dom').textContent = dom(); view('v-none', focus, push); }
 
   /* 3. the teams */
   function draw() {
+    if (now === 'v-found' && history.state?.v === now) history.replaceState({ ...history.state, mail, person, st }, '');
     const asked = TEAMS.find((c) => st[c.id] === 'asked'), n = TEAMS.filter((c) => !c.fresh).length;
     id('found-t').textContent = asked ? `You asked to join ${asked.id === 'events' ? 'Brightside Events' : asked.name}` : home() ? 'You already have an account' : 'Your team is here already';
     id('found-l').textContent = asked ? `${asked.boss} decides, and we email you either way. Meanwhile you can join another team.` : home() ? 'You are signed in. Open your workspace, or create another one.' : `${['', 'One team uses', 'Two teams use', 'Three teams use'][n]} ${WORK}. You can be in more than one.`;
@@ -166,13 +170,20 @@
   /* 5. in */
   const JOBS = [{ name: 'Miller Construction', sub: 'INV-2041 is 6 days late. Send a reminder', sum: '$7,730.00' }, { name: 'Harbour Print', sub: 'Bill to approve, due Thursday 31 December', sum: '$420.00' }, { name: 'Northside Cafe', sub: 'New customer, address is missing', sum: '' }];
   const drawJobs = () => { id('jobs').innerHTML = JOBS.map((o, i) => `<div class="job"><div><b>${o.name}</b><small>${o.sub}</small></div><div class="sum ui-num">${o.sum}</div>${o.mine ? '<span class="ui-status ui-status--part">Yours</span>' : `<button class="ui-btn" data-o="${i}" aria-label="Take it: ${o.name}">Take it</button>`}</div>`).join(''); };
-  id('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; const o = JOBS[+b.dataset.o]; o.mine = true; drawJobs(); ui.toast(`${o.name} is yours`, { action: 'Undo', onAction: () => { o.mine = false; drawJobs(); } }); });
-  function enter(c, focus) { id('in-t').textContent = c.name; id('in-l').textContent = c.fresh ? 'You created it, so you decide who can join.' : `You are in, as ${person}. Pick something to start with.`; id('in-list').hidden = !!c.fresh; id('in-empty').hidden = !c.fresh; id('in-back').hidden = !some(); id('in-back-t').textContent = home() ? 'Back to your account' : 'See the other teams'; drawJobs(); view('v-in', focus); }
+  id('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; const o = JOBS[+b.dataset.o]; o.mine = true; drawJobs(); ($('[data-o]') ?? id('in-t')).focus(); ui.toast(`${o.name} is yours`, { action: 'Undo', onAction: () => { o.mine = false; drawJobs(); } }); });
+  function enter(c, focus, push) { last = c; id('in-t').textContent = c.name; id('in-l').textContent = c.fresh ? 'You created it, so you decide who can join.' : `You are in, as ${person}. Pick something to start with.`; id('in-list').hidden = !!c.fresh; id('in-empty').hidden = !c.fresh; id('in-back').hidden = !some(); id('in-back-t').textContent = home() ? 'Back to your account' : 'See the other teams'; drawJobs(); view('v-in', focus, push); }
   id('in-back').addEventListener('click', () => { draw(); view('v-found'); });
+
+  /* A quick second press lands on the backdrop: it must not close what the first one opened */
+  document.addEventListener('ui:open', (e) => { const d = e.target; if (!d.matches('dialog')) return; d.toggleAttribute('data-ui-strict', true); setTimeout(() => d.removeAttribute('data-ui-strict'), 500); });
+  document.addEventListener('mousedown', (e) => { if (e.target.matches('dialog[data-ui-strict]')) e.preventDefault(); });
 
   document.addEventListener('DOMContentLoaded', () => {
     const s = new URLSearchParams(location.search).get('state');
-    let left; if (!s || s === 'start') try { left = sessionStorage.getItem(PLACE); } catch { /* private window */ }
+    /* A reload stays where it was, also after the code */
+    const again = performance.getEntriesByType('navigation')[0]?.type === 'reload', was = history.state;
+    if (again && ['v-found', 'v-in', 'v-none'].includes(was?.v)) { ({ mail, person } = was); Object.assign(st, was.st); TEAMS = home() ? OWN : COLLEAGUES; if (!some()) return none(false); draw(); return view('v-found', false); }
+    let left; if (again && (!s || s === 'start')) try { left = sessionStorage.getItem(PLACE); } catch { /* private window */ }
     if (left) { mail = left; return toCode(); }
     if (s === 'start') return view('v-start', false);
     if (s === 'none') { mail = 'emma.walsh@northside.example'; return none(false); }

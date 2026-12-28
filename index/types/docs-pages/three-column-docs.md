@@ -85,7 +85,7 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 
 ## The same job elsewhere
 
-- phone: The tree as a list that goes one level in at a time, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a Back link on top.
+- phone: The tree as a list that goes one level in at a time, when a drawer with hundreds of pages is too long. See [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 - tablet: Tree and text in landscape, page list in a bar on top. In portrait the tree goes into a drawer.
 - terminal: Type a few letters of a page name with a preview beside the list, then open it. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
 - eink: Page through by part, with the place you came from pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
@@ -93,3 +93,4 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 ## Also consider
 
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
+- [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.

@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - If all fit without More, More is not there
 - Fixed order. Fill from the first name; the part picked last from More gets the last place, however wide it is
 - A tab that is open is never put away. When the row gets narrower the open one takes the last place
-- One picked part is kept at a time, for the session. The next pick from More replaces it
+- One picked part is kept at a time, for the session, also after a reload while another tab is open. The next pick from More replaces it
 - A part opened by a link to it is treated like a pick, so the open tab can always be seen
 - The label is More, always the same. It does not become the name of the hidden part
 - A problem in a hidden part puts the mark on More as well. When the part moves into the row, the mark moves with it
@@ -89,8 +89,8 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 
 ## Tested by agents, not by people
 
-- Feel: Like a plain row until you need the eighth part. Then one more press, and that part stays in the row.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
-- Easy: The mark on More and on the line in the menu led to the failed payment; A part picked from More stays one press away; At full width all eleven names stand in the row and More is gone
-- Hard: With no mark, you must open More to learn what is there; On a phone 7 of 11 parts are under More
+- Feel: Like a plain row until you need a part that is not in it. Then one more press, and that part stays in the row.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.5 of 7
+- Easy: The mark on More and on the line in the menu led to the failed payment in two presses; A part picked from More stays one press away, also after a reload; At full width all eleven names stand in the row and More is gone
+- Hard: On a phone 7 of 11 parts are under More, also the one that said what happened last; A long name such as Subscriptions pushes two others out of the row on a phone
 - Verdict: ship

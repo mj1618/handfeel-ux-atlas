@@ -83,8 +83,8 @@ One column. Time above the title, button full width under the text, menu beside 
 
 ## Tested by agents, not by people
 
-- Feel: Like a short handover note: each line says why and has the button that settles it.
-- Reached 4 of 8 goals, 0.8 presses on average, ease 3.5 of 7
-- Easy: Both open classes were settled in two presses, with the answer in the same row; A double press did nothing twice
-- Hard: On a phone the income change stands about 1,900 px down; No way from "28 no-shows" to the class behind it, except leaving for reports
+- Feel: Like a good handover note: each line says why and carries the button that settles it.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.1 of 7
+- Easy: The urgent class was settled with the first press, with the answer in the same row; A double press did it once; If somebody says no, the row opens again with the next person; A failed check never looks like "nothing to do"
+- Hard: On a phone the income change is at the very end of the page; "28 no-shows" leads nowhere here: the reason is in the reports
 - Verdict: ship

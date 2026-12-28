@@ -77,7 +77,7 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md): Grey bars in the shape of the content, until the content takes their place.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md): The old rows stay on screen, greyed out, until the new rows replace them.
-- [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md): Understand why this page did not come, and get on with what I was doing.
+- [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md): See why a page did not open, and carry on.
 
 ## Tested by agents, not by people
 

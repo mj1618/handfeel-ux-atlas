@@ -69,7 +69,7 @@
 
   /* What each part says in one line, and what it holds */
   const LINE = {
-    details: () => `Greenway Landscaping. ${half() ? 'Billing email is not complete.' : missing() ? 'No billing email.' : email}`,
+    details: () => (half() ? 'Billing email is not complete.' : `Greenway Landscaping. ${missing() ? 'No billing email.' : email}`),
     orders: () => '4 orders this quarter, $4,538.45 in all.',
     invoices: () => '$1,924.50 to be paid, $640.00 of it overdue.',
     files: () => '3 files. The last was added on 3 June.',
@@ -204,7 +204,8 @@
   });
 
   label(); sized(state === 'all-fit' ? 1056 : 640);
-  const asked = location.hash.slice(1); if (state === 'picked-from-more') picked = 'settings'; else if (tabOf(asked)) picked = asked;
+  const asked = location.hash.slice(1); if (state === 'picked-from-more') picked = 'settings';
+  else if (tabOf(asked)) { const kept = picked; picked = null; lay(); picked = tabOf(asked).hidden ? asked : kept; } // a link to a part under More counts as a pick
   show(state === 'picked-from-more' ? 'settings' : tabOf(asked) ? asked : 'details', true); lay();
   /* The picture shows what is behind More. The first press or key anywhere closes it. */
   if (/default|problem/.test(state) && !asked) requestAnimationFrame(() => { ui.show(menu, more, { align: 'end' }); more.setAttribute('aria-expanded', 'true'); addEventListener('keydown', (e) => { if (!menu.contains(document.activeElement) && document.activeElement !== more && e.key !== 'Escape') ui.hide(menu); }, { once: true, capture: true }); });

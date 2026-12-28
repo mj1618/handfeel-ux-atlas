@@ -4,7 +4,7 @@
 Each value has a Copy button. Secrets stay hidden until you press Show.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bank details, API keys, tracking numbers, invoice references, passwords.
 - Avoid when: Ordinary details nobody pastes anywhere. A copy button on every date is noise.
@@ -85,3 +85,12 @@ Label above value. Copy is a 44 px icon button at the right edge, Show stands le
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+
+## Tested by agents, not by people
+
+- Feel: One press and the value is with me. It does this one job, and nothing else on the list.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: One press instead of a drag, for every value; A hidden key can be copied without showing it; Copied without spaces is said beside the value
+- Hard: Nothing can be corrected here: combine it with another option; At 390 a shown key breaks over two lines
+- Still open: The test browser did not allow reading the clipboard, so the copied text itself was not compared
+- Verdict: ship

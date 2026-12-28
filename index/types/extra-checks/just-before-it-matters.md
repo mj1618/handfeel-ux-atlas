@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. A normal settings page: rows with name, value and a button
 2. Risky rows say it before the press, in small text with a key: "Asks for your passkey"
-3. Dialog "Confirm it is you": a box with the act and both values ("$2,000 to $5,000"), the button "Use your passkey", the quiet "Text me a code instead", and "After this we do not ask again for 10 minutes."
+3. Dialog "Confirm it is you": a box with the act and both values ("$2,000 to $5,000"), the button "Use your passkey", the quiet "Text me a code instead", and "After this we do not ask again for 10 minutes." With the code: "Send a new text", "Use your passkey instead", and who helps when both are gone
 4. The passkey window of the system, which you do not design
 5. A strip at the top of the page while the check counts: "You confirmed it is you at 9:12 am. We do not ask again until 9:22 am." with "Ask me again"
 6. The result inside the row: "Changed from $2,000 at 9:12 am. We emailed you about it."
@@ -43,16 +43,18 @@ Rebuild it with the product's own components. Not tested yet.
 - The code by text names the act: "480 216 is your code to raise your daily limit to $5,000."
 - After a change of contact, the old contact is told as well.
 - The check is made on the server with the act attached. The strip only shows what the server said.
+- 5 wrong codes stop codes for 5 minutes, also when the dialog is closed and opened again. The passkey still works.
 
 ## States
 
 - Everyday: no strip, risky rows marked
 - Asked: the dialog with the act
 - Passkey closed: "Your passkey was not used. Nothing has changed."
-- Code by text: the field in the same dialog, tries left when wrong
+- Code by text: the field in the same dialog, tries left when wrong, a new text and a way back to the passkey
 - Passed: strip on top, row changed, other rows free
 - Ran out while typing: the dialog opens with one line about it
 - Not possible: "The most you can set here is $20,000. A branch can set more." comes before any check
+- Too many tries: "5 wrong codes. Codes work again at 9:17 am. Your passkey still works."
 
 ## Keyboard
 
@@ -62,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The dialog is a sheet from below with full-width buttons, near the thumb and the sensor. Rows put the value under the name.
+The dialog is a sheet from below with full-width buttons, near the thumb and the sensor. Rows put the value under the name. While the window of the system is open, the sheet behind it is hidden.
 
 ## Accessibility
 

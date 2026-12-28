@@ -92,6 +92,6 @@ The filter is a readable sentence, and its underlined words are menus. Best for:
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md)
+[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Tables on small screens](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=table-filters. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.json

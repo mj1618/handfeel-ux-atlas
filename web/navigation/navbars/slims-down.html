@@ -67,14 +67,14 @@
   .account { width: 40px; height: 40px; display: grid; place-items: center; margin-right: -4px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .account:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .hire { margin-right: 8px; }
   @media (max-width: 1000px) and (min-width: 761px) { .full .brand .long { display: none; } .full .brand .short { display: inline; } .full .wrap { gap: 24px; } }
   .to-top { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; height: 100%; color: var(--text); font-weight: var(--fw-medium); text-decoration: none; border-radius: var(--r-sm); } .to-top svg { width: 24px; height: 24px; flex: none; color: var(--primary); } .to-top:hover .ui-truncate { text-decoration: underline; text-underline-offset: 3px; }
-  .slim .ui-btn { --_h: 32px; }
+  .slim .ui-btn { --_h: 32px; } #unfold { width: 36px; margin-right: -2px; color: var(--text); }
 
   .story { max-width: 672px; margin-inline: auto; } .story h1 { font-size: 36px; line-height: 44px; letter-spacing: -.024em; } .story .by { margin: 8px 0 24px; color: var(--text-muted); }
   .hero { width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: var(--r-lg); }
   .story :is(p, li) { font-size: 17px; line-height: 28px; text-wrap: pretty; } .story .by { font-size: var(--fs-14); line-height: 20px; } .story h2 { margin: 48px 0 8px; font-size: 22px; line-height: 30px; letter-spacing: -.014em; } .story h2:focus { outline: 0; } .story p { margin: 0 0 16px; color: var(--text); max-width: none; }
   .story .toc { margin: 28px 0 32px; padding: 16px 0; border-block: 1px solid var(--line); } .toc ol { columns: 2; margin: 4px 0 0; padding: 0; list-style: none; } .toc a { display: block; padding: 4px 0; font-size: 15px; line-height: 24px; } .toc b { font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); }
   @media (max-width: 760px) {
-    :root { --full: 60px; } .full .wrap { padding-right: 8px; } .full .brand svg { width: 30px; height: 30px; } .bar .links { display: none; } #menu-btn { display: inline-flex; } .brand .long { display: none; } .brand .short { display: inline; } .slim { height: 48px; } .slim .wrap { padding-right: 8px; } .slim .ui-btn { --_h: 36px; }
+    :root { --full: 60px; } .full .wrap { padding-right: 8px; } .full .brand svg { width: 30px; height: 30px; } .bar .links { display: none; } #menu-btn { display: inline-flex; } .brand .long { display: none; } .brand .short { display: inline; } .slim { height: 48px; } .slim .wrap { padding-right: 8px; } .slim .ui-btn { --_h: 36px; } .slim .wrap { gap: 8px; padding-right: 4px; } #unfold { --_h: 44px; width: 44px; margin: 0; } .to-top svg { display: none; }
     .story h1 { font-size: 28px; line-height: 34px; } .toc ol { columns: 1; } .toc a { padding: 10px 0; } .full .hire, .account { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .bar > * { transition: none; } }
@@ -121,6 +121,7 @@
   <div class="slim" id="slim"><div class="wrap">
     <a class="to-top" id="to-top" href="#top" aria-label="How to set up a home office, back to the top"><svg aria-hidden="true"><use href="#g-mark"/></svg><span class="ui-truncate" id="slim-name">How to set up a home office</span></a>
     <a class="ui-btn ui-btn--primary" href="#products/home-office">Shop home office</a>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="unfold" aria-label="Show the menu"><i data-ui-icon="menu"></i></button>
   </div></div>
 </header>
 <nav class="sheet" id="sheet" aria-label="All places" hidden>
@@ -207,7 +208,7 @@
     $$('[data-place]').forEach((a) => { const is = a.dataset.place === place; if (is) a.setAttribute('aria-current', a.getAttribute('href') === address ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     $$('[data-address]').forEach((a) => { if (a.getAttribute('href') === address) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => route(!location.hash)); // Back to the address without a page is the first page again
   /* Signed in or not. Both forms of the bar are in the page, and one of them shows. */
   function sign(is, say) {
     signedIn = is; $$('[data-when]').forEach((el) => { el.hidden = (el.dataset.when === 'in') !== is; });
@@ -275,6 +276,12 @@
     const a = e.target.closest('a[href^="#to-"], a[href="#top"]'); if (!a) return; e.preventDefault();
     if (a.hash === '#top') { jump('top'); setTimeout(() => $('.full .brand').focus({ preventScroll: true, focusVisible: e.detail === 0 }), 90); return; }
     const h = $(a.hash); jump(h); h.focus({ preventScroll: true }); history.replaceState(null, '', a.hash);
+  });
+  // The visible way back to the links, for people who do not find out that scrolling up brings them
+  $('#unfold').addEventListener('click', (e) => {
+    set(false); last = turn = scrollY;
+    if (small.matches) openSheet();
+    setTimeout(() => (small.matches ? menuBtn : $('.full .links a')).focus({ preventScroll: true, focusVisible: e.detail === 0 }), 90); // once the full bar can take it
   });
   onRoute = ({ page }) => { $('#slim-name').textContent = document.title.split(',')[0]; $('#to-top').setAttribute('aria-label', `${$('#slim-name').textContent}, back to the top`); if (page !== 'guides') { set(false); last = turn = 0; } };
   addEventListener('DOMContentLoaded', () => {

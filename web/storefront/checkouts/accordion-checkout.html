@@ -76,7 +76,7 @@
   <form id="main" novalidate><h1>Checkout</h1><div id="folds"></div></form>
   <aside class="side" id="sum" aria-label="Your order"></aside>
 </main>
-<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="bank" aria-labelledby="bank-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bank-t">Approve this in your bank’s app</h2></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="bank" aria-labelledby="bank-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bank-t" tabindex="-1" autofocus>Approve this in your bank’s app</h2></div>
   <div class="ui-dialog__body"><p>Your bank wants to be sure it is you. Open its app and approve <b class="ui-num" id="bank-x"></b> to Northgate Kitchen.</p><p class="fine" style="margin-top:8px">Nothing is taken until you approve it.</p></div>
   <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">I have approved it</button></div></dialog>
 <script>
@@ -140,8 +140,9 @@
     ${o.country === 'AU' ? `${field('suburb', 'is-third')}<div class="ui-field is-third is-keep"><label class="ui-label" for="f-region">State</label><span class="ui-select"><select id="f-region" data-f="region" autocomplete="address-level1" aria-describedby="e-region"><option value="">Choose</option>${['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'].map((s) => `<option ${o.region === s ? 'selected' : ''}>${s}</option>`).join('')}</select></span><p class="ui-error" id="e-region" hidden></p></div>${field('postcode', 'is-third is-keep')}` : `${field('suburb', 'is-half')}${field('postcode', 'is-half')}`}</div>`;
   const contactFields = () => `<div class="ui-fields">${field('email', 'is-half')}${field('phone', 'is-half')}</div>`;
   const wayList = () => `<div class="ui-choices ui-choices--list ways" role="radiogroup" aria-label="Delivery">${Object.entries(WAYS[o.country]).map(([k, w]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${k}" ${way() === w ? 'checked' : ''}><span class="ui-choice__text"><span>${w[1]}</span><span class="ui-small ui-muted">${w[0]}${o.country === 'AU' ? '' : `, to ${COUNTRY[o.country]}`}</span></span><span class="end">${money(w[2])}</span></label>`).join('')}</div>`;
+  const brand = (n) => n[0] === "4" ? "Visa" : n[0] === "5" ? "Mastercard" : "Credit or debit";
   const payFields = () => `<div class="pays" role="radiogroup" aria-label="Payment method">
-    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="method" value="card" ${o.method === 'card' ? 'checked' : ''}><span>Card</span><span class="end fine" id="brand">Credit or debit</span></label>
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="method" value="card" ${o.method === 'card' ? 'checked' : ''}><span>Card</span><span class="end fine" id="brand">${brand(o.number)}</span></label>
       <div class="pays__body" ${o.method === 'card' ? '' : 'hidden'}><div class="card4">${field('number')}${field('exp', 'is-3')}${field('cvc', 'is-3')}${field('holder')}</div>
       <label class="ui-choice" style="margin-top:16px"><input class="ui-check" type="checkbox" id="same" ${o.same ? 'checked' : ''}><span>The billing address is the delivery address</span></label>
       <div class="card4" id="billing" style="margin-top:16px" ${o.same ? 'hidden' : ''}>${field('bstreet')}${field('bsuburb', 'is-3')}${field('bpostcode', 'is-3')}</div></div></div>
@@ -176,7 +177,7 @@
   const KEEP = `checkout-${document.title}`;
   function keep() { if (new URLSearchParams(location.search).get('state')) return; const { number, exp, cvc, ...rest } = o; try { sessionStorage.setItem(KEEP, JSON.stringify(rest)); } catch { /* private window */ } }
   document.addEventListener('input', (e) => {
-    const id = e.target.dataset?.f; if (!id) return;
+    const id = e.target.dataset?.f; if (!id || id === 'country') return; /* the country is handled on change, where the old price is still known */
     const el = e.target;
     if (id === 'number' || id === 'exp') { /* groups of four, and MM / YY, without moving the text cursor away */
       const before = digits(el.value.slice(0, el.selectionStart)).length, d = digits(el.value).slice(0, id === 'number' ? 16 : 4);
@@ -184,7 +185,7 @@
       el.value = id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && !back) ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
       let at = 0, seen = 0; while (seen < before && at < el.value.length) if (/\d/.test(el.value[at++])) seen++;
       if (id === 'exp' && seen === d.length) at = el.value.length; el.setSelectionRange(at, at);
-      if (id === 'number') byId('brand').textContent = d[0] === '4' ? 'Visa' : d[0] === '5' ? 'Mastercard' : 'Credit or debit';
+      if (id === 'number') byId("brand").textContent = brand(d);
     }
     o[id] = el.value; if (el.getAttribute('aria-invalid') && RULE[id] && !RULE[id](el.value.trim())) tell(id, ''); keep();
   });
@@ -201,7 +202,7 @@
       <dl class="ui-totals cut"><dt>Items</dt><dd>${money(goods())}</dd>${s.cut ? `<dt>Discount, 10%</dt><dd>${money(-s.cut)}</dd>` : ''}<dt>Delivery, ${way()[0].toLowerCase()}</dt><dd>${money(way()[2])}</dd>
         ${s.gift ? `<dt>Total</dt><dd>${money(s.total)}</dd><dt>Gift card</dt><dd>${money(-s.gift)}</dd>` : ''}<div class="ui-totals__sum"><dt>${s.gift ? 'To pay now' : 'Total'}</dt><dd>${money(s.due)}</dd></div></dl>
       <p class="fine">${o.country === 'AU' ? `Includes GST of ${money(s.total / 11)}` : 'No GST. Import duty may be charged when it arrives.'}</p></details>`;
-    document.querySelectorAll('[data-pay]').forEach((b) => { b.innerHTML = `<span>${payWords()}</span>`; });
+    document.querySelectorAll('[data-pay]').forEach((b) => { if (b.textContent !== payWords()) b.innerHTML = `<span>${payWords()}</span>`; });
   }
   const payWords = () => { const d = sums().due; return d <= 0 ? 'Place order' : o.method === 'bank' ? `Place order for ${money(d)}` : `Pay ${money(d)}`; };
   matchMedia('(min-width: 861px)').addEventListener('change', (e) => { const d = byId('sum')?.querySelector('details'); if (d) d.open = e.matches; });
@@ -229,8 +230,8 @@
   }
   function askBank(refused) { byId('bank-x').textContent = money(sums().due); bankNo = refused; ui.open('bank'); }
   let bankNo = () => {};
-  const REFUSED = (why = 'Your bank gave no reason. Check the details, try another card, or call the number on the back of it.') => `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your card was not accepted. Nothing was taken.</p><p>${why}</p></div></div>`;
-  byId('bank').addEventListener('close', () => { byId('bank').returnValue === 'yes' ? paid() : bankNo('You did not approve the payment with your bank. Press Pay to try again, or use another card.'); });
+  const REFUSED = (why = 'Your bank gave no reason. Check the details, try another card, or call the number on the back of it.', title = 'Your card was not accepted.') => `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title} Nothing was taken.</p><p>${why}</p></div></div>`;
+  byId('bank').addEventListener('close', () => { byId('bank').returnValue === 'yes' ? paid() : bankNo('Press Pay to try again, or use another card.', 'The payment was not approved with your bank.'); });
   function paid() {
     const s = sums(), bank = o.method === 'bank' && s.due > 0; try { sessionStorage.removeItem(KEEP); } catch { /* private window */ }
     document.title = `Order 4471 is ${bank ? 'waiting for payment' : 'paid'}`; codeOpen = false;
@@ -273,7 +274,7 @@
     if (t.dataset.f === 'country') { priceBefore ??= way()[2]; o.country = t.value; o.region = ''; byId('address').innerHTML = addressFields(); drawSum(); byId('f-country').focus(); }
     keep();
   });
-  const refused = (why) => { refusal = REFUSED(why) + '<div style="height:16px"></div>'; draw(); byId('f-number').focus(); byId('refused').scrollIntoView({ block: 'center' }); };
+  const refused = (...why) => { refusal = REFUSED(...why) + '<div style="height:16px"></div>'; draw(); byId('f-number').focus(); byId('refused').scrollIntoView({ block: 'center' }); };
   const changedNote = (from) => { note = `<div class="ui-alert" role="status" style="margin-bottom:16px">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Delivery to ${COUNTRY[o.country]} costs ${money(way()[2])} instead of ${money(from)}</p><p>Because the address changed. The total is now ${money(sums().total)}.</p></div></div>`; };
   main.addEventListener('submit', (e) => {
     e.preventDefault(); if (paying || !allRight(PARTS[at].ids())) return;

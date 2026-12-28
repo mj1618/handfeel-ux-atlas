@@ -22,7 +22,7 @@
   .none { margin: 4px 0 0; color: var(--text-muted); }
   /* The open one steps out by exactly its padding, so its fields stand in line with the text of the others. */
   .part.is-open { margin: 0 -24px var(--sp-4); padding: var(--sp-4) 24px var(--sp-5); border: 1px solid var(--line-field); border-radius: var(--r-lg); } .part.is-open + .part { border-top-color: transparent; }
-  .part form { margin-top: var(--sp-3); display: grid; gap: var(--sp-5); } .part form .ui-stack { gap: var(--sp-5); } .do { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; } .do p { margin: 0; color: var(--bad); }
+  .part form { margin-top: var(--sp-3); display: grid; gap: var(--sp-5); } .part form .ui-stack { gap: var(--sp-5); } .do { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; } .do p { margin: 0; color: var(--bad); } .do p.is-fine { color: var(--text-muted); }
   .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .first { width: 320px; } .first p { margin: 0 0 var(--sp-3); text-wrap: pretty; } .first .ui-stack { gap: var(--sp-2); }
   @media (max-width: 860px) { .crumb { display: none; } .part.is-open { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); border-inline: 0; border-radius: 0; } }
@@ -123,13 +123,16 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   /* True when it is saved. Only this section is sent, and only this section can be refused. */
   async function save(p, focus = true) {
-    if (busy) return false; const v = Object.fromEntries(PARTS[p].map((id) => [id, read(field(id))])), list = diff(p), s = part(p), b = $('[type="submit"]', s), note = $('.do p', s); note.textContent = '';
+    if (busy) return false; const v = Object.fromEntries(PARTS[p].map((id) => [id, read(field(id))])), list = diff(p), s = part(p), b = $('[type="submit"]', s), note = $('.do p', s); note.textContent = ''; note.className = '';
     if (!list.length) { close(p, focus); return true; }
     const e = faults(v); if (p === 'stocks' && !/^\d*$/.test(v.again)) e.again = 'Use a whole number'; for (const id of PARTS[p]) fault(id, e[id]); const bad = Object.keys(e); if (bad.length) { by(bad[0]).focus(); return false; }
     busy = true; b.setAttribute('aria-busy', 'true'); await wait(700); busy = false; b.removeAttribute('aria-busy');
     if (down) { down = false; note.textContent = 'Not saved: the server did not answer. What you wrote is still here.'; b.focus({ focusVisible: false }); return false; }
     if (p === 'product' && taken(v.sku)) { fault('sku', `Already used by ${taken(v.sku)}`); by('sku').focus(); return false; }
-    const old = Object.fromEntries(PARTS[p].map((id) => [id, data[id]])); Object.assign(data, v); told[p] = { text: `Saved ${clock()}`, undo: old }; close(p, focus); return true;
+    const old = Object.fromEntries(PARTS[p].map((id) => [id, data[id]])); Object.assign(data, v); told[p] = { text: `Saved ${clock()}`, undo: old };
+    /* Typed while it saved: the section stays open, so nothing goes with it. */
+    if (PARTS[p].some((id) => read(field(id)) !== v[id])) { hints(); note.className = 'is-fine'; note.textContent = `Saved ${clock()}. What you typed since then is not saved yet.`; return false; }
+    close(p, focus); return true;
   }
   $$('.part form').forEach((f) => {
     const p = f.closest('.part').dataset.part;
@@ -151,7 +154,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     next = p; by('first-t').innerHTML = `<b>${esc(title(open))}</b> is still open with ${n(k, 'change')}.`; $('[data-first="save"]').textContent = `Save and edit ${low(p)}`; $('[data-first="drop"]').textContent = `Drop ${k === 1 ? 'it' : 'them'} and edit ${low(p)}`; ui.show(by('first'), e.target.closest('[data-edit]'), { align: 'end' }); $('[data-first="save"]').focus({ focusVisible: false });
   });
   by('first').addEventListener('click', async (e) => { const b = e.target.closest('[data-first]')?.dataset.first; if (!b) return; const p = next; ui.hide(by('first')); if (b === 'drop') { open = null; edit(p); } else if (await save(open, false)) edit(p); });
-  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const k = open ? diff(open).length : 0; if (!k) return toast('You can leave: everything is saved', { kind: 'info' }); part(open).scrollIntoView({ block: 'nearest' }); $('.do p', part(open)).textContent = `Save or cancel before you go: ${n(k, 'change')} here ${k === 1 ? 'is' : 'are'} not saved.`; $('[type="submit"]', part(open)).focus(); }));
+  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const k = open ? diff(open).length : 0; if (!k) return toast('You can leave: everything is saved', { kind: 'info' }); part(open).scrollIntoView({ block: 'nearest' }); $('.do p', part(open)).className = ''; $('.do p', part(open)).textContent = `Save or cancel before you go: ${n(k, 'change')} here ${k === 1 ? 'is' : 'are'} not saved.`; $('[type="submit"]', part(open)).focus(); }));
   if (self === top) addEventListener('beforeunload', (e) => { if (open && diff(open).length) e.preventDefault(); });
 
   /* ---- states ---- */

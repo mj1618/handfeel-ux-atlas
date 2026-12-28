@@ -25,6 +25,7 @@
 .phone :focus-visible { outline-offset: -2px; }
 .phone .ui-control :focus-visible { outline: 0; }
 .notset { color: var(--text-muted); font-size: 13px; }
+.phone .ui-empty { grid-template-columns: minmax(0, 1fr); } .phone .ui-empty h3 { max-width: 100%; overflow-wrap: anywhere; }
 .phone__find input::-webkit-search-cancel-button { display: none; }
 .wait { display: grid; gap: 20px; padding: 16px; } .wait > div { display: grid; gap: 8px; }
 
@@ -192,7 +193,7 @@ function table(root, sfx, state) {
     if (S.mode === 'loading') return `<div class="wait" role="status" aria-label="Loading invoices">${Array(8).fill('<div><span class="ui-skel" style="width:58%"></span><span class="ui-skel" style="width:34%"></span></div>').join('')}</div>`;
     if (S.mode === 'failed') return `<div class="ui-empty">${ui.icon('offline')}<h3>The invoices did not load</h3><p>The connection dropped. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" data-retry>Try again</button></div></div>`;
     if (S.mode === 'empty') return `<div class="ui-empty">${ui.art('money')}<h3>No invoices yet</h3><p>Invoices you create on any device appear here.</p></div>`;
-    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches${S.q ? ` “${esc(S.q)}”` : ''}</h3><p>Search looks at customer, city, contact, number, status and due date.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
+    if (!list.length) return `<div class="ui-empty">${ui.icon('search')}<h3>No invoice matches ${S.q ? `“${esc(S.q.length > 40 ? S.q.slice(0, 40) + '…' : S.q)}”` : 'these filters'}</h3><p>${S.q ? `Search looks at customer, city, contact, number, status and due date.${filters() ? ' The filters are on as well.' : ''}` : 'Every filter that is on has to fit. Take one away to see more.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all ${rows.length}</button></div></div>`;
   };
 
   const find = $('#find'), body = $('#body');

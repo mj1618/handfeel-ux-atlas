@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price list with collected changes and a review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cells { table-layout: fixed; }
+  .cells td[role=gridcell] { position: relative; padding: 0; outline: 0; }
+  .v { display: flex; align-items: center; gap: 8px; height: 43px; padding: 0 12px; border-radius: var(--r-sm); min-width: 0; }
+  .is-num > .v { justify-content: flex-end; }
+  .v > span:not(.ui-status) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .can > .v { cursor: text; } .can:hover > .v { box-shadow: inset 0 0 0 1px var(--line-field); background: var(--surface); }
+  td:focus-visible > .v, td[role=gridcell]:focus > .v { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lock > .v { color: var(--text-muted); }
+  .cellin { display: block; width: 100%; height: 43px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); position: relative; z-index: 1; }
+  .cellin.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cellin[aria-invalid="true"] { outline-color: var(--bad); box-shadow: 0 0 0 4px color-mix(in oklab, var(--bad) 14%, transparent); }
+  .is-bad > .v { box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+  td.is-bad:focus > .v { box-shadow: inset 0 0 0 2px var(--bad); }
+  .note { position: fixed; inset: auto; margin: 0; border: 0; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; }
+  .note p { margin: 0; } .note.is-bad p:first-child { color: var(--bad); font-weight: var(--fw-medium); } .note .ui-row { margin-top: 8px; }
+  @media (max-width: 640px) { .cellin { font-size: 16px; } }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; } .top h1 { flex: 1; }
+  .c-sku { width: 128px; } .c-n { width: 168px; } .c-m { width: 150px; }
+  .is-new > .v { background: var(--wash-accent); border-radius: 0; height: 43px; } .is-new:hover > .v { background: var(--surface); border-radius: var(--r-sm); }
+  .is-new b { font-weight: var(--fw-strong); } .v s { color: var(--text-muted); font-size: var(--fs-13); }
+  .odd { color: var(--warn); line-height: 0; margin-right: auto; }
+  .ui-savebar { min-height: 64px; } .ui-savebar p b { font-weight: var(--fw-strong); } .ui-savebar small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  html { scroll-padding-bottom: 88px; }
+  .rev { display: grid; gap: var(--sp-5); } .rev section > h3 { margin: 0 0 2px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .rev ul { margin: 0; padding: 0; list-style: none; }
+  .ch { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 64px; gap: 2px 12px; align-items: center; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .ch .to { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .ch .to s { color: var(--text-muted); margin-right: 8px; } .ch .to b { font-weight: var(--fw-strong); } .ch .pc { text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .ch .why { display: block; color: var(--warn); font-size: var(--fs-13); } .ch.is-off :is(b, .nm) { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .when { display: grid; gap: 8px; } .when .ui-row { flex-wrap: wrap; gap: 8px 20px; } .when .ui-control { width: 190px; }
+  .after:not([hidden]) { display: flex; }
+  @media (max-width: 860px) { .c-sku, .h-sku, .cells [data-k=sku] { display: none; } }
+  @media (max-width: 640px) {
+    .cells, .cells tbody { display: block; } .cells thead, .cells colgroup { display: none; }
+    .cells tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 10px 0 14px; border-bottom: 1px solid var(--line); } .cells tbody tr:hover { background: none; }
+    .cells td[role=gridcell] { display: block; height: auto; border: 0; } .cells td:is([data-k=sku], [data-k=cost], [data-k=margin]) { display: none; }
+    .cells [data-k=name] { grid-column: 1 / -1; } .cells [data-k=name] .v { padding: 0; height: auto; min-height: 24px; } .cells [data-k=name] .v > span { white-space: normal; }
+    .cells td[data-label]::before { content: attr(data-label); display: block; text-align: left; margin-bottom: 2px; font-size: var(--fs-12); color: var(--text-muted); }
+    .cells .can .v { box-shadow: inset 0 0 0 1px var(--line-field); border-radius: var(--r-sm); } .cells .is-new .v { box-shadow: inset 0 0 0 1px var(--accent); } .cells .is-bad .v { box-shadow: inset 0 0 0 1px var(--bad) !important; } .cells td:focus .v { box-shadow: inset 0 0 0 2px var(--accent) !important; }
+    .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex: 1 0 100%; } .ui-savebar .ui-btn { flex: 1; } .desk { display: none; }
+    .ch { grid-template-columns: 20px minmax(0, 1fr) auto; } .ch .pc { display: none; } .when .ui-control { width: 100%; }
+    #rev .ui-dialog__foot .ui-btn { flex: 1; }
+  }
+  .ui-toasts { bottom: 100px; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-stack">
+    <div class="top"><h1 class="ui-title">Price list</h1></div>
+    <div class="ui-alert ui-alert--good after" id="after" role="status" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="aft"></p><p id="aft2"></p></div><button class="ui-btn ui-btn--sm" id="undo">Undo all</button></div>
+    <div class="ui-tablewrap">
+      <table class="ui-table cells" id="t" role="grid" aria-label="Price list, changes wait until you apply them">
+        <colgroup><col><col class="c-sku"><col class="c-n"><col class="c-n"><col class="c-m"><col class="c-n"></colgroup>
+        <thead><tr role="row"><th role="columnheader">Product</th><th role="columnheader" class="h-sku">SKU</th><th role="columnheader" class="is-num">Cost</th><th role="columnheader" class="is-num">Price</th><th role="columnheader" class="is-num">Margin</th><th role="columnheader" class="is-num">Reorder at</th></tr></thead>
+        <tbody role="rowgroup" id="body"></tbody>
+      </table>
+    </div>
+    <div class="ui-savebar" id="bar"><p id="sum" role="status"></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="look"></button></div>
+  </div>
+</main>
+<div class="note" id="note" popover="manual" role="status"></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="rev" data-ui-strict>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="revt">Review changes</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="rev" id="revb"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to the list</button><button class="ui-btn ui-btn--primary" id="apply"><span></span></button></div>
+</dialog>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RAW = [
+    ['Stoneware mug', 'White', 'MUG-WHT', 'Clayworks Studio', 6.2, 18, 46, 20], ['Stoneware mug', 'Slate', 'MUG-SLT', 'Clayworks Studio', 6.2, 18, 31, 20],
+    ['Stoneware mug', 'Sage', 'MUG-SGE', 'Clayworks Studio', 6.2, 18, 8, 20], ['Stoneware mug', 'Clay', 'MUG-CLY', 'Clayworks Studio', 6.2, 18, 24, 20],
+    ['Small bowl', 'White', 'BWL-WHT', 'Clayworks Studio', 7.4, 24, 52, 15], ['Small bowl', 'Slate', 'BWL-SLT', 'Clayworks Studio', 7.4, 24, 19, 15],
+    ['Dinner plate, 27 cm', 'White', 'PLT-WHT', 'Clayworks Studio', 9.8, 32, 64, 24], ['Dinner plate, 27 cm', 'Slate', 'PLT-SLT', 'Clayworks Studio', 9.8, 32, 40, 24],
+    ['Linen apron', 'Oat', 'APR-OAT', 'Harbour Textiles', 14.5, 49, 17, 10], ['Linen apron', 'Navy', 'APR-NVY', 'Harbour Textiles', 14.5, 49, 22, 10],
+    ['Linen apron', 'Charcoal', 'APR-CHR', 'Harbour Textiles', 14.5, 49, 0, 10], ['Linen napkins, set of 4', 'Oat', 'NAP-OAT', 'Harbour Textiles', 11, 38, 28, 12],
+    ['Linen napkins, set of 4', 'Navy', 'NAP-NVY', 'Harbour Textiles', 11, 38, 14, 12], ['Tea towel', 'Striped', 'TWL-STR', 'Harbour Textiles', 3.1, 12, 90, 40],
+    ['Tea towel', 'Checked', 'TWL-CHK', 'Harbour Textiles', 3.1, 12, 73, 40], ['Oak serving board', 'Small', 'BRD-SML', 'Oak and Iron', 12, 42, 21, 8],
+    ['Oak serving board', 'Medium', 'BRD-MED', 'Oak and Iron', 16, 56, 13, 8], ['Oak serving board', 'Large', 'BRD-LRG', 'Oak and Iron', 22.5, 79, 6, 8],
+    ['Cast iron pan, 26 cm', '', 'PAN-026', 'Oak and Iron', 31, 95, 11, 6], ['Glass tumbler, 300 ml', '', 'TMB-300', 'Northgate Trading', 2.9, 9.5, 144, 60],
+    ['Water carafe, 1 litre', '', 'CRF-100', 'Northgate Trading', 8.7, 34, 26, 12], ['Soy candle', 'Fig', 'CND-FIG', 'Northgate Trading', 5.6, 22, 35, 18],
+    ['Soy candle', 'Cedar', 'CND-CDR', 'Northgate Trading', 5.6, 22, 41, 18], ['Enamel roasting tin with lid and removable rack, extra large', 'Cream', 'TIN-XLC', 'Oak and Iron', 27, 88, 9, 4]];
+  const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
+  const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
+  const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
+  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
+  const readPrice = (text, now) => {
+    const t = text.replace(/[$,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d*\.?\d+)(%?)$/);
+    if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
+    if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
+    const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
+  };
+  const readCount = (text, now) => {
+    const t = text.replace(/[,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d+)$/);
+    if (!t) return { why: 'Type a number. If there are none, type 0.' };
+    if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
+    if (!m) return { why: `“${text.trim()}” is not a number.` };
+    const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
+  };
+  /* ---- moving between cells and opening one: one cell has the focus, at most one is open ---- */
+  function cellGrid(table, o) {
+    let cur = null, ed = null;
+    const trs = () => $$('tbody tr[data-id]', table).filter((r) => r.getClientRects().length);
+    const tds = (tr) => [...tr.children].filter((c) => c.getAttribute('role') === 'gridcell' && c.getClientRects().length);
+    const aim = (td, focus = true) => { if (!td) return; if (cur) cur.tabIndex = -1; cur = td; td.tabIndex = 0; if (focus) td.focus(); };
+    const step = (td, dy, dx) => {
+      const list = trs(), tr = td.closest('tr'), i = list.indexOf(tr) + dy, line = tds(tr);
+      if (dy) return list[i] ? tds(list[i])[line.indexOf(td)] ?? null : null;
+      return line[line.indexOf(td) + dx] ?? null;
+    };
+    const nextOpen = (td, d) => { const all = trs().flatMap(tds); for (let i = all.indexOf(td) + d; all[i]; i += d) if (o.kind(all[i]) === 'text') return all[i]; return null; };
+    function open(td, text, quiet) {
+      if (ed?.td === td) { if (!quiet) ed.input.focus(); return; }
+      if (ed) finish('away');
+      const input = document.createElement('input'), start = o.start(td);
+      input.className = `cellin${quiet ? ' is-focus' : ''}`; input.value = text ?? start; input.autocomplete = 'off'; input.spellcheck = false;
+      input.inputMode = o.mode?.(td) ?? 'text'; input.setAttribute('aria-label', o.label(td)); input.dataset.start = start;
+      if (td.classList.contains('is-num')) input.classList.add('is-num');
+      aim(td, false); td.classList.add('is-open'); td.replaceChildren(input); ed = { td, input };
+      input.oninput = () => o.typing?.(td, input.value);
+      input.onfocus = () => input.classList.remove('is-focus');
+      input.onblur = () => { if (ed?.input === input && document.hasFocus()) finish('away'); };
+      input.onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); if (finish('enter')) { aim(step(td, e.shiftKey ? -1 : 1, 0) ?? td); } }
+        else if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); if (finish('tab')) { const n = nextOpen(td, e.shiftKey ? -1 : 1); if (n) open(n); else aim(td); } }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+        else e.stopPropagation();
+      };
+      o.opened?.(td, input);
+      if (!quiet) { input.focus(); if (text == null) input.select(); }
+      if (text != null) o.typing?.(td, input.value);
+    }
+    const drop = () => { const { td } = ed; ed = null; td.classList.remove('is-open'); return td; };
+    /* true when the value was taken; 'enter' and 'tab' stay in the cell when it was not */
+    function finish(how) {
+      const { td, input } = ed, ok = o.commit(td, input.value, how, input.value === input.dataset.start);
+      if (!ok && how !== 'away') { input.setAttribute('aria-invalid', 'true'); return false; }
+      drop(); o.paint(td); return true;
+    }
+    function cancel() { if (!ed) return; const td = drop(); o.cancel?.(td); o.paint(td); aim(td); }
+    table.addEventListener('click', (e) => {
+      const td = e.target.closest('[role=gridcell]'); if (!td || e.target.closest('input, button, a, label')) return;
+      if (o.kind(td) === 'text') open(td); else { if (ed) finish('away'); aim(td); o.press(td); }
+    });
+    table.addEventListener('focusin', (e) => { const td = e.target.closest('[role=gridcell]'); if (td && e.target === td) { if (cur && cur !== td) cur.tabIndex = -1; cur = td; td.tabIndex = 0; o.focus?.(td); } });
+    table.addEventListener('keydown', (e) => {
+      const td = e.target; if (td.getAttribute('role') !== 'gridcell') return;
+      const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], line = tds(td.closest('tr'));
+      if (go && !e.metaKey && !e.ctrlKey) { e.preventDefault(); return aim(step(td, ...go) ?? td); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const l = e.ctrlKey || e.metaKey ? tds(trs().at(e.key === 'Home' ? 0 : -1)) : line; return aim(l.at(e.key === 'Home' ? 0 : -1)); }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); return o.kind(td) === 'text' ? open(td) : o.press(td); }
+      if (o.kind(td) !== 'text') { if (e.key === ' ') { e.preventDefault(); o.press(td); } return; }
+      if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); return open(td, ''); }
+      if (e.key.length === 1) { e.preventDefault(); open(td, e.key); }
+    });
+    return { aim, open, cancel, get editor() { return ed; }, get current() { return cur; }, finish: () => ed && finish('away') };
+  }
+  /* The small message under a cell: a reason, a lock, somebody else's change. One at a time. */
+  const note = $('#note');
+  const tell = (td, html, bad) => { ui.hide(note); note.className = `note${bad ? ' is-bad' : ''}`; note.innerHTML = html; ui.show(note, td, { manual: true, align: td.classList.contains('is-num') ? 'end' : 'start' }); };
+  const hush = () => ui.hide(note);
+  note.addEventListener('pointerdown', (e) => e.preventDefault()); // the cell keeps the focus, and the phone its keyboard
+  const list = rows.slice(0, 18), pend = new Map(), key = (r, k) => `${r.id}.${k}`, NAMES = { price: 'Price', low: 'Reorder at' }, KS = ['name', 'sku', 'cost', 'price', 'margin', 'low'];
+  const cellOf = (r, k) => $(`#body tr[data-id="${r.id}"] [data-k="${k}"]`), rowOf = (td) => byId(td.closest('tr').dataset.id), bad = new Map(), out = new Set();
+  const say = (k, v) => (k === 'price' ? money(v) : String(v)), now = (r, k) => pend.get(key(r, k)) ?? r[k];
+  const theirs = new Map(); // changed by somebody else since the edit began
+  let when = 'now', day = ui.date.iso(ui.date.addDays(ui.date.today(), 4)), done = null;
+  const flag = (r, k) => {
+    const v = pend.get(key(r, k)); if (v == null || k !== 'price') return '';
+    if (theirs.has(key(r, k))) return `Priya set this to ${money(theirs.get(key(r, k)))} at 2:20 pm. Yours would replace it.`;
+    if (v < r.cost) return `Below cost, which is ${money(r.cost)}.`;
+    const p = Math.round((v / r.price - 1) * 100); return Math.abs(p) >= 40 ? `${p > 0 ? 'Up' : 'Down'} ${Math.abs(p)}%. A typing slip?` : '';
+  };
+  function paint(td) {
+    if (!td || td.classList.contains('is-open')) return; const r = rowOf(td), k = td.dataset.k, id = key(r, k), v = pend.get(id), b = bad.get(id);
+    td.classList.toggle('is-new', v != null && !b); td.classList.toggle('is-bad', !!b);
+    if (k === 'name') td.innerHTML = `<div class="v"><span title="${esc(full(r))}">${esc(full(r))}</span></div>`;
+    else if (k === 'sku') td.innerHTML = `<div class="v">${r.sku}</div>`; else if (k === 'cost') td.innerHTML = `<div class="v">${money(r.cost)}</div>`;
+    else if (k === 'margin') td.innerHTML = `<div class="v">${margin(now(r, 'price'), r.cost)}</div>`;
+    else td.innerHTML = `<div class="v">${flag(r, k) ? `<span class="odd" title="Worth a look">${ui.icon('alert', 'sm')}</span>` : ''}${b ? esc(b.text) : v != null ? `<s><span class="ui-sr">was </span>${say(k, r[k])}</s><b><span class="ui-sr">now </span>${say(k, v)}</b>` : say(k, r[k])}</div>`;
+  }
+  $('#body').innerHTML = list.map((r) => `<tr role="row" data-id="${r.id}">${KS.map((k) => `<td role="gridcell" tabindex="-1" data-k="${k}" class="${/name|sku/.test(k) ? '' : 'is-num'} ${NAMES[k] ? 'can' : 'lock'}"${NAMES[k] ? ` data-label="${NAMES[k]}"` : ' aria-readonly="true"'}></td>`).join('')}</tr>`).join('');
+  $$('#body [data-k=name]').forEach((td) => td.classList.remove('lock'));
+  const all = () => $$('#body td').forEach(paint);
+  const items = () => [...pend].map(([id, to]) => { const [i, k] = id.split('.'), r = byId(i); return { id, r, k, from: theirs.get(id) ?? r[k], to, why: flag(r, k) }; });
+  function bar() {
+    const n = pend.size, it = items(), pr = it.filter((x) => x.k === 'price'), goods = new Set(it.map((x) => x.r.id)).size;
+    const avg = pr.length ? pr.reduce((s, x) => s + (x.to / x.from - 1), 0) / pr.length * 100 : 0;
+    $('#bar').hidden = !n && !bad.size;
+    $('#sum').innerHTML = `<b>${plural(n, 'change')}</b> in ${plural(goods, 'product')}, not live yet<small>${pr.length ? `Prices ${avg >= 0 ? 'up' : 'down'} ${Math.abs(avg).toFixed(1)}% on average` : 'No price changes'}${bad.size ? `. ${bad.size} not accepted` : ''}</small>`;
+    $('#look').textContent = `Review ${plural(n, 'change')}`; $('#look').disabled = !n;
+  }
+  function set(r, k, v) { const id = key(r, k); out.delete(id); if (v == null || v === r[k]) pend.delete(id); else pend.set(id, v); if (done) { done = null; $('#after').hidden = true; } paint(cellOf(r, k)); paint(cellOf(r, 'margin')); bar(); }
+  const was = (td) => { const r = rowOf(td), k = td.dataset.k, id = key(r, k); return bad.get(id) ? `<p>${esc(bad.get(id).why)}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, now(r, k))} back</button></div>` : pend.has(id) ? `<p>${esc(flag(r, k)) || `Live now: ${say(k, r[k])}`}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, r[k])} back</button></div>` : ''; };
+  const peek = (td) => { const h = was(td); if (h) tell(td, h, bad.has(key(rowOf(td), td.dataset.k))); else hush(); };
+
+  const grid = cellGrid($('#t'), {
+    kind: (td) => (td.classList.contains('can') ? 'text' : 'lock'), label: (td) => `${NAMES[td.dataset.k]}, ${full(rowOf(td))}`, mode: (td) => (td.dataset.k === 'low' ? 'numeric' : 'decimal'),
+    start: (td) => { const r = rowOf(td), k = td.dataset.k; return bad.get(key(r, k))?.text ?? (k === 'price' ? now(r, k).toFixed(2) : String(now(r, k))); },
+    opened: peek, typing: () => hush(), focus: peek, paint, press: () => {},
+    commit: (td, text, how, same) => {
+      const r = rowOf(td), k = td.dataset.k, id = key(r, k); if (same) { if (how !== 'away' || !bad.has(id)) hush(); return !bad.has(id) || how === 'away'; }
+      const a = k === 'price' ? readPrice(text, r.price) : readCount(text, r.low);
+      if (a.why) { bad.set(id, { text, why: a.why }); bar(); tell(td, was(td), true); ui.say(a.why); return false; }
+      bad.delete(id); hush(); set(r, k, a.value); return true;
+    },
+    cancel: (td) => { bad.delete(key(rowOf(td), td.dataset.k)); hush(); bar(); } });
+  document.addEventListener('focusin', (e) => { if (!e.target.closest('#t, #note')) hush(); });
+  note.addEventListener('click', (e) => { if (!e.target.closest('[data-back]')) return; const td = grid.editor?.td ?? grid.current, r = rowOf(td), k = td.dataset.k, id = key(r, k), wasBad = bad.has(id); if (grid.editor) grid.cancel(); if (wasBad) { bad.delete(id); paint(td); bar(); } else set(r, k, null); hush(); td.focus(); });
+
+  $('#drop').onclick = () => { const keep = new Map(pend); pend.clear(); bad.clear(); all(); bar(); hush(); $('#t td.can').focus(); ui.toast(`${plural(keep.size, 'change')} discarded`, { action: 'Bring back', onAction: () => { keep.forEach((v, id) => pend.set(id, v)); all(); bar(); } }); };
+  const line = (x) => { const p = Math.round((x.to / x.from - 1) * 100), off = out.has(x.id); return `<li><label class="ch${off ? ' is-off' : ''}"><input class="ui-check" type="checkbox" data-id="${x.id}"${off ? '' : ' checked'}><span class="nm">${esc(full(x.r))}${x.why ? `<span class="why">${esc(x.why)}</span>` : ''}</span><span class="to"><span class="ui-sr">from </span><s>${say(x.k, x.from)}</s><span class="ui-sr"> to </span><b>${say(x.k, x.to)}</b></span><span class="pc">${x.k === 'price' ? `${p < 0 ? '−' : '+'}${Math.abs(p)}%` : `${x.to < x.from ? '−' : '+'}${Math.abs(x.to - x.from)}`}</span></label></li>`; };
+  const D = (iso) => ui.date.text(ui.date.fromIso(iso));
+  function review() {
+    const it = items(), odd = it.filter((x) => x.why), pr = it.filter((x) => !x.why && x.k === 'price'), lo = it.filter((x) => !x.why && x.k === 'low');
+    const part = (t, l) => (l.length ? `<section><h3>${t}</h3><ul>${l.map(line).join('')}</ul></section>` : '');
+    $('#revb').innerHTML = `${part('Look at these first', odd)}${part(odd.length ? 'Other prices' : 'Prices', pr)}${part('Reorder at', lo)}
+      <section class="when"><h3 id="wh">Goes live</h3><div class="ui-row" role="radiogroup" aria-labelledby="wh"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now"${when === 'now' ? ' checked' : ''}><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="day"${when === 'day' ? ' checked' : ''}><span>On a day, at midnight</span></label>
+      <div class="ui-control" data-ui-date id="dy"${when === 'day' ? '' : ' hidden'}><input class="ui-input" aria-label="Day the changes go live" data-value="${day}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></section>`;
+    foot();
+  }
+  function foot() { const n = pend.size - [...out].filter((id) => pend.has(id)).length; $('#revt').textContent = `Review ${plural(pend.size, 'change')}`; $('#apply span').textContent = !n ? 'Nothing ticked' : when === 'now' ? `Apply ${plural(n, 'change')}` : `Schedule ${plural(n, 'change')}`; $('#apply').disabled = !n; }
+  $('#look').onclick = (e) => { if (grid.editor) grid.finish(); review(); ui.open('rev', e.currentTarget); };
+  $('#revb').addEventListener('change', (e) => { if (e.target.dataset.id) { if (e.target.checked) out.delete(e.target.dataset.id); else out.add(e.target.dataset.id); e.target.closest('.ch').classList.toggle('is-off', !e.target.checked); foot(); } if (e.target.name === 'w') { when = e.target.value; $('#dy').hidden = when !== 'day'; foot(); } });
+  $('#revb').addEventListener('ui:change', (e) => { if (e.detail.value) day = e.detail.value; });
+  function apply() {
+    const take = items().filter((x) => !out.has(x.id)), left = pend.size - take.length; done = { take, when };
+    take.forEach((x) => { pend.delete(x.id); if (when === 'now') x.r[x.k] = x.to; }); out.clear(); all(); bar();
+    $('#aft').textContent = when === 'now' ? `${plural(take.length, 'change')} applied at 2:41 pm` : `${plural(take.length, 'change')} go live on ${D(day)}`;
+    $('#aft2').textContent = `${when === 'now' ? 'The shop shows the new values.' : 'Until then the shop keeps the old values.'}${left ? ` ${plural(left, 'change')} left out, still waiting in the list.` : ''}`;
+    $('#undo').textContent = when === 'now' ? 'Undo all' : 'Call it off'; $('#after').hidden = false; ui.say($('#aft').textContent);
+  }
+  $('#apply').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); apply(); ui.close('rev'); $('#undo').focus(); scrollTo(0, 0); }, 600); };
+  $('#undo').onclick = () => { done.take.forEach((x) => { x.r[x.k] = x.from; pend.set(x.id, x.to); }); done = null; $('#after').hidden = true; all(); bar(); $('#look').focus(); ui.toast('Back to how it was. The changes wait here again'); };
+
+  if (ui.state !== 'untouched') { [[1, 'price', 19.5], [2, 'price', 19.5], [3, 'price', 19.5], [4, 'price', 1.95], [5, 'price', 26], [6, 'price', 26], [9, 'price', 89], [10, 'price', 52], [3, 'low', 30]].forEach(([i, k, v]) => pend.set(`${i}.${k}`, v)); theirs.set('10.price', 51); }
+  if (ui.state === 'applied') { out.add('4.price'); apply(); }
+  all(); bar();
+  addEventListener('load', () => { if (ui.state === 'review' || ui.state === 'scheduled') { if (ui.state === 'scheduled') when = 'day'; review(); ui.open('rev', $('#look')); } if (ui.state === 'untouched') grid.aim($('#t td.can'), false); });
+}
+</script>
+</body>
+</html>

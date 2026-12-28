@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column filled from two typed examples</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cells { table-layout: fixed; }
+  .cells td[role=gridcell] { position: relative; padding: 0; outline: 0; }
+  .v { display: flex; align-items: center; gap: 8px; height: 43px; padding: 0 12px; border-radius: var(--r-sm); min-width: 0; }
+  .is-num > .v { justify-content: flex-end; }
+  .v > span:not(.ui-status) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .can > .v { cursor: text; } .can:hover > .v { box-shadow: inset 0 0 0 1px var(--line-field); background: var(--surface); }
+  td:focus-visible > .v, td[role=gridcell]:focus > .v { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lock > .v { color: var(--text-muted); }
+  .cellin { display: block; width: 100%; height: 43px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); position: relative; z-index: 1; }
+  .cellin.is-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cellin[aria-invalid="true"] { outline-color: var(--bad); box-shadow: 0 0 0 4px color-mix(in oklab, var(--bad) 14%, transparent); }
+  .is-bad > .v { box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+  td.is-bad:focus > .v { box-shadow: inset 0 0 0 2px var(--bad); }
+  .note { position: fixed; inset: auto; margin: 0; border: 0; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; }
+  .note p { margin: 0; } .note.is-bad p:first-child { color: var(--bad); font-weight: var(--fw-medium); } .note .ui-row { margin-top: 8px; }
+  @media (max-width: 640px) { .cellin { font-size: 16px; } }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; } .top h1 { flex: 1; }
+  .c-sku { width: 130px; } .c-opt { width: 130px; } .c-new { width: 40%; }
+  th.is-to { color: var(--text); }
+  .cells .to .v { gap: 10px; } .cells .to { border-left: 1px solid var(--line); }
+  .guess .v > span:first-child { color: var(--text-muted); font-style: italic; } .guess .v { justify-content: space-between; }
+  .doubt .v > span:first-child { flex: 1; } .doubt small { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--warn); font-size: var(--fs-13); } .doubt .ui-btn { flex: none; }
+  .v > .pick.pick { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; margin-left: auto; overflow: visible; }
+  .cells .doubt .v { flex-wrap: wrap; height: auto; min-height: 43px; padding-block: 6px; gap: 6px 10px; } .cells .doubt .v > span:first-child { flex: 1 0 auto; max-width: 100%; }
+  .pick .ui-btn { height: auto; min-height: var(--h-sm); white-space: normal; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
+  .mine .v::after { content: "Typed"; margin-left: auto; font-size: var(--fs-12); color: var(--text-muted); }
+  .offer { position: sticky; bottom: 16px; z-index: 4; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .offer[hidden] { display: none; } .offer p { margin: 0; flex: 1; min-width: 240px; } .offer small { display: block; color: var(--text-muted); font-size: var(--fs-13); } html { scroll-padding-bottom: 104px; }
+  .hint { margin: 0; }
+  @media (max-width: 860px) { .c-sku, .h-sku, .cells [data-k=sku] { display: none; } }
+  @media (max-width: 640px) {
+    .cells, .cells tbody { display: block; } .cells thead, .cells colgroup { display: none; }
+    .cells tbody tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid var(--line); } .cells tbody tr:hover { background: none; }
+    .cells td[role=gridcell]:not([data-k=sku]) { display: inline-block; height: auto; border: 0; } .cells td .v { height: auto; min-height: 0; padding: 0; } .cells td:not(.to) .v > span { white-space: normal; } .cells [data-k=opt] { color: var(--text-muted); margin-left: 6px; }
+    .cells tr td.to[role=gridcell] { display: block; margin-top: 6px; } .cells .to .v { min-height: 44px; padding: 0 12px; box-shadow: inset 0 0 0 1px var(--line-field); } .cells .to.doubt .v { box-shadow: inset 0 0 0 1px var(--warn); } .cells .to .v > span:first-child { white-space: normal; padding-block: 8px; } .cells td.to:focus .v { box-shadow: inset 0 0 0 2px var(--accent); }
+    .cells .to.doubt .v { padding: 0 12px 10px; } .cells .to.doubt .v > span:first-child { flex: 1 0 100%; padding-bottom: 0; } .v > .pick.pick { margin-left: 0; }
+    .offer { bottom: 0; margin-inline: -16px; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 14px 16px; } .offer p { flex: 1 0 100%; } .offer .ui-btn { flex: 1; }
+  }
+  .ui-toasts { bottom: 100px; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-stack">
+    <div class="top"><h1 class="ui-title">Products</h1><span class="ui-small ui-muted" id="saved" role="status"></span></div>
+    <p class="hint ui-small ui-muted" id="hint">Type the online title for two products the way you want it. The rest is worked out from them.</p>
+    <div class="ui-tablewrap">
+      <table class="ui-table cells" id="t" role="grid" aria-label="Products, online titles filled in from your examples">
+        <colgroup><col><col class="c-opt"><col class="c-sku"><col class="c-new"></colgroup>
+        <thead><tr role="row"><th role="columnheader">Product</th><th role="columnheader">Colour or size</th><th role="columnheader" class="h-sku">SKU</th><th role="columnheader" class="is-to">Online title</th></tr></thead>
+        <tbody role="rowgroup" id="body"></tbody>
+      </table>
+    </div>
+    <div class="offer" id="offer" role="region" aria-label="Filled in from your examples" hidden></div>
+  </div>
+</main>
+<div class="note" id="note" popover="manual" role="status"></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RAW = [
+    ['Stoneware mug', 'White', 'MUG-WHT', 'Clayworks Studio', 6.2, 18, 46, 20], ['Stoneware mug', 'Slate', 'MUG-SLT', 'Clayworks Studio', 6.2, 18, 31, 20],
+    ['Stoneware mug', 'Sage', 'MUG-SGE', 'Clayworks Studio', 6.2, 18, 8, 20], ['Stoneware mug', 'Clay', 'MUG-CLY', 'Clayworks Studio', 6.2, 18, 24, 20],
+    ['Small bowl', 'White', 'BWL-WHT', 'Clayworks Studio', 7.4, 24, 52, 15], ['Small bowl', 'Slate', 'BWL-SLT', 'Clayworks Studio', 7.4, 24, 19, 15],
+    ['Dinner plate, 27 cm', 'White', 'PLT-WHT', 'Clayworks Studio', 9.8, 32, 64, 24], ['Dinner plate, 27 cm', 'Slate', 'PLT-SLT', 'Clayworks Studio', 9.8, 32, 40, 24],
+    ['Linen apron', 'Oat', 'APR-OAT', 'Harbour Textiles', 14.5, 49, 17, 10], ['Linen apron', 'Navy', 'APR-NVY', 'Harbour Textiles', 14.5, 49, 22, 10],
+    ['Linen apron', 'Charcoal', 'APR-CHR', 'Harbour Textiles', 14.5, 49, 0, 10], ['Linen napkins, set of 4', 'Oat', 'NAP-OAT', 'Harbour Textiles', 11, 38, 28, 12],
+    ['Linen napkins, set of 4', 'Navy', 'NAP-NVY', 'Harbour Textiles', 11, 38, 14, 12], ['Tea towel', 'Striped', 'TWL-STR', 'Harbour Textiles', 3.1, 12, 90, 40],
+    ['Tea towel', 'Checked', 'TWL-CHK', 'Harbour Textiles', 3.1, 12, 73, 40], ['Oak serving board', 'Small', 'BRD-SML', 'Oak and Iron', 12, 42, 21, 8],
+    ['Oak serving board', 'Medium', 'BRD-MED', 'Oak and Iron', 16, 56, 13, 8], ['Oak serving board', 'Large', 'BRD-LRG', 'Oak and Iron', 22.5, 79, 6, 8],
+    ['Cast iron pan, 26 cm', '', 'PAN-026', 'Oak and Iron', 31, 95, 11, 6], ['Glass tumbler, 300 ml', '', 'TMB-300', 'Northgate Trading', 2.9, 9.5, 144, 60],
+    ['Water carafe, 1 litre', '', 'CRF-100', 'Northgate Trading', 8.7, 34, 26, 12], ['Soy candle', 'Fig', 'CND-FIG', 'Northgate Trading', 5.6, 22, 35, 18],
+    ['Soy candle', 'Cedar', 'CND-CDR', 'Northgate Trading', 5.6, 22, 41, 18], ['Enamel roasting tin with lid and removable rack, extra large', 'Cream', 'TIN-XLC', 'Oak and Iron', 27, 88, 9, 4]];
+  const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
+  const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
+  const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
+  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
+  const readPrice = (text, now) => {
+    const t = text.replace(/[$,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d*\.?\d+)(%?)$/);
+    if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
+    if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
+    const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
+  };
+  const readCount = (text, now) => {
+    const t = text.replace(/[,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d+)$/);
+    if (!t) return { why: 'Type a number. If there are none, type 0.' };
+    if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
+    if (!m) return { why: `“${text.trim()}” is not a number.` };
+    const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
+  };
+  /* ---- moving between cells and opening one: one cell has the focus, at most one is open ---- */
+  function cellGrid(table, o) {
+    let cur = null, ed = null;
+    const trs = () => $$('tbody tr[data-id]', table).filter((r) => r.getClientRects().length);
+    const tds = (tr) => [...tr.children].filter((c) => c.getAttribute('role') === 'gridcell' && c.getClientRects().length);
+    const aim = (td, focus = true) => { if (!td) return; if (cur) cur.tabIndex = -1; cur = td; td.tabIndex = 0; if (focus) td.focus(); };
+    const step = (td, dy, dx) => {
+      const list = trs(), tr = td.closest('tr'), i = list.indexOf(tr) + dy, line = tds(tr);
+      if (dy) return list[i] ? tds(list[i])[line.indexOf(td)] ?? null : null;
+      return line[line.indexOf(td) + dx] ?? null;
+    };
+    const nextOpen = (td, d) => { const all = trs().flatMap(tds); for (let i = all.indexOf(td) + d; all[i]; i += d) if (o.kind(all[i]) === 'text') return all[i]; return null; };
+    function open(td, text, quiet) {
+      if (ed?.td === td) { if (!quiet) ed.input.focus(); return; }
+      if (ed) finish('away');
+      const input = document.createElement('input'), start = o.start(td);
+      input.className = `cellin${quiet ? ' is-focus' : ''}`; input.value = text ?? start; input.autocomplete = 'off'; input.spellcheck = false;
+      input.inputMode = o.mode?.(td) ?? 'text'; input.setAttribute('aria-label', o.label(td)); input.dataset.start = start;
+      if (td.classList.contains('is-num')) input.classList.add('is-num');
+      aim(td, false); td.classList.add('is-open'); td.replaceChildren(input); ed = { td, input };
+      input.oninput = () => o.typing?.(td, input.value);
+      input.onfocus = () => input.classList.remove('is-focus');
+      input.onblur = () => { if (ed?.input === input && document.hasFocus()) finish('away'); };
+      input.onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); if (finish('enter')) { aim(step(td, e.shiftKey ? -1 : 1, 0) ?? td); } }
+        else if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); if (finish('tab')) { const n = nextOpen(td, e.shiftKey ? -1 : 1); if (n) open(n); else aim(td); } }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+        else e.stopPropagation();
+      };
+      o.opened?.(td, input);
+      if (!quiet) { input.focus(); if (text == null) input.select(); }
+      if (text != null) o.typing?.(td, input.value);
+    }
+    const drop = () => { const { td } = ed; ed = null; td.classList.remove('is-open'); return td; };
+    /* true when the value was taken; 'enter' and 'tab' stay in the cell when it was not */
+    function finish(how) {
+      const { td, input } = ed, ok = o.commit(td, input.value, how, input.value === input.dataset.start);
+      if (!ok && how !== 'away') { input.setAttribute('aria-invalid', 'true'); return false; }
+      drop(); o.paint(td); return true;
+    }
+    function cancel() { if (!ed) return; const td = drop(); o.cancel?.(td); o.paint(td); aim(td); }
+    table.addEventListener('click', (e) => {
+      const td = e.target.closest('[role=gridcell]'); if (!td || e.target.closest('input, button, a, label')) return;
+      if (o.kind(td) === 'text') open(td); else { if (ed) finish('away'); aim(td); o.press(td); }
+    });
+    table.addEventListener('focusin', (e) => { const td = e.target.closest('[role=gridcell]'); if (td && e.target === td) { if (cur && cur !== td) cur.tabIndex = -1; cur = td; td.tabIndex = 0; o.focus?.(td); } });
+    table.addEventListener('keydown', (e) => {
+      const td = e.target; if (td.getAttribute('role') !== 'gridcell') return;
+      const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], line = tds(td.closest('tr'));
+      if (go && !e.metaKey && !e.ctrlKey) { e.preventDefault(); return aim(step(td, ...go) ?? td); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const l = e.ctrlKey || e.metaKey ? tds(trs().at(e.key === 'Home' ? 0 : -1)) : line; return aim(l.at(e.key === 'Home' ? 0 : -1)); }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); return o.kind(td) === 'text' ? open(td) : o.press(td); }
+      if (o.kind(td) !== 'text') { if (e.key === ' ') { e.preventDefault(); o.press(td); } return; }
+      if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); return open(td, ''); }
+      if (e.key.length === 1) { e.preventDefault(); open(td, e.key); }
+    });
+    return { aim, open, cancel, get editor() { return ed; }, get current() { return cur; }, finish: () => ed && finish('away') };
+  }
+  /* The small message under a cell: a reason, a lock, somebody else's change. One at a time. */
+  const note = $('#note');
+  const tell = (td, html, bad) => { ui.hide(note); note.className = `note${bad ? ' is-bad' : ''}`; note.innerHTML = html; ui.show(note, td, { manual: true, align: td.classList.contains('is-num') ? 'end' : 'start' }); };
+  const hush = () => ui.hide(note);
+  note.addEventListener('pointerdown', (e) => e.preventDefault()); // the cell keeps the focus, and the phone its keyboard
+  /* ---- working out the pattern: a title is pieces of the other columns with fixed text between them ---- */
+  const low = (s) => s.toLowerCase(), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), head = (r) => r.name.split(', ')[0], tail = (r) => r.name.split(', ')[1] ?? '';
+  const BITS = [
+    ['name', (r) => r.name, 'the product'], ['name-low', (r) => low(r.name), 'the product in small letters'], ['head', head, 'the product up to the comma'], ['head-low', (r) => low(head(r)), 'the product up to the comma, in small letters'], ['head-up', (r) => head(r).toUpperCase(), 'the product in capitals'],
+    ['tail', tail, 'what comes after the comma'], ['opt', (r) => r.opt, 'the colour or size'], ['opt-low', (r) => low(r.opt), 'the colour or size in small letters'], ['opt-up', (r) => r.opt.toUpperCase(), 'the colour or size in capitals'], ['sku', (r) => r.sku, 'the SKU'], ['price', (r) => money(r.price), 'the price'], ['sup', (r) => r.supplier, 'the supplier']].map(([id, get, say]) => ({ id, get, say }));
+  /* every way to build `text` from row r, pieces as long as possible, at most a few dozen */
+  function ways(r, text) {
+    const found = [], walk = (at, plan, fixed) => {
+      if (found.length > 400) return; if (at >= text.length) { found.push({ plan, fixed }); return; }
+      for (const b of BITS) { const v = b.get(r); if (v.length > 1 && text.startsWith(v, at)) walk(at + v.length, [...plan, b], fixed); }
+      const last = plan.at(-1); walk(at + 1, typeof last === 'string' ? [...plan.slice(0, -1), last + text[at]] : [...plan, text[at]], fixed + 1);
+    }; walk(0, [], 0); return found.filter((w) => w.plan.some((p) => typeof p !== 'string'));
+  }
+  const build = (plan, r) => plan.map((p) => (typeof p === 'string' ? p : p.get(r))).join('');
+  function learn(ex) { // ex: [{ r, text }]
+    const seen = new Map(); ways(ex[0].r, ex[0].text).forEach((w) => { const id = w.plan.map((p) => p.id ?? `"${p}"`).join('|'); if (!seen.has(id)) seen.set(id, w); });
+    const fit = [...seen.values()].filter((w) => ex.every((e) => build(w.plan, e.r) === e.text)).sort((a, b) => a.fixed - b.fixed || a.plan.length - b.plan.length);
+    return fit.length && fit[0].fixed <= Math.max(6, ex[0].text.length * .5) ? fit : null;
+  }
+  const inWords = (plan) => cap(plan.map((p) => (typeof p === 'string' ? (p.trim() ? `“${p.trim()}”` : '') : p.say)).filter(Boolean).join(', then '));
+
+  const list = rows, val = new Map(), mine = new Set(); let fit = null, note2 = '', quiet = false;
+  const cellOf = (r) => $(`#body tr[data-id="${r.id}"] .to`), rowOf = (td) => byId(td.closest('tr').dataset.id);
+  const guess = (r) => {
+    if (!fit || val.has(r.id) || quiet) return null; const plan = fit[0].plan, gone = plan.filter((p) => typeof p !== 'string' && !p.get(r));
+    let text = build(plan, r).replace(/\s+/g, ' ').trim(); if (gone.length) text = cap(text.replace(/^[,\s-]+|[,\s-]+$/g, ''));
+    const other = [...new Set(fit.slice(1, 12).filter((w) => w.fixed === fit[0].fixed).map((w) => build(w.plan, r)))].find((t) => t !== text);
+    return { text, other, why: gone.length ? 'No colour or size' : other ? 'or' : text.length > 48 ? 'Long title' : '' };
+  };
+  function paint(td) {
+    if (!td || td.classList.contains('is-open')) return; const r = rowOf(td), k = td.dataset.k;
+    if (k !== 'title') { td.innerHTML = `<div class="v"><span title="${esc(k === 'name' ? r.name : '')}">${esc(r[k])}</span></div>`; return; }
+    const g = guess(r); td.className = `can to${g ? ' guess' : ''}${g?.why ? ' doubt' : ''}${mine.has(r.id) && fit ? ' mine' : ''}`;
+    if (val.has(r.id) || g) td.removeAttribute('aria-label'); else td.setAttribute('aria-label', `Online title, ${full(r)}, empty`);
+    td.innerHTML = `<div class="v"><span title="${esc(val.get(r.id) ?? g?.text ?? '')}">${esc(val.get(r.id) ?? g?.text ?? '')}</span>${g?.why ? `<span class="pick"><small>${ui.icon('alert', 'sm')}${g.other ? '' : g.why}</small><button class="ui-btn ui-btn--sm" tabindex="-1" data-ok aria-label="Keep ${esc(g.text)}">Keep</button>${g.other ? `<button class="ui-btn ui-btn--sm" tabindex="-1" data-alt="${esc(g.other)}">Use “${esc(g.other)}”</button>` : ''}</span>` : ''}</div>`;
+  }
+  $('#body').innerHTML = list.map((r) => `<tr role="row" data-id="${r.id}">${['name', 'opt', 'sku', 'title'].map((k) => `<td role="gridcell" tabindex="-1" data-k="${k}" class="${k === 'title' ? 'can to' : k === 'name' ? '' : 'lock'}"${k === 'title' ? '' : ' aria-readonly="true"'}></td>`).join('')}</tr>`).join('');
+  function all() {
+    $$('#body td').forEach(paint);
+    const gs = list.map((r) => ({ r, g: guess(r) })).filter((x) => x.g), odd = gs.filter((x) => x.g.why).length, sure = gs.length - odd, o = $('#offer');
+    o.hidden = !gs.length && !note2;
+    if (gs.length) o.innerHTML = `<p><b>${sure ? `${plural(sure, 'title')} filled in from your ${mine.size} examples` : `${plural(odd, 'title')} left to check`}</b><small>${esc(inWords(fit[0].plan))}${odd && sure ? `. ${odd} to check yourself` : ''}</small></p><button class="ui-btn" id="no">Not now</button>${sure ? `<button class="ui-btn ui-btn--primary" id="yes">Keep ${sure}</button>` : ''}`;
+    else if (note2) o.innerHTML = `<p><b>No pattern found yet</b><small>${note2}</small></p><button class="ui-btn" id="no">Close</button>`;
+    $('#hint').textContent = fit && gs.length ? 'Grey titles are suggestions. Correct one and the rest follow. Nothing is saved until you keep them.' : val.size === list.length ? 'Every product has an online title.' : 'Type the online title for two products the way you want it. The rest is worked out from them.';
+    $('#saved').textContent = val.size ? `${val.size} of ${list.length} saved` : '';
+  }
+  function relearn() { const ex = [...mine].map((id) => ({ r: byId(id), text: val.get(id) })); quiet = false; note2 = ''; fit = ex.length >= 2 ? learn(ex) : null; if (ex.length >= 2 && !fit) note2 = 'Your examples are built in different ways. Type them alike, or fill in the rest by hand.'; all(); if (fit) ui.say($('#offer b')?.textContent ?? ''); else if (note2) ui.say('No pattern found yet'); }
+  function keep(l) {
+    l.forEach((r) => val.set(r.id, guess(r)?.text ?? val.get(r.id))); all();
+    ui.toast(l.length === 1 ? 'Title kept' : `${l.length} titles saved`, { action: 'Undo', onAction: () => { l.forEach((r) => val.delete(r.id)); quiet = false; all(); } });
+  }
+  const grid = cellGrid($('#t'), {
+    kind: (td) => (td.classList.contains('can') ? 'text' : 'lock'), label: (td) => `Online title, ${full(rowOf(td))}`,
+    start: (td) => { const r = rowOf(td); return val.get(r.id) ?? guess(r)?.text ?? ''; }, paint, press: () => {},
+    commit: (td, text, how, same) => {
+      const r = rowOf(td), t = text.trim(); if (same && how === 'away') return true;
+      if (!t) { val.delete(r.id); mine.delete(r.id); td.classList.remove('is-open'); setTimeout(relearn); return true; }
+      if (same && !guess(r)) return true;
+      const taught = !same || !fit; val.set(r.id, t); if (taught) mine.add(r.id); td.classList.remove('is-open'); setTimeout(taught && (mine.size < 6 || !fit) ? relearn : all); return true;
+    } });
+  $('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (b) { const r = rowOf(b); keep([r]); cellOf(r).focus(); } const a = e.target.closest('[data-alt]'); if (a) { const r = rowOf(a); val.set(r.id, a.dataset.alt); mine.add(r.id); relearn(); cellOf(r).focus(); } });
+  $('#offer').addEventListener('click', (e) => { if (e.target.closest('#yes')) { keep(list.filter((r) => { const g = guess(r); return g && !g.why; })); const d = $('#body .doubt') ?? $('#body .to'); d.focus(); } else if (e.target.closest('#no')) { quiet = true; note2 = ''; all(); $('#body .to').focus(); } });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && $('#yes')) { e.preventDefault(); $('#yes').click(); } });
+
+  const ex = (id, text) => { val.set(id, text); mine.add(id); };
+  if (ui.state !== 'start') { ex(1, 'White stoneware mug'); ex(2, ui.state === 'no-pattern' ? 'Our favourite mug for winter' : 'Slate stoneware mug'); }
+  relearn();
+  if (ui.state === 'kept') { list.forEach((r) => { const g = guess(r); if (g && !g.why) val.set(r.id, g.text); }); all(); }
+  addEventListener('load', () => { grid.aim(cellOf(ui.state === 'start' ? rows[0] : rows[2]), window.parent === window && ui.state === 'start'); });
+}
+</script>
+</body>
+</html>

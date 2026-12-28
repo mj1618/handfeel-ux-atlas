@@ -7,9 +7,9 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed.
-- Avoid when: People go there out of habit, or need the place while it is empty, for example to add something.
+- Avoid when: People go there out of habit, or need the page while it is empty, for example to add something.
 - Gains: An ordinary day has a very short menu; A new row says more than a number that changed from 0 to 2; What you snooze has a visible home, and leaves by itself
-- Costs: Most pages are not in view: Stock, Refunds and Payouts take a search, and people ask where a place went when it is empty; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
+- Costs: Most pages are not in view: Stock, Refunds and Payouts take a search, and people ask where a page went when it is empty; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
 - Seen in: Gmail (labels that come out from More when something is unread)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Top, fixed: the shop name, a link to Home.
-2. First list: about seven steady places that never move or leave.
-3. Below a hairline: the places that are there now. Failed payments first, with a red sign and a red number, then Snoozed with a plain number, then the page you opened from All pages, as long as you are on it.
+2. First list: about seven steady pages that never move or leave.
+3. Below a hairline: the pages that are there now. Failed payments first, with a red sign and a red number, then Snoozed with a plain number, then the page you opened from All pages, as long as you are on it.
 4. Bottom: All pages, which opens a searchable list of everything, and Settings.
-5. Page of such a place: its title, a button "Always show in menu", what waits, and when it is empty a line that says how it comes back.
+5. The page itself: its title, a button "Always show in menu", what waits, and when it is empty a line that says how it comes back.
 
 ## Flow
 
@@ -33,12 +33,12 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Appearing places are always below the steady ones, so nothing people know by position ever moves.
-- Every page has a marked row while you are on it. A page that is not in the short menu, such as Refunds, gets a row below the line when you open it and loses it when you leave.
+- Appearing pages are always below the steady ones, so nothing people know by position ever moves.
+- Every page has a marked row while you are on it: Shipping marks Settings. A page that is not in the short menu, such as Refunds, gets a row below the line when you open it and loses it when you leave.
 - A row for something that waits leaves only when nothing waits in it, you are not in it, and the pointer is not over the menu. Until then it says "All done" in grey. So it never leaves from under a press.
 - Order below the line: urgent first, then the rest in a fixed order. Never by time.
-- No more than three such places in one product. More than that is a list of its own.
-- "Always show in menu" makes a place steady for this person; press it again to undo that.
+- No more than three such pages in one product. More than that is a list of its own.
+- "Always show in menu" makes a page steady for this person; press it again to undo that.
 - The row is not enough for what cannot wait: send a message or a call as well.
 - What was snoozed comes back at the start of the next working day, at the end of the task list.
 - The search in All pages also knows everyday words: "money" finds Payouts and Refunds.
@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 
 ## States
 
-- Quiet: only the steady places; no heading, no empty space for the others.
+- Quiet: only the steady pages; no heading, no empty space for the others.
 - Something came: the rows with their numbers.
 - Just finished: "All done" in the row, and on the page "No failed payments".
 - Kept: the row is there without a number.
@@ -64,13 +64,13 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 ## Accessibility
 
 - Two lists with names: "Main" and "Right now".
-- A new urgent place is announced politely by its message; Snoozed by "Snoozed is now in the menu", the first time only.
+- A new urgent item is announced politely by its message; Snoozed by "Snoozed is now in the menu", the first time only.
 - With reduced motion rows come and go at once.
 
 ## Wording
 
-- Name the place after the thing, not the event: Failed payments, not Payment failed!
-- Empty page: say that it is good, and how the place returns: "This item appears in the menu when a payment fails."
+- Name the page after the thing, not the event: Failed payments, not Payment failed!
+- Empty page: say that it is good, and how the page returns: "This item appears in the menu when a payment fails."
 - In All pages: "2 waiting now" or "Nothing now".
 
 ## The same job elsewhere

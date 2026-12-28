@@ -18,16 +18,17 @@
   .ui-totals dd, .ui-totals dt { min-width: 0; } .ui-totals dd { white-space: nowrap; }
   .bar b { font-variant-numeric: tabular-nums; } .bar__sum { white-space: nowrap; color: var(--text-muted); margin-right: var(--sp-2); } .bar__sum b { color: var(--text); font-weight: var(--fw-strong); }
   .bar p { color: var(--text-muted); } .bar p.is-bad { color: var(--bad); } .bar p button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-  .ui-toasts { bottom: 76px; }
+  .ui-toasts { bottom: 76px; } html { scroll-padding-bottom: 76px; }
+  .ui-page { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: 0; } .ui-page > .bar { margin-top: auto; }
   #picks { width: 380px; max-width: calc(100vw - 16px); }
-  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { margin-top: 2px; }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .ui-dialog .err { color: var(--bad); } .err .ui-icon { margin-top: 2px; }
   @media (max-width: 800px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-totals { grid-column: 1; } }
   @media (max-width: 800px) { .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
   @media (max-width: 480px) { #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
   .ui-page--wide { max-width: 1040px; } h2:focus, h3:focus { outline: none; } #quote-h { scroll-margin-top: 72px; }
   .many { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .many__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 12px 16px; border-bottom: 1px solid var(--line); } .many__head h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; white-space: nowrap; }
   .paste { display: grid; grid-template-columns: 300px minmax(0, 1fr); } .in { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 16px; border-right: 1px solid var(--line); } .in .ui-textarea { font: 13px/20px var(--font-mono); resize: none; min-height: 340px; field-sizing: fixed; white-space: pre; tab-size: 12; }
-  .out { display: grid; align-content: start; padding: 16px; gap: var(--sp-4); min-width: 0; } .out h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .out h3 + p { margin: 2px 0 0; color: var(--text-muted); } .out .wait { align-self: center; justify-self: center; padding: 72px 16px; text-align: center; color: var(--text-muted); max-width: 40ch; margin: 0; }
+  .out { display: grid; align-content: start; padding: 16px; gap: var(--sp-4); min-width: 0; } .out h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .out h3 + p { margin: 2px 0 0; color: var(--text-muted); } .out .wait { text-wrap: balance; align-self: center; justify-self: center; padding: 72px 16px; text-align: center; color: var(--text-muted); max-width: 40ch; margin: 0; }
   .fix { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .fix li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .fix__what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; } .fix__what code { font: 13px/20px var(--font-mono); padding: 1px 6px; border-radius: var(--r-sm); background: var(--surface-2); } .fix__what span { color: var(--bad); font-size: var(--fs-13); }
   .fix__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .fix__do .ui-input { width: 220px; } .fix__do .ui-input--num { width: 90px; }
   .ok summary { cursor: pointer; min-height: 24px; color: var(--text-muted); } .ok ul { margin: 8px 0 0; padding: 0; list-style: none; max-height: 200px; overflow: auto; border-top: 1px solid var(--line); } .ok li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); } .ok li > :first-child { text-align: right; } .ok li small { color: var(--text-muted); font-size: var(--fs-13); }
@@ -144,7 +145,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* ---- save bar: shows the total once the sums are out of sight ---- */
   function saveBar({ lines, show, count = (s) => plural(s.n, 'line') }) {
     const say = by('bar-say'), btn = by('save');
-    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting; }, { rootMargin: '0px 0px -60px' }).observe(by('totals'));
+    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting && e.boundingClientRect.bottom <= e.rootBounds.bottom + 1; }, { rootMargin: '0px 0px -60px', threshold: [0, .25, .5, .75, .9, 1] }).observe(by('totals'));
     const bad = () => lines().filter((l) => fault(l));
     const dirty = () => { const b = bad().filter((l) => l.seen); say.className = b.length ? 'is-bad' : ''; const t = b.length ? `${plural(b.length, 'line')} to fix` : 'Not saved yet'; if (say.textContent !== t) say.innerHTML = b.length ? `<button type="button">${t}</button>` : t; };
     say.onclick = (e) => { if (e.target.closest('button')) show(bad()[0]); };
@@ -195,6 +196,8 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* A name that was typed and not chosen: the price list if it is the same word, otherwise a one-off item. */
   const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== item(l.code)?.name) l.code = l.unit = ''; } };
   const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? fixed(n) : String(n); };
+  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor. */
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-input--num')) e.target.select(); });
   const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
   /* ---- phone: one line at a time in a sheet. Every change counts at once; Done checks the line. ---- */
@@ -246,7 +249,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   function readAll() { const all = list.value.split(/\r?\n/); read = all.map((t, i) => ({ t: t.trim(), i })).filter(({ t, i }) => t && !(i === 0 && !same(t.split(/[\t;,]/)[0]) && /^(item|code|sku|product)\b/i.test(t))).map(({ t, i }) => readRow(t, i + 1)); drawOut(); }
   function drawOut(focusNext) {
     const ok = ready(), bad = doubt(); by('save').classList.toggle('ui-btn--primary', !ok.length);
-    if (!read.length) { out.innerHTML = '<p class="wait">Each row is checked against the product list as soon as it is here. Nothing is added until you say so.<br><button class="ui-btn ui-btn--sm" type="button" data-do="example" style="margin-top:14px">Show me with 40 rows</button></p>'; return; }
+    if (!read.length) { out.innerHTML = '<p class="wait">Each row is checked against the product list. Nothing is added until you press Add.<br><button class="ui-btn ui-btn--sm" type="button" data-do="example" style="margin-top:14px">Try a sample list</button></p>'; return; }
     const merge = new Set(ok.filter((r) => r.x).map((r) => r.x.code)), up = [...merge].filter(has).length, twice = ok.filter((r) => r.x).length - merge.size;
     const facts = [up ? `${up} ${up === 1 ? 'is' : 'are'} on the quote already, so the quantity goes up` : '', twice ? `${plural(twice, 'code')} came twice and ${twice === 1 ? 'is' : 'are'} added together` : ''].filter(Boolean).join('. ');
     out.innerHTML = `<div><h3 tabindex="-1" id="out-h">${bad.length ? `${ok.length} of ${read.filter((r) => !r.out).length} rows are ready, ${bad.length} ${bad.length === 1 ? 'needs' : 'need'} fixing` : `${ok.length === 1 ? 'The row is' : `All ${ok.length} rows are`} ready`}</h3>${facts ? `<p>${facts}.</p>` : ''}</div>
@@ -254,7 +257,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
       ${ok.length ? `<div class="go"><button class="ui-btn ui-btn--primary" type="button" data-do="add">Add ${ok.length === 1 ? '1 row' : `${ok.length} rows`}</button><button class="ui-btn ui-btn--ghost" type="button" data-do="clear">Clear the list</button></div><details class="ok"><summary>See the ${plural(ok.length, 'row')} that ${ok.length === 1 ? 'is' : 'are'} ready</summary><ul tabindex="0" aria-label="Rows that are ready">${ok.map((r) => `<li><span class="ui-num">${r.qty}</span><span class="ui-truncate">${esc(r.x?.name ?? r.own)} <small>${esc(r.x?.code ?? 'one-off')}</small></span><span class="ui-num">${r.x ? cash(r.x.price * r.qty) : 'no price'}</span></li>`).join('')}</ul></details>` : bad.length ? '' : '<button class="ui-btn" style="justify-self:start" type="button" data-do="clear">Clear the list</button>'}`;
     if (focusNext) ($('.fix input, .fix button', out) ?? $('[data-do=add]', out) ?? by('out-h')).focus({ preventScroll: true });
   }
-  const raise = (x, n) => { let l = has(x.code); if (l) { hint.set(l.id, `was ${hint.get(l.id)?.match(/^was (\S+)/)?.[1] ?? l.qty}`); l.qty = String(+((num(l.qty) || 0) + n).toFixed(3)); if (hint.get(l.id) === 'was new') hint.set(l.id, 'new'); } else { l = lineOf(x.code, n); lines.push(l); hint.set(l.id, 'new'); } return l; };
+  const raise = (x, n) => { let l = has(x.code); if (l) { if (!hint.has(l.id)) hint.set(l.id, `was ${l.qty}`); l.qty = String(+((num(l.qty) || 0) + n).toFixed(3)); } else { l = lineOf(x.code, n); lines.push(l); hint.set(l.id, 'new'); } return l; };
   function addAll() {
     const before = lines.map((l) => ({ ...l })), kept = read, text = list.value, ok = ready(), rest = doubt(); hint = new Map();
     ok.forEach((r) => { if (r.x) raise(r.x, r.qty); else { const l = fresh({ name: r.own, qty: String(r.qty), seen: true }); lines.push(l); hint.set(l.id, 'new'); } });

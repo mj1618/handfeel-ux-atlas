@@ -86,19 +86,20 @@ let lastToast;
 const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', lastToast)?.click(); lastToast = ui.toast(...a); return lastToast; };
 
   const EDIT = FIELDS.filter((f) => by(f.id)), tell = (el, kind, html) => { el.className = 'after' + (kind ? ' is-' + kind : ''); el.innerHTML = html; };
-  let saved = Object.fromEntries(EDIT.map((f) => [f.id, PRODUCT[f.id]])), busy = false, down = ui.state === 'failed', back = null, held = ui.state === 'saving';
+  let saved = Object.fromEntries(EDIT.map((f) => [f.id, PRODUCT[f.id]])), busy = false, last = '', down = ui.state === 'failed', back = null, held = ui.state === 'saving';
   const put = (v) => { for (const f of EDIT) fill(f, v[f.id]); }, diff = () => { const now = readAll(); return EDIT.filter((f) => now[f.id] !== saved[f.id]); };
   const hints = () => { const list = diff(); for (const f of EDIT) by(f.id + '-was').textContent = list.includes(f) && f.kind !== 'line' ? `Was ${show(f, saved[f.id])}` : ''; };
   const refuse = (e) => { for (const f of EDIT) fault(f.id, e[f.id]); const ids = Object.keys(e); tell(by('after'), 'bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
   async function save() {
     if (busy) return; const v = readAll(), list = diff(); for (const f of EDIT) fault(f.id);
-    if (!list.length) return tell(by('after'), '', 'Nothing has changed');
+    if (!list.length) return tell(by('after'), '', last ? `Nothing has changed since ${last}` : 'Nothing has changed');
     const e = faults(v); if (Object.keys(e).length) return refuse(e);
     busy = true; by('save').setAttribute('aria-busy', 'true'); tell(by('after'), '', ''); if (held) return;
     await wait(900); busy = false; by('save').removeAttribute('aria-busy');
     if (down) { down = false; return tell(by('after'), 'bad', 'Not saved: no answer from the server. Try again'); }
     if (taken(v.sku)) return refuse({ sku: `Already used by ${taken(v.sku)}` });
-    saved = v; for (const f of EDIT) if (f.kind !== 'line') fill(f, v[f.id]); hints(); tell(by('after'), 'good', `${ui.icon('check', 'sm')}Saved ${clock()}`);
+    saved = v; last = clock(); /* What was typed while it saved stays, as the next change. */
+    const more = diff(); for (const f of EDIT) if (f.kind !== 'line' && !more.includes(f)) fill(f, v[f.id]); hints(); tell(by('after'), 'good', `${ui.icon('check', 'sm')}Saved ${last}${more.length ? `, ${n(more.length, 'new change')} since` : ''}`);
   }
   by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   /* Cancel puts the saved values back. On a page of its own it also goes back to the list. */

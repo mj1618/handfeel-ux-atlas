@@ -75,7 +75,7 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 - phone: A system time wheel for each end, with the length in large type between them.
 - watch: Start is now; the crown sets the length and the end time follows on the face. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
 - voice: From nine thirty for two hours. The answer says the end time, and the day if it is the next one.
-- desktop: In a calendar, drag the lower edge of the block and read the length on it.
+- desktop: In a calendar, drag the lower edge of the block and read the length on it. See [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 
 ## Also consider
 

@@ -40,7 +40,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .turn a { display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); color: var(--text); text-decoration: none; }
 .turn a:hover { background: var(--wash-1); } .turn a > .ui-icon { color: var(--text-muted); } .turn a[rel="next"] { grid-column: 2; justify-content: space-between; } .turn .ui-two > span { font-weight: var(--fw-strong); }
 .turn .ui-two { display: flex; flex-direction: column-reverse; }
-.whole { margin-top: var(--sp-5); }
+.whole { margin-top: var(--sp-5); } .prose h2[data-part] { scroll-margin-top: var(--sp-6); }
 @media (max-width: 640px) { .parts ol { columns: 1; } .parts li > * { min-height: 44px; } .turn { grid-template-columns: 1fr; gap: var(--sp-2); } .turn a[rel="next"] { grid-column: 1; grid-row: 1; } }
 </style>
 </head>
@@ -136,6 +136,8 @@ function partHtml(p) {
   end(); return out;
 }
 
+/* On a wide screen the list stands open until the reader folds it. On a phone it is folded, except on the first part. */
+const roomy = matchMedia('(min-width: 641px)'); let folded = false;
 function draw(moved) {
   if (!here()) history.replaceState(null, '', '#' + ({ first: BOOK[0].id, last: BOOK.at(-1).id, 'one-page': 'all' }[ui.state] ?? 'working-from-home'));
   guide(here()); if (moved) { scrollTo(0, 0); ($('.chapter > h2') ?? $('h1')).focus({ preventScroll: true }); }
@@ -145,15 +147,21 @@ function guide(id) {
   document.title = all ? 'Employee handbook on one page' : `${part.title} (${n + 1} of ${BOOK.length}), Employee handbook`;
   $('#main').innerHTML = `<div class="ui-page ui-page--narrow"><div class="guide">
     <h1 tabindex="-1">Employee handbook</h1>${n === 0 || all ? '<p class="lead">Last changed on 14 December.</p>' : ''}
-    <nav aria-label="Parts of this handbook"><details class="parts"${n === 0 ? ' open' : ''}><summary>${all ? 'All 14 parts on one page' : `Part ${n + 1} of ${BOOK.length} <span class="ui-muted">All parts</span>`}<i data-ui-icon="chevron-down sm"></i></summary>
+    <nav aria-label="Parts of this handbook"><details class="parts"${(roomy.matches && !folded) || n === 0 ? ' open' : ''}><summary>${all ? 'All 14 parts on one page' : `Part ${n + 1} of ${BOOK.length} <span class="ui-muted">All parts</span>`}<i data-ui-icon="chevron-down sm"></i></summary>
       <ol>${BOOK.map((b, i) => `<li>${b === part ? `<span aria-current="page"><span class="ui-num">${i + 1}</span><span>${b.title}</span></span>` : `<a href="${to(b)}"><span class="ui-num">${i + 1}</span><span>${b.title}</span></a>`}</li>`).join('')}</ol></details></nav>
-    ${all ? `<div class="prose" style="margin-top:32px">${BOOK.map((b) => `<section><h2>${b.title}</h2>${partHtml(b)}</section>`).join('')}</div>`
+    ${all ? `<div class="prose" style="margin-top:32px">${BOOK.map((b) => `<section><h2 data-part="${b.id}" tabindex="-1">${b.title}</h2>${partHtml(b)}</section>`).join('')}</div>`
     : `<article class="chapter"><h2 tabindex="-1">${part.title}</h2><div class="prose">${partHtml(part)}</div></article>`}
     ${all ? '' : `<nav class="turn" aria-label="Next and previous part">${before ? `<a href="${to(before)}" rel="prev"><i data-ui-icon="arrow-left"></i><span class="ui-two"><span>${before.title}</span><small>Previous</small></span></a>` : ''}${after ? `<a href="${to(after)}" rel="next"><span class="ui-two"><span>${after.title}</span><small>Next</small></span><i data-ui-icon="arrow-right"></i></a>` : ''}</nav>`}
     <p class="whole">${all ? `<a class="ui-link" href="${to(BOOK[0])}">Show one part at a time</a>` : `<a class="ui-link" href="#all">Show all 14 parts on one page</a> <span class="ui-muted ui-small">to print or search</span>`}</p>
   </div></div>`;
 }
 addEventListener('hashchange', () => draw(true));
+document.addEventListener('click', (e) => {
+  const line = e.target.closest('.parts summary'); if (line) { folded = line.parentElement.open; return; }
+  /* On the one-page view the list goes down the page instead of leaving it. */
+  const a = e.target.closest('.parts a'); if (!a || here() !== 'all') return; e.preventDefault();
+  const h = $(`[data-part="${a.hash.slice(1)}"]`); h.scrollIntoView(); h.focus({ preventScroll: true });
+});
 draw();
 </script>
 </body>

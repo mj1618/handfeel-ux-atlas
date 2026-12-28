@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Request access</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  /* Both sides at once. In a product these are two screens of two people. */
+  .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); max-width: 1040px; margin: 0 auto; padding: var(--sp-6); }
+  .side { display: grid; gap: 10px; align-content: start; min-width: 0; } .side > h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .pane { display: grid; align-content: start; gap: var(--sp-4); min-height: 476px; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .pane h1, .pane h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; outline: 0; } .pane p { margin: 0; } .pane .top { display: grid; gap: 6px; }
+  .acc { display: flex; align-items: center; gap: 10px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .acc > .ui-two { flex: 1; }
+  .want { display: grid; gap: 6px; } .want > .ui-segment { justify-self: start; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .quote { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; }
+  .pane h3 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; }
+  #asks { margin: 0; padding: 0; list-style: none; display: grid; } .ask { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .ask:first-child { padding-top: 0; border: 0; } .ask:last-child { padding-bottom: 0; }
+  .ask .name { display: flex; align-items: center; gap: 6px; } .ask .acts { align-items: center; } .ask .ui-select { width: 138px; } .ask .done { display: flex; align-items: center; gap: 8px; } .ask .done > span { flex: 1; } .ask .done > .ui-icon { flex: none; color: var(--text-muted); }
+  .is-new { animation: arrived 3s var(--ease-out); } @keyframes arrived { 0%, 50% { background: color-mix(in srgb, var(--accent) 12%, transparent); } }
+  @media (max-width: 860px) { .sides { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); max-width: 560px; } .pane { min-height: 0; padding: var(--sp-4); } }
+  @media (max-width: 640px) { .want > .ui-segment { justify-self: stretch; } .want > .ui-segment > button { flex: 1; } .ask .acts > .ui-btn { flex: 1; } .ask .acts > .ui-select { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="sides">
+  <section class="side" aria-labelledby="l-cap"><h2 id="l-cap">What Daniel sees when he opens the link</h2><div class="pane" id="left"></div></section>
+  <section class="side" aria-labelledby="r-cap"><h2 id="r-cap">What Imogen, the owner, sees under Share</h2><div class="pane"><h3>Waiting for your answer <span class="ui-count ui-count--accent" id="n"></span></h3><ul id="asks"></ul><p class="ui-muted" id="calm" hidden>Nobody is waiting. New requests come here and by email.</p></div></section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  const face = (n, more = '') => `<span class="ui-avatar ui-avatar--${tint(n)} ${more}" aria-hidden="true">${initials(n)}</span>`;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const DO = { view: 'view', comment: 'comment', edit: 'edit' }, CAN = { view: 'Can view', comment: 'Can comment', edit: 'Can edit' };
+  // Daniel's side: ask, waiting, in, no. Imogen's side: a list of requests.
+  const me = { step: 'ask', want: 'view', note: '', to: 'Imogen Kerr', got: '', line: '' };
+  let asks = [{ id: 'anna', name: 'Anna Kowal', about: 'Designer, Northfield Studio', want: 'edit', note: 'I take over the design part from Priya in January.', when: 'Yesterday' }];
+
+  function left(focus) {
+    const L = $('left'), acc = '<div class="acc">' + face('Daniel Okafor', 'ui-avatar--sm') + '<span class="ui-two"><span>Daniel Okafor</span><small>daniel@northfield.example</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="switch">Switch account</button></div>';
+    L.innerHTML = {
+      ask: () => `<div class="top"><h1 tabindex="-1">You do not have access to this document</h1><p class="ui-muted">Imogen Kerr owns it and can let you in.</p></div>
+        <form id="form" class="ui-stack"><div class="want"><span class="ui-label" id="w-l">I want to</span><span class="ui-segment" role="group" aria-labelledby="w-l">${['view', 'comment', 'edit'].map((k) => `<button type="button" value="${k}" aria-pressed="${me.want === k}">${k[0].toUpperCase()}${k.slice(1)}</button>`).join('')}</span></div>
+        <div class="ui-field"><label class="ui-label" for="note">What do you need it for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2" maxlength="300" placeholder="Like: I am writing the offer for March">${esc(me.note)}</textarea></div>
+        <div class="acts"><button class="ui-btn ui-btn--primary"><span>Ask Imogen</span></button></div></form>${acc}`,
+      waiting: () => `<div class="top"><h1 tabindex="-1">You asked ${esc(me.to)}</h1><p class="ui-muted">Sent today at 2:41 pm. We email you when there is an answer, and this page opens by itself.</p></div>
+        <p class="quote">To ${DO[me.want]}${me.note ? `: ${esc(me.note)}` : ''}</p>
+        <div class="acts">${me.to === 'Imogen Kerr' ? '<button class="ui-btn" type="button" id="other">Ask Malik Osei too</button>' : ''}<button class="ui-btn" type="button" id="back">Cancel request</button></div>
+        <p class="ui-small ui-muted">${me.to === 'Imogen Kerr' ? 'Malik can also let you in. ' : ''}You can send a reminder tomorrow.</p>${acc}`,
+      in: () => `<div class="top"><span class="ui-muted">Bellbird website</span><h1 tabindex="-1">Website proposal</h1></div><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Imogen let you in. You can ${DO[me.got]} this.</p>${me.got !== me.want ? `<p>You asked to ${DO[me.want]}.</p>` : ''}</div></div>
+        <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p><p>We plan the pages with your team in January, design them in February and build them in March.</p>`,
+      no: () => `<div class="top"><h1 tabindex="-1">Imogen said no this time</h1><p class="ui-muted">You still do not have access to this document.</p></div>${me.line ? `<p class="quote">${esc(me.line)}</p>` : ''}<div class="acts"><button class="ui-btn" type="button" id="write">Write to Imogen</button><button class="ui-btn" type="button" id="back">Ask again</button></div>${acc}`,
+    }[me.step]();
+    if (focus) L.querySelector('h1').focus({ preventScroll: true });
+  }
+  $('left').addEventListener('ui:change', (e) => { if (e.detail.value in DO) me.want = e.detail.value; });
+  $('left').addEventListener('input', (e) => { if (e.target.id === 'note') me.note = e.target.value; });
+  $('left').addEventListener('submit', (e) => {
+    e.preventDefault(); const b = e.target.querySelector('.ui-btn--primary'); if (b.ariaBusy === 'true') return; b.setAttribute('aria-busy', true); me.note = $('note').value.trim();
+    setTimeout(() => { me.step = 'waiting'; me.to = 'Imogen Kerr'; asks = asks.filter((a) => a.id !== 'daniel'); asks.unshift({ id: 'daniel', name: 'Daniel Okafor', about: 'Sales, Northfield Studio', want: me.want, note: me.note, when: 'Just now', fresh: true }); left(true); right(); ui.say('Request sent'); }, 600);
+  });
+  $('left').addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'back') { me.step = 'ask'; asks = asks.filter((a) => a.id !== 'daniel'); left(true); right(); }
+    if (id === 'other') { me.to = 'Imogen Kerr and Malik Osei'; left(true); ui.say('Malik was asked too'); }
+    if (id === 'switch') ui.toast('Here the sign-in page opens, and comes back to this document', { kind: 'info' });
+    if (id === 'write') ui.toast('Here a message to Imogen opens', { kind: 'info' });
+  });
+
+  function right() {
+    const open = asks.filter((a) => !a.done).length; $('n').textContent = open; $('n').hidden = !open; $('calm').hidden = asks.length > 0;
+    $('asks').innerHTML = asks.map((a) => `<li class="ask ${a.fresh ? 'is-new' : ''}" data-id="${a.id}"><div class="ui-person">${face(a.name)}<span class="ui-two"><span class="name"><b>${esc(a.name)}</b>${a.out ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${esc(a.about)}</small></span>${a.done ? '' : `<span class="ui-small ui-muted">${a.when}</span>`}</div>${
+      a.done ? `<div class="done">${ui.icon(a.done === 'no' ? 'x' : 'check', 'sm')}<span>${a.done === 'no' ? `You said no${a.line ? `: “${esc(a.line)}”` : ''}` : `${esc(a.name.split(' ')[0])} can ${DO[a.done]} this now`}</span><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button></div>`
+      : `<p class="quote"><b>Wants to ${DO[a.want]}.</b> ${esc(a.note || 'No reason given.')}</p>${a.saying
+        ? `<div class="ui-field"><label class="ui-label" for="line-${a.id}">Say why <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="line-${a.id}" maxlength="140" placeholder="Like: the final version comes on Friday"></div><div class="acts"><button class="ui-btn" type="button" data-do="keep">Back</button><button class="ui-btn ui-btn--primary" type="button" data-do="send-no">Send no</button></div>`
+        : `<div class="acts"><span class="ui-select"><select aria-label="${esc(a.name)} gets">${Object.entries(CAN).map(([k, t]) => `<option value="${k}" ${(a.pick ?? a.want) === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" type="button" data-do="yes">Let ${esc(a.name.split(' ')[0])} in</button><button class="ui-btn" type="button" data-do="no">Say no</button></div>`}`}</li>`).join('');
+    asks.forEach((a) => { a.fresh = false; });
+    // One filled button per side: only the first request that waits has it
+    [...$('asks').querySelectorAll('.ui-btn--primary')].slice(1).forEach((b) => b.classList.remove('ui-btn--primary'));
+  }
+  const mine = (a) => a.id === 'daniel';
+  $('asks').addEventListener('change', (e) => { if (e.target.matches('select')) asks.find((a) => a.id === e.target.closest('li').dataset.id).pick = e.target.value; });
+  $('asks').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.closest('li').querySelector('[data-do="send-no"]').click(); } });
+  $('asks').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const li = b.closest('li'), a = asks.find((x) => x.id === li.dataset.id), k = b.dataset.do;
+    if (k === 'yes') { a.done = li.querySelector('select').value; if (mine(a)) { me.step = 'in'; me.got = a.done; left(); } ui.say(`${a.name} can ${DO[a.done]} this now`); }
+    if (k === 'no') a.saying = true;
+    if (k === 'keep') a.saying = false;
+    if (k === 'send-no') { a.line = li.querySelector('input').value.trim(); a.done = 'no'; a.saying = false; if (mine(a)) { me.step = 'no'; me.line = a.line; left(); } ui.say(`You said no to ${a.name}`); }
+    if (k === 'undo') { a.done = null; if (mine(a)) { me.step = 'waiting'; left(); } }
+    right(); const now = $('asks').querySelector(`[data-id="${a.id}"]`); (now.querySelector('input') ?? now.querySelector(`[data-do="${{ keep: 'no', undo: 'yes' }[k] ?? 'undo'}"]`))?.focus();
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state, sent = { id: 'daniel', name: 'Daniel Okafor', about: 'Sales, Northfield Studio', want: 'edit', note: 'I am writing the offer for March and need the prices.', when: '2:41 pm' };
+    if (s !== 'default') { Object.assign(me, { step: 'waiting', want: 'edit', note: sent.note }); asks.unshift(sent); }
+    if (s === 'granted') { sent.done = me.got = 'view'; me.step = 'in'; }
+    if (s === 'refused') { sent.done = 'no'; sent.line = me.line = 'The final version comes on Friday. I will send it to you then.'; me.step = 'no'; }
+    if (s === 'saying-no') sent.saying = true;
+    if (s === 'several') asks.push({ id: 'oliver', name: 'Oliver Tran', about: 'oliver@bellbird.example', out: true, want: 'view', note: '', when: '24 Dec' }, { id: 'max', name: 'Maximiliana Featherstone-Papadopoulos', about: 'Accounts, Northfield Studio', want: 'view', note: 'For the invoice.', when: '22 Dec' });
+    left(); right();
+  });
+</script>
+</body>
+</html>

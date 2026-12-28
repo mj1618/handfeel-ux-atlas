@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar of missing entries</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all calendars ---- */
+  body { background: var(--surface); }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar h1 { margin: 0 0 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; white-space: nowrap; }
+  .bar > .ui-alert { flex: 0 0 100%; order: 9; }
+  .bar__nav { display: flex; gap: var(--sp-2); }
+  .bar__end { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; }
+  .cals { display: flex; gap: 2px; }
+  .cals button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-13); cursor: pointer; white-space: nowrap; }
+  .cals button:hover { background: var(--wash-1); } .cals button[aria-pressed="false"] { color: var(--text-muted); }
+  .sw { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--k); box-shadow: inset 0 0 0 1.5px var(--k); }
+  [aria-pressed="false"] > .sw { background: none; }
+  .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+  .what { display: grid; gap: var(--sp-3); width: 304px; }
+  .what h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: pretty; }
+  .what dl { display: grid; gap: 6px; margin: 0; } .what dl > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; } .what dt { display: grid; place-items: center; height: 20px; color: var(--text-muted); } .what dd { margin: 0; line-height: 20px; }
+  .what__foot { display: flex; gap: var(--sp-2); } .clash { color: var(--warn); }
+  .ui-dialog .what { width: auto; padding-top: var(--sp-2); } .ui-dialog .what__foot .ui-btn { flex: 1; }
+  .days-list { display: grid; margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 8px 136px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row > .dot { translate: 0 -1px; } .row time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); } .row b { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+  #ed #f-when-e { color: var(--bad); }
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .when > .ui-field { min-width: 0; }
+  @media (max-width: 860px) {
+    .bar h1 { order: -1; flex: 1; margin: 0; } .bar__end { flex: 0 0 100%; margin: 0; } .bar__end > .cals { flex: 1; }
+  }
+  @media (max-width: 640px) {
+    .cals { margin-left: -8px; } .cals button { height: 44px; } .row { min-height: 48px; align-items: center; padding: 8px; } .row > .dot { translate: 0; }
+    .ui-toasts { bottom: 80px; }
+    #new { position: fixed; z-index: 5; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); height: 52px; padding: 0 20px 0 16px; border-radius: 26px; box-shadow: var(--shadow); font-size: var(--fs-16); }
+  }
+  /* ---- this option ---- */
+  .log { display: grid; grid-template-columns: minmax(0, 1fr) 344px; grid-template-rows: auto auto 1fr; gap: var(--sp-4) var(--sp-8); max-width: 1160px; margin-inline: auto; padding: var(--sp-4) var(--sp-5) var(--sp-8); } .log > .bar { grid-column: 1 / -1; }
+  .sum { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 44px; } .sum p { margin: 0; flex: 1; } .sum b { display: block; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .sum span { color: var(--text-muted); }
+  .m { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin: -4px; } .m th { height: 24px; padding: 0 0 0 8px; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-medium); text-align: left; } .m td { padding: 0; height: 88px; }
+  .m td:empty { background: none; }
+  .d { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-align: left; font-variant-numeric: tabular-nums; cursor: pointer; } .d:hover { border-color: var(--line-field); }
+  .d b { font-weight: var(--fw-medium); line-height: 18px; } .d span { display: flex; align-items: center; gap: 5px; max-width: 100%; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .d .ui-icon { flex: none; }
+  .is-none { border: 1.5px solid var(--warn); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .is-none span { color: var(--warn); font-weight: var(--fw-medium); } .is-none:hover { border-color: var(--warn); background: color-mix(in oklab, var(--warn) 18%, var(--surface)); } .is-part { border: 1.5px dashed var(--warn); } .is-part span { color: var(--warn); font-weight: var(--fw-medium); } .is-part:hover { border-color: var(--warn); }
+  .is-off, .is-later { border-color: transparent; background: var(--bg); } .is-off b, .is-later b { color: var(--text-muted); font-weight: var(--fw-regular); } .is-later, .is-off { cursor: default; } button.is-off { cursor: pointer; } .d[aria-current] b { min-width: 24px; margin: -3px 0 -3px -5px; padding: 0 5px; border-radius: 12px; line-height: 24px; background: var(--primary); color: var(--on-primary); text-align: center; }
+  .d[aria-selected="true"] { outline: 2px solid var(--accent); outline-offset: 1px; } .d[aria-selected="true"]:focus-visible { outline-width: 3px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-4); margin: var(--sp-3) 0 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .k { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-press); } .k--none { border: 1.5px solid var(--warn); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .k--part { border: 1.5px dashed var(--warn); } .k--off { border: 0; background: var(--surface-2); }
+  .fill { grid-row: 2 / 4; grid-column: 2; align-self: start; padding-left: var(--sp-8); border-left: 1px solid var(--line); min-height: 100%; }
+  .f { display: grid; gap: var(--sp-4); } .f h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .f h2 small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 20px; }
+  .hint { padding: 12px; border-radius: var(--r-md); background: var(--bg); font-size: var(--fs-13); } .hint p { margin: 0 0 4px; font-weight: var(--fw-medium); } .hint ul { margin: 0 0 10px; padding: 0; list-style: none; color: var(--text-muted); } .hint li { display: flex; gap: 10px; line-height: 20px; } .hint li span:first-child { flex: 1; min-width: 0; }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 76px 32px; gap: var(--sp-2); align-items: end; } .ln .ui-label { font-size: var(--fs-13); } .ln + .ln .ui-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ln > .ui-btn { align-self: end; } .lines { display: grid; gap: var(--sp-2); } .lines .ui-field { min-width: 0; }
+  .tot { display: flex; align-items: center; justify-content: space-between; } .tot b { font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .f__foot { display: grid; gap: var(--sp-2); } .done { display: grid; justify-items: start; gap: var(--sp-2); } .done h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .done p { margin: 0; color: var(--text-muted); }
+  .did { margin: 0; padding: 0; list-style: none; } .did li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 940px) { .log { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-4) var(--sp-5); } .fill { padding-left: var(--sp-5); } .m td { height: 76px; } }
+  @media (max-width: 760px) { .ui-toasts { top: 12px; bottom: auto !important; } .log { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: var(--sp-3) var(--sp-4) var(--sp-8); } .fill { display: none; } .sum > .ui-btn { flex: 0 0 100%; } .bar h1 { font-size: 18px; }
+    .m { border-spacing: 3px; margin: -3px; width: calc(100% + 6px); } .m th { padding: 0; text-align: center; } .m td { height: 62px; } .d { align-items: center; justify-content: space-between; padding: 6px 0 5px; } .d span { gap: 0; font-size: var(--fs-12); } .d span em { display: none; } .d[aria-current] b { margin-inline: 0; } .ln { grid-template-columns: minmax(0, 1fr) 84px 40px; } }
+  em { font-style: normal; }
+</style>
+</head>
+<body>
+<main class="log">
+  <header class="bar">
+    <div class="bar__nav"><span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></span></div>
+    <h1 id="title">Hours in December 2026</h1>
+  </header>
+  <div class="sum" id="sum" role="status"></div>
+  <section class="sheet"><table class="m" id="m" role="grid" aria-labelledby="title"></table>
+    <ul class="key" aria-label="What the marks mean"><li><i class="k k--none"></i>No hours</li><li><i class="k k--part"></i>Too few</li><li><i class="k k--full"></i>Complete</li><li><i class="k k--off"></i>Not a working day</li></ul></section>
+  <aside class="fill" id="fill" aria-label="Hours for the chosen day"></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fills" aria-label="Hours for the chosen day"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="fills-in"></div></dialog>
+<script>
+/* ---- shared by all calendars: the entries, their details and the form ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the demo's clock stands at 10:40 am
+const CALS = { job: 'Jobs', meet: 'Meetings', away: 'Time off' }, shown = new Set(Object.keys(CALS));
+const small = () => innerWidth <= 640;
+
+let nextId = 1;
+const ev = (cal, title, from, to, start, end, where = '', who = '', repeat = '') => ({ id: nextId++, cal, title, from, to: to || from, start: start ? mins(start) : null, end: end ? mins(end) : null, where, who, repeat });
+function mins(t) { const [h, m] = t.split(':'); return h * 60 + +m; }
+const FORTNIGHT = 'Every second Monday';
+let E = [
+  // whole days
+  ev('job', 'Install, Curlew Media', '2026-12-01', '2026-12-03', '', '', 'Level 2, 88 Carrow Street', 'Rosa, Dele'),
+  ev('away', 'Tomasz on leave', '2026-12-07', '2026-12-11'),
+  ev('job', 'Install, Kestrel Dental', '2026-12-14', '2026-12-16', '', '', '14 Mill Lane', 'Tomasz, Rosa'),
+  ev('meet', 'Order deadline before the break', '2026-12-18'),
+  ev('away', 'Dele on leave', '2026-12-21', '2026-12-31'),
+  ev('away', 'Christmas Day, closed', '2026-12-25'),
+  ev('away', "New Year's Day, closed", '2027-01-01'),
+  ev('job', 'Install, North Quay Hotel', '2027-01-05', '2027-01-08', '', '', 'Lobby, 3 Quay Road', 'Rosa, Dele'),
+  ev('away', 'Rosa on leave', '2027-01-11', '2027-01-15'),
+  ev('job', 'Install, Dunlin Design Studio', '2027-01-19', '2027-01-22', '', '', '41 Foundry Street', 'Tomasz'),
+  // with a time
+  ...['2026-11-30', '2026-12-14', '2026-12-28', '2027-01-11', '2027-01-25'].map((d) => ev('meet', 'Team meeting', d, '', '9:00', '9:30', 'Meeting room', 'Everyone', FORTNIGHT)),
+  ev('meet', 'Quote review with Rosa', '2026-12-02', '', '15:00', '16:00', 'Meeting room', 'Rosa'),
+  ev('meet', 'Site visit, Marigold Cafe', '2026-12-04', '', '10:00', '11:30', '7 Station Street'),
+  ev('meet', 'Call with Petrel Insurance', '2026-12-08', '', '14:00', '14:30'),
+  ev('meet', 'Site visit, Petrel Insurance', '2026-12-09', '', '9:00', '11:30', 'Level 3, 200 Dock Road'),
+  ev('meet', 'Showroom planning', '2026-12-09', '', '13:00', '17:00', 'Showroom', 'Rosa'),
+  ev('meet', 'Lease meeting', '2026-12-11', '', '11:00', '12:00', 'Meeting room'),
+  ev('meet', 'Handover, Kestrel Dental', '2026-12-16', '', '16:00', '17:00', '14 Mill Lane'),
+  ...[['9:00', 'Heron Lane Veterinary'], ['9:40', 'Second Street Bakery'], ['10:20', 'Teal and Co Florists'], ['11:00', 'Bexley, Thornbury and Partners Architects'], ['11:40', 'Pelican Print'], ['12:20', 'Oddfellows Books'], ['13:20', 'Cormorant Logistics'], ['14:00', 'Saltbush Accounting'], ['14:40', 'Pipit Kindergarten'], ['15:20', 'Merganser Films'], ['16:00', 'Albion Street School'], ['16:40', 'Bittern Brewing']]
+    .map(([t, n]) => ({ ...ev('meet', `${n}, showroom visit`, '2026-12-17', '', t, t, 'Showroom'), end: mins(t) + 30 })),
+  ev('meet', 'Year-end lunch', '2026-12-18', '', '12:30', '15:00', 'Marigold Cafe', 'Everyone'),
+  ev('meet', 'Warehouse walk-through', '2026-12-22', '', '8:30', '12:30', 'Warehouse', 'Tomasz'),
+  ev('meet', 'Call with Avocet Theatre', '2026-12-22', '', '14:00', '15:00'),
+  ev('meet', 'Close early', '2026-12-24', '', '13:00', '13:30'),
+  ev('meet', 'Site visit, Shearwater Clinic', '2026-12-28', '', '11:00', '12:30', '9 Harbour Parade', 'Tomasz'),
+  ev('meet', 'Call with Petrel Insurance', '2026-12-28', '', '14:00', '14:30'),
+  ev('meet', 'Invoice review', '2026-12-28', '', '16:00', '16:30', 'Meeting room', 'Ngaire'),
+  ev('job', 'Measure up, Bluebell Early Learning', '2026-12-29', '', '9:30', '11:30', '52 Orchard Road', 'Tomasz'),
+  ev('meet', 'Supplier call, desk frames', '2026-12-29', '', '10:30', '11:00'),
+  ev('meet', 'Quote review with Rosa', '2026-12-29', '', '13:00', '14:00', 'Meeting room', 'Rosa'),
+  ev('job', 'Van service', '2026-12-29', '', '15:00', '16:30', 'Quay Motors'),
+  ev('job', 'Delivery, Halcyon Physiotherapy', '2026-12-30', '', '8:00', '9:00', '6 Elm Court', 'Tomasz'),
+  ev('meet', 'Design review, Avocet Theatre', '2026-12-30', '', '10:00', '11:30', 'Meeting room', 'Rosa'),
+  ev('meet', 'Phone interview, installer', '2026-12-30', '', '10:30', '11:15'),
+  ev('job', 'Safety check', '2026-12-30', '', '10:45', '12:00', 'Warehouse', 'Tomasz'),
+  ev('meet', 'Lunch with Tern Travel', '2026-12-30', '', '12:30', '13:30', 'Marigold Cafe'),
+  ev('job', 'Stocktake', '2026-12-31', '', '9:00', '12:00', 'Warehouse', 'Tomasz, Rosa'),
+  ev('meet', 'Site visit, Dunlin Design Studio', '2027-01-04', '', '13:00', '14:00', '41 Foundry Street'),
+  ev('meet', 'Handover, North Quay Hotel', '2027-01-08', '', '15:00', '16:00', 'Lobby, 3 Quay Road'),
+  ev('meet', 'Quote review with Rosa', '2027-01-20', '', '10:00', '11:00', 'Meeting room', 'Rosa'),
+  ev('meet', 'Site visit, Bluebell Early Learning', '2027-01-28', '', '9:30', '11:00', '52 Orchard Road'),
+];
+
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year || d.getFullYear() !== TODAY.getFullYear() ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const diff = (a, b) => Math.round((fromIso(b) - fromIso(a)) / 864e5);
+const monday = (d) => addDays(d, -((d.getDay() + 6) % 7));
+const when = (e) => (e.start === null ? (e.from === e.to ? `${longDay(fromIso(e.from))}, all day` : `${shortDay(fromIso(e.from))} to ${shortDay(fromIso(e.to))}, ${many(diff(e.from, e.to) + 1, 'day')}`) : `${longDay(fromIso(e.from))}, ${span(e.start, e.end)}`);
+
+/* questions */
+const visible = () => E.filter((e) => shown.has(e.cal));
+const order = (a, b) => (a.start === null ? -1 : a.start) - (b.start === null ? -1 : b.start) || a.from.localeCompare(b.from) || diff(b.from, b.to) - diff(a.from, a.to) || a.end - b.end || a.id - b.id;
+const on = (day, list = visible()) => list.filter((e) => e.from <= day && e.to >= day).sort(order);
+const clashes = (e) => (e.start === null ? [] : E.filter((o) => o.id !== e.id && o.from === e.from && o.start !== null && o.start < e.end && o.end > e.start));
+const byId = (id) => E.find((e) => e.id === +id);
+const over = (e) => { const c = clashes(e); return c.length ? `Overlaps ${c[0].title}, ${span(c[0].start, c[0].end)}${c.length > 1 ? `, and ${c.length - 1} more` : ''}` : ''; };
+
+/* changes: do it, draw it, say it, offer the way back */
+const clearToasts = () => $('.ui-toasts')?.replaceChildren(); // only the last change can be taken back
+function change(text, fn) {
+  const before = JSON.stringify(E); fn(); redraw(); clearToasts(); ui.toast(text, { action: 'Undo', onAction() { E = JSON.parse(before); redraw(); ui.say('Undone'); } });
+}
+/* events that did not arrive: say so, or the calendar looks free */
+function notLoaded() {
+  const all = E; E = []; $('.bar').insertAdjacentHTML('beforeend', `<div class="ui-alert ui-alert--bad" id="lost" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Events could not be loaded</p><p>These days may not be free.</p></div><button type="button" class="ui-btn ui-btn--sm" id="again">Try again</button></div>`);
+  $('#again').onclick = () => { $('#lost').hidden = true; E = all; render(); $('#today').focus(); ui.say('Events loaded'); };
+}
+function redraw() {
+  const f = document.activeElement?.dataset ?? {}; render();
+  const back = f.ev ? $(`[data-ev="${f.ev}"]:not([aria-hidden] *)`) : f.day ? $(`[data-day="${f.day}"]`) : null; back?.focus({ preventScroll: true });
+}
+
+/* which calendars are shown; doubles as the key to the colours */
+function drawCals() {
+  $('#cals').innerHTML = Object.entries(CALS).map(([k, n]) => `<button type="button" class="is-${k}" data-cal="${k}" aria-pressed="${shown.has(k)}"><i class="sw"></i>${n}</button>`).join('');
+  $('#cals').onclick = (e) => { const b = e.target.closest('[data-cal]'); if (!b) return; const k = b.dataset.cal; shown.has(k) ? shown.delete(k) : shown.add(k); b.setAttribute('aria-pressed', shown.has(k)); render(); };
+}
+
+/* one entry: a panel beside it, or a sheet on a phone */
+document.body.insertAdjacentHTML('beforeend', `
+<div class="ui-popover" id="pop" popover role="dialog" aria-label="Event"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Event"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="sheet-in"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" aria-labelledby="ed-t" data-ui-strict><form method="dialog" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">New event</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="ui-field"><label class="ui-label" for="f-title">Title</label><input class="ui-input" id="f-title" autocomplete="off" autofocus><p class="ui-error" id="f-title-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a title, such as Site visit</span></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="f-all"><span>All day</span></label>
+    <div class="when">
+      <div class="ui-field"><label class="ui-label" for="f-from" id="f-from-l">Date</label><div class="ui-control" data-ui-date id="f-from-d"><input class="ui-input" id="f-from"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field" data-allday hidden><label class="ui-label" for="f-to">Last day</label><div class="ui-control" data-ui-date id="f-to-d"><input class="ui-input" id="f-to"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the last day"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-cal">Calendar</label><span class="ui-select"><select id="f-cal">${Object.entries(CALS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></span></div>
+    </div>
+    <div class="when" data-timed>
+      <div class="ui-field"><label class="ui-label" for="f-a">Starts</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="9pm" id="f-a-c"><div class="ui-control"><input class="ui-input" id="f-a"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-b">Ends</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="10pm" id="f-b-c"><div class="ui-control"><input class="ui-input" id="f-b"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div>
+    </div>
+    <p class="ui-error" id="f-when-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="ui-small clash" id="f-clash" role="status" hidden></div>
+    <div class="ui-field"><label class="ui-label" for="f-where">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-where" autocomplete="off"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="f-save">Save event</button></div>
+</form></dialog>`);
+
+function details(e) {
+  const line = (i, t, c = '') => (t ? `<div${c}><dt>${ui.icon(i, 'sm')}</dt><dd>${esc(t)}</dd></div>` : '');
+  return `<div class="what is-${e.cal}"><h2>${esc(e.title)}</h2><dl>${line('clock', when(e))}${line('refresh', e.repeat && `${e.repeat}. Changes here are for this one only.`)}${line('map-pin', e.where)}${line('users', e.who)}<div><dt><i class="sw"></i></dt><dd>${CALS[e.cal]}</dd></div>${line('alert', over(e), ' class="clash"')}</dl>
+    <div class="what__foot"><button class="ui-btn" data-act="edit" data-id="${e.id}">Edit</button><button class="ui-btn ui-btn--danger-quiet" data-act="del" data-id="${e.id}">Delete</button></div></div>`;
+}
+let home = null; // where the focus goes when a panel closes
+function panel(html, by, name, align) {
+  home = by; const p = small() ? $('#sheet') : $('#pop');
+  (small() ? $('#sheet-in') : p).innerHTML = html; p.setAttribute('aria-label', name);
+  if (small()) { if (!p.open) ui.open('sheet'); } else { ui.hide(p); ui.show(p, by, { side: 'right', align }); }
+  ($('[data-first]', p) ?? $('button:not(.ui-sheet__grip)', p))?.focus({ focusVisible: false });
+}
+const closePanel = () => { ui.hide($('#pop')); if ($('#sheet').open) ui.close('sheet'); };
+const openEvent = (id, by) => { const e = byId(id); if (e) panel(details(e), by, e.title); };
+document.addEventListener('click', (x) => {
+  const b = x.target.closest('[data-act]'); if (!b) return; const e = byId(b.dataset.id);
+  if (b.dataset.act === 'edit') { closePanel(); edit(e); }
+  if (b.dataset.act === 'del') { closePanel(); change(`Deleted ${e.title}`, () => { E = E.filter((o) => o !== e); }); }
+});
+
+/* the form: what dragging does, in fields */
+let editing = null, onEditClose = null;
+function edit(e, closed) {
+  editing = e; onEditClose = closed ?? null; const isNew = !e.id;
+  $('#ed-t').textContent = isNew ? 'New event' : 'Edit event'; $('#f-save').textContent = isNew ? 'Save event' : 'Save changes';
+  $('#f-title').value = e.title ?? ''; $('#f-where').value = e.where ?? ''; $('#f-cal').value = e.cal ?? 'meet'; $('#f-all').checked = e.start === null;
+  ui.open('ed'); $('#f-from-d').uiSet(e.from); $('#f-to-d').uiSet(e.to ?? e.from);
+  $('#f-a').value = clock(e.start ?? 540); $('#f-b').value = clock(e.end ?? 600); for (const i of ['title', 'when']) $(`#f-${i}-e`).hidden = true; $('#f-title').removeAttribute('aria-invalid');
+  shape(); $('#f-title').focus();
+}
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const read = (t) => { const m = /^(\d{1,2})(?:[:. ]?(\d{2}))?\s*(a|p)?m?$/i.exec(t.trim()); if (!m) return null; let h = +m[1]; const p = m[3]?.toLowerCase(); if (h > 23 || (m[2] ?? 0) > 59) return null; if (p === 'p' && h < 12) h += 12; if (p === 'a' && h === 12) h = 0; if (!p && h && h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
+function draftOf() {
+  const all = $('#f-all').checked, from = $('#f-from-d').uiValue;
+  return { id: editing?.id, title: $('#f-title').value.trim(), cal: $('#f-cal').value, from, to: all ? $('#f-to-d').uiValue || from : from, start: all ? null : read($('#f-a').value), end: all ? null : read($('#f-b').value), where: $('#f-where').value.trim(), who: editing?.who ?? '', repeat: editing?.repeat ?? '' };
+}
+function shape() {
+  const all = $('#f-all').checked; $('#f-when-e').hidden = true; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
+  $('#f-from-l').textContent = all ? 'First day' : 'Date'; const d = draftOf(), t = !all && d.start !== null && d.end > d.start ? over(d) : ''; $('#f-clash').textContent = t && `${t}.`; $('#f-clash').hidden = !t;
+}
+let lastA = null;
+$('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
+for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
+  if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b').value = clock(Math.min(1320, b + a - lastA)); lastA = a; } } // the length stays
+  shape();
+});
+$('#ed form').addEventListener('submit', (x) => {
+  x.preventDefault(); const d = draftOf(), all = d.start === null && $('#f-all').checked;
+  $('#f-title-e').hidden = !!d.title; $('#f-title').toggleAttribute('aria-invalid', !d.title); if (!d.title) $('#f-title').setAttribute('aria-invalid', 'true');
+  const bad = !d.from ? 'Choose a day' : all ? (d.to < d.from ? 'The last day is before the first day' : '') : d.start === null || d.end === null ? 'Write the times like 9:30 am' : d.end <= d.start ? `It ends before it starts. Choose a time after ${hm(d.start)}` : '';
+  $('#f-when-e').hidden = !bad; $('#f-when-e span').textContent = bad; if (!d.title) return $('#f-title').focus(); if (bad) return $(all ? '#f-to' : '#f-b').focus();
+  const was = editing; ui.close('ed'); shown.add(d.cal); drawCals();
+  if (was.id) change(`Saved. ${d.title}, ${when(d)}`, () => { Object.assign(byId(was.id), d); }); else change(`Added ${d.title}, ${when(d)}`, () => { E.push({ ...d, id: nextId++ }); });
+  after?.(d); requestAnimationFrame(() => ($(`[data-ev="${was.id ?? nextId - 1}"]:not([aria-hidden] *)`) ?? $(`[data-day="${d.from}"]`))?.focus({ focusVisible: false, preventScroll: true }), document.activeElement.closest('.e, .entry, .it')?.scrollIntoView({ block: 'nearest' }));
+});
+$('#ed').addEventListener('close', () => { onEditClose?.(); onEditClose = null; });
+let after = null;
+const blank = (from = T, start = 13 * 60, end = start === null ? null : start + 60) => ({ title: '', cal: 'meet', from, to: from, start, end });
+const typing = (e) => e.target.closest('input, textarea, select, dialog, [popover]') || e.metaKey || e.ctrlKey || e.altKey;
+
+/* ---- this option ---- */
+const FULL = 7.5, WHAT = ['Install, Curlew Media', 'Install, Kestrel Dental', 'Quotes and site visits', 'Showroom', 'Office and admin', 'Warehouse']; let month = new Date(2026, 11, 1, 12), at = null;
+const [CUR, KES, QUO, SHO, OFF, WAR] = WHAT, LOG = { '2026-12-01': [[CUR, 7.5]], '2026-12-02': [[CUR, 5.5], [QUO, 2]], '2026-12-03': [[CUR, 7.5]], '2026-12-04': [[QUO, 4]], '2026-12-07': [[OFF, 7.5]], '2026-12-08': [[QUO, 4.5], [OFF, 3]], '2026-12-10': [[OFF, 7.5]], '2026-12-11': [[OFF, 3], [QUO, 4.5]], '2026-12-14': [[KES, 7], [OFF, .5]], '2026-12-15': [[KES, 8]], '2026-12-16': [[KES, 6.5], [QUO, 1]], '2026-12-18': [[OFF, 7.5]], '2026-12-21': 'Leave', '2026-12-23': [[QUO, 3], [OFF, 4.5]], '2026-12-24': [[OFF, 7.5]] };
+for (let d = new Date(2026, 10, 2, 12); d.getMonth() === 10; d = addDays(d, 1)) if (d.getDay() % 6) LOG[iso(d)] = [[OFF, 7.5]];
+/* what the calendar knows about that day: a proposal, never an entry */
+const guess = (day) => { const m = new Map(); for (const e of E.filter((x) => x.start !== null && x.from === day)) { const k = e.cal === 'job' || /Install|Handover/.test(e.title) ? OFF : /[Ss]howroom/.test(e.title) ? SHO : /Warehouse/.test(e.title) ? WAR : /Team|Lease|Invoice/.test(e.title) ? OFF : QUO; m.set(k, (m.get(k) ?? 0) + (e.end - e.start) / 60); } return [...m]; };
+const events = (day) => E.filter((x) => x.start !== null && x.from === day).sort(order);
+const n1 = (n) => String(Math.round(n * 100) / 100), total = (l) => (Array.isArray(l) ? l.reduce((s, [, h]) => s + h, 0) : 0), closed = (day) => fromIso(day).getDay() % 6 === 0 || E.some((e) => /closed/.test(e.title) && e.from <= day && e.to >= day);
+const kind = (day) => { const l = LOG[day]; if (typeof l === 'string') return 'off'; if (l?.length) return total(l) < FULL ? 'part' : 'full'; return closed(day) ? 'off' : day >= T ? 'later' : 'none'; };
+const daysIn = () => { const last = addDays(addMonths(month, 1), -1).getDate(); return Array.from({ length: last }, (_, i) => iso(addDays(month, i))); };
+const open = () => daysIn().filter((d) => ['none', 'part'].includes(kind(d)));
+const label = { none: 'No hours', later: '', off: '' }, wide = () => innerWidth > 760, few = (d) => shortDay(fromIso(d));
+let lines = []; const seen = new Set(); // a short day that was saved on purpose is not offered again
+const following = (day) => { const l = open().filter((d) => d !== day && !seen.has(d)); return l.find((d) => d > day) ?? l[0]; };
+function draw() {
+  const ds = daysIn(), todo = open(), none = todo.filter((d) => kind(d) === 'none'), part = todo.filter((d) => kind(d) === 'part'), due = ds.filter((d) => d < T && ['none', 'part', 'full'].includes(kind(d))), full = due.length - todo.length;
+  $('#title').textContent = `Hours in ${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
+  const said = [none.length ? `${many(none.length, 'day')} ${none.length === 1 ? 'has' : 'have'} no hours` : '', part.length ? `${none.length ? '' : `${many(part.length, 'day')} ` || ''}${none.length ? `${part.length} ${part.length === 1 ? 'has' : 'have'} too few` : `${part.length === 1 ? 'has' : 'have'} too few hours`}` : ''].filter(Boolean).join(', ');
+  $('#sum').innerHTML = !due.length ? '<p><b>Nothing to fill in yet</b><span>Days show up here once they are over.</span></p>' : todo.length ? `<p><b>${said}</b><span>${full} of ${due.length} working days ${ds.at(-1) >= T ? 'so far ' : ''}are complete.</span></p>${at && wide() ? '' : `<button type="button" class="ui-btn ui-btn--primary" data-first-gap>Fill in ${few(todo[0])}</button>`}` : `<p><b>${ds.at(-1) >= T ? 'Complete up to yesterday' : 'Complete'}</b><span>All ${due.length} working days have their hours.</span></p>`;
+  const pad = (month.getDay() + 6) % 7, cells = [...Array(pad).fill(null), ...ds]; while (cells.length % 7) cells.push(null); const tab = at ?? todo[0] ?? ds[0];
+  $('#m').innerHTML = `<thead><tr>${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => `<th scope="col" abbr="${d}">${d.slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: cells.length / 7 }, (_, w) => `<tr>${cells.slice(w * 7, w * 7 + 7).map((d) => { if (!d) return '<td></td>'; const k = kind(d), l = LOG[d], t = k === 'none' ? (wide() ? 'No hours' : 'None') : k === 'part' ? `${n1(total(l))}<em>of ${FULL} h</em>` : k === 'full' ? `${ui.icon('check', 'sm')}${n1(total(l))}<em>h</em>` : typeof l === 'string' ? l : closed(d) && fromIso(d).getDay() % 6 ? 'Closed' : d === T ? 'Today' : '';
+    return `<td><button type="button" role="gridcell" class="d is-${k}" data-day="${d}" tabindex="${d === tab ? 0 : -1}" aria-selected="${d === at}"${d === T ? ' aria-current="date"' : ''} aria-label="${longDay(fromIso(d))}, ${{ none: 'no hours', part: `${n1(total(l))} of ${FULL} hours`, full: `complete, ${n1(total(l))} hours`, off: typeof l === 'string' ? l : 'not a working day', later: 'not due yet' }[k]}"><b>${fromIso(d).getDate()}</b><span>${t}</span></button></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+}
+function form() {
+  if (!at) { const todo = open(); return `<div class="done">${todo.length || !daysIn().some((d) => kind(d) === 'full') ? `<h2>${todo.length ? 'Choose a day' : 'Nothing here yet'}</h2><p>${todo.length ? 'Marked days still need hours. After each one, the next opens by itself.' : 'Choose a day to add hours ahead of time.'}</p>` : `<h2>${MONTHS[month.getMonth()]} is up to date</h2><p>${daysIn().at(-1) >= T ? 'Today and later days are asked for once they are over.' : 'Every working day has its hours.'}</p>`}</div>`; }
+  const k = kind(at), ev2 = events(at), g = guess(at), sum = total(lines), before = [...Array(6)].map((_, i) => iso(addDays(fromIso(at), -i - 1))).find((d) => Array.isArray(LOG[d])), after2 = following(at);
+  return `<form class="f" novalidate><h2>${longDay(fromIso(at))}<small>${typeof LOG[at] === 'string' ? `Marked as ${LOG[at].toLowerCase()}` : k === 'none' ? 'No hours yet' : k === 'part' ? `${n1(FULL - total(LOG[at]))} h short of a full day` : k === 'full' ? 'Complete' : 'Not due yet'}</small></h2>
+    ${ev2.length && k !== 'full' ? `<div class="hint"><p>In your calendar</p><ul>${ev2.slice(0, 4).map((e) => `<li><span>${esc(e.title)}</span><span>${dur(e.end - e.start)}</span></li>`).join('')}${ev2.length > 4 ? `<li><span>and ${ev2.length - 4} more</span><span>${dur(ev2.slice(4).reduce((s, e) => s + e.end - e.start, 0))}</span></li>` : ''}</ul><button type="button" class="ui-btn ui-btn--sm" data-guess>Use these, ${n1(total(g))} h</button></div>` : ''}
+    <div class="lines">${lines.map(([w, h], i) => `<div class="ln"><div class="ui-field"><label class="ui-label" for="w${i}">Worked on</label><span class="ui-select"><select id="w${i}" data-w="${i}">${WHAT.map((x) => `<option${x === w ? ' selected' : ''}>${x}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="h${i}">Hours</label><input class="ui-input ui-input--num" id="h${i}" data-h="${i}" inputmode="decimal" autocomplete="off" value="${h ? n1(h) : ''}"></div>${lines.length > 1 ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${i}" aria-label="Remove line ${i + 1}">${ui.icon('x', 'sm')}</button>` : '<span></span>'}</div>`).join('')}</div>
+    <div class="tot"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-line>${ui.icon('plus', 'sm')}Add a line</button><b id="tot">${n1(sum)} of ${FULL} h</b></div>
+    <p class="ui-error" id="err" hidden>${ui.icon('alert', 'sm')}<span></span></p>
+    <div class="f__foot"><button type="submit" class="ui-btn ui-btn--primary ui-btn--block">${after2 ? `Save and go to ${few(after2)}` : 'Save'}</button>
+    ${before ? `<button type="button" class="ui-btn ui-btn--block" data-same="${before}">Same as ${few(before)}</button>` : ''}<button type="button" class="ui-btn ui-btn--block" data-ui-menu="offm">I did not work<i data-ui-icon="chevron-down sm"></i></button></div></form>`;
+}
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu" id="offm" popover><button class="ui-menu__item" data-off="Leave"><span>Leave</span></button><button class="ui-menu__item" data-off="Sick"><span>Sick</span></button><button class="ui-menu__item" data-off="Day off"><span>Day off</span></button></div>');
+function side2() { const h = form(); $('#fill').innerHTML = wide() ? h : ''; $('#fills-in').innerHTML = wide() ? '' : h; if (!wide()) { if (at && !$('#fills').open) ui.open('fills'); else if (!at && $('#fills').open) ui.close('fills'); } }
+function render() { draw(); side2(); }
+const focusForm = () => { const i = $('.f [data-h]'); if (i) { i.focus({ focusVisible: true }); i.select(); } };
+function choose(day, focus = true) { if (day.slice(0, 7) !== iso(month).slice(0, 7)) month = new Date(+day.slice(0, 4), day.slice(5, 7) - 1, 1, 12); at = day; const l = LOG[day]; lines = Array.isArray(l) ? l.map((x) => [...x]) : [[QUO, 0]]; render(); if (focus) focusForm(); }
+function record(value) {
+  const day = at, before = LOG[day]; LOG[day] = value; seen.add(day); const next = following(day); clearToasts(); if (next) choose(next); else { at = null; render(); $(`[data-day="${day}"]`)?.focus({ focusVisible: false }); }
+  ui.toast(typeof value === 'string' ? `${few(day)} is marked as ${value.toLowerCase()}` : `${n1(total(value))} h saved for ${few(day)}`, { action: 'Undo', onAction() { if (before) LOG[day] = before; else delete LOG[day]; seen.delete(day); choose(day); } });
+}
+document.addEventListener('submit', (x) => { if (!x.target.matches('.f')) return; x.preventDefault(); const good = lines.filter(([, h]) => h > 0), sum = total(good), bad = !good.length ? 'Write the hours, such as 7.5, or choose “I did not work”' : lines.some(([, h]) => Number.isNaN(h)) ? 'Write hours as a number, such as 7.5' : sum > 24 ? 'That is more than a day has' : ''; $('#err').hidden = !bad; $('#err span').textContent = bad; if (bad) return $('.f [data-h]').focus(); record(good); });
+document.addEventListener('input', (x) => { const h = x.target.dataset?.h, w = x.target.dataset?.w; if (h !== undefined) { const t = x.target.value.trim().replace(',', '.'), m = /^(\d+):(\d\d)$/.exec(t); lines[h][1] = m ? +m[1] + m[2] / 60 : t === '' ? 0 : Number(t); $('#tot').textContent = `${Number.isNaN(total(lines)) ? '?' : n1(total(lines))} of ${FULL} h`; $('#err').hidden = true; } if (w !== undefined) lines[w][0] = x.target.value; });
+document.addEventListener('click', (x) => {
+  const q = (s) => x.target.closest(s); let b; if ((b = q('[data-day]'))) { if (!b.matches('.is-later') || b.dataset.day === T) choose(b.dataset.day); else ui.say('Not due yet'); }
+  else if (q('[data-first-gap]')) choose(open()[0]); else if (q('[data-guess]')) { lines = guess(at); side2(); focusForm(); } else if (q('[data-line]')) { lines.push([OFF, 0]); side2(); $$('.f [data-h]').at(-1).focus(); } else if ((b = q('[data-rm]'))) { lines.splice(+b.dataset.rm, 1); side2(); focusForm(); }
+  else if ((b = q('[data-same]'))) { lines = LOG[b.dataset.same].map((y) => [...y]); side2(); $('.f [type="submit"]').focus(); } else if ((b = q('[data-off]'))) { ui.hide($('#offm')); record(b.dataset.off); }
+});
+$('#fills').addEventListener('close', () => { if (at) { const d = at; at = null; draw(); $(`[data-day="${d}"]`)?.focus({ focusVisible: false }); } });
+$('#m').addEventListener('keydown', (x) => { const b = x.target.closest('[data-day]'), n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[x.key]; if (!n || !b) return; x.preventDefault(); const t = $(`[data-day="${iso(addDays(fromIso(b.dataset.day), n))}"]`); if (t) { b.tabIndex = -1; t.tabIndex = 0; t.focus(); } });
+const turn = (n) => { month = addMonths(month, n); start(); };
+const start = () => { const d = wide() && open()[0]; if (d) choose(d, false); else { at = null; render(); } }; // the first gap stands ready beside the month $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
+let was = wide(); addEventListener('resize', () => { if (wide() !== was) { was = wide(); if (was && $('#fills').open) { const d = at; at = null; ui.close('fills'); at = d; } else if (!was) at = null; render(); } });
+if (ui.state === 'complete') { LOG['2026-12-04'] = [[QUO, 7.5]]; LOG['2026-12-09'] = [[QUO, 3.5], [SHO, 4]]; LOG['2026-12-17'] = [[SHO, 7.5]]; LOG['2026-12-22'] = [[WAR, 4], [QUO, 3.5]]; }
+if (ui.state === 'future-month') month = addMonths(month, 1);
+start(); document.addEventListener('DOMContentLoaded', () => { if (ui.state === 'filling') setTimeout(() => { choose('2026-12-09'); lines = guess(at); side2(); focusForm(); }, 60); });
+</script>
+</body>
+</html>

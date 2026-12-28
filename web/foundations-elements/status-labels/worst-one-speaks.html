@@ -49,7 +49,7 @@
   const RANK = ['failed', 'late', 'unknown', 'hold', 'packing', 'shipped'];
   const WORD = { failed: 'out of stock', late: 'late', unknown: 'not known', hold: 'on hold', packing: 'packing', shipped: 'shipped' };
   const MARK = { unknown: 'ui-status--unknown', hold: 'ui-status--stopped', packing: 'ui-status--part', shipped: 'ui-status--done' };
-  const LOUD = ['failed', 'late'], ODD = ['failed', 'late', 'unknown', 'hold'];
+  const LOUD = ['failed', 'late'], ODD = ['failed', 'late', 'unknown', 'hold'], HELD = ['failed', 'hold']; // what is held must be packed before it can ship
   let id = 0;
   const item = (name, what, note, by) => ({ n: ++id, name, what, note, by }), make = (count, what) => Array.from({ length: count }, () => item('', what));
   let groups = [
@@ -80,10 +80,10 @@
     return `<div class="group"><button type="button" class="sum" id="sum-${g.id}" aria-expanded="${is}" aria-controls="parts-${g.id}">${ui.icon('chevron-right', 'sm')}
       <span class="ui-two"><span>${e(g.name)}</span><small>#${g.no}, ${g.items.length} items</small></span><span class="roll">${paint(s.what, s.words)}${s.also ? `<small>${s.also}</small>` : ''}</span></button>
       <ul class="parts" id="parts-${g.id}" aria-label="Items of order ${g.no}" ${is ? '' : 'hidden'}>${odd.map((b) => `<li class="part"><span class="ui-two"><span>${e(b.name)}</span><small>${e(b.note)}</small></span>
-        <span class="end">${paint(b.what, cap(WORD[b.what]) + (b.what === 'late' ? ` ${b.by}` : ''))}${b.what === 'shipped' ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-n="${b.n}" aria-label="Mark ${e(b.name)} as shipped">Mark shipped</button>`}</span></li>`).join('')}
+        <span class="end">${paint(b.what, cap(WORD[b.what]) + (b.what === 'late' ? ` ${b.by}` : ''))}${b.what === 'shipped' ? '' : HELD.includes(b.what) ? `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-n="${b.n}" aria-label="Start packing ${e(b.name)}">Start packing</button>` : `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-n="${b.n}" aria-label="Mark ${e(b.name)} as shipped">Mark shipped</button>`}</span></li>`).join('')}
         ${rest.map(([w, l]) => `<li class="part part--rest"><span>${odd.length ? `${l.length} more ${l.length === 1 ? 'item' : 'items'}` : `${l.length} items`}</span><span class="end">${paint(w, cap(WORD[w]))}${w === 'packing' ? `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-rest aria-label="Mark ${l.length} items of order ${g.no} as shipped">Mark ${l.length} shipped</button>` : ''}</span></li>`).join('')}</ul></div>`;
   }
-  let pressed = false; // a pointer press must not scroll the page away from what was pressed, the keyboard may
+  let last = 0, pressed = false; // a pointer press must not scroll the page away from what was pressed, the keyboard may
   addEventListener('click', (ev) => { pressed = ev.detail > 0; }, true);
   function draw(focus) { $('rows').innerHTML = groups.map(group).join(''); if (focus) document.querySelector(focus)?.focus({ preventScroll: pressed }); }
 
@@ -95,16 +95,17 @@
       return draw(`#${sum.id}`);
     }
     if (many) {
-      const g = groups.find((x) => x.id === many.dataset.g), list = g.items.filter((b) => b.what === 'packing');
+      const g = groups.find((x) => x.id === many.dataset.g), list = g.items.filter((b) => b.what === 'packing' && !b.kept);
       list.forEach((b) => { b.what = 'shipped'; }); draw(`#sum-${g.id}`);
       return told(`${list.length} ${list.length === 1 ? 'item has' : 'items have'} shipped`, g, () => { list.forEach((b) => { b.what = 'packing'; }); draw(`[data-g="${g.id}"][data-rest]`); });
     }
-    if (!done) return;
+    if (!done || ev.timeStamp - last < 400) return; last = ev.timeStamp; // a double click on Start packing must not ship it as well
     const g = groups.find((x) => x.id === done.dataset.g), b = g.items.find((x) => x.n === Number(done.dataset.n)), was = { ...b };
-    b.first ??= b.what; b.what = 'shipped'; b.kept = true; b.note = 'Picked up at 2:40 pm';
-    const next = g.items.find((x) => ODD.includes(x.what));
+    const held = HELD.includes(b.what);
+    b.first ??= b.what; b.what = held ? 'packing' : 'shipped'; b.kept = true; b.note = `${held ? 'Released' : 'Picked up'} at 2:40 pm`;
+    const next = held ? b : g.items.find((x) => ODD.includes(x.what) || (x.kept && x.what === 'packing'));
     draw(next ? `[data-n="${next.n}"]` : `#sum-${g.id}`);
-    told(`${b.name} has shipped`, g, () => { b.kept = false; Object.assign(b, was); draw(`[data-n="${b.n}"]`); });
+    told(held ? `Packing has started: ${b.name}` : `${b.name} has shipped`, g, () => { b.kept = false; Object.assign(b, was); draw(`[data-n="${b.n}"]`); });
   };
   function told(what, g, undo) {
     document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change

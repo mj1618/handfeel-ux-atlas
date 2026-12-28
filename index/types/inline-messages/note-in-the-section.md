@@ -91,7 +91,7 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - [Basic toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
-- [Error inside one section](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working.
+- [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 - [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md): The result appears next to the button you pressed, with Undo or a fix.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
 

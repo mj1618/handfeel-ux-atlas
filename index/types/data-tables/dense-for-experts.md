@@ -93,6 +93,7 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 ## Also consider
 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 
 ## Tested by agents, not by people
 

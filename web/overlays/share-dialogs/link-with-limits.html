@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Share link with expiry and password</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Just enough of a page to have something behind the window */
+  body { background: var(--surface); }
+  html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .back { max-width: 860px; margin-inline: auto; padding: var(--sp-6); }
+  .back > header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+  .back h1 { margin: 2px 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .doc { max-width: 640px; padding-top: var(--sp-5); } .doc h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .doc p { margin: 0 0 var(--sp-3); }
+  .ui-dialog .ui-dialog__body { padding-top: var(--sp-3); } .ui-dialog__title:focus { outline: 0; }
+  @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
+
+  #share { width: min(520px, calc(100vw - 32px)); }
+  .link { display: flex; gap: var(--sp-2); } .link > .ui-input { flex: 1; min-width: 0; text-overflow: ellipsis; }
+  .state { display: flex; align-items: center; gap: 8px; margin: 0 !important; color: var(--text) !important; } .state .ui-icon { flex: none; color: var(--text-muted); } .state.is-off .ui-icon { color: var(--warn); }
+  .set { display: grid; margin: 0; } .set > div { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); } .set > div:last-child { border-bottom: 1px solid var(--line); }
+  .set .ui-two { flex: 1; } .set .ui-two > small { white-space: normal; } .set .ui-select, .set .ui-control { flex: none; width: 172px; }
+  .set .sub { border-top: 0; padding-top: 0; min-height: 44px; justify-content: flex-end; } .set .sub > .ui-small { margin-right: auto; }
+  .set .ui-switch { flex: none; }
+  .seen { margin: 0; } .seen summary { display: flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; list-style: none; font-weight: var(--fw-medium); } .seen summary::-webkit-details-marker { display: none; } .seen summary > .ui-muted { font-weight: var(--fw-regular); } .seen summary > .ui-icon { margin-left: auto; color: var(--text-muted); transition: rotate var(--dur-2); } .seen[open] summary > .ui-icon { rotate: 180deg; }
+  .seen ul { margin: 0; padding: 0; list-style: none; } .seen li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 5px 0; font-size: var(--fs-13); } .seen p { margin: 6px 0 0; }
+  .off { display: grid; gap: var(--sp-2); justify-items: start; } .off p { margin: 0; } .off .ui-btn { margin-top: var(--sp-2); }
+  #saved { margin: 0 auto 0 0; }
+  /* What the other person gets */
+  .gate { display: grid; place-items: center; min-height: 100dvh; padding: var(--sp-4); background: var(--bg); } .gate form, .gate .ended { display: grid; gap: var(--sp-4); width: min(360px, 100%); } .gate h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .gate p { margin: 0; }
+  .strip { position: fixed; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 8px var(--sp-4); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); z-index: 1; }
+  body.is-visitor > .back { padding-top: 72px; } body.is-visitor #open { display: none; }
+  @media (max-width: 640px) { #share { width: 100vw; } .set .ui-select, .set .ui-control { width: 156px; } .seen summary { min-height: 44px; } .ui-dialog__foot { flex-wrap: wrap; } #saved { flex: 1 0 100%; } #saved:empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="back" id="page">
+  <header><div><span class="ui-small ui-muted">Bellbird website</span><h1>Website proposal</h1></div><button class="ui-btn ui-btn--primary" type="button" id="open"><i data-ui-icon="users"></i>Share</button></header>
+  <article class="doc">
+    <p>A new website for Bellbird Foods, with online ordering for shops and cafes, ready before the winter season.</p>
+    <h2>What we will do</h2>
+    <p>We plan the pages with your team in January, design them in February and build them in March. You get a working version to try from week six.</p>
+    <h2>Price</h2>
+    <table class="ui-table"><tbody><tr><td>Planning and design</td><td class="is-num">$14,200.00</td></tr><tr><td>Building and testing</td><td class="is-num">$21,600.00</td></tr><tr><td>Moving the old content</td><td class="is-num">$3,400.00</td></tr></tbody></table>
+  </article>
+</main>
+<div class="strip" id="strip" hidden><span>This is what people with the link see</span><button class="ui-btn ui-btn--sm" type="button" id="back">Back to sharing</button></div>
+<main class="gate" id="gate" hidden>
+  <form id="enter" novalidate><div class="ui-two ui-two--wrap"><h1>Website proposal</h1><small>Imogen Kerr at Northfield Studio shared this with you.</small></div>
+    <div class="ui-field"><label class="ui-label" for="try">Password</label><input class="ui-input" id="try" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="try-e"><p class="ui-error" id="try-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block">Open</button></form>
+  <div class="ended" id="ended" hidden><h1 id="ended-h"></h1><p class="ui-muted">Ask Imogen Kerr at Northfield Studio for a new one.</p></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-labelledby="share-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t" tabindex="-1">Link to “Website proposal”</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="off"><div class="off"><p>Send this to people without an account. Whoever has the link can open it.</p><p id="was" class="ui-small" hidden></p><button class="ui-btn ui-btn--primary" type="button" id="make"><i data-ui-icon="link"></i><span>Create link</span></button><p class="ui-small ui-muted">View only, for 30 days. You can change that next.</p></div></div>
+  <div class="ui-dialog__body" id="on" hidden>
+    <div class="ui-stack ui-stack--sm"><div class="link"><input class="ui-input" id="url" readonly aria-label="Link"><button class="ui-btn ui-btn--primary" type="button" id="copy"><i data-ui-icon="copy"></i><span>Copy link</span></button></div>
+      <p class="state" id="state"></p></div>
+    <div class="set">
+      <div><span class="ui-two"><label for="can">People can</label></span><span class="ui-select"><select id="can"><option value="view">View</option><option value="download">View and download</option><option value="comment">View and comment</option></select></span></div>
+      <div><span class="ui-two"><label for="ends">Link ends</label></span><span class="ui-select"><select id="ends"><option value="7">In 7 days</option><option value="30">In 30 days</option><option value="90">In 90 days</option><option value="date">On a date</option><option value="never">Never</option></select></span></div>
+      <div class="sub" id="on-date" hidden><span class="ui-control" id="day" data-ui-date><input class="ui-input" id="dayin" aria-label="Last day" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></span></div>
+      <div><span class="ui-two"><label for="lock">Ask for a password</label></span><input class="ui-switch" type="checkbox" role="switch" id="lock"></div>
+      <div class="sub" id="pw" hidden><span class="ui-small ui-muted">Send it in another message</span><span class="ui-control"><input class="ui-input" id="pass" aria-label="Password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-copy="#pass" aria-label="Copy password"><i data-ui-icon="copy sm"></i></button></span></div>
+    </div>
+    <details class="seen" id="seen"><summary><span id="seen-t"></span><span class="ui-muted" id="seen-l"></span><i data-ui-icon="chevron-down sm"></i></summary><ul id="visits"></ul><p class="ui-small ui-muted">People do not sign in, so we cannot say who it was.</p></details>
+  </div>
+  <div class="ui-dialog__foot" id="foot" hidden><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="kill">Turn off link</button><p class="ui-small ui-muted" id="saved" role="status"></p><button class="ui-btn" type="button" id="see">See what they see</button></div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const initials = (n) => n.replace(/[^\p{L} @-]/gu, '').split(/[ @]/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const tint = (n) => ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) + 1;
+  const face = (n, more = '') => `<span class="ui-avatar ui-avatar--${tint(n)} ${more}" aria-hidden="true">${initials(n)}</span>`;
+  /** Opens the window. The cursor goes to the first field, except on a phone, where the keyboard would cover the list. */
+  const openOn = (dlg, by, field) => { ui.open(dlg, by); (innerWidth > 640 && field ? field : dlg.querySelector('.ui-dialog__title')).focus(); };
+  const { date } = ui, today = date.today(), nice = (d) => date.text(d);
+  let link = null, old = null, unlocked = false, saveT;
+  const fresh = () => ({ code: 'k7Qm2xR9', can: 'view', ends: '30', day: date.addDays(today, 30), pass: '', visits: [] });
+  const over = () => link?.day && link.day < today;
+  const saved = (t = 'Saved') => { $('saved').textContent = t; clearTimeout(saveT); saveT = setTimeout(() => { $('saved').textContent = ''; }, 2500); };
+  function draw() {
+    const on = !!link; $('off').hidden = on; $('on').hidden = $('foot').hidden = !on;
+    if (!on) { $('was').hidden = !old; if (old) $('was').innerHTML = 'The old link is off. It opens nothing any more. <button class="ui-btn ui-btn--link" type="button" id="undo">Turn it on again</button>'; $('make').lastElementChild.textContent = old ? 'Create a new link' : 'Create link'; return; }
+    const gone = over();
+    $('url').value = `northfield.example/s/${link.code}`; $('can').value = link.can; $('ends').value = link.ends; $('lock').checked = !!link.pass;
+    $('on-date').hidden = link.ends !== 'date'; $('pw').hidden = !link.pass; if (document.activeElement !== $('pass')) $('pass').value = link.pass;
+    const left = link.day ? Math.round((link.day - today) / 864e5) : 0;
+    $('state').className = `state${gone ? ' is-off' : ''}`;
+    $('state').innerHTML = gone ? `${ui.icon('alert', 'sm')}<span>This link ended on ${nice(link.day)}. Choose a later day to use it again.</span>`
+      : `${ui.icon(link.pass ? 'lock' : 'globe', 'sm')}<span>${link.pass ? 'Anyone with the link and the password' : 'Anyone with the link'} can ${{ view: 'view it', download: 'view and download it', comment: 'view it and comment' }[link.can]}${link.day ? (left < 1 ? ' until tonight' : ` until ${nice(link.day)}`) : ', with no end date'}.</span>`;
+    $('copy').disabled = gone; const n = link.visits.length;
+    $('seen-t').textContent = n ? `Opened ${n} ${n === 1 ? 'time' : 'times'}` : 'Not opened yet'; $('seen-l').textContent = n ? `last ${link.visits[0][0].replace(/^[TY]/, (c) => c.toLowerCase())}` : '';
+    $('visits').innerHTML = link.visits.map(([t, w]) => `<li><span class="ui-num">${t}</span><span class="ui-muted">${w}</span></li>`).join('');
+  }
+  $('make').onclick = () => { link = fresh(); if (old) link.code = 'w3Hd8vTn'; old = null; draw(); $('copy').focus(); ui.say('Link created. View only, for 30 days.'); };
+  $('off').addEventListener('click', (e) => { if (e.target.id === 'undo') { link = old; old = null; draw(); $('kill').focus(); saved('The link works again'); } });
+  $('kill').onclick = () => { old = link; link = null; draw(); $('make').focus(); ui.say('The link is off'); };
+  $('can').onchange = (e) => { link.can = e.target.value; draw(); saved(); };
+  $('ends').onchange = (e) => { const v = link.ends = e.target.value; if (v === 'date') { if (!link.day || over()) link.day = date.addDays(today, 30); $('day').uiSet(date.iso(link.day)); } else link.day = v === 'never' ? null : date.addDays(today, +v); draw(); saved(); if (v === 'date') $('dayin').focus(); };
+  // The last day lies ahead, so "14 jan" in December means the coming January. This runs before the date field reads it.
+  $('share').addEventListener('change', (e) => { if (e.target.id !== 'dayin') return; const d = date.parse(e.target.value); if (d && d < today && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(e.target.value.trim())) e.target.value = date.iso(date.addMonths(d, 12)); }, true);
+  $('day').addEventListener('ui:change', (e) => { const d = date.fromIso(e.detail.value); if (d && d >= today) { link.day = d; draw(); saved(); } });
+  $('lock').onchange = (e) => { link.pass = e.target.checked ? (link.code[0] === 'k' ? 'river-7402' : 'maple-3816') : ''; draw(); saved(e.target.checked ? 'Password on' : 'Password off'); };
+  $('pass').addEventListener('change', (e) => { const v = e.target.value.trim(); if (v.length < 6) { e.target.value = link.pass; saved('Use at least 6 characters. The old password stays'); } else { link.pass = v; saved('Password changed'); } });
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(`https://${$('url').value}`); } catch { /* not allowed here */ } $('copy').lastElementChild.textContent = 'Copied'; ui.say('Link copied'); if (link.pass) saved('Copied without the password'); setTimeout(() => { $('copy').lastElementChild.textContent = 'Copy link'; }, 1600); };
+  $('url').onfocus = (e) => e.target.select();
+
+  /* ---- the other side ---- */
+  function visit(on) {
+    document.body.classList.toggle('is-visitor', on); $('strip').hidden = !on;
+    const gone = !link || over(), locked = on && (gone || (link.pass && !unlocked));
+    $('gate').hidden = !locked; $('page').hidden = locked; $('enter').hidden = gone; $('ended').hidden = !gone; if (gone) $('ended-h').textContent = link ? `This link ended on ${nice(link.day)}` : 'This link is switched off';
+    if (locked && !gone) $('try').focus();
+  }
+  $('see').onclick = () => { unlocked = false; $('try').value = ''; wrong(''); ui.close($('share')); visit(true); if (!link.pass) $('back').focus(); };
+  $('back').onclick = () => { visit(false); $('open').click(); };
+  const wrong = (t) => { $('try-e').hidden = !t; $('try-e').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; if (t) $('try').setAttribute('aria-invalid', true); else $('try').removeAttribute('aria-invalid'); };
+  $('enter').onsubmit = (e) => { e.preventDefault(); const v = $('try').value.trim(); if (v.toLowerCase() !== link.pass.toLowerCase()) { wrong(v ? 'That is not the password. Check the message it came in.' : 'Type the password you were sent'); $('try').select(); return; } unlocked = true; visit(true); $('back').focus(); };
+  $('try').oninput = () => wrong('');
+
+  $('open').onclick = (e) => { draw(); openOn($('share'), e.currentTarget, link && !over() ? $('copy') : null); };
+  $('x').onclick = () => ui.close($('share'));
+
+  addEventListener('DOMContentLoaded', () => {
+    const s = ui.state;
+    if (s !== 'off') { link = fresh(); Object.assign(link, { pass: 'river-7402', visits: [['Today, 9:12 am', 'Melbourne, on a computer'], ['Yesterday, 6:40 pm', 'Melbourne, on a phone'], ['24 Dec, 11:03 am', 'Geelong, on a computer'], ['23 Dec, 4:27 pm', 'Melbourne, on a computer']] }); }
+    if (s === 'expired') { link.ends = 'date'; link.day = date.addDays(today, -8); link.visits = [['19 Dec, 2:40 pm', 'Melbourne, on a computer'], ['11 Dec, 9:05 am', 'Geelong, on a phone']]; $('dayin').dataset.min = '2026-12-28'; $('day').uiSet(date.iso(link.day)); }
+    if (s === 'visitor') return visit(true);
+    $('open').click();
+    if (s === 'opened') $('seen').open = true;
+    if (s === 'turned-off') $('kill').click();
+  });
+</script>
+</body>
+</html>

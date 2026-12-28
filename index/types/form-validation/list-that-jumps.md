@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Fill in everything. No field is marked.
 2. Press Save. All fields are checked, the list appears above the form, scrolls into view and takes the focus.
-3. Press a line. If its part is closed it opens, the field moves to the middle of the screen and has the cursor.
+3. Press a line. If its part is closed it opens, the field moves to the middle of the screen and has the cursor. A box to tick gets a tinted background, because it shows no cursor.
 4. Put it right. Its line in the list gets a tick and is struck through, the message is gone, the bar counts down.
 5. Press Next one in the bar to go to the next open problem without going back up.
 6. When none is left the list says All fixed. Save when you are ready. Save checks everything once more.
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Fixed lines keep their place and height until the next Save, which builds the list anew.
 - Only problems in the list are followed while typing. A new mistake elsewhere waits for the next Save.
 - A line that becomes wrong again gets its link back.
-- Next one goes on from the field used last and starts again at the top after the last. The cursor is placed at the end of the value.
+- The bar stays in the same place at every scroll position, also at the end of the page, so Next one can be pressed again and again. It goes on from the field used last and starts again at the top after the last. The cursor is placed at the end of the value.
 - If a listed field is left with another fault than before, its sentence changes in both places.
 - A refusal by the server becomes a line in the same list.
 - The page title starts with the number: 3 to fix: New customer.

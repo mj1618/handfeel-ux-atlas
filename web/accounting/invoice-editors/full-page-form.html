@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-page invoice form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  .ui-page { gap: var(--sp-5); padding-top: var(--sp-5); }
+  .facts { display: grid; grid-template-columns: minmax(260px, 2fr) repeat(4, minmax(132px, 1fr)); gap: var(--sp-4); align-items: start; }
+  .facts .ui-help { min-height: 20px; }
+  .opts { display: flex; align-items: center; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; margin-bottom: -8px; } .opts h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; flex: 1; }
+  .grid { --cols: minmax(190px, 1.25fr) minmax(150px, 1fr) 64px 104px 72px 116px 84px 112px 44px; } .ui-cells { overflow: visible; }
+  .grid .ui-cells__row { grid-template-columns: var(--cols); } .grid .n { text-align: right; } .grid .ui-cells__head { border-radius: var(--r-md) var(--r-md) 0 0; }
+  .ln { border-top: 1px solid var(--line); } .ln .ui-cells__row { border-top: 0; } .ln input.ui-cell { text-overflow: ellipsis; }
+  .ln .sum { align-content: center; padding: 0 10px; text-align: right; } .ln .x { place-self: center; } .is-blank .x { visibility: hidden; } .is-blank select { color: var(--text-muted); }
+  .ln .err { padding: 6px 10px 8px; border-top: 1px solid var(--line); background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } .ui-cell[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--bad); }
+  .foot { display: grid; grid-template-columns: minmax(0, 480px) minmax(300px, 392px); justify-content: space-between; gap: var(--sp-8); align-items: start; } .foot .ui-totals { padding-right: 54px; }
+  .foot .ui-stack { gap: var(--sp-4); } .foot .ui-drop { width: 100%; }
+  .rows { border: 1px solid var(--line); border-radius: var(--r-lg); } .rows .ui-list__row { min-height: 60px; } .rows small.is-bad { color: var(--bad); }
+  .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { color: var(--text); font-size: var(--fs-16); }
+  .sentbg { background: var(--bg); min-height: calc(100vh - 60px); } .sentbg .ui-page { grid-template-columns: minmax(0, 720px) 300px; gap: var(--sp-8); justify-content: center; align-items: start; }
+  .sentbg .ui-paper { padding: 0; margin: 0; max-width: none; } .big { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; }
+  .cr { width: 100%; border-collapse: collapse; } .cr td { padding: 8px 0; border-bottom: 1px solid var(--line); } .cr td:nth-child(n+2) { text-align: right; padding-left: 12px; white-space: nowrap; } .cr .ui-input { width: 64px; display: inline-block; } .cr th { padding: 0 0 6px; text-align: right; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .cr th:first-child { text-align: left; }
+  .nw { white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
+  .fix a { color: inherit; } .fix ul { margin: 4px 0 0; padding-left: 18px; }
+  @media (max-width: 1080px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .facts > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-totals { order: -1; padding-right: 0; } .sentbg .ui-page { grid-template-columns: minmax(0, 1fr); } .sentbg aside { order: -1; } }
+  @media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .facts .ui-help { min-height: 0; } .top .d-only { display: none; } .bar { display: flex; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); margin-bottom: calc(var(--sp-10) * -1); } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to invoices"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">New invoice</h1><span class="ui-status" id="stat">Draft</span>
+  <div class="top__end" id="top-draft"><span class="top__say" id="say" role="status">Saved</span><button class="ui-btn" type="button" id="see">Preview</button><span class="ui-btn-group d-only"><button class="ui-btn ui-btn--primary" type="button" data-send>Review and send</button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" data-ui-menu="ways" data-ui-align="end" aria-label="Other ways to finish"><i data-ui-icon="chevron-down sm"></i></button></span></div>
+  <div class="top__end" id="top-sent" hidden><button class="ui-btn" type="button" data-ui-menu="more" data-ui-align="end">More<i data-ui-icon="chevron-down sm"></i></button></div></header>
+<div class="ui-menu ui-menu--sheet" id="ways" popover aria-label="Other ways to finish"><button class="ui-menu__item" data-way="approve"><span>Approve without sending</span></button><button class="ui-menu__item" data-way="another"><span>Send and start another</span></button><button class="ui-menu__item" data-way="draft"><span>Leave as a draft</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-more="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-menu__item" data-more="again"><i data-ui-icon="mail"></i><span>Send again</span></button><button class="ui-menu__item" data-more="print"><i data-ui-icon="printer"></i><span>Print</span></button></div>
+
+<main id="edit"><div class="ui-page ui-page--wide">
+  <div class="ui-alert ui-alert--bad fix" id="fix" role="alert" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"></div></div>
+  <div class="facts">
+    <div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a customer" id="custbox"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Find or add" aria-describedby="cust-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"></div></div><p class="ui-help" id="cust-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="date">Invoice date</label><div class="ui-control" data-ui-date id="datebox"><input class="ui-input" id="date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="due">Due date</label><div class="ui-control" data-ui-date id="duebox"><input class="ui-input" id="due" aria-describedby="due-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="due-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="no">Number</label><input class="ui-input" id="no" autocomplete="off" aria-describedby="no-e"><p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ref">Their reference</label><input class="ui-input" id="ref" autocomplete="off" placeholder="Optional"></div>
+  </div>
+  <div class="opts"><h2>Lines</h2><span class="ui-muted t-small" id="rate"></span><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="basis"><span id="basis-t">Prices before GST</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="curs" data-ui-align="end"><span id="cur-t">AUD</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="ui-menu" id="basis" popover aria-label="How prices are typed"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-basis="ex"><i data-ui-icon="check"></i><span>Prices before GST</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-basis="inc"><i data-ui-icon="check"></i><span>Prices with GST</span></button></div>
+  <div class="ui-menu" id="curs" popover aria-label="Currency"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-cur="AUD"><i data-ui-icon="check"></i><span>AUD, Australian dollar</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-cur="NZD"><i data-ui-icon="check"></i><span>NZD, New Zealand dollar</span></button></div>
+  <div class="ui-cells grid" id="grid" role="table" aria-label="Invoice lines"></div><ul class="ui-list rows" id="rows" hidden></ul>
+  <div class="foot"><div class="ui-stack"><button class="ui-btn" type="button" id="add" style="justify-self:start"><i data-ui-icon="plus"></i>Add line</button>
+    <div class="ui-field"><label class="ui-label" for="note">Note to the customer</label><textarea class="ui-textarea" id="note" rows="2" placeholder="Printed under the total"></textarea></div>
+    <label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><span id="files">Attach files the customer should get</span><input type="file" multiple aria-label="Attach files"></label></div>
+    <div><dl class="ui-totals" id="totals"></dl><p class="ui-small ui-muted" id="aud" style="margin:8px 54px 0 0;text-align:right" hidden></p></div></div>
+  <div class="ui-savebar bar"><p>Due <b class="ui-num" id="bar-sum"></b></p><button class="ui-btn ui-btn--primary" type="button" data-send>Review and send</button></div>
+</div></main>
+
+<main id="sent" class="sentbg" hidden><div class="ui-page"><article class="ui-paper" id="page"></article>
+  <aside class="ui-stack ui-stack--lg"><div><p class="ui-muted" style="margin:0" id="owed-l">To be paid</p><p class="big" id="owed"></p><p class="ui-small ui-muted" style="margin:0" id="owed-d"></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-ui-dialog="pay" id="paybtn">Record a payment</button>
+    <div><h2 class="ui-heading" style="margin-bottom:12px">History</h2><ol class="ui-timeline" id="hist"></ol></div>
+    <div class="ui-stack ui-stack--sm"><p class="ui-small" style="margin:0">Your customer has this invoice, so it can no longer be changed. A credit note corrects it, and both stay on record.</p><button class="ui-btn" type="button" id="credit" style="justify-self:start">Make a credit note</button></div></aside></div></main>
+
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="preview" aria-label="Preview"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What your customer gets</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="padding:0"><article class="ui-paper" style="padding:0;box-shadow:none"></article></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="cn" aria-labelledby="cn-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cn-t">Credit note for INV-2046</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0" class="ui-muted">Say how many of each to take back.</p><table class="cr"><thead><tr><th>Line</th><th>Billed</th><th>Credit</th><th>Amount</th></tr></thead><tbody id="cn-rows"></tbody></table><div class="ui-field"><label class="ui-label" for="cn-why">Reason, printed on the credit note</label><input class="ui-input" id="cn-why" value="One laptop returned unopened"></div><dl class="ui-totals" id="cn-sum"></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="cn-all">Credit everything</button><button class="ui-btn ui-btn--primary" type="button" id="cn-go">Send credit note</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="pay" aria-labelledby="pay-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-t">Record a payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="pay-a">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pay-a" inputmode="decimal"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="pay-d">Paid on</label><div class="ui-control" data-ui-date><input class="ui-input" id="pay-d" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="ui-error" id="pay-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="pay-go">Record payment</button></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- product search for every box marked data-item: on(input, product or null, text) ---- */
+  const same = (t) => LIST.find((x) => [x.code, x.name].some((v) => v.toLowerCase() === t.trim().toLowerCase()));
+  const picks = (() => {
+    const box = Object.assign(document.createElement('div'), { id: 'picks', className: 'ui-listbox' }); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Products and services'); box.setAttribute('popover', 'manual'); document.body.append(box);
+    let input = null, on = null, at = -1;
+    const isOpen = () => box.matches(':popover-open'), opts = () => $$('[role=option]', box);
+    const mark = (i) => { opts().forEach((o, n) => { o.classList.toggle('is-active', n === i); if (n === i) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); } }); at = i; };
+    const close = () => { if (isOpen()) box.hidePopover(); if (input) { input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); } };
+    function open(el) {
+      input = el; const q = el.value.trim(), hits = q ? LIST.filter((x) => ui.matches(`${x.code} ${x.name} ${x.words}`, q)) : LIST.slice(0, 6);
+      box.innerHTML = (q ? '' : '<div class="ui-listbox__label">Used most</div>') + hits.slice(0, 7).map((x, i) => `<div class="ui-option" role="option" id="pk${i}" data-code="${x.code}"><span class="ui-two"><span>${ui.mark(x.name, q)}</span><small>${esc(x.note)}</small></span><span class="ui-option__end ui-num">${cash(x.price * 100)}</span></div>`).join('')
+        + (q && !same(q) ? `<div class="ui-option" role="option" id="pkx">${ui.icon('plus')}<span class="ui-two"><span>Use “${esc(q)}”</span><small>One-off line, you set the price</small></span></div>` : '');
+      ui.show(box, el, { manual: true }); ui.place(box, el); el.setAttribute('aria-expanded', true); mark(q ? 0 : -1);
+    }
+    const choose = (o) => { const el = input, x = o.dataset.code ? product(o.dataset.code) : null; close(); el.uiPicked = true; on(el, x, x ? x.name : el.value.trim()); };
+    box.addEventListener('pointerdown', (e) => e.preventDefault());
+    box.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o); });
+    document.addEventListener('input', (e) => { if (e.target.matches('[data-item]')) { e.target.uiPicked = false; open(e.target); } });
+    document.addEventListener('click', (e) => { if (e.target.matches('[data-item]') && !e.target.value.trim() && !isOpen()) open(e.target); });
+    document.addEventListener('focusout', (e) => { if (e.target === input) close(); });
+    return { attach(fn) { on = fn; }, close, open, isOpen,
+      key(e) { /* true when the key was used here */
+        if (!e.target.matches('[data-item]')) return false;
+        if (!isOpen()) { if (e.key === 'ArrowDown' && !e.altKey && !e.target.value.trim()) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
+        const n = opts().length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
+        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
+        return false;
+      } };
+  })();
+  const ITEM = 'data-item role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="picks" autocomplete="off" spellcheck="false"';
+  /* A name that was typed and not chosen: the product if it is the same word, otherwise a one-off line. */
+  const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== product(l.code)?.name) l.code = ''; } };
+  const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? cash(Math.round(n * 100)) : String(n); };
+  const customerOptions = (sel) => CUSTOMERS.map((c) => `<div class="ui-option" role="option" aria-selected="${c.id === sel}" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.mail || 'No email address')}</small></span></div>`).join('');
+  /* ---- the last look before it goes. The email is held for ten seconds, so Undo really stops it. ---- */
+  function sender({ inv, sent, undone }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="send-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><form class="ui-stack" id="send-f" novalidate><p class="ui-muted" id="send-sum" style="margin:0"></p>
+        <div class="ui-field"><label class="ui-label" for="send-to">To</label><input class="ui-input" id="send-to" type="email" autocomplete="off" aria-describedby="send-h"><p class="ui-help" id="send-h"></p><p class="ui-error" id="send-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field"><label class="ui-label" for="send-m">Message</label><textarea class="ui-textarea" id="send-m" rows="5"></textarea></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Attach the invoice as a PDF</span></label></form></div>
+      <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="send-pdf">Download PDF instead</button><button class="ui-btn ui-btn--primary" type="submit" form="send-f" id="send-go"><span>Send invoice</span></button></div></dialog>`);
+    const say = (t) => { by('send-e').hidden = !t; $('span', by('send-e')).textContent = t; t ? by('send-to').setAttribute('aria-invalid', true) : by('send-to').removeAttribute('aria-invalid'); };
+    const done = (how, to) => { ui.close('send'); hush(); sent(how, to); if (how === 'mail') ui.toast(`${inv().no} is on its way to ${to}`, { ms: 10000, action: 'Undo', onAction: undone }); else ui.toast('PDF saved. The invoice is marked as sent.', { action: 'Undo', onAction: undone }); };
+    by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
+    by('send-pdf').onclick = () => done('pdf');
+    return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
+  }
+  /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
+  function lineSheet({ changed, remove, closed }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="s-name">Product or service</label><input class="ui-input" id="s-name" data-f="name" ${ITEM} placeholder="Search or type"></div>
+        <div class="ui-field"><label class="ui-label" for="s-note">Detail <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="s-note" data-f="note" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-qty">Quantity</label><input class="ui-input ui-input--num" id="s-qty" data-f="qty" inputmode="decimal" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-price">Price before GST</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="s-price" data-f="price" inputmode="decimal" autocomplete="off"></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-disc">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="s-disc" data-f="disc" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">%</span></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-tax">GST</label><span class="ui-select"><select id="s-tax" data-f="tax"><option value="gst">10%</option><option value="free">No GST</option></select></span></div>
+      </div><p class="err" id="s-err" hidden></p><div class="ui-spread"><span class="ui-muted">Line total before GST</span><b class="ui-num" id="s-sum"></b></div></div>
+      <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="s-del">Remove line</button><button class="ui-btn ui-btn--primary" type="button" id="s-done">Done</button></div></dialog>`);
+    const d = by('sheet'); let l = null;
+    const paint = () => { const a = amount(l), f = l.seen && fault(l), p = by('s-err'); by('s-sum').textContent = a === null ? '–' : cash(a); p.hidden = !f; if (f) p.innerHTML = errHtml(f.say);
+      $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
+    const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
+    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
+    d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
+    by('s-done').onclick = () => { if (ok()) d.close(); };
+    by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
+    d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+      picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
+  }
+  /* ---- this option: one page of fields, with every accounting column on the line ---- */
+  const grid = by('grid'), rows = by('rows'), small = matchMedia('(max-width: 900px)'), RATE = .92, COLS = ['name', 'note', 'qty', 'price', 'disc', 'acc', 'tax'];
+  let inv, basis = 'ex', dueByHand = false, credited = 0, taken = 0, saveT, another = false;
+  const at = (l) => inv.lines.indexOf(l), cell = (l, f) => $(`[data-id="${l.id}"] [data-f="${f}"]`, grid), ln = (el) => { const r = el.closest('[data-id]'); return r && inv.lines.find((l) => l.id === +r.dataset.id); };
+  function saved() { by('say').textContent = 'Saving'; clearTimeout(saveT); saveT = setTimeout(() => { by('say').textContent = 'Saved'; }, 700); }
+  const box = (l, i, f, label) => `<input class="ui-cell ui-cell--num" data-f="${f}" inputmode="decimal" autocomplete="off" aria-label="${label}, line ${i + 1}" value="${esc(l[f])}">`;
+  const html = (l, i) => `<div class="ln${blank(l) ? ' is-blank' : ''}" role="rowgroup" data-id="${l.id}"><div class="ui-cells__row" role="row">
+    <div role="cell"><input class="ui-cell" data-f="name" ${ITEM} aria-label="Product or service, line ${i + 1}" value="${esc(l.name)}"></div><div role="cell"><input class="ui-cell" data-f="note" autocomplete="off" aria-label="Detail, line ${i + 1}" value="${esc(l.note)}"></div>
+    <div role="cell">${box(l, i, 'qty', 'Quantity')}</div><div role="cell">${box(l, i, 'price', 'Price')}</div><div role="cell">${box(l, i, 'disc', 'Discount in percent')}</div>
+    <div role="cell"><select class="ui-cell" data-f="acc" aria-label="Account, line ${i + 1}">${['Services', 'Equipment', 'Software', 'Training'].map((a) => `<option${a === l.acc ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
+    <div role="cell"><select class="ui-cell" data-f="tax" aria-label="GST, line ${i + 1}"><option value="gst"${l.tax === 'gst' ? ' selected' : ''}>10%</option><option value="free"${l.tax === 'free' ? ' selected' : ''}>None</option></select></div>
+    <div role="cell" class="sum ui-num"></div><div role="cell"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon x" type="button" aria-label="Remove line ${i + 1}"><i data-ui-icon="x sm"></i></button></div></div></div>`;
+  function mend(l) {
+    const r = $(`[data-id="${l.id}"]`, grid); if (!r) return; const f = l.seen ? fault(l) : null, a = amount(l);
+    $('.sum', r).textContent = a === null ? (blank(l) ? '' : '–') : cash(a); r.classList.toggle('is-blank', blank(l));
+    COLS.forEach((c) => { const x = $(`[data-f="${c}"]`, r); if (x !== document.activeElement && x.value !== l[c]) x.value = l[c]; if (f?.field === c) { x.setAttribute('aria-invalid', true); x.setAttribute('aria-describedby', 'e' + l.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } });
+    let e = $('.err', r); if (f && !e) { r.insertAdjacentHTML('beforeend', '<div class="err" role="row"></div>'); e = $('.err', r); } if (e) f ? (e.innerHTML = `<span role="cell" id="e${l.id}">${esc(f.say)}</span>`) : e.remove();
+  }
+  function drawRows() { rows.innerHTML = inv.lines.map((l, i) => { const f = l.seen && fault(l), a = amount(l); return `<li><button class="ui-list__row" type="button" data-id="${l.id}"><span class="ui-two"><span>${esc(l.name || `Line ${i + 1}`)}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : `${esc(l.qty)} × ${esc(l.price)}${+l.disc ? `, ${esc(l.disc)}% off` : ''}${l.tax === 'free' ? ', no GST' : ''}`}</small></span><span class="ui-list__end"><span class="ui-num">${a === null ? '–' : cash(a)}</span><i data-ui-icon="chevron-right sm"></i></span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">No lines yet</li>'; }
+  function sum() {
+    const s = sums(inv); by('totals').innerHTML = totalsHtml(inv); by('bar-sum').textContent = cash(s.due);
+    by('aud').hidden = inv.cur === 'AUD'; by('aud').textContent = `About ${cash(Math.round(s.due * RATE))} AUD in your books`;
+  }
+  const spare = () => { if (!inv.lines.length || !blank(inv.lines.at(-1))) { inv.lines.push(fresh({ tax: inv.cur === 'AUD' ? 'gst' : 'free' })); return true; } return false; };
+  function draw() {
+    grid.hidden = small.matches; rows.hidden = !small.matches;
+    if (small.matches) { inv.lines = inv.lines.filter((l) => !blank(l)); drawRows(); return sum(); }
+    spare(); grid.innerHTML = `<div class="ui-cells__row ui-cells__head" role="row"><span role="columnheader">Product or service</span><span role="columnheader">Detail</span><span class="n" role="columnheader">Qty</span><span class="n" role="columnheader">Price</span><span class="n" role="columnheader">Disc. %</span><span role="columnheader">Account</span><span role="columnheader">GST</span><span class="n" role="columnheader">Amount</span><span role="columnheader"><span class="ui-sr">Remove</span></span></div>` + inv.lines.map(html).join('');
+    hint(); inv.lines.forEach(mend); sum();
+  }
+  const hint = () => $$('[data-f="name"]', grid).forEach((x, i, a) => { x.placeholder = i === a.length - 1 ? 'Search or type' : ''; });
+  const go = (l, f) => { const c = l && cell(l, f); if (c) { c.focus(); c.select?.(); } };
+  function touched(l) { mend(l); if (spare()) { const i = inv.lines.length - 1; grid.insertAdjacentHTML('beforeend', html(inv.lines[i], i)); hint(); } sum(); saved(); }
+  function head() {
+    const c = customer(inv.cust); by('custbox').uiSet(inv.cust || null); by('datebox').uiSet(inv.date); by('duebox').uiSet(inv.due); by('no').value = inv.no; by('ref').value = inv.ref; by('note').value = inv.note; around(c);
+  }
+  function around(c) {
+    by('cust-h').innerHTML = !c ? '' : `${esc(c.mail || 'No email address yet')}${c.owes ? `, owes ${money(c.owes)}` : ''}`;
+    by('due-h').textContent = !inv.due ? '' : `${plural(between(inv.date, inv.due), 'day')} to pay`;
+    by('cur-t').textContent = inv.cur; $$('[data-cur]').forEach((b) => b.setAttribute('aria-checked', b.dataset.cur === inv.cur)); by('rate').textContent = inv.cur === 'AUD' ? '' : `1 NZD = ${RATE.toFixed(2)} AUD, rate of ${day(inv.date)}`;
+    by('basis-t').textContent = basis === 'ex' ? 'Prices before GST' : 'Prices with GST'; $$('[data-basis]').forEach((b) => b.setAttribute('aria-checked', b.dataset.basis === basis));
+  }
+  function setCur(cur) { if (cur === inv.cur) return; const k = cur === 'NZD' ? 1 / RATE : RATE, was = structuredClone(inv); inv.lines.forEach((l) => { if (!isNaN(num(l.price)) && l.price !== '') l.price = cash(Math.round(num(l.price) * k * 100)); l.tax = cur === 'NZD' ? 'free' : product(l.code)?.tax ?? 'gst'; }); inv.paid.forEach((p) => { p.cents = Math.round(p.cents * k); }); inv.cur = cur; around(customer(inv.cust)); draw();
+    ui.toast(cur === 'NZD' ? 'Prices changed to NZD. Sales outside Australia have no GST.' : 'Prices changed to AUD', { action: 'Undo', onAction() { inv = was; head(); draw(); } }); }
+  by('custbox').addEventListener('ui:change', ({ detail }) => { const ch = detail.chosen[0]; if (ch?.created) { CUSTOMERS.push({ id: ch.value, name: ch.label, who: 'Accounts payable', mail: '', addr: [], days: 14, owes: 0 }); customers(); }
+    inv.cust = detail.value || ''; const c = customer(inv.cust); if (c && !dueByHand) { inv.due = plus(inv.date, c.days); by('duebox').uiSet(inv.due); } if (c) setCur(c.cur ?? 'AUD'); around(c); by('cust').removeAttribute('aria-invalid'); saved(); });
+  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(inv.date); const n = between(inv.date, inv.due); inv.date = detail.value; if (!dueByHand) { inv.due = plus(inv.date, n); by('duebox').uiSet(inv.due); } around(customer(inv.cust)); sum(); saved(); });
+  by('duebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value || detail.value < inv.date) { by('duebox').uiSet(inv.due); ui.toast('The due date cannot be before the invoice date', { kind: 'warn' }); return; } inv.due = detail.value; dueByHand = true; around(customer(inv.cust)); sum(); saved(); });
+  function checkNo() { const n = by('no').value.trim().toUpperCase(); inv.no = n; by('no').value = n; const t = !n ? 'Every invoice needs a number.' : USED[n] ? `Already used for ${USED[n]}.` : ''; by('no-e').hidden = !t; $('span', by('no-e')).innerHTML = t && `${esc(t)} <button class="ui-link nw" type="button" id="usenext">Use INV-2046</button>`; t ? by('no').setAttribute('aria-invalid', true) : by('no').removeAttribute('aria-invalid'); return t; }
+  by('no-e').addEventListener('click', (e) => { if (e.target.id === 'usenext') { by('no').value = 'INV-2046'; checkNo(); if (!by('fix').hidden) check(); by('no').focus(); saved(); } });
+  by('no').addEventListener('change', () => { checkNo(); if (!by('fix').hidden) check(); saved(); }); for (const f of ['ref', 'note']) by(f).addEventListener('input', () => { inv[f] = by(f).value; saved(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-basis]'), c = e.target.closest('[data-cur]');
+    if (c) setCur(c.dataset.cur);
+    if (b && b.dataset.basis !== basis) { basis = b.dataset.basis; const was = sums(inv).total; inv.inc = basis === 'inc'; inv.lines.forEach((l) => { if (l.tax === 'gst' && !isNaN(num(l.price)) && l.price !== '') l.price = cash(Math.round(num(l.price) * (basis === 'inc' ? 110 : 100 / 1.1))); }); around(customer(inv.cust)); draw(); const diff = sums(inv).total - was; ui.toast(`Prices are now ${basis === 'inc' ? 'with' : 'before'} GST${diff ? `. Rounding moves the total by ${cash(Math.abs(diff))}` : ''}`); } });
+  document.addEventListener('ui:files', ({ detail }) => { by('files').textContent = [...detail.files].map((f) => f.name).join(', '); saved(); });
+
+  picks.attach((el, x, text) => { if (el.closest('#sheet')) return sheet.picked(x, text); const l = ln(el); if (x) { take(l, x); if (inv.cur !== 'AUD') Object.assign(l, { price: cash(Math.round(x.price * 100 / RATE)), tax: 'free' }); else if (basis === 'inc' && x.tax === 'gst') l.price = cash(Math.round(x.price * 110)); } else { l.name = text; l.code = ''; l.qty ||= '1'; } el.value = l.name; touched(l); go(l, x ? 'qty' : 'price'); });
+  grid.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-cell')) e.target.select(); });
+  grid.addEventListener('input', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!f) return; l[f] = e.target.value; touched(l); });
+  grid.addEventListener('focusout', (e) => { const l = ln(e.target), f = e.target.dataset.f; if (!l || !f) return; if (f === 'name' && !e.target.uiPicked) { typedName(l, e.target.value); e.target.value = l.name; } else if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } if (f === 'name') e.target.uiPicked = false;
+    /* checked when the person leaves the line, a moment later, so nothing moves under a press */
+    setTimeout(() => { const n = document.activeElement; if (!by('fix').hidden && grid.contains(n) && !fault(l)) check(); if (at(l) < 0 || (grid.contains(n) && ln(n) === l)) return; if (!blank(l)) l.seen = true; mend(l); sum(); if (!by('fix').hidden) check(); }, 180); });
+  grid.addEventListener('keydown', (e) => {
+    if (picks.key(e) || !e.target.matches('.ui-cell') || e.isComposing || e.metaKey || e.ctrlKey) return; const l = ln(e.target), f = e.target.dataset.f, i = at(l);
+    if (e.key === 'Enter') { e.preventDefault(); if (f === 'name' && l.name) go(l, 'qty'); else if (blank(l)) by('note').focus(); else go(inv.lines[i + (e.shiftKey ? -1 : 1)], 'name'); }
+    else if (e.target.matches('input') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); go(inv.lines[i + (e.key === 'ArrowUp' ? -1 : 1)], f); } });
+  function remove(l) { const i = at(l); inv.lines.splice(i, 1); draw(); if (!small.matches) go(inv.lines[Math.min(i, inv.lines.length - 1)], 'name'); picks.close(); saved(); ui.toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction() { inv.lines.splice(i, 0, l); draw(); } }); }
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.x'); if (b) remove(ln(b)); });
+  rows.onclick = (e) => { const b = e.target.closest('button'), l = b && ln(b); if (l) sheet.open(l, `Line ${at(l) + 1} of ${inv.lines.length}`, 'qty'); };
+  const sheet = lineSheet({ changed() { drawRows(); sum(); saved(); }, remove, closed(l) { if (blank(l)) inv.lines = inv.lines.filter((x) => x !== l); drawRows(); sum(); } });
+  by('add').onclick = () => { if (small.matches) { const l = fresh(); inv.lines.push(l); sheet.open(l, 'New line'); } else go(inv.lines.at(-1), 'name'); };
+  small.addEventListener('change', draw);
+
+  /* ---- finish: every fault is listed at the top and marked where it is ---- */
+  function check() {
+    const out = []; if (!inv.cust) { out.push(['cust', 'Choose a customer']); by('cust').setAttribute('aria-invalid', true); } if (checkNo()) out.push(['no', inv.no ? `Number ${inv.no} is already used` : 'Add an invoice number']);
+    const real = inv.lines.filter((l) => !blank(l)); if (!real.length) out.push(['line', 'Add at least one line']);
+    real.forEach((l) => { l.seen = true; const f = fault(l); if (f) out.push([l.id, `Line ${at(l) + 1}${l.name ? `, ${l.name}` : ''}: ${f.say}`]); mend(l); }); if (small.matches) drawRows();
+    by('fix').hidden = !out.length; if (out.length) $('.ui-alert__body', by('fix')).innerHTML = `<p class="ui-alert__title">${plural(out.length, 'thing')} to fix before this can be sent</p><ul>${out.map(([w, t]) => `<li><a href="#" data-to="${w}">${esc(t)}</a></li>`).join('')}</ul>`;
+    return !out.length;
+  }
+  by('fix').addEventListener('click', (e) => { const w = e.target.closest('[data-to]')?.dataset.to; if (!w) return; if (w === 'cust' || w === 'no') { by(w).focus(); by(w).select(); return; } const l = inv.lines.find((x) => x.id === +w) ?? inv.lines.at(-1); if (small.matches) l ? sheet.open(l, `Line ${at(l) + 1}`) : by('add').click(); else go(l, fault(l)?.field ?? 'name'); });
+  const openSend = sender({ inv: () => inv, sent(how) { if (another) { another = false; inv = blankInvoice(); inv.no = 'INV-2047'; dueByHand = false; head(); draw(); by('cust').focus(); return; } show('sent', how); }, undone() { show('edit'); } });
+  const start = () => { if (check()) openSend(); else { by('fix').focus(); by('fix').scrollIntoView({ block: 'center' }); } };
+  $$('[data-send]').forEach((b) => { b.onclick = start; }); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && !by('edit').hidden && !$('dialog[open]')) { e.preventDefault(); start(); } });
+  by('ways').addEventListener('click', (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (w === 'draft') ui.toast('Kept as a draft in Invoices'); if (w === 'approve' && check()) show('sent', 'approve'); if (w === 'another') { another = true; start(); } });
+  by('see').onclick = () => { $('.ui-paper', by('preview')).innerHTML = `<div class="doc">${paper(inv)}</div>`; ui.open('preview'); };
+
+  /* ---- after sending: the page is locked and says how to correct it ---- */
+  let how = 'mail';
+  function show(view, h) {
+    if (h) how = h; const s = view === 'sent'; by('edit').hidden = s; by('sent').hidden = !s; by('top-draft').hidden = s; by('top-sent').hidden = !s; by('h1').textContent = s ? inv.no : 'New invoice';
+    const st = by('stat'); st.className = `ui-status${s ? ' ui-status--part' : ''}`; st.textContent = s ? (how === 'approve' ? 'Approved, not sent' : 'Sent') : 'Draft'; if (s) sentPage(); scrollTo(0, 0);
+  }
+  function sentPage() {
+    const i = inv, s = sums(i), left = s.due - credited - taken; by('page').innerHTML = `<div class="doc">${paper(i)}</div>`;
+    by('owed-l').textContent = left ? 'To be paid' : 'Settled'; by('owed').textContent = `${inv.cur === 'AUD' ? '$' : inv.cur + ' '}${cash(left)}`; by('owed-d').textContent = left ? `Due ${day(inv.due)}` : 'Nothing left to pay'; by('paybtn').hidden = !left; by('credit').disabled = !left && !taken;
+    if (!left) { by('stat').className = 'ui-status ui-status--done'; by('stat').textContent = 'Paid'; }
+    const c = customer(inv.cust); by('hist').innerHTML = (taken ? `<li class="is-now"><b>Payment of ${cash(taken)} recorded</b><time>Just now</time></li>` : '') + (credited ? `<li class="is-now"><b>Credit note CN-0118 for ${cash(credited)}</b><time>Just now, by you</time></li>` : '') + `<li class="${credited || taken ? 'is-done' : 'is-now'}">${how === 'mail' ? `<b>Sent to ${esc(c?.mail)}</b><time>Today, 2:41 pm</time>` : how === 'pdf' ? '<b>PDF saved, marked as sent</b><time>Today, 2:41 pm</time>' : '<b>Approved, not sent yet</b><time>Today, 2:41 pm</time>'}</li><li class="is-done"><span>Draft made by you</span><time>Today, 2:30 pm</time></li>`;
+  }
+  function creditRows() { by('cn-rows').innerHTML = inv.lines.filter((l) => !blank(l)).map((l) => `<tr data-id="${l.id}"><td>${esc(l.name)}</td><td class="ui-num">${esc(l.qty)}</td><td><input class="ui-input ui-input--num ui-input--sm" inputmode="decimal" aria-label="Credit, ${esc(l.name)}" value="${l.code === 'LP-14' ? 1 : 0}"></td><td class="ui-num"></td></tr>`).join(''); creditSum(); }
+  function creditSum() {
+    const i = inv, lines = []; let bad = false; $$('tr', by('cn-rows')).forEach((r) => { const l = i.lines.find((x) => x.id === +r.dataset.id), x = $('input', r), n = num(x.value || '0'), wrong = isNaN(n) || n < 0 || n > num(l.qty); bad ||= wrong; wrong ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'); const c = { ...l, qty: String(wrong ? 0 : n) }; lines.push(c); r.lastElementChild.textContent = cash(amount(c)); });
+    const s = sums({ ...i, lines, paid: [] }); by('cn-sum').innerHTML = `<dt>GST</dt><dd>${cash(s.tax)}</dd><div class="ui-totals__sum"><dt>Credit</dt><dd>${cash(s.total)}</dd></div><dt>Left to pay on ${esc(inv.no)}</dt><dd>${cash(Math.max(0, sums(i).due - taken - s.total))}</dd>`; by('cn-go').disabled = bad || !s.total; by('cn').sum = s.total;
+  }
+  by('credit').onclick = () => { by('cn-t').textContent = `Credit note for ${inv.no}`; creditRows(); ui.open('cn'); $('input', by('cn-rows')).focus(); };
+  by('cn-rows').addEventListener('input', creditSum); by('cn-all').onclick = () => { $$('tr', by('cn-rows')).forEach((r) => { $('input', r).value = inv.lines.find((x) => x.id === +r.dataset.id).qty; }); creditSum(); };
+  by('cn-go').onclick = () => { ui.close('cn'); credited = Math.min(by('cn').sum, sums(inv).due - taken); sentPage(); ui.toast(`CN-0118 for ${cash(by('cn').sum)} sent`, { action: 'Undo', onAction() { credited = 0; show('sent'); } }); };
+  by('pay').addEventListener('ui:open', () => { by('pay-a').value = cash(sums(inv).due - credited); by('pay-e').hidden = true; });
+  by('pay-go').onclick = () => { const n = Math.round(num(by('pay-a').value) * 100), max = sums(inv).due - credited; if (isNaN(n) || n <= 0 || n > max) { by('pay-e').hidden = false; $('span', by('pay-e')).textContent = n > max ? `Only ${cash(max)} is still open.` : 'Type an amount, such as 500.00.'; return by('pay-a').focus(); } taken = n; ui.close('pay'); sentPage(); ui.toast(`Payment of ${cash(n)} recorded`, { action: 'Undo', onAction() { taken = 0; show('sent'); } }); };
+  by('more').addEventListener('click', (e) => { const m = e.target.closest('[data-more]')?.dataset.more; if (m === 'print') print(); if (m === 'again') openSend(); if (m === 'copy') { hush(); inv = { ...structuredClone(inv), no: 'INV-2047', paid: [] }; credited = taken = 0; show('edit'); head(); draw(); ui.toast('Copied into a new draft, INV-2047'); } });
+
+  const customers = () => { const lb = $('.ui-listbox', by('custbox')); $$('.ui-option', lb).forEach((o) => o.remove()); lb.insertAdjacentHTML('afterbegin', customerOptions(inv.cust)); by('custbox').uiRefresh?.(); };
+  function open(state) {
+    basis = 'ex'; dueByHand = false; credited = taken = 0; by('fix').hidden = true; inv = state === 'empty' ? blankInvoice() : seed(); customers();
+    if (state === 'foreign-currency') { inv = seed({ cust: 'koru', ref: 'KO-558', cur: 'NZD', note: '', paid: [] }); inv.lines = [lineOf('REMOTE', 6, { note: 'December' }), lineOf('LIC', 8), lineOf('DC-USB', 4)]; inv.lines.forEach((l) => { l.price = cash(Math.round(num(l.price) * 100 / RATE)); l.tax = 'free'; }); }
+    if (state === 'errors') { inv = seed({ cust: 'mill', no: 'INV-2044', ref: '', paid: [], note: '', due: plus(TODAY, 7) }); inv.lines = [lineOf('VISIT', 2), lineOf('MN-27', 'two', { qty: 'two' }), fresh({ name: 'Old printer taken away', qty: '1' })]; }
+    head(); draw(); show(state === 'sent' || state === 'credit-note' ? 'sent' : 'edit', 'mail'); if (state === 'errors') check(); if (state === 'credit-note') by('credit').click();
+  }
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); open(detail.state); });
+}
+</script>
+</body>
+</html>

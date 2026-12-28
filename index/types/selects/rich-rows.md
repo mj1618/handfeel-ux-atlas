@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Label above the field
 2. The field: name of the choice at the left, its most important figure in grey at the right ($9.95), then the up and down arrow
-3. The list, 4 px under the field and as wide as it. Up to 400 px high, then it scrolls
+3. The list, 4 px under the field and as wide as it. Up to 400 px high, less on a low window so that it never covers the field, then it scrolls
 4. Row, line one: name in medium weight, figure at the right in tabular numbers, a tick at the far right for the current choice. The tick has its own column, so figures never shift
 5. Row, line two: one line of detail in grey, 13 px
 6. A row that is off: name in grey, no figure, and the second line in normal text colour says why and when it is back: Closed for today. Next one is tomorrow at 9 am
@@ -103,8 +103,8 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 
 ## Tested by agents, not by people
 
-- Feel: Everything needed to decide is in the list, so the first look settles it. The calmest of the five for a choice with a price.
-- Reached 9 of 9 goals, 2.3 presses on average, ease 6.7 of 7
+- Feel: Everything needed to decide is in the list, so one look settles it. The calmest of the five for a choice with a price.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.9 of 7
 - Easy: The reason was readable before pressing: Closed for today. Next one is tomorrow at 9 am; Prices stand in one column and compare at a glance; On the phone the close button, a pull down and a press outside all left the choice alone
-- Hard: In the long list the last rows are out of sight, and without a search only the groups and typed letters help; Pressing an off row changes almost nothing on the screen; the reason is already there but is not stressed
+- Hard: Putting back a slip means finding the old row again: there is no undo; In the long list the last rows are out of sight, and only groups and typed letters help
 - Verdict: ship

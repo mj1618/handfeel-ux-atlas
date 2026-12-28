@@ -51,6 +51,7 @@
   .bar__back { display: none; }
   .sk { display: flex; gap: var(--sp-3); padding: 14px 24px; } .sk > div { flex: 1; display: grid; gap: 10px; align-content: center; }
   @media (max-width: 860px) {
+    .n__sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
     .item { display: none; } .inbox.is-open .item { display: flex; } .inbox.is-open .side { display: none; }
     .bar__back { display: inline-flex; } .item__body { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
     .bar { display: grid; grid-template-columns: auto 1fr auto auto; padding: 0 var(--sp-2); min-height: 56px; }
@@ -69,13 +70,13 @@
     <div class="side__head">
       <div class="side__title"><h1 id="h" tabindex="-1">Inbox</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="many" data-ui-align="end" aria-label="Clear several at once"><i data-ui-icon="more"></i></button></div>
       <div class="side__which"><span class="ui-segment" role="group" aria-label="Which" id="which"><button value="inbox" aria-pressed="true">Inbox <span class="ui-num" data-n="inbox"></span></button><button value="later" aria-pressed="false">Later <span class="ui-num" data-n="later"></span></button><button value="done" aria-pressed="false">Done</button></span>
-        <button class="ui-btn ui-btn--ghost" id="mine" data-ui-press aria-pressed="false">Needs me</button></div>
+        <button class="ui-btn" id="mine" data-ui-press aria-pressed="false">Needs me</button></div>
     </div>
     <div class="side__list" id="list"></div>
   </section>
   <section class="item" id="item" aria-label="Open notification"></section>
 </main>
-<div class="ui-menu" id="many" popover aria-label="Clear several at once"><button class="ui-menu__item" data-many="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-many="old"><i data-ui-icon="history"></i><span></span></button></div>
+<div class="ui-menu" id="many" popover aria-label="Clear several at once"><button class="ui-menu__item" data-many="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-many="old"><i data-ui-icon="history"></i><span></span></button><button class="ui-menu__item" data-many="all"><i data-ui-icon="list-check"></i><span></span></button></div>
 <div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Bring it back">
   <div class="ui-menu__label">Bring it back</div>
   <button class="ui-menu__item" data-later="Today, 4 pm"><span>This afternoon</span><span class="ui-muted ui-small">4 pm</span></button>
@@ -100,7 +101,7 @@
       body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
       talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
     design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
-      body: 'Version 3, with the new header and the booking button.',
+      body: 'Version 4, with the new header and the booking button.',
       talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
     leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
     proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
@@ -131,9 +132,19 @@
       <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
       <p>${esc(t.body)}</p>
       <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${id === 'leave' ? `<div class="ui-row ui-row--wrap" data-decide>${leaveBox()}</div>` : ''}
       <div class="talk">${t.talk.map(comment).join('')}</div>
       <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
   }
+  /* The leave request is answered on its own page, under the facts */
+  let leaveSaid = '';
+  const leaveBox = () => (leaveSaid ? `<span class="ui-row">${ui.icon(leaveSaid === 'approved' ? 'check' : 'x', 'sm')}You ${leaveSaid} it. Laura has been told</span><button class="ui-btn ui-btn--ghost" data-leave="">Change</button>` : `<button class="ui-btn" data-leave="approved">Approve</button><button class="ui-btn" data-leave="declined">Decline</button>`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
+    leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
+    box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
+    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+  });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
     const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
@@ -147,7 +158,7 @@
     { id: 2, thing: 'checkout', who: 'priya', at: '2026-12-28T09:52', text: '{who} commented on {thing}', more: '“Found it. The fix should be live by 5 pm.”', why: 'you follow this task', unread: true, fresh: true },
     { id: 3, thing: 'proposal', who: 'sam', at: '2026-12-28T08:15', text: '{who} mentioned you in {thing}', more: '“Is the price $4,800 or $8,400?”', why: 'you were mentioned', needs: true, unread: true, fresh: true },
     { id: 4, thing: 'checkout', who: 'emma', at: '2026-12-27T19:48', text: '{who} created the task {thing}', short: 'created this task', more: '', why: 'you follow this project' },
-    { id: 5, thing: 'design', who: 'dan', at: '2026-12-27T16:10', text: '{who} commented on {thing}', more: '“Can the phone number go at the top?”', why: 'you review this design', unread: true },
+    { id: 5, thing: 'design', who: 'dan', at: '2026-12-27T16:10', text: '{who} commented on {thing}', more: '“Can the phone number go at the top?”', why: 'you review this design', needs: true, unread: true },
     { id: 6, thing: 'privacy', who: 'james', at: '2026-12-24T16:30', text: '{who} completed {thing}', short: 'completed it', more: '', why: 'you created this task' },
     { id: 7, thing: 'photos', who: 'dan', at: '2026-12-24T15:12', text: '{who} added 10 files to {thing}', more: '', why: 'you follow this folder' },
     { id: 8, thing: 'prices', who: 'james', at: '2026-12-24T09:05', text: '{who} deleted {thing}', short: 'deleted it', more: 'Replaced by Price list 2027', why: 'you followed this document' },
@@ -227,8 +238,8 @@
     const m = t.closest('[data-many]');
     if (m) { const some = bulk(m.dataset.many); some.forEach((e) => { e.place = 'done'; }); open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); ui.toast(`${some.length} done`, { action: 'Undo', onAction: () => { some.forEach((e) => { e.place = 'inbox'; }); where = 'inbox'; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); $('.n')?.focus(); } }); }
   });
-  const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (!mineOnly || e.needs) && (k === 'read' ? !e.unread : daysAgo(e.at) > 7));
-  document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-ui-menu="many"]')) return; for (const b of $$('[data-many]')) { const n = bulk(b.dataset.many).length; b.disabled = !n; $('span', b).textContent = (b.dataset.many === 'read' ? 'Mark what you have read as done' : 'Mark older than a week as done') + (n ? ` (${n})` : ''); } }, true);
+  const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (!mineOnly || e.needs) && (k === 'all' || (k === 'read' ? !e.unread : daysAgo(e.at) > 7)));
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-ui-menu="many"]')) return; for (const b of $$('[data-many]')) { const n = bulk(b.dataset.many).length; b.disabled = !n; $('span', b).textContent = ({ read: 'Mark what you have read as done', old: 'Mark older than a week as done', all: 'Mark everything as done' })[b.dataset.many] + (n ? ` (${n})` : ''); } }, true);
   document.addEventListener('ui:change', (ev) => { if (!ev.target.closest('#which')) return; where = ev.detail.value; max = 50; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); });
   document.addEventListener('replied', (ev) => { if (ev.detail.then === 'done') act('done'); });
   document.addEventListener('keydown', (ev) => {

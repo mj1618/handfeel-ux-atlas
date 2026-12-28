@@ -89,8 +89,8 @@ Two columns for small widgets, one for all others. Customising becomes a plain l
 
 ## Tested by agents, not by people
 
-- Feel: Everything at once, and customising is safe: drag, keys, menu, Undo and Cancel all did what they said.
-- Reached 6 of 8 goals, 0.5 presses on average, ease 4.5 of 7
-- Easy: Three of the four answers are on the default page; The whole customising flow worked with the keyboard, with each place announced
-- Hard: A widget shows that no-shows rose, but the reason is in another page; On a phone the location widget is about 1,200 px down
+- Feel: Everything at once, and customising is safe: drag, keys, menu, Undo and Cancel do what they say.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 4.8 of 7
+- Easy: Income, the missing teacher and the studios are all on the default page; Customising works by mouse, by keyboard and, on a phone, as a plain list; Two widgets failed and the other seven stayed
+- Hard: A widget says that no-shows rose. The reason is on another page; On a phone the class without a teacher and the studios are below the first screen; Places booked, 75, 76 and 73%, hardly separate the studios
 - Verdict: ship

@@ -26,10 +26,10 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .lead { margin: 4px 0 0; color: var(--text-muted); max-width: 64ch; }
 #main { outline: 0; max-width: 920px; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8) var(--sp-6); padding: var(--sp-8); }
 .ex { min-width: 0; } .ex:nth-child(-n+2) { grid-column: 1 / -1; }
-.ex figcaption { display: flex; align-items: center; min-height: 24px; margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .ex figcaption button { margin-left: auto; }
+.ex figcaption { display: flex; align-items: center; min-height: var(--h-sm); margin-bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); } .ex figcaption button { margin-left: auto; }
 .ex { margin: 0; } .ex .box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-5); }
 .ex h2 { margin: var(--sp-1) 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .ex:first-child h2 { font-size: var(--fs-24); line-height: 32px; }
-.kids { max-height: 312px; overflow: auto; margin: var(--sp-3) calc(var(--sp-2) * -1) 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.kids { max-height: 288px; overflow: auto; margin: var(--sp-3) calc(var(--sp-2) * -1) 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .kids a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--sp-2); border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; } .kids li:last-child a { border: 0; } .kids a:hover { background: var(--wash-1); } .kids a:focus-visible { outline-offset: -2px; } .kids .ui-icon { margin-left: auto; color: var(--text-muted); }
 .phone { width: 320px; max-width: 100%; } .narrow { display: none; }
 .trail .ui-crumbs { font-size: var(--fs-14); overflow: hidden; margin: -4px; padding: 4px; min-height: 36px; }
@@ -90,7 +90,7 @@ class Trail {
     el.addEventListener('click', (e) => { const a = e.target.closest('[data-to]'); if (a) { e.preventDefault(); this.go(a.dataset.to); } if (e.target.closest('[data-again]')) this.go(this.start); });
     $('#main').append(el); this.draw(); new ResizeObserver(() => { if (!$('.lev', el).matches(':popover-open')) this.trail(); }).observe($('.box', el));
   }
-  go(p) { this.at = p; this.draw(); $('h2', this.el).focus({ preventScroll: true }); }
+  go(p) { const m = $('.lev', this.el); if (m.matches(':popover-open')) m.hidePopover(); this.at = p; this.draw(); $('h2', this.el).focus({ preventScroll: true }); }
   draw() {
     $('h2', this.el).textContent = nameOf(this.at); $('[data-again]', this.el).hidden = this.at === this.start || this.o.kids; this.trail();
     if (this.o.kids) { const k = kids(this.at); $('.kids', this.el).hidden = !k.length; $('.kids', this.el).scrollTop = 0; $('.kids', this.el).innerHTML = k.map((p) => `<li><a href="#" data-to="${p}"><span>${esc(nameOf(p))}</span><i data-ui-icon="chevron-right sm"></i></a></li>`).join(''); }
@@ -110,7 +110,7 @@ class Trail {
   }
 }
 new Trail('t1', ['Standard: every level is a link, the last one is this page', 'On a phone: a link to the level above'], `${B}/projects`, { kids: true });
-const deep = new Trail('t2', ['Many levels: the middle folds into a menu', 'Many levels: one link up, the rest under All levels'], `${B}/projects/website/files/contracts/agreement`);
+const deep = new Trail('t2', ['Many levels: the middle folds into a menu', 'Many levels: the rest under All levels'], `${B}/projects/website/files/contracts/agreement`);
 new Trail('t3', ['Long names are shortened', 'Long names are cut at the end'], `${B}/projects/website/files/contracts/signed/page-1`);
 new Trail('t4', ['With a home icon'], `${B}/invoices`, { icon: true });
 new Trail('t5', ['On a phone: a link to the level above'], `${B}/projects/website/files`, { phone: true });

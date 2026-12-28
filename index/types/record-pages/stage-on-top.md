@@ -4,11 +4,11 @@
 The steps of the work across the top, with what the current step still needs.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding.
 - Avoid when: The state jumps about, or people care about the person and not about the process.
-- Gains: Anybody can take over: what is missing is written down; Time spent in a step is visible, so stuck work shows; Moving on without something leaves a reason behind; Past steps can be opened to see who did what
+- Gains: Anybody can take over: what is missing is written down; Time spent in a step is visible, so stuck work shows; Moving on without something leaves a reason behind; Past steps can be opened to see who did what; A wrong answer can be changed where it stands, even one step later
 - Costs: Takes the best part of the page, even when nothing is wrong; Needs one agreed path, and exceptions feel like mistakes; Six or more steps do not fit on a phone
 - Seen in: Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. One box. Its top edge is the path: five equal steps with a round mark, the name, and a line under it: the date it was finished, how long it has been there, or how long it usually takes
 3. The chosen step opens downwards into the same box: a title, the list of what is needed, and a last line with the way on
 4. Each need: a mark, what it is, who did it and when, or the button that does it
-5. Below, two columns: the last three things that happened, and the details
+5. Below, two columns: a line to add a note with the last three things that happened, and the details. Who has the job is changed there with a press
 
 ## Flow
 
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Needs are done by the thing itself where possible: recording the answer ticks "A price the customer agrees to". Only work in the real world is ticked by hand
-- Needs that were finished elsewhere show a mark, not a tick box, and cannot be cleared here
+- Needs that were finished elsewhere show a mark, not a tick box. The customer's answer keeps a small "Change" button until Repairing is finished. If a yes turns into something else, the record goes back a step by itself and the activity says so
 - Only the first open need has a filled button
 - Moving on is never a dead button. With something open there is "Move on without it", which asks for a reason and lists what is missing. An empty reason is refused
 - A step left that way keeps an orange mark, "1 left open", and the reason with name and day
@@ -89,3 +89,12 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+
+## Tested by agents, not by people
+
+- Feel: Always clear what is missing. The path takes the top half, and plain facts come after it.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.7 of 7
+- Easy: What is still needed is written as a short list with its button; A wrong answer can be changed right beside the tick
+- Hard: Recording the yes does not start the repair, that is one more press; Facts and older repairs are low on the page
+- Still open: An answer can be corrected until Repairing is finished, not after
+- Verdict: ship-with-caveats

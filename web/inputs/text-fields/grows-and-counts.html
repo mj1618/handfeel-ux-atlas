@@ -24,6 +24,7 @@
   .grow > * { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 8px 11px; border: 0; font: var(--fw-regular) var(--fs-14)/22px var(--font-ui); letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; }
   .grow > div { min-height: 60px; max-height: var(--max); overflow: hidden; visibility: hidden; }
   .grow mark { all: unset; visibility: visible; color: transparent; border-radius: 2px; background: color-mix(in oklab, var(--bad) 18%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--bad) 18%, var(--surface)); }
+  .grow mark:empty { display: none; }
   .grow > textarea { position: relative; width: 100%; height: 100%; background: none; color: inherit; resize: none; outline: 0; overflow-y: hidden; scrollbar-width: thin; }
   .below { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: var(--fs-13); line-height: 18px; }
   .below p { margin: 0; display: flex; gap: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -69,18 +70,20 @@ function counter(at, id) {
     <div class="grow"><div aria-hidden="true"></div><textarea id="${id}" rows="1" spellcheck="true" aria-describedby="${id}-m ${id}-n"></textarea></div>
     <div class="below"><p id="${id}-n"></p></div><p class="ui-help" id="${id}-m">${HINT}</p>`;
   const $ = (s) => at.querySelector(s), area = $('textarea'), copy = $('.grow > div'), out = $('.below p'), msg = $(`#${id}-m`);
-  let timer, said = '', refused = false;
+  const fits = new Text(), extra = new Text(), mark = document.createElement('mark'); mark.append(extra); copy.append(fits, mark, '\u200b');
+  let timer, said = '', shown = '', refused = false;
   const selectExtra = () => { area.focus(); area.setSelectionRange(cutAt(area.value, LIMIT), area.value.length); };
   function note(error) { refused = !!error; msg.className = error ? 'ui-error' : 'ui-help'; if (error) msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; else msg.textContent = HINT; }
   function paint() {
     const v = area.value, cut = cutAt(v, LIMIT), used = count(v), left = LIMIT - used, over = left < 0;
-    copy.replaceChildren(v.slice(0, cut)); if (over) { const m = document.createElement('mark'); m.textContent = v.slice(cut); copy.append(m); }
-    copy.append('\u200b'); // so that an empty last line has a height
+    // Only the words of the copy change. Putting in new elements on every key would cut undo into single letters.
+    fits.data = v.slice(0, cut); extra.data = v.slice(cut); // a zero-width space after them gives an empty last line its height
     area.style.overflowY = copy.scrollHeight > copy.clientHeight + 1 ? 'auto' : 'hidden';
     copy.style.paddingRight = `${11 + area.offsetWidth - area.clientWidth}px`; copy.scrollTop = area.scrollTop;
     $('.grow').classList.toggle('is-over', over); $('.below').classList.toggle('is-over', over);
     const near = left <= LIMIT * .2, text = over ? `${chars(-left)} too many` : near ? (left ? `${chars(left)} left` : 'Exactly full') : `${used} of ${LIMIT}`;
-    out.innerHTML = (over ? ui.icon('alert', 'sm') : '') + `<span>${text}</span>`;
+    if (out.classList.contains('is-over') !== over || !shown) { out.classList.toggle('is-over', over); out.innerHTML = `${over ? ui.icon('alert', 'sm') : ''}<span> </span>`; }
+    if (text !== shown) out.lastChild.firstChild.data = shown = text;
     if (over && !$('.below .ui-btn')) { $('.below').insertAdjacentHTML('beforeend', '<button type="button" class="ui-btn ui-btn--link">Select the extra</button>'); $('.below .ui-btn').onclick = selectExtra; }
     if (!over) $('.below .ui-btn')?.remove();
     if (over) area.setAttribute('aria-invalid', 'true'); else area.removeAttribute('aria-invalid');

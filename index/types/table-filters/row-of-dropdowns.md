@@ -90,4 +90,5 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.

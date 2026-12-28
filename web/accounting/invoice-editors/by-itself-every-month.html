@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring invoice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 560px) minmax(340px, 440px); gap: var(--sp-10) var(--sp-16); justify-content: center; padding: var(--sp-6) var(--sp-8) var(--sp-12); align-items: start; }
+  .left { display: grid; gap: var(--sp-8); } .left h2, .next h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .items { border: 1px solid var(--line); border-radius: var(--r-lg); } .items .ui-list__row { min-height: 56px; } .items small.is-bad { color: var(--bad); } .sum { display: flex; justify-content: space-between; gap: var(--sp-4); margin: 0; padding: 10px var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); } .sum b { color: var(--text); }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .say .ui-input { width: 60px; } .say .ui-select { width: 116px; } .say .ui-control { width: 168px; } .say + .say { margin-top: var(--sp-3); } .say > span:first-child { min-width: 88px; }
+  .next { position: sticky; top: 84px; } .next h2 { margin: 0; } .next__head { margin-bottom: var(--sp-3); } .next__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .dates { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); } .dates li { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; gap: 0 var(--sp-3); align-items: center; min-height: 60px; padding: 8px 8px 8px var(--sp-4); } .dates li + li { border-top: 1px solid var(--line); } .dates b { font-weight: var(--fw-medium); } .dates small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .dates .ui-num { text-align: right; } .dates .is-past, .dates .is-skipped b, .dates .is-skipped .ui-num { color: var(--text-muted); } .is-skipped .ui-num { text-decoration: line-through; } .dates .tag { color: var(--text); }
+  .dates .more-row { display: block; min-height: 0; padding: 12px var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .bar { display: none; } .bar p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .bar b { display: block; color: var(--text); font-size: var(--fs-14); } .chg { display: grid; grid-template-columns: minmax(0, 1fr) 72px 112px; gap: var(--sp-2) var(--sp-3); align-items: center; } .chg .h { color: var(--text-muted); font-size: var(--fs-13); } .chg .h:not(:first-child) { text-align: right; }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 560px); padding: var(--sp-4) var(--sp-4) 0; gap: var(--sp-8); } .next { position: static; } .bar { display: flex; padding-inline: var(--sp-4); margin-top: var(--sp-6); } .top .d-only { display: none; } }
+  @media (max-width: 480px) { .say > span:first-child { flex-basis: 100%; } .say .ui-input { width: 72px; } .say .ui-control { width: auto; flex: 1; } #firstbox { flex-basis: 100%; } .say .ui-control .ui-input { width: 100%; } .say .ui-select { flex: 1; } .dates li { grid-template-columns: minmax(0, 1fr) auto 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to recurring invoices"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">New recurring invoice</h1><span class="ui-status" id="stat">Not started</span><div class="top__end"><span class="top__say" id="say" role="status"></span><button class="ui-btn" type="button" id="pause" hidden>Pause</button><button class="ui-btn ui-btn--primary d-only" type="button" data-start>Start schedule</button></div></header>
+<div id="note"></div>
+<main class="two">
+  <div class="left" id="form">
+    <section><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo id="custbox"><div class="ui-control"><input class="ui-input" id="cust" aria-describedby="cust-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"></div></div><p class="ui-help" id="cust-h"></p></div></div></section>
+    <section><h2>On every invoice</h2><div class="items"><ul class="ui-list" id="items"></ul><p class="sum"><span>Each invoice, with GST</span><b class="ui-num" id="each"></b></p><p class="sum" id="from" hidden></p></div><div class="ui-spread" style="margin-top:12px"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><span class="ui-small ui-muted">Write {month} or {year} and each invoice shows its own.</span></div></section>
+    <section><h2>When</h2><div class="say"><span>Every</span><input class="ui-input ui-input--num" id="every" type="number" min="1" max="24" value="1" aria-label="How many"><span class="ui-select"><select id="unit" aria-label="Weeks, months or years"><option value="week">week</option><option value="month">month</option><option value="year">year</option></select></span></div>
+      <div class="say"><span id="first-l">First on</span><div class="ui-control" data-ui-date id="firstbox"><input class="ui-input" id="first" aria-label="Date of the first invoice" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><span class="ui-small ui-muted" id="rule"></span></div>
+      <div class="say"><span>Ends</span><span class="ui-select"><select id="end" aria-label="When it ends"><option value="never">never</option><option value="count">after</option><option value="date">on</option></select></span><span class="ui-row" id="end-n" hidden><input class="ui-input ui-input--num" id="count" type="number" min="1" max="120" value="12" aria-label="Number of invoices"><span>invoices</span></span><div class="ui-control" data-ui-date id="lastbox" hidden><input class="ui-input" id="last" aria-label="Last day" data-value="2027-12-31"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="say"><span>Goes out</span><span class="ui-select" style="width:200px"><select id="lead" aria-label="When it goes out"><option value="0">on the invoice date</option><option value="3">3 days before</option><option value="7">7 days before</option><option value="14">14 days before</option></select></span></div></section>
+    <section><h2 id="then">When it is time</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="then"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="send" checked><span class="ui-choice__text"><span>Send it</span><span class="ui-small ui-muted" id="how-s"></span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="draft"><span class="ui-choice__text"><span>Make a draft and tell me</span><span class="ui-small ui-muted">Nothing leaves until you have looked at it</span></span></label></div></section>
+  </div>
+  <section class="next" aria-label="Next invoices"><div class="next__head"><h2>Next invoices</h2><p id="sentence" class="ui-small"></p></div><ol class="dates" id="dates"></ol></section>
+</main>
+<div class="ui-savebar bar"><p id="bar-say"></p><button class="ui-btn ui-btn--primary" type="button" data-start>Start schedule</button></div>
+<div class="ui-menu ui-menu--sheet" id="one" popover aria-label="This invoice"><button class="ui-menu__item" data-one="change"><i data-ui-icon="edit"></i><span>Change amounts</span></button><button class="ui-menu__item" data-one="skip"><i data-ui-icon="chevrons-right"></i><span id="skip-t">Skip this one</span></button><button class="ui-menu__item" data-one="see"><i data-ui-icon="eye"></i><span>Preview</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="chg" aria-labelledby="chg-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="chg-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="chg" id="chg-rows"></div><p class="ui-error" id="chg-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><fieldset class="ui-choices"><legend>Change</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="scope" value="one" checked><span id="scope-one"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="scope" value="on"><span id="scope-on"></span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="chg-go">Save change</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="preview" aria-labelledby="pre-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pre-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="padding:0"><article class="ui-paper" style="padding:0;box-shadow:none"></article></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- product search for every box marked data-item: on(input, product or null, text) ---- */
+  const same = (t) => LIST.find((x) => [x.code, x.name].some((v) => v.toLowerCase() === t.trim().toLowerCase()));
+  const picks = (() => {
+    const box = Object.assign(document.createElement('div'), { id: 'picks', className: 'ui-listbox' }); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Products and services'); box.setAttribute('popover', 'manual'); document.body.append(box);
+    let input = null, on = null, at = -1;
+    const isOpen = () => box.matches(':popover-open'), opts = () => $$('[role=option]', box);
+    const mark = (i) => { opts().forEach((o, n) => { o.classList.toggle('is-active', n === i); if (n === i) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); } }); at = i; };
+    const close = () => { if (isOpen()) box.hidePopover(); if (input) { input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); } };
+    function open(el) {
+      input = el; const q = el.value.trim(), hits = q ? LIST.filter((x) => ui.matches(`${x.code} ${x.name} ${x.words}`, q)) : LIST.slice(0, 6);
+      box.innerHTML = (q ? '' : '<div class="ui-listbox__label">Used most</div>') + hits.slice(0, 7).map((x, i) => `<div class="ui-option" role="option" id="pk${i}" data-code="${x.code}"><span class="ui-two"><span>${ui.mark(x.name, q)}</span><small>${esc(x.note)}</small></span><span class="ui-option__end ui-num">${cash(x.price * 100)}</span></div>`).join('')
+        + (q && !same(q) ? `<div class="ui-option" role="option" id="pkx">${ui.icon('plus')}<span class="ui-two"><span>Use “${esc(q)}”</span><small>One-off line, you set the price</small></span></div>` : '');
+      ui.show(box, el, { manual: true }); ui.place(box, el); el.setAttribute('aria-expanded', true); mark(q ? 0 : -1);
+    }
+    const choose = (o) => { const el = input, x = o.dataset.code ? product(o.dataset.code) : null; close(); el.uiPicked = true; on(el, x, x ? x.name : el.value.trim()); };
+    box.addEventListener('pointerdown', (e) => e.preventDefault());
+    box.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o); });
+    document.addEventListener('input', (e) => { if (e.target.matches('[data-item]')) { e.target.uiPicked = false; open(e.target); } });
+    document.addEventListener('click', (e) => { if (e.target.matches('[data-item]') && !e.target.value.trim() && !isOpen()) open(e.target); });
+    document.addEventListener('focusout', (e) => { if (e.target === input) close(); });
+    return { attach(fn) { on = fn; }, close, open, isOpen,
+      key(e) { /* true when the key was used here */
+        if (!e.target.matches('[data-item]')) return false;
+        if (!isOpen()) { if (e.key === 'ArrowDown' && !e.altKey && !e.target.value.trim()) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
+        const n = opts().length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
+        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
+        return false;
+      } };
+  })();
+  const ITEM = 'data-item role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="picks" autocomplete="off" spellcheck="false"';
+  /* A name that was typed and not chosen: the product if it is the same word, otherwise a one-off line. */
+  const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== product(l.code)?.name) l.code = ''; } };
+  const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? cash(Math.round(n * 100)) : String(n); };
+  const customerOptions = (sel) => CUSTOMERS.map((c) => `<div class="ui-option" role="option" aria-selected="${c.id === sel}" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.mail || 'No email address')}</small></span></div>`).join('');
+  /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
+  function lineSheet({ changed, remove, closed }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="s-name">Product or service</label><input class="ui-input" id="s-name" data-f="name" ${ITEM} placeholder="Search or type"></div>
+        <div class="ui-field"><label class="ui-label" for="s-note">Detail <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="s-note" data-f="note" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-qty">Quantity</label><input class="ui-input ui-input--num" id="s-qty" data-f="qty" inputmode="decimal" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-price">Price before GST</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="s-price" data-f="price" inputmode="decimal" autocomplete="off"></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-disc">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="s-disc" data-f="disc" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">%</span></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-tax">GST</label><span class="ui-select"><select id="s-tax" data-f="tax"><option value="gst">10%</option><option value="free">No GST</option></select></span></div>
+      </div><p class="err" id="s-err" hidden></p><div class="ui-spread"><span class="ui-muted">Line total before GST</span><b class="ui-num" id="s-sum"></b></div></div>
+      <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="s-del">Remove line</button><button class="ui-btn ui-btn--primary" type="button" id="s-done">Done</button></div></dialog>`);
+    const d = by('sheet'); let l = null;
+    const paint = () => { const a = amount(l), f = l.seen && fault(l), p = by('s-err'); by('s-sum').textContent = a === null ? '–' : cash(a); p.hidden = !f; if (f) p.innerHTML = errHtml(f.say);
+      $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
+    const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
+    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
+    d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
+    by('s-done').onclick = () => { if (ok()) d.close(); };
+    by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
+    d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+      picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
+  }
+  /* ---- this option: a rule at the left, the real dates it makes at the right ---- */
+  let cust, base, ones, laters, first, every, unit, end, count, last, lead, how, running, paused, ended, old, cur;
+  const at = (l) => base.indexOf(l), short = (iso) => day(iso, true).replace(/ \d{4}$/, ''), WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], wd = (iso) => WD[D.fromIso(iso).getDay()];
+  const nth = (n) => `${n}${n > 3 && n < 21 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+  /* The day never drifts: each date is counted from the first one, and short months use their last day. */
+  function date(i) { if (unit === 'week') return plus(first, i * every * 7); const d = D.fromIso(first), m = d.getMonth() + i * every * (unit === 'year' ? 12 : 1), y = d.getFullYear() + Math.floor(m / 12), mo = ((m % 12) + 12) % 12, max = new Date(y, mo + 1, 0).getDate(); return D.iso(new Date(y, mo, Math.min(d.getDate(), max))); }
+  function dates(n) { const out = []; for (let i = 0; out.length < n && i < 400; i++) { const d = date(i); if ((end === 'count' && i >= count) || (end === 'date' && d > last)) break; out.push(d); } return out; }
+  const fill = (t, iso) => { const d = D.fromIso(iso); return t.replaceAll('{month}', D.MONTHS[d.getMonth()]).replaceAll('{year}', d.getFullYear()); };
+  const linesFor = (iso) => ones[iso]?.lines ?? laters.filter((v) => v.from <= iso).at(-1)?.lines ?? base;
+  const invoice = (iso) => ({ no: 'INV-0000', cust, date: iso, due: plus(iso, customer(cust)?.days ?? 14), ref: '', cur: 'AUD', paid: [], note: '', lines: linesFor(iso).map((l) => ({ ...l, name: fill(l.name, iso), note: fill(l.note, iso) })) });
+  function draw() {
+    const c = customer(cust), list = dates(6), all = end === 'never' ? null : dates(400), now = sums({ lines: base, paid: [] }); by('cust-h').textContent = c ? `${c.mail || 'No email address yet'}, ${c.days} days to pay` : '';
+    by('items').innerHTML = base.map((l, i) => { const f = l.seen && fault(l), a = amount(l); return `<li><button class="ui-list__row" type="button" data-id="${l.id}"><span class="ui-two"><span>${esc(l.name || `Line ${i + 1}`)}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : esc([l.note + (/\{(month|year)\}/.test(l.note) ? `, such as ${fill(l.note, first)}` : ''), l.qty === '1' ? '' : `${l.qty} × ${l.price}`, l.tax === 'free' ? 'no GST' : ''].filter(Boolean).join(', '))}</small></span><span class="ui-list__end"><span class="ui-num">${a === null ? '–' : cash(a)}</span><i data-ui-icon="chevron-right sm"></i></span></button></li>`; }).join('') || '<li class="ui-list__row ui-muted">Nothing on it yet</li>'; by('each').textContent = cash(now.total); const v0 = laters[0]; by('from').hidden = !v0; if (v0) by('from').innerHTML = `<span>From ${day(v0.from)}</span><b class="ui-num">${cash(sums({ lines: v0.lines, paid: [] }).total)}</b>`;
+    const d = D.fromIso(first), n = d.getDate(), u = every === 1 ? `every ${unit}` : `every ${every} ${unit}s`; by('first-l').textContent = running ? 'Next on' : 'First on'; by('rule').hidden = !(unit === 'month' && n > 28); by('rule').textContent = unit === 'month' && n > 28 ? `Then on the ${nth(n)}, or the last day of a shorter month` : ''; $$('#unit option').forEach((o) => { o.textContent = o.value + (every === 1 ? '' : 's'); });
+    const when = unit === 'week' ? `${u} on ${D.DAYS?.[d.getDay()]?.length > 3 ? D.DAYS[d.getDay()] : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]}` : unit === 'month' ? `${u} on ${n > 28 ? `the ${nth(n)} or last day` : `the ${nth(n)}`}` : `${u} on ${day(first).replace(/ \d{4}$/, '')}`;
+    by('sentence').textContent = `${when[0].toUpperCase() + when.slice(1)}${end === 'count' ? `, ${plural(count, 'time')}` : end === 'date' ? `, until ${day(last)}` : ', until you stop it'}`; by('how-s').textContent = c?.mail ? `To ${c.mail}, without asking you` : 'Needs an email address first';
+    const past = running && old ? [['2026-11-01', 'INV-2019', 'Paid'], ['2026-12-01', 'INV-2031', 'Paid']] : [];
+    by('dates').innerHTML = past.map(([iso, no, st]) => `<li class="is-past"><span><b>${wd(iso)} ${day(iso, true)}</b><small>${no}, ${st.toLowerCase()}</small></span><span class="ui-num">528.00</span><span></span></li>`).join('') + (ended || paused ? `<li class="more-row">${ended ? 'Ended. No more invoices will be made.' : 'Paused. Nothing goes out until you go on.'}</li>` : list.map((iso) => { const i = invoice(iso), s = sums(i), o = ones[iso], v = laters.find((x) => x.from === iso), out = plus(iso, -lead);
+      const word = o?.skip ? 'Skipped' : o?.lines ? 'Changed, only this one' : v ? 'New amount from here on' : ''; return `<li class="${o?.skip ? 'is-skipped' : ''}"><span><b>${wd(iso)} ${day(iso, true)}</b><small>${word ? `<span class="tag">${word}</span>` : `${lead ? `Goes out ${out <= TODAY ? 'today' : short(out)}, due` : 'Due'} ${short(i.due)}`}</small></span><span class="ui-num">${cash(s.total)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="one" data-ui-align="end" data-iso="${iso}" aria-label="More for ${day(iso)}"><i data-ui-icon="more"></i></button></li>`; }).join('') + `<li class="more-row">${!all ? 'And so on. The next six are shown.' : all.length > 6 ? `Then ${plural(all.length - 6, 'more', 'more')}. The last one is ${day(all.at(-1))}.` : `That is all: ${plural(all.length, 'invoice')}, the last on ${day(all.at(-1) ?? first)}.`}</li>`);
+    by('bar-say').innerHTML = running ? '' : `<b>First on ${day(list[0] ?? first, true)}</b>${how === 'send' ? 'Sent by itself' : 'Made as a draft'}`;
+    by('h1').textContent = running ? 'Recurring invoice' : 'New recurring invoice'; const st = by('stat'); st.textContent = ended ? 'Ended' : paused ? 'Paused' : running ? 'Running' : 'Not started'; st.className = `ui-status${ended ? ' ui-status--done' : paused ? ' ui-status--stopped' : running ? ' ui-status--part' : ''}`;
+    by('pause').hidden = !running || ended; by('pause').textContent = paused ? 'Go on' : 'Pause'; $$('[data-start]').forEach((b) => { b.hidden = running && !ended; b.textContent = ended ? 'Start again' : 'Start schedule'; }); $('.bar').hidden = running && !ended;
+    by('note').innerHTML = ended ? '<div class="ui-alert ui-alert--banner"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">This ended on 1 December 2026, after 12 invoices</p><p>To bill for another year, check the amounts and start it again.</p></div></div>' : '';
+  }
+  let saveT; const saved = () => { if (!running) return; by('say').textContent = 'Saving'; clearTimeout(saveT); saveT = setTimeout(() => { by('say').textContent = 'Saved'; }, 700); };
+  const redo = () => { draw(); saved(); };
+  by('custbox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('custbox').uiSet(cust); cust = detail.value; redo(); });
+  by('every').oninput = () => { const n = Math.floor(+by('every').value); if (n >= 1 && n <= 24) { every = n; reset(); } }; by('every').onchange = () => { by('every').value = every; };
+  /* a new rhythm makes new dates, so what was changed for one of the old dates is dropped, with a way back */
+  function reset() { const had = Object.keys(ones).length + laters.length, was = [ones, laters]; ones = {}; laters = []; redo(); if (had) ui.toast('New dates, so changes to single invoices were removed', { action: 'Put back', onAction() { [ones, laters] = was; redo(); } }); }
+  by('unit').onchange = () => { unit = by('unit').value; reset(); }; by('firstbox').addEventListener('ui:change', ({ detail }) => { if (!detail.value || detail.value < TODAY) { by('firstbox').uiSet(first); return ui.toast('The first invoice cannot be in the past', { kind: 'warn' }); } first = detail.value; reset(); });
+  const ends = () => { by('end-n').hidden = end !== 'count'; by('lastbox').hidden = end !== 'date'; }; by('end').onchange = () => { end = by('end').value; ends(); redo(); }; by('count').oninput = () => { const n = Math.floor(+by('count').value); if (n >= 1) { count = n; redo(); } };
+  by('lastbox').addEventListener('ui:change', ({ detail }) => { if (!detail.value || detail.value < first) { by('lastbox').uiSet(last); return ui.toast('The last day cannot be before the first invoice', { kind: 'warn' }); } last = detail.value; redo(); });
+  by('lead').onchange = () => { lead = +by('lead').value; redo(); }; $$('[name=how]').forEach((r) => { r.onchange = () => { how = r.value; redo(); }; });
+  const sheet = lineSheet({ changed: draw, remove(l) { const i = at(l); base.splice(i, 1); redo(); ui.toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction() { base.splice(i, 0, l); redo(); } }); }, closed(l) { if (blank(l)) base = base.filter((x) => x !== l); redo(); } });
+  picks.attach((el, x, text) => { sheet.picked(x, text); });
+  by('items').onclick = (e) => { const b = e.target.closest('button'), l = b && base.find((x) => x.id === +b.dataset.id); if (l) sheet.open(l, `Line ${at(l) + 1} of ${base.length}`, 'qty'); }; by('add').onclick = () => { const l = fresh(); base.push(l); sheet.open(l, 'New line'); };
+
+  /* ---- one date ---- */
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-iso]'); if (b) { cur = b.dataset.iso; by('skip-t').textContent = ones[cur]?.skip ? 'Do not skip it' : 'Skip this one'; } }, true);
+  const back = () => $(`[data-iso="${cur}"]`)?.focus();
+  by('one').addEventListener('click', (e) => { const w = e.target.closest('[data-one]')?.dataset.one; if (!w) return; const iso = cur; setTimeout(() => {
+    if (w === 'skip') { const was = ones[iso]; ones = { ...ones, [iso]: { ...was, skip: !was?.skip } }; if (!ones[iso].skip && !ones[iso].lines) delete ones[iso]; redo(); back(); if (!was?.skip) ui.toast(`${day(iso)} is skipped`, { action: 'Undo', onAction() { if (was) ones[iso] = was; else delete ones[iso]; redo(); } }); }
+    if (w === 'see') { by('pre-t').textContent = `Invoice of ${day(iso)}`; $('.ui-paper', by('preview')).innerHTML = `<div class="doc">${paper(invoice(iso)).replaceAll('INV-0000', '<span class="doc__gap">Next free number</span>')}</div>`; ui.open('preview'); }
+    if (w === 'change') { by('chg-t').textContent = `Invoice of ${day(iso)}`; by('chg-e').hidden = true; by('chg-rows').innerHTML = '<span class="h">Line</span><span class="h">Quantity</span><span class="h">Price</span>' + linesFor(iso).map((l) => `<span>${esc(fill(l.name, iso))}</span><input class="ui-input ui-input--num" data-id="${l.id}" data-f="qty" inputmode="decimal" aria-label="Quantity, ${esc(l.name)}" value="${esc(l.qty)}"><input class="ui-input ui-input--num" data-id="${l.id}" data-f="price" inputmode="decimal" aria-label="Price, ${esc(l.name)}" value="${esc(l.price)}">`).join(''); by('scope-one').textContent = `Only ${day(iso)}`; by('scope-on').textContent = `${day(iso)} and every one after it`; $('[name=scope][value=one]').checked = true; ui.open('chg'); $('input', by('chg-rows')).focus(); } }, 0); });
+  by('chg-go').onclick = () => { const next = linesFor(cur).map((l) => ({ ...l })); let bad = null; $$('input', by('chg-rows')).forEach((x) => { const l = next.find((y) => y.id === +x.dataset.id); l[x.dataset.f] = x.value; tidy(l, x.dataset.f); x.removeAttribute('aria-invalid'); if (fault(l)?.field === x.dataset.f) { bad ??= x; x.setAttribute('aria-invalid', true); by('chg-e').hidden = false; $('span', by('chg-e')).textContent = fault(l).say; } }); if (bad) return bad.focus();
+    const was = [ones, laters], on = $('[name=scope]:checked').value === 'on'; if (on) { laters = [...laters.filter((v) => v.from !== cur), { from: cur, lines: next }].sort((a, b) => a.from.localeCompare(b.from)); ones = Object.fromEntries(Object.entries(ones).filter(([k]) => k !== cur)); } else ones = { ...ones, [cur]: { lines: next } }; ui.close('chg'); redo(); back(); ui.toast(on ? `New amount from ${day(cur)}` : `Changed only for ${day(cur)}`, { action: 'Undo', onAction() { [ones, laters] = was; redo(); } }); };
+
+  $$('[data-start]').forEach((b) => { b.onclick = () => { if (ended) { ended = running = false; end = 'never'; by('end').value = end; ends(); redo(); return; } const bad = base.filter((l) => fault(l)); base.forEach((l) => { l.seen = true; }); draw(); if (!base.length) { by('add').focus(); return ui.toast('Add at least one line first', { kind: 'warn' }); } if (bad.length) { sheet.open(bad[0], `Line ${at(bad[0]) + 1}`); return; } if (how === 'send' && !customer(cust).mail) { by('cust').focus(); return ui.toast('This customer has no email address. Add one, or choose a draft.', { kind: 'warn' }); }
+    running = true; old = false; draw(); by('pause').focus(); ui.toast(`Started. The first one ${how === 'send' ? 'goes out' : 'waits for you'} on ${day([TODAY, plus(dates(1)[0], -lead)].sort().at(-1))}`, { action: 'Undo', onAction() { running = false; draw(); } }); }; });
+  by('pause').onclick = () => { paused = !paused; draw(); ui.toast(paused ? 'Paused. Invoices already sent are not affected.' : 'Going on with the next date', { action: 'Undo', onAction() { paused = !paused; draw(); } }); };
+
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; cust = 'bell'; base = [lineOf('PLAN', 1, { note: '{month} {year}' })]; ones = {}; laters = []; first = '2027-01-01'; every = 1; unit = 'month'; end = 'never'; count = 12; last = '2027-12-31'; lead = 0; how = 'send'; running = paused = ended = false; old = true;
+    if (s === 'changed') { running = true; ones = { '2027-02-01': { skip: true }, '2027-03-01': { lines: [{ ...base[0] }, lineOf('SAFE', 2)] } }; laters = [{ from: '2027-04-01', lines: [{ ...base[0], price: '510.00' }] }]; }
+    if (s === 'last-day') { first = '2027-01-31'; end = 'count'; count = 6; how = 'draft'; lead = 7; } if (s === 'paused') running = paused = true; if (s === 'ended') { running = ended = true; end = 'count'; }
+    $('.ui-listbox', by('custbox')).insertAdjacentHTML('afterbegin', customerOptions(cust)); by('custbox').uiSet(cust); by('every').value = every; by('unit').value = unit; by('firstbox').uiSet(first); by('end').value = end; by('count').value = count; by('lead').value = String(lead); $(`[name=how][value=${how}]`).checked = true; ends(); draw(); });
+}
+</script>
+</body>
+</html>

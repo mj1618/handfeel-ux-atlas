@@ -77,7 +77,7 @@ The years become a row across the full width. The bar stays, and its parts stand
 ## The same job elsewhere
 
 - phone: The same order in one column, with the years as a row across the screen.
-- desktop: Inside the company: the same goals, up to date each week and with an owner for each.
+- desktop: Inside the company: the same goals, up to date each week and with an owner for each. See [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - email: The yearly letter to donors: the aim, one figure, one missed goal, a link to the page.
 - tv: On a wall in reception: the aim and the one bar, changed once a year.
 
@@ -85,3 +85,4 @@ The years become a row across the full width. The bar stays, and its parts stand
 
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
+- [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.

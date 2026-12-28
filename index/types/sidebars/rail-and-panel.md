@@ -7,9 +7,9 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Products with four to seven large areas that each have their own lists and queues.
-- Avoid when: There are fewer than about 20 places: two columns of menu for a small product only cost width.
-- Gains: Room for 40 to 70 places while never showing more than ten; Every area is always one press away and brings you back to where you were; Turns into a bar below on a phone without changing the idea
-- Costs: 300 pixels with the panel open; A place in another area takes two presses, and people must know its area; Two marks for where you are: the area and the place
+- Avoid when: There are fewer than about 20 pages: two columns of menu for a small product only cost width.
+- Gains: Room for 40 to 70 pages while never showing more than ten; Every area is always one press away and brings you back to where you were; Turns into a bar below on a phone without changing the idea
+- Costs: 300 pixels with the panel open; A page in another area takes two presses, and people must know its area; Two marks for where you are: the area and the page
 - Seen in: Slack, Visual Studio Code
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html (add `?state=area-b`, `?state=panel-closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg)
@@ -18,59 +18,59 @@ Rebuild it with the product's own components.
 
 1. Rail, 76 px: the company mark, then one button per area with an icon and its name below in 12 px (Home, Orders, Products, Customers, Marketing, Finance, Reports). Settings at the bottom.
 2. A dot at the icon when something waits anywhere in that area.
-3. Panel, 224 px: the name of the area, a button that closes the panel, then its places in one to three short groups. No icons here: the rail has them.
+3. Panel, 224 px: the name of the area, a button that closes the panel, then its pages in one to three short groups. No icons here: the rail has them.
 4. For work that moves through steps the pages are the steps: New 2, Packed, Shipped, Delivered, All orders.
 
 ## Flow
 
-1. Press an area: the panel shows its places and the page opens the place you last had there. The first time it is the first place.
-2. Press a place: only the page changes.
+1. Press an area: the panel shows its pages and opens the one you last had there. The first time it is the first page.
+2. Press a page: only the page changes.
 3. Press the double arrow: the panel closes and the page takes the room.
-4. With the panel closed, rest on an area for a moment: its list floats over the page. Choose a place and it goes away. The pin in its corner keeps it open again.
+4. With the panel closed, rest on an area for a moment: its list floats over the page. Choose a page and it goes away. The pin in its corner keeps it open again.
 
 ## Behaviour
 
-- The last place of every area is remembered, and whether the panel is open.
+- The last page of every area is remembered, and whether the panel is open.
 - Without a remembered choice the panel starts closed in windows under 1024 px.
 - Closed: the list floats in after 180 ms, changes after 80 ms when it is already there, and goes 250 ms after the pointer left it. Looking at another area does not change the page.
 - A number is shown once: New has it, All orders does not.
 - An order you have just shipped stays in the list of New, with Undo, until you leave the page.
-- An area this person cannot use is not in the rail. An area with a single place opens it and still shows the panel, so the page does not jump.
+- An area this person cannot use is not in the rail. An area with a single page opens it and still shows the panel, so the page does not jump.
 
 ## States
 
 - Area with queues: a number at the step that needs somebody.
-- Another area: other places, other groups, the same frame.
+- Another area: other pages, other groups, the same frame.
 - Panel closed: rail only.
 - Floating list: a shadow on its right side, over the page.
-- Empty queue: "No orders here" on the page; the place stays in the panel, because it is a step.
+- Empty queue: "No orders here" on the page; the page stays in the panel, because it is a step.
 
 ## Keyboard
 
 - Tab: the areas, then the panel, then the page
 - Arrow up and down: within the rail, or within the panel
-- Arrow right on an area: moves into its places. Arrow left: back to the area
-- Enter on an area: opens its last place
+- Arrow right on an area: moves into its pages. Arrow left: back to the area
+- Enter on an area: opens its last page
 - Command or Control and B: closes and opens the panel
 - Escape: puts a floating list away, focus back on its area
 
 ## On a phone
 
-The rail becomes a bar at the bottom with four areas and More. A tab opens the list of its area as a full screen with 48 px rows; a place opens from there with "‹ Orders" on top as the way back. Pressing the tab again shows its list.
+The rail becomes a bar at the bottom with four areas and More. A tab opens the list of its area as a full screen with 48 px rows; a page opens from there with "‹ Orders" on top as the way back. Pressing the tab again shows its list.
 
 ## Accessibility
 
 - Two navs: "Areas", and one named after the area that is open.
-- The area has aria-current="true", the place aria-current="page".
+- The area has aria-current="true", the page aria-current="page".
 - The dot is read as "3 to do" after the name of the area.
 - When a list floats, nothing takes focus until arrow right or Tab goes into it.
-- The areas are buttons here, because a press goes back to the last place in that area. If an area has an address of its own, make it a link.
+- The areas are buttons here, because a press goes back to the last page in that area. If an area has an address of its own, make it a link.
 
 ## Wording
 
 - Areas are one short word, because they stand under an icon at 12 px.
 - The panel does not repeat the area: New, not New orders. The title of the page does: "New orders".
-- A place never has the name of its area: Home holds Today and Inbox, Settings holds General and Your profile.
+- A page never has the name of its area: Home holds Today and Inbox, Settings holds General, Shipping and Your profile.
 
 ## The same job elsewhere
 
@@ -82,7 +82,7 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 ## Also consider
 
 - [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a Back link on top.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
 

@@ -6,9 +6,9 @@ Sections open in place to show the pages inside them, up to three levels deep.
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
-- Best for: Places that really sit inside each other: types in categories, pages in projects, accounts in regions.
+- Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions.
 - Avoid when: There is only one level. Folding headings over three links each only hides them.
-- Gains: Holds hundreds of places and still starts short; Shows where a thing belongs, not only that it exists; Several branches can be open at once, to work in two categories
+- Gains: Holds hundreds of pages and still starts short; Shows where a thing belongs, not only that it exists; Several branches can be open at once, to work in two categories
 - Costs: What is folded is forgotten, unless the branch says that something waits; Long branches push everything below them away; Deep names run out of width after the third level
 - Seen in: Notion, IBM Carbon (two levels at most)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html (add `?state=folded`, `?state=deep`, `?state=unread-inside`, `?state=load-failed`)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Top, fixed: the shop name, a link to Home. It is the quick way back when a long tree has scrolled Home out of view.
-2. Daily places on top, with icons, never folding.
+2. Daily pages on top, with icons, never folding.
 3. Branches: Products, Customers, Marketing, Finance. A row with an arrow at the left, in strong text. The whole row folds and unfolds.
 4. Inside Products: ordinary pages (All products, Stock, Collections), and categories that are both a page and a branch. Their arrow is a button of its own (24 px) in front of the name; the name is a link to the page of the category.
 5. Inside a category: its product types, such as Cookware and Knives.
@@ -37,9 +37,10 @@ Rebuild it with the product's own components.
 
 - What is open is remembered. Opening one branch never closes another.
 - Keep a branch under about ten rows. A longer list belongs on the page of the category, not in the menu.
-- Navigating opens the branches around the new place. Folding them afterwards is respected until you go somewhere else.
+- Navigating opens the branches around the new page. Folding them afterwards is respected until you go somewhere else.
 - Each job is counted once: Products 3 is the three products to order, although Stock and Kitchen both show them.
 - A double-click opens a branch once. The second press does not close it again.
+- A page outside the tree, such as Shipping inside Settings, marks Settings and has a breadcrumb.
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 44 px. Folding keeps the drawer open; choosing a place closes it. For more than two levels think of one level at a time instead.
+The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 44 px. Folding keeps the drawer open; choosing a page closes it. For more than two levels think of one level at a time instead.
 
 ## Accessibility
 
@@ -81,7 +82,7 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 
 ## Also consider
 
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a Back link on top.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a way back on top.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
 
 ## Tested by agents, not by people

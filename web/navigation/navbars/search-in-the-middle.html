@@ -171,7 +171,7 @@
   ];
   const GROUPS = Object.fromEntries(RANGE.flatMap(([, l]) => l).map(([id, name, test]) => [id, { title: name, test }]));
   GROUPS['home-office'] = { title: 'Home office', test: only('standing-desk-140-cm', 'mesh-office-chair', '27-inch-monitor', 'desk-lamp', 'keyboard-and-mouse-set') };
-  const HELP = [['Where is my order?', 'Open Orders and choose the order. You see the day it arrives and a link to the courier.'], ['Can I send something back?', 'Yes, within 30 days. We pick up furniture for free.'], ['How do I pay by invoice?', 'Companies can pay within 30 days. Ask for it once and it applies to every order.']];
+  const HELP = [['Where is my order?', 'Open Orders and choose the order. You see the day it arrives and a link to the courier.', 'delivery tracking late'], ['Can I send something back?', 'Yes, within 30 days. We pick up furniture for free.', 'return returns refund refunds exchange broken damaged faulty'], ['How do I pay by invoice?', 'Companies can pay within 30 days. Ask for it once and it applies to every order.', 'credit terms billing']];
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   const card = (i) => `<li><a href="#item/${i.id}"><span class="tile">${pic(...i.art.split(' '))}</span><b>${i.name}</b><small>${i.note}</small><span class="ui-num">$${i.price}</span></a></li>`;
   const grid = (list) => `<ul class="gear">${list.map(card).join('')}</ul>`;
@@ -202,7 +202,7 @@
     $$('[data-place]').forEach((a) => { const is = a.dataset.place === place; if (is) a.setAttribute('aria-current', a.getAttribute('href') === address ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     $$('[data-address]').forEach((a) => { if (a.getAttribute('href') === address) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => route(!location.hash)); // Back to the address without a page is the first page again
   /* Signed in or not. Both forms of the bar are in the page, and one of them shows. */
   function sign(is, say) {
     signedIn = is; $$('[data-when]').forEach((el) => { el.hidden = (el.dataset.when === 'in') !== is; });
@@ -240,7 +240,7 @@
   // The pages of the site are found too, also by the words people have for them
   const PLACES = [['orders', 'Orders', 'delivery deliveries parcels tracking'], ['invoices', 'Invoices', 'bills billed charged payments paid'], ['details', 'Your details', 'account address phone profile'], ['team', 'Team', 'people users']];
   const text = (i) => `${i.name} ${i.note} ${MORE[i.kind]}`;
-  const find = (w) => ({ products: ITEMS.filter((i) => ui.matches(text(i), w)).sort((a, b) => ui.matches(b.name, w) - ui.matches(a.name, w)), orders: signedIn ? ORDERS.filter((x) => ui.matches(`${x[0]} ${x[1]} orders`, w)) : [], help: HELP.filter((x) => ui.matches(x[0], w)), places: signedIn ? PLACES.filter((x) => ui.matches(`${x[1]} ${x[2]}`, w)) : [] });
+  const find = (w) => ({ products: ITEMS.filter((i) => ui.matches(text(i), w)).sort((a, b) => ui.matches(b.name, w) - ui.matches(a.name, w)), orders: signedIn ? ORDERS.filter((x) => ui.matches(`${x[0]} ${x[1]} orders`, w)) : [], help: HELP.filter((x) => ui.matches(`${x[0]} ${x[1]} ${x[2]}`, w)), places: signedIn ? PLACES.filter((x) => ui.matches(`${x[1]} ${x[2]}`, w)) : [] });
   const count = (f) => f.products.length + f.orders.length + f.help.length + f.places.length;
   let recent = ['desk lamp', 'order 4129'];
   const link = (w) => `#search/${encodeURIComponent(w)}`;
@@ -279,6 +279,8 @@
   function go(href) { hide(); $('#main').focus({ preventScroll: true }); // on to the results, so Tab goes into them
     if (location.hash === href) route(); else location.hash = href; }
   const put = (w) => { q.value = w; form.classList.toggle('has-words', !!w); };
+  // Beside Cancel on a phone the long hint does not fit, so a shorter one takes over while the field is in use
+  const hint = q.placeholder; q.addEventListener('focus', () => { if (small.matches) q.placeholder = 'Products, orders, help'; }); q.addEventListener('blur', () => { q.placeholder = hint; });
   let fresh = false; // a press that brings the field or the list up selects the old words, so typing replaces them
   q.addEventListener('focus', () => { show(); q.select(); fresh = true; }); q.addEventListener('click', () => { if (!isOpen()) { show(); fresh = true; } if (fresh) q.select(); fresh = false; }); q.addEventListener('input', () => { if (!isOpen()) show(); else draw(); });
   q.addEventListener('keydown', (e) => {

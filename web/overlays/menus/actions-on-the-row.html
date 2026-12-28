@@ -16,6 +16,8 @@
   /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
   .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
   @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
   body { background: var(--surface); }
   main { width: min(1040px, 100%); margin: 0 auto; padding: 32px 24px 88px; }
   .note { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--text-muted); }
@@ -141,6 +143,7 @@
     const item = e.target.closest('[data-do]'), b = e.target.closest('.main');
     if (item && item.getAttribute('aria-disabled') !== 'true') return act(item.dataset.do, [get($('#more').dataset.no)]);
     if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (e.detail > 1) return; // the second press of a double press
     const i = get(b.closest('tr').dataset.no), kind = b.dataset.act;
     if (kind !== 'pdf') { resting = i.no; setTimeout(() => { resting = null; render(); }, 2000); }
     act(kind, [i]); render();

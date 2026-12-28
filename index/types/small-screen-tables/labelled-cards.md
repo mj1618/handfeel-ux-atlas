@@ -4,7 +4,7 @@
 Each row becomes a card that lists every field with its label.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short lists where each record is read in full and then acted on: today’s deliveries, approvals, open tickets
 - Avoid when: There are more than about 30 records, or people compare one figure between them
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Search and Filter; under them the count and the current order
 3. Card title: customer in full, never cut; status under it
 4. First group: number, due date, city, contact. Label at the left in grey, value at the right
-5. A hairline, then subtotal, shipping, tax, total in bold, owing, so the money reads as a sum
+5. A hairline, then subtotal, shipping, tax, total, owing, so the money reads as a sum. The total is bold, or the figure the list is sorted by
 6. A button only where something is due: Mark as paid, on sent and overdue invoices
 7. Under the last card: “10 of 60 shown” and Show 10 more
 8. Bar at the bottom with the sum
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The order of the fields never changes between cards, and a field without a value says “Not set” instead of dropping its line
+- The field the list is sorted by is never folded away: in the Fields sheet it stays ticked, is off, and says “Sorted by this”
 - The labels are the column heads of the big table, word for word
 - Ten cards at first, ten more with each press. A new search starts at ten again
 - Remember the choice of fields on the device. The demo starts afresh each time
@@ -43,13 +44,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Filter opens a bottom sheet: tick boxes for status and city, each with its count. The list behind follows at once, and the button in the sheet only closes it: “Show 14 invoices”, or “Nothing matches”. The Filter button then carries the number of filters that are on
 - A value that is not known yet reads “Not set”, never 0.00, is left out of every sum, and sorts last in both directions
 - Sum and count never depend on how many cards are loaded
+- The message with Undo stands above the bottom bar, so it never covers the sum
 
 ## States
 
 - Loading: eight grey rows in the shape of two lines, search and filter stay usable
 - Failed: “The invoices did not load. The connection dropped. Nothing is lost.” and Try again. Never the empty state
 - No invoices at all: a picture and “Invoices you create on any device appear here.”
-- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60
+- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60. A very long search is cut after 40 characters. When only filters are on it says “No invoice matches these filters” and to take one away
 - All fields: about 310 px per card. Four fields: about 225 px
 - Last page: “That is all 60 invoices”, no button
 - Long names and cities wrap; nothing is cut
@@ -90,3 +92,11 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 - [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md): Each row becomes a two-line list item. Press it to see every field.
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md): The table keeps the columns that fit. Press a row to unfold the others.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete: nothing to open and nothing to guess. A lot of scrolling for sixty records.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.4 of 7
+- Easy: Reading one record in full without a press; Marking the right invoice as paid, because the button is on it
+- Hard: Two cards on a screen, so every comparison is from memory; Sixty invoices are six pages of ten cards
+- Verdict: ship

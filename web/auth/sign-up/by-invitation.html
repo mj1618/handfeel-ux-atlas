@@ -24,7 +24,7 @@
   .invite > * { padding: var(--sp-8); min-width: 0; }
   .letter { display: grid; gap: var(--sp-6); align-content: start; }
   .letter h1 { margin-top: 2px; }
-  .side { display: grid; align-content: center; gap: var(--sp-5); border-left: 1px solid var(--line); }
+  .side { display: grid; align-content: start; gap: var(--sp-5); border-left: 1px solid var(--line); }
   .from { display: flex; align-items: center; gap: var(--sp-3); color: var(--text-muted); }
   .note { padding-left: 14px; border-left: 2px solid var(--line-press); text-wrap: pretty; }
   .can { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -70,7 +70,8 @@
         <div class="ui-field"><label class="ui-label" for="mail" id="mail-l">Email</label>
           <div class="fixed" id="mail-fixed"><span id="mail-text">emma.walsh@<wbr>brightside.example</span><button class="ui-btn ui-btn--sm" type="button" id="other">Use another</button></div>
           <input class="ui-input" id="mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="mail-h mail-e" hidden>
-          <p class="ui-help" id="mail-h" hidden>We send a link there, to be sure it is yours. Daniel sees which address you used.</p><p class="ui-error" id="mail-e" hidden></p></div>
+          <p class="ui-help" id="mail-h" hidden>We send a link there, to be sure it is yours. Daniel sees which address you used.</p><p class="ui-error" id="mail-e" hidden></p>
+          <div id="undo-other" hidden><button class="ui-link linkish fine" type="button" id="invited">Use emma.walsh@<wbr>brightside.example instead</button></div></div>
         <div class="ui-field" id="name-f"><label class="ui-label" for="who">Your name</label><input class="ui-input" id="who" autocomplete="name" value="Emma Walsh" aria-describedby="who-h who-e"><p class="ui-help" id="who-h">As Daniel wrote it. Change it if you like.</p><p class="ui-error" id="who-e" hidden></p></div>
         <div class="ui-field"><label class="ui-label" for="pw" id="pw-l">Create a password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pw-h pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="pw-h">At least 10 characters. A few words in a row work well.</p><p class="ui-error" id="pw-e" hidden></p></div>
         <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="join"><span>Join Brightside Studio</span></button>
@@ -115,19 +116,25 @@
   <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Plainbook</div><span class="ui-badge">Bookkeeper</span></header>
   <main class="ui-page ui-page--narrow">
     <div><h1 tabindex="-1" id="in-title">Brightside Studio</h1><p class="lead" id="in-lead"></p></div>
+    <div class="ui-alert ui-alert--info" id="confirm" hidden><i data-ui-icon="mail"></i><div class="ui-alert__body"><p>We sent a link to <b class="ui-strong" id="sent-to" style="overflow-wrap:anywhere"></b>. Open it by Monday 4 January to keep your account.</p></div><button class="ui-btn ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></div>
     <section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Waiting for you</h2></div><div class="jobs" id="jobs"></div></section>
   </main>
 </div>
+
+<div class="ui-popover" id="fixmail" popover aria-label="Change your email"><form class="ui-stack" id="fix" style="width:264px" novalidate><div class="ui-field"><label class="ui-label" for="mail3">Send it to</label><input class="ui-input" id="mail3" type="email" autocapitalize="none" spellcheck="false" aria-describedby="mail3-e"><p class="ui-error" id="mail3-e" hidden></p></div><button class="ui-btn ui-btn--primary">Send the link here</button></form></div>
 
 <script>
   const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
   const INVITED = 'emma.walsh@brightside.example', HERE = 'emma@walsh.example';
   const VIEWS = ['v-valid', 'v-expired', 'v-wrong', 'v-in', 'v-no'];
-  let known = false, other = false;
-  function view(v, focus = true) { const inside = v === 'inside'; id('outside').hidden = inside; id('inside').hidden = !inside; VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
+  const asked = new URLSearchParams(location.search).get('state'), WHOLE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  let known = false, other = false, now = 'v-valid';
+  /* Back in the browser goes back one view, not off the page. Once inside there is nothing to go back to */
+  addEventListener('popstate', (e) => { if (now !== 'inside') view(e.state?.v ?? 'v-valid', true, false); });
+  function view(v, focus = true, push = true) { if (push && v !== now) history[v === 'inside' ? 'replaceState' : 'pushState']({ v }, ''); now = v; const inside = v === 'inside'; id('outside').hidden = inside; id('inside').hidden = !inside; VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
   const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const set = (f, text) => { const i = id(f), e = id(`${f}-e`), h = id(`${f}-h`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; } else i.removeAttribute('aria-invalid'); if (h && f !== 'mail') h.hidden = !!text || known; return !text; };
-  for (const f of ['mail', 'who', 'pw']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && set(f, ''));
+  for (const f of ['mail', 'who', 'pw', 'mail3']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && set(f, ''));
 
   /* The same judgement as on the open sign-up page: what would somebody try first? */
   function easy(pw, mail) {
@@ -147,18 +154,19 @@
   }
   id('mail').addEventListener('input', () => { if (known) hasAccount(false); });
   id('link').addEventListener('click', () => busy(id('link'), 600, () => { const p = id('link-say'); p.textContent = `Sent to ${other ? id('mail').value.trim() : INVITED}. Open it and you are in the team.`; p.hidden = false; $('#link span').textContent = 'Send it again'; }));
-  id('other').addEventListener('click', () => { hasAccount(false); other = true; id('mail-fixed').hidden = true; id('mail').hidden = false; id('mail-h').hidden = false; id('mail').focus(); });
+  id('other').addEventListener('click', () => { hasAccount(false); other = true; id('mail-fixed').hidden = true; id('mail').hidden = false; id('mail-h').hidden = false; id('undo-other').hidden = false; id('mail').focus(); });
+  id('invited').addEventListener('click', () => { other = false; id('mail').value = ''; set('mail', ''); hasAccount(asked === 'has-account'); id('mail-fixed').hidden = false; id('mail').hidden = true; id('undo-other').hidden = true; id('other').focus(); });
   id('accept').addEventListener('submit', (e) => {
     e.preventDefault();
     const mail = id('mail').value.trim(), pw = id('pw').value;
-    const a = !other || set('mail', !mail ? 'Type the address you want to use.' : !/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(mail) ? 'Type a whole address, such as name@company.example' : '');
+    const a = !other || set('mail', !mail ? 'Type the address you want to use.' : !WHOLE.test(mail) ? 'Type a whole address, such as name@company.example' : '');
     const b = known || set('who', id('who').value.trim() ? '' : 'Type the name you go by.');
     const c = set('pw', known ? (pw.length < 8 ? (pw ? 'That is not the password for this account.' : 'Type your password.') : '') : pw.length < 10 ? (pw ? `${10 - pw.length} more ${10 - pw.length === 1 ? 'character' : 'characters'}. Another word would do it.` : 'Choose a password with at least 10 characters.') : easy(pw, other ? mail : INVITED));
     if (!a) return id('mail').focus(); if (other && !known && mail.toLowerCase() === HERE) { hasAccount(true); id('pw').focus(); return hf.announce('This address has an account. Type its password to join.'); } if (!b) return id('who').focus(); if (!c) return id('pw').focus();
     busy(id('join'), 700, () => enter(other ? mail : INVITED));
   });
   id('no').addEventListener('click', () => view('v-no'));
-  id('back').addEventListener('click', () => { id('why-f').hidden = false; id('why-sent').hidden = true; view('v-valid'); });
+  id('back').addEventListener('click', () => { id('why-f').hidden = false; id('why-sent').hidden = true; history.back(); });
   id('why-f').addEventListener('submit', (e) => { e.preventDefault(); if (!id('why').value.trim()) return id('why').focus(); id('why-f').hidden = true; id('why-sent').hidden = false; hf.announce('Sent to Daniel'); });
   id('ask').addEventListener('click', () => busy(id('ask'), 700, () => { id('ask-box').hidden = true; id('asked').hidden = false; id('asked').focus(); }));
   id('exp-in').addEventListener('click', () => enter(HERE, 'Welcome back. You have been a bookkeeper here since 21 December.'));
@@ -167,13 +175,15 @@
   id('which').addEventListener('submit', (e) => { e.preventDefault(); busy(id('which-go'), 600, () => $('[name=acc]:checked').value === 'here' ? enter(HERE) : (view('v-valid'), hf.announce('Signed out. Choose a password for the new account.'))); });
   id('open-team').addEventListener('click', () => enter(HERE, 'You have been a bookkeeper here since 21 December.'));
 
+  id('fix').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail3').value.trim(); if (!set('mail3', !m ? 'Type your email.' : WHOLE.test(m) ? '' : 'Type a whole address, such as name@company.example')) return id('mail3').focus(); id('sent-to').textContent = m; id('in-lead').textContent = `You are in as a bookkeeper, with ${m}.`; ui.close(id('fixmail')); ui.toast(`Link sent to ${m}`); });
+
   const JOBS = [{ name: 'Harbour Print', sub: 'Bill for business cards, due Thursday 31 December', sum: '$420.00' }, { name: 'City Office Supplies', sub: 'Bill for December, due Monday 11 January', sum: '$1,286.40' }, { name: 'Miller Construction', sub: 'Payment with no invoice number', sum: '$7,730.00' }];
   const draw = () => { id('jobs').innerHTML = JOBS.map((j, i) => `<div class="job"><div><b>${j.name}</b><small>${j.sub}</small></div><div class="sum ui-num">${j.sum}</div>${j.mine ? '<span class="ui-status ui-status--done ui-status--good">Checked</span>' : `<button class="ui-btn" data-job="${i}" aria-label="Mark as checked: ${j.name}">Check off</button>`}</div>`).join(''); };
-  id('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; const j = JOBS[+b.dataset.job]; j.mine = true; draw(); ui.toast(`${j.name} checked`, { action: 'Undo', onAction: () => { j.mine = false; draw(); $(`[data-job="${JOBS.indexOf(j)}"]`)?.focus(); } }); });
-  function enter(mail, lead, focus) { id('in-lead').textContent = lead ?? `You are in as a bookkeeper, with ${mail}.${other && !known ? ' We sent a link there. Open it by Monday 4 January.' : ''}`; draw(); view('inside', focus); }
+  id('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; const j = JOBS[+b.dataset.job]; j.mine = true; draw(); ($('[data-job]') ?? id('in-title')).focus(); ui.toast(`${j.name} checked`, { action: 'Undo', onAction: () => { j.mine = false; draw(); $(`[data-job="${JOBS.indexOf(j)}"]`)?.focus(); } }); });
+  function enter(mail, lead, focus) { id('in-lead').textContent = lead ?? `You are in as a bookkeeper, with ${mail}.`; const unproven = other && !known; id('confirm').hidden = !unproven; id('sent-to').textContent = mail; id('mail3').value = mail; draw(); view('inside', focus); }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const s = new URLSearchParams(location.search).get('state');
+    const s = asked; now = { expired: 'v-expired', 'wrong-account': 'v-wrong', 'already-in': 'v-in' }[s] ?? 'v-valid'; history.replaceState({ v: now }, '');
     if (s === 'has-account') hasAccount(true);
     if (s === 'expired') view('v-expired', false); if (s === 'wrong-account') view('v-wrong', false); if (s === 'already-in') view('v-in', false); if (s === 'joined') enter(INVITED, undefined, false);
   });

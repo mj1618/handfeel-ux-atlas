@@ -89,5 +89,6 @@ A bar with "Filters 4" and the order stays on top while scrolling. Filters open 
 ## Also consider
 
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
+- [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.

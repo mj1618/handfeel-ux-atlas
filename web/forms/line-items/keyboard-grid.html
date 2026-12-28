@@ -18,9 +18,10 @@
   .ui-totals dd, .ui-totals dt { min-width: 0; } .ui-totals dd { white-space: nowrap; }
   .bar b { font-variant-numeric: tabular-nums; } .bar__sum { white-space: nowrap; color: var(--text-muted); margin-right: var(--sp-2); } .bar__sum b { color: var(--text); font-weight: var(--fw-strong); }
   .bar p { color: var(--text-muted); } .bar p.is-bad { color: var(--bad); } .bar p button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-  .ui-toasts { bottom: 76px; }
+  .ui-toasts { bottom: 76px; } html { scroll-padding-bottom: 76px; }
+  .ui-page { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: 0; } .ui-page > .bar { margin-top: auto; }
   #picks { width: 380px; max-width: calc(100vw - 16px); }
-  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { margin-top: 2px; }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .ui-dialog .err { color: var(--bad); } .err .ui-icon { margin-top: 2px; }
   @media (max-width: 800px) { .foot { grid-template-columns: minmax(0, 1fr); } .foot .ui-totals { grid-column: 1; } }
   @media (max-width: 800px) { .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
   @media (max-width: 480px) { #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
@@ -45,7 +46,7 @@
   .is-blank select { color: var(--text-muted); }
   @media (min-width: 801px) { .foot { grid-template-columns: minmax(0, 1fr) 394px; } .foot .ui-totals { margin-right: 54px; } }
   .foot > div { display: grid; gap: var(--sp-3); justify-items: start; }
-  .rows { border: 1px solid var(--line); border-radius: var(--r-lg); } .rows .ui-list__row { min-height: 64px; } .rows small.is-bad { color: var(--bad); }
+  .rows { border: 1px solid var(--line); border-radius: var(--r-lg); } .rows .ui-list__row { min-height: 64px; } .rows small.is-bad { color: var(--bad); white-space: normal; }
   @media (max-width: 800px) { .keys { display: none; } }
 </style>
 </head>
@@ -55,7 +56,7 @@
   <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 class="ui-title">Quote Q-1187</h1><span class="ui-muted ui-small">Prices before GST</span></div></header>
   <div class="ui-cells grid" id="grid" role="table" aria-label="Lines on this quote" style="position:relative"></div>
   <ul class="ui-list rows" id="rows" hidden></ul>
-  <div class="foot"><div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><p class="keys"><span><kbd class="ui-kbd">Tab</kbd> next cell</span><span><kbd class="ui-kbd">Enter</kbd> next line</span><span><kbd class="ui-kbd">↑</kbd> <kbd class="ui-kbd">↓</kbd> same column</span><span><kbd class="ui-kbd" data-ui-kbd="alt"></kbd> <kbd class="ui-kbd">↑</kbd> <kbd class="ui-kbd">↓</kbd> move the line</span></p></div><dl class="ui-totals" id="totals"></dl></div>
+  <div class="foot"><div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><p class="keys"><span><kbd class="ui-kbd">Tab</kbd> next cell</span><span><kbd class="ui-kbd">Enter</kbd> next line</span><span><kbd class="ui-kbd">↑</kbd> <kbd class="ui-kbd">↓</kbd> same column</span><span><kbd class="ui-kbd" data-ui-kbd="alt"></kbd> <kbd class="ui-kbd">↑</kbd> <kbd class="ui-kbd">↓</kbd> move the line</span><span>Rows from a spreadsheet can be pasted in</span></p></div><dl class="ui-totals" id="totals"></dl></div>
   <div class="ui-savebar bar"><p id="bar-say" role="status">Not saved yet</p><span class="bar__sum" id="bar-sum" hidden>Total <b id="bar-total"></b></span><button class="ui-btn ui-btn--primary" type="button" id="save"><span>Save quote</span></button></div>
 </main>
 <div class="ui-menu ui-menu--sheet" id="row" popover aria-label="Line"><button class="ui-menu__item" data-do="above"><i data-ui-icon="plus"></i><span>Add a line above</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="remove"><i data-ui-icon="trash"></i><span>Remove line</span></button></div>
@@ -152,7 +153,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* ---- save bar: shows the total once the sums are out of sight ---- */
   function saveBar({ lines, show, count = (s) => plural(s.n, 'line') }) {
     const say = by('bar-say'), btn = by('save');
-    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting; }, { rootMargin: '0px 0px -60px' }).observe(by('totals'));
+    new IntersectionObserver(([e]) => { by('bar-sum').hidden = e.isIntersecting && e.boundingClientRect.bottom <= e.rootBounds.bottom + 1; }, { rootMargin: '0px 0px -60px', threshold: [0, .25, .5, .75, .9, 1] }).observe(by('totals'));
     const bad = () => lines().filter((l) => fault(l));
     const dirty = () => { const b = bad().filter((l) => l.seen); say.className = b.length ? 'is-bad' : ''; const t = b.length ? `${plural(b.length, 'line')} to fix` : 'Not saved yet'; if (say.textContent !== t) say.innerHTML = b.length ? `<button type="button">${t}</button>` : t; };
     say.onclick = (e) => { if (e.target.closest('button')) show(bad()[0]); };
@@ -203,6 +204,8 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   /* A name that was typed and not chosen: the price list if it is the same word, otherwise a one-off item. */
   const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== item(l.code)?.name) l.code = l.unit = ''; } };
   const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? fixed(n) : String(n); };
+  /* A number box is there to be replaced: one press marks all of it, a second press places the cursor. */
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input.ui-input--num')) e.target.select(); });
   const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
   /* ---- phone: one line at a time in a sheet. Every change counts at once; Done checks the line. ---- */
@@ -247,7 +250,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
       <div role="cell">${box(l, i, 'qty', 'Quantity')}</div><div role="cell">${box(l, i, 'price', 'Price')}</div><div role="cell">${box(l, i, 'disc', 'Discount in percent')}</div>
       <div role="cell"><select class="ui-cell" data-f="tax" aria-label="GST, line ${i + 1}"><option value="gst"${l.tax === 'gst' ? ' selected' : ''}>10%</option><option value="none"${l.tax === 'none' ? ' selected' : ''}>None</option></select></div>
       <div role="cell" class="sum ui-num"></div><div role="cell"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon more" type="button" data-ui-menu="row" data-ui-align="end" aria-label="More for line ${i + 1}"><i data-ui-icon="more"></i></button></div></div></div>`;
-  const rowBad = (l) => (l.seen ? fault(l) : null);
+  const rowBad = (l) => { const f = l.seen ? fault(l) : null; return f?.field === 'price' && l.price === '' && l.odd === l.name ? { ...f, say: `Nothing has the code ${l.odd}. Pick the item, or add a price.` } : f; };
   function mend(l) { // amount, error and unit of one line, without touching what is being typed
     const r = $(`[data-id="${l.id}"]`, grid); if (!r) return; const f = rowBad(l), a = amount(l);
     $('.sum', r).textContent = a === null ? (blank(l) ? '' : '–') : cash(a); $('.item small', r).textContent = l.unit === 'each' ? '' : l.unit;
@@ -292,13 +295,16 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     else if (e.key === 'ArrowRight' && c < 4 && text && t.selectionEnd === t.value.length && !e.shiftKey) { e.preventDefault(); go(l, COLS[c + 1]); }
     else if (e.key === 'Escape' && text && t.value !== was) { t.value = was; if (f === 'name') typedName(l, was); else l[f] = was; t.select(); touched(l); }
   });
-  /* rows copied from a spreadsheet: item or code, quantity, price, discount */
-  grid.addEventListener('paste', (e) => {
-    const text = e.clipboardData.getData('text'); if (!/[\n\t]/.test(text.trim()) || e.target.dataset.f !== 'name') return; e.preventDefault();
-    const l = ln(e.target), before = [...lines], add = text.trim().split(/\r?\n/).filter((r) => r.trim()).map((r) => { const [name, qty = '', price = '', disc = ''] = r.split('\t').map((s) => s.trim()), x = same(name), n = fresh({ name, qty, price, disc }); if (x) { take(n, x); n.qty = qty; if (price) n.price = price; } tidy(n, 'price'); n.seen = true; return n; });
-    lines.splice(at(l), blank(l) ? 1 : 0, ...add); document.activeElement.blur(); draw(); go(lines[at(add.at(-1)) + 1] ?? lines.at(-1), 'name');
+  /* rows copied from a spreadsheet: item or code, quantity, price, discount. A row of column titles is left out. */
+  const isRows = (t) => /[\n\t]/.test(t.trim());
+  function pasteRows(l, text) {
+    const before = [...lines], cells = text.trim().split(/\r?\n/).filter((r) => r.trim()).map((r) => r.split('\t').map((s) => s.trim()));
+    if (cells.length > 1 && !same(cells[0][0]) && cells[0][1] && !/\d/.test(cells[0].join(''))) cells.shift();
+    const add = cells.map(([name, qty = '', price = '', disc = '']) => { const x = same(name), n = fresh({ name, qty, price, disc }); if (x) { take(n, x); n.qty = qty; if (price) n.price = price; } else if (/\d/.test(name) && !/\s/.test(name)) n.odd = name; tidy(n, 'price'); n.seen = true; return n; });
+    lines.splice(at(l), blank(l) ? 1 : 0, ...add); document.activeElement.blur(); draw(); if (!small.matches) go(lines[at(add.at(-1)) + 1] ?? lines.at(-1), 'name');
     ui.toast(`${plural(add.length, 'line')} pasted`, { action: 'Undo', onAction() { lines = before; draw(); } });
-  });
+  }
+  grid.addEventListener('paste', (e) => { const text = e.clipboardData.getData('text'); if (e.target.dataset.f !== 'name' || !isRows(text)) return; e.preventDefault(); pasteRows(ln(e.target), text); });
   function remove(l) { const i = at(l), name = l.name || `Line ${i + 1}`; lines.splice(i, 1); draw(); if (!small.matches) go(lines[Math.min(i, lines.length - 1)], 'name'); picks.close();
     ui.toast(`${name} removed`, { action: 'Undo', onAction() { lines.splice(i, 0, l); draw(); if (!small.matches) go(l, 'name'); } }); }
   document.addEventListener('click', (e) => { const b = e.target.closest('.more'); if (b) cur = ln(b); }, true);
@@ -325,6 +331,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   rows.onclick = (e) => { const l = e.target.closest('button') && ln(e.target); if (l) sheet.open(l, `Line ${at(l) + 1} of ${lines.length}`); };
   const sheet = lineSheet({ changed() { drawRows(); sum(); }, remove, move(l, d) { const i = at(l), to = i + d; if (!lines[to]) return ''; lines.splice(to, 0, ...lines.splice(i, 1)); drawRows(); bar.dirty(); ui.say(`Now line ${to + 1}`); return `Line ${to + 1} of ${lines.length}`; }, closed(l) { if (blank(l)) lines = lines.filter((x) => x !== l); drawRows(); sum(); },
     next(l) { let i = at(l) + 1; if (blank(l)) return null; if (!lines[i]) lines.push(fresh()); drawRows(); return [lines[i], `Line ${i + 1}`]; } });
+  by('s-name').addEventListener('paste', (e) => { const text = e.clipboardData.getData('text'); if (!isRows(text)) return; e.preventDefault(); picks.close(); by('sheet').close(); if (!lines.length || !blank(lines.at(-1))) lines.push(fresh()); pasteRows(lines.at(-1), text); });
   small.addEventListener('change', draw);
 
   document.addEventListener('ui:state', ({ detail }) => {

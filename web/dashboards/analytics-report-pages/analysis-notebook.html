@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics: notebook</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 1200px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .rail .ui-nav { display: grid; gap: 2px; } .rail .ui-avatar--mark { margin: 2px auto 14px; }
+  .scope { margin: 0; color: var(--text-muted); flex-basis: 100%; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 8px; } .ctl .ui-select { width: auto; }
+  .chart { position: relative; margin: 0; min-width: 0; border-radius: 4px; } .chart:focus-visible { outline-offset: 4px; }
+  .chart svg { display: block; width: 100%; overflow: visible; } .chart .then { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; stroke-linejoin: round; } .chart .goal { stroke: var(--text); stroke-width: 1; stroke-dasharray: 6 4; }
+  .chart .mark { stroke: var(--text-muted); stroke-width: 1; } .chart .cross { stroke: var(--line-field); stroke-width: 1; }
+  .chart .ui-chart__tip { z-index: 3; white-space: nowrap; } .chart .ui-chart__tip .was::before { background: none; border-top: 2px dashed var(--text-muted); height: 0; border-radius: 0; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 14px; border-top: 2px solid var(--_s, var(--c1)); } .key .was i { border-top-style: dashed; border-color: var(--text-muted); }
+  .chg { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .chg.is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-basis: 100%; } .ctl { width: 100%; } .ctl > .ui-select { flex: 1 1 0; min-width: 0; } }
+  .ui-page { max-width: 1080px; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .top .ctl { margin-left: auto; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 720px) 180px; gap: 72px; justify-content: space-between; align-items: start; } .contents { position: sticky; top: 24px; padding-top: 8px; } .contents h2 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .contents ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; } .contents a { display: block; padding: 4px 0; color: inherit; text-decoration: none; font-size: var(--fs-13); line-height: 20px; } .contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .by { margin: 4px 0 20px; color: var(--text-muted); font-size: var(--fs-13); }
+  .block { position: relative; margin: 0 0 16px; border-radius: 4px; } .block--h { margin-top: 32px; } .block h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; scroll-margin-top: 72px; } .block p { margin: 0; font-size: var(--fs-16); line-height: 26px; text-wrap: pretty; } .block--text + .block--text { margin-top: -4px; }
+  .live { text-decoration: underline dotted; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fig { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 14px 16px; } .fig header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 10px; } .fig h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .fig .ui-btn { margin-left: auto; align-self: center; } .fig .ui-table td:first-child, .fig .ui-table th:first-child { padding-left: 0; } .fig .ui-table td:last-child, .fig .ui-table th:last-child { padding-right: 0; } .fig .ui-table tr:last-child td { border-bottom: 0; }
+  .todo { display: grid; gap: 4px; } .todo .ui-choice__text small { font-size: var(--fs-13); color: var(--text-muted); } .setup { display: none; flex-wrap: wrap; gap: 8px; margin: -14px -16px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--wash-1); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; } .setup .ui-select { width: auto; }
+  .tool, .plus { display: none; } .editing .setup { display: flex; } .editing .tool { display: block; position: absolute; right: calc(100% + 6px); top: -2px; }  .editing .plus { display: flex; align-items: center; justify-content: center; height: 24px; margin: -12px 0 -4px; position: relative; } .editing .plus::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line); opacity: 0; } .plus .ui-btn { background: var(--surface); position: relative; color: var(--text-muted); } .plus:hover::before { opacity: 1; }
+  .editing [contenteditable="true"] { outline: 1px solid var(--line); outline-offset: 6px; border-radius: 2px; } .editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); } [contenteditable="true"]:empty::before { content: attr(data-empty); color: var(--text-muted); }
+  .ui-crumbs a { display: inline-block; padding: 4px 0; } .stick { position: sticky; top: 8px; z-index: 5; } .stick:empty { display: none; }
+  @media (max-width: 1100px) { .sheet { grid-template-columns: minmax(0, 720px); justify-content: start; } .contents { display: none; } .editing .doc { padding-left: 40px; } }
+  @media (max-width: 860px) { .stick { top: 64px; } }
+  @media (max-width: 640px) { .top > .ctl { display: contents; } .top nav { flex: 1; min-width: 0; } .top #controls { order: 2; margin: 0; } .stick .ui-alert { flex-wrap: wrap; } .stick .ui-alert__body { flex: 1 1 200px; } .stick .ui-btn { margin-left: 32px; } .stick { position: static; } .fig .ui-btn[data-how] { margin-left: -10px; flex-basis: auto; } .editing .doc { padding-left: 0; } .editing .tool { right: 0; top: -4px; z-index: 1; }   .editing :is(.block--text, .block--h) { padding-right: 48px; } .editing .plus { height: 44px; margin: -6px 0 6px; } .fig { padding: 12px; } .fig .tool-room { padding-right: 40px; } .setup { margin: -12px -12px 12px; padding: 8px 52px 8px 12px; } .setup .ui-select { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<div class="ui-app ui-app--rail">
+  <aside class="ui-sidebar rail"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span><nav aria-label="Main"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home" data-away="Home" data-ui-tip="Home"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#orders" data-away="Orders" data-ui-tip="Orders"><i data-ui-icon="receipt"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#products" data-away="Products" data-ui-tip="Products"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers" data-away="Customers" data-ui-tip="Customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#marketing" data-away="Marketing" data-ui-tip="Marketing"><i data-ui-icon="send"></i><span>Marketing</span></a></li><li><a class="ui-nav__item" href="#analytics" aria-current="page" data-ui-tip="Analytics"><i data-ui-icon="chart"></i><span>Analytics</span></a></li></ul></nav>
+    <div class="ui-sidebar__end"><a class="ui-nav__item" href="#settings" data-away="Settings" data-ui-tip="Settings"><i data-ui-icon="gear"></i><span>Settings</span></a></div></aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Larkfield Home</span></div>
+    <div class="ui-page" id="page">
+      <div class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#notebooks" data-away="Notebooks">Notebooks</a></li><li aria-current="page" id="crumb"></li></ol></nav><div class="ctl"><span class="ctl" id="controls"></span><button class="ui-btn" id="edit"></button></div></div>
+      <div class="stick" id="stick"></div>
+      <div class="sheet"><article class="doc" id="doc"></article><nav class="contents" id="contents" aria-label="In this notebook"></nav></div>
+    </div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Larkfield Home</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#home" data-away="Home"><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#orders" data-away="Orders"><i data-ui-icon="receipt"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#products" data-away="Products"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers" data-away="Customers"><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#marketing" data-away="Marketing"><i data-ui-icon="send"></i><span>Marketing</span></a></li><li><a class="ui-nav__item" href="#analytics" aria-current="page"><i data-ui-icon="chart"></i><span>Analytics</span></a></li></ul></nav></div></dialog>
+<div class="ui-popover" id="how" popover style="max-width:320px"></div>
+<div class="ui-menu" id="add" popover><button class="ui-menu__item" data-add="text"><i data-ui-icon="edit"></i><span>Text</span></button><button class="ui-menu__item" data-add="h"><i data-ui-icon="heading"></i><span>Heading</span></button><button class="ui-menu__item" data-add="chart"><i data-ui-icon="trend-up"></i><span>Chart</span></button><button class="ui-menu__item" data-add="table"><i data-ui-icon="table"></i><span>Table</span></button></div>
+<div class="ui-menu" id="act" popover><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="delete"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+/* ---- The shop's figures. The same made-up visits on every option of this page, so only the layout differs. ---- */
+const TODAY = '2026-12-28', NOW = 14 * 60 + 40, EVENT = { day: '2026-12-14', name: 'New checkout' };
+const DIMS = {
+  device: { name: 'Device', all: 'All devices', many: 'devices', parts: ['Phone', 'Computer', 'Tablet'] },
+  source: { name: 'Source', all: 'All sources', many: 'sources', parts: ['Search engines', 'Direct', 'Social posts', 'Search ads', 'Newsletter', 'Social ads', 'Partner sites', 'Price comparison'] },
+  page: { name: 'First page', all: 'All first pages', many: 'pages', parts: ['Home page', 'Linen quilt covers', 'Christmas gifts', 'Table lamps', 'Stoneware dinner sets', 'Sale', 'Wool rugs', 'Storage baskets', 'Bath towels', 'Gift cards'] },
+  place: { name: 'State', all: 'All states', many: 'states', parts: ['New South Wales', 'Victoria', 'Queensland', 'Western Australia', 'South Australia', 'Australian Capital Territory', 'Tasmania', 'Northern Territory'] }
+};
+const KEYS = Object.keys(DIMS), SIZE = KEYS.map((k) => DIMS[k].parts.length), CELLS = SIZE.reduce((a, b) => a * b);
+const whole = (n) => Math.round(n).toLocaleString('en-AU');
+const METRICS = {
+  sales: { name: 'Sales', of: (t) => t.s, fmt: (n) => (n < 0 ? '−$' : '$') + whole(Math.abs(n)), axis: (n) => n >= 1000 ? '$' + +(n / 1000).toFixed(1) + 'k' : '$' + whole(n), line: 'What customers paid, before delivery and GST.', how: ['Paid orders only. Cancelled orders are left out.', 'Discounts are taken off. Delivery and GST are not in it.', 'A refund comes off on the day it is made.'] },
+  orders: { name: 'Orders', of: (t) => t.o, fmt: whole, axis: whole, line: 'Orders that were paid.', how: ['An order counts on the day it is paid.', 'Cancelled orders are left out.', 'One basket is one order, whatever is in it.'] },
+  visits: { name: 'Visits', of: (t) => t.v, fmt: whole, axis: (n) => n >= 1000 ? +(n / 1000).toFixed(1) + 'k' : whole(n), line: 'Times somebody came to the shop.', how: ['A visit ends after 30 minutes without a press.', 'The same person can visit more than once.', 'Visits by our own team and by robots are left out.'] },
+  rate: { name: 'Conversion rate', of: (t) => t.v ? t.o / t.v * 100 : null, fmt: (n) => n.toFixed(1) + '%', axis: (n) => +n.toFixed(1) + '%', ratio: 'v', line: 'Orders out of every 100 visits.', how: ['Paid orders divided by visits.', '2.5% means that 25 of 1,000 visits ended with an order.', 'Under 100 visits no rate is shown, because one order would change it too much.'] },
+  basket: { name: 'Average order', of: (t) => t.o ? t.s / t.o : null, fmt: (n) => '$' + n.toFixed(2), axis: (n) => '$' + whole(n), ratio: 'o', line: 'Sales divided by orders.', how: ['Sales divided by the number of paid orders.', 'Delivery and GST are not in it.'] }
+};
+const iso = (d) => ui.date.iso(d), day = (s) => ui.date.fromIso(s), plus = (s, n) => iso(ui.date.addDays(day(s), n)), gap = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const short = (s) => { const d = day(s); return d.getDate() + ' ' + M3[d.getMonth()]; }, long = (s) => D3[day(s).getDay()] + ' ' + short(s);
+const span = (a, b) => a === b ? long(a) : day(a).getMonth() === day(b).getMonth() ? `${day(a).getDate()} to ${short(b)}` : `${short(a)} to ${short(b)}`;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+
+const dayStore = {}, cubeStore = {};
+function visitsOf(date) { // every visit of one day, always the same for the same day
+  if (dayStore[date]) return dayStore[date];
+  let a = gap('2020-01-01', date) * 2654435761 >>> 0;
+  const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  for (let i = 0; i < 4; i++) rnd();
+  const d = day(date), wd = d.getDay(), since = gap(EVENT.day, date), mmdd = date.slice(5), year = gap(date, TODAY) > 300 ? .88 : 1;
+  const xmas = mmdd >= '12-01' && mmdd <= '12-20' ? 1.1 : mmdd === '12-25' ? .5 : mmdd === '12-24' ? .8 : mmdd > '12-25' ? 1.04 : 1;
+  const n = Math.round(4100 * year * xmas * [1.02, 1.06, 1, .97, 1.02, .93, .9][wd] * (.97 + rnd() * .06));
+  const w = [[31, 18, 16, 12, wd === 4 ? 17 : 7, 9, 4, 3], [30, 13, mmdd >= '12-01' && mmdd < '12-24' ? 13 : mmdd > '11-14' && mmdd < '12-01' ? 5 : .4, 9, 8, mmdd > '12-25' ? 16 : 6, 6, 7, 5, 3], [32, 26, 19, 9, 7, 3, 3, 1]].map((l) => { let t = 0; const s = l.reduce((x, y) => x + y); return l.map((x) => (t += x) / s); });
+  const pick = (l, r) => { let i = 0; while (r > l[i]) i++; return i; };
+  const phone = [.58, .6, .84, .62, .56, .85, .55, .66], conv = [.024 * (since >= 0 ? .55 : 1), .0365, .029], bySource = [1, 1.2, .55, 1.05, 1.75, .55, .95, 1.05], byPage = [1, 1.05, 1.1, .95, .9, 1.25, .6, 1.05, 1.1, 1.3], jit = [0, 1, 2].map(() => .95 + rnd() * .1), left = [rnd(), rnd(), rnd()];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const s = pick(w[0], rnd()), r = rnd(), dv = r < phone[s] ? 0 : r < phone[s] + (1 - phone[s]) * .85 ? 1 : 2, p = pick(w[1], rnd()), l = pick(w[2], rnd());
+    const h = rnd(), m = h < .06 ? rnd() * 420 : 420 + (rnd() + rnd()) * 510;
+    left[dv] += conv[dv] * jit[dv] * bySource[s] * byPage[p] * .97;
+    let c = 0; if (left[dv] >= 1) { left[dv]--; c = Math.round((45 + (rnd() + rnd()) * 83) * [.95, 1.1, 1.02][dv]) * 100 - 5; }
+    out.push([m, dv, s, p, l, c]);
+  }
+  return dayStore[date] = out.sort((x, y) => x[0] - y[0]);
+}
+function cube(date, from = 0, to = 1440) {
+  const key = date + from + '-' + to; if (cubeStore[key]) return cubeStore[key];
+  const c = { v: new Uint16Array(CELLS), o: new Uint16Array(CELLS), s: new Float64Array(CELLS) };
+  for (const [m, a, b, p, l, x] of visitsOf(date)) if (m >= from && m < to) { const i = ((a * SIZE[1] + b) * SIZE[2] + p) * SIZE[3] + l; c.v[i]++; if (x) { c.o[i]++; c.s[i] += x / 100; } }
+  return cubeStore[key] = c;
+}
+/* Add up days (or parts of days). only = { device: 0 }. by = 'source' gives a list, one entry per part. */
+function count(pieces, only = {}, by) {
+  const out = (by ? DIMS[by].parts : [0]).map(() => ({ v: 0, o: 0, s: 0 })), r = KEYS.map((k, i) => only[k] == null ? [0, SIZE[i]] : [only[k], only[k] + 1]), at = KEYS.indexOf(by), x = [0, 0, 0, 0];
+  for (const p of pieces) { const c = cube(...p);
+    for (x[0] = r[0][0]; x[0] < r[0][1]; x[0]++) for (x[1] = r[1][0]; x[1] < r[1][1]; x[1]++) for (x[2] = r[2][0]; x[2] < r[2][1]; x[2]++) { const base = ((x[0] * SIZE[1] + x[1]) * SIZE[2] + x[2]) * SIZE[3];
+      for (x[3] = r[3][0]; x[3] < r[3][1]; x[3]++) { const i = base + x[3]; if (!c.v[i]) continue; const t = out[by ? x[at] : 0]; t.v += c.v[i]; t.o += c.o[i]; t.s += c.s[i]; } } }
+  return by ? out : out[0];
+}
+/* The period and what it is compared with, cut into the points of a chart. */
+function range(S) {
+  const live = S.period === 'today', n = live ? 1 : +S.period, first = live ? TODAY : plus(TODAY, -n), back = S.vs === 'year' ? 364 : live ? 7 : n, grain = live ? 'hour' : S.grain || (n > 40 ? 'week' : 'day');
+  const cut = (start) => live ? Array.from({ length: 15 }, (_, h) => ({ label: clock(h * 60).replace(':00', ''), full: h === 14 ? '2 pm to 2:40 pm' : `${clock(h * 60)} to ${clock(h * 60 + 60)}`, pieces: [[start, h * 60, Math.min(NOW, h * 60 + 60)]] }))
+    : Array.from({ length: Math.ceil(n / (grain === 'week' ? 7 : 1)) }, (_, i) => { const k = grain === 'week' ? 7 : 1, a = plus(start, i * k), days = Array.from({ length: k }, (_, j) => plus(a, j)); return { label: k > 1 || n > 7 ? short(a) : long(a), full: k > 1 ? 'Week of ' + span(a, days[6]) : long(a), event: days.includes(EVENT.day), pieces: days.map((d) => [d]) }; });
+  const now = cut(first), then = S.vs === 'none' ? null : cut(plus(first, -back)), all = (l) => l.flatMap((p) => p.pieces);
+  return { now, then, days: n, grain, all: all(now), allThen: then && all(then), text: live ? 'Today until 2:40 pm' : span(first, plus(TODAY, -1)), thenText: S.vs === 'none' ? '' : live ? (S.vs === 'year' ? 'the same Monday last year' : 'last Monday') + ' until 2:40 pm' : span(plus(first, -back), plus(TODAY, -1 - back)) + (S.vs === 'year' ? ' last year' : '') };
+}
+const scopeText = (R) => `${R.text}${R.then ? ', compared with ' + R.thenText : ''}.${R.grain === 'hour' ? ' The day is not over.' : ''}`;
+const enough = (m, t) => m === 'rate' ? t.v >= 100 : m === 'basket' ? t.o > 0 : true;
+const show = (m, t) => enough(m, t) ? METRICS[m].fmt(METRICS[m].of(t)) : 'Too few';
+function change(m, now, then) { // colour only for a fall of a tenth or more, on at least 300 visits
+  if (!then) return { text: '', cls: '' };
+  if (!enough(m, now) || !enough(m, then) || !then.v) return { text: '–', cls: '', pc: null };
+  const a = METRICS[m].of(now), b = METRICS[m].of(then), pc = b ? (a - b) / b * 100 : null;
+  if (pc == null) return { text: 'new', cls: '', pc };
+  const r = Math.abs(pc) >= 9.95 ? Math.round(Math.abs(pc)) : Math.abs(pc).toFixed(1);
+  return { pc, text: +r === 0 ? 'same' : `${r}% ${pc > 0 ? 'up' : 'down'}`, cls: pc <= -9.95 && then.v >= 300 ? 'is-bad' : '' };
+}
+
+/* ---- Period and comparison: two selects, the same everywhere ---- */
+const periods = { today: 'Today', 7: 'Last 7 days', 28: 'Last 28 days', 84: 'Last 12 weeks' }, against = { before: 'The period before', year: 'The same days last year', none: 'No comparison' };
+const opts = (o, v) => Object.entries(o).sort((a, b) => 0).map(([k, t]) => `<option value="${k}"${k === String(v) ? ' selected' : ''}>${t}</option>`).join('');
+const PERIOD_ORDER = ['today', '7', '28', '84'];
+function controls(S, change, { today = true, none = true } = {}) {
+  const el = document.getElementById('controls');
+  el.innerHTML = `<span class="ui-select"><select aria-label="Period" data-c="period">${PERIOD_ORDER.filter((k) => today || k !== 'today').map((k) => `<option value="${k}"${k === String(S.period) ? ' selected' : ''}>${periods[k]}</option>`).join('')}</select></span><span class="ui-select"><select aria-label="Compare with" data-c="vs">${opts(none ? against : { before: against.before, year: against.year }, S.vs)}</select></span>`;
+  el.onchange = (e) => { S[e.target.dataset.c] = e.target.value; change(); ui.say(scopeText(range(S))); };
+}
+/* The choices live in the address, so a reload or a copied link shows the same page. */
+const keep = (S) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(S)) if (k === 'only') for (const [d, i] of Object.entries(v)) p.set('only-' + d, i); else if (v != null && typeof v !== 'object') p.set(k, v); try { history.replaceState(null, '', location.pathname + location.search + '#' + p); } catch { } };
+const recall = (S) => { for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k.startsWith('only-')) S.only[k.slice(5)] = +v; else if (k in S) S[k] = v; return S; };
+const howButton = (m) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="how" data-how="${m}">How it is counted</button>`;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-how]'); if (b) { const m = METRICS[b.dataset.how]; document.getElementById('how').innerHTML = `<p style="margin:0 0 6px"><b>${m.name}</b></p><ul style="margin:0;padding-left:18px;display:grid;gap:4px">${m.how.map((t) => `<li>${t}</li>`).join('')}</ul>`; }
+  const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(a.dataset.away + ' is another page. This demo is about Analytics.'); } }, true);
+
+/* ---- One line chart for all: hover or arrow keys for the values, marks for what happened ---- */
+function lineChart(el, o) {
+  el.classList.add('chart'); el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', o.points.length);
+  el.setAttribute('aria-label', o.name + ', arrow keys move through it');
+  const n = o.points.length, fmt = o.fmt, all = o.lines.flatMap((l) => l.values).concat(o.then ? o.then.values : [], o.goal || []).filter((v) => v != null), top = Math.max(...all, 0) || 1;
+  const raw = top * 1.06 / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw), max = Math.ceil(top * 1.02 / step) * step;
+  let on = null, W, geo;
+  const draw = () => {
+    W = el.clientWidth; if (!W) return; const H = o.height || 240, L = 46, Rr = o.ends && W > 620 ? 132 : 10, T = o.points.some((p) => p.event) ? 24 : 10, B = 26, x = (i) => L + (n > 1 ? i / (n - 1) : .5) * (W - L - Rr - 8) + 4, y = (v) => H - B - v / max * (H - B - T);
+    geo = { x, y, L, Rr, H, T, B };
+    let g = ''; for (let v = 0; v <= max + 1e-9; v += step) g += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${o.axis(v)}</text>`;
+    const room = Math.floor((W - L - Rr) / (n > 7 && n < 16 ? 52 : 74)), every = n === 28 ? (W < 480 ? 14 : 7) : Math.max(1, Math.ceil(n / room)); o.points.forEach((p, i) => { if (i % every === 0) g += `<text class="ui-chart__tick" x="${i ? x(i) : x(i) - 4}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${p.label}</text>`; });
+    const path = (v) => { let d = '', pen = 0; v.forEach((a, i) => { if (a == null) { pen = 0; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(a).toFixed(1); pen = 1; }); return d; };
+    if (o.goal) g += `<line class="goal" x1="${L}" x2="${W - Rr}" y1="${y(o.goal)}" y2="${y(o.goal)}"/><text class="ui-chart__label" x="${L + 6}" y="${y(o.goal) + (o.lines[0].values[0] >= o.goal ? 16 : -6)}">Target ${fmt(o.goal)}</text>`;
+    o.points.forEach((p, i) => { if (p.event) { const right = x(i) < W - 130; g += `<line class="mark" x1="${x(i)}" x2="${x(i)}" y1="${T - 12}" y2="${H - B}"/><text class="ui-chart__label" x="${x(i) + (right ? 6 : -6)}" y="${T - 8}" text-anchor="${right ? 'start' : 'end'}">${EVENT.name}, ${short(EVENT.day)}</text>`; } });
+    if (o.then) g += `<path class="then" d="${path(o.then.values)}"/>`;
+    o.lines.forEach((l) => g += `<path class="ui-chart__line ui-s${l.colour}" d="${path(l.values)}"/>`);
+    if (Rr > 100) { const at = o.lines.map((l) => ({ l, y: y([...l.values].reverse().find((v) => v != null) || 0) + 4 })).sort((a, b) => a.y - b.y); at.forEach((a, i) => { if (i && a.y - at[i - 1].y < 16) a.y = at[i - 1].y + 16; }); const over = at.length ? at.at(-1).y - (H - B + 4) : 0; if (over > 0) at.forEach((a) => a.y -= over); at.forEach((a) => g += `<text class="ui-chart__label" x="${W - Rr + 8}" y="${a.y}">${ui.escape(a.l.name.length > 18 ? a.l.name.slice(0, 17) + '…' : a.l.name)}</text>`); }
+    el.innerHTML = `<svg height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}<g class="spot"></g></svg><div class="ui-chart__tip" hidden></div>`; if (on != null) point(on);
+  };
+  const value = (v) => v == null ? 'Too few' : fmt(v);
+  const point = (i, say) => {
+    on = i; const s = el.querySelector('.spot'), tip = el.querySelector('.ui-chart__tip'); if (!s) return; if (i == null) { s.innerHTML = ''; tip.hidden = true; return; }
+    const { x, y, H, T, B } = geo, X = x(i); s.innerHTML = `<line class="cross" x1="${X}" x2="${X}" y1="${T}" y2="${H - B}"/>` + o.lines.map((l) => l.values[i] == null ? '' : `<circle class="ui-chart__dot ui-s${l.colour}" cx="${X}" cy="${y(l.values[i])}" r="4.5"/>`).join('');
+    const p = o.points[i]; tip.innerHTML = `<b>${p.full}</b>` + [...o.lines].sort((a, b) => o.lines.length > 1 ? b.values[i] - a.values[i] : 0).map((l) => `<div class="ui-s${l.colour}">${ui.escape(l.name)}<b>${value(l.values[i])}</b></div>`).join('') + (o.then ? `<div class="was">${o.then.points[i].full}<b>${value(o.then.values[i])}</b></div>` : '') + (p.event ? `<span class="ui-muted">${EVENT.name} went live</span>` : '');
+    tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(0, X + 14 + w > W ? X - w - 14 : X + 14) + 'px'; tip.style.top = T + 'px';
+    el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', p.full + ': ' + o.lines.map((l) => l.name + ' ' + value(l.values[i])).join(', ') + (o.then ? ', before ' + value(o.then.values[i]) : ''));
+  };
+  el.setAttribute('aria-valuenow', n); el.setAttribute('aria-valuetext', o.points[n - 1].full + ': ' + o.lines.map((l) => l.name + ' ' + value(l.values[n - 1])).join(', '));
+  el.onpointermove = el.onpointerdown = (e) => { if (!geo) return; const r = el.getBoundingClientRect(), i = Math.round((e.clientX - r.left - geo.L) / (W - geo.L - geo.Rr) * (n - 1)); point(Math.max(0, Math.min(n - 1, i))); };
+  el.onpointerleave = (e) => { if (e.pointerType === 'mouse') point(null); }; el.onblur = () => point(null);
+  el.onkeydown = (e) => { const k = { ArrowLeft: -1, ArrowRight: 1, Home: -999, End: 999 }[e.key]; if (k) { e.preventDefault(); point(Math.max(0, Math.min(n - 1, (on ?? (k > 0 ? -1 : n)) + k))); } else if (e.key === 'Escape') point(null); };
+  el._ro?.disconnect(); let w0 = 0; el._ro = new ResizeObserver(() => { if (el.clientWidth !== w0) { w0 = el.clientWidth; draw(); } }); el._ro.observe(el); draw(); w0 = el.clientWidth;
+}
+const valuesOf = (points, m, only) => points.map((p) => { const t = count(p.pieces, only); return m === 'rate' && t.v < 20 ? null : METRICS[m].of(t); });
+/* One figure over the period, with the period before as a dashed line. */
+const trend = (el, R, m, only, o = {}) => lineChart(el, { name: METRICS[m].name, points: R.now, lines: [{ name: R.text, colour: 1, values: valuesOf(R.now, m, only) }], then: R.then && { points: R.then, values: valuesOf(R.then, m, only) }, fmt: METRICS[m].fmt, axis: METRICS[m].axis, ...o });
+const onlyText = (only) => Object.entries(only).map(([k, i]) => DIMS[k].parts[i]).join(', ');
+
+/* ---- This layout ---- */
+const S = { period: '28', vs: 'before', only: {} }, WRITTEN = { period: '28', vs: 'before' }, $ = (id) => document.getElementById(id);
+/* Numbers in the text are live: <span class="live" data-live="..."> is filled in for the chosen period. */
+const n = (k) => `<span class="live" data-live="${k}" contenteditable="false"></span>`;
+let title = 'Why sales fell in December', editing = ui.state === 'editing', serial = 0;
+const B = (type, o) => ({ id: 'b' + ++serial, type, ...o });
+let blocks = [
+  B('text', { html: `Sales were ${n('sales')}, ${n('salesChange')} on the period before. More people came to the shop, but fewer of them bought something. The fall is on phones, and it starts on the day the new checkout went live.` }),
+  B('h', { html: 'More visits, fewer orders' }),
+  B('text', { html: `Visits are ${n('visitsChange')}. The conversion rate went from ${n('rateWas')} to ${n('rate')}, and that outweighs the extra visits. The average order did not move much.` }),
+  B('chart', { m: 'rate', by: '', only: {} }),
+  B('h', { html: 'It is phones only' }),
+  B('text', { html: `On phones the rate is ${n('phone')}, from ${n('phoneWas')}. On computers it is ${n('computer')}, from ${n('computerWas')}. The line breaks between 13 and 14 December.` }),
+  B('chart', { m: 'rate', by: 'device', only: {} }),
+  B('h', { html: 'Every source is hit' }),
+  B('text', { html: 'If a campaign had brought the wrong people, one source would stand out. On phones they all fell, so the cause is in the shop.' }),
+  B('table', { m: 'rate', by: 'source', only: { device: 0 } }),
+  B('h', { html: 'What we do next' }),
+  B('todo', { items: [['Show the old checkout on phones until it is fixed', 'Priya Nair, by Tue 29 Dec', true], ['Keep the card form above the keyboard', 'Priya Nair, by Mon 4 Jan', false], ['Run this notebook again for the week after', 'Imogen Kerr, on Mon 11 Jan', false]] })
+];
+if (ui.state === 'new') { title = ''; editing = true; blocks = [B('text', { html: '' })]; }
+if (ui.state === 'period-changed') S.period = '7'; recall(S);
+const live = (R) => { const a = count(R.all), b = R.then && count(R.allThen), d = count(R.all, {}, 'device'), e = R.then && count(R.allThen, {}, 'device'), was = (m, t) => t ? show(m, t) : 'no comparison'; return { sales: show('sales', a), salesChange: b ? change('sales', a, b).text : 'no comparison', visitsChange: b ? change('visits', a, b).text : 'no comparison', rate: show('rate', a), rateWas: was('rate', b), phone: show('rate', d[0]), phoneWas: was('rate', e?.[0]), computer: show('rate', d[1]), computerWas: was('rate', e?.[1]) }; };
+const nameOf = (b) => METRICS[b.m].name + (b.by ? ` by ${DIMS[b.by].name.toLowerCase()}` : '') + (onlyText(b.only) ? `, ${onlyText(b.only)}` : '');
+const sel = (b, k, label, options, v) => `<span class="ui-select ui-select--sm"><select data-set="${k}" aria-label="${label}">${options.map(([x, t]) => `<option value="${x}"${x === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+const setup = (b) => { const o = Object.entries(b.only)[0]; return `<div class="setup">${sel(b, 'm', 'Measure', Object.entries(METRICS).map(([k, m]) => [k, m.name]), b.m)}${sel(b, 'by', 'Split by', [...(b.type === 'chart' ? [['', 'One line']] : []), ...KEYS.map((k) => [k, 'By ' + DIMS[k].name.toLowerCase()])], b.by)}${sel(b, 'only', 'Only include', [['', 'The whole shop'], ...KEYS.flatMap((k) => DIMS[k].parts.map((p, i) => [k + ':' + i, 'Only ' + p]))], o ? o.join(':') : '')}</div>`; };
+function inner(b) {
+  const ed = editing ? 'contenteditable="true" role="textbox"' : '';
+  if (b.type === 'h') return `<h2 id="${b.id}-h" ${ed}${editing ? ' aria-label="Heading"' : ''} data-text data-empty="Heading">${b.html}</h2>`;
+  if (b.type === 'text') return `<p ${ed}${editing ? ' aria-multiline="true" aria-label="Text"' : ''} data-text data-empty="Write what you found, or what you want to find out">${b.html}</p>`;
+  if (b.type === 'todo') return `<div class="todo">${b.items.map((t, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-todo="${i}"${t[2] ? ' checked' : ''}><span class="ui-choice__text"><span>${t[0]}</span><small>${t[1]}</small></span></label>`).join('')}</div>`;
+  return `<section class="fig" aria-label="${nameOf(b)}">${setup(b)}<header><h3>${nameOf(b)}</h3><span class="now chg"></span>${howButton(b.m)}</header><div class="out"></div></section>`;
+}
+function drawAll() { // everything
+  $('page').classList.toggle('editing', editing); $('crumb').textContent = title || 'New notebook'; $('edit').textContent = editing ? 'Done' : 'Edit'; $('edit').className = editing ? 'ui-btn ui-btn--primary' : 'ui-btn';
+  $('doc').innerHTML = `<h1 ${editing ? 'contenteditable="true" role="textbox" aria-label="Title"' : ''} id="title" data-empty="Name this notebook">${ui.escape(title)}</h1><p class="by">Imogen Kerr, ${title ? 'written Mon 28 Dec' : 'started today'}</p>${blocks.map((b, i) => plusRow(i) + `<div class="block block--${b.type}" data-id="${b.id}">${inner(b)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm tool" data-tool aria-label="Move or delete">${ui.icon('grip', 'sm')}</button></div>`).join('') + plusRow(blocks.length)}`;
+  const h = blocks.filter((b) => b.type === 'h' && b.html.trim()); $('contents').innerHTML = h.length ? `<h2>In this notebook</h2><ul>${h.map((b) => `<li><a href="#${b.id}-h">${b.html}</a></li>`).join('')}</ul>` : ''; figures();
+}
+const plusRow = (i) => `<div class="plus"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-plus="${i}">${ui.icon('plus', 'sm')}Add</button></div>`;
+function figures() { // only what depends on the period
+  const R = range(S), v = live(R), moved = S.period !== WRITTEN.period || S.vs !== WRITTEN.vs; keep(S);
+  document.querySelectorAll('[data-live]').forEach((s) => { s.textContent = v[s.dataset.live]; });
+  $('stick').innerHTML = moved && title ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The words were written for ${range(WRITTEN).text}</p><p>Charts, tables and underlined numbers now show ${R.text.replace('Today', 'today')}. The conclusions may not fit.</p></div><button class="ui-btn ui-btn--sm" id="back">Show ${range(WRITTEN).text}</button></div>` : '';
+  for (const b of blocks) { const el = document.querySelector(`[data-id="${b.id}"]`), out = el?.querySelector('.out'); if (!out) continue; const M = METRICS[b.m], now = count(R.all, b.only), then = R.then && count(R.allThen, b.only), c = change(b.m, now, then); el.querySelector('.now').innerHTML = `${show(b.m, now)}${then ? `, <span class="chg ${c.cls}">${c.text}</span>` : ''}`;
+    const parts = b.by && count(R.all, b.only, b.by), size = (t) => M.ratio === 'v' ? t.v : M.ratio === 'o' ? t.o : M.of(t), order = b.by && parts.map((t, i) => i).filter((i) => parts[i].v).sort((x, y) => size(parts[y]) - size(parts[x])).slice(0, b.type === 'chart' ? 5 : 10);
+    if (b.type === 'chart' && b.by) { const RR = M.ratio && order.length > 3 && S.period === '28' ? range({ ...S, grain: 'week' }) : R, per = RR.now.map((p) => count(p.pieces, b.only, b.by)); lineChart(out, { name: nameOf(b), points: RR.now, lines: order.map((i, k) => ({ name: DIMS[b.by].parts[i], colour: k + 1, values: per.map((l) => b.m === 'rate' && l[i].v < 20 ? null : M.of(l[i])) })), fmt: M.fmt, axis: M.axis, ends: true, height: 220 }); }
+    else if (b.type === 'chart') trend(out, R, b.m, b.only, { height: 220 });
+    else { const was = R.then && count(R.allThen, b.only, b.by); out.innerHTML = `<table class="ui-table ui-table--compact"><thead><tr><th>${DIMS[b.by].name}</th><th class="is-num">${M.name === 'Conversion rate' ? 'Conversion' : M.name}</th>${was ? '<th class="is-num">Before</th><th class="is-num">Change</th>' : ''}</tr></thead><tbody>${order.map((i) => { const k = change(b.m, parts[i], was && was[i]); return `<tr><td>${DIMS[b.by].parts[i]}</td><td class="is-num">${show(b.m, parts[i])}</td>${was ? `<td class="is-num ui-muted">${show(b.m, was[i])}</td><td class="is-num"><span class="chg ${k.cls}">${k.text}</span></td>` : ''}</tr>`; }).join('')}</tbody></table>`; } }
+}
+const blockOf = (el) => blocks.find((b) => b.id === el.closest('[data-id]')?.dataset.id);
+let plusAt = 0, acting = null;
+$('edit').onclick = () => { if (editing && !title.trim()) { $('title').focus(); ui.toast('Give the notebook a name first.', { kind: 'warn' }); return; } editing = !editing; const y = scrollY; if (!editing) { blocks = blocks.filter((b) => !['text', 'h'].includes(b.type) || b.html.trim()); Object.assign(WRITTEN, { period: S.period, vs: S.vs }); } drawAll(); scrollTo(0, y); if (!editing) ui.toast('Saved'); else ui.say('Editing. Text can be changed, blocks added and moved.'); };
+$('doc').addEventListener('input', (e) => { if (e.target.id === 'title') { title = e.target.textContent.trim(); $('crumb').textContent = title || 'New notebook'; } else if (e.target.matches('[data-text]')) blockOf(e.target).html = e.target.textContent.trim() || e.target.querySelector('.live') ? e.target.innerHTML : ''; });
+$('doc').addEventListener('paste', (e) => { if (e.target.closest('[contenteditable="true"]')) { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); } });
+$('doc').addEventListener('keydown', (e) => { const t = e.target; if (e.key === 'Escape' && t.matches('[contenteditable]')) t.blur(); if (e.key !== 'Enter' || e.shiftKey || !t.matches('[contenteditable="true"]')) return; e.preventDefault(); const i = t.id === 'title' ? 0 : blocks.indexOf(blockOf(t)) + 1; insert(i, 'text'); });
+function insert(i, type) { const b = B(type, type === 'chart' ? { m: 'sales', by: '', only: {} } : type === 'table' ? { m: 'sales', by: 'source', only: {} } : { html: '' }); blocks.splice(i, 0, b); drawAll(); const el = document.querySelector(`[data-id="${b.id}"]`); (el.querySelector('[contenteditable], select')).focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); }
+$('doc').addEventListener('change', (e) => { const b = blockOf(e.target), k = e.target.dataset.set; if (e.target.dataset.todo) { b.items[e.target.dataset.todo][2] = e.target.checked; return; } if (!k) return; if (k === 'only') { const [d, i] = e.target.value.split(':'); b.only = d ? { [d]: +i } : {}; } else b[k] = e.target.value; const el = document.querySelector(`[data-id="${b.id}"]`); el.querySelector('h3').textContent = nameOf(b); el.querySelector('[data-how]').dataset.how = b.m; figures(); });
+$('doc').addEventListener('click', (e) => { const p = e.target.closest('[data-plus]'), t = e.target.closest('[data-tool]'); if (p) { plusAt = +p.dataset.plus; ui.show($('add'), p, { align: 'start' }); $('add').querySelector('button').focus(); } if (t) { acting = blockOf(t); ui.show($('act'), t, { align: 'start' }); $('act').querySelector('button').focus(); } });
+$('add').onclick = (e) => { const a = e.target.closest('[data-add]'); if (a) { ui.hide($('add')); insert(plusAt, a.dataset.add); } };
+$('act').onclick = (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; ui.hide($('act')); const i = blocks.indexOf(acting), to = a === 'up' ? i - 1 : i + 1; if (a === 'delete') { blocks.splice(i, 1); drawAll(); ui.toast(`${{ h: 'Heading', text: 'Text', chart: 'Chart', table: 'Table', todo: 'To-do list' }[acting.type]} deleted`, { action: 'Undo', onAction() { blocks.splice(i, 0, acting); drawAll(); } }); return; } if (to < 0 || to >= blocks.length) return; blocks.splice(i, 1); blocks.splice(to, 0, acting); drawAll(); const el = document.querySelector(`[data-id="${acting.id}"]`); el.scrollIntoView({ block: 'nearest' }); el.querySelector('[data-tool]').focus({ preventScroll: true }); };
+$('contents').onclick = (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+$('stick').onclick = (e) => { if (e.target.closest('#back')) { Object.assign(S, WRITTEN); controls(S, figures); figures(); $('controls').querySelector('select').focus(); } };
+controls(S, figures); drawAll(); if (ui.state === 'new') $('title').focus({ preventScroll: true });
+</script>
+</body>
+</html>

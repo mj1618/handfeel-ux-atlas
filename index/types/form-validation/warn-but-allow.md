@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - A day typed without a year that has just passed means next year: 10 jan, typed in December, is 10 Jan 2027.
 - Never ask twice for the same value, and never in a dialog on top of the box.
 - Several warnings: each has its own answer. Save leads to the first open one, errors before warnings.
+- The form moves up after Keep or Change. A second press within half a second is ignored, so a double tap does not land in the next field.
 
 ## States
 
@@ -85,7 +86,7 @@ The last bills come above the form. The box is as wide as the field and its two 
 
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md): Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
-- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins them and offers a fix on either side.
+- [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
 
 ## Tested by agents, not by people

@@ -25,14 +25,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Expandable tree sidebar | Hundreds, in 3 levels | 248 px | Yes | One open, two or three closed | Same tree in a drawer |
 | Icon rail with second panel | 40 to 70, in areas | 300 or 76 px | Yes, but looks bigger | One here, two elsewhere | Tab bar, then a list |
 | Customizable sidebar | 20 to 40, 8 in use | 248 px | Only if the default is good | One pinned, two hidden | Drawer, full screen to edit |
-| Drill-down sidebar | 30 to 100, in sections | 248 px | Yes, if Back is named | One inside, two across | Drawer, stays open inside sections |
+| Drill-down sidebar | 30 to 100, in sections | 248 px | Yes | One inside, two across | Drawer, stays open inside sections |
 | Contextual sidebar items | About 8, plus rare ones | 248 px | Yes, but most pages unseen | One, or two by search | Drawer, alert in top bar |
 
 ## Options
 
 ### 1. Grouped sidebar (`grouped-list`)
 
-Every page in a few named groups, always open. Best for: Most business applications with up to about 18 places, and people who do not come every day. Avoid when: The list no longer fits a normal window, or the work needs every pixel of width. In the test: Nothing to work out: every page is a word in view, and one press opens it. In a low window it needs scrolling.
+Every page in a few named groups, always open. Best for: Most business applications with up to about 18 pages, and people who do not come every day. Avoid when: The list no longer fits a normal window, or the work needs every pixel of width. In the test: Nothing to work out: every page is a word in view, and one press opens it. In a low window it needs scrolling.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html)
 
 ### 2. Collapsible icon sidebar (`folds-to-icons`)
@@ -42,40 +42,41 @@ One click shrinks the menu to icons. Hover an icon to see its name. Best for: To
 
 ### 3. Expandable tree sidebar (`folding-tree`)
 
-Sections open in place to show the pages inside them, up to three levels deep. Best for: Places that really sit inside each other: types in categories, pages in projects, accounts in regions. Avoid when: There is only one level. Folding headings over three links each only hides them. In the test: Reads like a table of contents. Fast while the right branch is open, one press more when it is closed.
+Sections open in place to show the pages inside them, up to three levels deep. Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions. Avoid when: There is only one level. Folding headings over three links each only hides them. In the test: Reads like a table of contents. Fast while the right branch is open, one press more when it is closed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html)
 
 ### 4. Icon rail with second panel (`rail-and-panel`)
 
-A narrow strip picks the area, and a second column lists its pages. Best for: Products with four to seven large areas that each have their own lists and queues. Avoid when: There are fewer than about 20 places: two columns of menu for a small product only cost width. In the test: Two short lists instead of a long one. You must first think which area a page is in, then it is quick.
+A narrow strip picks the area, and a second column lists its pages. Best for: Products with four to seven large areas that each have their own lists and queues. Avoid when: There are fewer than about 20 pages: two columns of menu for a small product only cost width. In the test: Two short lists instead of a long one. You must first think which area a page is in, then it is quick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html)
 
 ### 5. Customizable sidebar (`your-own-order`)
 
-Pin, reorder and hide items. Hidden ones move under More. Best for: Large products that many roles share, where each uses a different eight of thirty places. Avoid when: Everybody needs the same six places, or people help each other by phone: "third from the top" stops working. In the test: Pinned pages are the fastest to reach of all options. What is hidden costs one press more, and you must know it is under More.
+Pin, reorder and hide items. Hidden ones move under More. Best for: Large products that many roles share, where each uses a different eight of thirty pages. Avoid when: Everybody needs the same six pages, or people help each other by phone: "third from the top" stops working. In the test: Pinned pages are the fastest to reach of all options. What is hidden costs one press more, and you must know it is under More.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html)
 
 ### 6. Drill-down sidebar (`drill-in`)
 
-Opening a section replaces the whole menu with its pages, with a Back link on top. Best for: Settings, and single things with their own set of pages: one category, one shop, one project. Avoid when: People jump between sections all the time: each jump is back, across, and in again. In the test: Calm inside one section. Going across to another part means stepping out first, through a link that is named after a page.
+Opening a section replaces the whole menu with its pages, with a way back on top. Best for: Settings, and single things with their own set of pages: one category, one shop, one project. Avoid when: People jump between sections all the time: each jump is back, across, and in again. In the test: Calm inside one section. Going across to another part means stepping out first, through a link that is named after a page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html)
 
 ### 7. Contextual sidebar items (`there-when-needed`)
 
-An item appears in the menu only while something is waiting in it. Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed. Avoid when: People go there out of habit, or need the place while it is empty, for example to add something. In the test: The shortest and quietest menu. Pages outside the seven take a search, and you have to know they exist.
+An item appears in the menu only while something is waiting in it. Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed. Avoid when: People go there out of habit, or need the page while it is empty, for example to add something. In the test: The shortest and quietest menu. Pages outside the seven take a search, and you have to know they exist.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html)
 
 ## Pitfalls
 
 - The page you are on is not marked because it sits in a folded branch, behind an icon or in another area. Always mark the nearest row people can see.
 - Counts of everything there is. After a week nobody reads them. Count only what somebody must do, and count it in one place.
-- Icons alone without a name on hover and on keyboard focus. Rare places have no icon that people know.
+- Icons alone without a name on hover and on keyboard focus. Rare pages have no icon that people know.
 - The menu scrolls with the page, or the whole menu scrolls and takes the account and Settings with it. Only the middle scrolls.
 - Names cut off with dots. In "Sales tax reports for customers outside the country" the end is what matters: let it wrap to a second line.
-- Rows that jump: news that slides in on top, or a group that opens while the pointer travels. The next press lands on the wrong place.
-- Places somebody may not open, shown in grey. Leave them out, and let a shared link lead to a page that says who can give access.
+- Rows that jump: news that slides in on top, or a group that opens while the pointer travels. The next press lands on the wrong row.
+- Pages somebody may not open, shown in grey. Leave them out, and let a shared link lead to a page that says who can give access.
 - Built as role="menu" or as buttons. It is a nav with lists of links, so that "open in a new tab", Back and screen readers work.
 - Folding is forgotten on every visit, or the width resets.
+- A way back that only says "Back", or names the last page. In a menu that replaces the main one people look for the main menu: call it that.
 
 ## Test results
 

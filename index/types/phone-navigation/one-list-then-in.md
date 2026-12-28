@@ -84,7 +84,7 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
-- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a Back link on top.
+- [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a way back on top.
 
 ## Tested by agents, not by people
 

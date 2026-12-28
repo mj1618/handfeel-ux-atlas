@@ -98,8 +98,8 @@ const PROJECTS = [['Website relaunch', '48 open tasks', 'Changed today'], ['Bell
 const STEPS = {
   pro: { get: ['8 active projects', 'Timeline view', 'Time tracking', 'Automations'],
     lose: [['Automations', '7 are running. They stop.'], ['Time tracking', 'The 1,240 hours you logged stay in your reports.'], ['Timeline view', 'Used in 4 projects.']] },
-  business: { get: ['Up to 5 workspaces', '60 members included', 'Unlimited projects', 'Phone support, 7 am to 6 pm'],
-    lose: [['More than one workspace', ''], ['Phone support', 'Email is answered within one working day.']] },
+  business: { get: ['Unlimited projects', 'Up to 5 workspaces', '60 members included', 'Single sign-on and audit log', 'Phone support, 7 am to 6 pm'],
+    lose: [['More than one workspace', ''], ['Single sign-on', 'Your team signs in with a password instead.'], ['Phone support', 'Email is answered within one working day.']] },
 };
 const PERIOD = { start: ui.date.fromIso('2026-12-09'), end: ui.date.fromIso('2027-01-09') }; // end: the day of the next payment
 const days = (a, b) => Math.round((b - a) / 864e5), rank = (id) => PLANS.findIndex((p) => p.id === id), round = (n) => Math.round(n * 100) / 100;
@@ -121,11 +121,11 @@ const tooMany = () => pick !== 'cancel' && US.projects > plan(pick).projects && 
 
 function lists(q) {
   const get = [], lose = [], a = rank(now.id), b = rank(pick);
-  for (let i = a + 1; i <= b; i++) get.push(...STEPS[PLANS[i].id].get);
+  if (b > a) get.push(...(b > a + 1 ? [`Everything in ${PLANS[b - 1].name}`] : []), ...STEPS[PLANS[b].id].get);
   for (let i = a; i > b; i--) lose.push(...STEPS[PLANS[i].id].lose);
   if (tooMany()) lose.unshift([`${US.projects - plan(pick).projects} active projects`, 'You choose which. They are archived, not deleted.']);
   if (!get.length && !lose.length) return '';
-  return `<section class="what">${get.length ? `<h3>You get</h3><ul>${get.slice(-4).map((x) => `<li>${ui.icon('plus', 'sm')}<span>${x}</span></li>`).join('')}</ul>` : ''}${lose.length ? `<h3>You lose on ${day(q.on)}</h3><ul>${lose.map(([x, why]) => `<li>${ui.icon('minus', 'sm')}<span>${x}${why ? `<small>${why}</small>` : ''}</span></li>`).join('')}</ul>` : ''}</section>`;
+  return `<section class="what">${get.length ? `<h3>You get</h3><ul>${get.map((x) => `<li>${ui.icon('plus', 'sm')}<span>${x}</span></li>`).join('')}</ul>` : ''}${lose.length ? `<h3>You lose on ${day(q.on)}</h3><ul>${lose.map(([x, why]) => `<li>${ui.icon('minus', 'sm')}<span>${x}${why ? `<small>${why}</small>` : ''}</span></li>`).join('')}</ul>` : ''}</section>`;
 }
 function draw() {
   $$('#period button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === by)));

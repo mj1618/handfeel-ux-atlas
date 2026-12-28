@@ -93,6 +93,7 @@
     .was { padding: 12px 0; }
   }
   .head__meta > span:has(> .ui-link) { display: flex; gap: 4px; min-width: 0; } .head__meta .ui-link { overflow-wrap: anywhere; }
+  .ev__h { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
     const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('#door h2') ?? $('h1'))?.focus({ preventScroll: true }), 60);
-    noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
+    noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); setTimeout(() => ($(focus) ?? $('#main') ?? $('#door h2') ?? $('h1'))?.focus({ preventScroll: true }), 60); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
 
@@ -315,6 +316,7 @@
   ACTS.give = () => change((j) => { j.carer = 'mirela'; j.step = 'agreed'; STEPS.agreed = { mark: 'ui-status--part ui-status--info', word: 'Being checked', title: () => 'Mirela finds out what is wrong', why: () => 'She has an hour free at 2 pm today.' }; tell('change', 'gave this job to Mirela Kos'); }, 'Given to Mirela');
   STATES[ui.state]?.();
   render();
+  if (failed || !office) { $('#facts').classList.add('is-all'); drawFacts(); if (failed) addEventListener('load', () => document.querySelector('[data-edit]')?.scrollIntoView({ block: 'center' })); }
   if (editing) addEventListener('load', () => { if (ui.state !== 'save-failed') $('[data-edit] input')?.focus({ preventScroll: true }); });
 }
 </script>

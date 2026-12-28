@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved views sidebar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the invoice list around the option: the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  .page { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-width: 0; padding: 24px 32px 0; }
+  .head { display: flex; align-items: center; gap: 4px; min-height: 36px; min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); min-width: 0; }
+  .bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bar > .find { width: 240px; } .bar > .end { margin-left: auto; display: flex; gap: 8px; }
+  .fbtn { max-width: 230px; } .fbtn > span { overflow: hidden; text-overflow: ellipsis; } .fbtn b { font-weight: var(--fw-medium); } .fbtn.is-on { background: var(--wash-2); }
+  .sum { display: flex; align-items: center; gap: 4px 12px; min-height: 32px; font-variant-numeric: tabular-nums; } .sum p { margin: 0; color: var(--text-muted); } .sum p b { color: var(--text); font-weight: var(--fw-strong); }
+  .wrap { flex: 1; min-height: 0; overflow: auto; margin: -4px -32px 0 0; padding-right: 32px; } .wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .list { table-layout: fixed; width: auto; border-collapse: separate; border-spacing: 0; } .list :is(td, th) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list tbody tr:hover { background: none; } .list tbody tr:hover .is-pin { background: var(--surface); }
+  .list tbody th { font-weight: var(--fw-medium); } .list .nil { color: var(--text-muted); } .list .is-pin { background: var(--surface); } .list .fill { padding: 0; }
+  .wrap.is-moved .is-edge { box-shadow: inset -1px 0 var(--line-press); } .wrap.is-moved thead .is-edge { box-shadow: inset -1px 0 var(--line-press), inset 0 -1px var(--line-press); }
+  .list thead .ui-sort { max-width: 100%; } .list thead .ui-sort > span { overflow: hidden; text-overflow: ellipsis; }
+  .list .ui-table__group > td { position: static !important; overflow: visible; } .list .ui-table__group > td > span { position: sticky; left: 12px; }
+  .is-new { animation: fresh 1.6s var(--ease-out); } @keyframes fresh { 0%, 40% { background-color: color-mix(in oklab, var(--accent) 14%, var(--surface)); } }
+  @media (prefers-reduced-motion: reduce) { .is-new { animation: none; } }
+  .more { padding: 16px 0 24px; position: sticky; left: 0; width: 100%; text-align: center; }
+  .nothing { padding-block: 48px; }
+  .cards { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .cards > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cards .group { padding: 8px 12px; margin-top: 12px; background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); } .cards .group b { color: var(--text); font-weight: var(--fw-strong); }
+  .cards .top { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-medium); } .cards .top > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .cards dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 0; font-size: var(--fs-13); } .cards dl > div { display: flex; gap: 5px; min-width: 0; } .cards dt { color: var(--text-muted); } .cards dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .is-drag { position: relative; z-index: 5; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); cursor: grabbing; } .dropline { position: fixed; z-index: 30; background: var(--accent); border-radius: 2px; pointer-events: none; }
+  .is-sorting, .is-sorting * { cursor: grabbing !important; user-select: none; }
+  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); }
+  .cards.is-compact > li:not(.group) { padding-block: 6px; } .cards.is-roomy > li:not(.group) { padding-block: 20px; }
+  .ui-menu .tall { max-height: 300px; overflow: auto; }
+  @media (max-width: 640px) {
+    .page { height: auto; min-height: 100dvh; padding: 16px 16px 32px; } .wrap { overflow: visible; margin: 0; padding: 0; } h1 { font-size: 22px; line-height: 28px; }
+    .bar.filters { overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .bar.filters > * { flex: none; } .bar > .find { flex: 1; width: auto; min-width: 0; }
+    .sum { flex-wrap: wrap; }
+  }
+  /* saving a changed view: the same words and rules in every option that has saved views */
+  .change { display: flex; align-items: center; gap: 8px; margin-left: auto; } .change > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  #p-save { width: 336px; } #p-save form { display: grid; gap: 16px; }
+  .who { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  #note .ui-alert { padding-block: 8px; }
+  @media (max-width: 640px) { .change { margin: 0; width: 100%; flex-wrap: wrap; } .change > span { flex: 1 0 100%; } .change .ui-btn { flex: 1; } #p-save { width: calc(100vw - 16px); max-width: none; } #note .ui-alert { flex-wrap: wrap; } #note .ui-alert__body { flex: 1 1 70%; } }
+
+  /* this option */
+  .cols { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100dvh; } .cols.is-folded { grid-template-columns: minmax(0, 1fr); } .is-folded > .side { display: none; }
+  .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); } .side__head { display: flex; align-items: center; gap: 2px; padding: 24px 12px 8px 20px; } .side__head h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 32px; font-weight: var(--fw-strong); }
+  .vnav { flex: 1; overflow: auto; padding: 4px 12px 20px; } .vnav ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .sec { display: flex; align-items: center; gap: 4px; width: 100%; height: 32px; padding: 0 8px 0 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .sec:hover { color: var(--text); } .sec .ui-icon { transition: rotate var(--dur-1); } .sec[aria-expanded="false"] .ui-icon { rotate: -90deg; } .sec > :last-child { margin-left: auto; font-weight: var(--fw-regular); }
+  .row { position: relative; display: flex; align-items: center; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row.is-on { background: var(--wash-2); } .row.is-drag { background: var(--surface-float); }
+  .row > .go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row.is-on > .go { font-weight: var(--fw-medium); }
+  .go > .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .go > .n { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .go > .ui-icon { color: var(--text-muted); flex: none; }
+  .row > .ui-btn { position: absolute; right: 2px; top: 2px; opacity: 0; background: inherit; } .row:is(:hover, :focus-within) > .ui-btn, .row > .ui-btn[aria-expanded="true"] { opacity: 1; } .row:is(:hover, :focus-within) .n, .row:has([aria-expanded="true"]) .n { visibility: hidden; }
+  .row > .ui-btn::before { content: ""; }
+  .blank { margin: 0 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  .open-side { display: none; } .is-folded .open-side { display: inline-flex; margin-left: -6px; } .pick { display: none; }
+  @media (max-width: 860px) {
+    .head h1 { flex: 1; }
+    .cols, .cols.is-folded { grid-template-columns: minmax(0, 1fr); height: auto; } .cols > .side { display: none; } .cols .open-side { display: none; } h1 .plain { display: none; } .pick { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -8px; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; max-width: 100%; } .pick > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #d-views .ui-dialog__body { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; } #d-views .vnav { min-width: 0; padding: 0; overflow: visible; } #d-views .go { min-height: 48px; padding-right: 52px; } #d-views .row > .ui-btn { opacity: 1; top: 2px; } #d-views .row .n { visibility: visible !important; } #d-views .sec { height: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="cols" id="cols">
+  <aside class="side" aria-label="Views"><div class="side__head"><h2>Views</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-popover="p-save" data-ui-tip="Save this as a new view"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="fold" data-ui-tip="Hide the views"><i data-ui-icon="chevrons-left"></i></button></div><nav class="vnav" id="vnav" aria-label="Views of the invoices"></nav></aside>
+  <main class="page">
+    <div class="head"><button class="ui-btn ui-btn--ghost ui-btn--icon open-side" id="unfold" data-ui-tip="Show the views"><i data-ui-icon="sidebar"></i></button><h1><span class="plain" id="name"></span><button class="pick" id="pick" data-ui-dialog="d-views"><span id="name2"></span><i data-ui-icon="chevron-down"></i></button></h1></div>
+    <div class="bar filters" id="filters" role="group" aria-label="Filters"></div>
+    <div class="sum"><p id="count"></p><div class="change" id="change" hidden></div></div>
+    <div id="note" hidden></div>
+    <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Invoices"></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-views"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Views</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav class="vnav" id="vnav2" aria-label="Views of the invoices"></nav></div></dialog>
+<script>
+(() => {
+  /* ================================================================ 480 invoices from one seed, the same in every option */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, D = ui.date, NOW = D.today();
+  const ME = 'Imogen Kaye', PEOPLE = [ME, 'Priya Raghunathan', 'Malik Osei', 'Rosa Lindqvist', 'Tom Adeyemi'];
+  let seed = 4182;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const NAMES = 'Bellbird Primary School|Northside Dental|Harper Building Supplies|Kestrel Accounting|Marigold Cafe Group|Greenway Property|Summit Physiotherapy|Parkside Hotel|Anchor Freight|Bluegum Early Learning|Riverside Motors|Oakley Legal|City Print Works|Fairview Aged Care|Redwood Kitchens|Station Street Bakery|Lakeside Council|Ashdown Engineering|Beacon Software|Westgate Pharmacy|Brightwater Pools|Hillside Vet Clinic|Millbrook Furniture|Castle Security|Bexley, Thornbury and Partners Property Management|Orchard Fresh Produce|Silverline Electrical|Highfield College|Garden City Florist|Corner Books'.split('|')
+    .map((name) => ({ name, mail: `accounts@${name.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 16)}.example`, state: pick(['VIC', 'VIC', 'VIC', 'NSW', 'NSW', 'QLD', 'SA', 'WA', 'TAS']), owner: pick(PEOPLE), terms: pick([7, 14, 14, 30, 30]) }));
+  const JOBS = 'Office fit-out|Monthly service|Website|Yearly maintenance|New signs|Staff training|Consulting|Equipment hire'.split('|');
+  const ROWS = Array.from({ length: 480 }, (_, i) => {
+    const c = pick(NAMES), issued = D.addDays(NOW, -Math.floor(i * .55 + rnd() * 3)), due = D.addDays(issued, c.terms), late = Math.max(0, Math.round((NOW - due) / 864e5));
+    const total = Math.round(Math.exp(5 + rnd() * 4.6) / 5) * 5 + (rnd() < .3 ? .5 : 0), draft = i < 14 && rnd() < .35;
+    const paidUp = !draft && rnd() < (late ? Math.min(.97, .5 + late / 90) : .3), part = !draft && !paidUp && rnd() < .3;
+    const paid = paidUp ? total : part ? Math.round(total * (.2 + rnd() * .5)) : 0, status = draft ? 'Draft' : paidUp ? 'Paid' : late ? 'Overdue' : part ? 'Part paid' : 'Sent';
+    const behind = status === 'Overdue' ? late : 0, reminders = behind ? Math.min(4, Math.floor(behind / 7 + rnd())) : 0;
+    return { no: `INV-${2480 - i}`, customer: c.name, status, issued, due, late: behind, total, paid, balance: total - paid, subtotal: total / 1.1, tax: total - total / 1.1, owner: c.owner, created: pick(PEOPLE), email: c.mail, state: c.state, project: pick(JOBS), po: rnd() < .5 ? `PO ${10000 + Math.floor(rnd() * 89999)}` : '', terms: `${c.terms} days`, reminders, reminded: reminders ? D.addDays(NOW, -Math.floor(rnd() * 7) - 1) : null, viewed: draft || rnd() < .15 ? null : D.addDays(issued, Math.floor(rnd() * 3)), method: paid ? pick(['Bank transfer', 'Bank transfer', 'Card']) : '' };
+  });
+
+  /* ================================================================ 22 columns */
+  const STATUS = ['Draft', 'Sent', 'Part paid', 'Overdue', 'Paid'], MARK = { Sent: '', 'Part paid': 'part', Overdue: 'bad', Paid: 'done' };
+  const COLS = [['customer', 'Customer', 'text', 220, 'Basics'], ['no', 'Number', 'text', 112, 'Basics'], ['status', 'Status', 'status', 112, 'Basics'], ['issued', 'Issued', 'date', 116, 'Dates'], ['due', 'Due', 'date', 116, 'Dates'], ['owner', 'Owner', 'text', 152, 'People'], ['total', 'Total', 'money', 116, 'Money'], ['balance', 'Balance', 'money', 116, 'Money'],
+    ['paid', 'Paid so far', 'money', 128, 'Money'], ['subtotal', 'Before tax', 'money', 124, 'Money'], ['tax', 'Tax', 'money', 104, 'Money'], ['late', 'Days late', 'num', 112, 'Dates'], ['terms', 'Terms', 'text', 92, 'Dates'], ['viewed', 'Opened by customer', 'date', 180, 'Sending'], ['reminders', 'Reminders sent', 'num', 156, 'Sending'], ['reminded', 'Last reminder', 'date', 140, 'Sending'], ['email', 'Email', 'text', 240, 'People'], ['created', 'Created by', 'text', 152, 'People'], ['state', 'State', 'text', 80, 'Basics'], ['project', 'Project', 'text', 160, 'Basics'], ['po', 'PO number', 'text', 124, 'Basics'], ['method', 'Paid by', 'text', 124, 'Money']]
+    .map(([id, label, type, w, kind]) => ({ id, label, type, w, kind, num: type === 'money' || type === 'num' }));
+  const COL = Object.fromEntries(COLS.map((c) => [c.id, c])), STANDARD = ['customer', 'no', 'status', 'issued', 'due', 'owner', 'total', 'balance'];
+  const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === NOW.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+  const NIL = '<span class="nil" aria-label="None">–</span>';
+  const cell = (r, c) => { const v = r[c.id]; if (v === '' || v == null || (v === 0 && c.type === 'num')) return NIL; return c.type === 'money' ? ui.money(v) : c.type === 'date' ? day(v) : c.type === 'status' ? `<span class="ui-status${MARK[v] ? ` ui-status--${MARK[v]}` : ''}">${v}</span>` : esc(String(v)); };
+  const WAYS = { text: ['A to Z', 'Z to A'], date: ['Earliest first', 'Latest first'], money: ['Smallest first', 'Largest first'], num: ['Smallest first', 'Largest first'], status: ['Draft to paid', 'Paid to draft'] };
+  const way = (id, dir) => WAYS[COL[id].type][dir > 0 ? 0 : 1];
+
+  /* ================================================================ a look: what is filtered, sorted, grouped and shown */
+  const look = (o = {}) => ({ status: [], due: '', owner: '', state: '', min: '', sort: ['issued', -1], group: '', dens: '', cols: [...STANDARD], pins: 1, w: {}, ...structuredClone(o) });
+  const same = (a, b) => JSON.stringify(look(a)) === JSON.stringify(look(b));
+  const FILTERS = {
+    status: { label: 'Status', any: 'Any status', opts: STATUS.map((s) => [s, s]), many: true },
+    due: { label: 'Due', any: 'Any time', opts: [['late', 'Before today'], ['late30', 'Over 30 days ago'], ['week', 'Next 7 days'], ['month', 'Next 30 days']] },
+    owner: { label: 'Owner', any: 'Anybody', opts: PEOPLE.map((p) => [p, p === ME ? `${p} (you)` : p]) },
+    state: { label: 'State', any: 'Any state', opts: ['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS'].map((s) => [s, s]) },
+    min: { label: 'Total', any: 'Any amount', opts: [['1000', 'Over $1,000'], ['5000', 'Over $5,000'], ['10000', 'Over $10,000']] },
+  };
+  const ahead = (r) => Math.round((r.due - NOW) / 864e5);
+  const passes = (r, L) => (!L.status.length || L.status.includes(r.status)) && (!L.owner || r.owner === L.owner) && (!L.state || r.state === L.state) && (!L.min || r.total > +L.min)
+    && (!L.due || (L.due === 'late' ? ahead(r) < 0 : L.due === 'late30' ? ahead(r) < -30 : L.due === 'week' ? ahead(r) >= 0 && ahead(r) <= 7 : ahead(r) >= 0 && ahead(r) <= 30));
+  const rank = (r, id) => { const v = r[id]; return id === 'status' ? STATUS.indexOf(v) : v ?? -Infinity; };
+  const by = (id, dir) => (a, b) => { const x = rank(a, id), y = rank(b, id); return dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); };
+  const groupOf = (r, g) => g === 'month' ? `Due ${D.MONTHS[r.due.getMonth()]} ${r.due.getFullYear()}` : r[g];
+  function rowsOf(L, q = '') {
+    const rows = ROWS.filter((r) => passes(r, L) && (!q || ui.matches(`${r.customer} ${r.no} ${r.project}`, q))).sort((a, b) => by(...L.sort)(a, b) || b.no.localeCompare(a.no));
+    if (!L.group) return rows;
+    return rows.sort(L.group === 'month' ? (a, b) => (a.due.getFullYear() - b.due.getFullYear()) * 12 + a.due.getMonth() - b.due.getMonth() : by(L.group, 1));
+  }
+  const and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, big = (s) => s && s[0].toUpperCase() + s.slice(1);
+  const UNPAID = 'Sent,Part paid,Overdue';
+  // the filters in words, short enough to be the name of a view
+  const words = (L) => { const w = []; if (L.status.length) w.push(STATUS.filter((s) => L.status.includes(s)).join() === UNPAID ? 'unpaid' : and(STATUS.filter((s) => L.status.includes(s)).map((s) => s === 'Draft' ? 'drafts' : s.toLowerCase()))); if (L.due) w.push(`due ${{ late: 'before today', late30: 'over 30 days ago', week: 'in 7 days', month: 'in 30 days' }[L.due]}`); if (L.owner) w.push(L.owner === ME ? 'mine' : L.owner); if (L.state) w.push(L.state); if (L.min) w.push(`over ${ui.money(+L.min).replace('.00', '')}`); return big(w.join(', ')); };
+  const sortWords = (L) => `${COL[L.sort[0]].label}, ${way(...L.sort).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}`;
+
+  /* ================================================================ drawing the list: a table, and cards on a phone */
+  const phone = matchMedia('(max-width: 640px)');
+  let L = look(), shownRows = 50, query = '', fresh = '';
+  const wrap = byId('wrap');
+  // put the focus back on the same thing after a part of the page was drawn again
+  function keep(fn) { const k = document.activeElement?.dataset?.k; fn(); if (k && !document.activeElement?.dataset?.k) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.offsetParent)?.focus({ preventScroll: true }); }
+  // what had the focus may be gone after an action: go to its new copy, or to the list. Never lose the place
+  let last; document.addEventListener('focusin', (e) => { last = e.target; });
+  for (const t of ['click', 'submit', 'close']) document.addEventListener(t, () => setTimeout(() => { if (document.activeElement && document.activeElement !== document.body) return; if (last && !(last.isConnected && last.offsetParent)) (last.dataset.k && $$(`[data-k="${CSS.escape(last.dataset.k)}"]`).find((x) => x.offsetParent) || wrap).focus({ focusVisible: false, preventScroll: true }); }, 30), true);
+  function widths(cols, free) {
+    const ws = cols.map((c) => L.w[c.id] || c.w), room = free - ws.reduce((s, w) => s + w, 0), loose = cols.reduce((s, c, i) => s + (L.w[c.id] ? 0 : ws[i]), 0);
+    if (room > 0 && loose) { const k = Math.min(1.7, 1 + room / loose); cols.forEach((c, i) => { if (!L.w[c.id]) ws[i] = Math.floor(ws[i] * k); }); }
+    return ws;
+  }
+  const plainHead = (c) => `<button class="ui-sort" data-sort="${c.id}" data-k="sort-${c.id}"><span>${c.label}</span>${icon('arrow-down', 'sm')}</button>`;
+  let headOf = plainHead, tableOnPhone = false, extra = () => 0;
+  function drawList() {
+    const rows = rowsOf(L, query), cols = L.cols.map((id) => COL[id]), some = rows.slice(0, shownRows), left = wrap.scrollLeft;
+    const open = rows.reduce((s, r) => s + (r.status === 'Draft' ? 0 : r.balance), 0);
+    byId('count').innerHTML = `<b>${rows.length} ${rows.length === 1 ? 'invoice' : 'invoices'}</b>${rows.length ? `, ${ui.money(open)} to collect` : ''}`;
+    const totals = {}; if (L.group) for (const r of rows) { const g = totals[groupOf(r, L.group)] ??= [0, 0]; g[0]++; g[1] += r.status === 'Draft' ? 0 : r.balance; }
+    const groupText = (g) => `<b>${esc(g)}</b> ${totals[g][0]} ${totals[g][0] === 1 ? 'invoice' : 'invoices'}, ${ui.money(totals[g][1])} to collect`;
+    const more = rows.length > some.length ? `<div class="more"><button class="ui-btn" id="more">Show ${Math.min(50, rows.length - some.length)} more of ${rows.length}</button></div>` : '';
+    let g = null; const grouped = (r, html) => { const x = L.group && groupOf(r, L.group), out = L.group && x !== g ? html(x) : ''; g = x; return out; };
+    if (!rows.length) wrap.innerHTML = `<div class="ui-empty nothing"><h3>${query ? `No invoice matches “${esc(query)}”` : 'No invoices like that'}</h3><p>${words(L) ? `Filters: ${esc(words(L))}.` : 'Look for a customer, a number or a project.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="unfilter">Show all invoices</button></div></div>`;
+    else if (phone.matches && !tableOnPhone) {
+      const end = cols.find((c) => c.type === 'money' && c.id === 'balance') ?? cols.find((c) => c.type === 'money'), rest = cols.filter((c) => c.id !== 'customer' && c !== end);
+      wrap.innerHTML = `<ul class="cards${L.dens ? ` is-${L.dens}` : ''}">${some.map((r) => `${grouped(r, (x) => `<li class="group">${groupText(x)}</li>`)}<li><div class="top"><span>${esc(r.customer)}</span>${end ? `<span class="ui-num">${cell(r, end)}</span>` : ''}</div><dl>${rest.map((c) => `<div class="${c.id === fresh ? 'is-new' : ''}">${c.id === 'no' || c.id === 'status' ? `<dt class="ui-sr">${c.label}</dt>` : `<dt>${c.label}</dt>`}<dd>${cell(r, c)}</dd></div>`).join('')}</dl></li>`).join('')}</ul>${more}`;
+    } else {
+      const css = getComputedStyle(wrap), pad = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight), free = wrap.clientWidth - pad, ws = widths(cols, free).map((w, i) => w + extra(cols[i])), sum = ws.reduce((s, w) => s + w, 0), fill = Math.max(0, Math.floor(free - sum));
+      let x = 0; const at = ws.map((w) => (x += w) - w);
+      const cls = (c, i) => [c.num && 'is-num', i < L.pins && 'is-pin', i === L.pins - 1 && 'is-edge', c.id === fresh && 'is-new'].filter(Boolean).join(' '), pos = (i) => i < L.pins ? ` style="left:${at[i]}px"` : '';
+      wrap.innerHTML = `<table class="ui-table ui-table--sticky list${L.dens ? ` ui-table--${L.dens}` : ''}" style="width:${sum + fill}px"><colgroup>${ws.map((w) => `<col style="width:${w}px">`).join('')}${fill ? `<col style="width:${fill}px">` : ''}</colgroup>
+        <thead><tr>${cols.map((c, i) => `<th scope="col" data-col="${c.id}" class="${cls(c, i)}"${pos(i)} aria-sort="${L.sort[0] === c.id ? (L.sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${headOf(c, i, ws[i])}</th>`).join('')}${fill ? '<td class="fill"></td>' : ''}</tr></thead>
+        <tbody>${some.map((r) => `${grouped(r, (v) => `<tr class="ui-table__group"><td colspan="${cols.length + !!fill}"><span>${groupText(v)}</span></td></tr>`)}<tr>${cols.map((c, i) => `<${c.id === 'customer' ? 'th scope="row"' : 'td'} class="${cls(c, i)}"${pos(i)}${/text/.test(c.type) && String(r[c.id]).length > 24 ? ` title="${esc(String(r[c.id]))}"` : ''}>${cell(r, c)}</${c.id === 'customer' ? 'th' : 'td'}>`).join('')}${fill ? '<td class="fill"></td>' : ''}</tr>`).join('')}</tbody></table>${more}`;
+      wrap.scrollLeft = left;
+    }
+    fresh = '';
+  }
+  wrap.addEventListener('scroll', () => wrap.classList.toggle('is-moved', wrap.scrollLeft > 1));
+  wrap.addEventListener('click', (e) => {
+    const s = e.target.closest('[data-sort]'); if (s) return change((n) => { const id = s.dataset.sort; n.sort = [id, n.sort[0] === id ? -n.sort[1] : COL[id].type === 'text' ? 1 : -1]; });
+    if (e.target.closest('#more')) { shownRows += 50; return drawList(); }
+    if (e.target.closest('#unfilter')) { query = ''; if (byId('q')) byId('q').value = ''; change((n) => Object.assign(n, { status: [], due: '', owner: '', state: '', min: '' })); $('#wrap').focus(); }
+  });
+  let lastWidth = 0; new ResizeObserver(() => { if (Math.abs(wrap.clientWidth - lastWidth) > 1) { lastWidth = wrap.clientWidth; keep(drawList); } }).observe(wrap);
+  if (byId('q')) byId('q').addEventListener('input', (e) => { query = e.target.value.trim(); shownRows = 50; drawList(); });
+  function showCol(id) { const th = $(`th[data-col="${id}"]`, wrap); if (th && !th.classList.contains('is-pin')) wrap.scrollTo({ left: Math.max(0, th.offsetLeft + th.offsetWidth - wrap.clientWidth + 64), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+
+  /* ================================================================ filter buttons and their menus (options that are about views) */
+  function setUpFilters() {
+    const box = byId('filters'); if (!box) return;
+    box.innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button class="ui-btn fbtn" data-ui-menu="f-${k}"><span id="t-${k}">${f.label}</span>${icon('chevron-down', 'sm')}</button>`).join('') + `<button class="ui-btn fbtn" data-ui-menu="f-cols">${icon('columns')}<span>Columns</span></button>`;
+    document.body.insertAdjacentHTML('beforeend', Object.entries(FILTERS).map(([k, f]) => `<div class="ui-menu ui-menu--sheet" id="f-${k}" popover aria-label="${f.label}"><button class="ui-menu__item" data-f="${k}" data-v="" role="${f.many ? 'menuitem' : 'menuitemradio'}">${icon('check', 'sm')}<span>${f.any}</span></button>${f.opts.map(([v, t]) => `<button class="ui-menu__item" data-f="${k}" data-v="${v}" role="${f.many ? 'menuitemcheckbox' : 'menuitemradio'}">${icon('check', 'sm')}<span>${t}</span></button>`).join('')}</div>`).join('')
+      + `<div class="ui-menu ui-menu--sheet" id="f-cols" popover aria-label="Columns"><label class="ui-menu__search">${icon('search', 'sm')}<input type="search" placeholder="Find a column" aria-label="Find a column"></label><div class="tall" role="menu" aria-label="Columns">${COLS.map((c) => `<button class="ui-menu__item" data-c="${c.id}" role="menuitemcheckbox"${c.id === 'customer' ? ' aria-disabled="true"' : ''}>${icon('check', 'sm')}<span>${c.label}</span></button>`).join('')}</div><p class="ui-menu__none" hidden>No column by that name</p></div>`);
+    document.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-f]'), c = e.target.closest('[data-c]');
+      if (f) change((n) => { const k = f.dataset.f, v = f.dataset.v; if (!FILTERS[k].many) n[k] = v; else n[k] = !v ? [] : STATUS.filter((s) => (s === v) !== n[k].includes(s)); });
+      if (c && c.dataset.c !== 'customer') change((n) => { const id = c.dataset.c; if (n.cols.includes(id)) n.cols = n.cols.filter((x) => x !== id); else { n.cols.push(id); fresh = id; } });
+    });
+  }
+  function drawFilters() {
+    for (const [k, f] of Object.entries(FILTERS)) {
+      const t = byId(`t-${k}`); if (!t) return;
+      const on = f.many ? L[k] : L[k] ? [L[k]] : [], names = on.map((v) => f.opts.find((o) => o[0] === v)[1].replace(' (you)', ''));
+      t.innerHTML = on.length ? `${f.label}: <b>${names[0]}${names.length > 1 ? ` +${names.length - 1}` : ''}</b>` : f.label; t.parentElement.classList.toggle('is-on', !!on.length);
+      $$(`[data-f="${k}"]`).forEach((b) => b.setAttribute(f.many && !b.dataset.v ? 'data-none' : 'aria-checked', b.dataset.v ? on.includes(b.dataset.v) : !on.length));
+    }
+    $$('[data-c]').forEach((b) => b.setAttribute('aria-checked', L.cols.includes(b.dataset.c)));
+  }
+
+  /* ================================================================ moving things with the pointer: a line shows where it lands, Escape puts it back */
+  function sortable(box, { item, handle = item, stops = item, axis = 'y', scroller, drop }) {
+    box.addEventListener('pointerdown', (e) => {
+      const h = e.target.closest(handle); if (!h || e.button || (axis === 'x' && e.pointerType !== 'mouse')) return;
+      const it = h.closest(item), y = axis === 'y', start = y ? e.clientY : e.clientX, from = scroller?.()?.[y ? 'scrollTop' : 'scrollLeft'] ?? 0; let on = false, before = null, line, p = start, timer;
+      const all = () => $$(stops, box).filter((x) => x !== it && x.offsetParent);
+      const step = () => {
+        const s = scroller?.(), r = s?.getBoundingClientRect(); if (r) { const a = y ? r.top : r.left, z = y ? r.bottom : r.right, d = p < a + 36 ? -8 : p > z - 36 ? 8 : 0; if (d) s[y ? 'scrollTop' : 'scrollLeft'] += d; }
+        const moved = (s?.[y ? 'scrollTop' : 'scrollLeft'] ?? 0) - from; it.style.translate = y ? `0 ${p - start + moved}px` : `${p - start + moved}px 0`;
+        const list = all(); before = list.find((x) => { const q = x.getBoundingClientRect(); return p < (y ? q.top + q.height / 2 : q.left + q.width / 2); }) ?? null;
+        const q = (before ?? list.at(-1)).getBoundingClientRect(), edge = before ? (y ? q.top : q.left) : (y ? q.bottom : q.right);
+        Object.assign(line.style, y ? { left: `${q.left}px`, width: `${q.width}px`, top: `${edge - 1}px`, height: '2px' } : { top: `${q.top}px`, height: `${q.height}px`, left: `${edge - 1}px`, width: '2px' });
+      };
+      const move = (ev) => {
+        p = y ? ev.clientY : ev.clientX;
+        if (!on) { if (Math.abs(p - start) < 5) return; on = true; it.classList.add('is-drag'); document.body.classList.add('is-sorting'); line = document.createElement('div'); line.className = 'dropline'; (box.closest('dialog, [popover]') ?? document.body).append(line); timer = setInterval(step, 30); }
+        step();
+      };
+      const end = (ev) => {
+        clearInterval(timer); for (const [t, f] of on_) removeEventListener(t, f, true); it.classList.remove('is-drag'); it.style.translate = ''; document.body.classList.remove('is-sorting'); line?.remove(); if (!on) return;
+        const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, true); setTimeout(() => removeEventListener('click', stop, true));
+        if (ev.type === 'pointerup') drop(it, before);
+      };
+      const esc_ = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); end(ev); } };
+      const on_ = [['pointermove', move], ['pointerup', end], ['pointercancel', end], ['keydown', esc_]]; for (const [t, f] of on_) addEventListener(t, f, true);
+    });
+  }
+
+  /* ================================================================ saved views: 5 that everybody uses, 21 when there are many */
+  const TEAM = 'Harrow Street', LATE = ['customer', 'no', 'due', 'late', 'reminders', 'reminded', 'owner', 'balance'], TAX = ['customer', 'no', 'issued', 'subtotal', 'tax', 'total'];
+  const FEW = [
+    ['all', 'All invoices', '', 'all', {}, { lock: true }],
+    ['overdue', 'Overdue', 'Priya Raghunathan', 'all', { status: ['Overdue'], sort: ['balance', -1], cols: LATE }, { star: true }],
+    ['week', 'Due this week', 'Malik Osei', 'all', { status: ['Sent', 'Part paid'], due: 'week', sort: ['due', 1] }],
+    ['mine', 'My unpaid', ME, 'me', { status: ['Sent', 'Part paid', 'Overdue'], owner: ME, sort: ['due', 1] }, { star: true }],
+    ['drafts', 'Drafts', ME, 'all', { status: ['Draft'] }],
+  ], REST = [
+    ['big', 'Over $10,000', ME, 'me', { min: '10000', sort: ['total', -1] }],
+    ['vic', 'Victoria, unpaid', ME, 'me', { state: 'VIC', status: ['Sent', 'Part paid', 'Overdue'], sort: ['balance', -1] }],
+    ['late30', 'Overdue more than 30 days', 'Priya Raghunathan', 'all', { status: ['Overdue'], due: 'late30', sort: ['late', -1], cols: LATE }],
+    ['part', 'Part paid', 'Priya Raghunathan', 'all', { status: ['Part paid'], cols: ['customer', 'no', 'due', 'total', 'paid', 'balance'] }],
+    ['tax', 'Tax by invoice', 'Rosa Lindqvist', 'all', { cols: TAX }],
+    ['monthend', 'Month end check', 'Rosa Lindqvist', 'all', { sort: ['total', -1], cols: ['customer', 'no', 'status', 'issued', 'subtotal', 'tax', 'total', 'paid', 'balance'] }],
+    ['card', 'Paid, with payment method', 'Rosa Lindqvist', 'all', { status: ['Paid'], cols: ['customer', 'no', 'issued', 'total', 'method'] }],
+    ['po', 'Large customers that need a purchase order number before they pay', 'Malik Osei', 'all', { min: '5000', status: ['Sent', 'Overdue'], cols: ['customer', 'no', 'po', 'status', 'due', 'balance'] }],
+    ['nsw', 'New South Wales', 'Tom Adeyemi', 'all', { state: 'NSW' }], ['qld', 'Queensland', 'Tom Adeyemi', 'all', { state: 'QLD' }], ['sa', 'South Australia', 'Tom Adeyemi', 'all', { state: 'SA' }],
+    ['priya', 'Priya’s customers', 'Priya Raghunathan', 'all', { owner: 'Priya Raghunathan' }], ['malik', 'Malik’s customers', 'Malik Osei', 'all', { owner: 'Malik Osei' }], ['tom', 'Tom’s customers', 'Tom Adeyemi', 'all', { owner: 'Tom Adeyemi' }],
+    ['unopened', 'Sent, by date opened', 'Malik Osei', 'all', { status: ['Sent'], sort: ['viewed', 1], cols: ['customer', 'no', 'issued', 'viewed', 'email', 'balance'] }],
+    ['month', 'Due in 30 days', 'Priya Raghunathan', 'all', { status: ['Sent', 'Part paid'], due: 'month', sort: ['due', 1] }],
+  ];
+  const make = ([id, name, owner, who, l, more]) => ({ id, name, by: owner, who, look: look(l), ...more });
+  let VIEWS = [], cur = 'all', first = 'all';
+  const view = (id = cur) => VIEWS.find((v) => v.id === id) ?? VIEWS[0], mineIs = (v) => v.by === ME && !v.lock;
+  const countOf = (v) => ROWS.filter((r) => passes(r, v.draft ?? v.look)).length;
+  const madeBy = (v) => v.lock ? 'Standard view' : `${v.by === ME ? 'You' : v.by}${v.who === 'me' ? ', only you see it' : ''}`;
+  const inWords = (v) => `${words(v.look) || 'Everything'}. ${sortWords(v.look)}`;
+
+  function change(fn) { const v = view(), n = look(L); fn(n); L = n; if (same(L, v.look)) delete v.draft; else v.draft = L; shownRows = 50; redraw(); }
+  function openView(id, quiet) { cur = id; const v = view(); L = look(v.draft ?? v.look); shownRows = 50; wrap.scrollTo(0, 0); redraw(); if (!quiet) { try { history.replaceState(null, '', `#${id}`); } catch {} ui.say(`${v.name}, ${countOf(v)} invoices`); } }
+  function reset() { const v = view(), was = v.draft; delete v.draft; L = look(v.look); redraw(); if (was) ui.toast(`Back to “${v.name}” as it was saved`, { action: 'Undo', onAction() { v.draft = was; openView(v.id, true); } }); }
+  function save() { const v = view(), was = v.look; v.look = look(L); delete v.draft; redraw(); ui.toast(v.who === 'all' ? `“${v.name}” saved for everyone at ${TEAM}` : `“${v.name}” saved`, { action: 'Undo', onAction() { const now = v.look; v.look = was; v.draft = now; openView(v.id, true); } }); }
+  function add(name, who, from = L, after = cur) { const v = { id: `v${Date.now()}`, name, by: ME, who, look: look(from) }; const at = VIEWS.findIndex((x) => x.id === after); VIEWS.splice(at + 1, 0, v); return v; }
+  function saveNew(name, who) { delete view().draft; const v = add(name, who); openView(v.id); ui.toast(`“${name}” saved. ${who === 'me' ? 'Only you see it' : `Everyone at ${TEAM} sees it`}`); }
+  function copyView(v) { let n = `${v.name} (copy)`; for (let i = 2; VIEWS.some((x) => x.name === n); i++) n = `${v.name} (copy ${i})`; const c = add(n, 'me', v.draft ?? v.look, v.id); openView(c.id); ui.toast(`“${n}” is yours to change`); }
+  function removeView(v) { const at = VIEWS.indexOf(v), was = cur, f = first; VIEWS.splice(at, 1); if (first === v.id) first = 'all'; if (cur === v.id) openView(first); else redraw(); ui.toast(`“${v.name}” deleted${v.who === 'all' ? ' for everyone' : ''}`, { action: 'Undo', onAction() { VIEWS.splice(at, 0, v); first = f; openView(was, true); } }); }
+
+  /* the line that appears when the view on screen is not the saved one */
+  function drawChange() {
+    const v = view(), box = byId('change'), can = mineIs(v), all = v.who === 'all';
+    box.hidden = !v.draft; if (!v.draft) return void (box.innerHTML = '');
+    box.innerHTML = `<span>${can ? (all ? `Changed, only you see it so far` : 'Changed') : v.lock ? 'Changed, only you see it' : `Changed, only you see it. ${v.by.split(' ')[0]} owns this view`}</span><button class="ui-btn ui-btn--ghost" data-do="reset" data-k="reset">Reset</button>${can ? `<button class="ui-btn" data-ui-popover="p-save" data-ui-align="end" data-k="savenew">Save as new</button><button class="ui-btn ui-btn--primary" data-do="save" data-k="save">${all ? 'Save for everyone' : 'Save'}</button>` : `<button class="ui-btn ui-btn--primary" data-ui-popover="p-save" data-ui-align="end" data-k="savenew">Save as new view</button>`}`;
+  }
+  function drawNote() { const v = view(), n = v.note; byId('note').innerHTML = n ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>${n.text}</p></div>${n.old ? '<button class="ui-btn ui-btn--sm" data-do="keep-old">Keep the old one for me</button>' : ''}<button class="ui-btn ui-btn--sm" data-do="ok">OK</button></div>` : ''; byId('note').hidden = !n; }
+
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-popover" id="p-save" popover aria-label="Save as a new view"><form novalidate>
+      <div class="ui-field"><label class="ui-label" for="new-name">Name of the view</label><input class="ui-input" id="new-name" maxlength="80" autocomplete="off" aria-describedby="new-err"><p class="ui-error" id="new-err" hidden></p></div>
+      <fieldset class="ui-choices"><legend>Who sees it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="me" checked><span>Only me</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="all"><span>Everyone at ${TEAM}</span></label></fieldset>
+      <p class="who" id="new-what"></p><button class="ui-btn ui-btn--primary">Save view</button></form></div>
+    <dialog class="ui-dialog ui-dialog--sm" id="d-name"><form method="dialog" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Rename view</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="re-name">Name</label><input class="ui-input" id="re-name" maxlength="80" autocomplete="off" aria-describedby="re-err" autofocus><p class="ui-error" id="re-err" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Rename</button></div></form></dialog>
+    <div class="ui-menu ui-menu--sheet" id="m-view" popover aria-label="View"></div>`);
+  function nameError(input, err, own) { const n = input.value.trim(), hit = VIEWS.find((v) => v !== own && v.name.toLowerCase() === n.toLowerCase()), text = !n ? 'Give the view a name' : hit ? `There is already a view called “${esc(hit.name)}”` : ''; err.hidden = !text; err.innerHTML = text && `${icon('alert', 'sm')}<span>${text}</span>`; input.toggleAttribute('aria-invalid', !!text); if (text) { input.setAttribute('aria-invalid', 'true'); input.focus(); } return !text && n; }
+  const pSave = byId('p-save'), newName = byId('new-name');
+  pSave.addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const w = words(L); newName.value = VIEWS.some((v) => v.name === w) ? '' : w; byId('new-err').hidden = true; newName.removeAttribute('aria-invalid'); byId('new-what').textContent = `Keeps the filters, the sorting and these ${L.cols.length} columns. New invoices that fit turn up by themselves.`; setTimeout(() => newName.select()); });
+  $('form', pSave).addEventListener('submit', (e) => { e.preventDefault(); const n = nameError(newName, byId('new-err')); if (!n) return; pSave.hidePopover(); saveNew(n, new FormData(e.target).get('who')); });
+  let target;
+  $('#d-name form').addEventListener('submit', (e) => { const n = nameError(byId('re-name'), byId('re-err'), target); if (!n) return e.preventDefault(); target.name = n; redraw(); setTimeout(() => { if (document.activeElement === document.body) ($$(`[data-k="${from.dataset.k}"]`).find((x) => x.offsetParent) ?? from).focus({ focusVisible: false }); }, 50); });
+
+  /* what can be done to a view: the same menu from every place. A button says which view it is about with data-view */
+  let MOVE = null; // ['Move left', 'Move right'] where the order can be changed
+  const act = (id, ic, text, more = '') => `<button class="ui-menu__item${more}" data-act="${id}">${icon(ic)}<span>${text}</span></button>`;
+  let from;
+  const fillMenu = (e) => {
+    const b = e.target.closest?.('[data-ui-menu="m-view"]'); if (!b || (e.type === 'keydown' && !/^Arrow/.test(e.key))) return;
+    from = b; target = view(b.dataset.view); const v = target, own = mineIs(v), at = VIEWS.indexOf(v);
+    byId('m-view').innerHTML = `${own ? act('rename', 'edit', 'Rename') : ''}${act('copy', 'copy', own ? 'Make a copy' : 'Make my own copy')}${own ? (v.who === 'me' ? act('share', 'users', `Share with everyone`) : act('unshare', 'lock', 'Make private')) : ''}<div class="ui-menu__sep"></div>${act('star', 'star', v.star ? 'Remove from favourites' : 'Add to favourites')}${first === v.id ? '' : act('first', 'home', 'Open invoices with this view')}${MOVE ? `${at > 0 ? act('back', MOVE[2], MOVE[0]) : ''}${at < VIEWS.length - 1 ? act('on', MOVE[3], MOVE[1]) : ''}` : ''}${own ? `<div class="ui-menu__sep"></div>${act('delete', 'trash', 'Delete view', ' ui-menu__item--danger')}` : ''}${own || v.lock ? '' : `<div class="ui-menu__label">Made by ${esc(v.by)}</div>`}`;
+  };
+  document.addEventListener('click', fillMenu, true); document.addEventListener('keydown', fillMenu, true);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-act]')?.dataset.act, d = e.target.closest('[data-do]')?.dataset.do, v = target;
+    if (d === 'reset') { reset(); wrap.focus({ focusVisible: false }); } if (d === 'save') { save(); wrap.focus({ focusVisible: false }); }
+    if (d === 'ok') { delete view().note; redraw(); } if (d === 'keep-old') { const n = view().note; delete view().note; const c = add(`${view().name}, my version`, 'me', n.old); openView(c.id); ui.toast(`“${c.name}” is a view only you see`); }
+    if (a === 'rename') { byId('re-name').value = v.name; byId('re-err').hidden = true; byId('re-name').removeAttribute('aria-invalid'); setTimeout(() => { ui.open('d-name'); byId('re-name').select(); }); }
+    if (a === 'copy') copyView(v); if (a === 'delete') removeView(v);
+    if (a === 'share' || a === 'unshare') { const was = v.who; v.who = a === 'share' ? 'all' : 'me'; redraw(); ui.toast(a === 'share' ? `Everyone at ${TEAM} now sees “${v.name}”` : `Only you see “${v.name}” now`, { action: 'Undo', onAction() { v.who = was; redraw(); } }); }
+    if (a === 'star') { v.star = !v.star; redraw(); ui.say(v.star ? 'Added to favourites' : 'Removed from favourites'); }
+    if (a === 'first') { const was = first; first = v.id; redraw(); ui.toast(`Invoices now open with “${v.name}”`, { action: 'Undo', onAction() { first = was; redraw(); } }); }
+    if (a === 'back' || a === 'on') moveView(v, a === 'back' ? -1 : 1);
+    if (a && a !== 'rename') setTimeout(() => { if (document.activeElement === document.body) (from.isConnected ? from : $$(`[data-k="${from.dataset.k}"]`).find((x) => x.offsetParent) ?? wrap).focus({ focusVisible: false }); });
+  });
+  function moveView(v, by_) { const at = VIEWS.indexOf(v), list = MOVE[4]?.(v) ?? VIEWS, i = list.indexOf(v), other = list[i + by_]; if (!other) return; VIEWS.splice(at, 1); VIEWS.splice(VIEWS.indexOf(other) + (by_ > 0), 0, v); redraw(); ui.say(`${v.name}, place ${i + by_ + 1} of ${list.length}`); }
+  function dropView(id, beforeId) { const v = view(id); VIEWS.splice(VIEWS.indexOf(v), 1); if (beforeId) VIEWS.splice(VIEWS.findIndex((x) => x.id === beforeId), 0, v); else VIEWS.push(v); redraw(); }
+  function redraw() { keep(() => { drawFilters(); drawChange(); drawNote(); drawList(); drawViews(); }); }
+  function startViews(many, open = 'all') { setUpFilters(); VIEWS = (many ? [...FEW, ...REST] : FEW).map(make); const h = location.hash.slice(1); openView(VIEWS.some((v) => v.id === h) ? h : open, true); }
+  const edit = (fn) => { const v = view(), n = look(L); fn(n); v.draft = L = n; };
+
+  /* ================================================================ this option */
+  const shut = new Set(), section = (v) => v.lock ? '' : v.star ? 'Favourites' : v.by === ME ? 'Mine' : `Shared at ${TEAM}`, SECTIONS = ['', 'Favourites', 'Mine', `Shared at ${TEAM}`];
+  MOVE = ['Move up', 'Move down', 'arrow-up', 'arrow-down', (v) => VIEWS.filter((x) => section(x) === section(v))];
+  const rowHtml = (v) => `<li class="row${v.id === cur ? ' is-on' : ''}" data-id="${v.id}"><button class="go" data-k="go-${v.id}"${v.id === cur ? ' aria-current="true"' : ''}${v.name.length > 24 ? ` title="${esc(v.name)}"` : ''}><span class="t">${esc(v.name)}</span>${v.draft ? '<span class="dot"></span><span class="ui-sr">changed, not saved</span>' : ''}${v.who === 'me' ? `${icon('lock', 'sm')}<span class="ui-sr">only you</span>` : ''}<span class="n">${countOf(v)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="m-view" data-view="${v.id}" data-k="more-${v.id}" aria-label="More for ${esc(v.name)}">${icon('more', 'sm')}</button></li>`;
+  function drawViews() {
+    byId('name').textContent = byId('name2').textContent = view().name;
+    const html = SECTIONS.map((s) => { const g = VIEWS.filter((v) => section(v) === s); if (!s) return `<ul>${g.map(rowHtml).join('')}</ul>`; if (!g.length) return s === 'Mine' ? `<div class="sec">Mine</div><p class="blank">Change the filters, then press Save as new view.</p>` : ''; return `<button class="sec" data-sec="${s}" data-k="sec-${s}" aria-expanded="${!shut.has(s)}">${icon('chevron-down', 'sm')}<span>${s}</span><span class="ui-num">${g.length}</span></button><ul data-list="${s}"${shut.has(s) ? ' hidden' : ''}>${g.map(rowHtml).join('')}</ul>`; }).join('');
+    for (const n of [byId('vnav'), byId('vnav2')]) { const top = n.scrollTop; n.innerHTML = html; n.scrollTop = top; }
+  }
+  for (const n of [byId('vnav'), byId('vnav2')]) {
+    n.addEventListener('click', (e) => { const s = e.target.closest('[data-sec]'), g = e.target.closest('.go'); if (s) { const k = s.dataset.sec; shut.has(k) ? shut.delete(k) : shut.add(k); keep(drawViews); } if (g) { const id = g.closest('.row').dataset.id; if (byId('d-views').open) ui.close('d-views'); keep(() => openView(id)); } });
+    n.addEventListener('keydown', (e) => { const g = e.target.closest('.go, .sec'), step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!g || !step) return; e.preventDefault(); const all = $$('.go, button.sec', n).filter((x) => x.offsetParent), i = all.indexOf(g); if (e.altKey && g.matches('.go')) return moveView(view(g.closest('.row').dataset.id), step); all[i + step]?.focus(); });
+  }
+  // a row can be dragged inside its own section
+  const sideNav = byId('vnav'); let secNow; sideNav.addEventListener('pointerdown', (e) => { secNow = e.target.closest('[data-list]'); $$('.row', sideNav).forEach((r) => r.classList.toggle('here', !!secNow && secNow.contains(r))); }, true);
+  sortable(sideNav, { item: '.row.here', handle: '.row.here > .go', scroller: () => sideNav, drop: (it, before) => { const rows = $$('.row.here', sideNav).filter((r) => r !== it), last = rows.at(-1); dropView(it.dataset.id, before ? before.dataset.id : VIEWS[VIEWS.findIndex((v) => v.id === last.dataset.id) + 1]?.id); } });
+  const fold = (on) => { byId('cols').classList.toggle('is-folded', on); byId(on ? 'unfold' : 'fold').focus({ focusVisible: false }); };
+  byId('fold').onclick = () => fold(true); byId('unfold').onclick = () => fold(false);
+  startViews(ui.state !== 'first-use', ui.state === 'changed' ? 'late30' : ui.state === 'first-use' ? 'all' : 'overdue');
+  if (ui.state === 'changed') { edit((n) => { n.owner = ME; }); redraw(); }
+  if (ui.state === 'first-use') { VIEWS = VIEWS.filter((v) => v.by !== ME); VIEWS.forEach((v) => { v.star = false; }); redraw(); }
+  if (ui.state === 'folded') byId('cols').classList.add('is-folded');
+})();
+</script>
+</body>
+</html>

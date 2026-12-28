@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. The first tab is open: the part most people came for
 2. Press a name: line and panel change at once. The row and the page do not move
 3. Read, type or scroll in one tab, look into another, come back: it is as you left it
-4. Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field
+4. Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field. Pressing the same thing again puts the focus on that button
 
 ## Behaviour
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - The row sticks to the top while a long panel scrolls. Changing tab while it is stuck shows the new panel from its top, or from where it was left
 - The chosen tab is written into the address (#parts) by replacing the entry, so a link opens the same tab and Back leaves the record. If the tabs are pages with an address of their own, make them links and let Back go from tab to tab
 - A count says how many things are inside, for every tab in the row or only where the number matters (Invoices 3). It means the same in the whole row. Counts arrive together, so names shift once at most
-- The red mark appears only after somebody tried to go on and could not, not while they are still filling in. It goes the moment the cause is fixed, while typing, without leaving the field
+- The red mark appears when somebody tried to go on and could not, or left a half-typed value behind. Not while they are typing, and not for a field they never touched. It goes the moment the cause is fixed, without leaving the field
 - A small dot marks a tab with text that has not been sent or saved
 - A value typed halfway is kept. After leaving the field it is marked with the reason below it (This address is not complete), and the press that left the field still counts
 
@@ -97,7 +97,7 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn. One press, the content changes, the row stays still. All five names also fit a phone.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.8 of 7
-- Easy: Every section was one press away at both widths; The alert led straight to the missing field in the other tab; Arrows, Home and End work and wrap at both ends
-- Hard: With no mark on a tab, nothing says what is inside the ones that are closed
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.8 of 7
+- Easy: Every section was one press away at both widths; A half-typed address left behind put a red mark on its tab, which led straight back to it; Arrows, Home and End open tabs and run round at the ends
+- Hard: Without a mark, nothing says what is in the tabs that are closed; After a reload the same tab is open, but text not yet saved is gone
 - Verdict: ship

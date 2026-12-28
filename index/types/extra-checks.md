@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you need a second step at sign-in that works for everybody: **One-time code input** (`one-code-field`). One field takes codes from a text, an email or an app. No app of yours is needed, and people know it. Build this first: the other options fall back to it.
 - If people turn the second step on themselves, or change phones: **Two-factor setup** (`set-it-up`). It ends with a code that was checked and recovery codes that were saved, so the first real sign-in is not the first test.
-- If you offer more than one method, or none and people lose phones: **Alternative verification methods** (`choose-another-way`). A code screen without another way is a locked door. This is the page behind "Use another way", so ship it together with the code field.
+- If people have more than one method, and sometimes lose the phone: **Alternative verification methods** (`choose-another-way`). A code screen without another way is a locked door. This is the page behind "Use another way", so ship it together with the code field.
 - If people stay signed in, and only a few acts are dangerous: **Step-up authentication** (`just-before-it-matters`). Reading and small changes stay free. The question comes with the act it protects, so the reason needs no explaining.
 - If your own app is on most phones, and money or access is approved often: **Push approval with number matching** (`approve-on-your-phone`). The phone shows what is being approved, which no typed code from an app can do. Match a number, or tired people press yes to a stranger.
 
@@ -34,7 +34,7 @@ Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes
 
 ### 2. Two-factor setup (`set-it-up`)
 
-Scan a square with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up.
+Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html)
 
 ### 3. Alternative verification methods (`choose-another-way`)

@@ -16,6 +16,8 @@
   /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
   .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
   @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
   body { background: var(--surface); }
   main { width: min(760px, 100%); margin: 0 auto; padding: 32px 24px; }
   .bar { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 8px; } .bar h1 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
@@ -126,12 +128,14 @@
   function fill(space) {
     const list = picked(), n = list.length, as = (...st) => list.filter((o) => st.includes(o.status)), of = (some) => (some.length < n ? ` ${some.length} of ${n}` : '');
     const draft = as('draft'), late = as('overdue'), owed = as('sent', 'overdue');
-    const top = [draft.length && ['send', 'send', `Send${of(draft)}`, draft], late.length && ['remind', 'mail', n > 1 ? `Send ${late.length} reminder${late.length > 1 ? 's' : ''}` : 'Send reminder', late], owed.length && ['paid', 'check-circle', `Mark${of(owed)} as paid`, owed], n === 1 && !as('paid', 'void').length && ['edit', 'edit', 'Edit…', list], ['copy', 'copy', n > 1 ? `Duplicate ${n}` : 'Duplicate', list], ['pdf', 'download', n > 1 ? `Download ${n} PDFs` : 'Download PDF', list]];
-    const low = [owed.length && ['void', 'x-circle', `Void${of(owed)}…`, owed], draft.length && ['remove', 'trash', `Delete ${n > 1 ? `${draft.length} ` : ''}draft${draft.length > 1 ? 's' : ''}`, draft]].filter(Boolean);
+    // About one invoice, the actions it cannot take stay in their place and say why
+    const off = (kind) => n === 1 && rowsFor(list[0]).find((r) => r && r[0] === kind)?.[3];
+    const top = [draft.length && ['send', 'send', `Send${of(draft)}`, draft], late.length && ['remind', 'mail', n > 1 ? `Send ${late.length} reminder${late.length > 1 ? 's' : ''}` : 'Send reminder', late], owed.length && ['paid', 'check-circle', `Mark${of(owed)} as paid`, owed], n === 1 && ['edit', 'edit', 'Edit…', list, off('edit')], ['copy', 'copy', n > 1 ? `Duplicate ${n}` : 'Duplicate', list], ['pdf', 'download', n > 1 ? `Download ${n} PDFs` : 'Download PDF', list]];
+    const low = [(owed.length || (n === 1 && !draft.length)) && ['void', 'x-circle', `Void${owed.length ? of(owed) : ''}…`, owed, off('void')], draft.length && ['remove', 'trash', `Delete ${n > 1 ? `${draft.length} ` : ''}draft${draft.length > 1 ? 's' : ''}`, draft]].filter(Boolean);
     const rows = space ? [['all', 'check', 'Select all'], ['pdf-all', 'download', 'Download all as PDF']] : [...top.filter(Boolean), ...(low.length ? [0, ...low] : [])];
     menu.setAttribute('aria-label', space ? 'All invoices' : `Actions for ${n > 1 ? `${n} invoices` : list[0].no}`);
-    menu.innerHTML = (space ? '' : n < 2 ? `<div class="ui-menu__label for" role="presentation">${list[0].no}, ${ui.escape(list[0].who)}</div>` : `<div class="ui-menu__label" role="presentation">${n} invoices</div>`) + rows.map((r) => (r ? `<button type="button" class="ui-menu__item${/void|remove/.test(r[0]) ? ' ui-menu__item--danger' : ''}" role="menuitem">${ui.icon(r[1])}<span>${r[2]}</span></button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('');
-    $$('.ui-menu__item', menu).forEach((b, i) => { const r = rows.filter(Boolean)[i]; b.onclick = () => setTimeout(() => {
+    menu.innerHTML = (space ? '' : n < 2 ? `<div class="ui-menu__label for" role="presentation">${list[0].no}, ${ui.escape(list[0].who)}</div>` : `<div class="ui-menu__label" role="presentation">${n} invoices</div>`) + rows.map((r) => (r ? `<button type="button" class="ui-menu__item${/void|remove/.test(r[0]) && !r[4] ? ' ui-menu__item--danger' : ''}" role="menuitem"${r[4] ? ' aria-disabled="true"' : ''}>${ui.icon(r[1])}${r[4] ? `<span class="ui-two ui-two--wrap"><span>${r[2]}</span><small>${r[4]}</small></span>` : `<span>${r[2]}</span>`}</button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('');
+    $$('.ui-menu__item', menu).forEach((b, i) => { const r = rows.filter(Boolean)[i]; b.onclick = () => r[4] || setTimeout(() => {
       if (r[0] === 'all') { INVOICES.forEach((o) => chosen.add(o.no)); render(); } else if (r[0] === 'pdf-all') act('pdf', INVOICES); else act(r[0], r[3]);
     }); });
   }
@@ -156,6 +160,7 @@
   let swallow = false;
   document.addEventListener('pointerdown', (e) => { swallow = false; if (menu.matches(':popover-open') && !menu.contains(e.target) && !e.target.closest('#actions')) { close(); swallow = e.button === 0; } }, true);
   document.addEventListener('click', (e) => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('mousedown', (e) => { if (swallow) e.preventDefault(); }, true); // letting go after a long press must not take the focus out of the menu
   document.addEventListener('scroll', (e) => { if (!menu.contains(e.target)) close(); }, true);
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
 
@@ -175,6 +180,7 @@
     if (to !== undefined) { e.preventDefault(); const n = Math.max(0, Math.min(l.length - 1, to)); go(n); if (e.shiftKey) pick(n, { range: true }); }
     else if (e.key === ' ') { e.preventDefault(); pick(i, { add: true }); }
     else if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); INVOICES.forEach((o) => chosen.add(o.no)); render(); }
+    else if (e.key === 'Escape' && menu.matches(':popover-open')) close();
     else if (e.key === 'Escape' && chosen.size) { chosen.clear(); render(); }
     else if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey) || e.key === 'Enter') { e.preventDefault(); const r = l[i].getBoundingClientRect(); openAt(l[i], { x: r.left + 24, y: r.top + 32 }); }
   });

@@ -4,11 +4,11 @@
 One small link in the page; press it and a short explanation opens right below.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One extra piece at one spot: where to find a number, how a price is made up, a rarely used field.
 - Avoid when: Most people need it (print it in the page), or there are several in a row (use an accordion).
-- Gains: Help stands exactly where the question comes up; Costs one line and does not leave the page; Works without any script
+- Gains: Help stands exactly where the question comes up; Costs one line and does not leave the page; Opening and closing work without any script
 - Costs: Easy to overlook, so never put anything needed in it; Some people take it for a link to another page
 - Seen in: GOV.UK Design System, NSW Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html (add `?state=closed`, `?state=open`, `?state=filled-in`, `?state=error-inside`)
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If it holds a field that has been filled in, the closed link says so: Purchase order number: PO4471. Nothing typed is lost by closing
 - Optional fields that are closed are still sent with the form
 - If a field inside is wrong when the form is sent, the part opens, the error shows and the cursor goes to the field
+- A long value in the closed link wraps under itself. It is not cut
 - The browser's own search finds the text inside and opens it
 - Never place one inside another
 
@@ -46,6 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Filled in: closed, and the link carries the value
 - Error inside: open, message under the field, cursor in the field
 - Hover: light grey behind the link. Focus: ring around it
+- Order sent twice by a double press: placed once
 
 ## Keyboard
 
@@ -82,3 +84,11 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 - [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+
+## Tested by agents, not by people
+
+- Feel: Quiet and quick: the help opens right where the question comes up, and closes at the same spot.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6.2 of 7
+- Easy: The sum opens between its line and the total; A purchase order number: one press and the cursor is in the field; A closed link shows the number that was typed
+- Hard: It gives no overview of a page: each link speaks for one thing; A long number makes the closed link three lines high
+- Verdict: ship

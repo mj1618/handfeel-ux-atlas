@@ -4,12 +4,12 @@
 Activity in the wide column, editable details in a sidebar next to it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers, cases, orders and jobs that several people come back to over days or weeks.
 - Avoid when: The record has eight fields and no history, or it owns hundreds of things that need their own table.
 - Gains: Activity and details in one view, no page change; Changing one fact costs two presses and never opens a form; A note, a call and a reply all start in the same box; Works for nearly every kind of record, so the whole product can share it
-- Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list; Related lists only get a link
+- Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list, and on a phone most of them wait behind "All details"; Related lists only get a link
 - Seen in: HubSpot, Sentry
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Heading "Activity" with a filter at its right: All, Customer, Notes
 5. One box to write in, one line high until it is used
 6. The entries, newest first, under day headings: Today, Yesterday, then "Tue 10 March"
-7. Side column of 328 px with details in ruled groups: the job, money, the thing itself, the customer, what came before. Label left, value right of it
+7. Side column of 328 px with details in ruled groups: the job, money, the thing itself, the customer, earlier repairs. Label left, value right of it
 
 ## Flow
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The filter Customer shows messages and calls in both directions, Notes shows team notes and photos, and changes are only in All. Writing something the filter would hide sets it back to All
 - Undo takes back the change and removes its line from the activity. Only the newest change offers it. A message that has gone out has no Undo
 - Amounts that nobody agreed to say so beside the figure: "$486.00 not agreed yet", "$401.00 if they say yes"
+- A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
 
 ## States
 
@@ -91,3 +92,12 @@ One column in this order: name and state, next step, four details, then the acti
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+
+## Tested by agents, not by people
+
+- Feel: Everything about one job in one look. Changing a detail or writing a line starts right where it stands.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.2 of 7
+- Easy: Assignee, date and place change in place in two presses; Notes, calls and replies start in one box above the activity
+- Hard: Older facts sit at the foot of the side column; On a phone most details wait behind All details
+- Still open: On a phone the saving note covers the newest line of the activity for six seconds
+- Verdict: ship

@@ -74,6 +74,6 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 
 ## Often used with it
 
-[Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=line-items. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.json

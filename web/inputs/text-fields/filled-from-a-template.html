@@ -79,17 +79,23 @@ function say(error) {
   if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(error)}</span>`; area.setAttribute('aria-invalid', 'true'); } else { msg.textContent = HINT; area.removeAttribute('aria-invalid'); }
 }
 const list = (all) => `Not sent. Fill in: ${all.map((b) => b.label).join(', ')}.`;
+let words = []; // the pieces of the copy: plain text and blanks in turn
 function paint() {
-  const v = area.value, all = blanks(); let at = 0; copy.replaceChildren();
-  for (const b of all) { const m = document.createElement('mark'); m.textContent = v.slice(b.from, b.to); copy.append(v.slice(at, b.from), m); at = b.to; }
-  copy.append(v.slice(at), '\u200b');
+  const v = area.value, all = blanks(), parts = []; let at = 0;
+  for (const b of all) { parts.push(v.slice(at, b.from), v.slice(b.from, b.to)); at = b.to; } parts.push(v.slice(at));
+  // New elements only when a blank comes or goes. Putting them in on every key would cut undo into single letters.
+  if (words.length !== parts.length) {
+    words = parts.map(() => new Text());
+    copy.replaceChildren(...words.map((t, i) => { if (i % 2 === 0) return t; const m = document.createElement('mark'); m.append(t); return m; }), '\u200b');
+  }
+  parts.forEach((p, i) => { words[i].data = p; });
   if (refused) { if (all.length) say(list(all)); else if (v.trim()) say(); }
-  shownFor = null; foot();
+  foot();
 }
 /* One line under the box: the answers for the blank you are in, otherwise how many are left */
 let shownFor = null;
 function foot() {
-  const all = blanks(), b = current(), options = b && CHOICES[b.label], key = `${all.length}|${options ? b.from : ''}|${b?.label ?? ''}`;
+  const all = blanks(), b = current(), options = b && CHOICES[b.label], key = `${all.length}|${options ? b.from : ''}|${b?.label ?? ''}|${used && !!area.value.trim()}`;
   if (key === shownFor) return; shownFor = key;
   $('#note-left').textContent = all.length ? `${all.length} blanks left. Tab goes to the next one.` : '';
   if (options) below.innerHTML = `<span>${b.label[0].toUpperCase()}${b.label.slice(1)}</span>${options.map((o) => `<button type="button" class="ui-btn ui-btn--sm" data-say="${o}">${o}</button>`).join('')}`;

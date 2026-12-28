@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sih { position: relative; width: 100%; height: 100%; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 18px; line-height: 26px; user-select: none; -webkit-user-select: none; }
+  .sih button { border: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; padding: 0; }
+  .sih h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.01em; } .sih h1:focus { outline: 0; }
+  .sih p { margin: 0; color: var(--text-muted); }
+  .sih-all { height: 100%; display: grid; grid-template-columns: 1fr 330px; } .sih-left { padding: 34px 36px; display: flex; flex-direction: column; } .sih h1.sih-clock { font-size: 104px; line-height: 104px; font-weight: 300; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .sih-people { display: flex; gap: 14px; margin-top: auto; } .sih-people button { display: grid; justify-items: center; gap: 6px; width: 84px; font-weight: 600; font-size: 16px; line-height: 20px; }
+  .sih-face { position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--c); color: var(--bg); font-size: 26px; font-weight: 600; }
+  .sih-right { padding: 34px 30px; background: var(--surface); } .sih-right h2 { margin: 0 0 10px; font-size: 20px; line-height: 28px; font-weight: 600; } .sih-right ul, .sih-me ul { margin: 0; padding: 0; list-style: none; } .sih-right li { padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .sih-mic { position: absolute; right: 24px; bottom: 22px; width: 68px; height: 68px; border-radius: 50%; background: var(--accent) !important; color: var(--on-accent) !important; display: grid; place-items: center; } .sih-mic svg { width: 30px; }
+  .sih-hear { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 22px; padding: 26px 32px; min-height: 120px; background: var(--surface); box-shadow: 0 -1px 0 var(--border), 0 -20px 60px -10px rgb(0 0 0 / .25); font-size: 26px; line-height: 34px; font-weight: 500; } .sih-hear i { display: flex; gap: 5px; align-items: center; height: 44px; } .sih-hear i::before, .sih-hear i::after, .sih-hear i b { content: ""; width: 7px; height: 20px; border-radius: 4px; background: var(--accent); animation: sih-wave .7s ease-in-out infinite alternate; } .sih-hear i b { animation-delay: -.3s; height: 40px; } @keyframes sih-wave { to { transform: scaleY(.35); } }
+  .sih-try { margin-left: auto; display: flex; gap: 10px; } .sih-try button { min-height: 52px; padding: 0 18px; border-radius: 26px; background: var(--surface-2); font-size: 17px; line-height: 22px; font-weight: 600; }
+  .sih-me { height: 100%; padding: 28px 36px; background: color-mix(in srgb, var(--c) 9%, var(--bg)); } .sih-top { display: flex; align-items: center; gap: 18px; } .sih-ring { position: relative; } .sih-ring svg { position: absolute; inset: -8px; width: 84px; height: 84px; transform: rotate(-90deg); } .sih-ring circle { fill: none; stroke: var(--c); stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 100)); transition: stroke-dashoffset 1s linear; }
+  .sih-btn { min-height: 56px; padding: 0 24px !important; border-radius: 28px; background: var(--surface-2) !important; font-weight: 600 !important; } .sih-top .sih-btn { margin-left: auto; } .sih-btn.is-main { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .sih-me li { display: flex; align-items: baseline; gap: 26px; padding: 15px 0; border-bottom: 1px solid var(--border); font-size: 24px; line-height: 32px; font-weight: 500; } .sih-me li span { width: 76px; color: var(--text-muted); font-variant-numeric: tabular-nums; font-weight: 400; } .sih-me li small { margin-left: auto; font-size: 18px; font-weight: 400; color: var(--text-muted); }
+  .sih-ask { height: 100%; display: grid; grid-template-columns: 1fr 330px; align-items: center; padding: 28px 36px; } .sih-dots { display: flex; gap: 18px; margin: 22px 0 10px; } .sih-dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--text-muted); } .sih-dots i.is-in { background: var(--text); border-color: var(--text); } .sih-say { min-height: 26px; } .sih-say.is-bad { color: var(--bad); font-weight: 600; }
+  .sih-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .sih-pad button { height: 92px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 30px; font-weight: 500; } .sih-pad .is-word { font-size: 17px; font-weight: 600; }
+  .sih-who { height: 100%; display: grid; align-content: center; justify-items: center; gap: 12px; text-align: center; padding: 0 60px; } .sih-who .sih-people { margin: 18px 0; gap: 34px; } .sih-who .sih-face { width: 92px; height: 92px; font-size: 34px; }
+  .sih button:focus-visible { outline-offset: 5px; } 
+  @media (prefers-reduced-motion: reduce) { .sih * { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sih" id="sih"></main>
+
+<script>
+(() => {
+  const root = document.getElementById('sih');
+  const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg>';
+  const WHO = {
+    anna: { name: 'Anna', c: 'var(--accent)', pin: '1234', day: [['09:30', 'Dentist', 'Leave at 09:10'], ['13:00', 'Lunch with Maria', 'Corner Café'], ['17:15', 'Pick up Leo', 'School']] },
+    ben: { name: 'Ben', c: 'var(--accent-2)', pin: '2580', day: [['08:45', 'Team call', '30 min'], ['18:00', 'Football', 'Sports hall']] },
+    leo: { name: 'Leo', c: 'var(--good)', day: [['08:00', 'School', 'Bring sports clothes'], ['16:00', 'Swimming', 'Pool'], ['19:30', 'Bed', '']] },
+  };
+  const STAY = 30;
+  let at = '', who = 'anna', pin = '', say = '', bad = false, tries = 0, left = 0, tick = 0, timer = 0;
+  const face = (k) => `<span class="sih-face" style="--c:${WHO[k].c}" aria-hidden="true">${WHO[k].name[0]}</span>`;
+  const people = () => `<div class="sih-people">${Object.keys(WHO).map((k) => `<button type="button" data-who="${k}">${face(k)}${WHO[k].name}</button>`).join('')}</div>`;
+  const PAGES = {
+    all: () => `<div class="sih-all"><section class="sih-left"><h1 tabindex="-1" class="sih-clock">07:42</h1><p style="font-size:22px;margin-top:8px">Monday 28 December · 4° and dry</p><p style="margin-top:auto;padding-bottom:12px">See your own day</p>${people().replace('sih-people"', 'sih-people" style="margin-top:0"')}</section><section class="sih-right"><h2>Shopping, for everybody</h2><ul><li>Milk</li><li>Bread</li><li>Apples</li><li>Dishwasher tablets</li></ul></section></div><button type="button" class="sih-mic" data-go="listen" aria-label="Speak">${MIC}</button>`,
+    pin: () => `<div class="sih-ask"><div>${face(who)}<h1 tabindex="-1" style="margin-top:16px">Hello, ${WHO[who].name}</h1><div class="sih-dots" id="sih-d" role="img"></div><p class="sih-say" id="sih-m" role="status"></p><button type="button" class="sih-btn" data-go="all" style="margin-top:22px">Not ${WHO[who].name}</button></div><div class="sih-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('')}<button type="button" class="is-word" data-go="phone">Use phone</button><button type="button" data-n="0">0</button><button type="button" class="is-word" data-n="del">Delete</button></div></div>`,
+    phone: () => `<div class="sih-who">${face(who)}<h1 tabindex="-1">Say yes on ${WHO[who].name}’s phone</h1><p>Nothing is shown here until then.</p><button type="button" class="sih-btn" data-go="all">Cancel</button></div>`,
+    unknown: () => `<div class="sih-who"><h1 tabindex="-1">I do not know this voice yet</h1><p>Personal things stay closed. Is it one of you?</p>${people()}<button type="button" class="sih-btn" data-go="all">Somebody else</button></div>`,
+    me: () => `<div class="sih-me" style="--c:${WHO[who].c}"><div class="sih-top"><span class="sih-ring" id="sih-r">${face(who)}<svg viewBox="0 0 84 84" aria-hidden="true"><circle pathLength="100" cx="42" cy="42" r="40"/></svg></span><div><h1 tabindex="-1">${WHO[who].name}’s day</h1><p id="sih-l"></p></div><button type="button" class="sih-btn" data-go="close">Close now</button></div><ul style="margin-top:20px">${WHO[who].day.map((d) => `<li><span>${d[0]}</span>${d[1]}<small>${d[2]}</small></li>`).join('')}</ul></div>`,
+  };
+  function show(next) {
+    clearTimeout(timer); clearInterval(tick); at = next; pin = ''; say = ''; bad = false;
+    root.innerHTML = PAGES[at]();
+    if (at === 'pin') paint();
+    if (at === 'phone') timer = setTimeout(() => open(who, 'Yes from your phone'), 3200);
+    if (at === 'me') { left = STAY; ring(); tick = setInterval(() => { left--; if (left <= 0) { show('all'); hf.announce('Closed. This is the screen for everybody.'); } else ring(); }, 1000); }
+    if (!hf.preview) root.querySelector('h1').focus({ preventScroll: true });
+  }
+  const ring = () => { document.getElementById('sih-r').style.setProperty('--p', left / STAY * 100); document.getElementById('sih-l').textContent = `Closes by itself in ${left} s`; };
+  function open(k, why) { who = k; tries = 0; show('me'); hf.announce(`${why}. ${WHO[k].name}'s day.`); }
+  function paint() { const d = document.getElementById('sih-d'); if (!d) return; d.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pin.length ? 'is-in' : ''}"></i>`).join(''); d.setAttribute('aria-label', `${pin.length} of 4 digits`); const m = document.getElementById('sih-m'); m.textContent = say || 'Your four-digit PIN'; m.classList.toggle('is-bad', bad); }
+  function digit(n) {
+    if (at !== 'pin' || pin.length > 3) return; say = ''; bad = false; pin = n === 'del' ? pin.slice(0, -1) : pin + n; paint();
+    if (pin.length === 4) timer = setTimeout(() => { if (pin === WHO[who].pin) open(who, 'Open'); else { pin = ''; tries++; if (tries >= 4) { tries = 0; show('phone'); return; } bad = true; say = 'Not your PIN. Try again.'; paint(); } }, 180);
+  }
+  /* Speaking is asking and proving at once. Who spoke is acted out by the words: see "simulates". */
+  function listen() { document.querySelector('.sih-hear')?.remove(); root.insertAdjacentHTML('beforeend', `<div class="sih-hear" role="status"><i aria-hidden="true"><b></b></i><span>I am listening</span><div class="sih-try"><button type="button" data-say="What is on my calendar?">“What is on my calendar?”</button><button type="button" data-say="A visitor asks: what is on my calendar?">A visitor asks</button></div></div>`); if (!hf.preview) root.querySelector('.sih-try button').focus({ preventScroll: true }); clearTimeout(timer); timer = setTimeout(() => { document.querySelector('.sih-hear')?.remove(); }, 9000); }
+  function hear(t) {
+    clearTimeout(timer);
+    let bar = document.querySelector('.sih-hear'); if (!bar) { listen(); clearTimeout(timer); bar = document.querySelector('.sih-hear'); }
+    const visitor = /visitor|guest|stranger/i.test(t), mine = /\bmy\b|\bme\b|calendar|day|message/i.test(t), k = /\bben\b/i.test(t) ? 'ben' : /\bleo\b/i.test(t) ? 'leo' : 'anna';
+    bar.querySelector('span').textContent = `“${t.replace(/^A visitor asks: /, '').slice(0, 60)}”`; bar.querySelector('.sih-try').remove();
+    timer = setTimeout(() => { if (/close|goodbye|bye/i.test(t)) show('all'); else if (visitor) show('unknown'); else if (mine) open(k, `I know your voice, ${WHO[k].name}`); else { bar.querySelector('span').textContent = 'Try “What is on my calendar?”'; timer = setTimeout(() => bar.remove(), 2500); } }, 1300);
+  }
+  hf.on('voice', hear);
+  root.addEventListener('click', (e) => {
+    const n = e.target.closest('[data-n]'); if (n) return digit(n.dataset.n);
+    const s = e.target.closest('[data-say]'); if (s) return hear(s.dataset.say);
+    const w = e.target.closest('[data-who]'); if (w) { who = w.dataset.who; tries = 0; return WHO[who].pin ? show('pin') : open(who, 'Open'); }
+    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) { if (at === 'me') { left = STAY; ring(); } return; }
+    if (go === 'listen') listen(); else if (go === 'close') show('all'); else show(go);
+  });
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey) return; if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit('del'); else if (e.key === 'Escape') { if (document.querySelector('.sih-hear')) document.querySelector('.sih-hear').remove(); else show('all'); } });
+  addEventListener('wheel', (e) => { if (at !== 'all' && at !== 'unknown' || e.ctrlKey) return; e.preventDefault(); const f = [...root.querySelectorAll('.sih-people button')], i = f.indexOf(document.activeElement); f[Math.min(f.length - 1, Math.max(0, i + Math.sign(e.deltaY)))].focus({ preventScroll: true }); }, { passive: false });
+  show('all');
+  if (hf.preview) { /* a card: the question, then the answer */
+    let loop, asked = false;
+    const play = () => { asked = !asked || hf.reducedMotion; show(asked ? 'all' : 'me'); if (asked) { listen(); clearTimeout(timer); const bar = document.querySelector('.sih-hear'); bar.querySelector('span').textContent = '“What is on my calendar?”'; bar.querySelector('.sih-try').remove(); } loop = setTimeout(play, asked ? 3600 : 4200); };
+    hf.on('pause', () => { clearTimeout(loop); clearInterval(tick); }); hf.on('resume', play); play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

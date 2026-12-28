@@ -303,6 +303,7 @@
     if (+a.value === +b.value) { if (e.target === a) a.value = Math.max(0, b.value - 1); else b.value = +a.value + 1; } const v = paintSlider(f); $$('[data-end]', el).forEach((i, k) => { i.value = v[k] ?? ''; }); write(f)(v); });
   /* The handles move in steps. The two boxes take any number, and the handles go to the nearest step around it. */
   const endOf = (i) => { const t = i.value.replace(/[^\d]/g, ''); return t === '' ? null : +t; };
+  inside.addEventListener('focusin', (e) => { if (e.target.dataset.end) e.target.select(); });
   function typedEnds(el, f) { const v = $$('[data-end]', el).map(endOf), s = STEPS[f]; if (v[0] != null && v[1] != null && v[0] > v[1]) return; const at = place(s, v); $$('[type="range"]', el).forEach((i, k) => { i.value = at[k]; }); fill(el, at, s); paintSlider(f); write(f)(v); }
   inside.addEventListener('change', (e) => { const el = e.target.closest('[data-s]'); if (!el || !e.target.dataset.end) return; const ends = $$('[data-end]', el), v = ends.map(endOf); if (v[0] != null && v[1] != null && v[0] > v[1]) { v.reverse(); ends.forEach((i, k) => { i.value = v[k]; }); typedEnds(el, el.dataset.s); } });
   inside.addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'), g = e.target.closest('[data-go]'); if (p) { const cur = read('status', [])(), v = p.dataset.pick, next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]; p.setAttribute('aria-pressed', next.includes(v)); write('status')(next); } if (g) levelTwo(g.dataset.go); });

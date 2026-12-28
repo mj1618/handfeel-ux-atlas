@@ -66,7 +66,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
   .over { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; }
   .over > * { position: static; height: auto; min-height: 60px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) 16px; }
   .over .ui-bulk { flex-wrap: wrap; } .over .ui-bulk > .sum { margin: 0; flex: 1; line-height: 18px; } .over .ui-bulk > .sum span { display: block; font-size: var(--fs-13); } .over .ui-bulk > .ui-check, .over .ui-bulk__sep { display: none; }
-  .over .ui-bulk #everything { order: 5; flex-basis: 100%; justify-content: flex-start; }
+  .over .ui-bulk #everything { order: 5; flex-basis: 100%; justify-content: flex-start; margin-left: -10px; }
   .over .ui-bulk .end { margin: 0; }
   .done { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border-top: 1px solid var(--line-press); box-shadow: none; }
   .ui-page { padding-bottom: 96px; }
@@ -264,9 +264,9 @@ $('withdraw').addEventListener('click', () => {
 $('undo').addEventListener('click', () => undo?.());
 $('bye').addEventListener('click', () => { $('done').hidden = true; sync(); $('rows').querySelector('.ui-check')?.focus({ focusVisible: false }); });
 
-const filter = () => { view.q = $('q').value.trim(); view.state = $('state').value; view.page = 0; last = null; draw(); };
+const filter = () => { view.q = $('q').value.trim(); view.state = $('state').value; view.page = 0; last = null; $('done').hidden = true; draw(); }; // the result line gives the header back as soon as the list changes
 $('q').addEventListener('input', filter); $('state').addEventListener('change', filter);
-const turn = (by) => { view.page += by; last = null; draw(); scrollTo(0, 0); if (chosen.size) told(); };
+const turn = (by) => { view.page += by; last = null; $('done').hidden = true; draw(); scrollTo(0, 0); if (chosen.size) told(); };
 $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
 addEventListener('resize', sync);
 

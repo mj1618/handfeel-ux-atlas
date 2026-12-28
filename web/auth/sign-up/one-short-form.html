@@ -17,7 +17,7 @@
   .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
 
   /* The form side */
-  .form { width: min(344px, calc(100% - 40px)); display: grid; gap: var(--sp-6); align-content: center; }
+  .form { width: min(344px, calc(100% - 40px)); display: grid; gap: var(--sp-6); align-content: start; margin: 0 auto; padding: max(48px, calc(50dvh - 352px)) 0 var(--sp-10); }
   .form form { display: grid; gap: var(--sp-5); }
   .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
   .providers { display: grid; gap: var(--sp-2); }
@@ -82,8 +82,8 @@
           <p class="fine">By creating an account you agree to the <button class="ui-link" type="button" data-ui-dialog="rules" style="border:0;background:none;padding:2px 0;cursor:pointer">terms</button>.</p></div>
       </form>
       <div class="ui-divider ui-divider--label">or</div>
-      <div class="providers"><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="work"><i data-ui-icon="building"></i><span>Continue with work account</span></button><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="passkey"><i data-ui-icon="key"></i><span>Continue with a passkey</span></button></div>
-      <div class="foot"><p>Already have an account? <a class="ui-link" href="#signin" id="to-signin">Sign in</a></p><p>Is your team here already? Ask for an invitation, so you land in the same books.</p></div>
+      <div class="providers"><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="work"><i data-ui-icon="building"></i><span>Continue with a work account</span></button><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="passkey"><i data-ui-icon="key"></i><span>Continue with a passkey</span></button></div>
+      <div class="foot"><p>Already have an account? <a class="ui-link" href="#signin" id="to-signin">Sign in</a></p><p>Is your team here already? Ask for an invitation, so you share the same invoices.</p></div>
     </section>
 
     <!-- The email has an account already: the same page turns into sign-in -->
@@ -143,7 +143,11 @@
 
   /* ---- views ---- */
   const views = ['v-join', 'v-exists', 'v-mail'];
-  function view(v, focus = true) {
+  /* Each view is a step in the browser's history, so Back goes to the form and not off the page */
+  let now = 'v-join';
+  addEventListener('popstate', (e) => { if (now === 'inside') return; const v = e.state?.v ?? 'v-join'; if (v === 'v-exists') { now = v; return exists(me.email, true, !me.email); } view(v, false, false); id(v === 'v-mail' ? 'mail2' : 'email').focus(); });
+  function view(v, focus = true, push = true) {
+    if (push && v !== now) history[v === 'inside' || now === 'inside' ? 'replaceState' : 'pushState']({ v }, ''); now = v;
     const inside = v === 'inside'; id('outside').hidden = inside; id('inside').hidden = !inside;
     views.forEach((k) => { id(k).hidden = k !== v; });
     scrollTo(0, 0);
@@ -151,7 +155,7 @@
   }
   const fail = (input, e, text) => { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; e.hidden = false; };
   const clear = (input, e) => { input.removeAttribute('aria-invalid'); e.hidden = true; };
-  const mailWrong = (v) => !v ? 'Type your email.' : !v.includes('@') ? 'An email has an @ in it.' : !/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
+  const mailWrong = (v) => !v ? 'Type your email.' : !v.includes('@') ? 'An email has an @ in it.' : !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
   const mailHtml = (m) => ui.escape(m).replace('@', '<wbr>@');
   const busy = (b, ms, then) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const checkMail = (input, e) => { const w = mailWrong(input.value.trim()); if (w) fail(input, e, w); else clear(input, e); return !w; };
@@ -201,9 +205,9 @@
     if (!okMail) return id('email').focus(); if (!okPw) return id('pw').focus();
     busy(id('go'), 700, () => enter(mail));
   });
-  function exists(mail, focus = true, asked = false) { me.email = mail; id('ex-ask').hidden = !!mail; id('ex-who').hidden = !mail; id('ex-new').hidden = !!mail; clear(id('ex-in'), id('ex-in-e')); id('ex-mail').innerHTML = mailHtml(mail); $('h1', id('v-exists')).textContent = asked ? 'Welcome back' : 'You already have an account'; $('.lead', id('v-exists')).textContent = asked ? 'Sign in to carry on.' : 'Sign in with your password to go on.'; id('old').value = ''; clear(id('old'), id('old-e')); id('link-sent').hidden = true; view('v-exists', false); id('send-link').firstElementChild.textContent = 'Email me a link instead'; if (focus) { id(mail ? 'old' : 'ex-in').focus(); if (!asked) hf.announce('You already have an account. Type your password to sign in.'); } }
+  function exists(mail, focus = true, chosen = false) { me.email = mail; id('ex-ask').hidden = !!mail; id('ex-who').hidden = !mail; id('ex-new').hidden = !!mail; clear(id('ex-in'), id('ex-in-e')); id('ex-mail').innerHTML = mailHtml(mail); $('h1', id('v-exists')).textContent = chosen ? 'Welcome back' : 'You already have an account'; $('.lead', id('v-exists')).textContent = chosen ? 'Sign in to carry on.' : 'Sign in with your password to go on.'; id('old').value = ''; clear(id('old'), id('old-e')); id('link-sent').hidden = true; view('v-exists', false); id('send-link').firstElementChild.textContent = 'Email me a link instead'; if (focus) { id(mail ? 'old' : 'ex-in').focus(); if (!chosen) hf.announce('You already have an account. Type your password to sign in.'); } }
   id('to-signin').addEventListener('click', (e) => { e.preventDefault(); const m = id('email').value.trim(); exists(mailWrong(m) ? '' : m, true, true); });
-  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { view('v-join', false); id('email').focus(); id('email').select(); }));
+  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { if (history.state?.v && history.state.v !== 'v-join' && !asked) return history.back(); view('v-join', false); id('email').focus(); id('email').select(); }));
   const whoIs = () => { if (id('ex-ask').hidden) return true; if (!checkMail(id('ex-in'), id('ex-in-e'))) { id('ex-in').focus(); return false; } me.email = id('ex-in').value.trim(); return true; };
   id('signin').addEventListener('submit', (e) => { e.preventDefault(); if (!whoIs()) return; const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = true; me.name = { 'emma@walsh.example': 'Emma Walsh', 'daniel@brightside.example': 'Daniel Kim' }[me.email.toLowerCase()] ?? ''; enter(me.email); }); });
   id('send-link').addEventListener('click', (e) => whoIs() && busy(e.currentTarget, 600, () => { const p = id('link-sent'); p.textContent = `Sent to ${me.email}. The link works once, for 30 minutes.`; p.hidden = false; id('send-link').firstElementChild.textContent = 'Send it again'; }));
@@ -217,22 +221,32 @@
     { name: 'Connect your bank', sub: 'See payments as they arrive', locked: true }];
   const draw = () => { id('list').innerHTML = TASKS.map((s, i) => `<div class="task"><div><b>${s.name}</b><small>${s.value ? ui.escape(s.value) : s.locked && !me.known ? 'Confirm your email first' : s.sub}</small></div><div class="act">${s.value ? `<span class="ui-status ui-status--done ui-status--good">${s.done}</span>` : s.locked && !me.known ? `<span class="ui-muted">${ui.icon('lock')}</span>` : `<button class="ui-btn ${i === TASKS.findIndex((x) => !x.value) ? 'ui-btn--primary' : ''}" data-book="${i}" aria-label="${s.act ?? 'Connect'}: ${s.name}">${s.act ?? 'Connect'}</button>`}</div></div>`).join(''); };
   function enter(mail, focus) {
+    clearTimeout(sayTimer); remember('');
     me.email = mail; id('sent-to').innerHTML = mailHtml(mail); id('me-mail').textContent = mail; id('mail3').value = mail; id('confirm').hidden = me.known;
     id('in-title').textContent = me.known ? `${me.name ? `Hello ${me.name.split(' ')[0]}. ` : ''}What is next?` : 'Welcome. Create your first invoice';
     draw(); view('inside', focus); }
   let want;
   id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (!b) return; want = TASKS[+b.dataset.book]; if (!want.ask) { want.value = 'Harbour Bank, account ending 4471'; want.done = 'Connected'; draw(); return ui.toast('Bank connected'); }
     const [t, p, l, go] = want.ask; id('named-t').textContent = t; id('named-p').textContent = p; $('label[for=name]').textContent = l; id('book-it').textContent = go; id('name').value = ''; clear(id('name'), id('name-e')); ui.open('named', b); id('name').focus(); });
-  id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('name').value.trim(), t = want; if (!v) { fail(id('name'), id('name-e'), 'Type a name.'); return id('name').focus(); } t.value = v; ui.close(id('named')); draw(); ui.toast(t.said(v), { action: 'Undo', onAction: () => { t.value = ''; draw(); $(`[data-book="${TASKS.indexOf(t)}"]`)?.focus(); } }); });
+  id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('name').value.trim(), t = want; if (!v) { fail(id('name'), id('name-e'), 'Type a name.'); return id('name').focus(); } t.value = v; ui.close(id('named')); draw(); ($('[data-book]', id('list')) ?? id('in-title')).focus(); ui.toast(t.said(v), { action: 'Undo', onAction: () => { t.value = ''; draw(); $(`[data-book="${TASKS.indexOf(t)}"]`)?.focus(); } }); });
   id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));
   id('fix').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail3'), id('mail3-e'))) return id('mail3').focus(); me.email = id('mail3').value.trim(); id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; ui.close(id('fixmail')); ui.toast(`Link sent to ${me.email}`); });
   id('out').addEventListener('click', () => { me.name = ''; me.known = false; id('join').reset(); clear(id('email'), id('email-e')); paintPw(); TASKS.forEach((s) => { s.value = ''; }); view('v-join'); });
 
   /* ---- states ---- */
   paintPw();
+  /* A reload keeps the email. Never the password */
+  const asked = new URLSearchParams(location.search).get('state'), STORE = 'plainbook-email';
+  function remember(v) { if (!asked) try { if (v) sessionStorage.setItem(STORE, v); else sessionStorage.removeItem(STORE); } catch { /* private window */ } }
+  id('email').addEventListener('input', () => remember(id('email').value.trim()));
+
+  /* A quick second press lands on the backdrop: it must not close what the first one opened */
+  document.addEventListener('ui:open', (e) => { const d = e.target; if (!d.matches('dialog')) return; d.toggleAttribute('data-ui-strict', true); setTimeout(() => d.removeAttribute('data-ui-strict'), 500); });
+  document.addEventListener('mousedown', (e) => { if (e.target.matches('dialog[data-ui-strict]')) e.preventDefault(); });
   const MAIL = 'emma.walsh@brightside.example';
   document.addEventListener('DOMContentLoaded', () => {
-    const s = new URLSearchParams(location.search).get('state');
+    const s = asked; history.replaceState({ v: 'v-join' }, '');
+    if (!s) try { id('email').value = sessionStorage.getItem(STORE) ?? ''; } catch { /* private window */ }
     if (s === 'weak-password') { id('email').value = MAIL; id('pw').value = 'plainbook2026'; paintPw(); setTimeout(() => $('[data-ui-reveal="pw"]').click()); }
     if (s === 'exists') exists(KNOWN[0], false);
     if (s === 'no-email') view('v-mail', false);

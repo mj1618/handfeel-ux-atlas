@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products table with a row edit mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); } .top h1 { flex: 1; }
+  .re { table-layout: fixed; } .c-sku { width: 128px; } .c-n { width: 108px; } .c-s { width: 92px; } .c-m { width: 80px; } .c-st { width: 126px; } .c-do { width: 160px; }
+  .re .do { text-align: right; white-space: nowrap; } .re tbody td { overflow-wrap: anywhere; }
+  .re tr.is-open, .re tr.is-open:hover, .re tr.is-under, .re tr.is-under:hover { background: var(--wash-accent); }
+  .re tr.is-open > td { height: 56px; border-bottom: 0; box-shadow: inset 0 1px var(--accent); padding-inline: 4px; } .re tr.is-open > td:first-child { padding-left: 8px; box-shadow: inset 0 1px var(--accent), inset 1px 0 var(--accent); } .re tr.is-open > td:last-child { padding-right: 8px; box-shadow: inset 0 1px var(--accent), inset -1px 0 var(--accent); }
+  .re tr.is-open .mg { padding-right: 12px; }
+  .re tr.is-under > td { height: auto; padding: 0 12px 12px; box-shadow: inset 0 -1px var(--accent), inset 1px 0 var(--accent), inset -1px 0 var(--accent); }
+  .re tr.is-under p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .re tr.is-under .ui-error { color: var(--bad); display: flex; align-items: center; gap: 6px; }
+  .re .ui-input, .re select { width: 100%; background: var(--surface); } .re .ui-select { display: flex; width: 100%; }
+  .re :is(.l, .now) { display: none; } .re .do .ui-btn + .ui-btn { margin-left: 6px; }
+  .nudge { animation: nudge 240ms var(--ease-out); } @keyframes nudge { 30% { translate: -4px 0; } 60% { translate: 3px 0; } }
+  @media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+  @media (max-width: 960px) { .c-sku, .h-sku, .sku, .c-m, .h-m, .mg { display: none; } }
+  @media (max-width: 640px) {
+    .re, .re tbody { display: block; } .re thead, .re colgroup { display: none; }
+    .re tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .re td { display: block; height: auto !important; padding: 0 !important; border: 0 !important; }
+    .re tr:not(.is-open, .is-under) td:is(.sku, .sale, .cost, .mg) { display: none; }
+    .re tr:not(.is-open, .is-under) .name { grid-column: 1; } .re tr:not(.is-open, .is-under) .price { grid-column: 2; grid-row: 1; } .re tr:not(.is-open, .is-under) .stock { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .re tr:not(.is-open, .is-under) .stock::after { content: " in stock"; } .re tr:not(.is-open, .is-under) .st { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .re tr:not(.is-open, .is-under) .do { grid-column: 3; grid-row: 1 / span 2; }
+    .re tr.is-open { grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-inline: -16px; padding: 16px; border: 0; box-shadow: inset 0 1px var(--accent); } .re tr.is-open > td { box-shadow: none !important; text-align: left; }
+    .re tr.is-open :is(.name, .st) { grid-column: 1 / -1; } .re tr.is-open :is(.sku, .mg) { display: block; align-self: end; } .re tr.is-open .mg { min-height: 40px; }
+    .desk { display: none; } .re .now { display: inline; } .re .l { display: block; margin-bottom: 4px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text); }
+    .re tr.is-under { display: flex; flex-wrap: wrap; margin-inline: -16px; padding: 0 16px 16px; border: 0; box-shadow: inset 0 -1px var(--accent); } .re tr.is-under > td { box-shadow: none; width: 100%; }
+    .re tr.is-open .do { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; order: 9; } .re tr.is-open .do .ui-btn { margin: 0; height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-stack">
+    <div class="top"><h1 class="ui-title">Products</h1><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add product</button></div>
+    <div class="ui-tablewrap"><table class="ui-table re" id="t">
+      <colgroup><col><col class="c-sku"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-m"><col class="c-s"><col class="c-st"><col class="c-do"></colgroup>
+      <thead><tr><th>Product</th><th class="h-sku">SKU</th><th class="is-num">Price</th><th class="is-num">Sale price</th><th class="is-num">Cost</th><th class="is-num h-m">Margin</th><th class="is-num">In stock</th><th>Status</th><th><span class="ui-sr">Actions</span></th></tr></thead>
+      <tbody id="body"></tbody></table></div>
+  </div>
+</main>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RAW = [
+    ['Stoneware mug', 'White', 'MUG-WHT', 'Clayworks Studio', 6.2, 18, 46, 20], ['Stoneware mug', 'Slate', 'MUG-SLT', 'Clayworks Studio', 6.2, 18, 31, 20],
+    ['Stoneware mug', 'Sage', 'MUG-SGE', 'Clayworks Studio', 6.2, 18, 8, 20], ['Stoneware mug', 'Clay', 'MUG-CLY', 'Clayworks Studio', 6.2, 18, 24, 20],
+    ['Small bowl', 'White', 'BWL-WHT', 'Clayworks Studio', 7.4, 24, 52, 15], ['Small bowl', 'Slate', 'BWL-SLT', 'Clayworks Studio', 7.4, 24, 19, 15],
+    ['Dinner plate, 27 cm', 'White', 'PLT-WHT', 'Clayworks Studio', 9.8, 32, 64, 24], ['Dinner plate, 27 cm', 'Slate', 'PLT-SLT', 'Clayworks Studio', 9.8, 32, 40, 24],
+    ['Linen apron', 'Oat', 'APR-OAT', 'Harbour Textiles', 14.5, 49, 17, 10], ['Linen apron', 'Navy', 'APR-NVY', 'Harbour Textiles', 14.5, 49, 22, 10],
+    ['Linen apron', 'Charcoal', 'APR-CHR', 'Harbour Textiles', 14.5, 49, 0, 10], ['Linen napkins, set of 4', 'Oat', 'NAP-OAT', 'Harbour Textiles', 11, 38, 28, 12],
+    ['Linen napkins, set of 4', 'Navy', 'NAP-NVY', 'Harbour Textiles', 11, 38, 14, 12], ['Tea towel', 'Striped', 'TWL-STR', 'Harbour Textiles', 3.1, 12, 90, 40],
+    ['Tea towel', 'Checked', 'TWL-CHK', 'Harbour Textiles', 3.1, 12, 73, 40], ['Oak serving board', 'Small', 'BRD-SML', 'Oak and Iron', 12, 42, 21, 8],
+    ['Oak serving board', 'Medium', 'BRD-MED', 'Oak and Iron', 16, 56, 13, 8], ['Oak serving board', 'Large', 'BRD-LRG', 'Oak and Iron', 22.5, 79, 6, 8],
+    ['Cast iron pan, 26 cm', '', 'PAN-026', 'Oak and Iron', 31, 95, 11, 6], ['Glass tumbler, 300 ml', '', 'TMB-300', 'Northgate Trading', 2.9, 9.5, 144, 60],
+    ['Water carafe, 1 litre', '', 'CRF-100', 'Northgate Trading', 8.7, 34, 26, 12], ['Soy candle', 'Fig', 'CND-FIG', 'Northgate Trading', 5.6, 22, 35, 18],
+    ['Soy candle', 'Cedar', 'CND-CDR', 'Northgate Trading', 5.6, 22, 41, 18], ['Enamel roasting tin with lid and removable rack, extra large', 'Cream', 'TIN-XLC', 'Oak and Iron', 27, 88, 9, 4]];
+  const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
+  const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
+  const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
+  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
+  const readPrice = (text, now) => {
+    const t = text.replace(/[$,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d*\.?\d+)(%?)$/);
+    if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
+    if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
+    const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
+  };
+  const readCount = (text, now) => {
+    const t = text.replace(/[,\s]/g, '').replace('−', '-'), m = t.match(/^([+-]?)(\d+)$/);
+    if (!t) return { why: 'Type a number. If there are none, type 0.' };
+    if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
+    if (!m) return { why: `“${text.trim()}” is not a number.` };
+    const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
+  };
+  let list = rows.slice(0, 14); rows.forEach((r) => { r.name = full(r); r.opt = ''; r.sale = null; }); list[4].sale = 19;
+  let open = null, err = null; // open: { r, draft, first, isNew }
+  const F = ['name', 'sku', 'price', 'sale', 'cost', 'stock', 'status'], body = $('#body');
+  const LABEL = { name: 'Product', sku: 'SKU', price: 'Price', sale: 'Sale price', cost: 'Cost', stock: 'In stock', status: 'Status' };
+  const draftOf = (r) => ({ name: r.name, sku: r.sku, price: r.price == null ? '' : r.price.toFixed(2), sale: r.sale == null ? '' : r.sale.toFixed(2), cost: r.cost == null ? '' : r.cost.toFixed(2), stock: r.stock == null ? '' : String(r.stock), status: r.status });
+  const dirty = () => open && F.some((k) => open.draft[k] !== open.first[k]);
+  const num = (t) => { const n = parseFloat(String(t).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : null; };
+  const mg = (d) => { const p = num(d.sale) ?? num(d.price), c = num(d.cost); return p && c != null ? margin(p, c) : ''; };
+
+  const box = (k, cls = '') => `<input class="ui-input${/price|sale|cost|stock/.test(k) ? ' ui-input--num' : ''} ${cls}" data-f="${k}" autocomplete="off"${/price|sale|cost/.test(k) ? ' inputmode="decimal"' : k === 'stock' ? ' inputmode="numeric"' : ''} aria-label="${LABEL[k]}" value="${esc(open.draft[k])}"${k === 'sale' ? ' placeholder="None"' : ''}${err?.k === k ? ' aria-invalid="true" aria-describedby="why"' : ''}>`;
+  const lab = (k) => `<span class="l" aria-hidden="true">${LABEL[k]}</span>`;
+  function openHtml() {
+    return `<tr class="is-open" data-id="${open.r.id}"><td class="name">${lab('name')}${box('name')}</td><td class="sku">${lab('sku')}${box('sku')}</td><td class="price">${lab('price')}${box('price')}</td><td class="sale">${lab('sale')}${box('sale')}</td><td class="cost">${lab('cost')}${box('cost')}</td><td class="is-num mg"><span class="l" aria-hidden="true">Margin</span><output id="mg">${mg(open.draft)}</output></td><td class="stock">${lab('stock')}${box('stock')}</td><td class="st">${lab('status')}<span class="ui-select"><select data-f="status" aria-label="Status">${['Active', 'Draft', 'Archived'].map((s) => `<option${s === open.draft.status ? ' selected' : ''}>${s}</option>`).join('')}</select></span></td><td class="do"><button class="ui-btn" data-cancel>Cancel</button><button class="ui-btn ui-btn--primary" data-save><span>${open.isNew ? 'Add' : 'Save'}</span></button></td></tr>
+    <tr class="is-under"><td colspan="9" id="under">${under()}</td></tr>`;
+  }
+  const under = () => (err ? `<p class="ui-error" id="why" role="alert">${ui.icon('alert', 'sm')}<span>${esc(err.text)}</span></p>` : `<p>${open.isNew ? 'Only the name and the price are needed.' : '<span class="desk">Enter saves the row, Esc cancels.</span>'}</p>`);
+  const row = (r) => `<tr data-id="${r.id}"><td class="name">${esc(r.name)}</td><td class="sku ui-muted">${esc(r.sku)}</td><td class="is-num price">${r.sale ? `<s class="ui-muted">${money(r.price)}</s><span class="now"> ${money(r.sale)}</span>` : money(r.price)}</td><td class="is-num sale">${r.sale ? money(r.sale) : ''}</td><td class="is-num cost ui-muted">${r.cost == null ? '' : money(r.cost)}</td><td class="is-num mg ui-muted">${mg(draftOf(r))}</td><td class="is-num stock">${r.stock ?? 0}</td><td class="st"><span class="ui-status${r.status === 'Active' ? ' ui-status--done' : r.status === 'Archived' ? ' ui-status--stopped' : ''}">${r.status}</span></td><td class="do"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${r.id}" aria-label="Edit ${esc(r.name)}">${ui.icon('edit', 'sm')}Edit</button></td></tr>`;
+  function draw() { body.innerHTML = (open?.isNew ? openHtml() : '') + list.map((r) => (open && !open.isNew && open.r === r ? openHtml() : row(r))).join(''); }
+  const field = (k) => $(`[data-f="${k}"]`, body);
+
+  function edit(r, k = 'price', isNew) {
+    if (open) {
+      if (open.r === r) return field(k)?.focus();
+      if (dirty()) { err = { text: `Save or cancel ${open.isNew ? 'the new product' : open.r.name} first.` }; $('#under').innerHTML = under(); const b = $('[data-save]'); b.closest('tr').classList.remove('nudge'); void b.offsetWidth; b.closest('tr').classList.add('nudge'); b.focus(); return; }
+    }
+    err = null; const d = draftOf(r); open = { r, draft: { ...d }, first: d, isNew }; draw(); field(k).focus(); field(k).select?.();
+    ui.say(`${isNew ? 'New product' : r.name}, editing`);
+  }
+  function check(d) {
+    const bad = (k, text) => ({ k, text });
+    if (!d.name.trim()) return bad('name', 'Give the product a name.');
+    if (list.some((r) => r !== open.r && r.sku && r.sku === d.sku.trim().toUpperCase())) return bad('sku', `${d.sku.trim().toUpperCase()} belongs to ${list.find((r) => r.sku === d.sku.trim().toUpperCase()).name}.`);
+    const p = readPrice(d.price, open.r.price ?? 0); if (p.why) return bad('price', d.price.trim() ? p.why : 'A price is needed.');
+    if (d.sale.trim()) { const s = readPrice(d.sale, p.value); if (s.why) return bad('sale', s.why); if (s.value >= p.value) return bad('sale', `The sale price has to be under the price, ${money(p.value)}. Leave it empty for no sale.`); if (num(d.cost) != null && s.value < num(d.cost)) return bad('sale', `The sale price is below cost, ${money(num(d.cost))}.`); }
+    if (d.cost.trim() && num(d.cost) == null) return bad('cost', `“${d.cost}” is not a cost. Type it like 6.20.`);
+    if (d.stock.trim()) { const n = readCount(d.stock, open.r.stock ?? 0); if (n.why) return bad('stock', n.why); }
+    return null;
+  }
+  function save() {
+    const d = open.draft; err = check(d);
+    if (err) { draw(); field(err.k).focus(); field(err.k).select?.(); return; }
+    if (!dirty() && !open.isNew) return shut();
+    const b = $('[data-save]'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      const { r, isNew } = open, was = { ...r }, price = readPrice(d.price, r.price ?? 0).value;
+      Object.assign(r, { name: d.name.trim(), sku: d.sku.trim().toUpperCase(), price, sale: d.sale.trim() ? readPrice(d.sale, price).value : null, cost: num(d.cost), stock: d.stock.trim() ? readCount(d.stock, r.stock ?? 0).value : 0, status: d.status });
+      if (isNew) { list.unshift(r); rows.push(r); }
+      open = null; err = null; draw(); $(`[data-edit="${r.id}"]`).focus();
+      ui.toast(isNew ? `Added ${r.name}` : `Saved ${r.name}`, { action: 'Undo', onAction: () => { if (isNew) list = list.filter((x) => x !== r); else Object.assign(r, was); if (!open) draw(); } });
+    }, 450);
+  }
+  function shut() {
+    const { r, draft, isNew } = open, lost = dirty(); open = null; err = null; draw();
+    (isNew ? $('#add') : $(`[data-edit="${r.id}"]`)).focus();
+    if (lost) ui.toast('Changes not kept', { action: 'Bring back', onAction: () => { if (open) return; edit(r, 'price', isNew); Object.assign(open.draft, draft); draw(); field('price').focus(); } });
+  }
+  $('#add').onclick = () => edit({ id: rows.length + 1, name: '', sku: '', price: null, sale: null, cost: null, stock: null, status: 'Draft' }, 'name', true);
+  body.addEventListener('input', (e) => { const k = e.target.dataset.f; if (!k) return; open.draft[k] = e.target.value; $('#mg').textContent = mg(open.draft); if (err) { err = null; e.target.removeAttribute('aria-invalid'); $$('[aria-invalid]', body).forEach((x) => x.removeAttribute('aria-invalid')); $('#under').innerHTML = under(); } });
+  body.addEventListener('keydown', (e) => { if (!e.target.dataset.f) return; if (e.key === 'Enter') { e.preventDefault(); save(); } if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+  body.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.edit) edit(byId(b.dataset.edit)); else if ('save' in b.dataset) save(); else if ('cancel' in b.dataset) shut(); });
+  body.addEventListener('dblclick', (e) => { const td = e.target.closest('tr:not(.is-open, .is-under) td'); if (td) edit(byId(td.closest('tr').dataset.id), F.find((k) => td.classList.contains(k)) ?? 'price'); });
+
+  const start = (r, d, isNew) => { open = { r, first: draftOf(r), draft: { ...draftOf(r), ...d }, isNew }; };
+  if (ui.state === 'default') start(list[3], { price: '19.50' });
+  if (ui.state === 'error') { start(list[3], { price: '19.50', sale: '21.00' }); err = check(open.draft); }
+  if (ui.state === 'new') start({ id: rows.length + 1, name: '', sku: '', price: null, sale: null, cost: null, stock: null, status: 'Draft' }, {}, true);
+  if (ui.state === 'another-row') { start(list[3], { price: '19.50' }); err = { text: `Save or cancel ${list[3].name} first.` }; }
+  draw();
+  addEventListener('load', () => { if (open && window.parent === window) (err?.k ? field(err.k) : ui.state === 'another-row' ? $('[data-save]') : field(open.isNew ? 'name' : 'price')).focus({ preventScroll: true }); });
+}
+</script>
+</body>
+</html>

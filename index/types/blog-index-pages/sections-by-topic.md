@@ -90,4 +90,5 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
 - [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
+- [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.

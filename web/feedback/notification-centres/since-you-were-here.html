@@ -67,7 +67,7 @@
       body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
       talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
     design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
-      body: 'Version 3, with the new header and the booking button.',
+      body: 'Version 4, with the new header and the booking button.',
       talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
     leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
     proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
@@ -98,9 +98,19 @@
       <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
       <p>${esc(t.body)}</p>
       <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${id === 'leave' ? `<div class="ui-row ui-row--wrap" data-decide>${leaveBox()}</div>` : ''}
       <div class="talk">${t.talk.map(comment).join('')}</div>
       <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
   }
+  /* The leave request is answered on its own page, under the facts */
+  let leaveSaid = '';
+  const leaveBox = () => (leaveSaid ? `<span class="ui-row">${ui.icon(leaveSaid === 'approved' ? 'check' : 'x', 'sm')}You ${leaveSaid} it. Laura has been told</span><button class="ui-btn ui-btn--ghost" data-leave="">Change</button>` : `<button class="ui-btn ui-btn--primary" data-leave="approved">Approve</button><button class="ui-btn" data-leave="declined">Decline</button>`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
+    leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
+    box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
+    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+  });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
     const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
@@ -129,13 +139,14 @@
   const CALL = [ev('bright', 'call', '2026-12-22T17:35', 'Bright Dental moved the call to Tuesday 5 January')];
   const SMALL = [ev('sam', 'design', '2026-12-28T08:40', 'Sam Okafor commented on Homepage design'), ev('sam', 'proposal', '2026-12-27T17:20', 'Sam Okafor changed the dates in Proposal for Oakline Furniture'), ev('sam', 'proposal', '2026-12-27T17:02', 'Sam Okafor shared Proposal for Oakline Furniture'), ev('dan', 'design', '2026-12-27T16:10', 'Daniel Kim commented on Homepage design'), ev('laura', 'design', '2026-12-26T15:20', 'Laura Bennett commented on Homepage design'), ev('dan', 'photos', '2026-12-24T15:12', 'Daniel Kim added 10 files to Product photos'), ev('emma', 'photos', '2026-12-24T12:30', 'Emma Costa commented on Product photos'), ev('james', 'prices', '2026-12-24T09:05', 'James Whitlock deleted Price list 2026'), ev('alex', 'move', '2026-12-23T18:44', 'Alexandra Montgomery-Fitzgerald commented on “Move the customer list”'), ev('priya', 'planning', '2026-12-23T12:10', 'Priya Nair added the budget to Quarterly planning'), ev('alex', 'move', '2026-12-22T19:02', 'Alexandra Montgomery-Fitzgerald commented on “Move the customer list”')];
   const REVIEW = { id: 'review', do: 'Review the homepage design by Wednesday, 6 pm', why: '5 people approved it, 1 asks for changes.', thing: 'design', button: 'Open design', after: 'You reviewed the homepage design' };
-  const PRICE = { id: 'price', do: 'Tell Sam the price for Oakline Furniture', why: 'The proposal says both $4,800 and $8,400.', thing: 'proposal', button: 'Reply to Sam', after: 'You replied to Sam' };
+  const PRICE = { id: 'price', do: 'Tell Sam the price for Oakline Furniture', why: 'The proposal says both $4,800 and $8,400.', thing: 'proposal', button: 'Reply to Sam', after: 'You replied to Sam', event: true };
+  const LEAVE = { id: 'leave', do: 'Answer Laura’s leave request for 4 to 8 January', why: 'Nobody else in the team is away.', thing: 'leave', button: 'Open request', after: 'You answered Laura’s leave request', event: true };
   const PAID = [ev('oak', 'invoice', '2026-12-03T15:10', 'Oakline Furniture paid invoice INV-2031, $2,850.00'), ev('emma', 'invoice', '2026-12-01T09:20', 'Emma Costa sent a reminder for invoice INV-2031')];
   const T_BUG = ['The checkout stopped working on phones on Sunday. Priya expects a fix by 5 pm today.', BUG], T_DONE = ['Two tasks are finished: the privacy page and the domain name.', FINISHED], T_CALL = ['The kick-off call with Bright Dental moved from 29 December to Tuesday 5 January.', CALL];
   const PERIODS = {
-    visit: { from: 'Tuesday', at: 'Tue 22 Dec, 5:20 pm', gap: '6 days', need: [REVIEW, PRICE], told: [T_BUG, T_DONE, T_CALL], small: SMALL },
-    day: { from: 'yesterday', at: 'Sun 27 Dec, 6 pm', gap: '17 hours', need: [PRICE], told: [['The checkout stopped working on phones last night. Priya expects a fix by 5 pm today.', BUG]], small: SMALL.slice(0, 1) },
-    month: { from: 'Tuesday 24 November', at: 'Tue 24 Nov, 9:15 am', gap: '34 days', need: [REVIEW, PRICE], told: [T_BUG, T_DONE, ['Oakline Furniture paid invoice INV-2031 on 3 December, after one reminder.', PAID], T_CALL, ['Two tasks started and are still open: the product photos and moving the customer list.', [ev('dan', 'photos', '2026-12-18T10:15', 'Daniel Kim created Product photos'), ev('james', 'move', '2026-12-07T08:30', 'James Whitlock assigned “Move the customer list” to you')]]], small: SMALL.concat(SMALL.slice(3, 10).map((e, i) => ({ ...e, at: `2026-12-${String(17 - i * 2).padStart(2, '0')}T1${i}:20` }))) },
+    visit: { from: 'Tuesday', at: 'Tue 22 Dec, 5:20 pm', gap: '6 days', need: [REVIEW, PRICE, LEAVE], told: [T_BUG, T_DONE, T_CALL], small: SMALL },
+    day: { from: 'yesterday', at: 'Sun 27 Dec, 6 pm', gap: '17 hours', need: [PRICE, LEAVE], told: [['The checkout stopped working on phones last night. Priya expects a fix by 5 pm today.', BUG]], small: SMALL.slice(0, 1) },
+    month: { from: 'Tuesday 24 November', at: 'Tue 24 Nov, 9:15 am', gap: '34 days', need: [REVIEW, PRICE, LEAVE], told: [T_BUG, T_DONE, ['Oakline Furniture paid invoice INV-2031 on 3 December, after one reminder.', PAID], T_CALL, ['Two tasks started and are still open: the product photos and moving the customer list.', [ev('dan', 'photos', '2026-12-18T10:15', 'Daniel Kim created Product photos'), ev('james', 'move', '2026-12-07T08:30', 'James Whitlock assigned “Move the customer list” to you')]]], small: SMALL.concat(SMALL.slice(3, 10).map((e, i) => ({ ...e, at: `2026-12-${String(17 - i * 2).padStart(2, '0')}T1${i}:20` }))) },
     nothing: { from: 'Tuesday', at: 'Tue 22 Dec, 5:20 pm', gap: '6 days', need: [], told: [], small: [] } };
   let period = 'visit', openRows = new Set(), done = new Set(), closed = false, extra = false, loading = false, failed = false;
   const plural = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
@@ -143,7 +154,7 @@
   const source = (id, words, lead) => `<button class="src ${lead ? 'src--lead' : ''}" data-src="${id}" aria-expanded="${openRows.has(id)}" ${openRows.has(id) ? `aria-controls="src-${id}"` : ''}>${words}${ui.icon('chevron-right', 'sm')}</button>`;
 
   function summary() {
-    const p = PERIODS[period], left = p.need.filter((n) => !done.has(n.id)), small = extra ? [ev('priya', 'design', '2026-12-28T10:41', 'Priya Nair commented on Homepage design'), ...p.small] : p.small, total = p.told.reduce((n, t) => n + t[1].length, 0) + small.length;
+    const p = PERIODS[period], left = p.need.filter((n) => !done.has(n.id)), small = extra ? [ev('priya', 'design', '2026-12-28T10:41', 'Priya Nair commented on Homepage design'), ...p.small] : p.small, total = p.told.reduce((n, t) => n + t[1].length, 0) + small.length + p.need.filter((n) => n.event).length;
     if (loading) return '<div class="catch" aria-busy="true"><span class="ui-sr">Putting together what changed</span><span class="ui-skel" style="width:280px;height:16px"></span><div class="ui-stack">' + ['82%', '74%', '66%'].map((w) => `<span class="ui-skel" style="width:${w}"></span>`).join('') + '</div></div>';
     if (failed) return `<div class="ui-alert"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">We could not load what changed since Tuesday</p><p>Your tasks below are up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
     if (period === 'nothing') return `<div class="closed"><p>Nothing has changed since you were here on Tuesday.</p></div>`;
@@ -169,6 +180,7 @@
     if (v) { const says = v.dataset.review; if (says === 'change') { done.delete('review'); THINGS.design.facts = facts0; } else { done.add('review'); THINGS.design.facts = [['Approved', says === 'yes' ? '6 people' : '5 people'], ['Asks for changes', says === 'yes' ? '1 person' : '2 people'], ['You', says === 'yes' ? 'Approved it' : 'Asked for changes']]; } show(); extras(); $('[data-review]').focus(); ui.say(says === 'change' ? 'Not reviewed yet' : `You ${THINGS.design.facts[2][1].toLowerCase()}`); }
   });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-ui-menu="periods"]')) $$('#periods [data-p]').forEach((b) => b.setAttribute('aria-checked', b.dataset.p === period)); }, true);
+  document.addEventListener('answered', () => { leaveSaid ? done.add('leave') : done.delete('leave'); });
   document.addEventListener('replied', (e) => { if (e.detail.id === 'proposal') done.add('price'); });
   /* On the design's own page: the two answers, beside the facts */
   const facts0 = THINGS.design.facts;

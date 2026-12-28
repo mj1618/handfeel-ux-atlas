@@ -24,10 +24,10 @@
   .talk { display: grid; gap: var(--sp-5); } .talk:empty { display: none; }
   .reply { display: grid; gap: var(--sp-2); } .reply textarea { min-height: 72px; } .reply__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   [tabindex="-1"]:is(h1, h2):focus { outline: none; }
-  .board { display: grid; grid-template-columns: 452px 360px; justify-content: center; align-items: start; gap: var(--sp-12); padding: var(--sp-8); }
-  .board.is-alone { grid-template-columns: 452px; }
+  .board { display: grid; grid-template-columns: 468px 360px; justify-content: center; align-items: start; gap: var(--sp-12); padding: var(--sp-8); }
+  .board.is-alone { grid-template-columns: minmax(0, 468px); }
   .app { min-height: 700px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
-  .app__bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); height: 52px; padding: 0 var(--sp-4); border-bottom: 1px solid var(--line); }
+  .app__bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
   .app__view { padding: var(--sp-5) var(--sp-6) var(--sp-8); }
   .mine { margin: 0; padding: 0; list-style: none; } .mine a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
   .forms { display: grid; gap: var(--sp-6); } .forms figure { margin: 0; display: grid; gap: var(--sp-2); } .forms figcaption { color: var(--text-muted); font-size: var(--fs-13); }
@@ -60,9 +60,10 @@
   .all { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); width: 100%; max-width: 800px; margin-inline: auto; }
   .page .n__go { padding-left: 24px; } .page .rows { margin-inline: -8px; } .page .n { border-radius: var(--r-md); } .page .grp { padding-inline: 0; }
   .sk { display: flex; gap: var(--sp-3); padding: 12px 24px; } .sk > div { flex: 1; display: grid; gap: 10px; align-content: center; }
-  @media (max-width: 960px) { .board { grid-template-columns: minmax(0, 452px); } }
+  @media (max-width: 960px) { .board { grid-template-columns: minmax(0, 468px); } }
   @media (max-width: 640px) {
-    .board { padding: 0; gap: var(--sp-6); } .app { border-width: 0 0 1px; border-radius: 0; min-height: 420px; } .app__bar { height: 56px; } .app__view { padding: var(--sp-4); } .forms { padding: 0 var(--sp-4) var(--sp-8); }
+    .ui-pagehead__actions { flex: none; }
+    .board { padding: 0; gap: var(--sp-6); } .app { border-width: 0 0 1px; border-radius: 0; min-height: 420px; } .app__bar { height: 56px; padding: 0 var(--sp-4); } .n__sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .n__sub > * { margin-right: 6px; } .n__sub .ui-truncate { display: inline; white-space: normal; } .app__view { padding: var(--sp-4); } .forms { padding: 0 var(--sp-4) var(--sp-8); }
     .panel[popover]:popover-open, .panel.is-short[popover]:popover-open { inset: 0 !important; width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
     .panel__head { min-height: 56px; } .panel__foot { min-height: 56px; } .panel__foot .ui-link { padding: 12px 0; }
     .n > .ui-btn { margin-top: 8px; }
@@ -101,7 +102,7 @@
       body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
       talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
     design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
-      body: 'Version 3, with the new header and the booking button.',
+      body: 'Version 4, with the new header and the booking button.',
       talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
     leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
     proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
@@ -132,9 +133,19 @@
       <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
       <p>${esc(t.body)}</p>
       <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${id === 'leave' ? `<div class="ui-row ui-row--wrap" data-decide>${leaveBox()}</div>` : ''}
       <div class="talk">${t.talk.map(comment).join('')}</div>
       <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
   }
+  /* The leave request is answered on its own page, under the facts */
+  let leaveSaid = '';
+  const leaveBox = () => (leaveSaid ? `<span class="ui-row">${ui.icon(leaveSaid === 'approved' ? 'check' : 'x', 'sm')}You ${leaveSaid} it. Laura has been told</span><button class="ui-btn ui-btn--ghost" data-leave="">Change</button>` : `<button class="ui-btn ui-btn--primary" data-leave="approved">Approve</button><button class="ui-btn" data-leave="declined">Decline</button>`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
+    leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
+    box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
+    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+  });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
     const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
@@ -148,7 +159,7 @@
     { id: 2, thing: 'checkout', who: 'priya', at: '2026-12-28T09:52', text: '{who} commented on {thing}', more: '“Found it. The fix should be live by 5 pm.”', why: 'you follow this task', unread: true, fresh: true },
     { id: 3, thing: 'proposal', who: 'sam', at: '2026-12-28T08:15', text: '{who} mentioned you in {thing}', more: '“Is the price $4,800 or $8,400?”', why: 'you were mentioned', needs: true, unread: true, fresh: true },
     { id: 4, thing: 'checkout', who: 'emma', at: '2026-12-27T19:48', text: '{who} created the task {thing}', short: 'created this task', more: '', why: 'you follow this project' },
-    { id: 5, thing: 'design', who: 'dan', at: '2026-12-27T16:10', text: '{who} commented on {thing}', more: '“Can the phone number go at the top?”', why: 'you review this design', unread: true },
+    { id: 5, thing: 'design', who: 'dan', at: '2026-12-27T16:10', text: '{who} commented on {thing}', more: '“Can the phone number go at the top?”', why: 'you review this design', needs: true, unread: true },
     { id: 6, thing: 'privacy', who: 'james', at: '2026-12-24T16:30', text: '{who} completed {thing}', short: 'completed it', more: '', why: 'you created this task' },
     { id: 7, thing: 'photos', who: 'dan', at: '2026-12-24T15:12', text: '{who} added 10 files to {thing}', more: '', why: 'you follow this folder' },
     { id: 8, thing: 'prices', who: 'james', at: '2026-12-24T09:05', text: '{who} deleted {thing}', short: 'deleted it', more: 'Replaced by Price list 2027', why: 'you followed this document' },
@@ -168,15 +179,15 @@
   const PAGES = {
     home: () => `<h2 class="ui-title" tabindex="-1" style="margin:0 0 var(--sp-3)">My tasks</h2><ul class="mine">${['checkout', 'design', 'proposal', 'move', 'call'].map((id) => `<li><a href="#thing/${id}">${esc(THINGS[id].title)}</a></li>`).join('')}</ul>`,
     notifications: () => {
-      const shown = EV.filter((e) => (!pageOnlyNew || e.unread) && (pageKind === 'all' || (pageKind === 'mention' ? e.text.includes('mentioned') : KIND[THINGS[e.thing].kind][0] === pageKind)));
+      const shown = EV.filter((e) => (!pageOnlyNew || e.unread) && (pageKind === 'all' || (pageKind === 'needs' ? e.needs : pageKind === 'mention' ? e.text.includes('mentioned') : KIND[THINGS[e.thing].kind][0] === pageKind)));
       const cut = shown.slice(0, pageMax); let day = '';
       return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-all ${unread() ? '' : 'disabled'}>Mark all as read</button></div></header>
-      <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Which" id="which"><button value="all" aria-pressed="${!pageOnlyNew}">All</button><button value="new" aria-pressed="${pageOnlyNew}">Unread <span class="ui-num">${unread()}</span></button></span><span class="ui-select"><select id="kind" aria-label="Kind">${[['all', 'Any kind'], ['mention', 'Mentions'], ['Task', 'Tasks'], ['Meeting', 'Meetings'], ['Document', 'Documents']].map(([v, t]) => `<option value="${v}" ${v === pageKind ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+      <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Which" id="which"><button value="all" aria-pressed="${!pageOnlyNew}">All</button><button value="new" aria-pressed="${pageOnlyNew}">Unread <span class="ui-num">${unread()}</span></button></span><span class="ui-select"><select id="kind" aria-label="Kind">${[['all', 'Any kind'], ['needs', 'Needs me'], ['mention', 'Mentions'], ['Task', 'Tasks'], ['Meeting', 'Meetings'], ['Document', 'Documents']].map(([v, t]) => `<option value="${v}" ${v === pageKind ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
       <div class="page">${cut.map((e) => { const d = dayText(e.at), head = d !== day; day = d; return `${head ? `${e === cut[0] ? '' : '</ul>'}<h2 class="grp">${d}</h2><ul class="rows">` : ''}${row(e, true)}`; }).join('')}${cut.length ? '</ul>' : `<div class="ui-empty"><h3>${pageOnlyNew ? 'Nothing unread' : 'No notifications here'}</h3><p>${pageOnlyNew ? 'Everything is under All.' : 'Comments, mentions and changes turn up here and stay for 90 days.'}</p></div>`}</div>
       ${shown.length > cut.length ? `<div class="ui-row"><button class="ui-btn" id="older">Show 50 older</button><span class="ui-muted ui-num">${cut.length} of ${shown.length}</span></div>` : ''}</div>`;
     },
-    settings: () => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notification settings</h1></div></header><div class="ui-choices">${['Mentions', 'Tasks assigned to me', 'Comments on things I follow', 'Meetings'].map((t) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span>${t}</span></label>`).join('')}</div>
-      <section class="ui-stack ui-stack--sm" style="max-width:560px"><div class="ui-heading"><h2>Muted</h2></div>${muted.size ? `<ul class="ui-list ui-list--flush">${[...muted].map((id) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[id].title)}</span></span><button class="ui-btn ui-btn--sm" data-unmute="${id}">Unmute</button></div></li>`).join('')}</ul>` : '<p class="ui-muted" style="margin:0">Nothing is muted. Mute one task or document from the menu beside its notification.</p>'}</section>`,
+    settings: () => `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notification settings</h1></div></header><div class="ui-choices">${['Mentions', 'Tasks assigned to me', 'Comments on things I follow', 'Meetings'].map((t) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span>${t}</span></label>`).join('')}</div>
+      <section class="ui-stack ui-stack--sm" style="max-width:560px"><div class="ui-heading"><h2>Muted</h2></div>${muted.size ? `<ul class="ui-list ui-list--flush">${[...muted].map((id) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[id].title)}</span></span><button class="ui-btn ui-btn--sm" data-unmute="${id}">Unmute</button></div></li>`).join('')}</ul>` : '<p class="ui-muted" style="margin:0">Nothing is muted. Mute one task or document from the menu beside its notification.</p>'}</section></div>`,
   };
   const START = 'home';
   let route = START;
@@ -191,7 +202,7 @@
   /* ---------- The bell ---------- */
   let EV = [], muted = new Set(), pageOnlyNew = false, pageKind = 'all', pageMax = 50, loading = false, failed = false, waiting = null, lastMarked = [], timer;
   const panel = $('#panel'), bells = [$('#bell')];
-  const unread = () => EV.filter((e) => e.unread).length, fresh = () => EV.filter((e) => e.fresh).length + (waiting ? 1 : 0);
+  const unread = () => EV.filter((e) => e.unread).length, fresh = () => EV.filter((e) => e.fresh && e.unread).length + (waiting ? 1 : 0);
 
   const row = (e, inPage) => `<li class="n ${e.unread ? 'is-unread' : ''}" data-id="${e.id}"><a class="n__go" href="#thing/${e.thing}">${avatar(e.who)}<span class="n__text">${e.unread ? '<span class="ui-sr">Unread. </span>' : ''}${sentence(e)}<span class="n__sub">${inPage ? `<time datetime="${e.at}">${clock(e.at)}</time>` : when(e.at)}${muted.has(e.thing) ? '<span class="is-off">Muted</span>' : ''}<span class="ui-truncate">${esc(e.more)}</span></span></span></a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="rowMenu" data-ui-align="end" aria-label="More for: ${esc(PEOPLE[e.who][0])}, ${esc(THINGS[e.thing].title)}">${ui.icon('more', 'sm')}</button></li>`;
 

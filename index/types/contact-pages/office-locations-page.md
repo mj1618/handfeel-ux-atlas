@@ -79,7 +79,7 @@ The list alone, with Show the map above it. The map opens in place, square, with
 
 ## The same job elsewhere
 
-- phone: In an app: map behind, places in a sheet that is dragged up.
+- phone: In an app: map behind, places in a sheet that is dragged up. See [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - phone: The sheet over a live map, with three heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - car: The nearest open place as one suggestion with Start and Call.
 - watch: The nearest open place with distance, opening time and a call button.
@@ -87,4 +87,5 @@ The list alone, with Show the map above it. The map opens in place, square, with
 
 ## Also consider
 
+- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.

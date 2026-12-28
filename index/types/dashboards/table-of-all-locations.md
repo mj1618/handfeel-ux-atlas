@@ -83,7 +83,7 @@ The table becomes a list: name and one figure, then what is wrong in words. The 
 ## Tested by agents, not by people
 
 - Feel: Dense but quick: the rows at the top say in words what is wrong with them.
-- Reached 6 of 8 goals, 0.8 presses on average, ease 4.9 of 7
-- Easy: Kingfisher Lane, 30% fewer bookings, was found without a press; Coming back from a site returns to the same row
-- Hard: A site page shows that 24 people did not come, not in which classes; An open class is flagged here but filled in the timetable
+- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
+- Easy: The weak studio, 41% booked and 30% down, was found without a press; Coming back returns to the same row; One silent studio does not spoil the totals: the first row says 11 of 12
+- Hard: No-shows can be traced to a studio and a day, not to a class; A missing teacher is flagged here but settled in the timetable
 - Verdict: ship

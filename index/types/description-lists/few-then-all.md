@@ -4,7 +4,7 @@
 Five key details first, a button to show all 41, and a search box.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with 25 to several hundred details: CRM customers, patients, properties, product specifications.
 - Avoid when: There are fewer than about 15 details. Show them all.
@@ -84,3 +84,12 @@ Label above value in one column. The search box sticks to the top. Pins are 44 p
 - [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+
+## Tested by agents, not by people
+
+- Feel: Five large values, no hunting. Forty more are a word away in the search box, but none can be corrected.
+- Reached 3 of 9 goals, 0.4 presses on average, ease 3.1 of 7
+- Easy: Search also finds empty and hidden values, and other words such as ABN; The number on the button says how much there is; After pinning, the pressed row stays in place
+- Hard: No editing: add click-to-edit to the rows; Pins on all 41 rows are a lot of icons
+- Still open: Reading only. A product that lets people correct records needs click-to-edit values in these rows
+- Verdict: ship-with-caveats

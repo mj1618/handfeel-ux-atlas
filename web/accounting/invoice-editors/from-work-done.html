@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice from unbilled work</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  .ui-page { gap: var(--sp-5); padding-top: var(--sp-5); max-width: 1280px; margin: 0 auto; } .ui-with-aside { grid-template-columns: minmax(0, 1fr) 372px; }
+  .pick { display: grid; grid-template-columns: minmax(240px, 340px) 220px auto; gap: var(--sp-4); align-items: end; } .pick > p { margin: 0 0 8px; justify-self: end; color: var(--text-muted); }
+  .g { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .g + .g { margin-top: var(--sp-4); } .g__head { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 0 var(--sp-4); background: var(--bg); } .g__head b { font-weight: var(--fw-strong); } .g__head > .ui-num { margin-left: auto; color: var(--text-muted); }
+  .r { display: grid; grid-template-columns: 20px 58px minmax(0, 1fr) auto 92px; gap: 2px var(--sp-3); align-items: center; min-height: 52px; padding: 6px var(--sp-4); border-top: 1px solid var(--line); cursor: pointer; } .r:hover { background: var(--wash-1); } .r .ui-num { text-align: right; } .r .d { color: var(--text-muted); white-space: nowrap; } .r .q { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .r.is-locked { cursor: default; color: var(--text-muted); background: none; } .r.is-off .a { color: var(--text-muted); }
+  .out { position: sticky; top: 84px; border: 1px solid var(--line); border-radius: var(--r-lg); } .out > * { padding: var(--sp-4) var(--sp-5); } .out > * + * { border-top: 1px solid var(--line); } .out h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .ol { margin: 0; padding: 0 !important; list-style: none; max-height: 300px; overflow-y: auto; } .ol li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 9px var(--sp-5); } .ol li + li { border-top: 1px solid var(--line); } .ol small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); }
+  .none { color: var(--text-muted); } .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { display: block; color: var(--text); font-size: var(--fs-16); }
+  .m-only { display: none; } @media (max-width: 640px) { .m-only:not([hidden]) { display: inline-flex; } }
+  .made { background: var(--bg); min-height: calc(100vh - 60px); } .made .ui-page { grid-template-columns: minmax(0, 720px) 300px; justify-content: center; gap: var(--sp-8); align-items: start; } .made .ui-paper { padding: 0; margin: 0; max-width: none; } .src { margin: 0; padding: 0; list-style: none; } .src li { display: flex; gap: var(--sp-3); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .src span { flex: 1; }
+  @media (max-width: 1000px) { .ui-with-aside { grid-template-columns: minmax(0, 1fr); } .out { position: static; } .made .ui-page { grid-template-columns: minmax(0, 1fr); } .bar { display: flex; margin-inline: calc(var(--sp-8) * -1); padding-inline: var(--sp-8); }  #top-new { display: none; } }
+  @media (max-width: 860px) { .bar { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } }
+  @media (max-width: 640px) { .pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pick > p { display: none; } .pick > * { grid-column: 1 / -1; } .r { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px var(--sp-4); } .r > .ui-check { grid-row: 1 / 3; } .r .t { grid-column: 2; grid-row: 1; } .r .a { grid-column: 3; grid-row: 1; } .r .d { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } .r .q { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .top .d-only { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to invoices" id="back"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">Invoice unbilled work</h1><span class="ui-status" id="stat" hidden>Draft</span><div class="top__end" id="top-new"><button class="ui-btn ui-btn--primary d-only" type="button" data-make><span>Create invoice</span></button></div><div class="top__end" id="top-made" hidden><button class="ui-btn d-only" type="button" id="again">Change what is on it</button><button class="ui-btn ui-btn--primary" type="button" id="send-b">Review and send</button></div></header>
+<main id="choose"><div class="ui-page">
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo id="custbox"><div class="ui-control"><input class="ui-input" id="cust"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="until">Work done up to</label><div class="ui-control" data-ui-date id="untilbox"><input class="ui-input" id="until" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="left"></p></div>
+  <div class="ui-with-aside" id="work"><div id="groups"></div>
+    <aside class="out" aria-label="The invoice so far"><h2>Invoice so far</h2>
+      <div class="ui-field"><label class="ui-label" for="how">Show visits and hours as</label><span class="ui-select"><select id="how"><option value="visit">One line per visit</option><option value="person">One line per person</option><option value="all">One line for everything</option></select></span></div>
+      <ol class="ol" id="lines"></ol><dl class="ui-totals" id="totals"></dl></aside></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3 id="none-t"></h3><p>New hours, visits and costs turn up here as soon as they are logged.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="plainb">Write an invoice without them</button></div></div>
+  <div class="ui-savebar bar" id="bar"><p><span id="bar-n"></span><b class="ui-num" id="bar-sum"></b></p><button class="ui-btn ui-btn--primary" type="button" data-make><span>Create invoice</span></button></div>
+</div></main>
+<main id="made" class="made" hidden><div class="ui-page"><article class="ui-paper" id="page"></article><aside class="ui-stack ui-stack--lg"><div><h2 class="ui-heading">Where it came from</h2><p class="ui-small ui-muted" style="margin:0 0 8px" id="src-t">Marked as billed, so nobody bills it twice. Delete this draft and it all goes back to unbilled.</p><ul class="src" id="src"></ul></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete draft</button><button class="ui-btn m-only" type="button" id="again2">Change what is on it</button></div></aside></div></main>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- the last look before it goes. The email is held for ten seconds, so Undo really stops it. ---- */
+  function sender({ inv, sent, undone }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="send-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><form class="ui-stack" id="send-f" novalidate><p class="ui-muted" id="send-sum" style="margin:0"></p>
+        <div class="ui-field"><label class="ui-label" for="send-to">To</label><input class="ui-input" id="send-to" type="email" autocomplete="off" aria-describedby="send-h"><p class="ui-help" id="send-h"></p><p class="ui-error" id="send-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field"><label class="ui-label" for="send-m">Message</label><textarea class="ui-textarea" id="send-m" rows="5"></textarea></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Attach the invoice as a PDF</span></label></form></div>
+      <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="send-pdf">Download PDF instead</button><button class="ui-btn ui-btn--primary" type="submit" form="send-f" id="send-go"><span>Send invoice</span></button></div></dialog>`);
+    const say = (t) => { by('send-e').hidden = !t; $('span', by('send-e')).textContent = t; t ? by('send-to').setAttribute('aria-invalid', true) : by('send-to').removeAttribute('aria-invalid'); };
+    const done = (how, to) => { ui.close('send'); hush(); sent(how, to); if (how === 'mail') ui.toast(`${inv().no} is on its way to ${to}`, { ms: 10000, action: 'Undo', onAction: undone }); else ui.toast('PDF saved. The invoice is marked as sent.', { action: 'Undo', onAction: undone }); };
+    by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
+    by('send-pdf').onclick = () => done('pdf');
+    return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
+  }
+  /* ---- this option: what was logged is ticked, and the invoice writes itself beside it ---- */
+  const KINDS = [['time', 'Visits and hours'], ['parts', 'Products delivered'], ['plan', 'Plans and fixed fees'], ['cost', 'Costs to pass on']];
+  /* on: the invoice it is already on. open: still being worked on, so left out until someone ticks it */
+  const JOBS = () => [
+    { id: 3, k: 'time', d: '2026-12-02', t: 'Printer jam in the library', who: 'Malik Osei', h: 1, on: 'INV-2038' }, { id: 1, k: 'time', d: '2026-12-09', t: 'Set up staff laptops', who: 'Malik Osei', h: 2.5, on: '' }, { id: 2, k: 'time', d: '2026-12-09', t: 'Set up staff laptops', who: 'Priya Raghunathan', h: 1.5 },
+    { id: 4, k: 'time', d: '2026-12-22', t: 'Projector in room 4, waiting for a part', who: 'Malik Osei', h: .75, open: true },
+    { id: 5, k: 'parts', d: '2026-12-09', t: 'Laptop, 14 inch', note: '16 GB, 3 year warranty', q: 6, p: 1180 }, { id: 6, k: 'parts', d: '2026-12-11', t: 'Wi-Fi access point', note: 'Library and hall', q: 2, p: 239.95 },
+    { id: 7, k: 'plan', d: '2026-12-01', t: 'Support plan, monthly', note: 'December 2026', q: 1, p: 480 }, { id: 8, k: 'plan', d: '2026-12-15', t: 'Online safety workshop', note: 'Years 5 and 6, 15 December', q: 2, p: 175, free: true },
+    { id: 9, k: 'cost', d: '2026-12-09', t: 'Parking, Wingrove Street', note: 'Receipt attached', q: 1, p: 14, open: false, off: true }];
+  const RATE = 120, MANY = () => Array.from({ length: 46 }, (_, i) => ({ id: 100 + i, k: 'time', d: plus('2026-12-01', i % 27), t: ['Help with email', 'New starter set up', 'Server updates', 'Meeting room screen', 'Phone system fault'][i % 5], who: ['Malik Osei', 'Priya Raghunathan', 'Tess Lindqvist'][i % 3], h: [.5, 1, 1.5, .25][i % 4] })).sort((a, b) => a.d.localeCompare(b.d));
+  let jobs = [], ticked = new Set(), cust = 'bell', until = TODAY, how = 'visit', inv = null;
+  const cents = (j) => Math.round((j.k === 'time' ? j.h * RATE : j.q * j.p) * 100), short = (iso) => day(iso, true).replace(/ \d{4}$/, ''), hours = (n) => `${+n.toFixed(2)} h`;
+  const shown = () => jobs.filter((j) => j.d <= until), free = () => shown().filter((j) => !j.on), chosen = () => free().filter((j) => ticked.has(j.id));
+  function lines() {
+    const pick = chosen(), out = [], map = new Map();
+    pick.filter((j) => j.k === 'plan').forEach((j) => out.push(j));
+    for (const j of pick.filter((x) => x.k === 'time')) { const key = how === 'visit' ? j.d + j.t : how === 'person' ? j.who : 'all', g = map.get(key) ?? []; g.push(j); map.set(key, g); }
+    const res = out.map((j) => fresh({ name: j.t, note: j.note, qty: String(j.q), price: cash(j.p * 100), tax: j.free ? 'free' : 'gst' }));
+    for (const g of map.values()) { const h = g.reduce((s, j) => s + j.h, 0), days = [...new Set(g.map((j) => j.d))].sort(), when = days.length > 1 ? `${day(days[0]).replace(/ \d{4}$/, '')} to ${day(days.at(-1)).replace(/ \d{4}$/, '')}` : day(days[0]).replace(/ \d{4}$/, '');
+      res.push(fresh({ name: how === 'person' ? `Work by ${g[0].who}` : 'On-site visit', note: how === 'visit' ? `${when}, ${g[0].t[0].toLowerCase() + g[0].t.slice(1)}` : how === 'person' ? when : `${plural(new Set(g.map((j) => j.d + j.t)).size, 'visit')}, ${when}`, qty: String(+h.toFixed(2)), price: cash(RATE * 100), from: g.map((j) => j.id) })); }
+    pick.filter((j) => j.k === 'parts' || j.k === 'cost').forEach((j) => res.push(fresh({ name: j.t, note: j.note, qty: String(j.q), price: cash(j.p * 100), tax: j.free ? 'free' : 'gst' })));
+    return res;
+  }
+  const build = () => ({ ...seed(), cust, due: plus(TODAY, customer(cust).days), ref: cust === 'bell' ? 'PO 7731' : '', lines: lines(), paid: cust === 'bell' ? [{ text: 'Deposit, 1 December', cents: 200000 }] : [], note: '' });
+  function row(j) {
+    if (j.on) return `<div class="r is-locked"><i data-ui-icon="lock sm"></i><span class="d">${short(j.d)}</span><span class="ui-two t"><span>${esc(j.t)}</span><small>${esc(j.who ?? j.note)}</small></span><span class="q"><a class="ui-link" style="display:inline-block;padding:3px 0" href="#${j.on}">On ${j.on}</a></span><span class="ui-num a">${cash(cents(j))}</span></div>`;
+    const on = ticked.has(j.id); return `<label class="r${on ? '' : ' is-off'}"><input class="ui-check" type="checkbox" data-id="${j.id}"${on ? ' checked' : ''}><span class="d">${short(j.d)}</span><span class="ui-two t"><span>${esc(j.t)}</span><small>${esc(j.who ?? j.note)}${j.open ? ', job not finished' : ''}</small></span><span class="q">${j.k === 'time' ? hours(j.h) : j.q === 1 ? '' : `${j.q} × ${cash(j.p * 100)}`}</span><span class="ui-num a">${cash(cents(j))}</span></label>`; }
+  function draw(all = true) {
+    const list = shown(), open = free(), none = !open.length; by('work').hidden = none; by('none').hidden = !none; by('bar').hidden = none; $('#top-new button').hidden = none; by('left').textContent = none ? '' : `${plural(open.length, 'item')} not billed, ${money(open.reduce((s, j) => s + cents(j), 0))} before GST`;
+    by('none-t').textContent = `Everything for ${customer(cust).name} is billed`; if (none) return;
+    if (all) by('groups').innerHTML = KINDS.map(([k, name]) => { const g = list.filter((j) => j.k === k); return g.length ? `<section class="g" data-k="${k}" aria-label="${name}"><div class="g__head"><input class="ui-check" type="checkbox" data-group="${k}" id="g-${k}"><label for="g-${k}"><b>${name}</b></label><span class="ui-num"></span></div>${g.map(row).join('')}</section>` : ''; }).join('');
+    KINDS.forEach(([k]) => { const box = $(`[data-group="${k}"]`); if (!box) return; const g = open.filter((j) => j.k === k), n = g.filter((j) => ticked.has(j.id)); box.disabled = !g.length; box.checked = n.length > 0 && n.length === g.length; box.indeterminate = n.length > 0 && n.length < g.length; $('.ui-num', box.parentElement).textContent = `${n.length} of ${g.length} chosen${n.length && k === 'time' ? `, ${hours(n.reduce((s, j) => s + j.h, 0))}` : ''}`; });
+    const i = build(), n = chosen().length; by('lines').innerHTML = i.lines.map((l) => `<li><span>${esc(l.name)}</span><span class="ui-num">${cash(amount(l))}</span><small>${esc([l.note, l.qty === '1' ? '' : `${l.qty} × ${l.price}`].filter(Boolean).join(', '))}</small></li>`).join('') || '<li class="none">Tick what this invoice should bill</li>';
+    if (!n) i.paid = []; by('totals').innerHTML = totalsHtml(i); by('bar-n').textContent = `${plural(i.lines.length, 'line')}, due `; by('bar-sum').textContent = cash(sums(i).due); $$('[data-make]').forEach((b) => { b.disabled = !n; }); by('how').disabled = !chosen().some((j) => j.k === 'time');
+  }
+  by('groups').addEventListener('change', (e) => { const g = e.target.dataset.group, id = +e.target.dataset.id; if (g) { const on = e.target.checked; free().filter((j) => j.k === g).forEach((j) => (on ? ticked.add(j.id) : ticked.delete(j.id))); $$(`[data-k="${g}"] [data-id]`).forEach((x) => { x.checked = on; x.closest('.r').classList.toggle('is-off', !on); }); } else { e.target.checked ? ticked.add(id) : ticked.delete(id); e.target.closest('.r').classList.toggle('is-off', !e.target.checked); } draw(false); ui.say(`Invoice total ${cash(sums(build()).total)}`); });
+  /* Shift and a press ticks everything in between */
+  let lastBox = null; by('groups').addEventListener('click', (e) => { const b = e.target.closest('input[data-id]'); if (!b) return; if (e.shiftKey && lastBox?.isConnected) { const all = $$('input[data-id]', by('groups')), [a, z] = [all.indexOf(lastBox), all.indexOf(b)].sort((x, y) => x - y); all.slice(a, z + 1).forEach((x) => { x.checked = b.checked; b.checked ? ticked.add(+x.dataset.id) : ticked.delete(+x.dataset.id); x.closest('.r').classList.toggle('is-off', !b.checked); }); draw(false); } lastBox = b; });
+  by('how').onchange = () => { how = by('how').value; draw(false); };
+  const preset = () => { ticked = new Set(free().filter((j) => !j.open && !j.off).map((j) => j.id)); };
+  by('custbox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('custbox').uiSet(cust); cust = detail.value; jobs = { bell: JOBS, hart: MANY }[cust]?.() ?? []; preset(); draw(); });
+  by('untilbox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('untilbox').uiSet(until); until = detail.value; preset(); draw(); });
+  by('plainb').onclick = () => ui.toast('An empty invoice opens');
+  /* ---- made: a draft that knows where each line came from ---- */
+  function show(made) { by('choose').hidden = made; by('made').hidden = !made; by('top-made').hidden = !made; by('top-new').hidden = made; by('stat').hidden = !made; by('h1').textContent = made ? inv.no : 'Invoice unbilled work'; if (made) { by('page').innerHTML = `<div class="doc">${paper(inv)}</div>`; by('src').innerHTML = inv.src.map((j) => `<li><i data-ui-icon="${{ time: 'clock', parts: 'box', plan: 'refresh', cost: 'receipt' }[j.k]}"></i><span class="ui-two"><span>${esc(j.t)}</span><small>${short(j.d)}${j.who ? `, ${esc(j.who)}` : ''}</small></span><b class="ui-num" style="font-weight:400;flex:none">${cash(cents(j))}</b></li>`).join(''); } scrollTo(0, 0); }
+  function make() { hush(); inv = { ...build(), src: chosen() }; inv.src.forEach((j) => { j.on = inv.no; }); show(true); }
+  const undo = () => { hush(); inv.src.forEach((j) => { j.on = ''; ticked.add(j.id); }); show(false); draw(); };
+  $$('[data-make]').forEach((b) => { b.onclick = async () => { if (b.getAttribute('aria-busy') === 'true') return; await busy(b, 700); make(); ui.toast(`Draft ${inv.no} made from ${plural(inv.src.length, 'item')}`); by('send-b').focus(); }; });
+  by('again').onclick = by('again2').onclick = () => { undo(); $('.g .ui-check').focus(); }; by('del').onclick = () => { const n = inv.src.length; undo(); $('.g .ui-check').focus(); ui.toast(`Draft deleted. ${plural(n, 'item')} back to unbilled`, { action: 'Undo', onAction: make }); };
+  const locked = (s) => { by('stat').textContent = s ? 'Sent' : 'Draft'; by('stat').className = `ui-status${s ? ' ui-status--part' : ''}`; by('top-made').hidden = s; by('del').hidden = by('again2').hidden = s; by('src-t').textContent = s ? 'Marked as billed. If you credit this invoice, you can bill the work again.' : 'Marked as billed, so nobody bills it twice. Delete this draft and it all goes back to unbilled.'; };
+  const openSend = sender({ inv: () => inv, sent: () => locked(true), undone: () => locked(false) }); by('send-b').onclick = openSend;
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; cust = s === 'nothing-left' ? 'okaf' : s === 'many' ? 'hart' : 'bell'; until = TODAY; how = s === 'one-line' || s === 'many' ? 'person' : 'visit'; by('how').value = how; jobs = { bell: JOBS, hart: MANY }[cust]?.() ?? [];
+    $('.ui-listbox', by('custbox')).insertAdjacentHTML('afterbegin', customerOptions(cust)); by('custbox').uiSet(cust); by('untilbox').uiSet(until); preset(); if (s === 'nothing-chosen') ticked.clear(); locked(false); show(false); draw(); if (s === 'draft-made') make(); });
+  const customerOptions = (sel) => CUSTOMERS.filter((c) => c.id !== 'koru').map((c) => `<div class="ui-option" role="option" aria-selected="${c.id === sel}" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${{ bell: '8 items not billed', hart: '46 items not billed' }[c.id] ?? 'All billed'}</small></span></div>`).join('');
+}
+</script>
+</body>
+</html>

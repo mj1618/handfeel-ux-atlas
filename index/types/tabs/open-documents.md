@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People who work on several records at once and jump between them all day
 - Avoid when: The parts are fixed, or people do one thing and leave
 - Gains: Going back to half-finished work takes one press; Two or more records can be used at once without losing the place in any; Closing is safe, so people keep the row tidy
-- Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built; Nothing adds up over records: what a customer owes has to be found invoice by invoice
+- Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built; What belongs to one customer is spread over several records, so each record has to carry its own totals
 - Seen in: Visual Studio Code, IBM Carbon, Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Left: the list of records to open, with a line that says who it is for and first what matters (Overdue), or Not saved
 2. On top of the work area a bar, 44 px: pinned tabs first, then the others in the order they were opened
-3. A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 132 px when many are open. The one in front has the colour of the page and a dark line on top
+3. A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 176 px when many are open, so that a normal name can still be read. The one in front has the colour of the page and a dark line on top
 4. A dot in place of the close button when something in it is not saved. Pointing at it shows the close button again
 5. A pinned tab: a pin in place of the icon, as wide as its name, no close button
 6. After the last tab, always in view: 4 open with an arrow, which lists all open records by full name, and below them the recently closed
@@ -38,11 +38,11 @@ Rebuild it with the product's own components.
 - After closing the one in front, the one used before it comes to the front, not the neighbour
 - Closing never loses anything, so it never asks. Unsaved text stays with the record, and the list on the left says Not saved until it is saved. If text cannot be kept, then ask: Save, Do not save, Cancel
 - Pinned tabs stand first, stay through Close the others, and cannot be mixed with the rest when dragging. A pinned one that was closed comes back pinned
-- Tabs get narrower down to 132 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view
+- Tabs get narrower down to 176 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view
 - Right click on a tab: Pin, Move left, Move right, Close, Close the others, Close those to the right, Reopen
 - A press with the middle button closes
 - The last ten closed are kept, and the list shows five
-- On the next visit the same tabs are open in the same order, with a line that says so and offers to close them all.
+- A reload brings back the same tabs, order, pins and unsaved text. On the next visit too, with a line that says so and offers to close them all
 - Only one message at a time: closing three in a row shows the last
 - The record in front is in the address, so a link opens it. The other tabs belong to the person and are not in the link
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 - Not saved: dot on the tab, Not saved in the list, in the menu and beside Save
 - Too many: the bar scrolls, 10 open shows them all
 - Open again after a break: one line under the bar, with Close them all
-- None open: Nothing is open, what to press, and a button that reopens the last one
+- None open: Nothing is open, what to press, and a button that reopens the last one. On a phone also Choose a record, because the list is not in view
 
 ## Keyboard
 
@@ -99,8 +99,7 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 ## Tested by agents, not by people
 
 - Feel: Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
-- Easy: A dot, and Not saved in the list, led straight to unfinished work; Closing never asked, and Reopen brought the text back; Closing, reopening and pinning all worked with keys only
-- Hard: No place adds up what a customer owes; On a phone every change of record goes through the sheet
-- Still open: Reloading the demo keeps the record in front but not the other open tabs or unsaved text. Restoring is only shown as a prepared state
-- Verdict: ship-with-caveats
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.8 of 7
+- Easy: A dot, and Not saved in the list, led straight to unfinished work; The only one where half-written text was still there after a reload, together with all open tabs; Opening, closing down to none and reopening worked with keys only
+- Hard: What happened last had to be read from the orders. No record collects everything about one customer; On a phone every change of record goes through the sheet; From about six tabs on the bar scrolls, and only the longest names are cut
+- Verdict: ship

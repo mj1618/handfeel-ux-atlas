@@ -82,9 +82,9 @@ On a screen that hangs upright the type is larger and the classes stand in two c
 
 ## Tested by agents, not by people
 
-- Feel: Clear from a distance and calm. It shows now, and nothing about how things are going over time.
-- Reached 0 of 8 goals, 0 presses on average, ease 1.5 of 7
-- Easy: The big number and the next class are understood at once; A class without a teacher is the only red thing on the screen; Old figures turn grey and say since when
-- Hard: None of the desk questions can be answered here, which is by design; Shows an open class, but gives nothing to do about it
-- Still open: Only for a shared screen: it reached none of the four goals
+- Feel: Clear from a distance and calm. It shows now, and nothing about how things are going.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.3 of 7
+- Easy: The big number and the next class are understood at once; A class without a teacher is the only red thing; Old figures turn grey and say since when
+- Hard: Four of the five questions cannot be answered here, which is by design; It shows a missing teacher but gives nothing to do about it
+- Still open: Only for a shared screen, beside another dashboard
 - Verdict: ship-with-caveats

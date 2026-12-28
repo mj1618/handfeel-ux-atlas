@@ -24,7 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Error summary with links | After Save | Top list, plus each field | No | Yes, best choice | Medium |
 | Requirements checklist | While typing | Checklist under the field | No | One field only | Low |
 | Non-blocking warning | On leaving the field | Under the field | Yes, after pressing Keep | Yes | Medium: needs usual values |
-| Cross-field validation | When both are filled in | Between the two fields | No | Yes | Medium: two fixes per rule |
+| Cross-field validation | When both are filled in | Between the two fields | No | Yes | Medium: repairs per rule |
 | Partial submit with held rows | While the batch runs | List above the table | Yes, for all others | For batches, not forms | High: status per row |
 
 ## Options
@@ -51,7 +51,7 @@ An unusual value gets a warning with two buttons: change it or keep it. Best for
 
 ### 5. Cross-field validation (`rules-between-fields`)
 
-When two fields clash, one message joins them and offers a fix on either side. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press settles it.
+When two fields clash, one message joins both and offers ways to settle it. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html)
 
 ### 6. Partial submit with held rows (`hold-only-the-doubtful`)
@@ -63,6 +63,7 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 
 - Checking while somebody is still typing the first time. An email is always wrong until its last letters.
 - A message that appears on leaving a field pushes the button down, and the press meant for it misses. Wait for the press to finish, then show the message.
+- A green tick that is still there while somebody types something that no longer fits.
 - Saying only that it is wrong: Invalid value. Say what to do, and which of the possible faults it is.
 - Emptying the field, or the whole form, after an error.
 - A Save button that stays grey without saying why. Keep it active and answer the press.
@@ -100,6 +101,6 @@ Goals:
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=form-validation. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.json

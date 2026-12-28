@@ -48,6 +48,7 @@
   .mutes { margin-top: var(--sp-3); }
   .m { display: flex; align-items: center; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .m > .ui-two { flex: 1; }
   @media (max-width: 640px) {
+    .ui-pagehead__actions { flex: none; } .g__line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
     .g__open { column-gap: var(--sp-2); grid-template-columns: 20px minmax(0, 1fr) auto; } .g__open > .kind { display: none; }
     .g__in { padding: 0 0 var(--sp-5) 28px; } .g__row > .ui-btn { margin-top: 6px; margin-right: -8px; }
     .who { columns: 1; } .g__end time { max-width: 76px; white-space: normal; text-align: right; }
@@ -73,7 +74,7 @@
       body: 'Customers on a phone get an error after they enter their card. On a computer it works.',
       talk: [['emma', '2026-12-27T19:48', 'Two customers wrote to us about this tonight.'], ['laura', '2026-12-27T20:05', 'Same on my phone, every time.'], ['priya', '2026-12-28T09:52', 'Found it. The fix should be live by 5 pm.']] },
     design: { kind: 'design', title: 'Homepage design', status: ['Review by Wed 30 Dec, 6 pm', 'warn'], facts: [['Approved', '5 people'], ['Asks for changes', '1 person'], ['You', 'Not reviewed yet']],
-      body: 'Version 3, with the new header and the booking button.',
+      body: 'Version 4, with the new header and the booking button.',
       talk: [['laura', '2026-12-26T15:20', 'The new header is much clearer.'], ['dan', '2026-12-27T16:10', 'Can the phone number go at the top? Most people call.'], ['sam', '2026-12-28T08:40', 'Version 4 has the phone number at the top.']] },
     leave: { kind: 'leave', title: 'Leave, 4 to 8 January', inline: 'leave, 4 to 8 January', status: ['Waiting for an answer', ''], facts: [['Asked by', 'Laura Bennett'], ['Dates', 'Mon 4 to Fri 8 January, 5 days'], ['Days left', '12 before this'], ['Also away', 'Nobody in the team']], body: 'Family visit. My open tasks are done before I go.', talk: [] },
     proposal: { kind: 'doc', title: 'Proposal for Oakline Furniture', status: ['Draft', ''], facts: [['Written by', 'Sam Okafor'], ['Customer', 'Oakline Furniture'], ['To be sent', 'Wednesday 30 December']], body: 'A new online shop with 120 products, delivery prices and stock from the warehouse.', talk: [['sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.']] },
@@ -104,9 +105,19 @@
       <${tag} class="${tag === 'h1' ? '' : 'ui-title'}">${esc(t.title)}</${tag}></div>
       <p>${esc(t.body)}</p>
       <dl class="ui-dl ui-dl--rows">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${id === 'leave' ? `<div class="ui-row ui-row--wrap" data-decide>${leaveBox()}</div>` : ''}
       <div class="talk">${t.talk.map(comment).join('')}</div>
       <form class="reply" data-reply="${id}"><label class="ui-label" for="reply-${id}">Reply</label><textarea class="ui-textarea" id="reply-${id}" placeholder="Everybody who follows this can read it"></textarea><div class="reply__go"><button class="ui-btn">Send reply</button></div></form></article>`;
   }
+  /* The leave request is answered on its own page, under the facts */
+  let leaveSaid = '';
+  const leaveBox = () => (leaveSaid ? `<span class="ui-row">${ui.icon(leaveSaid === 'approved' ? 'check' : 'x', 'sm')}You ${leaveSaid} it. Laura has been told</span><button class="ui-btn ui-btn--ghost" data-leave="">Change</button>` : `<button class="ui-btn ui-btn--primary" data-leave="approved">Approve</button><button class="ui-btn" data-leave="declined">Decline</button>`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
+    leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
+    box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
+    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+  });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
     const box = $('textarea', f), text = box.value.trim(); if (!text) { box.focus(); return; }
@@ -135,8 +146,8 @@
   const newestFirst = (a, b) => (a.at < b.at ? 1 : -1);
   const make = (thing, events, o = {}) => ({ thing, events: events.sort(newestFirst), lastRead: '2026-12-25T09:00', ...o });
   let GROUPS = [
-    make('design', [...reviews, ...THINGS.design.talk.map((t) => c(...t)), c('emma', '2026-12-27T17:05', 'I would keep the booking button orange.'), c('priya', '2026-12-27T17:40', 'The menu works well on a phone.'), c('laura', '2026-12-27T18:12', 'Agreed, orange is easier to see.'), c('james', '2026-12-28T08:02', 'Can we show the opening hours too?'), c('dan', '2026-12-28T09:10', 'Version 4 is good for me.'), ...files(3, 'sam', '2026-12-28T08:3')]),
-    make('leave', [step('laura', '2026-12-28T10:21', 'asks for 5 days off, 4 to 8 January')], { needs: 'Needs your answer' }),
+    make('design', [...reviews, ...THINGS.design.talk.map((t) => c(...t)), c('emma', '2026-12-27T17:05', 'I would keep the booking button orange.'), c('priya', '2026-12-27T17:40', 'The menu works well on a phone.'), c('laura', '2026-12-27T18:12', 'Agreed, orange is easier to see.'), c('james', '2026-12-28T08:02', 'Can we show the opening hours too?'), c('dan', '2026-12-28T09:10', 'Version 4 is good for me.'), ...files(3, 'sam', '2026-12-28T08:3')], { needs: 'Needs your review', open: () => true }),
+    make('leave', [step('laura', '2026-12-28T10:21', 'asks for 5 days off, 4 to 8 January')], { needs: 'Needs your answer', open: () => !leaveSaid }),
     make('checkout', [step('emma', '2026-12-27T19:48', 'created the task'), step('james', '2026-12-28T08:02', 'assigned it to Priya Nair'), step('priya', '2026-12-28T09:20', 'started work'), ...THINGS.checkout.talk.map((t) => c(...t))]),
     make('proposal', [c('sam', '2026-12-28T08:15', '@Kate, is the price $4,800 or $8,400? The draft says both.', { mention: true }), step('sam', '2026-12-27T17:20', 'changed the delivery dates'), step('sam', '2026-12-27T17:02', 'shared the draft')], { needs: 'Mentions you' }),
     make('photos', [...files(5, 'dan', '2026-12-24T15:1'), c('dan', '2026-12-24T15:16', 'These are the chairs. Tables come next week.'), c('emma', '2026-12-24T12:30', 'White background for all of them, please.')], { lastRead: '2026-12-25T23:00' }),
@@ -160,7 +171,7 @@
   }
   function group(g) {
     const t = THINGS[g.thing], n = news(g), on = opened.has(g.thing);
-    return `<li class="g ${n ? 'is-unread' : ''}" data-thing="${g.thing}"><div class="g__row"><button class="g__open" aria-expanded="${on}" ${on ? `aria-controls="in-${g.thing}"` : ''}>${ui.icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon turn')}${ui.icon(KIND[t.kind][1]).replace('ui-icon', 'ui-icon kind')}<span class="g__text"><b>${esc(t.title)}</b>${on ? '' : `<span class="g__line ui-truncate">${esc(lead(g))}</span>`}<span class="g__tally">${tally(g)}${g.needs && n ? `. <span style="color:var(--text);font-weight:var(--fw-medium)">${g.needs}</span>` : ''}</span></span><span class="g__end">${when(g.events[0].at)}${n ? `<span class="ui-count ui-count--accent">${n}<span class="ui-sr"> new</span></span>` : ''}</span></button>
+    return `<li class="g ${n ? 'is-unread' : ''}" data-thing="${g.thing}"><div class="g__row"><button class="g__open" aria-expanded="${on}" ${on ? `aria-controls="in-${g.thing}"` : ''}>${ui.icon('chevron-right', 'sm').replace('ui-icon', 'ui-icon turn')}${ui.icon(KIND[t.kind][1]).replace('ui-icon', 'ui-icon kind')}<span class="g__text"><b>${esc(t.title)}</b>${on ? '' : `<span class="g__line ui-truncate">${esc(lead(g))}</span>`}<span class="g__tally">${tally(g)}${g.needs && (g.open ? g.open() : n) ? `. <span style="color:var(--text);font-weight:var(--fw-medium)">${g.needs}</span>` : ''}</span></span><span class="g__end">${when(g.events[0].at)}${n ? `<span class="ui-count ui-count--accent">${n}<span class="ui-sr"> new</span></span>` : ''}</span></button>
       <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="gMenu" data-ui-align="end" aria-label="Mute and more: ${esc(t.title)}">${ui.icon('more')}</button></div>${on ? inside(g) : ''}</li>`;
   }
   function list() {
@@ -179,7 +190,7 @@
     if (t.closest('[data-names]')) { names = !names; draw(); $('[data-names]').focus(); return; }
     if (t.closest('[data-more]')) { const id = t.closest('[data-more]').dataset.more; byId(id).max = 99; draw(); focusGroup(id); return; }
     if (t.closest('.g__in a')) return;
-    if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); } }); return; }
+    if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); $('#view h1').focus(); } }); return; }
     if (t.closest('[data-unmute]')) { const id = t.closest('[data-unmute]').dataset.unmute; muted = muted.filter((m) => m.thing !== id); draw(); focusGroup(id); ui.toast(`You hear about it again: ${THINGS[id].title}`); }
   });
   document.addEventListener('ui:change', (e) => { if (e.target.closest('#which')) { onlyUnread = e.detail.value === 'new'; opened.clear(); kept.clear(); draw(); $('#which [aria-pressed="true"]').focus(); } });

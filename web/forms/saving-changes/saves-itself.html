@@ -107,7 +107,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   const P1 = 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range.', P2 = 'The stoneware is fired twice, so it keeps a drink warm and does not chip easily. Every mug is glazed by hand, and no two are exactly the same.', P3 = 'Safe in the dishwasher and the microwave. Delivered in a recycled box that is strong enough to send on as a present.';
   const DOCS = [
-    { title: 'Ceramic mug 350 ml', name: 'Product description', body: [P1, P2, P3].join('\n\n'), saved: '10:42 am', vers: [
+    { title: 'Ceramic mug 350 ml', name: 'Product description', body: [P1, P2, P3].join('\n\n'), saved: '10:38 am', vers: [
       { day: 'Today', at: '9:15 am', who: 'You', what: 'Dishwasher and delivery added', body: [P1, P3].join('\n\n') },
       { day: 'Thursday 24 December', at: '4:10 pm', who: 'Emma Clarke', what: 'Opening rewritten', body: [P1, 'Safe in the dishwasher. Delivered in a strong box.'].join('\n\n') },
       { day: 'Thursday 24 December', at: '9:40 am', who: 'You', what: 'First version', body: 'A mug for every day.\n\nSafe in the dishwasher.' }] },
@@ -123,7 +123,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   function status() {
     const [icon, text, kind] = look ? ['history', 'An earlier version', ''] : { saved: ['check', `Saved ${doc.saved}`, ''], saving: ['', 'Saving', ''], slow: ['', 'Still saving, keep this page open', ''], offline: ['offline', 'Not saved yet: no connection', 'is-warn'], failing: ['alert', `Not saved since ${since}`, 'is-bad'], out: ['alert', `Not saved since ${since}`, 'is-bad'] }[phase];
-    const s = by('stat'), html = `${icon ? ui.icon(icon, 'sm') : '<span class="ui-spinner" aria-hidden="true"></span>'}<span>${text}</span>`;
+    const s = by('stat'), html = `${icon ? ui.icon(icon, 'sm') : '<span class="ui-spinner" aria-hidden="true"></span>'}<span>${text}</span>${ui.icon('chevron-down', 'sm')}`;
     if (s.dataset.text !== text) { s.dataset.text = text; s.innerHTML = html; s.classList.remove('is-warn', 'is-bad'); if (kind) s.classList.add(kind); s.setAttribute('aria-label', `${text}. Earlier versions`); if (phase !== 'saving') ui.say(text); }
     tell();
   }
@@ -148,6 +148,8 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     if (same(d) && net === 'ok') { phase = 'saved'; return status(); }
     sending = true; phase = 'saving'; status(); slow = setTimeout(() => { phase = 'slow'; status(); }, 5000); await wait(ui.state === 'saving' ? 9e6 : 600); clearTimeout(slow); sending = false;
     /* "Saved" is written only after the server has answered, and only if nothing was typed meanwhile. */
+    /* The text from before the first change of this visit stays as a version, so a mistake that saved itself can go back. */
+    if (!d.kept && !(d.server.title === sent.title && d.server.body === sent.body)) { d.kept = true; const today = /m$/.test(d.saved); d.vers.unshift({ day: today ? 'Today' : 'Earlier', at: d.saved, who: 'You', what: 'Before the changes you just made', title: d.server.title, body: d.server.body }); }
     d.server = sent; d.saved = clock(); since = ''; if (same(d)) { phase = 'saved'; status(); } else typed();
   }
   function again(s) { count = s; clearInterval(tick); tick = setInterval(() => { count--; if (count <= 0) { clearInterval(tick); tick = null; net = 'ok'; send(); } else tell(); }, 1000); }
@@ -184,8 +186,8 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   function back() { if (!look) return; look = null; by('write').hidden = false; by('old').hidden = true; grow(); status(); by('b').focus({ preventScroll: true }); }
   /* Bringing an old one back never throws the newest away: it becomes a version itself. */
   function restore(v) {
-    const kept = { day: 'Today', at: clock(), who: 'You', what: `Before ${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} came back`, body: doc.body }; doc.vers.unshift(kept); look = null; doc.body = v.body; by('write').hidden = false; by('old').hidden = true; load(); typed(); send(); scrollTo(0, 0);
-    toast(`${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} is back`, { action: 'Undo', onAction() { doc.vers.shift(); doc.body = kept.body; load(); typed(); send(); } }); by('b').focus({ preventScroll: true });
+    const kept = { day: 'Today', at: clock(), who: 'You', what: `Before ${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} came back`, title: doc.title, body: doc.body }, had = doc.kept; doc.kept = true; doc.vers.unshift(kept); look = null; doc.body = v.body; doc.title = v.title ?? doc.title; by('write').hidden = false; by('old').hidden = true; load(); typed(); send(); scrollTo(0, 0);
+    toast(`${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} is back`, { action: 'Undo', onAction() { doc.vers.splice(doc.vers.indexOf(kept), 1); doc.kept = had; doc.body = kept.body; doc.title = kept.title; load(); typed(); send(); } }); by('b').focus({ preventScroll: true });
   }
 
   /* ---- leaving never asks: what is not on the server is on this device ---- */

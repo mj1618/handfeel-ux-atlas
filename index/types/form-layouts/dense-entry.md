@@ -82,4 +82,5 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 
 ## Also consider
 
+- [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md): The form opens in a panel on the right while the list stays in view.

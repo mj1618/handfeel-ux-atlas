@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki page with page tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: top bar, page text, facts, editing, search ---- */
+html { scroll-padding-top: 80px; } body { background: var(--surface); }
+/* a person in a menu: the kit lets the first part of an item grow */
+.ui-menu__item > .ui-avatar { flex: none; } .ui-menu:has(.ui-avatar) { min-width: 272px; }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 40; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.find { display: flex; align-items: center; gap: 8px; width: 280px; min-height: var(--h-md); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; } .find:hover { background: var(--wash-1); } .find span { flex: 1; }
+.only-phone { display: none; }
+.wiki { max-width: 720px; min-width: 0; } .wiki h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: 0; }
+.wiki__top { display: flex; align-items: flex-start; gap: var(--sp-3); } .wiki__name { flex: 1; min-width: 0; } .wiki__do { display: flex; gap: var(--sp-2); flex: none; }
+.wiki__crumbs { margin-bottom: var(--sp-3); } .ui-crumbs a { display: inline-block; padding: 2px 0; } .wiki__sum { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); margin: var(--sp-4) 0 0; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.facts > span { display: inline-flex; align-items: center; gap: 6px; } .facts b { color: var(--text); font-weight: var(--fw-medium); }
+.mark { display: inline-flex; align-items: center; gap: 6px; } .mark > .ui-icon { flex: none; } .mark--ok > .ui-icon { color: var(--good); } .mark--due > .ui-icon { color: var(--warn); } .mark--late > .ui-icon, .mark--none > .ui-icon { color: var(--bad); }
+.wiki > .ui-alert { margin-top: var(--sp-4); } .ui-alert__body p { text-wrap: pretty; }
+.body { margin-top: var(--sp-6); font-size: var(--fs-16); line-height: 26px; } .body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 var(--sp-4); max-width: 68ch; text-wrap: pretty; } .body h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.body :is(ul, ol) { margin: 0 0 var(--sp-4); padding-left: 24px; max-width: 68ch; } .body li { padding-left: 4px; margin-bottom: 6px; } .body li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.body table { width: 100%; max-width: 560px; margin: 0 0 var(--sp-4); border-collapse: collapse; font-size: var(--fs-14); line-height: 20px; } .body :is(th, td) { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; } .body th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.body .note { padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); max-width: none; font-size: var(--fs-14); line-height: 22px; }
+.body.is-edit { margin-inline: -12px; padding: 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); outline: 0; } .body.is-edit:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+h1.is-edit { margin: -4px -8px !important; padding: 4px 8px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-field); outline: 0; } h1.is-edit:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.tools { position: sticky; top: 64px; z-index: 6; display: flex; gap: 4px; width: max-content; margin-top: var(--sp-4); padding: 4px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-float); }
+.keep { position: sticky; bottom: 0; z-index: 7; display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-6) -12px 0; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); } .keep .ui-input { flex: 1; min-width: 0; }
+.kids { margin-top: var(--sp-6); } .kids h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); } .kids ul { margin: 0; padding: 0; list-style: none; } .kids a { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+.locked { padding: var(--sp-10) 0; } .locked p { max-width: 52ch; }
+.hits { max-height: min(56vh, 460px); } .hit { display: grid; gap: 1px; min-width: 0; flex: 1; } .hit b { font-weight: var(--fw-medium); } .hit small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } #find-list .ui-option { align-items: flex-start; padding-block: 8px; height: auto; } #find-list .ui-option .mark { margin-top: 2px; }
+.none { padding: var(--sp-5) var(--sp-4); color: var(--text-muted); } .none b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+@media (max-width: 860px) {
+  .only-phone { display: inline-flex; } .top { padding: 0 var(--sp-3); gap: var(--sp-1); } .top .find, .top .not-phone { display: none; }
+  .wiki h1 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 560px) { .wiki__top { flex-direction: column; } .wiki__name { flex: none; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
+
+/* ---- this option: Wiki page with page tree ---- */
+.shell { display: grid; grid-template-columns: 296px minmax(0, 1fr); } .side { position: sticky; top: 56px; height: calc(100dvh - 56px); padding: var(--sp-4) var(--sp-3) var(--sp-8); overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); }
+main { padding: var(--sp-8) var(--sp-10) var(--sp-16); min-width: 0; outline: 0; } main > .wiki { margin-inline: auto; }
+.tree, .tree ul, .tree li { min-width: 0; } .tree, .tree ul { margin: 0; padding: 0; list-style: none; } .tree { --d: 0; } .tree ul { --d: 1; } .tree ul ul { --d: 2; } .tree ul ul ul { --d: 3; }
+.row { position: relative; display: flex; align-items: center; min-height: var(--h-md); padding-left: calc(var(--d) * 16px); border-radius: var(--r-md); } .row:hover { background: var(--wash-1); }
+.row > a, .row > .fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: inherit; padding: 4px 4px 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; } .row > .fold { font-weight: var(--fw-medium); }
+.row a > .mark { flex: none; }
+.row a > span:not(.mark), .row .fold > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row a > .ui-icon { color: var(--text-muted); flex: none; }
+.chev { flex: none; display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-muted); } button.chev { cursor: pointer; } button.chev:hover { background: var(--wash-2); } .chev .ui-icon { transition: rotate var(--dur-1); } [data-open="true"] > .row .chev .ui-icon { rotate: 90deg; }
+[data-open="false"] > ul { display: none; } .row:has([aria-current]) { background: var(--wash-2); } .row:has([aria-current]) a { font-weight: var(--fw-medium); }
+.row__more { flex: none; width: 28px; min-height: 28px; opacity: 0; } .row:is(:hover, :focus-within) .row__more, .row__more[aria-expanded="true"] { opacity: 1; }
+.row.is-in { box-shadow: inset 0 0 0 2px var(--accent); } .row.is-before::before, .row.is-after::before { content: ""; position: absolute; left: calc(var(--d) * 16px + 20px); right: 0; height: 2px; border-radius: 1px; background: var(--accent); } .row.is-before::before { top: -1px; } .row.is-after::before { bottom: -1px; } .is-moving > .row { background: var(--wash-3); }
+.ghost { position: fixed; z-index: 50; left: 0; top: 0; max-width: 240px; padding: 6px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); font-weight: var(--fw-medium); pointer-events: none; } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; }
+.side { user-select: none; }
+.path { margin: 0 0 var(--sp-3); padding: 0 8px; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); }
+@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } .side { display: none; } main { padding: var(--sp-4) var(--sp-4) var(--sp-12); } #nav nav { min-width: 0; width: 100%; overflow: hidden; } #nav .row { min-height: 44px; } #nav .row__more { opacity: 1; width: 44px; } #nav .chev { width: 32px; height: 44px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to the page</a>
+<header class="top">
+  <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" type="button" data-ui-dialog="nav" aria-label="All pages"><i data-ui-icon="menu"></i></button><a class="brand" href="#/"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span>Harrow handbook</a>
+  <div class="top__end">
+    <button class="find" type="button" data-find data-ui-key="/"><i data-ui-icon="search"></i><span>Search all pages</span><kbd class="ui-kbd">/</kbd></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" type="button" data-find aria-label="Search all pages"><i data-ui-icon="search"></i></button>
+    <button class="ui-btn not-phone" type="button" data-ui-dialog="new"><i data-ui-icon="plus"></i>New page</button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" type="button" data-ui-dialog="new" aria-label="New page"><i data-ui-icon="plus"></i></button>
+    <span class="ui-avatar ui-avatar--2" role="img" aria-label="You are signed in as Malik Osei">MO</span>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="All pages"><p class="path" id="n-pages"></p><ul class="tree" data-tree></ul></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="All pages"><div class="ui-dialog__head"><h2 class="ui-dialog__title">All pages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="All pages, phone"><ul class="tree" data-tree></ul></nav></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-act="add"><i data-ui-icon="plus"></i><span>Add a page in here</span></button><button class="ui-menu__item" data-act="move"><i data-ui-icon="folder"></i><span>Move to</span></button><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="move"><form id="move-form"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="move-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="move-topic">Topic</label><span class="ui-select"><select id="move-topic"></select></span></div><div class="ui-field"><label class="ui-label" for="move-in">Inside <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="move-in"></select></span></div><p class="ui-small ui-muted">Pages inside it move along. Links keep working.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Move page</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search all pages"><div class="ui-command">
+  <div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search all pages" placeholder="A word from the page, such as refund or courier" autocomplete="off" autofocus></div>
+  <div class="ui-listbox hits" id="find-list" role="listbox" aria-label="Pages"></div>
+  <div class="ui-command__foot" id="find-foot"></div></div></dialog>
+<dialog class="ui-dialog" id="new"><form method="dialog" id="new-form"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New page</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="new-title">What is it about?</label><input class="ui-input" id="new-title" autocomplete="off" autofocus aria-describedby="new-same"><div id="new-same" aria-live="polite"></div></div>
+    <div class="ui-field"><label class="ui-label" for="new-topic">Topic</label><span class="ui-select"><select id="new-topic"></select></span></div>
+    <p class="ui-small ui-muted">You will be its owner. You are asked to check it every 6 months.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Start writing</button></div></form></dialog>
+<div class="ui-popover" id="report" popover aria-label="Something wrong"><form class="ui-stack ui-stack--sm" id="report-form" style="width:min(320px,80vw)"><div class="ui-field"><label class="ui-label" for="report-text">What is wrong on this page?</label><textarea class="ui-textarea" id="report-text" rows="3"></textarea><p class="ui-help" id="report-help"></p></div><button class="ui-btn ui-btn--primary" type="submit" id="report-go">Send</button></form></div>
+<script>
+/* ---- the handbook: the same 37 pages in every option ---- */
+const PEOPLE = {
+  malik: ['Malik Osei', 'Customer service lead', 2], priya: ['Priya Raghunathan', 'Operations manager', 5], imogen: ['Imogen Kerr', 'Finance', 1],
+  tomasz: ['Tomasz Wieczorek-Lindqvist', 'Warehouse lead', 3], sofia: ['Sofia Marchetti', 'People and culture', 4], hana: ['Hana Yoshida', 'IT support', 6], daniel: ['Daniel Okafor', 'Left on 30 October 2026', 1] };
+const TOPICS = [
+  ['service', 'Customer service', 'chat', 'Refunds, complaints, lost parcels and how we write to customers.', 'priya'],
+  ['orders', 'Orders and shipping', 'truck', 'Packing, changing an order, couriers and shipping overseas.', 'tomasz'],
+  ['people', 'Leave and working hours', 'calendar', 'Holidays, sick days, parental leave and flexible hours.', 'sofia'],
+  ['money', 'Expenses and finance', 'receipt', 'Claiming money back, company cards, supplier bills and month end.', 'imogen'],
+  ['products', 'Products and stock', 'box', 'Adding products, counting stock, sales and photos.', 'tomasz'],
+  ['it', 'Computers and accounts', 'laptop', 'Laptops, passwords, shared inboxes and what to do when something is lost.', 'hana'],
+  ['safety', 'Health and safety', 'shield', 'Fire, lifting and reporting an accident.', 'tomasz'],
+  ['start', 'New here', 'smile', 'Your first week, who does what and the words we use.', 'sofia']
+].map(([id, name, icon, line, keeper]) => ({ id, name, icon, line, keeper }));
+const YOU = 'malik';
+/* id, title, topic, parent, kind, owner, last checked, every n months, reads this month, one line, text, more */
+const P = [
+  ['refund', 'Refund a customer', 'service', '', 'How-to', 'priya', '2026-12-18', 3, 212, 'Give a customer their money back for a returned, faulty or missing item.', [
+    ['p', 'You can refund up to **$200** yourself. Above that, [[refund-over|get approval first]].'],
+    ['h', 'Before you refund'], ['ul', ['The item has arrived back, or the customer has sent a photo of the fault.', 'The order is less than 60 days old. For older orders, ask your team lead.', 'You give back the price on the order, not the price today.']],
+    ['h', 'Refund an order'], ['ol', ['Open the order and press Refund.', 'Tick the items and set the quantity. Tick shipping too when the fault is ours.', 'Choose a reason. It goes into the monthly returns report.', 'Press Refund. The customer gets an email at once.']],
+    ['h', 'When the money is back'], ['t', ['Paid with', 'Money is back in'], [['Card', '3 to 5 working days'], ['Bank transfer', '1 to 2 working days'], ['Gift card', 'At once'], ['Pay later', '5 to 10 working days, and the instalments stop']]],
+    ['note', 'Banks are closed on 1 January. Tell customers to allow one more day.']], { aka: 'money back return credit' }],
+  ['refund-over', 'Refunds over $200', 'service', 'refund', 'How-to', 'priya', '2026-12-18', 3, 64, 'Who approves a large refund and how to ask.', [
+    ['p', 'Your team lead approves refunds from $200 to $1,000. Above that, Finance approves.'], ['ol', ['Open the order and press Refund, as usual.', 'Press Ask for approval and write one line on what happened.', 'Your lead gets a message and approves it in the order, usually the same day.', 'Tell the customer it is being looked at. Do not promise a date before it is approved.']], ['p', 'Nobody there? Ask any other team lead. Their approval counts too.']], { aka: 'approval limit manager' }],
+  ['refund-card', 'Refund to a different card', 'service', 'refund', 'How-to', 'priya', '2026-11-03', 6, 21, 'What to do when the card that paid is closed or lost.', [
+    ['p', 'A refund always goes back to the card that paid. A new card from the same bank still receives it.'], ['ul', ['Card replaced: refund as usual. The bank passes the money on.', 'Account closed: ask for bank details by phone, never by email, and send them to Finance.', 'Paid by somebody else: the money goes to the person who paid.']]]],
+  ['complaint', 'Reply to a complaint', 'service', '', 'How-to', 'malik', '2026-10-02', 3, 88, 'What to say first, what you may offer, and when to pass it on.', [
+    ['p', 'Reply within one working day, even when you have no answer yet.'], ['ol', ['Say what went wrong in your own words, so they know you read it.', 'Say sorry once, for the thing that happened.', 'Say what you will do and by which day.', 'Do it, then write again to say it is done.']], ['p', 'You may offer free shipping or up to $30 off without asking. Pass it to a team lead when somebody was hurt, or mentions a lawyer or the press.']], { aka: 'angry unhappy apology' }],
+  ['parcel', 'Late or lost parcels', 'service', '', 'How-to', 'priya', '2026-12-14', 3, 141, 'When to wait, when to chase the courier and when to send it again.', [
+    ['p', 'A parcel counts as lost **10 working days** after the last scan. Until then it is late.'], ['ol', ['Check the tracking and tell the customer where it was last seen.', 'After 3 working days without a scan, press Trace in the order. The courier answers within 2 days.', 'After 10 working days, offer to send it again or to refund it. The customer chooses.']], ['note', 'December is slow. Most late parcels arrive within 6 working days.']], { aka: 'missing delivery courier tracking' }],
+  ['tone', 'How we write to customers', 'service', '', 'Reference', 'malik', '2026-07-08', 6, 37, 'Plain words, first names, and no blaming.', [
+    ['p', 'Write the way you would talk to a neighbour who is in a hurry.'], ['ul', ['Start with the answer. The reason comes after it.', 'Use first names, theirs and yours.', 'Write "we sent the wrong size", not "an error occurred".', 'No exclamation marks in a reply to bad news.']]], { aka: 'tone of voice email writing' }],
+  ['cover', 'Holiday cover 2026', 'service', '', 'Reference', 'malik', '2026-12-15', 1, 96, 'Who answers customers from 24 December to 4 January.', [
+    ['t', ['Day', 'Answering customers', 'Team lead on call'], [['24 December', 'Ana, Joel', 'Malik'], ['25 and 26 December', 'Closed', 'Priya'], ['28 to 31 December', 'Ana, Ruth, Joel', 'Malik'], ['1 January', 'Closed', 'Priya'], ['2 to 4 January', 'Ruth, Joel', 'Priya']]], ['p', 'Cannot make your day? Swap with somebody, then tell the lead who is on call.']], { aka: 'christmas new year roster rota' }],
+  ['returns-old', 'Returns desk guide', 'service', '', 'How-to', 'daniel', '2025-03-11', 6, 18, 'Taking back an item at the counter.', [
+    ['p', 'You can refund up to **$100** at the counter. For more, call the shop manager.'], ['ol', ['Ask for the order number or the receipt.', 'Check that the item is unused and less than 30 days old.', 'Scan it back into stock and press Refund.']]], { twin: 'refund', aka: 'counter shop refund' }],
+  ['pack', 'Pack an order', 'orders', '', 'How-to', 'tomasz', '2026-11-20', 6, 74, 'Which box, how much padding and where the label goes.', [
+    ['ol', ['Scan the picking slip. The screen shows the box size.', 'Put heavy items at the bottom and wrap anything made of glass twice.', 'Fill the gaps. Nothing may move when you shake the box.', 'Put the label on the largest side, flat, not over a seam.']], ['p', 'Out of a box size? Take the next one up and note it on the shelf list.']]],
+  ['change-order', 'Change an order after it is placed', 'orders', '', 'How-to', 'malik', '2026-09-15', 3, 59, 'Address, items or delivery: what you can still change and until when.', [
+    ['p', 'You can change an order until it says Packed. After that, stop the parcel or wait for it to come back.'], ['t', ['Change', 'Until'], [['Delivery address', 'Packed'], ['Take an item off', 'Packed'], ['Add an item', 'Not possible: place a second order'], ['Delivery method', 'Picked']]], ['p', 'If the total goes down, the difference is refunded by itself.']], { aka: 'edit address wrong item cancel' }],
+  ['cutoff', 'Courier cut-off times', 'orders', '', 'Reference', 'tomasz', '2026-12-21', 1, 133, 'The last time a parcel can leave today, by courier.', [
+    ['p', 'Until 8 January the last pick-up is at **1 pm**, for every courier.'], ['t', ['Service', 'Usual cut-off', 'Until 8 January'], [['Standard', '3 pm', '1 pm'], ['Express', '4 pm', '1 pm'], ['Same day', '11 am', 'Not available']]], ['p', 'No pick-ups on 1 January. Orders placed after the cut-off leave on the next working day.']], { aka: 'shipping post dispatch pickup last time' }],
+  ['overseas', 'Ship overseas', 'orders', '', 'How-to', 'tomasz', '2026-08-24', 6, 26, 'Customs forms, what we cannot send and who pays the duty.', [
+    ['p', 'We ship to 14 countries. The customer pays duty on arrival, and the checkout says so.'], ['ol', ['Print the customs form from the order.', 'Check that every line has a value and a country of origin.', 'Put one copy inside and one outside the box.']], ['p', 'We cannot send batteries, aerosols or anything over 20 kg.']], { aka: 'international customs export' }],
+  ['damaged', 'Damaged in transit', 'orders', '', 'How-to', 'tomasz', '2026-10-30', 6, 31, 'Photos to ask for and how to claim from the courier.', [
+    ['ol', ['Ask for a photo of the item, the box and the label.', 'Send a new one the same day. Do not wait for the courier.', 'Claim within 7 days: open the order, press Claim and add the photos.']], ['p', 'The customer does not have to send the broken item back.']], { aka: 'broken claim' }],
+  ['add-product', 'Add a product', 'products', '', 'How-to', 'tomasz', '2026-09-28', 6, 29, 'From supplier sheet to live in the shop.', [
+    ['ol', ['Copy the closest product and change the name.', 'Fill in price, cost, weight and size. Shipping prices depend on the weight.', 'Add at least three photos.', 'Set the stock, then ask somebody else to read it before it goes live.']]]],
+  ['count', 'Count the stock', 'products', '', 'How-to', 'daniel', '2026-05-06', 6, 12, 'The monthly count, shelf by shelf.', [
+    ['p', 'Count on the first Monday of the month, before the first pick-up.'], ['ol', ['Print the count sheet for your shelf.', 'Count twice. If the two differ, count a third time.', 'Type the number in the stock screen and choose Count as the reason.']]], { aka: 'stocktake inventory' }],
+  ['sale', 'Put a product on sale', 'products', '', 'How-to', 'priya', '2026-11-12', 6, 22, 'Sale prices, dates and the rules for the old price.', [
+    ['p', 'The old price must have been the real price for the last 30 days.'], ['ol', ['Open the product and fill in the sale price.', 'Set the first and the last day.', 'Look at the product page the way a customer sees it.']]], { aka: 'discount price' }],
+  ['photos', 'Rules for product photos', 'products', '', 'Reference', 'priya', '2026-08-11', 12, 9, 'Size, background and how many.', [
+    ['ul', ['At least three: front, in use, and one that shows the size.', 'At least 1,600 pixels on the long side.', 'Plain light background for the first one.', 'No text in the picture.']]]],
+  ['expense', 'Claim an expense', 'money', '', 'How-to', 'imogen', '2026-12-09', 6, 118, 'Get back what you paid for work.', [
+    ['p', 'Claim within 60 days. You are paid with your next pay.'], ['ol', ['Take a photo of the receipt. You need one for everything over **$10**.', 'Open Expenses, press New and add the photo.', 'Choose what it was for and press Send.']], ['h', 'What you can claim'], ['t', ['What', 'Up to'], [['Meals when you travel', '$75 a day'], ['Your own car', '$0.88 a kilometre'], ['Phone, if you are on call', '$25 a month'], ['Anything else', 'Ask your lead before you buy']]]], { aka: 'receipt reimbursement travel meals money back' }],
+  ['bill', 'Approve a supplier bill', 'money', '', 'How-to', 'imogen', '2026-10-19', 6, 17, 'What to compare before you say yes.', [
+    ['ol', ['Compare the bill with the purchase order: quantity, price and freight.', 'Check that the goods have arrived.', 'Press Approve, or send it back with one line on what is wrong.']], ['p', 'New bank details on a bill? Phone the supplier on the number we already have. Never use the number on the bill.']], { aka: 'invoice purchase' }],
+  ['month-end', 'Month-end checklist', 'money', '', 'Checklist', 'imogen', '2026-12-02', 3, 14, 'What must be done by the third working day.', [
+    ['ul', ['All supplier bills of the month are entered.', 'The bank is matched to the last day.', 'Expenses are approved.', 'Stock counts are in.', 'Finance has closed the month.']]]],
+  ['cards', 'Company cards', 'money', '', 'Policy', 'imogen', '2026-07-15', 6, 24, 'Who gets one, what it is for and what to keep.', [
+    ['p', 'Team leads and buyers have a card. The limit is on the card page in Expenses.'], ['ul', ['Add the receipt within 7 days.', 'Never for private things, also not to pay back later.', 'Lost? Freeze it in Expenses first, then tell Finance.']]], { aka: 'credit card' }],
+  ['leave', 'Book annual leave', 'people', '', 'How-to', 'sofia', '2026-12-11', 6, 164, 'How many days you have, how to ask and what carries over.', [
+    ['p', 'You have 20 days a year, plus public holidays. **Up to 10 days** carry over to the next year.'], ['ol', ['Open Time off and press Ask for leave.', 'Pick the days. You see who else in your team is away.', 'Your lead answers within 3 working days.']], ['p', 'Ask at least 4 weeks ahead for a week or more. For a single day, 2 days ahead is enough.']], { aka: 'holiday vacation time off days carry over' }],
+  ['sick', 'Sick days', 'people', '', 'Policy', 'sofia', '2026-09-30', 6, 71, 'Who to tell, by when, and when you need a certificate.', [
+    ['p', 'Message your lead before your day starts. That is all for the first day.'], ['ul', ['You have 10 paid sick days a year.', 'From the third day in a row you need a certificate.', 'Looking after a sick child counts too.']]], { aka: 'ill certificate doctor' }],
+  ['parental', 'Parental leave', 'people', '', 'Policy', 'sofia', '2026-06-22', 6, 19, 'Paid weeks, dates and coming back.', [
+    ['p', 'Every new parent gets 16 paid weeks, also after an adoption. You can take them in two parts.'], ['ul', ['Tell People and culture 10 weeks before.', 'Your job is kept for you for 12 months.', 'You can come back to shorter weeks for the first 6 months.']]], { aka: 'maternity paternity baby' }],
+  ['flex', 'Flexible hours', 'people', '', 'Policy', 'sofia', '2026-11-25', 12, 40, 'Core hours, working from home and swapping days.', [
+    ['p', 'Be there from 10 am to 3 pm. The other hours are yours to place.'], ['ul', ['Office teams can work from home 2 days a week.', 'Warehouse and shop swap shifts with each other and tell the lead.']]], { aka: 'work from home remote hours' }],
+  ['payday', 'Paydays', 'people', '', 'Reference', 'sofia', '2026-11-30', 6, 83, 'When the money comes and what to do when it is wrong.', [
+    ['p', 'You are paid on the 15th and on the last working day of the month. The next one is Thursday 31 December.'], ['p', 'Something wrong? Write to Sofia before the 20th and it is put right in the next pay.']], { aka: 'salary wages payslip paid' }],
+  ['bands', 'Salary bands', 'people', '', 'Reference', 'sofia', '2026-10-01', 12, 4, 'For People and culture and team leads in Finance.', [], { lock: true }],
+  ['laptop', 'Get a laptop or a screen', 'it', '', 'How-to', 'hana', '2026-10-12', 6, 16, 'What you can order and how long it takes.', [
+    ['ol', ['Open IT requests and choose New equipment.', 'Choose from the three standard laptops.', 'Your lead approves it. Delivery takes about a week.']]], { aka: 'computer equipment monitor' }],
+  ['password', 'Reset your password', 'it', '', 'How-to', 'hana', '2026-12-01', 6, 92, 'Do it yourself in two minutes.', [
+    ['ol', ['Press Forgot password on the sign-in page.', 'Confirm it on your phone.', 'Choose a sentence of four words or more. You keep it until you think somebody knows it.']], ['p', 'New phone too? Hana can sign you in: ask at the IT desk with your staff card.']], { aka: 'sign in login locked out' }],
+  ['lost', 'Lost laptop or phone', 'it', '', 'How-to', 'hana', '2026-11-09', 6, 11, 'Call first, look for it later.', [
+    ['p', '**Call Hana at once**, day or night: 555 0142. She locks it from here.'], ['ol', ['Say where you last had it.', 'Change your password from another device.', 'If it was stolen, report it to the police and send Hana the number.']]], { aka: 'stolen theft missing' }],
+  ['inbox', 'Get into a shared inbox', 'it', '', 'How-to', 'daniel', '2026-02-18', 6, 27, 'Support, orders and accounts inboxes.', [
+    ['ol', ['Open IT requests and choose Shared inbox.', 'Name the inbox and why you need it.', 'The owner of the inbox says yes. It appears in your mail within an hour.']]], { aka: 'email access mailbox' }],
+  ['fire', 'If there is a fire', 'safety', '', 'How-to', 'tomasz', '2026-11-17', 6, 13, 'Out first, then call. Where to meet.', [
+    ['ol', ['Press the nearest red alarm button.', 'Leave by the nearest exit. Do not use the lift.', 'Meet at the car park gate and find your lead.', 'Call 000 from there.']], ['p', 'Wardens this year: Tomasz in the warehouse, Sofia in the office.']], { aka: 'evacuation emergency alarm' }],
+  ['lifting', 'Lifting and carrying', 'safety', '', 'Policy', 'tomasz', '2026-04-13', 6, 8, 'What one person may lift and when to use the trolley.', [
+    ['ul', ['Up to 16 kg alone. The weight is on the box label.', '16 to 32 kg with two people.', 'More than that, always with the pallet lifter.']]], { aka: 'heavy weight' }],
+  ['accident', 'Report an accident', 'safety', '', 'How-to', 'tomasz', '2026-10-26', 6, 10, 'Also when nobody was hurt.', [
+    ['ol', ['Help the person first. The first-aid box is beside the packing tables.', 'Tell your lead the same day.', 'Fill in the accident form within 24 hours.']], ['p', 'Report near misses too. They show us what to fix.']], { aka: 'injury hurt first aid' }],
+  ['first-week', 'Your first week', 'start', '', 'Checklist', 'sofia', '2026-11-16', 6, 34, 'Day by day, with the pages you need.', [
+    ['ul', ['Day 1: collect your laptop and [[password|set your password]].', 'Day 2: lunch with your team. Ask who does what.', 'Day 3: read [[fire|If there is a fire]] and [[leave|Book annual leave]].', 'Day 4: spend a morning in the warehouse.', 'Day 5: tell your lead what was missing in this list.']]], { aka: 'onboarding starter induction' }],
+  ['who', 'Who does what', 'start', '', 'Reference', 'sofia', '2026-11-16', 3, 77, 'Who to ask, by subject.', [
+    ['t', ['Ask about', 'Person'], [['Refunds, parcels, suppliers', 'Priya Raghunathan'], ['Customers and complaints', 'Malik Osei'], ['Leave, pay, contracts', 'Sofia Marchetti'], ['Expenses and bills', 'Imogen Kerr'], ['Warehouse and safety', 'Tomasz Wieczorek-Lindqvist'], ['Computers and accounts', 'Hana Yoshida']]]], { aka: 'contacts people team' }],
+  ['words', 'Words we use', 'start', '', 'Reference', 'sofia', '2026-05-19', 12, 6, 'Picked, packed, trace, claim: what they mean here.', [
+    ['t', ['Word', 'Means'], [['Picked', 'Taken from the shelf, not yet in a box'], ['Packed', 'In the box with a label on it'], ['Trace', 'We asked the courier where the parcel is'], ['Claim', 'We asked the courier to pay for damage']]]], { aka: 'glossary' }]
+].map(([id, title, topic, parent, kind, owner, checked, every, reads, sum, blocks, more]) => ({ id, title, topic, parent, kind, owner, checked, by: owner, every, reads, sum, blocks, ...more }));
+
+/* ---- the same in every option: dates, state of a page, search, editing, new page ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, TODAY = ui.date.today();
+const page = (id) => P.find((p) => p.id === id), topic = (id) => TOPICS.find((t) => t.id === id), name = (id) => PEOPLE[id][0], first = (id) => name(id).split(' ')[0];
+const day = (iso, year) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${(year ?? d.getFullYear() !== TODAY.getFullYear()) ? ` ${d.getFullYear()}` : ''}`; };
+const today = ui.date.iso(TODAY), gone = (p) => p.owner === 'daniel', nextCheck = (p) => ui.date.iso(ui.date.addMonths(ui.date.fromIso(p.checked), p.every));
+const face = (id, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${name(id).split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`;
+/* checked, due within 14 days, past the date, or without an owner */
+const STATES = { ok: ['Checked', 'check-circle'], due: ['Check soon', 'clock'], late: ['Out of date', 'alert'], none: ['No owner', 'user'] };
+function stateOf(p) { if (gone(p)) return 'none'; const n = nextCheck(p); return n < today ? 'late' : n <= ui.date.iso(ui.date.addDays(TODAY, 14)) ? 'due' : 'ok'; }
+const mark = (p, words = true) => { const s = stateOf(p); return `<span class="mark mark--${s}"${words ? '' : ` role="img" aria-label="${STATES[s][0]}"`}>${ui.icon(STATES[s][1], 'sm')}${words ? STATES[s][0] : ''}</span>`; };
+const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[([\w-]+)\|(.+?)\]\]/g, '<a class="ui-link" href="#/p/$1">$2</a>');
+const plain = (t) => t.replace(/\*\*/g, '').replace(/\[\[[\w-]+\|(.+?)\]\]/g, '$1');
+function blocksHtml(p) {
+  return p.blocks.map(([k, a, b], i) => k === 'p' ? `<p data-b="${i}">${inline(a)}</p>` : k === 'note' ? `<p class="note" data-b="${i}">${inline(a)}</p>` : k === 'h' ? `<h2 data-b="${i}">${inline(a)}</h2>`
+    : k === 't' ? `<table><thead><tr>${a.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${b.map((r, n) => `<tr data-b="${i}.${n}">${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : `<${k}>${a.map((x, n) => `<li data-b="${i}.${n}">${inline(x)}</li>`).join('')}</${k}>`).join('');
+}
+const bodyHtml = (p) => p.html ?? blocksHtml(p);
+function lines(p) { if (p.html) { const d = document.createElement('div'); d.innerHTML = p.html; return $$('p, li, tr, h2, div', d).map((e) => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean); } return p.blocks.flatMap(([k, a, b]) => k === 't' ? b.map((r) => r.map(plain).join(': ')) : Array.isArray(a) ? a.map(plain) : [plain(a)]); }
+
+/* search: every word must be in the page. Title first, then the one line, then the text. */
+function search(q) {
+  const words = q.toLowerCase().split(/\s+/).filter((w) => w && !/^(a|the|to|of|how|do|i|my|for|is|what|when)$/.test(w)); if (!words.length) return [];
+  const all = (t) => words.every((w) => t.toLowerCase().includes(w));
+  return P.map((p) => {
+    const text = p.lock ? [] : lines(p), hay = [p.title, p.aka ?? '', p.lock ? '' : p.sum, topic(p.topic).name, name(p.owner), ...text].join(' '); if (!all(hay)) return null;
+    const inTitle = all(p.title), t = p.title.toLowerCase(), score = (t.startsWith(words[0]) && inTitle ? 60 : inTitle ? 45 : all(`${p.title} ${p.aka ?? ''}`) ? 30 : all(`${p.title} ${p.sum}`) ? 20 : 5) + Math.min(9, p.reads / 25) - (stateOf(p) === 'none' ? 12 : 0);
+    const best = !inTitle && text.find(all) || !inTitle && text.find((l) => words.some((w) => l.toLowerCase().includes(w)));
+    return { p, score, line: best || p.sum };
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+}
+const hitHtml = ({ p, line }, q) => `<span class="hit"><b>${ui.mark(p.title, q)}</b><small>${ui.mark(line, q)}</small><small>${esc(topic(p.topic).name)}${p.lock ? ', only for some people' : stateOf(p) === 'ok' ? '' : `, ${STATES[stateOf(p)][0].toLowerCase()}`}</small></span>`;
+const findIn = $('#find-in'), findList = $('#find-list');
+const findNav = ui.listbox(findIn, findList, { first: true, pick(o) { if (!o.dataset.id) return; ui.close('find'); go(`p/${o.dataset.id}`); } });
+function drawFind() {
+  const q = findIn.value.trim(), hits = q ? search(q) : [...P].sort((a, b) => b.reads - a.reads).slice(0, 6).map((p) => ({ p, line: p.sum }));
+  findList.innerHTML = hits.length ? `<div class="ui-listbox__label">${q ? `${hits.length} ${hits.length === 1 ? 'page' : 'pages'}` : 'Read most this month'}</div>${hits.map((h) => `<div class="ui-option" role="option" data-id="${h.p.id}">${h.p.lock ? `<span class="mark">${ui.icon('lock', 'sm')}</span>` : mark(h.p, false)}${hitHtml(h, q)}</div>`).join('')}` : `<div class="none"><b>Nothing written about “${esc(q)}”</b>Try one other word, or start the page yourself.</div>`;
+  $('#find-foot').innerHTML = q ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="find-new">${ui.icon('plus', 'sm')}New page “${esc(q)}”</button>` : `Looks inside all ${P.length} pages`; findNav.refresh();
+}
+findIn.oninput = drawFind; $('#find').addEventListener('ui:open', () => { findIn.value = ''; drawFind(); findIn.focus(); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-find]')) ui.open('find');
+  if (e.target.closest('#find-new')) { const q = findIn.value.trim(); ui.close('find'); newPage(q[0].toUpperCase() + q.slice(1)); }
+  const a = e.target.closest('a[href^="#/"]'); if (a && !e.metaKey && !e.ctrlKey && !a.closest('.is-edit')) { e.preventDefault(); go(a.getAttribute('href').slice(2)); }
+});
+
+/* the demo's own states, from ?state= */
+function onState(fn) { let last = ui.state; document.addEventListener('ui:state', () => { if (ui.state !== last) { last = ui.state; fn(ui.state); } }); }
+
+/* where am I: #/p/refund. The back button of the browser works. */
+let here = null;
+const route = () => decodeURIComponent(location.hash.slice(2));
+function go(r) { r = decodeURIComponent(r); if (route() === r) return show(r); location.hash = `/${encodeURIComponent(r).replace(/%2F/g, '/')}`; }
+function show(r) { leaveEdit(); here = r; render(r); }
+addEventListener('hashchange', () => show(route()));
+const arrive = (el) => { el?.focus({ preventScroll: true }); };
+
+/* the page itself */
+const factsHtml = (p) => `<div class="facts"><span>${face(p.owner)}<span>${gone(p) ? `<b>${esc(name(p.owner))}</b> left on 30 October` : `<b>${esc(name(p.owner))}</b> looks after this page`}</span></span><span>${p.edited ? `${p.edited.by === YOU ? 'You' : first(p.edited.by)} changed it ${p.edited.now ? 'just now' : day(p.edited.on)}` : `Checked ${day(p.checked)}`}</span>${stateOf(p) === 'ok' ? `<span>Next check ${day(nextCheck(p))}</span>` : ''}</div>`;
+function noticeHtml(p) {
+  const s = stateOf(p), twin = p.twin && page(p.twin), out = [];
+  if (p.draft) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('edit')}<div class="ui-alert__body"><p class="ui-alert__title">You have changes here that are not saved</p></div><button class="ui-btn ui-btn--sm" data-do="resume">Go on writing</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="drop">Throw away</button></div>`);
+  if (s === 'none') out.push(`<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody looks after this page</p><p>It was last checked on ${day(p.checked, true)}. ${twin ? `<a class="ui-link" href="#/p/${twin.id}">${esc(twin.title)}</a> covers the same thing and was checked on ${day(twin.checked)}.` : `Ask ${first(topic(p.topic).keeper)} before you rely on it.`}</p></div><button class="ui-btn ui-btn--sm" data-do="take">Take it over</button></div>`);
+  if (twin && s !== 'none') out.push(`<div class="ui-alert ui-alert--info">${ui.icon('copy')}<div class="ui-alert__body"><p class="ui-alert__title">There are two pages on this</p><p>The other one is <a class="ui-link" href="#/p/${twin.id}">${esc(twin.title)}</a>, checked on ${day(twin.checked)}. Keep one of them.</p></div></div>`);
+  if (s === 'late') out.push(`<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This page may be out of date</p><p>${p.owner === YOU ? 'You were' : `${first(p.owner)} was`} to check it by ${day(nextCheck(p))}.</p></div>${p.owner === YOU ? '<button class="ui-btn ui-btn--sm" data-do="right">Still right</button>' : p.asked ? '<span class="ui-small">Asked just now</span>' : `<button class="ui-btn ui-btn--sm" data-do="ask">Ask ${first(p.owner)} to check</button>`}</div>`);
+  if (s === 'due' && p.owner === YOU) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Check this by ${day(nextCheck(p))}</p></div><button class="ui-btn ui-btn--sm" data-do="right">Still right</button></div>`);
+  if (p.reported) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('flag')}<div class="ui-alert__body"><p class="ui-alert__title">You told ${first(p.reported.to)} about a problem</p><p>“${esc(p.reported.text)}”</p></div></div>`);
+  return out.join('');
+}
+const crumbsHtml = (p) => `<nav class="wiki__crumbs" aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#/t/${p.topic}">${esc(topic(p.topic).name)}</a></li>${p.parent ? `<li><a href="#/p/${p.parent}">${esc(page(p.parent).title)}</a></li>` : ''}<li aria-current="page">${esc(p.title)}</li></ol></nav>`;
+const doHtml = () => `<div class="wiki__do"><button class="ui-btn" data-do="edit" data-ui-key="e">${ui.icon('edit')}Edit</button><button class="ui-btn" data-ui-popover="report" data-ui-align="end">${ui.icon('flag')}Something wrong?</button></div>`;
+const lockHtml = (p, crumbs = true) => `<article class="wiki" data-page="${p.id}">${crumbs ? crumbsHtml(p) : ''}<div class="locked"><h1 tabindex="-1">${ui.icon('lock')} You cannot open “${esc(p.title)}”</h1><p>${esc(p.sum)} ${esc(name(p.owner))} looks after it and can let you in.</p>${p.asked ? `<p role="status"><b>You asked ${first(p.owner)} just now.</b> You get a message when ${first(p.owner)} answers.</p>` : `<button class="ui-btn ui-btn--primary" data-do="letin">Ask ${first(p.owner)} for access</button>`}</div></article>`;
+function pageHtml(p, { crumbs = true, facts = factsHtml, notice = noticeHtml, body = bodyHtml, kids = true, after = '' } = {}) {
+  if (p.lock) return lockHtml(p, crumbs);
+  const inside = kids ? P.filter((x) => x.parent === p.id) : [];
+  return `<article class="wiki" data-page="${p.id}">${crumbs ? crumbsHtml(p) : ''}<div class="wiki__top"><div class="wiki__name"><h1 tabindex="-1">${esc(p.title)}</h1>${p.sum ? `<p class="wiki__sum">${esc(p.sum)}</p>` : ''}</div>${doHtml()}</div>${facts(p)}${notice(p)}<div class="body">${body(p)}</div>${inside.length ? `<section class="kids"><h2>Pages in here</h2><ul>${inside.map((k) => `<li><a class="ui-link ui-link--quiet" href="#/p/${k.id}"><span class="ui-two"><span>${esc(k.title)}</span><small>${esc(k.sum)}</small></span></a></li>`).join('')}</ul></section>` : ''}${after}</article>`;
+}
+
+/* what the buttons on a page do */
+const keep = (p) => ({ ...p }), putBack = (p, old) => { Object.keys(p).forEach((k) => delete p[k]); Object.assign(p, old); };
+function changed(p, text, old) { redraw(p); if (!$('dialog[open]')) arrive($(`[data-page="${p.id}"] h1`)); ui.toast(text, { kind: 'good', action: 'Undo', onAction() { putBack(p, old); redraw(p); } }); }
+let checkNow = function (p, every = p.every) { const old = keep(p); p.checked = today; p.by = YOU; p.every = every; p.owner = gone(p) ? YOU : p.owner; delete p.edited; delete p.asked; changed(p, `Checked. You are asked again on ${day(nextCheck(p), true)}.`, old); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const art = b.closest('[data-page]'), p = page(art?.dataset.page); if (!p) return; const act = b.dataset.do;
+  if (act === 'edit') startEdit(p, art); if (act === 'resume') startEdit(p, art, p.draft); if (act === 'drop') { delete p.draft; redraw(p); }
+  if (act === 'right') checkNow(p);
+  if (act === 'take') { const old = keep(p); p.owner = YOU; changed(p, `You now look after “${p.title}”.`, old); }
+  if (act === 'ask' || act === 'letin') { const old = keep(p); p.asked = true; changed(p, `${first(p.owner)} has been asked.`, old); }
+});
+$('#report').addEventListener('ui:open', openReport); document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-popover="report"]'); if (b) { $('#report').dataset.page = b.closest('[data-page]').dataset.page; openReport(); } }, true);
+function openReport() { const p = page($('#report').dataset.page); if (!p) return; const to = gone(p) ? topic(p.topic).keeper : p.owner; $('#report-help').textContent = to === YOU ? 'You look after this page, so it goes on your own list.' : `Goes to ${name(to)}, who ${gone(p) ? `looks after ${topic(p.topic).name}` : 'looks after this page'}.`; $('#report-go').textContent = to === YOU ? 'Add to my list' : `Tell ${first(to)}`; }
+$('#report-form').onsubmit = (e) => { e.preventDefault(); const p = page($('#report').dataset.page), t = $('#report-text'), text = t.value.trim(); if (!text) { t.focus(); return; } const old = keep(p); p.reported = { text, to: gone(p) ? topic(p.topic).keeper : p.owner }; t.value = ''; ui.hide($('#report')); changed(p, `${first(p.reported.to)} has been told.`, old); };
+
+/* editing happens in the page. Leaving keeps a draft. */
+let ed = null;
+function startEdit(p, art, draft) {
+  if (ed) return; const h = $('h1', art), body = $('.body', art); ed = { p, art, h, body, html: bodyHtml(p), title: p.title }; delete p.draft; $$('.ui-alert, .kids, .wiki__do, .facts', art).forEach((x) => { x.hidden = true; });
+  body.innerHTML = draft?.html ?? bodyHtml(p); if (draft) h.textContent = draft.title;
+  for (const [el, label] of [[h, 'Title'], [body, 'Text']]) { el.contentEditable = 'true'; el.classList.add('is-edit'); el.setAttribute('role', 'textbox'); el.setAttribute('aria-label', label); } body.setAttribute('aria-multiline', 'true');
+  h.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); body.focus(); } };
+  body.insertAdjacentHTML('beforebegin', `<div class="tools" role="toolbar" aria-label="Format">${[['bold', 'Bold', 'bold'], ['heading', 'Heading', 'formatBlock:h2'], ['list', 'List', 'insertUnorderedList'], ['list-number', 'Numbered list', 'insertOrderedList'], ['undo', 'Undo', 'undo']].map(([i, l, c]) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-cmd="${c}" data-ui-tip="${l}">${ui.icon(i)}</button>`).join('')}</div>`);
+  body.insertAdjacentHTML('afterend', `<form class="keep"><input class="ui-input" aria-label="What did you change?" placeholder="What did you change? Optional" maxlength="120"><button class="ui-btn" type="button" data-cancel>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" data-ui-tip-key="mod+enter">Save</button></form>`);
+  $('.tools', art).onmousedown = (e) => e.preventDefault(); $('.tools', art).onclick = (e) => { const b = e.target.closest('[data-cmd]'); if (!b) return; body.focus(); const [c, v] = b.dataset.cmd.split(':'); document.execCommand(c, false, v && document.queryCommandValue(c) === v ? 'p' : v); };
+  for (const el of [body, h]) el.onpaste = (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); };
+  $('.keep', art).onsubmit = (e) => { e.preventDefault(); saveEdit($('.keep input', art).value.trim()); }; $('[data-cancel]', art).onclick = () => { const { p } = ed, was = dirty() ? { html: body.innerHTML, title: h.textContent } : null; ed = null; redraw(p); if (was) ui.toast('Changes thrown away', { action: 'Undo', onAction() { p.draft = was; go(`p/${p.id}`); } }); };
+  art.onkeydown = (e) => { if (!ed) return; if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('.keep', art).requestSubmit(); } if (e.key === 'Escape') { e.stopPropagation(); $('[data-cancel]', art).click(); } };
+  (p.isNew ? body : body).focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(body.firstElementChild ?? body); r.collapse(true); getSelection().removeAllRanges(); getSelection().addRange(r);
+}
+const dirty = () => ed && (ed.body.innerHTML !== ed.html || ed.h.textContent.trim() !== ed.title);
+function saveEdit(note) {
+  const { p, h, body } = ed, old = keep(p), html = body.innerHTML, title = h.textContent.trim(); if (!dirty() && !p.isNew) { ed = null; redraw(p); ui.toast('Nothing was changed'); return; }
+  if (!title) { h.focus(); ui.toast('A page needs a title', { kind: 'bad' }); return; } ed = null; p.html = html; p.title = title; delete p.isNew; const mine = p.owner === YOU;
+  if (!p.sum) p.sum = (lines(p)[0] ?? '').split(/(?<=[.?!])\s/)[0].slice(0, 120); if (mine) { p.checked = today; p.by = YOU; delete p.edited; } else p.edited = { by: YOU, now: true, note };
+  changed(p, mine ? 'Saved, and marked as checked today.' : gone(p) ? 'Saved. Everybody sees it now.' : `Saved. ${first(p.owner)} is asked to look at your change.`, old);
+}
+function leaveEdit() { if (!ed) return; const { p, body, h } = ed; if (dirty()) { p.draft = { html: body.innerHTML, title: h.textContent }; ui.toast(`Your changes to “${p.title}” are kept`, { action: 'Go back', onAction() { go(`p/${p.id}`); } }); } ed = null; }
+
+/* new page: says so when there already is one */
+$('#new-topic').innerHTML = TOPICS.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+const newTitle = $('#new-title');
+function drawSame() { const q = newTitle.value.trim(), hit = q.length > 3 ? search(q).filter((h) => h.score > 18)[0] : null; $('#new-same').innerHTML = hit ? `<p class="ui-help">There is already a page: <a class="ui-link" href="#/p/${hit.p.id}" data-ui-close>${esc(hit.p.title)}</a>. Better to add to it than to start a second one.</p>` : ''; }
+newTitle.oninput = () => { newTitle.removeAttribute('aria-invalid'); drawSame(); };
+function newPage(title = '', at) { ui.open('new'); newTitle.value = title; if (at) $('#new-topic').value = at; drawSame(); }
+$('#new').addEventListener('close', () => { newTitle.value = ''; $('#new-same').innerHTML = ''; });
+$('#new-form').onsubmit = (e) => { e.preventDefault(); const title = newTitle.value.trim(); if (!title) { newTitle.setAttribute('aria-invalid', 'true'); newTitle.focus(); return; } const id = `new-${P.length}`; P.push({ id, title, topic: $('#new-topic').value, parent: '', kind: 'How-to', owner: YOU, checked: today, every: 6, reads: 0, by: YOU, sum: '', blocks: [['p', '']], html: '<p><br></p>', isNew: true }); ui.close('new'); go(`p/${id}`); setTimeout(() => startEdit(page(id), $(`[data-page="${id}"]`)), 60); };
+
+/* ---- this option: Wiki page with page tree ---- */
+const main = $('#main'), open = new Set(['t:service', 't:orders', 'refund']); let now = 'refund';
+const kids = (t, parent = '') => P.filter((p) => p.topic === t && p.parent === parent), under = (p) => P.filter((x) => x.parent === p.id).flatMap((x) => [x, ...under(x)]);
+function nodeHtml(p) {
+  const k = kids(p.topic, p.id), isOpen = open.has(p.id), s = p.lock ? '' : stateOf(p), sign = p.lock ? ui.icon('lock', 'sm') : s === 'none' || s === 'late' ? mark(p, false) : '';
+  return `<li data-id="${p.id}"${k.length ? ` data-open="${isOpen}"` : ''}><div class="row">${k.length ? `<button class="chev" type="button" data-fold="${p.id}" aria-expanded="${isOpen}" aria-label="Pages in ${esc(p.title)}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="chev"></span>'}<a href="#/p/${p.id}" draggable="false"${p.id === now ? ' aria-current="page"' : ''}><span title="${esc(p.title)}">${esc(p.title)}</span>${sign}</a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm row__more" type="button" data-ui-menu="more" aria-label="More for ${esc(p.title)}">${ui.icon('more', 'sm')}</button></div>${k.length ? `<ul>${k.map(nodeHtml).join('')}</ul>` : ''}</li>`;
+}
+function drawTree() {
+  $('#n-pages').textContent = `${P.length} pages`;
+  const html = TOPICS.map((t) => { const isOpen = open.has(`t:${t.id}`); return `<li data-topic="${t.id}" data-open="${isOpen}"><div class="row"><button class="fold" type="button" data-fold="t:${t.id}" aria-expanded="${isOpen}"><span class="chev">${ui.icon('chevron-right', 'sm')}</span><span>${esc(t.name)}</span></button></div><ul>${kids(t.id).map(nodeHtml).join('')}</ul></li>`; }).join('');
+  $$('[data-tree]').forEach((u) => { const y = u.closest('.side, .ui-dialog__body').scrollTop; u.innerHTML = html; u.closest('.side, .ui-dialog__body').scrollTop = y; });
+}
+function reveal(p) { open.add(`t:${p.topic}`); if (kids(p.topic, p.id).length) open.add(p.id); for (let x = page(p.parent); x; x = page(x.parent)) open.add(x.id); }
+function render(r) {
+  const [k, id] = r.split('/'); if (k === 't') { open.add(`t:${id}`); drawTree(); const b = $(`.side [data-fold="t:${id}"]`); if (b.offsetParent) b.focus(); else ui.open('nav'); return; }
+  const p = page(k === 'p' ? id : 'refund'); if (!p) { ui.toast('That page does not exist any more'); return; }
+  now = p.id; reveal(p); drawTree(); main.innerHTML = pageHtml(p); scrollTo(0, 0); ui.close('nav');
+  const cur = $('.side [aria-current]'), side = $('.side'); if (cur.offsetParent) { const c = cur.getBoundingClientRect(), s = side.getBoundingClientRect(); if (c.top < s.top || c.bottom > s.bottom) side.scrollTop += c.top - s.top - 160; } if (r) arrive($('h1', main));
+}
+const redraw = () => { leaveEdit(); drawTree(); if (!page(now)) now = 'refund'; main.innerHTML = pageHtml(page(now)); };
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-fold]'); if (!f) return; const id = f.dataset.fold, where = f.closest('[data-tree]'); open.has(id) ? open.delete(id) : open.add(id); drawTree(); $(`[data-fold="${id}"]`, where)?.focus(); });
+/* arrow keys walk the tree, right opens, left shuts or goes up */
+document.addEventListener('keydown', (e) => {
+  const t = e.target.closest?.('[data-tree] a, [data-tree] .fold'); if (!t || !/^Arrow|^Home$|^End$/.test(e.key) || e.altKey || e.metaKey) return; const tree = t.closest('[data-tree]'), all = $$('a, .fold', tree).filter((x) => x.offsetParent), i = all.indexOf(t), li = t.closest('li'); e.preventDefault();
+  const fold = (on) => { const id = li.dataset.topic ? `t:${li.dataset.topic}` : li.dataset.id; on ? open.add(id) : open.delete(id); drawTree(); $(li.dataset.topic ? `[data-topic="${li.dataset.topic}"] > .row > .fold` : `[data-id="${li.dataset.id}"] > .row > a`, tree).focus(); };
+  if (e.key === 'ArrowDown') all[i + 1]?.focus(); if (e.key === 'ArrowUp') all[i - 1]?.focus(); if (e.key === 'Home') all[0].focus(); if (e.key === 'End') all.at(-1).focus();
+  if (e.key === 'ArrowRight') li.dataset.open === 'false' ? fold(true) : li.dataset.open && all[i + 1]?.focus(); if (e.key === 'ArrowLeft') li.dataset.open === 'true' ? fold(false) : $('a, .fold', li.parentElement.closest('li')?.firstElementChild ?? li).focus();
+});
+/* moving a page: drag it, or use the menu */
+let target = null; document.addEventListener('click', (e) => { const b = e.target.closest('.row__more'); if (b) target = b.closest('[data-id]').dataset.id; }, true);
+function moveTo(id, t, parent, beforeId, say = true) {
+  const p = page(id), order = [...P], was = { topic: p.topic, parent: p.parent }, all = [p, ...under(p)]; P.splice(P.indexOf(p), 1); p.topic = t; p.parent = parent; all.forEach((x) => { x.topic = t; });
+  const at = beforeId ? P.findIndex((x) => x.id === beforeId) : -1; at < 0 ? P.push(p) : P.splice(at, 0, p); reveal(p); redraw();
+  if (say) ui.toast(`Moved to ${parent ? page(parent).title : topic(t).name}. Links still work.`, { kind: 'good', action: 'Undo', onAction() { P.splice(0, P.length, ...order); Object.assign(p, was); all.forEach((x) => { x.topic = was.topic; }); redraw(); } });
+}
+$('#more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; const p = page(target), sib = kids(p.topic, p.parent), i = sib.indexOf(p);
+  if (act === 'add') { newPage('', p.topic); $('#new-form').dataset.parent = p.id; }
+  if (act === 'up' && i > 0) moveTo(p.id, p.topic, p.parent, sib[i - 1].id, false); if (act === 'down' && i < sib.length - 1) moveTo(p.id, p.topic, p.parent, sib[i + 2]?.id, false);
+  if (act === 'move') { $('#move-title').textContent = `Move “${p.title}”`; $('#move-topic').innerHTML = TOPICS.map((t) => `<option value="${t.id}"${t.id === p.topic ? ' selected' : ''}>${esc(t.name)}</option>`).join(''); fillIn(); ui.open('move'); }
+});
+function fillIn() { const p = page(target), not = [p, ...under(p)]; $('#move-in').innerHTML = `<option value="">Nothing, directly in the topic</option>${P.filter((x) => x.topic === $('#move-topic').value && !not.includes(x) && !x.lock).map((x) => `<option value="${x.id}"${x.id === p.parent ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}`; } $('#move-topic').onchange = fillIn;
+$('#move-form').onsubmit = (e) => { e.preventDefault(); ui.close('move'); moveTo(target, $('#move-topic').value, $('#move-in').value); };
+$('#new-form').addEventListener('submit', (e) => { const parent = e.target.dataset.parent; if (parent && P.at(-1).topic === page(parent).topic) { P.at(-1).parent = parent; } delete e.target.dataset.parent; }); $('#new').addEventListener('close', () => { delete $('#new-form').dataset.parent; });
+let drag = null;
+$('.side').addEventListener('pointerdown', (e) => { const a = e.target.closest('a'); if (!a || e.button || e.pointerType === 'touch') return; drag = { li: a.closest('li'), x: e.clientX, y: e.clientY, on: false }; });
+addEventListener('pointermove', (e) => {
+  if (!drag) return; if (!drag.on) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; drag.on = true; drag.li.classList.add('is-moving'); document.body.classList.add('is-dragging'); drag.ghost = document.createElement('div'); drag.ghost.className = 'ghost ui-truncate'; drag.ghost.textContent = page(drag.li.dataset.id).title; document.body.append(drag.ghost); }
+  drag.ghost.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 8}px)`; $$('.is-in, .is-before, .is-after').forEach((r) => r.classList.remove('is-in', 'is-before', 'is-after')); drag.drop = null;
+  const side = $('.side').getBoundingClientRect(); if (e.clientX < side.right && e.clientY > side.bottom - 40) $('.side').scrollTop += 8; if (e.clientX < side.right && e.clientY < side.top + 40) $('.side').scrollTop -= 8;
+  const row = document.elementFromPoint(e.clientX, e.clientY)?.closest('.side .row'), li = row?.parentElement; if (!li || drag.li.contains(li)) { clearTimeout(drag.t); return; } const b = row.getBoundingClientRect(), f = (e.clientY - b.top) / b.height, how = li.dataset.topic ? 'in' : f < .3 ? 'before' : f > .7 && li.dataset.open !== 'true' ? 'after' : 'in'; row.classList.add(`is-${how}`); drag.drop = { li, how };
+  if (drag.over !== li) { drag.over = li; clearTimeout(drag.t); if (li.dataset.open === 'false') drag.t = setTimeout(() => { li.dataset.open = 'true'; open.add(li.dataset.topic ? `t:${li.dataset.topic}` : li.dataset.id); }, 600); }
+});
+function endDrag(drop) {
+  const d = drag; drag = null; if (!d?.on) return; clearTimeout(d.t); d.ghost.remove(); d.li.classList.remove('is-moving'); document.body.classList.remove('is-dragging'); $$('.is-in, .is-before, .is-after').forEach((r) => r.classList.remove('is-in', 'is-before', 'is-after'));
+  addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => dispatchEvent(new Event('click')), 0); if (!drop || !d.drop) return;
+  const { li, how } = d.drop; if (li.dataset.topic) return moveTo(d.li.dataset.id, li.dataset.topic, ''); const p = page(li.dataset.id); if (how === 'in') return moveTo(d.li.dataset.id, p.topic, p.id); const sib = kids(p.topic, p.parent).filter((x) => x.id !== d.li.dataset.id), i = sib.indexOf(p); moveTo(d.li.dataset.id, p.topic, p.parent, how === 'before' ? p.id : sib[i + 1]?.id);
+}
+addEventListener('pointerup', () => endDrag(true)); addEventListener('pointercancel', () => endDrag(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.on) { endDrag(false); } }, true);
+function state(s) { if (s === 'moved') { render('p/parcel'); moveTo('parcel', 'orders', '', 'change-order'); } else render(s === 'no-access' ? 'p/bands' : s === 'no-owner' ? 'p/returns-old' : route()); }
+onState(state); here = route(); state(here ? 'default' : ui.state);
+</script>
+</body>
+</html>

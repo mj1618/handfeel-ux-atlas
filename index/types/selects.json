@@ -46,7 +46,7 @@
   {
    "if": "A whole branch is an answer too, such as all of Clothing",
    "use": "tree-in-a-list",
-   "because": "Any level can be chosen, and the number beside it shows what it covers"
+   "because": "Each open branch starts with a row for the whole of it, All in Clothing, and the number shows what it covers"
   },
   {
    "if": "There are more than about fifteen options, or people know the name",
@@ -115,7 +115,8 @@
   "The list as wide as the field, or as wide as its longest name",
   "The tick at the start or at the end of the row",
   "Columns that open on hover as well as on press",
-  "A drawn list with names only, where the system list must match the brand"
+  "A drawn list with names only, where the system list must match the brand",
+  "A real select with a styled open list (appearance: base-select), in browsers that support it"
  ],
  "pitfalls": [
   "Hiding three options in a list. Radio buttons take one press and show what there is",
@@ -129,7 +130,9 @@
   "Cutting long names off at the end when the difference is at the end",
   "Opening at the top of the list and not at the current choice",
   "A home-made list that ignores typing, Home, End and Escape",
-  "Changing the options of a second field without saying so when the first one changes"
+  "Changing the options of a second field without saying so when the first one changes",
+  "In a tree, a branch name that chooses the whole branch and closes the list, when people only wanted to look inside",
+  "A list so tall that it covers its own field on a low window"
  ],
  "usedIn": [
   "form-layouts",
@@ -428,7 +431,7 @@
     "anatomy": [
      "Label above the field",
      "The field: name of the choice at the left, its most important figure in grey at the right ($9.95), then the up and down arrow",
-     "The list, 4 px under the field and as wide as it. Up to 400 px high, then it scrolls",
+     "The list, 4 px under the field and as wide as it. Up to 400 px high, less on a low window so that it never covers the field, then it scrolls",
      "Row, line one: name in medium weight, figure at the right in tabular numbers, a tick at the far right for the current choice. The tick has its own column, so figures never shift",
      "Row, line two: one line of detail in grey, 13 px",
      "A row that is off: name in grey, no figure, and the second line in normal text colour says why and when it is back: Closed for today. Next one is tomorrow at 9 am",
@@ -716,7 +719,7 @@
    "spec": {
     "anatomy": [
      "The field: the whole path in grey, separated by slashes, and the last step in normal colour: Home and kitchen / Cookware / Saucepans",
-     "The panel under it, 680 px wide and 330 px high, always the same size",
+     "The panel under it, 680 px wide and up to 330 px high, the same size at every step. On a low window it is only as high as the larger free side",
      "A search line on top, with a real example as its hint: Search, for example women shoes",
      "One column per level, side by side, equally wide, each with the name of its level on top. Columns that have nothing yet are empty but already named, so people see how many steps there are",
      "Branch row: name, arrow to the right. The open branch has a grey fill in every column",
@@ -745,7 +748,7 @@
      "Nothing chosen: only the first column has rows, the field says Choose a category",
      "Deep: all columns filled on the current path",
      "Path search: full paths, one per row. On a phone the title counts them: 3 categories found",
-     "No match: No category matches “zzz”. Try a department, such as clothing",
+     "No match: No category matches “zzz”. Try a department, such as clothing. On a phone the title says No category found",
      "Unavailable end: reason in the row. Pressing it leaves the panel open and says why",
      "Loading branch: grey rows in its own column only, the others stay usable",
      "Failed branch: We could not load Clothing, with Try again, in its own column. When it answers, focus goes to its first row",
@@ -849,12 +852,12 @@
    "avoidWhen": "More than five levels, or hundreds of children in one branch",
    "tradeoffs": {
     "gains": [
-     "Broad and exact answers in the same field",
+     "Broad and exact answers in the same field, and a press on a branch name is never a mistake",
      "Fits a narrow form and works the same way on a phone",
      "Several branches can be open at once, to look before choosing"
     ],
     "costs": [
-     "Two targets in one row, the arrow and the name, and people press the wrong one",
+     "One extra row in every branch, and one extra press to take a whole branch",
      "A long scroll as soon as a few branches are open",
      "People have to understand that a parent covers everything under it, so you must say it"
     ]
@@ -868,34 +871,40 @@
     "anatomy": [
      "The field: way in grey, chosen level in normal colour: Home and kitchen / Cookware",
      "Under the field, what the choice covers: 62 products, everything in cookware",
-     "The panel, as wide as the field and always 380 px high",
+     "The panel, as wide as the field and up to 380 px high. On a low window it is only as high as the larger free side, so it never covers the field",
      "A search line on top. While searching, the number found stands at its end",
-     "Row: arrow if it has children (its own 28 px target), name, the number of products in it at the right in grey (62), tick for the current choice",
+     "Row: arrow if it has children, name, the number of products in it at the right in grey (62), tick for the current choice. The whole row is one target",
+     "The first row inside every branch stands for the whole of it: All in Cookware, with the same number",
+     "A row that cannot be used: grey name, no number, reason below it in normal colour: Restricted. Ask an admin to add it",
      "20 px of indent per level. No lines and no folder icons"
     ],
     "flow": [
      "Press the field. Only the branches on the way to the current choice are open, everything else is folded",
-     "Press an arrow: that branch opens or closes. Nothing is chosen",
-     "Press a name: that is the answer, at any level. The panel closes, and the line under the field says how much it covers",
+     "Press a branch, on the arrow or the name: it opens or closes. Nothing is chosen",
+     "Press a row without an arrow: that is the answer. The panel closes, and the line under the field says how much it covers",
+     "To take a whole branch, open it and press its first row, All in Clothing. The field then shows only Clothing",
      "Or search: type shoes, and Shoes shows three times, under Women, Men and Children",
      "Escape or a press outside: closed, nothing changed"
     ],
     "behaviour": [
-     "Decide on one rule per field and keep it. Any level: the name chooses, the arrow opens. Only ends: the whole row of a branch opens it, only the last level has a choice, and the empty field says Choose a product type",
+     "A branch only ever opens or closes. Do not let its name choose it: in our test that picked all of Cookware when only a look inside was wanted",
+     "If only the last level may be chosen, leave out the All in rows. Nothing else changes, and the empty field says Choose a product type",
+     "A double press on a branch opens it. It does not open and close it again",
      "Opening a branch near the bottom scrolls its children into view, but never the branch itself out at the top",
      "Branches people opened stay open while the panel is open. The next time it starts again from the current choice",
      "Children in the order of the business (by sales, by account number), not by alphabet",
-     "Search: every word must occur in the path, and at least one in the name itself. Parents of a match are shown in grey and opened, and can still be chosen. A matching branch stays folded and can be opened",
+     "Search: every word must occur in the path, and at least one in the name itself. Parents of a match are shown in grey and opened. When the only match is a branch, it opens too, so its All in row is one press away. The All in rows are not counted as matches",
      "Clearing the search folds everything back as it was before",
      "Never list a match without its parents: Shoes exists three times here",
      "Load up to a few hundred entries at once. Above that, load a branch when it is opened, with grey rows and Try again as in column by column"
     ],
     "states": [
-     "Partial: opened on the way to the current choice",
+     "Partial: opened on the way to the current choice. A chosen branch is open, with the tick on its All in row",
      "Collapsed: nothing chosen yet, only the top level",
      "Searching: parents grey, matches marked, 3 found at the end of the search line",
      "No match: No category matches “qqq”. Check the spelling, or clear the search and look by department",
-     "Ends only: pressing a branch opens it, and the tick only ever stands at the last level",
+     "Ends only: the same tree without the All in rows",
+     "Unavailable: the reason in the row. Pressing it leaves the panel open and says why",
      "Error on save: red border and what to choose under the field"
     ],
     "keyboard": [
@@ -903,22 +912,23 @@
      "Down and Up: next and previous visible row. After a search they go from match to match and pass the grey parents",
      "Right: open the branch, then go to its first child",
      "Left: close the branch, then go to the parent. After a search this is the way to a grey parent",
-     "Enter or Space: choose, or open where only ends count",
+     "Enter or Space: open or close a branch, choose anything else",
      "Home and End: first and last visible row, or first and last match. *: open all branches of this level",
-     "Any letter: goes to the search. Down goes from the search to the first match. Enter takes it when there is only one, and otherwise goes to the first match so that you can pick",
+     "Any letter: goes to the search. Down goes from the search to the first match. Enter takes it when there is only one. If that one is a branch, Enter goes to its All in row and a second Enter takes it. With several, Enter goes to the first match so that you can pick",
      "Escape: first clears the search, then closes without a change",
      "Tab: closes and goes to the next field"
     ],
-    "phone": "The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 px high, the arrow has a target of 40 by 44 px, and the indent is 18 px, so that four levels fit beside a count. Long names wrap. The keyboard only comes up when the search is pressed.",
+    "phone": "The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 px high and pressed anywhere, and the indent is 18 px, so that four levels fit beside a count. Long names wrap. The keyboard only comes up when the search is pressed.",
     "a11y": [
      "role=tree with treeitems, aria-level, aria-expanded and aria-selected. One item can be reached with Tab",
      "Item names carry the number: Cookware, 62 products",
-     "The arrow is only for the pointer; the keyboard uses Left and Right on the row itself",
+     "The arrow is only a sign. Branches carry aria-expanded and never aria-selected, because they cannot be the choice",
      "The number of matches and the reach of the choice are announced: Home and kitchen, Cookware. 62 products, everything in cookware"
     ],
     "copy": [
      "Say what a level covers: 250 products, everything in home and kitchen",
-     "Before the first choice: Any level can be chosen",
+     "Before the first choice: A whole department, a category or a product type",
+     "All in Women, not All women: it stays right for every name",
      "The number beside a row is always the same thing (products). Say which in the line under the field"
     ]
    },
@@ -976,7 +986,7 @@
    "preview": "web/inputs/selects/previews/tree-in-a-list.jpg",
    "previewSize": [
     488,
-    493
+    535
    ],
    "previewPhone": "web/inputs/selects/previews/tree-in-a-list-phone.jpg"
   }
@@ -986,23 +996,23 @@
  "doc": "index/types/selects.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session (Chromium), same goals on every option, each on the option's own list. Presses count clicks, taps and command keys from the closed field, not typed letters or scrolling. The keys-only goal starts with the focus on the field and was done at 1280 only. First press right means the first press inside the list. Rows were pressed partly by position, partly by name. The open list of the native select is drawn by the operating system: this browser could neither show it nor press in it, so its two mouse and touch goals have no result.",
+  "method": "agent-driven browser session (Chromium), same goals on every option, each on the option's own list. Presses count clicks, taps and command keys from the closed field, not typed letters or scrolling. The far-away goal was done with the keys only at 1280 and by touch at 390. First press right means the first press inside the list. Rows were pressed partly by position, partly by name. The open list of the native select is drawn by the operating system: this browser could neither show it nor press in it, so it was tested by typing only and has no result for looking around or for most touch goals.",
   "date": "2026-12-28",
-  "tester": "Claude agent (web test pass, did not build the demos)",
+  "tester": "Claude agent (second web test pass, did not build the demos or do the first pass)",
   "goals": [
-   "That is the wrong one. Swap it for a different one.",
+   "That is the wrong one. Put a similar one there instead.",
    "Look at what else there is, then leave everything as it was.",
-   "You know the word. Do the swap with the keys only.",
-   "Get one that sits far away from the one picked now.",
+   "Oops, that was a slip. Put back what was there before.",
+   "Get one that sits far away from the one picked now. At a desk, without touching the mouse.",
    "Hard: what you want cannot be had. Find out why and end up with the next best."
   ],
   "options": {
    "system-list": {
-    "feel": "An ordinary field that never surprises. Type two letters and it is done, but the closed field tells you nothing about the other options.",
+    "feel": "An ordinary field that never surprises. Quick for somebody who knows the word, silent about everything else in the list.",
     "easy": [
-     "Changing the value took no press at all with the keys: focus, type exp, done",
+     "With the focus on the field, three letters changed it and three more put it back",
      "The line below followed at once: Arrives Wednesday 30 December",
-     "Saving an ended value was stopped with the reason, and the ended value left the list after the next save"
+     "Saving an ended value was stopped with a reason in one line, and choosing another removed the message"
     ],
     "hard": [
      "Typing same for the switched-off Same-day courier jumped to Standard without a word",
@@ -1014,12 +1024,12 @@
      "The open list, with a mouse and on a phone, was not tested: the test browser cannot show it. Try it on real devices"
     ],
     "tested": {
-     "goals": 4,
-     "reached": 4,
-     "presses": 1,
+     "goals": 5,
+     "reached": 5,
+     "presses": 0.8,
      "wrongTurns": 0,
-     "firstPressRight": 4,
-     "ease": 6,
+     "firstPressRight": 5,
+     "ease": 6.2,
      "byWidth": {
       "390": {
        "goals": 1,
@@ -1027,92 +1037,93 @@
        "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 1,
-       "ease": 5
+       "ease": 6
       },
       "1280": {
-       "goals": 3,
-       "reached": 3,
-       "presses": 0.7,
+       "goals": 4,
+       "reached": 4,
+       "presses": 0.5,
        "wrongTurns": 0,
-       "firstPressRight": 3,
+       "firstPressRight": 4,
        "ease": 6.3
       }
      }
     }
    },
    "rich-rows": {
-    "feel": "Everything needed to decide is in the list, so the first look settles it. The calmest of the five for a choice with a price.",
+    "feel": "Everything needed to decide is in the list, so one look settles it. The calmest of the five for a choice with a price.",
     "easy": [
      "The reason was readable before pressing: Closed for today. Next one is tomorrow at 9 am",
      "Prices stand in one column and compare at a glance",
      "On the phone the close button, a pull down and a press outside all left the choice alone"
     ],
     "hard": [
-     "In the long list the last rows are out of sight, and without a search only the groups and typed letters help",
-     "Pressing an off row changes almost nothing on the screen; the reason is already there but is not stressed"
+     "Putting back a slip means finding the old row again: there is no undo",
+     "In the long list the last rows are out of sight, and only groups and typed letters help"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 9,
-     "reached": 9,
-     "presses": 2.3,
-     "wrongTurns": 0,
-     "firstPressRight": 9,
-     "ease": 6.7,
-     "byWidth": {
-      "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 2.3,
-       "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6.8
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.4,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.6
-      }
-     }
-    }
-   },
-   "quiet-in-the-sentence": {
-    "feel": "Reads like a page, changes like a field. Saved and Undo beside the value make it safe to press.",
-    "easy": [
-     "Two presses changed and saved a value, and one press on Undo put it back",
-     "A refused change went back by itself, said Shipped was not saved, and Try again worked",
-     "Tab after a change reached Undo"
-    ],
-    "hard": [
-     "With a mouse only a dotted line says that a value can be changed; the arrow comes on hover",
-     "It saves at once, so a slip is live until you press Undo"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 9,
-     "reached": 9,
+     "goals": 10,
+     "reached": 10,
      "presses": 2.2,
      "wrongTurns": 0,
-     "firstPressRight": 9,
-     "ease": 6.8,
+     "firstPressRight": 10,
+     "ease": 6.9,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 2.3,
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
        "wrongTurns": 0,
-       "firstPressRight": 4,
+       "firstPressRight": 5,
        "ease": 6.8
       },
       "1280": {
        "goals": 5,
        "reached": 5,
        "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 7
+      }
+     }
+    }
+   },
+   "quiet-in-the-sentence": {
+    "feel": "Reads like a page, changes like a field. The only one that takes back a slip in one press.",
+    "easy": [
+     "Two presses changed and saved a value, and one press on Undo put it back",
+     "A refused change went back by itself, said Shipped was not saved, and Try again worked",
+     "Rows that cannot be changed look different from those that can: no dotted line"
+    ],
+    "hard": [
+     "With a mouse only a dotted line says that a value can be changed; the arrow comes on hover",
+     "It saves at once, so a slip is live until you press Undo",
+     "Only names in the list: no price or date to decide by"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6.8
@@ -1123,34 +1134,75 @@
    "column-by-column": {
     "feel": "On a wide screen you always see where you are. On a phone it is clear but long, because every step up is another press.",
     "easy": [
-     "Opening other branches never touched the choice, and Escape kept the old one",
-     "Typing kettles and Enter did it without looking at a column",
+     "Opening other branches never touched the choice, and a press outside kept the old one",
+     "Typing women shoes and Enter did it without looking at a column",
      "Clothing that failed to load blocked only its own column, and Try again brought it back"
     ],
     "hard": [
      "Going to another department on a phone took six presses",
      "The third column stays empty until the second is pressed",
-     "Enter in the search takes the first match, so women gave Dresses when four were found"
+     "A whole department cannot be the answer"
     ],
     "verdict": "ship",
     "openIssues": [
      "On a phone there is no short cut from the last level to the first; the search is the fast way"
     ],
     "tested": {
-     "goals": 9,
-     "reached": 9,
-     "presses": 3.7,
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.2,
      "wrongTurns": 0,
-     "firstPressRight": 9,
-     "ease": 5.9,
+     "firstPressRight": 10,
+     "ease": 6.2,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 4.5,
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.8,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.3
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "tree-in-a-list": {
+    "feel": "Press anything, nothing goes wrong: names open, and the first row inside takes the lot. It gets long after two or three branches.",
+    "easy": [
+     "A press on a branch name now shows what is in it and leaves the choice alone",
+     "Taking a whole branch is a plain row, All in Clothing 434, three presses from the closed field",
+     "Searching shoes showed all three with their parents, so they could not be mixed up"
+    ],
+    "hard": [
+     "With two branches open the other departments are out of sight",
+     "The same number stands twice, on Cookware and on All in Cookware",
+     "A whole branch costs one press more than it would if the name chose it"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 3.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 3.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
       },
       "1280": {
        "goals": 5,
@@ -1158,49 +1210,7 @@
        "presses": 3,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.4
-      }
-     }
-    }
-   },
-   "tree-in-a-list": {
-    "feel": "Quick once you know that the arrow opens and the name chooses. Until then the first press can pick far too much.",
-    "easy": [
-     "Searching shoes showed all three with their parents, so they could not be mixed up",
-     "The line under the field said how much was chosen: 62 products, everything in cookware",
-     "Another branch on a phone took four presses, two fewer than the columns"
-    ],
-    "hard": [
-     "Pressing the name of a branch to look inside chooses the whole branch and closes the list",
-     "A few open branches fill the panel and the rest is out of sight"
-    ],
-    "verdict": "ship-with-caveats",
-    "openIssues": [
-     "Where any level counts, the first press on a branch name is easily wrong. If only the last level is an answer, use the ends only rule: there a press on the name opens it"
-    ],
-    "tested": {
-     "goals": 9,
-     "reached": 9,
-     "presses": 3.9,
-     "wrongTurns": 2,
-     "firstPressRight": 7,
-     "ease": 5.4,
-     "byWidth": {
-      "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 4,
-       "wrongTurns": 1,
-       "firstPressRight": 3,
-       "ease": 5.3
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 3.8,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 5.6
+       "ease": 6.6
       }
      }
     }
@@ -1210,7 +1220,7 @@
    {
     "for": "Plain names such as country, unit or payment terms",
     "option": "system-list",
-    "why": "The value changed with a few typed letters and no press, and it needs no code of your own. Its open list could not be tested here."
+    "why": "The value changed with three typed letters and no press, and it needs no list of your own. Its open list could not be tested here."
    },
    {
     "for": "Options that differ in price, time or availability",
@@ -1220,17 +1230,17 @@
    {
     "for": "A status or owner on a details page",
     "option": "quiet-in-the-sentence",
-    "why": "Two presses changed and saved it, one more undid it, and a refused change put itself back."
+    "why": "Two presses changed and saved it, and one press took a slip back. Every other option needed the old row to be found again."
    },
    {
     "for": "Three levels on a wide screen where only the last one counts",
     "option": "column-by-column",
-    "why": "No wrong turns, and looking around never changed the choice. On a phone a far branch took six presses."
+    "why": "No wrong turns, all neighbours in sight, and looking around never changed the choice. On a phone a far branch took six presses."
    },
    {
     "for": "A whole branch can be the answer, or three levels on a phone",
     "option": "tree-in-a-list",
-    "why": "A far branch took four presses on a phone against six in the columns. The price was one wrong turn at each width: a name chooses, it does not open."
+    "why": "A far branch took four presses on a phone against six in the columns, and all of Clothing took three. No wrong turns since names open instead of choosing."
    }
   ],
   "fixed": [
@@ -1257,6 +1267,30 @@
     "severity": "minor",
     "what": "Beside a long name, the rows below jumped down when Saving turned into Saved and Undo",
     "fix": "The message takes the room of Saved and Undo from the start"
+   },
+   {
+    "option": "tree-in-a-list",
+    "severity": "major",
+    "what": "Pressing a branch name to look inside chose the whole branch and closed the list. It was the first wrong press at both widths in the first test",
+    "fix": "The whole row of a branch only opens and closes it. Its first row inside, All in Cookware, chooses the whole. All goals were done again: no wrong turn"
+   },
+   {
+    "option": "tree-in-a-list",
+    "severity": "minor",
+    "what": "Knives was restricted in the cascading select but could be chosen here, with the same data",
+    "fix": "Grey name, the reason below it, and a press says why and leaves the list open"
+   },
+   {
+    "option": "tree-in-a-list",
+    "severity": "major",
+    "what": "On a low window the list was taller than the room above or below, and covered its own field",
+    "fix": "The list is only as high as the larger free side. The same in the select with descriptions, the inline select and the cascading select"
+   },
+   {
+    "option": "column-by-column",
+    "severity": "minor",
+    "what": "On a phone a search without a match was headed 0 categories found, Showing the whole path",
+    "fix": "No category found, Looked in all products"
    }
   ]
  }

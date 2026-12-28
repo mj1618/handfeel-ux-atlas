@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. The field: the whole path in grey, separated by slashes, and the last step in normal colour: Home and kitchen / Cookware / Saucepans
-2. The panel under it, 680 px wide and 330 px high, always the same size
+2. The panel under it, 680 px wide and up to 330 px high, the same size at every step. On a low window it is only as high as the larger free side
 3. A search line on top, with a real example as its hint: Search, for example women shoes
 4. One column per level, side by side, equally wide, each with the name of its level on top. Columns that have nothing yet are empty but already named, so people see how many steps there are
 5. Branch row: name, arrow to the right. The open branch has a grey fill in every column
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Nothing chosen: only the first column has rows, the field says Choose a category
 - Deep: all columns filled on the current path
 - Path search: full paths, one per row. On a phone the title counts them: 3 categories found
-- No match: No category matches “zzz”. Try a department, such as clothing
+- No match: No category matches “zzz”. Try a department, such as clothing. On a phone the title says No category found
 - Unavailable end: reason in the row. Pressing it leaves the panel open and says why
 - Loading branch: grey rows in its own column only, the others stay usable
 - Failed branch: We could not load Clothing, with Try again, in its own column. When it answers, focus goes to its first row
@@ -103,8 +103,8 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 ## Tested by agents, not by people
 
 - Feel: On a wide screen you always see where you are. On a phone it is clear but long, because every step up is another press.
-- Reached 9 of 9 goals, 3.7 presses on average, ease 5.9 of 7
-- Easy: Opening other branches never touched the choice, and Escape kept the old one; Typing kettles and Enter did it without looking at a column; Clothing that failed to load blocked only its own column, and Try again brought it back
-- Hard: Going to another department on a phone took six presses; The third column stays empty until the second is pressed; Enter in the search takes the first match, so women gave Dresses when four were found
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.2 of 7
+- Easy: Opening other branches never touched the choice, and a press outside kept the old one; Typing women shoes and Enter did it without looking at a column; Clothing that failed to load blocked only its own column, and Try again brought it back
+- Hard: Going to another department on a phone took six presses; The third column stays empty until the second is pressed; A whole department cannot be the answer
 - Still open: On a phone there is no short cut from the last level to the first; the search is the fast way
 - Verdict: ship

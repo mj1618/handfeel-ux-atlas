@@ -16,9 +16,11 @@
   /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
   .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
   @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
   body { background: var(--surface); }
   main { width: min(340px, 100%); margin: 0 auto; padding: 40px 0; min-height: 480px; }
-  #move { max-width: 100%; } #move span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #move { max-width: 100%; } #move small { margin-left: 8px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } #move span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   #projects { width: 340px; overflow: hidden; }
   #projects[popover]:popover-open { display: flex; flex-direction: column; max-height: min(348px, calc(100dvh - 16px)); }
@@ -65,15 +67,16 @@
   const get = (no) => INVOICES.find((i) => i.no === no);
   const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
   const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
-  /* 28 customers with 5 kinds of work: 140 projects. A few are closed. */
+  /* 28 customers with 5 projects each: 140. A few are closed. Several share a name, so the customer always stands next to it. */
   const WHO = ['Harbour Bakery', 'Bellbird School', 'Juniper Hotels', 'Cooper & Lane', 'Meridian Health', 'Tilley Plumbing', 'Northside Dental', 'Oakfield Council', 'Pacific Freight', 'Redgum Winery', 'Silverline Gym', 'Summit Insurance', 'Tandem Cycles', 'Union Books', 'Valley Foods', 'Westgate Motors', 'Yarra Legal', 'Zenith Travel', 'Acorn Childcare', 'Birch & Co', 'Clearwater Pools', 'Dalton Homes', 'Eastern Timber', 'Fernhill Farm', 'Granite Works', 'Hillview Vets', 'Ironbark Coffee', 'Kestrel Media'];
-  const PROJECTS = WHO.sort().flatMap((w, a) => ['Website redesign', 'Annual report', 'Spring campaign', 'Office move', 'Photo shoot'].map((t, b) => ({ code: `${w}: ${t}`, name: t, who: w, full: (a * 5 + b) % 23 === 7 })));
-  let recent = ['Harbour Bakery: Website redesign', 'Juniper Hotels: Annual report', 'Yarra Legal: Office move'];
+  const WORK = ['Website redesign', 'Annual report', 'Spring campaign', 'Office move', 'Photo shoot', 'New price list', 'Staff handbook', 'Customer survey', 'Trade fair stand', 'Newsletter', 'Shop signs', 'Booking form', 'Product brochure'];
+  const PROJECTS = WHO.sort().flatMap((w, a) => [0, 1, 2, 3, 4].map((b) => [WORK[(a * 5 + b) % WORK.length], b]).map(([t, b]) => ({ code: `${w}: ${t}`, name: t, who: w, full: (a * 5 + b) % 23 === 7 })));
+  let recent = ['Harbour Bakery: Shop signs', 'Juniper Hotels: Product brochure', 'Yarra Legal: Office move'];
   let chosen = null;
 
   function render() {
     const b = $('#move'), p = chosen && PROJECTS.find((x) => x.code === chosen);
-    b.innerHTML = `${ui.icon(p ? 'check' : 'folder', 'sm')}<span>${p ? ui.escape(p.name) : 'Move to project'}</span>${ui.icon('chevron-down', 'sm')}`;
+    b.innerHTML = `${ui.icon(p ? 'check' : 'folder', 'sm')}<span>${p ? ui.escape(p.name) : 'Move to project'}${p && p.who !== 'New' ? `<small>${ui.escape(p.who)}</small>` : ''}</span>${ui.icon('chevron-down', 'sm')}`;
     if (p) b.setAttribute('aria-label', `In project ${chosen}. Change`); else b.removeAttribute('aria-label');
   }
 
@@ -81,7 +84,7 @@
   const words = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
   const option = (s, query) => {
     const here = chosen === s.code, m = (t) => (query ? ui.mark(t, query) : ui.escape(t));
-    return `<div class="ui-option" role="option" aria-selected="${here}" data-code="${ui.escape(s.code)}"${s.full || here ? ' aria-disabled="true"' : ''}><span class="code">${m(s.name)}</span><small>${here ? 'Current' : s.full ? 'Closed' : m(s.who)}</small></div>`;
+    return `<div class="ui-option" role="option" aria-selected="${here}" data-code="${ui.escape(s.code)}"${s.full || here ? ' aria-disabled="true"' : ''}><span class="code">${m(s.name)}</span><small>${m(s.who)}${here ? ', current' : s.full ? ', closed' : ''}</small></div>`;
   };
   const list = ui.listbox(q, found, { pick: (o) => choose(o.dataset.code), first: false });
   function look() {
@@ -107,6 +110,8 @@
     ui.toast(made ? `${code} created, and the invoice moved to it` : `Moved to ${p.name}, ${p.who}`, { action: 'Undo', onAction: () => { ({ chosen, recent } = was); if (made) PROJECTS.splice(PROJECTS.findIndex((s) => s.code === code), 1); render(); $('#move').focus({ focusVisible: false }); } });
   }
   q.addEventListener('input', look);
+  // Tab leaves the menu: it closes, and the focus goes on from the button.
+  q.addEventListener('keydown', (e) => { if (e.key === 'Tab') { ui.hide($('#projects')); $('#move').focus({ focusVisible: false }); } });
   $('#projects').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { q.value = ''; look(); } });
   render();
   document.addEventListener('ui:state', () => setTimeout(() => {

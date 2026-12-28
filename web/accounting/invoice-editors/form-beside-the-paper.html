@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice form with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
+  .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
+  .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
+  .doc__us { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .doc__logo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 15px; }
+  .doc__title { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; margin: 0; }
+  .doc__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); margin: 28px 0 24px; } .doc__who h3, .doc__foot h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .doc__facts { display: grid; grid-template-columns: auto auto; gap: 2px var(--sp-4); margin: 0; align-content: start; font-variant-numeric: tabular-nums; } .doc__facts dt { color: var(--text-muted); } .doc__facts dd { margin: 0; text-align: right; }
+  .doc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .doc th { padding: 0 0 6px; border-bottom: 1px solid var(--text); color: var(--text-muted); font-weight: var(--fw-regular); text-align: left; }
+  .doc td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .doc :is(th, td).n { text-align: right; padding-left: 14px; white-space: nowrap; } .doc td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .doc .ui-totals { width: min(100%, 300px); margin: 14px 0 0 auto; gap: 6px var(--sp-4); } .doc .ui-totals__sum { margin-top: 2px; padding: 8px 0 7px; } .doc .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
+  .doc__foot { display: grid; gap: var(--sp-4); margin-top: 28px; } .doc__foot .is-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4) var(--sp-6); }
+  .doc__gap { color: var(--text-muted); }
+  .err { display: flex; gap: 6px; margin: 0; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .err .ui-icon { flex: none; margin-top: 2px; }
+  #picks { width: 380px; max-width: calc(100vw - 16px); }
+  .t-small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say { display: none; } }
+  @media (max-width: 480px) { .doc { padding: 20px 16px; } .doc__who { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .doc__facts { justify-content: start; } .doc__facts dd { text-align: left; } .doc .is-wide { display: none; } .ui-alert:has(> .ui-btn) { flex-wrap: wrap; } .ui-alert:has(> .ui-btn) .ui-alert__body { flex: 1 1 220px; } .ui-alert > .ui-btn { margin-left: 32px; } #picks { width: calc(100vw - 32px); } #picks .ui-option { min-height: 48px; } }
+
+  @media (max-width: 980px) { .ui-toasts { bottom: 84px; } }
+  .two { display: grid; grid-template-columns: minmax(380px, 460px) minmax(0, 1fr); height: calc(100vh - 60px); } .two > * { min-width: 0; overflow-y: auto; }
+  .left { padding: var(--sp-5) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; } .left h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .right { background: var(--bg); border-left: 1px solid var(--line); padding: var(--sp-4) var(--sp-6) var(--sp-8); }
+  .right .ui-segment { display: flex; width: max-content; margin: 0 auto var(--sp-4); }
+  .right .ui-paper, .see .ui-paper { padding: 0; max-width: 680px; }
+  .items { border: 1px solid var(--line); border-radius: var(--r-lg); } .items .ui-list__row { min-height: 56px; } .items small.is-bad { color: var(--bad); }
+  [data-part] { transition: background-color var(--dur-3); border-radius: 3px; } .right [data-part]:hover { cursor: pointer; background: color-mix(in oklab, var(--accent) 8%, var(--surface)); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 8%, var(--surface)); } .right tr[data-part]:hover { box-shadow: none; }
+  .is-new { background: color-mix(in oklab, var(--c4) 30%, var(--surface)) !important; }
+  .mail { max-width: 600px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .mail__head { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-4); } .mail__head dt { color: var(--text-muted); } .mail__head dd { margin: 0; overflow-wrap: anywhere; } .mail__body { padding: var(--sp-6); white-space: pre-line; } .mail__body + * { margin: 0 var(--sp-6) var(--sp-6); }
+  .file { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .payp { max-width: 440px; margin: var(--sp-6) auto 0; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--sp-5); } .payp p { margin: 0; } .payp .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fake { display: block; padding: 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); text-align: center; font-weight: var(--fw-medium); }
+  .cap { max-width: 640px; margin: 0 auto var(--sp-4); text-align: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .bar { display: none; } .bar p { color: var(--text-muted); } .bar b { color: var(--text); font-size: var(--fs-16); display: block; }
+  .see .ui-dialog__body { padding: var(--sp-4); background: var(--bg); } .see .ui-segment { display: flex; margin-bottom: var(--sp-4); } .see .ui-segment > * { flex: 1; }
+  @media (max-width: 980px) { .two { display: block; height: auto; } .two > * { overflow: visible; } .right { display: none; } .left { padding: var(--sp-4) var(--sp-4) 0; max-width: 640px; margin: 0 auto; } .left { display: flex; flex-direction: column; min-height: calc(100dvh - 56px); } .bar { display: flex; position: sticky; bottom: 0; margin-top: auto; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .top .w-only { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#invoices" aria-label="Back to invoices"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">New invoice</h1><span class="ui-status" id="stat">Draft</span><div class="top__end"><span class="top__say" id="say" role="status">Saved</span><button class="ui-btn ui-btn--primary w-only" type="button" data-send id="send-top">Review and send</button></div></header>
+<main class="two">
+  <div class="left" id="form">
+    <section><h2 class="ui-sr">Who and when</h2><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a customer" id="custbox"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Find or add" aria-describedby="cust-h cust-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"></div></div><p class="ui-help" id="cust-h"></p><p class="ui-error" id="cust-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who this invoice is for.</span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="date">Invoice date</label><div class="ui-control" data-ui-date id="datebox"><input class="ui-input" id="date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="terms">Pay within</label><span class="ui-select"><select id="terms"><option value="0">On receipt</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="45">45 days</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="no">Number</label><input class="ui-input" id="no" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="ref">Their reference</label><input class="ui-input" id="ref" autocomplete="off" placeholder="Optional"></div>
+      <p class="ui-error" id="no-e" style="grid-column:1/-1" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></section>
+    <section><h2>What you are billing for</h2><ul class="ui-list items" id="items"></ul><p class="ui-error" id="line-e" style="margin:8px 0 0" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn" type="button" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Add line</button></section>
+    <section><h2>Extras</h2><div class="ui-stack">
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="dep"><span class="ui-choice__text"><span>Take off a deposit already paid</span></span></label>
+      <div class="ui-fields" id="dep-f" hidden><div class="ui-field is-half is-keep"><label class="ui-label" for="dep-a">Deposit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="dep-a" inputmode="decimal" autocomplete="off"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="dep-d">Paid on</label><div class="ui-control" data-ui-date id="depbox"><input class="ui-input" id="dep-d" data-value="2026-12-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="note">Note on the invoice</label><textarea class="ui-textarea" id="note" rows="2" placeholder="Printed under the total"></textarea></div></div></section>
+    <div class="ui-savebar bar"><p>Due <b class="ui-num" id="bar-sum"></b></p><button class="ui-btn" type="button" id="see-b">Preview</button><button class="ui-btn ui-btn--primary" type="button" data-send>Review and send</button></div>
+  </div>
+  <section class="right" aria-label="What your customer gets"><span class="ui-segment" role="group" aria-label="Show as" id="seg"></span><div id="view"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--full ui-dialog--lg see" id="see" aria-labelledby="see-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="see-t">What your customer gets</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><span class="ui-segment" role="group" aria-label="Show as" id="seg2"></span><div id="view2"></div></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: customers, products, sums, the printed page ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const US = { name: 'Fieldhouse IT', abn: 'ABN 12 345 678 901', addr: '210 Station Street, Fairfield VIC 3078', mail: 'accounts@fieldhouse.example', bank: ['BSB 000-000', 'Account 1234 5678'] };
+  const CUSTOMERS = [
+    { id: 'bell', name: 'Bellbird Primary School', who: 'Dana Whitlock', mail: 'office@bellbird.example', addr: ['14 Wingrove Street', 'Fairfield VIC 3078'], days: 14, owes: 0 },
+    { id: 'okaf', name: 'Okafor and Daughters', who: 'Ngozi Okafor', mail: 'accounts@okafor.example', addr: ['88 Sydney Road', 'Brunswick VIC 3056'], days: 30, owes: 124000 },
+    { id: 'hart', name: 'Hartwell Property Group', who: 'Tomas Arvedson', mail: 'invoices@hartwell.example', addr: ['Level 3, 40 Queen Street', 'Melbourne VIC 3000'], days: 30, owes: 0 },
+    { id: 'mill', name: 'Mill Lane Veterinary Clinic', who: 'Reception', mail: '', addr: ['6 Mill Lane', 'Northcote VIC 3070'], days: 7, owes: 0 },
+    { id: 'koru', name: 'Koru Outdoor Limited', who: 'Aroha Ngata', mail: 'office@koru.example', addr: ['21 Customs Street', 'Auckland 1010, New Zealand'], days: 14, owes: 0, cur: 'NZD' },
+    { id: 'nmch', name: 'Northern Metropolitan Community Health and Housing Association', who: 'Accounts payable', mail: 'ap@nmch.example', addr: ['Building C, 1200 Plenty Road', 'Bundoora VIC 3083'], days: 45, owes: 0 }];
+  const customer = (id) => CUSTOMERS.find((c) => c.id === id);
+  // code | name | second line | price | GST | account | other words
+  const LIST = `PLAN|Support plan, monthly|Phone and email help, updates and backups|480|gst|Services|managed service subscription
+VISIT|On-site visit|Per hour|120|gst|Services|labour work hours technician
+REMOTE|Remote help|Per hour|95|gst|Services|labour hours phone
+LP-14|Laptop, 14 inch|16 GB, 3 year warranty|1180|gst|Equipment|notebook computer
+MN-27|Monitor, 27 inch|With cable|329|gst|Equipment|screen display
+DC-USB|Docking station, USB-C|Two screens|215|gst|Equipment|dock hub
+WAP|Wi-Fi access point|Ceiling mount|239.95|gst|Equipment|wifi wireless router network
+CAB|Network cable, 10 m|Cat 6|18.5|gst|Equipment|lead ethernet
+SAFE|Online safety workshop|Per class|175|free|Training|course education school
+LIC|Office licence, one year|Per person|198|gst|Software|subscription software
+TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
+    .split('\n').map((r) => { const [code, name, note, price, tax, acc, words] = r.split('|'); return { code, name, note, price: +price, tax, acc, words }; });
+  const product = (code) => LIST.find((x) => x.code === code);
+  /* What was typed stays as text until it is a number: NaN means "cannot read this". Sums are in cents. */
+  const num = (s) => { const t = String(s ?? '').replace(/[$\s,]/g, ''); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const cash = (c) => ui.money(c / 100, ''), money = (c) => ui.money(c / 100);
+  const day = (iso, short) => { if (!iso) return ''; const d = D.fromIso(iso); return `${d.getDate()} ${short ? D.MONTHS[d.getMonth()].slice(0, 3) : D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const TODAY = D.iso(D.today());
+  let ids = 0;
+  const fresh = (o = {}) => ({ id: ++ids, code: '', name: '', note: '', qty: '', price: '', disc: '', tax: 'gst', acc: 'Services', ...o });
+  const take = (l, x) => Object.assign(l, { code: x.code, name: x.name, note: x.note, price: cash(x.price * 100), tax: x.tax, acc: x.acc, qty: String(l.qty).trim() || '1' });
+  const lineOf = (code, qty, o = {}) => Object.assign(take(fresh({ qty: String(qty) }), product(code)), o);
+  const seedLines = () => [lineOf('PLAN', 1, { note: 'December 2026' }), lineOf('VISIT', 4, { note: '9 December, set up staff laptops' }), lineOf('LP-14', 6), lineOf('WAP', 2, { note: 'Library and hall' }), lineOf('SAFE', 2, { note: 'Years 5 and 6, 15 December' })];
+  const seed = (o = {}) => ({ no: 'INV-2046', cust: 'bell', date: TODAY, due: plus(TODAY, 14), ref: 'PO 7731', cur: 'AUD', lines: seedLines(), paid: [{ text: 'Deposit, 1 December', cents: 200000 }], note: 'Thank you, Dana. The spare laptop charger is with the front office.', ...o });
+  const blankInvoice = () => ({ no: 'INV-2046', cust: '', date: TODAY, due: plus(TODAY, 14), ref: '', cur: 'AUD', lines: [], paid: [], note: '' });
+  const blank = (l) => !l.name.trim() && !String(l.qty).trim() && !String(l.price).trim();
+  function fault(l) {
+    if (blank(l)) return null;
+    if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
+    if (!String(l.qty).trim()) return { field: 'qty', say: 'Add a quantity.' };
+    if (isNaN(num(l.qty))) return { field: 'qty', say: `“${l.qty}” is not a number. Use figures, such as 4 or 2.5.` };
+    if (!String(l.price).trim()) return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (isNaN(num(l.price))) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
+    const d = l.disc === '' ? 0 : num(l.disc); if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
+    return null;
+  }
+  const amount = (l) => (blank(l) || fault(l) ? null : Math.round(+(num(l.qty) * num(l.price) * (100 - (num(l.disc) || 0))).toFixed(4)));
+  /* Each line is rounded to the cent. GST is worked out once, on the sum of the lines that have it. inv.inc: prices are typed with GST in them. */
+  function sums(inv) {
+    const s = { sub: 0, gst: 0, free: 0, n: 0, wrong: [] };
+    inv.lines.forEach((l) => { if (blank(l)) return; s.n++; const a = amount(l); if (a === null) return s.wrong.push(l); s.sub += a; s[l.tax] += a; });
+    s.tax = Math.round(s.gst / (inv.inc ? 11 : 10)); if (inv.inc) { s.sub -= s.tax; s.gst -= s.tax; } s.total = s.sub + s.tax; s.paid = Math.min(Math.max(0, s.total), inv.paid.reduce((t, p) => t + p.cents, 0)); s.due = s.total - s.paid; return s;
+  }
+  const minus = (c) => `−${cash(c)}`;
+  function totalsHtml(inv) {
+    const s = sums(inv), last = s.paid ? `Due ${day(inv.due, true)}` : '';
+    return `<dt>${inv.inc ? 'Before GST' : 'Subtotal'}</dt><dd>${cash(s.sub)}</dd>${s.gst || !s.free ? `<dt data-part="tax">GST 10% on ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>` : ''}${s.free ? `<dt data-part="tax">No GST on ${cash(s.free)}</dt><dd>0.00</dd>` : ''}
+      ${s.paid ? `<dt class="ui-strong" style="color:var(--text)">Total ${inv.cur}</dt><dd class="ui-strong">${cash(s.total)}</dd>${inv.paid.map((p) => `<dt data-part="paid">${esc(p.text)}${p.cents > s.paid ? ` (${cash(p.cents)})` : ''}</dt><dd>${minus(Math.min(p.cents, s.paid))}</dd>`).join('')}` : ''}
+      <div class="ui-totals__sum"><dt>${last || `Total ${inv.cur}`}${s.wrong.length ? `<small class="ui-muted" style="display:block;font-weight:400">without ${s.wrong.length === 1 ? 'the line' : `the ${s.wrong.length} lines`} to fix</small>` : ''}</dt><dd>${s.paid && inv.cur !== 'AUD' ? inv.cur + ' ' : ''}${cash(s.paid ? s.due : s.total)}</dd></div>`;
+  }
+  const lineNote = (l) => [l.note, +l.disc ? `${l.disc}% discount` : ''].filter(Boolean).join(', ');
+  function paper(inv, { title = 'Tax invoice' } = {}) {
+    const c = customer(inv.cust), rows = inv.lines.filter((l) => !blank(l)), gap = (t) => `<span class="doc__gap">${t}</span>`;
+    return `<div class="doc__top"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><h2 class="doc__title">${title}</h2></div>
+      <div class="doc__who"><div data-part="customer"><h3>To</h3>${c ? `<p class="ui-strong">${esc(c.name)}</p><p>${esc(c.who)}</p>${c.addr.map((a) => `<p>${esc(a)}</p>`).join('')}` : gap('No customer yet')}</div>
+      <dl class="doc__facts"><dt>Number</dt><dd data-part="no">${esc(inv.no) || gap('None')}</dd><dt>Date</dt><dd data-part="date">${day(inv.date)}</dd><dt>Due</dt><dd data-part="due">${day(inv.due)}</dd>${inv.ref ? `<dt>Your reference</dt><dd data-part="ref">${esc(inv.ref)}</dd>` : ''}</dl></div>
+      <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n is-wide">${inv.inc ? 'Price with GST' : 'Price'}</th><th class="n is-wide">GST</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr data-part="line" data-id="${l.id}"><td>${esc(l.name) || gap('No description')}${lineNote(l) ? `<small>${esc(lineNote(l))}</small>` : ''}</td><td class="n">${esc(l.qty)}</td><td class="n is-wide">${esc(l.price)}</td><td class="n is-wide">${l.tax === 'gst' ? '10%' : 'None'}</td><td class="n">${amount(l) === null ? '–' : cash(amount(l))}</td></tr>`).join('') || `<tr><td colspan="5">${gap('Lines appear here')}</td></tr>`}</tbody></table>
+      <dl class="ui-totals">${totalsHtml(inv)}</dl>
+      <div class="doc__foot">${inv.note ? `<p data-part="note">${esc(inv.note)}</p>` : ''}<div class="is-two"><div><h3>Pay by bank transfer</h3><p class="ui-num">${US.bank.join(', ')}</p><p>Reference ${esc(inv.no)}</p></div><div><h3>${US.name}</h3><p>${US.abn}</p><p>${US.addr}</p></div></div></div>`;
+  }
+  const errHtml = (say) => `<i data-ui-icon="alert sm"></i><span>${esc(say)}</span>`;
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = async (b, ms = 900) => { b.setAttribute('aria-busy', true); await wait(ms); b.removeAttribute('aria-busy'); };
+  const USED = { 'INV-2044': 'Okafor and Daughters, 14 December', 'INV-2045': 'Hartwell Property Group, 21 December', 'INV-2043': 'Koru Outdoor Limited, 11 December' };
+  /* an Undo that belongs to something already finished must not stay on the screen */
+  const hush = () => $$('.ui-toast [aria-label="Close"], .ui-toast [aria-label="Dismiss"]').forEach((b) => b.click());
+  /* ---- product search for every box marked data-item: on(input, product or null, text) ---- */
+  const same = (t) => LIST.find((x) => [x.code, x.name].some((v) => v.toLowerCase() === t.trim().toLowerCase()));
+  const picks = (() => {
+    const box = Object.assign(document.createElement('div'), { id: 'picks', className: 'ui-listbox' }); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Products and services'); box.setAttribute('popover', 'manual'); document.body.append(box);
+    let input = null, on = null, at = -1;
+    const isOpen = () => box.matches(':popover-open'), opts = () => $$('[role=option]', box);
+    const mark = (i) => { opts().forEach((o, n) => { o.classList.toggle('is-active', n === i); if (n === i) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }); } }); at = i; };
+    const close = () => { if (isOpen()) box.hidePopover(); if (input) { input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); } };
+    function open(el) {
+      input = el; const q = el.value.trim(), hits = q ? LIST.filter((x) => ui.matches(`${x.code} ${x.name} ${x.words}`, q)) : LIST.slice(0, 6);
+      box.innerHTML = (q ? '' : '<div class="ui-listbox__label">Used most</div>') + hits.slice(0, 7).map((x, i) => `<div class="ui-option" role="option" id="pk${i}" data-code="${x.code}"><span class="ui-two"><span>${ui.mark(x.name, q)}</span><small>${esc(x.note)}</small></span><span class="ui-option__end ui-num">${cash(x.price * 100)}</span></div>`).join('')
+        + (q && !same(q) ? `<div class="ui-option" role="option" id="pkx">${ui.icon('plus')}<span class="ui-two"><span>Use “${esc(q)}”</span><small>One-off line, you set the price</small></span></div>` : '');
+      ui.show(box, el, { manual: true }); ui.place(box, el); el.setAttribute('aria-expanded', true); mark(q ? 0 : -1);
+    }
+    const choose = (o) => { const el = input, x = o.dataset.code ? product(o.dataset.code) : null; close(); el.uiPicked = true; on(el, x, x ? x.name : el.value.trim()); };
+    box.addEventListener('pointerdown', (e) => e.preventDefault());
+    box.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o); });
+    document.addEventListener('input', (e) => { if (e.target.matches('[data-item]')) { e.target.uiPicked = false; open(e.target); } });
+    document.addEventListener('click', (e) => { if (e.target.matches('[data-item]') && !e.target.value.trim() && !isOpen()) open(e.target); });
+    document.addEventListener('focusout', (e) => { if (e.target === input) close(); });
+    return { attach(fn) { on = fn; }, close, open, isOpen,
+      key(e) { /* true when the key was used here */
+        if (!e.target.matches('[data-item]')) return false;
+        if (!isOpen()) { if (e.key === 'ArrowDown' && !e.altKey && !e.target.value.trim()) { e.preventDefault(); open(e.target); mark(0); return true; } return false; }
+        const n = opts().length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.altKey) return false; e.preventDefault(); mark(((at < 0 && e.key === 'ArrowUp' ? 0 : at) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n); return true; }
+        if (e.key === 'Enter' && at >= 0) { e.preventDefault(); choose(opts()[at]); return true; }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return true; }
+        return false;
+      } };
+  })();
+  const ITEM = 'data-item role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="picks" autocomplete="off" spellcheck="false"';
+  /* A name that was typed and not chosen: the product if it is the same word, otherwise a one-off line. */
+  const typedName = (l, text) => { const x = same(text); if (x && x.code !== l.code) take(l, x); else if (!x) { l.name = text.trim(); if (l.code && l.name !== product(l.code)?.name) l.code = ''; } };
+  const tidy = (l, f) => { const n = num(l[f]); if (!isNaN(n) && l[f] !== '') l[f] = f === 'price' ? cash(Math.round(n * 100)) : String(n); };
+  const customerOptions = (sel) => CUSTOMERS.map((c) => `<div class="ui-option" role="option" aria-selected="${c.id === sel}" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.mail || 'No email address')}</small></span></div>`).join('');
+  /* ---- the last look before it goes. The email is held for ten seconds, so Undo really stops it. ---- */
+  function sender({ inv, sent, undone }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="send-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><form class="ui-stack" id="send-f" novalidate><p class="ui-muted" id="send-sum" style="margin:0"></p>
+        <div class="ui-field"><label class="ui-label" for="send-to">To</label><input class="ui-input" id="send-to" type="email" autocomplete="off" aria-describedby="send-h"><p class="ui-help" id="send-h"></p><p class="ui-error" id="send-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field"><label class="ui-label" for="send-m">Message</label><textarea class="ui-textarea" id="send-m" rows="5"></textarea></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Attach the invoice as a PDF</span></label></form></div>
+      <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="send-pdf">Download PDF instead</button><button class="ui-btn ui-btn--primary" type="submit" form="send-f" id="send-go"><span>Send invoice</span></button></div></dialog>`);
+    const say = (t) => { by('send-e').hidden = !t; $('span', by('send-e')).textContent = t; t ? by('send-to').setAttribute('aria-invalid', true) : by('send-to').removeAttribute('aria-invalid'); };
+    const done = (how, to) => { ui.close('send'); hush(); sent(how, to); if (how === 'mail') ui.toast(`${inv().no} is on its way to ${to}`, { ms: 10000, action: 'Undo', onAction: undone }); else ui.toast('PDF saved. The invoice is marked as sent.', { action: 'Undo', onAction: undone }); };
+    by('send-f').onsubmit = async (e) => { e.preventDefault(); if (by('send-go').getAttribute('aria-busy') === 'true') return; const to = by('send-to').value.trim(); if (!/^\S+@\S+\.\S+$/.test(to)) { say(to ? 'Check the address. It needs an @ and an ending, such as .com' : 'Add an address, or download the PDF and send it yourself.'); by('send-to').focus(); return; } say(''); const c = customer(inv().cust); await busy(by('send-go')); c.mail ||= to; done('mail', to); };
+    by('send-pdf').onclick = () => done('pdf');
+    return () => { const i = inv(), s = sums(i), c = customer(i.cust); say('');
+      by('send-t').textContent = `Send ${i.no}`; by('send-sum').innerHTML = `<b class="ui-num" style="color:var(--text)">${i.cur === 'AUD' ? '$' : i.cur + ' '}${cash(s.due)}</b> from ${esc(c.name)}, due ${day(i.due)}${i.replaces ? `<br>A credit note cancels ${esc(i.replaces)} at the same time.` : ''}`;
+      by('send-to').value = c.mail; by('send-h').textContent = c.mail ? '' : 'There is no address for this customer yet. It is saved for next time.'; by('send-h').hidden = !!c.mail;
+      by('send-m').value = `Hello ${c.who.split(' ')[0] === 'Accounts' || c.who === 'Reception' ? '' : c.who.split(' ')[0]}`.trim() + `,\n\nHere is invoice ${i.no}. Please pay by ${day(i.due)}.\n\n${US.name}`;
+      ui.open('send'); by(c.mail ? 'send-go' : 'send-to').focus(); };
+  }
+  /* ---- one line in a sheet: every change counts at once, Done checks the line ---- */
+  function lineSheet({ changed, remove, closed }) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+      <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-dialog__body"><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="s-name">Product or service</label><input class="ui-input" id="s-name" data-f="name" ${ITEM} placeholder="Search or type"></div>
+        <div class="ui-field"><label class="ui-label" for="s-note">Detail <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="s-note" data-f="note" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-qty">Quantity</label><input class="ui-input ui-input--num" id="s-qty" data-f="qty" inputmode="decimal" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-price">Price before GST</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="s-price" data-f="price" inputmode="decimal" autocomplete="off"></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-disc">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="s-disc" data-f="disc" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">%</span></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="s-tax">GST</label><span class="ui-select"><select id="s-tax" data-f="tax"><option value="gst">10%</option><option value="free">No GST</option></select></span></div>
+      </div><p class="err" id="s-err" hidden></p><div class="ui-spread"><span class="ui-muted">Line total before GST</span><b class="ui-num" id="s-sum"></b></div></div>
+      <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="s-del">Remove line</button><button class="ui-btn ui-btn--primary" type="button" id="s-done">Done</button></div></dialog>`);
+    const d = by('sheet'); let l = null;
+    const paint = () => { const a = amount(l), f = l.seen && fault(l), p = by('s-err'); by('s-sum').textContent = a === null ? '–' : cash(a); p.hidden = !f; if (f) p.innerHTML = errHtml(f.say);
+      $$('[data-f]', d).forEach((x) => (f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); };
+    const load = () => { $$('[data-f]', d).forEach((x) => { x.value = l[x.dataset.f] ?? ''; }); paint(); };
+    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (f === 'name') l.name = e.target.value; else l[f] = e.target.value; paint(); changed(l); });
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (['qty', 'price', 'disc'].includes(f)) { tidy(l, f); e.target.value = l[f]; } });
+    const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
+    d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('s-done').click(); } });
+    by('s-done').onclick = () => { if (ok()) d.close(); };
+    by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
+    d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
+    return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : 's-' + field).focus(); },
+      picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
+  }
+  /* ---- this option: short fields at the left, what the customer gets at the right, always the same ---- */
+  CUSTOMERS.splice(CUSTOMERS.findIndex((c) => c.id === 'koru'), 1); // this option bills in one currency
+  let inv, look = 'pdf', sent = false, saveT; const at = (l) => inv.lines.indexOf(l);
+  const LOOKS = [['pdf', 'Invoice'], ['email', 'Email'], ['web', 'Payment page']];
+  const hello = (c) => (!c || ['Reception', 'Accounts payable'].includes(c.who) ? 'Hello' : `Hello ${c.who.split(' ')[0]}`);
+  const VIEW = {
+    pdf: () => `<article class="ui-paper"><div class="doc">${paper(inv)}</div></article>`,
+    email: () => { const c = customer(inv.cust), s = sums(inv); return `<div class="mail"><dl class="mail__head"><dt>From</dt><dd>${US.name}, ${US.mail}</dd><dt>To</dt><dd>${c ? esc(c.mail) || '<span class="ui-muted">No address yet. You can add it when you send.</span>' : '<span class="ui-muted">No customer yet</span>'}</dd><dt>Subject</dt><dd class="ui-strong">Invoice ${esc(inv.no)} from ${US.name}</dd></dl><div class="mail__body">${esc(hello(c))},\n\nHere is invoice ${esc(inv.no)} for ${money(s.due)}. Please pay by ${day(inv.due)}.\n\n${US.name}</div><div class="ui-stack"><span class="fake">See and pay ${money(s.due)}</span><span class="file"><i data-ui-icon="file"></i>${esc(inv.no)}.pdf</span></div></div>`; },
+    web: () => { const s = sums(inv); return `<p class="cap">Opens from the button in the email. It always shows the latest balance.</p><div class="payp"><p class="doc__us"><span class="doc__logo" aria-hidden="true">F</span>${US.name}</p><div><p class="ui-muted">Invoice ${esc(inv.no)}, due ${day(inv.due)}</p><p class="big">${money(s.due)}</p></div><span class="fake">Pay by card</span><dl class="ui-dl"><dt>Bank transfer</dt><dd class="ui-num">${US.bank.join('<br>')}</dd><dt>Reference</dt><dd>${esc(inv.no)}</dd></dl><dl class="ui-dl"><dt>Total</dt><dd class="ui-num">${cash(s.total)}</dd>${s.paid ? `<dt>Already paid</dt><dd class="ui-num">${minus(s.paid)}</dd>` : ''}</dl></div>`; } };
+  function view(part) {
+    for (const [seg, v] of [['seg', 'view'], ['seg2', 'view2']]) { if (!by(seg).children.length) by(seg).innerHTML = LOOKS.map(([k, t]) => `<button type="button" data-look="${k}">${t}</button>`).join(''); $$('button', by(seg)).forEach((b) => b.setAttribute('aria-pressed', b.dataset.look === look)); by(v).innerHTML = VIEW[look](); }
+    const s = sums(inv); by('bar-sum').textContent = cash(s.due); $$('tr[data-part]').forEach((r) => { r.title = 'Press to change this line'; });
+    if (part && look === 'pdf') { const el = $(part, by('view')); if (el) { el.classList.add('is-new'); setTimeout(() => el.classList.remove('is-new'), 700); const b = el.getBoundingClientRect(), p = $('.right').getBoundingClientRect(); if (b.top < p.top + 60 || b.bottom > p.bottom) el.scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); } }
+  }
+  function changed(part) { view(part); by('say').textContent = 'Saving'; clearTimeout(saveT); saveT = setTimeout(() => { by('say').textContent = 'Saved'; }, 700); }
+  document.addEventListener('ui:change', (e) => { const seg = e.target.closest('.ui-segment'); if (seg) { look = $('[aria-pressed="true"]', seg)?.dataset.look ?? look; view(); } });
+  function items() { by('items').innerHTML = inv.lines.map((l, i) => { const f = l.seen && fault(l), a = amount(l); return `<li><button class="ui-list__row" type="button" data-id="${l.id}"><span class="ui-two${f ? ' ui-two--wrap' : ''}"><span>${esc(l.name || `Line ${i + 1}`)}</span><small class="${f ? 'is-bad' : ''}">${f ? esc(f.say) : `${esc(l.qty)} × ${esc(l.price)}${+l.disc ? `, ${esc(l.disc)}% off` : ''}${l.tax === 'free' ? ', no GST' : ''}`}</small></span><span class="ui-list__end"><span class="ui-num">${a === null ? '–' : cash(a)}</span><i data-ui-icon="chevron-right sm"></i></span></button></li>`; }).join(''); by('items').hidden = !inv.lines.length; if (inv.lines.length && inv.lines.every((l) => !fault(l))) by('line-e').hidden = true; }
+  const sheet = lineSheet({ changed(l) { items(); changed(`[data-id="${l.id}"]`); }, remove(l) { const i = at(l); inv.lines.splice(i, 1); items(); changed(); ui.toast(`${l.name || 'Line'} removed`, { action: 'Undo', onAction() { inv.lines.splice(i, 0, l); items(); changed(`[data-id="${l.id}"]`); } }); }, closed(l) { if (blank(l)) inv.lines = inv.lines.filter((x) => x !== l); items(); view(); } });
+  picks.attach((el, x, text) => sheet.picked(x, text));
+  const openLine = (l) => sheet.open(l, `Line ${at(l) + 1} of ${inv.lines.length}`, 'qty');
+  by('items').onclick = (e) => { const b = e.target.closest('button'), l = b && inv.lines.find((x) => x.id === +b.dataset.id); if (l) openLine(l); };
+  by('add').onclick = () => { const l = fresh(); inv.lines.push(l); sheet.open(l, 'New line'); };
+
+  /* press a part of the page to get to its field */
+  by('view').addEventListener('click', (e) => { const p = e.target.closest('[data-part]'); if (!p || sent) return; const k = p.dataset.part; if (k === 'line') { const l = inv.lines.find((x) => x.id === +p.dataset.id); if (l) openLine(l); return; } const id = { customer: 'cust', no: 'no', date: 'date', due: 'terms', ref: 'ref', note: 'note', paid: 'dep-a', tax: '' }[k]; if (id) { by(id).focus(); by(id).select?.(); } });
+
+  by('custbox').addEventListener('ui:change', ({ detail }) => { const ch = detail.chosen[0]; if (ch?.created) { CUSTOMERS.push({ id: ch.value, name: ch.label, who: 'Accounts payable', mail: '', addr: [], days: 14, owes: 0 }); customers(); } inv.cust = detail.value || ''; const c = customer(inv.cust); if (c) { setTerms(c.days); by('cust-e').hidden = true; by('cust').removeAttribute('aria-invalid'); } about(); changed('[data-part="customer"]'); });
+  const about = () => { const c = customer(inv.cust); by('cust-h').textContent = !c ? '' : `${c.mail || 'No email address yet'}. Agreed terms: ${c.days} days.`; };
+  function setTerms(n) { inv.due = plus(inv.date, n); by('terms').value = String(n); }
+  by('terms').onchange = () => { setTerms(+by('terms').value); changed('[data-part="due"]'); };
+  by('datebox').addEventListener('ui:change', ({ detail }) => { if (!detail.value) return by('datebox').uiSet(inv.date); inv.date = detail.value; setTerms(+by('terms').value); changed('[data-part="date"]'); });
+  by('no').oninput = () => { inv.no = by('no').value.trim().toUpperCase(); changed('[data-part="no"]'); }; by('no').onchange = () => { by('no').value = inv.no; numberOk(); };
+  function numberOk() { const t = !inv.no ? 'Every invoice needs a number. The next one is INV-2046.' : USED[inv.no] ? `${inv.no} is already used for ${USED[inv.no]}. The next free one is INV-2046.` : ''; by('no-e').hidden = !t; $('span', by('no-e')).textContent = t; t ? by('no').setAttribute('aria-invalid', true) : by('no').removeAttribute('aria-invalid'); return !t; }
+  for (const f of ['ref', 'note']) by(f).oninput = () => { inv[f] = by(f).value; changed(`[data-part="${f}"]`); };
+  const deposit = () => { const n = Math.round(num(by('dep-a').value) * 100), max = sums({ ...inv, paid: [] }).total; inv.paid = by('dep').checked && n > 0 ? [{ text: `Deposit, ${day(by('depbox').uiValue || TODAY).replace(/ \d+$/, '')}`, cents: Math.min(n, max) }] : []; changed('[data-part="paid"]'); };
+  by('dep').onchange = () => { by('dep-f').hidden = !by('dep').checked; deposit(); if (by('dep').checked) by('dep-a').focus(); }; by('dep-a').oninput = deposit; by('dep-a').onchange = () => { const max = sums({ ...inv, paid: [] }).total, n = Math.round(num(by('dep-a').value) * 100); if (n > max) ui.toast('The deposit is more than the total, so it was lowered', { kind: 'warn' }); if (!isNaN(n)) by('dep-a').value = cash(Math.min(n, max)); }; by('depbox').addEventListener('ui:change', deposit);
+  by('see-b').onclick = () => ui.open('see');
+
+  function check() { let first = null; if (!inv.cust) { by('cust-e').hidden = false; by('cust').setAttribute('aria-invalid', true); first = by('cust'); } if (!numberOk()) first ??= by('no'); inv.lines.forEach((l) => { l.seen = true; }); const bad = inv.lines.filter((l) => fault(l)); by('line-e').hidden = inv.lines.length > 0 && !bad.length; $('span', by('line-e')).textContent = inv.lines.length ? `Fix ${plural(bad.length, 'line')} before sending.` : 'Add at least one line.'; items(); if (!by('line-e').hidden) first ??= bad.length ? $(`[data-id="${bad[0].id}"]`, by('items')) : by('add'); if (first) { first.focus(); first.scrollIntoView({ block: 'center' }); } return !first; }
+  const openSend = sender({ inv: () => inv, sent() { mark(true); }, undone() { mark(false); } });
+  $$('[data-send]').forEach((b) => { b.onclick = () => { if (sent) return again(); if (check()) openSend(); }; }); document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && !sent && !$('dialog[open]')) { e.preventDefault(); if (check()) openSend(); } });
+  /* after sending: the fields give way to what happened, and to the one way to correct it */
+  const again = () => { hush(); inv = blankInvoice(); inv.no = 'INV-2047'; look = 'pdf'; mark(false); fill(); by('cust').focus(); };
+  function mark(on) { sent = on; by('h1').textContent = on ? inv.no : 'New invoice'; by('stat').textContent = on ? 'Sent' : 'Draft'; by('stat').className = `ui-status${on ? ' ui-status--part' : ''}`; $$('[data-send]').forEach((b) => { b.textContent = on ? 'New invoice' : 'Review and send'; }); $$('section', by('form')).forEach((x) => { x.hidden = on; });
+    by('sentbox')?.remove(); if (!on) by('say').textContent = 'Saved'; else { const c = customer(inv.cust), s = sums(inv); by('say').textContent = '';
+      by('form').insertAdjacentHTML('afterbegin', `<div class="ui-stack ui-stack--lg" id="sentbox"><div><p class="ui-muted" style="margin:0">${s.due ? 'To be paid by' : 'Already paid in full by'} ${esc(c.name)}</p><p class="big">${money(s.due)}</p><p class="ui-small ui-muted" style="margin:0">Due ${day(inv.due)}</p></div>
+        <ol class="ui-timeline"><li class="is-now"><b>${c.mail ? `Sent to ${esc(c.mail)}` : 'PDF saved, marked as sent'}</b><time>Today, 2:41 pm</time></li>${inv.replaces ? `<li class="is-done"><span>${esc(inv.replaces)} cancelled by credit note CN-0118</span><time>Today, 2:41 pm</time></li>` : ''}${s.due ? `<li class="is-next"><span>Reminder, if it is still open</span><time>${day(plus(inv.due, 3))}</time></li>` : ''}</ol>
+        <div class="ui-stack ui-stack--sm"><h2 style="margin:0">Something wrong?</h2><p style="margin:0">A sent invoice cannot be changed. Correct a copy instead. When you send it, a credit note cancels ${esc(inv.no)}.</p><button class="ui-btn" type="button" id="redo" style="justify-self:start">Correct a copy</button></div></div>`);
+      by('redo').onclick = () => { hush(); inv = { ...structuredClone(inv), no: 'INV-2047', replaces: inv.no }; mark(false); fill(); by('cust').focus(); ui.toast(`Draft ${inv.no} replaces ${inv.replaces}`); }; } }
+
+  const customers = () => { const lb = $('.ui-listbox', by('custbox')); $$('.ui-option', lb).forEach((o) => o.remove()); lb.insertAdjacentHTML('afterbegin', customerOptions(inv.cust)); };
+  function fill() { customers(); by('custbox').uiSet(inv.cust || null); about(); by('datebox').uiSet(inv.date); by('terms').value = String(between(inv.date, inv.due)); by('no').value = inv.no; numberOk(); by('ref').value = inv.ref; by('note').value = inv.note; by('dep').checked = inv.paid.length > 0; by('dep-f').hidden = !inv.paid.length; by('dep-a').value = inv.paid.length ? cash(inv.paid[0].cents) : ''; by('line-e').hidden = true; items(); view(); }
+  document.addEventListener('ui:state', ({ detail }) => { ui.enhance(document); const s = detail.state; inv = s === 'empty' ? blankInvoice() : seed(); look = s === 'email' ? 'email' : s === 'payment-page' ? 'web' : 'pdf';
+    if (s === 'errors') { inv = seed({ cust: 'mill', no: 'INV-2044', ref: '', paid: [], note: '' }); inv.due = plus(TODAY, 7); inv.lines = [lineOf('VISIT', 2), lineOf('MN-27', 'two', { qty: 'two' }), fresh({ name: 'Old printer taken away', qty: '1' })]; }
+    if (s === 'many') { inv.lines = Array.from({ length: 32 }, (_, i) => { const x = LIST[(i * 7) % LIST.length]; return lineOf(x.code, 1 + (i * 5) % 9); }); }
+    fill(); mark(s === 'sent'); if ((s === 'email' || s === 'payment-page') && innerWidth <= 980) ui.open('see'); if (s === 'errors') { check(); scrollTo(0, 0); $('.left').scrollTop = 0; document.activeElement.blur(); } });
+}
+</script>
+</body>
+</html>

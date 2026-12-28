@@ -4,7 +4,7 @@
 Details at the left, activity in the middle, related records at the right.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: CRM and support teams on wide screens who move between a record and its related records all day.
 - Avoid when: Screens are often under 1200 px, or the record has few related things.
@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header across the full width: breadcrumb, name, status, customer, one sentence with the reason, menu with rare actions
 2. Next step across the full width under it, with its buttons at the right
-3. Left column, 272 px, "Details": groups with label and value, each value editable in place
+3. Left column, 280 px, "Details": groups with label and value, each value editable in place
 4. Middle column, the rest, "Activity": filter, one box to write in, entries under day headings, newest first
-5. Right column, 288 px, "Related": Customer with contact, phone and email; Parts 3; Files 6 with two pictures; Other jobs 412. Each card has a count, at most three rows, a "View all" link and at most one button
+5. Right column, 288 px, "Related": Customer with contact, phone and email; Parts 3; Files 6 with two pictures; Other jobs 412. Each card has a count, at most three rows, a "View all" link and at most one button. A short list opens in place, a long one goes to its own page
 6. A thin line between the columns, no boxes. Each side column has a small arrow button in its head to hide it
 
 ## Flow
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Clicking a row at the right opens that record in place of this one, never in a fourth column
 - Order of cards is the same on every record of this kind. Five cards at most
 - From 861 to 1160 px the right column moves under the left one, and the arrows go away
+- A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
 
 ## States
 
@@ -85,3 +86,12 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
 - [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+
+## Tested by agents, not by people
+
+- Feel: Dense but orderly. Details, activity and parts are all in view, and the middle column feels narrow.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.2 of 7
+- Easy: Parts, files and the contact are usable without leaving the activity; Details change in place
+- Hard: Values wrap often in the 280 px column; On a phone details and related things cost one more press
+- Still open: Under 1161 px related records drop below the details, so the third column is lost on small laptops
+- Verdict: ship-with-caveats

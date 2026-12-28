@@ -83,7 +83,7 @@
   </form>
   <aside class="side" id="sum" aria-label="The order"></aside>
 </main>
-<dialog class="ui-dialog ui-dialog--sheet" id="boss" aria-labelledby="boss-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="boss-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="boss" aria-labelledby="boss-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="boss-t" tabindex="-1" autofocus></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><p class="fine">This is the page Sidonie opens from her email.</p><dl class="ui-dl ui-dl--rows" id="boss-b"></dl><div class="ui-field"><label class="ui-label" for="why">Reply to Malik <span class="ui-label__hint">Needed to decline</span></label><textarea class="ui-textarea" id="why" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden></p></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn" id="no" type="button">Decline</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Approve order</button></div></dialog>
 <script>
@@ -114,7 +114,7 @@
     byId('credit').innerHTML = left() < 0 ? `<div class="ui-alert ui-alert--bad" style="margin-top:12px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This order is ${money(-left())} over your credit</p><p>Order less, or pay ${money(owed)} of open invoices first. Then you can order at once.</p></div><a class="ui-btn ui-btn--sm" href="#invoices" data-away="the open invoices">Open invoices</a></div>` : '';
     if (needsYes() && !byId('note')) byId('yes').innerHTML = `<h2>Sidonie Marchetti approves this order</h2><p class="ui-muted" style="margin:-10px 0 16px">Orders over ${money(LIMIT)} need her yes. She usually answers the same day.</p><div class="ui-field"><label class="ui-label" for="note">Note for Sidonie <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" placeholder="What it is for">${esc(f.note)}</textarea></div>`;
     if (!needsYes()) byId('yes').innerHTML = ''; byId('yes').hidden = !needsYes();
-    byId('send').innerHTML = `<span>${needsYes() ? 'Send to Sidonie for approval' : `Place order for ${money(total())}`}</span>`; byId('send').disabled = left() < 0 || !goods();
+    const words = needsYes() ? 'Send to Sidonie for approval' : `Place order for ${money(total())}`; if (byId('send').textContent !== words) byId('send').innerHTML = `<span>${words}</span>`; /* rewriting it under a press would lose the press */ byId('send').disabled = left() < 0 || !goods();
     byId('after').textContent = !goods() ? 'Add at least one item to order.' : needsYes() ? 'Nothing is ordered until she approves. We hold the items and prices until Mon 11 January.' : `Under ${money(LIMIT)} you can order without approval.`;
   }
   function drawSum() {

@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 - Default: the first section open. The demo shows the wide and the narrow form of the same record next to each other, and a slider changes the width of the first
 - Several open
 - All closed: five headings that sum up the record
-- Problem inside: triangle on the closed heading, its line says what is wrong
+- Problem inside: triangle on the heading and, when wide, on the tab. The line under the heading then says only what is wrong, so that it is not cut off (Billing email is not complete.)
 
 ## Keyboard
 
@@ -87,7 +87,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 ## Tested by agents, not by people
 
 - Feel: On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.7 of 7
-- Easy: The late amount could be read on a phone with no press at all; Two parts open together, so half-typed text stayed in view; The line No billing email under the heading showed what was missing
-- Hard: With several parts open the page gets long, and the next headings move far down
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.9 of 7
+- Easy: What the client owes could be read on a phone with no press at all; Two parts open together, so the half-typed text stayed in view while checking another part; The line under the heading said what was wrong: Billing email is not complete
+- Hard: With several parts open the page gets long, and the next headings move far down; After a reload only the part opened last is open, not all that were
 - Verdict: ship

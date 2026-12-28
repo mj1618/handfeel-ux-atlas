@@ -4,7 +4,7 @@
 A stack of headings. Press one to open its text below it; several can be open.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help.
 - Avoid when: People need most of the text, there is only one item, or the text is short enough to show.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Section title, with Open all at the right of the same line
 2. A stack of items with a hairline above the first and below each
-3. Heading row, at least 48 px high: heading text in medium weight at the left, optional count, arrow at the right
+3. Heading row, at least 48 px high: heading text in medium weight at the left, optional count, arrow at the right. The text lines up with the section title; hover and focus reach 8 px further on both sides
 4. The whole row is the button
 5. Panel right under its heading: text in the quieter colour, at most 68 characters wide, lined up with the heading
 6. At the end of each panel, Copy link
@@ -97,3 +97,11 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md) in FAQ pages: Every answer is open on one page, with a list of links to jump from on top.
+
+## Tested by agents, not by people
+
+- Feel: Predictable: the headings say it all, one press opens, the same spot closes, and nothing above it moves.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.7 of 7
+- Easy: Finding the topic from the headings alone; Closing: the heading stays under the pointer; Comparing two answers; Everything with Tab, Enter and Space
+- Hard: A double press opens and closes again, so it looks as if nothing happened; With all six open the page is long, and Close all is back at the top
+- Verdict: ship

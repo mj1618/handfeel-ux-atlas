@@ -60,6 +60,8 @@ body { overflow: hidden; }
 .wide .ui-sort sup { font-size: 11px; line-height: 0; font-weight: var(--fw-strong); vertical-align: baseline; position: relative; top: -.4em; }
 .more { position: absolute; inset: 0 0 0 auto; width: 32px; pointer-events: none; z-index: 4; background: linear-gradient(to left, var(--wash-3), transparent); opacity: 0; transition: opacity var(--dur-2); }
 .more.is-on { opacity: 1; }
+/* A number cut by the fixed names would read as another number (15,867 as 5,867), so it fades out instead */
+.less { position: absolute; inset: 0 auto 0 241px; width: 0; pointer-events: none; z-index: 4; background: linear-gradient(to right, var(--surface) 25%, transparent); }
 .order { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); min-height: 32px; }
 .order > span { color: var(--text-muted); }
 .order .ui-chip .ui-icon { width: 14px; height: 14px; }
@@ -68,7 +70,7 @@ body { overflow: hidden; }
   .wide .pin { width: 160px; min-width: 160px; max-width: 160px; padding-left: 16px; line-height: 18px; white-space: normal; } .wide tbody .pin > .opens { white-space: normal; padding: 0; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .fit > .ui-toolbar .ui-control { order: 1; }
   .wide { --_row: 48px; } .wide thead th { height: 44px; } .wide .ui-sort { min-height: 40px; }
-  .scroll { scroll-padding-left: 160px; }
+  .scroll { scroll-padding-left: 160px; } .less { left: 161px; }
   .frame { border-bottom: 0; }
   .order { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); scrollbar-width: none; } .order > * { flex: none; }
 }
@@ -95,7 +97,7 @@ tr[data-n]:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline
         <thead id="head"></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot>
       </table>
     </div>
-    <div class="more" id="more"></div>
+    <div class="less" id="less"></div><div class="more" id="more"></div>
   </section>
 </main>
 <dialog class="ui-dialog ui-dialog--drawer" id="product"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="product-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="product-facts"></dl></div></dialog>
@@ -250,7 +252,9 @@ $('rows').addEventListener('keydown', (e) => {
 /* The column that leads the order is never out of view */
 function lead() { const s = $('scroll'), th = $('head').querySelector('.by-1:not(.pin)'), pin = $('head').querySelector('.pin').offsetWidth; if (!th) return; const x = th.offsetLeft; if (x < s.scrollLeft + pin || x + th.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = x - pin; }
 /* A line beside the first column once something is under it, and a shade where more columns follow */
-function edges() { const s = $('scroll'); s.classList.toggle('is-moved', s.scrollLeft > 0); $('more').classList.toggle('is-on', s.scrollLeft + s.clientWidth < s.scrollWidth - 2); }
+function edges() { const s = $('scroll'); s.classList.toggle('is-moved', s.scrollLeft > 0); $('more').classList.toggle('is-on', s.scrollLeft + s.clientWidth < s.scrollWidth - 2);
+  const ths = [...$('head').querySelectorAll('th')], at = s.scrollLeft + ths[0].offsetWidth, cut = ths.slice(1).find((t) => t.offsetLeft + 12 < at && t.offsetLeft + t.offsetWidth - 12 > at);
+  $('less').style.width = `${cut ? Math.min(48, cut.offsetLeft + cut.offsetWidth - at) : 0}px`; }
 $('scroll').addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
 draw(); lead();
 /* A press on a row opens the product at the side, and closing it returns to that row. Marking text is not a press. */

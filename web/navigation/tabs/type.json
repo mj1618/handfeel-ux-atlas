@@ -122,7 +122,7 @@
     "Two rows of tabs, where the chosen one no longer touches its panel",
     "Losing typed text or the scroll position when somebody looks into another tab",
     "A lost press: leaving a field redraws the tabs or shifts the page while the pointer is down, so the press on a tab does nothing. Redraw only what changed, and show the error after the press ends",
-    "A mistake in a hidden tab that nobody is told about: the button simply does nothing",
+    "A mistake or a half-typed value in a hidden tab that nobody is told about. Mark its tab as soon as the field is left",
     "The page jumps to the top, or the row moves, on every change",
     "The chosen tab is not in the address, so a link or a reload lands on the first one",
     "A disabled tab without a reason. Leave it out, or let it open and explain",
@@ -261,7 +261,7 @@
           "The first tab is open: the part most people came for",
           "Press a name: line and panel change at once. The row and the page do not move",
           "Read, type or scroll in one tab, look into another, come back: it is as you left it",
-          "Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field"
+          "Something cannot be done because of another tab: say so where it was pressed, mark that tab, and offer a button that opens it and puts the cursor in the field. Pressing the same thing again puts the focus on that button"
         ],
         "behaviour": [
           "One line only. It never wraps to a second row, because then the chosen tab no longer touches its panel",
@@ -270,7 +270,7 @@
           "The row sticks to the top while a long panel scrolls. Changing tab while it is stuck shows the new panel from its top, or from where it was left",
           "The chosen tab is written into the address (#parts) by replacing the entry, so a link opens the same tab and Back leaves the record. If the tabs are pages with an address of their own, make them links and let Back go from tab to tab",
           "A count says how many things are inside, for every tab in the row or only where the number matters (Invoices 3). It means the same in the whole row. Counts arrive together, so names shift once at most",
-          "The red mark appears only after somebody tried to go on and could not, not while they are still filling in. It goes the moment the cause is fixed, while typing, without leaving the field",
+          "The red mark appears when somebody tried to go on and could not, or left a half-typed value behind. Not while they are typing, and not for a field they never touched. It goes the moment the cause is fixed, without leaving the field",
           "A small dot marks a tab with text that has not been sent or saved",
           "A value typed halfway is kept. After leaving the field it is marked with the reason below it (This address is not complete), and the press that left the field still counts"
         ],
@@ -401,7 +401,7 @@
           "If all fit without More, More is not there",
           "Fixed order. Fill from the first name; the part picked last from More gets the last place, however wide it is",
           "A tab that is open is never put away. When the row gets narrower the open one takes the last place",
-          "One picked part is kept at a time, for the session. The next pick from More replaces it",
+          "One picked part is kept at a time, for the session, also after a reload while another tab is open. The next pick from More replaces it",
           "A part opened by a link to it is treated like a pick, so the open tab can always be seen",
           "The label is More, always the same. It does not become the name of the hidden part",
           "A problem in a hidden part puts the mark on More as well. When the part moves into the row, the mark moves with it",
@@ -529,7 +529,7 @@
           "Default: the first section open. The demo shows the wide and the narrow form of the same record next to each other, and a slider changes the width of the first",
           "Several open",
           "All closed: five headings that sum up the record",
-          "Problem inside: triangle on the closed heading, its line says what is wrong"
+          "Problem inside: triangle on the heading and, when wide, on the tab. The line under the heading then says only what is wrong, so that it is not cut off (Billing email is not complete.)"
         ],
         "keyboard": [
           "Narrow: Tab goes from heading to heading and into open parts. Enter or Space opens and closes",
@@ -611,7 +611,7 @@
         ],
         "costs": [
           "Takes about 260 px from the content on every part",
-          "People take it for the main menu when the app already has one at the side",
+          "People may take it for the main menu when the app already has one at the side",
           "Names at the side are overlooked more easily than names on top",
           "On a phone every change of part goes through the list: two presses"
         ]
@@ -736,7 +736,7 @@
           "Another thing to look after: tabs pile up",
           "Competes with the tabs of the browser itself",
           "Closing, pinning, moving and overflow all have to be built",
-          "Nothing adds up over records: what a customer owes has to be found invoice by invoice"
+          "What belongs to one customer is spread over several records, so each record has to carry its own totals"
         ]
       },
       "seenIn": [
@@ -748,7 +748,7 @@
         "anatomy": [
           "Left: the list of records to open, with a line that says who it is for and first what matters (Overdue), or Not saved",
           "On top of the work area a bar, 44 px: pinned tabs first, then the others in the order they were opened",
-          "A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 132 px when many are open. The one in front has the colour of the page and a dark line on top",
+          "A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 176 px when many are open, so that a normal name can still be read. The one in front has the colour of the page and a dark line on top",
           "A dot in place of the close button when something in it is not saved. Pointing at it shows the close button again",
           "A pinned tab: a pin in place of the icon, as wide as its name, no close button",
           "After the last tab, always in view: 4 open with an arrow, which lists all open records by full name, and below them the recently closed",
@@ -766,11 +766,11 @@
           "After closing the one in front, the one used before it comes to the front, not the neighbour",
           "Closing never loses anything, so it never asks. Unsaved text stays with the record, and the list on the left says Not saved until it is saved. If text cannot be kept, then ask: Save, Do not save, Cancel",
           "Pinned tabs stand first, stay through Close the others, and cannot be mixed with the rest when dragging. A pinned one that was closed comes back pinned",
-          "Tabs get narrower down to 132 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view",
+          "Tabs get narrower down to 176 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view",
           "Right click on a tab: Pin, Move left, Move right, Close, Close the others, Close those to the right, Reopen",
           "A press with the middle button closes",
           "The last ten closed are kept, and the list shows five",
-          "On the next visit the same tabs are open in the same order, with a line that says so and offers to close them all.",
+          "A reload brings back the same tabs, order, pins and unsaved text. On the next visit too, with a line that says so and offers to close them all",
           "Only one message at a time: closing three in a row shows the last",
           "The record in front is in the address, so a link opens it. The other tabs belong to the person and are not in the link"
         ],
@@ -779,7 +779,7 @@
           "Not saved: dot on the tab, Not saved in the list, in the menu and beside Save",
           "Too many: the bar scrolls, 10 open shows them all",
           "Open again after a break: one line under the bar, with Close them all",
-          "None open: Nothing is open, what to press, and a button that reopens the last one"
+          "None open: Nothing is open, what to press, and a button that reopens the last one. On a phone also Choose a record, because the list is not in view"
         ],
         "keyboard": [
           "Tab: enters the bar at the tab in front, the next Tab goes to the list of all open",

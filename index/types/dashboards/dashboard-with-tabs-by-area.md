@@ -77,9 +77,8 @@ The period fills its own row, then the tabs. Marks shrink to the number, and sta
 
 ## Tested by agents, not by people
 
-- Feel: Tidy and short. The marks on the tabs do the work, because the first tab shows no trouble.
-- Reached 6 of 8 goals, 1.3 presses on average, ease 4.6 of 7
-- Easy: "Teachers 2 missing" led to the problem with the first press; The Studios tab puts all three locations beside each other
-- Hard: The income change takes a press; On a phone the marks are bare numbers: "Teachers 2"; No-shows can be traced to a location, not to a class
-- Still open: On a phone the tab marks lose their word, so 2 could be read as a total
-- Verdict: ship-with-caveats
+- Feel: Tidy and short. The orange marks do the work, because the first tab shows no trouble.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: "2 missing" on Teachers led to the problem with the first press; The Studios tab puts all three places in one table; A failed area takes nothing else down
+- Hard: The income question takes a press; No-shows can be traced to a studio, not to a class
+- Verdict: ship

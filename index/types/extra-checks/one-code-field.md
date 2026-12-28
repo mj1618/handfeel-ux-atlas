@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Label "6-digit code", then six places in two groups of three with a short dash. One real input lies over them
 5. One line under the field with room for two rows of text, for the hint or the error, so nothing below moves
 6. Full-width button "Sign in"
-7. A line, then quiet links: the wait for a new code or "Send a new code", and "Use another way"
+7. A line, then quiet links: the wait for a new code or "Send a new code", "Use another way" and "Cancel sign-in"
 
 ## Flow
 
@@ -32,7 +32,8 @@ Rebuild it with the product's own components. Not tested yet.
 4. If wrong, all six digits stay and are selected. Typing starts over. Pressing one place selects only that digit, and the next key replaces it.
 5. After a fix the person presses "Sign in" or Enter. A repaired code is not sent by itself, because a second digit may be wrong too.
 6. Nothing came: after 20 seconds the countdown turns into "Send a new code". The page says when it was sent, and that the one before still works.
-7. "Use another way" opens a menu: text, authenticator app, printed code. The same page changes its title, line and field.
+7. "Use another way" opens a menu: text, authenticator app, printed code. The same page changes its title, line and field. The last item, "I have none of these", says what a branch does today with photo ID and what a call does in 2 days.
+8. "Cancel sign-in" ends on "You are not signed in": nothing was opened, "Sign in again", and what to do if somebody else started this.
 
 ## Behaviour
 
@@ -53,10 +54,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Typing: filled places, the caret in the next one
 - Checking: the button is busy, a second press does nothing
 - Wrong: red borders, digits kept and selected, tries left
+- Repaired: all six are there but nothing is sent, so the hint changes to "Press Sign in when all six are right."
 - Ran out: says at what time, and that a new code was just sent
 - Resend: "Send a new code" in place of the countdown
 - Too many tries: field and button off, the time they come back, and a phone number for "this was not me"
 - No other phone at hand: printed code in one plain wide field
+- Nothing at hand: the branch and the call, with a way back to the code
+- Left: "You are not signed in"
 
 ## Keyboard
 

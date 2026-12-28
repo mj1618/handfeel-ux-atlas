@@ -95,9 +95,9 @@ Nothing to do: the phone shows its own wheel or list. The field is 44 px high an
 
 ## Tested by agents, not by people
 
-- Feel: An ordinary field that never surprises. Type two letters and it is done, but the closed field tells you nothing about the other options.
-- Reached 4 of 4 goals, 1 presses on average, ease 6 of 7
-- Easy: Changing the value took no press at all with the keys: focus, type exp, done; The line below followed at once: Arrives Wednesday 30 December; Saving an ended value was stopped with the reason, and the ended value left the list after the next save
+- Feel: An ordinary field that never surprises. Quick for somebody who knows the word, silent about everything else in the list.
+- Reached 5 of 5 goals, 0.8 presses on average, ease 6.2 of 7
+- Easy: With the focus on the field, three letters changed it and three more put it back; The line below followed at once: Arrives Wednesday 30 December; Saving an ended value was stopped with a reason in one line, and choosing another removed the message
 - Hard: Typing same for the switched-off Same-day courier jumped to Standard without a word; Price and reason have to fit into one line of text; A long customer name is cut in the closed field
 - Still open: The open list, with a mouse and on a phone, was not tested: the test browser cannot show it. Try it on real devices
 - Verdict: ship

@@ -33,27 +33,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. KPI overview dashboard (`figures-then-detail`)
 
-Four key figures on top, one chart under them, one table at the end. Best for: Owners and managers who look once a day and want to know if things are normal. Avoid when: People open it to get work done: they need the tasks, not the totals. In the test: Calm and complete. The figure, its chart and its table move together, so one press explains a number.
+Four key figures on top, one chart under them, one table at the end. Best for: Owners and managers who look once a day and want to know if things are normal. Avoid when: People open it to get work done: they need the tasks, not the totals. In the test: Calm. Figure, chart and table move together, so one press explains a number.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html)
 
 ### 2. Task-first dashboard (`what-needs-you`)
 
-A short list of things to do, each with its button. Figures come after. Best for: People who run the work: managers, coordinators, front desks, shop owners. Avoid when: Nobody can act from here, or the product cannot tell what needs attention. In the test: Like a short handover note: each line says why and has the button that settles it.
+A short list of things to do, each with its button. Figures come after. Best for: People who run the work: managers, coordinators, front desks, shop owners. Avoid when: Nobody can act from here, or the product cannot tell what needs attention. In the test: Like a good handover note: each line says why and carries the button that settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html)
 
 ### 3. Dashboard with tabs by area (`dashboard-with-tabs-by-area`)
 
-One tab per area, such as Money or Teachers, under one shared period. Best for: Products with three to six areas that different people or moments ask about. Avoid when: People want one look over everything each morning: a closed tab hides trouble. In the test: Tidy and short. The marks on the tabs do the work, because the first tab shows no trouble.
+One tab per area, such as Money or Teachers, under one shared period. Best for: Products with three to six areas that different people or moments ask about. Avoid when: People want one look over everything each morning: a closed tab hides trouble. In the test: Tidy and short. The orange marks do the work, because the first tab shows no trouble.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html)
 
 ### 4. Customisable widget dashboard (`arrange-it-yourself`)
 
-Add, move, resize and remove widgets until the dashboard suits you. Best for: Different roles in one product, and people who have it open all day. Avoid when: Everyone needs the same page: then design a good one instead. In the test: Everything at once, and customising is safe: drag, keys, menu, Undo and Cancel all did what they said.
+Add, move, resize and remove widgets until the dashboard suits you. Best for: Different roles in one product, and people who have it open all day. Avoid when: Everyone needs the same page: then design a good one instead. In the test: Everything at once, and customising is safe: drag, keys, menu, Undo and Cancel do what they say.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/arrange-it-yourself.html)
 
 ### 5. Cross-filter dashboard (`press-to-narrow`)
 
-Press a bar in one chart and all the other charts show only that. Best for: Finding out why: where a number comes from, and what the bad cases share. Avoid when: A quick look in the morning, or fewer than two or three ways to split the data. In the test: Pressing bars feels like asking follow-up questions, and the mark for all classes keeps the scale honest.
+Press a bar in one chart and all the other charts show only that. Best for: Finding out why: where a number comes from, and what the bad cases share. Avoid when: A quick look in the morning, or fewer than two or three ways to split the data. In the test: Each press answers the next question. With one scale, the longest bar is the worst place to look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html)
 
 ### 6. Table of all locations (`table-of-all-locations`)
@@ -63,12 +63,12 @@ One row per site or client with the same figures. A press opens its dashboard. B
 
 ### 7. Written daily summary (`the-day-in-sentences`)
 
-A few sentences say how the day went. Press a phrase to see the numbers. Best for: Busy owners who read it once, often on a phone, and do not like charts. Avoid when: People compare many figures, or need numbers during the day. In the test: Reads like a message from a colleague. Good for one day, silent about anything slower than that.
+A few sentences say how the day went. Press a phrase to see the numbers. Best for: Busy owners who read it once, often on a phone, and do not like charts. Avoid when: People compare many figures, or need numbers during the day. In the test: Reads like a message from a colleague. Good for one day, silent about anything slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html)
 
 ### 8. Wall display dashboard (`live-on-the-wall`)
 
-A few very large numbers that update by themselves, for a screen on the wall. Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen. Avoid when: One person at a desk who wants to look into things. In the test: Clear from a distance and calm. It shows now, and nothing about how things are going over time.
+A few very large numbers that update by themselves, for a screen on the wall. Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen. Avoid when: One person at a desk who wants to look into things. In the test: Clear from a distance and calm. It shows now, and nothing about how things are going.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html)
 
 ## Pitfalls
@@ -88,31 +88,32 @@ A few very large numbers that update by themselves, for a screen on the wall. Be
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A daily look: is everything normal, and if not, why?: **KPI overview dashboard**. Answered the income question with 0 presses and named the class behind the no-shows with 1. Nothing else did both.
-- Best for People who open the product to get work done: **Task-first dashboard**. The only one where tonight’s two open classes were dealt with on the page itself, in 2 presses. The others hand over to the timetable.
-- Best for Several locations or clients: **Table of all locations**. The slipping site was found with 0 presses, with the reason in words. The select on the KPI overview took 6.
-- Best for Finding out what causes a number: **Cross-filter dashboard**. 1 press narrowed no-shows from 5.5% to one location, and the time of day stood out at 14.1%. It has no earlier period, so pair it with an overview.
-- Best for Too much for one page, in clear areas: **Dashboard with tabs by area**. 3 of 4 goals reached in 1 or 2 presses, always with the first press right, thanks to the marks on the tabs.
-- Best for Different roles sharing one product: **Customisable widget dashboard**. The default page alone answered 3 of 4 goals with at most 1 press, and customising worked by mouse and by keyboard.
-- Best for An owner who reads it once a day on a phone: **Written daily summary**. Income against usual stands on the first phone screen, in words. It missed the weekly rise in no-shows, so it cannot be the only page.
-- Best for A shared screen in a room: **Wall display dashboard**. It showed the open class in red without a press, but reached none of the desk goals. Use it beside another dashboard, not instead of one.
+- Best for A daily look: is everything normal, and if not, why?: **KPI overview dashboard**. Income against last week took 0 presses, and 1 press named the class behind the no-shows. No other option did both.
+- Best for People who open the product to get work done: **Task-first dashboard**. The only one where the urgent class was settled on the page itself, with 1 press. Four others hand over to another page, three do not get there.
+- Best for Five or more locations or clients: **Table of all locations**. The weak studio was found with 0 presses and the reason in words. The select on the KPI overview took 6 presses.
+- Best for Finding out what causes a number: **Cross-filter dashboard**. Two presses went from 5.5% to 14.1% no-shows and to the four classes behind it. It has no earlier period, so pair it with an overview.
+- Best for Three to six areas that no longer fit one page: **Dashboard with tabs by area**. 4 of 5 goals in 1 or 2 presses, always with the first press right, because the tabs carry marks.
+- Best for Different roles sharing one product: **Customisable widget dashboard**. The default page alone reached 4 of 5 goals with at most 1 press, and customising worked by mouse, keyboard and phone list.
+- Best for An owner who reads it once a day on a phone: **Written daily summary**. Income and what has to be settled are both on the first phone screen, in words. It missed the weekly rise in no-shows, so it cannot be the only page.
+- Best for A shared screen in a room: **Wall display dashboard**. It showed the missing teacher in red without a press, and it says when it is out of date. It reached 1 of 5 desk goals: use it beside another dashboard.
 
 Goals:
-1. Are we earning more or less than we were, and by how much?
-2. Something will go wrong this evening. Spot it and get somebody onto it.
-3. We have several sites. Which one is slipping?
-4. Hard: more people than normal book and never turn up. Find out which sessions cause it.
+1. Are we earning more or less than normal, and by how much?
+2. Something is about to go wrong. What is it, and where do I settle it?
+3. Which of our places is doing worst?
+4. More people than normal stay away. Which sessions lie behind it?
+5. Hard: one source is silent. Which numbers can I still trust, and how do I get the rest back?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| KPI overview dashboard | 3/4 | 1.8 | 3/4 | 4.5 | 3/4 | 1.8 | 3/4 | 4.3 | 0 |
-| Task-first dashboard | 2/4 | 0.8 | 2/4 | 3.8 | 2/4 | 0.8 | 2/4 | 3.3 | 2 |
-| Dashboard with tabs by area | 3/4 | 1.3 | 3/4 | 4.8 | 3/4 | 1.3 | 3/4 | 4.5 | 2 |
-| Customisable widget dashboard | 3/4 | 0.5 | 3/4 | 4.8 | 3/4 | 0.5 | 3/4 | 4.3 | 2 |
-| Cross-filter dashboard | 2/4 | 0.8 | 2/4 | 3.3 | 2/4 | 0.8 | 2/4 | 3 | 2 |
-| Table of all locations | 3/4 | 0.8 | 3/4 | 5 | 3/4 | 0.8 | 3/4 | 4.8 | 2 |
-| Written daily summary | 2/4 | 0.8 | 2/4 | 3.3 | 2/4 | 0.8 | 2/4 | 3.5 | 2 |
-| Wall display dashboard | 0/4 | 0 | 0/4 | 1.5 | 0/4 | 0 | 0/4 | 1.5 | 0 |
+| KPI overview dashboard | 4/5 | 1.8 | 4/5 | 4.8 | 4/5 | 1.8 | 4/5 | 4.6 | 0 |
+| Task-first dashboard | 3/5 | 0.6 | 3/5 | 4.4 | 3/5 | 0.6 | 3/5 | 3.8 | 2 |
+| Dashboard with tabs by area | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.2 | 4/5 | 5.2 | 2 |
+| Customisable widget dashboard | 4/5 | 0.6 | 4/5 | 5 | 4/5 | 0.6 | 4/5 | 4.6 | 2 |
+| Cross-filter dashboard | 3/5 | 0.4 | 3/5 | 3.8 | 3/5 | 0.8 | 3/5 | 3.6 | 2 |
+| Table of all locations | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.4 | 2 |
+| Written daily summary | 3/5 | 0.8 | 3/5 | 4 | 3/5 | 0.8 | 3/5 | 4.4 | 2 |
+| Wall display dashboard | 1/5 | 0.2 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2.4 | 0 |
 
 ## Often used with it
 

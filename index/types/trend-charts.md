@@ -79,6 +79,6 @@ A slim chart of all the data below; drag its handles, or drag on the chart, to z
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=trend-charts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.json

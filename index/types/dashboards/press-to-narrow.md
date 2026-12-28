@@ -84,9 +84,9 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 
 ## Tested by agents, not by people
 
-- Feel: Pressing bars feels like asking follow-up questions, and the mark for all classes keeps the scale honest.
-- Reached 4 of 8 goals, 0.8 presses on average, ease 3.1 of 7
-- Easy: One press on Wharf Street showed that before 8 am is the problem: 14.1% against 5.5% overall; Chips and Escape make it easy to go back
-- Hard: No earlier period, so it cannot say whether anything got better or worse; On a phone the list of classes stands about 1,700 px down
+- Feel: Each press answers the next question. With one scale, the longest bar is the worst place to look.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 3.7 of 7
+- Easy: The worst share stands out before any press: before 8 am, 9.0%; Two presses went from 5.5% to 14.1%, and the table named the classes; Chips, Clear all and Escape make it easy to go back
+- Hard: No earlier period, so it cannot say if anything got better or worse; On a phone the list of classes is about two screens down; All charts use one source, so when it fails the whole page is empty
 - Still open: No comparison with an earlier period
 - Verdict: ship-with-caveats

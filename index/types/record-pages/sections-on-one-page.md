@@ -4,12 +4,12 @@
 Everything on one long page, with a list of sections beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reading, checking or printing a whole record, and finding a word anywhere in it.
 - Avoid when: A part can hold hundreds of rows, or people only ever need one part.
 - Gains: Nothing is hidden behind a tab, so nothing is missed; The search and print of the browser just work; A part can be edited as a whole, with one Save; It grows: a tenth part does not change the layout
-- Costs: Long, and the last parts are far away; The page loads everything at once; The next step scrolls out of sight
+- Costs: Long, and the last parts are far away; The page loads everything at once; The next step scrolls out of sight; Changing one fact opens the form of its section, about twice the presses of editing in place
 - Seen in: SAP UI5
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html (add `?state=scrolled`, `?state=folded`, `?state=editing`, `?state=archived`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Header: breadcrumb, name, state mark, customer, date, Print and the menu
-2. Left, 208 px, stays in view: the list of nine parts. After a name comes its count, "none", or what it needs: "1 to order". Then Fold all. Under it, once the title has scrolled away, the number and name of the record
+2. Left, 208 px, stays in view: the list of nine parts. After a name comes its count, "none", or what it needs: "1 to order". Then Collapse all. Under it, once the title has scrolled away, the number and name of the record
 3. Right, at most 800 px wide: the next step, then the parts with a rule between them
 4. Head of a part: an arrow, its name, when folded one line with the main fact, and one button at the right: Edit, Order the module, Lend a laptop
 
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read from the top, or press a part in the list. The page scrolls to it, opens it if it was folded, and marks it in the list.
 2. Press the name of a part to fold it. Its main fact stays: "Price $486.00, not agreed yet".
-3. Press Edit. That part turns into a short form in the same place, with Save and Cancel.
+3. Press Edit. That part turns into a short form in the same place, with Save and Cancel. The first one holds the fault, the date and who has the job.
 4. Print. All parts are printed open, without the list and the buttons.
 
 ## Behaviour
@@ -36,8 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A part that was pressed stays marked until the next scroll, even if the page is too short to bring it to the top
 - Text in a folded part is still found by the search of the browser, which opens that part, where the browser supports it
 - One part can be edited at a time. Nothing is saved until Save, and the note with Undo names the part
-- Fold all turns into Open all
+- Collapse all turns into Expand all
 - Move a part that passes about fifty rows to a page of its own and keep its newest five here
+- A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list becomes one line that stays under the top bar: "In this job: Parts, 5 of 9". Pressing it opens all parts from the bottom edge, with Fold all as the last row. Text loses its indent, and Edit stays at the right of each heading.
+The list becomes one line that stays under the top bar: "Section: Parts, 5 of 9". Pressing it opens all parts from the bottom edge, with Collapse all as the last row. Text loses its indent, and Edit stays at the right of each heading.
 
 ## Accessibility
 
@@ -84,3 +85,12 @@ The list becomes one line that stays under the top bar: "In this job: Parts, 5 o
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a complete file. Good to check from top to bottom, slower to change one thing.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5.8 of 7
+- Easy: Everything is on the page, and the list jumps to any section; Collapsed sections still show their main fact
+- Hard: Handing over means editing a whole section, four presses; Writing a note starts with a jump to the last section
+- Still open: Changing one detail takes about twice the presses of the options that edit in place
+- Verdict: ship-with-caveats

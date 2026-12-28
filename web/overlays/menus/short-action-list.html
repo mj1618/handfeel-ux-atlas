@@ -16,6 +16,8 @@
   /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
   .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
   @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
   body { background: var(--surface); }
   main { display: grid; grid-template-columns: repeat(3, 264px); justify-content: center; gap: 40px 56px; padding: 40px 24px; }
   .spec { min-width: 0; min-height: 260px; }
@@ -55,6 +57,10 @@
   /* All six stand open to be compared. From the first press on, each one behaves as a real menu does. */
   const menu = (s) => $('.ui-menu', s), rows = (s) => $$('.ui-menu__item', s);
   let live = null; // the one that was opened by a press
+  /* From the first press on, each form keeps its height, so closing a menu moves nothing on the page. */
+  const hold = () => { if (hold.on) return; hold.on = true; $$('.spec').map((s) => [s, s.offsetHeight]).forEach(([s, h]) => { s.style.minHeight = `${h}px`; }); };
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, hold, true);
+  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; $$('.spec').forEach((s) => { s.style.minHeight = ''; }); } });
   function open(s, last) { if (live && live !== s) close(live); live = s; $('.said', s).hidden = true; menu(s).hidden = false; menu(s).classList.add('is-live'); menu(s).scrollTop = 0; $('.start', s).setAttribute('aria-expanded', true); (last ? rows(s).at(-1) : rows(s)[0]).focus({ focusVisible: false, preventScroll: true }); menu(s).scrollIntoView({ block: 'nearest' }); }
   function close(s, back) { menu(s).hidden = true; $('.start', s).setAttribute('aria-expanded', false); if (live === s) live = null; if (back) $('.start', s).focus({ focusVisible: false }); }
   document.addEventListener('click', (e) => {

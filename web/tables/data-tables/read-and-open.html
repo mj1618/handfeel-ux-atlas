@@ -36,7 +36,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
 
 /* The whole row leads to the product; the name is the one real link */
 .list tbody tr { cursor: pointer; }
-.list tbody tr > td:first-child { max-width: 0; width: 44%; }
+@media (min-width: 641px) { .list { table-layout: fixed; } .list th:nth-child(2) { width: 136px; } .list th:nth-child(3) { width: 23%; } .list th:nth-child(4) { width: 96px; } .list th:nth-child(5) { width: 108px; } } /* fixed, so the columns stand still from page to page */
 .list .to { padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; font-weight: var(--fw-medium); border-radius: 2px; }
 .list .to b { font-weight: var(--fw-strong); }
 .list tbody tr:hover .to { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
@@ -73,7 +73,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
   <div class="ui-toolbar" id="tools">
     <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
     <span class="ui-select"><select id="state" aria-label="Status"><option value="">Any status</option></select></span>
-    <div class="ui-toolbar__end"><span class="ui-select"><select id="order" aria-label="Order"><option value="new">Newest first</option><option value="name">Name, A to Z</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option></select></span></div>
+    <div class="ui-toolbar__end"><span class="ui-select"><select id="order" aria-label="Order"><option value="new">Newest first</option><option value="name">Name, A to Z</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="most">Highest stock first</option></select></span></div>
   </div>
   <section class="frame" aria-label="Products">
     <div class="ui-tablewrap"><table class="ui-table ui-table--reflow list" id="table">
@@ -168,7 +168,7 @@ let shown = [], cameFrom = null, scrollWas = 0;
 $('state').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, s]) => `<option value="${k}">${s.text}</option>`).join(''));
 $('q').value = view.q;
 
-const ORDER = { new: (a, b) => b.n - a.n, name: (a, b) => a.name.localeCompare(b.name), sold: (a, b) => (b.sold ?? -1) - (a.sold ?? -1), stock: (a, b) => a.stock - b.stock || b.n - a.n };
+const ORDER = { new: (a, b) => b.n - a.n, name: (a, b) => a.name.localeCompare(b.name), sold: (a, b) => (b.sold ?? -1) - (a.sold ?? -1), stock: (a, b) => a.stock - b.stock || b.n - a.n, most: (a, b) => b.stock - a.stock || b.n - a.n };
 
 function row(l) {
   const q = view.q;

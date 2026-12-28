@@ -4,11 +4,11 @@
 A bar with Previous, Next and "7 of 23" walks through the list you came from.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Looking at many records in a row and deciding the same thing on each.
 - Avoid when: Records are mostly opened from a link or a search, one at a time.
-- Gains: No going back to the list between two records; You know how much is left; One press per decision, with Undo in place; Goes on top of any other record layout
+- Gains: No going back to the list between two records; You know how much is left; One press per decision, and one press to take it back; Goes on top of any other record layout
 - Costs: It has to remember a list that changes under you; Useless without a list, so the page needs a form without it; Tempts people to decide without reading
 - Seen in: Gmail, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/through-the-list.html (add `?state=first`, `?state=last`, `?state=answered`, `?state=left-the-list`, `?state=changed-list`, `?state=from-a-link`, `?state=the-list`)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. A bar that stays at the top: back to the list by its name, "7 of 23", a place for news about the list, the name of the next one, then Previous and Next at the far right
 2. Title, number, customer and date of the record
 3. The question of this list with its answers as equal buttons: "Did Tomas say yes to $486.00?" Yes, No, Not yet
-4. What is needed to decide: what the customer wrote last, the price in parts, the fault and the phone number
+4. What is needed to decide: what the customer wrote last, the price in parts, the fault, earlier repairs, who has it and the phone number
 5. A note for the team
 
 ## Flow
@@ -88,3 +88,11 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 - [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+
+## Tested by agents, not by people
+
+- Feel: Fast and steady for the same question many times. Nothing moves until Next is pressed.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.8 of 7
+- Easy: One press to answer, one press to take it back; A half written note is still there after going to other records and back
+- Hard: Shows only what this question needs, not the whole record; On a phone price, fault and person are below the note box
+- Verdict: ship

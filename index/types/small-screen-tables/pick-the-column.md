@@ -4,7 +4,7 @@
 Shows names and one figure. A menu switches which figure.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Ranking questions over many figures: who is highest, what is the average, where is the exception
 - Avoid when: People read across a row, or most columns hold words
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title, search and Filter
 2. Column picker over the full width: arrow back, “Column: Total”, arrow on
-3. Two figures about that column: its sum with the number of invoices, and the average
+3. Two figures about that column: its sum with the number of invoices, and the average per invoice
 4. A line with the count, and the order at the right
 5. Row, first line: customer and the figure
 6. Row, second line: date, and a bar. All bars start at the same line and the longest fills the width
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. It opens on the figure asked for most, highest first
-2. The person presses the picker and gets a sheet with the five figures, each with its sum, the current one ticked
+2. The person presses the picker and gets a sheet with the five figures, each with its sum for the invoices shown, the current one ticked
 3. The choice changes the figure, the bars, the two sums and the order together, and the list goes back to the top
 4. The arrows step through the figures without the sheet and go round at the end
 5. A press on a row opens a bottom sheet with the whole record
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Sum and average follow search and filters
 - Only figures are offered. Words are in the record and in the filter
 - Search looks at every column and the contact, also the ones that are not on screen. It filters while the person types; the count reads “1 of 60” with a Clear button beside it
+- When the match is in something the row does not show, a third line says where: “Contact: Emma Rowe”
 - Filter opens a bottom sheet: tick boxes for status and city, each with its count. The list behind follows at once, and the button in the sheet only closes it: “Show 14 invoices”, or “Nothing matches”. The Filter button then carries the number of filters that are on
 - Remember the last column and order on the device. The demo starts afresh each time
 
@@ -49,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Loading: eight grey rows in the shape of two lines, search and filter stay usable
 - Failed: “The invoices did not load. The connection dropped. Nothing is lost.” and Try again. Never the empty state
 - No invoices at all: a picture and “Invoices you create on any device appear here.”
-- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60
+- No match: “No invoice matches “mountain bikes””, which fields were searched, and Show all 60. A very long search is cut after 40 characters. When only filters are on it says “No invoice matches these filters” and to take one away
 - Nothing set in the invoices shown: “Not set” in place of sum and average
 - Long names wrap to two lines; the figure stays on the first
 
@@ -86,3 +87,11 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
+
+## Tested by agents, not by people
+
+- Feel: One question, one answer: pick a figure and the highest is on top. Everything else needs another press.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
+- Easy: Which is highest, and by how much; Sum and average follow the search and the filters
+- Hard: Two figures of one invoice are only together in the record; Rows change place with the column; By date keeps them still
+- Verdict: ship

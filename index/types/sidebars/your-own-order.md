@@ -6,8 +6,8 @@ Pin, reorder and hide items. Hidden ones move under More.
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
-- Best for: Large products that many roles share, where each uses a different eight of thirty places.
-- Avoid when: Everybody needs the same six places, or people help each other by phone: "third from the top" stops working.
+- Best for: Large products that many roles share, where each uses a different eight of thirty pages.
+- Avoid when: Everybody needs the same six pages, or people help each other by phone: "third from the top" stops working.
 - Gains: The menu gets shorter for each person without taking anything away; Single things can be on top: one category, one customer; You no longer have to agree on one order for all roles
 - Costs: Most people never change it, so the standard menu must be good anyway; No two screens look the same when you help somebody or write instructions; Drag, arrows, hiding, undo and reset are real work to build
 - Seen in: Slack, Jira, Linear, Notion
@@ -17,39 +17,40 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Top, fixed: the shop name, a link to Home.
-2. On top, under the heading Pinned: the places and single things you use most. Pinning moves a row up; it is never in the menu twice.
+2. On top, under the heading Pinned: the pages and single things you use most. Pinning moves a row up; it is never in the menu twice.
 3. Below, the standard groups without what is pinned or hidden.
-4. Last row: More, with the number of jobs that wait in hidden places. It opens a menu of the hidden places and Customize menu.
+4. Last row: More, with the number of jobs that wait in hidden pages. It opens a menu of the hidden pages and Customize menu.
 5. A row, on hover or focus, has a button with three dots at the right, in the place of the number.
 6. At the bottom: Customize menu, Settings.
 7. Edit mode: the menu widens to 336 px, every row has a handle, its name, up, down, a pin and an eye. Below: Save, Cancel, and Reset at the right.
 
 ## Flow
 
-1. One change: open the dots on a row, or right-click it, and choose Pin to top, Move up, Move down or Hide. It happens at once, and a message with Undo says where the place went.
+1. One change: open the dots on a row, or right-click it, and choose Pin to top, Move up, Move down or Hide. It happens at once, and a message with Undo says where the page went.
 2. Many changes: press Customize menu. With a mouse, drag a row anywhere on it; by touch, drag it by its handle. Or use its arrows. Press the pin to move it to Pinned and back, press the eye to hide and show it.
 3. Press Save: "Menu saved. Only you see these changes.", with Undo. Cancel or Escape puts everything back.
 4. Press Reset to see the default menu, then Save to take it or Cancel to keep yours.
-5. Open a hidden place from More, from a link or by search: while you are there its row stands above More, marked as the current one.
+5. Open a hidden page from More, from a link or by search: while you are there its row stands above More, marked as the current one.
 
 ## Behaviour
 
 - The menu belongs to the person, not to the device, and nobody else sees it.
-- A place moves inside its own group, or into Pinned. It cannot move to another group, so that the headings stay true.
+- A page moves inside its own group, or into Pinned. It cannot move to another group, so that the headings stay true.
 - Home cannot be hidden. Its eye is off and is named "Home is always shown".
-- Hiding a pinned place takes it out of Pinned. Pinning a hidden place shows it again.
+- Hiding a pinned page takes it out of Pinned. Pinning a hidden page shows it again.
 - Hidden rows stay in place in edit mode, crossed out, so they can come back to the same spot.
-- A place the product adds later appears for everybody at the end of its group, with the word New until it was opened once.
+- A page the product adds later appears for everybody at the end of its group, with the word New until it was opened once.
 - While dragging, the others make room as soon as the pointer is past their middle; near the top or bottom the list scrolls; Escape puts the row back.
 - Groups that end up empty lose their heading.
+- A page that is not in the menu marks the row it belongs to: Shipping marks Settings.
 
 ## States
 
 - Normal: Pinned, groups, More.
-- Nothing pinned: no heading for it. In edit mode a dashed line says "Drag a place here, or press its pin."
+- Nothing pinned: no heading for it. In edit mode a dashed line says "Drag a page here, or press its pin."
 - Editing: handles and buttons; arrows show on the row you are on, on a phone always.
-- Hidden places open: the menu under More.
-- New place: the word New at the right.
+- Hidden pages open: the menu under More.
+- New page: the word New at the right.
 
 ## Keyboard
 
