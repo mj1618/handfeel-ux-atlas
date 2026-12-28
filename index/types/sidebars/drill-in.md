@@ -4,19 +4,19 @@
 Opening a section replaces the whole menu with its pages, with a Back link on top.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Settings, and single things with their own set of pages: one category, one shop, one project.
 - Avoid when: People jump between sections all the time: each jump is back, across, and in again.
 - Gains: Each menu is short and only about one thing; Settings can grow to thirty pages without anybody else noticing; The same on a phone as on a wide screen
-- Costs: The other sections are out of sight while you are inside; People can lose the way back, unless it is named; Comparing two sections means going in and out
+- Costs: The other sections are out of sight while you are inside; The way to the main menu carries the name of a page ("Back to Orders"), so somebody who wants a third place has to guess that it leads there; Comparing two sections means going in and out
 - Seen in: ICDS side navigation (drill-down item)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html (add `?state=inside`, `?state=deeper`, `?state=search`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg)
 
 ## Anatomy
 
-1. Shop name, then a search box that covers every level.
+1. Shop name, a link to Home, then a search box that covers every level.
 2. Main menu: grouped places. A section with its own menu has a small arrow at the right: Products, Reports, Settings.
 3. Inside a section: "‹ Back to Orders", the name of the section as a heading, then its pages in groups. No icons, no trace of the main menu.
 4. Two sections deep at most: Products, then Kitchen with its own five pages.
@@ -34,9 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The menu always belongs to the page on screen. There is no way to look at one menu and another page, so a link, a reload and the Back button of the browser all show the right menu.
 - Back returns to the page you left when you went in, and is named after it. Somebody who arrived by a link gets "Back to Home".
 - A section row shows the sum of what waits inside.
-- Search: names that start with the words first, then names that contain them, then sections that match. Twelve at most. Every word must match.
+- Search: names that start with the words first, then names that contain them, then sections and everyday words that match, so "money back" finds Refunds and "currency" finds Store details. Twelve at most. Every word must match.
 - Escape empties the search box and shows the menu again.
 - The search box and the shop name stay while the menu slides.
+- The second press of a double-click is ignored. Without that it lands on a row of the new menu.
 
 ## States
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The best of the options for a phone: the same thing in a drawer. Going in and back keeps the drawer open; choosing a page closes it. As a full application, use the lists as screens of their own.
+The same thing in a drawer with rows of 44 px. Going into a section and back keeps the drawer open, and the first page of the section already loads behind it. So reaching that first page takes one more press, to close the drawer. As a full application, use the lists as screens of their own.
 
 ## Accessibility
 
@@ -83,3 +84,11 @@ The best of the options for a phone: the same thing in a drawer. Going in and ba
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+
+## Tested by agents, not by people
+
+- Feel: Calm inside one section. Going across to another part means stepping out first, through a link that is named after a page.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.8 of 7
+- Easy: Settings opens nine pages without making the main menu longer; Search finds a page by an everyday word: "money back" gives Refunds
+- Hard: From Stock, the way to Refunds is "Back to Invoices", which does not say that the main menu is there; On a phone the drawer covers the first page of a section, so it takes a press to close it
+- Verdict: ship

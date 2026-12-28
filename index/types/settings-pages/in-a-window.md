@@ -4,7 +4,7 @@
 Settings open in a dialog, and the page behind shows each change at once.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day.
 - Avoid when: Company settings, long forms, or anything that needs checking before it counts.
@@ -82,3 +82,12 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Floating window (non-modal)](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+
+## Tested by agents, not by people
+
+- Feel: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
+- Reached 9 of 9 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: One press changes it and you see the result; Closing puts you back where you were, with nothing to confirm; Reset to defaults appears only when something differs
+- Hard: On a phone you see the effect only after closing; No Undo for a single change, only choosing again or Reset for the topic; No search, and little room for more topics
+- Still open: Goal 4 has no result at 390 px: nothing in the phone version can be given a wrong value; The demo has no state for a change that could not be saved
+- Verdict: ship

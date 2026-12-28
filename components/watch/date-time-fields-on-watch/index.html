@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date and time on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtw { width: 100%; height: 100%; min-height: 248px; padding: 12px; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .dtw section { height: 100%; display: flex; flex-direction: column; gap: 4px; }
+  .dtw section[hidden] { display: none; }
+  .dtw h1 { margin: 0; padding: 0 8px; font-size: 14px; line-height: 17px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dtw p { margin: 0; padding: 0 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dtw button { border: 0; padding: 0; min-height: 40px; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .dtw button:active { filter: brightness(.92); }
+  .dtw :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+  .dtw-list { display: grid; gap: 5px; margin-top: auto; }
+  .dtw-list button { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+  .dtw-list small { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+  .dtw-top { display: grid; grid-template-columns: 38px 1fr; align-items: center; }
+  .dtw .dtw-top button { background: none; min-height: 38px; }
+  .dtw svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .dtw-cell { position: relative; display: grid; place-items: center; border-radius: 12px; background: var(--surface); cursor: ns-resize; touch-action: none; overflow: hidden; }
+  .dtw-cell.is-on { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+  .dtw-day { height: 40px; grid-auto-flow: column; justify-content: center; gap: 7px; font-size: 16px; font-weight: 650; }
+  .dtw-day small { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+  .dtw-time { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 4px; }
+  .dtw-time .dtw-cell { height: 68px; }
+  .dtw-cell b { font-size: 34px; line-height: 36px; font-weight: 650; }
+  .dtw-cell i { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; line-height: 13px; font-style: normal; color: var(--text-muted); }
+  .dtw-cell i:first-child { top: 3px; } .dtw-cell i:last-child { bottom: 3px; }
+  .dtw .dtw-half { height: 68px; font-size: 16px; }
+  .dtw-line { text-align: center; } .dtw-line.is-bad { color: var(--bad); }
+  .dtw .dtw-go { margin-top: auto; background: var(--accent); color: var(--on-accent); font-size: 15px; min-height: 42px; }
+  .dtw .dtw-go[aria-disabled=true] { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
+  .dtw-done { align-items: center; justify-content: center; text-align: center; }
+  .dtw-done svg { color: var(--good); }
+  .dtw-done strong { font-size: 26px; line-height: 30px; }
+  .dtw-done span { font-size: 15px; font-weight: 600; }
+  .dtw .dtw-done button { width: 100%; margin-top: 10px; }
+</style>
+
+<main class="dtw">
+  <section id="dtw-list" aria-label="Quick times">
+    <h1>Remind me</h1><p>Call Anna Keller</p>
+    <div class="dtw-list" id="dtw-quick"></div>
+  </section>
+
+  <section id="dtw-pick" hidden aria-label="Choose a day and time">
+    <div class="dtw-top">
+      <button type="button" id="dtw-back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button>
+      <h1>Remind me</h1>
+    </div>
+    <div class="dtw-cell dtw-day" data-part="day" role="spinbutton" tabindex="0" aria-label="Day"></div>
+    <div class="dtw-time">
+      <div class="dtw-cell" data-part="hour" role="spinbutton" tabindex="0" aria-label="Hour"></div>
+      <div class="dtw-cell" data-part="min" role="spinbutton" tabindex="0" aria-label="Minute"></div>
+      <button type="button" class="dtw-half" id="dtw-half"></button>
+    </div>
+    <p class="dtw-line" id="dtw-line"></p>
+    <button type="button" class="dtw-go" id="dtw-go">Set</button>
+  </section>
+
+  <section id="dtw-done" class="dtw-done" hidden aria-label="Reminder set">
+    <svg width="36" height="36" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.4" stroke-width="1.4"/><path d="m5.6 9.4 2.3 2.3 4.6-5" stroke-width="1.8"/></svg>
+    <strong id="dtw-dt"></strong><span id="dtw-dd"></span>
+    <button type="button" id="dtw-undo">Undo</button>
+  </section>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  /* Crown, knob or mouse wheel: one step per 40 px, one per click of a mouse wheel. Up is positive. */
+  function onTurn(fn) {
+    let sum = 0, at = 0;
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const px = -e.deltaY, now = performance.now();
+      if (now - at > 400 || px * sum < 0) sum = 0;
+      at = now;
+      sum += Math.abs(px) >= 100 ? px / 100 : px / 40;
+      const n = Math.trunc(sum + Math.sign(sum) * 1e-6);
+      if (n) { sum -= n; fn(n); }
+    }, { passive: false });
+  }
+  const $ = (id) => document.getElementById('dtw-' + id);
+  const LAST_DAY = 365, STEP = 5;
+  const v = { day: 1, hour: 9, min: 0 };          // three independent parts: turning one never moves another
+  let part = 'hour', screen = 'list';
+  const cells = Object.fromEntries([...document.querySelectorAll('.dtw-cell')].map((c) => [c.dataset.part, c]));
+  const when = () => { const d = addDays(midnight(NOW), v.day); d.setHours(v.hour, v.min); return d; };
+
+  const quick = [
+    ['In 1 hour', new Date(+NOW + 36e5)],
+    ['Tonight', new Date(2027, 4, 11, 18)],
+    ['Tomorrow', new Date(2027, 4, 12, 9)],
+  ];
+  $('quick').innerHTML = quick.map(([name, d], i) => `<button type="button" data-i="${i}">${name}<small>${clock(d)}</small></button>`).join('') + '<button type="button" data-i="more">Other time<svg width="14" height="14" viewBox="0 0 18 18" style="margin:0"><path d="m7 3 6 6-6 6"/></svg></button>';
+
+  function show(name, focus) {
+    screen = name;
+    for (const s of ['list', 'pick', 'done']) $(s).hidden = s !== name;
+    if (focus && !hf.preview) (focus === true ? $(name).querySelector('button') : focus).focus();
+  }
+  function choose(n) { part = n; for (const k in cells) cells[k].classList.toggle('is-on', k === n); }
+  function draw() {
+    const d = when(), past = d <= NOW;
+    cells.day.innerHTML = nearDay(d) ? `${nearDay(d)}<small>${shortDay(d)}</small>` : shortDay(d);
+    const h = (x) => (x + 24) % 12 || 12;
+    cells.hour.innerHTML = `<i>${h(v.hour - 1)}</i><b>${h(v.hour)}</b><i>${h(v.hour + 1)}</i>`;
+    cells.min.innerHTML = `<i>${two((v.min + 60 - STEP) % 60)}</i><b>${two(v.min)}</b><i>${two((v.min + STEP) % 60)}</i>`;
+    $('half').textContent = v.hour < 12 ? 'am' : 'pm';
+    $('half').setAttribute('aria-label', v.hour < 12 ? 'am. Change to pm' : 'pm. Change to am');
+    const spin = (el, now, text, min, max) => { el.setAttribute('aria-valuenow', now); el.setAttribute('aria-valuetext', text); el.setAttribute('aria-valuemin', min); el.setAttribute('aria-valuemax', max); };
+    spin(cells.day, v.day, (nearDay(d) ? nearDay(d) + ', ' : '') + longDay(d), 0, LAST_DAY);
+    spin(cells.hour, v.hour, h(v.hour) + (v.hour < 12 ? ' am' : ' pm'), 0, 23);
+    spin(cells.min, v.min, two(v.min), 0, 55);
+    const t = away(d, true);
+    $('line').textContent = past ? 'That time has passed' : t[0].toUpperCase() + t.slice(1);
+    $('line').classList.toggle('is-bad', past);
+    $('go').setAttribute('aria-disabled', past);
+  }
+  function turn(n) {
+    if (part === 'day') v.day = Math.min(LAST_DAY, Math.max(0, v.day + n));
+    else if (part === 'hour') v.hour = ((v.hour + n) % 24 + 24) % 24;
+    else v.min = ((v.min + n * STEP) % 60 + 60) % 60;
+    draw();
+    if (document.activeElement !== cells[part]) hf.announce(cells[part].getAttribute('aria-valuetext'));
+  }
+  function done(d) {
+    $('dt').textContent = clock(d); $('dd').textContent = nearDay(d) || shortDay(d);
+    show('done', true);
+    hf.announce(`Reminder set. ${nearDay(d) || longDay(d)}, ${clock(d)}.`);
+  }
+  let from = 'list';
+  $('quick').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.i === 'more') { choose('hour'); draw(); return show('pick', cells.hour); }
+    from = 'list'; done(quick[b.dataset.i][1]);
+  });
+  $('back').onclick = () => show('list', true);
+  $('half').onclick = () => { v.hour = (v.hour + 12) % 24; draw(); };
+  $('go').onclick = () => { if (when() <= NOW) return hf.announce('That time has passed'); from = 'pick'; done(when()); };
+  $('undo').onclick = () => { show(from, from === 'pick' ? cells[part] : true); hf.announce('Reminder removed'); };
+
+  for (const k in cells) {
+    const c = cells[k]; let grab = null;
+    c.addEventListener('focus', () => choose(k));
+    c.addEventListener('pointerdown', (e) => { if (e.button) return; choose(k); c.setPointerCapture(e.pointerId); grab = { y: e.clientY, n: 0 }; });
+    c.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.trunc((grab.y - e.clientY) / 16); if (n !== grab.n) { turn(n - grab.n); grab.n = n; } });
+    for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { grab = null; });
+  }
+  const order = ['day', 'hour', 'min'];
+  const move = (n) => { // crown or arrows on the two list screens walk through the buttons
+    const all = [...$(screen).querySelectorAll('button')], i = all.indexOf(document.activeElement);
+    all[Math.min(all.length - 1, Math.max(0, i + n))].focus();
+  };
+  onTurn((n) => screen === 'pick' ? turn(n) : move(-n));
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const up = { ArrowUp: 1, ArrowDown: -1 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], on = document.activeElement?.dataset?.part;
+    if (e.key === 'Escape' && screen === 'pick') { e.preventDefault(); show('list', true); }
+    else if (up) { e.preventDefault(); screen === 'pick' ? turn(up) : move(-up); }
+    else if (screen === 'pick' && side) { e.preventDefault(); cells[order[Math.min(2, Math.max(0, order.indexOf(part) + side))]].focus(); }
+    else if (screen === 'pick' && e.key === 'Enter' && (on || document.activeElement === document.body)) { e.preventDefault(); const i = order.indexOf(part); (i < 2 ? cells[order[i + 1]] : $('go')).focus(); }
+  });
+
+  choose('hour'); draw();
+  if (hf.preview) {
+    v.hour = 9; v.min = 30; draw(); show('pick');
+    if (!hf.reducedMotion) { // a slow hand on the crown
+      const script = [['hour', 1], ['hour', 1], ['hour', -1], ['hour', -1], ['min', 1], ['min', 1], ['min', -1], ['min', -1]]; let i = 0, t;
+      const play = () => { t = setInterval(() => { const [p, n] = script[i++ % script.length]; choose(p); if (p === 'day') return; v[p === 'hour' ? 'hour' : 'min'] += n * (p === 'hour' ? 1 : STEP); draw(); }, 1300); };
+      hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -4,7 +4,7 @@
 The badge is a menu button: press it and pick the next status.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who own the status and change it many times a day
 - Avoid when: The status follows from other facts, such as paid, or most viewers may not change it
@@ -84,3 +84,11 @@ The badge sits at the right of the row, 44 px high. The menu comes up from the b
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
 - [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+
+## Tested by agents, not by people
+
+- Feel: Fast. The next status is the first entry, and a blocked one says what is missing.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.4 of 7
+- Easy: Two presses to change a status; Undo, saving and not saved all stay in the row
+- Hard: Nothing on the badge says why an order is on hold; With a colour on most rows, the late one stands out less
+- Verdict: ship

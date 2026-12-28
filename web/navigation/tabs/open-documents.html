@@ -95,7 +95,7 @@
   const invoices = [['INV-2046', '22 December', '', 'Due 21 January', 1284.5], ['INV-2019', '20 November', 'ui-status--bad', 'Overdue since 20 December', 640], ['INV-1987', '4 November', DONE, 'Paid', 2115.75]];
   const files = [['Trade account form.pdf', '4 March 2024', '212 KB'], ['Price agreement 2026.pdf', '12 January', '96 KB'], ['Delivery instructions for the rear entrance.docx', '3 June', '41 KB']];
   let visits = [['22 December', 'Order #1048 placed'], ['1 December', 'Anna Reid asked for a new price list'], ['20 November', 'Invoice INV-2019 sent'], ['4 November', 'Order #1007 placed']];
-  const missing = () => !email;
+  const missing = () => !email, half = () => missing() && !!$('[data-email][aria-invalid]')?.value.trim(); // half: typed, left, and not a whole address
   const facts = (rows) => `<dl class="ui-dl ui-dl--rows facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const sum = (text, button = '') => `<div class="sum"><p>${text}</p>${button}</div>`;
   const table = (cols, rows, attr = '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c, i) => `<th${i === cols.length - 1 ? ' class="is-num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody ${attr}>${rows}</tbody></table></div>`;
@@ -104,7 +104,7 @@
 
   /* What each part says in one line, and what it holds */
   const LINE = {
-    details: () => `Greenway Landscaping. ${missing() ? 'No billing email.' : email}`,
+    details: () => `Greenway Landscaping. ${half() ? 'Billing email is not complete.' : missing() ? 'No billing email.' : email}`,
     orders: () => '4 orders this quarter, $4,538.45 in all.',
     invoices: () => '$1,924.50 to be paid, $640.00 of it overdue.',
     files: () => '3 files. The last was added on 3 June.',
@@ -123,8 +123,8 @@
     subscriptions: () => facts([['Plan', 'Monthly supplies box'], ['Price', '$120.00 each month'], ['Next payment', '14 January']]),
     settings: () => facts([['Language', 'English'], ['Currency', 'Australian dollar'], ['Statements', 'Sent on the first of the month']]),
     company: () => facts([['Company', 'Greenway Landscaping'], ['Company number', '<span class="ui-num">41 555 010 142</span>'], ['Industry', 'Gardens and landscaping'], ['Website', 'greenway.example']]),
-    billing: () => facts([['Invoices go to', 'Priya Nair, accounts'], ['Billing email', mail()], ['Send invoices', 'When the order ships']]),
-    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Owed now', '$1,924.50, of which $640.00 is overdue']]),
+    billing: () => facts([['Invoices go to', 'Priya Nair, accounts'], ['Billing email', mail()], ['Send invoices', 'When the order ships'], ['Owed now', '$1,924.50, of which $640.00 is overdue']]),
+    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Discount for paying early', 'None']]),
     tax: () => facts([['Tax', '10% on all products'], ['Tax number', '<span class="ui-num">41 555 010 142</span>']]),
     prices: () => facts([['Price list', 'Trade'], ['Discount', '5% on orders over $1,000.00'], ['Valid until', '31 December 2027']]),
     users: () => facts([['Anna Reid', 'Can order and pay'], ['Tom Becker', 'Can order'], ['Priya Nair', 'Can see invoices']]),
@@ -143,7 +143,7 @@
   function mailed(e, left) {
     const v = e.target.value.trim(), ok = whole(v), was = email; $$('[data-email]').forEach((i) => { if (i !== e.target) i.value = e.target.value; });
     if (ok) { email = v; $$('[data-email]').forEach((i) => i.removeAttribute('aria-invalid')); why(); $$('[data-blocked]').forEach((b) => { b.innerHTML = ''; }); }
-    else if (left) { email = ''; $$('[data-email]').forEach((i) => (v ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); later(why); }
+    else if (left) { email = ''; $$('[data-email]').forEach((i) => (v ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); later(() => { why(); changed('left'); }); }
     if (email !== was) changed('email');
   }
   document.addEventListener('input', (e) => { if (e.target.matches('[data-email]')) mailed(e); });
@@ -152,7 +152,7 @@
   const blocked = (root = document) => $$('[data-blocked]', root).forEach((b) => { b.innerHTML = '<div class="ui-alert ui-alert--bad" role="alert" style="margin-bottom:12px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This customer has no billing email</p><p>Add one in Details, then send the reminder.</p></div><button type="button" class="ui-btn ui-btn--sm" data-fix>Add email</button></div>'; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-remind]'); if (!b) return;
-    if (missing()) { blocked(b.closest('[role="tabpanel"], [role="region"]') ?? document); changed('blocked'); return; }
+    if (missing()) { const p = b.closest('[role="tabpanel"], [role="region"]') ?? document, again = $('[data-fix]', p); if (again) again.focus({ focusVisible: true }); else { blocked(p); changed('blocked'); } return; }
     b.disabled = true; b.textContent = 'Reminder sent'; ui.toast(`Reminder sent to ${email}.`);
     visits.unshift(['Today', 'Reminder sent for INV-2019']); $$('[data-visits]').forEach((v) => { v.innerHTML = visitRows(); }); changed('note');
   });
@@ -167,10 +167,10 @@
   /* ---- Open documents ---- */
   const state = ui.state;
   const DOCS = {
-    greenway: { kind: 'customer', tab: 'Greenway Landscaping', sub: 'Easton', who: 'Anna Reid', phone: '02 5550 0142', note: 'Prefers delivery before 9 am.', orders },
-    northside: { kind: 'customer', tab: 'Northside Dental', sub: 'Northside', who: 'James Okafor', phone: '02 5550 0163', note: 'Call before changing the standing order.', orders: [['#1050', '23 December', PART, 'Packing', 318], ['#1022', '2 December', DONE, 'Delivered', 318], ['#0994', '1 November', DONE, 'Delivered', 296.4]] },
-    cooper: { kind: 'customer', tab: 'Cooper Electrical', sub: 'Westfield', who: 'Lena Cooper', phone: '02 5550 0118', note: '', orders: [['#1044', '19 December', DONE, 'Delivered', 1420]] },
-    centre: { kind: 'customer', tab: 'Mill Road Early Learning Centre', sub: 'Easton', who: 'Marguerite Fenwick-Harcourt', phone: '02 5550 0195', note: '', orders: [['#1039', '15 December', DONE, 'Delivered', 212.6]] },
+    greenway: { kind: 'customer', tab: 'Greenway Landscaping', sub: 'Easton', who: 'Anna Reid', phone: '02 5550 0142', owes: '$1,924.50, of which $640.00 is overdue', note: 'Prefers delivery before 9 am.', orders },
+    northside: { kind: 'customer', tab: 'Northside Dental', sub: 'Northside', who: 'James Okafor', phone: '02 5550 0163', owes: '$318.00, due 22 January', note: 'Call before changing the standing order.', orders: [['#1050', '23 December', PART, 'Packing', 318], ['#1022', '2 December', DONE, 'Delivered', 318], ['#0994', '1 November', DONE, 'Delivered', 296.4]] },
+    cooper: { kind: 'customer', tab: 'Cooper Electrical', sub: 'Westfield', who: 'Lena Cooper', phone: '02 5550 0118', owes: 'Nothing', note: '', orders: [['#1044', '19 December', DONE, 'Delivered', 1420]] },
+    centre: { kind: 'customer', tab: 'Mill Road Early Learning Centre', sub: 'Easton', who: 'Marguerite Fenwick-Harcourt', phone: '02 5550 0195', owes: 'Nothing', note: '', orders: [['#1039', '15 December', DONE, 'Delivered', 212.6]] },
     'inv-2051': { kind: 'invoice', tab: 'INV-2051', sub: 'Northside Dental', sum: 318, state: 'Due 22 January', note: 'Your standing order for January.' },
     'inv-2046': { kind: 'invoice', tab: 'INV-2046', sub: 'Greenway Landscaping', sum: 1284.5, state: 'Due 21 January', note: 'Thank you for your order.' },
     'inv-2019': { kind: 'invoice', tab: 'INV-2019', sub: 'Greenway Landscaping', sum: 640, state: 'Overdue since 20 December', late: 1, note: '' },
@@ -184,6 +184,10 @@
   if (state === 'unsaved' || state === 'restored') DOCS['inv-2051'].draft = 'Your standing order for January. Please note the new bank account.'; if (state === 'unsaved') { on = 'inv-2051'; DOCS.northside.draft = 'Call before changing the standing order. Ask for James.'; }
   if (state === 'overflow') { open = [['greenway', 1], ['northside'], ['cooper'], ['centre'], ['inv-2046'], ['inv-2051'], ['inv-2019'], ['inv-1987'], ['gloves'], ['lamp']]; on = 'lamp'; used = ['lamp', 'inv-2051']; past = []; }
   if (state === 'none-open') { open = []; on = null; used = []; past = ['inv-2051', 'northside', 'greenway']; }
+  /* What is open and what is typed outlive a reload. The prepared states always start as they are. */
+  const KEEP = 'open-records', keep = () => { if (state === 'default') try { sessionStorage.setItem(KEEP, JSON.stringify({ open, on, past, used, kept: [...kept], texts: IDS.map((id) => [id, DOCS[id].note, DOCS[id].draft]) })); } catch { /* no storage */ } };
+  let wasKept = [];
+  if (state === 'default') try { const k = JSON.parse(sessionStorage.getItem(KEEP)); if (k) { ({ open, on, past, used, kept: wasKept } = k); k.texts.forEach(([id, note, draft]) => Object.assign(DOCS[id], { note, draft })); } } catch { /* no storage */ }
   const docs = $('#docs'), page = $('#page'), isOpen = (id) => open.some((o) => o[0] === id), pinned = (id) => !!open.find((o) => o[0] === id)?.[1], unsaved = (id) => DOCS[id].draft !== DOCS[id].note;
   const iconOf = (id, s = 'sm') => ui.icon(ICON[DOCS[id].kind], s);
 
@@ -206,7 +210,7 @@
     page.setAttribute('role', 'tabpanel'); page.setAttribute('aria-labelledby', `tab-${on}`); page.tabIndex = 0;
     const label = { customer: 'Note', invoice: 'Message on the invoice', product: 'Note' }[d.kind];
     const field = `<div class="ui-field"><label class="ui-label" for="text">${label}</label><textarea class="ui-textarea" id="text" rows="3">${ui.escape(d.draft)}</textarea></div><div class="keepline"><button type="button" class="ui-btn" id="save">Save</button><p role="status" id="kept"></p></div>`;
-    const top = { customer: () => facts([['Contact', d.who], ['Phone', `<span class="ui-num">${d.phone}</span>`]]), invoice: () => facts([['Customer', d.sub], ['Amount', `<span class="ui-num">${money(d.sum)}</span>`], ['State', `<span class="ui-status ${d.paid ? DONE : d.late ? 'ui-status--bad' : ''}">${d.state}</span>`]]), product: () => facts([['Price', `<span class="ui-num">${money(d.price)}</span>`], ['Stock', d.sub.replace(' in stock', '')]]) }[d.kind]();
+    const top = { customer: () => facts([['Contact', d.who], ['Phone', `<span class="ui-num">${d.phone}</span>`], ['Owed now', `<span class="ui-num">${d.owes}</span>`]]), invoice: () => facts([['Customer', d.sub], ['Amount', `<span class="ui-num">${money(d.sum)}</span>`], ['State', `<span class="ui-status ${d.paid ? DONE : d.late ? 'ui-status--bad' : ''}">${d.state}</span>`]]), product: () => facts([['Price', `<span class="ui-num">${money(d.price)}</span>`], ['Stock', d.sub.replace(' in stock', '')]]) }[d.kind]();
     page.innerHTML = `<div class="doc-in"><h1 class="ui-title">${d.tab}</h1>${top}${field}${d.orders ? `<h3>Orders</h3>${table(['Order', 'Date', 'State', 'Total'], d.orders.map(row).join(''))}` : ''}</div>`;
     saved(); page.scrollTop = seen[on] || 0;
   }
@@ -233,9 +237,11 @@
     const un = ids.filter(unsaved).length;
     if (how === 'sheet') return hf.announce(`${DOCS[ids[0]].tab} closed`); // it is in the list below, one press away, and a message would cover the sheet
     quiet(); news = ui.toast(ids.length > 1 ? `${ids.length} closed.${un ? ' Unsaved text is kept.' : ''}` : `${DOCS[ids[0]].tab} closed.${un ? ' Your text is kept, not saved.' : ''}`, { action: ids.length > 1 ? 'Reopen them' : 'Reopen', onAction: () => { ({ open, on, past } = before); used = [on, ...open.map((o) => o[0]).filter((x) => x !== on)]; draw(); $(`#tab-${on}`)?.focus({ focusVisible: false }); } });
-    if (how === 'key') (on ? $(`#tab-${on}`) : $('#last')).focus();
+    (on ? $(`#tab-${on}`) : $('#last')).focus({ focusVisible: how === 'key' });
   }
-  const kept = new Set(); // pinned when they were closed: they come back pinned
+  addEventListener('pagehide', () => keep());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
+  const kept = new Set(wasKept); // pinned when they were closed: they come back pinned
   const reopen = () => past[0] && go(past[0], 'key');
   function pin(id) { const o = open.find((x) => x[0] === id); o[1] = o[1] ? 0 : 1; open = [...open.filter((x) => x !== o && x[1]), ...(o[1] ? [o] : []), ...(o[1] ? [] : [o]), ...open.filter((x) => x !== o && !x[1])]; tabs(); reveal(); $(`#tab-${id}`).focus({ focusVisible: false }); hf.announce(`${DOCS[id].tab} ${o[1] ? 'pinned' : 'unpinned'}`); }
   function move(id, step) { const i = open.findIndex((o) => o[0] === id), j = i + step; if (!open[j] || !!open[j][1] !== !!open[i][1]) return; open.splice(j, 0, open.splice(i, 1)[0]); tabs(); $(`#tab-${id}`).focus(); reveal(); hf.announce(`${DOCS[id].tab}, ${j + 1} of ${open.length}`); }

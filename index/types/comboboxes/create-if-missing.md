@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Capitals are fixed only when the text was all small or all capitals
 - Undo removes the record and puts the name back in the field, selected
 - Typing in the field again closes the short form
+- The earlier choice is kept until the new customer exists: Cancel, then Escape, brings it back
 
 ## States
 
@@ -89,9 +90,9 @@ The search is a full screen with the add row under the results. Adding closes it
 
 ## Tested by agents, not by people
 
-- Feel: Finds like the plain field, and slows down only when a name is almost somebody else’s.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.1 of 7
-- Easy: A quick Enter on “Jon Stevens” took nobody and only moved to John Stevens; The name was already split into first and last; An email already in use offered the existing customer
-- Hard: Adding by keyboard past two similar names takes several arrow presses; The new record has no company or phone until somebody completes it
-- Still open: Similar-name rule was tried with English names only
+- Feel: The plain field with a way out. A new customer took three presses, and changing your mind lost nothing.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.6 of 7
+- Easy: Name already split, cursor in Email, Enter to finish; “Jon Stevens” offered John Stevens before a second record was made; Undo sits right where the new customer appeared
+- Hard: The add row is there in every search, also when it is not wanted; A city or a date finds no more than in the plain field
+- Still open: The similar-name rule was tried with English names only
 - Verdict: ship

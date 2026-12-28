@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order list with progress bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap :is(h1, h2, h3, p) { margin: 0; text-wrap: pretty; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } }
+  /* the tracker: across when there is room, down when its box is under 520px or when asked */
+  .trk-box { container-type: inline-size; }
+  .trk { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) fit-content(180px); }
+  .trk > li { position: relative; padding: 34px var(--sp-3) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .trk > li:last-child { padding-right: 0; }
+  .trk b { display: block; font-size: var(--fs-14); font-weight: var(--fw-regular); } .trk span { display: block; }
+  .trk .trk__m { position: absolute; left: 0; top: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); } .trk__m .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
+  .trk > li::before { content: ""; position: absolute; left: 30px; right: 6px; top: 11px; height: 2px; border-radius: 1px; background: var(--line); } .trk > li:last-child::before { display: none; }
+  .trk > .is-done::before { background: var(--primary); } .trk > .is-done .trk__m { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .trk > .is-done b { color: var(--text); }
+  .trk > .is-now .trk__m { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, var(--surface)); } .trk > .is-now .trk__m::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+  .trk > .is-now { color: var(--text); } .trk > .is-now b { font-weight: var(--fw-strong); } .trk > .is-now::before { left: 34px; background: linear-gradient(to right, var(--primary) 45%, var(--line) 45%); }
+  .trk > :is(.is-late, .is-stop) { color: var(--text); } .trk > :is(.is-late, .is-stop) b { font-weight: var(--fw-strong); }
+  .trk > .is-late .trk__m { border-color: var(--warn); color: var(--warn); } .trk > .is-stop .trk__m { border-color: var(--bad); background: var(--bad); color: var(--surface); } .trk > .is-late b { color: var(--warn); } .trk > .is-stop b { color: var(--bad); }
+  .trk > .is-skip .trk__m { border-style: dashed; } .trk > .is-skip::before { background: none; border-top: 2px dashed var(--line-press); height: 0; }
+  .trk--down { grid-template-columns: minmax(0, 1fr); } .trk--down > li { padding: 2px 0 var(--sp-5) 40px; } .trk--down > li:last-child { padding-bottom: 0; }
+  .trk--down > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk--down > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk--down > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  @container (max-width: 520px) {
+  .trk { grid-template-columns: minmax(0, 1fr); } .trk > li { padding: 2px 0 var(--sp-5) 40px; } .trk > li:last-child { padding-bottom: 0; }
+  .trk > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  }
+  .wrap { max-width: 1160px; gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .top .ui-control { width: 280px; }
+  .cols, .row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.35fr) minmax(0, 1.5fr) minmax(0, 1.15fr) 20px; gap: 0 var(--sp-6); align-items: center; }
+  .cols { padding: 0 var(--sp-3) var(--sp-2); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); border-bottom: 1px solid var(--line-press); }
+  .list { margin: 0; padding: 0; list-style: none; } .list > li { border-bottom: 1px solid var(--line); }
+  .row { width: 100%; min-height: 56px; padding: 8px var(--sp-3); border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-expanded="true"] { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .row small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row > span { min-width: 0; font-variant-numeric: tabular-nums; } .row .nm { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 200px; margin-bottom: 6px; } .seg i { height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line) inset; } .seg i.on { background: color-mix(in oklab, var(--text) 62%, var(--surface)); box-shadow: none; }
+  .is-late .seg i.at { background: var(--bad); } .is-quiet .seg i.at { background: var(--warn); } .is-late .when b { color: var(--bad); } .is-quiet .news b { color: var(--warn); } .row b { font-weight: var(--fw-strong); } .is-done .row, .is-done .nm { color: var(--text-muted); font-weight: var(--fw-regular); } .is-done .seg i.on { background: var(--line-press); }
+  .st { display: block; font-size: var(--fs-13); } .open { padding: var(--sp-4) var(--sp-3) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .open .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .none { padding: var(--sp-10) 0; text-align: center; display: grid; gap: var(--sp-3); justify-items: center; }
+  @media (max-width: 760px) {
+    .top .ui-control { width: 100%; } .cols { display: none; } .list { border-top: 1px solid var(--line-press); } .open { padding: var(--sp-3) 0 var(--sp-5); } .open .ui-btn { flex: 1 1 auto; }
+    .row { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 6px var(--sp-3); padding: 14px 0; } .row > .nmw { grid-area: 1 / 1 / auto / 3; } .row > .go { grid-area: 1 / 3; } .row > .seg-w { display: contents; } .seg { grid-area: 2 / 1 / auto / -1; max-width: none; margin: 4px 0 0; } .st { grid-area: 3 / 1; align-self: start; } .is-done .st { display: none; } .is-done .row > .when { grid-area: 3 / 1 / auto / -1; text-align: left; }
+    .row > .when { grid-area: 3 / 2 / auto / -1; text-align: right; font-size: var(--fs-13); } .row > .news { display: none; } .is-quiet .row > .news { display: block; grid-area: 4 / 1 / auto / -1; font-size: var(--fs-13); } .news > * { display: inline !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <div class="top"><h1>Deliveries</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Customer or order number" aria-label="Find a delivery" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div id="panel" role="tabpanel" aria-label="Deliveries"><div class="cols" aria-hidden="true" id="cols"><span>Customer</span><span>Progress</span><span>Last update</span><span>Arrives</span></div><ul class="list" id="list"></ul><div class="none" id="none" hidden><p id="none-t"></p><button class="ui-btn" id="all">Show all deliveries</button></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  /* one stage: [name, state, when, more]. States: done, now, next, late, stop, skip */
+  const MARK = { done: ui.icon('check'), late: ui.icon('clock'), stop: ui.icon('x'), skip: '', now: '', next: '' };
+  const SAY = { done: 'Done', now: 'Now', next: 'Not yet', late: 'Late', stop: 'Stopped here', skip: 'Not needed' };
+  const trk = (stages, label, down) => `<div class="trk-box"><ol class="trk${down ? ' trk--down' : ''}" style="--n:${stages.length - 1}" aria-label="${h(label)}">${stages.map(([name, s, when, more]) =>
+    `<li class="is-${s}"${s === 'now' ? ' aria-current="step"' : ''}><i class="trk__m" aria-hidden="true">${MARK[s]}</i><b><span class="ui-sr">${SAY[s]}: </span>${h(name)}</b><span>${h(when)}</span>${more ? `<span>${h(more)}</span>` : ''}</li>`).join('')}</ol></div>`;
+  const STAGE = ['Ordered', 'Packed', 'On the way', 'Out for delivery', 'Delivered'];
+  /* number, customer, what, stage 1 to 5, last update, when, arrives, second line, flag, dates of the stages */
+  const ROWS = [
+    [1036, 'Okafor and Daughters', '2 oak benches', 3, 'At the Ballarat depot', 'Thu 24 Dec, 5:10 pm', '2 days late', 'Was Sat 26 Dec, no new date', 'late', ['Mon 21 Dec', 'Tue 22 Dec', 'Wed 23 Dec']],
+    [1041, 'Bellbird Primary School', '30 stacking chairs', 3, 'Truck broke down near Werribee', 'Today, 10:40 am', '1 day late', 'Now Tue 29 Dec', 'late', ['Mon 21 Dec', 'Wed 23 Dec', 'Today, 7:15 am']],
+    [1044, 'Collins Street Family Dental and Orthodontic Practice', '8 waiting room chairs', 3, 'No news for 4 days', 'Left Geelong Thu 24 Dec', 'Tue 29 Dec', '9 am to 1 pm', 'quiet', ['Tue 22 Dec', 'Thu 24 Dec', 'Thu 24 Dec']],
+    [1043, 'Wren Yoga Studio', '4 storage shelves', 4, 'On the truck, 3 stops before', 'Today, 2:44 pm', 'Today', '3 pm to 5 pm', 'today', ['Tue 22 Dec', 'Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:30 am']],
+    [1047, 'Marchetti Coffee', '10 bar stools', 4, 'On the truck, 6 stops before', 'Today, 2:44 pm', 'Today', '4 pm to 6 pm', 'today', ['Wed 23 Dec', 'Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:30 am']],
+    [1048, 'Harbour Bakery', '24 café chairs, 6 tables, 24 seat cushions', 3, 'At the Melbourne depot', 'Today, 11:20 am', 'Wed 30 Dec', '9 am to 1 pm', '', ['Wed 23 Dec', 'Thu 24 Dec', 'Today, 8:05 am']],
+    [1049, 'Ailsa McKinnon', '1 desk', 2, 'Packed', 'Today, 9:15 am', 'Wed 30 Dec', '1 pm to 5 pm', '', ['Wed 23 Dec', 'Today, 9:15 am']],
+    [1050, 'Northside Physio', '3 treatment stools', 2, 'Packed', 'Today, 1:30 pm', 'Thu 31 Dec', '9 am to 1 pm', '', ['Thu 24 Dec', 'Today, 1:30 pm']],
+    [1051, 'Tom Beasley', '1 bookcase', 1, 'Ordered', 'Sat 26 Dec, 8:20 pm', 'Mon 4 Jan', 'Any time', '', ['Sat 26 Dec']],
+    [1052, 'Castlemaine Library', '12 reading chairs', 1, 'Ordered', 'Today, 10:02 am', 'Tue 5 Jan', '9 am to 1 pm', '', ['Today, 10:02 am']],
+    [1045, 'Rosa Delgado', '2 side tables', 5, 'Signed for by Rosa Delgado', 'Today, 10:05 am', 'Delivered', 'Today, on time', 'done', ['Tue 22 Dec', 'Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:30 am', 'Today, 10:05 am']],
+    [1040, 'Harper Lane Studio', '1 meeting table', 5, 'Left at reception', 'Thu 24 Dec, 2:20 pm', 'Delivered', 'Thu 24 Dec, on time', 'done', ['Fri 18 Dec', 'Mon 21 Dec', 'Wed 23 Dec', 'Thu 24 Dec', 'Thu 24 Dec']]];
+  const FIGS = [['all', 'All', ''], ['late', 'Late', 'bad'], ['quiet', 'No news', ''], ['today', 'Due today', ''], ['done', 'Delivered', '']];
+  let show = 'all', open = 0, empty = false; const asked = new Set();
+  const rows = () => empty ? [] : ROWS, of = (k) => rows().filter((r) => k === 'all' || r[8] === k);
+  const figs = () => { $('#figs').innerHTML = FIGS.map(([k, n, c]) => `<button class="ui-fig${c && of(k).length ? ` ui-fig--${c}` : ''}" role="tab" data-value="${k}" aria-selected="${k === show}"><b>${of(k).length}</b><span>${n}</span></button>`).join(''); };
+  const way = (r) => STAGE.map((n, i) => { const d = i + 1, at = r[3]; if (at === 5 || d < at) return [n, 'done', r[9][i]]; if (d === at) return [n, r[8] === 'late' || r[8] === 'quiet' ? 'late' : 'now', (r[8] === 'quiet' ? 'Last seen ' : 'Since ') + r[9][i].replace('Today, ', 'today, '), r[4]]; return [n, 'next', n === 'Delivered' ? (r[8] === 'late' ? r[7].split(', ').pop().replace(/^n/, 'N') : 'Expected ' + r[6].replace('T', r[6] === 'Today' ? 't' : 'T')) : 'Not yet']; });
+  const draw = () => { const q = $('#find').value, got = of(show).filter((r) => ui.matches(`${r[1]} ${r[0]} #${r[0]} ${r[2]}`, q));
+    $('#cols').hidden = $('#list').hidden = !got.length; $('#none').hidden = !!got.length; $('#none-t').textContent = empty ? 'Nothing is on its way. Orders appear here as soon as they are placed.' : q ? `No ${{ all: '', late: 'late ', quiet: 'quiet ', today: 'delivery due today ', done: 'finished ' }[show]}${show === 'today' ? '' : 'delivery '}matches “${q}”.` : 'Nothing here right now.'; $('#all').hidden = empty; $('#all').textContent = q && show !== 'all' ? 'Look in all deliveries' : 'Show all deliveries';
+    $('#list').innerHTML = got.map((r) => { const o = r[0] === open; return `<li class="${r[8] ? 'is-' + r[8] : ''}"><button class="row" aria-expanded="${o}" aria-controls="o${r[0]}" data-no="${r[0]}"><span class="nmw"><span class="nm" title="${h(r[1])}">${ui.mark(r[1], q)}</span><small>#${ui.mark(String(r[0]), q)}, ${h(r[2])}</small></span><span class="seg-w"><span class="seg" aria-hidden="true">${STAGE.map((_, i) => `<i class="${i < r[3] ? 'on' : ''}${i + 1 === r[3] ? ' at' : ''}"></i>`).join('')}</span><span class="st">${STAGE[r[3] - 1]}<span class="ui-sr">, step ${r[3]} of 5</span></span></span><span class="news">${r[8] === 'quiet' ? `<b>${r[4]}</b>` : `<span>${r[4]}</span>`} <small>${r[5]}</small></span><span class="when">${r[8] === 'late' ? `<b>${r[6]}</b>` : `<span>${r[6]}</span>`} <small>${r[7]}</small></span><span class="go" aria-hidden="true">${ui.icon(o ? 'chevron-up' : 'chevron-down', 'sm')}</span></button>
+      <div class="open" id="o${r[0]}"${o ? '' : ' hidden'}>${o ? trk(way(r), `Progress of order ${r[0]}`) + `<div class="acts">${r[8] === 'late' || r[8] === 'quiet' ? `<button class="ui-btn ui-btn--sm" data-ask="${r[0]}"${asked.has(r[0]) ? ' disabled' : ''}>${asked.has(r[0]) ? 'Courier asked today, 2:52 pm' : 'Ask the courier'}</button>` : ''}<button class="ui-btn ui-btn--sm" data-write="${h(r[1])}">Write to the customer</button><button class="ui-btn ui-btn--sm" data-go="${r[0]}">Open order #${r[0]}</button></div>` : ''}</div></li>`; }).join(''); };
+  const load = () => { empty = ui.state === 'empty'; show = ui.state === 'late' ? 'late' : 'all'; open = ui.state === 'open' ? 1041 : 0; figs(); draw(); };
+  $('#figs').addEventListener('ui:change', (e) => { show = e.detail.value; open = 0; draw(); });
+  $('#find').addEventListener('input', () => { open = 0; draw(); });
+  $('#all').onclick = () => { if (show === 'all') $('#find').value = ''; show = 'all'; figs(); draw(); $('#find').focus(); };
+  $('#list').addEventListener('click', (e) => { const r = e.target.closest('.row'), a = e.target.closest('[data-ask]'), w = e.target.closest('[data-write]'), g = e.target.closest('[data-go]');
+    if (r) { const n = +r.dataset.no; open = open === n ? 0 : n; draw(); $(`[data-no="${n}"]`).focus({ preventScroll: true }); }
+    if (a) { asked.add(+a.dataset.ask); draw(); $(`[data-no="${a.dataset.ask}"]`).focus({ preventScroll: true }); ui.toast('Asked the courier. The answer appears under Last update.'); }
+    if (w) ui.toast(`A message to ${w.dataset.write} opens here, with the new date filled in.`); if (g) ui.toast(`Order #${g.dataset.go} opens here.`); });
+  load(); document.addEventListener('ui:state', load);
+}
+</script>
+</body>
+</html>

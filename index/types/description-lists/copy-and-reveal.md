@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press Copy. The button reads "Copied" with a check for 2 seconds. If the copy differs from what is shown, a line says so: "Copied without spaces".
+1. Press Copy. The button reads "Copied" with a check for 2 seconds. If the copy differs from what is shown, the words "Copied without spaces" appear beside the value. No row moves.
 2. Press "Copy all 4". Four lines are copied, each with its label.
 3. Press Show. The key appears with "Hides in 30 seconds" counting down. Show becomes Hide.
 4. Press Copy on a hidden key. It is copied and stays hidden.
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Numbers are shown in groups for reading and copied without spaces or dashes for pasting.
-- Always the same number of dots, whatever the length.
+- Always the same number of dots, whatever the length. Keys are set in a monospaced font.
 - Fetch the secret only when Show or Copy is pressed.
 - A shown key hides after 30 seconds, on Hide, on Escape, and when the browser tab is left.
 - Each view is recorded with name and date.

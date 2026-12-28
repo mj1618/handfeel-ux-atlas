@@ -81,10 +81,11 @@ The same list over the full width. Rows are 68 px, the proof uses the whole row,
 
 - tv: Large pictures side by side, chosen with the arrows, with a PIN for grown-ups.
 - tablet: A shared tablet at a counter: the same list with larger rows and a number pad.
-- phone: Your own accounts in a sheet behind your picture.
+- phone: Your own accounts in a sheet behind your picture. See [Account menu](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
 - desktop: The names on the lock screen of the computer.
 
 ## Also consider
 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board on e-paper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* two tones only, no shadows, no motion: what an e-paper screen is good at */
+  .kbe { height: 100%; display: flex; flex-direction: column; padding: 22px 30px 20px; background: var(--bg); color: var(--text); font-size: 20px; user-select: none; -webkit-user-select: none; }
+  .kbe.flash { background: var(--text); color: var(--bg); } .kbe.flash > * { visibility: hidden; }
+  .kbe [hidden] { display: none !important; }
+  .kbe button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbe-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 3px solid var(--text); }
+  .kbe .kbe-tabs button { min-height: 52px; font-size: 19px; border: 2px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; } .kbe .kbe-tabs button[aria-selected=true] { background: var(--text); color: var(--bg); font-weight: 700; } .kbe .kbe-tabs button:focus-visible { outline-color: currentColor; outline-offset: -7px; }
+  .kbe-lead { margin: 16px 0 6px; font-size: 19px; line-height: 26px; min-height: 52px; }
+  .kbe-list { flex: 1; margin: 0; padding: 0; list-style: none; }
+  .kbe .kbe-row { width: 100%; min-height: 78px; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; padding: 8px 4px; text-align: left; border-bottom: 1px solid var(--text); } .kbe .kbe-row:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .kbe-row i { position: relative; width: 38px; height: 38px; border: 3px solid var(--text); border-radius: 5px; } .kbe-row svg { position: absolute; left: -2px; top: -12px; width: 50px; height: 48px; visibility: hidden; } .kbe-row[aria-pressed=true] svg { visibility: visible; }
+  .kbe-row b { display: block; font-size: 22px; line-height: 27px; font-weight: 600; overflow-wrap: anywhere; } .kbe-row span span { font-size: 18px; line-height: 24px; }
+  .kbe-row .bad { font-weight: 700; } .kbe-row .bad::before { content: "!"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 15px; line-height: 1; }
+  .kbe-list p { padding: 70px 20px; text-align: center; font-size: 21px; }
+  .kbe-note { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; line-height: 24px; } .kbe .kbe-note button { flex: none; min-height: 48px; padding: 0 18px; border: 2px solid var(--text); border-radius: 24px; font-weight: 600; }
+  .kbe-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-top: 3px solid var(--text); padding-top: 12px; } .kbe .kbe-foot button { min-height: 56px; padding: 0 8px; font-size: 20px; font-weight: 600; justify-self: start; } .kbe .kbe-foot button:last-child { justify-self: end; } .kbe .kbe-foot button:disabled { visibility: hidden; } .kbe-foot span { font-size: 18px; }
+  .kbe button:focus-visible { outline-color: var(--text); }
+</style>
+
+<main class="kbe" id="kbe">
+  <div class="kbe-tabs" id="kbe-tabs" role="tablist" aria-label="Columns"></div>
+  <p class="kbe-lead" id="kbe-lead"></p>
+  <ul class="kbe-list" id="kbe-list"></ul>
+  <div class="kbe-note"><span id="kbe-note"></span><button id="kbe-back" hidden>Put back</button></div>
+  <nav class="kbe-foot" id="kbe-foot" aria-label="Pages"></nav>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbe-' + id), app = document.getElementById('kbe');
+  const COLS = ['To do', 'Doing', 'Review', 'Done'], PER = 5;
+  const LEAD = ['Tick a card to start it.', 'Tick what is finished.', 'Tick what you have checked.', 'Finished this week.'];
+  let id = 0; const C = (t, who, note, bad) => ({ id: ++id, t, who, note, bad });
+  const board = [
+    [C('Write the delivery page', 'Ana', 'due Friday'), C('Pick photos for the home page', 'Leo', 'due Monday'), C('Set up the contact form', 'Tom', 'due 9 January'), C('Check links on the old pages', '', 'Nobody yet'), C('Translate the returns policy into French and German for customers in Switzerland', 'Ana', 'due 12 January'), C('Write page titles for search', 'Priya', 'due 14 January'), C('Choose a cookie message', '', 'Nobody yet')],
+    [C('Design the checkout page', 'Priya', 'due tomorrow'), C('Move the product photos', 'Tom', 'stuck 5 days, waiting for files', 1), C('Test the site on phones', 'Leo', 'due Friday'), C('Rewrite the About page', 'Ana', 'due Monday')],
+    [C('New logo on invoices', 'Leo', 'Priya checks it')],
+    [C('Choose a web address', 'Tom', 'done on Monday'), C('List the old pages', 'Ana', 'done on Friday')],
+  ];
+  let at = 1, page = 0, ticks = new Set(), last = null;
+  const pages = (c) => Math.max(1, Math.ceil(board[c].length / PER));
+  /* every sheet of the board in reading order */
+  const sheets = () => COLS.flatMap((_, c) => Array.from({ length: pages(c) }, (_, p) => [c, p]));
+  const mark = '<svg viewBox="0 0 50 48" aria-hidden="true"><path d="M9 27c4 3 7 8 9 13C23 24 32 12 45 5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function draw() {
+    const key = document.activeElement?.dataset?.id, sh = sheets(), i = sh.findIndex(([c, p]) => c === at && p === page), n = pages(at);
+    $('tabs').innerHTML = COLS.map((c, k) => `<button role="tab" aria-selected="${k === at}" tabindex="${k === at ? 0 : -1}" data-c="${k}">${c} ${board[k].length}</button>`).join('');
+    $('lead').textContent = LEAD[at] + (at < 3 && board[at].length ? ` It moves to ${COLS[at + 1]} when you turn the page.` : '');
+    $('list').innerHTML = board[at].slice(page * PER, page * PER + PER).map((k) => { const text = `<span><b>${k.t}</b><span class="${k.bad ? 'bad' : ''}">${k.who ? k.who + ', ' : ''}${k.note}</span></span>`; return `<li>${at < 3 ? `<button class="kbe-row" data-id="${k.id}" aria-pressed="${ticks.has(k.id)}"><i>${mark}</i>${text}</button>` : `<div class="kbe-row"><i style="border-color:transparent">${mark.replace('<svg', '<svg style="visibility:visible"')}</i>${text}</div>`}</li>`; }).join('') || `<p>No cards in ${COLS[at]}.</p>`;
+    note();
+    const name = (s) => s ? (s[0] === at ? 'More ' + COLS[at] : COLS[s[0]]) : '';
+    $('foot').innerHTML = `<button data-go="-1" ${i ? '' : 'disabled'}>‹ ${name(sh[i - 1])}</button><span>${n > 1 ? `${page + 1} of ${n}` : ''}</span><button data-go="1" ${i < sh.length - 1 ? '' : 'disabled'}>${name(sh[i + 1])} ›</button>`;
+    if (key) app.querySelector(`[data-id="${key}"]`)?.focus();
+  }
+  function note() {
+    const n = ticks.size;
+    $('note').textContent = n ? `${n} ticked. Tick again to change your mind.` : last ? `${last.moved.length === 1 ? `Moved to ${COLS[last.to]}: ${last.moved[0].k.t}` : `Moved ${last.moved.length} cards to ${COLS[last.to]}`}` : 'Board as it was at 9:41.';
+    $('back').hidden = !last || !!n;
+  }
+  /* A tick is drawn at once in its own small box. The slow full refresh is kept for the page turn, and the move rides on it. */
+  function tick(n) { ticks.has(n) ? ticks.delete(n) : ticks.add(n); app.querySelector(`[data-id="${n}"]`).setAttribute('aria-pressed', ticks.has(n)); note(); }
+  let busy = false;
+  function turn(c, p) {
+    if (busy) return; const moved = [];
+    if (ticks.size) { const from = at; for (let i = board[from].length - 1; i >= 0; i--) if (ticks.has(board[from][i].id)) moved.unshift({ k: board[from][i], i }); board[from] = board[from].filter((k) => !ticks.has(k.id)); board[from + 1].unshift(...moved.map((m) => m.k)); ticks.clear(); last = { from, to: from + 1, moved }; } else last = null;
+    const go = () => { at = c; page = Math.min(p, pages(c) - 1); draw(); if (!hf.preview) { hf.announce(`${COLS[c]}, page ${page + 1} of ${pages(c)}. ${$('note').textContent}`); } };
+    if (hf.reducedMotion) return go();
+    busy = true; app.classList.add('flash'); setTimeout(() => { go(); setTimeout(() => { app.classList.remove('flash'); busy = false; if (focusRow) { focusRow = false; app.querySelector('.kbe-row')?.focus?.(); } }, 60); }, 130);
+  }
+  let focusRow = false;
+  function step(d) { const sh = sheets(), i = sh.findIndex(([c, p]) => c === at && p === page), s = sh[i + d]; if (s) turn(s[0], s[1]); }
+  $('back').onclick = () => { const l = last; l.moved.forEach(({ k }) => { board[l.to].splice(board[l.to].indexOf(k), 1); }); l.moved.forEach(({ k, i }) => board[l.from].splice(i, 0, k)); last = null; ticks.clear(); draw(); $('note').textContent = `Put back in ${COLS[l.from]}.`; if (!hf.preview) hf.announce(`Put back in ${COLS[l.from]}`); $('tabs').children[at].focus(); };
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b && !(swiped && e.detail)) tick(+b.dataset.id); });
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && +b.dataset.c !== at) turn(+b.dataset.c, 0); });
+  $('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) step(+b.dataset.go); });
+  addEventListener('keydown', (e) => {
+    const s = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key], d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (s) { e.preventDefault(); focusRow = !!document.activeElement?.closest?.('.kbe-row'); step(s); }
+    if (d) { e.preventDefault(); const l = [...app.querySelectorAll('button.kbe-row')], i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))]?.focus(); }
+  });
+  let x0 = null, y0 = 0, swiped = false; app.style.touchAction = 'none';
+  app.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; swiped = false; });
+  addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 70 && Math.abs(e.clientY - y0) < 80) { swiped = true; step(d < 0 ? 1 : -1); } }); addEventListener('pointercancel', () => { x0 = null; });
+  draw();
+
+  if (hf.preview) {
+    ticks.add(8); draw();
+    if (!hf.reducedMotion) { const s = [[1700, () => tick(10)], [1700, () => step(1)], [3200, () => { $('back').onclick(); turn(1, 0); }], [1300, () => tick(8)]]; let i = 0, t; $('back').focus = () => {}; const play = () => { t = setTimeout(() => { s[i % s.length][1](); document.activeElement?.blur?.(); i++; play(); }, s[i % s.length][0]); }; hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

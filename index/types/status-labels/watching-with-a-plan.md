@@ -4,12 +4,12 @@
 Shows that something is being watched, and when somebody must decide.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
-- Best for: Cases to keep an eye on: a late payer, a shaky deal, a returning fault
+- Best for: Cases to keep an eye on: a customer with complaints, a shaky deal, a returning fault
 - Avoid when: Fine and not fine are enough, or nobody will record what happens in between
 - Gains: Watched things cannot be forgotten: it always ends in a decision; The decision comes with its evidence
-- Costs: Four answers to set it, where a plain badge takes one; Somebody has to answer a question after each order
+- Costs: Four answers to set it, where a plain badge takes one; Somebody has to answer a question after each order; Takes a panel, not a table cell: in a list only the badge fits
 - Seen in: Sentry: an issue can be archived for a time, until it happens a number of times or until it affects a number of people
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/watching-with-a-plan.html (add `?state=setting`, `?state=decide`, `?state=date-passed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg)
@@ -17,14 +17,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Badge with an eye icon: Watching, 3 of 5 orders
-2. The condition as one sentence: Decide after 5 orders, or on Thursday 28 January if that comes first. If it happens again, ask for payment up front
-3. One square per order: dashed is still to come, a tick had no problem, a filled one had it. Below in words: Late payment on 1 of 3 orders so far
-4. The question for the next order: Any late payment on order 1058? Yes, No
+2. The condition as one sentence: After 5 orders, or on Thursday 28 January if that comes first, decide whether to call the customer
+3. One square per order: dashed is still to come, a tick had no problem, a filled one had it. Below in words: Complaints on 1 of 3 orders so far
+4. The question for the next order: Any complaints on order 1058? Yes, No
 5. When it is time: the badge turns amber, Decide now, with three answers
 
 ## Flow
 
-1. Press Watch this customer. Say what to watch for, after how many orders to look again, the latest date, and what to do if it happens again. The condition is read back as a sentence
+1. Press Watch this customer. Say what to watch for, after how many orders to look again, the latest date, and what there is to decide. The condition is read back as a sentence
 2. After each order one question is answered with one press, and a square is filled
 3. After the last order, or on the latest date, the badge changes to Decide now
 4. Choose: do what was planned, It is fine, or Watch 5 more orders. The result says what the evidence was
@@ -33,8 +33,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 - It cannot be set without saying what to watch for
 - There is always a latest date, so a customer who never orders again still comes back
-- Default: 5 orders, one month, ask for payment up front. From 1 to 20 orders
+- Default: 5 orders, one month, call the customer. From 1 to 20 orders
 - If the problem was seen at least once, the planned step is the main button. If never, It is fine is
+- A Yes never decides by itself. The decision comes after the last order or on the date, with all the answers beside it
 - Watch more keeps the earlier answers and adds to them
 - If the date came first, the text says so: Sunday 27 December has passed with 1 of 5 orders, so there is less to go on
 - The condition can be changed at any time without losing the answers
@@ -47,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Watching: count, evidence and the question
 - Decide now: amber badge and three answers
 - Date passed: the same, and it says how thin the evidence is
-- Over: the new status and Late payment in 2 of 5 orders
+- Over: the new status and Complaints on 2 of 5 orders
 
 ## Keyboard
 
@@ -67,8 +68,8 @@ One column. The badge goes under the name, the number and the date under each ot
 
 ## Wording
 
-- Name the thing: Watching for late payment, not Under observation
-- The decision is a question that names the step: Late payment: ask for payment up front?
+- Name the thing: Watching for complaints, not Under observation
+- The decision is a question that names the step: Complaints: call the customer?
 - It is fine, not Dismiss
 
 ## The same job elsewhere
@@ -76,8 +77,17 @@ One column. The badge goes under the name, the number and the date under each ot
 - phone: The question comes as a notification with Yes and No as buttons.
 - watch: One question with Yes and No when the order is closed.
 - email: On the day of the decision: one message with the evidence and three links.
-- voice: Any late payment on order 1058? Yes or no is enough.
+- voice: Any complaints on order 1058? Yes or no is enough.
 
 ## Also consider
 
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear for one customer, but it is a panel with a badge, not a badge for a list.
+- Reached 2 of 10 goals, 0 presses on average, ease 2.2 of 7
+- Easy: Says when to come back, with no press; A double press does not answer for the next order
+- Hard: No help with any other goal; A question to answer after every order
+- Still open: Needs somebody to answer after each order, or it only ends on the date
+- Verdict: ship-with-caveats

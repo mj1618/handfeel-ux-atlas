@@ -10,8 +10,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people mostly read the record: **Grouped description list** (`facts-in-groups`). It fits the most details in one look. One Edit button covers the rare change.
-- If people correct single values many times a day: **Click-to-edit values** (`press-a-value`). Click, choose, done. No form to open and no Save further down.
-- If some values are only right together, such as an address: **Section edit mode** (`edit-the-group`). One Save can check that the postcode fits the state.
+- If people correct single values many times a day: **Click-to-edit values** (`press-a-value`). One click opens the field, Enter saves, and the rest stays in view.
+- If some values are only right together, such as an address: **Section edit mode** (`edit-the-group`). One Save checks them against each other, and names the one that does not fit.
 - If A change costs money or affects other people: **Change link on each row** (`change-each-row`). The dialog has room to say what will happen, and from which day.
 - If people paste the values somewhere else, or some must stay hidden: **Copy and reveal fields** (`copy-and-reveal`). Copying by hand loses digits. A button copies exactly, even a hidden key.
 - If the record has more than about 25 details: **Key details with show all** (`few-then-all`). Five answer most visits. For the rest, search is faster than scrolling.
@@ -20,10 +20,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Reading many details | Changing one value | Checking values together | Explaining a change | On a phone |
 |---|---|---|---|---|---|
-| Grouped description list | Best, about 20 per view | Slow: open form, find, save | Yes, whole record | Hints in the form | Two columns, full-screen form |
-| Click-to-edit values | Good up to about 15 | Fastest: two clicks | No, each saves alone | One line under the value | Whole row is the button |
+| Grouped description list | Best, about 20 per view | Slow: long form, then Save | Yes, whole record | Hints in the form | Two columns, full-screen form |
+| Click-to-edit values | Good up to about 15 | Fastest: one click, Enter | Weak: order matters | One line under the value | Full-width value, pencil visible |
 | Section edit mode | Good, by section | Three clicks | Best: one Save per section | Hint or error per field | One column, Save stays visible |
-| Change link on each row | Good up to about 15 | Slowest: a dialog each time | No, one value at a time | Best: price, people, start date | Dialog becomes a bottom sheet |
+| Change link on each row | Good up to about 15 | Slowest: a dialog each time | Weak: one dialog each | Best: price, people, start date | Dialog becomes a bottom sheet |
 | Copy and reveal fields | Fair, a button per row | Not possible | Not needed | One line under the value | Copy is an icon button |
 | Key details with show all | Best above 25 | Not possible | Not needed | No | Search stays at the top |
 
@@ -64,6 +64,7 @@ Five key details first, a button to show all 41, and a search box. Best for: Rec
 - The pencil appears only on hover, so nobody on a phone or keyboard finds it. Keep it visible, in grey.
 - An empty value is a dash or nothing at all. Write "Not set" and offer to add it.
 - The field is taller or wider than the text, so the page jumps when it opens.
+- "Copied" or "Saved" opens a new line, the rows below move, and the next press misses. Put the message beside the value.
 - Leaving a field throws the typed text away. Leaving saves; only Escape and Cancel give it up.
 - The server refuses a change and the old value simply comes back. Keep what was typed and say why.
 - Label and value are loose text. Use dl, dt and dd so they are read together.
@@ -74,6 +75,6 @@ Five key details first, a button to show all 41, and a search box. Best for: Rec
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=description-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.json

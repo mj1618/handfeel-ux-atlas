@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing is checked before the first Save. Then all errors show together and the first wrong field gets the focus.
 - After that an error goes away as soon as the value is right.
 - Rules between fields show at the field to change: "Victoria postcodes start with 3. 2300 is in New South Wales."
+- The same for the plan: "Team has up to 50 seats. Choose a bigger plan, or fewer seats."
 - Sections are independent. Others stay readable and can be opened too.
 - Cancel never asks. If something was typed, a toast says "Billing address not changed" with "Keep editing".
 - Save without a change just closes the section.
@@ -64,7 +65,7 @@ Labels stand above the fields. Save and Cancel share a bar that stays at the bot
 
 - Reading is a dl; editing is a form with labels. The button is named "Edit billing address".
 - Fields point to their hint or error.
-- With several errors, "2 answers need another look" is read out.
+- With several errors, "2 fields need fixing" is read out.
 
 ## Wording
 

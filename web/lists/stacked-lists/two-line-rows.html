@@ -15,11 +15,14 @@
   .record .ui-pagehead { display: grid; gap: 4px; }
   .record h1:focus { outline: 0; }
   .record .ui-card__body { padding-block: 4px; }
+  .record > :not(.back) { width: 100%; max-width: 696px; }
+  .record .do { display: flex; }
 
   /* The list, and beside it the other usual forms of the same row */
-  #list-page { max-width: 1144px; margin-inline: auto; }
+  #list-page, .record { max-width: 1144px; margin-inline: auto; }
+  #list-page:has(.is-alone), #list-page:has(.is-alone) + .record { max-width: 760px; }
   .show { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-8); align-items: start; }
-  .show.is-alone { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  .is-alone { grid-template-columns: minmax(0, 1fr); }
   .main { display: grid; gap: var(--sp-4); }
   .forms { display: grid; gap: var(--sp-5); }
   .forms h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); color: var(--text-muted); }
@@ -35,6 +38,8 @@
   .row a:focus-visible { outline: 0; }
   .row a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
   .row .name { margin-block: -2px; padding-block: 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: var(--fw-medium); line-height: 20px; }
+  .is-done .day { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+  .is-done .name, .is-done .end > span { color: var(--text-muted); font-weight: var(--fw-regular); }
   .row .end { flex: none; margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
   .row > .ui-icon { flex: none; color: var(--text-muted); }
   .row > .ui-btn { z-index: 1; color: var(--text-muted); }
@@ -42,7 +47,8 @@
   .more { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
   .more > span { color: var(--text-muted); font-size: var(--fs-13); }
   .skel { display: grid; gap: 10px; flex: 1; }
-  @media (max-width: 960px) { .show { grid-template-columns: minmax(0, 720px); justify-content: center; } }
+  .ui-empty h3 { overflow-wrap: anywhere; }
+  @media (max-width: 960px) { .show { grid-template-columns: minmax(0, 696px); justify-content: center; } .is-finding .forms { display: none; } }
   @media (max-width: 640px) {
     .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); }
     .tools { display: grid; gap: var(--sp-2); }
@@ -58,7 +64,7 @@
     <section class="main">
       <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
       <div class="tools" id="tools">
-        <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Customer or order number" aria-label="Find an order" autocomplete="off"></div>
+        <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Customer or order number" aria-label="Find an order" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
         <p class="ui-muted ui-small" id="count" role="status"></p>
       </div>
       <div class="ui-card" id="card"></div>
@@ -69,6 +75,7 @@
 <main class="ui-page ui-page--narrow record" id="record" hidden></main>
 
 <div class="ui-menu" id="row-menu" popover aria-label="Actions">
+  <button class="ui-menu__item" id="pack-row"><i data-ui-icon="check"></i><span></span></button>
   <button class="ui-menu__item" id="print"><i data-ui-icon="printer"></i><span>Print packing slip</span></button>
   <div class="ui-menu__sep"></div>
   <div class="ui-menu__label" id="days-label">Deliver on</div>
@@ -183,20 +190,23 @@ if (state === 'long') {
 }
 if (state === 'many') list = Array.from({ length: 24 }, (_, i) => list.map((o, k) => ({ ...o, id: 1043 + i * 58 + k }))).flat().sort((a, b) => a.day - b.day || a.id - b.id);
 
+/* The small line at the end: the day, or that it is done */
+const fate = (o) => (o.done ? `${ui.icon('check', 'sm')}Packed` : DAYS[o.day].short);
 const hits = () => { const q = $('find').value.trim(); return list.filter((o) => ui.matches(`${o.name} ${support(o)}`, q)); };
 function row(o) {
   const q = $('find').value.trim();
-  return `<li class="ui-list__row ui-list__row--link row" data-id="${o.id}">
+  return `<li class="ui-list__row ui-list__row--link row${o.done ? ' is-done' : ''}" data-id="${o.id}">
     ${state === 'no-picture' ? '' : `<span class="ui-avatar" aria-hidden="true">${initials(o.name)}</span>`}
     <span class="ui-two ui-two--wrap"><a class="name" href="#order-${o.id}">${ui.mark(o.name, q)}</a><small>${ui.mark(support(o), q)}</small></span>
-    <span class="ui-two end"><span>${ui.money(o.total)}</span><small class="day">${DAYS[o.day].short}</small></span>
+    <span class="ui-two end"><span>${ui.money(o.total)}</span><small class="day">${fate(o)}</small></span>
     <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="row-menu" data-ui-align="end" aria-label="Actions for ${ui.escape(o.name)}, order ${o.id}">${ui.icon('more')}</button>
   </li>`;
 }
 function paint() {
-  const card = $('card'), q = $('find').value.trim(), all = hits(), part = all.slice(0, shown), n = list.length;
+  const card = $('card'), q = $('find').value.trim(), all = hits(), part = all.slice(0, shown), n = list.length, left = list.filter((o) => !o.done).length;
+  $('show').classList.toggle('is-finding', !!q);
   $('tools').hidden = n < 2;
-  $('count').textContent = q ? `${all.length} of ${n.toLocaleString('en-AU')} orders` : `${n.toLocaleString('en-AU')} orders to pack, soonest first`;
+  $('count').textContent = q ? `${all.length} of ${n.toLocaleString('en-AU')} orders` : `${left.toLocaleString('en-AU')} orders to pack, soonest first`;
   if (!n) {
     card.innerHTML = `<div class="ui-empty">${ui.icon('inbox')}<h3>No orders to pack</h3><p>New orders from the shop show up here.</p></div>`;
   } else if (!all.length) {
@@ -218,14 +228,21 @@ for (const t of ['click', 'keydown']) document.addEventListener(t, (e) => {
   const by = e.target.closest?.('.main .row > .ui-btn'); if (by) menuFor = list.find((o) => o.id === +by.closest('li').dataset.id);
 }, true);
 $('row-menu').addEventListener('beforetoggle', (e) => {
+  if (e.newState === 'open') $('pack-row').lastElementChild.textContent = menuFor.done ? 'Mark as not packed' : 'Mark as packed';
   if (e.newState === 'open') $('days').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === menuFor.day}" data-day="${i}">${ui.icon('check', 'sm')}<span>${d.short}</span></button>`)).join('');
 });
+/* Packed or not, from the row menu or from the order itself. The row stays where it is, muted, until the list is next opened. */
+function pack(o, then) {
+  const set = (done) => { o.done = done; const y = scrollY; paint(); scrollTo(0, y); then(); };
+  const was = o.done; set(!was); ui.toast(`${o.name} is marked as ${o.done ? 'packed' : 'not packed'}`, { action: 'Undo', onAction: () => set(was) });
+}
+$('pack-row').onclick = () => { const o = menuFor; pack(o, () => $('card').querySelector(`[data-id="${o.id}"] > .ui-btn`)?.focus({ preventScroll: true, focusVisible: false })); };
 $('print').onclick = () => ui.toast(`Packing slip for ${menuFor.name} sent to the printer`);
 $('days').onclick = (e) => {
   const to = e.target.closest('[data-day]'); if (!to || +to.dataset.day === menuFor.day) return;
   const o = menuFor, was = o.day;
   /* The row keeps its place until the list is next opened: a row that jumps away looks deleted. */
-  const set = (day) => { o.day = day; const c = $('card').querySelector(`[data-id="${o.id}"] .day`); if (c) c.textContent = DAYS[day].short; };
+  const set = (day) => { o.day = day; const c = $('card').querySelector(`[data-id="${o.id}"] .day`); if (c) c.innerHTML = fate(o); };
   set(+to.dataset.day);
   ui.toast(`${o.name} is now delivered ${when(o.day)}`, { action: 'Undo', onAction: () => { set(was); $('card').querySelector(`[data-id="${o.id}"] > .ui-btn`)?.focus({ preventScroll: true, focusVisible: false }); } });
 };
@@ -254,6 +271,7 @@ function route() {
     lastHash = location.hash;
     record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}Orders</a>
       <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(page.title)}</h1></div><p class="ui-pagehead__lead">${ui.escape(page.lead)}</p></header>
+      ${page.order ? `<div class="do"><button class="ui-btn${page.order.done ? '' : ' ui-btn--primary'}" id="pack">${page.order.done ? 'Mark as not packed' : 'Mark as packed'}</button></div>` : ''}
       <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">${page.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${ui.escape(b)}</dd></div>`).join('')}</dl></div></div>`;
     listPage.hidden = true; record.hidden = false; scrollTo(0, 0);
     record.querySelector('h1').focus({ preventScroll: true });
@@ -262,8 +280,13 @@ function route() {
     listPage.querySelector(`a[href="${lastHash}"]`)?.focus({ preventScroll: true });
   }
 }
-const orderPage = (o) => o && { title: o.name, lead: `Order #${o.id}, ${o.done ? 'packed today' : `delivery ${o.day < 2 ? when(o.day) : `${DAYS[o.day].word} ${DAYS[o.day].date}`}`}.`, facts: [['Total', ui.money(o.total)], ['Items', String(o.items)], ['Delivery', `${DAYS[o.day].word}, ${DAYS[o.day].date}`], ['Delivery note', o.note || 'None'], ['Status', o.done ? 'Packed' : 'To pack']] };
+const orderPage = (o) => o && { order: o, title: o.name, lead: `Order #${o.id}, ${o.done ? 'packed today' : `delivery ${o.day < 2 ? when(o.day) : `${DAYS[o.day].word} ${DAYS[o.day].date}`}`}.`, facts: [['Total', ui.money(o.total)], ['Items', String(o.items)], ['Delivery', `${DAYS[o.day].word}, ${DAYS[o.day].date}`], ['Delivery note', o.note || 'None'], ['Status', o.done ? 'Packed' : 'To pack']] };
 addEventListener('hashchange', route);
+record.addEventListener('click', (e) => { if (!e.target.closest('#pack')) return;
+  const { order } = find(location.hash);
+  /* Undo may be pressed here, or later from the list */
+  pack(order, () => { route(); (record.hidden ? listPage.querySelector(`a[href="#order-${order.id}"]`) : $('pack'))?.focus({ preventScroll: true, focusVisible: false }); });
+});
 
 const wait = () => { $('tools').hidden = true; $('card').innerHTML = `<ul class="ui-list" aria-hidden="true">${[46, 34, 52, 40, 30, 48].map((w) => `<li class="ui-list__row row"><span class="ui-skel ui-skel--circle"></span><span class="skel"><span class="ui-skel" style="width:${w}%"></span><span class="ui-skel" style="width:${w * .6}%"></span></span><span class="ui-skel" style="width:56px;margin-right:16px"></span></li>`).join('')}</ul><p class="ui-sr" role="status">Loading orders</p>`; };
 if (state === 'loading') wait();

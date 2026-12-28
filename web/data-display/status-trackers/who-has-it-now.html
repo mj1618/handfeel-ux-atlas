@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval chain tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap :is(h1, h2, h3, p) { margin: 0; text-wrap: pretty; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } }
+  .wrap { max-width: 1040px; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6) 64px; align-items: start; }
+  .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-6); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: var(--sp-4); flex: 1 1 420px; min-width: 0; } .who > div { display: grid; gap: 2px; min-width: 0; } .who .ui-avatar { width: 56px; height: 56px; font-size: 18px; flex: none; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .chain { margin: 0; padding: 0; list-style: none; } .chain > li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 0 0 var(--sp-6); } .chain > li:last-child { padding-bottom: 0; }
+  .chain > li::before { content: ""; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--line); } .chain > li:last-child::before { display: none; } .chain > .is-ok::before { background: var(--primary); }
+  .face { position: relative; width: 40px; height: 40px; } .face .ui-avatar { width: 40px; height: 40px; font-size: 14px; } .is-next .ui-avatar { background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 2px var(--line-press) inset; }
+  .is-now .face { border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary); }
+  .face > i { position: absolute; right: -8px; bottom: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); background: var(--primary); color: var(--on-primary); } .face > i .ui-icon { width: 14px; height: 14px; stroke-width: 2.2; } .is-no .face > i { background: var(--bad); color: var(--surface); } .is-passed .face > i { background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 1.5px var(--line-press); }
+  .chain b { font-weight: var(--fw-medium); } .is-now .name b, .is-no .name b { font-weight: var(--fw-strong); } .name { min-width: 0; line-height: 20px; } .name small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .did { text-align: right; line-height: 20px; font-variant-numeric: tabular-nums; } .did small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .is-now .did span { font-weight: var(--fw-strong); } .is-no .did span { color: var(--bad); font-weight: var(--fw-strong); } .is-next .did span { color: var(--text-muted); }
+  .says { grid-column: 2 / -1; margin-top: var(--sp-2) !important; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); justify-self: start; line-height: 20px; }
+  .rem { grid-column: 2 / -1; display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  aside { display: grid; gap: var(--sp-4); } aside .ui-dl { margin: 0; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } aside { padding-top: var(--sp-5); border-top: 1px solid var(--line); } }
+  @media (max-width: 640px) { .acts { width: 100%; } .acts .ui-btn { flex: 1 1 auto; } .chain > li { grid-template-columns: 40px minmax(0, 1fr); } .did { grid-column: 2; text-align: left; } .did small { display: inline; } .did small::before { content: " · "; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="top"><div class="who"><span id="big" aria-hidden="true"></span><div><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></div></div><div class="acts" id="acts"></div></header>
+  <section aria-label="Approvals"><ol class="chain" id="chain"></ol></section>
+  <aside aria-label="The purchase order"><h2>Purchase order PO-7731</h2>
+    <dl class="ui-dl"><dt>Amount</dt><dd class="ui-num" id="sum">$7,164.00</dd><dt>Supplier</dt><dd>Harrow Street</dd><dt>For</dt><dd>Second room</dd><dt>Order by</dt><dd>Mon 4 January</dd></dl>
+    <p class="fine">24 café chairs, 6 tables and 24 seat cushions. After Monday 4 January the price changes.</p></aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="else" popover><div class="ui-menu__label">Ask somebody else to approve</div>
+  <button class="ui-menu__item" data-to="lucy"><span class="ui-two"><span>Lucy Tran</span><small>Stands in for Nina, up to $10,000</small></span></button>
+  <button class="ui-menu__item" data-to="daniel"><span class="ui-two"><span>Daniel Whitlock</span><small>Nina’s manager, can approve for her</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" aria-labelledby="edit-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t">Change it and send it again</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><fieldset class="ui-choices"><legend>What to order</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cut" value="6300" checked><span class="ui-choice__text"><span>Leave out the cushions</span><span class="ui-small ui-muted">New total $6,300.00</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cut" value="7164"><span class="ui-choice__text"><span>Keep everything</span><span class="ui-small ui-muted">Total stays $7,164.00</span></span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="reply">Answer to Nina <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="reply" rows="3"></textarea></div>
+    <p class="fine">Grace’s approval stays, because the amount does not go up.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send to Nina</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  const P = { theo: ['Theo Marsh', 'You, shop manager', 'TM', 3], grace: ['Grace Okafor', 'Operations manager', 'GO', 1], nina: ['Nina Castellano', 'Finance manager', 'NC', 4], lucy: ['Lucy Tran', 'Standing in for Nina Castellano', 'LT', 2], daniel: ['Daniel Whitlock', 'Director, for anything over $5,000', 'DW', 5], buy: ['Ravi Menon or Lucy Tran', 'Purchasing, one of them sends the order', '1 of 2', 0] };
+  const asked = { p: 'theo', s: 'ok', did: 'Asked for it', at: 'Wed 23 Dec, 4:05 pm' }, grace = { p: 'grace', s: 'ok', did: 'Approved', at: 'Thu 24 Dec, 9:20 am', says: 'Fits the budget for the second room.' };
+  const last = [{ p: 'daniel', s: 'next', did: 'Next', at: 'Usually takes 1 day' }, { p: 'buy', s: 'next', did: 'Last step', at: 'Same day' }];
+  const S = {
+    default: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Has it now', at: 'For 2 working days' }, ...last], title: 'Waiting for Nina Castellano', lead: 'Finance manager. Since Thursday 24 December. She usually answers within a day.' },
+    away: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Away until Mon 4 Jan', at: 'Has had it 2 working days' }, ...last], title: 'Nina Castellano is away until Monday 4 January', lead: 'That is the last day to order. Lucy Tran can approve for her.', away: true },
+    refused: { chain: [asked, grace, { p: 'nina', s: 'no', did: 'Said no', at: 'Today, 1:15 pm', says: 'We are $900 over for this quarter. Can the cushions wait until February?' }, ...last], title: 'Nina Castellano said no', lead: 'It is back with you since 1:15 pm today. Change it and send it again, or withdraw it.', refused: true },
+    approved: { chain: [asked, grace, { p: 'nina', s: 'ok', did: 'Approved', at: 'Today, 10:05 am' }, { p: 'daniel', s: 'ok', did: 'Approved', at: 'Today, 1:30 pm' }, { p: 'buy', s: 'ok', did: 'Order sent by Ravi Menon', at: 'Today, 2:10 pm' }], title: 'Approved and ordered', lead: 'Ravi Menon sent the order to Harrow Street today at 2:10 pm.', done: true } };
+  let st, reminded, before;
+  const face = (p, s) => P[p][3] ? `<span class="ui-avatar ui-avatar--${P[p][3]}" aria-hidden="true">${P[p][2]}</span>` : `<span class="ui-avatar" aria-hidden="true">${ui.icon('users')}</span>`;
+  const BADGE = { ok: 'check', no: 'x', passed: 'arrow-right' }, WORD = { ok: 'Done', now: 'Now', no: 'Stopped here', next: 'Not yet', passed: 'Passed on' };
+  const draw = () => { const holder = st.chain.find((x) => x.s === 'now' || x.s === 'no') || st.chain[st.chain.length - 1];
+    $('#big').innerHTML = st.done ? `<span class="ui-avatar" style="background:var(--primary);color:var(--on-primary)">${ui.icon('check')}</span>` : face(holder.p); $('#title').textContent = st.title; $('#lead').textContent = st.lead;
+    const first = P[holder.p][0].split(' ')[0];
+    $('#acts').innerHTML = st.done ? '<button class="ui-btn" id="view">Open the order</button>' : st.refused ? '<button class="ui-btn ui-btn--primary" data-ui-dialog="edit">Change and send again</button><button class="ui-btn" id="drop">Withdraw</button>'
+      : st.away ? '<button class="ui-btn ui-btn--primary" id="lucy">Ask Lucy Tran</button><button class="ui-btn" data-ui-menu="else" data-ui-align="end">Ask somebody else</button>'
+      : `<button class="ui-btn ui-btn--primary" id="nudge"${reminded ? ' disabled' : ''}>${reminded ? 'Reminder sent' : 'Remind ' + first}</button>${holder.p === 'nina' ? '<button class="ui-btn" data-ui-menu="else" data-ui-align="end">Ask somebody else</button>' : ''}`;
+    $('#chain').innerHTML = st.chain.map((x) => `<li class="is-${x.s}"${x.s === 'now' ? ' aria-current="step"' : ''}><span class="face">${face(x.p)}${BADGE[x.s] ? `<i aria-hidden="true">${ui.icon(BADGE[x.s])}</i>` : ''}</span><span class="name"><b><span class="ui-sr">${WORD[x.s]}: </span>${P[x.p][0]}</b><small>${P[x.p][1]}</small></span><span class="did"><span>${x.did}</span><small>${x.at}</small></span>${x.says ? `<p class="says">${h(x.says)}</p>` : ''}${x.rem ? `<p class="rem">${ui.icon('bell', 'sm')}${x.rem}</p>` : ''}</li>`).join(''); };
+  const load = () => { st = S[ui.state] || S.default; reminded = false; $('#sum').textContent = '$7,164.00'; draw(); };
+  const pass = (to) => { before = { st, reminded }; const c = st.chain.map((x) => ({ ...x })), i = c.findIndex((x) => x.s === 'now'); c[i] = { p: 'nina', s: 'passed', did: 'Passed on by you', at: 'Today, 2:52 pm' };
+    if (to === 'lucy') c.splice(i + 1, 0, { p: 'lucy', s: 'now', did: 'Has it now', at: 'Since just now' }); else c[i + 1] = { p: 'daniel', s: 'now', did: 'Has it now', at: 'Since just now' };
+    const n = P[to][0]; st = { chain: c, title: `Waiting for ${n}`, lead: to === 'lucy' ? 'Standing in for Nina Castellano. Since just now.' : 'Director. He decides for Nina and for himself. Since just now.' }; reminded = false; draw(); $('#title').focus({ preventScroll: true });
+    ui.toast(`${n} has it now. Nina was told.`, { action: 'Undo', onAction() { ({ st, reminded } = before); draw(); $('#title').focus({ preventScroll: true }); } }); };
+  $('#acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'nudge' && !reminded) { reminded = true; st = { ...st, chain: st.chain.map((x) => x.s === 'now' ? { ...x, rem: 'Reminded today at 2:52 pm. You can do it again tomorrow.' } : x) }; draw(); ui.say('Reminder sent. You can send another one tomorrow.'); $('#title').focus({ preventScroll: true }); }
+    if (b.id === 'lucy') pass('lucy'); if (b.id === 'view') ui.toast('Order #1048 opens here.');
+    if (b.id === 'drop') { before = st; st = { ...st, refused: false, done: true, title: 'You withdrew it', lead: 'Nobody has to do anything. PO-7731 is kept as a draft.', chain: st.chain.slice(0, 3) }; draw(); $('#acts').innerHTML = ''; ui.toast('PO-7731 withdrawn', { action: 'Undo', onAction() { st = before; draw(); } }); $('#title').focus({ preventScroll: true }); } });
+  $('#else').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) pass(b.dataset.to); });
+  $('#edit').addEventListener('close', (e) => { if (e.target.returnValue !== 'send') return; const v = +$('[name=cut]:checked').value, text = $('#reply').value.trim(); $('#sum').textContent = ui.money(v); e.target.returnValue = '';
+    st = { title: 'Waiting for Nina Castellano', lead: `Finance manager. You sent it again just now, for ${ui.money(v)}.`, chain: [asked, grace, { p: 'nina', s: 'no', did: 'Said no', at: 'Today, 1:15 pm', says: 'We are $900 over for this quarter. Can the cushions wait until February?' }, { p: 'theo', s: 'ok', did: 'Changed it', at: 'Today, 2:52 pm', says: text || (v < 7164 ? 'Cushions left out.' : '') }, { p: 'nina', s: 'now', did: 'Has it now', at: 'Since just now' }, ...last] }; reminded = false; draw(); setTimeout(() => $('#title').focus({ preventScroll: true })); });
+  load(); document.addEventListener('ui:state', load);
+}
+</script>
+</body>
+</html>

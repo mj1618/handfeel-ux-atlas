@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searchable workspace switcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every switcher demo: the frame of a small bookkeeping app, so the switcher has something to switch */
+  body { background: var(--surface); }
+  .stagebox { padding: 24px; }
+  .frame { display: grid; grid-template-columns: 256px minmax(0, 1fr); max-width: 1120px; height: 560px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .side { display: flex; flex-direction: column; min-width: 0; padding: 12px; border-right: 1px solid var(--line); background: var(--bg); }
+  .side .ui-nav { margin-top: 12px; }
+  .side__end { margin-top: auto; }
+  .bar { display: none; }
+  .body { min-width: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 20px; padding: 24px 32px 32px; outline: 0; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .pg h1:focus { outline: 0; }
+  .pg__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .pg__top p { margin: 2px 0 0; color: var(--text-muted); }
+  .pg__where { margin: 0 0 2px; color: var(--text-muted); font-size: var(--fs-13); }
+  .pg .is-late { color: var(--bad); }
+  .draft { display: flex; align-items: flex-end; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .draft .ui-field { flex: 1; min-width: 0; } .draft .ui-field + .ui-field { flex: 0 1 140px; }
+  .ui-menu__item > :is(.ui-avatar, .ui-badge) { flex: none; }
+  .sw .ui-two small { font-size: var(--fs-13); }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0; }
+    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; }
+    .side { display: none; } .body { overflow: visible; }
+    .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+    .pg { padding: 20px 16px 40px; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
+  }
+  /* ---- this option ---- */
+  .find { width: 400px; }
+  .find__head { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .find__head input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font-size: var(--fs-14); appearance: none; }
+  .find__head input::placeholder { color: var(--text-muted); opacity: 1; } .find__head input::-webkit-search-cancel-button { display: none; }
+  .find .ui-listbox { max-height: 372px; background: var(--surface-float); }
+  .find .ui-option { min-height: 44px; }
+  .find .ui-option > .ui-avatar { flex: none; }
+  .find .ui-option[aria-selected="true"] .now { color: var(--text-muted); }
+  .find__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px; border-top: 1px solid var(--line); }
+  .find__none { padding: 20px 16px 24px; text-align: center; color: var(--text-muted); } .find__none b { display: block; color: var(--text); }
+  .bar .ui-switcher { flex: 1; min-width: 0; min-height: 44px; }
+  .star[aria-pressed="true"] .ui-icon { fill: currentColor; color: var(--accent); }
+  .all .ui-table .is-star { width: 44px; padding-right: 0; }
+  .all .co { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; } .all .co:hover .ui-two > :first-child { text-decoration: underline; }
+  .all .ui-toolbar .ui-control { flex: 1; max-width: 320px; }
+  @media (max-width: 767px) {
+    .find[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; height: 88dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+    .find[popover]:popover-open { display: flex; flex-direction: column; } .find[popover]::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); }
+    .find .ui-listbox { flex: 1; min-height: 0; max-height: none; } .find .ui-option { min-height: 52px; } .find__head { height: 56px; flex: none; } .find__head input { font-size: 16px; }
+    .find__foot { flex: none; padding: 8px; } .find__foot .ui-btn { min-height: 44px; }
+    .all .is-star { display: none; } .all .ui-toolbar .ui-control { flex: 1 0 100%; max-width: none; } .all .co { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+  <aside class="side"><button class="ui-switcher" id="sw-side" type="button" aria-haspopup="dialog" data-ui-tip="Switch company" data-ui-tip-key="o"></button><div id="nav"></div></aside>
+  <div class="body"><div class="bar"><button class="ui-switcher" id="sw-bar" type="button" aria-haspopup="dialog"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="drawer" aria-label="Open the menu"><i data-ui-icon="menu"></i></button></div><main class="pg"></main></div>
+</div></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="drawer" aria-label="Menu"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="nav-phone"></div></dialog>
+<div class="ui-popover ui-popover--flush find" id="find" popover role="dialog" aria-label="Switch company">
+  <div class="find__head"><i data-ui-icon="search sm"></i><input type="search" id="q" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" aria-label="Find a company" placeholder="Find a company or town" autocomplete="off" spellcheck="false"></div>
+  <div class="ui-listbox" id="list" role="listbox" aria-label="Companies"></div>
+  <div class="find__none" id="none" hidden></div>
+  <div class="find__foot"><button class="ui-btn ui-btn--ghost" type="button" id="to-all">All 64 companies<i data-ui-icon="arrow-right sm"></i></button><button class="ui-btn ui-btn--ghost star" type="button" id="star"></button></div>
+</div>
+<script>
+/* ---- A bookkeeping app. Priya Nair keeps the books of several companies. Every switcher demo uses the same people, companies and pages. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const CO = {
+  fitzroy: { name: 'Northside Cafe', at: 'Fitzroy', c: 2 },
+  geelong: { name: 'Northside Cafe', at: 'Geelong', c: 4 },
+  bright: { name: 'Bright & Lane Interiors', at: 'Newcastle', c: 3 },
+  hotel: { name: 'Harbour Hotel', at: 'Hobart', c: 1 },
+  cedar: { name: 'Cedar Dental', at: 'Ballarat', c: 5, no: ['payroll'] },
+};
+const PAGES = { home: ['Home', 'home'], invoices: ['Invoices', 'file'], bills: ['Bills', 'receipt'], payroll: ['Payroll', 'users'] };
+const initials = (n) => n.replace(/[^\p{L}\s]/gu, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--square ui-avatar--${CO[id].c}" aria-hidden="true">${initials(CO[id].name)}</span>`;
+const full = (id) => (CO[id].at ? `${CO[id].name}, ${CO[id].at}` : CO[id].name);
+
+/* The books of a company are made from its id, so they are always the same and never the same as next door's */
+const WHO = ['Olivia Grant', 'Daniel Osei', 'Wattle Primary School', 'Ana Ferreira', 'Mei Tanaka', 'Hillside Rowing Club', 'Callum Reid', 'Ingrid Solberg', 'Station Street Offices', 'Yusuf Demir', 'Sofia Marin', 'Eastern Property Group'];
+const FROM = ['Coast Coffee Roasters', 'City Water', 'Harbour Bakery', 'Clean Linen Service', 'Loom and Field Fabrics', 'Eastside Print', 'Bluegum Energy', 'Corner Hardware', 'Metro Courier', 'Orchard Produce'];
+const seed = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; };
+function books(id) {
+  const co = CO[id]; if (co.books) return co.books; if (co.fresh) return (co.books = { invoices: [], bills: [], payroll: [], bank: 0 });
+  const r = seed(id + 'x'), pick = (list, n) => list.map((x) => [r(), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  const amount = (a, b) => Math.round((a + r() * (b - a)) * 20) / 20, base = 1000 + Math.floor(r() * 3000), late = id === 'fitzroy' ? 2 : Math.floor(r() * 4), soon = Math.floor(r() * 4);
+  return (co.books = {
+    invoices: pick(WHO, 6).map((who, i) => ({ who, no: `INV-${base - i * 3}`, due: i < late ? `${[4, 11, 18][i]} Dec` : i < 5 ? `${3 + i * 4} Jan` : '2 Dec', sum: amount(90, 1900), st: i < late ? 'late' : i < 5 ? 'open' : 'paid' })),
+    bills: pick(FROM, 5).map((who, i) => ({ who, no: `Bill ${base + 200 - i}`, due: i < soon ? `${29 + i} Dec` : i < 4 ? `${6 + i * 4} Jan` : '8 Dec', sum: amount(60, 1400), st: i < soon ? 'pay' : i < 4 ? 'open' : 'paid' })),
+    payroll: ['31 Dec', '17 Dec', '3 Dec', '19 Nov'].map((d, i) => ({ who: `Pay run to ${d}`, no: `${4 + Math.floor(co.c * 2)} people`, due: d, sum: amount(8200, 9400), st: i ? 'paid' : 'pay' })),
+    bank: 2 + Math.floor(r() * 14),
+  });
+}
+const lateOf = (id) => books(id).invoices.filter((x) => x.st === 'late'), payOf = (id) => books(id).bills.filter((x) => x.st === 'pay');
+const total = (rows) => ui.money(rows.reduce((n, x) => n + x.sum, 0)), count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const STATUS = { late: '<span class="is-late">Overdue</span>', open: 'Not due yet', paid: '<span class="ui-muted">Paid</span>', pay: 'Pay this week' };
+const drafts = {}; // what somebody was typing, kept per company
+const table = (cols, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c) => `<th${c[0] === '#' ? ' class="is-num"' : ''}>${c.replace('#', '')}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(x.who)}</span><small>${x.no}</small></span></td><td data-m="meta">${x.due}</td><td class="is-num" data-m="end">${ui.money(x.sum)}</td><td data-m="status">${STATUS[x.st]}</td></tr>`).join('')}</tbody></table></div>`;
+const top_ = (id, h, lead, button = '') => `<div class="pg__top"><div><p class="pg__where">${esc(full(id))}</p><h1 tabindex="-1">${h}</h1><p>${lead}</p></div>${button}</div>`;
+function pageHtml(id, page) {
+  const b = books(id), late = lateOf(id), pay = payOf(id);
+  if (CO[id].fresh) return `${top_(id, PAGES[page][0], 'Nothing here yet.')}<div class="ui-empty">${ui.art('money')}<h3>${esc(CO[id].name)} is ready</h3><p>Connect its bank account and the last 90 days appear here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-say="Bank connection opens here">Connect a bank account</button></div></div>`;
+  if (page === 'home') return `${top_(id, 'Home', 'What needs doing today.')}<div class="ui-card"><ul class="ui-list">${[['invoices', 'file', count(late.length, 'overdue invoice'), total(late)], ['bills', 'receipt', count(pay.length, 'bill') + ' to pay this week', total(pay)], ['home', 'bank', count(b.bank, 'bank line') + ' to match', '']].filter((x) => x[2][0] !== '0').map(([p, icon, text, sum]) => `<li><button class="ui-list__row" type="button" data-page="${p}">${ui.icon(icon)}<span class="ui-list__main">${text}</span><span class="ui-list__end"><span class="ui-num">${sum}</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul></div>`;
+  if (page === 'invoices') { const d = drafts[id];
+    return `${top_(id, 'Invoices', `${late.length ? `${late.length} overdue, ${total(late)}` : 'None overdue'}.`, d ? '' : '<button class="ui-btn ui-btn--primary" type="button" data-new>New invoice</button>')}${d ? `<form class="draft" data-draft><div class="ui-field"><label class="ui-label" for="d-who">Customer</label><input class="ui-input" id="d-who" name="who" value="${esc(d.who)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="d-sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-sum" name="sum" inputmode="decimal" value="${esc(d.sum)}"></div></div><button class="ui-btn ui-btn--primary">Save invoice</button><button class="ui-btn" type="button" data-drop>Discard</button></form>` : ''}${table(['Customer', 'Due', '#Amount', 'Status'], b.invoices)}`; }
+  if (page === 'bills') return top_(id, 'Bills', pay.length ? `${count(pay.length, 'bill')} to pay this week, ${total(pay)}.` : 'Nothing to pay this week.') + table(['Supplier', 'Due', '#Amount', 'Status'], b.bills);
+  return top_(id, 'Payroll', 'The next pay day is 31 December.') + table(['Pay run', 'Pay day', '#Amount', 'Status'], b.payroll);
+}
+const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
+
+/* Go somewhere. The same page in the other company if it has one, its Home if not. */
+const app = { co: 'fitzroy', page: 'invoices', draw() {} };
+function go(id, page = app.page, { focus = true, quiet } = {}) {
+  const moved = id !== app.co, lost = CO[id].no?.includes(page), had = moved && drafts[app.co] && (drafts[app.co].who || drafts[app.co].sum) ? app.co : '';
+  if (lost) page = 'home'; $$('.ui-toast').forEach((x) => x.remove());
+  Object.assign(app, { co: id, page }); app.draw();
+  $('.pg').innerHTML = pageHtml(id, page); $('.body').scrollTop = 0; document.title = `${PAGES[page][0]}, ${full(id)}`;
+  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll here, so this is its Home.</p></div></div>`); }
+  if (quiet) return;
+  if (had) ui.toast(`Your invoice draft is kept in ${full(had)}`, { action: 'Go back', onAction: () => go(had, 'invoices') });
+  if (moved) ui.say(`Now in ${full(id)}, ${PAGES[page][0]}`);
+  if (focus) $('.pg h1').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-page], [data-new], [data-drop], [data-say]'); if (!t) return;
+  if (t.dataset.page) { e.preventDefault(); $('dialog[open]')?.close(); go(app.co, t.dataset.page); }
+  if ('new' in t.dataset) { drafts[app.co] = { who: '', sum: '' }; go(app.co); $('#d-who').focus(); }
+  if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
+  if (t.dataset.say) ui.toast(t.dataset.say);
+});
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('submit', (e) => {
+  if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
+  const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }
+  const b = books(app.co); b.invoices.unshift({ who: d.who.trim(), no: `INV-${3 + Math.max(...b.invoices.map((x) => +x.no.slice(4)))}`, due: '27 Jan', sum, st: 'open' }); delete drafts[app.co]; const at = full(app.co); go(app.co); ui.toast(`Invoice saved in ${at}`);
+});
+
+/* ---- this option ---- */
+/* 59 more companies, so that a list is no longer enough. A star after the town: no access. */
+Object.assign(CO.cedar, { no: undefined });
+`Acacia Physiotherapy,Geelong|Alder Street Dental,Ballarat|Anchor Marine Supplies,Hobart|Ashgrove Veterinary Clinic,Bendigo|Banksia Early Learning,Newcastle|Baxter Plumbing,Fitzroy|Bay Street Optical,Hobart|Beacon Electrical,Geelong|Birchwood Joinery,Ballarat|Blue Door Books,Fitzroy|Bridge Road Cycles,Richmond|Brooks and Hale Architects,Newcastle|Campbell Roofing,Bendigo|Castle Hill Bakery,Ballarat|Clearwater Pools,Newcastle|Copper Lane Coffee,Richmond|Darling Street Florist,Richmond|Delgado Landscaping,Geelong|Eastgate Pharmacy,Bendigo|Elm Tree Furniture,Hobart|Falcon Freight,Newcastle|Fenwick Legal,Fitzroy*|Firefly Events,Richmond|Garden City Nursery,Ballarat|Glenview Aged Care,Bendigo|Granite Peak Climbing,Hobart|Greenfield Produce,Geelong|Harbour Bakery,Hobart|Harbour Hotel Bar,Hobart|Harbour Street Music,Newcastle|Hawthorn Hair Studio,Richmond|Highfield Tutors,Fitzroy|Ironbark Constructions,Bendigo|Jasmine Thai Kitchen,Richmond|Kingfisher Travel,Newcastle|Kookaburra Childcare,Geelong|Lakeside Motors,Ballarat|Larkspur Cleaning,Fitzroy|Lighthouse Print,Hobart|Magnolia Day Spa,Richmond|Maple Leaf Removals,Bendigo|Meridian Surveying,Newcastle|Millbrook Winery,Ballarat|North Shore Yoga,Newcastle|Oakdale Farm Supplies,Bendigo|Orchard Lane Grocer,Hobart|Parkside Medical Centre,Geelong*|Pearson Insurance Brokers,Fitzroy|Pinewood Cabins,Hobart|Quayside Seafood,Geelong|Redgum Timber,Bendigo|Riverside Rowing Supplies,Ballarat|Saltbush Catering,Geelong|Silverline Glass,Newcastle|Southbank Studio,Richmond|Stonemill Flour,Ballarat|Tidewater Boats,Hobart|Wattle Street Gallery,Fitzroy|Willow Creek Vets,Bendigo`.split('|').forEach((s, i) => { const [name, at] = s.split(','); CO[name.toLowerCase().replace(/[^a-z]+/g, '-')] = { name, at: at.replace('*', ''), c: 1 + (i % 6), shut: at.endsWith('*') }; });
+const ALL = Object.keys(CO).sort((a, b) => full(a).localeCompare(full(b))), todo = (id) => (CO[id].shut ? 0 : lateOf(id).length + payOf(id).length);
+let stars = ['hotel', 'bright', 'garden-city-nursery'], recent = ['geelong', 'baxter-plumbing', 'quayside-seafood', 'fenwick-legal', 'copper-lane-coffee', 'cedar'].filter((id) => !CO[id].shut), asked = {}, mode = 'app';
+const WHEN = ['Now', 'Today, 9:12 am', 'Today, 8:40 am', 'Yesterday', '23 Dec', '22 Dec', '21 Dec'];
+
+const button = (id) => `${face(id, 'md')}<span class="ui-switcher__text"><b class="ui-strong">${esc(CO[id].name)}</b><small class="ui-muted">${CO[id].at}</small></span>${ui.icon('up-down', 'sm')}`;
+const from = () => ($('#sw-side').offsetParent ? $('#sw-side') : $('#sw-bar'));
+app.draw = () => {
+  mode = 'app'; $('.pg').classList.remove('all');
+  for (const b of ['#sw-side', '#sw-bar']) { $(b).innerHTML = button(app.co); $(b).setAttribute('aria-label', `${full(app.co)}. Switch company`); }
+  $('#nav').innerHTML = $('#nav-phone').innerHTML = navHtml(app.page);
+};
+const starText = () => { const on = stars.includes(app.co); $('#star').innerHTML = `${ui.icon('star', 'sm')}${on ? 'Starred' : 'Star this company'}`; $('#star').setAttribute('aria-pressed', on); };
+
+/* The panel: starred, then last opened. As soon as somebody types, one list with the best match first. */
+const input = $('#q'), list = $('#list');
+const row = (id, words = '') => {
+  const co = CO[id], now = id === app.co, n = todo(id);
+  return `<div class="ui-option" role="option" id="o-${id}" data-co="${id}" aria-selected="${now}">${face(id)}<span class="ui-two"><span>${ui.mark(co.name, words)}</span><small>${ui.mark(co.at, words)}</small></span><span class="ui-option__end">${co.shut ? (asked[id] ? 'Access asked for' : `${ui.icon('lock', 'sm')}Ask for access`) : now ? '<span class="now">Open now</span>' : n ? `${n} to do` : ''}</span></div>`;
+};
+const rank = (id, w) => { const n = CO[id].name.toLowerCase(); return n.startsWith(w) ? 0 : n.split(' ').some((x) => x.startsWith(w)) ? 1 : CO[id].at.toLowerCase().startsWith(w) ? 2 : n.includes(w) ? 3 : 4; };
+function draw() {
+  const w = input.value.trim().toLowerCase(); let hits = [];
+  if (!w) list.innerHTML = `<div class="ui-listbox__label" role="presentation">Starred</div>${stars.map((id) => row(id)).join('')}<div class="ui-listbox__label" role="presentation">Last opened</div>${[...new Set([app.co, ...recent])].filter((id) => !stars.includes(id)).slice(0, 5).map((id) => row(id)).join('')}`;
+  else { hits = ALL.filter((id) => ui.matches(`${CO[id].name} ${CO[id].at}`, w)).sort((a, b) => rank(a, w) - rank(b, w) || !!CO[a].shut - !!CO[b].shut || ALL.indexOf(a) - ALL.indexOf(b)); list.innerHTML = hits.map((id) => row(id, w)).join(''); }
+  const none = !!w && !hits.length; list.hidden = none; $('#none').hidden = !none; list.scrollTop = 0;
+  if (none) $('#none').innerHTML = `<b>No company matches “${esc(input.value.trim())}”</b>Check the spelling, or look through all 64.`;
+  starText(); nav.refresh();
+  if (!w) { const first = $$('.ui-option', list).find((o) => o.dataset.co !== app.co); if (first) nav.set(first); }
+  if (w) ui.say(none ? 'No company matches' : count(hits.length, 'company', 'companies'));
+}
+const nav = ui.listbox(input, list, { first: true, pick(o) {
+  const id = o.dataset.co;
+  if (CO[id].shut) { asked[id] = true; $('.ui-option__end', o).textContent = 'Access asked for'; return ui.say(`Grace Whitlock was asked to give you access to ${CO[id].name}`); }
+  $('#find').hidePopover(); if (id !== app.co) { recent = [app.co, ...recent.filter((x) => x !== app.co && x !== id)]; go(id); } else from().focus();
+} });
+input.oninput = draw;
+let wasOpen = false; for (const s of ['#sw-side', '#sw-bar']) { $(s).addEventListener('pointerdown', () => { wasOpen = $('#find').matches(':popover-open'); }); $(s).addEventListener('click', () => { if (wasOpen) { wasOpen = false; $('#find').matches(':popover-open') && $('#find').hidePopover(); return; } openFind(); }); }
+function openFind(words = '') { input.value = words; ui.show($('#find'), from()); draw(); input.focus(); from().setAttribute('aria-expanded', true); }
+$('#find').addEventListener('toggle', (e) => { if (e.newState !== 'open') { $$('.ui-switcher').forEach((b) => b.setAttribute('aria-expanded', false)); if (document.activeElement === document.body) from().focus({ preventScroll: true, focusVisible: false }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'o' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, dialog')) { e.preventDefault(); openFind(); } });
+$('#star').onclick = () => { stars = stars.includes(app.co) ? stars.filter((x) => x !== app.co) : [...stars, app.co]; draw(); input.focus(); };
+$('#to-all').onclick = () => { $('#find').hidePopover(); overview(); };
+
+/* All companies on one page: what waits where */
+function overview(words = '') {
+  mode = 'all'; $('.pg').classList.add('all'); $$('.ui-nav__item[aria-current]').forEach((a) => a.removeAttribute('aria-current')); document.title = 'All companies';
+  $('.pg').innerHTML = `<div class="pg__top"><div><h1 tabindex="-1">All companies</h1><p>Most work waiting first.</p></div></div><div class="ui-toolbar"><div class="ui-control">${ui.icon('search')}<input class="ui-input" type="search" id="all-q" aria-label="Find a company or town" placeholder="Find a company or town" value="${esc(words)}"></div><span class="ui-muted" id="all-n" role="status"></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th class="is-star"><span class="ui-sr">Starred</span></th><th aria-sort="none"><button class="ui-sort" type="button">Company${ui.icon('arrow-down')}</button></th><th class="is-num" aria-sort="none"><button class="ui-sort" type="button">Overdue invoices${ui.icon('arrow-down')}</button></th><th class="is-num" aria-sort="none"><button class="ui-sort" type="button">Bills this week${ui.icon('arrow-down')}</button></th><th>Last opened</th></tr></thead><tbody id="all-rows"></tbody></table></div>`;
+  const opened = [app.co, ...recent], body = $('#all-rows');
+  body.innerHTML = ALL.slice().sort((a, b) => !!CO[a].shut - !!CO[b].shut || todo(b) - todo(a) || ALL.indexOf(a) - ALL.indexOf(b)).map((id) => { const s = CO[id].shut, late = s ? 0 : lateOf(id).length, pay = s ? 0 : payOf(id).length; return `<tr data-row="${id}"><td class="is-star"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm star" type="button" data-star="${id}" aria-pressed="${stars.includes(id)}" aria-label="Star ${esc(full(id))}">${ui.icon('star', 'sm')}</button></td><td data-m="title" data-value="${esc(full(id))}"><button class="co" type="button" data-open="${id}">${face(id)}<span class="ui-two"><span>${esc(CO[id].name)}</span><small>${CO[id].at}</small></span></button></td><td class="is-num" data-m="meta">${s ? '' : late}<span class="on-phone"></span></td><td class="is-num">${s ? '' : pay}</td><td data-m="end" class="ui-muted">${s ? (asked[id] ? 'Access asked for' : 'No access') : opened.includes(id) ? WHEN[opened.indexOf(id)] ?? '20 Dec' : 'This month'}</td></tr>`; }).join('');
+  if (matchMedia('(max-width: 767px)').matches) $$('[data-m="meta"]', body).forEach((td) => { const id = td.closest('tr').dataset.row; td.textContent = CO[id].shut ? '' : `${lateOf(id).length} overdue, ${count(payOf(id).length, 'bill')}`; });
+  const narrow = () => { let n = 0; $$('tr', body).forEach((tr) => { tr.hidden = !ui.matches(full(tr.dataset.row), $('#all-q').value); n += !tr.hidden; }); $('#all-n').textContent = n ? `${n} of 64` : 'No company matches'; };
+  $('#all-q').oninput = narrow; narrow(); $('.body').scrollTop = 0; $('.pg h1').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-star]'), o = e.target.closest('[data-open]');
+  if (s) { const id = s.dataset.star, on = !stars.includes(id); stars = on ? [...stars, id] : stars.filter((x) => x !== id); s.setAttribute('aria-pressed', on); }
+  if (o) { const id = o.dataset.open; if (CO[id].shut) { asked[id] = true; $('[data-m="end"]', o.closest('tr')).textContent = 'Access asked for'; ui.toast(`Grace Whitlock was asked to give you access to ${CO[id].name}`); } else { if (id !== app.co) recent = [app.co, ...recent.filter((x) => x !== app.co && x !== id)]; go(id, 'home'); } }
+});
+go('fitzroy', 'invoices', { quiet: true });
+document.addEventListener('ui:state', () => setTimeout(() => {
+  if (ui.state === 'default') openFind();
+  if (ui.state === 'searching') openFind('ha');
+  if (ui.state === 'no-access') openFind('fen');
+  if (ui.state === 'none') openFind('riverbend');
+  if (ui.state === 'all-companies') overview();
+}));
+</script>
+</body>
+</html>

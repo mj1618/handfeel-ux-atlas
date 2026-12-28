@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date and time on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtp { height: 100%; min-height: 844px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+  .dtp button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .dtp-bar { flex: none; display: grid; grid-template-columns: 90px 1fr 90px; align-items: center; height: 56px; padding: 0 8px; margin-top: 44px; }
+  .dtp-bar h1 { margin: 0; font-size: 17px; font-weight: 650; text-align: center; }
+  .dtp-bar button { height: 44px; padding: 0 8px; font-size: 17px; color: var(--accent); text-align: left; border-radius: 10px; }
+  .dtp-bar button:last-child { text-align: right; font-weight: 650; }
+  .dtp-form { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 24px; }
+  .dtp-card { background: var(--surface); border-radius: calc(var(--radius) + 4px); margin-bottom: 20px; overflow: hidden; }
+  .dtp-row { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 8px 6px 16px; font-size: 17px; }
+  .dtp-row > span:first-child { flex: 1; }
+  .dtp-row > .dtp-val { color: var(--text-muted); padding-right: 8px; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dtp-row + .dtp-row, .dtp-edit + .dtp-row { border-top: 1px solid var(--border); }
+  .dtp-chip { height: 44px; padding: 0 12px; border-radius: 10px; background: var(--surface-2) !important; font-size: 17px; white-space: nowrap; }
+  .dtp-chip[aria-expanded=true] { background: color-mix(in oklab, var(--accent) 14%, var(--surface)) !important; color: var(--accent); font-weight: 650; box-shadow: inset 0 0 0 2px var(--accent); }
+  .dtp-sum { color: var(--text-muted); font-size: 15px; padding-right: 16px; }
+  .dtp-sum b { color: var(--text); font-weight: 650; }
+
+  .dtp-edit { border-top: 1px solid var(--border); padding: 8px; }
+  .dtp-wheels { position: relative; display: flex; justify-content: center; gap: 2px; }
+  .dtp-wheels::before { content: ""; position: absolute; left: 8px; right: 8px; top: 80px; height: 40px; border-radius: 10px; background: var(--surface-2); }
+  .dtp-wheels > div { position: relative; width: 82px; overflow: hidden; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 10px; }
+  .dtp-wheels i { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: grid; place-items: center; font-style: normal; font-size: 21px; color: var(--text-muted); }
+  .dtp-wheels i.is-now { color: var(--text); font-size: 23px; font-weight: 600; }
+
+  .dtp-mhead { display: flex; align-items: center; }
+  .dtp-mhead b { flex: 1; padding-left: 10px; font-size: 17px; }
+  .dtp-mhead button { width: 44px; height: 44px; color: var(--accent); border-radius: 10px; }
+  .dtp-mhead button:disabled { color: var(--text-muted); opacity: .5; }
+  .dtp svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dtp-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dtp-grid span { height: 24px; font-size: 13px; text-align: center; color: var(--text-muted); }
+  .dtp-grid button { height: 44px; padding: 0; font-size: 18px; border-radius: 22px; }
+  .dtp-grid button.is-today { color: var(--accent); font-weight: 700; }
+  .dtp-grid button[aria-selected=true] { background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .dtp-grid button[aria-disabled=true] { color: var(--text-muted); text-decoration: line-through; }
+
+  .dtp-switch { position: relative; width: 64px; height: 44px; border-radius: 22px; }
+  .dtp-switch::before { content: ""; position: absolute; inset: 6px 4px; border-radius: 16px; background: var(--text-muted); }
+  .dtp-switch::after { content: ""; position: absolute; left: 7px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); }
+  .dtp-switch[aria-checked=true]::before { background: var(--accent); }
+  .dtp-switch[aria-checked=true]::after { transform: translateX(24px); }
+
+  .dtp-toast { position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 15px; }
+  .dtp-toast[hidden] { display: none; }
+  .dtp-toast span { flex: 1; } .dtp-toast button { height: 44px; padding: 0 14px; color: var(--bg); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .dtp-toast :focus-visible { outline-color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .dtp-switch::after { transition: none; } }
+</style>
+
+<main class="dtp">
+  <header class="dtp-bar"><button type="button" id="dtp-cancel">Cancel</button><h1>New appointment</h1><button type="button" id="dtp-save">Save</button></header>
+  <div class="dtp-form">
+    <div class="dtp-card">
+      <div class="dtp-row"><span>Title</span><span class="dtp-val">Site visit</span></div>
+      <div class="dtp-row"><span>Customer</span><span class="dtp-val">Northgate Dental</span></div>
+    </div>
+    <div class="dtp-card" id="dtp-card">
+      <div class="dtp-row"><span id="dtp-alllab">All day</span><button type="button" class="dtp-switch" id="dtp-all" role="switch" aria-checked="false" aria-labelledby="dtp-alllab"></button></div>
+      <div class="dtp-row" id="dtp-r0"><span>Starts</span><button type="button" class="dtp-chip" data-k="0d"></button><button type="button" class="dtp-chip" data-k="0t"></button></div>
+      <div class="dtp-row" id="dtp-r1"><span>Ends</span><button type="button" class="dtp-chip" data-k="1d"></button><button type="button" class="dtp-chip" data-k="1t"></button></div>
+      <div class="dtp-row dtp-sum" id="dtp-sum" role="status"></div>
+    </div>
+    <div class="dtp-card">
+      <div class="dtp-row"><span>Reminder</span><span class="dtp-val">1 hour before</span></div>
+    </div>
+  </div>
+  <div class="dtp-toast" id="dtp-toast" hidden><span></span><button type="button">Undo</button></div>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  function makeWheel(el, o) {
+    const row = o.row || 40, half = o.half || 2, count = o.count, wrap = o.wrap !== false;
+    const mod = (n) => wrap ? ((n % count) + count) % count : Math.min(count - 1, Math.max(0, n));
+    const cells = Array.from({ length: half * 2 + 3 }, () => { const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); el.append(i); return i; });
+    el.setAttribute('role', 'spinbutton'); el.tabIndex = 0; el.setAttribute('aria-label', o.label);
+    el.style.height = row * (half * 2 + 1) + 'px';
+    let pos = o.get(), raf = 0, grab = null, typed = '', typedAt = 0;
+    function draw() {
+      const base = Math.round(pos);
+      cells.forEach((c, k) => {
+        const n = base + k - half - 1, off = n - pos, on = wrap || (n >= 0 && n < count);
+        c.textContent = on ? o.text(mod(n)) : '';
+        c.style.transform = 'translateY(' + (off + half) * row + 'px) scale(' + (1 - Math.min(3, Math.abs(off)) * .09) + ')';
+        c.className = n === base ? 'is-now' : '';
+      });
+      const v = mod(base);
+      el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', count - 1);
+      el.setAttribute('aria-valuetext', (o.say || o.text)(v));
+    }
+    const tell = () => { const v = mod(Math.round(pos)); if (v !== o.get()) o.set(v); };
+    function glide(to) {
+      if (!wrap) to = mod(to);
+      cancelAnimationFrame(raf);
+      if (hf.reducedMotion) { pos = to; draw(); tell(); return; }
+      const from = pos, t0 = performance.now(), ms = Math.min(500, 160 + Math.abs(to - from) * 40);
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        pos = from + (to - from) * (1 - (1 - p) ** 3);
+        draw(); tell();
+        if (p < 1) raf = requestAnimationFrame(step); else pos = to;
+      };
+      raf = requestAnimationFrame(step);
+    }
+    const goal = () => Math.round(pos);
+    let aim = null, aimAt = 0;
+    const by = (n) => { const now = performance.now(); aim = (aim !== null && now - aimAt < 400 ? aim : goal()) + n; if (!wrap) aim = mod(aim); aimAt = now; glide(aim); };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || grab) return;
+      cancelAnimationFrame(raf); el.setPointerCapture(e.pointerId);
+      grab = { id: e.pointerId, y: e.clientY, from: pos, v: 0, last: e.clientY, t: e.timeStamp, moved: false };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== grab?.id) return;
+      if (Math.abs(e.clientY - grab.y) > 4) grab.moved = true;
+      if (!grab.moved) return;
+      const dt = Math.max(1, e.timeStamp - grab.t);
+      grab.v += ((e.clientY - grab.last) / dt - grab.v) * .5; grab.last = e.clientY; grab.t = e.timeStamp;
+      pos = grab.from - (e.clientY - grab.y) / row;
+      if (!wrap) pos = Math.min(count - .6, Math.max(-.4, pos));
+      draw(); tell();
+    });
+    const drop = (e) => {
+      if (e.pointerId !== grab?.id) return;
+      const g = grab; grab = null; aim = null;
+      if (e.type === 'pointerup' && !g.moved) return glide(goal() + Math.floor((e.clientY - el.getBoundingClientRect().top) / row) - half);
+      const speed = e.type === 'pointerup' && e.timeStamp - g.t < 60 ? g.v : 0;
+      glide(Math.round(pos - speed * 160 / row));
+    };
+    el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    let turn = 0;
+    el.addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY / (Math.abs(e.deltaY) >= 100 ? 100 : 40); const n = Math.trunc(turn); if (n) { turn -= n; by(n); } }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const n = { ArrowUp: -1, ArrowDown: 1, PageUp: -(o.leap || 5), PageDown: o.leap || 5 }[e.key];
+      if (n) { e.preventDefault(); return by(n); }
+      if (/^[0-9]$/.test(e.key)) {
+        const now = performance.now(); typed = (now - typedAt < 900 ? typed : '') + e.key; typedAt = now;
+        const list = Array.from({ length: count }, (_, i) => o.text(i).replace(/^0(?=\d)/, ''));
+        const want = typed.replace(/^0(?=\d)/, '');
+        const here = mod(goal()), far = (k) => { const d = Math.abs(k - here); return wrap ? Math.min(d, count - d) : d; };
+        const nearest = (test) => list.reduce((best, x, k) => test(x) && (best < 0 || far(k) < far(best)) ? k : best, -1);
+        let i = nearest((x) => x === want); if (i < 0) i = nearest((x) => x.startsWith(want));
+        if (i >= 0) { e.preventDefault(); aim = null; let d = i - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; glide(goal() + d); }
+      }
+    });
+    draw();
+    return { el, sync() { const v = o.get(); if (grab || v === mod(goal())) { draw(); return; } let d = v - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; aim = null; glide(goal() + d); } };
+  }
+  /* Gallery card only: a calm hand that goes there and back. */
+  function idleLoop(list, ms, fn) {
+    if (!hf.preview || hf.reducedMotion) return;
+    let i = 0, t; const play = () => { clearInterval(t); t = setInterval(() => fn(list[i++ % list.length]), ms); };
+    hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+  const $ = (id) => document.getElementById('dtp-' + id), STEP = 5;
+  /* The end is kept as "so many days after the start" plus a time. An end time earlier than the start then simply means the next day. */
+  const s = { day: addDays(midnight(NOW), 3), start: 600, days: 0, end: 690, all: false };
+  let open = '', edit = null, wheels = [], month = null;
+
+  const at = (d, m) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, m);
+  const over = () => s.days === 0 && s.end <= s.start && !s.all ? 1 : 0;
+  const startAt = () => at(s.day, s.all ? 0 : s.start), endDay = () => addDays(s.day, s.days + over()), endAt = () => at(endDay(), s.all ? 0 : s.end);
+
+  function draw() {
+    const chip = (k) => document.querySelector(`.dtp-chip[data-k="${k}"]`);
+    const put = (k, text, name) => { const c = chip(k); c.textContent = text; c.setAttribute('aria-label', name + ': ' + text); c.setAttribute('aria-expanded', open === k); };
+    put('0d', shortDay(s.day), 'Start day'); put('0t', clock(startAt()), 'Start time');
+    put('1d', shortDay(endDay()), 'End day'); put('1t', clock(endAt()), 'End time');
+    chip('0t').hidden = chip('1t').hidden = s.all;
+    $('all').setAttribute('aria-checked', s.all);
+    const min = (endAt() - startAt()) / 6e4, days = s.days + 1;
+    $('sum').innerHTML = s.all ? `<span><b>${days === 1 ? '1 day' : days + ' days'}</b></span>`
+      : `<span><b>${min < 1440 ? span(min) : Math.floor(min / 1440) + (min < 2880 ? ' day ' : ' days ') + (min % 1440 ? span(min % 1440) : '')}</b>${over() ? ', ends ' + longDay(endDay()) : ''}</span>`;
+    wheels.forEach((w) => w.sync());
+  }
+  function setStart(m) { const len = s.end - s.start + (s.days + over()) * 1440; s.start = m; const e = m + len; s.end = ((e % 1440) + 1440) % 1440; s.days = Math.floor(e / 1440); if (s.days === 1 && s.end <= s.start) s.days = 0; }
+
+  function show(k) {
+    edit?.remove(); edit = null; wheels = [];
+    open = open === k ? '' : k;
+    if (!open) return draw();
+    edit = document.createElement('div'); edit.className = 'dtp-edit'; edit.setAttribute('role', 'group');
+    $('r' + k[0]).after(edit);
+    k[1] === 't' ? times(k[0] === '0') : (month = new Date((k[0] === '0' ? s.day : endDay())), calendar(k[0] === '0'));
+    draw();
+    edit.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  function times(first) {
+    edit.setAttribute('aria-label', first ? 'Start time' : 'End time');
+    edit.innerHTML = '<div class="dtp-wheels"><div></div><div></div><div></div></div>';
+    const [h, m, a] = edit.firstChild.children, get = () => first ? s.start : s.end;
+    const set = (v) => { first ? setStart(v) : (s.end = v); draw(); };
+    wheels = [
+      // 24 stops that read as 12: rolling past 11 turns the last wheel to pm, so nobody books midnight by accident
+      makeWheel(h, { label: 'Hour', count: 24, leap: 3, text: (i) => String(i % 12 || 12), say: (i) => (i % 12 || 12) + (i < 12 ? ' am' : ' pm'), get: () => Math.floor(get() / 60), set: (i) => set(i * 60 + get() % 60) }),
+      makeWheel(m, { label: 'Minute', count: 60 / STEP, leap: 3, text: (i) => two(i * STEP), get: () => Math.floor(get() % 60 / STEP), set: (i) => set(get() - get() % 60 + i * STEP) }),
+      makeWheel(a, { label: 'am or pm', count: 2, wrap: false, text: (i) => ['am', 'pm'][i], get: () => get() >= 720 ? 1 : 0, set: (i) => set(get() % 720 + i * 720) }),
+    ];
+  }
+  function calendar(first) {
+    edit.setAttribute('aria-label', first ? 'Start day' : 'End day');
+    const min = first ? midnight(NOW) : s.day, picked = first ? s.day : endDay(), y = month.getFullYear(), m = month.getMonth();
+    const lead = (new Date(y, m, 1).getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
+    let html = `<div class="dtp-mhead"><b id="dtp-mname">${MO[m]} ${y}</b><button type="button" data-m="-1" aria-label="Month before" ${new Date(y, m, 0) < min ? 'disabled' : ''}><svg width="20" height="20" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-m="1" aria-label="Month after"><svg width="20" height="20" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div><div class="dtp-grid" role="grid" aria-labelledby="dtp-mname"><div role="row" style="display:contents">` +
+      ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((w, i) => `<span role="columnheader" aria-label="${WD[(i + 1) % 7]}">${w}</span>`).join('') + '</div>';
+    for (let i = 0; i < lead + count; i++) {
+      if (i % 7 === 0) html += '<div role="row" style="display:contents">';
+      if (i < lead) html += '<span aria-hidden="true"></span>';
+      else {
+        const d = new Date(y, m, i - lead + 1), on = +d === +picked;
+        html += `<button type="button" role="gridcell" tabindex="-1" data-d="${+d}" aria-label="${longDay(d)}" aria-selected="${on}" class="${dayGap(d) ? '' : 'is-today'}" ${dayGap(d) ? '' : 'aria-current="date"'} ${d < min ? 'aria-disabled="true"' : ''}>${d.getDate()}</button>`;
+      }
+      if (i % 7 === 6 || i === lead + count - 1) html += '</div>';
+    }
+    edit.innerHTML = html + '</div>';
+    (edit.querySelector('[aria-selected=true]') || edit.querySelector('[data-d]:not([aria-disabled])')).tabIndex = 0;
+    const pick = (b) => {
+      if (b.ariaDisabled === 'true') return hf.announce(first ? 'That day has passed' : 'That is before the start');
+      const d = new Date(+b.dataset.d);
+      if (first) s.day = d; else s.days = Math.round((d - s.day) / 864e5);
+      calendar(first); draw(); edit.querySelector('[aria-selected=true]')?.focus({ preventScroll: true });
+    };
+    edit.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.m) { month = new Date(y, m + +b.dataset.m, 1); calendar(first); (edit.querySelector(`[data-m="${b.dataset.m}"]:not(:disabled)`) || edit.querySelector('[data-m="1"]')).focus(); hf.announce(MO[month.getMonth()]); } else pick(b);
+    };
+    edit.onkeydown = (e) => {
+      const b = e.target.closest('[data-d]'), n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!b || !n) return;
+      e.preventDefault();
+      const d = addDays(new Date(+b.dataset.d), n);
+      if (d.getMonth() !== month.getMonth()) { if (new Date(d.getFullYear(), d.getMonth() + 1, 0) < min) return; month = new Date(d.getFullYear(), d.getMonth(), 1); calendar(first); }
+      edit.querySelectorAll('[data-d]').forEach((x) => { x.tabIndex = +x.dataset.d === +d ? 0 : -1; if (x.tabIndex === 0) x.focus(); });
+    };
+  }
+  document.querySelectorAll('.dtp-chip').forEach((c) => c.addEventListener('click', () => show(c.dataset.k)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const k = open; show(k); document.querySelector(`.dtp-chip[data-k="${k}"]`).focus(); } });
+  $('all').onclick = () => { s.all = !s.all; if (open[1] === 't') show(open); draw(); };
+
+  let timer;
+  function toast(text, undo) {
+    clearTimeout(timer);
+    const t = $('toast'); t.hidden = false; t.firstChild.textContent = text; t.lastChild.hidden = !undo; t.lastChild.onclick = () => { t.hidden = true; undo(); };
+    hf.announce(text); timer = setTimeout(() => { if (!t.contains(document.activeElement)) t.hidden = true; }, 8000);
+  }
+  $('save').onclick = () => {
+    if (open) show(open);
+    toast('Saved: ' + shortDay(s.day) + (s.all ? ', all day' : ', ' + clock(startAt()) + ' to ' + clock(endAt())), () => hf.announce('Not saved. You can go on editing.'));
+  };
+  const first = { ...s };
+  $('cancel').onclick = () => { const kept = { ...s }; Object.assign(s, first); if (open) show(open); draw(); toast('Changes dropped', () => { Object.assign(s, kept); draw(); }); };
+
+  show('0t');
+  idleLoop([5, 5, 5, -5, -5, -5], 1500, (n) => { setStart(s.start + n); draw(); });
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -81,8 +81,8 @@ Columns are 84% wide and snap. It opens on the first column that is over its lim
 
 - desktop: A denser version that also splits each step into Doing and Done, so finished work waiting for the next step shows. See [WIP-Limit Kanban with Split Columns](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/)
 - phone: "5 of 4" goes on the tab, the advice above the first card. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
-- tv: The columns that are over their limit are what the meeting looks at.
-- kiosk: Large counts by station on a workshop wall.
+- tv: The columns that are over their limit are what the meeting looks at. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- kiosk: Large counts by station on a workshop wall. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/)
 
 ## Also consider
 

@@ -55,7 +55,7 @@
  "compare": {
   "criteria": [
    "Best clue to have",
-   "Presses for a known record",
+   "Presses, known record",
    "When nothing fits",
    "Telling look-alikes apart",
    "On a phone"
@@ -64,7 +64,7 @@
    "filter-as-you-type": [
     "Part of a name or phone",
     "Two, plus typing",
-    "Offers the nearest spelling",
+    "Nearest spelling, or a hint",
     "Company and city in the row",
     "Full-screen list"
    ],
@@ -78,7 +78,7 @@
    "who-is-free": [
     "None needed",
     "Two, no typing",
-    "Offers a team instead",
+    "A team can take it",
     "Team and status in the row",
     "Full-screen list"
    ],
@@ -92,7 +92,7 @@
    "paste-or-scan-to-find": [
     "The code itself",
     "One scan",
-    "Offers codes one character off",
+    "Offers codes that nearly match",
     "Asks when two share a code",
     "Camera replaces the scanner"
    ]
@@ -215,7 +215,7 @@
      "One field high, fits any form"
     ],
     "costs": [
-     "Little help when nobody remembers a name or number",
+     "Little help when only a place or a date is known: a city still leaves 1,547 rows",
      "Two lines per row, so look-alikes need a well chosen second line",
      "Loading, failure and unfinished text all need care"
     ]
@@ -239,7 +239,7 @@
      "Type: the rows change about a quarter of a second after the last key, and the first is highlighted",
      "Add a word from the company or city to narrow it",
      "Enter or a click takes the row. The field reads “Sarah Mitchell, Bright Dental” with phone and city below",
-     "To change it: click, which selects the text and opens the list with the current choice on top, and type"
+     "To change it: just type. The chosen text stays selected, so the first letter starts a new search. A click opens the list with the current choice on top"
     ],
     "behaviour": [
      "Every typed word must start a word in name, company or city, in any order. Accents and capitals do not matter",
@@ -250,13 +250,14 @@
      "An answer to an older question is dropped",
      "Enter while an answer is on its way: one record is taken, several are just shown",
      "Records that cannot be used stay in the list, last and grey, with the reason: “Account closed”",
-     "Leaving the field never picks and never deletes the text; it shows the error"
+     "Leaving the field never picks and never deletes the text; it shows the error",
+     "A chosen text that is too long shows its start, so the name is never the part that is cut"
     ],
     "states": [
      "Empty",
      "Recent: before typing, with the total",
      "Typing: matches and the count",
-     "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists",
+     "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists, otherwise “Try the company or a phone number”",
      "Loading: old rows stay under a moving line",
      "Failed: “Search failed” and a highlighted “Try again”; the text stays",
      "Chosen",
@@ -268,7 +269,7 @@
      "Page Down, Page Up: six rows",
      "Enter: take the highlighted row; when none is highlighted, highlight the first",
      "Tab: take the highlighted row and go to the next field",
-     "Escape: close the list and keep the text; once more puts back the earlier choice",
+     "Escape: close the list and keep the text; once more puts back the earlier choice, selected",
      "Home, End, Left, Right: move in the text"
     ],
     "phone": "The field opens a full screen: back arrow, text box, the count, then rows of 60 px. The count sits above the rows because the keyboard covers the bottom. The arrow goes back without choosing.",
@@ -390,7 +391,8 @@
      "Email already in use: “John Stevens already uses this email” with “Use John Stevens” and “Add anyway” in place of the Add button",
      "Capitals are fixed only when the text was all small or all capitals",
      "Undo removes the record and puts the name back in the field, selected",
-     "Typing in the field again closes the short form"
+     "Typing in the field again closes the short form",
+     "The earlier choice is kept until the new customer exists: Cancel, then Escape, brings it back"
     ],
     "states": [
      "Similar names, nothing highlighted",
@@ -507,10 +509,11 @@
      "The line under the field repeats status and workload"
     ],
     "behaviour": [
+     "Opened again, the highlight is on the current assignee, so an extra Enter changes nothing. A tick marks the row",
      "Suggestion: the available person with the fewest open tickets, otherwise whoever is free first. The reason is always written out",
      "While the list is open, status and numbers change inside their row. Rows never move until it is opened again",
      "Typing filters by name or team and drops the groups: available, busy, away, then teams",
-     "Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”",
+     "Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”. Typing another name takes the question away",
      "A team can be chosen; the first to take it gets it"
     ],
     "states": [
@@ -628,13 +631,15 @@
      "50 rows, then “Show 50 more”",
      "Long text is cut with dots and shows in full on hover",
      "Records that cannot be used are grey and say why",
-     "Escape, the cross or a press outside closes it and changes nothing"
+     "Escape, the cross or a press outside closes it and changes nothing",
+     "Choosing empties the search and the filters, so the next search starts clean. Closing without choosing keeps the filters",
+     "The current choice has a tick and a tint in the table"
     ],
     "states": [
      "Open, all customers",
      "Closed and empty",
      "Filtered: the count at the bottom",
-     "Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives",
+     "Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives. With no filter on: “Try fewer letters, or another fact” and Clear search",
      "Chosen"
     ],
     "keyboard": [
@@ -733,7 +738,7 @@
     ],
     "flow": [
      "Scan: the code is typed and sent by the scanner, one high beep, the product shows, the field is empty again",
-     "Scan the next one: it replaces the result"
+     "“Found. Ready for the next one.” shows and the frame of the result lights up once, so the same product scanned twice is still seen twice"
     ],
     "behaviour": [
      "A scanner is a very fast keyboard: six or more characters less than 50 ms apart and then Enter count as a scan, wherever the focus is",
@@ -741,16 +746,18 @@
      "Spaces, dashes and capitals are ignored",
      "Not found: two low beeps; the code stays in the field, selected, so the next scan replaces it",
      "The last digit of a barcode is a sum of the others, so a misread code is told apart from an unknown one",
-     "Codes that differ in one character are offered with that character marked, never taken automatically",
+     "Codes that differ in one character are offered with that character marked, never taken automatically. The start of a SKU, three characters or more, offers up to three SKUs that begin with it",
      "Wrong length: “A barcode has 13 digits. This has 5.”",
      "One code on two products: both are shown and the person chooses",
-     "The camera opens under the field and closes after the first code. In the demo it is a drawing"
+     "The camera opens under the field and closes after the first code. In the demo it is a drawing",
+     "A product name typed by mistake gets “Use the barcode or SKU, not the name”"
     ],
     "states": [
      "Found",
      "Ready: “Nothing scanned yet”",
      "Unknown: “No product has this barcode”",
      "Misread, with the code one character away",
+     "Half a SKU: “That SKU is not complete”, with the ones that start with it",
      "Two products",
      "Camera blocked: “Camera blocked. Allow it in the browser, or type the code.”"
     ],
@@ -798,7 +805,7 @@
    "preview": "web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg",
    "previewSize": [
     488,
-    590
+    606
    ],
    "previewPhone": "web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg"
   }
@@ -807,187 +814,190 @@
  "doc": "index/types/comboboxes.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option. Presses count clicks, taps and command keys, not typed letters. Rows and buttons were partly pressed by position, partly by name; the city filter was set by script.",
+  "method": "agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps and command keys, not typed letters. Typing and choosing were real input; buttons and rows were pressed by position or by their text.",
   "date": "2026-12-28",
-  "tester": "Claude agent (web test pass; it also rebuilt the demos before testing, so it is not fully independent)",
+  "tester": "Claude agent, second round, did not build the demos",
   "goals": [
-   "You know exactly which one you want. Get it in there.",
-   "Two look alike. Get the right one.",
-   "The usual clue has slipped your mind; you only have another one (end of a mobile number, a department, a part code typed by hand).",
-   "Hard: it is misspelt, new, off work, filtered out or damaged. Sort it out without making a mess.",
-   "That was the wrong one. Swap it."
+   "I know exactly which one I want. Put it in as fast as I can.",
+   "Two of them look almost identical. Get the right one.",
+   "Oops, that was the wrong one. Swap it.",
+   "The one I need is not there at all. Deal with it and carry on.",
+   "Hard: I forgot who or what it was. I only know a fact or two, such as where they are and that they were here this month."
   ],
   "options": {
    "filter-as-you-type": {
-    "feel": "Quick and calm. The first row is usually right, and the line under the field confirms who was taken.",
+    "feel": "Fast and predictable for anyone whose name you know. It has little to offer when you do not.",
     "easy": [
-     "“rach ada” and Enter found one of 12,480",
-     "The last six digits of a phone found the person and marked the digits",
-     "Two misspelt words were corrected in one press"
+     "“rachel” and Enter found one of 12,480",
+     "After a choice, typing the next name replaced it with one press",
+     "A dead end now says what else to try"
     ],
     "hard": [
-     "The two Sarah Mitchells differ only in the small second line and the city",
-     "Many matches show only the first 8 of 212"
+     "A city alone gave the first 8 of 1,547, with no order dates to choose by",
+     "Somebody who is not on file cannot be added here"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 2.2,
+     "reached": 6,
+     "presses": 1.7,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.3,
+     "ease": 5,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 2.2,
+       "reached": 3,
+       "presses": 1.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
+       "ease": 5
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 2.2,
+       "reached": 3,
+       "presses": 1.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.4
+       "ease": 5
       }
      }
     }
    },
    "create-if-missing": {
-    "feel": "Finds like the plain field, and slows down only when a name is almost somebody else’s.",
+    "feel": "The plain field with a way out. A new customer took three presses, and changing your mind lost nothing.",
     "easy": [
-     "A quick Enter on “Jon Stevens” took nobody and only moved to John Stevens",
-     "The name was already split into first and last",
-     "An email already in use offered the existing customer"
+     "Name already split, cursor in Email, Enter to finish",
+     "“Jon Stevens” offered John Stevens before a second record was made",
+     "Undo sits right where the new customer appeared"
     ],
     "hard": [
-     "Adding by keyboard past two similar names takes several arrow presses",
-     "The new record has no company or phone until somebody completes it"
+     "The add row is there in every search, also when it is not wanted",
+     "A city or a date finds no more than in the plain field"
     ],
     "verdict": "ship",
     "openIssues": [
-     "Similar-name rule was tried with English names only"
+     "The similar-name rule was tried with English names only"
     ],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 2.6,
+     "reached": 8,
+     "presses": 2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.1,
+     "ease": 5.6,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 2.4,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.2
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.8,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6
-      }
-     }
-    }
-   },
-   "who-is-free": {
-    "feel": "Open it and the answer is already highlighted, with a reason you can check.",
-    "easy": [
-     "Click and Enter assigned someone without typing",
-     "Choosing somebody away offered a replacement straight away"
-    ],
-    "hard": [
-     "The list is about 600 px tall; teams are at the end and need scrolling in a short window",
-     "Somebody can become busy while the list is open; the row changes but stays under Available"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 2.2,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.3,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.2
-      },
-      "1280": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.2,
-       "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.4
-      }
-     }
-    }
-   },
-   "table-lookup": {
-    "feel": "Heavier than a list, but the only one where two people with one name are told apart at a glance.",
-    "easy": [
-     "City, phone and last order sit next to each other for all three Sarah Mitchells",
-     "An empty result named the filter to remove and how many it would bring back"
-    ],
-    "hard": [
-     "It covers the form",
-     "On a phone postcode and customer number are not shown"
-    ],
-    "verdict": "ship",
-    "openIssues": [],
-    "tested": {
-     "goals": 10,
-     "reached": 10,
-     "presses": 2.6,
-     "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 5.8,
-     "byWidth": {
-      "390": {
-       "goals": 5,
-       "reached": 5,
-       "presses": 2.6,
+       "reached": 4,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5.6
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 2.6,
+       "reached": 4,
+       "presses": 2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6
+       "ease": 5.6
+      }
+     }
+    }
+   },
+   "who-is-free": {
+    "feel": "The answer is highlighted when it opens, with a reason you can check. Typing is optional.",
+    "easy": [
+     "Click and Enter gave the work to the least busy person",
+     "The two Emmas differ in status, team and workload",
+     "“billing” listed that team with the available person first"
+    ],
+    "hard": [
+     "Nobody fits: the message offers no next step, though a team can be chosen",
+     "The list is about 600 px tall and scrolls in a short window"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "table-lookup": {
+    "feel": "Heavier than a list, but the only one that got anywhere with a city and a date.",
+    "easy": [
+     "Hobart and past 30 days went from 12,480 customers to 41, with dates",
+     "Three Sarah Mitchells compared column by column",
+     "The current choice is ticked when the table opens again"
+    ],
+    "hard": [
+     "It covers the form",
+     "On a phone the hard goal took seven presses, and postcode and customer number are not shown",
+     "No way to add somebody who is not on file"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.7,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
       }
      }
     }
    },
    "paste-or-scan-to-find": {
-    "feel": "One action, one answer. Problems are named precisely instead of ending in “not found”.",
+    "feel": "One action, one answer, ready for the next. Without the code it is a wall, but it says so.",
     "easy": [
-     "A scan replaced the product before it with nothing to clear",
-     "“btl 750 s” found BTL-750-S",
-     "The damaged label led to the right mug, with the wrong digit marked"
+     "The next scan replaced the product with nothing to clear",
+     "Half a SKU, “btl-750”, offered the two that start with it",
+     "The scratched label led to the right mug, with the wrong digit marked"
     ],
     "hard": [
-     "Useless without the exact code",
-     "Somebody typing must know to press Enter"
+     "A name is refused: “Use the barcode or SKU, not the name”",
+     "An unknown product can only be corrected, not added"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
@@ -995,27 +1005,27 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 1.6,
+     "reached": 6,
+     "presses": 1.4,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.4,
+     "ease": 5.2,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
+       "reached": 3,
+       "presses": 1.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.4
+       "ease": 5.2
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 1.6,
+       "reached": 3,
+       "presses": 1.4,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.4
+       "ease": 5.2
       }
      }
     }
@@ -1025,27 +1035,27 @@
    {
     "for": "Most forms with a long list of customers, products or projects",
     "option": "filter-as-you-type",
-    "why": "Two presses and a few letters at both widths, and a misspelt name still got there in three."
+    "why": "Two presses and a few letters at both widths, and one press to swap on a computer."
    },
    {
     "for": "Order and invoice forms where new customers turn up",
     "option": "create-if-missing",
-    "why": "As quick as the plain field for known people, and a quick Enter on an almost identical name took nobody by mistake."
+    "why": "The only option that could add somebody who was not on file, in three presses. As quick as the plain field for everybody else."
    },
    {
     "for": "Assigning tickets or tasks",
     "option": "who-is-free",
-    "why": "Two presses and no typing, with the reason shown. Choosing someone on leave was caught at once."
+    "why": "Two presses and no typing, with the reason shown. “Billing, and free now” also took two presses."
    },
    {
-    "for": "Records people know by city, date or number, or with many namesakes",
+    "for": "Records known by city, date or number, or with many namesakes",
     "option": "table-lookup",
-    "why": "The highest ease for telling look-alikes apart on a wide screen: seven columns side by side."
+    "why": "The only customer field that reached the hard goal: city and month cut 12,480 to 41. Also the easiest for telling namesakes apart on a wide screen."
    },
    {
     "for": "Counters and stock rooms with labels",
     "option": "paste-or-scan-to-find",
-    "why": "One press for a known item, the fewest of all, and a damaged label was solved in two."
+    "why": "One press for a known item and one for the next, the fewest of all. Useless without a code, so keep a name search nearby."
    }
   ],
   "fixed": [
@@ -1114,6 +1124,60 @@
     "severity": "minor",
     "what": "On a phone the keyboard came up after a scan and could cover the product.",
     "fix": "The field is not focused after a result on touch screens."
+   },
+   {
+    "option": "filter-as-you-type",
+    "severity": "major",
+    "what": "After a choice, or after Escape, typing was added to the name: “Greenleaf Cafezoltan”. Same in the three other name fields.",
+    "fix": "The chosen text stays selected, so the next letter starts a new search."
+   },
+   {
+    "option": "who-is-free",
+    "severity": "major",
+    "what": "Opened again, the highlight was on the suggested person, so one extra Enter gave the work to somebody else.",
+    "fix": "The highlight starts on the current assignee."
+   },
+   {
+    "option": "create-if-missing",
+    "severity": "major",
+    "what": "Starting to add a new customer and cancelling lost the customer chosen before.",
+    "fix": "The earlier choice is kept until the new one exists; Escape brings it back."
+   },
+   {
+    "option": "table-lookup",
+    "severity": "major",
+    "what": "On a phone a long choice showed only its end: “ghes, Harbour View Hotel”.",
+    "fix": "The start of the text stays in sight, in all name fields."
+   },
+   {
+    "option": "table-lookup",
+    "severity": "major",
+    "what": "Filters stayed on after a choice, so the next search for another customer found nothing.",
+    "fix": "Choosing clears the search and the filters."
+   },
+   {
+    "option": "who-is-free",
+    "severity": "minor",
+    "what": "The tick sat under the workload bar and made its row taller; the question about somebody away stayed while looking for another person.",
+    "fix": "The tick stands before the workload, and typing closes the question."
+   },
+   {
+    "option": "table-lookup",
+    "severity": "minor",
+    "what": "The current choice was not marked, the focus ring cut into the name, and “clear the filters” was offered with none on.",
+    "fix": "Tick and tint on the current row, room around the ring, and wording that fits."
+   },
+   {
+    "option": "filter-as-you-type",
+    "severity": "minor",
+    "what": "“No customers match” was a dead end, and made-up phone numbers had area codes that do not exist.",
+    "fix": "It says what else to try; area codes follow the city."
+   },
+   {
+    "option": "paste-or-scan-to-find",
+    "severity": "minor",
+    "what": "Scanning the same product twice changed nothing on screen, half a SKU found nothing, and all four labels had the same bars.",
+    "fix": "“Found. Ready for the next one.” with a short light on the frame, SKUs that start the same, and true bars per label."
    }
   ]
  }

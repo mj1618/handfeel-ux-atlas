@@ -4,7 +4,7 @@
 Sections open in place to show the pages inside them, up to three levels deep.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Places that really sit inside each other: types in categories, pages in projects, accounts in regions.
 - Avoid when: There is only one level. Folding headings over three links each only hides them.
@@ -16,12 +16,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Daily places on top, with icons, never folding.
-2. Branches: Products, Customers, Marketing, Finance. A row with an arrow at the left, in strong text. The whole row folds and unfolds.
-3. Inside Products: ordinary pages (All products, Stock, Collections), and categories that are both a page and a branch. Their arrow is a button of its own (24 px) in front of the name; the name is a link to the page of the category.
-4. Inside a category: its product types, such as Cookware and Knives.
-5. Each level is 16 px further in. Three levels at most.
-6. A number at the right: on a page the jobs that wait there, on a closed branch the sum of everything inside. An open branch shows no number, because its rows do.
+1. Top, fixed: the shop name, a link to Home. It is the quick way back when a long tree has scrolled Home out of view.
+2. Daily places on top, with icons, never folding.
+3. Branches: Products, Customers, Marketing, Finance. A row with an arrow at the left, in strong text. The whole row folds and unfolds.
+4. Inside Products: ordinary pages (All products, Stock, Collections), and categories that are both a page and a branch. Their arrow is a button of its own (24 px) in front of the name; the name is a link to the page of the category.
+5. Inside a category: its product types, such as Cookware and Knives.
+6. Each level is 16 px further in. Three levels at most.
+7. A number at the right: on a page the jobs that wait there, on a closed branch the sum of everything inside. An open branch shows no number, because its rows do.
 
 ## Flow
 
@@ -38,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Keep a branch under about ten rows. A longer list belongs on the page of the category, not in the menu.
 - Navigating opens the branches around the new place. Folding them afterwards is respected until you go somewhere else.
 - Each job is counted once: Products 3 is the three products to order, although Stock and Kitchen both show them.
+- A double-click opens a branch once. The second press does not close it again.
 
 ## States
 
@@ -81,3 +83,12 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 
 - [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a Back link on top.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a table of contents. Fast while the right branch is open, one press more when it is closed.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.1 of 7
+- Easy: A closed branch shows the sum of what waits inside; Folding the branch you are in still marks where you are
+- Hard: Opening Kitchen pushes the end of Finance below the edge at 800 px height; On the phone Refunds needed scrolling
+- Still open: These goals start with Products and Finance open, the default. A page in Customers or Marketing takes one press more.
+- Verdict: ship

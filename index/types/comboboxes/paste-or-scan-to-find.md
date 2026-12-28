@@ -24,7 +24,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Scan: the code is typed and sent by the scanner, one high beep, the product shows, the field is empty again
-2. Scan the next one: it replaces the result
+2. “Found. Ready for the next one.” shows and the frame of the result lights up once, so the same product scanned twice is still seen twice
 
 ## Behaviour
 
@@ -33,10 +33,11 @@ Rebuild it with the product's own components.
 - Spaces, dashes and capitals are ignored
 - Not found: two low beeps; the code stays in the field, selected, so the next scan replaces it
 - The last digit of a barcode is a sum of the others, so a misread code is told apart from an unknown one
-- Codes that differ in one character are offered with that character marked, never taken automatically
+- Codes that differ in one character are offered with that character marked, never taken automatically. The start of a SKU, three characters or more, offers up to three SKUs that begin with it
 - Wrong length: “A barcode has 13 digits. This has 5.”
 - One code on two products: both are shown and the person chooses
 - The camera opens under the field and closes after the first code. In the demo it is a drawing
+- A product name typed by mistake gets “Use the barcode or SKU, not the name”
 
 ## States
 
@@ -44,6 +45,7 @@ Rebuild it with the product's own components.
 - Ready: “Nothing scanned yet”
 - Unknown: “No product has this barcode”
 - Misread, with the code one character away
+- Half a SKU: “That SKU is not complete”, with the ones that start with it
 - Two products
 - Camera blocked: “Camera blocked. Allow it in the browser, or type the code.”
 
@@ -81,9 +83,9 @@ Same order, full width, with the camera in place of the scanner. After a result 
 
 ## Tested by agents, not by people
 
-- Feel: One action, one answer. Problems are named precisely instead of ending in “not found”.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
-- Easy: A scan replaced the product before it with nothing to clear; “btl 750 s” found BTL-750-S; The damaged label led to the right mug, with the wrong digit marked
-- Hard: Useless without the exact code; Somebody typing must know to press Enter
+- Feel: One action, one answer, ready for the next. Without the code it is a wall, but it says so.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: The next scan replaced the product with nothing to clear; Half a SKU, “btl-750”, offered the two that start with it; The scratched label led to the right mug, with the wrong digit marked
+- Hard: A name is refused: “Use the barcode or SKU, not the name”; An unknown product can only be corrected, not added
 - Still open: Scanner and camera are simulated: no real hardware was tried
 - Verdict: ship-with-caveats

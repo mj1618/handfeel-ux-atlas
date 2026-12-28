@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job board at a machine</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbn { position: relative; height: 100%; min-height: 700px; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; background: var(--surface-2); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .kbn [hidden] { display: none !important; }
+  .kbn button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbn-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 22px; } .kbn-head b { font-size: 26px; }
+  .kbn-main { min-height: 0; display: grid; grid-template-columns: 330px 1fr 270px; gap: 14px; padding: 14px; }
+  .kbn section { min-height: 0; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
+  .kbn h2 { margin: 0 0 10px; font-size: 20px; line-height: 26px; font-weight: 600; display: flex; justify-content: space-between; } .kbn h2 span { color: var(--text-muted); font-weight: 500; }
+  .kbn ul { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: none; }
+  .kbn .kbn-job { position: relative; display: grid; grid-template-columns: 1fr auto; width: 100%; min-height: 72px; align-content: center; padding: 6px 14px; margin-bottom: 6px; text-align: left; border-radius: 4px; background: var(--surface-2); border: 3px solid transparent; } .kbn-job b { font-size: 20px; line-height: 26px; } .kbn-job span { font-size: 17px; line-height: 23px; } .kbn-job .r { text-align: right; font-variant-numeric: tabular-nums; } .kbn-job .late { color: var(--bad); font-weight: 600; } .kbn-job .held { color: var(--warn); font-weight: 600; }
+  .kbn .kbn-job[aria-selected=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .kbn .kbn-start { min-height: 78px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 24px; font-weight: 700; } .kbn .kbn-start:disabled { background: transparent; border: 2px solid var(--border); color: var(--text-muted); cursor: default; } .kbn-why { margin: 8px 2px 10px; min-height: 44px; font-size: 17px; line-height: 22px; color: var(--text-muted); }
+  .kbn-run { flex: 1; min-height: 0; display: flex; flex-direction: column; } .kbn-run h3 { margin: 0; font-size: 34px; line-height: 42px; } .kbn-run p { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-muted); }
+  .kbn-num { flex: 1; display: grid; align-content: center; } .kbn-num strong { font-size: 128px; line-height: 1; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .kbn-num strong small { font-size: 40px; letter-spacing: 0; color: var(--text-muted); font-weight: 500; margin-left: 12px; }
+  .kbn-bar { height: 22px; margin: 14px 0 12px; border: 2px solid var(--text-muted); border-radius: 3px; } .kbn-bar i { display: block; height: 100%; background: var(--text-muted); } .full .kbn-bar i { background: var(--good); }
+  .kbn-facts { display: flex; gap: 36px; font-size: 20px; } .kbn-facts b { font-variant-numeric: tabular-nums; }
+  .kbn-stop { margin: 0 0 10px !important; padding: 10px 16px; border-radius: 4px; background: var(--warn); color: var(--bg) !important; font-weight: 700; font-size: 22px !important; }
+  .kbn-acts { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 10px; margin-top: 16px; } .kbn .kbn-acts button { min-height: 84px; border-radius: 4px; border: 2px solid var(--text-muted); font-size: 22px; font-weight: 700; } .kbn .kbn-acts .main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .kbn-free { flex: 1; display: grid; place-content: center; text-align: center; gap: 6px; font-size: 22px; color: var(--text-muted); } .kbn-free b { font-size: 34px; color: var(--text); }
+  .kbn-done li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 17px; line-height: 23px; } .kbn-done li b { font-size: 19px; } .kbn-done li .short { color: var(--warn); font-weight: 600; }
+  .kbn-foot { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 24px; background: var(--bg); border-top: 1px solid var(--border); font-size: 20px; } .kbn .kbn-foot button { min-height: 54px; padding: 0 28px; border: 2px solid var(--text-muted); border-radius: 4px; font-weight: 700; }
+  .kbn-veil { position: absolute; z-index: 3; inset: 0; background: rgb(0 0 0 / .55); display: grid; place-items: center; }
+  .kbn-ask { width: 660px; max-width: 94%; padding: 28px; background: var(--bg); border-radius: 6px; } .kbn-ask h3 { margin: 0 0 6px; font-size: 30px; line-height: 38px; } .kbn-ask p { margin: 0 0 18px; font-size: 20px; color: var(--text-muted); } .kbn-ask div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .kbn .kbn-ask button { min-height: 84px; border: 2px solid var(--text-muted); border-radius: 4px; font-size: 22px; font-weight: 700; } .kbn .kbn-ask .wide { grid-column: 1 / -1; min-height: 64px; border-color: var(--border); font-weight: 500; }
+</style>
+
+<main class="kbn" id="kbn">
+  <header class="kbn-head"><b>Press 2</b><span id="kbn-clock">9:41</span></header>
+  <div class="kbn-main">
+    <section aria-label="Next"><h2>Next <span id="kbn-n"></span></h2><ul id="kbn-next" role="listbox" aria-label="Next jobs" tabindex="0"></ul><p class="kbn-why" id="kbn-why"></p><button class="kbn-start" id="kbn-start"></button></section>
+    <section aria-label="Running"><h2 id="kbn-state"></h2><div class="kbn-run" id="kbn-run"></div></section>
+    <section class="kbn-done" aria-label="Finished today"><h2>Finished today</h2><ul id="kbn-done"></ul></section>
+  </div>
+  <footer class="kbn-foot"><span id="kbn-msg"></span><button id="kbn-undo" hidden>Undo</button></footer>
+  <div class="kbn-veil" id="kbn-veil" hidden><div class="kbn-ask" id="kbn-ask" role="dialog" aria-modal="true"></div></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbn-' + id);
+  const J = (n, part, qty, due, x) => Object.assign({ n, part, qty, due, good: 0, scrap: 0, pause: '', late: false }, x);
+  let next = [J(4475, 'Bracket, right', 200, 'today 12:00'), J(4468, 'Hinge plate', 80, 'yesterday', { late: true }), J(4480, 'Cover, small, with cut-out for the cable', 500, 'tomorrow'), J(4481, 'Cover, large', 250, 'tomorrow'), J(4486, 'Spacer 3 mm', 1200, 'Friday')];
+  let run = J(4471, 'Bracket, left', 200, 'today 11:00', { good: 142, scrap: 3 }), done = [J(4466, 'End cap', 300, '', { good: 300, scrap: 4, at: '9:05' }), J(4459, 'Clip', 150, '', { good: 146, scrap: 6, at: '7:50' })];
+  let pick = 0, undo = null, asking = null;
+  const WHY = ['No material', 'Machine fault', 'Tool change', 'Break'];
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function draw() {
+    pick = Math.max(0, Math.min(next.length - 1, pick)); const p = next[pick], open = run && !run.pause;
+    $('n').textContent = next.length;
+    $('next').innerHTML = next.map((j, i) => `<li role="presentation"><div class="kbn-job" role="option" id="kbn-j${j.n}" data-i="${i}" aria-selected="${i === pick}"><b>${j.n}</b><span class="r">${j.pause ? `${j.good} of ${j.qty}` : j.qty}</span><span>${j.part}</span><span class="r ${j.late ? 'late' : j.pause ? 'held' : ''}">${j.pause ? 'Paused' : j.late ? 'Late' : ''}</span></div></li>`).join('') || '<li style="padding:40px 10px;text-align:center;font-size:19px">No jobs waiting</li>';
+    $('next').setAttribute('aria-activedescendant', p ? 'kbn-j' + p.n : ''); document.getElementById('kbn-j' + p?.n)?.scrollIntoView({ block: 'nearest' });
+    $('start').textContent = p ? `${p.pause ? 'Carry on with' : 'Start'} ${p.n}` : 'Nothing to start'; $('start').disabled = !p || !!run;
+    $('why').textContent = !p ? '' : open ? `One job at a time. Finish or pause ${run.n} first.` : run ? `Put ${run.n} back in Next, or carry on with it.` : `${p.part}, ${p.qty} pieces, due ${p.due}.`;
+    $('done').innerHTML = done.map((j) => `<li><b>${j.n}</b> ${j.part}<br><span class="${j.good < j.qty ? 'short' : ''}">${j.good} of ${j.qty}</span>, ${j.scrap} scrap, ${j.at}</li>`).join('');
+    $('state').textContent = !run ? 'Running' : run.pause ? 'Paused' : 'Running';
+    if (!run) { $('run').innerHTML = `<div class="kbn-free"><b>Nothing is running</b>${p ? 'Choose a job on the left and start it' : 'All jobs are finished'}</div>`; return; }
+    const full = run.good >= run.qty;
+    $('run').className = 'kbn-run' + (full ? ' full' : '');
+    const sig = [run.n, run.pause, full].join(), r = $('run');
+    if (r.dataset.sig !== sig || !r.querySelector('strong')) { r.dataset.sig = sig; const key = r.contains(document.activeElement) ? document.activeElement.dataset.a : '';
+      r.innerHTML = `${run.pause ? `<p class="kbn-stop">Paused: ${run.pause.toLowerCase()}</p>` : full ? '<p style="color:var(--good);font-weight:700;font-size:22px">All pieces made. Finish the job.</p>' : ''}<h3>${run.n} ${run.part}</h3><p>Due ${run.due}</p><div class="kbn-num"><strong><span id="kbn-good"></span><small>of ${run.qty} good</small></strong></div><div class="kbn-bar"><i id="kbn-fill"></i></div><div class="kbn-facts"><span>Scrap <b id="kbn-scrap"></b></span><span>To make <b id="kbn-left"></b></span></div>
+        <div class="kbn-acts">${run.pause ? `<button data-a="shelve">Back to Next</button><button data-a="scrap">Scrap 1</button><button class="main" data-a="resume">Carry on</button>` : `<button data-a="scrap">Scrap 1</button><button data-a="pause">Pause</button><button class="${full ? 'main' : ''}" data-a="finish">Finish</button>`}</div>`; if (key) (r.querySelector(`[data-a="${key}"]`) || r.querySelector('button')).focus(); }
+    $('good').textContent = run.good; $('scrap').textContent = run.scrap; $('left').textContent = Math.max(0, run.qty - run.good); $('fill').style.width = Math.min(100, run.good / run.qty * 100) + '%';
+  }
+  const copy = () => { const m = new Map(), c = (j) => { if (!j) return null; if (!m.has(j)) m.set(j, { ...j }); return m.get(j); }; return { next: next.map(c), run: c(run), done: done.map(c) }; };
+  function told(t, was, label) { $('msg').textContent = t; undo = was; $('undo').hidden = !was; if (was) $('undo').textContent = label || 'Undo'; say(t); draw(); }
+  $('undo').onclick = () => { if (!undo) return; const live = run && undo.run && run.n === undo.run.n ? run.good : null; ({ next, run, done } = undo); if (live !== null) run.good = Math.max(run.good, live); told('Undone', null); $('next').focus(); };
+  function start() { if (run || !next[pick]) return; const was = copy(), j = next.splice(pick, 1)[0], on = !!j.pause; j.pause = ''; run = j; pick = 0; told(`${j.n} ${on ? 'is running again' : 'started'}`, was); if (!hf.preview) $('next').focus(); }
+  function finish(ok) {
+    if (run.good < run.qty && !ok) return ask(`${run.good} of ${run.qty} made. Finish short?`, `${run.qty - run.good} pieces are missing. The planner will see it.`, [[`Finish with ${run.good}`, () => finish(true)], ['Keep running', shut]]);
+    const was = copy(), j = run; j.at = $('clock').textContent; j.pause = ''; done.unshift(j); run = null; shut(); told(`${j.n} finished: ${j.good} of ${j.qty}, ${j.scrap} scrap`, was); if (!hf.preview) $('next').focus();
+  }
+  function act(a) {
+    if (!run) return;
+    if (a === 'scrap') { const was = copy(); run.scrap++; if (run.good) run.good--; told(`1 piece of ${run.n} scrapped`, was); }
+    if (a === 'pause') ask(`Why is ${run.n} stopping?`, 'The planner sees the reason.', [...WHY.map((w) => [w, () => { const was = copy(); run.pause = w; shut(); told(`${run.n} paused: ${w.toLowerCase()}`, was); if (!hf.preview) $('run').querySelector('.main').focus(); }]), ['Do not pause', shut]]);
+    if (a === 'resume') { const was = copy(); run.pause = ''; told(`${run.n} is running again`, was); }
+    if (a === 'shelve') { const was = copy(), j = run; run = null; next.unshift(j); pick = Math.min(1, next.length - 1); told(`${j.n} is back in Next, ${j.good} made so far`, was); if (!hf.preview) $('next').focus(); }
+    if (a === 'finish') finish();
+  }
+  let from;
+  function ask(h, p, l) { from = document.activeElement?.dataset?.a; asking = l; $('ask').setAttribute('aria-label', h); $('ask').innerHTML = `<h3>${h}</h3><p>${p}</p><div>${l.map(([t], i) => `<button data-q="${i}" class="${l.length > 2 && i === l.length - 1 ? 'wide' : ''}">${t}</button>`).join('')}</div>`; $('veil').hidden = false; if (!hf.preview) $('ask').querySelectorAll('button')[l.length > 2 ? 0 : 1].focus(); }
+  function shut() { if (!asking) return; asking = null; $('veil').hidden = true; if (!hf.preview) $('run').querySelector(`[data-a="${from}"]`)?.focus(); }
+  $('ask').onclick = (e) => { const b = e.target.closest('button'); if (b) asking[+b.dataset.q][1](); };
+  $('run').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); };
+  $('start').onclick = start; $('next').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { pick = +b.dataset.i; draw(); } };
+  function go(d) { if (asking) { const b = [...$('ask').querySelectorAll('button')]; b[(b.indexOf(document.activeElement) + d + b.length) % b.length].focus(); return; } pick += d; draw(); if (!hf.preview) $('next').focus({ preventScroll: true }); /* so that a press after a turn never lands on Scrap or Finish */ const p = next[pick]; if (p) say(`${p.n}, ${p.part}${p.late ? ', late' : ''}`); }
+  /* encoder: turn chooses in Next, press starts */
+  let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { go(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: asking ? 1 : 0, ArrowLeft: asking ? -1 : 0 }[e.key]; if (d) { e.preventDefault(); go(d); }
+    if (e.key === 'Escape') shut();
+    if (asking && e.key === 'Tab') { e.preventDefault(); go(e.shiftKey ? -1 : 1); }
+    if (e.key === 'Enter' && !e.repeat && !asking && !document.activeElement?.closest?.('button')) { e.preventDefault(); if (run) told(run.pause ? `${run.n} is paused. Put it back in Next first` : `Finish or pause ${run.n} first`, null); else start(); }
+  });
+  /* the machine counts by itself */
+  let beat; const count = () => { if (run && !run.pause && run.good < run.qty) { run.good++; draw(); if (run.good === run.qty) say(`${run.n}: all pieces made`); } }; const on = () => { clearInterval(beat); beat = setInterval(count, 2400); }; hf.on('pause', () => clearInterval(beat)); hf.on('resume', on); if (!hf.paused) on();
+  told('4471 has been running since 9:06', null);
+
+  if (hf.preview && !hf.reducedMotion) {
+    const s = [[1800, () => go(1)], [1500, () => act('pause')], [1700, () => asking[0][1]()], [2000, () => act('shelve')], [1800, () => start()], [3000, () => { ({ next, run, done } = JSON.parse(zero)); pick = 0; told('4471 has been running since 9:06', null); }]], zero = JSON.stringify({ next, run, done });
+    let i = 0, t; const play = () => { t = setTimeout(() => { s[i % s.length][1](); i++; play(); }, s[i % s.length][0]); }; hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

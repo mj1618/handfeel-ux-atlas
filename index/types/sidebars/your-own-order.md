@@ -4,7 +4,7 @@
 Pin, reorder and hide items. Hidden ones move under More.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large products that many roles share, where each uses a different eight of thirty places.
 - Avoid when: Everybody needs the same six places, or people help each other by phone: "third from the top" stops working.
@@ -16,17 +16,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. On top, under the heading Pinned: the places and single things you use most. Pinning moves a row up; it is never in the menu twice.
-2. Below, the standard groups without what is pinned or hidden.
-3. Last row: More, with the number of jobs that wait in hidden places. It opens a menu of the hidden places and Customize menu.
-4. A row, on hover or focus, has a button with three dots at the right, in the place of the number.
-5. At the bottom: Customize menu, Settings.
-6. Edit mode: the menu widens to 336 px, every row has a handle, its name, up, down, a pin and an eye. Below: Save, Cancel, and Reset at the right.
+1. Top, fixed: the shop name, a link to Home.
+2. On top, under the heading Pinned: the places and single things you use most. Pinning moves a row up; it is never in the menu twice.
+3. Below, the standard groups without what is pinned or hidden.
+4. Last row: More, with the number of jobs that wait in hidden places. It opens a menu of the hidden places and Customize menu.
+5. A row, on hover or focus, has a button with three dots at the right, in the place of the number.
+6. At the bottom: Customize menu, Settings.
+7. Edit mode: the menu widens to 336 px, every row has a handle, its name, up, down, a pin and an eye. Below: Save, Cancel, and Reset at the right.
 
 ## Flow
 
 1. One change: open the dots on a row, or right-click it, and choose Pin to top, Move up, Move down or Hide. It happens at once, and a message with Undo says where the place went.
-2. Many changes: press Customize menu. Drag a row by its handle, or use its arrows. Press the pin to move it to Pinned and back, press the eye to hide and show it.
+2. Many changes: press Customize menu. With a mouse, drag a row anywhere on it; by touch, drag it by its handle. Or use its arrows. Press the pin to move it to Pinned and back, press the eye to hide and show it.
 3. Press Save: "Menu saved. Only you see these changes.", with Undo. Cancel or Escape puts everything back.
 4. Press Reset to see the default menu, then Save to take it or Cancel to keep yours.
 5. Open a hidden place from More, from a link or by search: while you are there its row stands above More, marked as the current one.
@@ -85,3 +86,11 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md): An item appears in the menu only while something is waiting in it.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+
+## Tested by agents, not by people
+
+- Feel: Pinned pages are the fastest to reach of all options. What is hidden costs one press more, and you must know it is under More.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
+- Easy: Invoices, pinned, was the first row, also on the phone; A hidden page shows its own row while you are on it; Undo after saving, and Escape while editing, both put the old menu back
+- Hard: Refunds is hidden here, and nothing in the menu says so except the word More
+- Verdict: ship

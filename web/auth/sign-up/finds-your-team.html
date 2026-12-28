@@ -111,16 +111,18 @@
   /* 1. the address */
   id('mail').addEventListener('input', () => set('mail', ''));
   id('start').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail').value.trim(); if (!/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return set('mail', m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); mail = m; busy(id('start-go'), 600, toCode); });
-  function toCode() { id('code-to').textContent = mail; id('code').value = ''; set('code', ''); tries = 5; view('v-code', false); id('code').focus(); arrive(); }
+  /* Going to the mailbox often reloads the page: come back to the code, not to the start */
+  const PLACE = 'plainbook-finding', place = (m) => { try { if (m) sessionStorage.setItem(PLACE, m); else sessionStorage.removeItem(PLACE); } catch { /* private window */ } };
+  function toCode() { place(mail); id('code-to').textContent = mail; id('code').value = ''; set('code', ''); tries = 5; view('v-code', false); id('code').focus(); arrive(); }
   function arrive() { mailToast?.remove(); setTimeout(() => { if (id('v-code').hidden) return; mailToast = ui.toast(`New mail from Plainbook: your code is ${CODE.slice(0, 3)} ${CODE.slice(3)}`, { kind: 'info', ms: 0, action: 'Use it', onAction: () => { id('code').value = CODE; check(); } }); }, 1200); }
   /* 2. the code */
   id('code').addEventListener('input', () => { set('code', ''); const d = id('code').value.replace(/\D/g, '').slice(0, 6); if (d !== id('code').value) id('code').value = d; if (d.length === 6) check(); });
   id('code-f').addEventListener('submit', (e) => { e.preventDefault(); check(); });
   function check() { const v = id('code').value; if (v.length < 6) return set('code', v ? `${6 - v.length} more to go.` : 'Type the six digits from the email.');
-    busy(id('code-go'), 500, () => { if (v !== CODE) { tries--; id('code').select(); return set('code', tries > 0 ? `That is not the code we sent. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code to go on.'); } mailToast?.remove(); person = home() ? 'Emma Walsh' : guess(mail); TEAMS = home() ? OWN : COLLEAGUES; if (some()) { draw(); view('v-found'); } else none(); }); }
+    busy(id('code-go'), 500, () => { if (v !== CODE) { tries--; id('code').select(); return set('code', tries > 0 ? `That is not the code we sent. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code to go on.'); } mailToast?.remove(); place(''); person = home() ? 'Emma Walsh' : guess(mail); TEAMS = home() ? OWN : COLLEAGUES; if (some()) { draw(); view('v-found'); } else none(); }); }
   id('code-again').addEventListener('click', () => { tries = 5; set('code', ''); id('code').value = ''; id('code').focus(); ui.say('New code sent'); arrive(); });
   document.querySelectorAll('[data-restart]').forEach((b) => b.addEventListener('click', restart));
-  function restart() { mailToast?.remove(); view('v-start', false); id('mail').value = mail; id('mail').focus(); id('mail').select(); }
+  function restart() { place(''); mailToast?.remove(); view('v-start', false); id('mail').value = mail; id('mail').focus(); id('mail').select(); }
   const guess = (m) => { const w = m.split('@')[0].split(/[._-]+/).filter((x) => /^[a-z]{2,}$/i.test(x)); return w.length > 1 ? w.map((x) => x[0].toUpperCase() + x.slice(1)).join(' ') : ''; };
   function none(focus) { id('none-dom').textContent = dom(); view('v-none', focus); }
 
@@ -170,6 +172,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const s = new URLSearchParams(location.search).get('state');
+    let left; if (!s || s === 'start') try { left = sessionStorage.getItem(PLACE); } catch { /* private window */ }
+    if (left) { mail = left; return toCode(); }
     if (s === 'start') return view('v-start', false);
     if (s === 'none') { mail = 'emma.walsh@northside.example'; return none(false); }
     if (s === 'request-sent') st.events = 'asked';

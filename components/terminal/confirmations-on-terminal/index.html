@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cor { width: 100%; height: 100%; min-height: 400px; overflow-y: auto; padding: 18px 22px 26px; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 15px; line-height: 23px; cursor: text; scrollbar-width: thin; }
+  .cor-out > div, .cor-line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 23px; }
+  .cor .d { color: var(--text-muted); } .cor .r { color: var(--bad); font-weight: 700; } .cor .g { color: var(--good); } .cor .p { color: var(--accent); font-weight: 700; } .cor .b { font-weight: 700; }
+  .cor-out button { border: 0; margin: 0; padding: 0; background: none; color: var(--info); font: inherit; line-height: inherit; cursor: pointer; text-align: left; } .cor-out button:hover { text-decoration: underline; }
+  .cor-line { display: flex; } .cor-line label { flex: none; white-space: pre; max-width: 78%; } .cor-line input { flex: 1; min-width: 60px; height: 23px; border: 0; padding: 0; background: none; color: var(--text); font: inherit; caret-color: var(--accent); caret-shape: block; outline: 0 !important; }
+  .cor-line.is-busy { opacity: 0; } /* still there, so the focus stays and Ctrl+C arrives */
+</style>
+<main class="cor" id="cor"><div class="cor-out" id="cor-out" role="log" aria-label="Terminal output"></div><div class="cor-line" id="cor-line"><label for="cor-in" id="cor-ps"></label><input id="cor-in" autocomplete="off" autocapitalize="off" spellcheck="false"></div></main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById('cor-' + i), root = document.getElementById('cor'), out = $('out'), input = $('in'), ps = $('ps');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  /* Three sizes of loss, three amounts of asking: none and an undo, a y that is not the default, the name typed out. */
+  const all = () => ({
+    'draft-1042.pdf': { kind: 'file', info: '1 file, 84 KB' },
+    'exports-2023': { kind: 'folder', info: '214 files, 1.2 GB', n: 214 },
+    'shop-live': { kind: 'database', info: '48,120 orders, 12,904 customers' } });
+  let things = all(), trash = null, ask = null, job = null, code = 0, hist = [], hi = 0;
+  const SHELL = '<span class="p">~/shop $</span> ';
+  const print = (html = '') => { const d = document.createElement('div'); d.innerHTML = html; out.append(d); while (out.children.length > 300) out.firstChild.remove(); root.scrollTop = root.scrollHeight; return d; };
+  const prompt = (html = SHELL) => { ps.innerHTML = html; $('line').classList.remove('is-busy'); root.scrollTop = root.scrollHeight; };
+  const ex = (cmd, note) => `  <button type="button" data-c="${cmd}">${cmd.padEnd(35)}</button><span class="d">${note}</span>`;
+
+  function help() {
+    print(ex('shop ls', 'see what is here')); print(ex('shop delete draft-1042.pdf', 'one file')); print(ex('shop delete exports-2023', 'a folder')); print(ex('shop delete shop-live', 'a database')); print(ex('shop delete shop-live --dry-run', 'show it, delete nothing'));
+  }
+  function ls() { const k = Object.keys(things); if (!k.length) print('<span class="d">Nothing here. "shop reset" puts the examples back.</span>'); k.forEach((n) => print(`${n.padEnd(18)}<span class="d">${things[n].kind.padEnd(10)}${things[n].info}</span>`)); }
+
+  function del(args) {
+    const flags = args.filter((a) => a.startsWith('-')), name = args.find((a) => !a.startsWith('-')), t = things[name];
+    const bad = flags.find((f) => !/^(--dry-run|-n|--yes|-y|--confirm(=.*)?)$/.test(f));
+    if (bad) return fail(`Unknown option ${bad}. Nothing was deleted.`);
+    if (!name) return fail('Delete what? Try: shop delete exports-2023');
+    if (!t) return fail(`There is no "${name}" here. Nothing was deleted.`);
+    const dry = flags.some((f) => f === '--dry-run' || f === '-n'), yes = flags.some((f) => f === '--yes' || f === '-y'), conf = flags.find((f) => f.startsWith('--confirm='))?.slice(10);
+    if (t.kind === 'file') {
+      if (dry) return note(`Would move ${name} to the trash. Nothing was changed.`);
+      trash = [name, t]; delete things[name]; print(`Moved ${name} to the trash. Bring it back: <button type="button" data-c="shop undo">shop undo</button>`); return end(0);
+    }
+    if (t.kind === 'folder') {
+      print(`This deletes <span class="b">${name}</span> for good:`); const n = t.n, files = n === 1 ? '1 file' : `${n} files`; print(n === 1 ? '  march.csv' : `  january.csv, february.csv, march.csv <span class="d">and ${n - 3} more</span>`); print(`  ${t.info}. There is no trash for folders.`);
+      if (dry) return note('Dry run. Nothing was deleted.');
+      if (yes) return run(name);
+      return question(`Delete ${files}? [y/N] `, (a) => /^y(es)?$/i.test(a) ? run(name) : note(a && !/^no?$/i.test(a) ? `"${a}" is not y. Nothing was deleted.` : 'Nothing was deleted.', 1));
+    }
+    print(`<span class="r">This deletes the live database ${name}.</span>`); print('  48,120 orders and 12,904 customers'); print('  9 people are using it now'); print('  Last backup: 14 December. Anything newer is lost for good.');
+    if (dry) return note('Dry run. Nothing was deleted.');
+    if (yes) return fail(`--yes is not enough here. Use --confirm=${name}`);
+    const check = (a) => a === name ? run(name) : note(a ? `That is not ${name}. Nothing was deleted.` : 'Nothing was deleted.', 1);
+    if (conf !== undefined) return check(conf);
+    question(`Type <span class="b">${name}</span> to delete it: `, check);
+  }
+  function run(name) {
+    const folder = things[name].kind === 'folder', all = things[name].n, total = folder ? all : 100, d = print(); let n = 0, busy = false;
+    $('line').classList.add('is-busy');
+    const bar = () => { const w = Math.round(n / total * 24); d.innerHTML = `${'█'.repeat(w)}<span class="d">${'░'.repeat(24 - w)}</span> ${folder ? `${n} of ${all} files` : n + '%'}  <span class="d">Ctrl+C stops</span>`; };
+    bar();
+    job = { stop: () => { clearInterval(id); job = null; if (folder) { d.innerHTML = `Stopped. ${n} files are deleted, ${all - n} are still there.`; things[name].n = all - n; things[name].info = all - n === 1 ? '1 file' : `${all - n} files`; } else d.innerHTML = `Stopped. ${name} is damaged at ${n}%. Restore the backup of 14 December.`; hf.announce(d.textContent); end(130); } };
+    const id = setInterval(() => {
+      if (hf.paused) return;
+      n = Math.min(total, n + (folder ? 9 : 4)); bar();
+      if (n < total) return;
+      clearInterval(id); job = null;
+      if (folder && all > 1) { const left = `Deleted ${all - 1} ${all === 2 ? 'file' : 'files'}.`; d.innerHTML = `<span class="g">${left}</span>`; print('<span class="r">1 file was not deleted:</span> march.csv is open in another program.'); things[name].n = 1; things[name].info = '1 file, 5 MB'; hf.announce(left + ' 1 was not deleted.'); end(1); }
+      else { delete things[name]; d.innerHTML = `<span class="g">Deleted ${name}.</span>`; hf.announce(`Deleted ${name}.`); end(0); }
+    }, 90);
+  }
+  const fail = (t) => { print(`<span class="r">${esc(t)}</span>`); hf.announce(t); end(1); }, note = (t, c = 0) => { print(esc(t)); hf.announce(t); end(c); };
+  function question(html, fn) { ask = { html, fn }; input.value = ''; prompt(html); input.setAttribute('aria-describedby', 'cor-ps'); hf.announce(ps.textContent); }
+  function end(c) { code = c; ask = null; prompt(); }
+
+  function enter(text) {
+    if (job) return;
+    print((ask ? ask.html : SHELL) + esc(text));
+    input.value = '';
+    if (ask) { const a = ask; ask = null; prompt(); return a.fn(text.trim()); }
+    const cmd = text.trim(); if (!cmd) return prompt();
+    hist.push(cmd); hi = hist.length;
+    const [c, sub, ...rest] = cmd.split(/\s+/);
+    if (c === 'clear') { out.innerHTML = ''; return end(0); }
+    if (c === 'help' || (c === 'shop' && (!sub || sub === 'help'))) { help(); return end(0); }
+    if (c === 'echo' && sub === '$?') return print(String(code)), prompt();
+    if (c === 'rm') return fail('Use shop delete. It tells you what goes first.');
+    if (c !== 'shop') return fail(`${c}: command not found. Try shop help`);
+    if (sub === 'ls') { ls(); return end(0); }
+    if (sub === 'delete' || sub === 'rm') return del(rest);
+    if (sub === 'reset') { things = all(); return note('Examples are back.'); }
+    if (sub === 'undo') { if (!trash) return note('Nothing to undo.', 1); const [n, t] = trash; things[n] = t; trash = null; return note(`${n} is back.`); }
+    fail(`shop has no command "${sub}". Try shop help`);
+  }
+  input.addEventListener('beforeinput', (e) => { if (job) e.preventDefault(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) enter(input.value); }
+    else if (!ask && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && hist.length) { e.preventDefault(); hi = Math.max(0, Math.min(hist.length, hi + (e.key === 'ArrowUp' ? -1 : 1))); input.value = hist[hi] ?? ''; }
+    else if (e.key === 'Tab' && !e.shiftKey && !ask && input.value.trim()) { const w = input.value.split(' ').pop(); const hit = w && [...Object.keys(things), 'shop', 'delete', '--dry-run', '--confirm=', 'undo'].find((n) => n.startsWith(w) && n !== w); if (hit) { e.preventDefault(); input.value = input.value.slice(0, -w.length) + hit; } }
+  });
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey && e.key.toLowerCase() === 'c' && !String(getSelection())) || e.key === 'Escape') {
+      if (job) { e.preventDefault(); return job.stop(); }
+      if (ask) { e.preventDefault(); print(ask.html + esc(input.value) + '^C'); input.value = ''; return note('Nothing was deleted.', 130); }
+      if (e.key !== 'Escape') print(SHELL + esc(input.value) + '^C'); input.value = '';
+    }
+  });
+  out.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b && !ask && !job) { input.focus(); enter(b.dataset.c); } });
+  root.addEventListener('click', (e) => { if (!e.target.closest('button') && !String(getSelection())) input.focus({ preventScroll: true }); });
+
+  help(); print(); prompt();
+  if (hf.preview) {
+    enter('shop delete draft-1042.pdf'); print(); enter('shop delete exports-2023'); enter(''); print(); enter('shop delete shop-live');
+    const word = 'shop-live'; let k = 5, on = true; hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
+    input.value = word.slice(0, k); if (!hf.reducedMotion) setInterval(() => { if (on) { k = (k + 1) % 9; input.value = word.slice(0, k); } }, 420);
+  } else input.focus({ preventScroll: true });
+})();
+</script>
+<!-- handfeel:component:end -->
+
+</body>
+</html>

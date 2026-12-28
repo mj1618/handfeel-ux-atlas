@@ -78,9 +78,9 @@ The table turns into one list of people. Unassigned is open and everybody else i
 ## The same job elsewhere
 
 - phone: One list with a heading per person, folded to their numbers. See [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
-- tv: One person at a time during the daily round.
-- kiosk: Rows per station or person on a wall screen, with fewer facts.
-- tablet: The same grid in landscape, with the names pinned.
+- tv: One person at a time during the daily round. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- kiosk: Rows per station or person on a wall screen, with fewer facts. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/)
+- tablet: The same grid in landscape, with the names pinned. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
 
 ## Also consider
 

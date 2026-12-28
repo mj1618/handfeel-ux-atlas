@@ -81,4 +81,5 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
+- [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.

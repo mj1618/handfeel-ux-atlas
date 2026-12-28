@@ -89,13 +89,13 @@ Columns are 84% of the width and snap, so the edge of the next one shows. Hold a
 ## The same job elsewhere
 
 - phone: One column fills the screen and each card has a button that sends it on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
-- tablet: Two or three columns side by side, dragged with a finger or pencil.
-- foldable: One column when folded, two facing each other when open.
-- tv: The board on the meeting-room screen for the daily round, moved with the remote.
-- kiosk: A shared wall screen with large cards that people tap in passing.
-- watch: Only your own current tasks, with one button to send each on.
-- home: A kitchen display with to do and done, by touch or voice.
-- spatial: A board on the wall of the room, moved by pinch or by voice.
+- tablet: Two or three columns side by side, dragged with a finger or pencil. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
+- foldable: One column when folded, two facing each other when open. See [Board on a foldable](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/)
+- tv: The board on the meeting-room screen for the daily round, moved with the remote. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
+- kiosk: A shared wall screen with large cards that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/kanban-on-kiosk/)
+- watch: Only your own current tasks, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
+- home: A kitchen display with to do and done, by touch or voice. See [Chore board on a kitchen display](https://mj1618.github.io/handfeel-ui-library/components/home/kanban-on-home/component.json): Today's chores in a column per person, ticked in passing by a tap or by saying who did what. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/kanban-on-home/)
+- spatial: A board on the wall of the room, moved by pinch or by voice. See [Board in a headset](https://mj1618.github.io/handfeel-ui-library/components/spatial/kanban-on-spatial/component.json): The columns stand around you: look at a card, pinch to take it, look at a column and let go. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/kanban-on-spatial/)
 
 ## Also consider
 

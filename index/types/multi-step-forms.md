@@ -68,6 +68,6 @@ A list of tasks with a status each; do them in any order and come back later. Be
 
 ## Often used with it
 
-[Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md)
+[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=multi-step-forms. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.json

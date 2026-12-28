@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chore board on a kitchen display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbh { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); padding: 18px 16px 14px; user-select: none; -webkit-user-select: none; }
+  .kbh [hidden] { display: none !important; }
+  .kbh button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbh-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0 6px 10px; } .kbh-head h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
+  .kbh-side { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--text-muted); }
+  .kbh .kbh-mic, .kbh .kbh-undo { min-width: 48px; height: 48px; border-radius: 24px; background: var(--surface-2); color: var(--text); } .kbh .kbh-undo { padding: 0 20px; font-weight: 600; } .kbh-mic svg { display: block; margin: auto; } .kbh-mic.on { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .kbh-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .kbh-col { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; border-top: 7px solid var(--kc); }
+  .kbh-col.any { background: transparent; border: 2px dashed var(--border); border-top: 7px solid var(--text-muted); }
+  .kbh-col h2 { margin: 0; padding: 10px 14px 6px; font-size: 21px; line-height: 28px; display: flex; justify-content: space-between; align-items: baseline; } .kbh-col h2 span { font-size: 15px; font-weight: 500; color: var(--text-muted); } .kbh-col h2 span.all { color: var(--good); font-weight: 600; }
+  .kbh-list { flex: 1; overflow-y: auto; margin: 0; padding: 0 6px 6px; list-style: none; scrollbar-width: none; } .kbh-list::-webkit-scrollbar { display: none; }
+  .kbh-list p { margin: 24px 10px; font-size: 16px; color: var(--text-muted); text-align: center; }
+  .kbh .kbh-job { width: 100%; min-height: 58px; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 14px; text-align: left; font-size: 17px; line-height: 21px; font-weight: 500; overflow-wrap: anywhere; }
+  .kbh-job i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--text-muted); display: grid; place-items: center; font-style: normal; } .kbh-job svg { opacity: 0; transform: scale(.3); transition: transform var(--dur-3) var(--ease-spring), opacity var(--dur-1); }
+  .kbh-job[aria-pressed=true] { color: var(--text-muted); } .kbh-job[aria-pressed=true] i { background: var(--good); border-color: var(--good); color: var(--bg); } .kbh-job[aria-pressed=true] svg { opacity: 1; transform: none; }
+  .any .kbh-job i { border-style: dashed; font-size: 20px; font-weight: 600; }
+  .kbh .kbh-job:focus-visible { outline-offset: -3px; }
+  .kbh-who { position: absolute; z-index: 3; inset: 0; padding: 12px 10px 10px; background: var(--surface); display: flex; flex-direction: column; gap: 7px; } .kbh-who b { font-size: 17px; line-height: 21px; padding: 0 4px; overflow-wrap: anywhere; } .kbh-who span { padding: 0 4px; font-size: 16px; color: var(--text-muted); }
+  .kbh .kbh-who button { flex: 1; min-height: 50px; border-radius: 14px; background: var(--surface-2); font-size: 18px; font-weight: 600; border-left: 7px solid var(--kc); } .kbh .kbh-who button:last-child { background: none; border: 0; color: var(--text-muted); font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .kbh * { transition: none !important; } }
+</style>
+
+<main class="kbh" id="kbh">
+  <header class="kbh-head"><h1>Chores today</h1><div class="kbh-side"><span id="kbh-say"></span><button class="kbh-undo" id="kbh-undo" hidden>Undo</button><button class="kbh-mic" id="kbh-mic" aria-label="Say what is done"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
+  <div class="kbh-cols" id="kbh-cols"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbh-' + id), app = document.getElementById('kbh');
+  const WHO = ['Anyone', 'Alex', 'Maya', 'Sam'], TINT = ['', 'var(--c1)', 'var(--c2)', 'var(--c4)'];
+  let id = 0; const J = (t, who, done) => ({ id: ++id, t, who, done: !!done });
+  const jobs = [J('Take the bins out', 0), J('Buy milk', 0), J('Water the plants', 0), J('Empty the dishwasher', 1, 1), J('Cook dinner', 1), J('Put the washing on', 1), J('Feed the cat', 2), J('Tidy your room', 2, 1), J('Maths homework', 2), J('Walk the dog', 3), J('Set the table', 3), J('Pack your bag for swimming tomorrow', 3)];
+  const tick = '<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let asking = 0, undo = null, timer;
+  const mine = (w) => jobs.filter((j) => j.who === w).sort((a, b) => a.done - b.done || a.id - b.id);
+  function draw() {
+    const key = document.activeElement?.dataset?.id, was = {}; app.querySelectorAll('.kbh-job').forEach((b) => { was[b.dataset.id] = b.getBoundingClientRect(); });
+    $('cols').innerHTML = WHO.map((w, i) => { const l = mine(i), left = l.filter((j) => !j.done).length, a = jobs.find((j) => j.id === asking);
+      return `<section class="kbh-col ${i ? '' : 'any'}" style="--kc:${TINT[i]}" aria-label="${w}"><h2>${w}<span class="${i && !left && l.length ? 'all' : ''}">${i ? (left ? `${left} left` : l.length ? 'All done' : '') : ''}</span></h2><ul class="kbh-list">${l.map((j) => `<li><button class="kbh-job" data-id="${j.id}" ${i ? `aria-pressed="${j.done}"` : 'aria-haspopup="true"'}><i>${i ? tick : '+'}</i><span>${j.t}</span></button></li>`).join('') || `<p>${i ? 'Nothing today' : 'Every chore has somebody'}</p>`}</ul>${!i && a ? `<div class="kbh-who" role="dialog" aria-label="Who is doing it?"><b>${a.t}</b><span>Who is doing it?</span>${WHO.slice(1).map((n, k) => `<button style="--kc:${TINT[k + 1]}" data-who="${k + 1}">${n}</button>`).join('')}<button data-who="0">Not now</button></div>` : ''}</section>`; }).join('');
+    const n = jobs.filter((j) => !j.done).length; if (!undo) $('say').textContent = n ? `${jobs.length - n} of ${jobs.length} done` : 'Everything is done';
+    if (!hf.reducedMotion) app.querySelectorAll('.kbh-job').forEach((b) => { const o = was[b.dataset.id]; if (!o) return; const q = b.getBoundingClientRect(), x = o.left - q.left, y = o.top - q.top; if (x || y) { b.style.position = 'relative'; b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 360, delay: 160, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }); } });
+    if (key && !asking) (app.querySelector(`[data-id="${key}"]`) || app.querySelector('.kbh-job'))?.focus({ preventScroll: true });
+    if (asking && !hf.preview) app.querySelector('.kbh-who button').focus({ preventScroll: true });
+  }
+  function said(t, u) { undo = u; $('say').textContent = t; $('undo').hidden = !u; if (!hf.preview) hf.announce(t); clearTimeout(timer); timer = setTimeout(quiet, 7000); }
+  function quiet() { clearTimeout(timer); undo = null; $('undo').hidden = true; draw(); }
+  function done(j, on = !j.done) { j.done = on; undo = null; const me = mine(j.who); said(on ? (me.every((x) => x.done) ? `${WHO[j.who]} is finished` : `${j.t}: done`) : `${j.t}: not done yet`, () => { j.done = !on; quiet(); }); draw(); }
+  function give(j, w) { const from = j.who; j.who = w; asking = 0; said(`${WHO[w]} has it`, () => { j.who = from; quiet(); }); draw(); }
+  $('cols').addEventListener('click', (e) => {
+    const w = e.target.closest('[data-who]'), b = e.target.closest('.kbh-job');
+    if (w) { const j = jobs.find((x) => x.id === asking); if (+w.dataset.who) { give(j, +w.dataset.who); app.querySelector(`[data-id="${j.id}"]`)?.focus({ preventScroll: true }); } else close(); return; }
+    if (!b) return; const j = jobs.find((x) => x.id === +b.dataset.id); if (j.who) done(j); else { asking = j.id; draw(); clearTimeout(close.t); close.t = setTimeout(close, 20000); }
+  });
+  function close() { if (!asking) return; const k = asking; asking = 0; draw(); if (!hf.preview) app.querySelector(`[data-id="${k}"]`)?.focus({ preventScroll: true }); }
+  $('undo').onclick = () => { undo && undo(); if (!hf.preview) app.querySelector('.kbh-job').focus({ preventScroll: true }); };
+  /* "Sam walked the dog", "bins are done", "Maya takes the bins" */
+  function heard(t) {
+    const s = t.toLowerCase(); $('mic').classList.remove('on'); if (/undo/.test(s) && undo) return undo();
+    const w = WHO.findIndex((n, i) => i && s.includes(n.toLowerCase())), same = (a, b) => a.slice(0, 4) === b.slice(0, 4), words = s.split(/\W+/).filter((x) => x.length > 2 && !['the', 'are', 'has', 'and', 'done', 'out', 'your'].includes(x));
+    const best = jobs.map((j) => [j.t.toLowerCase().split(/\W+/).filter((x) => words.some((y) => x.length > 2 && same(x, y))).length + (w > 0 && j.who === w ? .5 : 0), j]).sort((a, b) => b[0] - a[0])[0];
+    if (best[0] < 1) return said(`No chore sounds like “${t.slice(0, 28)}”`, null);
+    const j = best[1], claim = /\b(will|takes?|does|doing|going)\b/.test(s);
+    if (!j.who && w > 0) { give(j, w); if (!claim) done(j, true); } else if (!j.who) { asking = j.id; draw(); } else if (claim && w > 0) give(j, w); else done(j, true);
+  }
+  hf.on('voice', heard);
+  $('mic').onclick = () => { const on = $('mic').classList.toggle('on'); if (on) { undo = null; $('undo').hidden = true; $('say').textContent = 'Say “Sam walked the dog”'; clearTimeout(timer); timer = setTimeout(() => { $('mic').classList.remove('on'); quiet(); }, 6000); } else quiet(); };
+  /* the dial goes down each column and on to the next; a press is Enter */
+  function go(d) { const l = [...app.querySelectorAll(asking ? '.kbh-who button' : '.kbh-job')], i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))]?.focus({ preventScroll: true }); document.activeElement.scrollIntoView?.({ block: 'nearest' }); }
+  let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { go(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return close(); if (!e.key.startsWith('Arrow')) return; e.preventDefault(); if (/Up|Down/.test(e.key)) return go(e.key === 'ArrowDown' ? 1 : -1); if (asking) return;
+    const cols = [...app.querySelectorAll('.kbh-col')], b = document.activeElement?.closest?.('.kbh-job'); if (!b) return go(0); const i = cols.indexOf(b.closest('.kbh-col')), k = [...cols[i].querySelectorAll('.kbh-job')].indexOf(b), s = e.key === 'ArrowRight' ? 1 : -1;
+    for (let n = i + s; cols[n]; n += s) { const l = cols[n].querySelectorAll('.kbh-job'); if (l.length) { l[Math.min(k, l.length - 1)].focus(); break; } }
+  });
+  draw();
+
+  if (hf.preview && !hf.reducedMotion) {
+    const j = (n) => jobs.find((x) => x.id === n), s = [[1500, () => done(j(7), true)], [1900, () => { asking = 1; draw(); }], [1500, () => give(j(1), 3)], [1900, () => done(j(9), true)], [2600, () => { j(7).done = j(9).done = false; j(1).who = 0; quiet(); }]];
+    let i = 0, t; const play = () => { t = setTimeout(() => { s[i % s.length][1](); i++; play(); }, s[i % s.length][0]); }; hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm time on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dth { height: 100%; min-height: 480px; padding: 22px 28px 24px; display: grid; grid-template-rows: 32px 1fr 64px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .dth-heard { margin: 0; font-size: 20px; line-height: 32px; color: var(--text-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dth button { border: 0; background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .dth :focus-visible { outline-offset: -3px; } .dth-time:focus-visible { outline-offset: -8px; }
+  .dth button:active { filter: brightness(.93); }
+  .dth svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dth-face { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; }
+  .dth-face > button { height: 96px; border-radius: 50%; font-size: 17px; font-weight: 600; }
+  .dth-face > button b { display: block; font-size: 34px; line-height: 30px; font-weight: 500; }
+  .dth-mid { text-align: center; }
+  .dth-time { display: flex; align-items: baseline; justify-content: center; gap: 12px; font-size: 156px; line-height: 160px; font-weight: 600; letter-spacing: -.045em; border-radius: 28px; width: fit-content; margin: 0 auto; padding: 0 14px; }
+  .dth-time small { font-size: 38px; letter-spacing: 0; font-weight: 600; }
+  .dth-days { display: flex; justify-content: center; gap: 6px; }
+  .dth-days button { min-width: 62px; height: 52px; padding: 0 12px; border-radius: 26px; background: none; font-size: 18px; font-weight: 600; color: var(--text-muted); }
+  .dth-days button[aria-checked=true] { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+  .dth-foot { display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+  .dth-foot button { border-radius: 32px; font-size: 21px; font-weight: 650; }
+  .dth .dth-go { background: var(--accent); color: var(--on-accent); }
+  .dth-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 12px 0 24px; }
+  .dth-two h1 { grid-column: 1 / -1; margin: 0; font-size: 32px; text-align: center; }
+  .dth-two button { border-radius: 28px; font-size: 54px; font-weight: 600; letter-spacing: -.02em; min-height: 190px; }
+  .dth-two button span { display: block; margin-top: 4px; font-size: 20px; letter-spacing: 0; font-weight: 500; color: var(--text-muted); }
+  .dth-bars { display: flex; gap: 9px; align-items: center; justify-content: center; }
+  .dth-bars i { width: 12px; height: 12px; border-radius: 6px; background: var(--accent); animation: dth-b 700ms ease-in-out infinite alternate; }
+  .dth-bars i:nth-child(2) { animation-delay: -200ms; } .dth-bars i:nth-child(3) { animation-delay: -400ms; } .dth-bars i:nth-child(4) { animation-delay: -550ms; }
+  @keyframes dth-b { to { height: 48px; } }
+  .dth [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .dth-bars i { animation: none; height: 32px; } }
+</style>
+
+<main class="dth">
+  <p class="dth-heard" id="dth-heard" role="status"></p>
+  <div id="dth-main" class="dth-face"></div>
+  <div class="dth-foot" id="dth-foot">
+    <button type="button" id="dth-mic" aria-label="Say a time"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+    <button type="button" class="dth-go" id="dth-go"></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  /* Dates and times in words. Returns { date, timed, loose, choices, error, left }.
+     loose: an hour without am or pm. choices: more than one day fits. left: words that were not used. */
+  const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
+  const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', monthOf = (w) => MO.findIndex((m) => m.toLowerCase().startsWith(w.slice(0, 3)));
+  function understand(raw) {
+    let s = ' ' + raw.toLowerCase().replace(/[,!?]|\.(?=\s|$)|o'?clock/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBER[w] || w) + ' ';
+    const take = (re) => { const m = re.exec(s); if (m) s = s.replace(m[0], ' '); return m; };
+    const today = midnight(NOW), many = (w) => /^an?$/.test(w) ? 1 : +w;
+    let day = null, mins = null, loose = false, half = '', choices = null, m;
+    const fail = (error) => ({ error });
+    if (take(/\bin half an hour\b/)) return { date: new Date(+NOW + 18e5), timed: true, left: '' };
+    if ((m = take(/\bin (an?|\d+) ?(hours?|hr|h|minutes?|mins?|m)\b/))) return { date: new Date(+NOW + many(m[1]) * (m[2][0] === 'h' ? 36e5 : 6e4)), timed: true, left: '' };
+    if (take(/\btonight\b|\bthis evening\b/)) { day = today; half = 'pm'; }
+    if (take(/\bthis afternoon\b/)) { day = today; half = 'pm'; }
+    if (take(/\b(in the |tomorrow )?(evening|afternoon|night)\b/)) { half = 'pm'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
+    if (take(/\b(in the |tomorrow )?morning\b/)) { half = 'am'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
+    if (take(/\bday after tomorrow\b/)) day = addDays(today, 2);
+    else if (take(/\btomorrow\b|\btom\b/)) day = addDays(today, 1);
+    else if (take(/\btoday\b/)) day = today;
+    else if (take(/\bend of( the)? month\b|\beom\b/)) day = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0);
+    else if ((m = take(/(?:\bin |\+)(an?|\d+) ?(days?|d|weeks?|w|months?)?(?=\s)/))) {
+      const n = many(m[1]), u = (m[2] || 'd')[0];
+      day = u === 'm' ? new Date(today.getFullYear(), today.getMonth() + n, today.getDate()) : addDays(today, n * (u === 'w' ? 7 : 1));
+    } else if ((m = take(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))) { day = make(+m[3], m[2] - 1, +m[1]); if (day.error) return day; }
+    else if ((m = take(new RegExp('\\b(\\d{1,2}) (?:of )?' + MON + '(?: (\\d{4}))?(?=\\s)')))) { day = make(+m[1], monthOf(m[2]), m[3] && +m[3]); if (day.error) return day; }
+    else if ((m = take(new RegExp('\\b' + MON + ' (\\d{1,2})(?=\\s)')))) { day = make(+m[2], monthOf(m[1])); if (day.error) return day; }
+    else if ((m = take(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?=\s)/))) {
+      const a = make(+m[1], m[2] - 1, m[3] && +m[3]), b = make(+m[2], m[1] - 1, m[3] && +m[3]);
+      if (a.error && b.error) return a;
+      if (!a.error && !b.error && +a !== +b) choices = [a, b].sort((x, y) => x - y);
+      day = a.error ? b : a;
+    } else if ((m = take(/\b(next )?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/))) {
+      const w = WD.findIndex((x) => x.toLowerCase().startsWith(m[2]));
+      day = addDays(today, (w - today.getDay() + 7) % 7 || 7);
+      if (m[1]) choices = [day, addDays(day, 7)];
+    }
+    if (day && !choices && (m = take(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/)) && !WD[day.getDay()].toLowerCase().startsWith(m[1])) return fail(day.getDate() + ' ' + MO[day.getMonth()] + ' is a ' + WD[day.getDay()] + '.');
+    if (take(/\bnoon\b|\bmidday\b/)) mins = 720;
+    else if (take(/\bmidnight\b/)) mins = 0;
+    else {
+      const about = /\b(half past|quarter past|quarter to) (\d{1,2})\b(?: ?(am|pm))?/.exec(s);
+      m = about || /\b(?:at )?(\d{1,2})(?:[:.](\d\d))? ?(am|pm)\b/.exec(s) || /\b(\d{1,2}):(\d\d)\b/.exec(s) || /\bat (\d{1,2})(?: (\d\d))?\b/.exec(s) || (day || half ? /\b(\d{1,2})\b/.exec(s) : null);
+      if (m) {
+        s = s.replace(m[0], ' ');
+        let h = +(about ? m[2] : m[1]), min = about ? ({ h: 30, p: 15, t: 45 })[m[1][0] === 'h' ? 'h' : m[1][8]] : +(m[2] || 0);
+        const ap = m[3] || half;
+        if (h > 23 || min > 59) return fail('That is not a time.');
+        if (h > 12 && ap === 'am') return fail('That is not a time.');
+        if (ap === 'pm' && h < 12) h += 12; else if (ap === 'am' && h === 12) h = 0;
+        loose = !ap && h > 0 && h < 13;
+        if (about && min === 45) h = (h + 23) % 24;
+        mins = h * 60 + min;
+      }
+    }
+    const left = s.replace(/\b(on|the|at|of|for|by|to|me|remind|wake|up|set|an?|alarm|reminder|please|make|it|then|in)\b/g, ' ').trim().replace(/\s+/g, ' ');
+    if (day === null && mins === null) return { left, error: 'That does not read as a date.' };
+    const on = (d, min) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min || 0);
+    let date = on(day || today, mins);
+    if (day === null && date <= NOW) date = on(addDays(today, 1), mins);
+    return { date, timed: mins !== null, loose, dayGiven: day !== null, choices: choices && choices.map((d) => on(d, mins)), left };
+  }
+  function make(d, mo, y) {
+    if (mo < 0 || mo > 11) return { error: 'There is no month ' + (mo + 1) + '.' };
+    const at = (yy) => new Date(yy, mo, d), last = new Date(y || NOW.getFullYear(), mo + 1, 0).getDate();
+    if (d < 1 || d > last) return { error: MO[mo] + ' has ' + last + ' days.' };
+    return y ? at(y) : at(NOW.getFullYear()) < midnight(NOW) ? at(NOW.getFullYear() + 1) : at(NOW.getFullYear());
+  }
+  /* Crown, knob or mouse wheel: one step per 40 px, one per click of a mouse wheel. Up is positive. */
+  function onTurn(fn) {
+    let sum = 0, at = 0;
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const px = -e.deltaY, now = performance.now();
+      if (now - at > 400 || px * sum < 0) sum = 0;
+      at = now;
+      sum += Math.abs(px) >= 100 ? px / 100 : px / 40;
+      const n = Math.trunc(sum + Math.sign(sum) * 1e-6);
+      if (n) { sum -= n; fn(n); }
+    }, { passive: false });
+  }
+  const $ = (id) => document.getElementById('dth-' + id);
+  let when = new Date(2027, 4, 12, 7, 0), state = 'face', isSet = false, timer, example = 0;
+  const HINT = 'Say “wake me at half past six”';
+
+  function face(note, focus) {
+    clearTimeout(timer); state = 'face';
+    $('heard').textContent = note || HINT;
+    $('main').className = 'dth-face'; $('foot').style.visibility = '';
+    const t = clock(when).split(' '), days = Array.from({ length: 7 }, (_, i) => addDays(midnight(NOW), i));
+    $('main').innerHTML = `<button type="button" data-n="-5" aria-label="5 minutes earlier"><b>−</b>5 min</button>
+      <div class="dth-mid"><div class="dth-time" id="dth-time" role="slider" tabindex="0" aria-label="Alarm time" aria-valuemin="0" aria-valuemax="1435" aria-valuenow="${when.getHours() * 60 + when.getMinutes()}" aria-valuetext="${clock(when)}">${t[0]}<small>${t[1]}</small></div>
+      <div class="dth-days" role="radiogroup" aria-label="Day">${days.map((d) => `<button type="button" role="radio" data-d="${dayGap(d)}" aria-checked="${dayGap(d) === dayGap(when)}" aria-label="${longDay(d)}" tabindex="${dayGap(d) === dayGap(when) ? 0 : -1}">${dayGap(d) ? WD[d.getDay()].slice(0, 3) : 'Today'}</button>`).join('')}</div></div>
+      <button type="button" data-n="5" aria-label="5 minutes later"><b>+</b>5 min</button>`;
+    const past = when <= NOW, far = dayGap(when) > 6 ? shortDay(when) + ', ' : '';
+    $('go').textContent = isSet ? 'Turn off' : past ? 'That time has passed' : `Set alarm, ${far}${away(when, true)}`;
+    $('go').className = isSet ? '' : 'dth-go'; $('go').setAttribute('aria-disabled', past);
+    if (focus && !hf.preview) $('main').querySelector(focus)?.focus();
+  }
+  function step(n, focus) { // round to fives first, so 6:52 goes to 6:55
+    const m = when.getHours() * 60 + when.getMinutes(), to = (n > 0 ? Math.floor(m / 5) : Math.ceil(m / 5)) * 5 + n * 5;
+    const d = midnight(when); d.setMinutes(((to % 1440) + 1440) % 1440); when = d; isSet = false;
+    face('', focus); if (document.activeElement !== $('time')) hf.announce(clock(when));
+  }
+  function turnOn(d) { when = d; isSet = true; face(HINT, '#dth-time'); $('heard').textContent = `Alarm set for ${(nearDay(d) || longDay(d)).replace(/^To/, 'to')} at ${clock(d)}, ${away(d, true)}`; }
+
+  function pair(name, title, heard, list) {
+    clearTimeout(timer); state = name; $('heard').textContent = heard; $('foot').style.visibility = 'hidden';
+    $('main').className = 'dth-two';
+    $('main').innerHTML = `<h1>${title}</h1>` + list.map(([b, s]) => `<button type="button">${b}<span>${s}</span></button>`).join('');
+    const all = $('main').querySelectorAll('button'); list.forEach((l, i) => { all[i].onclick = l[2]; });
+    if (document.activeElement !== document.body && !hf.preview) all[0].focus(); else if (!hf.preview && state !== 'face') all[0].focus({ preventScroll: true });
+    hf.announce(title);
+  }
+  function listen() {
+    clearTimeout(timer); state = 'listen'; $('heard').textContent = 'Listening'; $('foot').style.visibility = 'hidden';
+    $('main').className = 'dth-bars'; $('main').innerHTML = '<i></i><i></i><i></i><i></i>';
+    // The demo has no microphone: after a moment it "hears" the next of these.
+    timer = setTimeout(() => heard(['wake me at seven', 'next Friday at half past six in the morning', 'when it gets light', 'Saturday at quarter past nine in the morning'][example++ % 4]), 2000);
+  }
+  function heard(text) {
+    const r = understand(text), quote = `“${text}”`;
+    if (r.error || !r.timed) { face(`I heard ${quote}. Try “seven in the morning”.`, '#dth-time'); return; }
+    if (r.choices) return pair('which', `Which ${WD[r.date.getDay()]}?`, quote, r.choices.map((d) => [d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3), away(d), () => half(d, r, quote)]));
+    half(r.date, r, quote);
+  }
+  function half(d, r, quote) {
+    if (!r.loose) return d <= NOW ? face('That time has passed. ' + HINT, '#dth-time') : turnOn(d);
+    // Never guess: the next morning and the next evening, each with its day.
+    const next = (h) => { const x = new Date(d); x.setHours(h); if (!r.dayGiven) { x.setFullYear(2027, 4, 11); if (x <= NOW) x.setDate(12); } return x; };
+    const h = d.getHours() % 12, list = [next(h), next(h + 12)].filter((x) => x > NOW);
+    if (list.length === 1) return turnOn(list[0]);
+    pair('half', 'Morning or evening?', quote, list.map((x) => [clock(x), nearDay(x) || longDay(x), () => turnOn(x)]));
+  }
+
+  $('main').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || state !== 'face') return;
+    if (b.dataset.n) return step(+b.dataset.n / 5, `[data-n="${b.dataset.n}"]`);
+    if (b.dataset.d) { const d = addDays(midnight(NOW), +b.dataset.d); d.setHours(when.getHours(), when.getMinutes()); when = d; isSet = false; face('', `[data-d="${b.dataset.d}"]`); }
+  });
+  $('go').onclick = () => { if (when <= NOW) return hf.announce('That time has passed'); if (isSet) { isSet = false; face('Alarm is off'); } else turnOn(when); };
+  $('mic').onclick = listen;
+  hf.on('voice', (text) => {
+    const w = text.toLowerCase(), all = $('main').querySelectorAll('button');
+    if (state === 'half' && /morning|\bam\b/.test(w)) return [...all].find((b) => /am/.test(b.textContent)).click();
+    if (state === 'half' && /evening|\bpm\b/.test(w)) return [...all].find((b) => /pm/.test(b.textContent)).click();
+    if (/^(turn it off|cancel|stop)/.test(w) && isSet) return $('go').click();
+    heard(text);
+  });
+  const walk = (n) => { const all = [...$('main').querySelectorAll('button')]; all[Math.min(all.length - 1, Math.max(0, all.indexOf(document.activeElement) + n))]?.focus(); };
+  onTurn((n) => state === 'face' ? step(n, '#dth-time') : walk(-n));
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const v = { ArrowUp: 1, ArrowDown: -1, PageUp: 12, PageDown: -12 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], day = document.activeElement?.dataset?.d;
+    if (e.key === 'Escape' && state !== 'face') { e.preventDefault(); face('', '#dth-time'); }
+    else if (state === 'face' && v) { e.preventDefault(); step(v, '#dth-time'); }
+    else if (state === 'face' && side && day !== undefined) { e.preventDefault(); $('main').querySelector(`[data-d="${Math.min(6, Math.max(0, +day + side))}"]`).click(); }
+    else if (state !== 'face' && (v || side)) { e.preventDefault(); walk(side || -Math.sign(v)); }
+  });
+  hf.on('pause', () => { if (state === 'listen') face(); });
+  face();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

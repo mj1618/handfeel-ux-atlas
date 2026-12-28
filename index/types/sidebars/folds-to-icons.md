@@ -4,7 +4,7 @@
 One click shrinks the menu to icons. Hover an icon to see its name.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools that the same people use all day, next to wide tables, schedules or a canvas.
 - Avoid when: People visit now and then. They have to rest on icon after icon to find anything.
@@ -16,10 +16,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Wide: the grouped list, with a fold button (a small picture of a sidebar) to the right of the shop name.
+1. Wide: the grouped list. The shop name on top is a link to Home, with a fold button (a small picture of a sidebar) at its right.
 2. Folded, 57 px: the same button on top, then one 40 px square per daily place, a line, one square per group, and at the bottom Settings and your initials.
 3. Label: a dark tooltip 12 px to the right of the icon with the name and, if something waits, "5 to do".
-4. Fly-out: a 232 px list beside a group icon, with the name of the group on top and the same rows as in the wide menu, numbers included.
+4. Fly-out: a 232 px list beside a group icon, with a thin outline so it stands out on a dark page too, the name of the group on top and the same rows as in the wide menu, numbers included.
 5. Edge: an 8 px wide strip on the border that shows a coloured line when you rest on it.
 
 ## Flow
@@ -86,3 +86,12 @@ Never folded: there is nowhere to rest a pointer. Below 768 px it is a drawer wi
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
 - [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
+
+## Tested by agents, not by people
+
+- Feel: Wide it is the grouped list. As icons it wins 191 px, but most pages take two presses and you rest on icons to read their names.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.7 of 7
+- Easy: Names and fly-out lists open without a press; The choice was still there after a reload; The whole menu fits a window 560 px high
+- Hard: As icons only the group is marked, not the page: on Refunds you see the bank icon; The tag, bank and paper-plane icons are guesses until you hover
+- Still open: Results at 1280 px are for the icon form. The wide form behaves as the grouped sidebar.
+- Verdict: ship

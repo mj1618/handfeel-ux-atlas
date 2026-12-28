@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date and time on a games console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtg { height: 100%; min-height: 600px; display: grid; grid-template: 76px 1fr 58px / 1fr 300px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .dtg header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 32px; }
+  .dtg h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+  .dtg header p { margin: 0 0 0 auto; font-size: 18px; color: var(--text-muted); } .dtg header p b { color: var(--text); }
+  .dtg-month { padding: 0 24px 0 32px; }
+  .dtg-turn { display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; height: 48px; }
+  .dtg-turn b { text-align: center; font-size: 22px; }
+  .dtg button { border: 0; background: none; color: var(--text); cursor: pointer; }
+  .dtg-turn button { height: 40px; font-size: 15px; font-weight: 700; color: var(--text-muted); } .dtg-turn button:disabled { visibility: hidden; }
+  .dtg kbd { display: inline-grid; place-items: center; min-width: 28px; height: 26px; padding: 0 6px; border-radius: 13px; border: 2px solid currentColor; font: 800 14px/1 var(--font-ui); }
+  .dtg-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .dtg-grid span { height: 24px; font-size: 14px; text-align: center; color: var(--text-muted); }
+  .dtg-grid button { height: 54px; border-radius: 12px; background: var(--surface); font-size: 20px; font-weight: 650; }
+  .dtg-grid button[aria-disabled=true] { background: none; color: var(--text-muted); font-weight: 400; }
+  .dtg-grid button.is-today { box-shadow: inset 0 -4px 0 var(--accent-2); }
+  .dtg-grid button.is-picked { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
+  .dtg .is-on { position: relative; z-index: 1; outline: 4px solid var(--accent) !important; outline-offset: 2px; }
+  .in-days .dtg-grid button.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.1); }
+  .dtg-times { position: relative; margin-right: 32px; padding: 8px; border-radius: 18px; background: var(--surface); overflow: hidden; }
+  .dtg-times h2 { margin: 0; height: 40px; padding: 0 12px; font-size: 18px; line-height: 40px; }
+  .dtg-times button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px; border-radius: 12px; font-size: 20px; font-weight: 600; }
+  .dtg-times button small { font-size: 15px; font-weight: 500; color: var(--text-muted); }
+  .dtg-times button.is-on { background: var(--accent); color: var(--on-accent); } .dtg-times button.is-on small { color: inherit; }
+  .in-days .dtg-times { opacity: 1; background: none; box-shadow: inset 0 0 0 2px var(--border); }
+  .dtg footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 26px; padding: 0 32px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
+  .dtg footer button { height: 44px; padding: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+  .dtg-done { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; background: var(--bg); }
+  .dtg-done strong { font-size: 46px; line-height: 54px; letter-spacing: -.02em; } .dtg-done span { font-size: 22px; color: var(--text-muted); }
+  .dtg-done button { margin-top: 14px; height: 56px; padding: 0 28px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .dtg [hidden] { display: none; }
+</style>
+
+<main class="dtg in-days" id="dtg">
+  <header><h1>Game night</h1><p id="dtg-sum"></p></header>
+  <section class="dtg-month" aria-label="Day">
+    <div class="dtg-turn"><button type="button" id="dtg-prev" aria-label="Month before"><kbd>LB</kbd></button><b id="dtg-name"></b><button type="button" id="dtg-next" aria-label="Month after"><kbd>RB</kbd></button></div>
+    <div class="dtg-grid" id="dtg-grid" role="grid" aria-labelledby="dtg-name"></div>
+  </section>
+  <section class="dtg-times" id="dtg-times" role="listbox" tabindex="-1" aria-label="Start time"></section>
+  <footer><button type="button" id="dtg-a"><kbd>A</kbd><span></span></button><button type="button" id="dtg-b"><kbd>B</kbd><span></span></button><button type="button" id="dtg-x"><kbd>X</kbd>Tonight</button></footer>
+  <div class="dtg-done" id="dtg-done" hidden><span>Invites sent to 3 friends</span><strong id="dtg-big"></strong><button type="button" id="dtg-undo"><kbd>B</kbd>Change it</button></div>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  const $ = (id) => document.getElementById('dtg-' + id), root = document.getElementById('dtg');
+  const TODAY = midnight(NOW), LAST = addDays(TODAY, 180), SLOTS = Array.from({ length: 48 }, (_, i) => i * 30);
+  let zone = 'days', cur = new Date(2027, 4, 14), picked = null, slot = 40; // 8 pm
+  const at = (i, d = cur) => { const x = new Date(d); x.setMinutes(SLOTS[i]); return x; };
+  const passed = (i) => at(i) <= NOW;
+
+  function draw(focus) {
+    root.className = 'dtg in-' + zone;
+    const y = cur.getFullYear(), m = cur.getMonth(), lead = (new Date(y, m, 1).getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
+    $('name').textContent = MO[m] + year(cur);
+    $('prev').disabled = new Date(y, m, 0) < TODAY; $('next').disabled = new Date(y, m + 1, 1) > LAST;
+    let html = '<div role="row" style="display:contents">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w) => `<span role="columnheader">${w}</span>`).join('') + '</div>';
+    for (let i = 0; i < Math.ceil((lead + count) / 7) * 7; i++) {
+      if (i % 7 === 0) html += '<div role="row" style="display:contents">';
+      const n = i - lead + 1, d = new Date(y, m, n);
+      html += n < 1 || n > count ? '<span aria-hidden="true"></span>' : `<button type="button" role="gridcell" data-n="${n}" tabindex="${+d === +cur ? 0 : -1}" aria-label="${longDay(d)}" aria-selected="${+d === +picked}" ${d < TODAY || d > LAST ? 'aria-disabled="true"' : ''} class="${+d === +TODAY ? 'is-today ' : ''}${+d === +picked ? 'is-picked ' : ''}${zone === 'days' && +d === +cur ? 'is-on' : ''}">${n}</button>`;
+      if (i % 7 === 6) html += '</div>';
+    }
+    $('grid').innerHTML = html;
+    const from = Math.min(48 - 8, Math.max(0, slot - 3));
+    $('times').innerHTML = `<h2>${nearDay(cur) || shortDay(cur)}</h2>` + SLOTS.slice(from, from + 8).map((_, k) => { const i = from + k; return `<button type="button" role="option" data-i="${i}" tabindex="${i === slot ? 0 : -1}" aria-selected="${i === slot}" ${passed(i) ? 'aria-disabled="true"' : ''} class="${zone === 'times' && i === slot ? 'is-on' : ''}">${clock(at(i))}<small>${passed(i) ? 'passed' : i === 40 ? 'usual time' : ''}</small></button>`; }).join('');
+    $('sum').innerHTML = `<b>${longDay(cur)}, ${clock(at(slot))}</b>, ${away(at(slot), true)}`;
+    $('a').lastChild.textContent = zone === 'days' ? 'Choose day' : 'Send invites'; $('b').lastChild.textContent = zone === 'days' ? 'Close' : 'Back to days'; $('b').hidden = zone === 'days';
+    if (focus && !hf.preview) (zone === 'days' ? $('grid').querySelector('[tabindex="0"]') : $('times').querySelector('[tabindex="0"]'))?.focus({ preventScroll: true });
+  }
+  const inside = (d) => d < TODAY ? new Date(TODAY) : d > LAST ? new Date(LAST) : d;
+  function month(n) { const last = new Date(cur.getFullYear(), cur.getMonth() + n + 1, 0); if (last < TODAY || new Date(last.getFullYear(), last.getMonth(), 1) > LAST) return; zone = 'days'; cur = inside(new Date(last.getFullYear(), last.getMonth(), Math.min(cur.getDate(), last.getDate()))); draw(true); hf.announce(MO[cur.getMonth()]); }
+  function pressA() {
+    if (!$('done').hidden) return;
+    if (zone === 'days') { picked = cur; zone = 'times'; if (passed(slot)) slot = SLOTS.findIndex((_, i) => !passed(i)); return draw(true); }
+    if (passed(slot)) return hf.announce('That time has passed');
+    $('big').innerHTML = `${longDay(cur)}<br>${clock(at(slot))}`; $('done').hidden = false; $('undo').focus(); hf.announce('Invites sent, ' + longDay(cur) + ', ' + clock(at(slot)));
+  }
+  function pressB() { if (!$('done').hidden) { $('done').hidden = true; return draw(true); } if (zone === 'times') { zone = 'days'; draw(true); } }
+  function pressX() { if (!$('done').hidden) return; cur = new Date(TODAY); picked = cur; slot = 40; zone = 'times'; draw(true); }
+
+  $('grid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = new Date(cur.getFullYear(), cur.getMonth(), +b.dataset.n); if (d < TODAY || d > LAST) return hf.announce('That day cannot be chosen'); cur = d; zone = 'days'; pressA(); });
+  $('times').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const was = zone === 'times' && +b.dataset.i === slot; slot = +b.dataset.i; picked = cur; zone = 'times'; draw(true); if (was) pressA(); });
+  $('prev').onclick = () => month(-1); $('next').onclick = () => month(1); $('a').onclick = pressA; $('b').onclick = pressB; $('x').onclick = pressX; $('undo').onclick = pressB;
+  $('times').addEventListener('wheel', (e) => { e.preventDefault(); slot = Math.min(47, Math.max(0, slot + Math.sign(e.deltaY))); zone = 'times'; picked = cur; draw(true); }, { passive: false });
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'escape') { e.preventDefault(); return pressB(); }
+    if (!$('done').hidden) return;
+    const n = { arrowleft: -1, arrowright: 1, arrowup: -7, arrowdown: 7 }[k];
+    if (n && zone === 'days') {
+      e.preventDefault();
+      cur = inside(addDays(cur, n)); draw(true);
+    } else if (n && zone === 'times') {
+      e.preventDefault();
+      if (n === -1) return pressB();
+      if (Math.abs(n) === 7) { slot = Math.min(47, Math.max(0, slot + n / 7)); draw(true); }
+    } else if (k === 'q' || k === 'pageup') { e.preventDefault(); month(-1); }
+    else if (k === 'e' || k === 'pagedown') { e.preventDefault(); month(1); }
+    else if (k === 'x') pressX();
+    else if (k === 'enter' && !e.target.closest?.('footer, .dtg-turn')) { e.preventDefault(); if (!e.repeat) pressA(); }
+  });
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

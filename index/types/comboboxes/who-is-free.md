@@ -32,10 +32,11 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
+- Opened again, the highlight is on the current assignee, so an extra Enter changes nothing. A tick marks the row
 - Suggestion: the available person with the fewest open tickets, otherwise whoever is free first. The reason is always written out
 - While the list is open, status and numbers change inside their row. Rows never move until it is opened again
 - Typing filters by name or team and drops the groups: available, busy, away, then teams
-- Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”
+- Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”. Typing another name takes the question away
 - A team can be chosen; the first to take it gets it
 
 ## States
@@ -80,8 +81,8 @@ Full screen with the same groups in one scroll, 60 px rows. The question about a
 
 ## Tested by agents, not by people
 
-- Feel: Open it and the answer is already highlighted, with a reason you can check.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.3 of 7
-- Easy: Click and Enter assigned someone without typing; Choosing somebody away offered a replacement straight away
-- Hard: The list is about 600 px tall; teams are at the end and need scrolling in a short window; Somebody can become busy while the list is open; the row changes but stays under Available
+- Feel: The answer is highlighted when it opens, with a reason you can check. Typing is optional.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.2 of 7
+- Easy: Click and Enter gave the work to the least busy person; The two Emmas differ in status, team and workload; “billing” listed that team with the available person first
+- Hard: Nobody fits: the message offers no next step, though a team can be chosen; The list is about 600 px tall and scrolls in a short window
 - Verdict: ship

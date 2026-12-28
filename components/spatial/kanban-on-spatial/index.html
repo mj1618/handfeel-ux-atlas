@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board in a headset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbs { position: relative; height: 100%; min-height: 700px; overflow: clip; color: var(--text); perspective: 1150px; perspective-origin: 50% 46%; user-select: none; -webkit-user-select: none; touch-action: none;
+    background: linear-gradient(color-mix(in srgb, var(--accent-2) 5%, var(--surface-2)) 0 70%, color-mix(in srgb, var(--accent-2) 15%, var(--surface-2)) 70%, color-mix(in srgb, var(--accent-2) 8%, var(--surface-2))); }
+  .kbs [hidden] { display: none !important; }
+  .kbs-room { position: absolute; inset: 0; pointer-events: none; } 
+  .kbs-room i { position: absolute; } .kbs-room .win { left: 7%; top: 6%; width: 250px; height: 330px; border: 12px solid color-mix(in srgb, var(--text) 8%, var(--bg)); background: color-mix(in srgb, var(--info) 22%, var(--bg)); } .kbs-room .desk { left: 26%; right: 26%; bottom: -30px; height: 116px; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--text) 16%, var(--surface-2)); } .kbs-room .plant { right: 5%; bottom: 130px; width: 90px; height: 240px; border-radius: 50% 50% 12px 12px; background: color-mix(in srgb, var(--good) 38%, var(--bg)); }
+  .kbs-wall { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; transition: transform var(--dur-3) var(--ease-out); }
+  .kbs-col { pointer-events: auto; position: absolute; left: 50%; top: 44px; width: 276px; height: 580px; margin-left: -138px; display: flex; flex-direction: column; padding: 18px 14px 14px; border-radius: 30px; background: color-mix(in srgb, var(--surface) 97%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 30px 60px rgb(0 0 0 / .22); transition: box-shadow var(--dur-2), background var(--dur-2); }
+  .kbs-col h2 { margin: 0 8px 12px; font-size: 24px; line-height: 30px; font-weight: 600; display: flex; justify-content: space-between; } .kbs-col h2 span { color: var(--text-muted); font-weight: 500; font-size: 20px; } .kbs-col h2 span.over { color: var(--bad); }
+  .kbs-col.look { box-shadow: inset 0 0 0 5px var(--accent), 0 30px 60px rgb(0 0 0 / .28); }
+  .kbs-col p { margin: 6px 8px; font-size: 17px; color: var(--text-muted); }
+  .kbs .kbs-card { display: block; width: 100%; min-height: 84px; margin: 0 0 10px; padding: 12px 16px; border: 0; border-radius: 20px; text-align: left; font: inherit; color: inherit; background: var(--surface-2); cursor: pointer; transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2); }
+  .kbs-card strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 19px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; } .kbs-card small { display: block; font-size: 16px; line-height: 22px; color: var(--text-muted); } .kbs-card small.bad { color: var(--bad); font-weight: 500; }
+  .kbs-card.look, .kbs-card:focus-visible { transform: scale(1.045) translateZ(26px); box-shadow: 0 0 0 4px var(--accent), 0 18px 34px rgb(0 0 0 / .25); outline: 0; }
+  .kbs-card.look strong { -webkit-line-clamp: 5; }
+  .kbs-card.gone { opacity: .3; }
+  .kbs-slot { height: 84px; margin-bottom: 10px; border-radius: 20px; border: 3px dashed var(--accent); display: grid; place-items: center; font-size: 19px; font-weight: 600; color: var(--text); }
+  .kbs-held { position: absolute; z-index: 9; left: 0; top: 0; width: 290px; pointer-events: none; will-change: transform; } .kbs .kbs-held .kbs-card { background: var(--surface); margin: 0; transform: rotate(-3deg); box-shadow: 0 0 0 4px var(--accent), 0 44px 70px rgb(0 0 0 / .42); } .kbs-held .kbs-card strong { -webkit-line-clamp: 5; }
+  .kbs-gaze { position: absolute; z-index: 10; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--text); background: color-mix(in srgb, var(--bg) 50%, transparent); pointer-events: none; } .kbs-gaze.pinch { background: var(--accent); }
+  .kbs-bar { position: absolute; z-index: 8; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; min-height: 76px; padding: 8px; border-radius: 38px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 20px 40px rgb(0 0 0 / .25); font-size: 19px; font-weight: 500; white-space: nowrap; } .kbs-bar span { padding: 0 22px; }
+  .kbs .kbs-bar button { height: 60px; min-width: 60px; padding: 0 24px; border: 0; border-radius: 30px; background: var(--surface-2); color: inherit; font: inherit; font-weight: 600; cursor: pointer; } .kbs .kbs-bar button:hover { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .kbs * { transition: none !important; } }
+</style>
+
+<main class="kbs" id="kbs">
+  <div class="kbs-room" aria-hidden="true"><i class="win"></i><i class="plant"></i><i class="desk"></i></div>
+  <div class="kbs-wall" id="kbs-wall"></div>
+  <div class="kbs-held" id="kbs-held" hidden></div>
+  <div class="kbs-bar" id="kbs-bar"><span id="kbs-text"></span><button id="kbs-undo" hidden>Undo</button><button id="kbs-mic" aria-label="Move a card by voice"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:auto"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="kbs-gaze" id="kbs-gaze" aria-hidden="true" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbs-' + id), app = document.getElementById('kbs');
+  const COLS = ['To do', 'Doing', 'Review', 'Done'], LIMIT = 4;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let id = 0; const C = (t, who, note, bad) => ({ id: ++id, t, who, note, bad });
+  const board = [
+    [C('Write the delivery page', 'Ana', 'due Friday'), C('Pick photos for the home page', 'Leo', 'due Monday'), C('Set up the contact form', 'Tom', 'due 9 January'), C('Translate the returns policy into French and German for customers in Switzerland', 'Ana', 'due 12 January')],
+    [C('Design the checkout page', 'Priya', 'due tomorrow'), C('Move the product photos', 'Tom', 'stuck 5 days', 1), C('Test the site on phones', 'Leo', 'due Friday')],
+    [C('New logo on invoices', 'Leo', 'Priya checks it')],
+    [C('Choose a web address', 'Tom', 'done on Monday'), C('List the old pages', 'Ana', 'done on Friday')],
+  ];
+  /* four panels on an arc around the person, all at the same distance */
+  const ARC = [-22.5, -7.4, 7.4, 22.5], R = 1150;
+  let held = null, over = null, undo = null, timer, looked = null, gx = 600, gy = 380, hx = 600, hy = 380, raf = 0, downAt = null, justUp = 0;
+  const colOf = (n) => board.findIndex((c) => c.some((k) => k.id === n)), card = (n) => board.flat().find((k) => k.id === n);
+  const body = (k) => `<strong>${esc(k.t)}</strong><small class="${k.bad ? 'bad' : ''}">${k.who}, ${esc(k.note)}</small>`;
+  const IDLE = 'Look at a card, pinch to pick it up';
+  function draw() {
+    const key = document.activeElement?.dataset?.id;
+    $('wall').innerHTML = COLS.map((c, i) => { const n = board[i].length;
+      return `<section class="kbs-col ${held && over === i ? 'look' : ''}" data-c="${i}" aria-label="${c}, ${n} cards" style="transform: translateZ(${R - 118}px) rotateY(${-ARC[i]}deg) translateZ(${-R}px)"><h2>${c}<span class="${i === 1 && n > LIMIT ? 'over' : ''}">${n}${i === 1 ? ` of ${LIMIT}` : ''}</span></h2>${held && over === i && over !== colOf(held.id) ? '<div class="kbs-slot">Let go here</div>' : ''}${board[i].slice(0, held && over === i ? 4 : 5).map((k) => `<button class="kbs-card ${held === k ? 'gone' : ''} ${looked === k.id && !held ? 'look' : ''}" data-id="${k.id}">${body(k)}</button>`).join('') || (held ? '' : '<p>Nothing here yet</p>')}</section>`; }).join('');
+    if (key) app.querySelector(`[data-id="${key}"]`)?.focus({ preventScroll: true });
+    $('held').hidden = !held; if (held) $('held').innerHTML = `<div class="kbs-card">${body(held)}</div>`;
+    $('gaze').classList.toggle('pinch', !!held);
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function bar(t, u) { $('text').textContent = t; undo = u || null; $('undo').hidden = !u; $('mic').hidden = !!held; clearTimeout(timer); if (u) timer = setTimeout(function f() { if (document.activeElement === $('undo')) timer = setTimeout(f, 3000); else bar(IDLE); }, 7000); }
+  function move(k, to) {
+    const c = colOf(k.id), i = board[c].indexOf(k); held = null; over = null; if (to === null || to === c) { draw(); bar(IDLE); return; }
+    board[c].splice(i, 1); board[to].unshift(k); draw(); const t = `${COLS[to]}${to === 1 && board[1].length > LIMIT ? ', now over its limit' : ''}`;
+    bar(`Moved to ${t}`, () => { board[to].splice(board[to].indexOf(k), 1); board[c].splice(i, 0, k); draw(); bar(IDLE); say(`Back in ${COLS[c]}`); }); say(`Moved to ${t}`);
+  }
+  $('undo').onclick = () => undo && undo();
+  function pick(n) { held = card(n); over = colOf(n); looked = null; hx = gx; hy = gy; draw(); bar('Look at a column and let go'); say(`Holding ${held.t}. Left and right choose a column, Enter lets go.`); tick(); }
+  function tick() { cancelAnimationFrame(raf); const s = hf.reducedMotion ? 1 : .16; hx += (gx - hx) * s; hy += (gy - hy) * s; if (held) $('held').style.transform = `translate(${hx - 145}px, ${hy - 30}px)`; if (held) raf = requestAnimationFrame(tick); }
+  function gaze(x, y) {
+    const a = app.getBoundingClientRect(); gx = x - a.left; gy = y - a.top; $('gaze').hidden = false; $('gaze').style.transform = `translate(${gx}px, ${gy}px)`;
+    if (!hf.reducedMotion) $('wall').style.transform = `rotateY(${(gx / a.width - .5) * 5}deg)`;
+    const el = document.elementFromPoint(x, y);
+    if (held) { const c = el?.closest?.('.kbs-col'), n = c ? +c.dataset.c : null; if (n !== over) { over = n; draw(); } }
+    else { const c = el?.closest?.('.kbs-card'), n = c ? +c.dataset.id : null; if (n !== looked) { looked = n; app.querySelectorAll('.kbs-card').forEach((q) => q.classList.toggle('look', +q.dataset.id === n)); } }
+  }
+  app.addEventListener('pointermove', (e) => gaze(e.clientX, e.clientY));
+  /* pinch = press. Hold and release like a real grab, or pinch once to take and once more to put down. */
+  app.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('.kbs-bar')) return; gaze(e.clientX, e.clientY);
+    if (held) { downAt = null; move(held, over); justUp = performance.now(); return; }
+    const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.kbs-card'); if (!c) return; e.preventDefault(); downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; pick(+c.dataset.id);
+  });
+  addEventListener('pointerup', (e) => { if (!held || !downAt) return; const far = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 40 || performance.now() - downAt.t > 600; downAt = null; justUp = performance.now(); if (far) move(held, over); });
+  addEventListener('pointercancel', () => { if (held) move(held, null); });
+  app.addEventListener('click', (e) => { const c = e.target.closest('.kbs-card'); if (c && !e.detail && !held && performance.now() - justUp > 100) grabKey(+c.dataset.id); });
+  function grabKey(n) { const r = app.querySelector(`[data-id="${n}"]`).getBoundingClientRect(), a = app.getBoundingClientRect(); gx = r.left - a.left + r.width / 2; gy = r.top - a.top + 40; pick(n); $('gaze').hidden = true; }
+  addEventListener('keydown', (e) => {
+    const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], d = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (held) {
+      if (e.key === 'Escape') { const n = held.id; move(held, null); app.querySelector(`[data-id="${n}"]`)?.focus(); }
+      else if (s) { e.preventDefault(); over = Math.max(0, Math.min(3, (over ?? 0) + s)); draw(); const r = app.querySelectorAll('.kbs-col')[over].getBoundingClientRect(), a = app.getBoundingClientRect(); gx = r.left - a.left + r.width / 2; gy = 250; say(COLS[over]); }
+      else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); const n = held.id; move(held, over); app.querySelector(`[data-id="${n}"]`)?.focus({ preventScroll: true }); }
+      return;
+    }
+    if (!s && !d) return; e.preventDefault(); const f = document.activeElement?.closest?.('.kbs-card');
+    if (!f) { app.querySelector('.kbs-card').focus({ preventScroll: true }); return; }
+    let c = colOf(+f.dataset.id), i = board[c].indexOf(card(+f.dataset.id)); if (d) i = Math.max(0, Math.min(board[c].length - 1, i + d)); else { do c += s; while (board[c] && !board[c].length); if (!board[c]) return; i = Math.min(i, board[c].length - 1); }
+    app.querySelector(`[data-id="${board[c][i].id}"]`)?.focus({ preventScroll: true });
+  });
+  function heard(t) {
+    const w = t.toLowerCase(); if (/undo/.test(w) && undo) return undo();
+    const to = COLS.findIndex((c) => new RegExp(`\\b(to|in|into) ${c.toLowerCase()}\\b`).test(w)), words = w.replace(/\b(move|the|to|in|into|a|card|put|page|this)\b/g, ' ').split(/\W+/).filter((x) => x.length > 2);
+    if (held && to >= 0) return move(held, to);
+    const best = board.flat().map((k) => [words.filter((x) => k.t.toLowerCase().includes(x)).length, k]).sort((a, b) => b[0] - a[0]);
+    if (to < 0 || !best[0][0]) return bar(to < 0 ? 'Say which column, for example “to Done”' : 'No card sounds like that');
+    if (best[1][0] === best[0][0]) return bar('Two cards sound like that. Say more of the name'); move(best[0][1], to);
+  }
+  hf.on('voice', heard);
+  $('mic').onclick = () => { bar('Say “Move checkout to Review”'); setTimeout(() => { if (!undo && !held) bar('Say “Move checkout to Review”'); }, 0); };
+  draw(); bar(IDLE);
+
+  if (hf.preview) {
+    const spot = (sel) => { const r = app.querySelector(sel).getBoundingClientRect(); return [r.left + r.width / 2, r.top + 44]; };
+    if (hf.reducedMotion) { gaze(...spot('[data-id="5"]')); pick(5); gaze(...spot('[data-c="2"]')); draw(); $('held').style.transform = `translate(${gx - 145}px, ${gy + 60}px)`; }
+    else {
+      let t, f; const glide = (to, ms, done) => { const a = app.getBoundingClientRect(), x0 = gx + a.left, y0 = gy + a.top, t0 = performance.now(); const go = (n) => { const p = Math.min(1, (n - t0) / ms), q = p * p * (3 - 2 * p); gaze(x0 + (to[0] - x0) * q, y0 + (to[1] - y0) * q); if (p < 1) f = requestAnimationFrame(go); else done(); }; f = requestAnimationFrame(go); };
+      const loop = () => glide(spot('[data-id="5"]'), 700, () => { t = setTimeout(() => { pick(5); t = setTimeout(() => { const s = spot('[data-c="2"]'); glide([s[0], s[1] + 160], 1000, () => { t = setTimeout(() => { move(held, 2); t = setTimeout(() => { undo && undo(); t = setTimeout(loop, 900); }, 2200); }, 1300); }); }, 500); }, 500); });
+      t = setTimeout(loop, 60); hf.on('pause', () => { clearTimeout(t); cancelAnimationFrame(f); if (held) move(held, null); if (undo) undo(); }); hf.on('resume', () => { t = setTimeout(loop, 400); });
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

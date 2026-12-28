@@ -115,6 +115,10 @@ Goals:
 | Duration field | 4/4 | 3 | 4/4 | 6.5 | 3/3 | 3 | 3/3 | 6.3 | 0 |
 | Time with time zone | 4/4 | 5 | 3/4 | 5.8 | 3/3 | 3.7 | 2/3 | 5.7 | 2 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/date-time-fields-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/date-time-fields-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/date-time-fields-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/date-time-fields-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/date-time-fields-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/date-time-fields-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/date-time-fields-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/date-time-fields-on-eink/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/date-time-fields-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/date-time-fields-on-panel/component.json)
+
 ## Often used with it
 
 [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)

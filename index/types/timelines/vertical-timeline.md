@@ -82,4 +82,5 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md): A box on top adds your note or call to the same line as the system events.
 - [Horizontal timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
+- [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.

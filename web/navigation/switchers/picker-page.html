@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace picker page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every switcher demo: the frame of a small bookkeeping app, so the switcher has something to switch */
+  body { background: var(--surface); }
+  .stagebox { padding: 24px; }
+  .frame { display: grid; grid-template-columns: 256px minmax(0, 1fr); max-width: 1120px; height: 560px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .side { display: flex; flex-direction: column; min-width: 0; padding: 12px; border-right: 1px solid var(--line); background: var(--bg); }
+  .side .ui-nav { margin-top: 12px; }
+  .side__end { margin-top: auto; }
+  .bar { display: none; }
+  .body { min-width: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 20px; padding: 24px 32px 32px; outline: 0; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .pg h1:focus { outline: 0; }
+  .pg__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .pg__top p { margin: 2px 0 0; color: var(--text-muted); }
+  .pg__where { margin: 0 0 2px; color: var(--text-muted); font-size: var(--fs-13); }
+  .pg .is-late { color: var(--bad); }
+  .draft { display: flex; align-items: flex-end; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .draft .ui-field { flex: 1; min-width: 0; } .draft .ui-field + .ui-field { flex: 0 1 140px; }
+  .ui-menu__item > :is(.ui-avatar, .ui-badge) { flex: none; }
+  .sw .ui-two small { font-size: var(--fs-13); }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0; }
+    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; }
+    .side { display: none; } .body { overflow: visible; }
+    .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+    .pg { padding: 20px 16px 40px; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
+  }
+  /* ---- this option ---- */
+  .pick { width: min(520px, 100%); margin: 0 auto; padding: 40px 0 32px; display: grid; gap: 20px; }
+  .pick h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); } .pick h1:focus { outline: 0; }
+  .pick__lead { margin: 4px 0 0; color: var(--text-muted); }
+  .pick .ui-list__row { min-height: 64px; width: 100%; } .pick .ui-list { max-height: 400px; overflow-y: auto; }
+  .pick .ui-list__row > .ui-avatar { flex: none; }
+  .pick__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .pick__who { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .pick .join { padding: 12px 16px; min-height: 64px; display: flex; align-items: center; gap: 12px; } .pick .join > .ui-two { flex: 1; } .pick .join .ui-btn { flex: none; }
+  .pick__h { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .back { margin-bottom: 4px; justify-content: flex-start; }
+  @media (max-width: 767px) { .pick { padding: 24px 16px 32px; } .pick .ui-list { max-height: none; } .bar b { flex: 1; min-width: 0; } .pick__foot > .ui-btn { margin-left: -12px; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><main class="pick" id="pick"></main>
+<div class="frame" id="shell" hidden>
+  <aside class="side"><button class="ui-btn ui-btn--ghost back" type="button" data-all><i data-ui-icon="arrow-left sm"></i>All companies</button><div class="ui-switcher" id="who"></div><div id="nav"></div></aside>
+  <div class="body"><div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-all aria-label="All companies"><i data-ui-icon="arrow-left"></i></button><b class="ui-truncate" id="bar-name"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="drawer" aria-label="Open the menu"><i data-ui-icon="menu"></i></button></div><div class="pg" role="main"></div></div>
+</div></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="drawer" aria-label="Menu"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="nav-phone"></div></dialog>
+<script>
+/* ---- A bookkeeping app. Priya Nair keeps the books of several companies. Every switcher demo uses the same people, companies and pages. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const CO = {
+  fitzroy: { name: 'Northside Cafe', at: 'Fitzroy', c: 2 },
+  geelong: { name: 'Northside Cafe', at: 'Geelong', c: 4 },
+  bright: { name: 'Bright & Lane Interiors', at: 'Newcastle', c: 3 },
+  hotel: { name: 'Harbour Hotel', at: 'Hobart', c: 1 },
+  cedar: { name: 'Cedar Dental', at: 'Ballarat', c: 5, no: ['payroll'] },
+};
+const PAGES = { home: ['Home', 'home'], invoices: ['Invoices', 'file'], bills: ['Bills', 'receipt'], payroll: ['Payroll', 'users'] };
+const initials = (n) => n.replace(/[^\p{L}\s]/gu, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--square ui-avatar--${CO[id].c}" aria-hidden="true">${initials(CO[id].name)}</span>`;
+const full = (id) => (CO[id].at ? `${CO[id].name}, ${CO[id].at}` : CO[id].name);
+
+/* The books of a company are made from its id, so they are always the same and never the same as next door's */
+const WHO = ['Olivia Grant', 'Daniel Osei', 'Wattle Primary School', 'Ana Ferreira', 'Mei Tanaka', 'Hillside Rowing Club', 'Callum Reid', 'Ingrid Solberg', 'Station Street Offices', 'Yusuf Demir', 'Sofia Marin', 'Eastern Property Group'];
+const FROM = ['Coast Coffee Roasters', 'City Water', 'Harbour Bakery', 'Clean Linen Service', 'Loom and Field Fabrics', 'Eastside Print', 'Bluegum Energy', 'Corner Hardware', 'Metro Courier', 'Orchard Produce'];
+const seed = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; };
+function books(id) {
+  const co = CO[id]; if (co.books) return co.books; if (co.fresh) return (co.books = { invoices: [], bills: [], payroll: [], bank: 0 });
+  const r = seed(id + 'x'), pick = (list, n) => list.map((x) => [r(), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  const amount = (a, b) => Math.round((a + r() * (b - a)) * 20) / 20, base = 1000 + Math.floor(r() * 3000), late = id === 'fitzroy' ? 2 : Math.floor(r() * 4), soon = Math.floor(r() * 4);
+  return (co.books = {
+    invoices: pick(WHO, 6).map((who, i) => ({ who, no: `INV-${base - i * 3}`, due: i < late ? `${[4, 11, 18][i]} Dec` : i < 5 ? `${3 + i * 4} Jan` : '2 Dec', sum: amount(90, 1900), st: i < late ? 'late' : i < 5 ? 'open' : 'paid' })),
+    bills: pick(FROM, 5).map((who, i) => ({ who, no: `Bill ${base + 200 - i}`, due: i < soon ? `${29 + i} Dec` : i < 4 ? `${6 + i * 4} Jan` : '8 Dec', sum: amount(60, 1400), st: i < soon ? 'pay' : i < 4 ? 'open' : 'paid' })),
+    payroll: ['31 Dec', '17 Dec', '3 Dec', '19 Nov'].map((d, i) => ({ who: `Pay run to ${d}`, no: `${4 + Math.floor(co.c * 2)} people`, due: d, sum: amount(8200, 9400), st: i ? 'paid' : 'pay' })),
+    bank: 2 + Math.floor(r() * 14),
+  });
+}
+const lateOf = (id) => books(id).invoices.filter((x) => x.st === 'late'), payOf = (id) => books(id).bills.filter((x) => x.st === 'pay');
+const total = (rows) => ui.money(rows.reduce((n, x) => n + x.sum, 0)), count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const STATUS = { late: '<span class="is-late">Overdue</span>', open: 'Not due yet', paid: '<span class="ui-muted">Paid</span>', pay: 'Pay this week' };
+const drafts = {}; // what somebody was typing, kept per company
+const table = (cols, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c) => `<th${c[0] === '#' ? ' class="is-num"' : ''}>${c.replace('#', '')}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(x.who)}</span><small>${x.no}</small></span></td><td data-m="meta">${x.due}</td><td class="is-num" data-m="end">${ui.money(x.sum)}</td><td data-m="status">${STATUS[x.st]}</td></tr>`).join('')}</tbody></table></div>`;
+const top_ = (id, h, lead, button = '') => `<div class="pg__top"><div><p class="pg__where">${esc(full(id))}</p><h1 tabindex="-1">${h}</h1><p>${lead}</p></div>${button}</div>`;
+function pageHtml(id, page) {
+  const b = books(id), late = lateOf(id), pay = payOf(id);
+  if (CO[id].fresh) return `${top_(id, PAGES[page][0], 'Nothing here yet.')}<div class="ui-empty">${ui.art('money')}<h3>${esc(CO[id].name)} is ready</h3><p>Connect its bank account and the last 90 days appear here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-say="Bank connection opens here">Connect a bank account</button></div></div>`;
+  if (page === 'home') return `${top_(id, 'Home', 'What needs doing today.')}<div class="ui-card"><ul class="ui-list">${[['invoices', 'file', count(late.length, 'overdue invoice'), total(late)], ['bills', 'receipt', count(pay.length, 'bill') + ' to pay this week', total(pay)], ['home', 'bank', count(b.bank, 'bank line') + ' to match', '']].filter((x) => x[2][0] !== '0').map(([p, icon, text, sum]) => `<li><button class="ui-list__row" type="button" data-page="${p}">${ui.icon(icon)}<span class="ui-list__main">${text}</span><span class="ui-list__end"><span class="ui-num">${sum}</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul></div>`;
+  if (page === 'invoices') { const d = drafts[id];
+    return `${top_(id, 'Invoices', `${late.length ? `${late.length} overdue, ${total(late)}` : 'None overdue'}.`, d ? '' : '<button class="ui-btn ui-btn--primary" type="button" data-new>New invoice</button>')}${d ? `<form class="draft" data-draft><div class="ui-field"><label class="ui-label" for="d-who">Customer</label><input class="ui-input" id="d-who" name="who" value="${esc(d.who)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="d-sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-sum" name="sum" inputmode="decimal" value="${esc(d.sum)}"></div></div><button class="ui-btn ui-btn--primary">Save invoice</button><button class="ui-btn" type="button" data-drop>Discard</button></form>` : ''}${table(['Customer', 'Due', '#Amount', 'Status'], b.invoices)}`; }
+  if (page === 'bills') return top_(id, 'Bills', pay.length ? `${count(pay.length, 'bill')} to pay this week, ${total(pay)}.` : 'Nothing to pay this week.') + table(['Supplier', 'Due', '#Amount', 'Status'], b.bills);
+  return top_(id, 'Payroll', 'The next pay day is 31 December.') + table(['Pay run', 'Pay day', '#Amount', 'Status'], b.payroll);
+}
+const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
+
+/* Go somewhere. The same page in the other company if it has one, its Home if not. */
+const app = { co: 'fitzroy', page: 'invoices', draw() {} };
+function go(id, page = app.page, { focus = true, quiet } = {}) {
+  const moved = id !== app.co, lost = CO[id].no?.includes(page), had = moved && drafts[app.co] && (drafts[app.co].who || drafts[app.co].sum) ? app.co : '';
+  if (lost) page = 'home'; $$('.ui-toast').forEach((x) => x.remove());
+  Object.assign(app, { co: id, page }); app.draw();
+  $('.pg').innerHTML = pageHtml(id, page); $('.body').scrollTop = 0; document.title = `${PAGES[page][0]}, ${full(id)}`;
+  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll here, so this is its Home.</p></div></div>`); }
+  if (quiet) return;
+  if (had) ui.toast(`Your invoice draft is kept in ${full(had)}`, { action: 'Go back', onAction: () => go(had, 'invoices') });
+  if (moved) ui.say(`Now in ${full(id)}, ${PAGES[page][0]}`);
+  if (focus) $('.pg h1').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-page], [data-new], [data-drop], [data-say]'); if (!t) return;
+  if (t.dataset.page) { e.preventDefault(); $('dialog[open]')?.close(); go(app.co, t.dataset.page); }
+  if ('new' in t.dataset) { drafts[app.co] = { who: '', sum: '' }; go(app.co); $('#d-who').focus(); }
+  if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
+  if (t.dataset.say) ui.toast(t.dataset.say);
+});
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('submit', (e) => {
+  if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
+  const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }
+  const b = books(app.co); b.invoices.unshift({ who: d.who.trim(), no: `INV-${3 + Math.max(...b.invoices.map((x) => +x.no.slice(4)))}`, due: '27 Jan', sum, st: 'open' }); delete drafts[app.co]; const at = full(app.co); go(app.co); ui.toast(`Invoice saved in ${at}`);
+});
+
+/* ---- this option ---- */
+/* The first page after sign-in. Last opened on top; an invitation can be accepted right here. */
+delete CO.cedar.no;
+const MORE = ['Acacia Physiotherapy,Geelong', 'Baxter Plumbing,Fitzroy', 'Blue Door Books,Fitzroy', 'Copper Lane Coffee,Richmond', 'Garden City Nursery,Ballarat', 'Lakeside Motors,Ballarat', 'Quayside Seafood,Geelong', 'Redgum Timber,Bendigo', 'Saltbush Catering,Geelong', 'Willow Creek Vets,Bendigo'].map((s, i) => { const [name, at] = s.split(','), id = `m${i}`; CO[id] = { name, at, c: 1 + (i % 6) }; return id; });
+let mine = ['fitzroy', 'hotel', 'bright', 'geelong'], opened = { fitzroy: 'Opened today', hotel: 'Opened yesterday', bright: 'Opened 23 Dec', geelong: 'Opened 21 Dec' }, invited = true, skip = false;
+const line = (id) => `<li data-li="${id}"><button class="ui-list__row" type="button" data-co="${id}">${face(id, 'lg')}<span class="ui-two"><span>${esc(CO[id].name)}</span><small>${CO[id].at}</small></span><span class="ui-list__end"><span class="ui-small ui-muted">${opened[id] ?? 'Not opened yet'}</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`;
+function pick({ focus } = {}) {
+  $('#pick').hidden = false; $('#shell').hidden = true; document.title = 'Choose a company';
+  const who = '<p class="pick__who">Signed in as priya@ravelin.example. <button class="ui-btn ui-btn--link" type="button" data-say="The sign-in page opens here">Use another account</button></p>';
+  const invite = invited ? `<section><h2 class="pick__h">Invitation</h2><div class="ui-card join">${face('cedar', 'lg')}<span class="ui-two"><span>Cedar Dental</span><small>Tom Becker invited you</small></span><button class="ui-btn" type="button" data-join>Join</button></div></section>` : '';
+  if (!mine.length) $('#pick').innerHTML = `<div><h1 tabindex="-1">You are not in a company yet</h1><p class="pick__lead">Ask a colleague to invite priya@ravelin.example, or start your own.</p></div>${invite}<div><button class="ui-btn${invited ? '' : ' ui-btn--primary'}" type="button" data-say="The form for a new company opens here">Add a company</button></div>${who}`;
+  else $('#pick').innerHTML = `<div><h1 tabindex="-1">Choose a company</h1><p class="pick__lead">You can change it at any time.</p></div>${mine.length > 8 ? `<div class="ui-control">${ui.icon('search')}<input class="ui-input" type="search" id="q" aria-label="Find a company or town" placeholder="Find a company or town" autocomplete="off"></div>` : ''}
+    <div class="ui-card" id="card"><ul class="ui-list">${mine.map(line).join('')}</ul><p class="ui-listbox__none" id="none" role="status" hidden></p></div>${invite}
+    <div class="pick__foot"><label class="ui-choice"><input class="ui-check" type="checkbox" id="skip"${skip ? ' checked' : ''}><span>Open the last company straight away next time</span></label><button class="ui-btn ui-btn--ghost" type="button" data-say="The form for a new company opens here">${ui.icon('plus', 'sm')}Add a company</button></div>${who}`;
+  if (focus) $('#pick h1').focus({ preventScroll: true });
+}
+function enter(id) { mine = [id, ...mine.filter((x) => x !== id)]; opened[id] = 'Opened today'; $('#pick').hidden = true; $('#shell').hidden = false; go(id, 'home'); }
+app.draw = () => { $('#who').innerHTML = `${face(app.co, 'md')}<span class="ui-switcher__text"><b class="ui-strong">${esc(CO[app.co].name)}</b><small class="ui-muted">${CO[app.co].at}</small></span>`; $('#bar-name').textContent = full(app.co); $('#nav').innerHTML = $('#nav-phone').innerHTML = navHtml(app.page); };
+document.addEventListener('click', (e) => {
+  const co = e.target.closest('#pick [data-co]'); if (co) enter(co.dataset.co);
+  if (e.target.closest('[data-all]')) pick({ focus: true });
+  if (e.target.closest('[data-join]')) { invited = false; mine.push('cedar'); enter('cedar'); ui.toast('You joined Cedar Dental'); }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'skip') skip = e.target.checked; });
+document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; let n = 0; $$('#card [data-li]').forEach((li) => { li.hidden = !ui.matches(full(li.dataset.li), e.target.value); n += !li.hidden; }); $('#none').hidden = n > 0; $('#none').textContent = n ? '' : `No company matches “${e.target.value.trim()}”`; });
+document.addEventListener('keydown', (e) => {
+  const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], inList = e.target.closest?.('#pick [data-co], #q'); if (!inList) return;
+  const all = $$('#card li:not([hidden]) [data-co]'), i = all.indexOf(e.target);
+  if (d) { e.preventDefault(); if (i + d < 0 && $('#q')) $('#q').focus(); else all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus(); }
+  if (e.key === 'Enter' && e.target.id === 'q' && e.target.value.trim()) all[0]?.click();
+});
+pick();
+document.addEventListener('ui:state', () => setTimeout(() => {
+  if (ui.state === 'many') { mine = [...mine, ...MORE]; pick(); }
+  if (ui.state === 'none-yet') { mine = []; pick(); }
+  if (ui.state === 'opened') enter('fitzroy');
+}));
+</script>
+</body>
+</html>

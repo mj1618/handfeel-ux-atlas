@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled start on a machine panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dti { height: 100%; min-height: 760px; display: grid; grid-template: 64px 1fr 150px 104px / 1fr 340px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .dti header { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding: 0 32px; background: var(--surface-2); font-size: 19px; } .dti header b { font-size: 21px; } .dti header span:last-child { margin-left: auto; }
+  .dti-dot { color: var(--text-muted); } .dti-dot::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 10px; border: 3px solid currentColor; }
+  .dti button { border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .dti button:active { background: var(--surface-2); }
+  .dti :focus-visible { outline: 4px solid var(--accent-2); outline-offset: 2px; }
+  .dti-set { padding: 26px 32px 0; }
+  .dti h1 { margin: 0 0 18px; font-size: 24px; }
+  .dti-fields { display: grid; grid-template-columns: 330px 160px 20px 160px; gap: 12px; }
+  .dti-fields > i { font: 700 84px/112px var(--font-ui); text-align: center; margin-top: 30px; }
+  .dti-f { display: grid; gap: 8px; }
+  .dti-f > span { font-size: 17px; color: var(--text-muted); }
+  .dti-v { height: 124px; display: grid; place-content: center; text-align: center; border: 2px solid var(--text-muted); border-radius: 6px; background: var(--surface); font-size: 86px; line-height: 90px; font-weight: 650; letter-spacing: -.02em; cursor: ns-resize; touch-action: none; }
+  .dti-v.is-day { font-size: 46px; line-height: 50px; letter-spacing: -.01em; } .dti-v small { font-size: 19px; line-height: 26px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+  .dti-v.is-on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .dti-v.is-on small { color: inherit; }
+  .dti-pm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .dti-pm button { height: 60px; font-size: 32px; line-height: 1; }
+  .dti-pad { padding: 26px 32px 0 0; display: grid; grid-template: repeat(4, 72px) / repeat(3, 1fr); gap: 10px; align-content: start; margin-top: 50px; } .dti-pad button { font-size: 30px; font-weight: 600; } .dti-pad button.is-word { font-size: 18px; }
+  .dti-run { grid-column: 1 / -1; padding: 0 32px; }
+  .dti-run p { margin: 0 0 12px; font-size: 22px; min-height: 32px; } .dti-run p.is-bad { color: var(--bad); font-weight: 650; }
+  .dti-key { float: right; font-size: 17px; line-height: 32px; color: var(--text-muted); } .dti-key::before { content: ""; display: inline-block; width: 22px; height: 14px; margin-right: 8px; background: repeating-linear-gradient(135deg, var(--text-muted) 0 4px, var(--surface) 4px 8px); box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .dti-bar { position: relative; height: 44px; background: var(--surface-2); border-radius: 4px; }
+  .dti-bar div { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); min-width: 4px; } .dti-bar .is-bad { background: var(--bad); }
+  .dti-bar .is-stop { background: repeating-linear-gradient(135deg, var(--text-muted) 0 5px, var(--surface) 5px 11px); box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .dti-bar u { position: absolute; top: 48px; font-size: 15px; text-decoration: none; color: var(--text-muted); transform: translateX(-50%); white-space: nowrap; } .dti-bar u::before { content: ""; position: absolute; left: 50%; top: -48px; height: 44px; width: 1px; background: var(--border); }
+  .dti-bar u:first-of-type { transform: none; } .dti-bar u:first-of-type::before { left: 0; } .dti-bar u:last-of-type { transform: translateX(-100%); } .dti-bar u:last-of-type::before { left: 100%; }
+  .dti footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 32px; background: var(--surface-2); font-size: 22px; }
+  .dti footer p { flex: 1; margin: 0; } .dti footer p b { white-space: nowrap; }
+  .dti footer button { height: 68px; padding: 0 28px; font-size: 21px; font-weight: 650; }
+  .dti footer .dti-go { min-width: 240px; background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .dti footer button[aria-disabled=true] { background: transparent; color: var(--text-muted); border-color: var(--border); cursor: default; }
+</style>
+
+<main class="dti">
+  <header><b>Packing line 2</b><span class="dti-dot">Stopped, ready</span><span>Tue 11 May 2027&ensp;<b>14:10</b></span></header>
+  <section class="dti-set" aria-label="Scheduled start">
+    <h1>Scheduled start</h1>
+    <div class="dti-fields" id="dti-fields">
+      <div class="dti-f"><span>Day</span><div class="dti-v is-day" data-k="day" role="spinbutton" tabindex="0" aria-label="Day"></div><div class="dti-pm"><button type="button" data-by="-1" aria-label="Day before">−</button><button type="button" data-by="1" aria-label="Day after">+</button></div></div>
+      <div class="dti-f"><span>Hour, 0 to 23</span><div class="dti-v" data-k="hour" role="spinbutton" tabindex="0" aria-label="Hour"></div><div class="dti-pm"><button type="button" data-by="-1" aria-label="One hour less">−</button><button type="button" data-by="1" aria-label="One hour more">+</button></div></div>
+      <i aria-hidden="true">:</i>
+      <div class="dti-f"><span>Minute</span><div class="dti-v" data-k="min" role="spinbutton" tabindex="0" aria-label="Minute"></div><div class="dti-pm"><button type="button" data-by="-1" aria-label="One minute less">−</button><button type="button" data-by="1" aria-label="One minute more">+</button></div></div>
+    </div>
+  </section>
+  <section class="dti-pad" id="dti-pad" aria-label="Number keys"></section>
+  <section class="dti-run" aria-label="The run"><p id="dti-say"></p><div class="dti-bar" id="dti-bar" aria-hidden="true"></div></section>
+  <footer><p id="dti-old" role="status"></p><button type="button" id="dti-undo">Discard</button><button type="button" class="dti-go" id="dti-go">Apply</button></footer>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Tuesday 11 May 2027, 2:10 pm. In a product this is new Date(). */
+  const NOW = new Date(2027, 4, 11, 14, 10);
+  const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const two = (n) => String(n).padStart(2, '0');
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const dayGap = (d) => Math.round((midnight(d) - midnight(NOW)) / 864e5);
+  const clock = (d) => (d.getHours() % 12 || 12) + ':' + two(d.getMinutes()) + (d.getHours() < 12 ? ' am' : ' pm');
+  const year = (d) => d.getFullYear() === NOW.getFullYear() ? '' : ' ' + d.getFullYear();
+  const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
+  const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
+  const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
+  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
+  const away = (d, timed) => {
+    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
+    if (timed && min < 1440) return 'in ' + span(min);
+    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
+  };
+  /* Crown, knob or mouse wheel: one step per 40 px, one per click of a mouse wheel. Up is positive. */
+  function onTurn(fn) {
+    let sum = 0, at = 0;
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const px = -e.deltaY, now = performance.now();
+      if (now - at > 400 || px * sum < 0) sum = 0;
+      at = now;
+      sum += Math.abs(px) >= 100 ? px / 100 : px / 40;
+      const n = Math.trunc(sum + Math.sign(sum) * 1e-6);
+      if (n) { sum -= n; fn(n); }
+    }, { passive: false });
+  }
+  const $ = (id) => document.getElementById('dti-' + id), RUN = 200, DAYS = 6, ORDER = ['day', 'hour', 'min'];
+  const STOP = [new Date(2027, 4, 12, 10), new Date(2027, 4, 12, 11)]; // planned maintenance
+  let applied = { day: 1, hour: 5, min: 30 }, before = null, v = { ...applied }, on = 'hour', buf = '';
+  const when = (x) => { const d = addDays(midnight(NOW), x.day); d.setHours(x.hour, x.min); return d; };
+  const t24 = (d) => two(d.getHours()) + ':' + two(d.getMinutes()), full = (d) => shortDay(d) + ' ' + t24(d);
+  const same = (a, b) => ORDER.every((k) => a[k] === b[k]), plus = (d, m) => new Date(+d + m * 6e4);
+  const cells = Object.fromEntries([...document.querySelectorAll('.dti-v')].map((c) => [c.dataset.k, c]));
+  $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'Clear', 0, 'Next'].map((k) => `<button type="button" data-n="${k}" class="${isNaN(k) ? 'is-word' : ''}">${k}</button>`).join('');
+
+  function problem(d) {
+    if (d <= NOW) return `${full(d)} has passed. It is ${t24(NOW)} now.`;
+    if (d < STOP[1] && plus(d, RUN) > STOP[0]) return `The run would still be going at ${t24(STOP[0])}, when maintenance starts. Latest start before it ${t24(plus(STOP[0], -RUN))}, first after it ${t24(STOP[1])}.`;
+    return '';
+  }
+  function draw() {
+    const d = when(v), bad = problem(d), changed = !same(v, applied);
+    cells.day.innerHTML = `${shortDay(d)}<small>${nearDay(d) || away(d)}</small>`;
+    cells.hour.textContent = on === 'hour' && buf ? buf.padEnd(2, '_') : two(v.hour); cells.min.textContent = on === 'min' && buf ? buf.padEnd(2, '_') : two(v.min);
+    for (const k of ORDER) { const c = cells[k]; c.classList.toggle('is-on', k === on); c.setAttribute('aria-valuenow', v[k]); c.setAttribute('aria-valuemin', 0); c.setAttribute('aria-valuemax', { day: DAYS, hour: 23, min: 59 }[k]); c.setAttribute('aria-valuetext', k === 'day' ? longDay(d) : String(v[k])); }
+    $('say').innerHTML = bad || `Starts <b>${away(d, true)}</b>. Runs 3 h 20 min and ends <b>${full(plus(d, RUN))}</b>.${v.day < 3 ? '<span class="dti-key">Maintenance Wed 10:00 to 11:00</span>' : ''}`; $('say').className = bad ? 'is-bad' : '';
+    // The bar covers the chosen day and the one after, from now on
+    const from = v.day < 2 ? midnight(NOW) : addDays(midnight(NOW), v.day - 1), pct = (x) => Math.min(100, Math.max(0, (x - from) / 1728e5 * 100)), box = (a, b, c, t) => pct(b) > pct(a) ? `<div class="${c}" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%">${t || ''}</div>` : '';
+    $('bar').innerHTML = box(d, plus(d, RUN), bad ? 'is-bad' : '') + box(STOP[0], STOP[1], 'is-stop') + [0, 12, 24, 36, 48].map((h) => { const x = new Date(+from + h * 36e5); return `<u style="left:${h / 48 * 100}%">${h % 24 ? '12:00' : shortDay(x) + ' 00:00'}</u>`; }).join('');
+    $('old').innerHTML = changed ? `Set now: ${full(when(applied))}<br>New: <b>${full(d)}</b>` : before ? `<b>Applied.</b> Starts ${full(when(applied))}` : `Set now: <b>${full(when(applied))}</b>`;
+    $('go').setAttribute('aria-disabled', !changed || !!bad); $('undo').textContent = changed || !before ? 'Discard' : `Put back ${full(when(before))}`; $('undo').setAttribute('aria-disabled', !changed && !before);
+  }
+  function choose(k, focus) { if (k !== on) buf = ''; on = k; draw(); if (focus) cells[k].focus(); }
+  function by(n) { buf = ''; const top = { day: DAYS, hour: 23, min: 59 }[on]; v[on] = on === 'day' ? Math.min(top, Math.max(0, v.day + n)) : (v[on] + n % (top + 1) + top + 1) % (top + 1); draw(); if (document.activeElement !== cells[on]) hf.announce(cells[on].getAttribute('aria-valuetext')); }
+  function digit(x) {
+    buf += x;
+    if (on === 'day') { // the figure of the day: 1, 3 is the 13th
+      const hit = Array.from({ length: DAYS + 1 }, (_, i) => i).find((i) => String(addDays(NOW, i).getDate()) === buf);
+      if (hit !== undefined) { v.day = hit; buf = ''; } else if (buf.length === 2) { buf = ''; hf.announce(`Only ${shortDay(NOW)} to ${shortDay(addDays(NOW, DAYS))}`); }
+      return draw();
+    }
+    const n = +buf, top = on === 'hour' ? 23 : 59;
+    if (n > top) { buf = x; }
+    if (buf.length === 2 || +buf * 10 > top) { v[on] = +buf; buf = ''; if (on === 'hour') return choose('min', document.activeElement === cells.hour); }
+    draw();
+  }
+  function next() { settle(); const i = ORDER.indexOf(on); i < 2 ? choose(ORDER[i + 1], true) : $('go').focus(); }
+  const settle = () => { if (buf && on !== 'day') { v[on] = +buf; } buf = ''; draw(); };
+  function apply() { settle(); if (same(v, applied) || problem(when(v))) return hf.announce($('say').textContent); before = applied; applied = { ...v }; draw(); hf.announce('Applied. Starts ' + full(when(applied))); }
+  function undo() { buf = ''; if (!same(v, applied)) v = { ...applied }; else if (before) { v = { ...before }; applied = before; before = null; } draw(); hf.announce('Set to ' + full(when(applied))); }
+
+  $('pad').addEventListener('click', (e) => { const n = e.target.closest('button')?.dataset.n; if (n === undefined) return; n === 'Clear' ? (buf = '', draw()) : n === 'Next' ? next() : digit(n); });
+  $('fields').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (!b) return; choose(b.closest('.dti-f').querySelector('.dti-v').dataset.k); by(+b.dataset.by); });
+  for (const k of ORDER) {
+    const c = cells[k]; let grab = null;
+    c.addEventListener('focus', () => choose(k));
+    c.addEventListener('pointerdown', (e) => { if (e.button) return; choose(k); c.setPointerCapture(e.pointerId); grab = { y: e.clientY, n: 0 }; });
+    c.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.trunc((grab.y - e.clientY) / 24); if (n !== grab.n) { by(n - grab.n); grab.n = n; } });
+    for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { grab = null; });
+  }
+  $('go').onclick = apply; $('undo').onclick = undo;
+  onTurn(by);
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const button = e.target.closest?.('button'), up = { ArrowUp: 1, ArrowDown: -1 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (/^\d$/.test(e.key)) { e.preventDefault(); digit(e.key); }
+    else if (up) { e.preventDefault(); by(up); }
+    else if (side) { e.preventDefault(); settle(); choose(ORDER[Math.min(2, Math.max(0, ORDER.indexOf(on) + side))], true); }
+    else if (e.key === 'Backspace') { e.preventDefault(); buf = buf.slice(0, -1); draw(); }
+    else if (e.key === 'Escape') { e.preventDefault(); undo(); }
+    else if (e.key === 'Enter' && !button) { e.preventDefault(); if (!e.repeat) next(); } // the push of the encoder
+  });
+  if (hf.preview) { v.hour = 6; v.min = 15; on = 'min'; }
+  draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

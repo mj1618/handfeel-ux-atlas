@@ -18,7 +18,8 @@ body { background: var(--surface); }
   p { margin: 0; }
   .more > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin-left: -4px; padding: 2px 8px 2px 2px; border-radius: var(--r-md); color: var(--accent); font-weight: var(--fw-medium); cursor: pointer; list-style: none; }
   .more > summary::-webkit-details-marker { display: none; }
-  .more > summary:hover { background: var(--wash-1); }
+  .more > summary > span { min-width: 0; overflow-wrap: anywhere; }
+  @media (hover: hover) { .more > summary:hover { background: var(--wash-1); } }
   .more > summary > .ui-icon { flex: none; transition: rotate var(--dur-2) var(--ease-out); }
   .more[open] > summary > .ui-icon { rotate: 90deg; }
   .more__in { display: grid; gap: var(--sp-3); margin: 6px 0 4px 5px; padding: 2px 0 2px 17px; border-left: 2px solid var(--line); }
@@ -53,7 +54,7 @@ body { background: var(--surface); }
     </dl></section>
   <section aria-labelledby="c3"><h2 id="c3">Around optional fields</h2>
     <form class="stack" id="form" novalidate>
-      <div class="ui-field"><label class="ui-label" for="mail">Send the invoice to</label><input class="ui-input" id="mail" type="email" value="accounts@northside.example" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Send the invoice to</label><input class="ui-input" id="mail" type="email" value="accounts@northside.example" autocomplete="off"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as accounts@northside.example</span></p></div>
       <details class="more" id="d3"><summary><i data-ui-icon="chevron-right sm"></i><span id="d3-t">Add a purchase order number</span></summary>
         <div class="more__in">
           <div class="ui-field"><label class="ui-label" for="po">Purchase order number</label><input class="ui-input" id="po" autocomplete="off"><p class="ui-error" id="po-e" hidden><i data-ui-icon="alert sm"></i><span>Use letters and numbers only, such as PO4471</span></p></div>
@@ -72,17 +73,23 @@ d3.addEventListener('toggle', () => { say(); if (d3.open && d3.pressed) { d3.pre
 d3.querySelector('summary').addEventListener('click', () => { d3.pressed = !d3.open; });
 po.addEventListener('blur', () => mark(!!po.value && wrong()));
 po.addEventListener('input', () => { if (!wrong()) mark(false); });
+const mail = $('mail'), badMail = () => !/^\S+@\S+\.\S+$/.test(mail.value.trim());
+function markMail(bad) { $('mail-e').hidden = !bad; bad ? mail.setAttribute('aria-invalid', 'true') : mail.removeAttribute('aria-invalid'); bad ? mail.setAttribute('aria-describedby', 'mail-e') : mail.removeAttribute('aria-describedby'); }
+mail.addEventListener('input', () => { if (!badMail()) markMail(false); });
+let placed = 0;
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (badMail()) { markMail(true); mail.focus(); return; }
   if (wrong()) { d3.open = true; mark(true); say(); po.focus(); return; }
-  ui.toast('Order placed. The invoice goes to ' + $('mail').value, { kind: 'good' });
+  if (Date.now() - placed < 1000) return; placed = Date.now();   /* a double press orders once */
+  ui.toast('Order placed. The invoice goes to ' + mail.value.trim(), { kind: 'good' });
 });
 document.addEventListener('ui:state', ({ detail: { state } }) => {
   $('d1').open = state === 'default' || state === 'open';
   $('d2').open = state === 'open';
   d3.open = state === 'open' || state === 'error-inside';
   po.value = state === 'filled-in' ? 'PO4471' : state === 'error-inside' ? 'PO 4471/B' : '';
-  mark(state === 'error-inside'); say();
+  mark(state === 'error-inside'); markMail(false); say();
 });
 </script>
 </body>

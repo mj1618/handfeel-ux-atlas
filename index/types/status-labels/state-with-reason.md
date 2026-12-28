@@ -4,7 +4,7 @@
 Shows why and since when under the badge. Press it for details and the next step.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything that waits: orders on hold, tickets, approvals
 - Avoid when: The reason is private, always the same, or nobody will keep it up to date
@@ -81,3 +81,13 @@ Name on the first line, badge on the second, reason on the third at full width. 
 
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
 - [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md): The badge is a menu button: press it and pick the next status.
+- [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+
+## Tested by agents, not by people
+
+- Feel: The question in your head is answered before you press anything.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: Why and since when with no press; A missing reason is as visible as a late one
+- Hard: Taller rows, so fewer fit on a phone; On a wide screen the panel covers the rows below it
+- Still open: Focus starts on the next step, so pressing Enter twice does it. Undo is offered
+- Verdict: ship

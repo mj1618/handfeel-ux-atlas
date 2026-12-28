@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbw { position: relative; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text); padding: 12px 10px 10px; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; }
+  .kbw [hidden] { display: none !important; }
+  .kbw-head { display: flex; justify-content: space-between; padding: 0 10px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .kbw-head b { color: var(--text); font-weight: 600; }
+  .kbw-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .kbw-view.up { animation: kbw-up var(--dur-2) var(--ease-out); }
+  .kbw-view.down { animation: kbw-down var(--dur-2) var(--ease-out); }
+  @keyframes kbw-up { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes kbw-down { from { transform: translateY(-40px); opacity: 0; } }
+  .kbw-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 7px 8px 0; }
+  .kbw-track i { height: 5px; border-radius: 3px; background: var(--border); transition: background var(--dur-2); }
+  .kbw-track i.on { background: var(--accent); }
+  .kbw-state { margin: 3px 8px 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--accent); display: flex; justify-content: space-between; }
+  .kbw-state .bad { color: var(--bad); }
+  .kbw button { border: 0; margin: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbw button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .kbw .kbw-title:focus-visible { outline-offset: -3px; }
+  .kbw .kbw-title { flex: 1; min-height: 0; text-align: left; padding: 4px 8px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; }
+  .kbw-title span { font-size: 19px; line-height: 23px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .kbw-title small { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .kbw-row { display: grid; grid-template-columns: 48px 1fr; gap: 6px; height: 46px; }
+  .kbw .kbw-side, .kbw .kbw-go, .kbw .kbw-pick { border-radius: 23px; background: var(--surface-2); font-weight: 600; font-size: 15px; }
+  .kbw .kbw-side.word { font-size: 13px; }
+  .kbw .kbw-side.is-bad { background: var(--bad); color: var(--bg); }
+  .kbw .kbw-go { background: var(--accent); color: var(--on-accent); }
+  .kbw button:active { filter: brightness(.92); }
+  .kbw-said { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--good); }
+  .kbw svg { display: block; margin: auto; }
+  .kbw-over { position: absolute; inset: 0; background: var(--bg); padding: 12px 10px; overflow: hidden; display: flex; flex-direction: column; gap: 5px; }
+  .kbw-over h2 { margin: 0 10px 2px; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .kbw .kbw-pick { min-height: 41px; border-radius: 14px; text-align: left; padding: 0 12px; }
+  .kbw .kbw-pick.plain { background: transparent; color: var(--text-muted); text-align: center; }
+  .kbw-full { overflow: auto; flex: 1; padding: 0 10px; font-size: 17px; line-height: 23px; overflow-wrap: anywhere; scrollbar-width: none; }
+  .kbw-full p { margin: 0 0 6px; } .kbw-full p + p { font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .kbw-counts { flex: 1; display: grid; align-content: center; gap: 3px; margin: 4px 0 0; padding: 0 4px; list-style: none; }
+  .kbw-counts li { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; height: 41px; padding: 0 10px; border-radius: 12px; background: var(--surface-2); font-size: 15px; overflow: hidden; }
+  .kbw-counts li b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .kbw-counts li small { font-size: 12px; font-weight: 600; color: var(--bad); display: block; line-height: 14px; }
+  @media (prefers-reduced-motion: reduce) { .kbw *, .kbw-view { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="kbw" id="kbw">
+  <header class="kbw-head"><b id="kbw-name">My cards</b><span id="kbw-at"></span></header>
+  <div class="kbw-view" id="kbw-view"></div>
+  <div class="kbw-over" id="kbw-over" role="dialog" aria-modal="true" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbw-' + id);
+  const COLS = ['To do', 'Doing', 'Review', 'Done'];
+  /* Only the cards that are yours. The counts of the whole board are the last page. */
+  const cards = [
+    { t: 'Design the checkout page', col: 1, due: 'Due tomorrow' },
+    { t: 'Test the site on phones', col: 1, due: 'Due Friday' },
+    { t: 'Translate the returns policy into French and German for customers in Switzerland', col: 2, due: 'Due Monday' },
+    { t: 'Write the delivery page', col: 0, due: 'Due 9 January' },
+  ];
+  const team = [5, 2, 2, 7]; // everybody else's cards
+  const WHY = ['Waiting for someone', 'I need help', 'Something is broken'];
+  let at = 0, undo = null, timer = 0, pressed = -1e9;
+  const tick = '<svg style="margin:0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function draw(dir) {
+    const v = $('view'), had = v.contains(document.activeElement) ? document.activeElement.dataset.k : '';
+    $('at').textContent = at < cards.length ? `${at + 1} of ${cards.length}` : '';
+    $('name').textContent = at < cards.length ? 'My cards' : 'Whole board';
+    if (at === cards.length) {
+      v.innerHTML = '<ul class="kbw-counts">' + COLS.map((c, i) => {
+        const n = team[i] + cards.filter((x) => x.col === i).length, over = i === 1 && n > 3;
+        return `<li><span>${c}${over ? `<small>Over the limit of 3</small>` : ''}</span><b>${n}</b></li>`;
+      }).join('') + '</ul>';
+    } else {
+      const c = cards[at], just = undo && undo.card === c;
+      v.innerHTML = `<div class="kbw-track" aria-hidden="true">${COLS.map((_, i) => `<i class="${i <= c.col ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="kbw-state"><span>${COLS[c.col]}</span>${c.why ? '<span class="bad">Stuck</span>' : ''}</div>
+        <button class="kbw-title" data-k="read" aria-label="${c.t}. Read all"><span>${c.t}</span><small>${c.why || c.due}</small></button>
+        <div class="kbw-row">` + (just
+          ? `<button class="kbw-side word" data-k="undo">Undo</button><div class="kbw-said">${tick}${undo.said}</div>`
+          : `<button class="kbw-side word ${c.why ? 'is-bad' : ''}" data-k="stuck" aria-pressed="${!!c.why}">Stuck</button>` +
+            (c.col < 3 ? `<button class="kbw-go" data-k="go">To ${COLS[c.col + 1]}</button>` : `<div class="kbw-said">${tick}Finished</div>`)) + '</div>';
+    }
+    v.className = 'kbw-view'; if (dir && !hf.reducedMotion) { void v.offsetWidth; v.classList.add(dir > 0 ? 'up' : 'down'); }
+    if (had) (v.querySelector(`[data-k="${had}"]`) || v.querySelector('button'))?.focus({ preventScroll: true });
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function page(d) {
+    if (!$('over').hidden) return;
+    const n = Math.min(cards.length, Math.max(0, at + d));
+    if (n === at) return;
+    at = n; undo = null; clearTimeout(timer); draw(d);
+    say(at < cards.length ? `${cards[at].t}. ${COLS[cards[at].col]}` : 'Whole board');
+  }
+  function did(card, said, back) {
+    undo = { card, said, back }; clearTimeout(timer); draw();
+    timer = setTimeout(() => { if (document.activeElement?.dataset.k !== 'undo' || hf.preview) { undo = null; draw(); } }, 6000);
+  }
+  function act(k) {
+    const c = cards[at], now = performance.now();
+    if (k !== 'pick' && now - pressed < 500) return; // the second half of a nervous double tap
+    pressed = now;
+    if (k === 'go') { const was = c.col, why = c.why; c.col++; c.why = ''; did(c, `In ${COLS[c.col]}`.replace('In Done', 'Done'), () => { c.col = was; c.why = why; }); say(`Moved to ${COLS[c.col]}. Undo is available.`); }
+    if (k === 'undo') { undo.back(); undo = null; clearTimeout(timer); draw(); say(`Back in ${COLS[c.col]}`); }
+    if (k === 'stuck') { if (c.why) { const w = c.why; c.why = ''; did(c, 'Moving again', () => { c.why = w; }); say('Not stuck any more'); } else over('why'); }
+    if (k === 'read') over('read');
+  }
+  let from;
+  function over(kind) {
+    const o = $('over'), c = cards[at]; from = document.activeElement;
+    o.setAttribute('aria-label', kind === 'why' ? 'Why is it stuck?' : 'Card');
+    o.innerHTML = kind === 'why'
+      ? '<h2>Why is it stuck?</h2>' + WHY.map((w, i) => `<button class="kbw-pick" data-why="${i}">${w}</button>`).join('') + '<button class="kbw-pick plain" data-close>Cancel</button>'
+      : `<div class="kbw-full" id="kbw-full"><p>${c.t}</p><p>${COLS[c.col]}. ${c.due}.${c.why ? ' Stuck: ' + c.why.toLowerCase() + '.' : ''}<br>Comments and files are on your phone.</p></div><button class="kbw-pick" style="text-align:center" data-close>Close</button>`;
+    o.hidden = false; $('view').inert = true;
+    if (!hf.preview) o.querySelector('button').focus();
+  }
+  function shut() { $('over').hidden = true; $('view').inert = false; const k = from?.dataset?.k; draw(); if (!hf.preview) ($('view').querySelector(`[data-k="${k}"]`) || $('view').querySelector('button'))?.focus(); }
+  function why(i) { const c = cards[at]; c.why = WHY[i]; $('over').hidden = true; $('view').inert = false; did(c, 'Team told', () => { c.why = ''; }); say(`Marked as stuck: ${WHY[i]}`); if (!hf.preview) $('view').querySelector('[data-k=read]').focus(); }
+
+  $('view').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && !swiped) act(b.dataset.k); });
+  $('over').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    pressed = performance.now();
+    if (b.dataset.why) why(+b.dataset.why); else shut();
+  });
+  /* crown: 40 px is one notch, one notch is one card */
+  let turn = 0, rest;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    const f = document.getElementById('kbw-full');
+    if (!$('over').hidden) { if (f) f.scrollTop += e.deltaY; return; }
+    turn += e.deltaY; clearTimeout(rest); rest = setTimeout(() => { turn = 0; }, 180);
+    if (Math.abs(turn) >= 40) { page(Math.sign(turn)); turn = 0; }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const o = $('over');
+    if (e.key === 'Escape' && !o.hidden) { shut(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') { if (e.key === 'Tab' && !o.hidden) { const b = [...o.querySelectorAll('button')], i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } return; }
+    e.preventDefault(); const d = e.key === 'ArrowDown' ? 1 : -1;
+    if (o.hidden) return page(d);
+    const f = document.getElementById('kbw-full'); if (f) { f.scrollTop += d * 40; return; }
+    const b = [...o.querySelectorAll('button')]; b[Math.max(0, Math.min(b.length - 1, b.indexOf(document.activeElement) + d))].focus();
+  });
+  /* finger: swipe up or down for the next card */
+  let y0 = null, swiped = false;
+  $('view').style.touchAction = 'none';
+  $('view').addEventListener('pointerdown', (e) => { y0 = e.clientY; swiped = false; });
+  addEventListener('pointerup', (e) => { if (y0 === null) return; const d = e.clientY - y0; y0 = null; if (Math.abs(d) > 28) { swiped = true; page(d < 0 ? 1 : -1); setTimeout(() => { swiped = false; }, 60); } });
+  addEventListener('pointercancel', () => { y0 = null; });
+  draw();
+
+  if (hf.preview && !hf.reducedMotion) {
+    const script = [[1800, () => act('go')], [2400, () => act('undo')], [1300, () => page(1)], [1500, () => page(1)], [1500, () => page(2)], [2200, () => page(-4)]];
+    let i = 0, t; const play = () => { const [ms, f] = script[i % script.length]; t = setTimeout(() => { f(); i++; play(); }, ms); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

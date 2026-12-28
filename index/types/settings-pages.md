@@ -3,7 +3,7 @@
 
 Let someone find a setting, change it, and see that it was saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Settings with side menu (`menu-and-page`)
 
-Topics at the side, one page of fields each, and a save bar when something changed. Best for: Most products with 15 to 100 settings, set up on a computer by an admin. Avoid when: There are fewer than ten settings, or people change one thing now and then on a phone.
+Topics at the side, one page of fields each, and a save bar when something changed. Best for: Most products with 15 to 100 settings, set up on a computer by an admin. Avoid when: There are fewer than ten settings, or people change one thing now and then on a phone. In the test: Calm and predictable. Nothing counts until Save, and the bar always says what is waiting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html)
 
 ### 2. Settings list with current values (`rows-that-show-the-value`)
 
-Each row shows what a setting is set to now. Press it to change that one thing. Best for: Phones, tools for people who are not experts, and settings that are read more often than changed. Avoid when: Several settings have to be compared or changed together.
+Each row shows what a setting is set to now. Press it to change that one thing. Best for: Phones, tools for people who are not experts, and settings that are read more often than changed. Avoid when: Several settings have to be compared or changed together. In the test: Reads like a list of answers. Looking is instant, changing takes a few more presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html)
 
 ### 3. Searchable settings (`find-the-setting`)
 
-Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing.
+Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing. In the test: The quickest way when your words are in its list. When they are not, it is a dead end with topics.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html)
 
 ### 4. Settings dialog (`in-a-window`)
 
-Settings open in a dialog, and the page behind shows each change at once. Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day. Avoid when: Company settings, long forms, or anything that needs checking before it counts.
+Settings open in a dialog, and the page behind shows each change at once. Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day. Avoid when: Company settings, long forms, or anything that needs checking before it counts. In the test: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html)
 
 ### 5. Inherited settings with overrides (`set-for-everyone-or-here`)
 
-Each store follows the shared settings, and every row says what was changed there. Best for: Several branches, teams or projects that share most settings and differ in a few. Avoid when: There is only one place, or the places have nothing in common.
+Each store follows the shared settings, and every row says what was changed there. Best for: Several branches, teams or projects that share most settings and differ in a few. Avoid when: There is only one place, or the places have nothing in common. In the test: Clear about how far a change reaches. There is more to read in every row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html)
 
 ## Pitfalls
@@ -62,6 +62,31 @@ Each store follows the shared settings, and every row says what was changed ther
 - Close account next to everyday settings. Put it last, in its own section.
 - A “Settings saved” message that does not say what was saved.
 - Personal preferences and company settings in one list. People cannot tell who else is affected.
+
+## Test results
+
+agent-driven browser session, same goals on every option. The goals were done in order in one sitting; typing is not counted as a press, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A normal product with many settings, set up by an admin on a computer: **Settings with side menu**. All goals reached without a wrong turn. It is the only one where several related fields are changed and saved together, and it asks before anything is lost.
+- Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths. The price is 3 presses for a change and 5 for one in another topic.
+- Best for More than about 40 settings: **Searchable settings**. From everyday words to a saved change in 2 presses. It failed only where a synonym was missing, so put it on top of a menu or list, not in place of it.
+- Best for Personal preferences in a tool that is open all day: **Settings dialog**. One press for a change and one to take it back, and on a computer the page behind showed it at once. On a phone that advantage is gone.
+- Best for Several stores, branches or teams with mostly the same settings: **Inherited settings with overrides**. It is the only one that said which places a change reaches before saving, and going back to the shared value is one button.
+
+Goals:
+1. See how it is set up now, without touching anything
+2. Make it different, and be sure that it stuck
+3. You regret it: put it back the way it was
+4. Hard: give it something impossible, then get out without damage
+5. Get to something when you only know what it does, not what it is called
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Settings with side menu | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
+| Settings list with current values | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
+| Searchable settings | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Settings dialog | 5/5 | 1.6 | 5/5 | 6.6 | 4/4 | 1.5 | 4/4 | 5.8 | 0 |
+| Inherited settings with overrides | 5/5 | 2 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 6.2 | 0 |
 
 ## On other devices
 

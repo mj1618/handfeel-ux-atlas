@@ -38,8 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Values wrap and are never cut off. An email address breaks after the @.
 - Dates have the month in letters (17 Jan 2027). Numbers have a unit and a thousands separator.
 - An empty value reads "Not set" with Add. If more than half of a group is empty, one line lists them: "Not set: street, suburb, state. Add them".
-- Save checks the changed fields together. The first wrong one gets the focus.
-- Closing the drawer with changes does not ask. A toast says "Your changes were not saved" with "Keep editing", which opens it as it was.
+- Save checks everything together, also rules between fields: the postcode has to fit the state, the seats have to fit the plan. The first wrong field gets the focus. A message goes as soon as its value is right, also when another field made it right.
+- Only one toast stands at a time, so Undo always belongs to the last change. Closing the drawer with changes does not ask. A toast says "Your changes were not saved" with "Keep editing", which opens it as it was.
 - A press outside does not close the drawer.
 - The tint stays until the next edit or until the page is left.
 

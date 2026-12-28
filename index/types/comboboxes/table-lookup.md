@@ -37,13 +37,15 @@ Rebuild it with the product's own components.
 - Long text is cut with dots and shows in full on hover
 - Records that cannot be used are grey and say why
 - Escape, the cross or a press outside closes it and changes nothing
+- Choosing empties the search and the filters, so the next search starts clean. Closing without choosing keeps the filters
+- The current choice has a tick and a tint in the table
 
 ## States
 
 - Open, all customers
 - Closed and empty
 - Filtered: the count at the bottom
-- Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives
+- Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives. With no filter on: “Try fewer letters, or another fact” and Clear search
 - Chosen
 
 ## Keyboard
@@ -84,8 +86,8 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 
 ## Tested by agents, not by people
 
-- Feel: Heavier than a list, but the only one where two people with one name are told apart at a glance.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
-- Easy: City, phone and last order sit next to each other for all three Sarah Mitchells; An empty result named the filter to remove and how many it would bring back
-- Hard: It covers the form; On a phone postcode and customer number are not shown
+- Feel: Heavier than a list, but the only one that got anywhere with a city and a date.
+- Reached 8 of 10 goals, 2.7 presses on average, ease 5.4 of 7
+- Easy: Hobart and past 30 days went from 12,480 customers to 41, with dates; Three Sarah Mitchells compared column by column; The current choice is ticked when the table opens again
+- Hard: It covers the form; On a phone the hard goal took seven presses, and postcode and customer number are not shown; No way to add somebody who is not on file
 - Verdict: ship

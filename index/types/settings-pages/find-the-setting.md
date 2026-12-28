@@ -4,7 +4,7 @@
 Type a word, see matching settings with their values, and jump to the right row.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
 - Avoid when: All settings fit on one or two pages, where looking is quicker than typing.
@@ -87,3 +87,12 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way when your words are in its list. When they are not, it is a dead end with topics.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
+- Easy: Everyday words led to the row, not only the official name; It lands on the exact row with the old value selected; A refused value says what is still set; One typo is forgiven
+- Hard: It is only as good as its synonyms: in the first round “send back”, “bring back” and “nothing left” found nothing; A field saves when you leave it, which is not obvious on a phone
+- Still open: A wrong value stays in the box after it was refused, until you type a new one
+- Verdict: ship

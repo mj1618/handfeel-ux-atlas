@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board on a foldable</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbf { container-type: inline-size; position: relative; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .kbf [hidden] { display: none !important; }
+  .kbf button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbf-book { height: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .kbf-fold { position: absolute; top: 0; bottom: 0; left: 50%; width: 36px; margin-left: -18px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 9%, transparent) 46%, color-mix(in srgb, var(--text) 16%, transparent) 50%, color-mix(in srgb, var(--text) 5%, transparent) 54%, transparent); }
+  .kbf-leaf { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .kbf-leaf[data-leaf="0"] { padding: 0 24px 0 14px; } .kbf-leaf[data-leaf="1"] { padding: 0 14px 0 24px; }
+  .kbf-leaf header { padding: 30px 6px 12px; display: flex; align-items: baseline; gap: 10px; }
+  .kbf-leaf h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; } .kbf-leaf header span { font-size: 17px; color: var(--text-muted); } .kbf-leaf header span.over { color: var(--bad); font-weight: 500; }
+  .kbf-list { flex: 1; overflow-y: auto; margin: 0; padding: 2px 2px 90px; list-style: none; scrollbar-width: none; border-radius: 14px; } .kbf-list::-webkit-scrollbar { display: none; }
+  .kbf-leaf.on .kbf-list { box-shadow: inset 0 0 0 3px var(--accent); }
+  .kbf-card { display: flex; align-items: stretch; margin-bottom: 10px; min-height: 76px; background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--border); }
+  .kbf .kbf-body { flex: 1; min-width: 0; padding: 12px 14px; text-align: left; border-radius: 14px; touch-action: pan-y; }
+  .kbf-body strong { font-size: 17px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .kbf-body small { display: block; margin-top: 2px; font-size: 14px; line-height: 19px; color: var(--text-muted); } .kbf-body small b { font-weight: 500; color: var(--text); } .kbf-body small.bad { color: var(--bad); font-weight: 500; }
+  .kbf .kbf-push { flex: 0 0 52px; border-radius: 14px; color: var(--accent); }
+  .kbf-leaf[data-leaf="0"] .kbf-push { border-left: 1px solid var(--border); border-radius: 0 14px 14px 0; } .kbf-leaf[data-leaf="1"] .kbf-push { order: -1; border-right: 1px solid var(--border); border-radius: 14px 0 0 14px; color: var(--text-muted); }
+  .kbf-push svg { display: block; margin: auto; }
+  .kbf-card.read { box-shadow: 0 0 0 3px var(--accent); } .kbf-card.gone { opacity: .3; }
+  .kbf-none { padding: 48px 20px; text-align: center; color: var(--text-muted); }
+  .kbf-foot { position: absolute; bottom: 18px; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; }
+  .kbf .kbf-foot button { pointer-events: auto; height: 54px; padding: 0 22px 0 16px; border-radius: 27px; background: var(--surface-2); box-shadow: var(--shadow); font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .kbf .kbf-foot button:last-child { padding: 0 16px 0 22px; margin-left: auto; } .kbf-foot b { color: var(--text-muted); font-weight: 500; }
+  /* the card opens on the other leaf, so that it and its column stay in view */
+  .kbf-read { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 4; background: var(--surface); display: flex; flex-direction: column; padding: 32px 22px 24px; animation: kbf-in var(--dur-2) var(--ease-out); }
+  @keyframes kbf-in { from { opacity: 0; } }
+  .kbf-read.right { right: 0; padding-left: 34px; } .kbf-read.left { left: 0; padding-right: 34px; }
+  .kbf-read h3 { margin: 0 0 8px; font-size: 24px; line-height: 30px; overflow-wrap: anywhere; } .kbf-read p { margin: 0 0 8px; font-size: 17px; line-height: 25px; } .kbf-read p.bad { color: var(--bad); font-weight: 500; }
+  .kbf-read ul { flex: 1; margin: 8px 0; padding: 0; list-style: none; } .kbf-read li { padding: 9px 0 9px 32px; position: relative; font-size: 16px; } .kbf-read li::before { content: ""; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--text-muted); } .kbf-read li.y { color: var(--text-muted); } .kbf-read li.y::before { background: var(--good); border-color: var(--good); }
+  .kbf-read h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+  .kbf-read div { display: grid; gap: 8px; } .kbf .kbf-read div button { height: 50px; border-radius: 14px; background: var(--surface-2); font-weight: 600; } .kbf .kbf-read div .main { background: var(--accent); color: var(--on-accent); }
+  .kbf .kbf-x { align-self: flex-end; margin: -14px -6px 4px 0; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); font-weight: 600; font-size: 15px; }
+  .kbf-ghost { position: absolute; z-index: 9; left: 0; top: 0; pointer-events: none; } .kbf-ghost .kbf-card { margin: 0; box-shadow: var(--shadow); transform: rotate(-2deg); }
+  .kbf-toast { position: absolute; z-index: 6; bottom: 86px; padding: 4px 4px 4px 18px; min-height: 52px; display: flex; align-items: center; gap: 12px; border-radius: 26px; background: var(--text); color: var(--bg); font-weight: 500; }
+  .kbf-toast.left { left: 14px; } .kbf-toast.right { right: 14px; }
+  .kbf .kbf-toast button { height: 44px; padding: 0 18px; border-radius: 22px; font-weight: 700; } .kbf .kbf-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  /* folded shut: the cover screen shows one leaf */
+  @container (max-width: 519px) {
+    .kbf-book { grid-template-columns: 1fr; } .kbf-leaf[data-leaf="1"], .kbf-fold { display: none; } .kbf-leaf[data-leaf="0"] { padding: 0 14px; } .kbf-read { width: 100% !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kbf * { animation: none !important; } }
+</style>
+
+<main class="kbf" id="kbf">
+  <div class="kbf-book" id="kbf-book"></div>
+  <div class="kbf-fold" aria-hidden="true"></div>
+  <nav class="kbf-foot" id="kbf-foot" aria-label="Turn to another column"></nav>
+  <section class="kbf-read" id="kbf-read" role="dialog" hidden></section>
+  <div class="kbf-toast" id="kbf-toast" hidden><span></span><button>Undo</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbf-' + id), app = document.getElementById('kbf');
+  const COLS = ['To do', 'Doing', 'Review', 'Done'], LIMIT = 4;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let id = 0; const C = (t, who, note, bad) => ({ id: ++id, t, who, note, bad });
+  const board = [
+    [C('Write the delivery page', 'Ana', 'due Friday'), C('Pick photos for the home page', 'Leo', 'due Monday'), C('Set up the contact form', 'Tom', 'due 9 January'), C('Check links on the old pages', '', 'Nobody yet'), C('Translate the returns policy into French and German for customers in Switzerland', 'Ana', 'due 12 January'), C('Write page titles for search', 'Priya', 'due 14 January'), C('Choose a cookie message', '', 'Nobody yet')],
+    [C('Design the checkout page', 'Priya', 'due tomorrow'), C('Move the product photos', 'Tom', 'stuck 5 days, waiting for files', 1), C('Test the site on phones', 'Leo', 'due Friday')],
+    [C('New logo on invoices', 'Leo', 'Priya checks it')],
+    [C('Choose a web address', 'Tom', 'done on Monday'), C('List the old pages', 'Ana', 'done on Friday')],
+  ];
+  const STEPS = ['Agree what it should say', 'Make a first version', 'Show it to the team'];
+  let left = 0, reading = 0, timer, undo, drag = null, hold = null, ate = false;
+  const narrow = () => app.clientWidth < 520, last = () => narrow() ? 3 : 2;
+  const colOf = (n) => board.findIndex((c) => c.some((k) => k.id === n)), card = (n) => board.flat().find((k) => k.id === n);
+  const arrow = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 22 22" aria-hidden="true"><path d="${d > 0 ? 'M8 4l7 7-7 7' : 'M14 4l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const body = (k) => `<strong>${esc(k.t)}</strong><small class="${k.bad ? 'bad' : ''}">${k.who ? `<b>${k.who}</b>, ` : ''}${esc(k.note)}</small>`;
+  function draw() {
+    left = Math.min(left, last());
+    const act = document.activeElement, key = act?.dataset?.id, push = act?.classList.contains('kbf-push'), tops = {}; app.querySelectorAll('.kbf-list').forEach((l) => { tops[l.dataset.c] = l.scrollTop; });
+    $('book').innerHTML = [0, 1].map((leaf) => { const c = left + leaf; if (c > 3) return `<section class="kbf-leaf" data-leaf="1"></section>`; const n = board[c].length;
+      const to = narrow() ? c + 1 : leaf ? c - 1 : c + 1;
+      return `<section class="kbf-leaf" data-leaf="${leaf}" data-c="${c}" aria-label="${COLS[c]}"><header><h2>${COLS[c]}</h2><span class="${c === 1 && n > LIMIT ? 'over' : ''}">${n}${c === 1 ? ` of ${LIMIT}` : ''}</span></header>
+        <ul class="kbf-list" data-c="${c}">${board[c].map((k) => `<li class="kbf-card ${k.id === reading ? 'read' : ''}" data-card="${k.id}"><button class="kbf-body" data-id="${k.id}">${body(k)}</button>${to < 4 ? `<button class="kbf-push" data-id="${k.id}" data-to="${to}" aria-label="${esc(k.t)}: to ${COLS[to]}" title="To ${COLS[to]}">${arrow(to - c)}</button>` : ''}</li>`).join('') || `<li class="kbf-none">Nothing in ${COLS[c]}</li>`}</ul></section>`; }).join('');
+    app.querySelectorAll('.kbf-list').forEach((l) => { l.scrollTop = tops[l.dataset.c] || 0; });
+    const nx = narrow() ? left + 1 : left + 2, foot = document.activeElement?.closest?.('.kbf-foot') ? document.activeElement.dataset.go : '';
+    $('foot').innerHTML = (left > 0 ? `<button data-go="-1">${arrow(-1, 18)}${COLS[left - 1]} <b>${board[left - 1].length}</b></button>` : '') + (nx < 4 ? `<button data-go="1">${COLS[nx]} <b>${board[nx].length}</b>${arrow(1, 18)}</button>` : '');
+    if (foot) ($('foot').querySelector(`[data-go="${foot}"]`) || $('foot').querySelector('button')).focus();
+    if (key) (app.querySelector(`.${push ? 'kbf-push' : 'kbf-body'}[data-id="${key}"]`) || app.querySelector('.kbf-body'))?.focus({ preventScroll: true });
+  }
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  function turn(d) { const n = Math.max(0, Math.min(last(), left + d)); if (n === left) return; shut(); left = n; draw(); say(narrow() ? COLS[left] : `${COLS[left]} and ${COLS[left + 1]}`);
+    if (!hf.reducedMotion) $('book').animate([{ transform: `translateX(${d * 60}px)`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  /* the card really crosses the crease, so you see where it went */
+  function move(n, to, quiet) {
+    const c = colOf(n), i = board[c].findIndex((k) => k.id === n), el = app.querySelector(`[data-card="${n}"]`), r = el?.getBoundingClientRect(), k = board[c][i]; if (to === c) return;
+    board[c].splice(i, 1); board[to].unshift(k); reading = 0; $('read').hidden = true; draw();
+    const now = app.querySelector(`[data-card="${n}"]`);
+    if (now && r && !hf.reducedMotion) { const q = now.getBoundingClientRect(); now.closest('ul').style.overflow = 'visible'; now.style.zIndex = 5; now.style.position = 'relative';
+      now.animate([{ transform: `translate(${r.left - q.left}px, ${r.top - q.top}px)` }, { transform: `translate(${(r.left - q.left) / 2}px, ${(r.top - q.top) / 2 - 14}px) rotate(${to > c ? 2 : -2}deg)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,.7,.2,1)' }).onfinish = () => { const u = now.closest('ul'); if (u) u.style.overflow = ''; }; }
+    if (quiet) return; const over = to === 1 && board[1].length > LIMIT, text = `In ${COLS[to]}${over ? ', over its limit' : ''}`;
+    const t = $('toast'); t.className = 'kbf-toast ' + (to === left ? 'left' : 'right'); t.firstElementChild.textContent = text; t.hidden = false; say(text);
+    undo = () => { move(n, c, true); const j = board[c].indexOf(k); board[c].splice(j, 1); board[c].splice(i, 0, k); draw(); say(`Back in ${COLS[c]}`); };
+    clearTimeout(timer); timer = setTimeout(function off() { if (document.activeElement === t.lastElementChild) timer = setTimeout(off, 3000); else t.hidden = true; }, 6000);
+  }
+  $('toast').lastElementChild.onclick = () => { $('toast').hidden = true; clearTimeout(timer); undo(); (app.querySelector('.kbf-body'))?.focus({ preventScroll: true }); };
+  $('foot').onclick = (e) => { const b = e.target.closest('button'); if (b) turn(+b.dataset.go); };
+
+  function read(n) {
+    if (reading === n) return shut(true);
+    const k = card(n), c = colOf(n), p = $('read'), leaf = c - left; reading = n; draw();
+    p.className = 'kbf-read ' + (leaf === 0 ? 'right' : 'left'); p.setAttribute('aria-label', k.t);
+    p.innerHTML = `<button class="kbf-x">Close</button><h3>${esc(k.t)}</h3><p>${k.who || 'Nobody yet'}</p><p class="${k.bad ? 'bad' : ''}">${k.note[0].toUpperCase() + esc(k.note.slice(1))}</p><ul>${STEPS.map((s, i) => `<li class="${i < c ? 'y' : ''}">${s}</li>`).join('')}</ul><h4>In ${COLS[c]}. Move to</h4><div>${[c + 1, ...[0, 1, 2, 3].filter((x) => x !== c && x !== c + 1)].filter((x) => x < 4).map((x) => `<button data-to="${x}" class="${x === c + 1 ? 'main' : ''}">${COLS[x]}</button>`).join('')}</div>`;
+    p.hidden = false; if (!hf.preview) p.querySelector('button').focus({ preventScroll: true });
+  }
+  function shut(back) { if ($('read').hidden) return; const n = reading; $('read').hidden = true; reading = 0; draw(); if (back) app.querySelector(`.kbf-body[data-id="${n}"]`)?.focus({ preventScroll: true }); }
+  $('read').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { const n = reading; move(n, +b.dataset.to); app.querySelector('.kbf-body')?.focus({ preventScroll: true }); } else if (e.target.closest('.kbf-x')) shut(true); };
+  $('book').addEventListener('click', (e) => { const p = e.target.closest('.kbf-push'), b = e.target.closest('.kbf-body'); if (ate && e.detail) { ate = false; return; } if (p) move(+p.dataset.id, +p.dataset.to); else if (b) read(+b.dataset.id); });
+
+  /* hold and carry it over yourself */
+  function lift(el, x, y, pid) {
+    const li = el.closest('.kbf-card'), r = li.getBoundingClientRect(), a = app.getBoundingClientRect(); ate = true; shut();
+    const g = document.createElement('div'); g.className = 'kbf-ghost'; g.style.width = r.width + 'px'; g.innerHTML = `<div class="kbf-card"><div class="kbf-body">${el.innerHTML}</div></div>`; g.style.color = 'var(--text)'; app.append(g);
+    const n = +el.dataset.id; app.querySelector(`[data-card="${n}"]`).classList.add('gone'); drag = { n, g, pid, dx: x - r.left + a.left, dy: y - r.top + a.top, to: null }; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(10); carry(x, y);
+  }
+  function carry(x, y) { drag.g.style.transform = `translate(${x - drag.dx}px, ${y - drag.dy}px)`; drag.to = null; app.querySelectorAll('.kbf-leaf[data-c]').forEach((l) => { const r = l.getBoundingClientRect(), on = r.width && x >= r.left && x < r.right && +l.dataset.c !== colOf(drag.n); l.classList.toggle('on', !!on); if (on) drag.to = +l.dataset.c; }); }
+  function drop(no) { const d = drag; drag = null; d.g.remove(); app.querySelectorAll('.on').forEach((l) => l.classList.remove('on')); app.querySelector('.gone')?.classList.remove('gone'); if (!no && d.to !== null) move(d.n, d.to); }
+  const calm = () => { if (hold) { clearTimeout(hold.t); hold = null; } };
+  let sx = null;
+  $('book').addEventListener('pointerdown', (e) => { ate = false; sx = { x: e.clientX, y: e.clientY, id: e.pointerId }; const el = e.target.closest('.kbf-body'); if (!el || e.button || drag) return; calm(); hold = { el, x: e.clientX, y: e.clientY, pid: e.pointerId, mouse: e.pointerType === 'mouse' }; if (!hold.mouse) hold.t = setTimeout(() => { const h = hold; hold = null; lift(h.el, h.x, h.y, h.pid); }, 340); });
+  addEventListener('pointermove', (e) => { if (hold && e.pointerId === hold.pid && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 7) { const h = hold; calm(); if (h.mouse) lift(h.el, h.x, h.y, h.pid); } if (drag && e.pointerId === drag.pid) carry(e.clientX, e.clientY); });
+  addEventListener('pointerup', (e) => { calm(); if (drag && e.pointerId === drag.pid) drop(); else if (sx && sx.id === e.pointerId && Math.abs(e.clientX - sx.x) > 70 && Math.abs(e.clientY - sx.y) < 50) { ate = true; turn(e.clientX < sx.x ? 1 : -1); } sx = null; });
+  addEventListener('pointercancel', (e) => { calm(); sx = null; if (drag && e.pointerId === drag.pid) drop(true); });
+  app.addEventListener('touchmove', (e) => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  app.addEventListener('contextmenu', (e) => { if (e.target.closest('.kbf-body')) e.preventDefault(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (drag) drop(true); else shut(true); return; }
+    if (!$('read').hidden) return; const b = document.activeElement?.closest?.('.kbf-body, .kbf-push'), d = { ArrowDown: 1, ArrowUp: -1 }[e.key], s = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d && b) { e.preventDefault(); const l = [...b.closest('ul').querySelectorAll(b.classList.contains('kbf-push') ? '.kbf-push' : '.kbf-body')]; l[Math.max(0, Math.min(l.length - 1, l.indexOf(b) + d))].focus(); }
+    if (s && b) { e.preventDefault(); const c = +b.closest('ul').dataset.c, n = +b.dataset.id; if (e.shiftKey) { if (board[c + s]) { if (c + s < left || c + s > left + (narrow() ? 0 : 1)) left = Math.max(0, Math.min(last(), left + s)); move(n, c + s); } } else { if (c + s < left || c + s > left + (narrow() ? 0 : 1)) turn(s); app.querySelector(`.kbf-list[data-c="${c + s}"] .kbf-body`)?.focus({ preventScroll: true }); } }
+  });
+  let was = narrow(); addEventListener('resize', () => { if (narrow() !== was) { was = narrow(); draw(); } });
+  draw();
+
+  if (hf.preview && hf.reducedMotion) read(5);
+  else if (hf.preview) {
+    const acts = [[1500, () => move(1, 1)], [2300, () => { $('toast').hidden = true; read(5); }], [2600, () => shut()], [900, () => turn(1)], [1400, () => move(8, 2)], [2400, () => { $('toast').hidden = true; move(8, 1, true); move(1, 0, true); }], [900, () => turn(-1)]];
+    let i = 0, t; const play = () => { t = setTimeout(() => { acts[i % acts.length][1](); i++; play(); }, acts[i % acts.length][0]); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

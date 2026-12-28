@@ -84,3 +84,4 @@ The header has a second row that stays: a contents button and the find field ove
 ## Also consider
 
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
+- [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.

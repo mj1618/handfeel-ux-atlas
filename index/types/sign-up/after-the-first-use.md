@@ -4,12 +4,12 @@
 Use the product without an account. Enter an email to save your work.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute
 - Avoid when: Nothing works without the person's own data, or each try costs you real money
 - Gains: The product explains itself; One field, asked at the moment it makes sense; Nobody fills in a form for something they do not want
-- Costs: You need a version that works without an account; The work is in one browser until it is kept, and you have to say so; Adding it to an account that exists needs care
+- Costs: You need a version that works without an account; The work is in one browser until it is kept, and you have to say so; Adding it to an account that exists needs a trip to the mailbox; Says nothing about colleagues who are here already
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/after-the-first-use.html (add `?state=save-prompt`, `?state=exists`, `?state=kept`, `?state=nothing-yet`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use-phone.jpg)
 
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. After the first change the bar says "Not saved yet. This invoice is only in this browser" and Save turns into the main button
 4. Press Save: a small dialog shows what is saved (customer, total) and asks for an email. Nothing else
 5. The dialog closes on the same invoice, unchanged. The bar says it is saved, and until when to open the link
-6. Something that needs an owner, such as Email to customer, asks the same question with its own reason, and then finishes what you started
+6. Something that needs an owner, such as Email to customer, asks for the customer's email and yours in the same dialog, then saves and sends in one press. Once you have an account it asks only for the customer's
 
 ## Behaviour
 
@@ -48,7 +48,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Save dialog: customer and total, email, Save invoice, Not now
 - Has an account: "You already have an account", what was sent and what will happen
 - Saved: account button in the top bar with Send the link again and Change the address
-- Empty: "There is nothing to save yet", and no buttons in the bar
+- Empty: "There is nothing to save yet", and no buttons in the bar. Email to customer appears once there is an amount
+- Sent: the line under the title says to whom
 
 ## Keyboard
 
@@ -72,7 +73,7 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 
 - Say Save, not Sign up. The account is only the means
 - Be plain about the risk: "This invoice is only in this browser."
-- Give the reason for the email: "We create your account and send you a link."
+- Give the reason for the email: "We create your account and send you a link." When sending: "Your customer replies here."
 - Before the first change: "Nothing is saved until you say so."
 
 ## The same job elsewhere
@@ -85,3 +86,12 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+
+## Tested by agents, not by people
+
+- Feel: You are working at once. The email question comes with its reason and gives the same invoice back.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.2 of 7
+- Easy: No form before the first result; The bar always says whether the work is saved; Nothing is lost on a reload
+- Hard: Nothing leads to colleagues; On a phone the bar takes about a sixth of the screen
+- Still open: Work without an account is kept for one browser tab in the demo. A product should keep it in the browser for longer
+- Verdict: ship

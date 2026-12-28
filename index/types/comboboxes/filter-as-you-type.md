@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Any list over about 15 entries where people know part of the name
 - Avoid when: There are fewer than ten choices: use a select or radio buttons
 - Gains: Two presses and a few letters for a known record; Same speed for 50 rows and 12,480; One field high, fits any form
-- Costs: Little help when nobody remembers a name or number; Two lines per row, so look-alikes need a well chosen second line; Loading, failure and unfinished text all need care
+- Costs: Little help when only a place or a date is known: a city still leaves 1,547 rows; Two lines per row, so look-alikes need a well chosen second line; Loading, failure and unfinished text all need care
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups, Base UI Combobox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html (add `?state=empty`, `?state=recent`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Type: the rows change about a quarter of a second after the last key, and the first is highlighted
 3. Add a word from the company or city to narrow it
 4. Enter or a click takes the row. The field reads “Sarah Mitchell, Bright Dental” with phone and city below
-5. To change it: click, which selects the text and opens the list with the current choice on top, and type
+5. To change it: just type. The chosen text stays selected, so the first letter starts a new search. A click opens the list with the current choice on top
 
 ## Behaviour
 
@@ -42,13 +42,14 @@ Rebuild it with the product's own components.
 - Enter while an answer is on its way: one record is taken, several are just shown
 - Records that cannot be used stay in the list, last and grey, with the reason: “Account closed”
 - Leaving the field never picks and never deletes the text; it shows the error
+- A chosen text that is too long shows its start, so the name is never the part that is cut
 
 ## States
 
 - Empty
 - Recent: before typing, with the total
 - Typing: matches and the count
-- No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists
+- No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists, otherwise “Try the company or a phone number”
 - Loading: old rows stay under a moving line
 - Failed: “Search failed” and a highlighted “Try again”; the text stays
 - Chosen
@@ -61,7 +62,7 @@ Rebuild it with the product's own components.
 - Page Down, Page Up: six rows
 - Enter: take the highlighted row; when none is highlighted, highlight the first
 - Tab: take the highlighted row and go to the next field
-- Escape: close the list and keep the text; once more puts back the earlier choice
+- Escape: close the list and keep the text; once more puts back the earlier choice, selected
 - Home, End, Left, Right: move in the text
 
 ## On a phone
@@ -102,8 +103,8 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm. The first row is usually right, and the line under the field confirms who was taken.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.3 of 7
-- Easy: “rach ada” and Enter found one of 12,480; The last six digits of a phone found the person and marked the digits; Two misspelt words were corrected in one press
-- Hard: The two Sarah Mitchells differ only in the small second line and the city; Many matches show only the first 8 of 212
+- Feel: Fast and predictable for anyone whose name you know. It has little to offer when you do not.
+- Reached 6 of 10 goals, 1.7 presses on average, ease 5 of 7
+- Easy: “rachel” and Enter found one of 12,480; After a choice, typing the next name replaced it with one press; A dead end now says what else to try
+- Hard: A city alone gave the first 8 of 1,547, with no order dates to choose by; Somebody who is not on file cannot be added here
 - Verdict: ship

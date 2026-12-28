@@ -85,6 +85,6 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-in. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.json

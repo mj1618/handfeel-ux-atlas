@@ -4,7 +4,7 @@
 Every page in a few named groups, always open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most business applications with up to about 18 places, and people who do not come every day.
 - Avoid when: The list no longer fits a normal window, or the work needs every pixel of width.
@@ -86,3 +86,11 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to work out: every page is a word in view, and one press opens it. In a low window it needs scrolling.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
+- Easy: Every goal took one press at 1280 px; The marked row is scrolled into view when somebody arrives by a link
+- Hard: At 1280 x 560, on Refunds, Home was scrolled out of view, and the shop name opens a list of shops and not Home; On the phone the Finance group starts below the edge of the drawer
+- Verdict: ship

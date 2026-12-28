@@ -4,7 +4,7 @@
 A narrow strip picks the area, and a second column lists its pages.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with four to seven large areas that each have their own lists and queues.
 - Avoid when: There are fewer than about 20 places: two columns of menu for a small product only cost width.
@@ -64,11 +64,13 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 - The area has aria-current="true", the place aria-current="page".
 - The dot is read as "3 to do" after the name of the area.
 - When a list floats, nothing takes focus until arrow right or Tab goes into it.
+- The areas are buttons here, because a press goes back to the last place in that area. If an area has an address of its own, make it a link.
 
 ## Wording
 
 - Areas are one short word, because they stand under an icon at 12 px.
 - The panel does not repeat the area: New, not New orders. The title of the page does: "New orders".
+- A place never has the name of its area: Home holds Today and Inbox, Settings holds General and Your profile.
 
 ## The same job elsewhere
 
@@ -83,3 +85,12 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 - [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md): Opening a section replaces the whole menu with its pages, with a Back link on top.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+
+## Tested by agents, not by people
+
+- Feel: Two short lists instead of a long one. You must first think which area a page is in, then it is quick.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
+- Easy: No scrolling in any goal, also at 560 px height; On a phone no menu has to be opened first: the areas are always there
+- Hard: A page in another area takes two presses, unless it is the one you had there last; Settings sits under More on a phone: three presses
+- Still open: The areas are buttons, so they cannot be opened in a new tab. The pages in the panel are links.
+- Verdict: ship

@@ -28,7 +28,7 @@
   .post .body { max-width: 62ch; text-wrap: pretty; }
   .post .body p { margin: 0 0 var(--sp-2); }
   .post .body.is-cut { max-height: 100px; overflow: hidden; mask: linear-gradient(var(--text) 60%, transparent); }
-  .post .rest { margin-top: 2px; }
+  .post .rest { margin: 2px 0 0 -3px; }
   .need { display: grid; grid-template-columns: 1fr auto; margin: var(--sp-3) 0 var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-md); }
   .need > * { margin: 0; padding: 8px 12px; } .need > :nth-of-type(n+2) { border-top: 1px solid var(--line); }
   .need dd { color: var(--text-muted); text-align: right; }
@@ -39,6 +39,7 @@
   .post footer .ui-btn[aria-pressed="true"]:hover { background: var(--wash-2); }
   .replies { display: grid; gap: var(--sp-4); margin: var(--sp-2) 0 var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
   .replies form { display: flex; gap: var(--sp-2); }
+  .replies form .ui-btn { height: auto; }
   .line { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-2) 0; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); }
   .line::before, .line::after { content: ""; flex: 1; height: 1px; background: color-mix(in oklab, var(--accent) 45%, var(--bg)); }
   .end { display: grid; align-content: center; justify-items: center; gap: 2px; padding: var(--sp-8) var(--sp-4) var(--sp-10); text-align: center; }
@@ -65,7 +66,7 @@
 </main>
 <script>
 /* What the team of an online shop tells each other. Newest first. */
-const PEOPLE = { mo: ['Marguerite Osei', 'MO', 1], tl: ['Tobias Lindqvist', 'TL', 2], pn: ['Priyanka Nair', 'PN', 5], fb: ['Fergus Boyle', 'FB', 6], wl: ['Wen Jia Lau', 'WL', 3] };
+const PEOPLE = { mo: ['Marguerite Osei', 'MO', 1], tl: ['Tobias Lindqvist', 'TL', 2], pn: ['Priyanka Nair', 'PN', 5], fb: ['Fergus Boyle', 'FB', 6], wl: ['Wen Jia Lau', 'WL', 3], me: ['You', 'HS', 4] };
 const POSTS = [
   { id: 'closed', by: 'fb', at: '10:26 am', title: 'Office closed on Friday 1 January', text: ['Orders placed that day go out on Saturday. The phone goes to voicemail.'], likes: 0, arrives: true },
   { id: 'prices', by: 'pn', at: '10:12 am', title: 'The 2027 price list is live', text: ['Paper and packaging went up by 3%. Quotes sent before today keep the old price.'], likes: 2, waiting: true },
@@ -137,7 +138,8 @@ function offer() {
 }
 function showNew() {
   feed.setAttribute('aria-busy', true);
-  lineBefore = shown[0]?.id ?? null; shown = waiting.concat(shown); const first = waiting[0].id, n = waiting.length; waiting = [];
+  /* Above the first post that was really read: one that was only scrolled past keeps its dot and stays over the line */
+  lineBefore = shown.find((p) => seen.has(p.id))?.id ?? null; shown = waiting.concat(shown); const first = waiting[0].id, n = waiting.length; waiting = [];
   paint(); offer(); feed.setAttribute('aria-busy', false);
   scrollTo({ top: 0, behavior: 'instant' }); $(first).focus({ preventScroll: true, focusVisible: false });
   hf.announce(`${n} new ${n === 1 ? 'post' : 'posts'} shown`);
@@ -159,7 +161,7 @@ feed.addEventListener('click', (e) => {
 });
 feed.addEventListener('submit', (e) => {
   e.preventDefault(); const id = e.target.closest('.post').id, text = e.target.querySelector('input').value.trim(); if (!text) return;
-  const p = shown.find((x) => x.id === id); (p.replies ??= []).push(['mo', 'Just now', text]); redraw(id, '.replies input'); hf.announce('Reply sent');
+  const p = shown.find((x) => x.id === id); (p.replies ??= []).push(['me', 'Just now', text]); redraw(id, '.replies input'); hf.announce('Reply sent');
 });
 /* Page Down and Page Up go from post to post, Control+End and Control+Home leave the stream. */
 feed.addEventListener('keydown', (e) => {

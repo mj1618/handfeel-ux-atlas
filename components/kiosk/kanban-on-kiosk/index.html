@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board on a shared wall screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbk { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .kbk [hidden] { display: none !important; }
+  .kbk button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .kbk-head { padding: 30px 28px 18px; } .kbk-head h1 { margin: 0; font-size: 44px; line-height: 50px; font-weight: 700; } .kbk-head p { margin: 2px 0 0; font-size: 22px; color: var(--text-muted); }
+  .kbk-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 16px 16px; }
+  .kbk-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-radius: 20px; background: var(--surface-2); }
+  .kbk-col h2 { margin: 0; padding: 16px 18px 12px; font-size: 28px; line-height: 34px; font-weight: 600; display: flex; justify-content: space-between; }
+  .kbk-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 10px 10px; list-style: none; scrollbar-width: none; } .kbk-list::-webkit-scrollbar { display: none; }
+  .kbk-list p { margin: 40px 8px; text-align: center; font-size: 20px; color: var(--text-muted); }
+  .kbk .kbk-card { display: block; width: 100%; min-height: 118px; padding: 12px 16px; margin-bottom: 10px; border-radius: 16px; text-align: left; background: var(--surface); }
+  .kbk-card b { display: block; font-size: 34px; line-height: 40px; font-variant-numeric: tabular-nums; } .kbk-card span { display: block; font-size: 20px; line-height: 27px; } .kbk-card .late { color: var(--bad); font-weight: 600; } .kbk-card .who { font-weight: 600; } .kbk-card .dim { color: var(--text-muted); }
+  .kbk-card.new { animation: kbk-new 1.2s var(--ease-out); } @keyframes kbk-new { from { background: color-mix(in srgb, var(--accent) 40%, var(--surface)); } }
+  .kbk .kbk-more { margin: 0 10px 10px; height: 62px; border-radius: 31px; font-size: 20px; font-weight: 600; background: var(--surface); }
+  .kbk-veil { position: absolute; z-index: 3; inset: 0; background: rgb(0 0 0 / .5); }
+  /* the questions sit in the lower part of the tall screen, where everybody can reach */
+  .kbk-sheet { position: absolute; z-index: 4; inset: auto 0 0; padding: 34px 32px 36px; border-radius: 32px 32px 0 0; background: var(--surface); animation: kbk-up var(--dur-3) var(--ease-out); } @keyframes kbk-up { from { transform: translateY(60%); opacity: 0; } }
+  .kbk-sheet h2 { margin: 0; font-size: 42px; line-height: 50px; } .kbk-sheet > p { margin: 6px 0 0; font-size: 22px; color: var(--text-muted); }
+  .kbk-sheet ul { margin: 18px 0 24px; padding: 0; list-style: none; font-size: 24px; line-height: 30px; } .kbk-sheet li { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); } .kbk-sheet li b { min-width: 44px; text-align: right; }
+  .kbk-names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kbk .kbk-names button { height: 104px; border-radius: 20px; background: var(--surface-2); font-size: 28px; font-weight: 600; }
+  .kbk .kbk-big { display: block; width: 100%; min-height: 104px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 32px; font-weight: 700; }
+  .kbk-low { display: flex; gap: 12px; margin-top: 14px; } .kbk .kbk-low button { flex: 1; min-height: 76px; border-radius: 20px; font-size: 22px; font-weight: 600; box-shadow: inset 0 0 0 2px var(--border); }
+  .kbk-names button:active, .kbk-big:active, .kbk-card:active { filter: brightness(.93); }
+  .kbk-said { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; min-height: 100px; padding: 12px 12px 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 26px; font-weight: 600; }
+  .kbk .kbk-said button { height: 76px; padding: 0 34px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--bg); font-weight: 700; } .kbk-said button:focus-visible { outline-color: var(--bg); outline-offset: -8px; }
+  @media (prefers-reduced-motion: reduce) { .kbk * { animation: none !important; } }
+</style>
+
+<main class="kbk" id="kbk">
+  <header class="kbk-head"><h1>Orders to pack</h1><p>Tap an order</p></header>
+  <div class="kbk-cols" id="kbk-cols"></div>
+  <div class="kbk-said" id="kbk-said" hidden><span></span><button>Undo</button></div>
+  <div class="kbk-veil" id="kbk-veil" hidden></div>
+  <section class="kbk-sheet" id="kbk-sheet" role="dialog" aria-modal="true" hidden></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbk-' + id), app = document.getElementById('kbk');
+  const COLS = ['New', 'Packing', 'Ready'], NONE = ['No new orders', 'Nobody is packing', 'Nothing to collect'], TEAM = ['Ana', 'Ben', 'Leo', 'Mia', 'Priya', 'Tom'];
+  const O = (n, by, items, who, late) => ({ n, by, items, who, late, col: 0 });
+  let orders = [
+    [O(1042, '9:30', [[2, 'Oat soap'], [1, 'Hand towel, grey, extra long, with hanging loop'], [1, 'Gift card']], '', 'Late, due 9:30'), O(1045, '11:00', [[1, 'Desk lamp']]), O(1046, '11:30', [[6, 'Ceramic mug'], [1, 'Tea towel']]), O(1047, '12:00', [[1, 'Wall clock']]), O(1048, '12:00', [[3, 'Notebook, A5'], [2, 'Pen, black']]), O(1050, '13:00', [[1, 'Wool blanket']]), O(1051, '13:00', [[2, 'Plant pot']]), O(1052, '14:00', [[1, 'Coat hook']]), O(1053, '14:00', [[4, 'Candle']]), O(1054, '15:00', [[1, 'Bread bin']])],
+    [O(1039, '10:30', [[1, 'Kitchen scales'], [2, 'Storage jar']], 'Leo'), O(1041, '10:30', [[1, 'Door mat']], 'Priya')],
+    [O(1036, '12:00', [[2, 'Cushion']], 'Mia'), O(1037, '12:00', [[1, 'Picture frame']], 'Leo'), O(1038, '12:00', [[5, 'Napkin set']], 'Tom')],
+  ];
+  const count = (o) => { const n = o.items.reduce((a, b) => a + b[0], 0); return n === 1 ? '1 item' : `${n} items`; };
+  let undo = null, timer, idle, from = null;
+  function draw(fresh) {
+    const tops = [...app.querySelectorAll('.kbk-list')].map((l) => l.scrollTop);
+    $('cols').innerHTML = COLS.map((c, i) => `<section class="kbk-col" aria-label="${c}, ${orders[i].length}"><h2>${c}<span>${orders[i].length}</span></h2><ul class="kbk-list">${orders[i].map((o) => `<li><button class="kbk-card ${o.n === fresh ? 'new' : ''}" data-n="${o.n}"><b>${o.n}</b>${i < 2 && o.late ? `<span class="late">${o.late}</span>` : ''}${i ? `<span class="who">${o.who}</span>` : `<span>${count(o)}</span>`}${i < 2 && o.late ? '' : `<span class="dim">${i === 2 ? `Courier ${o.late ? '12:00' : o.by}` : `Due ${o.by}`}</span>`}</button></li>`).join('') || `<p>${NONE[i]}</p>`}</ul><button class="kbk-more" data-c="${i}" hidden></button></section>`).join('');
+    app.querySelectorAll('.kbk-list').forEach((l, i) => { l.scrollTop = tops[i] || 0; l.addEventListener('scroll', () => more(l, i), { passive: true }); more(l, i); });
+  }
+  function more(l, i) { const b = l.nextElementSibling, below = [...l.querySelectorAll('.kbk-card')].filter((c) => c.getBoundingClientRect().bottom > l.getBoundingClientRect().bottom + 60).length, up = l.scrollTop > 4; const on = below || up; if (b.hidden === !!on) b.hidden = !on; b.textContent = below ? `${below} more` : 'Back to the top'; }
+  $('cols').addEventListener('click', (e) => {
+    const m = e.target.closest('.kbk-more'), c = e.target.closest('.kbk-card');
+    if (m) { const l = m.previousElementSibling; l.scrollBy({ top: m.textContent === 'Back to the top' ? -9999 : l.clientHeight * .8, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); }
+    if (c) open(+c.dataset.n);
+  });
+  const where = (n) => { for (let i = 0; i < 3; i++) { const j = orders[i].findIndex((o) => o.n === n); if (j >= 0) return [i, j]; } };
+  /* A shared screen has no "me". So it asks who, at the moment it matters, and one tap answers and moves the order. */
+  function open(n, ask) {
+    const [i, j] = where(n), o = orders[i][j]; from = n; hush(); const names = i === 0 || ask;
+    $('sheet').innerHTML = `<h2>${names ? `Who is packing ${n}?` : i === 1 ? `Is ${n} packed?` : `Has the courier taken ${n}?`}</h2><p>${i ? `${o.who} packed it`.replace('packed it', i === 1 ? 'is packing it' : 'packed it') + '. ' : ''}${i === 2 ? `Courier ${o.late ? '12:00' : o.by}` : `Due ${o.by}`}</p><ul>${o.items.map(([q, t]) => `<li><b>${q}</b>${t}</li>`).join('')}</ul>` +
+      (names ? `<div class="kbk-names">${TEAM.map((t) => `<button data-who="${t}">${t}</button>`).join('')}</div><div class="kbk-low"><button data-x>Not now</button></div>`
+        : `<button class="kbk-big" data-go>${i === 1 ? 'Yes, it is ready' : 'Yes, it is gone'}</button><div class="kbk-low">${i === 1 ? '<button data-swap>Someone else</button>' : ''}<button data-back>${i === 1 ? 'Back to New' : 'Not packed yet'}</button><button data-x>Not now</button></div>`);
+    $('sheet').setAttribute('aria-label', `Order ${n}`); $('sheet').hidden = $('veil').hidden = false; $('cols').inert = true; if (!hf.preview) { $('sheet').querySelector('button').focus({ preventScroll: true }); wait(); }
+  }
+  /* People walk away. After 25 seconds the question closes and nothing has changed. */
+  function wait() { clearTimeout(idle); idle = setTimeout(shut, 25000); }
+  function shut() { clearTimeout(idle); $('sheet').hidden = $('veil').hidden = true; $('cols').inert = false; if (!hf.preview) app.querySelector(`[data-n="${from}"]`)?.focus({ preventScroll: true }); }
+  function to(n, col, who, text) {
+    const [i, j] = where(n), o = orders[i][j], was = o.who; orders[i].splice(j, 1); if (who !== null) o.who = who; if (col < 3) orders[col].unshift(o); shut(); draw(n);
+    if (!hf.preview) (app.querySelector(`[data-n="${n}"]`) || app.querySelector('.kbk-card'))?.focus({ preventScroll: true });
+    if (col < 3 && !hf.preview) app.querySelectorAll('.kbk-list')[col].scrollTop = 0;
+    $('said').firstElementChild.textContent = text; $('said').hidden = false; if (!hf.preview) hf.announce(text);
+    undo = () => { if (col < 3) orders[col].splice(orders[col].indexOf(o), 1); o.who = was; orders[i].splice(j, 0, o); draw(n); if (!hf.preview) hf.announce(`Undone. ${n} is back in ${COLS[i]}`); };
+    clearTimeout(timer); timer = setTimeout(hush, 9000);
+  }
+  function hush() { clearTimeout(timer); $('said').hidden = true; undo = null; }
+  $('said').lastElementChild.onclick = () => { const u = undo; hush(); u && u(); app.querySelector('.kbk-card')?.focus({ preventScroll: true }); };
+  $('sheet').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const n = from, [i] = where(n);
+    if (b.dataset.who) to(n, 1, b.dataset.who, `${b.dataset.who} is packing ${n}`);
+    else if ('go' in b.dataset) i === 1 ? to(n, 2, null, `${n} is ready`) : to(n, 3, null, `${n} is gone with the courier`);
+    else if ('back' in b.dataset) i === 1 ? to(n, 0, '', `${n} is back in New`) : to(n, 1, null, `${n} is back in Packing`);
+    else if ('swap' in b.dataset) open(n, true); else shut();
+  });
+  $('sheet').addEventListener('pointerdown', wait); $('veil').addEventListener('click', shut);
+  addEventListener('keydown', (e) => {
+    const s = $('sheet'), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!s.hidden) { wait(); if (e.key === 'Escape') return shut(); const b = [...s.querySelectorAll('button')], i = b.indexOf(document.activeElement); if (e.key === 'Tab' || d) { e.preventDefault(); b[(i + (d || (e.shiftKey ? -1 : 1)) + b.length) % b.length].focus(); } return; }
+    if (!d) return; e.preventDefault(); const c = document.activeElement?.closest?.('.kbk-card'); if (!c) return app.querySelector('.kbk-card')?.focus();
+    let [i, j] = where(+c.dataset.n); if (/Up|Down/.test(e.key)) j = Math.max(0, Math.min(orders[i].length - 1, j + d)); else { do i += d; while (orders[i] && !orders[i].length); if (!orders[i]) return; j = Math.min(j, orders[i].length - 1); }
+    app.querySelector(`[data-n="${orders[i][j].n}"]`).focus();
+  });
+  draw(); addEventListener('resize', () => draw());
+
+  if (hf.preview && hf.reducedMotion) open(1042);
+  else if (hf.preview) {
+    const s = [[2000, () => open(1042)], [2600, () => to(1042, 1, 'Mia', 'Mia is packing 1042')], [2600, () => open(1039)], [2200, () => to(1039, 2, null, '1039 is ready')], [2600, () => { undo && undo(); hush(); const [i, j] = where(1042), o = orders[i].splice(j, 1)[0]; o.who = ''; orders[0].unshift(o); draw(); }]];
+    let i = 0, t; const play = () => { t = setTimeout(() => { s[i % s.length][1](); clearTimeout(timer); clearTimeout(idle); i++; play(); }, s[i % s.length][0]); }; hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

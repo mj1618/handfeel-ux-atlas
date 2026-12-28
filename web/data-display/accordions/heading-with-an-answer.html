@@ -15,8 +15,11 @@ body { background: var(--surface); }
   h2, h3, p { margin: 0; }
   .rows { border-top: 1px solid var(--line); }
   .row { border-bottom: 1px solid var(--line); }
-  .head { position: relative; display: grid; grid-template-columns: 168px minmax(0, 1fr) auto 16px; gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 10px 4px; border-radius: var(--r-md); }
-  .head:hover { background: var(--wash-1); }
+  .head { position: relative; margin-inline: -8px; scroll-margin-top: 16px; display: grid; grid-template-columns: 168px minmax(0, 1fr) auto 16px; gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 10px 8px; border-radius: var(--r-md); }
+  @media (hover: hover) { .row:not(.is-locked) .head:hover { background: var(--wash-1); } }
+  .is-locked .head button { cursor: default; } .is-locked .head > .ui-icon { visibility: hidden; } .value small { display: block; color: var(--text-muted); }
+  /* The browser's own Find looks inside closed rows */
+  .panel[hidden="until-found"] { display: block !important; content-visibility: hidden; }
   .head h3 { font: inherit; }
   .head button { padding: 0; border: 0; background: none; color: var(--text); font: var(--fw-medium) var(--fs-14)/var(--lh-14) var(--font-ui); text-align: left; cursor: pointer; }
   .head button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); }
@@ -26,14 +29,14 @@ body { background: var(--surface); }
   .head > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .is-open .head > .ui-icon { rotate: 180deg; }
   .mark { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); white-space: nowrap; } .mark:empty { display: none; }
   .head > .mark:empty + .ui-icon { grid-column: 4; }
-  .panel > form { display: grid; gap: var(--sp-5); padding: var(--sp-2) 4px var(--sp-6) calc(168px + var(--sp-4) + 4px); }
+  .panel > form { display: grid; gap: var(--sp-5); padding: var(--sp-2) 0 var(--sp-6) calc(168px + var(--sp-4)); }
   .acts { display: flex; gap: var(--sp-2); }
   @media (max-width: 640px) {
     .wrap { padding: var(--sp-6) var(--sp-4); }
     .panel .ui-choice { min-height: 44px; align-items: center; }
-    .head { grid-template-columns: minmax(0, 1fr) auto 16px; padding: 12px 4px; }
+    .head { grid-template-columns: minmax(0, 1fr) auto 16px; padding: 12px 8px; }
     .head h3 { grid-column: 1; } .value { grid-column: 1 / 3; grid-row: 2; color: var(--text-muted); } .mark { grid-column: 2; grid-row: 1; } .head > .ui-icon, .head > .mark:empty + .ui-icon { grid-column: 3; grid-row: 1 / 3; }
-    .panel > form { padding: var(--sp-2) 4px var(--sp-6); }
+    .panel > form { padding: var(--sp-2) 0 var(--sp-6); }
   }
 </style>
 </head>
@@ -70,7 +73,9 @@ const ROWS = {
     form: (d) => `<div class="ui-fields">${field('mail', 'Send it to', d.mail, { attrs: 'type="email"', need: 'Enter an email address' })}${field('po', 'Purchase order number', d.po, { optional: true })}</div>` },
   notes: { name: 'Delivery notes', say: (d) => d.note, none: 'None', need: [], form: (d) => field('note', 'Notes for the driver', d.note, { attrs: 'placeholder="Dock hours, lift, parking"' }) }
 };
-let data, drafts, openId, still = 0, fail = false;
+let data, drafts, openId, still = 0, fail = false, locked = '';
+const CLOSED = 'onbeforematch' in document.body ? 'until-found' : '';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 $('rows').innerHTML = Object.entries(ROWS).map(([id, r]) => `<div class="row" id="row-${id}"><div class="head"><h3><button type="button" id="b-${id}" data-row="${id}" aria-expanded="false" aria-controls="p-${id}" aria-describedby="v-${id} m-${id}">${r.name}</button></h3><span class="value" id="v-${id}"></span><span class="mark" id="m-${id}"></span><i data-ui-icon="chevron-down sm"></i></div><div class="panel" id="p-${id}" hidden></div></div>`).join('');
 
@@ -79,34 +84,55 @@ const read = (id) => { const f = $('p-' + id).querySelector('form'), out = { ...
 
 function head(id, mark) {
   const r = ROWS[id], text = r.say(data[id]), v = $('v-' + id), m = $('m-' + id);
-  v.textContent = text || r.none; v.classList.toggle('is-none', !text);
-  $('row-' + id).classList.toggle('is-open', openId === id);
+  v.innerHTML = esc(text || r.none) + (locked === id ? '<small>Only Dana Whitlock in accounts can change this</small>' : ''); v.classList.toggle('is-none', !text);
+  $('row-' + id).classList.toggle('is-open', openId === id); $('row-' + id).classList.toggle('is-locked', locked === id);
+  locked === id ? $('b-' + id).setAttribute('aria-disabled', 'true') : $('b-' + id).removeAttribute('aria-disabled');
   $('b-' + id).setAttribute('aria-expanded', openId === id);
   if (mark === 'saved') m.innerHTML = ui.icon('check', 'sm') + 'Saved';
   else if (openId !== id && drafts[id]) m.innerHTML = '<span class="ui-badge ui-badge--warn">Not saved</span>';
   else if (!text && r.must) m.innerHTML = '<span class="ui-badge ui-badge--warn">Needed</span>';
   else m.textContent = '';
 }
-function close(id, keep) {
+function fill(id) {
+  $('p-' + id).innerHTML = locked === id ? '' : `<form novalidate data-form="${id}" aria-labelledby="b-${id}">${ROWS[id].form(drafts[id] || data[id])}<div class="ui-alert ui-alert--bad" data-fail hidden role="alert"></div><div class="acts"><button class="ui-btn ui-btn--primary"><span>Save</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+}
+/* Opening and closing take the same time, so the eye can follow the row that was pressed */
+function slide(p, from, to, done) {
+  const run = p.running = p.animate([{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  run.onfinish = () => { if (p.running === run) { p.running = null; done(); } };
+}
+/* When an open row above closes, scroll along, so the pressed row stays under the pointer as far as the page allows */
+function hold(el) {
+  const top = el.getBoundingClientRect().top, end = performance.now() + 240;
+  const step = () => { const d = el.getBoundingClientRect().top - top; if (Math.abs(d) > .5) scrollBy(0, d); if (performance.now() < end) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function close(id, keep, move) {
   if (!id) return;
   if (keep) { const now = read(id); same(now, data[id]) ? delete drafts[id] : drafts[id] = now; } else delete drafts[id];
-  openId = null; $('p-' + id).hidden = true; $('p-' + id).innerHTML = ''; head(id);
+  openId = null; head(id);
+  const p = $('p-' + id), from = p.offsetHeight, done = () => { p.inert = false; p.setAttribute('hidden', CLOSED); fill(id); };
+  p.running?.cancel(); p.running = null;
+  if (!move || calm.matches) return done();
+  p.inert = true; slide(p, from, 0, done);
 }
-function open(id, focus) {
-  close(openId, true);
+function open(id, move) {
+  if (move && openId) { hold($('b-' + id).closest('.head')); still = Date.now() + 500; }
+  close(openId, true, move);
   openId = id;
   const p = $('p-' + id);
-  p.innerHTML = `<form novalidate data-form="${id}" aria-labelledby="b-${id}">${ROWS[id].form(drafts[id] || data[id])}<div class="ui-alert ui-alert--bad" data-fail hidden role="alert"></div><div class="acts"><button class="ui-btn ui-btn--primary"><span>Save</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
-  p.hidden = false; head(id);
-  if (focus && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.animate([{ height: 0, overflow: 'clip' }, { height: p.offsetHeight + 'px', overflow: 'clip' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  p.running?.cancel(); p.running = null; p.inert = false;
+  fill(id); p.removeAttribute('hidden'); head(id);
+  if (move && !calm.matches) slide(p, 0, p.offsetHeight, () => {});
 }
+Object.keys(ROWS).forEach((id) => $('p-' + id).addEventListener('beforematch', () => open(id)));
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-row]');
-  /* Rows move up when one closes: a second press on Save must not open the row that slid under it */
-  if (b) { if (e.detail && Date.now() < still) return; b.dataset.row === openId ? close(openId, true) : open(b.dataset.row, true); return; }
-  if (e.target.closest('[data-cancel]')) { const id = openId; close(id); still = Date.now() + 500; $('b-' + id).focus(); }
+  /* Rows move up when one closes: a second press must not open the row that slid under the pointer */
+  if (b) { if (b.dataset.row === locked || e.detail && Date.now() < still) return; b.dataset.row === openId ? close(openId, true, true) : open(b.dataset.row, true); return; }
+  if (e.target.closest('[data-cancel]')) { const id = openId; close(id, false, true); still = Date.now() + 500; $('b-' + id).focus(); }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId && e.target.closest('.panel')) { const id = openId; close(id, true); $('b-' + id).focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId && e.target.closest('.panel')) { const id = openId; close(id, true, true); $('b-' + id).focus(); } });
 document.addEventListener('submit', (e) => {
   const f = e.target.closest('[data-form]'); if (!f) return;
   e.preventDefault();
@@ -120,10 +146,10 @@ document.addEventListener('submit', (e) => {
     if (openId !== id || !save.isConnected) return;
     if (fail) { fail = false; save.removeAttribute('aria-busy'); failed(f); return; }
     const before = data[id];
-    data[id] = now; close(id); still = Date.now() + 500;
+    data[id] = now; close(id, false, true); still = Date.now() + 500;
     if (same(before, now)) { $('b-' + id).focus(); return; }
-    head(id, 'saved'); $('b-' + id).focus({ preventScroll: true });
-    ui.toast(`${ROWS[id].name} saved`, { action: 'Undo', onAction() { data[id] = before; head(id); $("b-" + id).focus(); } });
+    head(id, 'saved'); $('b-' + id).focus();
+    ui.toast(`${ROWS[id].name} saved`, { action: 'Undo', onAction() { data[id] = before; head(id); if (openId !== id) fill(id); $('b-' + id).focus(); } });
   }, 350);
 });
 function failed(f) { const a = f.querySelector('[data-fail]'); a.hidden = false; a.innerHTML = `${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Not saved</p><p>The connection dropped. Your changes are still here, so you can save again.</p></div>`; }
@@ -132,10 +158,11 @@ document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-inva
 
 document.addEventListener('ui:state', ({ detail: { state } }) => {
   if (openId) close(openId);
-  data = structuredClone(START); drafts = {}; fail = false;
+  data = structuredClone(START); drafts = {}; fail = false; locked = state === 'no-permission' ? 'invoice' : '';
   if (state === 'not-set') data.contact = { person: '', phone: '' };
   if (state === 'changed') data.time = { day: 'Fri 8 Jan', hours: '12 to 5 pm' };
   if (state === 'not-saved') drafts.time = { day: 'Tue 5 Jan', hours: '12 to 5 pm' };
+  Object.keys(ROWS).forEach((id) => { $('p-' + id).setAttribute('hidden', CLOSED); fill(id); });
   Object.keys(ROWS).forEach((id) => head(id, state === 'changed' && id === 'time' ? 'saved' : ''));
   if (state === 'default' || state === 'failed') open('time');
   if (state === 'failed') { $('p-time').querySelector('[value="Fri 8 Jan"]').checked = true; failed($('p-time').querySelector('form')); }

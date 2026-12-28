@@ -82,7 +82,7 @@ The five stages turn into a short upright list with the dates at the right edge,
 
 ## The same job elsewhere
 
-- phone: On the last day a live card on the lock screen with the stage and the time window.
+- phone: On the last day a live card on the lock screen with the stage and the time window. See [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - watch: The arrival time only, and a tap on the wrist when it is there.
 - tv: A line in a corner for ten seconds: "Your parcel is at the door".
 - voice: "Your mugs come tomorrow between 9 and 1." The newest news, nothing older.
@@ -91,4 +91,6 @@ The five stages turn into a short upright list with the dates at the right edge,
 
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
+- [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.

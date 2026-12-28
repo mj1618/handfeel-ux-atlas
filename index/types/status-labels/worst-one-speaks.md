@@ -4,12 +4,12 @@
 One badge for a whole group: the worst status inside it, and how many have it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things made of parts: orders with many items, checks before a release, shipments
 - Avoid when: There are only two parts, or people care about each one
 - Gains: Hundreds of states fit in a few lines; A single problem cannot hide; Fine means every part is fine
-- Costs: One small old problem keeps the whole group red; Needs an agreed order from worst to best
+- Costs: One small old problem keeps the whole group red; Needs an agreed order from worst to best; The reason for a problem is one press away, inside the group
 - Seen in: IBM Carbon: a combined status takes the colour of the one that needs most attention, GitHub: the combined commit status is a failure if any check failed, pending if any is pending, and a success only if all passed
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html (add `?state=many-problems`, `?state=not-known`, `?state=all-fine`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg)
@@ -20,14 +20,15 @@ Rebuild it with the product's own components. Not tested yet.
 2. One badge for the group: 1 of 5 late. Filled if somebody must act, a quiet dot otherwise
 3. Next to it in small text the other problems: and 1 on hold
 4. Opened: each problem on its own line, worst first, with a note and a button
-5. Last line: all the parts that are fine, as a number: 3 more items, Shipped
+5. Last line: all the parts that are fine, as a number: 3 more items, Shipped. If they are still being packed, one button settles them together: Mark 3 shipped
 
 ## Flow
 
 1. Read down the badges
 2. Press a group to open it in place. Several can be open
 3. Press Mark shipped on an item. Its badge turns quiet and the group is worked out again: 1 of 5 late becomes 1 of 5 on hold
-4. Undo in the message puts both back
+4. Press Mark 3 shipped to settle the rest in one go: All 4 shipped
+5. Undo in the message puts the items and the group back
 
 ## Behaviour
 
@@ -80,3 +81,13 @@ The badge goes under the name. In an open group each problem has its name first,
 
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
 - [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md): Two statuses in one badge: payment on the left, delivery on the right.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+
+## Tested by agents, not by people
+
+- Feel: Twenty-two items in four words. You open only the red ones.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: A problem in one item shows on the whole order; The group is worked out again as each item is settled
+- Hard: The reason takes a press, and since when is not always there; Two red groups do not say which is worse
+- Still open: An item that is out of stock can also be marked shipped
+- Verdict: ship

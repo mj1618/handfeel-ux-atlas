@@ -4,12 +4,12 @@
 Two statuses in one badge: payment on the left, delivery on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders and bookings where money and goods move separately
 - Avoid when: One status always follows the other: use one badge or steps
 - Gains: No made-up words for every combination; Each half turns red only for its own problem; Pairs that contradict each other can be found and named
-- Costs: Takes the width of two badges; People have to learn which half is which: name them in the heading
+- Costs: Takes the width of two badges; People have to learn which half is which: name them in the heading; A step is two presses, so an order that is not yet packed takes four to mark as shipped
 - Seen in: Shopify keeps separate order, payment, fulfilment and return statuses
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/several-parts-of-one-state.html (add `?state=conflict`, `?state=long-text`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg)
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read down one half, or both
-2. Press the badge. Left explains payment, right explains delivery
+2. Press the badge, or the warning below it. Left explains payment, right explains delivery
 3. Press the step on one side, such as Take $64.00 again. Only that half changes, and a message offers Undo
 
 ## Behaviour
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One half never changes the tone of the other
 - The widest word sets the width of its half for the whole column, so the dividing line runs straight down
 - A half can be partly done: 12 of 14 shipped, Deposit paid
-- Contradictions are a short fixed list of pairs, each with its own sentence and its own advice in the panel
+- Contradictions are a short fixed list of pairs, such as refunded but still being packed, or shipped but not paid for. Each has its own sentence, and advice in the panel
 - Two halves is the limit. A third fact gets its own column
 - In a table with filters, give payment and delivery a filter each
 
@@ -47,12 +47,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: one stop per badge
-- Enter or Space: opens the panel, focus on the first step in it
+- Enter or Space: opens the panel with focus on the panel itself, so a second Enter never charges a card. Tab goes to the first step
 - Escape: closes, focus returns to the badge
 
 ## On a phone
 
-The badge goes under the name across the full width, two equal halves of 44 px. Long words wrap inside their half. In the panel, payment comes above delivery.
+The badge goes under the name across the full width, two equal halves of 44 px. Long words wrap inside their half. The headings stand once above the first row. The panel is as wide as the badge, with payment above delivery.
 
 ## Accessibility
 
@@ -76,3 +76,13 @@ The badge goes under the name across the full width, two equal halves of 44 px. 
 ## Also consider
 
 - [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
+- [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+
+## Tested by agents, not by people
+
+- Feel: Money and goods are read apart, and a pair that does not add up says so.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: The contradiction is found without searching; Each side has its own next step
+- Hard: Four presses from not shipped to shipped; On a phone the two headings scroll away with the first row
+- Still open: On a phone, further down the list, only the words tell payment from delivery
+- Verdict: ship

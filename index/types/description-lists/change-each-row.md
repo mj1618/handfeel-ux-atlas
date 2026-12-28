@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. An empty value has no Change. The link "Add purchase order" stands in the place of the value.
 3. A value that cannot be changed here has no link.
 4. Dialog, 480 px: title ("Change plan"), the choices or the field, "Starts" with Today or On a date, a grey box with the effect, then Cancel and a button that names the action.
-5. Under a value with a planned change: "Business from 1 Feb 2027" and "Cancel change".
+5. After a change: "Changed just now" and Undo between the value and the link, so no row moves. Under a value with a planned change: "Business from 1 Feb 2027" and "Cancel change".
 
 ## Flow
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Up to about 7 choices are listed; other values are a field with a hint.
 - The effect is calculated from the answer and changes with it: price, people who get an email, date.
 - While the answer is the present value there is no effect and no start date. The button then just closes the dialog.
-- A choice that is not allowed says so at once: "Starter has up to 10 seats and 22 are in use."
+- A choice that is not allowed says so at once: "Starter has up to 10 seats and 22 are in use." A typed value is checked on Save: "Team has up to 50 seats. Change the plan first."
 - A press outside does not close the dialog.
 - "Changed just now" stands only on the last changed row.
 - Undo works without another dialog.
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Label above value, Change at the right edge, 44 px high. The dialog is a bottom sheet with both buttons at the bottom.
+Label above value, Change at the right edge, 44 px high. "Changed just now" and Undo stand under the value and push the rows below down. The dialog is a bottom sheet with both buttons at the bottom.
 
 ## Accessibility
 

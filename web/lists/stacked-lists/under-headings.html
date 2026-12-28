@@ -15,9 +15,11 @@
   .record .ui-pagehead { display: grid; gap: 4px; }
   .record h1:focus { outline: 0; }
   .record .ui-card__body { padding-block: 4px; }
+  .record > :not(.back) { width: 100%; max-width: 696px; }
+  .record .do { display: flex; }
   @media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } }
   html { scroll-padding-top: 40px; }
-  #list-page { max-width: 936px; }
+  #list-page, .record { max-width: 936px; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-6); align-items: start; }
   .split.by-name { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-2); }
   #groups { grid-row: 1; grid-column: 1; overflow: clip; } /* clip, not hidden: hidden would stop the headings from sticking */
@@ -36,7 +38,7 @@
   .is-done .name, .is-done .when { color: var(--text-muted); font-weight: var(--fw-regular); }
   .is-done .when { display: inline-flex; align-items: center; gap: 4px; }
 
-  .days { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+  .days { position: relative; display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
   .days button { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; color: var(--text-muted); }
   .days button .ui-num { font-size: var(--fs-13); }
   .days button[aria-current] { color: var(--text); }
@@ -47,12 +49,13 @@
   .strip span.now { color: var(--accent); font-weight: 700; }
   .strip output { position: absolute; right: calc(100% + 8px); top: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); font-size: var(--fs-24); font-weight: var(--fw-strong); translate: 0 -50%; pointer-events: none; z-index: 4; }
 
-  .today { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
   @media (max-width: 760px) {
     .split, .split.by-name { grid-template-columns: minmax(0, 1fr); gap: 0; }
     /* The days become one row above the list that scrolls sideways */
-    .split:not(.by-name) { gap: var(--sp-3); }
-    .split:not(.by-name) #index { position: static; grid-column: 1; min-width: 0; margin-inline: calc(var(--sp-4) * -1); }
+    .split:not(.by-name) { --days: 52px; }
+    html:has(.split:not(.by-name)) { scroll-padding-top: 92px; }
+    .split:not(.by-name) #index { top: 0; grid-column: 1; min-width: 0; padding-block: 4px; margin-inline: calc(var(--sp-4) * -1); background: var(--bg); }
+    .split:not(.by-name) .group h2 { top: var(--days); }
     .split:not(.by-name) #groups { grid-row: 2; }
     .days { display: flex; gap: 0; overflow-x: auto; padding-inline: var(--sp-2); scrollbar-width: none; }
     .days li { flex: none; }
@@ -63,8 +66,7 @@
     .by-name #index { margin-right: calc(var(--sp-4) * -1); width: calc(44px + var(--sp-4)); top: var(--sp-2); }
     #sort { width: 100%; } #sort button { flex: 1; min-height: 44px; }
   }
-  @media (min-width: 761px) { .today { display: none; } }
-  @media (min-width: 641px) and (max-width: 760px) { #groups { margin-inline: calc(var(--sp-8) * -1); } .by-name #groups { margin-right: 0; } }
+  @media (min-width: 641px) and (max-width: 760px) { #groups, .split:not(.by-name) #index { margin-inline: calc(var(--sp-8) * -1); } .by-name #groups { margin-right: 0; } }
 </style>
 </head>
 <body>
@@ -80,7 +82,6 @@
     <div id="index"></div>
     <div class="ui-card" id="groups"></div>
   </div>
-  <button class="ui-btn today" id="today" hidden><i data-ui-icon="arrow-up"></i>Today</button>
 </main>
 <main class="ui-page ui-page--narrow record" id="record" hidden></main>
 <script>
@@ -171,7 +172,7 @@ let by = ui.state === 'by-letter' ? 'name' : 'day', groups = [];
 
 /* The end of a row holds what the heading does not already say. */
 function row(h) {
-  const end = by === 'name' ? DAYS[h.day].short : h.done ? `${ui.icon('check', 'sm')}Packed` : ui.money(h.total);
+  const end = h.done ? `${ui.icon('check', 'sm')}Packed` : by === 'name' ? DAYS[h.day].short : ui.money(h.total);
   return `<li><a class="ui-list__row${h.done ? ' is-done' : ''}" href="#order-${h.id}">
     <span class="ui-two ui-two--wrap"><span class="name">${ui.escape(h.name)}</span><small>${ui.escape(support(h))}</small></span>
     <span class="when">${end}</span></a></li>`;
@@ -190,34 +191,37 @@ function paint() {
     $('index').innerHTML = `<div class="strip" id="strip" role="slider" tabindex="0" aria-label="Jump to a letter" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="${groups.length}">${ABC.map((l) => `<span aria-hidden="true" data-l="${l}"${groups.some((g) => g.title === l) ? '' : ' class="none"'}>${l}</span>`).join('')}<output id="bubble" hidden></output></div>`;
     strip($('strip'));
   }
-  mark();
+  now = -1; mark();
 }
 
 /* Which group is at the top of the screen */
 let now = -1;
+const days = matchMedia('(max-width: 760px)');
+/* On a phone the row of days is pinned above the headings */
+const pinned = () => (by === 'day' && days.matches ? $('index').offsetHeight : 0);
 function mark() {
   if ($('list-page').hidden || !groups.length) return;
   const tops = [...document.querySelectorAll('.group')].map((s) => s.getBoundingClientRect().top);
-  let i = tops.findLastIndex((t) => t <= 8);
+  let i = tops.findLastIndex((t) => t <= 8 + pinned());
   if (i < 0) i = 0;
   if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1 && asked >= i) i = asked;
-  now = i;
+  const moved = now !== i; now = i;
   if (by === 'day') {
     $('index').querySelectorAll('button').forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-    $('today').hidden = i < 1;
+    const row = $('index').querySelector('.days'), on = row.children[i];
+    if (moved && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
   } else {
     const g = groups[i], s = $('strip');
     s.querySelectorAll('span').forEach((x) => x.classList.toggle('now', x.dataset.l === g.title));
     s.setAttribute('aria-valuenow', i + 1);
     s.setAttribute('aria-valuetext', `${g.title}, ${g.rows.length} ${g.rows.length === 1 ? 'order' : 'orders'}`);
-    $('today').hidden = true;
   }
 }
 let asked = -1;
 /* Jumps are instant. Gliding past forty rows makes people wait to read the one they asked for. */
 function jump(i) {
   asked = i;
-  const top = document.querySelectorAll('.group')[i].getBoundingClientRect().top + scrollY;
+  const top = document.querySelectorAll('.group')[i].getBoundingClientRect().top + scrollY - pinned();
   scrollTo({ top, behavior: 'instant' }); mark();
   const h = $(groups[i].id); document.querySelector('.is-asked')?.classList.remove('is-asked'); void h.offsetWidth; h.classList.add('is-asked');
 }
@@ -230,7 +234,6 @@ $('index').addEventListener('click', (e) => {
   jump(groups.findIndex((g) => g.id === b.dataset.to));
   $(b.dataset.to).focus({ preventScroll: true, focusVisible: e.detail === 0 });
 });
-$('today').onclick = (e) => { scrollTo({ top: 0, behavior: 'instant' }); $('index').querySelector('.days').scrollLeft = 0; $('index').querySelector('.days').scrollLeft = 0; $('day-0').focus({ preventScroll: true, focusVisible: e.detail === 0 }); };
 $('sort').addEventListener('ui:change', (e) => { by = e.detail.value; asked = -1; scrollTo(0, 0); paint(); });
 
 /* The strip is one control: press a letter, or slide along it. A letter nobody has goes on to the next one. */
@@ -255,6 +258,10 @@ function strip(s) {
   };
 }
 
+function pack(o, then) {
+  const set = (done) => { o.done = done; paint(); then(); };
+  const was = o.done; set(!was); ui.toast(`${o.name} is marked as ${o.done ? 'packed' : 'not packed'}`, { action: 'Undo', onAction: () => set(was) });
+}
 const find = (hash) => orderPage(ORDERS.find((o) => `#order-${o.id}` === hash));
 /* A row is a real link (#order-1048), so Back, a new tab and a shared address all work.
    Coming back puts the list where it was, with the focus on the row that was opened. */
@@ -268,16 +275,22 @@ function route() {
     lastHash = location.hash;
     record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}Orders</a>
       <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(page.title)}</h1></div><p class="ui-pagehead__lead">${ui.escape(page.lead)}</p></header>
+      ${page.order ? `<div class="do"><button class="ui-btn${page.order.done ? '' : ' ui-btn--primary'}" id="pack">${page.order.done ? 'Mark as not packed' : 'Mark as packed'}</button></div>` : ''}
       <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">${page.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${ui.escape(b)}</dd></div>`).join('')}</dl></div></div>`;
     listPage.hidden = true; record.hidden = false; scrollTo(0, 0);
     record.querySelector('h1').focus({ preventScroll: true });
   } else if (!record.hidden) {
-    record.hidden = true; listPage.hidden = false; scrollTo(0, place);
+    record.hidden = true; listPage.hidden = false; scrollTo(0, place); mark();
     listPage.querySelector(`a[href="${lastHash}"]`)?.focus({ preventScroll: true });
   }
 }
-const orderPage = (o) => o && { title: o.name, lead: `Order #${o.id}, ${o.done ? 'packed today' : `delivery ${o.day < 2 ? when(o.day) : `${DAYS[o.day].word} ${DAYS[o.day].date}`}`}.`, facts: [['Total', ui.money(o.total)], ['Items', String(o.items)], ['Delivery', `${DAYS[o.day].word}, ${DAYS[o.day].date}`], ['Delivery note', o.note || 'None'], ['Status', o.done ? 'Packed' : 'To pack']] };
+const orderPage = (o) => o && { order: o, title: o.name, lead: `Order #${o.id}, ${o.done ? 'packed today' : `delivery ${o.day < 2 ? when(o.day) : `${DAYS[o.day].word} ${DAYS[o.day].date}`}`}.`, facts: [['Total', ui.money(o.total)], ['Items', String(o.items)], ['Delivery', `${DAYS[o.day].word}, ${DAYS[o.day].date}`], ['Delivery note', o.note || 'None'], ['Status', o.done ? 'Packed' : 'To pack']] };
 addEventListener('hashchange', route);
+record.addEventListener('click', (e) => { if (!e.target.closest('#pack')) return;
+  const { order } = find(location.hash);
+  /* Undo may be pressed here, or later from the list */
+  pack(order, () => { route(); (record.hidden ? listPage.querySelector(`a[href="#order-${order.id}"]`) : $('pack'))?.focus({ preventScroll: true, focusVisible: false }); });
+});
 
 document.querySelectorAll('#sort button').forEach((b) => b.setAttribute('aria-pressed', b.value === by));
 paint(); route();

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay notice with choices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap :is(h1, h2, h3, p) { margin: 0; text-wrap: pretty; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } }
+  /* the tracker: across when there is room, down when its box is under 520px or when asked */
+  .trk-box { container-type: inline-size; }
+  .trk { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) fit-content(180px); }
+  .trk > li { position: relative; padding: 34px var(--sp-3) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .trk > li:last-child { padding-right: 0; }
+  .trk b { display: block; font-size: var(--fs-14); font-weight: var(--fw-regular); } .trk span { display: block; }
+  .trk .trk__m { position: absolute; left: 0; top: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); } .trk__m .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
+  .trk > li::before { content: ""; position: absolute; left: 30px; right: 6px; top: 11px; height: 2px; border-radius: 1px; background: var(--line); } .trk > li:last-child::before { display: none; }
+  .trk > .is-done::before { background: var(--primary); } .trk > .is-done .trk__m { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .trk > .is-done b { color: var(--text); }
+  .trk > .is-now .trk__m { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, var(--surface)); } .trk > .is-now .trk__m::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+  .trk > .is-now { color: var(--text); } .trk > .is-now b { font-weight: var(--fw-strong); } .trk > .is-now::before { left: 34px; background: linear-gradient(to right, var(--primary) 45%, var(--line) 45%); }
+  .trk > :is(.is-late, .is-stop) { color: var(--text); } .trk > :is(.is-late, .is-stop) b { font-weight: var(--fw-strong); }
+  .trk > .is-late .trk__m { border-color: var(--warn); color: var(--warn); } .trk > .is-stop .trk__m { border-color: var(--bad); background: var(--bad); color: var(--surface); } .trk > .is-late b { color: var(--warn); } .trk > .is-stop b { color: var(--bad); }
+  .trk > .is-skip .trk__m { border-style: dashed; } .trk > .is-skip::before { background: none; border-top: 2px dashed var(--line-press); height: 0; }
+  .trk--down { grid-template-columns: minmax(0, 1fr); } .trk--down > li { padding: 2px 0 var(--sp-5) 40px; } .trk--down > li:last-child { padding-bottom: 0; }
+  .trk--down > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk--down > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk--down > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  @container (max-width: 520px) {
+  .trk { grid-template-columns: minmax(0, 1fr); } .trk > li { padding: 2px 0 var(--sp-5) 40px; } .trk > li:last-child { padding-bottom: 0; }
+  .trk > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  }
+  .wrap { max-width: 824px; gap: var(--sp-6); }
+  .late { display: grid; gap: var(--sp-4); padding: var(--sp-6); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--warn) 34%, var(--surface)) inset; } .late.is-calm { background: var(--surface-2); box-shadow: none; }
+  .tag { display: flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); color: var(--warn); } .is-calm .tag { color: var(--text); }
+  h1 { text-wrap: balance !important; }
+  .late h1 { font-size: 28px; line-height: 36px; } .was { margin-top: 4px !important; font-size: var(--fs-16); line-height: 24px; } .was s { color: var(--text-muted); }
+  .why { max-width: 620px; }
+  .ask { display: grid; gap: var(--sp-4); } .ask .ui-choice__text > span:first-child { font-weight: var(--fw-medium); }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); margin: 0 var(--sp-4) var(--sp-4) 40px; padding: 0; border: 0; } .days legend { padding: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .days + .ui-choice { border-top: 1px solid var(--line); }
+  .days label { position: relative; display: grid; gap: 0; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; line-height: 20px; } .days input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; } .days label:has(:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .days label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .days small { font-size: var(--fs-13); color: var(--text-muted); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .go .fine { flex: 1 1 300px; }
+  .prog { padding-top: var(--sp-5); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .late { padding: var(--sp-4); } .late h1 { font-size: 24px; line-height: 30px; } .go .ui-btn { width: 100%; } .days { grid-template-columns: 1fr 1fr; margin: 0 var(--sp-3) var(--sp-4); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <section class="late" id="late" aria-labelledby="title"><p class="tag" id="tag"></p><div><h1 id="title" tabindex="-1"></h1><p class="was" id="was"></p></div><p class="why" id="why"></p><div id="undo" hidden><button class="ui-btn">Change my answer</button></div></section>
+  <form class="ask" id="ask"><h2 id="q"></h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q" id="opts"></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span></span></button><p class="fine" id="else"></p></div></form>
+  <section class="prog" aria-label="Progress"><div id="way"></div><p class="fine">Order #1048: 24 café chairs, 6 tables and 24 seat cushions. Questions? Call (03) 5550 0142, 8 am to 6 pm.</p></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  /* one stage: [name, state, when, more]. States: done, now, next, late, stop, skip */
+  const MARK = { done: ui.icon('check'), late: ui.icon('clock'), stop: ui.icon('x'), skip: '', now: '', next: '' };
+  const SAY = { done: 'Done', now: 'Now', next: 'Not yet', late: 'Late', stop: 'Stopped here', skip: 'Not needed' };
+  const trk = (stages, label, down) => `<div class="trk-box"><ol class="trk${down ? ' trk--down' : ''}" style="--n:${stages.length - 1}" aria-label="${h(label)}">${stages.map(([name, s, when, more]) =>
+    `<li class="is-${s}"${s === 'now' ? ' aria-current="step"' : ''}><i class="trk__m" aria-hidden="true">${MARK[s]}</i><b><span class="ui-sr">${SAY[s]}: </span>${h(name)}</b><span>${h(when)}</span>${more ? `<span>${h(more)}</span>` : ''}</li>`).join('')}</ol></div>`;
+  const DAYS = [['Mon 4 January', '9 am to 1 pm'], ['Tue 5 January', '9 am to 1 pm'], ['Wed 6 January', '9 am to 1 pm'], ['Wed 6 January', '1 pm to 5 pm'], ['Thu 7 January', '9 am to 1 pm']];
+  const O = ['Ordered', 'done', 'Wed 23 Dec'], P = ['Packed', 'done', 'Thu 24 Dec'];
+  /* option: [id, title, detail, button, headline after, sentence after] */
+  const day = ['day', 'Choose another day', 'From Monday 4 January', 'Deliver on another day', '', 'The same address, 18 Gertrude Street, Fitzroy. We text you when the truck is an hour away.'];
+  const depot = ['collect', 'Collect it from the Melbourne depot', 'From 8 am tomorrow, 40 Footscray Road. Bring a van: 9 boxes', 'Collect it from tomorrow', 'Ready to collect from 8 am tomorrow', 'Melbourne depot, 40 Footscray Road, open until 6 pm. We keep it until Monday 4 January. Bring your order number, #1048.'];
+  const cancel = ['cancel', 'Cancel the order', 'You get all of $7,164.00 back within 5 days', 'Cancel and refund $7,164.00', 'Cancelled. $7,164.00 is on its way back', 'It goes to your card ending 2209 within 5 days. You can take this back until 5 pm today.'];
+  const S = {
+    default: { tag: 'Delayed by 1 day', title: 'Now arriving Thursday 31 December', was: 'Between 9 am and 1 pm. Was <s>Wednesday 30 December</s>', why: 'The truck broke down near Werribee this morning. Nothing is damaged. Your order goes on tomorrow’s truck instead. We are sorry.', q: 'Does Thursday suit you?',
+      opts: [['wait', 'Yes, deliver it on Thursday', '31 December, 9 am to 1 pm', 'Keep Thursday', 'Arriving Thursday 31 December', 'Between 9 am and 1 pm. We text you when the truck is an hour away.'], day, depot, cancel], none: 'If you do nothing, it comes on Thursday. You can change this until 5 pm on Wednesday.',
+      way: [O, P, ['On the way', 'late', 'Held up near Werribee'], ['Delivered', 'next', 'Now Thu 31 Dec']] },
+    'no-date': { tag: 'Delayed, no new day yet', title: 'It will not arrive on Wednesday', was: 'We tell you the new day by 5 pm today.', why: 'The truck broke down near Werribee this morning, and the courier has not said when the next one leaves. Nothing is damaged.', q: 'What would you like to do?',
+      opts: [['wait', 'Wait for the new day', 'We text you by 5 pm today', 'Wait for the new day', 'We text you the new day by 5 pm today', 'You can still collect or cancel after that.'], cancel], none: 'If you do nothing, we write to you by 5 pm today, with or without a new day.',
+      way: [O, P, ['On the way', 'late', 'Held up near Werribee'], ['Delivered', 'next', 'No date yet']] },
+    failed: { tag: 'We came, but nobody was there', title: 'Your order is back at the depot', was: 'We rang the bell today at 10:42 am and waited 10 minutes.', why: 'The boxes are too large to leave outside. The next free truck is on Thursday.', q: 'How would you like to get it?',
+      opts: [['again', 'Deliver it again on Thursday', '31 December, 9 am to 1 pm', 'Deliver on Thursday', 'Arriving Thursday 31 December', 'Between 9 am and 1 pm. We call you when the truck is an hour away.'], day, depot], none: 'If we hear nothing by Monday 4 January, it goes back to the shop and you get a refund.',
+      way: [O, P, ['Tried to deliver', 'late', 'Today, 10:42 am'], ['Delivered', 'next', 'Your choice']] } };
+  let s, pick, dayAt = 0;
+  const btn = () => { const o = s.opts.find((x) => x[0] === pick); $('#go span').textContent = pick === 'day' ? `Deliver on ${DAYS[dayAt][0]}` : o[3]; $('#go').className = `ui-btn ui-btn--lg ${pick === 'cancel' ? 'ui-btn--danger' : 'ui-btn--primary'}`; const d = $('.days'); if (d) d.hidden = pick !== 'day'; };
+  const draw = (name) => { s = S[name] || S.default; pick = s.opts[0][0]; dayAt = 0;
+    $('#late').classList.remove('is-calm'); $('#tag').innerHTML = `${ui.icon('alert')}<span>${s.tag}</span>`; $('#title').textContent = s.title; $('#was').innerHTML = s.was; $('#why').textContent = s.why; $('#undo').hidden = true; $('#ask').hidden = false; $('#q').textContent = s.q; $('#else').textContent = s.none;
+    $('#opts').innerHTML = s.opts.map(([id, t, d], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${id}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>${id === 'day' ? `<fieldset class="days" hidden><legend>Free days</legend>${DAYS.map(([n, t], j) => `<label><input type="radio" name="day" value="${j}"${j ? '' : ' checked'}><span>${n}</span><small>${t}</small></label>`).join('')}</fieldset>` : ''}`).join('');
+    $('#way').innerHTML = trk(s.way, 'Progress of order 1048'); btn(); };
+  const answer = () => { const o = s.opts.find((x) => x[0] === pick), d = DAYS[dayAt]; $('#late').classList.add('is-calm'); $('#tag').innerHTML = `${ui.icon('check')}<span>You chose: ${pick === 'day' ? 'another day' : o[1].replace(/^Yes, d/, 'D').replace(/^./, (c) => c.toLowerCase())}</span>`;
+    $('#title').textContent = pick === 'day' ? `Arriving ${d[0].replace('Mon', 'Monday').replace('Tue', 'Tuesday').replace('Wed', 'Wednesday').replace('Thu', 'Thursday')}` : o[4]; $('#was').textContent = pick === 'day' ? `Between ${d[1].replace(' to ', ' and ')}.` : ''; $('#why').textContent = o[5]; $('#ask').hidden = true; $('#undo').hidden = false;
+    const w = s.way.slice(0, 2); $('#way').innerHTML = trk(pick === 'cancel' ? [...w, ['Cancelled', 'stop', 'Today, 2:52 pm']] : pick === 'collect' ? [...w, ['Delivery', 'skip', 'Not needed'], ['Ready to collect', 'next', 'Tomorrow, 8 am']] : [...w, ['On the way', 'now', 'Held up today'], ['Delivered', 'next', pick === 'day' ? d[0].replace('uary', '') : pick === 'wait' && s === S['no-date'] ? 'New day by 5 pm' : 'Thu 31 Dec']], 'Progress of order 1048');
+    $('#title').focus({ preventScroll: true }); };
+  $('#opts').addEventListener('change', (e) => { if (e.target.name === 'way') pick = e.target.value; else dayAt = +e.target.value; btn(); });
+  $('#ask').onsubmit = (e) => { e.preventDefault(); const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); answer(); }, 500); };
+  $('#undo button').onclick = () => { const p = pick, d = dayAt; draw(ui.state === 'answered' ? 'default' : ui.state); pick = p; dayAt = d; $(`#opts [value="${p}"]`).checked = true; const x = $(`.days [value="${d}"]`); if (x) x.checked = true; btn(); $(`#opts [value="${p}"]`).focus({ preventScroll: true }); };
+  const start = () => { draw(ui.state); if (ui.state === 'answered') { pick = 'collect'; answer(); $('#title').blur(); } };
+  start(); document.addEventListener('ui:state', start);
+}
+</script>
+</body>
+</html>

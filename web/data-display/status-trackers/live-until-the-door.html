@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live delivery map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap :is(h1, h2, h3, p) { margin: 0; text-wrap: pretty; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } }
+  .live { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: 100vh; min-height: 600px; } .live :is(h1, h2, p) { margin: 0; text-wrap: pretty; }
+  .side { display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-8); overflow: auto; border-right: 1px solid var(--line); }
+  .big { font-size: 44px; line-height: 48px; letter-spacing: -.028em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-24); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .eta { display: grid; gap: 4px; } .eta .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .stops { display: grid; gap: var(--sp-2); } .dots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .dots i { height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line) inset; } .dots i.on { background: var(--primary); box-shadow: none; }
+  .man { display: flex; align-items: center; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .man .ui-two { flex: 1; }
+  .drop { display: grid; gap: var(--sp-2); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .drop .ui-btn { justify-self: start; }
+  .map { position: relative; background: var(--surface-2); overflow: hidden; min-height: 0; } .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .st { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-linejoin: round; } .way { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .way--gone { stroke: var(--line-field); }
+  .map text { font: 500 12px var(--font-ui); fill: var(--text-muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .map text.on { fill: var(--text); } .map text.me { font-weight: 600; font-size: 13px; fill: var(--text); }
+  .van circle { fill: var(--primary); stroke: var(--surface); stroke-width: 3; } .van .ui-icon { color: var(--on-primary); } .van .halo { fill: var(--primary); stroke: none; opacity: .16; } .van.is-old circle { fill: var(--surface); stroke: var(--text-muted); stroke-dasharray: 4 3; stroke-width: 2; } .van.is-old .ui-icon { color: var(--text-muted); } .van.is-old .halo { display: none; }
+  .home circle { fill: var(--text); stroke: var(--surface); stroke-width: 3; } .home .ui-icon { color: var(--surface); } .stop { fill: var(--surface); stroke: var(--primary); stroke-width: 3; } .stop.is-gone { stroke: var(--line-field); }
+  .age { position: absolute; left: var(--sp-4); bottom: var(--sp-4); display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .age.is-old { color: var(--warn); font-weight: var(--fw-strong); }
+  .proof { display: grid; gap: var(--sp-3); } .proof svg { width: 100%; height: auto; border-radius: var(--r-md); display: block; }
+  .is-here { grid-template-columns: minmax(0, 480px); justify-content: center; height: auto; } .is-here .map, .is-here .man { display: none; } .is-here .side { border: 0; } .is-here .big { font-size: 32px; line-height: 40px; }
+  @media (max-width: 860px) { .live { display: flex; flex-direction: column; height: auto; min-height: 0; } .side { display: contents; } .live > * > section, .side > * { margin-inline: var(--sp-4); } .eta { order: 0; padding: var(--sp-5) 0 var(--sp-4); } .stops { order: 1; padding: 0 0 var(--sp-4); } .map { order: 2; height: 300px; } #alert { order: 1; margin-bottom: var(--sp-4); } .man { order: 3; border: 0; } .proof { order: 3; margin-top: var(--sp-5); } .drop { order: 4; margin-top: var(--sp-5); padding-bottom: var(--sp-8); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="live" id="live">
+  <div class="side">
+    <header class="eta"><p class="fine" id="over">Order #1048 is on the truck</p><h1 class="big" id="big" tabindex="-1"></h1><p class="lead" id="clock"></p></header>
+    <div id="alert" hidden></div>
+    <div class="stops" id="stops"><div class="dots" id="dots" aria-hidden="true"></div><p id="left"></p></div>
+    <div class="proof" id="proof" hidden><svg viewBox="0 0 400 220" role="img" aria-label="Photo of nine boxes beside the back door"><rect width="400" height="220" fill="var(--surface-2)"/><path d="M0 176h400v44H0z" fill="color-mix(in oklab, var(--text) 16%, var(--surface))"/><path d="M36 28h92v148H36z" fill="color-mix(in oklab, var(--c1) 55%, var(--surface))"/><path d="M48 42h68v52H48z" fill="color-mix(in oklab, var(--c1) 22%, var(--surface))"/><circle cx="117" cy="112" r="4" fill="var(--surface)"/><g fill="color-mix(in oklab, var(--c2) 42%, var(--surface))" stroke="var(--surface-2)" stroke-width="3"><path d="M160 132h64v52h-64zM224 132h64v52h-64zM288 132h64v52h-64zM160 80h64v52h-64zM224 80h64v52h-64zM288 80h64v52h-64zM192 32h56v48h-56zM248 32h56v48h-56zM118 142h42v42h-42z"/></g><g stroke="color-mix(in oklab, var(--c2) 70%, var(--surface))" stroke-width="4"><path d="M192 132v52M256 132v52M320 132v52M192 80v52M256 80v52M320 80v52M220 32v48M276 32v48M139 142v42"/></g></svg><p class="fine">Photo taken by Sam at 3:07 pm. 9 boxes, signed for by Nina Castellano.</p></div>
+    <div class="man"><span class="ui-avatar ui-avatar--lg ui-avatar--2" aria-hidden="true">SK</span><span class="ui-two"><span>Sam is driving</span><small>White van, 1XK 4PD</small></span><button class="ui-btn ui-btn--icon" id="call" aria-label="Call Sam" data-ui-tip="Call Sam"><i data-ui-icon="phone"></i></button></div>
+    <div class="drop" id="drop"><h2 class="ui-small ui-muted" style="font-weight:400">Where to leave it</h2><p id="where"></p><button class="ui-btn" data-ui-dialog="note" id="change">Change</button></div>
+  </div>
+  <div class="map" id="map"><svg id="svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with the van and your address"></svg><p class="age" id="age"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="note" aria-labelledby="note-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="note-t">Where should Sam leave it?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="note-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="place" value="Hand it to somebody at the front counter" checked><span>Hand it to somebody at the front counter</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="place" value="At the back door, through the lane"><span>At the back door, through the lane</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="place" value="With the neighbour at number 20"><span>With the neighbour at number 20</span></label></div>
+    <div class="ui-field"><label class="ui-label" for="say">Note for Sam <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="say" maxlength="80" placeholder="Please ring the side bell"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Tell Sam</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  /* invented streets. The route has three stops before the door */
+  const ROUTE = 'M150 512 L150 400 L330 400 L330 262 L470 262 L470 164 L640 164', AT = [0.22, 0.47, 0.76];
+  const streets = [['M-20 512H820', 22], ['M-20 400H820', 14], ['M-20 262H820', 22], ['M-20 164H820', 14], ['M-20 62H820', 12], ['M-20 590H820', 10], ['M150 -20V660', 14], ['M330 -20V660', 22], ['M470 -20V660', 14], ['M640 -20V660', 14], ['M60 -20V660', 10], ['M735 -20V660', 10], ['M240 262V512', 8], ['M560 400V640', 8], ['M330 640 L 560 400', 10], ['M640 164 L 820 40', 12], ['M400 400V640', 8], ['M560 62V164', 8], ['M240 62V164', 8]];
+  $('#svg').innerHTML = `<rect x="485" y="276" width="142" height="110" rx="8" fill="color-mix(in oklab, var(--good) 20%, var(--surface-2))"/><path d="M-20 330 C 20 340 40 420 30 470 S 10 560 40 660 H-20z" fill="color-mix(in oklab, var(--info) 22%, var(--surface-2))"/>
+    ${streets.map(([d, w]) => `<path class="st" d="${d}" stroke-width="${w}"/>`).join('')}<path class="way" d="${ROUTE}" id="rest"/><path class="way way--gone" d="${ROUTE}" id="gone"/>
+    ${[['Gertrude Street', 515, 142], ['Johnston Street', 660, 266], ['Smith Street', 240, 262], ['Rose Street', 640, 404], ['Alexandra Parade', 610, 516], ['Carlton Park', 556, 335]].map(([t, x, y]) => `<g data-at="${x},${y}"><text text-anchor="middle" dy="4"${t.endsWith('Park') ? ' class="on"' : ''}>${t}</text></g>`).join('')}
+    <g id="stopdots"></g><g data-at="640,164" class="home"><circle r="17"/><g transform="translate(-10 -10)">${ui.icon('home')}</g><text class="me" x="24" y="5">You</text></g><g id="van" class="van"><circle class="halo" r="32"/><circle r="19"/><g transform="translate(-10 -10)">${ui.icon('truck')}</g></g>`;
+  $$('#svg .ui-icon').forEach((i) => { i.setAttribute('width', 20); i.setAttribute('height', 20); });
+  const rest = $('#rest'), gone = $('#gone'), van = $('#van'), long = rest.getTotalLength(); let k = 1, p = 0.06, timer, tick, age = 4, shown = 0.06, mode, raf;
+  $('#stopdots').innerHTML = AT.map((a) => { const q = rest.getPointAtLength(a * long); return `<g data-at="${q.x},${q.y}"><circle class="stop" r="7"/></g>`; }).join('');
+  const place = () => { const q = rest.getPointAtLength(shown * long); van.setAttribute('transform', `translate(${q.x} ${q.y}) scale(${k})`); gone.setAttribute('stroke-dasharray', `${shown * long} ${long}`); $$('.stop').forEach((c, i) => c.classList.toggle('is-gone', shown >= AT[i] - 0.004)); };
+  const fit = () => { const r = $('#map').getBoundingClientRect(); if (!r.width) return; k = 1 / Math.max(r.width / 800, r.height / 640); $$('#svg [data-at]').forEach((g) => { const [x, y] = g.dataset.at.split(','); g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`); }); $$('.way').forEach((w) => { w.style.strokeWidth = 5 * k; }); place(); };
+  new ResizeObserver(fit).observe($('#map'));
+  const glide = (to) => { cancelAnimationFrame(raf); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; place(); return; } const from = shown, t0 = performance.now(); const step = (t) => { const x = Math.min(1, (t - t0) / 1600); shown = from + (to - from) * (1 - (1 - x) ** 3); place(); if (x < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  const clock = (m) => { const t = 14 * 60 + 52 + m; return `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')} pm`; };
+  let said = '';
+  const words = () => { const before = AT.filter((a) => a > p + 0.004).length, m = Math.max(1, Math.round((1 - p) * 16)), lo = Math.max(1, m - 1 - before), hi = m + before, passed = 15 - m;
+    if (mode === 'lost') { $('#big').innerHTML = 'About 3:05 <small>pm</small>'; $('#clock').textContent = 'A guess from the timetable, between 2:55 and 3:20 pm'; }
+    else { $('#big').innerHTML = m <= 1 ? 'Arriving now' : `${lo === hi ? hi : `${lo} to ${hi}`} <small>min</small>`; $('#clock').innerHTML = m <= 1 ? 'Sam is parking. Please open the door.' : `Between <b>${clock(passed + lo)}</b> and <b>${clock(passed + hi)}</b>`; }
+    $('#dots').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < 3 - before ? 'on' : ''}"></i>`).join(''); const left = mode === 'lost' ? '3 stops before you when we last heard' : before ? `${before} ${before === 1 ? 'stop' : 'stops'} before you` : 'You are next'; $('#left').textContent = left;
+    if (left !== said) { if (said) ui.say(`${left}. ${$('#big').textContent}`); said = left; } };
+  const old = () => { const a = $('#age'); if (mode === 'lost') { a.className = 'age is-old'; a.innerHTML = `${ui.icon('offline', 'sm')}Last seen here 9 minutes ago`; } else { a.className = 'age'; a.textContent = age < 3 ? 'Position from just now' : `Position from ${age} seconds ago`; } };
+  const arrive = () => { stop(); mode = 'arrived'; $('#live').classList.add('is-here'); $('#over').textContent = 'Order #1048'; $('#big').textContent = 'Delivered at 3:07 pm'; $('#clock').textContent = 'At the back door, 18 Gertrude Street'; $('#alert').hidden = true; $('#stops').hidden = true; $('#proof').hidden = false; $('#drop').innerHTML = '<h2>Is everything there?</h2><p class="ui-muted">Tell us about missing or damaged boxes by Monday 4 January.</p><button class="ui-btn" id="wrong">Report a problem</button>'; };
+  const stop = () => { clearInterval(timer); clearInterval(tick); cancelAnimationFrame(raf); };
+  const run = () => { stop(); tick = setInterval(() => { if (hf.paused || document.hidden) return; age++; old(); }, 1000);
+    /* the demo runs faster than a real van: every position is worth about a minute */
+    timer = setInterval(() => { if (hf.paused || document.hidden) return; if (p >= 0.99) { arrive(); ui.say('Delivered at 3:07 pm'); return; } p = Math.min(1, p + 1 / 16); age = 0; glide(p); words(); old(); }, 6000); };
+  const asIs = $('#drop').innerHTML; let where = 'At the back door, through the lane', note = '';
+  const spot = () => { const w = $('#where'); if (w) w.innerHTML = `<b class="ui-strong">${h(where)}</b>${note ? `<br><span class="ui-muted">Note: ${h(note)}</span>` : ''}`; };
+  const load = () => { stop(); said = ''; mode = { near: 'near', arrived: 'arrived', 'signal-lost': 'lost' }[ui.state] || 'far'; p = shown = mode === 'near' ? 0.9 : mode === 'lost' ? 0.12 : 0.06; age = 4; $('#live').classList.remove('is-here'); $('#over').textContent = 'Order #1048 is on the truck'; $('#stops').hidden = false; $('#proof').hidden = true; $('#drop').innerHTML = asIs; spot();
+    van.classList.toggle('is-old', mode === 'lost'); $('#alert').hidden = mode !== 'lost'; $('#alert').innerHTML = mode === 'lost' ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We cannot see the van right now</p><p>Sam may be somewhere without reception. We text you when he is 2 minutes away.</p></div></div>` : '';
+    if (mode === 'arrived') return arrive(); fit(); words(); old(); if (mode !== 'lost') run(); };
+  $('#note').addEventListener('ui:open', () => { $$('#note [name=place]').forEach((r) => { r.checked = r.value === where; }); $('#say').value = note; });
+  $('#note').addEventListener('close', (e) => { if (e.target.returnValue !== 'save') return; e.target.returnValue = ''; where = $('#note [name=place]:checked').value; note = $('#say').value.trim(); spot(); ui.toast('Sam has your answer.'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#call')) ui.toast('Calls Sam. Neither of you sees the other’s number.'); if (e.target.closest('#wrong')) ui.toast('The problem form opens here, with order #1048 filled in.'); });
+  load(); document.addEventListener('ui:state', load);
+}
+</script>
+</body>
+</html>

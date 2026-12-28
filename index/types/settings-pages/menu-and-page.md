@@ -4,7 +4,7 @@
 Topics at the side, one page of fields each, and a save bar when something changed.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most products with 15 to 100 settings, set up on a computer by an admin.
 - Avoid when: There are fewer than ten settings, or people change one thing now and then on a phone.
@@ -92,3 +92,12 @@ The menu becomes the first screen: 64 px rows with the topic, its sections or fi
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md): Each store follows the shared settings, and every row says what was changed there.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
+
+## Tested by agents, not by people
+
+- Feel: Calm and predictable. Nothing counts until Save, and the bar always says what is waiting.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6 of 7
+- Easy: The bar names the changed setting, and the old value stands beside the label; Undo in the same bar puts the whole save back; Leaving with something unsaved shows old and new values before it asks; A double press on Save saved once and did not hit Undo
+- Hard: You have to pick the topic before you see any value; Undo is gone once you open another topic; Undo appears close to where Save was, so a slow second press takes the change back
+- Still open: At 1280 px a long old value is cut off beside a half-width field (“was support@northfi…”)
+- Verdict: ship

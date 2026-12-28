@@ -4,7 +4,7 @@
 Each store follows the shared settings, and every row says what was changed there.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Several branches, teams or projects that share most settings and differ in a few.
 - Avoid when: There is only one place, or the places have nothing in common.
@@ -83,3 +83,13 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 ## Also consider
 
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
+- [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+
+## Tested by agents, not by people
+
+- Feel: Clear about how far a change reaches. There is more to read in every row.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
+- Easy: You see which stores differ and by how much without opening anything; The button says how far it goes: “Save for Melbourne”; The open row says which stores keep their own value; Reset goes back to the shared value in one press
+- Hard: The page opens on one store, so a change for all needs the right tab first; Every row has a line about its origin, also when nothing is special
+- Still open: One flat list of 10 settings; with many more it needs topics or a search
+- Verdict: ship

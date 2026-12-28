@@ -93,6 +93,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=tabs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.json

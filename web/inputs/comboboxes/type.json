@@ -55,7 +55,7 @@
   "compare": {
     "criteria": [
       "Best clue to have",
-      "Presses for a known record",
+      "Presses, known record",
       "When nothing fits",
       "Telling look-alikes apart",
       "On a phone"
@@ -64,7 +64,7 @@
       "filter-as-you-type": [
         "Part of a name or phone",
         "Two, plus typing",
-        "Offers the nearest spelling",
+        "Nearest spelling, or a hint",
         "Company and city in the row",
         "Full-screen list"
       ],
@@ -78,7 +78,7 @@
       "who-is-free": [
         "None needed",
         "Two, no typing",
-        "Offers a team instead",
+        "A team can take it",
         "Team and status in the row",
         "Full-screen list"
       ],
@@ -92,7 +92,7 @@
       "paste-or-scan-to-find": [
         "The code itself",
         "One scan",
-        "Offers codes one character off",
+        "Offers codes that nearly match",
         "Asks when two share a code",
         "Camera replaces the scanner"
       ]
@@ -215,7 +215,7 @@
           "One field high, fits any form"
         ],
         "costs": [
-          "Little help when nobody remembers a name or number",
+          "Little help when only a place or a date is known: a city still leaves 1,547 rows",
           "Two lines per row, so look-alikes need a well chosen second line",
           "Loading, failure and unfinished text all need care"
         ]
@@ -239,7 +239,7 @@
           "Type: the rows change about a quarter of a second after the last key, and the first is highlighted",
           "Add a word from the company or city to narrow it",
           "Enter or a click takes the row. The field reads “Sarah Mitchell, Bright Dental” with phone and city below",
-          "To change it: click, which selects the text and opens the list with the current choice on top, and type"
+          "To change it: just type. The chosen text stays selected, so the first letter starts a new search. A click opens the list with the current choice on top"
         ],
         "behaviour": [
           "Every typed word must start a word in name, company or city, in any order. Accents and capitals do not matter",
@@ -250,13 +250,14 @@
           "An answer to an older question is dropped",
           "Enter while an answer is on its way: one record is taken, several are just shown",
           "Records that cannot be used stay in the list, last and grey, with the reason: “Account closed”",
-          "Leaving the field never picks and never deletes the text; it shows the error"
+          "Leaving the field never picks and never deletes the text; it shows the error",
+          "A chosen text that is too long shows its start, so the name is never the part that is cut"
         ],
         "states": [
           "Empty",
           "Recent: before typing, with the total",
           "Typing: matches and the count",
-          "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists",
+          "No match: “No customers match “mitchal””, then “Search for Mitchell” when a close spelling exists, otherwise “Try the company or a phone number”",
           "Loading: old rows stay under a moving line",
           "Failed: “Search failed” and a highlighted “Try again”; the text stays",
           "Chosen",
@@ -268,7 +269,7 @@
           "Page Down, Page Up: six rows",
           "Enter: take the highlighted row; when none is highlighted, highlight the first",
           "Tab: take the highlighted row and go to the next field",
-          "Escape: close the list and keep the text; once more puts back the earlier choice",
+          "Escape: close the list and keep the text; once more puts back the earlier choice, selected",
           "Home, End, Left, Right: move in the text"
         ],
         "phone": "The field opens a full screen: back arrow, text box, the count, then rows of 60 px. The count sits above the rows because the keyboard covers the bottom. The arrow goes back without choosing.",
@@ -382,7 +383,8 @@
           "Email already in use: “John Stevens already uses this email” with “Use John Stevens” and “Add anyway” in place of the Add button",
           "Capitals are fixed only when the text was all small or all capitals",
           "Undo removes the record and puts the name back in the field, selected",
-          "Typing in the field again closes the short form"
+          "Typing in the field again closes the short form",
+          "The earlier choice is kept until the new customer exists: Cancel, then Escape, brings it back"
         ],
         "states": [
           "Similar names, nothing highlighted",
@@ -491,10 +493,11 @@
           "The line under the field repeats status and workload"
         ],
         "behaviour": [
+          "Opened again, the highlight is on the current assignee, so an extra Enter changes nothing. A tick marks the row",
           "Suggestion: the available person with the fewest open tickets, otherwise whoever is free first. The reason is always written out",
           "While the list is open, status and numbers change inside their row. Rows never move until it is opened again",
           "Typing filters by name or team and drops the groups: available, busy, away, then teams",
-          "Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”",
+          "Choosing somebody who is away asks below the field: “Olivia Garcia is away until Thursday 31 December” with “Assign James Chen” and “Keep Olivia Garcia”. Typing another name takes the question away",
           "A team can be chosen; the first to take it gets it"
         ],
         "states": [
@@ -604,13 +607,15 @@
           "50 rows, then “Show 50 more”",
           "Long text is cut with dots and shows in full on hover",
           "Records that cannot be used are grey and say why",
-          "Escape, the cross or a press outside closes it and changes nothing"
+          "Escape, the cross or a press outside closes it and changes nothing",
+          "Choosing empties the search and the filters, so the next search starts clean. Closing without choosing keeps the filters",
+          "The current choice has a tick and a tint in the table"
         ],
         "states": [
           "Open, all customers",
           "Closed and empty",
           "Filtered: the count at the bottom",
-          "Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives",
+          "Nothing found: “No customers match. Remove a filter:” and a button per filter that would help, with the number it gives. With no filter on: “Try fewer letters, or another fact” and Clear search",
           "Chosen"
         ],
         "keyboard": [
@@ -701,7 +706,7 @@
         ],
         "flow": [
           "Scan: the code is typed and sent by the scanner, one high beep, the product shows, the field is empty again",
-          "Scan the next one: it replaces the result"
+          "“Found. Ready for the next one.” shows and the frame of the result lights up once, so the same product scanned twice is still seen twice"
         ],
         "behaviour": [
           "A scanner is a very fast keyboard: six or more characters less than 50 ms apart and then Enter count as a scan, wherever the focus is",
@@ -709,16 +714,18 @@
           "Spaces, dashes and capitals are ignored",
           "Not found: two low beeps; the code stays in the field, selected, so the next scan replaces it",
           "The last digit of a barcode is a sum of the others, so a misread code is told apart from an unknown one",
-          "Codes that differ in one character are offered with that character marked, never taken automatically",
+          "Codes that differ in one character are offered with that character marked, never taken automatically. The start of a SKU, three characters or more, offers up to three SKUs that begin with it",
           "Wrong length: “A barcode has 13 digits. This has 5.”",
           "One code on two products: both are shown and the person chooses",
-          "The camera opens under the field and closes after the first code. In the demo it is a drawing"
+          "The camera opens under the field and closes after the first code. In the demo it is a drawing",
+          "A product name typed by mistake gets “Use the barcode or SKU, not the name”"
         ],
         "states": [
           "Found",
           "Ready: “Nothing scanned yet”",
           "Unknown: “No product has this barcode”",
           "Misread, with the code one character away",
+          "Half a SKU: “That SKU is not complete”, with the ones that start with it",
           "Two products",
           "Camera blocked: “Camera blocked. Allow it in the browser, or type the code.”"
         ],

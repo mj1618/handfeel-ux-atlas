@@ -79,6 +79,6 @@ One email or call shows on several records, with links to each of them. Best for
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=timelines. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.json

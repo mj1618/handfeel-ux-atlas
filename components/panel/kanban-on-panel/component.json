@@ -1,0 +1,116 @@
+{
+  "id": "kanban-on-panel",
+  "name": "Job board at a machine",
+  "origin": "sourced",
+  "summary": "One machine, one job at a time: finish or pause what is running before the next job can start.",
+  "description": "The operator's board has three columns: Next, Running and Finished today. Running has room for a single job and shows its good count large enough to read from the machine. Start stays off until that place is free, and says why. Pausing asks for the reason, finishing short asks once more, and a paused job goes back to the queue with its count.",
+  "level": "pattern",
+  "tier": "specialist",
+  "usefulness": 18,
+  "equivalentOf": "kanban",
+  "formFactors": [
+    "panel"
+  ],
+  "category": "data-display",
+  "domains": [
+    "industrial"
+  ],
+  "styles": [
+    "industrial",
+    "dense-pro"
+  ],
+  "interactions": [
+    "tap",
+    "crown",
+    "keyboard",
+    "glance"
+  ],
+  "aka": [
+    "operator terminal",
+    "work order queue",
+    "dispatch list",
+    "shop floor hmi",
+    "e-kanban"
+  ],
+  "tags": [
+    "limit-of-one",
+    "encoder",
+    "reason-codes",
+    "count",
+    "undo"
+  ],
+  "sources": [
+    {
+      "title": "MES Workstation",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48906/T469821T469943.htm",
+      "product": "Oracle Manufacturing Execution System",
+      "publisher": "Oracle",
+      "howUsed": "Operators see a dispatch list of the jobs queued for their machine and record moves, scrap, rejects and completion from it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Work Order Tablet View",
+      "url": "https://help.fourjaw.com/knowledge/work-order-tablet-view-fourjaw-classic",
+      "product": "FourJaw",
+      "publisher": "FourJaw Help Center",
+      "howUsed": "A tablet at the machine lists the operations for that machine by priority, and the operator follows the progress of the one they are booked on.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "The sources list many jobs with their states. Here the limit of one running job is the layout itself. Colour is kept for what is not normal: late, paused, short.",
+  "whenToUse": [
+    "A fixed screen at one machine, bench or cell",
+    "Work is pulled from a queue in order",
+    "Somebody else plans and needs true counts and reasons"
+  ],
+  "whenNotToUse": [
+    "Several jobs run side by side at one station",
+    "Planning or changing the order of the queue: that is the planner's screen",
+    "As a safety stop: it only records, the machine has its own controls"
+  ],
+  "a11y": "The queue is a listbox with arrow keys and the encoder, buttons are 54 px or more, and text is 17 px or more. Late, paused and short are words as well as colours. Turning the encoder takes focus to the queue, so a press never lands on Scrap or Finish. Questions are dialogs that keep focus. Results are announced, the running count is not until it is complete. Known gaps: no sign-in, and the reasons are fixed.",
+  "controls": [
+    {
+      "input": "Encoder, arrow keys, tap",
+      "does": "Choose a job in Next"
+    },
+    {
+      "input": "Encoder press, Enter, Start",
+      "does": "Starts the chosen job if nothing is running. Otherwise says what to do first"
+    },
+    {
+      "input": "Pause",
+      "does": "Asks for the reason. Then Carry on, or Back to Next"
+    },
+    {
+      "input": "Scrap 1",
+      "does": "Takes one piece from the good count"
+    },
+    {
+      "input": "Finish",
+      "does": "Asks once more when pieces are missing"
+    },
+    {
+      "input": "Undo",
+      "does": "Takes back the last action and keeps the pieces counted since"
+    },
+    {
+      "input": "Wait",
+      "does": "The count goes up by itself every 2.4 seconds"
+    }
+  ],
+  "simulates": "The encoder is the wheel, a press is Enter. The machine's counter is a timer.",
+  "portingNotes": "Panel PCs: a full-screen web client or Qt Quick with the job list from the MES over OPC UA or REST. Take the count from the machine's signal and mark it stale when the signal is lost. Lock the screen to one station.",
+  "tasks": [
+    "Start the late job",
+    "Record one scrapped piece and undo it",
+    "Pause because there is no material",
+    "Finish a job with pieces missing"
+  ],
+  "related": [
+    "hold-step-parameter-lock"
+  ],
+  "created": "2026-12-28"
+}

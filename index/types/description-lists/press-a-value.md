@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Records with small corrections all day: contacts, tasks, tickets, deals.
 - Avoid when: Values must change together, or a change costs money or affects other people.
 - Gains: One correction is two clicks; The rest of the record stays in view; Several corrections without a Save at the end
-- Costs: No moment to check before it saves, so Undo is a must; One row and one pencil per value: less fits; Cannot check values against each other
+- Costs: No moment to check before it saves, so Undo is a must; One row and one pencil per value: less fits; Values that depend on each other must be changed in the right order
 - Seen in: Atlassian (inline edit), PatternFly (field-specific edit), HubSpot (edit icon on each property)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html (add `?state=rest`, `?state=choosing`, `?state=saved`, `?state=refused`, `?state=not-saved`, `?state=view-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value-phone.jpg)
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - If nothing changed, nothing is saved and nothing is said.
 - The new value shows while it saves. Only that row is locked.
 - Wrong input keeps the field open: "At least 22. That many people have a login."
-- Undo stays in the row until that value changes again or the page is left. No timer.
+- A value that does not fit another one says what to do first: "Team has up to 50 seats. Change the plan first." The message goes when the other value is saved.
+- Undo stays in the row until that value changes again or the page is left. No timer. If the old value no longer fits another one, Undo says why and changes nothing.
 - Selecting text with the mouse does not open the field.
 - The demo opens with the phone field in edit mode, to show both forms. In a product all values start closed.
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Label above the value. The whole row is the button, 44 px high, pencil at the right edge. Save and Cancel stand on the label line, clear of the keyboard.
+Label right above the value. The value is a button over the full width, 44 px high, pencil at the right edge. Save and Cancel stand on the label line, clear of the keyboard.
 
 ## Accessibility
 

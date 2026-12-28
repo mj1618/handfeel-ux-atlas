@@ -23,7 +23,7 @@
   .part > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; max-width: 60ch; }
   .part > .ui-btn { margin-top: var(--sp-4); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
-  /* One square per order: empty is still to come, a tick was quiet, a filled one had the noise */
+  /* One square per order: empty is still to come, a tick had no problem, a filled one had it */
   .beads { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
   .beads li { display: grid; place-items: center; width: 36px; height: 36px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); color: var(--text-muted); }
   .beads .no { border-style: solid; border-color: var(--line-press); } .beads .yes { border: 0; background: var(--warn); color: var(--surface); }
@@ -56,7 +56,7 @@
   const BY = [['in two weeks', 'Monday 11 January'], ['in a month', 'Thursday 28 January'], ['in three months', 'Sunday 28 March']];
   const entry = (who, when, yes) => ({ who, when, yes });
   const customers = [
-    { n: 1, name: 'Thornbury School', about: 'Customer since 2021, 31 orders', state: 'ok', watch: { what: 'late payment', orders: 5, by: BY[1][1], then: 'upfront', log: [entry('1018', '2 December', false), entry('1027', '9 December', true), entry('1035', '15 December', false)] } },
+    { n: 1, name: 'Thornbury School', about: 'Customer since 2021, 31 orders', state: 'ok', watch: { what: 'complaints', orders: 5, by: BY[1][1], then: 'call', log: [entry('1018', '2 December', false), entry('1027', '9 December', true), entry('1035', '15 December', false)] } },
     { n: 3, name: 'Hana Takahashi', about: 'Customer since August, 4 orders', state: 'ok', watch: { what: 'card disputes', orders: 5, by: 'Sunday 27 December', passed: true, then: 'upfront', log: [entry('1009', '27 November', true)] } },
   ];
   const next = ['1046', '1049', '1052', '1058', '1061'];
@@ -66,7 +66,7 @@
   const heard = (w) => w.log.filter((x) => x.yes).length;
   const due = (w) => w && (w.passed || w.log.length >= w.orders);
   const cap = (s) => s[0].toUpperCase() + s.slice(1), orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
-  const plan = (what, n, by, then) => `Decide after ${orders(n)}, or on ${by} if that comes first. If it happens again, ${THEN[then][0].toLowerCase()}.`;
+  const plan = (what, n, by, then) => `After ${orders(n)}, or on ${by} if that comes first, decide whether to ${THEN[then][0].toLowerCase()}.`;
 
   /* The badge says watching and how far along the plan is. It gets loud when the plan is up. */
   function label(b) {
@@ -78,10 +78,10 @@
   function draw(focus) {
     const b = cur(), w = b.watch, up = due(w); let part;
     if (form) part = `<form class="part" id="set" novalidate><h2>${w ? 'Change the plan' : `Watch ${e(b.name)}`}</h2>
-      <div class="ui-field"><label class="ui-label" for="what">What are you watching for?</label><input class="ui-input" id="what" autocomplete="off" maxlength="40" value="${e(w?.what ?? '')}" aria-describedby="whatErr"><p class="ui-error" id="whatErr" hidden>Say what to look for, such as late payment.</p></div>
+      <div class="ui-field"><label class="ui-label" for="what">What are you watching for?</label><input class="ui-input" id="what" autocomplete="off" maxlength="40" value="${e(w?.what ?? '')}" aria-describedby="whatErr"><p class="ui-error" id="whatErr" hidden>Say what to look for, such as complaints.</p></div>
       <div class="two"><div class="ui-field"><label class="ui-label" for="count">Look again after</label><div class="ui-row"><span class="ui-stepper"><button type="button" class="ui-btn ui-btn--icon" id="less" aria-label="One order fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="count" inputmode="numeric" value="${w?.orders ?? 5}"><button type="button" class="ui-btn ui-btn--icon" id="more" aria-label="One order more">${ui.icon('plus', 'sm')}</button></span><span>orders</span></div></div>
       <div class="ui-field"><label class="ui-label" for="by">But no later than</label><span class="ui-select"><select id="by">${[...(w && !w.passed && !BY.some((x) => x[1] === w.by) ? [['', w.by]] : []), ...BY].map(([t, d]) => `<option value="${d}" ${(w?.by ?? BY[1][1]) === d ? 'selected' : ''}>${d}${t ? `, ${t}` : ''}</option>`).join('')}</select></span></div></div>
-      <div class="ui-field"><label class="ui-label" for="then">If it happens again</label><span class="ui-select"><select id="then">${Object.entries(THEN).map(([k, [t]]) => `<option value="${k}" ${w?.then === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+      <div class="ui-field"><label class="ui-label" for="then">Then decide whether to</label><span class="ui-select"><select id="then">${Object.entries(THEN).map(([k, [t]]) => `<option value="${k}" ${(w?.then ?? 'call') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
       <p class="plan" id="plan" aria-live="polite"></p>
       <div class="acts"><button class="ui-btn ui-btn--primary">${w ? 'Save plan' : 'Start watching'}</button><button type="button" class="ui-btn" data-do="cancel">Cancel</button></div></form>`;
     else if (!w) part = `<div class="part"><h2 tabindex="-1" id="head">${b.said ? e(b.said[0]) : 'Nothing is being watched'}</h2><p>${b.said ? e(b.said[1]) : 'Not sure about this customer? Watch them, and be asked again after a few orders.'}</p>${b.state === 'ok' ? '<button type="button" class="ui-btn" data-do="form">Watch this customer</button>' : '<button type="button" class="ui-btn" data-do="ready">Make active again</button>'}</div>`;
@@ -116,8 +116,8 @@
     if (what === 'ready') return change(`${b.name} is active`, (x) => { x.state = 'ok'; x.said = null; });
     if (what === 'form') { form = true; return draw('#what'); }
     if (what === 'cancel') { form = false; return draw('[data-do="form"]'); }
-    const facts = w && `${cap(w.what)} in ${heard(w)} of ${orders(w.log.length)}.`;
-    if (what === 'yes' || what === 'no') change(`Order ${next[w.log.length % next.length]}: ${what === 'yes' ? 'yes' : 'no'} ${w.what}`, (x) => { x.watch.log.push(entry(next[w.log.length % next.length], 'today', what === 'yes')); }, null), draw(due(cur().watch) ? '#head' : `[data-do="${what}"]`);
+    const facts = w && `${cap(w.what)} on ${heard(w)} of ${orders(w.log.length)}.`;
+    if (what === 'yes' || what === 'no') change(`Order ${next[w.log.length % next.length]}: ${what === 'yes' ? 'yes' : 'no'}, saved`, (x) => { x.watch.log.push(entry(next[w.log.length % next.length], 'today', what === 'yes')); }, null), draw(due(cur().watch) ? '#head' : `[data-do="${what}"]`);
     if (what === 'then') change(`${b.name}: ${STATE[THEN[w.then][1]][0].toLowerCase()}`, (x) => { x.state = THEN[w.then][1]; x.watch = null; x.said = [STATE[x.state][0], facts]; });
     if (what === 'fine') change(`${b.name} is active`, (x) => { x.state = 'ok'; x.watch = null; x.said = ['No longer watched', facts]; });
     if (what === 'again') change(`Watching ${b.name} for ${w.orders} more orders`, (x) => { x.watch = { ...x.watch, orders: x.watch.log.length + w.orders, by: BY[1][1], passed: false }; });

@@ -1,0 +1,128 @@
+{
+  "id": "confirmations-on-terminal",
+  "name": "Confirm in a terminal",
+  "origin": "sourced",
+  "equivalentOf": "confirmations",
+  "summary": "One file goes to the trash, a folder needs a y, and a live database needs its name typed.",
+  "description": "The question grows with the loss. A single file moves to the trash and the answer names the command that brings it back. A folder is described first and then asked with [y/N], where Enter means no. A live database lists what is in it and wants its name. A dry run shows the same facts and deletes nothing, options answer the question for scripts, and Ctrl+C always says how far it got.",
+  "level": "pattern",
+  "tier": "everyday",
+  "usefulness": 55,
+  "formFactors": [
+    "terminal"
+  ],
+  "category": "overlay",
+  "domains": [
+    "developer"
+  ],
+  "styles": [
+    "retro-terminal"
+  ],
+  "interactions": [
+    "type",
+    "keyboard",
+    "tap"
+  ],
+  "aka": [
+    "y/N prompt",
+    "rm -i",
+    "dry run",
+    "--force",
+    "--yes flag",
+    "type the name",
+    "CLI confirmation"
+  ],
+  "tags": [
+    "CLI",
+    "destructive",
+    "dry-run",
+    "scriptable",
+    "exit code"
+  ],
+  "sources": [
+    {
+      "title": "Command Line Interface Guidelines",
+      "url": "https://clig.dev/",
+      "product": "CLI design",
+      "publisher": "clig.dev",
+      "howUsed": "Three levels of danger: a small deletion may need no question, a larger one asks for y and offers a dry run, and a severe one asks for the name, with a --confirm option for scripts.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "rm(1)",
+      "url": "https://man7.org/linux/man-pages/man1/rm.1.html",
+      "product": "GNU rm",
+      "publisher": "man7.org",
+      "howUsed": "The -i option asks before every removal, -I asks once before removing more than three files.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "terraform destroy command",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/destroy",
+      "product": "Terraform",
+      "publisher": "HashiCorp",
+      "howUsed": "A destroy plan shows what would be removed without doing it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "A made-up tool that follows the guidelines. Refusing --yes for the database, the trash with undo, and counting what is left after Ctrl+C are our additions.",
+  "whenToUse": [
+    "Command-line tools that delete, overwrite or publish",
+    "The same command is used by people and by scripts"
+  ],
+  "whenNotToUse": [
+    "Asking for every file in a long list: people learn to hold y",
+    "A script without a person: fail with a message and name the option"
+  ],
+  "a11y": "Plain text in reading order in a log region. The prompt is a labelled field, so a screen reader hears the question. Red and green always come with words. Everything works by keyboard. Known gaps: progress is announced only at the end, and the example commands can be clicked but look like links rather than buttons.",
+  "controls": [
+    {
+      "input": "shop delete draft-1042.pdf",
+      "does": "One file: trash, and shop undo brings it back"
+    },
+    {
+      "input": "shop delete exports-2023",
+      "does": "A folder: [y/N], Enter means no. One file fails and is named"
+    },
+    {
+      "input": "shop delete shop-live",
+      "does": "The live database: type its name"
+    },
+    {
+      "input": "--dry-run, --yes, --confirm=shop-live",
+      "does": "Show only, answer yes, answer with the name. --yes is refused for the database"
+    },
+    {
+      "input": "Ctrl+C or Escape",
+      "does": "Stops the question or the work and says what is left"
+    },
+    {
+      "input": "Up, Down, Tab",
+      "does": "Earlier commands, complete a name"
+    },
+    {
+      "input": "shop ls, shop reset",
+      "does": "List what is left, also when nothing is, or put the examples back"
+    },
+    {
+      "input": "Click a coloured command",
+      "does": "Runs it"
+    }
+  ],
+  "simulates": "A small made-up shell. Nothing touches real files.",
+  "portingNotes": "Ask only when stdin is a terminal; otherwise exit with an error that names the option. Print the question to stderr, treat an empty answer as no, and return 1 when nothing was done and 130 after Ctrl+C. Libraries: inquirer, huh, dialoguer, click.confirm.",
+  "tasks": [
+    "Delete the draft, then bring it back",
+    "See what deleting the database would do without doing it",
+    "Delete the folder and say what was left over",
+    "Delete the live database"
+  ],
+  "related": [
+    "plan-approval-prompt",
+    "confirmations-on-panel"
+  ],
+  "created": "2026-12-28"
+}

@@ -27,13 +27,13 @@
   .part { display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: center; gap: 0 var(--sp-3); min-height: 44px; padding: 4px var(--sp-4) 4px 44px; }
   .part > .end { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
   .part .ui-badge { margin-left: -8px; }
-  .part--rest { align-items: baseline; padding-block: 10px; color: var(--text-muted); }
+  .part--rest { color: var(--text-muted); } .part--rest:not(:has(.ui-btn)) { align-items: baseline; padding-block: 10px; color: var(--text-muted); }
   .part--rest .ui-status { color: var(--text-muted); }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
     .sum { grid-template-columns: 16px minmax(0, 1fr); gap: 6px var(--sp-3); padding-block: 12px; }
-    .sum > .roll { grid-column: 2; }
-    .part { grid-template-columns: minmax(0, 1fr); padding-block: 6px; } .part:not(.part--rest) > .end { min-height: 36px; }
+    .sum > .roll { grid-column: 2; } .roll .ui-badge, .part .ui-badge { margin-left: 0; }
+    .part { grid-template-columns: minmax(0, 1fr); padding-block: 6px; } .part > .end:has(.ui-btn) { min-height: 36px; }
   }
 </style>
 </head>
@@ -81,28 +81,35 @@
       <span class="ui-two"><span>${e(g.name)}</span><small>#${g.no}, ${g.items.length} items</small></span><span class="roll">${paint(s.what, s.words)}${s.also ? `<small>${s.also}</small>` : ''}</span></button>
       <ul class="parts" id="parts-${g.id}" aria-label="Items of order ${g.no}" ${is ? '' : 'hidden'}>${odd.map((b) => `<li class="part"><span class="ui-two"><span>${e(b.name)}</span><small>${e(b.note)}</small></span>
         <span class="end">${paint(b.what, cap(WORD[b.what]) + (b.what === 'late' ? ` ${b.by}` : ''))}${b.what === 'shipped' ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-n="${b.n}" aria-label="Mark ${e(b.name)} as shipped">Mark shipped</button>`}</span></li>`).join('')}
-        ${rest.map(([w, l]) => `<li class="part part--rest"><span>${odd.length ? `${l.length} more ${l.length === 1 ? 'item' : 'items'}` : `${l.length} items`}</span><span class="end">${paint(w, cap(WORD[w]))}</span></li>`).join('')}</ul></div>`;
+        ${rest.map(([w, l]) => `<li class="part part--rest"><span>${odd.length ? `${l.length} more ${l.length === 1 ? 'item' : 'items'}` : `${l.length} items`}</span><span class="end">${paint(w, cap(WORD[w]))}${w === 'packing' ? `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-rest aria-label="Mark ${l.length} items of order ${g.no} as shipped">Mark ${l.length} shipped</button>` : ''}</span></li>`).join('')}</ul></div>`;
   }
   let pressed = false; // a pointer press must not scroll the page away from what was pressed, the keyboard may
   addEventListener('click', (ev) => { pressed = ev.detail > 0; }, true);
   function draw(focus) { $('rows').innerHTML = groups.map(group).join(''); if (focus) document.querySelector(focus)?.focus({ preventScroll: pressed }); }
 
   $('rows').onclick = (ev) => {
-    const sum = ev.target.closest('.sum'), done = ev.target.closest('[data-n]');
+    const sum = ev.target.closest('.sum'), done = ev.target.closest('[data-n]'), many = ev.target.closest('[data-rest]');
     if (sum) {
       const id = sum.id.slice(4), g = groups.find((x) => x.id === id);
       if (open.delete(id)) g.items.forEach((b) => { b.kept = false; }); else open.add(id);
       return draw(`#${sum.id}`);
+    }
+    if (many) {
+      const g = groups.find((x) => x.id === many.dataset.g), list = g.items.filter((b) => b.what === 'packing');
+      list.forEach((b) => { b.what = 'shipped'; }); draw(`#sum-${g.id}`);
+      return told(`${list.length} ${list.length === 1 ? 'item has' : 'items have'} shipped`, g, () => { list.forEach((b) => { b.what = 'packing'; }); draw(`[data-g="${g.id}"][data-rest]`); });
     }
     if (!done) return;
     const g = groups.find((x) => x.id === done.dataset.g), b = g.items.find((x) => x.n === Number(done.dataset.n)), was = { ...b };
     b.first ??= b.what; b.what = 'shipped'; b.kept = true; b.note = 'Picked up at 2:40 pm';
     const next = g.items.find((x) => ODD.includes(x.what));
     draw(next ? `[data-n="${next.n}"]` : `#sum-${g.id}`);
-    const s = say(g); // the group speaks again, now with its next worst
-    document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
-    ui.toast(`${b.name} has shipped. Order ${g.no}: ${s.words.toLowerCase()}`, { action: 'Undo', onAction: () => { b.kept = false; Object.assign(b, was); draw(`[data-n="${b.n}"]`); } });
+    told(`${b.name} has shipped`, g, () => { b.kept = false; Object.assign(b, was); draw(`[data-n="${b.n}"]`); });
   };
+  function told(what, g, undo) {
+    document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
+    ui.toast(`${what}. Order ${g.no}: ${say(g).words.toLowerCase()}`, { action: 'Undo', onAction: undo }); // the group speaks again, now with its next worst
+  }
   draw();
 </script>
 </body>

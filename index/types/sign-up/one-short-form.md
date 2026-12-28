@@ -4,12 +4,12 @@
 Email, password and one button. Everything else is asked later.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most products that anybody may join
 - Avoid when: Somebody has to approve the account, or the person was invited and you know most of the answers
 - Gains: Shortest way in for a stranger; Works with password managers and providers; Nothing to learn
-- Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here
+- Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here. A line of advice is all it can offer; A reload empties both fields
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/one-short-form.html (add `?state=weak-password`, `?state=exists`, `?state=no-email`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form-phone.jpg)
 
@@ -46,13 +46,14 @@ Rebuild it with the product's own components. Not tested yet.
 - An account that is not confirmed works for 7 days. Invoices can be made before that, but money features such as the bank connection wait for it. After 7 days it is closed and the address is free again
 - Change corrects the address and sends a new link. The old link stops working
 - Where the person came from (a shared invoice, a pricing plan) is remembered, and that is where they land
+- Sign in keeps an address that is typed already. With none it asks for it: an email field above the password, and a way back to creating an account
 
 ## States
 
 - Empty: the password rule is visible, the bar is grey
 - Easy password: one red part and the reason in words
 - Good and very good: two or three green parts and the word
-- Has an account: title "You already have an account", the address with Change, password, Sign in, Email me a link instead
+- Has an account: title "You already have an account", the address with Change, password, Sign in, Email me a link instead. The link turns to Send it again and a line says where it went
 - No email yet: "What is your email?", one field, Create account, Sign up another way
 - Inside, not confirmed: the line about the link above the list
 - Bank not available yet: a lock and "Confirm your email first" in the place of the button
@@ -79,7 +80,7 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 
 - The button says Create account or Sign up. Pick one and use the same words in the menu, the title and the email
 - Easy password: "Easy to guess. Somebody trying to get in would start with the name of this product and a year."
-- Account exists: "You already have an account. So there is nothing to fill in." Not "Email taken"
+- Account exists: "You already have an account. Sign in with your password to go on." Not "Email taken"
 - Unconfirmed: say the day, not "soon": "Open it by Monday 4 January to keep your account."
 
 ## The same job elsewhere
@@ -95,3 +96,12 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+
+## Tested by agents, not by people
+
+- Feel: Quick and expected. The password line explains itself, and a known email turns into sign-in without scolding.
+- Reached 6 of 10 goals, 2.7 presses on average, ease 5 of 7
+- Easy: Both fields and all ways in fit one phone screen; A weak password is refused with the reason; A known email changes the page into sign-in
+- Hard: Finding colleagues: the page can only say to ask them; A reload loses what was typed
+- Still open: The demo accepts any password of 8 characters or more for an existing account
+- Verdict: ship

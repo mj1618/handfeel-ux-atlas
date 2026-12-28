@@ -4,7 +4,7 @@
 Shows who invited you and to what. You only choose a password.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Team products, families, clients and anybody who is brought in by somebody else
 - Avoid when: Anyone may join. An invitation nobody sent is only a barrier
@@ -34,18 +34,19 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The link works once, for 7 days, for one person. A new one switches the old one off
-- The address has an account: ask for that password only, and the button says "Sign in and join"
+- The address has an account: ask for that password only, the button says "Sign in and join", and "Email me a link instead" helps those who forgot it
 - Signed in with the invited address: no fields at all, one press
 - Signed in with another address: ask which one joins, with what each would mean. Never switch or merge silently
-- Use another: allowed, but that address gets a link to prove it, and the inviter sees the address that was used
+- Use another: allowed, but that address gets a link to prove it, and the inviter sees the address that was used. If it has an account already, pressing Join turns the form into sign-in instead of creating a second one
 - Joined already: say since when, and offer the way in. It is not an error
 - Taken back by the inviter: show the same page as run out. Do not say what was offered
 - The role comes from the invitation and cannot be changed here
+- Judge the password as on the open sign-up page: refuse the team name, the product, the email, well-known passwords and years when little else is left, and say which
 
 ## States
 
 - Valid: letter and form
-- Has an account: the password field only, with "You have an account" beside the address
+- Has an account: "You have an account" beside the address, the password, Sign in and join, Email me a link instead. No name, no new password
 - Run out: who sent it and when, why it stops after 7 days, "Ask Daniel for a new one". After pressing: "Daniel has your request", and nothing about when he will answer
 - Another account: two choices, the signed-in one first. The button and the line under it change with the choice
 - Already in: "You joined as a bookkeeper on Monday 21 December", one button that opens it
@@ -67,7 +68,7 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 - The title is the thing you are invited to, so it is the first thing read
 - The two accounts are a radio group, each with its explanation in the label
 - After asking for a new one, focus moves to the message that says it was sent
-- Ticks and crosses are decoration. The words say "do not see"
+- Ticks and crosses are decoration. The words say "do not pay bills"
 
 ## Wording
 
@@ -87,3 +88,11 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+
+## Tested by agents, not by people
+
+- Feel: Warm and short. You see who asked, why, and what you may do before you type anything.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.1 of 7
+- Easy: Two presses from the link to the team; Expired, wrong account and already in each have one clear way on
+- Hard: On a phone the letter comes first, so the form starts below the middle; Using another address takes two extra presses
+- Verdict: ship

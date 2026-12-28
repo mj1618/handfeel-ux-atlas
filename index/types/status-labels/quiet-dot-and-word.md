@@ -4,7 +4,7 @@
 A small coloured label, or a dot and a word, that says what state something is in.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any status in a list, a table or a page title
 - Avoid when: People need to know why, or want to change it on the spot
@@ -88,3 +88,11 @@ The badge sits at the right end of the first line of the row, with the row butto
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
 - [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md): One badge for a whole group: the worst status inside it, and how many have it.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
+
+## Tested by agents, not by people
+
+- Feel: Read in a moment. The one filled badge pulls the eye, the rest stays calm.
+- Reached 4 of 10 goals, 0 presses on average, ease 3.2 of 7
+- Easy: The late order is found without reading; All usual forms are named and side by side
+- Hard: Why, since when and what next are not there
+- Verdict: ship

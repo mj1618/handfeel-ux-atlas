@@ -65,7 +65,7 @@
   const invoices = [['INV-2046', '22 December', '', 'Due 21 January', 1284.5], ['INV-2019', '20 November', 'ui-status--bad', 'Overdue since 20 December', 640], ['INV-1987', '4 November', DONE, 'Paid', 2115.75]];
   const files = [['Trade account form.pdf', '4 March 2024', '212 KB'], ['Price agreement 2026.pdf', '12 January', '96 KB'], ['Delivery instructions for the rear entrance.docx', '3 June', '41 KB']];
   let visits = [['22 December', 'Order #1048 placed'], ['1 December', 'Anna Reid asked for a new price list'], ['20 November', 'Invoice INV-2019 sent'], ['4 November', 'Order #1007 placed']];
-  const missing = () => !email;
+  const missing = () => !email, half = () => missing() && !!$('[data-email][aria-invalid]')?.value.trim(); // half: typed, left, and not a whole address
   const facts = (rows) => `<dl class="ui-dl ui-dl--rows facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const sum = (text, button = '') => `<div class="sum"><p>${text}</p>${button}</div>`;
   const table = (cols, rows, attr = '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c, i) => `<th${i === cols.length - 1 ? ' class="is-num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody ${attr}>${rows}</tbody></table></div>`;
@@ -74,7 +74,7 @@
 
   /* What each part says in one line, and what it holds */
   const LINE = {
-    details: () => `Greenway Landscaping. ${missing() ? 'No billing email.' : email}`,
+    details: () => `Greenway Landscaping. ${half() ? 'Billing email is not complete.' : missing() ? 'No billing email.' : email}`,
     orders: () => '4 orders this quarter, $4,538.45 in all.',
     invoices: () => '$1,924.50 to be paid, $640.00 of it overdue.',
     files: () => '3 files. The last was added on 3 June.',
@@ -93,8 +93,8 @@
     subscriptions: () => facts([['Plan', 'Monthly supplies box'], ['Price', '$120.00 each month'], ['Next payment', '14 January']]),
     settings: () => facts([['Language', 'English'], ['Currency', 'Australian dollar'], ['Statements', 'Sent on the first of the month']]),
     company: () => facts([['Company', 'Greenway Landscaping'], ['Company number', '<span class="ui-num">41 555 010 142</span>'], ['Industry', 'Gardens and landscaping'], ['Website', 'greenway.example']]),
-    billing: () => facts([['Invoices go to', 'Priya Nair, accounts'], ['Billing email', mail()], ['Send invoices', 'When the order ships']]),
-    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Owed now', '$1,924.50, of which $640.00 is overdue']]),
+    billing: () => facts([['Invoices go to', 'Priya Nair, accounts'], ['Billing email', mail()], ['Send invoices', 'When the order ships'], ['Owed now', '$1,924.50, of which $640.00 is overdue']]),
+    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Discount for paying early', 'None']]),
     tax: () => facts([['Tax', '10% on all products'], ['Tax number', '<span class="ui-num">41 555 010 142</span>']]),
     prices: () => facts([['Price list', 'Trade'], ['Discount', '5% on orders over $1,000.00'], ['Valid until', '31 December 2027']]),
     users: () => facts([['Anna Reid', 'Can order and pay'], ['Tom Becker', 'Can order'], ['Priya Nair', 'Can see invoices']]),
@@ -113,7 +113,7 @@
   function mailed(e, left) {
     const v = e.target.value.trim(), ok = whole(v), was = email; $$('[data-email]').forEach((i) => { if (i !== e.target) i.value = e.target.value; });
     if (ok) { email = v; $$('[data-email]').forEach((i) => i.removeAttribute('aria-invalid')); why(); $$('[data-blocked]').forEach((b) => { b.innerHTML = ''; }); }
-    else if (left) { email = ''; $$('[data-email]').forEach((i) => (v ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); later(why); }
+    else if (left) { email = ''; $$('[data-email]').forEach((i) => (v ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); later(() => { why(); changed('left'); }); }
     if (email !== was) changed('email');
   }
   document.addEventListener('input', (e) => { if (e.target.matches('[data-email]')) mailed(e); });
@@ -122,7 +122,7 @@
   const blocked = (root = document) => $$('[data-blocked]', root).forEach((b) => { b.innerHTML = '<div class="ui-alert ui-alert--bad" role="alert" style="margin-bottom:12px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This customer has no billing email</p><p>Add one in Details, then send the reminder.</p></div><button type="button" class="ui-btn ui-btn--sm" data-fix>Add email</button></div>'; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-remind]'); if (!b) return;
-    if (missing()) { blocked(b.closest('[role="tabpanel"], [role="region"]') ?? document); changed('blocked'); return; }
+    if (missing()) { const p = b.closest('[role="tabpanel"], [role="region"]') ?? document, again = $('[data-fix]', p); if (again) again.focus({ focusVisible: true }); else { blocked(p); changed('blocked'); } return; }
     b.disabled = true; b.textContent = 'Reminder sent'; ui.toast(`Reminder sent to ${email}.`);
     visits.unshift(['Today', 'Reminder sent for INV-2019']); $$('[data-visits]').forEach((v) => { v.innerHTML = visitRows(); }); changed('note');
   });
@@ -145,7 +145,7 @@
   /* The name first, then the count, then a mark. A mark always has words with it. */
   function label() {
     TABS.forEach(([id, name, n]) => {
-      const bad = id === 'details' && tried && missing(), dot = id === 'activity' && draft();
+      const bad = id === 'details' && missing() && (tried || half()), dot = id === 'activity' && draft();
       set(tabOf(id), `<span>${name}</span>${counted && n ? `<span class="ui-tab__n">${n()}</span>` : ''}${bad ? `${ui.icon('alert', 'sm')}<span class="ui-sr">, one thing to fix</span>` : ''}${dot ? '<span class="dot"></span><span class="ui-sr">, note not added yet</span>' : ''}`);
     });
     edges();

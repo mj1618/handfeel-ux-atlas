@@ -4,7 +4,7 @@
 Each row shows what a setting is set to now. Press it to change that one thing.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, tools for people who are not experts, and settings that are read more often than changed.
 - Avoid when: Several settings have to be compared or changed together.
@@ -84,3 +84,12 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a list of answers. Looking is instant, changing takes a few more presses.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.2 of 7
+- Easy: Most questions are answered on the first screen; The old value is selected when a row opens, so you type over it; “Saved. Was 30 days.” with Undo stays in the row; On and Off each say what they mean
+- Hard: Turning one thing on takes open, choose, Save, where a switch takes one press; With something typed, a press beside the sheet on a phone does nothing and does not say why
+- Still open: An unsaved choice blocks the other rows until you save or cancel
+- Verdict: ship

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace rail</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every switcher demo: the frame of a small bookkeeping app, so the switcher has something to switch */
+  body { background: var(--surface); }
+  .stagebox { padding: 24px; }
+  .frame { display: grid; grid-template-columns: 256px minmax(0, 1fr); max-width: 1120px; height: 560px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .side { display: flex; flex-direction: column; min-width: 0; padding: 12px; border-right: 1px solid var(--line); background: var(--bg); }
+  .side .ui-nav { margin-top: 12px; }
+  .side__end { margin-top: auto; }
+  .bar { display: none; }
+  .body { min-width: 0; overflow: auto; }
+  .pg { display: grid; align-content: start; gap: 20px; padding: 24px 32px 32px; outline: 0; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); }
+  .pg h1:focus { outline: 0; }
+  .pg__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .pg__top p { margin: 2px 0 0; color: var(--text-muted); }
+  .pg__where { margin: 0 0 2px; color: var(--text-muted); font-size: var(--fs-13); }
+  .pg .is-late { color: var(--bad); }
+  .draft { display: flex; align-items: flex-end; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .draft .ui-field { flex: 1; min-width: 0; } .draft .ui-field + .ui-field { flex: 0 1 140px; }
+  .ui-menu__item > :is(.ui-avatar, .ui-badge) { flex: none; }
+  .sw .ui-two small { font-size: var(--fs-13); }
+  @media (max-width: 767px) {
+    .stagebox { padding: 0; }
+    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; }
+    .side { display: none; } .body { overflow: visible; }
+    .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+    .pg { padding: 20px 16px 40px; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
+  }
+  /* ---- this option ---- */
+  .frame { grid-template-columns: 72px 216px minmax(0, 1fr); }
+  .rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; border-right: 1px solid var(--line); background: var(--surface-2); overflow-y: auto; }
+  .rail ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .rail li { position: relative; display: grid; place-items: center; width: 71px; height: 52px; }
+  .rail__go { position: relative; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: calc(var(--r-lg) + 2px); background: none; cursor: pointer; touch-action: none; }
+  .rail__go:hover { background: var(--wash-2); }
+  .rail__go[aria-current] { box-shadow: inset 0 0 0 2px var(--text); }
+  .rail li:has([aria-current])::before { content: ""; position: absolute; left: 0; width: 4px; height: 28px; border-radius: 0 3px 3px 0; background: var(--text); }
+  .rail__go .ui-avatar { width: 40px; height: 40px; font-size: 14px; }
+  .rail__n { position: absolute; top: -3px; right: -5px; box-shadow: 0 0 0 2px var(--surface-2); }
+  .rail li.is-held { z-index: 2; } .rail li.is-held .rail__go { box-shadow: var(--shadow); background: var(--surface); cursor: grabbing; }
+  .side .co { display: grid; padding: 4px 8px 0; } .side .co small { color: var(--text-muted); font-size: var(--fs-13); }
+  .bar b { flex: 1; min-width: 0; } .bar .rail__go { width: 44px; height: 44px; margin-right: 8px; } .bar .ui-avatar { width: 32px; height: 32px; font-size: 12px; } .bar .rail__n { top: -2px; right: -8px; box-shadow: 0 0 0 2px var(--surface); }
+  .drawer > .in { display: grid; grid-template-columns: 72px minmax(0, 1fr); height: 100%; } .drawer .side { display: flex; border: 0; } .drawer .rail { display: flex; }
+  .drawer .ui-nav__item { min-height: 44px; }
+  @media (max-width: 767px) { .frame > .rail { display: none; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame">
+  <nav class="rail" aria-label="Companies" id="rail"></nav>
+  <aside class="side" id="side"></aside>
+  <div class="body"><div class="bar" id="bar"></div><main class="pg"></main></div>
+</div></div>
+<div class="ui-tooltip" id="tip" popover="manual" role="tooltip"></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left drawer" id="drawer" aria-label="Companies and menu"><div class="in"><nav class="rail" aria-label="Companies" id="rail-phone"></nav><div class="side" id="side-phone"></div></div></dialog>
+<script>
+/* ---- A bookkeeping app. Priya Nair keeps the books of several companies. Every switcher demo uses the same people, companies and pages. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const CO = {
+  fitzroy: { name: 'Northside Cafe', at: 'Fitzroy', c: 2 },
+  geelong: { name: 'Northside Cafe', at: 'Geelong', c: 4 },
+  bright: { name: 'Bright & Lane Interiors', at: 'Newcastle', c: 3 },
+  hotel: { name: 'Harbour Hotel', at: 'Hobart', c: 1 },
+  cedar: { name: 'Cedar Dental', at: 'Ballarat', c: 5, no: ['payroll'] },
+};
+const PAGES = { home: ['Home', 'home'], invoices: ['Invoices', 'file'], bills: ['Bills', 'receipt'], payroll: ['Payroll', 'users'] };
+const initials = (n) => n.replace(/[^\p{L}\s]/gu, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--square ui-avatar--${CO[id].c}" aria-hidden="true">${initials(CO[id].name)}</span>`;
+const full = (id) => (CO[id].at ? `${CO[id].name}, ${CO[id].at}` : CO[id].name);
+
+/* The books of a company are made from its id, so they are always the same and never the same as next door's */
+const WHO = ['Olivia Grant', 'Daniel Osei', 'Wattle Primary School', 'Ana Ferreira', 'Mei Tanaka', 'Hillside Rowing Club', 'Callum Reid', 'Ingrid Solberg', 'Station Street Offices', 'Yusuf Demir', 'Sofia Marin', 'Eastern Property Group'];
+const FROM = ['Coast Coffee Roasters', 'City Water', 'Harbour Bakery', 'Clean Linen Service', 'Loom and Field Fabrics', 'Eastside Print', 'Bluegum Energy', 'Corner Hardware', 'Metro Courier', 'Orchard Produce'];
+const seed = (s) => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; };
+function books(id) {
+  const co = CO[id]; if (co.books) return co.books; if (co.fresh) return (co.books = { invoices: [], bills: [], payroll: [], bank: 0 });
+  const r = seed(id + 'x'), pick = (list, n) => list.map((x) => [r(), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+  const amount = (a, b) => Math.round((a + r() * (b - a)) * 20) / 20, base = 1000 + Math.floor(r() * 3000), late = id === 'fitzroy' ? 2 : Math.floor(r() * 4), soon = Math.floor(r() * 4);
+  return (co.books = {
+    invoices: pick(WHO, 6).map((who, i) => ({ who, no: `INV-${base - i * 3}`, due: i < late ? `${[4, 11, 18][i]} Dec` : i < 5 ? `${3 + i * 4} Jan` : '2 Dec', sum: amount(90, 1900), st: i < late ? 'late' : i < 5 ? 'open' : 'paid' })),
+    bills: pick(FROM, 5).map((who, i) => ({ who, no: `Bill ${base + 200 - i}`, due: i < soon ? `${29 + i} Dec` : i < 4 ? `${6 + i * 4} Jan` : '8 Dec', sum: amount(60, 1400), st: i < soon ? 'pay' : i < 4 ? 'open' : 'paid' })),
+    payroll: ['31 Dec', '17 Dec', '3 Dec', '19 Nov'].map((d, i) => ({ who: `Pay run to ${d}`, no: `${4 + Math.floor(co.c * 2)} people`, due: d, sum: amount(8200, 9400), st: i ? 'paid' : 'pay' })),
+    bank: 2 + Math.floor(r() * 14),
+  });
+}
+const lateOf = (id) => books(id).invoices.filter((x) => x.st === 'late'), payOf = (id) => books(id).bills.filter((x) => x.st === 'pay');
+const total = (rows) => ui.money(rows.reduce((n, x) => n + x.sum, 0)), count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const STATUS = { late: '<span class="is-late">Overdue</span>', open: 'Not due yet', paid: '<span class="ui-muted">Paid</span>', pay: 'Pay this week' };
+const drafts = {}; // what somebody was typing, kept per company
+const table = (cols, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c) => `<th${c[0] === '#' ? ' class="is-num"' : ''}>${c.replace('#', '')}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(x.who)}</span><small>${x.no}</small></span></td><td data-m="meta">${x.due}</td><td class="is-num" data-m="end">${ui.money(x.sum)}</td><td data-m="status">${STATUS[x.st]}</td></tr>`).join('')}</tbody></table></div>`;
+const top_ = (id, h, lead, button = '') => `<div class="pg__top"><div><p class="pg__where">${esc(full(id))}</p><h1 tabindex="-1">${h}</h1><p>${lead}</p></div>${button}</div>`;
+function pageHtml(id, page) {
+  const b = books(id), late = lateOf(id), pay = payOf(id);
+  if (CO[id].fresh) return `${top_(id, PAGES[page][0], 'Nothing here yet.')}<div class="ui-empty">${ui.art('money')}<h3>${esc(CO[id].name)} is ready</h3><p>Connect its bank account and the last 90 days appear here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-say="Bank connection opens here">Connect a bank account</button></div></div>`;
+  if (page === 'home') return `${top_(id, 'Home', 'What needs doing today.')}<div class="ui-card"><ul class="ui-list">${[['invoices', 'file', count(late.length, 'overdue invoice'), total(late)], ['bills', 'receipt', count(pay.length, 'bill') + ' to pay this week', total(pay)], ['home', 'bank', count(b.bank, 'bank line') + ' to match', '']].filter((x) => x[2][0] !== '0').map(([p, icon, text, sum]) => `<li><button class="ui-list__row" type="button" data-page="${p}">${ui.icon(icon)}<span class="ui-list__main">${text}</span><span class="ui-list__end"><span class="ui-num">${sum}</span>${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul></div>`;
+  if (page === 'invoices') { const d = drafts[id];
+    return `${top_(id, 'Invoices', `${late.length ? `${late.length} overdue, ${total(late)}` : 'None overdue'}.`, d ? '' : '<button class="ui-btn ui-btn--primary" type="button" data-new>New invoice</button>')}${d ? `<form class="draft" data-draft><div class="ui-field"><label class="ui-label" for="d-who">Customer</label><input class="ui-input" id="d-who" name="who" value="${esc(d.who)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="d-sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-sum" name="sum" inputmode="decimal" value="${esc(d.sum)}"></div></div><button class="ui-btn ui-btn--primary">Save invoice</button><button class="ui-btn" type="button" data-drop>Discard</button></form>` : ''}${table(['Customer', 'Due', '#Amount', 'Status'], b.invoices)}`; }
+  if (page === 'bills') return top_(id, 'Bills', pay.length ? `${count(pay.length, 'bill')} to pay this week, ${total(pay)}.` : 'Nothing to pay this week.') + table(['Supplier', 'Due', '#Amount', 'Status'], b.bills);
+  return top_(id, 'Payroll', 'The next pay day is 31 December.') + table(['Pay run', 'Pay day', '#Amount', 'Status'], b.payroll);
+}
+const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
+
+/* Go somewhere. The same page in the other company if it has one, its Home if not. */
+const app = { co: 'fitzroy', page: 'invoices', draw() {} };
+function go(id, page = app.page, { focus = true, quiet } = {}) {
+  const moved = id !== app.co, lost = CO[id].no?.includes(page), had = moved && drafts[app.co] && (drafts[app.co].who || drafts[app.co].sum) ? app.co : '';
+  if (lost) page = 'home'; $$('.ui-toast').forEach((x) => x.remove());
+  Object.assign(app, { co: id, page }); app.draw();
+  $('.pg').innerHTML = pageHtml(id, page); $('.body').scrollTop = 0; document.title = `${PAGES[page][0]}, ${full(id)}`;
+  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll here, so this is its Home.</p></div></div>`); }
+  if (quiet) return;
+  if (had) ui.toast(`Your invoice draft is kept in ${full(had)}`, { action: 'Go back', onAction: () => go(had, 'invoices') });
+  if (moved) ui.say(`Now in ${full(id)}, ${PAGES[page][0]}`);
+  if (focus) $('.pg h1').focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-page], [data-new], [data-drop], [data-say]'); if (!t) return;
+  if (t.dataset.page) { e.preventDefault(); $('dialog[open]')?.close(); go(app.co, t.dataset.page); }
+  if ('new' in t.dataset) { drafts[app.co] = { who: '', sum: '' }; go(app.co); $('#d-who').focus(); }
+  if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
+  if (t.dataset.say) ui.toast(t.dataset.say);
+});
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('submit', (e) => {
+  if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
+  const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }
+  const b = books(app.co); b.invoices.unshift({ who: d.who.trim(), no: `INV-${3 + Math.max(...b.invoices.map((x) => +x.no.slice(4)))}`, due: '27 Jan', sum, st: 'open' }); delete drafts[app.co]; const at = full(app.co); go(app.co); ui.toast(`Invoice saved in ${at}`);
+});
+
+/* ---- this option ---- */
+/* Every company keeps its own place: come back and you are where you left it */
+let order = ['fitzroy', 'geelong', 'bright', 'hotel', 'cedar'], place = { fitzroy: 'invoices', geelong: 'bills', bright: 'invoices', hotel: 'home', cedar: 'home' }, fresh = { geelong: 3, hotel: 12 };
+delete CO.cedar.no;
+const pill = (n) => (n ? `<span class="ui-count ui-count--accent rail__n" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : '');
+const railHtml = () => `<ul>${order.map((id, i) => `<li data-li="${id}"><button class="rail__go" type="button" data-co="${id}"${id === app.co ? ' aria-current="true"' : ''} aria-label="${esc(full(id))}${fresh[id] ? `, ${fresh[id]} new` : ''}" data-tip="${esc(full(id))}"${i < 9 ? ` data-key="${ui.keyText(`alt+${i + 1}`)}"` : ''}>${face(id, 'lg')}${pill(fresh[id])}</button></li>`).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-tip="Add a company" aria-label="Add a company" data-add>${ui.icon('plus')}</button>`;
+app.draw = () => {
+  place[app.co] = app.page; delete fresh[app.co];
+  $('#rail').innerHTML = $('#rail-phone').innerHTML = railHtml();
+  $('#side').innerHTML = $('#side-phone').innerHTML = `<div class="co"><b class="ui-strong">${esc(CO[app.co].name)}</b><small>${CO[app.co].at}</small></div>${navHtml(app.page)}`;
+  const others = Object.values(fresh).reduce((a, b) => a + b, 0);
+  $('#bar').innerHTML = `<button class="rail__go" type="button" data-ui-dialog="drawer" aria-label="Companies and menu${others ? `, ${others} new elsewhere` : ''}">${face(app.co, 'md')}${pill(others)}</button><b class="ui-truncate">${esc(CO[app.co].name)}</b>`;
+};
+const swap = (id) => { if (id === app.co) return $('#drawer').close(); const inRail = document.activeElement?.closest?.('#rail'); $('#drawer').open && $('#drawer').close(); go(id, place[id], { focus: false }); if (inRail) $(`#rail [data-co="${id}"]`).focus({ focusVisible: false }); else $('.pg h1').focus({ preventScroll: true }); };
+let dragged = false;
+document.addEventListener('click', (e) => {
+  const co = e.target.closest('.rail [data-co]'); if (co && !dragged) swap(co.dataset.co);
+  if (e.target.closest('[data-add]')) ui.toast('Adding a company opens here');
+});
+const move = (id, to) => { order = order.filter((x) => x !== id); order.splice(Math.max(0, Math.min(order.length, to)), 0, id); };
+document.addEventListener('keydown', (e) => {
+  const n = e.altKey && !e.metaKey && !e.ctrlKey && /^Digit([1-9])$/.exec(e.code); if (n && order[n[1] - 1]) { e.preventDefault(); return swap(order[n[1] - 1]); }
+  const b = e.target.closest?.('.rail [data-co]'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!b || !d) return; e.preventDefault();
+  const id = b.dataset.co, box = b.closest('.rail').id, i = order.indexOf(id);
+  if (e.altKey) { move(id, i + d); app.draw(); $(`#${box} [data-co="${id}"]`).focus(); ui.say(`${full(id)}, place ${order.indexOf(id) + 1} of ${order.length}`); }
+  else $(`#${box} [data-co="${order[(i + d + order.length) % order.length]}"]`).focus();
+});
+/* The name stands beside the picture, so it never covers the next company */
+const tip = $('#tip'), hideTip = () => tip.matches(':popover-open') && tip.hidePopover();
+const showTip = (b) => { hideTip(); if (!b || b.closest('dialog')) return; tip.innerHTML = `${b.dataset.tip.replace(/[&<]/g, (c) => `&#${c.charCodeAt(0)};`)}${b.dataset.key ? ` <kbd>${b.dataset.key}</kbd>` : ''}`; tip.showPopover(); const r = b.getBoundingClientRect(); tip.style.left = `${r.right + 14}px`; tip.style.top = `${r.top + r.height / 2 - tip.offsetHeight / 2}px`; };
+document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const b = e.target.closest('.rail [data-tip]'); b ? showTip(b) : hideTip(); } });
+document.addEventListener('focusin', (e) => { const b = e.target.closest('.rail [data-tip]'); b && b.matches(':focus-visible') ? showTip(b) : hideTip(); });
+for (const t of ['pointerdown', 'scroll', 'pointerleave']) document.addEventListener(t, hideTip, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+/* Drag to put them in your own order */
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.rail [data-co]'); if (!b || e.button) return; const li = b.closest('li'), id = b.dataset.co, y0 = e.clientY, start = order.indexOf(id), h = 56; dragged = false;
+  const step = (y) => Math.max(0, Math.min(order.length - 1, start + Math.round((y - y0) / h)));
+  const mv = (ev) => { if (!dragged && Math.abs(ev.clientY - y0) < 6) return; dragged = true; li.classList.add('is-held'); li.style.translate = `0 ${ev.clientY - y0}px`; const at = step(ev.clientY); $$('li', li.parentElement).forEach((x, i) => { if (x !== li) x.style.translate = `0 ${i > start && i <= at ? -h : i < start && i >= at ? h : 0}px`; }); };
+  const end = (ev) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); if (!dragged) return; if (ev.type === 'pointerup') move(id, step(ev.clientY)); app.draw(); setTimeout(() => { dragged = false; }); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+});
+go('fitzroy', 'invoices', { quiet: true });
+document.addEventListener('ui:state', () => setTimeout(() => {
+  if (ui.state === 'switched') go('geelong', place.geelong, { focus: false });
+  if (ui.state === 'nothing-new') { fresh = {}; app.draw(); }
+  if (ui.state === 'in-the-drawer') ui.open('drawer');
+}));
+</script>
+</body>
+</html>

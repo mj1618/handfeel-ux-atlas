@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category directory: find a tradesperson</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page around the options: the same in every option of this type */
+  body { background: var(--surface); }
+  .top { display: grid; grid-template-columns: auto minmax(0, 460px) 1fr; align-items: center; gap: var(--sp-6); min-height: 64px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 28px; height: 28px; }
+  .near { justify-self: end; } input[type="search"]::-webkit-search-cancel-button { display: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }
+  .hello { display: grid; gap: 4px; } h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } h1:focus { outline: 0; }
+  .hello p, .lead { margin: 0; color: var(--text-muted); max-width: 68ch; text-wrap: pretty; }
+  h2.h { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .wrap > nav[aria-label="Breadcrumb"] { margin-bottom: calc(var(--sp-3) * -1); }
+  .back { justify-self: start; margin: -8px 0 -8px -10px; }
+
+  /* one business in a list */
+  .bizs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .biz { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 132px 112px; gap: 2px var(--sp-4); align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .biz > .ui-avatar { margin-top: 2px; }
+  .biz h2, .biz h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; } .biz p { margin: 0; line-height: 20px; text-wrap: pretty; } .biz .meta { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); }
+  .go { color: var(--text); text-decoration: none; overflow-wrap: anywhere; } .go::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .go:hover { text-decoration: underline; text-underline-offset: 3px; } .go:focus-visible { outline: 0; } .go:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 0; }
+  .biz .fact { font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .biz .fact small { display: block; font-size: inherit; color: var(--text-muted); }
+  .star { white-space: nowrap; font-variant-numeric: tabular-nums; } .star svg { width: 13px; height: 13px; margin: 0 3px 0 0; vertical-align: -1.5px; fill: currentColor; } .star b { font-weight: var(--fw-medium); color: var(--text); }
+  .more { display: flex; align-items: center; gap: var(--sp-4); }
+  .listhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: var(--h-md); } .listhead .ui-select { width: 176px; }
+  .sort { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+
+  /* one trade, with its jobs at the side */
+  .tradecols { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .jobs { margin: 0; padding: 0; list-style: none; } .jobs a { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 7px 10px; margin-inline: -10px; border-radius: var(--r-md); color: var(--text); text-decoration: none; line-height: 20px; } .jobs a span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .jobs a:hover { background: var(--wash-1); } .jobs a[aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .jobs__h { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+
+  /* one business, opened */
+  .one { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6) var(--sp-12); align-items: start; } .one > div { display: grid; gap: var(--sp-6); }
+  .one__top { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-4); align-items: center; } .one__top p { margin: 2px 0 0; color: var(--text-muted); }
+  .one__line { margin: 0; font-size: var(--fs-16); line-height: 25px; max-width: 60ch; text-wrap: pretty; } .one ul.plain { margin: var(--sp-2) 0 0; padding: 0; list-style: none; display: grid; gap: 6px; } .one ul.plain li { display: flex; gap: 8px; align-items: center; } .one ul.plain svg { width: 16px; height: 16px; color: var(--text-muted); }
+  .said { margin: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .said p { margin: 0; max-width: 64ch; text-wrap: pretty; } .said footer { margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .side { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .sugg.ui-popover { padding: 0; max-width: none; overflow: hidden; } .sugg .ui-listbox { max-height: 380px; }
+
+  @media (max-width: 860px) {
+    .top { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-2); padding: 8px var(--sp-4) 12px; } .top--bare { padding-bottom: 8px; } .top--bare > span { display: none; } .top .ui-kbd { display: none; } .top .find { grid-column: 1 / -1; grid-row: 2; }
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; }
+    .tradecols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .tradecols aside .jobs { display: flex; gap: var(--sp-2); margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); overflow-x: auto; scrollbar-width: none; } .tradecols aside .jobs a { margin: 0; min-height: 40px; align-items: center; padding: 0 12px; border: 1px solid var(--line-press); white-space: nowrap; gap: 6px; } .tradecols .jobs__h { display: none; }
+    .one { grid-template-columns: minmax(0, 1fr); } .one > .side { order: -1; } .one > div:first-child { display: contents; } .one > div:first-child > * { order: 1; } .one > div:first-child > .one__top { order: -3; } .one > div:first-child > .one__line, .one > div:first-child > .ui-alert { order: -2; }
+  }
+  @media (max-width: 640px) {
+    .biz { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .biz .fact { grid-row: 2; margin-top: 4px; } .biz .fact--when { grid-column: 2; } .biz .fact--cost { grid-column: 3; text-align: right; } .biz .fact small { display: inline; } .biz > div:not(.fact) { grid-column: 2 / -1; }
+    .listhead .sort { width: 100%; } .listhead .ui-select { flex: 1; width: auto; } .more { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
+  /* this option */
+  .map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8); }
+  .map h2 { margin: 0; padding-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
+  .map ul { margin: 0; padding: 0; list-style: none; }
+  .map a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 8px; margin-inline: -8px; border-radius: var(--r-md); color: var(--text); text-decoration: none; } .map li { border-bottom: 1px solid var(--line); }
+  .map a:hover { background: var(--wash-1); } .map a svg { grid-row: span 2; width: 20px; height: 20px; color: var(--text-muted); } .map a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .map b { font-weight: var(--fw-strong); line-height: 20px; } .map .n { font-variant-numeric: tabular-nums; line-height: 20px; color: var(--text-muted); } .map small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-top: 2px; }
+  .which { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); } .which ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-8); } .which li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); } .which li a { display: inline-block; padding: 3px 0; margin: -3px 0; line-height: 18px; } .which li span:last-child { color: var(--text-muted); }
+  @media (max-width: 1100px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .which ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .map, .which ul { grid-template-columns: minmax(0, 1fr); } .map { gap: var(--sp-6); } .which a { display: inline-block; padding: 12px 0; } .which li { padding: 4px 0; align-items: center; } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script>
+/* ---- This option ---- */
+const LINE = {
+  plumbers: '<path d="M10 2.8c3 3.6 4.8 6 4.8 8.6a4.8 4.8 0 0 1-9.6 0C5.2 8.800 7 6.400 10 2.800z"/>', heating: '<path d="M10 17a4.600 4.600 0 0 0 4.600-4.600c0-3.400-3.200-4.400-2.800-8.900-3 1.300-4.300 3.600-4 6-.900-.300-1.400-1-1.500-1.900-.700 1.100-1 2.700-.9 4.800A4.600 4.600 0 0 0 10 17z"/>', solar: '<path d="M4.500 5h11l2 9h-15zM10 5v9M3.500 9.500h13M10 14v3M7 17h6"/>',
+  builders: '<path d="M3 4.500h14v11H3zM3 8.200h14M3 11.800h14M8 4.500v3.700M13 8.200v3.600M7 11.800v3.700M12.500 11.800v3.700"/>', painters: '<path d="M3.500 3.500h11v4h-11zM14.500 5.500h2.500v4H10v2.500M8.700 12h2.600v5H8.700z"/>', carpenters: '<path d="M6 4h6.500l2.500 2.500H12V8H6zM8 8h2.500v9H8z"/>', roofers: '<path d="M2.500 10.500 10 4l7.500 6.500M5 9v7h10V9M8 16v-4h4v4"/>', tilers: '<path d="M3.500 3.500h5.500V9H3.500zM11 3.500h5.500V9H11zM3.500 11h5.500v5.500H3.500zM11 11h5.500v5.500H11z"/>', handyman: '<path d="M12.800 3.200a4 4 0 0 0-4.300 5.500l-5 5a1.700 1.700 0 0 0 2.600 2.600l5-5a4 4 0 0 0 5.500-4.300l-2.400 2-2.300-.6-.6-2.300z"/>',
+  gardeners: '<path d="M10 17V9M10 11.500C6.500 11.500 4 9.500 4 5.500c4 0 6 2 6 6zM10 9.500c0-3.500 2-5.500 6-5.500 0 3.500-2.500 5.500-6 5.500z"/>', fencing: '<path d="M4 17V6l1.500-2L7 6v11M13 17V6l1.500-2L16 6v11M8.500 17V6L10 4l1.500 2v11M2.500 9h15M2.500 13.500h15"/>', trees: '<path d="M10 17v-6M10 3l4.500 5h-2.200l3.200 4.500h-11L7.700 8H5.500z"/>', paving: '<path d="M7.500 3.500 3 16.500h14l-4.500-13M10 4v2.500M10 9v2.500M10 14v2.500"/>',
+  cleaners: '<path d="M8 3.500h4V8H8zM7 8h6l1.500 9h-9zM8.500 13v4M11.500 13v4"/>', pests: '<path d="M6.500 9.500a3.500 3.500 0 0 1 7 0V13a3.500 3.500 0 0 1-7 0zM8 6.500 6.500 4M12 6.500 13.500 4M6.500 10H3M17 10h-3.500M6.800 14 4 16M13.200 14l2.800 2M10 8v8"/>', sweeps: '<path d="M7 17V7h6v10M5.500 7h9V4.500h-9zM4 17h12"/>',
+};
+const KITS = { electricians: 'bolt', locksmiths: 'key', removals: 'truck' };
+const pic = (id) => KITS[id] ? ui.icon(KITS[id]) : `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${LINE[id]}</svg>`;
+const HARD = [['Water stain on the ceiling', ['roofers', 'Leaks and storm damage'], ['plumbers', 'Leaks and burst pipes']], ['Bathroom to redo', ['plumbers', 'Bathrooms'], ['tilers', 'Bathrooms']], ['Door that sticks', ['carpenters', 'Doors and windows'], ['handyman', 'Small repairs']], ['Tree on a power line', ['trees', 'Removal'], ['electricians', 'Faults and power loss']], ['New deck', ['builders', 'Decks and pergolas'], ['carpenters', '']], ['Fence to paint', ['painters', 'Fences and decks'], ['fencing', 'Repairs']]];
+const OPT = {
+  states: { category: () => '#/trade/plumbers', 'empty-category': () => '#/trade/sweeps' },
+  home: () => `${hello()}
+    <div class="map">${G.map((g, i) => `<section aria-labelledby="g${i}"><h2 id="g${i}">${g}</h2><ul>${T.filter((t) => t.g === i).sort((a, b) => b.n - a.n).map((t) => `<li><a href="#/trade/${t.id}">${pic(t.id)}<b>${t.name}</b><span class="n">${t.n}<span class="ui-sr"> ${t.n === 1 ? 'business' : 'businesses'}</span></span><small>${t.n ? t.jobs.slice(0, 3).map((j, k) => k ? j.toLowerCase() : j).join(', ') : 'Nobody yet'}</small></a></li>`).join('')}</ul></section>`).join('')}</div>
+    <section class="which"><h2 class="h">Could be two trades?</h2><ul>${HARD.map(([p, ...tt]) => `<li><span>${p}</span><span>${tt.map(([id, job]) => `<a class="ui-link" href="${link('trade/' + id, { job })}">${TR[id].name}</a>`).join(' or ')}</span></li>`).join('')}</ul></section>`,
+};
+
+/* ---- The directory. Invented: valley, towns, businesses. The same in every option of this type. ---- */
+const esc = ui.escape, n0 = (n) => n.toLocaleString('en-AU'), many = (n, one, more) => `${n0(n)} ${n === 1 ? one : more || one + 's'}`;
+const TOWNS = { Millbrook: [0, 0], Alderton: [6, 2], Westlea: [-5, 1], Stonebridge: [3, -6], 'Harlow Cross': [-4, -7], Kingsford: [11, -2], Fernhill: [8, 8], 'Upper Alder': [-2, 10], 'Cedar Point': [-13, -5], 'Redgum Flat': [17, 6] };
+const G = ['Water, power and heat', 'Building and repairs', 'Outside the house', 'Around the home'];
+/* id: [name, one of them, group, how many, jobs, words for names, lowest and highest call-out] */
+const TRADES = {
+  plumbers: ['Plumbers', 'plumber', 0, 246, ['Leaks and burst pipes', 'Hot water', 'Blocked drains', 'Bathrooms', 'Gas fitting'], ['Plumbing', 'Plumbing', 'Plumbing and Gas', 'Hot Water', 'Drains'], 70, 120],
+  electricians: ['Electricians', 'electrician', 0, 231, ['Faults and power loss', 'Lights and fans', 'Switchboards', 'Car chargers', 'Rewiring'], ['Electrical', 'Electrical', 'Electrics', 'Power', 'Lighting'], 75, 120],
+  heating: ['Heating and cooling', 'heating engineer', 0, 88, ['Air conditioning', 'Gas heaters', 'Ducted systems', 'Yearly service'], ['Heating', 'Air', 'Climate', 'Heating and Cooling'], 80, 130],
+  solar: ['Solar installers', 'solar installer', 0, 42, ['New panels', 'Batteries', 'Repairs and cleaning'], ['Solar', 'Solar Power', 'Energy'], 0, 90],
+  builders: ['Builders', 'builder', 1, 198, ['Renovations', 'Extensions', 'Decks and pergolas', 'Structural repairs', 'New homes'], ['Building', 'Builders', 'Construction', 'Homes', 'Renovations'], 0, 90],
+  painters: ['Painters', 'painter', 1, 187, ['Inside', 'Outside', 'Fences and decks', 'Wallpaper'], ['Painting', 'Painters', 'Decorating'], 0, 60],
+  carpenters: ['Carpenters', 'carpenter', 1, 164, ['Doors and windows', 'Kitchens and cabinets', 'Shelves and built-ins', 'Stairs'], ['Carpentry', 'Joinery', 'Cabinets', 'Woodwork'], 0, 90],
+  roofers: ['Roofers', 'roofer', 1, 121, ['Leaks and storm damage', 'Gutters', 'Tiled roofs', 'Metal roofs', 'Skylights'], ['Roofing', 'Roofing', 'Roofs', 'Gutters'], 0, 110],
+  tilers: ['Tilers', 'tiler', 1, 96, ['Bathrooms', 'Floors', 'Splashbacks', 'Regrouting'], ['Tiling', 'Tiles', 'Tile and Stone'], 0, 70],
+  handyman: ['Handyman services', 'handyman', 1, 64, ['Small repairs', 'Furniture assembly', 'Shelves and pictures', 'Rental repairs'], ['Handyman', 'Home Repairs', 'Property Care'], 40, 80],
+  gardeners: ['Gardeners', 'gardener', 2, 138, ['Lawns', 'Hedges and pruning', 'Planting and design', 'Clean-ups', 'Watering systems'], ['Gardens', 'Lawns', 'Garden Care', 'Landscapes'], 0, 60],
+  fencing: ['Fencing', 'fencing contractor', 2, 37, ['Timber fences', 'Metal fences', 'Gates', 'Repairs'], ['Fencing', 'Fences and Gates'], 0, 80],
+  trees: ['Tree care', 'tree surgeon', 2, 29, ['Pruning', 'Removal', 'Stump grinding'], ['Tree Care', 'Tree Services'], 0, 120],
+  paving: ['Paving and driveways', 'paver', 2, 22, ['Driveways', 'Paths and patios', 'Retaining walls'], ['Paving', 'Driveways'], 0, 80],
+  cleaners: ['Cleaners', 'cleaner', 3, 72, ['Regular cleaning', 'End of lease', 'Windows', 'Carpets'], ['Cleaning', 'Cleaners', 'Home Cleaning'], 0, 40],
+  locksmiths: ['Locksmiths', 'locksmith', 3, 27, ['Locked out', 'New locks', 'Safes'], ['Locksmiths', 'Locks'], 60, 110],
+  pests: ['Pest control', 'pest controller', 3, 24, ['Termites', 'Rodents', 'Spiders and ants'], ['Pest Control'], 0, 90],
+  removals: ['Removals', 'removalist', 3, 14, ['House moves', 'Single items', 'Storage'], ['Removals', 'Moving'], 0, 80],
+  sweeps: ['Chimney sweeps', 'chimney sweep', 3, 0, ['Sweeping', 'Inspections'], ['Sweeps'], 0, 80],
+};
+const T = Object.entries(TRADES).map(([id, [name, one, g, n, jobs, words, lo, hi]]) => ({ id, name, one, g, n, jobs, words, lo, hi })), TR = Object.fromEntries(T.map((t) => [t.id, t]));
+const BIZ = [];
+(() => {
+  let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)], upto = (n) => Math.floor(rnd() * n);
+  const names = new Set();
+  const add = (o) => { const [x, y] = TOWNS[o.town]; names.add(o.name); BIZ.push({ x: x + (rnd() - .5) * 3, y: y + (rnd() - .5) * 3, id: BIZ.length + 1, phone: '02 5550 ' + (1000 + (BIZ.length * 7 + 142) % 9000), people: 1 + upto(6), since: 1988 + upto(36), week: 0, month: 0, year: 0, checked: '2026-' + String(1 + upto(12)).padStart(2, '0'), ...o });
+    const b = BIZ.at(-1); if (/&| and /.test(b.name)) b.people = Math.max(2, b.people); if (b.free === 4 && !b.holidays) b.free = 5; if (b.free > 1 && b.free % 7 === 6) b.free++; /* no work on New Year's Day or Sundays */ };
+  /* name, trade, town, jobs, one line, call-out, days until free, stars, reviews, recommended this month, more */
+  const w = (name, trade, town, j, line, call, free, stars, reviews, month, more) => add({ name, trade, town, jobs: j.map((i) => TR[trade].jobs[i]), line, call, free, stars, reviews, month, week: Math.round(month * .27 + (reviews % 9)), year: reviews + month, checked: '2026-10', hand: 1, ...more });
+  w('Carter Plumbing', 'plumbers', 'Millbrook', [0, 1, 2], 'Burst pipes, hot water and drains, with a price before any work starts.', 80, 1, 4.9, 312, 148, { holidays: 1, people: 6 });
+  w('Carter Plumbing', 'plumbers', 'Westlea', [3, 4], 'Bathroom refits and gas. Not connected with Carter Plumbing in Millbrook.', 95, 12, 4.4, 57, 9);
+  w('Tran & Daughters Plumbing', 'plumbers', 'Alderton', [0, 3], 'Finds leaks without opening the wall, and refits small bathrooms.', 90, 2, 4.8, 164, 96);
+  w('Blue Wren Hot Water', 'plumbers', 'Stonebridge', [1, 4], 'Hot water units replaced the same day, and the old one taken away.', 0, 1, 4.7, 208, 88);
+  w('Bright Spark Electrical', 'electricians', 'Millbrook', [0, 1, 2], 'Finds faults, fits lights and brings old switchboards up to date.', 85, 1, 4.9, 276, 142, { aka: 'Harlow Electrical', holidays: 1 });
+  w('Nguyen Electrical', 'electricians', 'Alderton', [3, 2], 'Car chargers and switchboards, with the network paperwork done for you.', 95, 4, 4.8, 131, 103);
+  w('Okafor Electrical', 'electricians', 'Westlea', [4, 1], 'Rewires houses while you live in them, one room at a time.', 90, 9, 4.9, 88, 91);
+  w('Kettle & Cole Heating', 'heating', 'Fernhill', [0, 3], 'Repairs and services air conditioners of every make.', 99, 3, 4.6, 119, 62, { holidays: 1 });
+  w('Summit Air', 'heating', 'Kingsford', [0, 2], 'Ducted systems planned room by room, with a drawing before you decide.', 110, 14, 4.5, 74, 31);
+  w('Sunny Side Solar', 'solar', 'Alderton', [0, 1], 'Panels and batteries, sized from a year of your own power bills.', 0, 11, 4.7, 96, 58);
+  w('Marsh & Vale Builders', 'builders', 'Millbrook', [0, 1], 'Kitchens, extra rooms and whole-house renovations with one person to call.', 0, 38, 4.8, 102, 74);
+  w('Haddad Renovations', 'builders', 'Stonebridge', [0, 3], 'Takes on the difficult ones: damp walls, sagging floors, old footings.', 60, 24, 4.7, 61, 47);
+  w('Old Stone Joinery', 'carpenters', 'Upper Alder', [0, 3], 'Sash windows, doors and stairs repaired instead of replaced.', 45, 8, 4.9, 143, 97);
+  w('Petrov Carpentry', 'carpenters', 'Millbrook', [1, 2], 'Shelves, wardrobes and kitchens made to measure.', 0, 19, 4.8, 109, 66);
+  w('Ridgeline Roofing', 'roofers', 'Millbrook', [0, 1, 2], 'Roof repairs with photos before and after, so you see what was done.', 0, 3, 4.8, 187, 121, { people: 5 });
+  w('Dunn Roofing', 'roofers', 'Stonebridge', [0, 3], 'Covers storm damage the same day and comes back to repair it.', 90, 1, 4.7, 154, 84, { aka: 'Dunn & Sons' });
+  w('Gutter Mates', 'roofers', 'Alderton', [1], 'Gutters cleared and mended for one fixed price per house.', 0, 2, 4.6, 233, 79);
+  w('Slate and Copper Roofing', 'roofers', 'Upper Alder', [2, 3], 'Slate, copper and old clay tiles, matched to what is there.', 75, 49, 4.9, 66, 53);
+  w('Silva Tiling', 'tilers', 'Westlea', [0, 1], 'Bathrooms and floors, waterproofed and signed off.', 0, 7, 4.8, 121, 69);
+  w('Level Best Tiling', 'tilers', 'Millbrook', [2, 3], 'Splashbacks in a day, and tired grout made new.', 40, 2, 4.6, 78, 44);
+  w('Fresh Coat Painters', 'painters', 'Alderton', [0, 1], 'Two rooms in a day, furniture moved and put back.', 0, 5, 4.7, 201, 93);
+  w('Lime and Linseed', 'painters', 'Stonebridge', [0, 1], 'Lime wash and linseed paint for old walls that need to breathe.', 0, 16, 4.9, 49, 57);
+  w('Abbott Painting', 'painters', 'Millbrook', [0, 2], 'Happy to come for one door, one wall or one fence.', 25, 1, 4.6, 92, 41);
+  w('Two Hands Handyman', 'handyman', 'Millbrook', [0, 1, 2], 'The list on your fridge, done in one visit and paid by the hour.', 55, 1, 4.9, 264, 117, { people: 1 });
+  w('Home Fix Alder Valley', 'handyman', 'Kingsford', [0, 3], 'Small repairs for homes and rentals, with an invoice for the landlord.', 60, 3, 4.5, 137, 39);
+  w('Greenway Gardens', 'gardeners', 'Fernhill', [1, 2], 'Gardens that survive the summer, planted and looked after.', 0, 10, 4.8, 116, 72);
+  w('Murray Mowing', 'gardeners', 'Millbrook', [0, 3], 'Lawns every two weeks, and overgrown blocks cleared in a day.', 0, 2, 4.7, 172, 81);
+  w('Tall Timber Tree Care', 'trees', 'Harlow Cross', [0, 1], 'Safe work at height by qualified climbers, fully insured.', 0, 6, 4.9, 98, 76);
+  w('Canopy Tree Services', 'trees', 'Alderton', [0, 1], 'Fallen branches cleared at weekends, wood cut and stacked.', 85, 3, 4.6, 54, 35, { holidays: 1 });
+  w('Straight Line Fencing', 'fencing', 'Westlea', [0, 1, 2], 'New fences agreed with your neighbour and built in a week.', 0, 13, 4.6, 83, 46);
+  w('The Fence Repair Company', 'fencing', 'Millbrook', [3, 2], 'One broken post or one gate that sticks. No new fence needed.', 50, 4, 4.7, 71, 38);
+  w('Stonebridge Paving', 'paving', 'Stonebridge', [0, 1], 'Driveways and paths laid on a proper base, guaranteed for ten years.', 0, 27, 4.5, 44, 22);
+  w('Clear View Window Cleaning', 'cleaners', 'Alderton', [2], 'Windows inside and out, up to three floors.', 0, 2, 4.8, 156, 63);
+  w('Mirza Cleaning', 'cleaners', 'Millbrook', [0, 1], 'The same two people every week, and end of lease with a bond promise.', 0, 5, 4.9, 189, 101);
+  w('Quick Key Locksmiths', 'locksmiths', 'Millbrook', [0, 1], 'At your door within the hour, with the price told on the phone.', 95, 0, 4.7, 298, 90, { holidays: 1 });
+  w('Shield Pest Control', 'pests', 'Kingsford', [0, 1, 2], 'Yearly termite checks with a written report.', 0, 5, 4.6, 87, 33);
+  w('Safe Hands Removals', 'removals', 'Alderton', [0, 2], 'House moves with the same crew from door to door.', 0, 9, 4.7, 141, 59);
+  w('Papadopoulos-Winterbourne Heritage Restoration and Structural Carpentry', 'carpenters', 'Upper Alder', [0, 3], 'Repairs timber frames, verandas and stairs in listed houses.', 0, 33, 4.8, 37, 28);
+  const fresh = { fresh: 1, since: 2026, checked: '2026-12', people: 2 };
+  w('Patel Power', 'electricians', 'Fernhill', [1, 0], 'Lights, fans and faults, evenings and Saturdays.', 70, 2, 5, 3, 6, fresh);
+  w('North Star Locksmiths', 'locksmiths', 'Upper Alder', [1, 2], 'New locks and safes for homes and small shops.', 65, 1, 5, 2, 4, fresh);
+  w('Hollis Carpentry', 'carpenters', 'Harlow Cross', [2, 0], 'Built-in shelves and doors that close again.', 0, 4, 0, 0, 2, fresh);
+  w('Fernhill Lawns', 'gardeners', 'Fernhill', [0], 'Small lawns, fair prices, no contract.', 0, 1, 4.7, 6, 7, fresh);
+
+  const sur = 'Abbott Adair Ahmed Albright Allen Andersen Aziz Bailey Baird Baker Barlow Bell Bennett Bianchi Blackwood Boyd Brennan Brooks Burke Byrne Callahan Cameron Chan Clarke Coleman Conti Cooper Costa Cross Dalton Davies Diaz Dixon Doyle Duffy Eaton Edwards Ellis Erikson Evans Farrell Ferrari Finch Fischer Fleming Foster Fraser Gallagher Garcia Gibson Gordon Grant Griffin Gupta Hale Hansen Harding Hassan Hayes Holt Hughes Hunter Ibrahim Ingram Irwin Jackson James Jensen Jordan Joyce Kaur Keane Kelly Khan King Knight Kowalski Lambert Larsen Lawson Le Lewis Lim Logan Lynch Mackay Martin Mason McKenna Mehta Miller Moore Morgan Nash Nelson Nolan Norris Novak O’Brien O’Connor Olsen Osman Owen Palmer Park Pearce Perry Phillips Porter Quinn Quigley Rahman Reed Reid Rizzo Robson Rossi Russo Ryan Santos Schmidt Scott Shah Shaw Simmons Singh Stone Sullivan Taylor Thompson Todd Torres Tucker Turner Underwood Usher Vance Vella Vincent Wade Walsh Ward Watts Webb West Wilson Wong Wright Yates Yilmaz Young Zanetti Zammit'.split(' ');
+  const word = 'Allgood Bluegum Clearwater Corner Eastside Everyday First Fairview Gumtree Highland Hilltop Ironbark Local Magpie Northside Park Prime Reliable Riverside Southside Trusted United Valley Wattle Westside'.split(' ');
+  const tails = ['', ', with a fixed price before we start', '. Small jobs welcome', ', for homes and rentals', ', for shops and offices', '. Evenings by arrangement', '. Quotes by phone within a day', '. Family business', ', and we clean up after', '. Saturdays as well', ', with a photo report', '. No call centre, you talk to us', ', with two years of guarantee'];
+  const low = (s) => s[0].toLowerCase() + s.slice(1), towns = Object.keys(TOWNS);
+  const make = (t, more) => { let name, town = rnd() < .3 ? 'Millbrook' : pick(towns), k = 0;
+    do { const r = rnd(), s = pick(sur), wd = pick(t.words); name = r < .52 ? s + ' ' + wd : r < .62 ? s + ' & Sons ' + wd : r < .72 ? s + ' and ' + pick(sur) + ' ' + wd : r < .8 ? town + ' ' + wd : r < .985 ? pick(word) + ' ' + wd : pick(['1st Choice', '24 Hour', '3 Brothers', '7 Day']) + ' ' + wd; } while (names.has(name) && k++ < 80);
+    const a = upto(t.jobs.length), b = (a + 1 + upto(t.jobs.length - 1)) % t.jobs.length, both = rnd() < .75, reviews = rnd() < .08 ? 0 : 1 + Math.floor(rnd() ** 2 * 140), r = rnd();
+    add({ name, trade: t.id, town, jobs: both ? [t.jobs[a], t.jobs[b]] : [t.jobs[a]], line: t.jobs[a] + (both ? (/ and /.test(t.jobs[a] + t.jobs[b]) ? ', ' : ' and ') + low(t.jobs[b]) : '') + pick(tails) + '.', call: rnd() < .25 || !t.hi ? 0 : Math.round((t.lo + rnd() * (t.hi - t.lo)) / 5) * 5, free: t.jobs[a] === 'Stump grinding' || t.jobs[b] === 'Stump grinding' ? 4 + upto(30) : r < .12 ? 1 : r < .6 ? 2 + upto(12) : 14 + upto(60), stars: reviews ? Math.round((3.7 + Math.sqrt(rnd()) * 1.25) * 10) / 10 : 0, reviews, month: Math.floor(rnd() ** 3 * 34), week: Math.floor(rnd() ** 3 * 9), year: Math.floor(rnd() ** 2 * 110), holidays: rnd() < .05 ? 1 : 0, checked: rnd() < .06 ? pick(['2021-11', '2022-03', '2023-06']) : '2026-' + String(1 + upto(12)).padStart(2, '0'), paid: rnd() < .05 ? 1 : 0, ...more }); };
+  for (const t of T) { let have = BIZ.filter((b) => b.trade === t.id).length; for (; have < t.n; have++) make(t); }
+  for (let i = 0; i < 14; i++) make(T[(i * 5) % 18], { closed: pick(['2026-03', '2026-06', '2026-09']), checked: '2025-11', paid: 0 });
+  BIZ[7].paid = 0;
+})();
+const OPEN = BIZ.filter((b) => !b.closed), byId = new Map(BIZ.map((b) => [b.id, b])), named = (name, town) => BIZ.find((b) => b.name === name && (!town || b.town === town));
+const twice = new Set(BIZ.map((b) => b.name).filter((s, i, a) => a.indexOf(s) !== i));
+
+/* ---- Words for facts ---- */
+let HERE = 'Millbrook';
+const DAY = 'Sun Mon Tue Wed Thu Fri Sat'.split(' '), MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), today = ui.date.today();
+const date = (k, day = true) => { const d = ui.date.addDays(today, k); return (day ? DAY[d.getDay()] + ' ' : '') + d.getDate() + ' ' + MON[d.getMonth()]; };
+const freeText = (b) => b.free === 0 ? 'Today' : b.free === 1 ? 'Tomorrow' : b.free > 30 ? 'Full until ' + date(b.free, false) : date(b.free);
+const monthText = (s) => MON[+s.slice(5) - 1] + ' ' + s.slice(0, 4), old = (b) => b.checked < '2025';
+const far = (b) => { const [x, y] = TOWNS[HERE]; return Math.hypot(b.x - x, b.y - y) * 1.15 + .2; }, km = (b) => far(b).toFixed(far(b) < 10 ? 1 : 0) + '\u00a0km';
+const callText = (b) => b.call ? '$' + b.call : 'Free';
+const starSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L10 14.4l-5.1 2.8L6 11.6 1.8 7.7 7.5 7z"/></svg>';
+const stars = (b) => b.reviews ? `<span class="star">${starSvg}<b>${b.stars.toFixed(1)}</b><span class="ui-sr"> out of 5</span> (${n0(b.reviews)})</span>` : 'No reviews yet';
+const logo = (b, size = 'lg') => { const w = b.name.replace(/^The /, '').replace(/&|\band\b/g, '').split(/\s+/); let h = 0; for (const c of b.name) h = (h * 31 + c.charCodeAt(0)) % 997; return `<span class="ui-avatar ui-avatar--square ui-avatar--${size} ui-avatar--${1 + h % 6}" aria-hidden="true">${esc(w[0][0] + (w[1]?.[0] ?? ''))}</span>`; };
+const PAID = '<span class="ui-badge ui-badge--outline">Paid place</span>';
+const marks = (b, paid) => (paid ? PAID : '') + (b.closed ? '<span class="ui-badge">Closed</span>' : '') + (b.fresh ? '<span class="ui-badge">New</span>' : '');
+const row = (b, { paid, trade, say, tag = 'h3' } = {}) => `<li class="biz">${logo(b)}<div><${tag}><a class="go" href="#/b/${b.id}">${esc(b.name)}</a>${marks(b, paid)}</${tag}><p>${esc(say || b.line)}</p><p class="meta">${stars(b)} · ${trade ? cap(TR[b.trade].one) + ', ' : ''}${b.town}, ${km(b)}${!b.closed && old(b) ? ' · Not checked since ' + monthText(b.checked) : ''}</p></div>
+  ${b.closed ? `<div class="fact fact--when"><small>Closed</small> ${monthText(b.closed)}</div>` : `<div class="fact fact--when"><small>Next free</small> ${freeText(b)}</div><div class="fact fact--cost"><small>Call-out</small> ${callText(b)}</div>`}</li>`;
+const crowd = (t) => t.one === 'handyman' ? 'handymen' : t.one + 's';
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const SORTS = { near: ['Nearest', (a, b) => far(a) - far(b)], soon: ['Soonest free', (a, b) => a.free - b.free || far(a) - far(b)], best: ['Best reviewed', (a, b) => score(b) - score(a)], cheap: ['Lowest call-out', (a, b) => a.call - b.call || far(a) - far(b)] };
+/* a few five-star reviews do not beat hundreds of very good ones */
+const score = (b) => (b.stars * b.reviews + 4.2 * 25) / (b.reviews + 25);
+const sortBox = (now) => `<label class="sort">Sort by <span class="ui-select"><select data-q="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+const moreBtn = (shown, all, step = 20) => all > shown ? `<div class="more"><button class="ui-btn" data-more="${shown + step}">Show ${Math.min(step, all - shown)} more</button><span class="note">${n0(shown)} of ${n0(all)} shown</span></div>` : all > step ? `<p class="note">That is all ${n0(all)}.</p>` : '';
+const hello = () => '<header class="hello"><h1 tabindex="-1">Find a tradesperson in Alder Valley</h1><p>1,800 local businesses, each checked once a year. Pick one, see the facts, then call them.</p></header>';
+
+/* ---- Address: #/what/which?key=value ---- */
+const read = () => { const [p, q] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('?'); return { path: p.split('/').filter(Boolean), q: Object.fromEntries(new URLSearchParams(q || '')) }; };
+const link = (path, q = {}) => { const s = Object.entries(q).filter(([, v]) => v !== '' && v != null).map(([k, v]) => k + '=' + String(v).replace(/[&=#%?+]/g, ' ')).join('&'); return '#/' + path + (s ? '?' + s : ''); };
+let S = { path: [], q: {} }, step = 0, keep = false;
+const go = (hash, { replace, still } = {}) => { keep = !!still; if (replace) { history.replaceState({ step }, '', hash); draw(); } else location.hash = hash; };
+const put = (q, o = { replace: true, still: true }) => go(link(S.path.join('/'), { ...S.q, ...q }), o);
+let from = null;
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a?.matches('[data-job]')) { e.preventDefault(); go(a.getAttribute('href'), { replace: true, still: true }); return; } if (a && !e.metaKey && !e.ctrlKey) { from = a.getAttribute('href'); history.replaceState({ step, y: scrollY, from }, '', location.href); }
+  const m = e.target.closest('[data-more]'); if (m) { const first = document.querySelectorAll('.bizs > li, .ranks > li').length; put({ n: m.dataset.more }); document.querySelectorAll('.bizs > li, .ranks > li')[first]?.querySelector('a')?.focus({ preventScroll: true }); }
+  if (e.target.closest('[data-back]')) { if (step > 0) history.back(); else go('#/'); } });
+addEventListener('popstate', (e) => { const s = e.state; if (s) { step = s.step; keep = false; draw(); requestAnimationFrame(() => { scrollTo(0, s.y || 0); if (s.from) document.querySelector(`main a[href="${CSS.escape ? s.from.replace(/"/g, '\\"') : s.from}"]`)?.focus({ preventScroll: true }); }); } else { step++; history.replaceState({ step }, '', location.href); draw(); } });
+const draw = () => {
+  const main = document.getElementById('main'), y = scrollY, f = document.activeElement?.dataset?.f, still = keep; keep = false; S = { ...read(), still };
+  const view = S.path[0] === 'b' ? onePage : S.path[0] === 'find' ? findPage : S.path[0] === 'trade' ? tradePage : OPT.home;
+  main.innerHTML = `<div class="wrap">${view()}</div>`; OPT.after?.();
+  const inp = document.getElementById('q'); if (inp && document.activeElement !== inp) inp.value = S.path[0] === 'find' ? S.q.q || '' : '';
+  if (still) { scrollTo(0, y); if (f) document.querySelector(`[data-f="${f}"]`)?.focus({ preventScroll: true }); }
+  else { scrollTo(0, 0); if (started) (main.querySelector('[data-focus]') || main.querySelector('h1'))?.focus({ preventScroll: true }); }
+  document.title = (main.querySelector('h1')?.textContent || 'Directory') + ' | Alder Valley Trades';
+};
+let started = false;
+const backLink = (text = 'Back') => `<button class="ui-btn ui-btn--ghost back" data-back>${ui.icon('arrow-left', 'sm')}${text}</button>`;
+
+/* ---- Pages every option shares ---- */
+function onePage() {
+  const b = byId.get(+S.path[1]); if (!b) return `${backLink()}<div class="ui-empty"><h1 tabindex="-1" class="ui-title">This page is gone</h1><p>The business asked us to remove it.</p></div>`;
+  const t = TR[b.trade], like = OPEN.filter((o) => o.trade === b.trade && o !== b && o.jobs.some((j) => b.jobs.includes(j))).sort(SORTS.near[1]).slice(0, 3);
+  const say = [['Came when they said they would and left the place clean.', 'Marcus H.', '14 Dec'], ['Told me the price first, and that was the price I paid.', 'Priya S.', '2 Dec'], ['Explained what was wrong and what could wait until next year.', 'Elena W.', '19 Nov'], ['Good work. I had to ring twice to get a date.', 'Tom B.', '6 Nov'], ['Third time we have called them, and they remembered the house.', 'Aisha K.', '28 Oct']];
+  const r = b.reviews ? [0, 1].slice(0, Math.min(2, b.reviews)).map((i) => say[(b.id + i * 2) % 5]) : [];
+  return `${backLink()}
+  <div class="one"><div>
+    <header class="one__top">${logo(b, 'xl')}<div><h1 tabindex="-1">${esc(b.name)}</h1><p>${cap(t.one)} in ${b.town}</p></div></header>
+    ${b.closed ? `<div class="ui-alert ui-alert--warn">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Closed since ${monthText(b.closed)}</p><p>We keep the page for a year, so you know what happened. Three others who do the same work are below.</p></div></div>` : old(b) ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Not checked since ${monthText(b.checked)}</p><p>They have not sent us a licence and insurance since then. Ask to see both before work starts.</p></div></div>` : ''}
+    <p class="one__line">${esc(b.line)}</p>
+    <section><h2 class="h">What they do</h2><ul class="plain">${b.jobs.map((j) => `<li>${ui.icon('check')}${j}</li>`).join('')}</ul></section>
+    <section class="ui-stack ui-stack--sm"><h2 class="h">What customers say</h2>${r.length ? r.map(([q, who, d]) => `<blockquote class="said"><p>${q}</p><footer>${who}, ${d}</footer></blockquote>`).join('') : '<p class="note">No reviews yet. They joined this year.</p>'}</section>
+    ${like.length ? `<section class="ui-stack ui-stack--sm"><h2 class="h">Others who do this near ${HERE}</h2><ul class="bizs">${like.map((o) => row(o)).join('')}</ul></section>` : ''}
+  </div>
+  <aside class="side" aria-label="Contact and facts">
+    ${b.closed ? '' : `<div class="ui-stack ui-stack--sm"><a class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" href="tel:${b.phone.replace(/ /g, '')}">${ui.icon('phone')}Call ${b.phone}</a><button class="ui-btn ui-btn--block" data-ui-copy="${b.phone}">Copy the number</button></div>`}
+    <dl class="ui-dl ui-dl--start">${b.closed ? '' : `<dt>Next free</dt><dd>${freeText(b)}</dd><dt>Call-out</dt><dd>${callText(b)}</dd>`}<dt>Reviews</dt><dd>${stars(b)}</dd><dt>From ${HERE}</dt><dd>${km(b)}</dd><dt>Licence</dt><dd>Checked ${monthText(b.checked)}</dd><dt>Since</dt><dd>${b.since}, ${many(b.people, 'person', 'people')}</dd></dl>
+  </aside></div>`;
+}
+function rowsPage(list, { paidOk = true, trade } = {}) {
+  const n = +S.q.n || 20, sort = S.q.sort || 'near', sorted = [...list].sort(SORTS[sort][1]), paid = paidOk ? sorted.find((b) => b.paid && far(b) < 25) : null;
+  return { sort, html: `<ul class="bizs">${paid ? row(paid, { paid: true, trade }) : ''}${sorted.filter((b) => b !== paid).slice(0, n - (paid ? 1 : 0)).map((b) => row(b, { trade })).join('')}</ul>${moreBtn(Math.min(n, list.length), list.length)}`, paid };
+}
+function tradePage() {
+  const t = TR[S.path[1]] || T[0], all = OPEN.filter((b) => b.trade === t.id), job = S.q.job || '', list = job ? all.filter((b) => b.jobs.includes(job)) : all;
+  const crumbs = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#/">All trades</a></li><li aria-current="page">${t.name}</li></ol></nav>`;
+  if (!all.length) { const near = OPEN.filter((b) => b.trade === 'roofers').sort(SORTS.near[1]).slice(0, 3);
+    return `${crumbs}<header class="hello"><h1 tabindex="-1">No ${t.name.toLowerCase()} yet</h1><p>Nobody in Alder Valley has joined for this trade. The nearest help is a roofer: many look at a chimney while they are up there.</p></header>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" data-tell="${t.name}">${ui.icon('bell')}Tell me when one joins</button></div>
+    <section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Roofers near ${HERE}</h2><a class="ui-link" href="#/trade/roofers">All 121 roofers</a></div><ul class="bizs">${near.map((b) => row(b)).join('')}</ul></section>`; }
+  const r = rowsPage(list);
+  return `${crumbs}<header class="hello"><h1 tabindex="-1">${t.name}</h1><p>${many(list.length, 'business', 'businesses')}${job ? ' for ' + job.toLowerCase() : ' in Alder Valley'}</p></header>
+  <div class="tradecols"><aside><h2 class="jobs__h" id="jh">What needs doing?</h2><ul class="jobs" aria-labelledby="jh">${['', ...t.jobs].map((j) => `<li><a href="${link('trade/' + t.id, { job: j, sort: S.q.sort })}" data-f="job-${j}" data-job${j === job ? ' aria-current="true"' : ''}><span>${j || 'Everything'}</span><span>${j ? all.filter((b) => b.jobs.includes(j)).length : all.length}</span></a></li>`).join('')}</ul></aside>
+  <div class="ui-stack ui-stack--sm"><div class="listhead"><p class="note">${SORTS[r.sort][0]}${r.sort === 'near' ? ' to ' + HERE : ''} first.${r.paid ? ' One paid place on top, marked.' : ''}</p>${sortBox(r.sort)}</div>${r.html}</div></div>`;
+}
+const hits = (q) => BIZ.filter((b) => ui.matches(b.name + ' ' + (b.aka || '') + ' ' + TR[b.trade].name + ' ' + b.town + ' ' + b.jobs.join(' '), q)).sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q) || !!a.closed - !!b.closed || far(a) - far(b));
+const tradeHits = (q) => T.filter((t) => ui.matches(t.name + ' ' + t.one + ' ' + t.jobs.join(' '), q));
+function findPage() {
+  const q = (S.q.q || '').trim(), list = q ? hits(q) : [], tr = q ? tradeHits(q) : [], n = +S.q.n || 20;
+  return `${backLink()}<header class="hello"><h1 tabindex="-1">${list.length ? many(list.length, 'business', 'businesses') + ' for “' + esc(q) + '”' : 'Nothing found for “' + esc(q) + '”'}</h1><p>${list.length ? 'Matching names first, then trades and jobs, nearest to ' + HERE + ' first.' : 'Try the trade, such as plumber, or only the first letters of the name.'}</p></header>
+  ${tr.length ? `<nav class="ui-row ui-row--wrap" aria-label="Trades that match">${tr.map((t) => `<a class="ui-btn" href="#/trade/${t.id}">All ${t.name.toLowerCase()} <span class="ui-count">${t.n}</span></a>`).join('')}</nav>` : ''}
+  ${list.length ? `<ul class="bizs">${list.slice(0, n).map((b) => row(b, { trade: true })).join('')}</ul>${moreBtn(Math.min(n, list.length), list.length)}` : `<div class="ui-row"><a class="ui-btn" href="#/">Start again</a></div>`}`;
+}
+
+/* ---- Header, search and start ---- */
+document.body.insertAdjacentHTML('afterbegin', `<header class="top${OPT.bare ? ' top--bare' : ''}"><a class="brand" href="#/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="var(--text)"/><path d="M7 14.2 14 8l7 6.2M9.4 12.6V20h9.2v-7.4" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Alder Valley Trades</a>
+  ${OPT.bare ? '<span></span>' : `<form class="find" role="search"><div class="ui-control">${ui.icon('search')}<input class="ui-input" id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sl" aria-autocomplete="list" autocomplete="off" aria-label="Search by trade, job or name" placeholder="Trade, job or name" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear">${ui.icon('x', 'sm')}</button><kbd class="ui-kbd">/</kbd></div></form>`}
+  <button class="ui-btn ui-btn--ghost near" data-ui-menu="towns" data-ui-align="end">${ui.icon('map-pin')}<span>Near <span data-here>Millbrook</span></span>${ui.icon('chevron-down', 'sm')}</button></header>
+  <div class="ui-menu ui-menu--sheet" id="towns" popover>${Object.keys(TOWNS).map((t) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${t === HERE}" data-town="${t}">${ui.icon('check')}<span>${t}</span></button>`).join('')}</div>
+  <div class="ui-popover sugg" id="sugg" popover="manual"><div class="ui-listbox" id="sl" role="listbox" aria-label="Suggestions"></div></div>`);
+document.getElementById('towns').addEventListener('click', (e) => { const b = e.target.closest('[data-town]'); if (!b) return; HERE = b.dataset.town; document.querySelectorAll('[data-town]').forEach((x) => x.setAttribute('aria-checked', x === b)); document.querySelector('[data-here]').textContent = HERE; keep = true; draw(); ui.say('Distances are now from ' + HERE); });
+{ const inp = document.getElementById('q'), box = document.getElementById('sugg'), list = document.getElementById('sl');
+  if (inp) { const shut = () => { ui.hide(box); inp.setAttribute('aria-expanded', false); };
+    const nav = ui.listbox(inp, list, { first: false, pick: (o) => { const to = o.dataset.to; shut(); inp.blur(); go(to); } });
+    const fill = () => { const q = inp.value.trim(); if (!q) return shut(); const tr = tradeHits(q).slice(0, 4), bs = hits(q), nm = bs.filter((b) => ui.matches(b.name + ' ' + (b.aka || ''), q)).slice(0, 6);
+      list.innerHTML = (tr.length ? '<div class="ui-listbox__label">Trades</div>' + tr.map((t) => `<div class="ui-option" role="option" data-to="#/trade/${t.id}"><span class="ui-option__text">${ui.mark(t.name, q)}</span><span class="ui-option__end">${t.n}</span></div>`).join('') : '') + (nm.length ? '<div class="ui-listbox__label">Businesses</div>' + nm.map((b) => `<div class="ui-option" role="option" data-to="#/b/${b.id}"><span class="ui-option__text ui-truncate">${ui.mark(b.name, q)}</span><span class="ui-option__end">${b.closed ? 'Closed' : cap(TR[b.trade].one) + ', ' + b.town}</span></div>`).join('') : '') + (bs.length ? `<div class="ui-option" role="option" data-to="${link('find', { q })}">${ui.icon('search', 'sm')}<span class="ui-option__text">All ${n0(bs.length)} for “${esc(q)}”</span></div>` : '<p class="ui-listbox__none">Nothing by that name. Try the trade.</p>');
+      ui.show(box, inp.closest('.ui-control'), { width: true, manual: true }); ui.place(box, inp.closest('.ui-control'), { width: true }); inp.setAttribute('aria-expanded', true); nav.refresh(); };
+    inp.addEventListener('input', fill); inp.addEventListener('focus', () => inp.value.trim() && S.path[0] !== 'find' && fill()); inp.addEventListener('blur', shut);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (inp.getAttribute('aria-expanded') === 'true') { e.preventDefault(); shut(); } } });
+    inp.closest('form').addEventListener('submit', (e) => { e.preventDefault(); if (inp.value.trim()) { shut(); inp.blur(); go(link('find', { q: inp.value.trim() })); } });
+  } }
+document.addEventListener('change', (e) => { const k = e.target.dataset?.q; if (k) { e.target.dataset.f ??= 'q-' + k; put({ [k]: e.target.value, n: '' }); } });
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-tell]'); if (t) { t.disabled = true; t.innerHTML = ui.icon('check') + 'We will tell you'; ui.toast('We will write to you when a chimney sweep joins', { action: 'Undo', onAction() { t.disabled = false; t.innerHTML = ui.icon('bell') + 'Tell me when one joins'; } }); } });
+const open = (state) => { history.replaceState({ step: 0 }, '', OPT.states[state] ? OPT.states[state]() : '#/'); OPT.reset?.(state); step = 0; draw(); };
+if (!location.hash.startsWith('#/')) open(ui.state); else { history.replaceState({ step: 0 }, '', location.href); draw(); }
+started = true;
+document.addEventListener('ui:state', (e) => { if (started && e.detail.state !== opened) { opened = e.detail.state; open(opened); } });
+let opened = ui.state;
+</script>
+</body>
+</html>

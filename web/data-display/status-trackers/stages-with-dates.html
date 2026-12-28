@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone tracker with dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .wrap :is(h1, h2, h3, p) { margin: 0; text-wrap: pretty; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-6); } h1 { font-size: 22px; line-height: 28px; } }
+  /* the tracker: across when there is room, down when its box is under 520px or when asked */
+  .trk-box { container-type: inline-size; }
+  .trk { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) fit-content(180px); }
+  .trk > li { position: relative; padding: 34px var(--sp-3) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .trk > li:last-child { padding-right: 0; }
+  .trk b { display: block; font-size: var(--fs-14); font-weight: var(--fw-regular); } .trk span { display: block; }
+  .trk .trk__m { position: absolute; left: 0; top: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); } .trk__m .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
+  .trk > li::before { content: ""; position: absolute; left: 30px; right: 6px; top: 11px; height: 2px; border-radius: 1px; background: var(--line); } .trk > li:last-child::before { display: none; }
+  .trk > .is-done::before { background: var(--primary); } .trk > .is-done .trk__m { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .trk > .is-done b { color: var(--text); }
+  .trk > .is-now .trk__m { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, var(--surface)); } .trk > .is-now .trk__m::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+  .trk > .is-now { color: var(--text); } .trk > .is-now b { font-weight: var(--fw-strong); } .trk > .is-now::before { left: 34px; background: linear-gradient(to right, var(--primary) 45%, var(--line) 45%); }
+  .trk > :is(.is-late, .is-stop) { color: var(--text); } .trk > :is(.is-late, .is-stop) b { font-weight: var(--fw-strong); }
+  .trk > .is-late .trk__m { border-color: var(--warn); color: var(--warn); } .trk > .is-stop .trk__m { border-color: var(--bad); background: var(--bad); color: var(--surface); } .trk > .is-late b { color: var(--warn); } .trk > .is-stop b { color: var(--bad); }
+  .trk > .is-skip .trk__m { border-style: dashed; } .trk > .is-skip::before { background: none; border-top: 2px dashed var(--line-press); height: 0; }
+  .trk--down { grid-template-columns: minmax(0, 1fr); } .trk--down > li { padding: 2px 0 var(--sp-5) 40px; } .trk--down > li:last-child { padding-bottom: 0; }
+  .trk--down > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk--down > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk--down > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  @container (max-width: 520px) {
+  .trk { grid-template-columns: minmax(0, 1fr); } .trk > li { padding: 2px 0 var(--sp-5) 40px; } .trk > li:last-child { padding-bottom: 0; }
+  .trk > li::before { left: 11px; right: auto; top: 30px; bottom: 4px; width: 2px; height: auto; } .trk > .is-now::before { left: 11px; top: 34px; background: linear-gradient(to bottom, var(--primary) 45%, var(--line) 45%); }
+  .trk > .is-skip::before { border-top: 0; border-left: 2px dashed var(--line-press); width: 0; height: auto; }
+  }
+  .wrap { max-width: 1080px; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top > div:first-child { flex: 1 1 420px; display: grid; gap: 4px; }
+  .check { display: flex; align-items: center; gap: var(--sp-3); }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .last p { flex: 1 1 260px; }
+  .ups { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .ups li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 var(--sp-4); line-height: 20px; } .ups time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .ups small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-8) 72px; padding-top: var(--sp-6); border-top: 1px solid var(--line-press); }
+  .forms > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); align-content: start; } .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .form h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .bar { display: grid; gap: 6px; } .bar__s { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .bar__s i { height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line) inset; } .bar__s i.on { background: var(--primary); box-shadow: none; }
+  @media (max-width: 860px) { .forms { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .form--down { display: none; } .check { width: 100%; justify-content: space-between; } .ups li { grid-template-columns: minmax(0, 1fr); } .ups time { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <section class="main" aria-labelledby="title">
+    <div class="top"><div><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></div>
+      <div class="check"><span class="fine" id="at">Updated 2:46 pm</span><button class="ui-btn" id="again"><i data-ui-icon="refresh sm"></i><span>Check for updates</span></button></div></div>
+    <div id="note" hidden></div>
+    <div id="way"></div>
+    <div class="last"><p id="latest"></p><button class="ui-btn ui-btn--sm" id="more" aria-expanded="false" aria-controls="ups"></button></div>
+    <ol class="ups" id="ups" aria-label="All updates, newest first" hidden></ol>
+  </section>
+  <section class="forms" aria-label="Other forms and states">
+    <div><div class="form form--down"><h2>Down the page, for phones and side columns</h2><div id="f-down"></div></div>
+      <div class="form"><h2>One line, for small cards</h2><div class="bar"><div class="ui-spread"><b class="ui-strong">On the way</b><span class="fine">Step 3 of 5</span></div><div class="bar__s" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="fine">Arrives Wed 30 Dec, 9 am to 1 pm</span></div></div></div>
+    <div><div class="form"><h2>Delivered</h2><div id="f-done"></div></div><div class="form"><h2>Skipped stage: the customer collects</h2><div id="f-skip"></div></div><div class="form"><h2>Cancelled part way</h2><div id="f-stop"></div></div><div class="form"><h2>Sent back: the return gets its own stages</h2><div id="f-back"></div></div></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  /* one stage: [name, state, when, more]. States: done, now, next, late, stop, skip */
+  const MARK = { done: ui.icon('check'), late: ui.icon('clock'), stop: ui.icon('x'), skip: '', now: '', next: '' };
+  const SAY = { done: 'Done', now: 'Now', next: 'Not yet', late: 'Late', stop: 'Stopped here', skip: 'Not needed' };
+  const trk = (stages, label, down) => `<div class="trk-box"><ol class="trk${down ? ' trk--down' : ''}" style="--n:${stages.length - 1}" aria-label="${h(label)}">${stages.map(([name, s, when, more]) =>
+    `<li class="is-${s}"${s === 'now' ? ' aria-current="step"' : ''}><i class="trk__m" aria-hidden="true">${MARK[s]}</i><b><span class="ui-sr">${SAY[s]}: </span>${h(name)}</b><span>${h(when)}</span>${more ? `<span>${h(more)}</span>` : ''}</li>`).join('')}</ol></div>`;
+  /* order #1048: 24 café chairs, 6 tables and 24 cushions for Harbour Bakery. The same order in every option of this type */
+  const WHAT = 'Order #1048: 24 café chairs, 6 tables and 24 seat cushions';
+  const O = ['Ordered', 'done', 'Wed 23 Dec, 2:14 pm'], P = ['Packed', 'done', 'Thu 24 Dec, 11:40 am'], W = ['On the way', 'done', 'Mon 28 Dec, 8:05 am'];
+  const early = [['Mon 28 Dec, 11:20 am', 'Arrived at the Melbourne depot'], ['Mon 28 Dec, 8:05 am', 'Collected by the courier', 'From our warehouse in Geelong'], ['Thu 24 Dec, 11:40 am', 'Packed', '9 boxes'], ['Wed 23 Dec, 2:15 pm', 'Payment received', '$7,164.00'], ['Wed 23 Dec, 2:14 pm', 'Ordered']];
+  const S = {
+    default: { title: 'Arrives Wednesday 30 December', lead: 'Between 9 am and 1 pm. ' + WHAT + '.', way: [O, P, ['On the way', 'now', 'Since 8:05 am today'], ['Out for delivery', 'next', 'Expected Wed 30 Dec'], ['Delivered', 'next', 'Expected Wed 30 Dec', '9 am to 1 pm']], ups: early, fresh: ['Mon 28 Dec, 2:50 pm', 'Sorted for Fitzroy', 'Booked on the Wednesday truck'] },
+    delivered: { title: 'Delivered Wednesday 30 December, 10:42 am', lead: 'Signed for by Nina Castellano. ' + WHAT + '.', way: [O, P, W, ['Out for delivery', 'done', 'Wed 30 Dec, 7:30 am'], ['Delivered', 'done', 'Wed 30 Dec, 10:42 am']], ups: [['Wed 30 Dec, 10:42 am', 'Delivered', 'Signed for by Nina Castellano'], ['Wed 30 Dec, 7:30 am', 'Out for delivery'], ['Mon 28 Dec, 2:50 pm', 'Sorted for Fitzroy'], ...early], at: 'Updated Wed 30 Dec, 10:42 am' },
+    cancelled: { title: 'Cancelled on Thursday 24 December', lead: 'You cancelled before it left. ' + WHAT + '.', note: ['info', '$7,164.00 is on its way back to your card ending 2209', 'Your bank shows it by Friday 1 January.'], way: [O, P, ['Cancelled', 'stop', 'Thu 24 Dec, 3:20 pm']], ups: [['Thu 24 Dec, 3:22 pm', 'Refund sent', '$7,164.00 to the card ending 2209'], ['Thu 24 Dec, 3:20 pm', 'Cancelled', 'By Nina Castellano'], ...early.slice(2)], at: 'Updated Thu 24 Dec, 3:22 pm' },
+    'no-news': { title: 'No news since Thursday 24 December', lead: WHAT + '.', note: ['warn', 'The courier has not scanned this order for 4 days', 'We asked them this morning and will write to you by 5 pm tomorrow, with or without an answer.', 'Contact us'], way: [O, P, ['On the way', 'late', 'Last seen Thu 24 Dec', 'At the Geelong depot'], ['Out for delivery', 'next', 'No date yet'], ['Delivered', 'next', 'Was expected today']], ups: [['Mon 28 Dec, 9:10 am', 'We asked the courier where it is'], ['Thu 24 Dec, 5:10 pm', 'Arrived at the Geelong depot'], ...early.slice(2)] } };
+  let now, ups, checked;
+  const drawUps = () => { $('#ups').innerHTML = ups.map(([t, w, d]) => `<li><time>${t}</time><span>${h(w)}${d ? `<small>${h(d)}</small>` : ''}</span></li>`).join(''); $('#latest').innerHTML = `<b class="ui-strong">${h(ups[0][1])}</b> <span class="ui-muted">${ups[0][0]}</span>`; label(); };
+  const label = () => { const open = !$('#ups').hidden; $('#more').textContent = open ? 'Hide updates' : `Show all ${ups.length} updates`; $('#more').setAttribute('aria-expanded', open); };
+  const draw = (name) => { now = S[name] || S.default; ups = [...now.ups]; checked = false;
+    $('#title').textContent = now.title; $('#lead').textContent = now.lead; $('#at').textContent = now.at || 'Updated 2:46 pm'; $('#again').hidden = !!now.at;
+    $('#way').innerHTML = trk(now.way, 'Progress of order 1048'); const n = now.note; $('#note').hidden = !n;
+    if (n) $('#note').innerHTML = `<div class="ui-alert ui-alert--${n[0]}">${ui.icon(n[0] === 'warn' ? 'alert' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${n[1]}</p><p>${n[2]}</p></div>${n[3] ? `<button class="ui-btn ui-btn--sm" id="ask">${n[3]}</button>` : ''}</div>`;
+    drawUps(); };
+  $('#more').onclick = () => { $('#ups').hidden = !$('#ups').hidden; label(); };
+  $('#again').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { b.removeAttribute('aria-busy'); $('#at').textContent = 'Updated 2:52 pm';
+      if (now.fresh && !checked) { checked = true; ups.unshift(now.fresh); drawUps(); ui.say(`New update: ${now.fresh[1]}`); }
+      else ui.toast(now.fresh ? 'Nothing new since 2:50 pm. The next update comes on Wednesday morning.' : 'Nothing new. We write to you by 5 pm tomorrow.'); }, 700); };
+  document.addEventListener('click', (e) => { if (e.target.closest('#ask')) ui.toast('Your message window opens here, with order #1048 filled in.'); });
+  $('#f-down').innerHTML = trk(S.default.way.map((s) => s.slice(0, 4)), 'The same order, down the page', true);
+  $('#f-done').innerHTML = trk(S.delivered.way.map(([n, s, t]) => [n, s, t.split(',')[0]]), 'A delivered order');
+  $('#f-skip').innerHTML = trk([['Ordered', 'done', 'Wed 23 Dec'], ['Packed', 'done', 'Thu 24 Dec'], ['Delivery', 'skip', 'Not needed'], ['Ready to collect', 'now', 'Until Mon 4 Jan']], 'An order to collect');
+  $('#f-stop').innerHTML = trk([['Ordered', 'done', 'Wed 23 Dec'], ['Packed', 'done', 'Thu 24 Dec'], ['Cancelled', 'stop', 'Thu 24 Dec, by you']], 'A cancelled order');
+  $('#f-back').innerHTML = trk([['Return booked', 'done', 'Mon 4 Jan'], ['With the courier', 'now', 'Since Tue 5 Jan'], ['Back with us', 'next', 'Expected Thu 7 Jan'], ['Refunded', 'next', 'Within 2 days of that']], 'A returned order');
+  draw(ui.state); document.addEventListener('ui:state', () => draw(ui.state));
+}
+</script>
+</body>
+</html>

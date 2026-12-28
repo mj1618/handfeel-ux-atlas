@@ -75,3 +75,4 @@ Text wraps to 2 or 3 lines with the button below it, at the left. The cross stay
 
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [Basic toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
+- [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.

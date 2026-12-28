@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .kbc { height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 10px 1ch; background: var(--bg); color: var(--text); font: 15px/22px var(--font-mono); cursor: default; outline: 0; }
+  .kbc [hidden] { display: none !important; }
+  .kbc-top, .kbc-status, .kbc-keys { flex: none; white-space: pre; overflow: hidden; }
+  .kbc-top b { font-weight: 700; } .kbc-dim { color: var(--text-muted); } .kbc-bad { color: var(--bad); } .kbc-good { color: var(--good); }
+  .kbc-board { flex: 1; min-height: 0; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 1ch; margin: 6px 0; }
+  .kbc-col { min-width: 0; min-height: 0; border: 1px solid var(--border); padding: 0 1ch; display: flex; flex-direction: column; margin-top: 11px; } .kbc-col.now { border-color: var(--accent); }
+  .kbc-col h2 { flex: none; align-self: flex-start; margin: -12px 0 0 -.5ch; padding: 0 .5ch; background: var(--bg); font: inherit; font-weight: 700; } .kbc-col.now h2 { color: var(--accent); }
+  .kbc-col ul { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
+  .kbc-col li { height: 44px; white-space: pre; overflow: hidden; margin-bottom: 11px; } .kbc-col li div { overflow: hidden; text-overflow: ellipsis; }
+  .kbc-col li.at { background: var(--accent); color: var(--on-accent); } .kbc-col li.at * { color: inherit; }
+  .kbc-col li .m { color: var(--accent-2); font-weight: 700; } .kbc-col mark { background: none; color: var(--accent-2); font-weight: 700; text-decoration: underline; }
+  .kbc-col li.rest { height: 22px; color: var(--text-muted); }
+  .kbc-status { min-height: 22px; } .kbc-keys { color: var(--text-muted); } .kbc-keys b { color: var(--text); font-weight: 700; }
+  .kbc-status input { font: inherit; color: inherit; border: 0; background: none; padding: 0; width: 60ch; max-width: 80%; outline: 0; caret-color: var(--accent); } .kbc-status label { color: var(--accent); font-weight: 700; }
+  .kbc-box { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(66ch, 92%); max-height: 88%; overflow: hidden; transform: translate(-50%, -50%); padding: 11px 2ch; border: 1px solid var(--accent); background: var(--bg); white-space: pre-wrap; }
+  .kbc-box b { color: var(--accent); }
+</style>
+
+<main class="kbc" id="kbc">
+  <div class="kbc-top" id="kbc-top"></div>
+  <div class="kbc-board" id="kbc-board" role="listbox" aria-label="Website relaunch board" tabindex="0" style="outline:0"></div>
+  <div class="kbc-status" id="kbc-status"></div>
+  <div class="kbc-keys" id="kbc-keys"></div>
+  <div class="kbc-box" id="kbc-box" role="dialog" tabindex="-1" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('kbc-' + id);
+  const COLS = ['To do', 'Doing', 'Review', 'Done'], LIMIT = 4;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let id = 100; const C = (t, who, note, bad) => ({ id: ++id, t, who, note, bad });
+  const more = ['Resize the banner images', 'Remove the old chat box', 'Fix the footer on tablets', 'Add opening hours', 'Write the thank-you page', 'Update the privacy page', 'Check the site map', 'Add alt text to photos', 'Shorten the menu', 'Set up page redirects', 'Test the search box', 'Add a size guide'];
+  let board = [
+    [C('Write the delivery page', 'ana', 'fri'), C('Pick photos for the home page', 'leo', 'mon'), C('Set up the contact form', 'tom', '9 jan'), C('Check links on the old pages', '-', ''), C('Translate the returns policy into French and German for customers in Switzerland', 'ana', '12 jan'), C('Write page titles for search', 'priya', '14 jan'), C('Choose a cookie message', '-', ''), ...more.map((t) => C(t, '-', ''))],
+    [C('Design the checkout page', 'priya', 'tomorrow'), C('Move the product photos', 'tom', 'stuck 5d', 1), C('Test the site on phones', 'leo', 'fri')],
+    [C('New logo on invoices', 'leo', ''), C('Rewrite the About page', 'ana', '')],
+    [C('Choose a web address', 'tom', ''), C('List the old pages', 'ana', '')],
+  ];
+  let col = 1, row = [0, 0, 0, 0], q = '', mode = '', marks = new Set(), past = [], ahead = [], msg = '', msgBad = false, g = 0;
+  const hit = (k) => !q || (k.t + ' ' + k.who + ' #' + k.id + ' ' + k.note).toLowerCase().includes(q.toLowerCase());
+  const seen = (c) => board[c].filter(hit), cur = () => seen(col)[row[col]];
+  const lit = (t) => { const i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+  function fit() { const w = $('board').clientWidth, n = Math.max(1, Math.min(4, Math.floor(w / 200))); let a = Math.max(0, Math.min(4 - n, col - Math.floor(n / 2))); return [a, a + n]; }
+  function draw() {
+    const all = board.flat(), h = Math.max(2, Math.floor(($('board').clientHeight - 24) / 55)), [a, b] = fit();
+    $('top').innerHTML = `<b>website-relaunch</b> <span class="kbc-dim">${all.length} cards</span>${q && mode !== 'find' ? `   <span class="kbc-good">/${esc(q)}</span> <span class="kbc-dim">${all.filter(hit).length} found, esc clears</span>` : ''}${b - a < 4 ? `   <span class="kbc-dim">${COLS.map((c, i) => i === col ? `[${c}]` : c).join(' ')}</span>` : ''}`;
+    $('board').innerHTML = COLS.map((c, i) => { if (i < a || i >= b) return ''; const l = seen(i); row[i] = Math.max(0, Math.min(l.length - 1, row[i])); const over = i === 1 && board[1].length > LIMIT;
+      const need = l.length > h, vis = need ? h - 1 : h, from = Math.max(0, Math.min(l.length - vis, row[i] - Math.floor(vis / 2))), left = l.length - from - vis;
+      return `<section class="kbc-col ${i === col ? 'now' : ''}" role="group" aria-label="${c}, ${board[i].length}" data-c="${i}"><h2>${c} <span class="${over ? 'kbc-bad' : ''}">${q ? `${l.length} of ` : ''}${board[i].length}${over ? ` (limit ${LIMIT})` : ''}</span></h2><ul role="presentation">${from ? `<li class="rest" role="presentation">↑ ${from} more</li>` : ''}${l.slice(from, from + vis).map((k, j) => { const on = i === col && from + j === row[i]; return `<li role="option" id="kbc-${k.id}" data-id="${k.id}" class="${on ? 'at' : ''}" aria-selected="${on}"><div>${marks.has(k.id) ? '<span class="m">* </span>' : ''}${lit(k.t)}</div><div class="kbc-dim">#${k.id} ${k.who}${k.note ? ` <span class="${k.bad ? 'kbc-bad' : ''}">${k.note}</span>` : ''}</div></li>`; }).join('') || `<li class="rest" role="presentation">${q ? 'no match' : 'empty'}</li>`}${need && left > 0 ? `<li class="rest" role="presentation">↓ ${left} more</li>` : ''}</ul></section>`; }).join('');
+    if (cur()) $('board').setAttribute('aria-activedescendant', 'kbc-' + cur().id); else $('board').removeAttribute('aria-activedescendant');
+    if (!mode) $('status').innerHTML = msg ? `<span class="${msgBad ? 'kbc-bad' : 'kbc-good'}">${esc(msg)}</span>` : marks.size ? `<span class="kbc-good">${marks.size} marked. H or L moves them together</span>` : ' ';
+    const K = (k, t) => `<b>${k}</b> ${t}  `; $('keys').innerHTML = mode ? K('enter', mode === 'find' ? 'keep' : 'add') + K('esc', 'cancel') : K('hjkl', 'go') + K('H L', 'move card') + K('space', 'mark') + K('enter', 'open') + K('n', 'new') + K('/', 'find') + K('u', 'undo') + K('?', 'help');
+  }
+  function tell(t, bad) { msg = t; msgBad = bad; if (!hf.preview) hf.announce(t); draw(); }
+  const snap = () => ({ b: board.map((c) => c.slice()), col, row: row.slice() });
+  function move(d) {
+    const picked = marks.size ? board.flat().filter((k) => marks.has(k.id)) : cur() ? [cur()] : []; if (!picked.length) return tell('No card here to move', true);
+    const go = picked.filter((k) => { const c = board.findIndex((l) => l.includes(k)); return board[c + d]; }); if (!go.length) return tell(d > 0 ? 'Already in Done' : 'Already in To do', true);
+    past.push(snap()); ahead = []; const lead = go[0], to = new Set();
+    const plan = go.map((k) => [k, board.findIndex((l) => l.includes(k)) + d]); plan.forEach(([k, c]) => { board = board.map((l) => l.filter((x) => x !== k)); to.add(COLS[c]); });
+    plan.reverse().forEach(([k, c]) => board[c].unshift(k)); marks.clear();
+    /* the cursor travels with the card, so L L sends it two columns on */
+    if (go.length === 1 && picked.length === 1) { col = plan[0][1]; row[col] = seen(col).indexOf(lead); }
+    tell(`${go.length === 1 ? `#${lead.id}` : `${go.length} cards`} to ${[...to].join(' and ')}. u undoes${board[1].length > LIMIT && to.has('Doing') ? `. Doing is over its limit of ${LIMIT}` : ''}`, board[1].length > LIMIT && to.has('Doing'));
+  }
+  function hist(a, b, t) { if (!a.length) return tell(`Nothing to ${t}`, true); b.push(snap()); const s = a.pop(); board = s.b; col = s.col; row = s.row; tell(t === 'undo' ? 'Undone. U brings it back' : 'Done again'); }
+  function ask(m, label, val) { mode = m; msg = ''; draw(); $('status').innerHTML = `<label for="kbc-in">${label}</label><input id="kbc-in" autocomplete="off" spellcheck="false" maxlength="120">`; const i = document.getElementById('kbc-in'); i.value = val; i.focus(); if (m === 'find') i.oninput = () => { q = i.value; jump(); draw(); }; }
+  function jump() { if (!seen(col).length) { const c = [0, 1, 2, 3].find((x) => seen(x).length); if (c !== undefined) col = c; } }
+  function back() { mode = ''; draw(); $('board').focus(); }
+  function box(html, name) { $('box').innerHTML = html; $('box').setAttribute('aria-label', name); $('box').hidden = false; if (!hf.preview) $('box').focus(); }
+  const HELP = `<b>Keys</b>\n\nh j k l, arrows   go\nH L, shift arrows move the card one column\nspace             mark, to move several\ng g, G            first, last\n1 2 3 4           go to a column\nenter             open the card\nn                 new card in this column\n/                 find by word, person or #number\nu U               undo, redo\nesc               clear marks, then the search\n\n<span class="kbc-dim">any key closes this</span>`;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
+    if (!$('box').hidden) { if (k === 'Tab' || k === 'Shift') return; e.preventDefault(); $('box').hidden = true; $('board').focus(); if (/^[HL]$/.test(k)) move(k === 'L' ? 1 : -1); return; }
+    if (mode) {
+      const i = document.getElementById('kbc-in');
+      if (k === 'Escape') { e.preventDefault(); if (mode === 'find') q = ''; back(); }
+      if (k === 'Enter') { e.preventDefault(); const t = i.value.trim(); if (mode === 'new' && t) { past.push(snap()); ahead = []; const c = C(t, '-', ''); q = ''; board[col].unshift(c); row[col] = 0; mode = ''; tell(`#${c.id} added to ${COLS[col]}. u undoes`); $('board').focus(); } else { const n = board.flat().filter(hit).length; back(); if (q && mode === '') { msg = n ? '' : `Nothing matches ${q}`; msgBad = !n; draw(); } } }
+      return;
+    }
+    if (k === 'Tab' || k === 'Shift') return;
+    const was = msg; msg = ''; let ok = true;
+    if (k === 'j' || (k === 'ArrowDown' && !e.shiftKey)) row[col]++; else if (k === 'k' || (k === 'ArrowUp' && !e.shiftKey)) row[col]--;
+    else if (k === 'h' || (k === 'ArrowLeft' && !e.shiftKey)) col = Math.max(0, col - 1); else if (k === 'l' || (k === 'ArrowRight' && !e.shiftKey)) col = Math.min(3, col + 1);
+    else if (k === 'H' || k === 'ArrowLeft') { e.preventDefault(); return move(-1); } else if (k === 'L' || k === 'ArrowRight') { e.preventDefault(); return move(1); }
+    else if (k === 'G') row[col] = 1e6; else if (k === 'g') { if (performance.now() - g < 600) row[col] = 0; g = performance.now(); } else if (/^[1-4]$/.test(k)) col = +k - 1;
+    else if (k === ' ') { if (cur()) { const n = cur().id; marks.has(n) ? marks.delete(n) : marks.add(n); row[col]++; } }
+    else if (k === 'u') return hist(past, ahead, 'undo'); else if (k === 'U') return hist(ahead, past, 'redo');
+    else if (k === 'n') { e.preventDefault(); return ask('new', `new in ${COLS[col]}: `, ''); } else if (k === '/') { e.preventDefault(); return ask('find', '/', q); }
+    else if (k === '?') return box(HELP, 'Keys');
+    else if (k === 'Enter' && cur()) { const c = cur(); return box(`<b>#${c.id}</b> ${esc(c.t)}\n\n<span class="kbc-dim">column</span>  ${COLS[col]}\n<span class="kbc-dim">person</span>  ${c.who === '-' ? 'nobody yet' : c.who}\n<span class="kbc-dim">${c.bad ? 'state ' : 'due   '}</span>  <span class="${c.bad ? 'kbc-bad' : ''}">${c.note || '-'}</span>\n\n<span class="kbc-dim">H L move it, any other key closes</span>`, c.t); }
+    else if (k === 'Escape') { if (marks.size) marks.clear(); else if (q) q = ''; } else ok = false;
+    if (ok) { e.preventDefault(); draw(); } else msg = was;
+  });
+  $('board').addEventListener('click', (e) => { const l = e.target.closest('[data-id]'), s = e.target.closest('.kbc-col'); if (!s) return; col = +s.dataset.c; if (l) { const i = seen(col).findIndex((k) => k.id === +l.dataset.id); if (i === row[col] && l.classList.contains('at')) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return; } row[col] = i; } msg = ''; draw(); });
+  $('box').addEventListener('click', () => { $('box').hidden = true; $('board').focus(); });
+  addEventListener('wheel', (e) => { const s = e.target.closest?.('.kbc-col'); if (e.ctrlKey || mode || !$('box').hidden) return; if (s) col = +s.dataset.c; row[col] += Math.sign(e.deltaY); draw(); }, { passive: true });
+  addEventListener('resize', () => { if (!mode) draw(); });
+  draw(); draw(); /* the first one fills the lines below, which gives the board its height */
+  if (!hf.preview) $('board').focus();
+
+  if (hf.preview && !hf.reducedMotion) {
+    const s = [[900, () => { row[1]++; msg = ''; draw(); }], [700, () => { row[1]++; draw(); }], [900, () => move(1)], [1800, () => hist(past, ahead, 'undo')], [1500, () => { q = 'page'; msg = ''; jump(); draw(); }], [2200, () => { q = ''; col = 1; row[1] = 0; draw(); }]];
+    let i = 0, t; const play = () => { t = setTimeout(() => { s[i % s.length][1](); i++; play(); }, s[i % s.length][0]); }; hf.on('pause', () => clearTimeout(t)); hf.on('resume', play); if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

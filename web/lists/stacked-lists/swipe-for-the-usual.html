@@ -54,6 +54,7 @@
   .is-over .open { cursor: default; }
   .is-over b { color: var(--text-muted); font-weight: var(--fw-regular); }
   .said { display: flex; align-items: center; gap: 6px; min-height: 24px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .is-over .said { overflow: visible; }
   .said > .ui-icon { color: var(--good); } .said--later > .ui-icon { color: var(--warn); } .said--bad, .said--bad > .ui-icon { color: var(--bad); }
   .said .ui-btn { z-index: 1; --_h: 24px; margin-left: 4px; font-size: var(--fs-13); }
   .is-back .top { animation: back 2.4s ease-out; }
@@ -193,7 +194,7 @@ function inside(h) {
 }
 function draw(h) {
   const li = el(h.id); if (!li) return;
-  li.className = `item${h.over && !h.bad ? ' is-over' : ''}${h.back ? ' is-back' : ''}`; li.removeAttribute('data-side'); li.style.minHeight = ''; li.innerHTML = inside(h);
+  li.className = `item${h.over && !h.bad ? ' is-over' : ''}${h.back ? ' is-back' : ''}`; li.removeAttribute('data-side'); li.style.height = li.style.minHeight = ''; li.innerHTML = inside(h);
 }
 function lead() {
   const left = today.filter((h) => !h.over || h.bad).length, packed = today.filter((h) => h.over === 'packed' && !h.bad).length, later = today.filter((h) => h.over === 'later' && !h.bad).length;
@@ -263,12 +264,12 @@ let held = null, swiped = false;
 const sure = (li) => Math.min(li.clientWidth * .55, 260);
 function side(li, x, stage) {
   const kind = x > 0 ? 'packed' : 'later';
-  if (x && !li.dataset.side) li.style.minHeight = `${li.offsetHeight}px`; // before the panel narrows the text
+  if (x && !li.dataset.side) li.style.height = `${li.offsetHeight}px`; // before the panel narrows the text and makes it wrap
   for (const b of li.querySelectorAll('.act')) {
     const on = b.dataset.do === kind && x !== 0; b.style.width = on ? `${Math.abs(x)}px` : 0; b.classList.toggle('is-sure', on && stage !== 'show');
     if (on) { const text = `${ui.icon(KINDS[kind].icon, 'sm')}<span>${stage === 'sure' ? `Let go: ${KINDS[kind].go}` : KINDS[kind].word}</span>`; if (b.dataset.text !== text) { b.dataset.text = text; b.innerHTML = text; } }
   }
-  if (x) li.dataset.side = kind; else { delete li.dataset.side; li.style.minHeight = ''; }
+  if (x) li.dataset.side = kind; else { delete li.dataset.side; li.style.height = ''; }
 }
 /* Only one row shows an action at a time */
 function shut(except) { document.querySelectorAll('.item[data-side]').forEach((li) => li !== except && side(li, 0)); }

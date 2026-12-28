@@ -77,11 +77,11 @@ Made for it. Tabs are 48 px high, the send button has a 44 px target, and the no
 
 ## The same job elsewhere
 
-- phone: The native version, with a sheet to choose the column.
-- watch: The same button, for the one task you are on.
+- phone: The native version, with a sheet to choose the column. See [Board on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/component.json): One column fills the screen; hold a card and all four columns rise under your thumb to drop it on. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/kanban-on-phone/)
+- watch: The same button, for the one task you are on. See [Board on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/kanban-on-watch/)
 - desktop: All columns side by side once there is room for them. See [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
-- foldable: A second column appears when it is opened.
-- tablet: Several columns at once in landscape.
+- foldable: A second column appears when it is opened. See [Board on a foldable](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/component.json): Two columns at a time, one on each side of the crease: a press sends a card across to the other half. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/kanban-on-foldable/)
+- tablet: Several columns at once in landscape. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
 
 ## Also consider
 

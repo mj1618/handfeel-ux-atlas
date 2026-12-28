@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express wallet checkout, Northgate Kitchen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2):focus { outline: 0; }
+  .bar { height: 60px; border-bottom: 1px solid var(--line); }
+  .bar > div { width: min(1080px, 100% - 64px); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-height: 44px; }
+  .mark { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; min-height: 24px; flex: none; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .end { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+  .page { width: min(1080px, 100% - 64px); margin: 0 auto; padding: var(--sp-8) 0 var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: var(--sp-6) 72px; align-items: start; }
+  .page > header { grid-column: 1 / -1; }
+  .side { position: sticky; top: var(--sp-6); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+  .side summary { display: none; }
+  .pic { width: 52px; height: 52px; flex: none; border-radius: var(--r-md); background: var(--surface); }
+  .lines { margin: var(--sp-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
+  .lines > li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; }
+  .lines b { display: block; font-weight: var(--fw-medium); } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .cut { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .code .ui-error { grid-column: 1 / -1; margin: 0; }
+  .side .ui-totals__sum { border-top-color: var(--line-press); border-bottom: 0; padding-bottom: 0; margin-top: 2px; }
+  .card4 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4); }
+  .card4 > .ui-field { grid-column: span 6; } .card4 > .is-3 { grid-column: span 3; }
+  .pays { border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .pays > div + div { border-top: 1px solid var(--line); }
+  .pays > div > .ui-choice { padding: 11px 12px; align-items: center; } .pays .ui-choice .ui-radio { margin-top: 0; }
+  .pays__body { padding: 4px 12px 16px; }
+  .ways > .ui-choice { align-items: center; } .ways > .ui-choice .ui-radio { margin-top: 0; }
+  .done { max-width: 620px; } .done > * + * { margin-top: var(--sp-4); }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    .page { width: calc(100% - 32px); padding: 0 0 var(--sp-12); grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .bar > div { width: calc(100% - 32px); }
+    .side { position: static; order: -1; margin: 0 -16px; padding: 0 16px; border-radius: 0; border-bottom: 1px solid var(--line); }
+    .side summary { display: flex; align-items: center; gap: 6px; min-height: 52px; cursor: pointer; list-style: none; } .side summary::-webkit-details-marker { display: none; }
+    .side summary b { margin-left: auto; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .side details[open] summary .ui-icon { rotate: 180deg; }
+    .side details[open] { padding-bottom: var(--sp-5); } .side h2 { display: none; } .side .lines { margin-top: var(--sp-1); }
+  }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; } }
+
+  .fast { display: grid; gap: var(--sp-3); }
+  .wbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border: 1px solid var(--strong); border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); cursor: pointer; }
+  .wbtn--2 { background: var(--surface); color: var(--text); border-color: var(--line-field); } .wbtn:hover { border-color: var(--accent); }
+  .wbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ui-divider--label { margin: var(--sp-6) 0; }
+  .part + .part { margin-top: var(--sp-6); } .part > h2 { margin-bottom: var(--sp-4); }
+  .go { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }
+  .w { width: min(420px, 100vw); } .w .ui-dialog__body { display: block; padding-top: 0; }
+  .w__row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .w__row > span:first-child { color: var(--text-muted); align-self: start; } .w__row b { display: block; font-weight: var(--fw-medium); } .w__row small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .w__row:hover { background: var(--wash-1); }
+  .w__row.is-bad small { color: var(--bad); } .w__row .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .w__row[aria-expanded="true"] .ui-icon { rotate: 90deg; } .w__row[aria-expanded="true"] { border-bottom-color: transparent; }
+  .w__pick { padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .w .ui-totals { padding: 14px 0 4px; } .w .ui-totals__sum { border-top-color: var(--line-press); border-bottom: 0; padding-bottom: 0; }
+  .w .ui-dialog__foot > .ui-btn { flex: 1; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-mugs" viewBox="0 0 64 64"><ellipse cx="33" cy="51" rx="23" ry="2.500" fill="var(--a-shade)"/><path d="M28 17h20v18a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="var(--a-main)"/><path d="M48 21h2.500a4.500 4.500 0 0 1 0 9H48" fill="none" stroke="var(--a-main)" stroke-width="3"/><path d="M13 27h24v18a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6z" fill="var(--a-sun)"/><path d="M13 27h24v9c-3 3-5-1-8 1s-5 2-8 0-5 1-8-1z" fill="var(--a-paper)"/><path d="M13 31.500h-2.500a4.500 4.500 0 0 0 0 9H13" fill="none" stroke="var(--a-sun)" stroke-width="3"/><path d="M13 27h24" stroke="var(--a-line)" stroke-width="1.500"/></symbol>
+  <symbol id="p-pan" viewBox="0 0 64 64"><ellipse cx="28" cy="49" rx="20" ry="2.500" fill="var(--a-shade)"/><path d="M44 31h13a2.500 2.500 0 0 1 0 5H44z" fill="var(--a-ink)"/><path d="M10 27h36v14a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="var(--a-warm)"/><rect x="8" y="24" width="40" height="5" rx="2.500" fill="color-mix(in oklab, var(--a-warm) 70%, var(--a-ink))"/><path d="M14 24c2-6 26-6 28 0z" fill="color-mix(in oklab, var(--a-warm) 82%, var(--a-paper))"/><circle cx="28" cy="17" r="2.500" fill="var(--a-ink)"/></symbol>
+  <symbol id="p-spoons" viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="22" ry="2.500" fill="var(--a-shade)"/><g stroke-linecap="round" stroke-width="3.500" fill="none"><path d="M17 27l4 25" stroke="var(--a-sun)"/><path d="M32 27v25" stroke="var(--a-warm)"/><path d="M47 27l-4 25" stroke="var(--a-sun)"/></g><ellipse cx="16" cy="19" rx="6" ry="9" transform="rotate(-9 16 19)" fill="var(--a-sun)"/><path d="M26 10h12v15a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z" fill="var(--a-warm)"/><path d="M30 14v9M34 14v9" stroke="var(--a-paper)" stroke-width="1.800" stroke-linecap="round"/><ellipse cx="48" cy="19" rx="6" ry="9" transform="rotate(9 48 19)" fill="var(--a-sun)"/></symbol>
+</svg>
+<header class="bar"><div><a class="brand" href="#shop" data-away="the shop"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M8 17V7l8 10V7" fill="none" stroke="var(--surface)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Northgate Kitchen</a><a class="ui-btn ui-btn--ghost" href="#basket" data-away="the basket"><i data-ui-icon="cart"></i>Back to basket</a></div></header>
+<main class="page">
+  <div id="main">
+    <h1 data-gone style="margin-bottom:20px">Checkout</h1>
+    <section id="fast" data-gone aria-labelledby="fast-t"><h2 id="fast-t">Pay in one step</h2><p class="fine" style="margin:2px 0 14px">Your wallet already has your address and card. You see the full price before you approve.</p>
+      <div class="fast"><button class="wbtn" type="button" data-wallet="Wallet"><i data-ui-icon="wallet"></i>Buy with Wallet</button><button class="wbtn wbtn--2" type="button" data-wallet="Bank app"><i data-ui-icon="bank"></i>Buy with your bank app</button></div>
+      <div class="ui-divider ui-divider--label">or fill it in yourself</div></section>
+    <form id="form" novalidate>
+      <section class="part"><h2>Contact</h2><div id="contact"></div></section>
+      <div id="rest" hidden><section class="part"><h2>Delivery address</h2><div id="address"></div></section><section class="part"><h2>Delivery</h2><div id="ways"></div></section><section class="part"><h2>Payment</h2><div id="refused"></div><div id="pays"></div></section></div>
+      <div class="go"><button class="ui-btn ui-btn--xl ui-btn--block" id="more">Continue without a wallet</button><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-pay hidden id="payb"></button></div>
+    </form>
+  </div>
+  <aside class="side" id="sum" aria-label="Your order"></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet w" id="wallet" aria-labelledby="w-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-t">Pay Northgate Kitchen</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Cancel, nothing is paid"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="w-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--xl" id="w-pay"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="bank" aria-labelledby="bank-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bank-t">Approve this in your bank’s app</h2></div>
+  <div class="ui-dialog__body"><p>Your bank wants to be sure it is you. Open its app and approve <b class="ui-num" id="bank-x"></b> to Northgate Kitchen.</p><p class="fine" style="margin-top:8px">Nothing is taken until you approve it.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">I have approved it</button></div></dialog>
+<script>
+  /* ---- The shop and the order. Every option of this type shows the same ones. ---- */
+  const byId = (id) => document.getElementById(id), icon = ui.icon, money = ui.money, esc = ui.escape;
+  const ITEMS = [
+    { pic: 'pan', name: 'Enamel saucepan', note: '2 litres, red, with lid', qty: 1, each: 84 },
+    { pic: 'mugs', name: 'Set of two mugs', note: 'Blue and sand, 300 ml', qty: 1, each: 38 },
+    { pic: 'spoons', name: 'Set of three wooden spoons', note: 'Beech, 30 cm', qty: 1, each: 24 }];
+  const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
+  const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
+  const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}. What you typed is kept.`); });
+  /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
+  let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
+  addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
+
+  /* ---- What the customer typed, and what it costs ---- */
+  const KNOWN = { email: 'noor@abernathy.example', name: 'Noor Abernathy', street: '14 Tannery Lane', unit: 'Unit 3', suburb: 'Fitzroy', region: 'VIC', postcode: '3065', phone: '' };
+  const BLANK = { email: '', country: 'AU', name: '', street: '', unit: '', suburb: '', region: '', postcode: '', phone: '', way: 'standard', method: 'card', number: '', exp: '', cvc: '', holder: '', same: true, bstreet: '', bsuburb: '', bpostcode: '', codes: [] };
+  const o = { ...BLANK };
+  const WAYS = {
+    AU: { standard: ['Standard', 'Wed 6 to Fri 8 January', 9.5], express: ['Express', 'Thu 31 December, by 6 pm', 16.5] },
+    NZ: { standard: ['Standard', 'Mon 11 to Thu 14 January', 28] },
+    GB: { standard: ['Standard', 'Mon 18 to Fri 22 January', 46] } };
+  const COUNTRY = { AU: 'Australia', NZ: 'New Zealand', GB: 'United Kingdom' };
+  const CODES = { MILL10: { text: '10% off', cut: () => goods() * .1 }, 'GIFT-2050': { text: 'Gift card', gift: 50 } };
+  const way = () => WAYS[o.country][o.way] || WAYS[o.country].standard;
+  function sums() {
+    const cut = o.codes.reduce((n, c) => n + (CODES[c].cut ? CODES[c].cut() : 0), 0), total = goods() - cut + way()[2];
+    const gift = Math.min(total, o.codes.reduce((n, c) => n + (CODES[c].gift || 0), 0));
+    return { cut, total, gift, due: total - gift };
+  }
+
+  /* ---- Fields ---- */
+  const FIELDS = {
+    email: ['Email', { type: 'email', autocomplete: 'email', help: 'For the receipt and delivery updates.' }],
+    name: ['Full name', { autocomplete: 'name' }],
+    street: ['Street address', { autocomplete: 'address-line1' }],
+    unit: ['Unit, floor or company', { autocomplete: 'address-line2', optional: true }],
+    suburb: ['Suburb', { autocomplete: 'address-level2' }],
+    postcode: ['Postcode', { autocomplete: 'postal-code', inputmode: 'numeric' }],
+    phone: ['Mobile', { type: 'tel', autocomplete: 'tel', optional: true, help: 'Only for the courier, if they cannot find you.' }],
+    number: ['Card number', { autocomplete: 'cc-number', inputmode: 'numeric', maxlength: 23 }],
+    exp: ['Expiry date', { autocomplete: 'cc-exp', inputmode: 'numeric', placeholder: 'MM / YY', maxlength: 7 }],
+    cvc: ['Security code', { autocomplete: 'cc-csc', inputmode: 'numeric', maxlength: 4, help: '3 digits on the back' }],
+    holder: ['Name on card', { autocomplete: 'cc-name' }],
+    bstreet: ['Billing street address', { autocomplete: 'billing address-line1' }],
+    bsuburb: ['Billing suburb', { autocomplete: 'billing address-level2' }],
+    bpostcode: ['Billing postcode', { autocomplete: 'billing postal-code', inputmode: 'numeric' }] };
+  function field(id, cls = '') {
+    let [label, a] = FIELDS[id]; const abroad = o.country !== 'AU';
+    if (id === 'suburb' && abroad) label = o.country === 'GB' ? 'Town or city' : 'Suburb or town';
+    const mode = id === 'postcode' && o.country === 'GB' ? 'text' : a.inputmode;
+    const at = [['type', a.type], ['autocomplete', a.autocomplete], ['inputmode', mode], ['placeholder', a.placeholder], ['maxlength', a.maxlength]].filter((p) => p[1]).map((p) => `${p[0]}="${p[1]}"`).join(' ');
+    return `<div class="ui-field ${cls}"><label class="ui-label" for="f-${id}">${label}${a.optional ? ' <span class="ui-label__hint">Optional</span>' : ''}</label><input class="ui-input" id="f-${id}" data-f="${id}" ${at} value="${esc(o[id])}" aria-describedby="${a.help ? `h-${id} ` : ''}e-${id}">${a.help ? `<p class="ui-help" id="h-${id}">${a.help}</p>` : ''}<p class="ui-error" id="e-${id}" hidden></p></div>`;
+  }
+  const addressFields = () => `<div class="ui-fields">
+    <div class="ui-field is-half"><label class="ui-label" for="f-country">Country</label><span class="ui-select"><select id="f-country" data-f="country" autocomplete="country">${Object.entries(COUNTRY).map(([k, v]) => `<option value="${k}" ${o.country === k ? 'selected' : ''}>${v}</option>`).join('')}</select></span></div>
+    ${field('name', 'is-half')}${field('street', 'is-half')}${field('unit', 'is-half')}
+    ${o.country === 'AU' ? `${field('suburb', 'is-third')}<div class="ui-field is-third is-keep"><label class="ui-label" for="f-region">State</label><span class="ui-select"><select id="f-region" data-f="region" autocomplete="address-level1" aria-describedby="e-region"><option value="">Choose</option>${['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'].map((s) => `<option ${o.region === s ? 'selected' : ''}>${s}</option>`).join('')}</select></span><p class="ui-error" id="e-region" hidden></p></div>${field('postcode', 'is-third is-keep')}` : `${field('suburb', 'is-half')}${field('postcode', 'is-half')}`}</div>`;
+  const contactFields = () => `<div class="ui-fields">${field('email', 'is-half')}${field('phone', 'is-half')}</div>`;
+  const wayList = () => `<div class="ui-choices ui-choices--list ways" role="radiogroup" aria-label="Delivery">${Object.entries(WAYS[o.country]).map(([k, w]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${k}" ${way() === w ? 'checked' : ''}><span class="ui-choice__text"><span>${w[1]}</span><span class="ui-small ui-muted">${w[0]}${o.country === 'AU' ? '' : `, to ${COUNTRY[o.country]}`}</span></span><span class="end">${money(w[2])}</span></label>`).join('')}</div>`;
+  const payFields = () => `<div class="pays" role="radiogroup" aria-label="Payment method">
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="method" value="card" ${o.method === 'card' ? 'checked' : ''}><span>Card</span><span class="end fine" id="brand">Credit or debit</span></label>
+      <div class="pays__body" ${o.method === 'card' ? '' : 'hidden'}><div class="card4">${field('number')}${field('exp', 'is-3')}${field('cvc', 'is-3')}${field('holder')}</div>
+      <label class="ui-choice" style="margin-top:16px"><input class="ui-check" type="checkbox" id="same" ${o.same ? 'checked' : ''}><span>The billing address is the delivery address</span></label>
+      <div class="card4" id="billing" style="margin-top:16px" ${o.same ? 'hidden' : ''}>${field('bstreet')}${field('bsuburb', 'is-3')}${field('bpostcode', 'is-3')}</div></div></div>
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="method" value="bank" ${o.method === 'bank' ? 'checked' : ''}><span>Bank transfer</span></label>
+      <div class="pays__body fine" ${o.method === 'bank' ? '' : 'hidden'}>We show the account details next. The parcel leaves once the money has arrived, usually after 1 working day.</div></div></div>`;
+
+  /* ---- Checking: when a field is left, and again on the button. A message says how to fix it. ---- */
+  const digits = (v) => v.replace(/\D/g, '');
+  const luhn = (n) => [...n].reverse().reduce((s, d, i) => { let x = +d; if (i % 2) { x *= 2; if (x > 9) x -= 9; } return s + x; }, 0) % 10 === 0;
+  const RULE = {
+    email: (v) => !v ? 'Enter your email address' : !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? 'Enter a complete address, such as noor@example.com' : '',
+    name: (v) => v ? '' : 'Enter the name for the label', street: (v) => !v ? 'Enter a street and number' : /\d/.test(v) ? '' : 'Add the house number',
+    suburb: (v) => v ? '' : 'Enter a suburb or town', region: (v) => v || o.country !== 'AU' ? '' : 'Choose a state',
+    postcode: (v) => !v ? 'Enter a postcode' : o.country !== 'GB' && !/^\d{4}$/.test(v) ? 'A postcode has 4 digits' : '',
+    number: (v) => { const n = digits(v); return !n ? 'Enter the card number' : n.length < 15 ? 'Some digits are missing' : luhn(n) ? '' : 'Check the number: a digit is wrong or swapped'; },
+    exp: (v) => { const d = digits(v), m = +d.slice(0, 2), y = +d.slice(2); if (!d) return 'Enter the expiry date'; if (d.length < 4 || m < 1 || m > 12) return 'Use month and year, such as 04 / 28'; const t = ui.date.today(); return 2000 + y < t.getFullYear() || (2000 + y === t.getFullYear() && m < t.getMonth() + 1) ? 'This card has expired' : ''; },
+    cvc: (v) => !v ? 'Enter the security code' : digits(v).length < 3 ? 'The code has 3 or 4 digits' : '', holder: (v) => v ? '' : 'Enter the name on the card',
+    bstreet: (v) => v ? '' : 'Enter the billing street', bsuburb: (v) => v ? '' : 'Enter the billing suburb', bpostcode: (v) => v ? '' : 'Enter the billing postcode' };
+  function tell(id, text) {
+    const box = byId(`f-${id}`), e = byId(`e-${id}`); if (!box || !e) return;
+    box.toggleAttribute('aria-invalid', !!text); if (text) box.setAttribute('aria-invalid', 'true');
+    e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${esc(text)}</span>` : '';
+  }
+  const ADDRESS = ['name', 'street', 'suburb', 'region', 'postcode'];
+  const cardIds = () => o.method === 'card' && sums().due > 0 ? ['number', 'exp', 'cvc', 'holder', ...(o.same ? [] : ['bstreet', 'bsuburb', 'bpostcode'])] : [];
+  /* Marks what is wrong, puts the focus on the first one, and answers whether all is well */
+  function allRight(ids) {
+    const bad = ids.filter((id) => { const t = RULE[id](String(o[id]).trim()); tell(id, t); return t; });
+    if (bad.length) { byId(`f-${bad[0]}`).focus(); ui.say(`${bad.length} ${bad.length === 1 ? 'field needs' : 'fields need'} a look`); }
+    return !bad.length;
+  }
+  const KEEP = `checkout-${document.title}`;
+  function keep() { if (new URLSearchParams(location.search).get('state')) return; const { number, exp, cvc, ...rest } = o; try { sessionStorage.setItem(KEEP, JSON.stringify(rest)); } catch { /* private window */ } }
+  document.addEventListener('input', (e) => {
+    const id = e.target.dataset?.f; if (!id) return;
+    const el = e.target;
+    if (id === 'number' || id === 'exp') { /* groups of four, and MM / YY, without moving the text cursor away */
+      const before = digits(el.value.slice(0, el.selectionStart)).length, d = digits(el.value).slice(0, id === 'number' ? 16 : 4);
+      const back = e.inputType === 'deleteContentBackward';
+      el.value = id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && !back) ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
+      let at = 0, seen = 0; while (seen < before && at < el.value.length) if (/\d/.test(el.value[at++])) seen++;
+      if (id === 'exp' && seen === d.length) at = el.value.length; el.setSelectionRange(at, at);
+      if (id === 'number') byId('brand').textContent = d[0] === '4' ? 'Visa' : d[0] === '5' ? 'Mastercard' : 'Credit or debit';
+    }
+    o[id] = el.value; if (el.getAttribute('aria-invalid') && RULE[id] && !RULE[id](el.value.trim())) tell(id, ''); keep();
+  });
+  document.addEventListener('focusout', (e) => { const id = e.target.dataset?.f; if (id && RULE[id] && e.target.value.trim()) settled(() => { if (byId(`f-${id}`)) tell(id, RULE[id](o[id].trim())); }); });
+
+  /* ---- The summary: open beside the form, one folded line on a phone ---- */
+  let codeOpen = false;
+  function drawSum() {
+    const s = sums(), wide = matchMedia('(min-width: 861px)').matches, was = byId('sum').querySelector('details')?.open;
+    byId('sum').innerHTML = `<details ${wide || was ? 'open' : ''}><summary>${icon('chevron-down', 'sm')}<span>Your order, ${ITEMS.length} items</span><b>${money(s.due)}</b></summary>
+      <h2>Your order</h2>${lineList()}
+      <div class="cut">${o.codes.map((c) => `<p class="ui-spread" style="margin-bottom:8px"><span class="ui-token">${c}<button type="button" data-uncode="${c}" aria-label="Remove ${c}">${icon('x', 'sm')}</button></span></p>`).join('')}
+        ${codeOpen ? `<form class="code" id="code-f" novalidate><input class="ui-input" id="code" aria-label="Discount code or gift card" placeholder="Code or gift card" autocomplete="off" aria-describedby="e-code"><button class="ui-btn">Add</button><p class="ui-error" id="e-code" hidden></p></form>` : `<button class="link" type="button" id="code-o">Add a discount code or gift card</button>`}</div>
+      <dl class="ui-totals cut"><dt>Items</dt><dd>${money(goods())}</dd>${s.cut ? `<dt>Discount, 10%</dt><dd>${money(-s.cut)}</dd>` : ''}<dt>Delivery, ${way()[0].toLowerCase()}</dt><dd>${money(way()[2])}</dd>
+        ${s.gift ? `<dt>Total</dt><dd>${money(s.total)}</dd><dt>Gift card</dt><dd>${money(-s.gift)}</dd>` : ''}<div class="ui-totals__sum"><dt>${s.gift ? 'To pay now' : 'Total'}</dt><dd>${money(s.due)}</dd></div></dl>
+      <p class="fine">${o.country === 'AU' ? `Includes GST of ${money(s.total / 11)}` : 'No GST. Import duty may be charged when it arrives.'}</p></details>`;
+    document.querySelectorAll('[data-pay]').forEach((b) => { b.innerHTML = `<span>${payWords()}</span>`; });
+  }
+  const payWords = () => { const d = sums().due; return d <= 0 ? 'Place order' : o.method === 'bank' ? `Place order for ${money(d)}` : `Pay ${money(d)}`; };
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { const d = byId('sum')?.querySelector('details'); if (d) d.open = e.matches; });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#code-o')) { codeOpen = true; drawSum(); byId('code').focus(); }
+    const u = e.target.closest('[data-uncode]'); if (u) { o.codes = o.codes.filter((c) => c !== u.dataset.uncode); keep(); drawSum(); byId('code-o')?.focus(); }
+  });
+  document.addEventListener('submit', (e) => {
+    if (e.target.id !== 'code-f') return; e.preventDefault();
+    const c = byId('code').value.trim().toUpperCase();
+    const why = !c ? 'Type the code first' : o.codes.includes(c) ? 'This code is already used on the order' : CODES[c] ? '' : `We do not know “${c}”. Check for O and 0.`;
+    if (why) { byId('e-code').hidden = false; byId('e-code').innerHTML = `${icon('alert', 'sm')}<span>${esc(why)}</span>`; byId('code').setAttribute('aria-invalid', 'true'); byId('code').focus(); return; }
+    o.codes.push(c); codeOpen = false; keep(); drawSum(); ui.say(`${CODES[c].text} added. To pay: ${money(sums().due)}`); byId('code-o').focus();
+  });
+
+  /* ---- Paying: one press, one charge. Ending 0002 is refused, ending 3155 asks the bank. ---- */
+  let paying = false;
+  function pay(button, refused) {
+    if (paying) return; paying = true; button.setAttribute('aria-busy', 'true'); byId('main').inert = true; ui.say('Paying. Please wait.');
+    setTimeout(() => {
+      paying = false; button.removeAttribute('aria-busy'); byId('main').inert = false;
+      const n = digits(o.number); if (o.method === 'bank' || sums().due <= 0) return paid();
+      if (n.endsWith('0002')) return refused(); if (n.endsWith('3155')) return askBank(refused); paid();
+    }, 1100);
+  }
+  function askBank(refused) { byId('bank-x').textContent = money(sums().due); bankNo = refused; ui.open('bank'); }
+  let bankNo = () => {};
+  const REFUSED = (why = 'Your bank gave no reason. Check the details, try another card, or call the number on the back of it.') => `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your card was not accepted. Nothing was taken.</p><p>${why}</p></div></div>`;
+  byId('bank').addEventListener('close', () => { byId('bank').returnValue === 'yes' ? paid() : bankNo('You did not approve the payment with your bank. Press Pay to try again, or use another card.'); });
+  function paid() {
+    const s = sums(), bank = o.method === 'bank' && s.due > 0; try { sessionStorage.removeItem(KEEP); } catch { /* private window */ }
+    document.title = `Order 4471 is ${bank ? 'waiting for payment' : 'paid'}`; codeOpen = false;
+    byId('main').innerHTML = `<div class="done"><h1 tabindex="-1" id="ok">${bank ? `Transfer ${money(s.due)} to finish order 4471` : 'Order 4471 is paid'}</h1>
+      <p>${bank ? 'Your items are kept for 3 days. Use 4471 as the reference.' : `Thank you, ${esc(o.payer || o.name.split(' ')[0])}. The receipt is on its way to ${esc(o.email)}.`}</p>
+      <dl class="ui-dl ui-dl--rows">${bank ? '<div><dt>Account name</dt><dd>Northgate Kitchen</dd></div><div><dt>BSB and account</dt><dd class="ui-num">063-000 1284 5570</dd></div>' : `<div><dt>Arrives</dt><dd>${way()[1]}</dd></div>`}
+        <div><dt>Goes to</dt><dd>${esc(addressLine())}</dd></div><div><dt>${bank ? 'To transfer' : 'Paid'}</dt><dd class="ui-num">${money(s.due)}${bank || s.due <= 0 ? '' : `, card ending ${digits(o.number).slice(-4)}`}</dd></div></dl>
+      <p><a class="ui-btn" href="#order" data-away="the order page">Follow this order</a></p></div>`;
+    document.querySelectorAll('[data-gone]').forEach((x) => { x.hidden = true; }); drawSum(); byId('sum').querySelector('.cut')?.remove(); byId('ok').focus(); scrollTo(0, 0);
+  }
+  const addressLine = () => [o.unit, o.street, `${o.suburb}${o.country === 'AU' ? ` ${o.region}` : ''} ${o.postcode}`, o.country === 'AU' ? '' : COUNTRY[o.country]].filter((x) => x.trim()).join(', ');
+  const REFUSED_CARD = { number: '4000 0000 0000 0002', exp: '04 / 28', cvc: '310', holder: 'Noor Abernathy' };
+
+  /* ---- The wallet knows who you are. The shop answers each choice in it with a new price ---- */
+  const main = byId('main'), form = byId('form');
+  const CARDS = { visa: ['Visa ending 2209', 'Expires 09 / 28'], mc: ['Mastercard ending 0002', 'Expires 04 / 28'] };
+  const HOMES = {
+    home: { name: 'Noor Abernathy', street: '14 Tannery Lane', unit: 'Unit 3', suburb: 'Fitzroy', region: 'VIC', postcode: '3065', country: 'AU' },
+    box: { name: 'Noor Abernathy', street: 'PO Box 418', unit: '', suburb: 'Fitzroy', region: 'VIC', postcode: '3065', country: 'AU' },
+    aunt: { name: 'Hana Abernathy', street: '27 Rata Street', unit: '', suburb: 'Grey Lynn, Auckland', region: '', postcode: '1021', country: 'NZ' } };
+  const w = { card: 'visa', home: 'home', open: '', problem: '', busy: false };
+  const bad = () => w.home === 'box' ? 'The courier cannot deliver to a PO box' : '';
+  const homeText = (h) => { const was = { ...o }; Object.assign(o, HOMES[h]); const t = addressLine(); Object.assign(o, was); return t; };
+  function drawWallet(focus) {
+    Object.assign(o, HOMES[w.home], { email: 'noor@abernathy.example', method: 'card' }); if (!WAYS[o.country][o.way]) o.way = 'standard';
+    const s = sums(), row = (id, k, a, b, isBad) => `<button class="w__row ${isBad ? 'is-bad' : ''}" type="button" data-row="${id}" aria-expanded="${w.open === id}"><span>${k}</span><span><b>${a}</b><small>${b}</small></span>${icon('chevron-right', 'sm')}</button>`;
+    const pick = (id, name, list) => w.open === id ? `<div class="w__pick"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="${name}">${list.map(([v, a, b, on, end]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w-${id}" value="${v}" ${on ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span>${end ? `<span class="end">${end}</span>` : ''}</label>`).join('')}</div></div>` : '';
+    byId('w-body').innerHTML = `${w.problem ? `<div class="ui-alert ui-alert--bad" role="alert" style="margin-bottom:8px">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">This card was not accepted. Nothing was taken.</p><p>Choose another card and try again.</p></div></div>` : ''}
+      ${row('card', 'Pay with', ...CARDS[w.card])}${pick('card', 'Card', Object.entries(CARDS).map(([k, c]) => [k, ...c, w.card === k]))}
+      ${row('home', 'Deliver to', esc(o.name), bad() || esc(addressLine()), bad())}${pick('home', 'Address', Object.keys(HOMES).map((k) => [k, HOMES[k].name, esc(homeText(k)), w.home === k]))}
+      ${row('way', 'Arrives', way()[1], way()[0])}${pick('way', 'Delivery', Object.entries(WAYS[o.country]).map(([k, x]) => [k, x[1], x[0], way() === x, money(x[2])]))}
+      <dl class="ui-totals"><dt>3 items</dt><dd>${money(goods())}</dd><dt>Delivery</dt><dd>${money(way()[2])}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${money(s.due)}</dd></div></dl>`;
+    byId('w-pay').innerHTML = `<span>Approve ${money(s.due)}</span>`; byId('w-pay').disabled = !!bad(); drawSum();
+    if (focus) byId('w-body').querySelector(focus)?.focus();
+  }
+  let before = null;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-wallet]'); if (b) { before = { ...o }; Object.assign(w, { open: '', problem: '' }); byId('w-t').textContent = `${b.dataset.wallet}: pay Northgate Kitchen`; drawWallet(); ui.open('wallet', b); }
+    const r = e.target.closest('[data-row]'); if (r && !w.busy) { w.open = w.open === r.dataset.row ? '' : r.dataset.row; drawWallet(`[data-row="${r.dataset.row}"]`); }
+  });
+  byId('w-body').addEventListener('change', (e) => { const n = e.target.name.slice(2); if (n === 'way') o.way = e.target.value; else w[n] = e.target.value; w.problem = ''; drawWallet(`[name="w-${n}"]:checked`); ui.say(bad() || `Total ${money(sums().due)}`); });
+  byId('wallet').addEventListener('close', () => { if (w.busy || !before) return; Object.assign(o, before); before = null; drawSum(); ui.toast('Nothing was paid. Your basket is as it was.'); });
+  byId('w-pay').addEventListener('click', () => {
+    if (w.busy) return; w.busy = true; byId('w-pay').setAttribute('aria-busy', 'true'); byId('w-body').inert = true;
+    setTimeout(() => {
+      byId('w-pay').removeAttribute('aria-busy'); byId('w-body').inert = false;
+      if (w.card === 'mc') { w.busy = false; w.problem = 'refused'; w.open = 'card'; return drawWallet('[name="w-card"]:checked'); }
+      o.number = '2209'; o.payer = 'Noor'; before = null; ui.close('wallet'); setTimeout(() => { w.busy = false; paid(); }, 60);
+    }, 1100);
+  });
+
+  /* ---- Without a wallet: the same questions as a form ---- */
+  function unfold(focus) { byId('address').innerHTML = addressFields(); byId('ways').innerHTML = wayList(); byId('pays').innerHTML = payFields(); byId('rest').hidden = false; byId('more').hidden = true; byId('payb').hidden = false; drawSum(); if (focus) byId('f-country').focus(); }
+  function refused(why) { byId('refused').innerHTML = REFUSED(why) + '<div style="height:16px"></div>'; byId('f-number').focus(); }
+  form.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'way') { o.way = t.value; drawSum(); }
+    if (t.name === 'method') { o.method = t.value; form.querySelectorAll('.pays__body').forEach((b, i) => { b.hidden = (i === 0) !== (o.method === 'card'); }); drawSum(); }
+    if (t.id === 'same') { o.same = t.checked; byId('billing').hidden = o.same; }
+    if (t.dataset.f === 'country') { o.country = t.value; o.region = ''; byId('address').innerHTML = addressFields(); byId('ways').innerHTML = wayList(); drawSum(); byId('f-country').focus(); ui.toast(`Delivery to ${COUNTRY[o.country]} is ${money(way()[2])}. The total is now ${money(sums().total)}.`); }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (paying) return;
+    if (byId('rest').hidden) { if (allRight(['email'])) unfold(true); return; }
+    byId('refused').innerHTML = ''; if (allRight(['email', ...ADDRESS, ...cardIds()])) pay(byId('payb'), refused);
+  });
+  byId('contact').innerHTML = contactFields(); drawSum();
+  const S = ui.state;
+  if (S === 'no-wallet') { byId('fast').hidden = true; unfold(); }
+  const show = (set) => { Object.assign(w, set); before = { ...o }; byId('w-t').textContent = 'Wallet: pay Northgate Kitchen'; drawWallet(); requestAnimationFrame(() => ui.open('wallet')); };
+  if (S === 'wallet') show({});
+  if (S === 'address-check') show({ home: 'box', open: 'home' });
+  if (S === 'refused') show({ card: 'mc', problem: 'refused', open: 'card' });
+  if (S === 'paid') { Object.assign(o, HOMES.home, { email: 'noor@abernathy.example', number: '2209' }); paid(); }
+</script>
+</body>
+</html>

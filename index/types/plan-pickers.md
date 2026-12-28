@@ -73,6 +73,6 @@ See the dates of the free days, the reminder and the first charge on one line. B
 
 ## Often used with it
 
-[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+[Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=plan-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.json

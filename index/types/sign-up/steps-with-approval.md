@@ -4,7 +4,7 @@
 Apply in steps, then follow a status page until someone approves you.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Payments, trade accounts, schools, clinics and anything with rules about who may join
 - Avoid when: A plain account. If you would say yes to everybody, do not make them apply
@@ -35,14 +35,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Each part is checked when you press Next. Marks on the fields, focus on the first
-- Saved at every step and after each field. The link in the first message opens it where you stopped, for 30 days
+- Saved at every step and after each field. The link in the first message opens it where you stopped, for 30 days. After sending, the same address opens the status page
 - Going back never loses an answer. Change on the last page opens that part, and Next walks forward again
-- Date of birth is three number fields. After two digits the next one gets focus. A day that does not exist is said at once
+- Date of birth is three number fields. Focus never jumps by itself: people press Tab after two digits, and a jump makes them skip the month. A day that does not exist is said at once
 - Files: photo or PDF, up to 10 MB. Refused files say which and why
 - Promise a day, not a number of hours, and count working days. If the day passes, write first and give a new one
 - Missing something: ask for that one thing, say the rest is fine, keep the application open, and give two weeks
 - Withdraw keeps the answers, and can be undone
 - A no is a message from a person with the reason. This page then shows the reason and when to try again
+- The email has an account: a note says so and offers a link. The application is added to that account, and the form never stops
 
 ## States
 
@@ -53,6 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - More needed: the message, the old photo, a drop area, the other way
 - Queue: approved but not open yet. Your number, the day it should be ready, Leave the queue
 - Approved: what works now, Connect your bank account, Add a Pay button
+- Has an account: a note under the email, "Email me the link", then where it went
 
 ## Keyboard
 
@@ -89,3 +91,12 @@ The steps become a bar with only the current name. The box on the right moves un
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md): Email, password and one button. Everything else is asked later.
+
+## Tested by agents, not by people
+
+- Feel: Long, but never in the dark: who reads it, by which day, and what to do meanwhile is always in view.
+- Reached 8 of 10 goals, 4.7 presses on average, ease 4.6 of 7
+- Easy: Stop and come back at any point; More needed asks for one thing and shows what was wrong
+- Hard: About ten answers before anything happens; On a phone the check page is long
+- Still open: Taking a photo was not tried in the tests, only sending it later and the video call; Going from review to approved can only be seen through the demo states
+- Verdict: ship-with-caveats

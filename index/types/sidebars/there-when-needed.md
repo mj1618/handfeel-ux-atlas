@@ -4,22 +4,23 @@
 An item appears in the menu only while something is waiting in it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed.
 - Avoid when: People go there out of habit, or need the place while it is empty, for example to add something.
 - Gains: An ordinary day has a very short menu; A new row says more than a number that changed from 0 to 2; What you snooze has a visible home, and leaves by itself
-- Costs: People ask where the place went when it is empty, so everything must be findable by name; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
+- Costs: Most pages are not in view: Stock, Refunds and Payouts take a search, and people ask where a place went when it is empty; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
 - Seen in: Gmail (labels that come out from More when something is unread)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
 
 ## Anatomy
 
-1. Top: about seven steady places that never move or leave.
-2. Below a hairline: the places that are there now. Failed payments first, with a red sign and a red number, then Snoozed with a plain number.
-3. Bottom: All pages, which opens a searchable list of everything, and Settings.
-4. Page of such a place: its title, a button "Always show in menu", what waits, and when it is empty a line that says how it comes back.
+1. Top, fixed: the shop name, a link to Home.
+2. First list: about seven steady places that never move or leave.
+3. Below a hairline: the places that are there now. Failed payments first, with a red sign and a red number, then Snoozed with a plain number, then the page you opened from All pages, as long as you are on it.
+4. Bottom: All pages, which opens a searchable list of everything, and Settings.
+5. Page of such a place: its title, a button "Always show in menu", what waits, and when it is empty a line that says how it comes back.
 
 ## Flow
 
@@ -33,12 +34,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Appearing places are always below the steady ones, so nothing people know by position ever moves.
-- A row leaves only when nothing waits in it, you are not in it, and the pointer is not over the menu. So it never leaves from under a press.
+- Every page has a marked row while you are on it. A page that is not in the short menu, such as Refunds, gets a row below the line when you open it and loses it when you leave.
+- A row for something that waits leaves only when nothing waits in it, you are not in it, and the pointer is not over the menu. Until then it says "All done" in grey. So it never leaves from under a press.
 - Order below the line: urgent first, then the rest in a fixed order. Never by time.
 - No more than three such places in one product. More than that is a list of its own.
 - "Always show in menu" makes a place steady for this person; press it again to undo that.
 - The row is not enough for what cannot wait: send a message or a call as well.
 - What was snoozed comes back at the start of the next working day, at the end of the task list.
+- The search in All pages also knows everyday words: "money" finds Payouts and Refunds.
+- The message about a failed payment goes away as soon as Failed payments is open.
 
 ## States
 
@@ -50,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab and arrow keys as in every list; a row that appears never takes focus
-- All pages: type to filter, arrow down into the list, Enter opens
+- All pages: type to filter, Enter opens the first page found, arrow down goes into the list
 - After Snooze or Send payment link, focus is on Undo in the same line
 
 ## On a phone
@@ -80,3 +84,12 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md): Pin, reorder and hide items. Hidden ones move under More.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+
+## Tested by agents, not by people
+
+- Feel: The shortest and quietest menu. Pages outside the seven take a search, and you have to know they exist.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.9 of 7
+- Easy: A failed payment is noticed at once: a new red row, and a button in the top bar of the phone; Finished rows say "All done" and leave only after the pointer has left the menu
+- Hard: Products looked like the way to low stock, and was not: Stock is only in All pages; Search needs typing, which is not counted as a press
+- Still open: Stock and Refunds are only reachable by All pages or a link
+- Verdict: ship-with-caveats

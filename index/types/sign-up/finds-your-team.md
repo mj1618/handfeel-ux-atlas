@@ -4,7 +4,7 @@
 After you confirm your work email, it lists the teams you can join.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work products where several people from one company sign up on their own
 - Avoid when: Accounts are private, or most people come with a personal address
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Page 1: email, a hint to use the address of work or school, "Send me a code"
+1. Page 1: email, a hint to use the work email, "Send me a code", and a line that the same code signs you in if you have an account
 2. Page 2: six digits in one field, where the code went, Continue, Send a new code, Use another address
 3. Page 3: title "Your team is here already" and a line that says how many use this address
 4. Who you will be there: name and address, Change name, Other address
@@ -42,6 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The name is guessed from the address (emma.walsh becomes Emma Walsh). No good guess: ask before joining
 - You can be in more than one, so a request does not close the other rows
 - A new name that shares two words with a team that is here shows that team while typing. It warns, it does not stop
+- The address has an account: the same code signs in. The list shows the workspaces the person is in, with Open, and a new one stays possible
+- Coming back or reloading while the code is on its way opens the code page again with the same address. The mailbox is where people go
 
 ## States
 
@@ -51,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - None: "We did not find your team", why that may be, another address, a new workspace, or ask for an invitation
 - Joined: what is waiting, with "Take it"
 - New team: "You are the first one here" and a link to copy
+- Has an account: "You already have an account", your own workspace with Open as the filled button
 
 ## Keyboard
 
@@ -60,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. Buttons go under the text of their team, 44 px high. The code field asks for the number keys and for the code from the message, so the phone offers it above the keyboard.
+One column. The button for a new workspace goes under its text too. Buttons go under the text of their team, 44 px high. The code field asks for the number keys and for the code from the message, so the phone offers it above the keyboard.
 
 ## Accessibility
 
@@ -86,3 +89,11 @@ One column. Buttons go under the text of their team, 44 px high. The code field 
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md): Shows who invited you and to what. You only choose a password.
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+
+## Tested by agents, not by people
+
+- Feel: The code is a detour, then the list answers the question most sign-ups never ask: is my team here?
+- Reached 10 of 10 goals, 3.3 presses on average, ease 6.2 of 7
+- Easy: Accept, Join and Ask to join say how you get in; One code covers both new and returning people; A new name that looks like an existing team is flagged
+- Hard: Nothing is shown before the code arrives; On a phone the new workspace button is below the fold with three teams
+- Verdict: ship

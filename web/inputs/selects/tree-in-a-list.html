@@ -27,21 +27,22 @@
   .scroll { position: relative; height: 336px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
   .none { margin: 0; padding: 12px 8px; color: var(--text-muted); }
 
-  /* A row has two targets: the arrow folds, the rest of the row chooses */
+  /* A row has one target: a branch opens or closes, an end is chosen */
   .tree, .tree ul { margin: 0; padding: 0; list-style: none; } .tree [hidden] { display: none; }
   .tree li { outline: 0; }
   .node { display: flex; align-items: center; min-height: var(--h-md); padding: 0 8px 0 calc(var(--d) * 20px); border-radius: calc(var(--r-lg) - 3px); cursor: pointer; }
   .node:hover { background: var(--wash-1); }
   li:focus > .node { background: var(--wash-2); } li:focus-visible > .node { box-shadow: inset 0 0 0 2px var(--accent); }
-  .fold { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } button.fold:hover { background: var(--wash-3); color: var(--text); }
+  .fold { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); } .node:hover > .fold { color: var(--text); }
   .fold .ui-icon { transition: rotate var(--dur-1); } li[aria-expanded="true"] > .node .fold .ui-icon { rotate: 90deg; }
   .node > b { flex: 1; min-width: 0; padding: 6px 0; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .node > small { margin-left: 12px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
   .node > .ui-icon { width: 16px; height: 16px; margin-left: 10px; color: var(--accent); visibility: hidden; } li[aria-selected="true"] > .node > .ui-icon { visibility: visible; } li[aria-selected="true"] > .node > b { font-weight: var(--fw-medium); }
+  .node.is-off { flex-wrap: wrap; cursor: default; } .node.is-off > b { padding-bottom: 0; color: var(--text-muted); } .node > .why { flex: 0 0 calc(100% - 28px); margin-left: 28px; padding-bottom: 6px; color: var(--text); white-space: normal; }
   .tree li.is-way > .node > b { color: var(--text-muted); }
 
   dialog.panel { height: 80dvh; overflow: hidden; } dialog.panel[open] { display: flex; flex-direction: column; }
   dialog.panel .find { flex: none; margin: 8px 16px 0; border: 1px solid var(--line-field); border-radius: var(--r-md); } dialog.panel .find:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  dialog.panel .scroll { flex: 1; min-height: 0; height: auto; padding: 8px 8px 16px; } dialog.panel .node { min-height: 48px; } dialog.panel .fold { width: 40px; height: 44px; } dialog.panel .node { padding-left: calc(var(--d) * 18px); }
+  dialog.panel .scroll { flex: 1; min-height: 0; height: auto; padding: 8px 8px 16px; } dialog.panel .node { min-height: 48px; } dialog.panel .fold { width: 40px; height: 44px; } dialog.panel .node > .why { flex-basis: calc(100% - 40px); margin: -8px 0 0 40px; } dialog.panel .node { padding-left: calc(var(--d) * 18px); }
   @media (max-width: 640px) { .find > input { font-size: 16px; } }
   @media (max-width: 480px) { .desk { padding: 20px 16px 32px; } }
 </style>
@@ -76,23 +77,26 @@ Beauty and health
 Electronics
  Audio: Headphones 38, Speakers 21
  Chargers and cables: Chargers 27, Cables 45, Batteries 10`;
+const endsOnly = ui.state === 'ends-only'; // the other rule: just the last level can be chosen
 const root = { kids: [], level: -1, id: '' }, all = [];
 {
   const add = (up, name, m) => { const n = { name, up, m, level: up.level + 1, kids: [], id: `${up.id}${up.id && '-'}${name.toLowerCase().replace(/ /g, '')}` }; up.kids.push(n); all.push(n); return n; };
+  /* Any level can be chosen: a branch only ever opens, and its first row inside, All in Cookware, stands for the whole of it. */
+  const branch = (up, name) => { const n = add(up, name); if (!endsOnly) add(n, `All in ${name}`).whole = n; return n; };
   let top;
   for (const l of TEXT.split('\n')) {
-    if (l[0] !== ' ') { top = add(root, l); continue; }
-    const [mid, ends] = l.trim().split(': '), m = add(top, mid);
+    if (l[0] !== ' ') { top = branch(root, l); continue; }
+    const [mid, ends] = l.trim().split(': '), m = branch(top, mid);
     for (const e of ends.split(', ')) { const [, name, n] = /^(.*) (\d+)$/.exec(e); add(m, name, +n); }
   }
 }
+all.find((n) => n.name === 'Knives').closed = 'Restricted. Ask an admin to add it.';
 const way = (n) => { const l = []; for (; n?.up; n = n.up) l.unshift(n); return l; };
-const count = (n) => (n.kids.length ? n.kids.reduce((t, x) => t + count(x), 0) : n.m);
-
+const count = (n) => (n.whole ? count(n.whole) : n.kids.length ? n.kids.reduce((t, x) => t + (x.whole ? 0 : count(x)), 0) : n.m);
+const rowOf = (n) => (n?.kids.length ? n.kids[0] : n); // the row that carries the tick
 
 const $ = (id) => document.getElementById(id), make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const narrow = matchMedia('(max-width: 640px)'), state = ui.state, by = $('cat');
-const endsOnly = state === 'ends-only'; // the other rule: branches only open, and just the last level can be chosen
 let now = state === 'collapsed' || state === 'error' || endsOnly ? null : all.find((n) => n.name === 'Cookware'), bad = state === 'error' ? 'Choose a category' : '';
 const ASK = endsOnly ? 'Choose a product type' : 'Choose a category';
 
@@ -106,7 +110,7 @@ document.body.append(pop, sheet); pop.append(inside);
 const find = $('find'), tree = inside.querySelector('.tree'), scroll = inside.querySelector('.scroll');
 const isOpen = () => sheet.open || pop.matches(':popover-open');
 
-const row = (n) => `<li role="treeitem" id="n-${n.id}" tabindex="-1" aria-level="${n.level + 1}"${n.kids.length ? ' aria-expanded="false"' : ''} aria-label="${ui.escape(n.name)}${`, ${count(n)} products`}" style="--d:${n.level}"><div class="node">${n.kids.length ? `<button class="fold" type="button" tabindex="-1" aria-label="Open or close ${ui.escape(n.name)}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="fold"></span>'}<b>${ui.escape(n.name)}</b><small class="ui-num">${count(n)}</small>${ui.icon('check')}</div>${n.kids.length ? `<ul role="group" hidden>${n.kids.map(row).join('')}</ul>` : ''}</li>`;
+const row = (n) => `<li role="treeitem" id="n-${n.id}" tabindex="-1" aria-level="${n.level + 1}"${n.kids.length ? ' aria-expanded="false"' : ''} aria-label="${ui.escape(n.name)}${n.closed ? `. ${n.closed}` : `, ${count(n)} products`}"${n.closed ? ' aria-disabled="true"' : ''} style="--d:${n.level}"><div class="node${n.closed ? ' is-off' : ''}">${n.kids.length ? `<span class="fold">${ui.icon('chevron-right', 'sm')}</span>` : '<span class="fold"></span>'}<b>${ui.escape(n.name)}</b>${n.closed ? `<small class="why">${n.closed}</small>` : `<small class="ui-num">${count(n)}</small>${ui.icon('check')}`}</div>${n.kids.length ? `<ul role="group" hidden>${n.kids.map(row).join('')}</ul>` : ''}</li>`;
 tree.innerHTML = root.kids.map(row).join('');
 const el = new Map(all.map((n) => [n, tree.querySelector(`#n-${n.id}`)])), nodeOf = new Map([...el].map(([n, e]) => [e, n]));
 const isUnfolded = (n) => el.get(n).getAttribute('aria-expanded') === 'true';
@@ -116,16 +120,17 @@ const visible = () => all.filter((n) => !el.get(n).hidden && way(n.up).every(isU
 function reveal(n) { const li = el.get(n), top = li.offsetTop, bottom = top + li.offsetHeight; if (bottom > scroll.scrollTop + scroll.clientHeight) scroll.scrollTop = Math.min(top - 4, bottom - scroll.clientHeight + 4); }
 function focus(n, opt) { for (const e of el.values()) e.tabIndex = -1; const e = el.get(n); e.tabIndex = 0; e.focus({ preventScroll: true, ...opt }); const r = e.firstElementChild, s = scroll.getBoundingClientRect(), b = r.getBoundingClientRect(); if (b.top < s.top + 4) scroll.scrollTop -= s.top + 4 - b.top; else if (b.bottom > s.bottom - 4) scroll.scrollTop += b.bottom - s.bottom + 4; }
 function choose(n) {
-  if (endsOnly && n.kids.length) { fold(n); reveal(n); return; }
-  now = n; bad = ''; close(); draw(); ui.say(`${way(n).map((x) => x.name).join(', ')}. ${$('cat-line').textContent}`);
+  if (n.kids.length) { fold(n); reveal(n); return; }
+  if (n.closed) { focus(n); ui.say(`${n.name} cannot be chosen. ${n.closed}`); return; }
+  now = n.whole ?? n; bad = ''; close(); draw(); ui.say(`${way(now).map((x) => x.name).join(', ')}. ${$('cat-line').textContent}`);
 }
 
 function open(quiet) {
   const host = narrow.matches ? sheet : pop; host.append(inside);
   find.value = ''; before = null; search('');
-  all.forEach((n) => { fold(n, way(now?.up).includes(n)); el.get(n).setAttribute('aria-selected', n === now); }); // opens on the way to the current choice, nothing else
+  const is = rowOf(now), path = way(is?.up); all.forEach((n) => { fold(n, path.includes(n)); if (!n.kids.length) el.get(n).setAttribute('aria-selected', n === is); }); // opens on the way to the current choice, nothing else
   if (host === sheet) sheet.showModal(); else { pop.style.width = `${by.offsetWidth}px`; ui.show(pop, by); }
-  by.setAttribute('aria-expanded', true); const start = now ?? root.kids[0];
+  by.setAttribute('aria-expanded', true); const start = is ?? root.kids[0];
   scroll.scrollTop = 0; if (!quiet || host === sheet) focus(start, quiet && { focusVisible: false }); else el.get(start).tabIndex = 0;
 }
 function close(back = true) { if (sheet.open) sheet.close(); else if (isOpen()) pop.hidePopover(); if (back) by.focus({ preventScroll: true }); }
@@ -138,7 +143,7 @@ by.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !isOpen()) 
 
 tree.addEventListener('click', (e) => {
   const li = e.target.closest('li'), n = nodeOf.get(li); if (!n) return;
-  if (e.target.closest('button.fold')) { fold(n); reveal(n); focus(n, { focusVisible: false }); } else { if (endsOnly && n.kids.length) focus(n, { focusVisible: false }); choose(n); }
+  if (n.kids.length) { if (e.detail === 2) return; focus(n, { focusVisible: false }); } choose(n); // a double press opens, it does not open and close
 });
 tree.addEventListener('keydown', (e) => {
   e.stopPropagation(); const n = nodeOf.get(e.target); if (!n) return; const l = visible(), i = l.indexOf(n);
@@ -160,13 +165,14 @@ const words = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
 function search(q) {
   q = q.trim(); const w = words(q);
   if (q && !before) before = new Map(all.map((n) => [n, isUnfolded(n)]));
-  const found = q ? all.filter((n) => ui.matches(way(n).map((x) => x.name).join(' '), q) && w.some((x) => n.name.toLowerCase().includes(x))) : [];
+  const found = q ? all.filter((n) => !n.whole && ui.matches(way(n).map((x) => x.name).join(' '), q) && w.some((x) => n.name.toLowerCase().includes(x))) : [];
   const keep = new Set(found.flatMap(way)); found.forEach((n) => { (function down(x) { keep.add(x); x.kids.forEach(down); })(n); });
   const parents = new Set(found.flatMap((n) => way(n.up)));
   for (const n of all) {
     const e = el.get(n); e.hidden = !!q && !keep.has(n); e.classList.toggle('is-way', !!q && !found.includes(n) && parents.has(n));
     e.querySelector('b').innerHTML = q && found.includes(n) ? ui.mark(n.name, q) : ui.escape(n.name);
-    if (q) fold(n, parents.has(n)); else if (before) fold(n, before.get(n));
+    if (q) fold(n, parents.has(n) || (found.length === 1 && n === found[0])); // a single branch opens, so that its rows can be pressed at once
+    else if (before) fold(n, before.get(n));
   }
   if (!q) before = null;
   $('hits').textContent = q && found.length ? `${found.length} found` : ''; $('wipe').hidden = !q; tree.hidden = !!q && !found.length;
@@ -178,7 +184,7 @@ find.addEventListener('input', () => { found = search(find.value); }); let found
 find.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (find.value) { find.value = ''; search(''); } else close(); }
   else if (e.key === 'ArrowDown') { e.preventDefault(); const l = visible(), n = find.value ? found[0] : l.find((x) => el.get(x).tabIndex === 0) ?? l[0]; if (n) focus(n); }
-  else if (e.key === 'Enter') { e.preventDefault(); if (found.length === 1) choose(found[0]); else if (found.length) focus(found[0]); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (found.length === 1 && !found[0].kids.length) choose(found[0]); else if (found.length) focus(found.length === 1 ? rowOf(found[0]) : found[0]); }
   else if (e.key === 'Tab' && e.shiftKey) close();
   else if (e.key === 'Tab' && !$('wipe').hidden) return;
   else if (e.key === 'Tab') { const n = visible().find((x) => el.get(x).tabIndex === 0) ?? visible()[0]; if (n) { e.preventDefault(); focus(n); } }
@@ -187,7 +193,7 @@ $('wipe').addEventListener('click', () => { find.value = ''; search(''); find.fo
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen() && !e.defaultPrevented) { e.preventDefault(); close(); } });
 
 /* ---- the field ---- */
-const reach = () => (!now ? (endsOnly ? 'Open a category to see its product types' : 'Any level can be chosen') : `${count(now)} products${now.kids.length ? `, everything in ${now.name.toLowerCase()}` : ''}`);
+const reach = () => (!now ? (endsOnly ? 'Open a category to see its product types' : 'A whole department, a category or a product type') : `${count(now)} products${now.kids.length ? `, everything in ${now.name.toLowerCase()}` : ''}`);
 function draw() {
   const l = way(now); by.setAttribute('aria-labelledby', 'cat-label cat-value'); by.classList.toggle('is-bad', !!bad);
   by.innerHTML = `<span id="cat-value" style="display:contents">${now ? `${l.length > 1 ? `<span class="way">${l.slice(0, -1).map((n) => ui.escape(n.name)).join(' / ')} /</span> ` : ''}<span class="end">${ui.escape(now.name)}</span>` : `<span class="is-empty">${ASK}</span>`}</span>${ui.icon('up-down', 'sm')}`;

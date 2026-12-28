@@ -23,11 +23,11 @@
   .half .ui-icon { width: 14px; height: 14px; stroke-width: 2; margin-left: -2px; margin-right: -2px; }
   .half.is-bad { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); color: var(--bad); font-weight: var(--fw-medium); }
   .half:first-child { border-radius: calc(var(--r-sm) - 1px) 0 0 calc(var(--r-sm) - 1px); } .half:last-child { border-radius: 0 calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0; }
-  .clash { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; }
+  .clash { cursor: pointer; display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; }
   .clash .ui-icon { width: 14px; height: 14px; stroke-width: 2; }
-  .pop { width: min(460px, calc(100vw - 16px)); padding: 0; }
+  .pop { width: min(460px, calc(100vw - 32px)); padding: 0; }
   .pop > p { margin: 0; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); color: var(--warn); display: flex; gap: 8px; }
-  .sides { display: grid; grid-template-columns: 1fr 1fr; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; outline: 0; } /* takes the focus first, so a second Enter never charges a card */
   .side { display: grid; align-content: start; gap: 2px; padding: var(--sp-4); } .side + .side { border-left: 1px solid var(--line); }
   .side h3 { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
   .side b { font-weight: var(--fw-strong); } .side span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
@@ -35,10 +35,10 @@
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
     .of { display: block; padding: var(--sp-3) var(--sp-4) 0; font-weight: var(--fw-strong); }
-    .row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px var(--sp-4); } .heads { padding-block: 10px 0; min-height: 0; } .heads > :first-child { display: none; } .heads > :last-child { grid-template-columns: 1fr 1fr; } .heads + div > .row:first-child { border-top: 0; padding-top: 6px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px var(--sp-4); } .heads { padding-block: 0; min-height: 36px; } .heads > :first-child { display: none; } .heads > :last-child { grid-template-columns: 1fr 1fr; }
     .pair { width: 100%; grid-template-columns: 1fr 1fr !important; } .half { min-height: 42px; white-space: normal; }
     .half .ui-status { white-space: normal; }
-    .sides { grid-template-columns: 1fr; } .side + .side { border-left: 0; border-top: 1px solid var(--line); }
+    .pop { width: calc(100vw - 66px); } .sides { grid-template-columns: 1fr; } .side + .side { border-left: 0; border-top: 1px solid var(--line); }
   }
 </style>
 </head>
@@ -68,7 +68,7 @@
   if (ui.state === 'long-text') { Object.entries({ part: 'Anzahlung eingegangen', refunded: 'Vollständig erstattet', declined: 'Karte abgelehnt', paid: 'Bezahlt', bill: 'In Rechnung gestellt', unpaid: 'Nicht bezahlt' }).forEach(([k, w]) => { MONEY[k][0] = w; }); Object.entries({ none: 'Noch nicht versendet', packing: 'Wird verpackt', shipped: 'Versendet', late: 'Verspätet seit' }).forEach(([k, w]) => { SHIP[k][0] = w; }); orders.forEach((h) => { if (h.late) h.late = '2 Tagen'; }); }
   const german = ui.state === 'long-text' ? ' lang="de"' : '';
 
-  const clash = (h) => (h.money === 'refunded' && !['stopped', 'none'].includes(h.ship) ? (german ? 'Erstattet, wird aber noch verpackt' : 'Refunded, but still being packed') : h.money === 'unpaid' && h.ship === 'shipped' ? (german ? 'Versendet, aber nie bezahlt' : 'Shipped, but never paid for') : '');
+  const clash = (h) => (h.money === 'refunded' && !['stopped', 'none'].includes(h.ship) ? (german ? 'Erstattet, wird aber noch verpackt' : 'Refunded, but still being packed') : badMoney(h) && h.ship === 'shipped' ? (german ? 'Versendet, aber nicht bezahlt' : 'Shipped, but not paid for') : '');
   const badMoney = (h) => ['unpaid', 'declined'].includes(h.money);
   const wordM = (h) => MONEY[h.money][0];
   const wordB = (h) => (h.ship === 'some' ? german ? `${h.done} von ${h.count} versendet` : `${h.done} of ${h.count} shipped` : h.ship === 'late' ? `${SHIP.late[0]} ${h.late}` : SHIP[h.ship][0]);
@@ -83,10 +83,10 @@
   function draw(focus) {
     const shown = orders;
     $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<div class="row"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">#${h.n}, ${cash(h.total)}</small></span>
-      <div${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
+      <div${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" data-ui-align="end" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
       ${c ? `<div class="clash">${ui.icon('alert')}<span>${c}</span></div>` : ''}</div></div>`; }).join('');
     $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Order ${h.n}, ${e(h.who)}"><div class="of">${e(h.who)}, order ${h.n}</div>${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Stop the packing, or charge the customer again.' : 'Ask for the money before the order is closed.'}</span></p>` : ''}
-      <div class="sides"><section class="side"><h3>Payment</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
+      <div class="sides" role="group" aria-label="Payment and delivery" tabindex="-1" autofocus><section class="side"><h3>Payment</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
       <section class="side"><h3>Delivery</h3><b>${wordB(h)}</b><span>${h.sText}</span>${a.ship ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="ship">${a.ship[0]}</button>` : ''}</section></div></div>`; }).join('');
     fit();
     if (focus) $(`pair-${focus}`).focus();
@@ -99,6 +99,7 @@
   }
   addEventListener('resize', fit);
 
+  $('rows').onclick = (ev) => ev.target.closest('.clash')?.previousElementSibling.click(); // the warning belongs to the badge above it
   $('pops').onclick = (ev) => {
     const t = ev.target.closest('[data-do]'); if (!t) return;
     const h = orders.find((x) => x.n === Number(t.dataset.n)), was = { ...h }, a = act(h);
