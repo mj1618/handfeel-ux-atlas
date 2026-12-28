@@ -4,7 +4,7 @@
 The explanation on the left, the matching request and response on the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: APIs and tools with many calls, for people who know what they want and need the exact form
 - Avoid when: The subject is ideas, background or a first start, where there is no example for most paragraphs
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Opening the address of an error puts that error in the example at the right
 - The form leaves values that are the default out of the request, so the example stays short
 - Wrong input is answered as the API would: 400 with the name of the parameter for a bad value, 422 for more than 12 months. The status badge is red only then
+- After Send the page scrolls just far enough to show the response, at every width
 - Long responses show the first three orders and "and 47 more"
 - A second press on Send while it is working does nothing
 - The list marks the part being read, and scrolls by itself to keep it in view
@@ -64,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 1,100 px the example moves between the text and the list of parameters, so the request is seen before 13 parameters. Nothing sticks. Under 860 px the list of calls goes into a drawer behind the menu button. The form has two fields in a row, and after Send the page scrolls just far enough to show the response.
+Under 1,100 px the example moves between the text and the list of parameters, so the request is seen before 13 parameters. Nothing sticks. Under 860 px the list of calls goes into a drawer behind the menu button. The form has two fields in a row.
 
 ## Accessibility
 
@@ -93,3 +94,12 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
 - [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+
+## Tested by agents, not by people
+
+- Feel: Dense and fast for somebody who knows what they want. Nothing tells a newcomer where to start.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
+- Easy: One list for everything, so there is no doubt where to look; Sending a request with a wrong date shows the real error text next to the field; Text and matching example in one look
+- Hard: On a phone the pairing is gone and it is one very long column; Long parameter lists leave the right side empty while you read
+- Still open: The date in the copied example is today's date as text.
+- Verdict: ship

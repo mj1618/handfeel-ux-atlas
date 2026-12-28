@@ -25,8 +25,8 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Read the name first, then the detail. In a column they line up, so exceptions stand out
-2. Press anywhere on the picture or name: the page of that person opens with role, phone and email. Both are links, so a second press calls or writes
-3. Press Back: you are where you were, with the focus on the same name
+2. Press anywhere on the picture or name: the page of that person opens with role, phone, email and team. Both are links, so a second press calls or writes
+3. Press Back on the page, or the Back of the browser: you are where you were, with the focus on the same name
 4. Press "Assign": a short menu offers up to four people from the right team. Choose one: the line changes in place, and a message says "Assigned to Bea Lindqvist" with Undo
 
 ## Behaviour
@@ -89,8 +89,8 @@ The line keeps both rows and goes under the title of the item at full width. The
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick to read: name and role are simply there, and the person who left stands out by itself.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.8 of 7
-- Easy: Name and role without a press or a hover; Back returns to the same name; The page of somebody who left links to a colleague who is there
-- Hard: An existing owner cannot be changed from the line; A phone call needs a second page
+- Feel: Calm and quick to read: name, role and "away" are simply there, and nothing has to be pressed to understand it.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 5 of 7
+- Easy: Name, role and away without a press; Both ways back return to the same name; The page of somebody who left names a colleague to ask
+- Hard: An existing owner cannot be changed from the line; A call or mail needs a second page
 - Verdict: ship

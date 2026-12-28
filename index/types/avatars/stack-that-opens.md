@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Meetings, projects, chats and shared files where a group belongs to one row or card
 - Avoid when: There are only one or two people, or it matters exactly who is missing
 - Gains: Same width for 3 people and for 300; One press target instead of six small ones; Members are read and changed in one place
-- Costs: The list says who, not how to reach them: link names to a profile or a card if people need that; Nobody can tell from the faces who is not in the group; Initials in a stack say little to somebody new; Order decides who is seen, and people notice
+- Costs: The list says who, not how to reach them: link names to a profile or a card if people need that; Nobody can tell from the faces who is not in the group; A face says nothing on a phone until the list is open; the name on hover is for a mouse only; Order decides who is seen, and people notice
 - Seen in: Dynatrace, GitHub, Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/stack-that-opens.html (add `?state=closed`, `?state=nobody-matches`, `?state=view-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg)
@@ -24,10 +24,11 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. See how many and a few of whom
-2. Press the stack: the panel opens under it with the cursor in the search field
-3. Read the groups, or type a name. The answer says whether the person is in ("In it") or not ("Not in it")
-4. Press the cross or Add: the row says "Removed" or "Added" and offers Undo in the same place; the numbers in the title, the group and the stack change at once
-5. Press outside or Escape: the panel closes, the focus is on the stack
+2. With a mouse, rest on one face: a tooltip says "Ravi Subramaniam, Developer", and "away" if that is so
+3. Press the stack: the panel opens under it with the cursor in the search field
+4. Read the groups, or type a name. The answer says whether the person is in ("In it") or not ("Not in it")
+5. Press the cross or Add: the row says "Removed" or "Added" and offers Undo in the same place; the numbers in the title, the group and the stack change at once
+6. Press outside or Escape: the panel closes, the focus is on the stack
 
 ## Behaviour
 
@@ -37,7 +38,7 @@ Rebuild it with the product's own components.
 - With 9 or more, the list is grouped by team with a number per group, and who leads it comes first. With 8 or fewer it is one list
 - While the panel is open a row stays where it is after Add or the cross. It moves to its new group the next time the panel opens
 - Whoever leads it has no cross while others are in: leading is handed over somewhere else, never by accident
-- Search looks at name, role and team, among those who are in and those who are not
+- Search looks at name, role and team, among those who are in and those who are not. Long names wrap in the list
 - The panel is as high as fits on one side of the stack, so it does not cover the stack
 - Changes are saved at once; there is no Save button
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Enter on the stack: opens it
-- Enter after typing a name: adds the only match if that person is not in it; with more matches it goes to the first button: to the first button in the list; Up and Down go through them
+- Enter after typing a name: adds the only match if that person is not in it; otherwise it goes to the first button in the list
 - Down from the search field: to the first button in the list; Up and Down go through them
 - Enter: removes or adds, again: undoes it
 - Escape: closes, focus back on the stack
@@ -89,9 +90,9 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 
 ## Tested by agents, not by people
 
-- Feel: One press turns five faces into a tidy list with roles. Adding somebody by typing and Enter felt natural.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.3 of 7
-- Easy: Complete list for 14 and for 32 people with the same one press; Rows stay in place after Add or remove, with Undo where the button was; One or two people are written out, so no opening is needed
-- Hard: Faces alone say neither who leads nor who is away; No way to reach a person from the list
+- Feel: Tidy: a big group stays one line high, a hover names a face, and one press gives everybody with their role.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.7 of 7
+- Easy: The whole group in 1 press, by team; Names on hover with a mouse; Add and remove in the same list
+- Hard: On a phone a face says nothing until the list is open; Names in the list lead nowhere; Who leads cannot be changed here
 - Still open: The list does not lead to the people in it; combine it with the profile card or link the names
 - Verdict: ship-with-caveats

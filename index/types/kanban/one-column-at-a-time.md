@@ -4,12 +4,12 @@
 Tabs pick one column. Each card has a button that sends it to the next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones and narrow side panels, for people who update a few tasks between other work.
 - Avoid when: The screen is wide enough for the whole board, or people need to compare columns.
 - Gains: One tap to move a task on; Titles, dates and names are readable without zooming; The tabs still show how much is in each column
-- Costs: Never shows two columns together; Moving back or far ahead takes a menu; A button on every card makes cards tall
+- Costs: Never shows two columns together: finding one person's tasks means opening every tab; Moving back or far ahead takes a menu; A button on every card makes cards tall
 - Seen in: KanbanFlow
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/one-column-at-a-time.html (add `?state=moved`, `?state=empty`, `?state=last-column`, `?state=add-card`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time-phone.jpg)
@@ -34,12 +34,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The button always names the next column. The last step before the end says "Done" with a tick. Cards in Done have no button
+- After a press on the button, the next one is ignored for half a second: the next card has moved under the pointer, and a double-click would send it on too
 - A sent card lands at the top of the next column
 - A swipe moves exactly one column, however fast
 - Hold a card for 0.3 seconds to reorder it, drop it on a tab, or hold it at the side of the screen: after a third of a second the next column comes in, and then another every 0.9 seconds
-- Moving to another column shows a short note for 6 seconds: where it went, and Undo. Reordering inside a column shows none. Only the last move can be undone from the note
+- Moving to another column shows a short note for 6 seconds: where it went, and Undo. Reordering inside a column shows none. Ctrl or Cmd + Z undoes the last move too, also after the note has gone. The next change of any kind ends both, so Undo never takes back something newer
 - Undo returns to the column the card came from
-- Add task adds to the column you are looking at
+- Add task at the top goes to To do and opens the field there, because new work starts there. Add task at the foot adds to the column you are looking at
 
 ## States
 
@@ -57,6 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter: open the task. Escape closes it and returns to the card
 - Space: pick the card up. Arrow keys then move it, Space or Enter puts it down, Escape takes it back to where it was
 - Tab from the card, then Enter: the card's menu. Shift + F10 or the menu key opens it too
+- Ctrl or Cmd + Z: undo the last move, new person or deletion
 
 ## On a phone
 
@@ -90,3 +92,12 @@ Made for it. Tabs are 48 px high, the send button has a 44 px target, and the no
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm for sending tasks on. For questions about the whole project you open tab after tab and remember.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.1 of 7
+- Easy: One press sends a task on, and you stay where you are; Full names are on the cards; Same presses on a phone as on a laptop
+- Hard: Finding everything one person has means looking through every tab; The late task in another column stays out of sight; At 1280 px half the screen is empty
+- Still open: No search or person filter, so it needs another view beside it for questions about a person.
+- Verdict: ship

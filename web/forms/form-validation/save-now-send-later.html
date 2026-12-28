@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New invoice, saved with gaps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-16); align-items: start; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); }
+  .ui-fields { margin-top: var(--sp-5); }
+  .ui-label > :last-child:not(:first-child) { margin-left: auto; }
+  .ui-label { min-height: 22px; }
+  .send { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); }
+  .send p { margin: 0 0 0 var(--sp-2); min-height: 40px; display: flex; align-items: center; text-wrap: pretty; }
+  .send p.is-bad { color: var(--bad); }
+  .drafts { padding-left: var(--sp-6); border-left: 1px solid var(--line); }
+  .drafts .ui-heading { margin-bottom: var(--sp-2); }
+  .drafts ul { margin: 0; padding: 0; list-style: none; }
+  .drafts li + li { border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row[aria-current] { background: var(--wash-accent); }
+  .row .ui-two { flex: 1; min-width: 0; } .row .ui-badge { flex: none; } .row[aria-current] .ui-badge:not(.ui-badge--plain) { background: var(--surface); }
+  .none { margin: 0; color: var(--text-muted); }
+  .done { display: grid; gap: var(--sp-5); }
+  .done .ui-dl { padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .drafts { padding: var(--sp-6) 0 0; border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .send { grid-template-columns: 1fr 1fr; } .send p { grid-column: 1 / -1; margin: 0; align-items: flex-start; } .done .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="split">
+    <div>
+      <form id="form" novalidate autocomplete="off">
+        <h1 id="title" tabindex="-1">New invoice</h1><p class="lead" id="lead"></p>
+        <div class="ui-fields">
+          <div class="ui-field"><label class="ui-label" for="customer"><span>Customer</span></label><input class="ui-input" id="customer" autocomplete="off" aria-required="true"></div>
+          <div class="ui-field"><label class="ui-label" for="what"><span>What it is for</span></label><input class="ui-input" id="what" autocomplete="off"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="amount"><span>Amount</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="amount" inputmode="decimal" autocomplete="off"></div></div>
+          <div class="ui-field is-half"><label class="ui-label" for="ref"><span>Their reference</span></label><input class="ui-input" id="ref" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="email"><span>Email</span></label><input class="ui-input" id="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="tax"><span>Their tax number</span></label><input class="ui-input" id="tax" inputmode="numeric" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="address"><span>Billing address</span></label><input class="ui-input" id="address" autocomplete="off"></div>
+        </div>
+        <div class="send"><button class="ui-btn ui-btn--lg" type="button" id="save"><span>Save draft</span></button><button class="ui-btn ui-btn--lg" type="button" id="send"><span>Send invoice</span></button><p id="line"></p></div>
+      </form>
+      <div class="done" id="done" hidden></div>
+    </div>
+    <aside class="drafts" aria-labelledby="drafts-t"><div class="ui-heading"><h2 id="drafts-t">Drafts</h2><button class="ui-btn ui-btn--sm" type="button" id="new">New invoice</button></div><ul id="list"></ul></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="stuck" aria-labelledby="stuck-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stuck-t">This invoice has no customer yet</h2></div>
+  <div class="ui-dialog__body"><p>Without one you could not find the draft again.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="drop">Discard it</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Add the customer</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), el = (id) => document.getElementById(id), esc = ui.escape;
+const num = (v) => { const t = v.replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? +t : NaN; };
+/* step: which button needs it. short: in a list of what is still needed. check: what is wrong with a value that is there. */
+const FIELDS = {
+  customer: { step: 'save', add: 'Enter the customer, so you can find the draft again.' },
+  what: { step: 'send', short: 'what it is for', add: 'Say what the invoice is for.' },
+  amount: { step: 'send', short: 'an amount', add: 'Enter the amount.', whole: 'a readable amount', check: (v) => (num(v) > 0 ? '' : 'Write the amount as a number, such as 420.') },
+  ref: { step: '' },
+  email: { step: 'send', short: 'an email', add: 'Enter an email. The invoice goes there.', whole: 'a complete email', check: (v) => (!v.includes('@') ? 'Add the @ and what comes after it.' : /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? '' : 'Add the ending, such as .com') },
+  tax: { step: 'send', short: 'a tax number', add: 'Enter their tax number, 11 digits.', whole: 'a complete tax number', check: (v) => { const d = v.replace(/\s/g, ''); return /\D/.test(d) ? 'Use digits only.' : d.length === 11 ? '' : `A tax number has 11 digits. This one has ${d.length}.`; } },
+  address: { step: 'send', short: 'an address', add: 'Enter the billing address.' },
+};
+const IDS = Object.keys(FIELDS);
+let store = [
+  { no: 'INV-2047', when: 'today, 9:12 am', customer: 'Harbour Bakery', what: 'December bread order', amount: '420.00', ref: '', email: 'imogen@harbour.example', tax: '', address: '' },
+  { no: 'INV-2044', when: '21 December', customer: 'Achterberg, Lindqvist and Partners', what: 'Office catering', amount: '310.00', ref: 'PO 5518', email: 'office@achterberg.example', tax: '12 345 678 901', address: '' },
+  { no: 'INV-2041', when: '18 December', customer: 'Obi Studio', what: 'Print run', amount: '96.50', ref: '', email: 'obi@obistudio.example', tax: '98 765 432 109', address: '12 Station Street, Northvale 3999' },
+];
+let now = null, dirty = false, asked = false, savedNow = false; // asked: Send was pressed with gaps, so they are marked
+
+const gap = (id, v) => { const f = FIELDS[id], t = v.trim(); return !t ? (f.step ? { missing: true, text: f.add } : null) : f.check?.(t) ? { text: f.check(t) } : null; };
+const needs = (d) => IDS.filter((id) => FIELDS[id].step === 'send' && gap(id, d[id]));
+const typed = () => Object.fromEntries(IDS.map((id) => [id, el(id).value.trim()]));
+const count = (d) => { const all = needs(d), m = all.filter((id) => gap(id, d[id]).missing).length, w = all.length - m; return [m && `${m} missing`, w && `${w} to fix`].filter(Boolean).join(', '); };
+const and = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+
+function mark(id, text) { // the red message
+  const i = el(id), f = i.closest('.ui-field'), was = $('.ui-error', f); if (was?.textContent.trim() === (text ?? '')) return; was?.remove();
+  if (!text) { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', `${id}-tag`); return; }
+  i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', `${id}-e`);
+  f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${esc(text)}</span></p>`);
+}
+/* The tag says which step needs the field. It is there while the field is open, so a look down the labels finds the gaps. */
+function tag(id) {
+  const f = FIELDS[id], l = $(`label[for="${id}"]`), open = !!gap(id, el(id).value), t = f.step === 'save' ? 'Required' : !f.step ? 'Optional' : open ? 'Needed to send' : '';
+  let s = $('.tag', l); if (!s) { s = document.createElement('span'); s.id = `${id}-tag`; l.append(s); }
+  s.className = `tag ${f.step === 'send' && t ? 'ui-badge' : 'ui-label__hint'}`; s.textContent = t; s.hidden = !t;
+}
+function paint() {
+  IDS.forEach(tag); const d = typed(), left = needs(d), l = el('line'), names = left.map((id) => (gap(id, d[id]).missing ? FIELDS[id].short : FIELDS[id].whole));
+  l.className = asked && left.length ? 'is-bad' : 'ui-muted';
+  l.textContent = savedNow && !dirty ? `Saved. ${left.length ? `To send it you still need ${left.length > 3 ? `${left.length} things` : and(names)}.` : 'It is ready to send.'}` : left.length ? count(d).replace(/^(\d+) missing/, (_, n) => `${n} ${n === '1' ? 'thing' : 'things'} missing`) : 'Nothing missing';
+  /* The filled button is the one that will go through. Neither ever moves or turns grey. */
+  el('save').classList.toggle('ui-btn--primary', !!left.length); el('send').classList.toggle('ui-btn--primary', !left.length);
+  el('title').textContent = now ? `Invoice ${now.no}` : 'New invoice'; el('lead').textContent = now ? (dirty ? 'Unsaved changes' : `Draft, saved ${now.when}`) : 'Not saved yet';
+}
+function rows() {
+  el('list').innerHTML = store.map((d) => { const c = count(d); return `<li><button type="button" class="row" data-no="${d.no}"${d === now && !el('form').hidden ? ' aria-current="true"' : ''}><span class="ui-two"><span>${esc(d.customer)}</span><small>${d.no}, ${d.when.replace(/,.*/, '')}</small></span><span class="ui-badge${c ? '' : ' ui-badge--plain'}">${c || 'Ready'}</span></button></li>`; }).join('') || '<li><p class="none">No drafts. All are sent.</p></li>';
+}
+const goTo = (id) => { const i = el(id); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); i.closest('.ui-field').scrollIntoView({ block: 'nearest' }); };
+
+/* Saving is stopped by one thing only: a draft nobody could find again */
+function save(quiet) {
+  const no = gap('customer', el('customer').value); if (no) { mark('customer', no.text); goTo('customer'); ui.say(no.text); return false; }
+  if (!now) { now = { no: `INV-${next++}` }; store.unshift(now); }
+  Object.assign(now, typed(), { when: 'today, 10:42 am' }); dirty = false; savedNow = true;
+  IDS.forEach((id) => { const g = gap(id, el(id).value); mark(id, g && !g.missing ? g.text : ''); }); asked = false; // a slip is pointed out; a gap is not
+  paint(); rows(); if (!quiet) ui.say(el('line').textContent); return true;
+}
+let next = 2048;
+function load(d, jump) {
+  now = d; dirty = asked = savedNow = false; el('form').hidden = false; el('done').hidden = true;
+  IDS.forEach((id) => { el(id).value = d?.[id] ?? ''; mark(id, ''); }); paint(); rows();
+  if (!jump) return; const first = d ? needs(d)[0] : 'customer'; first ? goTo(first) : el('title').focus({ preventScroll: true }); if (!first) el('form').scrollIntoView({ block: 'nearest' });
+}
+/* Leaving with something typed saves it first: saving always works */
+let then; // where the person was going when a draft without a customer stopped them
+function leave(go) {
+  if (!dirty || el('form').hidden || !IDS.some((id) => el(id).value.trim())) return go();
+  if (!gap('customer', el('customer').value)) { save(true); return go(); }
+  then = go; ui.open('stuck', document.activeElement);
+}
+el('stuck').addEventListener('close', () => { const drop = el('stuck').returnValue === 'drop'; el('stuck').returnValue = ''; if (drop) return then(); mark('customer', FIELDS.customer.add); setTimeout(() => goTo('customer')); });
+
+const form = el('form');
+form.addEventListener('input', (e) => { const id = e.target.id; if (!FIELDS[id]) return; dirty = true; const g = gap(id, e.target.value); if (!g) mark(id, ''); if (!needs(typed()).length) asked = false; paint(); });
+/* A value that cannot be right is pointed out on leaving. An empty field never is. The press on a button goes first. */
+let pressing = false;
+document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => setTimeout(() => { pressing = false; }, 400), true);
+const check = (id) => { const g = gap(id, el(id).value); if (g && !g.missing) { mark(id, g.text); ui.say(g.text); } };
+form.addEventListener('focusout', (e) => { const id = e.target.id; if (FIELDS[id] && !pressing) check(id); });
+form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && FIELDS[e.target.id]) { e.preventDefault(); save(); } });
+
+el('save').onclick = () => save();
+el('send').onclick = () => {
+  const b = el('send'); if (b.getAttribute('aria-busy')) return;
+  const open = IDS.filter((id) => gap(id, el(id).value));
+  if (open.length) { asked = true; savedNow = false; IDS.forEach((id) => mark(id, gap(id, el(id).value)?.text)); paint(); goTo(open[0]); return ui.say(`Not sent. ${el('line').textContent}`); }
+  save(true); b.setAttribute('aria-busy', 'true'); el('save').disabled = true;
+  setTimeout(() => { b.removeAttribute('aria-busy'); el('save').disabled = false; sent(now); }, 900);
+};
+function sent(d) {
+  store = store.filter((x) => x !== d); form.hidden = true; dirty = false; now = null; rows();
+  const n = store[0], box = el('done'); box.hidden = false;
+  box.innerHTML = `<div><h1 tabindex="-1">Invoice ${d.no} is sent</h1><p class="lead">To ${esc(d.customer)}, ${esc(d.email)}</p></div><dl class="ui-dl"><dt>${esc(d.what)}</dt><dd class="ui-num">${ui.money(num(d.amount))}</dd></dl>${n ? `<div><button type="button" class="ui-btn" id="go">Next draft: ${esc(n.customer)}</button></div>` : ''}`;
+  if (n) el('go').onclick = () => load(n, true);
+  $('h1', box).focus({ preventScroll: true }); scrollTo(0, 0);
+}
+el('list').addEventListener('click', (e) => { const b = e.target.closest('[data-no]'); if (!b) return; const d = store.find((x) => x.no === b.dataset.no); if (d === now && !form.hidden) { const g = needs(typed())[0]; return g ? goTo(g) : undefined; } leave(() => load(d, true)); });
+el('new').onclick = () => { leave(() => load(null, true)); };
+
+const FULL = { tax: '11 222 333 444', address: '4 Quay Road, Harbour 3862' }, put = (o) => { for (const id in o) el(id).value = o[id]; dirty = true; paint(); };
+const STATES = {
+  'saved-with-gaps': () => { load(store[0]); savedNow = true; paint(); },
+  empty: () => load(null),
+  'send-with-gaps': () => { load(store[0]); el('send').click(); },
+  'wrong-value': () => { load(store[0]); put({ email: 'imogen@harbour' }); save(true); },
+  'nothing-missing': () => { load(store[0]); put(FULL); },
+  'no-customer': () => { load(null); put({ what: 'Office catering' }); save(true); },
+  sent: () => { load(store[0]); put(FULL); save(true); sent(now); },
+};
+addEventListener('DOMContentLoaded', () => (STATES[ui.state] ?? STATES['saved-with-gaps'])());
+</script>
+</body>
+</html>

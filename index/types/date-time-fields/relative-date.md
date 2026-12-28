@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch.
 - Avoid when: The day was promised to somebody, or it hangs on nothing else. Whole plans of linked tasks need a schedule.
 - Gains: Change one date and the rest are right again; Says why a date is what it is: 3 days before Launch; You see every old and new day before anything is saved
-- Costs: Changing the first date takes one more press, to agree to the list; The link has to be learned; most people expect a date to stay put; One level only: no date may count from one that itself counts; Moving a rule in weeks by one day means writing it in days
+- Costs: Changing the first date takes one more press, to agree to the list; The link has to be learned; most people expect a date to stay put; One level only: no date may count from one that itself counts; Moving a rule in weeks by one day takes a change of unit first
 - Seen in: Process Street, Motion, ActiveCollab, LawToolBox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/relative-date.html (add `?state=weekend`, `?state=picked-by-hand`, `?state=first-date-moves`, `?state=already-passed`, `?state=no-date-yet`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The rule is stored, not only the day: number, unit, side, which date, and the weekend choice. The day is worked out again whenever the first date changes.
-- Whole numbers, up to 365 days or 52 weeks. More is refused with the limit, never cut down to fit. Changing days to weeks keeps the number, not the day. 0 reads "Same day as Launch". Weeks are 7 days. Both count calendar days, not working days.
+- Whole numbers, up to 365 days or 52 weeks. More is refused with the limit, never cut down to fit. Changing the unit alone does not move the day: 1 week becomes 7 days, 14 days become 2 weeks. A number set since the panel opened stays as it is, and so do days that make no whole weeks. 0 reads "Same day as Launch". Weeks are 7 days. Both count calendar days, not working days.
 - Weekend: off at first, because some dates may fall on one. When on, "before" goes back to the Friday and "after" goes on to the Monday, so a date never gets closer to the other than asked. The line then says "moved off a Saturday".
 - In the list, a new day on a weekend is flagged "That is a Sunday" with a button "Use Fri 18 Jun". Pressing it turns the weekend choice on for that rule, and the button offers the way back.
 - In the list, a new day that is already over is flagged "Fri 7 May has already passed". It can still be saved.
@@ -69,7 +69,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column. The rule under the box is a 44 px target. The panel is a sheet at the bottom with the name of the date as its title; the number does not get the focus there, so the keyboard stays down, and minus and plus do the work. The list is a sheet too, with old and new day under each name and the two buttons side by side at the bottom.
+One column. The rule under the box is a 44 px target. The panel is a sheet at the bottom with the name of the date as its title, tall enough that the Use button is in view on a short screen; the number does not get the focus there, so the keyboard stays down, and minus and plus do the work. The list is a sheet too, with old and new day under each name and the two buttons side by side at the bottom.
 
 ## Accessibility
 
@@ -103,7 +103,7 @@ One column. The rule under the box is a 44 px target. The panel is a sheet at th
 ## Tested by agents, not by people
 
 - Feel: The rule stands under the date in plain words, and nothing moves before you have seen the list.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 6.2 of 7
-- Easy: Moving the first date and three others took 4 presses, with old and new days in one list; A rule can be typed: 2 weeks before launch; Unticking one row leaves that date alone, and a Sunday offers the Friday in the row
-- Hard: A small shift takes 3 presses through the panel; typing a day instead ends the link; Changing weeks to days keeps the number, so 4 weeks becomes 4 days; Pick a day and Count from another date have to be understood first
+- Reached 10 of 10 goals, 3.7 presses on average, ease 6.2 of 7
+- Easy: Moving the first date and three others took 4 presses, 3 on a phone, with old and new days in one list; A rule can be typed: 2 weeks before launch and Enter; A Sunday in the list offers the Friday in its own row
+- Hard: A small shift takes 3 presses through the panel, 4 when the rule is in weeks; typing a day instead ends the link; Pick a day and Count from another date have to be understood first; Emptying a date that follows also ends its link; Undo stands under the box
 - Verdict: ship

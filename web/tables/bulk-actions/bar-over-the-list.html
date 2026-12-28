@@ -53,7 +53,7 @@
       <span class="ui-select"><select id="fwh" aria-label="Warehouse"><option value="">Any warehouse</option><option>Sydney</option><option>Melbourne</option></select></span>
       <span class="ui-select"><select id="fstate" aria-label="Status"><option value="">Any status</option><option>To pack</option><option>Packed</option><option>Cancelled</option></select></span>
     </div>
-    <div class="ui-row" id="only" hidden><p style="margin:0"><b id="onlyn"></b></p><button class="ui-btn ui-btn--sm" id="back">Back to the list</button></div>
+    <div class="ui-row ui-row--wrap" id="only" hidden><p style="margin:0"><b id="onlyn"></b></p><button class="ui-btn ui-btn--sm" id="back">Back to the list</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="undokept" hidden></button></div>
     <div class="list">
       <div class="dock"><div class="ui-bulk bar" id="bar" role="region" aria-label="Actions for the selected orders" hidden></div></div>
       <label class="pageall"><input class="ui-check" type="checkbox" data-page><span id="pagetext"></span></label>
@@ -103,7 +103,7 @@
   const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
 
 const ALL = ORDERS.filter((t) => !['Shipped', 'Invoiced'].includes(t.state)), PER = 50, BIG = 50;
-let sel = new Set(), page = 0, only = false, last = null, job = null, result = null, stop = false;
+let sel = new Set(), page = 0, only = false, last = null, job = null, result = null, kept = null, stop = false;
 const matching = () => only ? ALL.filter((t) => only.has(t.id)) : ALL.filter((t) => (!by('fwh').value || t.wh === by('fwh').value) && (!by('fstate').value || t.state === by('fstate').value) && ui.matches(`${t.id} ${t.customer} ${t.who ?? ''}`, by('q').value));
 const shown = () => matching().slice(page * PER, page * PER + PER);
 const filtered = () => by('q').value || by('fwh').value || by('fstate').value;
@@ -120,7 +120,8 @@ function rows() {
   by('range').textContent = list.length ? `${a + 1} to ${z} of ${list.length}` : '';
   by('prev').disabled = !page; by('next').disabled = z >= list.length; by('none').hidden = !!list.length; by('head').parentElement.hidden = !list.length;
   document.querySelector('.pageall').hidden = !list.length; by('prev').parentElement.hidden = list.length <= PER;
-  by('tools').hidden = !!only; by('only').hidden = !only; if (only) by('onlyn').textContent = `The ${orders(only.size)} you selected`;
+  by('tools').hidden = !!only; by('only').hidden = !only; if (!only) kept = null; if (only) by('onlyn').textContent = kept ? `The ${orders(only.size)} left out` : `The ${orders(only.size)} you selected`;
+  by('undokept').hidden = !kept; if (kept) by('undokept').textContent = `Undo the other ${kept.n}`;
   ticks();
 }
 const btn = (id, text, extra = '') => `<button class="ui-btn ui-btn--sm bar__act" id="${id}" ${extra}>${text}</button>`;
@@ -134,9 +135,9 @@ function ticks() {
   else if (result) bar.innerHTML = `<b class="bar__say">${result.text}</b>${result.more ?? ''}<button class="ui-btn ui-btn--sm" id="undo">Undo</button><button class="ui-btn ui-btn--sm bar__end" id="done">Done</button>`;
   else if (n) {
     const away = n - all.filter((t) => sel.has(t.id)).length, whole = on === now.length && now.length, rest = all.length - (n - away), off = n - on;
-    const extra = away ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="these">${away} not in this list, show all ${n}</button>`
+    const extra = away ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="these">${away} not in this list, show all</button>`
       : whole && rest ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="all">Select all ${all.length}${filtered() ? ' that match' : ''}</button>`
-      : off && !only && n < all.length ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="these">${off} on other pages, show all ${n}</button>` : '';
+      : off && !only && n < all.length ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="these">${off} on other pages, show all</button>` : '';
     const name = n === all.length && n > PER ? `All ${n} selected` : `${n} selected`;
     bar.innerHTML = `<input class="ui-check" type="checkbox" data-page aria-label="Select all on this page"><b>${name}</b>${extra}<button class="ui-btn ui-btn--sm bar__end only-phone" data-clear>Clear</button><span class="ui-bulk__sep"></span>
       ${btn('pack', 'Mark as packed')}${btn('mail', 'Email customers')}${btn('move', `Move to warehouse${ui.icon('chevron-down', 'sm')}`, 'data-ui-menu="whs"').replace('bar__act', 'bar__act hide-phone')}${btn('moreb', `More${ui.icon('chevron-down', 'sm')}`, 'data-ui-menu="more" data-ui-align="end"')}
@@ -160,15 +161,15 @@ const ask = (title, body, yes, no = 'Not now', danger = false) => new Promise((o
 });
 // Small sets change at once and offer Undo. Above 50 it asks first, then counts in the bar.
 async function run({ field, value, doing, done, already, title }) {
-  const list = picked(), todo = list.filter((t) => t[field] !== value && t.state !== 'Cancelled'), skip = list.length - todo.length;
-  const tail = skip ? ` ${skip} ${already}.` : '';
-  if (!todo.length) return ui.toast(`Nothing to change. ${skip === 1 ? 'It' : `All ${skip}`} ${already}.`);
+  const list = picked(), todo = list.filter((t) => t[field] !== value && t.state !== 'Cancelled'), gone = list.filter((t) => t[field] !== value && t.state === 'Cancelled').length, same = list.length - todo.length - gone, skip = same + gone;
+  const rest = [same ? `${same} ${already}` : '', gone ? `${gone} ${gone === 1 ? 'is' : 'are'} cancelled` : ''].filter(Boolean).join(', '), tail = rest ? ` ${rest}.` : '';
+  if (!todo.length) return ui.toast(`Nothing to change. ${rest}.`);
   const before = new Map(todo.map((t) => [t.id, t[field]])), put = (l) => l.forEach((t) => { t[field] = before.get(t.id); });
   if (todo.length <= BIG) {
     todo.forEach((t) => { t[field] = value; }); rows();
     return ui.toast(`${done} ${orders(todo.length)}.${tail}`, { kind: 'good', action: 'Undo', ms: 12000, onAction() { put(todo); rows(); } });
   }
-  if (!(await ask(title(todo.length), `${skip ? `Of the ${list.length} you selected, ${skip} ${already}. ` : ''}You can stop it part way and undo it afterwards.`, title(todo.length).replace('?', '')))) return;
+  if (!(await ask(title(todo.length), `${skip ? `Of the ${list.length} you selected, ${rest}. ` : ''}You can stop it part way and undo it afterwards.`, title(todo.length).replace('?', '')))) return;
   work({ todo, value, field, doing, done, put, tail });
 }
 async function work(w, from = 0) {
@@ -184,7 +185,7 @@ async function work(w, from = 0) {
   const at = job.at; job = null; w.hit = hit; const left = clash.filter((t) => todo.indexOf(t) < at);
   if (at < todo.length) result = { text: `Stopped. ${hit.length} done, ${todo.length - hit.length} not touched.`, more: '<button class="ui-btn ui-btn--sm" id="on">Carry on</button>', on: () => work(w, at) };
   else result = { text: `${done} ${orders(hit.length)}.${left.length ? ` ${left.length} left out: Jack cancelled them while this ran.` : ''}`, more: left.length ? `<button class="ui-btn ui-btn--sm" id="left">Select those ${left.length}</button>` : '', left };
-  result.undo = () => { put(hit); const k = hit.length; result = null; rows(); ui.toast(`Undone. ${orders(k)} are as they were.`); };
+  result.n = hit.length; result.undo = () => { put(hit); const k = hit.length; result = null; rows(); ui.toast(`Undone. ${orders(k)} are as they were.`); };
   rows(); ui.say(result.text); if (document.activeElement === document.body) (by('undo')).focus({ focusVisible: false });
 }
 function paint() { shown().forEach((t) => { const c = by('rows').querySelector(`[data-id="${t.id}"] .ui-status`); if (c && c.textContent !== t.state) c.outerHTML = statusOf(t); }); }
@@ -201,13 +202,14 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (b.id === 'these') { only = new Set(sel); page = 0; rows(); }
     else if (b.id === 'back') { only = false; page = 0; rows(); }
     else if (b.id === 'prev' || b.id === 'next') { page += b.id === 'next' ? 1 : -1; rows(); last = null; document.querySelector('.list').scrollIntoView(); }
-    else if (b.id === 'unfilter') { by('q').value = by('fwh').value = by('fstate').value = ''; rows(); by('q').focus(); }
+    else if (b.id === 'unfilter') { by('fwh').value = by('fstate').value = by('q').value = ''; by('q').dispatchEvent(new Event('input', { bubbles: true })); by('q').focus(); }
     else if (b.id === 'pack') run({ field: 'state', value: 'Packed', doing: 'Marking', done: 'Marked as packed:', already: picked().filter((t) => t.state === 'Packed').length === 1 ? 'was packed already' : 'were packed already', title: (n) => `Mark ${orders(n)} as packed?` });
-    else if (b.dataset.move) { ui.hide(b.closest('.ui-menu')); run({ field: 'wh', value: b.dataset.move, doing: 'Moving', done: `Moved to ${b.dataset.move}:`, already: 'already there', title: (n) => `Move ${orders(n)} to ${b.dataset.move}?` }); }
+    else if (b.dataset.move) { ui.hide(b.closest('.ui-menu')); run({ field: 'wh', value: b.dataset.move, doing: 'Moving', done: `Moved to ${b.dataset.move}:`, already: picked().filter((t) => t.wh === b.dataset.move).length === 1 ? 'is there already' : 'are there already', title: (n) => `Move ${orders(n)} to ${b.dataset.move}?` }); }
     else if (b.id === 'mail') mail(); else if (b.id === 'cancel') { ui.hide(by('more')); cancel(); }
     else if (b.id === 'export') { ui.hide(by('more')); ui.toast(`${orders(sel.size)} saved as open-orders.csv`, { kind: 'good' }); }
     else if (b.id === 'stop') stop = true; else if (b.id === 'on') result.on(); else if (b.id === 'undo') result.undo();
-    else if (b.id === 'left') { sel = new Set(result.left.map((t) => t.id)); only = new Set(sel); page = 0; result = null; rows(); }
+    else if (b.id === 'left') { kept = { n: result.n, undo: result.undo, sel }; sel = new Set(result.left.map((t) => t.id)); only = new Set(sel); page = 0; result = null; rows(); }
+    else if (b.id === 'undokept') { const k = kept; only = false; sel = k.sel; k.undo(); by('bar').querySelector('#pack')?.focus({ focusVisible: false }); }
     else if (b.id === 'done') clear();
   });
   async function mail() {
@@ -220,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!(await ask(`Cancel ${orders(l.length)}?`, `${who === 1 ? '1 customer gets' : `${who} customers get`} an email straight away. A cancelled order cannot be opened again.`, `Cancel ${orders(l.length)}`, `Keep ${l.length === 1 ? 'it' : 'them'}`, true))) return;
     l.forEach((t) => { t.state = 'Cancelled'; }); rows(); ui.toast(`Cancelled ${orders(l.length)}. ${who === 1 ? '1 email' : `${who} emails`} sent.`);
   }
+  const small = matchMedia('(max-width: 672px)'), fit = () => by('more').querySelectorAll('.only-phone').forEach((x) => { x.hidden = !small.matches; }); small.addEventListener('change', fit); fit();
   const places = () => { by('whs').innerHTML = WAREHOUSES.map((d) => `<button class="ui-menu__item" data-move="${d}"><span class="ui-two"><span>${d}</span><small>${picked().filter((t) => t.wh === d).length} of these are there now</small></span></button>`).join(''); };
   document.addEventListener('pointerdown', (e) => { if (e.target.closest('#move')) places(); }, true); document.addEventListener('keydown', (e) => { if (e.target.closest?.('#move')) places(); }, true); places();
   ['q', 'fwh', 'fstate'].forEach((id) => by(id).addEventListener('input', () => { page = 0; last = null; rows(); }));

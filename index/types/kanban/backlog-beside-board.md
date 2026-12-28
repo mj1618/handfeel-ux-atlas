@@ -4,12 +4,12 @@
 A ranked list of later work sits beside the board. Send tasks over when ready.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams with far more ideas than room, who choose what comes next every week.
 - Avoid when: Everything that is written down gets started soon: then To do is enough.
 - Gains: Keeps To do short enough to mean something; A list is quicker to rank, search and tick than a stack of cards; Planning and progress on one screen
-- Costs: Takes 300 px from the board; Two places a task can wait; On a phone it is two views, not one
+- Costs: Takes 300 px from the board; Two places a task can wait: something urgent takes an extra move; On a phone it is two views, not one
 - Seen in: Jira, Trello
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/backlog-beside-board.html (add `?state=selected`, `?state=searching`, `?state=folded`, `?state=empty-backlog`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board-phone.jpg)
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Everything in the board works as in the Kanban board: drag, keys, menu, Undo
 - Rows sent with the button go to the end of To do, in backlog order. Dragged rows land where they are dropped
+- After a press on the arrow, the next one is ignored for half a second, so a double-click does not send the next row too
 - Dragging several shows their number on the card you hold
 - Shift and a tick select everything in between
 - Search only filters the backlog. The board does not change
@@ -60,10 +61,11 @@ Rebuild it with the product's own components. Not tested yet.
 - The backlog counts as the column left of To do
 - /: search the backlog
 - Tab inside the row's list: tick box, title, arrow
+- Ctrl or Cmd + Z: undo the last move, new person or deletion
 
 ## On a phone
 
-Backlog and Board become two halves of a switch under the head, each with its count, and it opens on the backlog. The arrow sends a row over in one tap without leaving the list. Ticked rows show the bar at the bottom of the screen.
+Backlog and Board become two halves of a switch under the head, each with its count, and it opens on the backlog. The arrow sends a row over in one tap without leaving the list. Ticked rows show the bar at the bottom of the screen. In the Board half a swipe moves one column.
 
 ## Accessibility
 
@@ -92,3 +94,12 @@ Backlog and Board become two halves of a switch under the head, each with its co
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+
+## Tested by agents, not by people
+
+- Feel: Planning and doing side by side works well on a laptop. On a phone it is two screens, and everyday updates start in the wrong one.
+- Reached 10 of 10 goals, 4.3 presses on average, ease 4.6 of 7
+- Easy: Write a task down, then drag it to the top of To do: 3 presses; The arrow sends row after row without moving the pointer; Ticking several moves them together
+- Hard: On a phone the add field puts urgent work in the backlog, and its arrow sends it to the end of To do; Columns are narrow, so the kind of work drops off some cards; No person filter: Tomas is found by his initials
+- Still open: On a phone it opens on the backlog, so each daily update costs one more press.
+- Verdict: ship-with-caveats

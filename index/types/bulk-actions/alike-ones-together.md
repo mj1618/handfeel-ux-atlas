@@ -3,7 +3,7 @@
 
 Similar requests are grouped for one decision; unusual ones are listed separately.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments.
@@ -90,6 +90,7 @@ Each group is a block with a full-width Approve button. Opened, its table become
 
 - [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 
 ## Tested by agents, not by people
 

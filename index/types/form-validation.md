@@ -4,17 +4,19 @@
 Show people what is wrong in a form and how to fix it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors.
+8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors, duplicate detection, possible duplicates, similar records, save as draft, incomplete record, required to publish, stage required fields.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If each field has its own clear rule, as in most forms: **Inline validation on blur** (`beside-each-field`). People fix it while the answer is still in mind.
 - If the form is longer than one screen, folds, or is public: **Error summary with links** (`list-that-jumps`). One list names every problem and links to it. Keep the inline messages too.
+- If staff create customers, contacts or tickets that may already be on file: **Duplicate check while creating** (`duplicate-check`). They see the match before the rest is typed, not after Save.
 - If one value must meet three or more rules, such as a password: **Requirements checklist** (`rules-that-tick-off`). The rules are readable before the first try.
 - If the value is unusual but could be right: **Non-blocking warning** (`warn-but-allow`). A hard error would block the rare true case.
-- If two fields clash, such as start and end date: **Cross-field validation** (`rules-between-fields`). Neither field is wrong alone, so the message belongs to both.
-- If many invoices or payments go out at once: **Partial submit with held rows** (`hold-only-the-doubtful`). Three doubtful ones should not stop 197 good ones.
+- If answers come in over days, but one step needs them all: **Save as draft, required to send** (`save-now-send-later`). A gap holds back Send, never the work done so far.
+- If two answers must agree, such as start and end date: **Cross-field validation** (`rules-between-fields`). Neither is wrong alone, so one message belongs to both.
+- If many rows are sent at once and a few look wrong: **Partial submit with held rows** (`hold-only-the-doubtful`). The good rows go through and nobody waits for the odd ones.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Inline validation on blur | On leaving the field | Under the field | No | Only with a summary | Low |
 | Error summary with links | After Save | Top list, plus each field | No | Yes, best choice | Medium |
+| Duplicate check while creating | After a pause in typing | Beside the form | Yes, unless the email matches | Yes | High: needs a matching search |
 | Requirements checklist | While typing | Checklist under the field | No | One field only | Low |
 | Non-blocking warning | On leaving the field | Under the field | Yes, after pressing Keep | Yes | Medium: needs usual values |
+| Save as draft, required to send | Tags at once, errors on Send | On labels and beside Send | Yes, Save works with gaps | Yes | Medium: rules per step |
 | Cross-field validation | When both are filled in | Between the two fields | No | Yes | Medium: repairs per rule |
 | Partial submit with held rows | While the batch runs | List above the table | Yes, for all others | For batches, not forms | High: status per row |
 
@@ -39,22 +43,32 @@ The message appears under a field when you leave it, and goes once it is right. 
 After Save, a list at the top names every problem and links to its field. Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader. Avoid when: Two or three fields that are all in view. There a message beside the field is enough. In the test: You see the whole job first, then get walked from one problem to the next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html)
 
-### 3. Requirements checklist (`rules-that-tick-off`)
+### 3. Duplicate check while creating (`duplicate-check`)
+
+Existing records that match appear beside the form as you type. Pick one instead. Best for: New customers, contacts, suppliers, products or tickets, made by people who do not search first. Avoid when: The public fills in the form: it would show them who is on file. There, check the email after sending. In the test: The answer stands beside you before you have finished asking, and says why it thinks so.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/duplicate-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/duplicate-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/duplicate-check.html)
+
+### 4. Requirements checklist (`rules-that-tick-off`)
 
 The rules stand under the field and tick themselves off as you type. Best for: New passwords, and any single value that must meet three or more rules. Avoid when: One or two simple limits: a line of help under the field does it. In the test: You know the rules before you start and watch them get done as you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html)
 
-### 4. Non-blocking warning (`warn-but-allow`)
+### 5. Non-blocking warning (`warn-but-allow`)
 
 An unusual value gets a warning with two buttons: change it or keep it. Best for: Values that are odd but possible: amounts, prices, dates, quantities. Avoid when: The rule is absolute, or most values would set it off. A warning that is always there is not read. In the test: It asks a fair question, shows the usual figure, and takes yes for an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html)
 
-### 5. Cross-field validation (`rules-between-fields`)
+### 6. Save as draft, required to send (`save-now-send-later`)
+
+Save works with gaps. Fields tagged Needed to send only hold back Send. Best for: Invoices, quotes, orders, listings and cases that are started before every answer is known. Avoid when: The form is finished in one sitting, or an unfinished record would do harm, such as a payment. In the test: Nothing tells you off for not knowing yet, and one line always says what is left.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/save-now-send-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/save-now-send-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/save-now-send-later.html)
+
+### 7. Cross-field validation (`rules-between-fields`)
 
 When two fields clash, one message joins both and offers ways to settle it. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press usually settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html)
 
-### 6. Partial submit with held rows (`hold-only-the-doubtful`)
+### 8. Partial submit with held rows (`hold-only-the-doubtful`)
 
 Good rows are sent; the few that look wrong wait in a list for your answer. Best for: Batches of invoices, payments, messages or imported rows where each stands alone. Avoid when: All must succeed together, such as the two halves of a transfer or a payroll file that is sent as one. In the test: The bulk is gone in seconds and only three clear questions are left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/hold-only-the-doubtful.html)
@@ -72,6 +86,9 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 - Refusing spaces, a trailing unit or a decimal comma instead of tidying them.
 - Only colour to mark the field. Use words and an icon too.
 - Showing server problems in another place than all the others.
+- Showing every record with one common word in its name as a possible duplicate. After a few of those nobody reads the list.
+- An asterisk on every field that some later step needs. People type n/a to get past it.
+- Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back.
 
 ## Test results
 
@@ -83,6 +100,8 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and letters or a value over the limit had no way past.
 - Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press and could be undone. Three clashes took four presses at both widths, Create included.
 - Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent all but the odd ones. The three odd ones needed four more presses and stopped nobody else.
+- Best for Staff adding customers, contacts or tickets that may exist already: **Duplicate check while creating**. Two presses ended with one record instead of two. No other option here notices that a well-formed entry is already on file.
+- Best for Invoices, orders or cases started before every answer is known: **Save as draft, required to send**. The draft was saved with two gaps and a wrong email. The inline form refused to save until every field was right.
 
 Goals:
 1. Something about what I put in is off. What is it, and what am I meant to do?
@@ -95,13 +114,15 @@ Goals:
 |---|---|---|---|---|---|---|---|---|---|
 | Inline validation on blur | 5/5 | 2.4 | 4/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
 | Error summary with links | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Duplicate check while creating | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.4 | 0 |
 | Requirements checklist | 5/5 | 1.2 | 5/5 | 7 | 5/5 | 1.2 | 5/5 | 7 | 0 |
 | Non-blocking warning | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.8 | 5/5 | 6.8 | 0 |
+| Save as draft, required to send | 5/5 | 2.6 | 5/5 | 7 | 5/5 | 2.6 | 5/5 | 6.8 | 0 |
 | Cross-field validation | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
 | Partial submit with held rows | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=form-validation. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.json

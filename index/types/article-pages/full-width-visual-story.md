@@ -4,7 +4,7 @@
 One large picture stays and changes while short texts scroll over it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Explaining a change or a place: reports, travel, science, brand stories, a few times a year
 - Avoid when: People want a quick answer, or nobody has time to draw and to test it on slow phones
@@ -94,3 +94,12 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: The best at showing how the pile grew, the slowest for anybody who wants one fact.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 4 of 7
+- Easy: Following cause and effect step by step; Going back to one step with its number
+- Hard: Everything after the pictures is far away: 11 windows of page where the plain column has 7; Quick scrolling runs ahead of the picture for about a second
+- Still open: The numbers 1 to 5 do not show what they stand for until pressed; The count in the corner runs behind the card for 1.1 seconds after a step begins
+- Verdict: ship-with-caveats

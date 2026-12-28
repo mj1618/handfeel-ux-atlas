@@ -3,7 +3,7 @@
 
 Let someone read an article, or find one part of it, without distraction.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 71 of 100, which is how likely a normal product needs this. Also called: blog post, blog post layout, article template, reading page, story page, long read, news article, post detail page, scrollytelling, live blog, sidenotes, article layout with table of contents, longform article, footnotes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Single-column article (`single-column-article`)
 
-Title, picture and text in one centred column, with nothing beside them. Best for: News, opinion, stories and company blogs, up to about 1,500 words. Avoid when: People return for one part of a long guide, or you have a series to lead them through.
+Title, picture and text in one centred column, with nothing beside them. Best for: News, opinion, stories and company blogs, up to about 1,500 words. Avoid when: People return for one part of a long guide, or you have a series to lead them through. In the test: The calmest page. Nothing pulls at the text, and nothing helps to find a part of it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/single-column-article.html)
 
 ### 2. Article with sticky table of contents (`article-with-sticky-contents`)
 
-A list of the headings stays beside the text and marks the part you are reading. Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings. Avoid when: Short news, or a story whose headings would give away the end.
+A list of the headings stays beside the text and marks the part you are reading. Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings. Avoid when: Short news, or a story whose headings would give away the end. In the test: You see what is inside before you read, and every part is one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sticky-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sticky-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sticky-contents.html)
 
 ### 3. Article with sidebar (`article-with-sidebar`)
 
-A side column shows the series, related articles, a sign-up and the author. Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject. Avoid when: The one thing you want is that the piece gets read to the end.
+A side column shows the series, related articles, a sign-up and the author. Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject. Avoid when: The one thing you want is that the piece gets read to the end. In the test: Good at offering the next piece, and just as good at taking you away from this one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sidebar.html)
 
 ### 4. Full-width visual story (scrollytelling) (`full-width-visual-story`)
 
-One large picture stays and changes while short texts scroll over it. Best for: Explaining a change or a place: reports, travel, science, brand stories, a few times a year. Avoid when: People want a quick answer, or nobody has time to draw and to test it on slow phones.
+One large picture stays and changes while short texts scroll over it. Best for: Explaining a change or a place: reports, travel, science, brand stories, a few times a year. Avoid when: People want a quick answer, or nobody has time to draw and to test it on slow phones. In the test: The best at showing how the pile grew, the slowest for anybody who wants one fact.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/full-width-visual-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/full-width-visual-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/full-width-visual-story.html)
 
 ### 5. Live updates page (live blog) (`live-updates-page`)
 
-Short entries with times, newest first, below a strip with the latest facts. Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour. Avoid when: It is over. Then a normal article explains it better, and the live page only links to it.
+Short entries with times, newest first, below a strip with the latest facts. Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour. Avoid when: It is over. Then a normal article explains it better, and the live page only links to it. In the test: The fastest answer to "what is going on", and a bad place to understand a detail.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/live-updates-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/live-updates-page.html)
 
 ### 6. Article with margin notes (sidenotes) (`article-with-margin-notes`)
 
-Footnotes stand in the margin, next to the line they belong to. Best for: Essays, research, law, history and annotated guides with five notes or more. Avoid when: Most readers are on phones, or the piece has two footnotes.
+Footnotes stand in the margin, next to the line they belong to. Best for: Essays, research, law, history and annotated guides with five notes or more. Avoid when: Most readers are on phones, or the piece has two footnotes. In the test: Checking a source costs a glance. For everything else it is a plain column.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-margin-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-margin-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-margin-notes.html)
 
 ## Pitfalls
@@ -73,6 +73,33 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 - Tables, code and long words that push a phone page sideways. Let the block scroll by itself, never the page.
 - New entries that push a live page down under the reader.
 - Forgetting print: header, buttons and side column out, notes and link targets in.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Somebody comes for one part of a long piece: **Article with sticky table of contents**. The advice took one press and no scrolling at both sizes. The other long articles needed 2,500 to 3,000 px of scrolling, or a skip link and more scrolling.
+- Best for Reading one piece from top to bottom: **Single-column article**. Every goal was reached without a wrong turn and nothing stands beside the text. The price was scrolling 4,000 px to collect causes and outcome.
+- Best for The gist, while something is still going on: **Live updates page (live blog)**. Cause and outcome were on the first screen, without a press, at both sizes. Nothing else did that.
+- Best for Checking sources while reading: **Article with margin notes (sidenotes)**. No press on the wide screen and one on the phone, with the line still in view. Notes at the end took two presses and a jump of thousands of pixels. In the live page the explanation had to be hunted for.
+- Best for Leading people to a second piece: **Article with sidebar**. Something similar was picked with two presses and no scrolling. The others needed 3,500 to 8,000 px. This holds for wide screens only.
+- Best for Showing how one thing led to another: **Full-width visual story (scrollytelling)**. The pile, the stopped belt and the half-full truck are seen in one picture. It won none of the five goals, so use it only when the change itself is the story.
+
+Goals:
+1. I have thirty seconds. What caused this, and were the customers let down?
+2. We do something like this ourselves in spring. Get me to the advice I can use.
+3. Somebody will ask how they counted. Check that, then go on from where I was.
+4. Show a workmate the bit about previous peaks, and nothing else.
+5. Keep this for tonight, and pick something similar to go with it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Single-column article | 5/5 | 1 | 5/5 | 4.8 | 5/5 | 1 | 5/5 | 4.8 | 0 |
+| Article with sticky table of contents | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2 | 5/5 | 6 | 0 |
+| Article with sidebar | 5/5 | 1.2 | 4/5 | 5 | 5/5 | 1 | 5/5 | 4.6 | 1 |
+| Full-width visual story (scrollytelling) | 5/5 | 1.6 | 5/5 | 4 | 5/5 | 1.6 | 5/5 | 4 | 0 |
+| Live updates page (live blog) | 5/5 | 0.8 | 5/5 | 5.6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
+| Article with margin notes (sidenotes) | 5/5 | 0.6 | 5/5 | 5 | 5/5 | 0.8 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

@@ -47,7 +47,7 @@
   @media (max-width: 760px) { .wrap { --w: 440px; } .dates { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .dates { padding: 16px 16px 8px; gap: 4px; } .line, button.line { min-height: 44px; padding: 6px 0 8px; } .line .ui-btn--link::after { inset: -12px -10px; }
-    .pop[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; max-height: 92dvh; overflow-y: auto; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; animation: ui-sheet var(--dur-3) var(--ease-out); }
+    .pop[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; max-height: 92dvh !important; overflow-y: auto; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; animation: ui-sheet var(--dur-3) var(--ease-out); }
     .pop::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
     .pop > header { display: flex; align-items: center; padding: 0 0 4px; } .pop > header > b { flex: 1; font-weight: var(--fw-strong); }
     .pop .ui-segment > button { min-height: 40px; } .rule > div:not(.out) { grid-template-columns: 148px minmax(0, 1fr); }
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   function open(k, from, focus = true) {
     at = k; by = from; const first = ids.find((x) => !cannot(k, x));
-    r = F[k].rule ? { ...F[k].rule } : F[k].left ? { ...F[k].left } : { n: 1, unit: 'weeks', dir: 'before', from: first, shift: false };
+    mine = false; r = F[k].rule ? { ...F[k].rule } : F[k].left ? { ...F[k].left } : { n: 1, unit: 'weeks', dir: 'before', from: first, shift: false };
     pop.setAttribute('aria-label', F[k].name); $('[data-open]', root(k)).setAttribute('aria-expanded', true);
     pop.innerHTML = `<header><b>${F[k].name}</b><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-shut aria-label="Close">${icon('x')}</button></header>
       <span class="ui-segment" role="group" aria-label="How to set ${F[k].name}"><button type="button" data-way="day">Pick a day</button><button type="button" data-way="rule">Count from another date</button></span><div id="way"></div>`;
@@ -305,6 +305,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pop.matches(':popover-open')) ui.place(pop, root(at), { align: 'start' });
   }
   /* The day it comes to, while choosing. A number that is too large is never cut down to fit: it is refused, with the limit. */
+  /* Another unit alone must not move the day: 1 week becomes 7 days, and 7 days 1 week. A number somebody has just set stays as it is. */
+  let mine = false;
+  function unit(to) { if (to === r.unit) return; if (!mine && r.n) { r.n = to === 'days' ? r.n * 7 : r.n % 7 ? r.n : r.n / 7; $('#n').value = r.n; } r.unit = to; }
   const fits = () => Number.isInteger(r.n) && r.n <= most(r.unit);
   function gives() {
     const ok = fits(), c = ok ? reckon(r) : null, d = c?.date, target = r.dir === 'before' ? 'Friday' : 'Monday', name = F[r.from].name;
@@ -319,12 +322,12 @@ document.addEventListener('DOMContentLoaded', () => {
   pop.addEventListener('focusin', (e) => { if (e.target.id === 'n') e.target.select(); }); // the next number replaces this one
   pop.addEventListener('mousedown', (e) => { if (e.target.id === 'n' && document.activeElement === e.target) { e.preventDefault(); e.target.select(); } });
   pop.addEventListener('mouseup', (e) => { if (e.target.id === 'n') e.preventDefault(); });
-  pop.addEventListener('input', (e) => { if (e.target.id === 'n') { const v = e.target.value; r.n = v !== '' && +v >= 0 && Number.isInteger(+v) ? +v : null; gives(); } });
+  pop.addEventListener('input', (e) => { if (e.target.id === 'n') { mine = true; const v = e.target.value; r.n = v !== '' && +v >= 0 && Number.isInteger(+v) ? +v : null; gives(); } });
   pop.addEventListener('change', (e) => { if (e.target.id === 'from') r.from = e.target.value; else if (e.target.id === 'shift') r.shift = e.target.checked; else return; gives(); });
   pop.addEventListener('click', (e) => {
     const s = e.target.closest('[data-set]'), w = e.target.closest('[data-way]');
     if (w) way(w.dataset.way);
-    else if (s) { if (/s$/.test(s.dataset.set)) r.unit = s.dataset.set; else r.dir = s.dataset.set; $$('[data-set]', s.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === s)); gives(); }
+    else if (s) { if (/s$/.test(s.dataset.set)) unit(s.dataset.set); else r.dir = s.dataset.set; $$('[data-set]', s.parentElement).forEach((b) => b.setAttribute('aria-pressed', b === s)); gives(); }
     else if (e.target.closest('[data-use]')) use();
     else if (e.target.closest('[data-stop]')) done({ d: F[at].date, untie: true });
     else if (e.target.closest('[data-none]')) done({ d: null, untie: true });

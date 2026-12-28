@@ -3,7 +3,7 @@
 
 After Save, a list at the top names every problem and links to its field.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader.
@@ -92,6 +92,7 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md): Save works with gaps. Fields tagged Needed to send only hold back Send.
 
 ## Tested by agents, not by people
 

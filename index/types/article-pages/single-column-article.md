@@ -4,7 +4,7 @@
 Title, picture and text in one centred column, with nothing beside them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: News, opinion, stories and company blogs, up to about 1,500 words
 - Avoid when: People return for one part of a long guide, or you have a series to lead them through
@@ -95,3 +95,11 @@ Same order at 390 px. Text at 18 px with 16 px at the sides, picture from edge t
 - [Article with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sidebar.md): A side column shows the series, related articles, a sign-up and the author.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+
+## Tested by agents, not by people
+
+- Feel: The calmest page. Nothing pulls at the text, and nothing helps to find a part of it.
+- Reached 10 of 10 goals, 1 presses on average, ease 4.8 of 7
+- Easy: Start reading: nothing beside the text; A note and back to the same line; Same order on both sizes
+- Hard: Any goal about one part means scrolling and reading headings; The next piece is only at the very end
+- Verdict: ship

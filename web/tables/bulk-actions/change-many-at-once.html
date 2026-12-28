@@ -27,7 +27,7 @@
   .f:not(.is-on) select { color: var(--text-muted); } .f option { color: var(--text); }
   .lab { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .lab > span { flex: 1; } .lab > small { font-size: var(--fs-13); color: var(--text-muted); } .lab.is-on > small { color: var(--accent); }
   .labs { display: grid; }
-  .side { position: sticky; top: var(--sp-6); }
+  .side { position: sticky; top: var(--sp-6); } .side > .ui-heading { margin: 0; padding: 0 0 8px; min-height: 0; } .side h2 { line-height: 24px; }
   .t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; }
   .t__d { grid-column: 1 / -1; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 2px 12px; margin: 4px 0 2px; font-size: var(--fs-13); }
   .t__d dt { color: var(--text-muted); } .t__d dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
@@ -36,7 +36,7 @@
   #done { align-items: center; } #done > .ui-icon { margin: 0; }
   @media (min-width: 1000px) { .t { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 2px 20px; } .t__d { grid-column: 2; grid-row: 1; margin: 0; } .t > .ui-btn, .t > span:nth-child(2) { grid-column: 3; } }
   .side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); }
-  .save { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 8px; margin: 0 calc(var(--sp-8) * -1) calc(var(--sp-12) * -1); padding: 12px var(--sp-8); background: var(--surface); border-top: 1px solid var(--line-press); }
+  .save { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 8px; margin: 0 calc(var(--sp-8) * -1) calc(var(--sp-12) * -1); padding: 12px var(--sp-8); border-image: linear-gradient(var(--line-press) 1px, var(--surface) 1px) fill 0 / 0 / 0 100vmax; }   /* the bar runs to both edges of the window without making the page wider */
   .save p { margin: 0; flex: 1; }
   .ui-toasts { bottom: 84px; }
   @media (max-width: 860px) {
@@ -151,14 +151,15 @@ function draw() {
   });
   const any = ['who', 'wh', 'ship', 'tags', 'note'].some(touched), fields = new Set(hit.flatMap(([, d]) => d.map((x) => x[0]))).size;
   by('sideh').textContent = n ? 'What will change' : 'The orders';
-  by('list').innerHTML = all.map(([t, d]) => `<li class="t"><span class="ui-two ui-two--wrap"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${pieces(t)}, ${ui.money(t.total)}</small></span>
+  by('list').innerHTML = [...all, ...outs.map((t) => [t])].sort(([a], [b]) => b.id - a.id).map(([t, d]) => !d ? `<li class="t is-out"><span class="ui-two ui-two--wrap"><span>${esc(t.customer)}</span><small>#${t.id}, left out</small></span><button class="ui-btn ui-btn--sm" data-in="${t.id}" aria-label="Put ${t.id}, ${esc(t.customer)}, back">Put back</button></li>` : `<li class="t"><span class="ui-two ui-two--wrap"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${pieces(t)}, ${ui.money(t.total)}</small></span>
     ${set.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out="${t.id}" aria-label="Leave ${t.id}, ${esc(t.customer)}, out"><i data-ui-icon="x sm"></i></button>` : '<span></span>'}
     <dl class="t__d">${d.length || any ? d.map(([, k, a, b, stays]) => `<dt>${k}</dt><dd>${stays ? `${esc(stays)}${b ? (k === 'Note' ? '.' : ',') : ''} ` : ''}${a ? `<s><span class="ui-sr">not </span>${esc(a)}</s> ` : ''}${b ? `<span class="ui-sr">now </span><b>${esc(b)}</b>` : ''}</dd>`).join('') || (t.label && val('ship') ? '' : '<dt></dt><dd style="grid-column:1/-1" class="ui-muted">Nothing changes here</dd>') : `<dt>Assigned</dt><dd>${esc(t.who ?? NOBODY)}</dd><dt>Warehouse</dt><dd>${t.wh}</dd><dt>Ship by</dt><dd>${dayText(t.ship)}</dd>`}
-      ${any && t.label && val('ship') ? '<dt>Ship by</dt><dd class="ui-muted">Stays, the label is printed</dd>' : ''}</dl></li>`).join('') + outs.map((t) => `<li class="t is-out"><span class="ui-two ui-two--wrap"><span>${esc(t.customer)}</span><small>#${t.id}, left out</small></span><button class="ui-btn ui-btn--sm" data-in="${t.id}" aria-label="Put ${t.id}, ${esc(t.customer)}, back">Put back</button></li>`).join('');
+      ${any && t.label && val('ship') ? '<dt>Ship by</dt><dd class="ui-muted">Stays, the label is printed</dd>' : ''}</dl></li>`).join('');
   ui.enhance(by('list'));
   by('sum').innerHTML = n ? `<b>${fields} field${fields === 1 ? '' : 's'}</b> in <b>${orders(n)}</b>${n < set.length ? `. ${set.length - n} stay${set.length - n === 1 ? 's' : ''} the same` : ''}` : any ? (['later', 'sooner'].includes(kind) && amount() === null ? 'Type how many days' : ['add', 'set'].includes(val('note')) && !val('notetext').trim() ? 'Type the note' : 'These orders are like that already') : 'Nothing changed yet';
   by('save').querySelector('span').textContent = n ? `Change ${orders(n)}` : 'Change orders'; by('save').disabled = !any; by('reset').hidden = !any;
 }
+const typed = () => { const l = tags, v = ['who', 'wh', 'ship', 'note', 'amount', 'notetext'].map((k) => [k, val(k)]); return () => { tags = l; v.forEach(([k, x]) => { by(k).value = x; }); }; };
 function wipe(f) {
   if (!f || f === 'tags') tags = {}; ['who', 'wh', 'ship', 'note'].forEach((k) => { if (!f || f === k) by(k).value = ''; });
   if (!f || f === 'ship') by('amount').value = ''; if (!f || f === 'note') by('notetext').value = ''; tried = false;
@@ -179,19 +180,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (some) { if (to === undefined) tags[l] = true; else if (to) tags[l] = false; else delete tags[l]; } else if (to === undefined) tags[l] = !had; else delete tags[l];
       by('done').hidden = true; draw(); ui.say(`${l}: ${by(`${b.id}n`).textContent || 'none'}`);
     } else if (b.matches('.f__back')) { const f = b.closest('.f'); wipe(f.dataset.f); draw(); (f.querySelector('select') ?? f.querySelector('input')).focus(); }
-    else if (b.dataset.in) { const t = outs.find((x) => x.id === +b.dataset.in); back(t); document.querySelector(`[data-out="${t.id}"]`)?.focus(); ui.say(`${t.id} is back`); }
-    else if (b.dataset.out) { if (e.timeStamp - left < 500) return; left = e.timeStamp; const t = set.find((x) => x.id === +b.dataset.out), i = set.indexOf(t); set = set.filter((x) => x !== t); outs.push(t); draw(); (document.querySelectorAll('[data-out]')[Math.min(i, set.length - 1)] ?? by('who')).focus(); ui.toast(`#${t.id} left out`, { action: 'Put it back', onAction() { back(t); } }); }
-    else if (b.id === 'reset') { const keep = { l: tags, v: ['who', 'wh', 'ship', 'note', 'amount', 'notetext'].map((k) => [k, val(k)]) }; wipe(); draw(); by('who').focus(); ui.toast('Changes discarded', { action: 'Bring back', onAction() { tags = keep.l; keep.v.forEach(([k, v]) => { by(k).value = v; }); draw(); } }); }
+    else if (b.dataset.in) { if (e.timeStamp - left < 500) return; const t = outs.find((x) => x.id === +b.dataset.in); back(t); document.querySelector(`[data-out="${t.id}"]`)?.focus(); ui.say(`${t.id} is back`); }
+    else if (b.dataset.out) { if (e.timeStamp - left < 500) return; left = e.timeStamp; const t = set.find((x) => x.id === +b.dataset.out); set = set.filter((x) => x !== t); outs.push(t); draw(); document.querySelector(`[data-in="${t.id}"]`).focus({ focusVisible: e.detail === 0 }); ui.say(`${t.id} left out. ${orders(set.length)} to edit`); }
+    else if (b.id === 'reset') { const again = typed(); wipe(); draw(); by('who').focus({ focusVisible: false }); ui.toast('Changes discarded', { action: 'Bring back', onAction() { again(); draw(); } }); }
   });
   let undo; by('datebox').addEventListener('ui:change', (e) => { if (e.detail.value) { day = e.detail.value; draw(); } });
-  by('undo').addEventListener('click', () => { undo(); by('done').hidden = true; draw(); by('who').focus(); ui.toast('Undone. The orders are as they were.'); });
+  by('undo').addEventListener('click', () => { undo(); by('done').hidden = true; draw(); by('save').focus({ focusVisible: false, preventScroll: true }); ui.toast('Undone. Your changes are back in the form, not saved.'); });
   by('form').addEventListener('submit', async (e) => {
     e.preventDefault(); if (by('save').getAttribute('aria-busy') || e.timeStamp - enter < 100) return; tried = true; draw();
     if (shipError()) return by('amount').focus();
     const list = set.filter((t) => diffs(t).length); if (['add', 'set'].includes(val('note')) && !val('notetext').trim()) return by('notetext').focus(); if (!list.length) return;
     by('save').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 600)); by('save').removeAttribute('aria-busy');
     const was = list.map((t) => [t, { who: t.who, wh: t.wh, ship: t.ship, tags: t.tags, note: t.note }]), next = list.map(after); list.forEach((t, i) => Object.assign(t, next[i]));
-    undo = () => was.forEach(([t, w]) => Object.assign(t, w)); wipe(); by('donet').textContent = `Changed ${orders(list.length)}`; by('done').hidden = false; draw(); by('done').focus({ focusVisible: false }); by('done').scrollIntoView({ block: 'nearest' }); ui.say(`Changed ${orders(list.length)}`);
+    const again = typed(); undo = () => { was.forEach(([t, w]) => Object.assign(t, w)); again(); }; wipe(); by('donet').textContent = `Changed ${orders(list.length)}`; by('done').hidden = false; draw(); by('done').focus({ focusVisible: false }); by('done').scrollIntoView({ block: 'nearest' }); ui.say(`Changed ${orders(list.length)}`);
   });
   const s = document.documentElement.hasAttribute('data-preview') ? 'changed' : ui.state;   // the picture shows the form in use
   if (['changed', 'saved'].includes(s)) { by('wh').value = 'Melbourne'; by('ship').value = 'later'; by('amount').value = '2'; tags = { 'On hold': true }; by('note').value = 'add'; by('notetext').value = 'Back in stock on 6 January'; }

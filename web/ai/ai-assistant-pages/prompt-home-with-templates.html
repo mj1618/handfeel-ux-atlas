@@ -20,11 +20,12 @@
   .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
   .pairs { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .pairs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); } .pairs li > span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .pairs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .check-it { display: inline; margin: 0; padding: 2px 3px; border: 0; border-radius: 3px; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .check-it:hover { text-decoration-color: currentColor; }
   .pairs mark, .reply mark { padding: 0 2px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: inherit; }
   .from { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--fs-13); color: var(--text-muted); } .from button { border: 0; padding: 2px 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; } .from button:hover { text-decoration-color: currentColor; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; } .acts .ui-btn { color: var(--text-muted); } .acts__note { margin-left: 8px; font-size: var(--fs-13); color: var(--text-muted); }
   .next { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
   .ask textarea { display: block; width: 100%; min-height: 28px; max-height: 176px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font-size: var(--fs-16); line-height: 24px; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .ask__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .ask__foot > .ui-btn--ghost { min-width: 0; color: var(--text-muted); font-weight: var(--fw-regular); } .ask__foot > .ui-btn--ghost span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ask__foot > :last-child { margin-left: auto; flex: none; }
   .under { margin: 0 0 var(--sp-2); } .under .ui-alert { flex-wrap: wrap; font-size: var(--fs-13); } .under .ui-alert__body { flex: 1 1 200px; }
@@ -36,7 +37,7 @@
   .to-end { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; z-index: 2; box-shadow: var(--shadow); border-color: transparent; }
   @media (max-width: 640px) { .from button { min-height: 44px; } }
   /* ---- this option ---- */
-  .frame { display: grid; grid-template-rows: 56px minmax(0, 1fr) auto; height: 100dvh; background: var(--surface); }
+  .frame { display: grid; grid-template: 56px minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; background: var(--surface); }
   .top { display: flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-4) 0 var(--sp-6); border-bottom: 1px solid var(--line); min-width: 0; } .top b, .top h1 { margin: 0; min-width: 0; flex: 1; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .is-chat .top { padding-left: var(--sp-3); }
   .scroll { overflow-y: auto; min-height: 0; } .col { width: 100%; max-width: 808px; margin: 0 auto; padding: 0 var(--sp-6); }
   .home { padding-top: clamp(24px, 6vh, 64px); padding-bottom: var(--sp-10); display: grid; gap: var(--sp-8); } .home[hidden], .talk[hidden] { display: none; } .home h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .home header p { margin: 4px 0 0; color: var(--text-muted); } .home__ask { display: grid; gap: var(--sp-5); }
@@ -85,7 +86,7 @@
     order: { name: 'Order 2291', sub: 'Kettle and 2 mugs, delivered', on: true, at: 'items and messages', quote: '27 December, 6:12 pm: “The kettle is too big for my kitchen. How do I send it back?”', note: 'As it was this morning at 9:05.' },
   };
   const ASKS = { rewrite: 'Rewrite the returns section of our terms in plain words.', days: 'Use 30 days', short: 'Make it shorter', summary: 'Summarise order 2291', mail: 'Write a reply to the customer of order 2291', faq: 'How long can customers return an item?' };
-  const kindOf = (q) => /mail|write to|a reply|letter/i.test(q) ? 'mail' : /short|brief|trim/i.test(q) ? 'short' : /30 days/i.test(q) && !/rewrite/i.test(q) ? 'days' : /summar|status|what happened/i.test(q) ? 'summary' : /how long|how many days|return period/i.test(q) ? 'faq' : /rewrite|plain|returns (section|policy)/i.test(q) ? 'rewrite' : 'unknown';
+  const kindOf = (q) => /\bmail\b|write to|\breply|\bletter\b|(tell|answer|write) (the |our )?(buyer|customer|jonas|him)/i.test(q) ? 'mail' : /short|brief|trim|concise/i.test(q) ? 'short' : /30 days/i.test(q) && !/rewrite/i.test(q) ? 'days' : /summar|sum up|status|what happened|still open/i.test(q) ? 'summary' : /postage|shipping|who pays/i.test(q) ? 'postage' : /how long|how many days|return period/i.test(q) ? 'faq' : /rewrite|plain|simpl|easy to|easier|clearer|small print|returns? (section|policy|page)/i.test(q) ? 'rewrite' : 'unknown';
   /* What each question is answered with: what it does first, what it needs, blocks of text, where it comes from, what to ask next */
   const ANSWERS = {
     rewrite: { doing: 'Reading Terms of sale 2026.pdf, section 7', needs: 'terms', made: 'first', from: ['terms', 'settings'], next: ['days', 'short'], blocks: [['p', 'Here is the returns policy in plain words, 8 sentences.'], ['pairs', 'first'], ['p', '**One number to check.** The terms say 14 days, but your shop settings say 30 days. I wrote 14 days in sentences 1 and 5.']] },
@@ -94,6 +95,7 @@
     summary: { doing: 'Reading order 2291', needs: 'order', from: ['order'], next: ['mail'], blocks: [['p', '**It was delivered on 21 December, and the customer wants to send the kettle back.**'], ['p', 'Jonas Albrecht bought a kettle and 2 mugs for $118.00 and paid by card.'], ['p', 'Still open: he asked on 27 December how to return the kettle, and nobody has answered yet.']] },
     mail: { doing: 'Reading order 2291 and the shop settings', needs: 'order', from: ['order', 'settings'], next: [], blocks: [['p', 'A draft. I have not sent it, and I cannot send mail.'], ['p', 'Hello Jonas,'], ['p', 'you can send the kettle back until 20 January. Open your order, press Return and print the label. The postage is yours to pay.'], ['p', 'Once the kettle is here, you get $69.00 back within 5 working days, on the card you paid with.'], ['p', 'Kind regards, Northgate Home']] },
     faq: { doing: 'Reading the shop settings', needs: 'settings', from: ['settings', 'terms'], next: ['rewrite'], blocks: [['p', '**30 days from delivery, as your shop settings say.**'], ['p', 'Section 7 of the terms still says 14 days. One of the two should be changed.']] },
+    postage: { doing: 'Reading the shop settings', needs: 'settings', from: ['settings', 'terms'], next: ['rewrite'], blocks: [['p', '**The customer, unless the item is faulty or not what was ordered.** Then the shop pays.'], ['p', 'The shop settings and section 7 of the terms agree on that.']] },
     unknown: { doing: 'Looking through what it can read', from: [], next: ['rewrite', 'summary'], blocks: [['p', 'I could not find an answer to that in what I can read here, so I would only be guessing.'], ['p', 'Name the file or the order it is about, or switch on another source under the box.']] },
   };
   /* ---- 400 earlier chats ---- */
@@ -104,12 +106,12 @@
     const list = [
       { id: 'returns', title: 'Returns policy in plain words', cust: 'Shop pages', first: ASKS.rewrite, day: 0, time: '9:05 am', turns: [{ q: ASKS.rewrite, kind: 'rewrite' }] },
       { id: 'weekly', title: 'Reviews: what is new this week', cust: 'All products', first: 'Nobody asked for this. It runs every Monday at 7:00.', day: 0, time: '7:00 am', auto: true, turns: [{ auto: true, q: '', past: '14 new reviews, 4.6 stars on average. Three people say that the lid of the kettle is hard to open. Nothing else came up more than once.' }] },
-      { id: 'c1', title: 'Who pays the postage for a returned gift?', cust: 'Shop pages', first: 'Who pays the postage when somebody returns a gift?', day: -4, time: '3:48 pm', past: 'The customer, unless the item is faulty or not what was ordered. The shop settings and section 7 of the terms agree on that.' },
+      { id: 'c1', title: 'Who pays the postage for a returned gift?', cust: 'Shop pages', first: 'Who pays the postage when somebody returns a gift?', day: -4, time: '3:48 pm', from: ['settings', 'terms'], past: 'The customer, unless the item is faulty or not what was ordered. The shop settings and section 7 of the terms agree on that.' },
       { id: 'c2', title: 'Reply to a café that wants 40 mugs with its name on them before the opening on 22 January', cust: 'Order 2288', first: 'Write a friendly reply to the café: 40 engraved mugs are possible, but not before 22 January.', day: -4, time: '11:20 am', past: 'Here is a reply of 60 words. It confirms 40 mugs for Friday 22 January and says that engraved mugs cannot be returned.' },
       { id: 'c3', title: 'Kettle, product text', cust: 'Kettle', first: 'Write a product text for the kettle, 60 words.', day: -5, time: '4:15 pm' },
     ];
     for (let i = 0; list.length < 400; i++) { const [t, ask] = jobs[(i * 7 + 3) % 11], c = items[(i * 3 + 2) % 10]; let day = -6 - Math.floor(i * .92); while ([0, 6].includes(ui.date.addDays(today, day).getDay())) day--; list.push({ id: `p${i}`, title: `${c}, ${t}`, cust: /reply/.test(t) ? `Order ${2269 - i * 3}` : 'Products', first: `${ask} ${c.toLowerCase()}.`, day, time: `${1 + i % 5}:${String((i * 13) % 60).padStart(2, '0')} pm` }); }
-    list.forEach((c) => { c.turns ??= [{ q: c.first, past: c.past ?? `Done, ${40 + (c.title.length * 37) % 160} words. You copied the text the same day.` }]; });
+    list.forEach((c) => { c.turns ??= [{ q: c.first, past: c.past ?? `Done, ${40 + (c.title.length * 37) % 160} words. You copied the text the same day.`, ...(c.from && { from: c.from }) }]; });
     return list;
   })();
   const chat = (id) => CHATS.find((c) => c.id === id);
@@ -142,7 +144,7 @@
       for (const [k, v] of blocksOf(t)) {
         if (left <= 0) break;
         if (k === 'pairs' && o.card && !t.plain) { out.push(o.card(t, left)); left -= policy(v).join(' ').split(' ').length; continue; }
-        if (k === 'pairs') { const rows = []; policy(v).forEach((s, i) => { if (left <= 0) return; const w = s.split(' '), all = left >= w.length; let text = esc(w.slice(0, left).join(' ')); text = text.replace('14 days', '<mark>14 days</mark>'); rows.push(`<li><span>${i + 1}</span><div>${text}${all ? `<small>${esc(CHAPTER[i][0])}</small>` : ''}</div></li>`); left -= w.length; }); out.push(`<ol class="pairs">${rows.join('')}</ol>`); }
+        if (k === 'pairs') { const rows = []; policy(v).forEach((s, i) => { if (left <= 0) return; const w = s.split(' '), all = left >= w.length; let text = esc(w.slice(0, left).join(' ')); text = text.replace('14 days', '<button type="button" class="check-it" data-proof="terms" aria-label="14 days: see where it comes from">14 days</button>'); rows.push(`<li><span>${i + 1}</span><div>${text}${all ? `<small>${esc(CHAPTER[i][0])}</small>` : ''}</div></li>`); left -= w.length; }); out.push(`<ol class="pairs">${rows.join('')}</ol>`); }
         else { const w = v.split(' '); let text = w.slice(0, left).join(' '); if ((text.match(/\*\*/g) ?? []).length % 2) text += '**'; out.push(`<p>${rich(text)}</p>`); left -= w.length; }
       }
       return out.join('');
@@ -154,15 +156,15 @@
       if (st === 'done') {
         after = `${o.extra?.(t, last) ?? ''}${a.from.length ? `<div class="from">From ${a.from.map((s) => `<button type="button" data-proof="${s}">${esc(SOURCES[s].name)}, ${SOURCES[s].at}</button>`).join('')}</div>` : ''}
         <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="copy" data-ui-tip="Copy"><i data-ui-icon="copy sm"></i></button>${t.auto || me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="again" data-ui-tip="Answer again"><i data-ui-icon="refresh sm"></i></button>`}${t.reported ? `<span class="acts__note">Reported: ${esc(t.reported.toLowerCase())}. Odile looks at these. <button class="ui-btn ui-btn--link" data-do="unreport">Take it back</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="report"><i data-ui-icon="flag sm"></i>Report a mistake</button>`}</div>
-        ${last && t.kind === 'missing' ? `<div class="next"><button class="ui-btn" data-do="allow">${me.reads.includes(t.missing) ? 'Switch on' : 'Add'} ${esc(SOURCES[t.missing].name)}</button></div>` : ''}${last && a.next.length && !me.limit && !t.moved ? `<div class="next">${a.next.map((n) => `<button class="ui-btn ui-btn--sm" data-ask="${n}">${esc(o.short?.[n] ?? (n === 'rewrite' ? 'Rewrite the returns section' : ASKS[n]))}</button>`).join('')}</div>` : ''}`;
+        ${last && t.kind === 'missing' ? `<div class="next"><button class="ui-btn" data-do="allow">${me.reads.includes(t.missing) ? 'Switch on' : 'Add'} ${esc(SOURCES[t.missing].name)}</button></div>` : ''}${last && a.next.length && !me.limit && !t.moved ? `<div class="next">${a.next.map((n) => `<button class="ui-btn ui-btn--sm" data-ask="${n}">${esc(o.short?.[n] ?? (n === 'rewrite' ? 'Rewrite the returns section' : ASKS[n]))}</button>`).join('')}</div>` : ''}${o.after?.(t, last) ?? ''}`;
       }
-      if (st === 'stopped') after = `<p class="is-off">You stopped it here. What is above is kept${o.card ? ', and no version was saved' : ''}.</p><div class="next"><button class="ui-btn ui-btn--sm" data-do="on">Go on writing</button><button class="ui-btn ui-btn--sm" data-do="again">Start again</button></div>`;
+      if (st === 'stopped') after = `<p class="is-off">${!t.n ? 'You stopped it before it wrote anything.' : o.card && t.lines ? 'You stopped it here. No version was saved.' : 'You stopped it here. What is above is kept.'}</p><div class="next">${t.n ? '<button class="ui-btn ui-btn--sm" data-do="on">Go on writing</button>' : ''}<button class="ui-btn ui-btn--sm" data-do="again">Start again</button></div>`;
       if (st === 'failed') after = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection</p><p>Your question is kept. Nothing was sent.</p></div><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>`;
       const doing = st === 'reading' || st === 'writing' ? `<div class="doing" data-doing><span class="ui-spinner"></span>${esc(st === 'reading' ? a.doing ?? 'Reading' : 'Writing')}</div>` : '';
       return `<article class="turn" data-i="${i}" aria-label="${t.auto ? 'Made by itself' : 'Question'} ${i + 1}">${q}<div class="reply"><div class="reply" data-body>${body(t)}</div>${doing}${after}</div>${t.moved ? `<p class="moved">${esc(t.moved)}</p>` : ''}</article>`;
     };
     const roomFor = () => { const el = lastTurn && $(`[data-i="${me.chat.turns.indexOf(lastTurn)}"]`, o.box); if (el) el.style.minHeight = `${o.scroller.clientHeight - (o.pad ?? 48)}px`; return el; };
-    const draw = () => { o.box.innerHTML = me.chat.turns.map(turnHtml).join(''); roomFor(); drawAsk(); end(); };
+    const draw = () => { const top = o.scroller.scrollTop; o.box.innerHTML = me.chat.turns.map(turnHtml).join(''); roomFor(); o.scroller.scrollTop = top; drawAsk(); end(); }; /* what is being read stays where it is */
     const end = () => { const b = $('.to-end', o.ask); if (b) { const more = o.scroller.scrollHeight - o.scroller.scrollTop - o.scroller.clientHeight; const text = $(`.turn:last-child > .reply`, o.box); b.hidden = !text || text.getBoundingClientRect().bottom < o.scroller.getBoundingClientRect().bottom + 120 || more < 120; } };
     const drawAsk = () => {
       const f = $('form', o.ask), n = me.reads.filter((s) => SOURCES[s].on).length;
@@ -171,8 +173,10 @@
         const form = $('form', o.ask), ta = $('textarea', o.ask);
         const size = () => { ta.style.height = 'auto'; ta.style.height = `${Math.min(176, ta.scrollHeight)}px`; sendState(); };
         ta.oninput = size; me.size = size;
-        ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!me.busy) form.requestSubmit(); } if (e.key === 'Escape' && me.busy) { e.preventDefault(); stop(); } };
+        ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!me.busy) form.requestSubmit(); } };
+        form.onkeydown = (e) => { if (e.key === 'Escape' && me.busy) { e.preventDefault(); stop(); } };
         form.onsubmit = (e) => { e.preventDefault(); if (me.busy) { if (Date.now() - me.since > 600) stop(); return; } const q = ta.value.trim(); if (!q || me.limit) return ta.focus(); ta.value = ''; size(); send(q); };
+        form.onclick = (e) => { if (e.target === form || e.target.classList.contains('ask__foot')) ta.focus(); };
         $('.to-end', o.ask).onclick = () => { const t = $('.turn:last-child > .reply', o.box); t.scrollIntoView({ block: 'end', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); setTimeout(end, 400); };
         o.scroller.addEventListener('scroll', end, { passive: true });
       }
@@ -195,6 +199,7 @@
       if (t.past) return; for (const k of ['blocks', 'next', 'from', 'doing', 'change', 'result', 'lines', 'why', 'missing', 'reported', 'moved']) delete t[k];
       t.kind = t.given ?? kindOf(t.q); const need = o.needs ? o.needs(t.kind) : ANSWERS[t.kind].needs;
       if (need && !(SOURCES[need].on && me.reads.includes(need))) { t.missing = need; t.kind = 'missing'; }
+      if (['short', 'days'].includes(t.kind) && !t.given && !o.card && !/return|terms|polic/i.test(t.q) && !me.chat.turns.some((x) => x !== t && ANSWERS[x.kind]?.made)) { t.kind = 'unknown'; t.blocks = [['p', 'There is no text in this chat yet that I could change. Tell me which text you mean.']]; }
       o.before?.(t);
     }
     function send(q, extra = {}) {
@@ -205,9 +210,10 @@
     }
     function open(c) { if (me.busy) stop(); me.chat = c; lastTurn = null; c.turns.forEach((t) => { t.status ??= 'done'; t.n ??= 0; }); draw(); o.scroller.scrollTop = 0; $('.turn:last-child', o.box)?.scrollIntoView({ block: 'nearest' }); if (c.turns.length < 2) o.scroller.scrollTop = 0; end(); }
     const text = (t) => blocksOf(t).filter((b, i, l) => b[0] === 'pairs' || !l.some((x) => x[0] === 'pairs')).map((b) => b[0] === 'pairs' ? policy(b[1]).map((s, i) => `${i + 1}. ${s}`).join('\n') : b[1].replace(/\*\*/g, '')).join('\n\n');
+    const toStop = () => $('[data-send]', o.ask).focus({ preventScroll: true }); /* the button pressed is gone: the focus goes to Stop */
     const act = (e) => {
       const b = e.target.closest('[data-do], [data-ask], [data-proof]'); if (!b) return; const i = Number(b.closest('[data-i]')?.dataset.i), t = me.chat?.turns[i];
-      if (b.dataset.ask) return send(ASKS[b.dataset.ask]);
+      if (b.dataset.ask) { send(ASKS[b.dataset.ask]); return toStop(); }
       if (b.dataset.proof) { const s = SOURCES[b.dataset.proof], p = $('#proof'); $('h3', p).textContent = s.name; $('blockquote', p).textContent = s.quote; $('p', p).textContent = s.note; return ui.show(p, b); }
       ({
         copy() { const it = text(t); navigator.clipboard?.writeText(it).catch(() => {}); b.innerHTML = ico('check', 'sm'); ui.say('Copied'); setTimeout(() => { if (b.isConnected) b.innerHTML = ico('copy', 'sm'); }, 1600); },
@@ -220,7 +226,7 @@
         'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
         queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
         unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
-      })[b.dataset.do]?.(); o.on?.(`do-${b.dataset.do}`, t);
+      })[b.dataset.do]?.(); if (['again', 'on', 'allow'].includes(b.dataset.do)) toStop(); o.on?.(`do-${b.dataset.do}`, t);
     };
     o.box.addEventListener('click', act); o.ask.addEventListener('click', act);
     const report = $('#report');
@@ -253,13 +259,14 @@
   ];
   const talk = Talk({ box: $('#talk'), ask: $('#ask'), scroller: $('#scroll'), placeholder: 'For example: how long can customers return an item?',
     before(t) { if (/^check|differ/i.test(t.q) && t.kind !== 'missing') t.kind = 'check'; if (t.kind === 'rewrite' && /(delivery section|whole document|old returns|shop staff|business)/i.test(t.q)) { t.kind = 'unknown'; t.blocks = [['p', 'Only the returns section of the terms, for customers, is filled in here. Anything else would work the same way.']]; t.next = ['rewrite']; } },
-    extra: (t, last) => last && !t.auto && !t.past && t.kind !== 'unknown' && !mine.some((m) => m.q === t.q) && !EXAMPLES.some((e) => e.used === t.q) ? `<div><button class="ui-btn ui-btn--link" data-do="keep">Keep this question as an example</button></div>` : '',
+    after: (t, last) => last && !t.auto && !t.past && t.kind !== 'unknown' && !mine.some((m) => m.q === t.q) && !EXAMPLES.some((e) => e.used === t.q) ? `<div><button class="ui-btn ui-btn--link" data-do="keep">Keep this question as an example</button></div>` : '',
     on(event, t) { if (event === 'start') inChat(); if (event === 'do-keep') { mine.unshift({ id: `m${mine.length}`, q: t.q, title: t.q.length > 48 ? `${t.q.slice(0, 46)}…` : t.q, sub: 'Yours' }); talk.draw(); ui.toast('It is with your examples on the first page'); }
       if (['done', 'stopped'].includes(event)) { const c = talk.chat; open = open.filter((x) => x.id !== c.id); if (!CHATS.includes(c)) CHATS.unshift(c); open.unshift({ id: c.id, title: c.title, left: event === 'done' ? { rewrite: 'One number to check: 14 or 30 days', short: 'Shorter version, not copied', mail: 'Draft, not copied' }[t.kind] ?? 'Answered' : 'You stopped it halfway', when: c.time }); } } });
   const drawTop = (html) => { $('#top').innerHTML = html; };
   const older = () => findChats((id) => { talk.open(chat(id)); inChat(); });
-  function inChat() { const c = talk.chat; c.title ||= ({ rewrite: 'Returns policy in plain words', check: 'Numbers in the returns section', short: 'Shorter returns policy', summary: 'What happened with order 2291?', mail: 'Reply to the customer of order 2291', faq: 'How long can customers return an item?' })[c.turns[0]?.kind] ?? c.turns[0]?.q.slice(0, 60); c.first ||= c.turns[0]?.q ?? '';
-    $('#frame').classList.add('is-chat'); $('#home').hidden = true; $('#talk').hidden = false; $('#low').append($('#ask')); $('#ask').classList.remove('is-big'); talk.size(); $('textarea', $('#ask')).placeholder = 'Ask, or say what to change'; $('#slot').hidden = false; $('#fill').hidden = true;
+  function inChat() { const c = talk.chat; c.title ||= ({ rewrite: 'Returns policy in plain words', check: 'Numbers in the returns section', short: 'Shorter returns policy', summary: 'What happened with order 2291?', mail: 'Reply to the customer of order 2291', faq: 'How long can customers return an item?' })[c.turns[0]?.kind] ?? c.turns[0]?.q.slice(0, 160); c.first ||= c.turns[0]?.q ?? '';
+    const had = $('#home').contains(document.activeElement) && document.activeElement;
+    $('#frame').classList.add('is-chat'); $('#home').hidden = true; $('#talk').hidden = false; $('#low').append($('#ask')); if (had) ($('#ask').contains(had) ? had : $('#talk')).focus({ preventScroll: true }); $('#ask').classList.remove('is-big'); talk.size(); $('textarea', $('#ask')).placeholder = 'Ask, or say what to change'; $('#slot').hidden = false; $('#fill').hidden = true;
     drawTop(`<button class="ui-btn ui-btn--ghost ui-btn--sm" id="to-home">${ico('arrow-left', 'sm')}Start page</button><h1 class="ui-truncate" title="${esc(c.title)}">${esc(c.title)}</h1><button class="ui-btn ui-btn--ghost ui-btn--sm" id="older" data-ui-key="mod+k">${ico('search', 'sm')}<span class="long">Earlier chats</span><span class="ui-sr">Search</span></button>`); }
   function home(focus) {
     if (talk.busy) talk.stop(); talk.open({ id: `n${Date.now()}`, title: '', cust: 'Shop pages', first: '', day: 0, time: '9:41 am', turns: [] });

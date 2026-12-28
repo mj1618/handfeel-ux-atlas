@@ -9,16 +9,16 @@ Rebuild it with the product's own components.
 - Best for: Task lists, tickets, deals and orders that change hands often
 - Avoid when: Few people may change the owner, or a change needs a reason and an approval
 - Gains: Two presses, or one key and three letters, without leaving the list; Shows who is away and how much each person has before you choose; Undo makes a wrong choice cheap
-- Costs: The name no longer leads to the person: no role, phone or message from the row; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
+- Costs: The name no longer leads to the person: no phone or message from the row, and the role only in the open list; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
 - Seen in: Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
 
 ## Anatomy
 
-1. In the row: picture 32 px, name, and a small down arrow. A second line only when the person is away or has left. A border shows when the pointer is on the row; the button is 48 px high; on a phone it is always there
+1. In the row: picture 32 px, name, and a small down arrow. A second line only when the person is away or has left, or when the name is too long for one line: it wraps, it is not cut. A border shows when the pointer is on the row; the button is 48 px high; on a phone it is always there
 2. Panel, 336 px wide and always 416 px high or as high as fits: a search field with a cross to clear it on top, a list under it
-3. List in this order: "Has it now" with a tick; you; Nobody; the team this task belongs to, people who are away last; everyone else, A to Z
+3. List in this order, each under a small heading: "Has it now" with a tick; "Quick choices" with you and Nobody; the team this task belongs to, people who are away last; everyone else, A to Z
 4. Each person: picture, name, role or "Away, back Monday 4 January", and at the right how many tasks they have
 
 ## Flow
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 2. The panel opens under the name with the cursor in the search field
 3. Type part of a name or role: the list narrows to matches, names before roles, first one marked
 4. Press Enter or a person: the panel closes, the row shows the new person at once, the focus is back on it
-5. A message at the bottom says "Ravi Subramaniam has “Fix the sign-in error”" with Undo
+5. A message at the bottom says "“Fix the sign-in error” assigned to Ravi Subramaniam" with Undo
 
 ## Behaviour
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 - Closed: the list of work
 - Open: the panel on one row
 - No match: "No person or role matches “plumber”." and a button Show everyone
-- Nobody has it: dashed circle, "Nobody yet"; the panel then has no "Has it now" and no Nobody
+- Nobody has it: dashed circle, "Nobody yet"; the panel then has no "Has it now", and Quick choices holds only you
 - Cannot change: names without arrow and border, and one line at the top that says who can
 - Saving failed: old name back, message with Try again
 
@@ -72,7 +72,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 ## Wording
 
 - Title on a phone: "Who takes “Fix the sign-in error”?"
-- Confirm with the result, "Ravi Subramaniam has …", not "Assignee updated"
+- Confirm with the result, "“Fix the sign-in error” assigned to Ravi Subramaniam", not "Assignee updated"
 - "Not saved. Nobody still has “Order office chairs”."
 
 ## The same job elsewhere
@@ -91,9 +91,9 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 
 ## Tested by agents, not by people
 
-- Feel: The fastest hand-over of the six. Seeing who is away and how much each person has helps before choosing.
+- Feel: Fast and safe: two presses hand work over, and the message names the task, the new person and Undo.
 - Reached 6 of 10 goals, 1 presses on average, ease 4.4 of 7
-- Easy: Two presses to hand over, and the focus stays on the row; The right team comes first; Undo in the message puts the old name back
-- Hard: The role is hidden until the list is open; No way from the name to the person; With one or two matches most of the panel is empty, because it keeps its height
+- Easy: Typing a role finds people too: "buyer", Enter; Away, left and number of tasks show before choosing; Undo after every change
+- Hard: No way to reach the person from here; The role shows only in the open list
 - Still open: A very long name is cut in the row; screen readers get it in full
 - Verdict: ship

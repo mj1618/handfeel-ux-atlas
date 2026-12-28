@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Documents, sheets, boards and plans that several people change at the same time
 - Avoid when: Nobody works at the same time, or you cannot send changes live
 - Gains: People see each other before they overwrite each other; "Look at line 19" becomes one press; You can be shown round without sharing a screen
-- Costs: No names without hovering, and no role or phone: it shows where people are, not who they are; Needs a live connection, and honest wording when it breaks; Movement in the corner of the eye; Some people do not like to be watched: let them know it is on
+- Costs: On a wide screen the name needs a hover, and there is no role or phone: it shows where people are, not what they do; Needs a live connection, and honest wording when it breaks; Movement in the corner of the eye; Some people do not like to be watched: let them know it is on
 - Seen in: Figma
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/who-is-here-now.html (add `?state=alone`, `?state=following`, `?state=idle`, `?state=many`, `?state=not-live`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg)
@@ -17,21 +17,24 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. In the header at the right: one face of 40 px per person, with a ring in the colour of that person. Yourself is not in it
-2. In the page: a 2 px frame in the same colour round the field where the person is, a small face at the start of that row, and a tag with the first name for a moment after a move
+2. In the page: a 2 px frame in the same colour round the field where the person is, a small face at the start of that row, and a tag with the first name for a moment after a move. Two people in one field share one tag
 3. While following: a frame in that colour round the work, and a bar on top: "Following Linnea, on line 6", Back to my place, Stop
 4. Under the work: who changed what last
 
 ## Flow
 
 1. See who is here and, from the frames, where
-2. Press a face: its name tag goes, because the bar now says who, and the page goes to that place and keeps going there as the person moves
-3. Scroll, type or press anywhere in the work: following ends, you stay where you are
-4. Or press Back to my place: following ends and you are where you started
-5. Somebody types in a field: the tag says "Ravi is typing" and the field can only be read. When it is done the new value is tinted for about 2 s
+2. With a mouse, rest on a face: a tooltip gives the full name and the place, "Kwame Adjei, on line 9"
+3. Press a face: its name tag goes, because the bar now says who, and the page goes to that place and keeps going there as the person moves
+4. Scroll, type or press anywhere in the work: following ends, you stay where you are
+5. Or press Back to my place: following ends and you are where you started
+6. Somebody types in a field: the tag says "Ravi is typing" and the field can only be read. When it is done the new value is tinted for about 2 s
 
 ## Behaviour
 
 - Order: as people came. Nobody moves up for being busy
+- Change the faces that are there, never build the row again: a new row every few seconds loses presses, tooltips and the focus
+- While the pointer is on the row nobody comes in or drops out, so a face does not slide away from under it. Somebody who left turns grey with "has left" until the pointer moves off
 - Up to five faces. With six or more: four, and "+7" that opens the list. An open list keeps up with who is where and keeps the focus
 - Each person has their own colour, the same as their initials. There are six colours, so with more people two may share one: the face at the start of the row and the name tag tell them apart
 - After 3 minutes without a sign of life a person is idle: grey picture, dashed ring, dashed frame. After 10 minutes they leave the row
@@ -59,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One button with three small faces and "4 here". It opens a list from the bottom with name, place and Follow. Frames and row faces stay. The bar of following has the short button "My place".
+One button with three small faces and "4 here". It opens a list from the bottom with name, place and Follow, and a cross. Frames and row faces stay. The bar of following has the short button "My place".
 
 ## Accessibility
 
@@ -88,9 +91,9 @@ One button with three small faces and "4 here". It opens a list from the bottom 
 
 ## Tested by agents, not by people
 
-- Feel: Lively and clear about where everybody is working. It tells nothing about who they are.
-- Reached 2 of 10 goals, 0.6 presses on average, ease 3.1 of 7
-- Easy: Following scrolls to the line, and Back to my place returns; The list on a phone says name and place together; When the connection breaks the faces go and a notice says why
-- Hard: Names need a hover on a wide screen; With 11 people two can have the same ring colour
+- Feel: Lively but steady: faces stay put under the pointer, and one press takes you to what a colleague is doing.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 3 of 7
+- Easy: Full name and line on hover; 1 press to their place, and 1 press back
+- Hard: No roles and no way to write to them; Says nothing about people who are not on the page
 - Still open: Six colours: with more people two frames can look the same, only the small face at the row tells them apart
 - Verdict: ship-with-caveats

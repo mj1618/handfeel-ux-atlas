@@ -4,7 +4,7 @@
 A list of the headings stays beside the text and marks the part you are reading.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings
 - Avoid when: Short news, or a story whose headings would give away the end
@@ -87,3 +87,11 @@ The column goes. Under the title, before the picture, stands the full list, "In 
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+
+## Tested by agents, not by people
+
+- Feel: You see what is inside before you read, and every part is one press away.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6 of 7
+- Easy: Going straight to one part, at both sizes; Knowing where you are: the mark, or "4 of 6" on a phone; Back returns to the part before
+- Hard: The list only helps if the headings say what is inside; On a phone it pushes the picture and the first line below the first screen
+- Verdict: ship

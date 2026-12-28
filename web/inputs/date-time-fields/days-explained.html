@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return left(d) === 0 ? 'full' : left(d) < people ? 'small' : '';
   }
   function cell(d, no) {
+    if (!no && booked && iso(booked.d) === iso(d)) return { html: `<b>${d.getDate()}</b><small>Booked</small>`, label: `booked for ${guests(booked.people)}` };
     const n = left(d), asked = shown && iso(shown) === iso(d) && no ? 'is-asked ' : '', b = `<b>${d.getDate()}</b>`;
     if (no === 'past') return { html: `${b}<small></small>`, label: 'in the past' }; if (no === 'unknown') return { html: `${b}<small>${failing ? '' : '<i class="ui-skel"></i>'}</small>`, label: 'not known yet' };
     const [text, label, cls = ''] = { closed: ['Closed', 'closed'], works: ['Closed', 'closed'], full: ['Full', 'full'], small: [`${n} left`, `only ${n} seats left, too few for ${people}`, 'is-few'] }[no] ?? (peak(d) ? ['Peak', `${n} seats left, peak price`] : [`${n} left`, `${n} seats left`, n <= 10 ? 'is-few' : '']);
@@ -153,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
   side.addEventListener('click', (e) => {
     const t = e.target.closest('[data-to]');
     if (t) { const d = from(t.dataset.to); cal.move(d); if (known(d)) { look(d); cal.focus(); } else { shown = d; setTimeout(() => { look(d); cal.focus(); }, 650); } }
-    else if (e.target.closest('#book')) { had = booked; booked = { d: shown, people }; tell(); $('#undo').focus(); } else if (e.target.closest('#undo')) { booked = had; had = null; if (booked) { people = booked.people; size.value = people; look(booked.d); cal.focus(); } else { tell(); $('#book').focus(); } }
+    else if (e.target.closest('#book')) { had = booked; booked = { d: shown, people }; cal.draw(); tell(); $('#undo').focus(); } else if (e.target.closest('#undo')) { booked = had; had = null; if (booked) { people = booked.people; size.value = people; look(booked.d); cal.focus(); } else { cal.draw(); tell(); $('#book').focus(); } }
     else if (e.target.closest('#again')) { failing = false; cal.draw(); load(cal.view); }
   });
 

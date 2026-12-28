@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Nothing in this month: one panel for the whole month, "Closed in June", the reason and "Go to July".
 - Loading a month: numbers at once, short grey bars where the words will be.
 - Could not load: "We could not check July." and "Try again". Never shown as full or as free.
-- Booked: what was booked, and Undo.
+- Booked: what was booked, and Undo. The day itself says Booked in place of the seats left.
 
 ## Keyboard
 

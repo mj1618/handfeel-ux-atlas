@@ -3,7 +3,7 @@
 
 The message appears under a field when you leave it, and goes once it is right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Most forms where every field has a clear rule of its own.
@@ -93,6 +93,7 @@ One column, message under its field. Short fields such as postcode may stay two 
 - [Requirements checklist](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
 - [Live availability check](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The rules stand under the field and tick themselves off as you type.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: New passwords, and any single value that must meet three or more rules.

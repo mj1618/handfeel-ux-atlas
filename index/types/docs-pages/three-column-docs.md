@@ -4,7 +4,7 @@
 All pages on the left, the text in the middle, this page's contents on the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Product and developer docs of ten to several hundred pages, with guides and reference together
 - Avoid when: There are fewer than ten pages: the tree is then emptier than the text it stands beside
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 5. Example box: title, language menu, Copy, then the code
 6. List of parameters, fields, statuses or errors: name and kind on the left, meaning on the right, and the default under it
 7. At the foot: the page before and the next page as two boxes, then "Did you find what you needed?"
-8. Right column, 232 px: "On this page" with the headings of the page
+8. Right column, 256 px: "On this page" with the headings of the page
 
 ## Flow
 
@@ -41,11 +41,12 @@ Rebuild it with the product's own components. Not tested yet.
 - The right list is left out on pages with one part. Its column stays empty, so the text does not move
 - Every heading, parameter, field, status and error has its own address. A link sign appears beside a heading when you point at it, copies the address and says so
 - Opening the address of a parameter shows its page, stops under the header and tints the row until you go elsewhere
-- Search ranks an exact name first, then names that begin with it, then names that contain it, then text. At most 12 results, each with its kind: section, how to, parameter, order status, error. Before you type it offers five things people often look for
-- The version menu keeps the page and the section you are reading. The language is kept for the next visit
+- Search looks in names, texts and the words people use instead ("no account", "too many requests"). It ranks an exact name first, then names that begin with it, then names that contain it, then text. At most 12 results, each with its kind: section, how to, parameter, order status, error. When nothing has every word it says so and shows the five closest. Before you type it offers five things people often look for
+- The version menu keeps the page and the section you are reading. On an old version the menu button is tinted and says "v1, old", so it is seen far down the page too. The language is kept for the next visit
 - The prompt sign in terminal examples is drawn, not written, so Copy and a selection leave it out
 - The line of code that the text is about is tinted
 - Yes under the question is answered with thanks. No opens one field: what were you looking for?
+- Changing the language makes all examples longer or shorter. The page moves so that the example you pressed stays where it was
 
 ## States
 
@@ -53,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Old version: a notice above the title says which version, when it stops, a link to what changes and a button "Show this in v2". Parameters and examples are those of the old version
 - Tree open: all groups unfolded. On a phone, the drawer
 - Page with one part: no list at the right, the heading is the title of the page
-- Search with no result: "Nothing about ..." and the advice to try the word from the code or the error
+- Search without an exact match: "No exact match. The closest:" and up to five results. With nothing close: "Nothing about ..." and the advice to try the word from the code or the error
 - Address that no longer exists: stay on the page and say so in a toast
 
 ## Keyboard
@@ -94,4 +95,14 @@ One column. The tree goes behind the menu button at the top left and opens as a 
 
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md) in Team wiki pages: All pages in a folding tree at the left, the open page beside it.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. You always see where you are and what else there is.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.9 of 7
+- Easy: Fewest presses at a desk: 9 for the five goals; Neighbours of the answer stay in sight
+- Hard: Two lists on a desk and two menus on a phone: one holds the parts, the other the pages; Code lines run out of room at 1280 px once both lists are there
+- Still open: The date in the copied example is today's date as text, so a saved script asks for the wrong day tomorrow. Only the tutorial computes it.
+- Verdict: ship

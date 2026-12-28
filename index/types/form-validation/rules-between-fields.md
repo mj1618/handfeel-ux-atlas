@@ -3,7 +3,7 @@
 
 When two fields clash, one message joins both and offers ways to settle it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Start and end dates, a deposit and its total, shares that must add up.

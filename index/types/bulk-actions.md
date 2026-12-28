@@ -4,7 +4,7 @@
 Change many records at once, without changing the wrong ones.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve.
+6 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve, paste to select, select by list of IDs.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,9 +12,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people tick rows in a table and do one simple thing to them: **Bulk action bar** (`bar-over-the-list`). It costs no room until it is needed, and one press does it. Build this first.
 - If they change two or more facts, or move dates and prices by an amount: **Bulk edit form** (`change-many-at-once`). A bar can hold one change per press. A form can hold several, and shows old and new before saving.
 - If rows in one selection are often in different states: draft, sent, paid: **Bulk action with exceptions** (`some-cannot`). The bar says "Ship 6 of 10" before the press, and the dialog names the four and why.
+- If somebody sends the numbers of the records to change, in an email or a spreadsheet: **Paste a list to select rows** (`paste-a-list`). Forty pasted numbers become ticked rows in one press, and those that do not exist are named. By search it is one round per number.
 - If the same job comes back every day or week: invoice, pay, send, confirm: **Batch run (choose the job first)** (`pick-the-action-first`). The product already knows which records are ready. Nobody should hunt for them with checkboxes.
 - If somebody answers a queue of requests, and most of them are routine: **Batch similar items (grouped approval)** (`alike-ones-together`). One decision clears the routine ones and leaves time for the odd ones.
-- If each row needs a different new value: **Editable tables** (`editable-grids`). One shared value does not fit. Open the ticked rows in an editable grid.
 
 ## Compare
 
@@ -23,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Bulk action bar | Ticking rows | One simple change | The count | Told afterwards | Good: bar at the bottom | Medium: select across pages |
 | Bulk edit form | Ticking rows, then Edit | Several changes together | Old and new values | That field stays, with a reason | Works, but long | High: mixed values, preview |
 | Bulk action with exceptions | Ticking rows | Rules that depend on status | What goes, what stays, why | Named before, some fixed there | Good: exceptions first | Medium: rules per action |
+| Paste a list to select rows | Pasting numbers | Lists sent by somebody else | Found, not found, near matches | Missing named, statuses told afterwards | Works: pasting is fiddly | Medium: reading messy text |
 | Batch run (choose the job first) | Choosing the job | Jobs that come back | Groups, totals, result | Not in the list | Good: ticks and one button | High: a page per job |
 | Batch similar items (grouped approval) | Opening the queue | Many small approvals | The rule and the total | Set aside for a look | Good: one button per group | High: rules people trust |
 
@@ -43,12 +44,17 @@ One form for many records. Only the fields you touch are changed. Best for: Chan
 Before it runs, it shows which records will go, which will not, and why. Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive. Avoid when: Every record can take every action, or a left-out record does not matter enough to name it. In the test: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html)
 
-### 4. Batch run (choose the job first) (`pick-the-action-first`)
+### 4. Paste a list to select rows (`paste-a-list`)
+
+Paste order numbers from an email: matching rows are ticked, missing ones are named. Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers. Avoid when: The list holds only names, which match several records. Or people can describe the rows with a filter. In the test: Paste, read one line, go on. The numbers that are missing are named, so nobody counts the list a second time.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/paste-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/paste-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/paste-a-list.html)
+
+### 5. Batch run (choose the job first) (`pick-the-action-first`)
 
 Choose a job and get only the records that are ready for it, already ticked. Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels. Avoid when: What to do differs from one time to the next. Then start from the table with an action bar. In the test: The work is laid out ready. You check a list, not hunt for rows, and press once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html)
 
-### 5. Batch similar items (grouped approval) (`alike-ones-together`)
+### 6. Batch similar items (grouped approval) (`alike-ones-together`)
 
 Similar requests are grouped for one decision; unusual ones are listed separately. Best for: Queues of small requests that repeat: refunds, expense claims, leave, access requests, matched payments. Avoid when: Requests all differ, a wrong yes is costly, or somebody must have looked at each one by law. In the test: Quick on the dull ones, honest about the odd ones. The rule can be read before you trust it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html)
@@ -64,6 +70,7 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 - "Are you sure?" for something that could be undone, and no question for 40 emails that cannot
 - One failure stops the whole run, or the result says "Done" when two did not go through
 - The button says "Apply" instead of what happens to how many
+- A pasted list says "37 selected" and keeps quiet about the three numbers it did not find
 
 ## Test results
 
@@ -73,6 +80,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Everything in a long list, across pages: **Bulk action bar**. The only option that reached all 230 orders: four presses, with a count, Stop and Undo.
 - Best for Changing several fields, or moving dates by some days: **Bulk edit form**. The only one that shows old and new values for each record before saving. Seven dates moved from their own day in one save.
 - Best for Selections where some records are not allowed: **Bulk action with exceptions**. The hard goal took one press and the reasons were on screen before it. In the plain bar it took five, and they came afterwards.
+- Best for Numbers that somebody sent in an email or a spreadsheet: **Paste a list to select rows**. In an extra try with five order numbers it took three presses and a paste, and named the wrong one. The bulk action bar took 11 presses and a search for each number.
 - Best for The same job every day or week: **Batch run (choose the job first)**. One press for all 24 ready orders, against four in the bar. It is the slowest for a handful of your own choice: four presses.
 - Best for A queue of small requests, mostly routine: **Batch similar items (grouped approval)**. 31 of 35 requests were settled with three presses, and the four odd ones stood apart with their reason.
 
@@ -88,11 +96,12 @@ Goals:
 | Bulk action bar | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
 | Bulk edit form | 4/5 | 2 | 4/5 | 5.6 | 4/5 | 2 | 4/5 | 5 | 2 |
 | Bulk action with exceptions | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
+| Paste a list to select rows | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 6 | 0 |
 | Batch run (choose the job first) | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
 | Batch similar items (grouped approval) | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
+[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=bulk-actions. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.json

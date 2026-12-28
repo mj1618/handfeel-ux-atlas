@@ -96,7 +96,7 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 ## Tested by agents, not by people
 
 - Feel: Write it any way and it answers with the full weekday; the calendar is one press away.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 6.7 of 7
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.8 of 7
 - Easy: 25 may, 6/7, in 2 weeks and next fri were all read or questioned; 6/7 gave two buttons with real dates instead of a guess; The reason stands under the box: June has 30 days
-- Hard: The month moves one at a time, so a date far off is better typed; While the calendar is open it covers the line that reads the date back, and repeats it at its foot; Dates know nothing of each other: three that hang on a fourth took 9 presses to retype, with the days worked out first
+- Hard: The month moves one at a time, so a date far off is better typed; While the calendar is open it covers the line that reads the date back, and repeats it at its foot; Dates know nothing of each other: moving three by hand took 9 presses, with the days worked out first
 - Verdict: ship

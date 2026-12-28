@@ -19,7 +19,7 @@
 
   .wrap { --w: 760px; }
   .forms { grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; padding: 24px 28px 28px; }
-  .big { transition: min-height var(--dur-3) var(--ease-out) .4s; } .big.has-room { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
+  .big.has-room { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
   .rest > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; }
   .cap { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .big > .cap { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .which { display: grid; gap: 8px; padding-top: 2px; } .which > p { margin: 0; } .which > div { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -180,10 +180,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const isOpen = () => pop.matches(':popover-open'), ours = (t) => pop.contains(t) || root.contains(t);
     function open(focus = true) { ui.show(pop, input.parentElement, { align: 'start', manual: true }); btn.setAttribute('aria-expanded', true); note.textContent = rest(); if (focus) cal.focus(); }
-    function shut() { root.closest('.has-room')?.classList.remove('has-room'); ui.hide(pop); btn.setAttribute('aria-expanded', false); }
+    const giveBack = () => root.closest('.has-room')?.classList.remove('has-room');
+    function shut() { giveBack(); ui.hide(pop); btn.setAttribute('aria-expanded', false); }
     btn.addEventListener('click', () => { if (isOpen()) shut(); else { const r = readDate(input.value, { last }); if (r.d && !outside(r.d)) cal.set(r.d); open(); } });
     /* The calendar stays while the box is used, so it follows the typing. A press anywhere else closes it. */
-    document.addEventListener('pointerdown', (e) => { if (isOpen() && !ours(e.target)) shut(); });
+    /* The room under the box goes only when the finger has landed, or the page would move under it and the press would miss. */
+    document.addEventListener('pointerdown', (e) => { if (!isOpen() || ours(e.target)) return; const room = root.closest('.has-room'); shut(); room?.classList.add('has-room'); addEventListener('click', giveBack, { once: true, capture: true }); });
     document.addEventListener('focusin', (e) => { if (isOpen() && !ours(e.target)) shut(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); input.focus(); } });
     /* Tab goes round inside the calendar and back out to the box */

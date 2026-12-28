@@ -40,6 +40,7 @@
   .is-gone-by > td { background: var(--wash-1); }
   .ui-table td { max-width: 0; } .ui-table td:is(.is-check, .is-tight) { max-width: none; }
   .cut { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .onphone { display: none; } @media (max-width: 640px) { .onphone { display: inline; } .ondesk { display: none; } }
   /* the filter panel: beside its button, or from below on a phone */
   .fpanel { width: 520px; }
   .fpanel__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-8); }
@@ -286,8 +287,8 @@ const COLS = {
   who: { name: 'Assigned to', cls: 'w-who', cell: (j) => `<td data-m="status-end">${j.who ? `<span class="cut">${j.who}</span>` : '<span class="ui-muted">Nobody yet</span>'}</td>` },
   price: { name: 'Total', num: true, cls: 'w-price', cell: (j) => `<td class="is-num" data-m="end">${priceHtml(j)}</td>` },
   owing: { name: 'Owing', num: true, cls: 'w-price', cell: (j) => `<td class="is-num">${owes(j) ? ui.money(owes(j)) : '<span class="ui-muted">–</span>'}</td>` },
-  missing: { name: 'Missing item', cls: 'w-contact', cell: (j) => `<td data-m="status-end"><span class="cut">${j.missing || '<span class="ui-muted">None</span>'}</span></td>`, plain: true },
-  eta: { name: 'Arrives', cls: 'w-due', cell: (j) => `<td>${j.eta ? dayText(j.eta) : `<span class="ui-muted">${j.missing ? 'Not known' : ''}</span>`}</td>` }
+  missing: { name: 'Missing item', cls: 'w-contact', cell: (j) => `<td${S.cols?.includes('contact') ? '' : ' data-m="meta"'}><span class="cut">${j.missing || '<span class="ui-muted">None</span>'}</span></td>`, plain: true },
+  eta: { name: 'Arrives', cls: 'w-due', cell: (j) => `<td${S.cols?.includes('state') ? '' : ' data-m="status"'}>${j.eta ? `<span class="ondesk">${dayText(j.eta)}</span><span class="onphone">Arrives ${dayText(j.eta).replace(/^To/, 'to')}</span>` : `<span class="ui-muted">${j.missing ? '<span class="ondesk">Not known</span><span class="onphone">Arrival not known</span>' : ''}</span>`}</td>` }
 };
 /* Between a phone and a desk the least needed columns go first, so that the name never gets cut to nothing */
 const tight = matchMedia('(min-width: 641px) and (max-width: 1000px)'), visible = (cols) => cols.filter((c) => !(noPrices && ['price', 'owing'].includes(c)) && !(tight.matches && ['id', 'who', cols.includes('owing') ? 'contact' : ''].includes(c)));

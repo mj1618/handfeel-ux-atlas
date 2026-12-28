@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New customer, checked for duplicates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); }
+  /* The place for matches is always there, so nothing moves when they come */
+  .form { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; gap: 0 var(--sp-12); margin-top: var(--sp-5); align-items: start; }
+  .fields { grid-area: 1 / 1; }
+  .beside { grid-area: 1 / 2 / 3 / 3; }
+  .ui-field:has(.ui-error) .ui-help { display: none; } /* a message takes the place of the help line, so the form does not move */
+  .send { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); }
+  .send p { margin: 0; color: var(--bad); }
+  .found { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .found h2 { margin: 0; padding: 12px 16px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .found ul { margin: 0; padding: 0; list-style: none; }
+  .found li { display: grid; align-content: start; gap: var(--sp-3); padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+  .found li p { margin: 0; }
+  .found h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .why { display: flex; gap: 6px; font-weight: var(--fw-medium); text-wrap: pretty; }
+  .why .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+  .is-same .why .ui-icon { color: var(--bad); }
+  .facts { color: var(--text-muted); overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .found .no { align-content: center; }
+  .no div { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); color: var(--text-muted); }
+  .more { display: none; width: 100%; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; font-weight: var(--fw-medium); color: var(--text); text-align: left; min-height: 44px; cursor: pointer; }
+  .page { max-width: 600px; display: grid; gap: var(--sp-5); }
+  .new { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+  .new li + li { border-top: 1px solid var(--line); }
+  .new .ui-choice { padding: 12px 0; }
+  .new .ui-icon { flex: none; margin-top: 2px; color: var(--good); }
+  .new .done { display: flex; gap: 10px; padding: 12px 0; }
+  .new b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .page > .acts { align-items: center; }
+  .twin { display: grid; justify-items: start; gap: var(--sp-3); padding: 14px 16px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .twin p { margin: 0; }
+  #rec .ui-dl { margin-bottom: var(--sp-6); }
+  #rec h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) {
+    .form { display: block; }
+    .beside:empty { display: none; }
+    .fields .beside { grid-area: auto; grid-column: 1 / -1; margin-top: calc(var(--sp-2) * -1); }
+    .found:not(.is-all) li:nth-child(n+2) { display: none; }
+    .found:not(.is-all) .more { display: block; }
+  }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .send .ui-btn, .page > .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="edit">
+    <h1>New customer</h1>
+    <form class="form" id="form" novalidate autocomplete="off">
+      <div class="ui-fields fields" id="fields">
+        <div class="ui-field"><label class="ui-label" for="name">Company name</label><input class="ui-input" id="name" autocomplete="off"></div>
+        <div class="ui-field"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off"><p class="ui-help" id="email-h">One customer per email.</p></div>
+        <div class="ui-field"><label class="ui-label" for="phone"><span>Phone <span class="ui-label__hint">optional</span></span></label><input class="ui-input" id="phone" inputmode="tel" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="post"><span>Postcode <span class="ui-label__hint">optional</span></span></label><input class="ui-input" id="post" inputmode="numeric" autocomplete="off"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="terms">Pays within</label><div class="ui-control"><input class="ui-input" id="terms" inputmode="numeric" autocomplete="off"><span class="ui-control__affix">days</span></div><p class="ui-help" id="terms-h">0 to 90 days</p></div>
+      </div>
+      <div class="beside" id="beside"></div>
+      <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"><span>Save customer</span></button><p id="left" hidden></p></div>
+    </form>
+  </div>
+  <div class="page" id="page" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec" aria-labelledby="rec-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rec-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="rec-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to the form</button><button class="ui-btn ui-btn--primary" data-ui-close="use">Use this one</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), el = (id) => document.getElementById(id), esc = ui.escape;
+const IDS = ['name', 'email', 'phone', 'post', 'terms'], MUST = ['name', 'email', 'terms'];
+
+/* What is already on file. hidden: this person may not see it, only who looks after it. */
+const RECORDS = [
+  { id: 'harbour', name: 'Harbour Bakery', email: 'imogen@harbour.example', phone: '0400 111 222', post: '', terms: '14', last: '3 December', orders: [['3 Dec', '$418.00'], ['5 Nov', '$425.50'], ['1 Oct', '$416.50']] },
+  { id: 'florist', name: 'Harbour Street Florist', email: 'hello@harbourflorist.example', phone: '0400 555 010', post: '3862', terms: '30', last: '14 November', orders: [['14 Nov', '$96.50']] },
+  { id: 'elm', name: 'Elm Street Cafe', email: 'accounts@elmstreet.example', phone: '0400 333 444', post: '3056', terms: '30', last: '21 December', orders: [['21 Dec', '$1,180.00'], ['23 Nov', '$1,065.00']] },
+  { id: 'obi', name: 'Obi Studio', email: 'obi@obistudio.example', phone: '0400 777 120', post: '3065', terms: '30', last: '22 December', orders: [['22 Dec', '$96.50']] },
+  { id: 'rowe', name: 'Rowe Print', email: 'jobs@roweprint.example', phone: '0400 909 313', post: '3121', terms: '30', last: '18 December', orders: [['18 Dec', '$1,180.00']] },
+  { id: 'achterberg', name: 'Achterberg, Lindqvist and Partners', email: 'office@achterberg.example', phone: '0400 246 810', post: '3000', terms: '60', last: '22 December', orders: [['22 Dec', '$310.00']] },
+  { id: 'north', name: 'Northside Dental', email: 'desk@northside.example', phone: '0400 888 777', post: '3070', hidden: true, ask: 'Priya Patel' },
+];
+/* How strong is it? 2 or more is shown. Email, phone or the whole name are enough alone; the rest needs company. */
+const COMMON = /\b(the|and|of|pty|ltd|inc|co|company|group|cafe|bakery|studio|street|print|shop|partners|services)\b/g, FREE = /^(gmail|outlook|hotmail|yahoo|icloud)\./;
+const flat = (v) => v.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(pty|ltd|inc)\b/g, ' ').replace(/\s+/g, ' ').trim();
+const digits = (v) => v.replace(/\D/g, '').replace(/^61/, '0');
+const mail = (v) => v.trim().toLowerCase();
+const near = (a, b) => { // at most one letter added, left out or changed
+  if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+};
+const words = (v) => flat(v).replace(COMMON, ' ').split(' ').filter((w) => w.length > 3);
+function judge(r, t) {
+  const why = [], a = flat(t.name), b = flat(r.name), em = mail(t.email), ending = (v) => v.split('@')[1] ?? '';
+  const same = !!em && em === mail(r.email); if (same) why.push([9, 'same email']);
+  if (digits(t.phone).length > 7 && digits(t.phone) === digits(r.phone)) why.push([3, 'same phone']);
+  if (a.length > 3 && a === b) why.push([2.5, 'same name']); else if (a.length > 7 && near(a, b)) why.push([2, 'nearly the same name']);
+  else { const w = words(r.name).find((x) => words(t.name).some((y) => x === y || (x.length > 4 && near(x, y)))); if (w) why.push([1, `${w[0].toUpperCase()}${w.slice(1)} in the name`]); }
+  if (!same && ending(em) && ending(em) === ending(mail(r.email)) && !FREE.test(ending(em))) why.push([1, 'same email ending']);
+  if (r.post && t.post.trim() === r.post) why.push([1, 'same postcode']);
+  why.sort((x, y) => y[0] - x[0]);
+  return { r, same, points: why.reduce((n, w) => n + w[0], 0), why: why.slice(0, 2).map((w) => w[1]).join(', ').replace(/^./, (c) => c.toUpperCase()) };
+}
+const typed = () => Object.fromEntries(IDS.map((id) => [id, el(id).value]));
+const not = new Set(); // "Not the same", for as long as this form is open
+const find = (keep) => { const t = typed(); return RECORDS.map((r) => judge(r, t)).filter((m) => m.points >= 2 && (m.same || keep || !not.has(m.r.id))).sort((x, y) => y.points - x.points).slice(0, 3); };
+
+const beside = el('beside'), wide = matchMedia('(min-width: 861px)'); let shown = [], key = '', at = 'phone';
+const card = (m) => {
+  const { r } = m;
+  if (not.has(r.id) && !m.same) return `<li class="no" data-id="${r.id}"><div><span>${esc(r.name)}: not the same</span><button type="button" class="ui-btn ui-btn--sm" data-do="undo">Undo</button></div></li>`;
+  if (r.hidden) return `<li class="${m.same ? 'is-same' : ''}" data-id="${r.id}"><p class="why">${ui.icon('lock', 'sm')}<span>Another team may already have this customer</span></p><p class="facts">You cannot see their record. Ask ${esc(r.ask)} before you add it.</p></li>`;
+  return `<li class="${m.same ? 'is-same' : ''}" data-id="${r.id}"><div><h3>${esc(r.name)}</h3><p class="why">${ui.icon(m.same ? 'x-circle' : 'alert', 'sm')}<span>${esc(m.why)}</span></p><p class="facts">${esc(r.email)}<br>Last order ${r.last}</p></div><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-do="use" aria-label="Use this one, ${esc(r.name)}">Use this one</button><button type="button" class="ui-btn ui-btn--sm" data-do="open" aria-label="Open ${esc(r.name)}">Open</button>${m.same ? '' : `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-do="not" aria-label="Not the same as ${esc(r.name)}">Not the same</button>`}</div></li>`;
+};
+function draw(all) {
+  if (!shown.length) { beside.innerHTML = ''; return; }
+  const sure = shown.some((m) => m.same), rest = shown.length - 1;
+  beside.innerHTML = `<section class="found${all ? ' is-all' : ''}" aria-labelledby="found-t"><h2 id="found-t">${sure ? 'Already a customer' : 'Already a customer?'}</h2><ul>${shown.map(card).join('')}</ul>${rest ? `<button type="button" class="more" data-do="more">Show ${rest} more</button>` : ''}</section>`;
+}
+/* On a phone the matches stand under the field that brought them. On a wide screen their place is beside the form. */
+function place() {
+  if (wide.matches) { if (beside.parentNode !== el('form')) el('fields').after(beside); } else { const f = el(at).closest('.ui-field'), row = at === 'post' ? el('terms').closest('.ui-field') : f; if (row.nextElementSibling !== beside) row.after(beside); }
+}
+function look(from, quiet) {
+  const list = find(), next = list.map((m) => m.r.id + m.why).join('|');
+  emailTaken(list.find((m) => m.same));
+  if (next === key) return;
+  const stays = shown.some((m) => list.some((n) => n.r === m.r)); // moving it would push the field away in which somebody is typing
+  key = next; shown = list; if (from && list.length && !stays) at = from; place(); draw();
+  if (!quiet) ui.say(!list.length ? 'No match any more' : list[0].same ? `${list[0].r.hidden ? 'Somebody' : list[0].r.name} already has this email` : `${list.length} possible ${list.length === 1 ? 'match' : 'matches'}. ${list[0].r.hidden ? `Ask ${list[0].r.ask}` : `${list[0].r.name}, ${list[0].why}`}`);
+}
+wide.addEventListener('change', place);
+
+/* An answer that cannot be saved */
+const describe = (id, by) => (el(by) || by.endsWith('-e') ? el(id).setAttribute('aria-describedby', by) : el(id).removeAttribute('aria-describedby'));
+function wrong(id, text) {
+  const i = el(id), f = i.closest('.ui-field'), was = $('.ui-error', f); if (was?.textContent.trim() === text) return; was?.remove();
+  if (!text) { i.removeAttribute('aria-invalid'); describe(id, `${id}-h`); return; }
+  i.setAttribute('aria-invalid', 'true'); describe(id, `${id}-e`);
+  f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${esc(text)}</span></p>`);
+}
+const emailTaken = (m) => { if (m) wrong('email', m.r.hidden ? `This email is already in use. Ask ${m.r.ask}.` : `${m.r.name} has this email.`); else if (/has this email|already in use/.test($('#email-e')?.textContent ?? '')) wrong('email', ''); };
+const basic = (id) => { const v = el(id).value.trim(); return id === 'terms' ? (/^\d+$/.test(v) && +v <= 90 ? '' : 'Enter 0 to 90.') : id === 'name' ? (v ? '' : 'Enter the company name.') : !v ? 'Enter an email. Invoices go there.' : /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? '' : v.includes('@') ? 'Add the ending, such as .com' : 'Add the @ and what comes after it.'; };
+
+/* Search after a pause. A press on its way to a button is let through first, so nothing moves under it. */
+let timer, pressing = false, last = 'name';
+document.addEventListener('pointerdown', () => { pressing = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => setTimeout(() => { pressing = false; }, 400), true);
+const soon = (ms) => { clearTimeout(timer); timer = setTimeout(() => (pressing ? soon(200) : look(last)), ms); };
+const form = el('form');
+form.addEventListener('input', (e) => { const id = e.target.id; if (!IDS.includes(id)) return; last = id; if ($(`#${id}-e`) && !/has this email|already in use/.test($(`#${id}-e`).textContent) && !basic(id)) wrong(id, ''); el('left').hidden = true; soon(500); });
+
+/* A half email is pointed out on leaving the field. An empty one is not, before Save. */
+for (const id of ['email', 'terms']) el(id).addEventListener('blur', () => { if (el(id).value.trim() && basic(id)) wrong(id, basic(id)); });
+
+beside.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do;
+  if (what === 'more') { $('.found').classList.add('is-all'); $('.found li:nth-child(2) button')?.focus(); return; }
+  const li = b.closest('li'), r = RECORDS.find((x) => x.id === li.dataset.id);
+  if (what === 'use') return use(r);
+  if (what === 'open') return openRecord(r, b);
+  const h = li.offsetHeight, all = $('.found').classList.contains('is-all'); what === 'not' ? not.add(r.id) : not.delete(r.id);
+  key = find().map((m) => m.r.id + m.why).join('|'); draw(all);
+  const now = $(`li[data-id="${r.id}"]`, beside); if (what === 'not') now.style.minHeight = `${h}px`; // keeps its height, so the next card does not slide under the pointer
+  $('button', now).focus(); ui.say(what === 'not' ? `${r.name} is not the same` : `${r.name} is a possible match again`);
+});
+let seen;
+function openRecord(r, by) {
+  seen = r; el('rec-t').textContent = r.name;
+  el('rec-b').innerHTML = `<dl class="ui-dl"><dt>Email</dt><dd>${esc(r.email)}</dd><dt>Phone</dt><dd class="ui-num">${r.phone}</dd><dt>Postcode</dt><dd class="ui-num">${r.post || 'Not on file'}</dd><dt>Pays within</dt><dd class="ui-num">${r.terms} days</dd></dl><h3>Last orders</h3><dl class="ui-dl ui-num">${r.orders.map(([d, m]) => `<dt>${d}</dt><dd>${m}</dd>`).join('')}</dl>`;
+  ui.open('rec', by);
+}
+el('rec').addEventListener('close', () => { if (el('rec').returnValue === 'use') use(seen); el('rec').returnValue = ''; });
+
+/* Use this one: the form is left, and only what the record does not have yet is offered */
+const LABEL = { email: 'Email', phone: 'Phone', post: 'Postcode', terms: 'Payment terms' };
+const val = (id, v) => (id === 'terms' ? `${v} days` : v);
+const same = (id, a, b) => (id === 'phone' ? digits(a) === digits(b) : mail(a) === mail(b));
+function leaveForm(html) { el('edit').hidden = true; const p = el('page'); p.hidden = false; p.innerHTML = html; $('h1', p).focus({ preventScroll: true }); scrollTo(0, 0); }
+function back() { el('page').hidden = true; el('edit').hidden = false; el('name').focus({ preventScroll: true }); }
+function use(r, ticks, extra) { // extra: the name of a customer just saved, who turns out to be this one
+  const t = typed(), facts = Object.keys(LABEL).filter((id) => t[id].trim() && !basicBad(id) && !same(id, t[id], r[id]) && !(id === 'terms' && t.terms === '30'));
+  const on = (id) => (ticks ? ticks.includes(id) : !r[id]);
+  leaveForm(`<div><h1 tabindex="-1">${esc(r.name)}</h1><p class="lead">Already a customer, last order ${r.last}. ${extra ? `The new ${esc(extra)} is removed when you go on.` : 'No new customer is made.'}</p></div>${facts.length ? `<div><h2 class="ui-heading">You typed something new. Add it?</h2><ul class="new">${facts.map((id) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}"${on(id) ? ' checked' : ''}><span class="ui-choice__text"><span>${LABEL[id]} <b>${esc(val(id, t[id].trim()))}</b></span><span class="ui-small ui-muted">${r[id] ? `Would replace ${esc(val(id, r[id]))}` : 'Nothing on file yet'}</span></span></label></li>`).join('')}</ul></div>` : '<p>Everything you typed is already on file.</p>'}<div class="acts"><button type="button" class="ui-btn ui-btn--primary" id="add"></button><button type="button" class="ui-btn" id="back">${extra ? 'Keep both' : 'Back to the form'}</button></div>`);
+  const boxes = [...el('page').querySelectorAll('input')], n = () => boxes.filter((b) => b.checked).length, name = () => { el('add').textContent = n() === 1 ? `Add ${LABEL[boxes.find((b) => b.checked).value].toLowerCase()} to ${r.name}` : n() ? `Add ${n()} facts to ${r.name}` : `Go on with ${r.name}`; }; name();
+  el('page').onchange = name; el('back').onclick = extra ? saved : back;
+  el('add').onclick = () => {
+    const ids = boxes.filter((b) => b.checked).map((b) => b.value);
+    leaveForm(`<div><h1 tabindex="-1">${esc(r.name)}${ids.length ? ' is updated' : ''}</h1><p class="lead">You have one record for them. ${extra ? `The new ${esc(extra)} is removed.` : 'No new customer was made.'}</p></div>${ids.length ? `<ul class="new">${ids.map((id) => `<li class="done">${ui.icon('check', 'sm')}<span>${LABEL[id]} <b>${esc(val(id, t[id].trim()))}</b> ${r[id] ? `replaces ${esc(val(id, r[id]))}` : 'added'}</span></li>`).join('')}</ul>` : ''}<div class="acts"><button type="button" class="ui-btn" id="undo">${ids.length ? 'Undo' : 'Back'}</button></div>`);
+    el('undo').onclick = () => use(r, ids, extra);
+  };
+}
+const basicBad = (id) => (id === 'email' || id === 'terms') && !!basic(id);
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return; clearTimeout(timer);
+  look(last); const taken = find().find((m) => m.same);
+  for (const id of MUST) if (!(id === 'email' && taken)) wrong(id, basic(id));
+  const bad = MUST.filter((id) => el(id).hasAttribute('aria-invalid')), l = el('left');
+  l.hidden = !bad.length; l.textContent = taken && bad.length === 1 ? 'This email belongs to another customer' : bad.length === 1 ? '1 answer still needs fixing' : `${bad.length} answers still need fixing`;
+  if (bad.length) { const i = el(bad[0]); i.focus(); i.setSelectionRange(i.value.length, i.value.length); i.closest('.ui-field').scrollIntoView({ block: 'nearest' }); return ui.say(l.textContent); }
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); saved(); }, 800);
+});
+function saved() {
+  const t = typed(), twin = find().find((m) => m.points >= 3 && !m.r.hidden);
+  leaveForm(`<div><h1 tabindex="-1">${esc(t.name.trim())} is saved</h1><p class="lead">A new customer. You can send them an invoice now.</p></div><dl class="ui-dl"><dt>Email</dt><dd>${esc(t.email.trim())}</dd>${t.phone.trim() ? `<dt>Phone</dt><dd class="ui-num">${esc(t.phone.trim())}</dd>` : ''}${t.post.trim() ? `<dt>Postcode</dt><dd class="ui-num">${esc(t.post.trim())}</dd>` : ''}<dt>Pays within</dt><dd class="ui-num">${esc(t.terms.trim())} days</dd></dl>${twin ? `<div class="twin"><p class="why">${ui.icon('alert', 'sm')}<span>${esc(twin.r.name)} was already on file. ${esc(twin.why)}.</span></p><button type="button" class="ui-btn" id="twin">Use ${esc(twin.r.name)} instead</button></div>` : ''}<div class="acts"><button type="button" class="ui-btn" id="undo">Change an answer</button></div>`);
+  el('undo').onclick = back; if (twin) el('twin').onclick = () => use(twin.r, null, t.name.trim());
+}
+
+const fill = (o, from) => { IDS.forEach((id) => { el(id).value = o[id] ?? (id === 'terms' ? '30' : ''); }); look(from, true); };
+const LIKE = { name: 'Harbor Bakery', email: 'orders@harbour.example', phone: '0400 111 222', post: '3862' };
+const STATES = {
+  matches: () => fill(LIKE, 'phone'),
+  empty: () => fill({}),
+  'no-match': () => fill({ name: 'Fern and Finch', email: 'hello@fernandfinch.example', phone: '0400 121 343', post: '3000' }),
+  'one-match': () => fill({ name: 'Harbor Bakery' }, 'name'),
+  'same-email': () => fill({ name: 'Elm St Cafe', email: 'accounts@elmstreet.example' }, 'email'),
+  'not-the-same': () => { fill(LIKE, 'phone'); not.add('harbour'); draw(true); },
+  'no-access': () => fill({ name: 'Northside Dental' }, 'name'),
+  'add-what-is-new': () => { fill(LIKE, 'phone'); use(RECORDS[0]); },
+  saved: () => { fill({ name: 'Fern and Finch', email: 'hello@fernandfinch.example' }); saved(); },
+};
+addEventListener('DOMContentLoaded', () => (STATES[ui.state] ?? STATES.matches)());
+</script>
+</body>
+</html>

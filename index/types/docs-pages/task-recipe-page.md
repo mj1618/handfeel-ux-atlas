@@ -4,12 +4,12 @@
 One question per page: the working answer first, the explanation below it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Questions that arrive from search engines, support replies and chat, and jobs people repeat with other values
 - Avoid when: People need to learn the subject or see everything that is possible
 - Gains: Solved without scrolling, often without reading more than one line; The usual next wish is a press away and rewrites the code; What goes wrong is listed by what you see, so people recognise it; One column, so it works on every screen
-- Costs: Many small pages that repeat the same facts and go out of date one by one; Does not show what else is possible; If the question is a little different, the page is nearly useless; Somebody has to know which questions people really ask
+- Costs: Many small pages that repeat the same facts and go out of date one by one; Does not show what else is possible; A question that is a little different has to go through search or the folded lists; Somebody has to know which questions people really ask
 - Seen in: Go by Example, Kubernetes tasks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/task-recipe-page.html (add `?state=another-date`, `?state=trouble`, `?state=old-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/task-recipe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/task-recipe-page-phone.jpg)
@@ -95,3 +95,12 @@ The same column at full width. Title, answer, variations and the whole request f
 - [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+
+## Tested by agents, not by people
+
+- Feel: The quickest page there is when it is your question. For any other question it is only a search box.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
+- Easy: Its own question, in either version, without scrolling; The same presses on a phone as at a desk: 11; Other periods are one press and change sentence, code and answer together
+- Hard: Everything else sits in 11 folded rows far below, or behind the search
+- Still open: It depends on a search that understands plain words. With one that needs every word to match, goal 2 found nothing.
+- Verdict: ship

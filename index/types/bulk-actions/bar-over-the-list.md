@@ -3,7 +3,7 @@
 
 Tick rows, and the table head turns into a bar with the count and the actions.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every table where people act on rows: orders, contacts, tickets, files.
@@ -97,12 +97,14 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md): One form for many records. Only the fields you touch are changed.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- [Paste a list to select rows](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn. The count and the actions sit where the eye already is, and no row ever moves.
 - Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
 - Easy: One press marked five orders and said that three were packed already; "50 selected" stood next to "Select all 230", so page and pile were never mixed up; After a search the bar said "4 not in this list, show all 5"; 101 orders ran with a count and Stop, and Undo stayed until Done
-- Hard: Which orders could not be changed is only known after the run; The email question says that 1 order has no address, but not which one; Undo for a small change goes away after 12 seconds
+- Hard: Which orders could not be changed is only known after the run; The email question says that 1 order has no address, but not which one; Undo for a small change goes away after 12 seconds; Five order numbers from a message took 11 presses and a search for each. The wrong one gave only an empty table
 - Still open: The email question does not name the orders without an address
 - Verdict: ship

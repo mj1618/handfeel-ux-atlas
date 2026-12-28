@@ -88,5 +88,5 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 - Feel: The likely answer is already there with its date; anything else is one step further.
 - Reached 10 of 10 goals, 3.6 presses on average, ease 6.2 of 7
 - Easy: A likely day took two presses at both widths; No date is a normal choice in the same list; Typing in the menu goes straight to writing a day
-- Hard: The day after a listed one needs the second panel; 6/7 takes 6 July and only mentions 7 June in a small line
+- Hard: The day after a listed one needs the second panel; 6/7 takes 6 July and only mentions 7 June in a small line; On a phone the box for writing a day needs a press of its own
 - Verdict: ship

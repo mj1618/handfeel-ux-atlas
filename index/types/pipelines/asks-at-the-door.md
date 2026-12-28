@@ -82,5 +82,6 @@ The list and the deal are two pages with a way back. The path becomes a line in 
 ## Also consider
 
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.

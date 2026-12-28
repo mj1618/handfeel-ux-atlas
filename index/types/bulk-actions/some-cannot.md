@@ -3,7 +3,7 @@
 
 Before it runs, it shows which records will go, which will not, and why.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive.
@@ -95,6 +95,6 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 - Feel: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
 - Reached 10 of 10 goals, 1.6 presses on average, ease 6.5 of 7
 - Easy: "Ship 6 of 10" was in the bar before anything was opened; Four orders, four reasons, each with its name; A missing postcode was typed right there and the order joined the others
-- Hard: An extra dialog each time the selection is mixed; On a phone the title scrolls away with the list. The button still says how many; "Ask them" sends at once and cannot be taken back
+- Hard: An extra dialog each time the selection is mixed; On a phone the title scrolls away with the list. The button still says how many; "Ask them" sends at once and cannot be taken back; Four order numbers from a message had to be found by eye: there is no search
 - Still open: On a phone the sheet's title scrolls out of sight with the content
 - Verdict: ship

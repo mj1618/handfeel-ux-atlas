@@ -3,53 +3,53 @@
 
 Find the exact piece I need, copy it, and get back to work.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: developer docs, API docs, API reference, technical documentation, product documentation, docs site, user manual, how-to guide, quickstart, tutorial page, command reference, how-to page, docs layout, tutorial with code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you are building a docs site with more than about ten pages, or you are not sure: **Three-column docs** (`three-column-docs`). It holds guides, how-tos and reference together and everybody knows it. The other layouts can be single pages inside it.
+- If you are building a docs site with more than about ten pages, or you are not sure: **Three-column docs** (`three-column-docs`). Fewest presses at a desk, and it holds guides, how-tos and reference together. The other layouts can be single pages inside it.
 - If the page describes API calls with parameters and responses: **Two-column API reference** (`two-column-api-reference`). The text says what a parameter is while the request beside it shows it. Neither has to be scrolled for.
 - If most readers arrive from a search engine or a support reply with one question: **How-to page (task recipe)** (`task-recipe-page`). The working answer is on the first screen, ready to adjust and copy.
-- If the whole subject fits in about 15 sections, or you can only build one thing this month: **Single-page manual** (`single-page-manual`). One search finds everything, and there is one file to keep right. Split it when it passes about 20 sections.
+- If the whole subject fits in about 15 sections, or you can only build one thing this month: **Single-page manual** (`single-page-manual`). Any part is one press away, and there is one file to keep right. Split it when it passes about 20 sections.
 - If first-time users must get something running before they will read anything: **Step-by-step tutorial with code pane** (`step-by-step-tutorial-with-code-pane`). There is always a complete file to run. Link it from the top of the docs, and link from it to the reference.
 
 ## Compare
 
 | Option | First thing you see | Finding one parameter | How much it holds | Good for beginners | On a phone | Upkeep |
 |---|---|---|---|---|---|---|
-| Three-column docs | Page tree, text and page contents | Page list or search | Hundreds of pages | Fair: order is there, no guidance | Two menus, one column | Medium: the tree needs care |
+| Three-column docs | Page tree, text and page contents | Page list or search | Hundreds of pages | Fair: order is there, no guidance | Two menus, one press more | Medium: the tree needs care |
 | Two-column API reference | Explanation with its request beside it | Same place as the call | Dozens of calls | Poor: no order to follow | Code drops under the text | Low when generated from code |
-| How-to page (task recipe) | The answer, then the code | Folded list at the foot | One question a page | Poor: you must know the question | Best: already one column | High: many pages repeat facts |
-| Single-page manual | Contents beside section 1 | Type it, the page jumps there | About 15 to 20 sections | Fair: reads from top to bottom | Good to search, long to scroll | Lowest: one file |
+| How-to page (task recipe) | The answer, then the code | Search, or folded lists below | One question a page | Poor: you must know the question | Best: same presses as a desk | High: many pages repeat facts |
+| Single-page manual | Contents beside section 1 | Contents, or the exact word | About 15 to 20 sections | Fair: reads from top to bottom | Contents and find always at hand | Lowest: one file |
 | Step-by-step tutorial with code pane | Step 1 and the whole file | Link or search opens a drawer | One result in 4–7 steps | Best: guided to a result | Good: new lines inside each step | Highest: retest after every release |
 
 ## Options
 
 ### 1. Three-column docs (`three-column-docs`)
 
-All pages on the left, the text in the middle, this page's contents on the right. Best for: Product and developer docs of ten to several hundred pages, with guides and reference together. Avoid when: There are fewer than ten pages: the tree is then emptier than the text it stands beside.
+All pages on the left, the text in the middle, this page's contents on the right. Best for: Product and developer docs of ten to several hundred pages, with guides and reference together. Avoid when: There are fewer than ten pages: the tree is then emptier than the text it stands beside. In the test: Calm and familiar. You always see where you are and what else there is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/three-column-docs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/three-column-docs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/three-column-docs.html)
 
 ### 2. Two-column API reference (`two-column-api-reference`)
 
-The explanation on the left, the matching request and response on the right. Best for: APIs and tools with many calls, for people who know what they want and need the exact form. Avoid when: The subject is ideas, background or a first start, where there is no example for most paragraphs.
+The explanation on the left, the matching request and response on the right. Best for: APIs and tools with many calls, for people who know what they want and need the exact form. Avoid when: The subject is ideas, background or a first start, where there is no example for most paragraphs. In the test: Dense and fast for somebody who knows what they want. Nothing tells a newcomer where to start.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/two-column-api-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/two-column-api-reference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/two-column-api-reference.html)
 
 ### 3. How-to page (task recipe) (`task-recipe-page`)
 
-One question per page: the working answer first, the explanation below it. Best for: Questions that arrive from search engines, support replies and chat, and jobs people repeat with other values. Avoid when: People need to learn the subject or see everything that is possible.
+One question per page: the working answer first, the explanation below it. Best for: Questions that arrive from search engines, support replies and chat, and jobs people repeat with other values. Avoid when: People need to learn the subject or see everything that is possible. In the test: The quickest page there is when it is your question. For any other question it is only a search box.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/task-recipe-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/task-recipe-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/task-recipe-page.html)
 
 ### 4. Single-page manual (`single-page-manual`)
 
-The whole manual on one page, with a contents list and a search inside it. Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline. Avoid when: There are hundreds of pages, or several kinds of reader who should not see each other's parts.
+The whole manual on one page, with a contents list and a search inside it. Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline. Avoid when: There are hundreds of pages, or several kinds of reader who should not see each other's parts. In the test: Like a good booklet: one numbered list, one text, and a finder that counts its hits.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/single-page-manual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/single-page-manual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/single-page-manual.html)
 
 ### 5. Step-by-step tutorial with code pane (`step-by-step-tutorial-with-code-pane`)
 
-Steps on the left, the whole file on the right with the new lines marked. Best for: The first success with a tool, and results that take four to seven steps. Avoid when: People come to look up one fact, or their own set-up differs too much from the example.
+Steps on the left, the whole file on the right with the new lines marked. Best for: The first success with a tool, and results that take four to seven steps. Avoid when: People come to look up one fact, or their own set-up differs too much from the example. In the test: The only one that takes you by the hand. You always hold a file that runs.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/step-by-step-tutorial-with-code-pane.html)
 
 ## Pitfalls
@@ -58,12 +58,39 @@ Steps on the left, the whole file on the right with the new lines marked. Best f
 - No version on the page. People land on old pages from search engines and lose an hour. Say what the page is for under the title, and put a way to the same place in the new version on every old page.
 - The version menu that throws you back to the front page. Keep the part you were reading.
 - The chosen language forgotten at the next example or on the next visit.
-- Search that finds pages only. People type the name of a parameter or the number of an error: give each its own address and list it.
+- Search that finds pages only, or gives up when one word does not match. People type an error number, a parameter, or a sentence: give each thing its own address, add the words people use, and show the closest results.
 - Examples that do not run as they stand: made-up names, missing imports, a key typed into the code.
 - Wide tables that scroll sideways on a phone. Put the name above its explanation instead.
 - Tutorial, recipe and reference mixed on one page. Each reader has to wade through the other two.
 - A contents list that marks the wrong part after a jump, because the last part cannot reach the top of the window.
 - Code that says what to type and not what comes back. Show the answer too, with an awkward value in it.
+- All examples change length with the language, and the one you were reading jumps away. Hold it in place.
+- The notice about an old version scrolls out of sight. Mark the version menu in the header as well.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A docs site of many pages, read mostly at a desk: **Three-column docs**. Fewest presses at 1280 px, 9 for all five goals. On a phone it needs 13, because every jump starts in one of two menus.
+- Best for Looking up exact calls, and trying one before writing code: **Two-column API reference**. Three of the five answers took one press at a desk, with the example beside the text. A wrong date sent from the form came back with status 400 and how to write it.
+- Best for One question from a search engine or a support reply, above all on a phone: **How-to page (task recipe)**. Its own question took 3 presses and no scrolling, and the old version 2. All five goals took 11 presses on a phone, against 13 to 15 for the reference layouts.
+- Best for A small tool, one file to keep up to date, or something to print: **Single-page manual**. The three look-up goals took one press each at a desk, as in the bigger layouts, without any page tree.
+- Best for A first working result for somebody new: **Step-by-step tutorial with code pane**. One press gave a complete file with a date that stays right. It was the only option that failed a goal: it has nothing for the old version.
+
+Goals:
+1. Give me only what came in since this morning, ready to paste into my Python script.
+2. My script fetches fifty rows and then stops. Make it bring in the rest.
+3. Somebody bought something without signing up and my program crashed on it. What does that record look like?
+4. The server turns us away because we ask too often. How long do we have to hold off?
+5. We never moved off last year's edition. Does the morning filter work for us too, and what do we write in its place?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Three-column docs | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
+| Two-column API reference | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| How-to page (task recipe) | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
+| Single-page manual | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 3 | 5/5 | 5.6 | 0 |
+| Step-by-step tutorial with code pane | 4/5 | 2.2 | 4/5 | 4.8 | 4/5 | 2.2 | 4/5 | 4.6 | 2 |
 
 ## Often used with it
 

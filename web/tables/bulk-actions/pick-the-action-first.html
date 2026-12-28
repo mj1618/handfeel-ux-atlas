@@ -15,6 +15,7 @@
   .run__top { display: flex; align-items: center; gap: var(--sp-3) var(--sp-4); flex-wrap: wrap; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line-press); }
   .run__top > label:first-child { display: flex; align-items: center; gap: 12px; margin-right: auto; min-height: 32px; font-weight: var(--fw-strong); cursor: pointer; }
   .pair { display: flex; align-items: center; gap: 8px; } .pair .ui-control { width: 160px; }
+  .baddate { justify-content: flex-end; margin: 0; padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); }
   .grp { border-bottom: 1px solid var(--line); }
   .grp__row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 110px 32px; gap: 12px; align-items: center; min-height: 52px; padding: 6px 10px 6px var(--sp-4); }
   .grp__row .ui-num, .in .ui-num { text-align: right; }
@@ -25,8 +26,8 @@
   .go { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: var(--sp-4); padding: 12px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .go p { margin: 0; flex: 1; } .go b { font-weight: var(--fw-strong); }
   .res { padding: var(--sp-6) var(--sp-6) var(--sp-4); } .res h2 { margin: 0; display: flex; gap: 10px; align-items: center; } .res h2 .ui-icon { color: var(--good); }
-  .res ul { list-style: none; margin: var(--sp-4) 0; padding: 0; border-top: 1px solid var(--line); } .res li { display: flex; gap: 16px; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); }
-  .ui-toasts { bottom: 84px; }
+  .res ul { list-style: none; margin: var(--sp-4) 0; padding: 0; border-top: 1px solid var(--line); } .res li { display: flex; gap: 16px; align-items: center; justify-content: space-between; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .ui-toasts { bottom: 84px; } #note { align-items: center; } #note > .ui-icon { margin: 0; }
   #last { margin: 0; } html { scroll-padding-bottom: 80px; }
   @media (max-width: 672px) {
     .run { margin-inline: -16px; border-inline: 0; border-radius: 0; } .run__top > * { flex: 1 1 100%; } .pair > label { flex: 1; } .pair .ui-control, .pair .ui-select { width: 180px; }
@@ -44,9 +45,13 @@
     <button class="ui-fig" role="tab" data-value="pack"><b id="f-pack"></b><span>To pack</span></button>
     <button class="ui-fig" role="tab" data-value="remind"><b id="f-remind"></b><span>Overdue</span></button>
   </div>
+  <div class="ui-alert" id="note" hidden><i data-ui-icon="undo"></i><div class="ui-alert__body"><p id="notet"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="noteno" aria-label="Close"><i data-ui-icon="x sm"></i></button></div>
   <div id="panel" role="tabpanel" aria-label="Orders for this job" tabindex="-1" style="outline: 0"></div>
   <p class="ui-small ui-muted" id="last"></p>
 </main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure" aria-labelledby="suret"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="suret"></h2></div><div class="ui-dialog__body"><p id="sureb"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="sureyes"></button></div></dialog>
 <script>
   // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
   const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
@@ -94,8 +99,9 @@ function draw() {
   p.innerHTML = `<div class="run"><div class="run__top"><label><input class="ui-check" type="checkbox" data-all><span id="alltext"></span></label>${job === 'invoice' ? `
       <span class="pair"><label for="per">One invoice per</label><span class="ui-select ui-select--sm"><select id="per"><option value="customer">customer</option><option value="order"${per === 'order' ? ' selected' : ''}>order</option></select></span></span>
       <span class="pair"><label for="dated">Dated</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="dated" data-value="${dated}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></span>` : ''}</div>
+    <p class="ui-error baddate" id="datebad" hidden>${ui.icon('alert', 'sm')}<span>Type a date, such as 28 Dec</span></p>
     ${groups(all).map(([k, l]) => `<div class="grp" data-g="${slug(k)}"><div class="grp__row"><input class="ui-check" type="checkbox" data-group="${slug(k)}" aria-label="All orders of ${esc(k)}">
-      <span class="ui-two"><span title="${esc(k)}">${esc(k)}</span><small>${orders(l.length)}: ${[...new Set(l.map((t) => `${t.date.getDate()} ${ui.date.MONTHS[t.date.getMonth()].slice(0, 3)}`))].reverse().join(', ')}</small></span>
+      <span class="ui-two ui-two--wrap"><span title="${esc(k)}">${esc(k)}</span><small>${orders(l.length)}: ${[...new Set(l.map((t) => `${t.date.getDate()} ${ui.date.MONTHS[t.date.getMonth()].slice(0, 3)}`))].reverse().join(', ')}</small></span>
       <span class="ui-small ui-muted grp__out"></span><span class="ui-num" data-sum></span><button class="ui-btn ui-btn--ghost ui-btn--icon grp__open" data-open="${slug(k)}" aria-expanded="${open.has(slug(k))}" aria-label="See the orders of ${esc(k)}">${ui.icon('chevron-down', 'sm')}</button></div>
       <ul class="in"${open.has(slug(k)) ? '' : ' hidden'}>${l.map((t) => `<li><label><input class="ui-check" type="checkbox" data-t="${t.id}"><span>#${t.id}, ${job === 'pack' ? `${esc(t.customer)}, ` : ''}${day(t)}, ${pieces(t)}</span><span class="ui-num">${J.money ? ui.money(t.total) : ''}</span></label></li>`).join('')}</ul></div>`).join('')}
     ${left}<div class="go"><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"><span></span></button></div></div>`;
@@ -110,23 +116,27 @@ function ticks() {
   by('sum').innerHTML = on.length ? `<b>${orders(on.length)}</b>${J.money ? `, <b class="ui-num">${ui.money(sum(on))}</b>` : ''}${J.fixed ? `<br><span class="ui-small ui-muted">${J.fixed}</span>` : ''}` : 'Tick at least one order';
   by('go').disabled = !on.length; by('go').querySelector('span').textContent = on.length ? J.verb(units) : J.verb('').trim();
 }
+const sure = (units, on) => new Promise((ok) => { by('suret').textContent = `Send ${units}?`; by('sureb').textContent = `They are about ${orders(on.length)} worth ${ui.money(sum(on))}. An email cannot be called back.`; by('sureyes').textContent = `Send ${units}`; by('sure').returnValue = ''; by('sure').addEventListener('close', () => ok(by('sure').returnValue === 'yes'), { once: true }); ui.open('sure', by('go')); });
 async function go(wait = 700) {
   const J = JOBS[job], on = ready().filter((t) => !off.has(t.id)), gs = groups(on), units = J.units(gs), was = on.map((t) => [t, t.state, t.sent]), from = job, start = no; if (!on.length) return;
+  const box = by('dated'); if (box && (box.getAttribute('aria-invalid') === 'true' || !ui.date.parse(box.value))) { box.setAttribute('aria-invalid', 'true'); by('datebad').hidden = false; box.focus(); return box.select(); }
+  if (wait && J.sent && !(await sure(units, on))) return; by('note').hidden = true;
   if (wait) { if (by('go').getAttribute('aria-busy')) return; by('go').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, wait)); }
   on.forEach((t) => { if (J.sent) t.sent = true; else t.state = J.state; });
   const lines = job === 'invoice' ? (per === 'order' ? on.map((t) => [t.customer, [t]]) : gs) : gs;
   const next = Object.keys(JOBS).find((j) => j !== job && ready(j).length), all = ready();
   result = `<div class="run res"><h2 class="ui-title" id="rt" tabindex="-1" style="outline: 0">${ui.icon('check-circle')}${J.done(units)}</h2>
-    <ul>${lines.map(([k, l]) => `<li><span class="ui-two"><span>${esc(k)}</span><small>${job === 'invoice' ? `INV-${no++}, ${orders(l.length)}` : orders(l.length)}</small></span><span class="ui-num">${J.money ? ui.money(sum(l)) : ''}</span></li>`).join('')}</ul>
+    <ul>${lines.map(([k, l]) => `<li><span class="ui-two ui-two--wrap"><span>${esc(k)}</span><small>${job === 'invoice' ? `INV-${no++}, ${orders(l.length)}, dated ${dayText(ui.date.fromIso(dated)).slice(4)}` : orders(l.length)}</small></span><span class="ui-num">${J.money ? ui.money(sum(l)) : ''}</span></li>`).join('')}</ul>
     <div class="ui-row ui-row--wrap">${from === 'invoice' ? '<button class="ui-btn ui-btn--primary" id="look">Check and send the drafts</button>' : ''}${all.length ? `<button class="ui-btn" data-again>Back to the ${all.length} left</button>` : next ? `<button class="ui-btn" data-next="${next}">${{ invoice: 'Invoice', pack: 'Pack', remind: 'Send reminders for' }[next]} ${orders(ready(next).length)} next</button>` : ''}${J.sent ? '' : '<button class="ui-btn ui-btn--ghost" id="undo">Undo this run</button>'}</div></div>`;
   draw(); by('rt').focus({ focusVisible: false }); scrollTo(0, 0); ui.say(J.done(units));
-  by('undo')?.addEventListener('click', () => { was.forEach(([t, s, x]) => { t.state = s; t.sent = x; }); no = start; result = null; job = from; draw(); by('go').focus({ focusVisible: false }); ui.toast(`Undone. ${orders(on.length)} are back in the list.`); });
+  by('undo')?.addEventListener('click', () => { was.forEach(([t, s, x]) => { t.state = s; t.sent = x; }); no = start; result = null; job = from; draw(); by('note').hidden = false; by('notet').textContent = `Undone. ${orders(on.length)} ${on.length === 1 ? 'is' : 'are'} back in the list.`; ui.say(by('notet').textContent); by('go').focus({ focusVisible: false, preventScroll: true }); });
   by('look')?.addEventListener('click', () => ui.toast('The drafts are open in Invoices'));
 }
 document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('toggle', (e) => { if (e.target.matches('.not') && e.target.open) e.target.scrollIntoView({ block: 'nearest' }); }, true);   // it opens behind the bar otherwise
-  by('jobs').addEventListener('ui:change', (e) => { if (e.detail.value === job && !result) return; job = e.detail.value; off = new Set(); open = new Set(); result = null; draw(); });
+  by('jobs').addEventListener('ui:change', (e) => { if (e.detail.value === job && !result) return; job = e.detail.value; by('note').hidden = true; off = new Set(); open = new Set(); result = null; draw(); });
   document.addEventListener('ui:change', (e) => { if (e.target.closest('[data-ui-date]') && e.detail.value) dated = e.detail.value; });
+  document.addEventListener('input', (e) => { if (e.target.id === 'dated') by('datebad').hidden = true; });   // while typing, not on leaving: the button below must not move under a press
   document.addEventListener('change', (e) => {
     const d = e.target.dataset, flip = (l) => { const on = l.some((t) => off.has(t.id)); l.forEach((t) => (on ? off.delete(t.id) : off.add(t.id))); };
     if (e.target.id === 'per') per = e.target.value; else if ('all' in d) flip(ready()); else if (d.group) flip(groups(ready()).find(([k]) => slug(k) === d.group)[1]); else if (d.t) (e.target.checked ? off.delete(+d.t) : off.add(+d.t)); else return;
@@ -135,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.open) { const k = b.dataset.open, on = !open.has(k); on ? open.add(k) : open.delete(k); b.setAttribute('aria-expanded', on); b.closest('.grp').querySelector('.in').hidden = !on; }
-    else if (b.id === 'go') go(); else if ('again' in b.dataset) { result = null; off = new Set(); draw(); by('panel').focus({ focusVisible: false }); }
+    else if (b.id === 'noteno') { by('note').hidden = true; by('panel').focus({ focusVisible: false, preventScroll: true }); } else if (b.id === 'go') go(); else if ('again' in b.dataset) { result = null; off = new Set(); draw(); by('panel').focus({ focusVisible: false }); }
     else if (b.dataset.next) document.querySelector(`#jobs [data-value="${b.dataset.next}"]`).click();
   });
   if (ui.state === 'some-out') { const g = groups(ready()); g[0][1].forEach((t) => off.add(t.id)); const two = g.slice(1).find(([, l]) => l.length > 2); off.add(two[1][0].id); open.add(slug(two[0])); }

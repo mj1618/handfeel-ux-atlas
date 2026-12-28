@@ -4,12 +4,12 @@
 Each column shows its limit, turns red when over it, and says what to finish first.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that start too much and finish too little, and want to see where work piles up.
 - Avoid when: Tasks differ wildly in size, or nobody has agreed on the limits: then the red is ignored.
 - Gains: Shows the bottleneck without a report; Points to one task to finish, not only a number; Limits are changed where they are seen
-- Costs: Needs an agreed way of working; Takes about 74 px from the top of each column; People split or hide cards to get round it
+- Costs: Needs agreed limits, kept up to date; Takes about 74 px from the top of each column; People split or hide cards to get round it
 - Seen in: Azure Boards, GitHub Projects
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/with-a-limit.html (add `?state=within`, `?state=at-limit`, `?state=full-stops`, `?state=set-limit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/with-a-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/with-a-limit-phone.jpg)
@@ -58,10 +58,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Space: pick the card up. Arrow keys then move it, Space or Enter puts it down, Escape takes it back to where it was
 - Tab from the card, then Enter: the card's menu. Shift + F10 or the menu key opens it too
 - Enter on the count: open the limit, Escape closes it
+- Ctrl or Cmd + Z: undo the last move, new person or deletion
 
 ## On a phone
 
-Columns are 84% wide and snap. It opens on the first column that is over its limit. The number, bars and advice stay at the top of the column while its cards scroll. The limit opens as a small panel under the number.
+Columns are 84% wide and snap, one per swipe. It opens on the first column that is over its limit. The number, bars and advice stay at the top of the column while its cards scroll. The limit opens as a small panel under the number.
 
 ## Accessibility
 
@@ -89,3 +90,12 @@ Columns are 84% wide and snap. It opens on the first column that is over its lim
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
 - [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md): A ranked list of later work sits beside the board. Send tasks over when ready.
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
+
+## Tested by agents, not by people
+
+- Feel: It answers before you ask: the red column names the task that has waited longest. The rest is the familiar board.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
+- Easy: "9 days here" is the first thing you read, on a phone too; While you drag, the count already shows what the drop will do; The limit is changed where it is shown
+- Hard: No person filter: Tomas is found by his initials; The taller head costs about one card per column
+- Still open: The note about going over a limit carries the same green tick as an ordinary move.
+- Verdict: ship

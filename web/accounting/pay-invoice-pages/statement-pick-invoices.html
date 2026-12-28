@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay an invoice: statement with several invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by the options of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+  .pg { max-width: 1152px; margin-inline: auto; width: 100%; padding-top: var(--sp-8); gap: var(--sp-6); }
+  .hd { display: grid; gap: var(--sp-1); }
+  .hd h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+  .hd p { color: var(--text-muted); max-width: 78ch; } .hd p b, .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .top .ui-btn { margin-right: -10px; } #no:empty { display: none; }
+  .late.late { color: var(--bad); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: var(--sp-8); align-items: start; } .split > * { min-width: 0; }
+  .panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); scroll-margin-top: var(--sp-4); }
+  .panel > * { padding: var(--sp-5); display: grid; gap: var(--sp-4); } .panel > * + * { border-top: 1px solid var(--line); } .panel > :empty { display: none; }
+  .panel h2, .sub { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .big { display: block; font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .quiet { display: flex; flex-wrap: wrap; gap: 0 var(--sp-1); margin-left: -10px; }
+  .ok { display: flex; gap: 10px; align-items: flex-start; } .ok > .ui-icon { flex: none; margin-top: 2px; color: var(--good); }
+  .ok > .is-wait { display: contents; } .ok > .is-wait .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .ways { border: 1px solid var(--line-press); border-radius: var(--r-md); } .ways > div + div { border-top: 1px solid var(--line); }
+  .ways .ui-choice { padding: 11px 12px; } .ways__b { padding: 4px 12px 16px; } .ways__b .ui-dl--rows > div { padding: 6px 0; align-items: center; } .ways__b .ui-help { margin-top: var(--sp-2); }
+  .copyto .row { display: flex; gap: var(--sp-2); } .copyto .ui-input { flex: 1; min-width: 0; }
+  .bar { display: none; }
+  .stop { max-width: 560px; display: grid; gap: var(--sp-4); padding: var(--sp-6) 0; } .stop h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  @media (max-width: 860px) {
+    .top { padding: 0 var(--sp-4); } .pg { padding-top: var(--sp-5); padding-bottom: 96px; } .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+    .panel > * { padding: var(--sp-4); }
+    .bar:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
+  }
+  /* ---- the invoice itself ---- */
+  .doc { display: grid; gap: var(--sp-6); width: 100%; max-width: none; margin: 0; padding: var(--sp-8) var(--sp-10); } @media (max-width: 860px) { .doc { padding: var(--sp-5) var(--sp-4); } } .doc header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4) var(--sp-8); }
+  .doc h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .doc small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .doc b { font-weight: var(--fw-medium); } .doc .meta { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); } .doc .meta dt { color: var(--text-muted); font-size: var(--fs-13); }
+  .lines { list-style: none; padding: 0; border-top: 1px solid var(--text); } .lines li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); } .lines li > :last-child { flex: none; }
+  .doc .ui-totals { justify-self: end; width: min(100%, 372px); }
+  /* ---- this option ---- */
+  .panel { position: sticky; top: var(--sp-6); } @media (max-width: 860px) { .panel { position: static; } }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .picks .ui-control { flex: 1 1 200px; max-width: 280px; }
+  .inv .ui-btn--link { justify-content: start; padding: 0; height: auto; min-height: 24px; font-weight: var(--fw-medium); text-align: left; }
+  .inv td { vertical-align: middle; } .inv .sumin { width: 120px; margin-left: auto; } .inv tr[aria-selected="true"] { background: var(--wash-accent); }
+.bw { display: none; color: var(--text-muted); font-size: var(--fs-13); margin-right: 8px; }
+  .mini { display: grid; gap: 6px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .mini li { display: flex; justify-content: space-between; gap: var(--sp-3); } .mini .ui-muted { font-size: var(--fs-13); }
+  .got { max-width: 672px; }
+  @media (max-width: 640px) { .picks .ui-segment { width: 100%; } .picks .ui-segment > button { flex: 1; padding: 0 6px; } .picks .ui-control { max-width: none; flex-basis: 100%; } .inv .ui-btn--link { min-height: 44px; margin: -12px 0; position: relative; } .sumin:not([hidden]) { display: grid; grid-template-columns: auto 120px; align-items: center; width: auto; } .sumin > small { grid-column: 1 / -1; } .picks > .ui-small { display: none; } .bw { display: inline; } .inv td .ui-two { white-space: normal; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">A</span><span class="ui-truncate">Alder Joinery</span></span><a class="ui-btn ui-btn--ghost" href="tel:+61255500142"><i data-ui-icon="phone"></i><span class="ui-num">(02) 5550 0142</span></a></header>
+<main class="ui-page pg" id="main"></main>
+<div class="bar ui-noprint" id="bar" hidden></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="inv" aria-labelledby="inv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="inv-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="inv-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="inv-get"><i data-ui-icon="download"></i>Download PDF</button></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, money = (n) => ui.money(n), today = ui.date.today(), at = ui.date.fromIso;
+const day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`, away = (d) => Math.round((d - today) / 864e5);
+const when = (d) => { const n = away(d); return n > 1 ? `in ${n} days` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : n === -1 ? 'yesterday' : `${-n} days ago`; };
+const due = (d) => (away(d) < 0 ? `<span class="late">Was due ${day(d)}, ${when(d)}</span>` : `Due ${day(d)}, ${when(d)}`);
+const digits = (v) => v.replace(/\D/g, ''), MAIL = 'accounts@northgatedental.example';
+const BANK = { name: 'Alder Joinery Pty Ltd', bsb: '000-412', no: '1044 7218' };
+// One job at a time: the button turns, a second press does nothing, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 900); }
+function land(id, words) { const el = $(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (words) ui.say(words); }
+/* ---- ways to pay: fields are checked on leaving them and on Pay, and never redrawn while somebody types ---- */
+const RULES = {
+  'c-num': (v) => (!v ? 'Enter the card number' : digits(v).length < 15 ? 'Some digits are missing' : ''),
+  'c-exp': (v) => { const d = digits(v).padStart(4, '0'), m = +d.slice(0, 2), y = 2000 + +d.slice(2); return !v ? 'Enter the expiry date' : d.length > 4 || m < 1 || m > 12 ? 'Use month and year, such as 04 / 28' : y < today.getFullYear() || (y === today.getFullYear() && m < today.getMonth() + 1) ? 'This card has expired' : ''; },
+  'c-cvc': (v) => (!v ? 'Enter the security code' : digits(v).length < 3 ? 'It has 3 or 4 digits' : ''),
+  'c-mail': (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email address, such as name@company.example'),
+};
+const TIDY = { 'c-num': (v) => digits(v).replace(/(.{4})(?=.)/g, '$1 '), 'c-exp': (v) => { const d = digits(v); return d.length > 2 ? `${d.slice(0, -2).padStart(2, '0')} / ${d.slice(-2)}` : v; } };
+const field = (id, label, more, cls = '', val = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" ${more} value="${esc(val)}" aria-describedby="${id}-e"><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p></div>`;
+const mailField = (label = 'Send the receipt to', val = MAIL) => field('c-mail', label, 'type="email" autocomplete="email"', '', val);
+const cardFields = (v = {}) => `<div class="ui-fields">${field('c-num', 'Card number', 'inputmode="numeric" autocomplete="cc-number" maxlength="23"', '', v.num)}${field('c-exp', 'Expiry', 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7"', 'is-half is-keep', v.exp)}${field('c-cvc', 'Security code', 'inputmode="numeric" autocomplete="cc-csc" maxlength="4"', 'is-half is-keep')}</div>`;
+const copyRow = (k, v, c = v.replace(/\s/g, '')) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${c}" aria-label="Copy ${k.toLowerCase()}">Copy</button></div>`;
+const bankRows = (sum, ref) => `<dl class="ui-dl ui-dl--rows">${copyRow('Amount', money(sum), sum.toFixed(2))}${copyRow('Name', BANK.name, BANK.name)}${copyRow('BSB', BANK.bsb)}${copyRow('Account', BANK.no)}${copyRow('Reference', ref)}</dl>`;
+const waysToPay = (sum, ref, way = 'card', card) => `<div class="ways" role="radiogroup" aria-label="How to pay">
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="card"${way === 'card' ? ' checked' : ''}><span class="ui-choice__text"><span>Card</span><span class="ui-small ui-muted">Paid at once, no fee</span></span></label><div class="ways__b" data-way="card"${way === 'card' ? '' : ' hidden'}>${cardFields(card)}</div></div>
+    <div><label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="bank"${way === 'bank' ? ' checked' : ''}><span class="ui-choice__text"><span>Bank transfer</span><span class="ui-small ui-muted">Arrives in 1 to 2 working days</span></span></label><div class="ways__b" data-way="bank"${way === 'bank' ? '' : ' hidden'}><div id="bankrows">${bankRows(sum, ref)}</div><p class="ui-help">Use the reference, so your payment finds its invoice.</p></div></div></div>`;
+const REFUSED = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your bank refused this card</p><p>Nothing was taken. Try another card, or pay by bank transfer.</p></div></div>`;
+const wayNow = () => document.querySelector('[name="way"]:checked')?.value || 'card';
+function setError(id, words) { const e = $(`${id}-e`), f = $(id); if (!e) return; e.hidden = !words; if (words) e.lastElementChild.textContent = words; words ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); }
+function fieldsOk(ids) { let first; for (const id of ids) { const f = $(id); if (!f) continue; if (TIDY[id]) f.value = TIDY[id](f.value); const w = RULES[id](f.value.trim()); setError(id, w); if (w && !first) first = f; } first?.focus(); return !first; }
+let pressing = null;
+document.addEventListener('pointerdown', (e) => { pressing = e.target.closest('button'); }, true); document.addEventListener('pointerup', () => { pressing = null; }, true);
+document.addEventListener('focusout', (e) => { const f = e.target, id = f.id; if (!RULES[id] || !f.value) return; if (TIDY[id]) f.value = TIDY[id](f.value); if (!pressing) setError(id, RULES[id](f.value.trim())); });
+document.addEventListener('input', (e) => { const id = e.target.id; if (RULES[id] && e.target.hasAttribute('aria-invalid') && !RULES[id](e.target.value.trim())) setError(id, ''); });
+// A card ending in 0002 is refused, so that this can be tried.
+function charge(b, then) { if (!fieldsOk(['c-num', 'c-exp', 'c-cvc', 'c-mail'])) return; const n = digits($('c-num').value); $('no').innerHTML = ''; busy(b, () => { if (n.endsWith('0002')) { $('no').innerHTML = REFUSED; $('c-cvc').value = ''; land('no'); return; } then(`card ending ${n.slice(-4)}`, $('c-mail').value.trim()); }); }
+/* ---- the receipt can go to the bookkeeper ---- */
+const copyTo = `<form class="copyto" id="copyto" novalidate><div class="ui-field"><label class="ui-label" for="cp">Send a copy to somebody else</label><div class="row"><input class="ui-input" id="cp" type="email" placeholder="name@company.example" aria-describedby="cp-e"><button class="ui-btn">Send</button></div><p class="ui-error" id="cp-e" hidden>${icon('alert', 'sm')}<span></span></p></div></form>`;
+document.addEventListener('submit', (e) => { if (e.target.id !== 'copyto') return; e.preventDefault(); const f = $('cp'), bad = RULES['c-mail'](f.value.trim()); setError('cp', bad); if (bad) return f.focus(); ui.toast(`Receipt sent to ${f.value.trim()}`, { kind: 'good' }); f.value = ''; });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-get]'); if (b) ui.toast(`${b.dataset.get}.pdf downloaded`, { kind: 'good' }); });
+/* ---- the invoice as a document ---- */
+const DESK = { no: 'INV-2046', what: 'Reception desk and wall shelves', sent: at('2026-12-21'), due: at('2027-01-08'), lines: [['Reception desk in oak, 2.4 m', '1 × $4,200.00', 4200], ['Wall shelves in oak, 1.2 m', '4 × $320.00', 1280], ['Delivery and fitting', '1 × $520.00', 520]], paid: [['Deposit, paid Wed 2 December', 1980]] };
+const totalOf = (v) => Math.round(v.lines.reduce((s, l) => s + l[2], 0) * 110) / 100, leftOf = (v) => Math.round((totalOf(v) - v.paid.reduce((s, p) => s + p[1], 0)) * 100) / 100;
+const paper = (v) => `<article class="ui-paper doc" aria-label="Invoice ${v.no}"><header><div><h2>Tax invoice</h2><p>${v.no}</p></div><p><b>Alder Joinery Pty Ltd</b><small>ABN 51 204 618 330</small><small>8 Foundry Lane, Marrickville NSW 2204</small></p></header>
+  <dl class="meta"><div><dt>For</dt><dd><b>Northgate Dental</b></dd></div><div><dt>Sent</dt><dd>${day(v.sent)}</dd></div><div><dt>Due</dt><dd>${day(v.due)}</dd></div></dl>
+  <ul class="lines">${v.lines.map((l) => `<li><span>${l[0]}<small>${l[1]}</small></span><span class="ui-num">${money(l[2])}</span></li>`).join('')}</ul>
+  <dl class="ui-totals"><dt>Subtotal</dt><dd>${money(totalOf(v) / 1.1)}</dd><dt>GST 10%</dt><dd>${money(totalOf(v) / 11)}</dd><dt>Total</dt><dd>${money(totalOf(v))}</dd>${v.paid.map((p) => `<dt>${p[0]}</dt><dd>${money(-p[1])}</dd>`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${money(leftOf(v))}</dd></div></dl></article>`;
+/* ---- this option ---- */
+const main = $('main'), bar = $('bar'), r2 = (n) => Math.round(n * 100) / 100, OPEN = [
+  { no: 'INV-2019', what: 'Shelf brackets, box of 20', sent: at('2026-11-13'), due: at('2026-11-27'), lines: [['Shelf brackets, box of 20', '1 × $90.00', 90]], paid: [] },
+  { no: 'INV-2031', what: 'Repair of two cabinet doors', sent: at('2026-12-04'), due: at('2026-12-18'), lines: [['Repair of two cabinet doors', '2 × $130.00', 260]], paid: [] },
+  { no: 'INV-2038', what: 'Acoustic panels for the meeting room', sent: at('2026-12-14'), due: at('2027-01-04'), lines: [['Acoustic panels, 1.2 × 0.6 m', '10 × $130.00', 1300]], paid: [] },
+  DESK, { no: 'INV-2052', what: 'Coat hooks for the staff room', sent: at('2026-12-22'), due: at('2027-01-22'), lines: [['Coat rail with six hooks', '2 × $70.00', 140]], paid: [] }];
+const KINDS = ['Door handles, brass', 'Repair of a drawer runner', 'Noticeboard in cork', 'Oak skirting, 6 m', 'Waiting room bench', 'Shelf for the X-ray room', 'New hinges, set of 8', 'Worktop oiled on site'], SITES = ['Northgate', 'Harbour Road', 'Eastfield', 'Mill Street'];
+const manyOpen = () => [...OPEN, ...Array.from({ length: 43 }, (_, i) => { const sum = 60 + (i * 37) % 410, sent = ui.date.addDays(today, -44 + i); return { no: `INV-${2053 + i}`, what: `${KINDS[i % 8]}, ${SITES[i % 4]}`, sent, due: ui.date.addDays(sent, 30), lines: [[KINDS[i % 8], `1 × ${money(sum)}`, sum]], paid: [] }; })].sort((a, b) => a.due - b.due);
+let S, rows;
+const isLate = (r) => away(r.due) < 0, chosen = () => rows.filter((r) => r.on), sumOf = (l, f) => r2(l.reduce((s, r) => s + f(r), 0)), typed = (r) => { const n = parseFloat(String(r.now).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? r2(n) : 0; };
+const gross = () => sumOf(chosen(), typed), used = () => (S.useCredit ? Math.min(S.credit, gross()) : 0), toPay = () => r2(gross() - used()), count = (n) => `${n} ${n === 1 ? 'invoice' : 'invoices'}`;
+const wrongSum = (r) => (typed(r) <= 0 ? 'More than $0' : typed(r) > leftOf(r) ? `At most ${money(leftOf(r))}` : '');
+function draw() {
+  const all = sumOf(rows, leftOf), late = rows.filter(isLate);
+  if (!rows.length) { bar.hidden = true; main.innerHTML = `<header class="hd"><h1 id="t" tabindex="-1">${S.done ? S.title : 'Nothing to pay'}</h1><p>Northgate Dental has no ${S.done ? 'other ' : ''}open invoices with Alder Joinery.${S.done ? '' : ' The last one was paid on Tue 22 December.'}</p></header>${S.done || `<div><button class="ui-btn" data-get="Statement December">${icon('download')}Download statement</button></div>`}`; return; }
+  main.innerHTML = `<header class="hd"><h1 id="t" tabindex="-1">${S.done ? S.title : `Northgate Dental owes ${money(all - S.credit)}`}</h1><p>${S.done ? `<b>${money(all - S.credit)} is still open.</b> ` : ''}${count(rows.length)} from Alder Joinery${S.credit ? `, less a credit of ${money(S.credit)}` : ''}. ${late.length ? `<b>${late.length} ${late.length === 1 ? 'is' : 'are'} overdue.</b>` : 'None is overdue.'}</p></header>${S.done || ''}
+  <div class="split"><section class="ui-stack inv" aria-label="Open invoices"><div class="picks"><span class="ui-small ui-muted">Tick</span><span class="ui-segment" role="group" aria-label="Tick">${late.length ? '<button type="button" data-pick="late">Overdue</button>' : ''}<button type="button" data-pick="all">All ${rows.length}</button><button type="button" data-pick="none">None</button></span>${rows.length > 10 ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an invoice" placeholder="Number, job or amount"></div>` : ''}</div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><span class="ui-sr">Pay</span></th><th>Invoice</th><th>Due</th><th class="is-num">Left to pay</th><th class="is-num">Pay now</th></tr></thead><tbody>${rows.map((r, i) => `<tr data-i="${i}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Pay ${r.no}, ${money(leftOf(r))}"></td>
+      <td data-m="title"><span class="ui-two ui-two--wrap"><span><button type="button" class="ui-btn ui-btn--link" data-open="${i}">${r.no}</button></span><small>${r.what}</small></span></td>
+      <td data-m="status"><span class="ui-two ui-two--wrap"><span class="ui-num">${day(r.due).slice(4)}</span><small class="${isLate(r) ? 'late' : ''}">${isLate(r) ? `${-away(r.due)} days late` : when(r.due)}</small></span></td>
+      <td class="is-num" data-m="end"><span>${money(leftOf(r))}</span>${r.paid.length ? `<small class="ui-small ui-muted" style="display:block">of ${money(totalOf(r))}</small>` : ''}</td>
+      <td class="is-num" data-m="status-end"><div class="sumin" hidden><span class="bw" aria-hidden="true">Pay now</span><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Pay now for ${r.no}" aria-describedby="e${i}"></div><small class="ui-small" id="e${i}"></small></div></td></tr>`).join('')}</tbody></table></div><p class="ui-muted" id="nohit" hidden></p></section>
+    <aside class="panel" id="panel" aria-label="Payment"><div id="sums"></div><form id="pay" novalidate><div id="no" tabindex="-1">${S.refused ? REFUSED : ''}</div>${waysToPay(0, 'NGD-2812', S.way, S.card)}<div id="mailbox"${S.way === 'bank' ? ' hidden' : ''}>${mailField()}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="payb"><span></span></button></form></aside></div>`;
+  rows.forEach((r) => { const f = numIn(r); f.value = r.now; }); refresh(); watch($('panel'));
+}
+const rowEl = (r) => main.querySelector(`tr[data-i="${rows.indexOf(r)}"]`), numIn = (r) => rowEl(r).querySelector('.sumin input');
+// Only the cells that change are touched, so typing keeps its cursor and its undo.
+function refresh() {
+  rows.forEach((r) => { const el = rowEl(r), e = $(`e${rows.indexOf(r)}`), bad = r.on && wrongSum(r); el.querySelector('.ui-check').checked = r.on; r.on ? el.setAttribute('aria-selected', 'true') : el.removeAttribute('aria-selected'); el.querySelector('.sumin').hidden = !r.on; bad ? numIn(r).setAttribute('aria-invalid', 'true') : numIn(r).removeAttribute('aria-invalid');
+    e.className = `ui-small ${bad ? 'late' : 'ui-muted'}`; e.textContent = bad || (typed(r) < leftOf(r) ? `leaves ${money(leftOf(r) - typed(r))}` : ''); });
+  const c = chosen(), same = (f) => rows.every((r) => r.on === f(r)); main.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String({ late: c.length && same(isLate), all: same(() => true), none: !c.length }[b.dataset.pick] || false)));
+  $('sums').innerHTML = c.length ? `<h2>${count(c.length)}</h2><ul class="mini">${c.slice(0, 5).map((r) => `<li><span>${r.no}</span><span>${money(typed(r))}</span></li>`).join('')}${c.length > 5 ? `<li><span>${c.length - 5} more</span><span>${money(sumOf(c.slice(5), typed))}</span></li>` : ''}${used() ? `<li><span>Credit CN-0117, damaged shelf</span><span>${money(-used())}</span></li>` : ''}</ul><dl class="ui-totals"><div class="ui-totals__sum"><dt>To pay</dt><dd>${money(toPay())}</dd></div></dl>` : '<h2>No invoice ticked</h2><p class="ui-muted">Tick the invoices you want to pay.</p>';
+  $('pay').hidden = !c.length; $('bankrows').innerHTML = bankRows(toPay(), 'NGD-2812'); label(); barText();
+}
+const label = () => { $('payb').firstElementChild.textContent = S.way === 'bank' ? 'I have sent the transfer' : `Pay ${money(toPay())}`; };
+let seen = false, eye; function watch(p) { eye?.disconnect(); eye = new IntersectionObserver(([e]) => { seen = e.isIntersecting; barText(); }, { rootMargin: '0px 0px -160px' }); eye.observe(p); }
+function barText() { const n = chosen().length; bar.hidden = seen || !n; if (!bar.firstChild) bar.innerHTML = '<span class="ui-two"><span class="ui-num ui-strong"></span><small></small></span><button class="ui-btn ui-btn--primary" id="go">Go to payment</button>'; bar.querySelector('.ui-num').textContent = money(toPay()); bar.querySelector('small').textContent = count(n); }
+const tick = (r, on) => { r.on = on; if (!on) { r.now = leftOf(r).toFixed(2); numIn(r).value = r.now; } };
+main.addEventListener('change', (e) => { const t = e.target;
+  if (t.classList.contains('ui-check')) { tick(rows[t.closest('tr').dataset.i], t.checked); refresh(); ui.say(`To pay ${money(toPay())}`); }
+  if (t.name === 'way') { S.way = t.value; main.querySelectorAll('[data-way]').forEach((b) => { b.hidden = b.dataset.way !== S.way; }); $('mailbox').hidden = S.way === 'bank'; $('no').innerHTML = ''; label(); } });
+main.addEventListener('input', (e) => { const t = e.target; if (t.closest('.sumin')) { rows[t.closest('tr').dataset.i].now = t.value; refresh(); }
+  if (t.id === 'find') { let n = 0; rows.forEach((r) => { const hit = ui.matches(`${r.no} ${r.what} ${money(leftOf(r))} ${leftOf(r)}`, t.value); rowEl(r).hidden = !hit; n += hit; }); $('nohit').hidden = n > 0; $('nohit').textContent = `No open invoice matches “${t.value}”`; } });
+main.addEventListener('focusout', (e) => { const t = e.target; if (!t.closest?.('.sumin')) return; const r = rows[t.closest('tr').dataset.i]; if (!wrongSum(r)) { r.now = typed(r).toFixed(2); t.value = r.now; } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pick) { rows.forEach((r) => tick(r, b.dataset.pick === 'all' || (b.dataset.pick === 'late' && isLate(r)))); refresh(); ui.say(`To pay ${money(toPay())}`); }
+  if (b.dataset.open) { const r = rows[b.dataset.open]; $('inv-t').textContent = r.no; $('inv-b').innerHTML = paper(r); $('inv-get').dataset.get = r.no; ui.open('inv', b); }
+  if (b.id === 'go') { $('panel').scrollIntoView({ block: 'start' }); }
+  if (b.id === 'undo') { rows = S.before; S.credit = S.beforeCredit; S.done = ''; draw(); land('t'); } });
+function settle(how, mail) {
+  const c = chosen(), sum = toPay(), bank = how === 'bank', off = used(), bits = `<ul class="mini">${c.map((r) => `<li><span>${r.no} <span class="ui-muted">${typed(r) < leftOf(r) ? `part, ${money(leftOf(r) - typed(r))} still open` : 'in full'}</span></span><span>${money(typed(r))}</span></li>`).join('')}${off ? `<li><span>Credit CN-0117</span><span>${money(-off)}</span></li>` : ''}</ul>`;
+  S.before = rows; S.beforeCredit = S.credit;
+  S.done = `<section class="panel got" aria-label="Payment made"><div><div class="ok">${bank ? `<span class="is-wait">${icon('clock')}</span>` : icon('check-circle')}<div><p>${bank ? 'By bank transfer with the reference NGD-2812. It normally arrives by Wed 30 December. Please do not pay these again.' : `Today, ${how}. One receipt for ${c.length === 1 ? 'the invoice' : c.length === 2 ? 'both invoices' : `all ${c.length} invoices`} went to ${esc(mail)}.`}</p></div></div>${bits}<div class="acts">${bank ? '<button class="ui-btn ui-btn--sm" id="undo">I have not sent it</button>' : `<button class="ui-btn" data-get="Receipt R-0388">${icon('download')}Download receipt</button>`}</div>${bank ? '' : copyTo}</div></section>`;
+  S.title = `${bank ? 'Waiting for' : 'Paid'} ${money(sum)}`; S.credit = r2(S.credit - off); rows = rows.map((r) => (r.on ? { ...r, on: false, paid: [...r.paid, [bank ? 'Sent today by transfer' : 'Paid today', typed(r)]] } : r)).filter((r) => leftOf(r) > 0).map((r) => ({ ...r, now: leftOf(r).toFixed(2) })); S.refused = false; S.card = undefined; draw();
+}
+main.addEventListener('submit', (e) => { if (e.target.id !== 'pay') return; e.preventDefault(); const bad = chosen().find(wrongSum); if (bad) return numIn(bad).focus(); const after = (how, mail) => { settle(how, mail); scrollTo(0, 0); land('t', how === 'bank' ? 'Waiting for the transfer' : 'Payment made'); }; S.way === 'bank' ? busy($('payb'), () => after('bank')) : charge($('payb'), after); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = { way: s === 'bank-transfer' ? 'bank' : 'card', credit: 110, useCredit: true, done: '' };
+  rows = (s === 'many' ? manyOpen() : s === 'nothing-open' ? [] : OPEN).map((r) => ({ ...r, on: isLate(r), now: leftOf(r).toFixed(2) }));
+  if (s === 'all-ticked') rows.forEach((r) => { r.on = true; }); if (s === 'part-amount') { rows.forEach((r) => { r.on = r.no === 'INV-2046'; }); rows[3].now = '2000.00'; } if (s === 'nothing-open') S.credit = 0;
+  if (s === 'card-refused') { S.refused = true; S.card = { num: '4000 0000 0000 0002', exp: '04 / 28' }; }
+  draw(); if (s === 'paid') settle('card ending 4242', MAIL); });
+</script>
+</body>
+</html>

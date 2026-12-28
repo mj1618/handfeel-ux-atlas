@@ -21,6 +21,7 @@
   .split.is-one { grid-template-columns: minmax(0, 1fr); }
   .part > h3 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); font-weight: var(--fw-strong); }
   #split { padding-top: var(--sp-2); }
+  #check .ui-dialog__head { position: sticky; top: 0; z-index: 1; background: var(--surface-float); padding-bottom: 8px; margin-bottom: -8px; }
   .part li > label { grid-column: 1 / -1; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; cursor: pointer; } .part li.is-off { color: var(--text-muted); }
   .part ul { list-style: none; margin: 0; padding: 0; }
   .part li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -37,6 +38,7 @@
     .bar { height: auto; flex-wrap: wrap; padding: 4px; gap: 0; box-shadow: var(--shadow); border-radius: var(--r-lg); } .bar > .ui-check { display: none; } .bar > b { margin-left: 12px; }
     .bar .ui-bulk__sep { width: 100%; height: 1px; margin: 4px 0; } .bar__act { flex: 1; } .only-phone { display: flex; }
     .ui-toasts { bottom: 128px; } main.ui-page { padding-bottom: 140px; }
+    #check .ui-sheet__grip { position: sticky; top: 0; z-index: 2; background: var(--surface-float); } #check .ui-dialog__head { top: 24px; }
     #check { width: auto; max-width: none; } .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .split .is-out { order: -1; }
     #check .ui-dialog__foot { flex-wrap: wrap; } #check .ui-dialog__foot p { flex: 1 1 100%; }
   }
@@ -85,7 +87,7 @@ const packed = ORDERS.filter((t) => t.state === 'Packed' && !t.customer.startsWi
 const noPost = packed[3], away = packed[8], fine = packed.filter((t) => t !== noPost && t !== away); noPost.noPost = true; away.wh = 'Brisbane';
 fine[1].customer = 'St Mary’s Primary School Parents and Friends Association';
 const LIST = [...packed, ...todo, ...gone].sort((a, b) => b.day - a.day || b.mins - a.mins);
-let sel = new Set(), last = null, asked = new Set(), full = new Set(), seen = new Set(), fresh = null, current = 'ship';
+let sel = new Set(), last = null, asked = new Set(), full = new Set(), seen = new Set(), fresh = null, current = 'ship'; const typed = new Map();   // a postcode half typed survives a redraw
 // Why an order cannot take an action: the first rule that applies. No rule: it can.
 const JOBS = {
   ship: { verb: 'Ship', none: 'shipped', state: 'Shipped', will: 'Will be shipped', why: (t) => t.state === 'Shipped' ? { k: 'Shipped already', s: 'handed to the courier' } : t.wh === 'Brisbane' ? { k: 'Brisbane warehouse ships it', s: 'you can view it, not ship it', ask: true } : t.state === 'To pack' ? { k: 'Not packed yet', s: `ship by ${dayText(t.ship)}` } : t.noPost ? { k: 'No postcode', s: 'the courier needs one', post: true } : null },
@@ -115,7 +117,7 @@ function draw() {
   by('ct').textContent = fit.length ? (no.length ? `${j.verb} ${yes.length} of ${orders(all)}` : `${j.verb} ${orders(all)}`) : l.length === 1 ? `This order cannot be ${j.none}` : `None of these ${l.length} can be ${j.none}`;
   by('split').className = `split${fit.length && no.length ? '' : ' is-one'}`;
   by('split').innerHTML = (fit.length ? `<section class="part"><h3><span>${j.will}: ${yes.length}</span><span class="ui-num">${ui.money(sum(yes))}</span></h3>${some('yes', fit, (t) => `<li class="${fresh === t.id ? 'is-new' : sel.has(t.id) ? '' : 'is-off'}"><label><input class="ui-check" type="checkbox" data-go="${t.id}"${sel.has(t.id) ? ' checked' : ''} aria-label="${j.verb} order ${t.id}, ${esc(t.customer)}">${name(t, pieces(t))}<span class="ui-num">${ui.money(t.total)}</span></label></li>`)}</section>` : '')
-    + (no.length ? `<section class="part is-out">${fit.length ? `<h3><span>Left out: ${no.length}</span></h3>` : ''}${order.map(([k, g]) => `<p class="why">${k}</p>${some(k, g, (t) => { const w = j.why(t); return `<li>${name(t, w.s || dayText(t.date))}${w.ask ? (asked.has(t.id) ? '<span class="ui-small ui-muted">Asked</span>' : `<button class="ui-btn ui-btn--sm" data-ask="${t.id}">Ask them</button>`) : ''}${w.post ? `<form class="fix" data-post="${t.id}" novalidate><div class="ui-control ui-control--sm"><input class="ui-input" inputmode="numeric" maxlength="4" placeholder="2000" id="p${t.id}" aria-label="Postcode for order ${t.id}"></div><button class="ui-btn ui-btn--sm">Add postcode</button><p class="ui-error" hidden></p></form>` : ''}</li>`; })}`).join('')}</section>` : '');
+    + (no.length ? `<section class="part is-out">${fit.length ? `<h3><span>Left out: ${no.length}</span></h3>` : ''}${order.map(([k, g]) => `<p class="why">${k}</p>${some(k, g, (t) => { const w = j.why(t); return `<li>${name(t, w.s || dayText(t.date))}${w.ask ? (asked.has(t.id) ? '<span class="ui-small ui-muted">Asked</span>' : `<button class="ui-btn ui-btn--sm" data-ask="${t.id}">Ask them</button>`) : ''}${w.post ? `<form class="fix" data-post="${t.id}" novalidate><div class="ui-control ui-control--sm"><input class="ui-input" inputmode="numeric" maxlength="4" placeholder="2000" id="p${t.id}" value="${esc(typed.get(t.id) ?? '')}" aria-label="Postcode for order ${t.id}"></div><button class="ui-btn">Add postcode</button><p class="ui-error" hidden></p></form>` : ''}</li>`; })}`).join('')}</section>` : '');
   by('stay').textContent = yes.length && no.length ? (no.length === 1 ? 'The one left out stays selected.' : `The ${no.length} left out stay selected.`) : '';
   by('go').hidden = !fit.length; by('go').disabled = !yes.length; by('go').textContent = `${j.verb} ${yes.length ? orders(yes.length) : 'orders'}`; by('no').textContent = fit.length ? 'Not now' : 'Close'; ui.enhance(by('split')); fresh = null;
 }
@@ -125,10 +127,10 @@ function run(j) {
   ui.toast(`${orders(l.length)} marked as ${JOBS[j].state.toLowerCase()}`, { kind: 'good', action: 'Undo', ms: 12000, onAction() { was.forEach(([t, s]) => { t.state = s; }); sel = all; rows(); } });
   requestAnimationFrame(() => (sel.size ? by(`b-${j}`) : document.querySelector(matchMedia('(max-width: 672px)').matches ? '.pageall input' : 'thead [data-page]'))?.focus({ focusVisible: false }));
 }
-const press = (j) => { current = j; full = new Set(); seen = new Set(sel); if (can(j).length === sel.size) return run(j); draw(); ui.open('check', by(`b-${j}`)); };
+const press = (j) => { current = j; full = new Set(); seen = new Set(sel); if (can(j).length === sel.size) return run(j); draw(); ui.open('check', by(`b-${j}`)); by('check').scrollTop = 0; };
 document.addEventListener('DOMContentLoaded', () => {
   const say = () => ui.say(sel.size ? `${orders(sel.size)} selected, ${can('ship').length} can be shipped` : 'Nothing selected');
-  const clear = () => { sel.clear(); bar(); say(); document.querySelector(matchMedia('(max-width: 672px)').matches ? '.pageall input' : 'thead [data-page]').focus(); };
+  const clear = () => { const was = sel; sel = new Set(); bar(); say(); if (was.size > 1) ui.toast(`${orders(was.size)} no longer selected`, { action: 'Bring back', onAction() { sel = was; bar(); say(); } }); document.querySelector(matchMedia('(max-width: 672px)').matches ? '.pageall input' : 'thead [data-page]').focus(); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button, input'); if (!b) return;
     if (b.matches('#rows .ui-check')) {
@@ -143,11 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (b.dataset.ask) { asked.add(+b.dataset.ask); draw(); (by('go').hidden ? by('no') : by('go')).focus({ focusVisible: false }); ui.say('The Brisbane warehouse has been asked to ship it'); }
     else if (b.id === 'go') { ui.close('check'); run(current); }
   });
+  document.addEventListener('input', (e) => { const f = e.target.closest('[data-post]'); if (f) typed.set(+f.dataset.post, e.target.value); });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-post]'); if (!f) return; e.preventDefault();
     const i = f.querySelector('input'), err = f.querySelector('.ui-error');
     if (!/^\d{4}$/.test(i.value.trim())) { i.setAttribute('aria-invalid', 'true'); err.hidden = false; err.textContent = 'Type 4 digits'; return i.focus(); }
-    const t = LIST.find((y) => y.id === +f.dataset.post); t.noPost = false; fresh = t.id; draw(); bar(); by('go').focus({ focusVisible: false }); ui.say(`Postcode added. ${can(current).length} of ${sel.size} will be shipped`);
+    const t = LIST.find((y) => y.id === +f.dataset.post); t.noPost = false; fresh = t.id; draw(); bar(); by('go').focus({ focusVisible: false, preventScroll: true }); ui.say(`Postcode added. ${can(current).length} of ${sel.size} will be shipped`);
   });
   by('check').addEventListener('close', () => requestAnimationFrame(() => { if (document.activeElement === document.body) by(`b-${current}`)?.focus({ focusVisible: false }); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && sel.size && !document.querySelector('dialog[open], :popover-open:not(.ui-toasts)')) clear(); });

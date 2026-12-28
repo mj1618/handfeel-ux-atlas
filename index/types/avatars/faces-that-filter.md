@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - The choice is in the address, so a link shows the same view, and it is there on the next visit
 - The number is all the work of that person here. It does not change with the filter
 - Somebody who left keeps a face as long as work is waiting under that name. In the list and in More the name reads "Tobias Renn, left" with the last word in the colour for wrong, or "Maya Okonkwo, away" in grey
-- A long first name is cut with dots; the number after it is not
+- A long first name is cut with dots under the face; the number after it is not. In the list the full name wraps and is never cut
 
 ## States
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The faces are one strip from edge to edge that slides sideways, cut in the middle of a face so it shows there is more. There is no More button. Task and date share a line, the person goes under them.
+The faces are one strip from edge to edge that slides sideways, cut in the middle of a face so it shows there is more. There is no More button. Task and date share a line, the person goes under them. A face that is cut by the edge slides into view when it is pressed.
 
 ## Accessibility
 
@@ -85,9 +85,9 @@ The faces are one strip from edge to edge that slides sideways, cut in the middl
 
 ## Tested by agents, not by people
 
-- Feel: Very quick for what somebody has on the plate. It is a filter with faces, not a way to learn about a person.
-- Reached 4 of 10 goals, 0.5 presses on average, ease 3.5 of 7
-- Easy: One press per person, a second face adds to the first; The sentence with the count confirms what is shown; Nobody is a face too, so work without an owner is one press away
-- Hard: No role and no way to reach a person; On a phone the last people are three swipes away
+- Feel: Direct: press a face and only their work is left. The numbers already say who has much.
+- Reached 4 of 10 goals, 0.5 presses on average, ease 3.6 of 7
+- Easy: 1 press per person, and 1 for work with nobody; A sentence says what is filtered, with Show all beside it
+- Hard: No roles and no contact; On a phone the last faces need several swipes
 - Still open: A long first name is cut with dots under the face
 - Verdict: ship

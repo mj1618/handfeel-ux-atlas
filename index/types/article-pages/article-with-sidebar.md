@@ -4,7 +4,7 @@
 A side column shows the series, related articles, a sign-up and the author.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject
 - Avoid when: The one thing you want is that the piece gets read to the end
@@ -89,3 +89,12 @@ Under 860 px one line above the title says "Part 3 of 5: Running a sale" and jum
 - [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
+
+## Tested by agents, not by people
+
+- Feel: Good at offering the next piece, and just as good at taking you away from this one.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 4.8 of 7
+- Easy: Finding something similar: on the first screen; Seeing that this is part 3 of 5
+- Hard: The titles beside the text can look like the answer; On a phone the advantage is gone, everything is at the end
+- Still open: In a window of 800 px the top of the side column scrolls out of view, so the name of the series is not visible while reading
+- Verdict: ship-with-caveats

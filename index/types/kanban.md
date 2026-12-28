@@ -3,53 +3,53 @@
 
 Let a team see work by status, spot what is stuck, and move it on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: kanban board, boards, task board, card board, scrum board, sprint board, swimlanes, agile board, drag and drop columns, status board, wip limits, backlog.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If tasks pass through three to six clear steps: **Kanban board** (`columns-and-cards`). Everybody knows it, and moving a card is the update.
-- If people use it on a phone: **Mobile board, one column at a time** (`one-column-at-a-time`). One readable column, and one tap sends a task on.
+- If people use it on a phone: **Mobile board, one column at a time** (`one-column-at-a-time`). Finishing a task took 2 presses, against 3 to 5.
 - If there are many more ideas than the team can start: **Board with backlog panel** (`backlog-beside-board`). The list holds the ideas, so To do stays short.
-- If the question is who does what: **Swimlane board** (`rows-by-person`). Load, gaps and unassigned work show row by row.
-- If too much is started and too little finished: **Board with WIP limits** (`with-a-limit`). The full column shows itself and names the oldest task.
+- If the question is who does what: **Swimlane board** (`rows-by-person`). Load and gaps show by row, and handing over is a drag.
+- If too much is started and too little finished: **Board with WIP limits** (`with-a-limit`). Only this one shows how long a task has sat still.
 
 ## Compare
 
-| Option | Answers best | Move a task | Tasks in view at 1280 px | On a phone | Work to build |
+| Option | Answers best | Finish a task on a phone | Hand over someone's two tasks | Tasks in view at 1280 px | Work to build |
 |---|---|---|---|---|---|
-| Kanban board | What is in each step? | Drag, keys or menu | About 20 | Works, one column plus an edge | Medium: dragging, order, live changes |
-| Mobile board, one column at a time | What do I do next? | One tap to the next step | 4 to 5 | Made for it | Low to medium |
-| Board with backlog panel | What do we start next? | Arrow, tick several, or drag | About 27, 9 of them rows | Two views with a switch | High: a list and a board |
-| Swimlane board | Who has how much? | Drag changes person and status | 10 to 12 | List of people, moved by menu | High: a grid that folds |
-| Board with WIP limits | Where does work pile up? | Drag, with a warning when full | About 18 | Works, one column plus an edge | Medium: rules and settings |
+| Kanban board | What is in each step? | 4 presses, by menu | 8 presses, with the person filter | About 20 | Medium: dragging, order, live changes |
+| Mobile board, one column at a time | What do I do next? | 2 presses | 8 presses, tab by tab | 4 to 5 | Low to medium |
+| Board with backlog panel | What do we start next? | 5 presses, two views | 6 presses, no person filter | About 27, 8 of them rows | High: a list and a board |
+| Swimlane board | Who has how much? | 3 presses, inside a person | 2 drags | 10 to 12 | High: a grid that folds |
+| Board with WIP limits | What is stuck, and where? | 3 presses, by menu | 6 presses, no person filter | About 19 | Medium: rules and settings |
 
 ## Options
 
 ### 1. Kanban board (`columns-and-cards`)
 
-One column per status, one card per task. Drag a card to move it on. Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck. Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards.
+One column per status, one card per task. Drag a card to move it on. Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck. Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards. In the test: You see the whole project at once, and a drag is the update. The person filter turns a hunt into a short list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/columns-and-cards.html)
 
 ### 2. Mobile board, one column at a time (`one-column-at-a-time`)
 
-Tabs pick one column. Each card has a button that sends it to the next. Best for: Phones and narrow side panels, for people who update a few tasks between other work. Avoid when: The screen is wide enough for the whole board, or people need to compare columns.
+Tabs pick one column. Each card has a button that sends it to the next. Best for: Phones and narrow side panels, for people who update a few tasks between other work. Avoid when: The screen is wide enough for the whole board, or people need to compare columns. In the test: Quick and calm for sending tasks on. For questions about the whole project you open tab after tab and remember.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/one-column-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/one-column-at-a-time.html)
 
 ### 3. Board with backlog panel (`backlog-beside-board`)
 
-A ranked list of later work sits beside the board. Send tasks over when ready. Best for: Teams with far more ideas than room, who choose what comes next every week. Avoid when: Everything that is written down gets started soon: then To do is enough.
+A ranked list of later work sits beside the board. Send tasks over when ready. Best for: Teams with far more ideas than room, who choose what comes next every week. Avoid when: Everything that is written down gets started soon: then To do is enough. In the test: Planning and doing side by side works well on a laptop. On a phone it is two screens, and everyday updates start in the wrong one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/backlog-beside-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/backlog-beside-board.html)
 
 ### 4. Swimlane board (`rows-by-person`)
 
-Statuses across, people down. Drop a card in another row to give it to them. Best for: Sharing work out and daily meetings: who has too much, who has nothing, what nobody has taken. Avoid when: There are more than about a dozen people, or most tasks belong to several.
+Statuses across, people down. Drop a card in another row to give it to them. Best for: Sharing work out and daily meetings: who has too much, who has nothing, what nobody has taken. Avoid when: There are more than about a dozen people, or most tasks belong to several. In the test: Sharing work out is where it shines: drag from one name to another. For anything else you scroll past a lot of empty cells.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/rows-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/rows-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/rows-by-person.html)
 
 ### 5. Board with WIP limits (`with-a-limit`)
 
-Each column shows its limit, turns red when over it, and says what to finish first. Best for: Teams that start too much and finish too little, and want to see where work piles up. Avoid when: Tasks differ wildly in size, or nobody has agreed on the limits: then the red is ignored.
+Each column shows its limit, turns red when over it, and says what to finish first. Best for: Teams that start too much and finish too little, and want to see where work piles up. Avoid when: Tasks differ wildly in size, or nobody has agreed on the limits: then the red is ignored. In the test: It answers before you ask: the red column names the task that has waited longest. The rest is the familiar board.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/with-a-limit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/with-a-limit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/with-a-limit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/with-a-limit.html)
 
 ## Pitfalls
@@ -57,12 +57,38 @@ Each column shows its limit, turns red when over it, and says what to finish fir
 - Dragging as the only way. Every move needs a menu and keys too: many people cannot drag, and nobody likes it on a phone.
 - Dragging that starts at a touch, so people move cards when they meant to scroll.
 - Cards crammed with badges, labels and icons. The title and one line are enough to recognise a task.
-- No Undo after a drop in the wrong column.
+- No Undo after a drop in the wrong column, or an Undo that also throws away what was added since.
+- A button that sends a card on, with the next card sliding under the pointer: a double-click then sends two.
 - Cards that jump because somebody else moved one while you are aiming or holding a card.
 - A filter that hides cards while the column count still shows the full number, or the reverse. Write "2 of 5".
 - A Done column that grows for ever and slows the page down.
 - Eight or more columns that nobody can see together. Merge steps, or use a table.
 - A failed save that leaves the card where it was dropped.
+
+## Test results
+
+agent-driven browser session, same goals on every option, on the final version. Presses count clicks, taps, drags, sideways swipes and command keys. Typed letters and scrolling up or down are not counted., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Seeing the whole project and keeping it up to date on a laptop: **Kanban board**. Finishing a task was one drag, and it is the only one with a filter for finding one person's cards.
+- Best for Updating tasks on a phone: **Mobile board, one column at a time**. Finishing a task took 2 presses. The others took 3 to 5.
+- Best for Sharing out work, or covering for somebody who is away: **Swimlane board**. Handing over two tasks was 2 drags at 1280 px. The others took 6 to 8 presses.
+- Best for Finding what is stuck: **Board with WIP limits**. The only one that says how long a task has waited. The answer was on the first screen at both widths.
+- Best for Choosing what to start next from a long list of ideas: **Board with backlog panel**. A new task was at the top of To do after 3 presses at 1280 px. The others took 5. On a phone it was the slowest.
+
+Goals:
+1. The message buyers get was approved this morning. Clear it away to where completed work goes.
+2. Which job has been stuck the longest, and whose is it?
+3. Somebody has to ring the printer about the brochures. Write it down so that it is the very next thing to be picked up.
+4. Hard: Tomas is ill. Hand everything still on his plate to Malik.
+5. You just sent the wrong one on. Put it back exactly where it was, between the same two neighbours.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Kanban board | 5/5 | 3.4 | 5/5 | 5.6 | 5/5 | 5.4 | 5/5 | 4.6 | 0 |
+| Mobile board, one column at a time | 5/5 | 3.8 | 5/5 | 5 | 5/5 | 3.8 | 5/5 | 5.2 | 0 |
+| Board with backlog panel | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 6 | 4/5 | 3.6 | 1 |
+| Swimlane board | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 4.2 | 5/5 | 4.8 | 0 |
+| Board with WIP limits | 5/5 | 3 | 5/5 | 6 | 5/5 | 3.8 | 5/5 | 5.6 | 0 |
 
 ## On other devices
 

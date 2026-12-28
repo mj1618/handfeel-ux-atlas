@@ -4,12 +4,12 @@
 Statuses across, people down. Drop a card in another row to give it to them.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sharing work out and daily meetings: who has too much, who has nothing, what nobody has taken.
 - Avoid when: There are more than about a dozen people, or most tasks belong to several.
-- Gains: Load and gaps per person at a glance; One drag changes status and person together; Unassigned work has its own row on top
-- Costs: Much of the screen is empty cells; Three or four rows fit on a laptop; Can feel like a league table of people
+- Gains: Load, gaps and late work per person at a glance; Handing a task over is one drag, and can change its status too; Unassigned work has its own row on top
+- Costs: Half the people are below the fold on a laptop; No single next task: each row has its own order; Can feel like a league table of people
 - Seen in: Jira, GitHub Projects, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/rows-by-person.html (add `?state=folded`, `?state=by-priority`, `?state=all-assigned`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/rows-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/rows-by-person-phone.jpg)
@@ -57,10 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab from the card, then Enter: the card's menu. Shift + F10 or the menu key opens it too
 - While carrying a card, up or down past the end of a cell goes on to the next person
 - Enter on a name: fold or unfold the row
+- Ctrl or Cmd + Z: undo the last move, new person or deletion
 
 ## On a phone
 
-The table turns into one list of people. Unassigned is open and everybody else is folded to a line with their numbers. An open person shows the four statuses under each other, with a plus on each. Moving is by the card's menu: Move to, and Assign to.
+The table turns into one list of people. Unassigned is open and everybody else is folded to a line with their numbers. Opening a person scrolls that name to the top when the tasks would not fit. An open person shows the four statuses under each other, with a plus on each. Moving is by the card's menu: Move to, and Assign to.
 
 ## Accessibility
 
@@ -87,3 +88,12 @@ The table turns into one list of people. Unassigned is open and everybody else i
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
 - [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+
+## Tested by agents, not by people
+
+- Feel: Sharing work out is where it shines: drag from one name to another. For anything else you scroll past a lot of empty cells.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 5.3 of 7
+- Easy: Handing over two tasks is two drags; Each name says how many are open and how many are late; Folded rows on a phone read as a list of people
+- Hard: At 1280 by 800 four rows fit, and both late tasks were below them; A new task can be first among the unassigned, but no order runs across the rows; It shows late, not how long a task has sat still
+- Still open: With eight rows the board always scrolls on a laptop.
+- Verdict: ship

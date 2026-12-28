@@ -3,7 +3,7 @@
   "name": "Bulk actions",
   "section": "tables",
   "job": "Change many records at once, without changing the wrong ones.",
-  "summary": "Bulk action bar, bulk edit form, actions with exceptions, batch runs and grouped approval.",
+  "summary": "Bulk action bar, bulk edit form, exceptions, pasted lists, batch runs and grouped approval.",
   "usefulness": 79,
   "aka": [
     "batch actions",
@@ -16,7 +16,9 @@
     "select all",
     "bulk edit",
     "batch processing",
-    "bulk approve"
+    "bulk approve",
+    "paste to select",
+    "select by list of IDs"
   ],
   "tags": [
     "selection",
@@ -42,6 +44,11 @@
       "because": "The bar says \"Ship 6 of 10\" before the press, and the dialog names the four and why."
     },
     {
+      "if": "Somebody sends the numbers of the records to change, in an email or a spreadsheet",
+      "use": "paste-a-list",
+      "because": "Forty pasted numbers become ticked rows in one press, and those that do not exist are named. By search it is one round per number."
+    },
+    {
       "if": "The same job comes back every day or week: invoice, pay, send, confirm",
       "use": "pick-the-action-first",
       "because": "The product already knows which records are ready. Nobody should hunt for them with checkboxes."
@@ -50,11 +57,6 @@
       "if": "Somebody answers a queue of requests, and most of them are routine",
       "use": "alike-ones-together",
       "because": "One decision clears the routine ones and leaves time for the odd ones."
-    },
-    {
-      "if": "Each row needs a different new value",
-      "use": "editable-grids",
-      "because": "One shared value does not fit. Open the ticked rows in an editable grid."
     }
   ],
   "compare": {
@@ -90,6 +92,14 @@
         "Named before, some fixed there",
         "Good: exceptions first",
         "Medium: rules per action"
+      ],
+      "paste-a-list": [
+        "Pasting numbers",
+        "Lists sent by somebody else",
+        "Found, not found, near matches",
+        "Missing named, statuses told afterwards",
+        "Works: pasting is fiddly",
+        "Medium: reading messy text"
       ],
       "pick-the-action-first": [
         "Choosing the job",
@@ -127,7 +137,8 @@
     "Different values are shown as blank, or as the value of the first record",
     "\"Are you sure?\" for something that could be undone, and no question for 40 emails that cannot",
     "One failure stops the whole run, or the result says \"Done\" when two did not go through",
-    "The button says \"Apply\" instead of what happens to how many"
+    "The button says \"Apply\" instead of what happens to how many",
+    "A pasted list says \"37 selected\" and keeps quiet about the three numbers it did not find"
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -144,7 +155,8 @@
     "confirmations",
     "checkboxes-switches",
     "long-jobs",
-    "pagination"
+    "pagination",
+    "editable-grids"
   ],
   "sources": [
     {
@@ -208,6 +220,54 @@
       "url": "https://www.nngroup.com/articles/data-tables/",
       "publisher": "Nielsen Norman Group",
       "howUsed": "Acting on several records is one of the main table tasks: checkboxes per row and an action bar.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Filter Order Processing by a Pasted List of Order Numbers",
+      "url": "https://www.getonecart.com/help/filter-order-processing-by-order-numbers/",
+      "publisher": "OneCart",
+      "howUsed": "Separators, repeats dropped, limit of 500, orders kept in the pasted order on one page, and a banner that lists the numbers not in the view.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How can I select multiple students by email to perform bulk actions?",
+      "url": "https://help.off2class.com/enterprise-manager-select-multiple-students-by-email",
+      "publisher": "Off2Class",
+      "howUsed": "Paste emails, see how many were found and which were not, then select them for bulk actions. An exact match that trips over capitals and full stops: we ignore both.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Bulk Processing with Participant IDs",
+      "url": "https://research-help-center.moblab.com/researcher/participants/advanced-bulk-actions/bulk-processing-participant-ids.html",
+      "publisher": "MobLab",
+      "howUsed": "Pasted IDs with mixed separators select the rows in the table, then the normal buttons for selected rows are used.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Creating a list using Select ID/Bulk Select ID",
+      "url": "https://support.apptegy.com/en/articles/11723736-creating-a-list-using-select-id-bulk-select-id",
+      "publisher": "Apptegy",
+      "howUsed": "Paste IDs or choose a column of a file. IDs that were not found can be viewed or downloaded. One ID can select several rows.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How do I use Quick Select?",
+      "url": "https://support.greenhouse.io/hc/en-us/articles/360042096711-How-do-I-use-Quick-Select-",
+      "publisher": "Greenhouse",
+      "howUsed": "Users pasted from a spreadsheet or document are chosen for a bulk action. Those that do not match are skipped.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Paste lists from Excel into filter fields with the \"is one of\" operator",
+      "url": "https://learn.microsoft.com/en-us/business-applications-release-notes/October18/dynamics365-finance-operations/paste-filter-lists-from-excel",
+      "publisher": "Microsoft",
+      "howUsed": "Voucher numbers copied from a spreadsheet, across rows and columns, go straight into a filter of the list.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -333,7 +393,9 @@
         "some-cannot",
         "change-many-at-once",
         "data-tables/tick-and-act",
-        "toolbars/changes-with-selection"
+        "toolbars/changes-with-selection",
+        "paste-a-list",
+        "editable-grids/same-for-similar-rows"
       ],
       "states": [
         "few",
@@ -461,7 +523,8 @@
       "alternatives": [
         "bar-over-the-list",
         "editable-grids/change-now-apply-later",
-        "confirmations/say-what-it-does"
+        "confirmations/say-what-it-does",
+        "editable-grids/same-for-similar-rows"
       ],
       "states": [
         "mixed",
@@ -601,6 +664,154 @@
         "support",
         "hr",
         "logistics"
+      ]
+    },
+    {
+      "id": "paste-a-list",
+      "name": "Paste a list to select rows",
+      "usefulness": 54,
+      "idea": "Paste order numbers from an email: matching rows are ticked, missing ones are named.",
+      "bestFor": "Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers.",
+      "avoidWhen": "The list holds only names, which match several records. Or people can describe the rows with a filter.",
+      "tradeoffs": {
+        "gains": [
+          "Forty rows are selected without looking for one of them",
+          "Every number that was not found is named, so nobody has to count again",
+          "Rows stand in the order of the pasted list, so the two can be compared line by line",
+          "The normal bulk actions follow, nothing new to learn"
+        ],
+        "costs": [
+          "Works only with unique numbers, codes or emails",
+          "No use when the list is in somebody's head",
+          "Reading messy text needs rules and tests: separators, table columns, repeats, phone numbers in an email",
+          "Easy to overlook: people must know that the button is there"
+        ]
+      },
+      "seenIn": [
+        "OneCart (filter orders by a pasted list, in the pasted order)",
+        "Off2Class (select students by pasted emails)",
+        "Greenhouse (Quick Select for users)",
+        "MobLab (bulk process by ID)",
+        "Apptegy (bulk select IDs)",
+        "Dynamics 365 Finance and Operations (paste a list into a filter)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the toolbar, directly after the search box: the button \"Paste a list\"",
+          "It opens a dialog, 720 px wide, \"Select orders from a list\". Left: a text box in a fixed-width face, with a line on what may stand between the numbers and the limit",
+          "Right, from the top: \"37 of 40 found\" in large type, then what was left out (\"1 repeat left out.\")",
+          "Only for a pasted table: \"Read from the column\", with a select",
+          "\"2 not found\" with \"Copy the 2\". One row each: the number in a text field, the likely reason, and \"Use 4371\" when one near match exists",
+          "\"1 on more than one order\": the orders with a checkbox each, none ticked",
+          "Closed fold \"See the 37 orders, $7,256.60\": line number, order number, customer, amount",
+          "Foot: \"Replaces the 3 selected now.\" when something is, Cancel, and \"Select 37 orders\"",
+          "After selecting: in place of the toolbar \"37 orders from your list\", \"Same sequence as your list. 3 not selected: 4731, PO-62151, 4152\", then Copy missing, Edit list, Back to all orders. Below it the usual bulk bar and the table, with the line number of the list before each order"
+        ],
+        "flow": [
+          "Copy the numbers in the email or spreadsheet. Press \"Paste a list\" and paste",
+          "The result stands beside the box at once. Nothing is selected yet",
+          "Where a number has a near match, press \"Use 4371\", or type the right number and press Enter. The pasted text is corrected too, and the count goes up",
+          "Where one number fits several orders, tick the ones that are meant",
+          "Press \"Select 37 orders\". The table shows only the list, all ticked",
+          "Untick what should stay as it is, then use the bulk bar as always: \"Mark as packed\"",
+          "\"Copy missing\" puts the missing numbers on the clipboard, for the answer to the sender",
+          "\"Back to all orders\" shows the whole table again. The ticks stay, and the bulk bar offers \"Show your list again\" while only orders of the list are ticked"
+        ],
+        "behaviour": [
+          "Splits at line breaks, commas, semicolons, spaces and tabs, also mixed. Spaces, #, brackets and full stops around a number do not count, nor do capitals",
+          "Words without a digit are skipped and counted: \"6 words without a number skipped.\" So a whole email can be pasted, but a phone number, date or price in it is listed as not found",
+          "Repeats count once, also when the same order stands there by order number and by PO number",
+          "A table, seen by its tabs or by an equal number of commas in each line: take the column with the most hits, name it, and let people choose another. If two columns fit about equally well, every cell counts",
+          "Matching is exact, in all open orders, whatever search or filter is set at the time",
+          "Reasons, most helpful first: shipped already, cancelled, near match, no order has this number. Numbers the person may not see count as not found, without saying more",
+          "A near match is offered only for slips that point to one order: two digits swapped, one digit too many, letter O for zero. A different digit is not offered, because nine other orders would fit. It is never used without a press",
+          "Numbers that are not found hold nothing up. They are left out and named, also after selecting",
+          "The missing ones keep their line in the table, in grey, so line 14 on paper is line 14 on the screen",
+          "The selection replaces what was ticked before, and the foot says so",
+          "Pasting two or more numbers into the search box opens the same dialog, already filled. A single number searches as usual",
+          "The list is shown on one page, not in pages of 50, up to the limit of 500",
+          "Above 500 nothing is selected: \"612 numbers, 112 too many\", with \"Keep the first 500, copy the rest\". A message then says \"112 numbers are copied. Paste them in a second round.\"",
+          "Closing the dialog keeps the text until the page is left",
+          "Actions run as in the bulk action bar: up to 50 at once with Undo for 12 seconds, above that one question first. The message says how many were in that state already. In the whole table, ticking the page offers \"Select all 230\"",
+          "Export keeps the order of the list",
+          "The bulk bar takes no press for half a second after \"Select 37 orders\": on a phone it appears under the same finger"
+        ],
+        "states": [
+          "Nothing pasted: what to paste, and that nothing is selected before the press",
+          "Text without numbers: \"No numbers in this text\"",
+          "Pasted: found, not found, on more than one order",
+          "Table pasted: the column that was read",
+          "All found: \"All 40 found\" and only the button",
+          "None found: \"0 of 12 found\", the button is off",
+          "More than 8 not found: the first 8 to correct, \"And 31 more. Copy gives you all of them.\"",
+          "Too many: how many over, and one button to split",
+          "Selected: only the list, in its order"
+        ],
+        "keyboard": [
+          "The cursor is in the box when the dialog opens: Mod+V pastes",
+          "Mod+Enter: select what was found",
+          "In a number to correct, its text is selected, so typing replaces it. Enter or Tab checks it and goes to the next one to fix",
+          "Escape: close and keep the text. In the list: clear the selection, with Bring back"
+        ],
+        "phone": "\"Paste a list\" has a line of its own under the search. The dialog fills the screen: a box of four lines, the result under it, and \"Select 37 orders\" fixed at the bottom. In the list the line numbers go, missing numbers stay as grey rows, and the bulk bar sits at the bottom edge.",
+        "a11y": [
+          "The result is announced half a second after pasting: \"37 of 40 found, 2 not found\"",
+          "Each number to correct is a field with its name: \"Correct 4731\"",
+          "After a correction the focus goes to the next one, after the last to the Select button",
+          "After selecting, the focus is on the heading that says how many orders came from the list"
+        ],
+        "copy": [
+          "Name what may be pasted: \"Order or PO numbers\", not \"Identifiers\"",
+          "Count against the whole list: \"37 of 40 found\", never only \"37 found\"",
+          "\"Not found\" with a reason, not \"invalid\"",
+          "The button says the number: \"Select 37 orders\"",
+          "A guess is a question: \"Did they mean 4371, Green Street Bakery, $230.05?\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "multi-selects/paste-a-messy-list",
+          "how": "Copy the whole message, then paste it. Words are skipped, because marking only the numbers with a finger is hard"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "line-items/paste-or-scan-many",
+          "how": "In the warehouse the list is on paper or on parcels: scan each code and its row is ticked"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Forward the message to the product. The answer has a link that opens the same list, ticked, with the missing numbers named"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Only for a handful: \"Select 4413, 4409 and 4402.\" It repeats the customers and says which number it does not know"
+        }
+      ],
+      "alternatives": [
+        "bar-over-the-list",
+        "line-items/paste-or-scan-many",
+        "comboboxes/paste-or-scan-to-find",
+        "multi-selects/paste-a-messy-list"
+      ],
+      "states": [
+        "pasted",
+        "empty-box",
+        "table-pasted",
+        "selected"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "logistics",
+        "crm",
+        "support",
+        "hr"
       ]
     },
     {
@@ -832,7 +1043,8 @@
         "pick-the-action-first",
         "approvals/yes-no-or-ask",
         "bank-reconciliation/only-the-doubtful",
-        "triage-queues/one-at-a-time"
+        "triage-queues/one-at-a-time",
+        "editable-grids/same-for-similar-rows"
       ],
       "states": [
         "groups",

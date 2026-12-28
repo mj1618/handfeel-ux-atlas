@@ -4,12 +4,12 @@
 One column per status, one card per task. Drag a card to move it on.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck.
 - Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards.
 - Gains: Shows the state of everything at once; Moving a card is the update: no form; Known to almost everybody
-- Costs: Shows few facts per task; Long columns hide most of their cards; Four columns need about 1,100 px
+- Costs: Shows due dates, not how long a card has sat still; Long columns hide most of their cards; Four columns need about 1,100 px
 - Seen in: GitHub Projects, Linear, Trello, Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/columns-and-cards.html (add `?state=many`, `?state=filtered`, `?state=empty-column`, `?state=add-card`, `?state=empty-board`, `?state=view-only`, `?state=moved-by-someone`, `?state=move-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards-phone.jpg)
@@ -39,8 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - While you drag, a space of the card's height opens where it will land and the column is tinted. The other cards slide there in 0.18 seconds, or jump with reduced motion
 - Within 44 px of an edge the column or the board scrolls by itself, faster the closer you are
 - Escape while dragging puts the card back
-- Moving to another column shows a short note for 6 seconds: where it went, and Undo. Reordering inside a column shows none. Only the last move can be undone from the note
+- Moving to another column shows a short note for 6 seconds: where it went, and Undo. Reordering inside a column shows none. Ctrl or Cmd + Z undoes the last move too, also after the note has gone. The next change of any kind ends both, so Undo never takes back something newer
 - Moving from the menu puts the card at the top of the new column, where it is seen. Dragging puts it exactly where you drop it
+- Resting on Assign to opens the list of people at the side, and pressing it keeps the list open
+- Add task puts new cards at the bottom of the column. The field takes any length, and nothing typed is cut off
 - The order inside a column is by hand and shared by everybody. Sort by due date reorders once, with Undo, and is not kept on
 - With a filter on, counts read "2 of 5". A dropped card lands next to the visible card above it
 - The first 50 cards of a column are shown, then a button: "Show 50 more of 214". The count is always the full number
@@ -66,10 +68,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Space: pick the card up. Arrow keys then move it, Space or Enter puts it down, Escape takes it back to where it was
 - Tab from the card, then Enter: the card's menu. Shift + F10 or the menu key opens it too
 - /: search
+- Ctrl or Cmd + Z: undo the last move, new person or deletion
 
 ## On a phone
 
-Columns are 84% of the width and snap, so the edge of the next one shows. Hold a card to drag it; at the edge the board moves on. The three dots are always visible and open a sheet with 48 px rows, which is the quicker way. Search and the person filter take a second line in the head.
+Columns are 84% of the width and snap, so the edge of the next one shows. A swipe moves one column, however fast. Hold a card to drag it; at the edge the board moves on. The three dots are always visible and open a sheet with 48 px rows, which is the quicker way. Search and the person filter take a second line in the head.
 
 ## Accessibility
 
@@ -105,3 +108,12 @@ Columns are 84% of the width and snap, so the edge of the next one shows. Hold a
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+
+## Tested by agents, not by people
+
+- Feel: You see the whole project at once, and a drag is the update. The person filter turns a hunt into a short list.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.1 of 7
+- Easy: Finishing a task is one drag; Undo puts a card back between the same neighbours; Filtering by person leaves only that person's cards, with counts such as 1 of 5
+- Hard: Nothing says how long a card has not moved: the red late date is only a clue; New cards land at the bottom, so making one the next takes two more presses; On a phone, comparing columns means swiping back and forth
+- Still open: A card shows initials only. The full name needs a press on the card.
+- Verdict: ship

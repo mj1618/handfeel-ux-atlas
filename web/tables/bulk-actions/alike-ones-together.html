@@ -22,7 +22,7 @@
   .g__limit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: var(--sp-3); } .g__limit .ui-control { width: 96px; }
   .g.is-done .g__head { grid-template-columns: 36px minmax(0, 1fr) auto; } .g.is-done .g__head > .ui-icon { color: var(--good); justify-self: center; }
   .o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px var(--sp-6); padding: 14px var(--sp-4) 14px 18px; align-items: start; }
-  .o__why { display: flex; gap: 24px; margin: 0; align-items: flex-start; } .o__why > .ui-icon { color: var(--warn); flex: none; margin-top: 1px; } .o__why span { color: var(--text-muted); } .o__why b { font-weight: var(--fw-strong); }
+  .o__why { display: flex; gap: 24px; margin: 0; align-items: flex-start; } .o__why > .ui-icon { color: var(--text-muted); flex: none; margin-top: 1px; } .o__why.is-odd > .ui-icon { color: var(--warn); } .o__why span { color: var(--text-muted); } .o__why b { font-weight: var(--fw-strong); }
   .o__text { display: grid; gap: 8px; min-width: 0; } .o__end { display: grid; gap: 10px; justify-items: end; } .o__end > .ui-num { font-weight: var(--fw-strong); }
   .o__who { padding-left: 44px; } .o.is-done { align-items: center; padding-left: 62px; } .o.is-done p { margin: 0; }
   .ui-heading > small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
@@ -107,7 +107,7 @@ function draw(focus) {
   }).join('');
   const o = odds(); by('odds').innerHTML = o.length ? o.map((c) => {
     if (c.state) return `<div class="o is-done" data-o="${c.id}"><p><b>${{ yes: 'Refunded', declined: `Declined: ${c.because}`, asked: 'Asked the customer' }[c.state]}</b> <span class="ui-muted">${KIND[c.kind]} ${ui.money(c.amount)}, ${esc(c.order.customer)}</span></p><button class="ui-btn ui-btn--sm" data-back="${c.id}">Undo</button></div>`;
-    const [a, b] = why(c); return `<div class="o" data-o="${c.id}"><div class="o__text"><p class="o__why">${ui.icon('alert')}<span><b style="color: var(--text)">${a}</b>${b ? `<br>${esc(b)}` : ''}</span></p><span class="ui-small ui-muted o__who">${KIND[c.kind]}, ${esc(c.order.customer)}, order <span class="ui-num">#${c.order.id}</span></span></div>
+    const [a, b] = why(c); return `<div class="o" data-o="${c.id}"><div class="o__text"><p class="o__why${c.odd ? ' is-odd' : ''}">${ui.icon(c.odd ? 'alert' : 'info')}<span><b style="color: var(--text)">${a}</b>${b ? `<br>${esc(b)}` : ''}</span></p><span class="ui-small ui-muted o__who">${KIND[c.kind]}, ${esc(c.order.customer)}, order <span class="ui-num">#${c.order.id}</span></span></div>
       <div class="o__end"><span class="ui-num">${ui.money(c.amount)}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-one="${c.id}" aria-label="Approve ${c.id}">Approve</button><button class="ui-btn ui-btn--sm" data-ui-menu="no" data-ui-align="end" data-dec="${c.id}" aria-label="Decline ${c.id}">Decline</button><button class="ui-btn ui-btn--sm" data-ask="${c.id}" aria-label="Ask the customer about ${c.id}">Ask</button></span></div></div>`;
   }).join('') : '<p class="ui-muted" style="margin: 0; padding: 16px">Nothing odd. Every request fits a group.</p>';
   ui.enhance(by('groups')); ui.enhance(by('odds')); if (focus) document.querySelector(focus)?.focus({ focusVisible: false });

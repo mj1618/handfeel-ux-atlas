@@ -4,7 +4,7 @@
 Footnotes stand in the margin, next to the line they belong to.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Essays, research, law, history and annotated guides with five notes or more
 - Avoid when: Most readers are on phones, or the piece has two footnotes
@@ -88,3 +88,11 @@ There is no margin. Numbers have a press area of about 42 px. A press opens the 
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.
+
+## Tested by agents, not by people
+
+- Feel: Checking a source costs a glance. For everything else it is a plain column.
+- Reached 10 of 10 goals, 0.7 presses on average, ease 5 of 7
+- Easy: Checking a note without leaving the line, at both sizes; Turning the notes off
+- Hard: Nothing helps to find a part; Turning the notes off moves the text further down, because captions go back into the column
+- Verdict: ship

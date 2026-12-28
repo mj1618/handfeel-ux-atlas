@@ -4,7 +4,7 @@
 Short entries with times, newest first, below a strip with the latest facts.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour
 - Avoid when: It is over. Then a normal article explains it better, and the live page only links to it
@@ -90,3 +90,11 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+
+## Tested by agents, not by people
+
+- Feel: The fastest answer to "what is going on", and a bad place to understand a detail.
+- Reached 10 of 10 goals, 0.7 presses on average, ease 5.5 of 7
+- Easy: The gist: no press, no scrolling; Sending one update to somebody; New updates wait and nothing jumps
+- Hard: Finding where a figure was explained; Reading it from start to end means turning the order round first
+- Verdict: ship

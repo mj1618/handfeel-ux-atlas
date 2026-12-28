@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 90,
   "job": "Show people what is wrong in a form and how to fix it.",
-  "summary": "Inline errors, error summaries, warnings, and rules that span several fields or rows.",
+  "summary": "Inline errors, summaries, warnings, duplicate checks, drafts with gaps, and rules across fields.",
   "aka": [
     "form errors",
     "inline validation",
@@ -18,7 +18,14 @@
     "held for review",
     "password checklist",
     "date range error",
-    "bulk send errors"
+    "bulk send errors",
+    "duplicate detection",
+    "possible duplicates",
+    "similar records",
+    "save as draft",
+    "incomplete record",
+    "required to publish",
+    "stage required fields"
   ],
   "tags": [
     "form",
@@ -38,6 +45,11 @@
       "because": "One list names every problem and links to it. Keep the inline messages too."
     },
     {
+      "if": "Staff create customers, contacts or tickets that may already be on file",
+      "use": "duplicate-check",
+      "because": "They see the match before the rest is typed, not after Save."
+    },
+    {
       "if": "One value must meet three or more rules, such as a password",
       "use": "rules-that-tick-off",
       "because": "The rules are readable before the first try."
@@ -48,14 +60,19 @@
       "because": "A hard error would block the rare true case."
     },
     {
-      "if": "Two fields clash, such as start and end date",
-      "use": "rules-between-fields",
-      "because": "Neither field is wrong alone, so the message belongs to both."
+      "if": "Answers come in over days, but one step needs them all",
+      "use": "save-now-send-later",
+      "because": "A gap holds back Send, never the work done so far."
     },
     {
-      "if": "Many invoices or payments go out at once",
+      "if": "Two answers must agree, such as start and end date",
+      "use": "rules-between-fields",
+      "because": "Neither is wrong alone, so one message belongs to both."
+    },
+    {
+      "if": "Many rows are sent at once and a few look wrong",
       "use": "hold-only-the-doubtful",
-      "because": "Three doubtful ones should not stop 197 good ones."
+      "because": "The good rows go through and nobody waits for the odd ones."
     }
   ],
   "compare": {
@@ -108,6 +125,20 @@
         "Yes, for all others",
         "For batches, not forms",
         "High: status per row"
+      ],
+      "duplicate-check": [
+        "After a pause in typing",
+        "Beside the form",
+        "Yes, unless the email matches",
+        "Yes",
+        "High: needs a matching search"
+      ],
+      "save-now-send-later": [
+        "Tags at once, errors on Send",
+        "On labels and beside Send",
+        "Yes, Save works with gaps",
+        "Yes",
+        "Medium: rules per step"
       ]
     }
   },
@@ -117,7 +148,9 @@
     "Summary at the top, or a count button in the action bar",
     "Tick on every right answer, or only on repaired ones",
     "Asking for a reason when a warning is kept",
-    "Strength meter next to a password checklist"
+    "Strength meter next to a password checklist",
+    "How many matches are shown, and which two facts stand under each",
+    "Required to publish, to ship or to approve instead of to send"
   ],
   "pitfalls": [
     "Checking while somebody is still typing the first time. An email is always wrong until its last letters.",
@@ -130,7 +163,10 @@
     "An error inside a closed part or on another tab with no sign from outside.",
     "Refusing spaces, a trailing unit or a decimal comma instead of tidying them.",
     "Only colour to mark the field. Use words and an icon too.",
-    "Showing server problems in another place than all the others."
+    "Showing server problems in another place than all the others.",
+    "Showing every record with one common word in its name as a possible duplicate. After a few of those nobody reads the list.",
+    "An asterisk on every field that some later step needs. People type n/a to get past it.",
+    "Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back."
   ],
   "usedIn": [
     "form-layouts",
@@ -149,7 +185,8 @@
     "inline-messages",
     "saving-changes",
     "confirmations",
-    "long-jobs"
+    "long-jobs",
+    "comboboxes"
   ],
   "sources": [
     {
@@ -253,6 +290,70 @@
       "url": "https://docs.adyen.com/risk-management/case-management/",
       "publisher": "Adyen",
       "howUsed": "Payments that match a rule are set aside for a person to accept or reject, while the others are captured.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Similar issues",
+      "url": "https://linear.app/changelog/2023-08-03-similar-issues",
+      "publisher": "Linear",
+      "howUsed": "Possible duplicates appear under the form while an issue is written, and the draft can be turned into a comment on the existing issue.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Find similar issues",
+      "url": "https://www.jetbrains.com/help/youtrack/server/find-similar-issues.html",
+      "publisher": "JetBrains YouTrack",
+      "howUsed": "Searches while the summary is typed and lists similar issues inside the new issue form; each can be opened or linked.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Deduplication of records",
+      "url": "https://knowledge.hubspot.com/records/deduplication-of-records",
+      "publisher": "HubSpot",
+      "howUsed": "One unique field per kind of record: a contact with an email that exists cannot be added, and the person is told that it exists.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Duplicate management: resolve and prevent duplicate accounts and contacts",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_2",
+      "publisher": "Salesforce Trailhead",
+      "howUsed": "Warnings of possible duplicates before saving. The admin decides per kind of record whether they block or can be passed.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Save an in-progress entry",
+      "url": "https://www.contentstack.com/docs/headless-cms/save-in-progress-entry.md",
+      "publisher": "Contentstack",
+      "howUsed": "An entry can be saved with empty mandatory fields, and cannot be published or scheduled until they are filled in.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Creating drafts in the Editor with missing required fields",
+      "url": "https://webflow.com/updates/creating-drafts-in-the-editor-with-missing-required-fields",
+      "publisher": "Webflow",
+      "howUsed": "A draft may miss any content field as long as it has a name.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Required fields for sales pipelines",
+      "url": "https://www.flowlu.com/help/articles/322-323-1754--required-fields-for-sales-pipelines/",
+      "publisher": "Flowlu",
+      "howUsed": "Fields are required per stage; moving a deal on asks for the missing ones in a pop-up.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Require field only for publishing option",
+      "url": "https://community.datocms.com/t/require-field-only-for-publishing-option/3112",
+      "publisher": "DatoCMS community",
+      "howUsed": "People ask for fields that are required only for publishing, because work is often started and finished later.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -361,7 +462,8 @@
         "form-validation/list-that-jumps",
         "form-validation/rules-that-tick-off",
         "text-fields/checks-while-you-type",
-        "form-validation/warn-but-allow"
+        "form-validation/warn-but-allow",
+        "form-validation/duplicate-check"
       ],
       "states": [
         "one-wrong",
@@ -479,7 +581,8 @@
       "alternatives": [
         "form-validation/beside-each-field",
         "multi-step-forms/check-then-send",
-        "inline-messages/opens-to-the-list"
+        "inline-messages/opens-to-the-list",
+        "form-validation/save-now-send-later"
       ],
       "states": [
         "three-errors",
@@ -493,6 +596,145 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "duplicate-check",
+      "name": "Duplicate check while creating",
+      "usefulness": 73,
+      "origin": "sourced",
+      "idea": "Existing records that match appear beside the form as you type. Pick one instead.",
+      "bestFor": "New customers, contacts, suppliers, products or tickets, made by people who do not search first.",
+      "avoidWhen": "The public fills in the form: it would show them who is on file. There, check the email after sending.",
+      "tradeoffs": {
+        "gains": [
+          "Stops a duplicate before the typing is done",
+          "Says why it matches, so one look settles it",
+          "What is new goes into the existing record, not into a second one"
+        ],
+        "costs": [
+          "Needs a fast search with rules tuned to your own data",
+          "Weak matches teach people to ignore it, and Save still goes through",
+          "Can reveal records a person should not know about",
+          "Takes a column beside the form, or pushes fields down on a phone"
+        ]
+      },
+      "seenIn": [
+        "Linear: similar issues under the new issue form",
+        "YouTrack: similar issues listed while the summary is typed",
+        "HubSpot: an email that exists cannot be added twice",
+        "Salesforce: duplicate rules that warn or block before saving"
+      ],
+      "spec": {
+        "anatomy": [
+          "The ordinary create form on the left: Company name, Email with the help line One customer per email, Phone, Postcode, Pays within, Save customer",
+          "On the right a place 380 px wide, kept free for matches and empty until there is one",
+          "The box in it: Already a customer? then at most three matches, strongest first",
+          "Each match: name, a warning icon with the reason (Same phone, nearly the same name), then email and last order in grey",
+          "Three buttons per match: Use this one, Open, and without an outline Not the same",
+          "For a match on the unique field: heading Already a customer, a red icon, no Not the same, and a message under the email field"
+        ],
+        "flow": [
+          "Type Harbor Bakery as the company name and stop. After half a second Harbour Bakery stands beside the form: Nearly the same name.",
+          "Go on typing. With the phone number the reason becomes Same phone, nearly the same name.",
+          "Press Open to see the record in a drawer: contact details and last orders. The form stays as it is. Back to the form, or Use this one.",
+          "Press Use this one. The form gives way to that customer, with the line No new customer is made, and a list of what you typed that is new.",
+          "Facts with nothing on file are ticked. Facts that differ are not, and say what they would replace.",
+          "Press Add postcode to Harbour Bakery. The page says what was added, with Undo.",
+          "Or press Not the same: that match folds into one line with Undo, and does not come back while this form is open.",
+          "Or ignore the matches and press Save customer. A likely match never blocks. The saved page then says it once more: Harbour Bakery was already on file. Same phone, nearly the same name. Use Harbour Bakery instead."
+        ],
+        "behaviour": [
+          "Search 0.5 seconds after the last key, in any of the fields. No search button, no spinner.",
+          "Enough alone: the same email, the same phone, the same name, or a name of eight letters or more that is one letter off.",
+          "Only together with another: one distinctive word in both names, the same email ending, the same postcode. Two of them make a match.",
+          "Common words do not count: cafe, bakery, street, group, the, Pty, Ltd. Neither do the endings of free mail services.",
+          "Compare phones as digits, with +61 as 0. Compare names without capitals, accents, punctuation and company forms.",
+          "Give at most two reasons per match, the strongest first.",
+          "No match shows nothing at all, not even No duplicates found.",
+          "The same email stops Save. The cursor goes to the email, and the message there is Harbour Bakery has this email. Another email clears it at once.",
+          "The match list is only drawn again when it changes, and never while a finger or button is down.",
+          "That message comes while somebody types, so its line is kept free by the help line under the email. The fields below do not move.",
+          "A malformed email or a term over 90 days is pointed out on leaving the field, as in any form.",
+          "Not the same keeps the height of the match, so the next one does not slide under the pointer.",
+          "Use this one offers email, phone, postcode and terms. The name is not offered, and neither is a value nobody changed from its default.",
+          "Back to the form brings back everything typed. After a save it is Keep both, and going on removes the new record.",
+          "The reminder after saving is for strong matches only, such as the same phone, or the same name plus one more fact, and never for one marked Not the same.",
+          "A record the person may not see: say that another team may have this customer and who to ask. No name, no reason, no buttons.",
+          "If the search is slow or fails, say nothing. The unique field is checked once more by the server on Save."
+        ],
+        "states": [
+          "Empty form, and no match: the place beside the form is empty",
+          "One match, two or three matches",
+          "Same email: Already a customer, message under the field, Save stops",
+          "Not the same: one line with Undo",
+          "No access: Another team may already have this customer. Ask Priya Patel before you add it",
+          "Use this one: the list of new facts, or Everything you typed is already on file",
+          "Added: what was added, Undo",
+          "Saved as a new customer, with or without the reminder that a strong match was ignored"
+        ],
+        "keyboard": [
+          "Tab: through the fields, then the matches, then Save, so nobody saves without passing them",
+          "Enter in a field: Save customer",
+          "Enter on Not the same: folds it, focus goes to Undo in the same place",
+          "Escape: closes the opened record, focus goes back to Open"
+        ],
+        "phone": "The box stands under the field that brought the match and stays there as long as one of its matches remains, because moving it would push away the field somebody is typing in. Only the strongest is shown, with Show 1 more under it. The opened record is a drawer over the form. The first match pushes the fields under it down once.",
+        "a11y": [
+          "Announce politely, once per change: 2 possible matches. Harbour Bakery, Same phone, nearly the same name",
+          "The focus never moves to the matches by itself",
+          "The box is a region named by its heading, the matches are a list",
+          "Buttons carry the name: Use this one, Harbour Bakery",
+          "aria-invalid only for the email that is taken. A likely match is no error"
+        ],
+        "copy": [
+          "Give the reason, not a score: Same phone. Never 87% match",
+          "Already a customer? with a question mark while it is a guess, without one when it is certain",
+          "Use this one, not Merge: nothing has been made yet",
+          "One fact that tells records apart, such as Last order 3 December"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The strongest match right under the field. In a contacts app, ask for the phone number first, because it settles most cases."
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Ask for the phone number or email alone, then: Welcome back? Show no names to a stranger, send a code instead."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Before asking the rest: There is a Harbour Bakery with this number. Shall I use that one?"
+        }
+      ],
+      "alternatives": [
+        "form-validation/warn-but-allow",
+        "comboboxes/create-if-missing",
+        "form-validation/beside-each-field"
+      ],
+      "states": [
+        "matches",
+        "empty",
+        "no-match",
+        "one-match",
+        "same-email",
+        "not-the-same",
+        "no-access",
+        "add-what-is-new",
+        "saved"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "crm",
+        "accounting",
+        "commerce",
+        "support",
+        "projects"
       ]
     },
     {
@@ -703,7 +945,8 @@
         "form-validation/hold-only-the-doubtful",
         "form-validation/beside-each-field",
         "form-validation/rules-between-fields",
-        "confirmations"
+        "confirmations",
+        "form-validation/duplicate-check"
       ],
       "states": [
         "warning",
@@ -721,6 +964,134 @@
         "commerce",
         "hr",
         "booking"
+      ]
+    },
+    {
+      "id": "save-now-send-later",
+      "name": "Save as draft, required to send",
+      "usefulness": 61,
+      "origin": "sourced",
+      "idea": "Save works with gaps. Fields tagged Needed to send only hold back Send.",
+      "bestFor": "Invoices, quotes, orders, listings and cases that are started before every answer is known.",
+      "avoidWhen": "The form is finished in one sitting, or an unfinished record would do harm, such as a payment.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody loses work or types n/a to get past a field",
+          "What is missing is readable on the labels and in the list of drafts",
+          "Each field says which step needs it"
+        ],
+        "costs": [
+          "Unfinished records pile up when nobody owns the gaps",
+          "Everything that reads the records must cope with empty fields",
+          "Two buttons to tell apart",
+          "More than two steps with their own fields are hard to read as tags"
+        ]
+      },
+      "seenIn": [
+        "Contentstack: entries saved with empty mandatory fields, which cannot be published yet",
+        "Webflow: a draft needs only a name",
+        "Flowlu: required fields per stage of a sales pipeline"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with the number, and under it: Draft, saved today, 9:12 am, or Unsaved changes as soon as something is typed",
+          "The fields. At the right end of each label one of three words: Required on the one that identifies the record, a small grey tag Needed to send, or Optional",
+          "Save draft, then Send invoice, both always active",
+          "Beside them one line: 2 things missing, or after saving: Saved. To send it you still need a tax number and an address.",
+          "The list of drafts, each with 2 missing or Ready at the right"
+        ],
+        "flow": [
+          "Type the customer and what you know. Press Save draft.",
+          "It is saved. The line says what sending still needs. No field turns red.",
+          "In the list the draft shows 2 missing. Press it later: it opens with the cursor in the first gap.",
+          "Fill a gap: its tag goes and the count drops.",
+          "Press Send too early: nothing is sent, every gap turns red with what to enter, and the cursor goes to the first.",
+          "With the last gap filled the line says Nothing missing. Send saves and sends. Then Next draft leads on."
+        ],
+        "behaviour": [
+          "Save is stopped by one thing only: no customer, because nobody could find the draft again.",
+          "The tag is there only while the field is open. A look down the labels finds the gaps. Emptying a field brings it back.",
+          "A gap is never an error before Send is pressed. After that each message goes with the first valid value.",
+          "A value that cannot be right, such as an email without @, is pointed out in red on leaving the field and on Save. It is saved all the same and only stops Send.",
+          "Count it apart: 1 missing, 1 to fix.",
+          "The filled button is the one that will go through: Save draft while something is missing, Send invoice when nothing is. They never swap places or turn grey.",
+          "Opening another draft or a new one saves this one first. If it has no customer it cannot be saved, so a small dialog offers Add the customer or Discard it.",
+          "Up to three things are named in the line, more are counted: you still need 5 things.",
+          "Send always saves first, so a refusal loses nothing.",
+          "Check the needs again on the server at Send, also when it is sent from a list or by an automation.",
+          "Newest first in the list. Give old drafts an owner and a date, or they stay for ever."
+        ],
+        "states": [
+          "New: Not saved yet, 5 things missing",
+          "Saved with gaps: grey tags, the line names them",
+          "Send pressed with gaps: red messages, red count, cursor in the first",
+          "Wrong value saved: red under that field, 1 to fix in the list",
+          "No customer: message under it, not saved",
+          "Leaving a draft without a customer: dialog, Add the customer or Discard it",
+          "Nothing missing: no tags, Send is the filled button",
+          "Sending: spinner in the button",
+          "Sent: to whom, and the next draft",
+          "No drafts left: No drafts. All are sent."
+        ],
+        "keyboard": [
+          "Enter in a field: Save draft, never Send",
+          "Tab: fields, Save draft, Send invoice, then the list",
+          "Enter on a draft in the list: opens it, cursor in the first gap",
+          "Escape in that dialog: back to the form, cursor in Customer"
+        ],
+        "phone": "One column. Save draft and Send invoice share a row, the line stands under them. The list of drafts comes after the form.",
+        "a11y": [
+          "The tag is the description of its field, so it is read as Billing address, Needed to send",
+          "aria-required only on the customer; aria-invalid only on messages, never on a mere gap",
+          "The line is announced after Save, and after Send as Not sent. 2 things missing",
+          "The filled button is a hint only. The line says the same in words"
+        ],
+        "copy": [
+          "Name the step: Needed to send, Needed to publish, Needed to ship. Not Required for one thing and an asterisk for another",
+          "After Save the good news first: Saved. Then what is still needed",
+          "Missing for a gap, to fix for a wrong value",
+          "The button names the draft: Save draft, not Save"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Take a photo or a name on the spot and save. The rest is asked later at a desk, from the list of what is missing."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A reminder to the owner of the draft: 2 things missing on INV-2047, with a link to the first gap."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Saved. I still need their tax number and address before I can send it. Shall we do that now?"
+        }
+      ],
+      "alternatives": [
+        "buttons/says-why-not-ready",
+        "saving-changes/draft-and-publish",
+        "form-validation/list-that-jumps"
+      ],
+      "states": [
+        "saved-with-gaps",
+        "empty",
+        "send-with-gaps",
+        "wrong-value",
+        "nothing-missing",
+        "no-customer",
+        "sent"
+      ],
+      "height": 680,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "crm",
+        "commerce",
+        "content",
+        "support"
       ]
     },
     {

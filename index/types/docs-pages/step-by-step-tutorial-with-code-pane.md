@@ -4,12 +4,12 @@
 Steps on the left, the whole file on the right with the new lines marked.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first success with a tool, and results that take four to seven steps
 - Avoid when: People come to look up one fact, or their own set-up differs too much from the example
-- Gains: There is always a complete file that runs; What changed is marked, so the reason in the text can be matched to the lines; The output can be seen before anything is installed; Looking something up does not lose the step
-- Costs: Useless for looking things up; Every step has to be run again after each release, in each language; Only one way through. A wrong turn is not covered; Two or three languages at most, because each one is a separate text
+- Gains: There is always a complete file that runs, one press from copied; What changed is marked, so the reason in the text can be matched to the lines; The output can be seen before anything is installed; Looking something up does not lose the step
+- Costs: Looking things up means a search and a drawer over the file; Every step has to be run again after each release, in each language; Only one way through. A wrong turn is not covered; Two or three languages at most, because each one is a separate text; Nothing for people on an old version
 - Seen in: Stripe quickstarts, Svelte tutorial
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/step-by-step-tutorial-with-code-pane.html (add `?state=step-1`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/step-by-step-tutorial-with-code-pane-phone.jpg)
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Any step can be opened from the list, also ahead. Those before it count as done
 - A run takes half a second and shows saved output. The heading says so
 - Each step has an address, so the browser's Back goes to the step before and a link can start at step 4
-- Search and links never leave the page. They open the part in the drawer with the row tinted
+- Search and links never leave the page. They open the part in the drawer with the row tinted. Back, Escape or the cross closes it, and the step is as it was
 - Python and JavaScript only. With another language chosen elsewhere it starts in Python
 - The old version is not offered: choosing it is answered with a notice and the page stays on v2
 
@@ -91,3 +91,12 @@ Under 980 px the file goes. Each step shows only its new lines in a box, with Wh
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+
+## Tested by agents, not by people
+
+- Feel: The only one that takes you by the hand. You always hold a file that runs.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 4.7 of 7
+- Easy: A complete file in one press, with a date that stays right tomorrow; New lines are easy to spot, and the output appears before you install anything; Back closes the drawer and leaves the step alone
+- Hard: Looking anything up covers the file; No answer for people on the old version
+- Still open: The old version has no steps, only a notice and the list of changes.
+- Verdict: ship-with-caveats

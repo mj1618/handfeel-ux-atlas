@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste a list of order numbers to select the rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .list { position: relative; }
+  .list .ui-table thead th { height: 44px; }
+  .dock { position: sticky; top: 0; z-index: 4; height: 0; }
+  .bar { height: 44px; padding-right: 4px; gap: 4px; }
+  .bar > b { font-weight: var(--fw-strong); white-space: nowrap; font-variant-numeric: tabular-nums; margin: 0 4px 0 10px; }
+  .bar .ui-btn--link { text-decoration: underline; text-underline-offset: 3px; }
+  .bar__end { margin-left: auto; }
+  .is-date { white-space: nowrap; }
+  .pageall, .only-phone { display: none; }
+  .foot { min-height: 40px; }
+  .none { padding: 48px 16px; text-align: center; border-bottom: 1px solid var(--line); } .none p { margin: 0 0 12px; }
+  .ui-toolbar .ui-control { max-width: 300px; }
+  .pos { width: 40px; color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .miss td { color: var(--text-muted); } .miss b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  .from { gap: 8px 16px; padding-bottom: 4px; } .from h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: 0; } .from p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; } .from > div { min-width: 0; flex: 1 1 320px; }
+
+  .two { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: var(--sp-8); align-items: start; min-height: 392px; }
+  .two .ui-textarea { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 22px; height: 308px; resize: none; }
+  .res { display: grid; gap: var(--sp-5); min-width: 0; align-content: start; } .res p { margin: 0; }
+  .res__sum { display: grid; gap: 2px; } .res__sum b { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .part > .ui-heading { margin: 0; padding-bottom: 6px; min-height: 36px; border-bottom: 1px solid var(--line); } .part h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .bad { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .bad .ui-input { font-variant-numeric: tabular-nums; }
+  .pick { margin-top: 12px; } .foot-note:empty { display: none; }
+  .col { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hits summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); list-style: none; } .hits summary::-webkit-details-marker { display: none; } .hits summary .ui-icon { transition: rotate var(--dur-1); } .hits[open] summary .ui-icon { rotate: 90deg; }
+  .hits ol { list-style: none; margin: 4px 0 0; padding: 0; } .hits li { display: grid; grid-template-columns: 24px 48px minmax(0, 1fr) auto; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .hits li > :first-child { color: var(--text-muted); text-align: right; }
+  @media (max-width: 860px) { .hide-mid { display: none; } }
+  @media (max-width: 672px) {
+    .pageall { display: flex; align-items: center; gap: 14px; padding: 0 16px; min-height: 44px; border-block: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+    .list { margin-inline: -16px; }
+    .only-phone { display: flex; } .hide-phone { display: none !important; }
+    .dock { position: fixed; inset: auto 0 0; height: auto; padding: 8px; }
+    .bar { height: auto; flex-wrap: wrap; padding: 4px; gap: 0; box-shadow: var(--shadow); border-radius: var(--r-lg); }
+    .bar > b { margin-left: 12px; } .bar > .ui-check { display: none; }
+    .bar .ui-bulk__sep { width: 100%; height: 1px; margin: 4px 0; }
+    .bar__act { flex: 1; }
+    .ui-toasts { bottom: 128px; }
+    main.ui-page { padding-bottom: 140px; }
+    .ui-toolbar .ui-control { max-width: none; flex: 1 1 100%; } .ui-toolbar > .ui-btn { flex: 1 1 100%; } .ui-toolbar > .ui-select { flex: 1 1 40%; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .two .ui-textarea { height: 122px; font-size: 16px; line-height: 24px; }
+    .bad { grid-template-columns: 112px minmax(0, 1fr); } .bad .ui-btn { grid-column: 2; justify-self: start; }
+    .hits summary { min-height: 44px; }
+    #paste .ui-dialog__foot .ui-btn { flex: 1; } #paste .ui-dialog__foot { flex-wrap: wrap; padding-inline: 16px; } #paste .ui-dialog__foot p { flex: 1 1 100%; } #paste .ui-dialog__body, #paste .ui-dialog__head { padding-inline: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Open orders</h1></div></header>
+  <div class="ui-stack ui-stack--sm">
+    <div class="ui-toolbar" id="tools">
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" enterkeyhint="search" aria-label="Find an order" placeholder="Customer, order or PO number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn" id="open"><i data-ui-icon="list-check"></i>Paste a list</button>
+      <span class="ui-select"><select id="fwh" aria-label="Warehouse"><option value="">Any warehouse</option><option>Sydney</option><option>Melbourne</option></select></span>
+      <span class="ui-select"><select id="fstate" aria-label="Status"><option value="">Any status</option><option>To pack</option><option>Packed</option><option>Cancelled</option></select></span>
+    </div>
+    <div class="ui-spread from" id="only" hidden><div><h2 id="onlyt" tabindex="-1"></h2><p id="onlyp"></p></div><div class="ui-row ui-row--wrap" style="flex: none; max-width: 100%"><button class="ui-btn" id="copy2">Copy</button><button class="ui-btn" id="edit">Edit list</button><button class="ui-btn" id="back">Back to all orders</button></div></div>
+    <div class="list">
+      <div class="dock"><div class="ui-bulk bar" id="bar" role="region" aria-label="Actions for the selected orders" hidden></div></div>
+      <label class="pageall"><input class="ui-check" type="checkbox" data-page><span id="pagetext"></span></label>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="Open orders">
+        <thead id="head"><tr><th class="is-check"><input class="ui-check" type="checkbox" data-page aria-label="Select all on this page"></th><th class="pos" id="posh" hidden>Line</th><th>Order</th><th>Placed</th><th class="hide-mid">Warehouse</th><th>Assigned to</th><th>Status</th><th class="is-num">Total</th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <div class="none" id="none" hidden><p>No orders match this search.</p><button class="ui-btn" id="unfilter">Clear search and filters</button></div>
+    </div>
+    <div class="ui-spread foot"><span class="ui-small ui-muted ui-num" id="range"></span><nav class="ui-row" aria-label="Pages"><button class="ui-btn" id="prev">Previous</button><button class="ui-btn" id="next">Next</button></nav></div>
+  </div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="paste" aria-labelledby="pt">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Select orders from a list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="two">
+    <div class="ui-field"><label class="ui-label" for="box">Order or PO numbers</label><textarea class="ui-textarea" id="box" spellcheck="false" autocomplete="off" aria-describedby="box-h" autofocus></textarea><p class="ui-help" id="box-h">On separate lines, or split by commas, semicolons, spaces or tabs. Up to 500.</p></div>
+    <div class="res" id="res"></div>
+  </div></div>
+  <div class="ui-dialog__foot"><p class="ui-small ui-muted is-start foot-note" id="replaces"></p><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</dialog>
+<div class="ui-menu" id="whs" popover aria-label="Move to warehouse"><button class="ui-menu__item" data-move="Sydney"><span>Sydney</span></button><button class="ui-menu__item" data-move="Melbourne"><span>Melbourne</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item only-phone" data-move="Sydney"><i data-ui-icon="building"></i><span>Move to Sydney</span></button>
+  <button class="ui-menu__item only-phone" data-move="Melbourne"><i data-ui-icon="building"></i><span>Move to Melbourne</span></button>
+  <button class="ui-menu__item" id="export"><i data-ui-icon="download"></i><span>Export as a spreadsheet</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" id="cancel"><i data-ui-icon="x-circle"></i><span>Cancel orders</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt"></h2></div>
+  <div class="ui-dialog__body"><p id="askb"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus id="askno">Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="askyes"></button></div>
+</dialog>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+  // Wholesale customers have their own purchase order number. Two orders share one: that happens, and a list must cope with it.
+  ORDERS.forEach((t) => { if (t.firm) t.po = `PO-${61000 + (t.id * 37) % 8999}`; });
+  const ALL = ORDERS.filter((t) => !['Shipped', 'Invoiced'].includes(t.state)), PER = 50, BIG = 50, MOST = 500;
+  const TWINS = (() => { for (const a of ALL.slice(8)) if (a.firm) { const b = ALL.find((t) => t.id < a.id && t.customer === a.customer); if (b) { b.po = a.po; return [a, b]; } } })();
+  const SAMPLE = (() => {
+    const l = []; for (let i = 0; l.length < 37; i++) { const t = ALL[(i * i * 13 + i * 29 + 6) % 171]; if (!TWINS.includes(t) && t.id !== 4371 && !l.includes(t)) l.push(t); }
+    const out = l.map((t, i) => (t.po && i % 9 === 4 ? t.po : String(t.id))); out.splice(5, 0, '4731'); out.splice(11, 0, TWINS[0].po); out.splice(17, 0, '4152'); out.splice(30, 0, out[2]); return out;
+  })();
+  const TABLE = ['Customer\tOrder no.\tShip by\tAmount', ...SAMPLE.slice(0, 18).map((x) => { const t = ORDERS.find((o) => String(o.id) === x || o.po === x); return [t?.customer ?? 'City Gym', x, t ? dayText(t.ship) : 'Wed 6 Jan', t ? ui.money(t.total) : '$84.00'].join('\t'); })].join('\n');
+
+// ---- Reading the list
+const key = (x) => x.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(ORDER|NO|NR)+(?=\d)/, '');
+const INDEX = new Map(); ORDERS.forEach((t) => [String(t.id), t.po].filter(Boolean).forEach((k) => { const n = key(k); INDEX.set(n, [...(INDEX.get(n) ?? []), t]); }));
+const open = (x) => (INDEX.get(key(x)) ?? []).filter((t) => ALL.includes(t) && t.state !== 'Cancelled');
+const codes = (text) => { let words = 0; const list = []; text.replace(/\bPO[ -]*(?=\d)/gi, 'PO-').split(/[\s,;]+/).forEach((x) => { const c = x.replace(/^[^\w#]+|[^\w]+$/g, ''); if (/\d/.test(c)) list.push(c); else if (c) words++; }); return { list, words }; };
+function columns(text) {     // a piece of a spreadsheet: the column with most hits is the one that counts
+  const lines = text.split(/\r?\n/).filter((l) => l.trim()), tab = lines.some((l) => l.includes('\t'));
+  const sep = tab ? '\t' : [';', ','].find((s) => lines.length > 1 && lines.every((l) => l.includes(s) && l.split(s).length === lines[0].split(s).length)); if (!sep) return null;
+  const cells = lines.map((l) => l.split(sep).map((c) => c.trim())), n = Math.max(...cells.map((c) => c.length)); if (n < 2) return null;
+  const hits = Array.from({ length: n }, (_, i) => cells.filter((c) => c[i] && INDEX.has(key(c[i]))).length), best = hits.indexOf(Math.max(...hits));
+  if (!hits[best] || hits.some((h, i) => i !== best && h >= hits[best] / 2)) return null;
+  const head = cells[0].every((c) => !INDEX.has(key(c))) && cells[0].some((c) => c && !/\d/.test(c)) && !/\d/.test(cells[0][best] ?? '');
+  return { names: hits.map((_, i) => (head && cells[0][i]) || `Column ${i + 1}`), rows: head ? cells.slice(1) : cells, best };
+}
+// Near misses that people really make: two digits swapped, a letter for a digit, one digit too many. A different digit is not offered: too many orders would fit.
+function near(x) {
+  const k = key(x), out = new Set(), put = (y) => { if (y !== k) open(y).forEach((t) => out.add(t)); };
+  put(k.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5')); put(k.replace(/^P0/, 'PO'));
+  for (let i = 0; i < k.length; i++) { put(k.slice(0, i) + (k[i + 1] ?? '') + k[i] + k.slice(i + 2)); if (k.length > 4) put(k.slice(0, i) + k.slice(i + 1)); }
+  return out.size === 1 ? [...out][0] : null;
+}
+let chosen = new Map(), column = null, got = null;
+function read() {
+  const text = by('box').value, table = columns(text), col = table ? Math.min(column ?? table.best, table.names.length - 1) : null;
+  const raw = table ? { list: table.rows.map((r) => r[col] ?? '').filter(Boolean), words: 0 } : codes(text);
+  const seen = new Map(), lines = []; let twice = 0;
+  raw.list.forEach((x) => { const k = key(x); if (!k) return; if (seen.has(k)) { twice++; return; } seen.set(k, true); lines.push({ text: x, k }); });
+  const taken = new Set();
+  lines.forEach((l, i) => {
+    l.pos = i + 1; l.hits = open(l.text);
+    if (l.hits.length === 1) l.orders = l.hits; else if (l.hits.length) { l.many = true; l.orders = l.hits.filter((t) => chosen.get(l.k)?.has(t.id)); }
+    else { l.orders = []; const was = INDEX.get(l.k)?.[0]; l.why = was ? (was.state === 'Cancelled' ? 'Cancelled, so it cannot be changed' : 'Shipped already, so not an open order') : 'No order has this number'; }
+  });
+  lines.forEach((l) => { l.orders = l.orders.filter((t) => !taken.has(t.id) && taken.add(t.id)); l.same = l.hits.length === 1 && !l.orders.length; if (l.same) twice++; });
+  const all = new Set(lines.flatMap((l) => l.orders.map((t) => t.id)));
+  lines.filter((l) => l.why && !INDEX.has(l.k)).slice(0, 40).forEach((l) => { const t = near(l.text); if (t) { l.near = t; l.inList = all.has(t.id); } });
+  const live = lines.filter((l) => !l.same);
+  return { table, col, lines: live, twice, words: raw.words, over: live.length > MOST ? live.length - MOST : 0, bad: live.filter((l) => l.why), many: live.filter((l) => l.many), found: live.filter((l) => l.orders.length), orders: live.flatMap((l) => l.orders) };
+}
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function show(focus) {
+  got = read(); const g = got, n = g.lines.length, k = g.orders.length, go = by('go'), notes = [];
+  go.textContent = k && !g.over ? `Select ${orders(k)}` : 'Select orders'; go.disabled = !k || !!g.over;
+  const other = [...sel].filter((id) => !list?.orders.has(id)).length; by('replaces').textContent = other && k ? `Replaces the ${other} selected now.` : '';
+  if (g.twice) notes.push(`${plural(g.twice, 'repeat', 'repeats')} left out.`); if (g.words) notes.push(`${plural(g.words, 'word', 'words')} without a number skipped.`);
+  by('box').wrap = g.table ? 'off' : 'soft'; let html;      // rows of a table stay rows
+  if (!n) html = `<div class="res__sum"><b>${by('box').value.trim() ? 'No numbers in this text' : 'Nothing pasted yet'}</b><p class="ui-muted">Paste order numbers from an email or a spreadsheet. You see which ones are found here before anything is selected.</p></div><div><button class="ui-btn" id="sample">Use a sample list</button></div>`;
+  else if (g.over) html = `<div class="res__sum"><b>${n} numbers, ${g.over} too many</b><p class="ui-muted">500 is the most at one time. Nothing is selected yet.</p></div><div><button class="ui-btn" id="cut">Keep the first 500, copy the rest</button></div>`;
+  else {
+    html = `<div class="res__sum"><b>${g.found.length === n ? `All ${n} found` : `${g.found.length} of ${n} found`}</b>${notes.length ? `<p class="ui-muted">${notes.join(' ')}</p>` : ''}</div>`;
+    if (g.table) html += `<div class="col"><label for="col">Read from the column</label><span class="ui-select ui-select--sm"><select id="col">${g.table.names.map((x, i) => `<option value="${i}"${i === g.col ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></span></div>`;
+    if (g.bad.length) html += `<section class="part"><div class="ui-heading"><h3>${g.bad.length} not found</h3><button class="ui-btn ui-btn--sm" data-ui-copy="${esc(g.bad.map((l) => l.text).join('\n'))}">Copy ${g.bad.length === 1 ? 'it' : `the ${g.bad.length}`}</button></div>${g.bad.slice(0, 8).map((l) => `<div class="bad"><input class="ui-input" data-fix="${esc(l.text)}" value="${esc(l.text)}" aria-label="Correct ${esc(l.text)}" enterkeyhint="done"><span>${l.near && !l.inList ? `No order has this number. Did they mean ${l.near.id}, ${esc(l.near.customer)}, <span class="ui-num">${ui.money(l.near.total)}</span>?` : l.near ? `No order has this number. ${l.near.id} is close, and in your list already.` : `${l.why}.`}</span>${l.near && !l.inList ? `<button class="ui-btn ui-btn--sm" data-use="${l.near.id}" data-for="${esc(l.text)}">Use ${l.near.id}</button>` : ''}</div>`).join('')}${g.bad.length > 8 ? `<p class="ui-muted" style="padding-top: 10px">And ${g.bad.length - 8} more. Copy gives you all of them.</p>` : ''}</section>`;
+    if (g.many.length) html += `<section class="part"><div class="ui-heading"><h3>${g.many.length} on more than one order</h3></div>${g.many.map((l) => `<fieldset class="pick ui-choices"><legend>${esc(l.text)} is on ${l.hits.length} orders. Which do you want?</legend>${l.hits.map((t) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-pick="${l.k}" value="${t.id}"${chosen.get(l.k)?.has(t.id) ? ' checked' : ''}><span class="ui-choice__text"><span>#${t.id}, ${esc(t.customer)}</span><span class="ui-small ui-muted">${dayText(t.date)}, ${pieces(t)}, ${ui.money(t.total)}</span></span></label>`).join('')}</fieldset>`).join('')}</section>`;
+    if (k) html += `<details class="hits"${by('res').querySelector('.hits')?.open ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}See the ${orders(k)}, ${ui.money(g.orders.reduce((a, t) => a + t.total, 0))}</summary><ol>${g.lines.flatMap((l) => l.orders.map((t) => `<li><span>${l.pos}</span><span>${t.id}</span><span>${esc(t.customer)}</span><span>${ui.money(t.total)}</span></li>`)).join('')}</ol></details>`;
+  }
+  by('res').innerHTML = html; ui.enhance(by('res')); if (focus) (by('res').querySelector(focus) ?? (go.disabled ? by('box') : go)).focus();
+}
+let telling; const tell = () => { clearTimeout(telling); telling = setTimeout(() => { if (got.over) ui.say(`${got.lines.length} numbers, ${got.over} too many`); else if (got.lines.length) ui.say(`${got.found.length} of ${got.lines.length} found${got.bad.length ? `, ${got.bad.length} not found` : ''}`); }, 500); };
+function swap(from, to) {    // a correction is written into the pasted text, so the box always tells the truth
+  const safe = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/^PO-/i, 'PO[ -]*'); by('box').value = by('box').value.replace(new RegExp(`(^|[^\\w])${safe}(?!\\w)`, 'gi'), (_, a) => a + to); show('.bad .ui-btn, .bad .ui-input'); tell();
+}
+
+// ---- The list of orders
+let sel = new Set(), page = 0, list = null, was = null, last = null, calm = 0;     // was: the list left with Back to all orders. calm: a second press this soon belongs to the first
+const matching = () => list ? list.lines.flatMap((l) => l.orders) : ALL.filter((t) => (!by('fwh').value || t.wh === by('fwh').value) && (!by('fstate').value || t.state === by('fstate').value) && ui.matches(`${t.id} ${t.customer} ${t.who ?? ''} ${t.po ?? ''}`, by('q').value));
+const shown = () => list ? matching() : matching().slice(page * PER, page * PER + PER);
+const picked = () => (list ? [...matching(), ...ALL.filter((t) => !list.orders.has(t.id))] : ALL).filter((t) => sel.has(t.id));
+const row = (t, pos) => `<tr data-id="${t.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select order ${t.id}, ${esc(t.customer)}"></td>${pos ? `<td class="pos" title="Line ${pos} of your list">${pos}</td>` : ''}
+    <td data-m="title"><span class="ui-two"><span title="${esc(t.customer)}">${ui.mark(t.customer, list ? '' : by('q').value)}</span><small>#${t.id}, ${pieces(t)}${t.po ? `, ${t.po}` : ''}</small></span></td>
+    <td class="is-date" data-m="meta">${dayText(t.date)}, ${clock(t.mins)}</td><td class="hide-mid">${t.wh}</td>
+    <td class="is-date">${t.who ? esc(t.who) : '<span class="ui-muted">Nobody yet</span>'}</td>
+    <td data-m="status">${statusOf(t)}</td><td class="is-num" data-m="end">${ui.money(t.total)}</td></tr>`;
+function rows() {
+  const l = matching(); page = Math.min(page, Math.max(0, Math.ceil(l.length / PER) - 1));
+  by('rows').innerHTML = list ? list.lines.map((x) => x.orders.length ? x.orders.map((t) => row(t, x.pos)).join('') : `<tr class="miss"><td class="is-check"></td><td class="pos">${x.pos}</td><td colspan="6" data-m="title"><b>${esc(x.text)}</b>${x.many ? `On ${x.hits.length} orders, none chosen` : x.why}</td></tr>`).join('') : shown().map((t) => row(t)).join('');
+  const a = page * PER, z = Math.min(a + PER, l.length);
+  by('range').textContent = l.length && !list ? `${a + 1} to ${z} of ${l.length}` : ''; by('posh').hidden = !list;
+  by('prev').disabled = !page; by('next').disabled = z >= l.length; by('none').hidden = !!l.length; by('head').parentElement.hidden = !l.length;
+  document.querySelector('.pageall').hidden = !l.length; by('prev').parentElement.hidden = !!list || l.length <= PER; by('tools').hidden = !!list; by('only').hidden = !list;
+  if (list) {
+    const gone = list.lines.filter((x) => !x.orders.length), names = gone.slice(0, 4).map((x) => x.text).join(', ');
+    by('onlyt').textContent = `${orders(l.length)} from your list`; by('onlyp').textContent = `Same sequence as your list. ${gone.length ? `${gone.length} not selected: ${names.replaceAll('-', '\u2011')}${gone.length > 4 ? ` and ${gone.length - 4} more` : ''}` : 'Every number was found.'}`;
+    by('copy2').hidden = !gone.length; by('copy2').textContent = 'Copy missing'; by('copy2').dataset.uiCopy = gone.map((x) => x.text).join('\n');
+  }
+  ticks();
+}
+const btn = (id, text, extra = '') => `<button class="ui-btn ui-btn--sm bar__act" id="${id}" ${extra}>${text}</button>`;
+function ticks() {
+  const now = shown(), on = now.filter((t) => sel.has(t.id)).length, n = sel.size, bar = by('bar');
+  now.forEach((t) => { const r = by('rows').querySelector(`[data-id="${t.id}"]`); r.querySelector('.ui-check').checked = sel.has(t.id); r.setAttribute('aria-selected', sel.has(t.id)); });
+  by('pagetext').textContent = list ? `Select all ${now.length}` : `Select the ${now.length} on this page`;
+  bar.hidden = !n; by('head').style.visibility = n ? 'hidden' : ''; const had = bar.contains(document.activeElement) ? document.activeElement.id : null;
+  const pile = list ? [] : matching(), some = pile.length < ALL.length ? ' that match' : '';
+  const more = list ? '' : on === now.length && pile.some((t) => !sel.has(t.id)) ? `<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="all">Select all ${pile.length}${some}</button>` : was && [...sel].every((id) => was.orders.has(id)) ? '<button class="ui-btn ui-btn--sm ui-btn--link bar__more" id="again">Show your list again</button>' : '';
+  if (n) bar.innerHTML = `<input class="ui-check" type="checkbox" data-page aria-label="Select all in this list"><b>${n} selected</b>${more}<button class="ui-btn ui-btn--sm bar__end only-phone" data-clear>Clear</button><span class="ui-bulk__sep"></span>
+      ${btn('pack', 'Mark as packed')}${btn('mail', 'Email customers')}${btn('move', `Move to warehouse${ui.icon('chevron-down', 'sm')}`, 'data-ui-menu="whs"').replace('bar__act', 'bar__act hide-phone')}${btn('moreb', `More${ui.icon('chevron-down', 'sm')}`, 'data-ui-menu="more" data-ui-align="end"')}
+      <button class="ui-btn ui-btn--sm bar__end hide-phone" data-clear>Clear</button>`;
+  ui.enhance(bar);
+  document.querySelectorAll('[data-page]').forEach((c) => { c.checked = on > 0 && on === now.length; c.indeterminate = on > 0 && on < now.length; });
+  if (had) (by(had) ?? by('pack'))?.focus();
+}
+let saying; const say = () => { clearTimeout(saying); saying = setTimeout(() => ui.say(sel.size ? `${orders(sel.size)} selected` : 'Nothing selected'), 300); };
+const change = () => { ticks(); say(); };
+function clear() {
+  const old = [sel, list]; sel = new Set(); list = was = null; rows(); say(); by('open').focus();
+  ui.toast(`${orders(old[0].size)} no longer selected`, { action: 'Bring back', onAction() { [sel, list] = old; rows(); say(); } });
+}
+const ask = (title, body, yes, no = 'Not now', danger = false) => new Promise((ok) => {
+  by('askt').textContent = title; by('askb').textContent = body; by('askyes').textContent = yes ?? ''; by('askyes').hidden = !yes; by('askno').textContent = no;
+  by('askyes').className = `ui-btn ${danger ? 'ui-btn--danger' : 'ui-btn--primary'}`;
+  by('ask').returnValue = ''; by('ask').addEventListener('close', () => ok(by('ask').returnValue === 'yes'), { once: true }); ui.open('ask');
+});
+async function run(field, value, done, already, title) {
+  const l = picked(), todo = l.filter((t) => t[field] !== value && t.state !== 'Cancelled'), skip = l.length - todo.length, tail = skip ? ` ${skip} ${already(skip)}.` : '';
+  if (!todo.length) return ui.toast(`Nothing to change. ${skip === 1 ? 'It' : `All ${skip}`} ${already(skip)}.`);
+  if (todo.length > BIG && !(await ask(`${title(todo.length)}?`, `${tail.trim()} You can undo it afterwards.`.trim(), title(todo.length)))) return;
+  const before = new Map(todo.map((t) => [t, t[field]])); todo.forEach((t) => { t[field] = value; }); rows();
+  ui.toast(`${done} ${orders(todo.length)}.${tail}`, { kind: 'good', action: 'Undo', ms: 12000, onAction() { before.forEach((v, t) => { t[field] = v; }); rows(); } });
+}
+const start = (text) => { if (text !== undefined) { by('box').value = text; chosen = new Map(); column = null; } show(); ui.open('paste', by('open')); };
+function take() {
+  const l = got.lines; list = { lines: l, orders: new Set(got.orders.map((t) => t.id)) }; sel = new Set(list.orders); was = null; page = 0; last = null; calm = Date.now() + 500; by('bar').inert = true; setTimeout(() => { by('bar').inert = false; }, 500);
+  rows(); ui.close('paste'); scrollTo(0, 0); by('onlyt').focus({ focusVisible: false }); say();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, input'); if (!b) return; const d = b.dataset; if (Date.now() < calm && (d.use || b.closest('#rows'))) return e.preventDefault();
+    if (b.matches('#rows .ui-check')) {
+      const id = +b.closest('tr').dataset.id, now = shown().map((t) => t.id), i = now.indexOf(id), j = now.indexOf(last);
+      (e.shiftKey && j >= 0 ? now.slice(Math.min(i, j), Math.max(i, j) + 1) : [id]).forEach((x) => (b.checked ? sel.add(x) : sel.delete(x))); last = id; change();
+    } else if (b.matches('[data-page]')) { const now = shown(), on = now.every((t) => sel.has(t.id)); now.forEach((t) => (on ? sel.delete(t.id) : sel.add(t.id))); change(); if (!b.isConnected || b.closest('thead') && sel.size) (document.querySelector('.bar [data-page]') ?? document.querySelector('thead [data-page]')).focus({ focusVisible: false }); }
+    else if (b.matches('[data-clear]')) clear();
+    else if (b.id === 'open' || b.id === 'edit') start();
+    else if (b.id === 'go') take();
+    else if (b.id === 'sample') { by('box').value = SAMPLE.join('\n'); show('.bad .ui-btn'); tell(); }
+    else if (b.id === 'cut') { const got0 = got.over, rest = got.lines.slice(MOST).map((l) => l.text).join('\n'); navigator.clipboard?.writeText(rest).catch(() => {}); by('box').value = got.lines.slice(0, MOST).map((l) => l.text).join('\n'); show(); by('go').focus(); ui.toast(`${plural(got0, 'number is', 'numbers are')} copied. Paste them in a second round.`); tell(); }
+    else if (d.use) { calm = Date.now() + 500; swap(d.for, d.use); }
+    else if (d.pick) { const s = chosen.get(d.pick) ?? new Set(); if (b.checked) s.add(+b.value); else s.delete(+b.value); chosen.set(d.pick, s); show(`[data-pick="${d.pick}"][value="${b.value}"]`); tell(); }
+    else if (b.id === 'back') { was = list; list = null; page = 0; rows(); by('open').focus(); }
+    else if (b.id === 'again') { list = was; rows(); scrollTo(0, 0); by('onlyt').focus({ focusVisible: false }); }
+    else if (b.id === 'all') { matching().forEach((t) => sel.add(t.id)); change(); by('pack').focus({ focusVisible: false }); }
+    else if (b.id === 'prev' || b.id === 'next') { page += b.id === 'next' ? 1 : -1; rows(); last = null; document.querySelector('.list').scrollIntoView(); }
+    else if (b.id === 'unfilter') { by('q').value = by('fwh').value = by('fstate').value = ''; rows(); by('q').focus(); }
+    else if (b.id === 'pack') run('state', 'Packed', 'Marked as packed:', (n) => `${n === 1 ? 'was' : 'were'} packed already`, (n) => `Mark ${orders(n)} as packed`);
+    else if (d.move) { ui.hide(b.closest('.ui-menu')); run('wh', d.move, `Moved to ${d.move}:`, (n) => `${n === 1 ? 'was' : 'were'} there already`, (n) => `Move ${orders(n)} to ${d.move}`); }
+    else if (b.id === 'mail') mail(); else if (b.id === 'cancel') { ui.hide(by('more')); cancel(); }
+    else if (b.id === 'export') { ui.hide(by('more')); ui.toast(`${orders(sel.size)} saved as open-orders.csv${list ? ', in the sequence of your list' : ''}`, { kind: 'good' }); }
+  });
+  async function mail() {
+    const l = picked().filter((t) => t.email), who = new Set(l.map((t) => t.customer)).size, no = sel.size - l.length; if (!l.length) return ask('Nobody to email', 'None of these orders has an email address.', null, 'Close');
+    if (await ask(`Email ${plural(who, 'customer', 'customers')}?`, `They get the current status of ${orders(l.length)}. An email cannot be called back.${no ? ` ${orders(no)} will be left out: no email address.` : ''}`, `Send ${plural(who, 'email', 'emails')}`)) ui.toast(`Sent ${plural(who, 'email', 'emails')}`, { kind: 'good' });
+  }
+  async function cancel() {
+    const l = picked().filter((t) => t.state !== 'Cancelled'), who = new Set(l.map((t) => t.customer)).size; if (!l.length) return ui.toast('These are cancelled already');
+    if (!(await ask(`Cancel ${orders(l.length)}?`, `${plural(who, 'customer gets', 'customers get')} an email straight away. A cancelled order cannot be opened again.`, `Cancel ${orders(l.length)}`, `Keep ${l.length === 1 ? 'it' : 'them'}`, true))) return;
+    l.forEach((t) => { t.state = 'Cancelled'; }); rows(); ui.toast(`Cancelled ${orders(l.length)}. ${plural(who, 'email', 'emails')} sent.`);
+  }
+  by('box').addEventListener('input', () => { column = null; show(); tell(); if (got.table) requestAnimationFrame(() => { by('box').scrollLeft = 0; }); });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'col') { column = +e.target.value; show('#col'); tell(); }
+    else if (e.target.dataset.fix) { const to = e.target.value.trim(); if (to && to !== e.target.dataset.fix) swap(e.target.dataset.fix, to); else e.target.value = e.target.dataset.fix; }
+  });
+  document.addEventListener('focusin', (e) => { if (e.target.dataset?.fix) e.target.select(); });
+  by('q').addEventListener('paste', (e) => {     // a search box keeps one line only, so a list pasted there would be mashed together
+    const text = e.clipboardData?.getData('text') ?? '', l = codes(text).list; if (l.length < 2 || !l.some((x) => INDEX.has(key(x)))) return; e.preventDefault(); start(text); tell();
+  });
+  ['q', 'fwh', 'fstate'].forEach((id) => by(id).addEventListener('input', () => { page = 0; last = null; rows(); }));
+  document.addEventListener('keydown', (e) => {
+    if (by('paste').open) { if (ui.isKey(e, 'mod+enter') && !by('go').disabled) { e.preventDefault(); take(); } return; }
+    if (e.key === 'Escape' && !e.defaultPrevented && sel.size && !document.querySelector(':popover-open:not(.ui-toasts), dialog[open]') && !e.target.matches('#q')) clear();
+  });
+  const s = ui.state; if (s !== 'empty-box') by('box').value = s === 'table-pasted' ? TABLE : SAMPLE.join('\n');
+  rows(); show(); if (s === 'selected') take(); else requestAnimationFrame(() => { ui.open('paste', by('open')); by('box').setSelectionRange(0, 0); by('box').scrollTop = by('box').scrollLeft = 0; });
+});
+</script>
+</body>
+</html>

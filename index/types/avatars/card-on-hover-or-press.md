@@ -16,16 +16,16 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. In the text: the name itself. Names mentioned inside a sentence have the accent colour; the author’s name is bold. Underlined on hover
+1. In the text: the name itself. Names mentioned inside a sentence have the accent colour; the author’s name is bold. Underlined on hover. The picture beside a comment belongs to the name of its author and opens the same card
 2. Card, 336 px, no picture larger than 56 px: picture, name, role, and how to say the name if it is often said wrong
 3. Three facts with an icon each: local time and the difference from yours; where the person is or when they are back; phone number
 4. Two buttons: Message (filled) and Copy number
 
 ## Flow
 
-1. Rest the pointer on a name for 0.45 s: the card opens under the name
+1. Rest the pointer on a name, or on the picture of an author, for 0.45 s: the card opens under the name
 2. Move into the card, or away: away closes it after 0.3 s
-3. Or press the name: the same card opens at once, takes the focus and stays until it is closed
+3. Or press the name or the picture: the same card opens at once, takes the focus and stays until it is closed
 4. Press Message: the card turns into a short text field with Send and Back. If it is night there, or the person is away, one line says so
 5. Send: the card comes back and says "Your message went out at 2:41 pm."
 
@@ -62,7 +62,7 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 ## Accessibility
 
-- The name is a button that announces a dialog; the dialog has the name of the person
+- The name is a button that announces a dialog. The picture is only a larger target for pointer and finger, not a second Tab stop. the dialog has the name of the person
 - Follows the rule for hover: it can be dismissed with Escape, moved onto, and stays
 - Nothing is only in the card: each fact is also on the page of the person
 - The picture is hidden, icons are hidden, facts are whole sentences
@@ -88,9 +88,9 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 ## Tested by agents, not by people
 
-- Feel: Answers who, where and what time it is there, and lets you write at once. You only have to know the name can be pressed.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.4 of 7
-- Easy: Message sent without leaving the text; Local time and the difference are both given; For somebody who left it names the person to ask, with the button
-- Hard: Names in the text give no sign that somebody is away or gone; The card covers the comments under it
+- Feel: Helpful in the middle of reading: rest on a face or a name, see who it is and write, and the page stays put.
+- Reached 6 of 10 goals, 0.9 presses on average, ease 4.3 of 7
+- Easy: Face and name open the same card; A message goes out without leaving the page; Local time shows before you call
+- Hard: Nothing in the text says somebody is away or has left; Useless for a group
 - Still open: The names of authors look like plain bold text until the pointer is on them
 - Verdict: ship

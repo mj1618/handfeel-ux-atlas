@@ -93,10 +93,12 @@ One row per person with their city and local time; change one and the other foll
 - Putting the cursor into the old text after an error: the next try is added to the wrong one. Select it all.
 - Moving linked dates without a word. Somebody may have promised one of them: list old and new days before saving.
 - An Undo that puts the whole form back: it also wipes what was changed since. Put back only what that change touched.
+- Taking away the room under an open calendar the moment a finger lands: the page moves up and the press misses. Close first, move after the press.
+- Changing 1 week to days and getting 1 day: the date jumps by six. Convert the number, unless somebody has just set it.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Second round, by a tester who had not seen the first. Relative date was added after that and tested by a third tester with the same goals, next to the two nearest options; its awkward case on goal 2 is a day that hangs on another one, which moves., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Writing one value counts as one press; so does each key such as Tab or Enter. On goals 0, 1 and 2 the value differs with the kind of field: a day, a time, a birthday or a length. Relative date came later. The numbers for relative date, date input with calendar and quick date menu are from the latest round, by a tester who used every option before reading the earlier results; for relative date, goal 2 is a day that hangs on another one, which moves. The numbers for the other six are from the round before., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for An ordinary date in a business form: **Date input with calendar**. 3 presses for a known date, 2 to shift it by a day, and the only one that asked when 6/7 could be two days. Ease 6 or 7 on every goal
 - Best for A start and an end time: **Time picker with durations**. One step later took 2 presses with the new length in view, and 10 pm to 1.30 was read as the next day
@@ -106,7 +108,7 @@ agent-driven browser session, same goals on every option. Writing one value coun
 - Best for Logging time spent: **Duration field**. 2h15 took 3 presses, a quarter more or less 1, and 30h was put right with one press on the offered 30 min
 - Best for Correcting an exact date and time at a desk: **Segmented date and time input**. A whole date and time went in with 2 presses and a minute was shifted with 2. Avoid it where the answer may be left empty: that took 14
 - Best for Two people in different time zones: **Time with time zone**. The other person's 10 am was typed directly in 3 presses, and the row said at once that it is 2 am here
-- Best for Dates that hang on another date, such as a reminder before a renewal: **Relative date**. One date and the three that follow it moved with 4 presses, after a list of old and new days. In the date input with calendar the three followers alone took 9 presses
+- Best for Dates that hang on another date, such as a reminder before a renewal: **Relative date**. One date and the three that follow it moved with 4 presses, 3 on a phone, after a list of old and new days. In the date input with calendar three dates changed by hand took 9 presses
 
 Goals:
 1. I know exactly what it should be. Put it in, and be sure it was taken the way I meant.
@@ -117,14 +119,14 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Date input with calendar | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 2.6 | 5/5 | 6.6 | 0 |
+| Date input with calendar | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.8 | 0 |
 | Time picker with durations | 4/5 | 4.2 | 5/5 | 5.4 | 4/5 | 4.2 | 5/5 | 5.4 | 2 |
 | Day, month and year fields | 5/5 | 5.4 | 5/5 | 6 | 5/5 | 5.6 | 5/5 | 5.6 | 0 |
 | Quick date menu | 5/5 | 3.4 | 5/5 | 6.4 | 5/5 | 3.8 | 5/5 | 6 | 0 |
 | Segmented date and time input | 5/5 | 5.6 | 5/5 | 5.2 | 5/5 | 6.2 | 5/5 | 4.6 | 0 |
 | Inline calendar with availability | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.8 | 0 |
 | Duration field | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 6.8 | 0 |
-| Relative date | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 3.8 | 5/5 | 6.2 | 0 |
+| Relative date | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 6.2 | 0 |
 | Time with time zone | 4/5 | 3.6 | 5/5 | 5.4 | 4/5 | 3.4 | 5/5 | 5.2 | 2 |
 
 ## On other devices

@@ -13,7 +13,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Lists and feeds (stacked-lists): empty-states, table-filters, loading, pagination, bulk-actions, card-grids
 - Settings pages (settings-pages): text-fields, form-layouts, app-shells, checkboxes-switches, selects, search-boxes, form-validation, inline-messages, page-headers, confirmations, choice-lists, saving-changes, description-lists, switchers, wayfinding, plan-pickers, extra-checks, accordions, team-members, setup-checklists, profile-security, notification-preferences, billing-pages, imports-exports, permissions, integrations
 - Search and results (search-boxes): data-tables, navbars, empty-states, comboboxes, table-filters, launchers, pagination, saved-views
-- Validation and errors (form-validation): text-fields, inline-messages, number-fields, confirmations, saving-changes, date-ranges, long-jobs
+- Validation and errors (form-validation): text-fields, comboboxes, inline-messages, number-fields, confirmations, saving-changes, date-ranges, long-jobs
 - Sign-up and joining (sign-up): sign-in, comboboxes, form-validation, multi-step-forms, address-fields, account-recovery, extra-checks, team-members, first-run, policy-pages
 - Filters (table-filters): data-tables, empty-states, checkboxes-switches, selects, search-boxes, pagination, small-screen-tables, multi-selects, bulk-actions, saved-views
 - Page headers (page-headers): buttons, menus, app-shells, tabs, table-filters, record-pages, stat-tiles, segmented-controls, wayfinding
@@ -25,7 +25,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Landing pages (landing-pages): navbars, sign-up, plan-pickers, footers, faq-pages, policy-pages, contact-pages, comparisons, about-pages, blog-index-pages, event-pages, local-business-pages, changelog-pages, case-study-pages, job-board-pages, portfolio-pages, event-discovery-pages
 - Password reset and session timeout (account-recovery): sign-in, dialogs, sign-up, saving-changes, switchers, extra-checks, profile-security
 - Search results pages (search-results-pages): empty-states, search-boxes, table-filters, loading, launchers, pagination, saved-views, product-listings, ai-answers, seller-shop-pages
-- Bulk actions (bulk-actions): data-tables, checkboxes-switches, table-filters, inline-messages, confirmations, pagination, toasts, long-jobs
+- Bulk actions (bulk-actions): data-tables, checkboxes-switches, table-filters, inline-messages, confirmations, pagination, toasts, editable-grids, long-jobs
 - Pricing and plan pickers (plan-pickers): number-fields, confirmations, choice-lists, segmented-controls, accordions, billing-pages, checkouts, faq-pages, comparisons
 - Repeating rows and line items (line-items): comboboxes, form-validation, number-fields, toasts, editable-grids, imports-exports
 - Notification centres (notification-centres): navbars, empty-states, popovers-tooltips, toasts, banners, notification-preferences, triage-queues
@@ -80,7 +80,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Team wiki pages (team-wiki-pages): launchers, text-editors, help-centres, share-dialogs, docs-pages, ai-answers
 - Feed pages (social-feeds): empty-states, stacked-lists, phone-navigation, loading, notification-centres, public-profile-pages
 - Saved items and wish list pages (saved-items-pages): empty-states, toasts, card-grids, notification-preferences, product-listings, product-pages, baskets, customer-account-pages, share-dialogs, comparisons, order-history-pages, shop-home-pages, listing-detail-pages
-- Client portal pages (client-portal-pages): sign-in, empty-states, timelines, uploads, invoice-editors, status-trackers, customer-account-pages, slot-pickers, message-threads, project-home-pages, my-bookings-pages, forum-home-pages, health-record-pages
+- Client portal pages (client-portal-pages): sign-in, empty-states, timelines, uploads, invoice-editors, status-trackers, customer-account-pages, slot-pickers, message-threads, pay-invoice-pages, project-home-pages, my-bookings-pages, forum-home-pages, health-record-pages
 - Event pages (event-pages): confirmations, banners, calendars, checkouts, slot-pickers, order-confirmation-pages, my-bookings-pages, video-pages, event-discovery-pages
 - My bookings and trips pages (my-bookings-pages): sign-in, empty-states, tabs, stacked-lists, confirmations, drawers, status-trackers, calendars, slot-pickers, order-confirmation-pages, event-pages
 - Small business website pages (local-business-pages): navbars, landing-pages, footers, uploads, faq-pages, slot-pickers, contact-pages, shop-home-pages, about-pages, event-discovery-pages

@@ -4,12 +4,12 @@
 The whole manual on one page, with a contents list and a search inside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized tools of up to about 20 parts, command references, house rules, anything read offline
 - Avoid when: There are hundreds of pages, or several kinds of reader who should not see each other's parts
-- Gains: The browser's own search works on all of it; Nothing to click open, and it can be read from start to end; Prints and saves as one document; One file to write, check and publish
-- Costs: Feels heavy when it grows, and loads slowly; Search engines have one title for everything; Easy to lose your place without the list; A short answer sits between long lists
+- Gains: Every part is one press away in a list of 14, and the browser's own search works on all of it; Nothing to click open, and it can be read from start to end; Prints and saves as one document; One file to write, check and publish
+- Costs: Finds only the exact words: "only getting 50" finds nothing, "50" does; Feels heavy when it grows, and loads slowly; Search engines have one title for everything; Easy to lose your place without the list; A short answer sits between long lists
 - Seen in: jq, curl, GNU Bash
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/single-page-manual.html (add `?state=searching`, `?state=print`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/single-page-manual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/docs-pages/previews/single-page-manual-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The current hit is inverted, the others are tinted. Next after the last one begins again at the first. A hit that is off the screen is brought to the middle
 - The browser's own search still works, because nothing is folded or loaded later
 - Parts without hits stay in the contents, in grey, so the list does not jump
-- The contents mark the part being read
+- The contents mark the part being read. While finding, that is the part with the current hit
 - Changing the language looks the word up again in the new examples
 - On paper long lines of code are broken, not cut. A parameter or an example is never split over two sheets. Code is printed in the language that is chosen, and the bar above says which
 - Room of 40% of a window after the last part lets every heading reach the top
@@ -45,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Normal: contents, no marks
 - Finding: counter "4 of 11", arrows, numbers beside the parts
-- Not found: the counter says Not found and the arrows are off. The page does not move
+- Not found: the counter says "Not found", and "Try one word" is added when you typed several. The arrows go. The page does not move
 - Before printing: sheet view with a bar: how it prints, Back to the manual, Print
 - Old version: notice under the header, everything on the page is for that version
 
@@ -71,17 +71,27 @@ The header has a second row that stays: a contents button and the find field ove
 ## Wording
 
 - "Find in this manual", not "Search": it says what is covered
-- Hits as "4 of 11". No hits as "Not found"
+- Hits as "4 of 11". No hits as "Not found. Try one word"
 - Refer to parts by name and not by number, because numbers change
 
 ## The same job elsewhere
 
 - terminal: The manual page of a command: one long text in a pager, / to find, n for the next hit.
 - eink: Saved as a book: flip by part, with your real place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
-- phone: One part at a time when it is read more than searched.
+- phone: One part at a time when it is read more than searched. See [Guide split into pages](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/guide-in-pages.md) in Breadcrumbs and page contents: One part per page, with a list of parts on top and the next part named at the end.
 - print: A PDF of the same text with page numbers in the contents.
 
 ## Also consider
 
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
+
+## Tested by agents, not by people
+
+- Feel: Like a good booklet: one numbered list, one text, and a finder that counts its hits.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
+- Easy: All parts in one list, nothing hidden; Typing "limit" shows 9 hits and how many are in each part; Printing shows the sheets first
+- Hard: The finder wants the exact words: "only getting 50" finds nothing, "next page" finds 4; Long to scroll on a phone
+- Still open: The finder does not suggest a near match, unlike the search of the other options.
+- Verdict: ship
