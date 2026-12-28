@@ -229,7 +229,7 @@
     const box = $('.vals', host), ins = $$('input', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', JSON.stringify(field.bands[o.dataset.i]) === JSON.stringify(read())));
     const value = (i) => { const t = i.value.replace(/[^\d.]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
     arrows(box, box, (o) => { const b = field.bands[o.dataset.i], off = o.getAttribute('aria-selected') === 'true', v = off ? [null, null] : [...b]; write(v); ins.forEach((x, i) => { x.value = num(v[i]); }); paint(); });
-    let wait; ins.forEach((x) => { x.oninput = () => { clearTimeout(wait); wait = setTimeout(() => { write(ins.map(value)); paint(); }, 250); }; x.onchange = () => { clearTimeout(wait); let v = ins.map(value); if (v[0] != null && v[1] != null && v[0] > v[1]) { v = [v[1], v[0]]; ins.forEach((y, i) => { y.value = v[i]; }); } write(v); paint(); }; });
+    let wait; ins.forEach((x) => { x.oninput = () => { clearTimeout(wait); wait = setTimeout(() => { write(ins.map(value)); paint(); }, 250); }; x.onchange = () => { clearTimeout(wait); let v = ins.map(value); if (v[0] != null && v[1] != null && v[0] > v[1]) { v = [v[1], v[0]]; ins.forEach((y, i) => { ui.write(y, v[i]); }); } write(v); paint(); }; });
     paint();
   }
   function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true), from = () => F } = {}) {

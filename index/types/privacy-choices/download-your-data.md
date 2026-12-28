@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. A bar counts the parts collected. Cancel stops it
 4. An email comes, and the card says “Your copy is ready”, with the last day and “Download 48 MB”
 5. Press Download: the password is asked first, then the file is saved
-6. “Prepare another copy” brings the form back; “Delete this file now” removes the file, not the data
+6. “Prepare another copy” brings the form back, and the ready one moves to the earlier copies with “Open” until its last day; “Delete this file now” removes the file, not the data
 
 ## Behaviour
 

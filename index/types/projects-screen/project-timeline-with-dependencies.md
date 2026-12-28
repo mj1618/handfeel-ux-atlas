@@ -4,12 +4,12 @@
 Tasks as bars on a calendar; move one and see what else moves before you save.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Leads with a promised date and tasks that wait for each other: websites, events, building, launches
 - Avoid when: Work comes in small pieces without an order, or nobody keeps the dates up to date
 - Gains: Shows what a delay does to the end date, before it is saved; “Can slip” says for each task how late it may be; Several people see why their dates move
-- Costs: The most work to build and to keep true; Hard to read for people who look at it once a month; Links and bars need a wide screen
+- Costs: The most work to build and to keep true; Hard to read for people who look at it once a month; Links and bars need a wide screen; Says nothing about hours: a task can go to somebody who is already full
 - Seen in: Asana timeline (links between bars, later tasks are pushed), GitHub Projects roadmap (items dragged along dates, lines for milestones), Microsoft Planner (timeline view)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/project-timeline-with-dependencies.html (add `?state=unsaved-move`, `?state=launch-moved`, `?state=tight`, `?state=view-only`, `?state=loading`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies-phone.jpg)
@@ -28,23 +28,26 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The page opens two weeks before today, with the launch in view.
-2. Drag a bar to another day, or its right end to make it longer. Everything after it that would collide moves at once. The old places stay as dashed outlines.
+2. Drag a bar to another day, or its right end to make it longer. A bar that has started keeps its start: wherever you hold it, only the end moves. Everything after it that would collide moves at once. The old places stay as dashed outlines.
 3. Let go. The bar at the bottom says “Launch moves from Fri 22 Jan to Wed 27 Jan”, how many tasks move, and that nothing is saved.
 4. “See dates” lists every task with its old and new dates. More tasks can be moved before saving.
 5. “Save dates” saves them all together. The people on them get a message. Undo stays for some seconds.
 6. If the launch has moved, the sentence on top says so and that the client does not know yet, with the button “Tell Karen” and a message to check.
-7. Press a bar or a name for start and end as fields, how far it can slip, what it waits for and what comes after it.
+7. Press a bar or a name for a small window: who does it, start and end as fields, how far it can slip, what it waits for, what waits for it, and “Mark as done”.
 
 ## Behaviour
 
 - A task starts on the first working day after the last thing it needs is done, or later.
 - What is pushed keeps its length in working days. It is pushed only as far as needed; free days in between are used up first.
 - Nothing moves earlier by itself.
+- If the launch moves past the right edge, the chart scrolls just far enough to show it.
 - A task cannot be put before what it needs. It lands on the first possible day, and a note says why.
 - Done tasks do not move. Weekends and holidays are never a start or an end.
 - “Can slip” is the number of working days a task can end later before the launch moves. It is worked out again after each change.
 - “Tight” shows only tasks with one day or less.
 - New dates are only on this screen until saved. Cancel brings all of them back.
+- Another person, and done, are saved at once with Undo, because they move no other date.
+- While you try a date, the window says at once whether the launch stays or moves.
 - The bar that is open or being dragged has its lines in the accent colour.
 
 ## States
@@ -60,27 +63,27 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Arrow up and down on a bar: other task
-- Arrow left and right: one working day earlier or later
+- Arrow left and right: one working day earlier or later. For a task that has started, only its end
 - Shift with arrow left or right: one day shorter or longer
 - Enter: opens the dates
 - Escape: closes them, or ends a drag without a change
 
 ## On a phone
 
-No bars. The same tasks as a list by week, “Late or stuck” first. Each row has the person, the dates and how far it can slip. A press opens start and end in a sheet. The bar at the bottom is the same, with Cancel and Save, and it matters more here because the effects are out of sight.
+No bars. The same tasks as a list by week, “Late or stuck” first. Each row has the person, the dates and how far it can slip. A press opens person, start, end and done in a sheet that also says what a new date does to the launch. The bar at the bottom is the same, with Cancel and Save, and it matters more here because the effects are out of sight.
 
 ## Accessibility
 
 - Each bar is a button named with task, dates, person, state and how far it can slip.
 - After a move with the keys, the new dates and the new launch date are read out.
-- The lines are hidden from screen readers. The same facts stand in words behind each bar: “Cannot start before”, “After it comes”.
+- The lines are hidden from screen readers. The same facts stand in words behind each bar: “Cannot start before”, “Waits for this”.
 - The calendar scrolls by itself and can be focused; the task names stay.
 
 ## Wording
 
 - Answer first: “Launch on Fri 22 Jan still works”.
 - “Can slip 5 days”, not “total float” or “slack”.
-- “Launch moves from Fri 22 Jan to Wed 27 Jan. That is 2 working days later. Nothing is saved yet.”
+- “Launch moves from Fri 22 Jan to Wed 27 Jan. That is 2 working days later. The dates are not saved yet.”
 - “It cannot start before Booking form is done, on Fri 8 Jan.”
 
 ## The same job elsewhere
@@ -98,3 +101,12 @@ No bars. The same tasks as a list by week, “Late or stuck” first. Each row h
 - [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 - Alternative to [Project timeline by team](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+
+## Tested by agents, not by people
+
+- Feel: Dense, but it is the only one that says what a late task costs before anything is saved.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: Seeing what a new date does to the launch; Trying dates and taking them back
+- Hard: Reading it the first time; Finding one person's work; Knowing who has room
+- Still open: No filter by person.; On a phone the links between tasks are only listed inside each task.
+- Verdict: ship-with-caveats

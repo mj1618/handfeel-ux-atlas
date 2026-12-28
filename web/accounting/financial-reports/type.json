@@ -46,7 +46,7 @@
     {
       "if": "Somebody checks one account entry by entry",
       "use": "general-ledger-account-view",
-      "because": "Every entry in date order with the balance after it. It is where wrong and double entries are found."
+      "because": "Every entry in date order with the balance after it. It marks a bill that was entered twice, and takes it out or moves it to another account."
     },
     {
       "if": "Several people finish a month and nobody may change it afterwards",
@@ -94,7 +94,7 @@
         "What is in this account?",
         "It is the entries",
         "Poor: debit and credit",
-        "The account of an entry",
+        "Move an entry, remove a double",
         "Good: entries become two-line rows",
         "Medium: long lists"
       ],
@@ -330,6 +330,7 @@
         ],
         "behaviour": [
           "The sum stands on the heading, open or folded, so nothing jumps to another place",
+          "The table head with the period stays in view while the page scrolls",
           "Income and costs are both shown as plus. Only what goes against its own section has a minus, such as refunds",
           "Lines without an amount are left out. View brings them back, and turns account numbers and the percent column on and off",
           "Entries can be ordered by largest or newest. The choice holds for all accounts",
@@ -356,7 +357,7 @@
           "Enter or Space: open, fold, or show the entry",
           "Escape: close the drawer and go back to the entry"
         ],
-        "phone": "Name and amount only; the percent column goes. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.",
+        "phone": "Name and amount only; the percent column and its switch in View go. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.",
         "a11y": [
           "A real table with a caption. Each opening line is a button that says whether it is open",
           "The number of entries is announced when an account opens",
@@ -471,7 +472,9 @@
           "The plan has no entries, so lines do not open there",
           "The reasons in the sentence are the lines with the largest effect on profit in the direction of the change",
           "12 months: a cell is tinted when it is at least $1,000 and 40% away from the middle month of that line. Pressing or hovering says what is usual",
-          "12 months opens scrolled to the newest month"
+          "12 months opens scrolled to the newest month",
+          "With two periods the column heads stay in view while the page scrolls",
+          "The limit takes numbers only. Anything else is refused with a message, and the old limit stays"
         ],
         "states": [
           "Last year, month before, plan",
@@ -555,7 +558,7 @@
       "tradeoffs": {
         "gains": [
           "Every figure in a report can be proved here",
-          "Wrong and double entries stand out in the row",
+          "A bill entered twice is marked in the row, and removed there",
           "Leads from one account to the other side of the entry"
         ],
         "costs": [
@@ -583,26 +586,27 @@
         "flow": [
           "Arrive from a figure in a report, or choose the account",
           "Read down to the entry that does not fit, or search for a name, a sum or a reference",
-          "Press the entry. The drawer shows both sides of it",
+          "Press the entry. The drawer shows both sides of it, and its document opens there",
           "Press the other account to go there. \"Back to Courier and delivery\" brings back the same filter",
-          "Wrong account: press Move to another account, choose it, and it leaves the list. A message offers Undo"
+          "Wrong account: press Move to another account, choose it, and it leaves the list. A message offers Undo",
+          "Entered twice: the drawer names the other bill. Compare the two, then remove one. A message offers Undo"
         ],
         "behaviour": [
           "Oldest entry first, always. The order cannot be changed, because the balance follows from it",
           "Income and expense accounts start at zero on the first day of the financial year; all others carry their balance on",
           "While a search or filter is on, the balance column goes away and the last row is the sum of the shown entries",
           "Search takes names, words, references, days, and sums with or without a thousands comma",
-          "Entered twice? means the same supplier, sum and words within three days. It is a question, nothing is changed",
+          "Entered twice? means the same supplier, sum and words within three days. It is a question: nothing is changed until somebody presses Remove. Only an unpaid bill in an open month can be removed",
           "An entry can be moved only in an open month, and only to an account of the same kind",
           "In a closed month the drawer says so and offers a correcting entry from the first open day",
           "Sales, wages and payments cannot be moved here. They are put right where they were made",
-          "60 entries, then 100 more at a time. The figures at the top always count all of them",
+          "60 entries, then 100 more at a time. The figures at the top always count all of them, and the column heads stay in view",
           "Arrow buttons in the drawer go through the entries that are shown"
         ],
         "states": [
           "All entries with the balance",
           "Filtered: \"13 of 24 entries\", without the balance",
-          "Entry open, with a warning if it looks double",
+          "Entry open. If it looks double, a warning with the other bill and a button to remove this one",
           "Entry in a closed month",
           "Account with more than a thousand entries",
           "Account without entries",
@@ -703,7 +707,7 @@
         ],
         "flow": [
           "The first check with something to do is open when you arrive",
-          "Settle what it lists: attach the found file, remove the double, or go on without and say why",
+          "Settle what it lists: attach the found file, remove the double, or accept the bill without a document and say why",
           "The check ticks itself when nothing is left, and the next one opens",
           "The last check is reading the statement, with the largest changes beside it",
           "Close November turns into the main button. Press it, read the final profit, and confirm",
@@ -715,7 +719,7 @@
           "Close November can always be pressed. With open checks it lists them as links in place of closing",
           "The months are closed in order. A month cannot be closed while an earlier one is open",
           "A check that was done can be opened again by hand with \"Something is wrong\"",
-          "Go on without a document needs a reason, which is kept with the bill",
+          "Accept without a document needs a reason, which is kept with the bill",
           "Closing locks every entry dated in the period: add, change and delete",
           "Opening again is for named people, needs a reason, tells the others, and opens later closed months too",
           "After opening again, everything that changes is listed against the figures of the closing, and the last look has to be done again",
@@ -829,7 +833,7 @@
           "Set the date and write what it is for",
           "Type a part of an account name or its number, Enter, then a note and a sum on one side",
           "A new empty line appears as soon as the last one is used",
-          "The bar says \"120.00 left to place in credit\". Press \"Put it in the last line\", then choose the account",
+          "The bar says \"120.00 left to place in credit\". Press \"Fill it in\", which puts it in the line that waits for it, then choose the account if it is missing",
           "When both sides are equal the bar says so",
           "Post entry. The page turns into the posted entry"
         ],
@@ -838,7 +842,7 @@
           "The missing sum is worked out when a cell is left, not with each digit. An empty line shows it in grey on the side where it belongs; Enter there takes it",
           "Sums can be written: 1200/12 becomes 100.00",
           "Rows pasted from a spreadsheet (account, note, debit, credit) become lines. Accounts that are not found stay empty and are counted in the message",
-          "Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one",
+          "Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one. When the sides differ, the bar turns red: \"Not posted. 120.00 is missing in credit\"",
           "A date in a closed month is refused at once, with a button for the first open day",
           "Reverse it: the same entry with swapped sides, by default on the first of the next month",
           "Repeat it: every month or three months on the last day, a number of times or until stopped. The next two days are written out",
@@ -949,7 +953,7 @@
         "flow": [
           "The largest change without an explanation is already chosen",
           "Look at who made the difference and whether it happened before",
-          "Write what caused it. \"Start with the figures\" writes names and sums into the field, ending with \"Because\"",
+          "Write what caused it. \"Insert the figures\" writes names and sums into the field, ending with \"Because\"",
           "Say whether it is a one-off or will stay",
           "Save and next: the row gets a check mark and the next open one is chosen",
           "After the last one, read all of them and send them with the statement"
@@ -963,6 +967,7 @@
           "An explanation belongs to one comparison. The one against last year is not shown against last month",
           "What is typed is kept when another line is opened, also before it is saved",
           "An empty explanation, or one that stops at \"Because\", is not taken",
+          "The limit takes numbers only; anything else is refused with a message",
           "Any row can be opened in any order. A saved explanation can be changed or removed, with Undo"
         ],
         "states": [

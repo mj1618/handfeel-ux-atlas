@@ -4,7 +4,7 @@
 Six weeks side by side; drag a bill to a later week and see if the money lasts.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners who decide each week which bill to pay when, with little money to spare
 - Avoid when: There is always plenty in the bank, or dates and amounts are not kept up: the plan would be wrong
@@ -92,3 +92,11 @@ The line stays on top, small. Under it the weeks follow each other as lists, eac
 - [Batch bill payment](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
 - [Business owner dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
 - Alternative to [One-page transfer form](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/one-page-transfer-form.md) in Banking: accounts, payments and cards: All fields on one page, with the balance after and the arrival time beside them.
+
+## Tested by agents, not by people
+
+- Feel: You move one bill and the whole month answers. The old line stays as dots, so you see what you gained.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 2.6 of 7
+- Easy: Seeing the short day more than two weeks ahead; Moving a bill by pressing, dragging or keys, with the same result; Trying things without changing the books
+- Hard: Useless without due dates on everything; On a phone the weeks are one long list, and the line is far from the bill you move; Paying late is only marked, it does not say what the supplier thinks of it
+- Verdict: ship

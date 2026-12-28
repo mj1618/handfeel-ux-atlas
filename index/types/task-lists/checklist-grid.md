@@ -104,6 +104,7 @@ No grid. A switch at the top picks Customers or Steps. Each is a list with what 
 - [Order list with progress bars](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
 - [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md) in Financial reports and ledgers: A list of checks with proof under each, and a lock on the month when all are done.
+- Alternative to [Onboarding tracker](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/onboarding-tracker.md) in HR screens: A column per new starter, a row per task. The head of each column says if the person can start.
 
 ## Tested by agents, not by people
 

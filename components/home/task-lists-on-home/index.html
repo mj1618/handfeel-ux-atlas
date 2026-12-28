@@ -132,7 +132,7 @@
   /* One task has all the words: do it. Some of the words: ask. Several: name them and do nothing. */
   function pick(said, run, q, yes) {
     const go = (t) => { tab = lists.todo.includes(t) ? 'todo' : 'shop'; page = Math.floor(lists[tab].indexOf(t) / 8); run(t); }, w = said.replace(/^bought /, ''), [all, some, n] = find(w);
-    if (all.length === 1 && (n > 1 || !CHORE.test(all[0].t) || words(all[0].t)[0] !== words(w)[0])) return go(all[0]); if (all.length > 1) return nope(`Which one: ${all.slice(0, 3).map((t) => t.t).join(', or ')}? Say its whole name`);
+    if (all[0] && all.every((t) => t.t === all[0].t) && (n > 1 || !CHORE.test(all[0].t) || words(all[0].t)[0] !== words(w)[0])) return go(all[0]); if (new Set(all.map((t) => t.t)).size > 1) return nope(`Which one: ${all.slice(0, 3).map((t) => t.t).join(', or ')}? Say its whole name`);
     if (some[0]) return check(q(some[0]), yes, () => go(some[0])); bar(plain('That is not on the list', `I heard “${said.slice(0, 60)}”`)); speak('That is not on the list');
   }
   hf.on('voice', heard);

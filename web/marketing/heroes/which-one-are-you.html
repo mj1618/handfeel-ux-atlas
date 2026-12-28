@@ -61,7 +61,7 @@
   @media (max-width: 860px) { .hero { padding: 28px 0 48px; } .hero h2 { margin-top: var(--sp-6); } .ways { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .way { display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: var(--sp-3); align-items: center; padding: var(--sp-4); } .way b { font-size: 18px; line-height: 24px; } .way > span { margin-top: 2px; font-size: var(--fs-14); line-height: 20px; } .way .go { grid-column: 2; grid-row: 1 / span 2; padding: 0; margin: 0; } .way .go span { display: none; }
     .mine { grid-template-columns: minmax(0, 1fr); } .switch { margin-bottom: var(--sp-5); } .switch .ui-segment { display: flex; width: 100%; } .switch .ui-segment button { flex: 1; } .mine .acts .ui-btn { flex: 1 1 100%; } }
   @media (prefers-reduced-motion: reduce) { .way, .way svg { transition: none; } }
-  @media (max-width: 860px) { .unsure { line-height: 32px; } }
+  @media (max-width: 860px) { .unsure { line-height: 36px; } }
 </style>
 </head>
 <body>
@@ -131,7 +131,7 @@ function goRooms(q = {}, by) {
   if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
   show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
     const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
-    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${q.hours ? '$' + r.p * Math.min(6, q.hours) + (q.every && q.every !== 'once' ? ' each time' : ' for ' + plural(q.hours, 'hour')) : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
   }).join('') + '</ul>', { by, hash: '#rooms' });
 }
 /* One field and one button: starting a company account or listing a room. */
@@ -195,6 +195,8 @@ $('#m-b').onclick = (e) => (WAYS[now].start ? goStart(WAYS[now].start, e.current
 $('.brand').addEventListener('click', () => { if (now) { history.pushState({}, '', location.pathname + location.search); choose(''); } });
 addEventListener('popstate', () => { const k = location.hash.slice(1); if (WAYS[k] ? k !== now : now && !['rooms', 'start'].includes(k)) { const was = now; choose(WAYS[k] ? k : ''); if (!WAYS[k] && was) $(`[data-way="${was}"]`).focus({ preventScroll: true }); } });
 document.addEventListener('ui:state', () => {
+  /* Every group has its own address, so an advert can lead straight to it. */
+  if (ui.state === 'default' && WAYS[location.hash.slice(1)]) choose(location.hash.slice(1), { focus: false });
   if (ui.state === 'company-chosen') choose('company', { focus: false });
   if (ui.state === 'owner-chosen') choose('owner', { focus: false });
   if (ui.state === 'returning') { choose('company', { focus: false }); $('#last').hidden = false; }

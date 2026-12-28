@@ -60,7 +60,7 @@ body { margin: 0; background: var(--surface); }
 .part { display: grid; gap: 8px; } .part h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .part h3 span { margin-left: 4px; color: var(--text-muted); font-weight: var(--fw-regular); } .part p { margin: 0; }
 .stop { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--warn); border-radius: var(--r-lg); } .stop h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .stop p { margin: 0; line-height: 20px; } .stop .acts { display: flex; flex-wrap: wrap; gap: 8px; } .stop h3 { display: flex; gap: 8px; } .stop h3 .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
 .next { list-style: none; margin: 0; padding: 0; display: grid; } .next button { display: flex; width: 100%; gap: 12px; justify-content: space-between; align-items: baseline; padding: 8px; margin: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .next { margin: 0 -8px; } .next button:hover { background: var(--wash-1); } .next button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .next span:last-child { flex: none; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
-.clash { display: grid; gap: 8px; justify-items: start; padding: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); font-size: var(--fs-13); line-height: 19px; } .clash p { margin: 0; }
+.clash { display: grid; gap: 8px; justify-items: start; padding: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); font-size: var(--fs-13); line-height: 19px; } .clash p { margin: 0; } #p-steps .ui-choice { min-height: 28px; } .clash .ui-btn { margin: 0; }
 .talk { display: grid; gap: 16px; }
 .panel__foot { display: flex; align-items: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); } .panel__foot .ui-textarea { flex: 1; min-width: 0; min-height: var(--h-lg); height: var(--h-lg); max-height: 140px; padding: 7px 12px; resize: none; field-sizing: content; }
 .panel__foot .ui-textarea:not(:placeholder-shown) { height: auto; }
@@ -256,8 +256,8 @@ function drawStuck() {
   else el.innerHTML = `<form class="stop" id="s-form"><h3>What is it waiting for?</h3><div class="ui-field"><label class="ui-label" for="s-what">What is missing</label><input class="ui-input" id="s-what" placeholder="The approved price list" required></div><div class="ui-field"><label class="ui-label" for="s-who">Who can solve it</label><span class="ui-select"><select id="s-who"><option>Karen Whitlock, Bellwood Dental</option>${Object.keys(PEOPLE).map((p) => `<option>${nameOf(p)}</option>`).join('')}</select></span></div><div class="acts"><button class="ui-btn">Mark as stuck</button><button class="ui-btn ui-btn--ghost" type="button" id="s-cancel">Cancel</button></div></form>`;
 }
 function drawClash() {
-  const t = get(open), el = by('clash'), bad = t.state === 'done' || !t.due ? [] : holds(t).filter((x) => x.start && x.start <= t.due);
-  el.hidden = !bad.length; el.innerHTML = bad.map((x) => `<div class="clash"><p><b>${esc(x.title)}</b> starts ${near(x.start)}, before this is done.</p><button class="ui-btn ui-btn--sm" data-after="${x.id}">Start it ${wdm(workFrom(plus(t.due, 1)))} instead</button></div>`).join('');
+  const t = get(open), el = by('clash'), seen = new Set(), after = (p) => p.state === 'done' || !p.due ? [] : holds(p).flatMap((x) => seen.has(x.id) || !x.start ? [] : (seen.add(x.id), x.start <= p.due ? [[x, p]] : after(x))), bad = after(t); // a task that was moved can now be in the way of the next one
+  el.hidden = !bad.length; el.innerHTML = bad.map(([x, p]) => `<div class="clash"><p><b>${esc(x.title)}</b> starts ${near(x.start)}, before ${p === t ? 'this' : `<b>${esc(p.title)}</b>`} is done.</p><button class="ui-btn ui-btn--sm" data-after="${x.id}" data-behind="${p.id}">Start it ${wdm(workFrom(plus(p.due, 1)))} instead</button></div>`).join('');
 }
 function drawNext() {
   const t = get(open), l = holds(t), el = by('p-next-up'); el.hidden = !l.length || t.state === 'done';
@@ -281,7 +281,7 @@ document.addEventListener('click', (e) => {
   if (b = on('[data-act]')) { const id = menuFor; if (b.dataset.act === 'delete') return change('Task deleted', () => { tasks = tasks.filter((t) => t.id !== id); }); stuckForm = true; if (open === id) drawStuck(); else { show(id, { focus: false }); stuckForm = true; drawStuck(); } return setTimeout(() => { by('s-what').focus(); by('p-body').scrollTop = 0; }, 50); }
   if (on('[data-close]')) return shut();
   if (b = on('[data-jump]')) return show(b.dataset.jump);
-  if (b = on('[data-after]')) { const x = get(b.dataset.after), t = get(open), len = workDays(x.start, x.due); return change(`${x.title} starts ${wdm(workFrom(plus(t.due, 1)))}`, () => { const y = get(b.dataset.after); y.start = workFrom(plus(get(open).due, 1)); y.due = addWork(y.start, len); }); }
+  if (b = on('[data-after]')) { const x = get(b.dataset.after), to = workFrom(plus(get(b.dataset.behind).due, 1)), len = workDays(x.start, x.due); return change(`${x.title} starts ${wdm(to)}`, () => { const y = get(b.dataset.after); y.start = to; y.due = addWork(to, len); }); }
   if (b = on('[data-add]')) { adding = b.dataset.add; ui.toast.clear(); return draw('add'); }
   if (on('[data-addstop]')) { const c = adding; adding = null; draw(); return $(`[data-add="${c}"]`)?.focus(); }
   if (on('[data-unfold]')) { folded = false; draw(); return by('board').scrollTo({ left: 9999 }); }
@@ -315,7 +315,7 @@ document.addEventListener('submit', (e) => {
 });
 by('remind').addEventListener('close', () => { if (by('remind').returnValue !== 'send') return; get(open).stuck.told = 'just now'; by('remind').returnValue = ''; drawStuck(); by('s-remind').focus(); ui.toast(`Reminder sent to ${whoShort(get(open).stuck.who)}`, { kind: 'good' }); });
 by('panel').addEventListener('change', (e) => { if (e.target.dataset.step === undefined) return; const t = get(open), s = t.steps[e.target.dataset.step]; s[1] = e.target.checked ? 1 : 0; $('h3 span', by('p-steps')).textContent = `${t.steps.filter((x) => x[1]).length} of ${t.steps.length}`; draw(); });
-by('p-facts').addEventListener('ui:change', (e) => { const t = get(open), v = e.detail.value || null; if (v === t.due) return; const was = keep(); t.due = v; if (t.start > v && v) t.start = v; draw(); drawClash(); ui.toast(v ? `Due ${near(v)}` : 'No due date', { action: 'Undo', onAction() { tasks = was; draw(); if (open) drawTask(); } }); });
+by('p-facts').addEventListener('ui:change', (e) => { const t = get(open), v = e.detail.value || null; if (e.detail.bad || v === t.due) return; const was = keep(); t.due = v; if (t.start > v && v) t.start = v; draw(); drawClash(); ui.toast(v ? `Due ${near(v)}` : 'No due date', { action: 'Undo', onAction() { tasks = was; draw(); if (open) drawTask(); } }); });
 
 /* ---- Keys: arrows walk over the cards, Shift with left and right carries one ---- */
 document.addEventListener('keydown', (e) => {

@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation.
-- Avoid when: Automations never touch single records, such as reports by the clock. It does not replace the list that shows a failure of all.
+- Avoid when: Automations never touch single records, such as reports by the clock. It does not replace the list that shows a failure of all. Take automation-builders/run-history when it is about one automation and everybody in it; this one when it is about one customer or order.
 - Gains: Answers a customer’s question without leaving the order; Shows what is still to come, so it can be stopped in time; Explains a missing email with the condition that was not met
 - Costs: The reasons for not starting have to be stored, or worked out again; One more tab on a page that is often full; A problem of all orders looks like a problem of this one
 - Seen in: Customer.io (journeys on a profile), HubSpot (why a record did or did not enrol), Shopify (search Flow runs from an order)

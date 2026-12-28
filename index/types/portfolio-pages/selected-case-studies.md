@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. A line between cases. The picture stays on the same side, so that the texts stand under each other.
 5. More projects: the others as rows with a small picture, name, kind, place and year, in two columns.
 6. Page end: earlier work as a plain text list (year, name, place), two short texts about the studio, then email, phone, who answers and by when.
-7. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
+7. A project page is the same for every way in: Back, name, one sentence, six facts in a row (place, year, size, building cost, time on site, who for), large picture, three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name. A tall picture stands beside the facts and texts. On a phone the picture comes before the facts.
 
 ## Flow
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - The first case is the one closest to the work you want next.
 - Pictures below the first case load when they come near.
 - A case without permission to show pictures can still be told, without names.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -90,9 +91,9 @@ The picture runs from edge to edge, then name, figure, the three texts and the b
 
 ## Tested by agents, not by people
 
-- Feel: The most convincing: a figure and three short texts beside the picture, nothing to open.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 4.6 of 7
-- Easy: 340 books a week, 90 before: the proof was on the first screen, with no press; The three headings are the same in every case, so the texts can be skimmed
-- Hard: The bakery is not among the four; it was almost four screens down in More projects; Only four large pictures, so taste is judged from less; Cost is one press further
-- Still open: With four cases, somebody with another kind of job has to scroll past all of them
+- Feel: The most convincing page: the result is a number beside the picture, and nothing has to be opened.
+- Reached 10 of 10 goals, 1 presses on average, ease 4.9 of 7
+- Easy: The first screen says 340 books a week, 90 before; The same three headings in every case, so the texts can be skimmed
+- Hard: The kitchen is not among the four; it came after about three screens on a computer and more on a phone; A case read here but not opened is not listed in the message
+- Still open: Somebody with another kind of job has to pass all four cases first
 - Verdict: ship

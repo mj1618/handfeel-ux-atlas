@@ -4,12 +4,12 @@
 Your tasks from every project, next to today’s calendar, with the free hours added up.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who get tasks from several projects and have meetings in between
 - Avoid when: A lead wants to see the team, or nobody writes down how long a task takes
-- Gains: One list instead of a look into every project; Says early that the day is too short, and which task can wait; A task on the calendar has a time, and others see that you are busy
-- Costs: Every task needs a guess of its length; Needs access to the calendar; Shows nothing of what the others do
+- Gains: One list instead of a look into every project; What to do first is on top when the page opens: nothing to press; Says early that the day is too short, and which task can wait; A task on the calendar has a time, and others see that you are busy
+- Costs: Every task needs a guess of its length; Needs access to the calendar; Shows nothing of what the others do, so a team problem goes unseen here; Work can only be given away by asking the lead
 - Seen in: Sunsama (tasks beside the calendar, drag to a time), Microsoft Planner (My Tasks and My Day), Asana (My tasks), Motion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/my-tasks-with-calendar.html (add `?state=overloaded`, `?state=day-done`, `?state=nothing-yet`, `?state=no-calendar`, `?state=loading`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. When it does not fit, a box below: how much too much, which task can wait and why, one button that moves it.
 4. A line to add a task by typing.
 5. The list: Today, Tomorrow, Later this week, Next week, No day yet. Each heading has its sum of hours.
-6. Row: tick box, title with its project below, due date, length, then “Plan” or the time it is planned for, then more.
+6. Row: tick box, title with its project below, due date, length, then “Plan” or the time it is planned for, then more. The title opens a few lines under the row: what it is about, who waits for it and what they do next.
 7. Right, 400 px: five working days as buttons, each with a small bar for how full it is; below, the hours of the chosen day from 8:30 am to 6 pm. Meetings are grey, lunch is striped, tasks are in the accent colour. A line marks the time now.
 
 ## Flow
@@ -30,10 +30,11 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press “Plan”: the task goes into the smallest gap that is long enough. The button becomes the time, “12:00 pm”. A note says “12:00 pm to 12:30 pm, today” with Undo.
 3. Or drag the row onto an hour. While you hold it, the block shows its time, or “Not free” in red.
 4. Drag a row onto a day at the top to move it there without a time.
-5. Press a planned time: the calendar shows that block.
-6. Too much for the day: press “Move it to tomorrow” in the box. The sentence on top is right at once.
-7. Nothing can wait: the box offers “Ask Grace what can wait”, with a message that lists what is due.
-8. Tick a task. It stays where it is, crossed out, and its time counts as free.
+5. Press a title: what the task is about and who waits for it opens under the row. One row is open at a time.
+6. Press a planned time: the calendar shows that block.
+7. Too much for the day: press “Move it to tomorrow” in the box. The sentence on top is right at once.
+8. Nothing can wait: the box offers “Ask Grace what can wait”, with a message that lists what is due.
+9. Tick a task. It stays where it is, crossed out, and its time counts as free.
 
 ## Behaviour
 
@@ -42,7 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - “It fits” is only said when each task also finds a gap that is long enough. Otherwise: “in short pieces. One task has to be split or moved”.
 - Which task can wait: due later than today, and a day before that date has room. Of those, the one with the most time left that is long enough to solve the problem.
 - If no gap is long enough, nothing is planned. The note gives the longest gap and offers the next day that works.
-- Moving a task to another day takes it off the calendar of the old day.
+- Moving a task to another day takes it off the calendar of the old day. After its due date, the note says so and names who waits: “Moved to Mon 4 Jan, after it is due. Tom waits for it”. It also says when that day is now too full.
+- More, “Ask Grace to move it”: a message to the lead is already written, with the task, its length and its due date.
 - Making a task longer takes it off the calendar if it no longer fits there.
 - Typing: “30 min”, “2 h”, “tomorrow” and names of days are taken out of the text. Without them: 30 minutes, today.
 - The menu of a task shows how much is free on each day.
@@ -63,6 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 - N: to the line for a new task
 - Space on a tick box: done
 - Arrow left and right on the days: other day
+- Enter on a title: opens or closes what it is about
 - Arrow up and down on a block: 15 minutes earlier or later, over meetings to the next free place
 - Delete on a block: off the calendar, still on the list
 - Escape during a drag: puts it back
@@ -73,7 +76,7 @@ A switch Tasks or Calendar under the title. The sentence and the box stay above 
 
 ## Accessibility
 
-- Rows are a list; each tick box is named after its task.
+- Rows are a list; each tick box is named after its task. The title is a button that says whether it is open.
 - The box with “too much” is a status region and is read out when it appears.
 - Blocks are buttons whose names have start, end and the keys that move them.
 - The bars under the days are also in the name of the button: “Tomorrow, 2 h free”.
@@ -99,3 +102,12 @@ A switch Tasks or Calendar under the title. The sentence and the box stay above 
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 - [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md): Tasks as cards in status columns; the one you press opens beside the board.
+
+## Tested by agents, not by people
+
+- Feel: Calm. The day is laid out on opening, and one sentence says whether it fits.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 4.6 of 7
+- Easy: What to do first; Finishing a task; Adding a task with its length and day in one line
+- Hard: Anything about other people; Seeing what a later day does to the project
+- Still open: A late move names one person who waits, not the effect on the launch.
+- Verdict: ship

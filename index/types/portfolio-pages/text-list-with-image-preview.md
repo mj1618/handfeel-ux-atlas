@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Picture at the right (five twelfths), in its natural shape, staying in view while the list scrolls; under it the name, one sentence, size, cost and time.
 5. Work you may not show: a lock beside the name, and under it “The owners asked us not to show it”.
 6. Page end: two short texts about the studio, then email, phone, who answers and by when.
-7. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
+7. A project page is the same for every way in: Back, name, one sentence, six facts in a row (place, year, size, building cost, time on site, who for), large picture, three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name. A tall picture stands beside the facts and texts. On a phone the picture comes before the facts.
 
 ## Flow
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - Pictures are fetched for the rows on the screen, small ones first.
 - From about 60 rows add a search field; from about 100 group by year.
 - A project is not left out for want of a picture, and gets no grey placeholder.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -90,9 +91,9 @@ Nobody can point, so the picture moves into the row: 96 by 72 px at the left, th
 
 ## Tested by agents, not by people
 
-- Feel: Fast and calm with a mouse; on a phone it becomes a plain list with small pictures.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
-- Easy: Pointing at the bakery showed picture, cost and time without a press; Up and Down go through the names, and the picture follows; Sorting by kind put all 28 jobs in groups, also those without pictures
-- Hard: Six jobs are seen one after another, never together; No result in the list: the proof is on the project page; On a phone nothing can be pointed at, so cost needs a press
+- Feel: Fast and calm with a mouse. On a phone it is a plain list with small pictures.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 5.4 of 7
+- Easy: Pointing at the kitchen showed picture, size, cost and time, without a press; The old vet clinic stands in the same list as all others, with kind, place and year; Up and Down go through the names, and the picture follows
+- Hard: Pictures come one after another, so range is read more than seen; No result in the list; it is on the project page; On a phone cost needs a press
 - Still open: Costs show in the preview but cannot be sorted
 - Verdict: ship

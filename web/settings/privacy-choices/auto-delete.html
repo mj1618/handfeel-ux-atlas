@@ -42,7 +42,7 @@
   <div id="note"></div>
   <form id="f" novalidate>
     <section class="pick"><h2 id="pick-h">Keep my data for</h2><div class="ui-cards" role="radiogroup" aria-labelledby="pick-h" id="cards"></div></section>
-    <section class="keep" aria-labelledby="keep-h"><div class="keep__h"><h2 id="keep-h">What that does to today’s data</h2><p class="key" aria-hidden="true"><span><i class="on"></i>Stays</span><span><i class="off"></i>Is deleted</span></p></div><div id="kinds"></div></section>
+    <section class="keep" aria-labelledby="keep-h"><div class="keep__h"><h2 id="keep-h">What that does to today’s data</h2><p class="key" aria-hidden="true"><span><i class="on"></i>Stays</span><span><i class="off"></i>Will go</span></p></div><div id="kinds"></div></section>
     <div class="do" id="do"><button class="ui-btn ui-btn--primary" id="save"><span id="save-t"></span></button><p class="sub" id="do-p" aria-live="polite"></p></div>
   </form>
 </main>
@@ -78,7 +78,7 @@
     KINDS.forEach((k) => {
       const t = of(k), c = cut(k, t), n = goes(k), all = sum(k.m), el = id(k.id + '-n');
       $$('i', id(k.id + '-b')).forEach((b, i) => { b.className = i < c ? 'off' : 'on'; });
-      el.innerHTML = n ? `<span class="goes">${n} of ${say(all, k)} deleted</span>` : `All ${say(all, k)} stay`;
+      el.innerHTML = n ? `<span class="goes">${n} of ${say(all, k)} will go</span>` : `All ${say(all, k)} stay`;
       id(k.id + '-b').setAttribute('aria-label', n ? `${n} of ${say(all, k)} are older than ${term(t)}` : `All ${say(all, k)} stay`);
       const s = $(`[data-own="${k.id}"]`); if (s.dataset.b !== String(base)) { s.dataset.b = base; s.innerHTML = `<option value="">Same: ${term(base)}</option>` + TERMS.filter((x) => x[0] !== base).map((x) => `<option value="${x[0]}">${x[1]}</option>`).join(''); } s.value = k.id in own ? String(own[k.id]) : '';
     });
@@ -97,7 +97,7 @@
     if (focus) $('.ui-alert', el).focus({ preventScroll: true }); if (focus) scrollTo({ top: 0 });
     if (id('halt')) id('halt').onclick = () => { saved = sched.was; base = saved.base; own = { ...saved.own }; sched = null; note(); paint(); id('h').focus(); ui.toast('Stopped. Everything stays, and your earlier setting is back.'); };
   }
-  function keep() { const was = sched?.was || saved; saved = { base, own: { ...own } }; sched = { n: total(), was }; note(true); id('do').hidden = true; }
+  function keep() { const was = sched?.n ? sched.was : saved; saved = { base, own: { ...own } }; sched = { n: total(), was }; note(true); id('do').hidden = true; }
   id('f').onsubmit = async (e) => {
     e.preventDefault(); if (!dirty()) return; await busy(id('save'));
     if (fail) { fail = false; oops(); return; } keep();

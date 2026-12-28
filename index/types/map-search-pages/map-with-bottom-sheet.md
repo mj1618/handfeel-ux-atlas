@@ -41,9 +41,11 @@ Rebuild it with the product's own components.
 - A press on the empty map lowers the sheet, or goes back from one home to the list.
 - On a phone the map is dimmed behind the full sheet. A press on it lowers the sheet.
 - Moving or zooming the map changes nothing in the list. A button "Search this area" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.
-- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
+- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
 - Several homes at one address share one pin that says "3 homes". Pressing it lists only those homes in the sheet.
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
+- Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.
+- Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement.
 
 ## States
 
@@ -63,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Made for it. The zoom buttons are left out, because two fingers do it; "Show every result" stays, just above the sheet.
+Made for it. The zoom buttons are left out, because two fingers do it; "Show every result" stays, just above the sheet. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it.
 
 ## Accessibility
 
@@ -96,9 +98,9 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 
 ## Tested by agents, not by people
 
-- Feel: Good in the hand: one drag gives more map or more list. On a computer the sheet looks borrowed from a phone.
-- Reached 8 of 10 goals, 5 presses on average, ease 5.4 of 7
-- Easy: Changing the share of map and list with one drag, with the arrow button or with the keyboard; Keeping the chosen pin in view above the sheet
-- Hard: Comparing: only two whole homes show at half height; Knowing which part of the city is cheap or close to the centre
-- Still open: At 1280 px it shows fewer homes than the split layout and gives little back for it
+- Feel: Right at home on a phone: map and list together, and one drag decides the share. At a desk it feels like a phone app in a corner.
+- Reached 8 of 10 goals, 3.8 presses on average, ease 5.3 of 7
+- Easy: Looking next door on a phone: go back, spread two fingers, press the dot; Raising and lowering the list by drag, by arrow button or by Enter on the handle
+- Hard: A press that misses a dot lowers the list, which looks like a mistake at first; Comparing: two whole homes at half height
+- Still open: At 1280 px it shows fewer homes than the split layout and gives little back for it; A press beside a dot lowers the list instead of doing nothing
 - Verdict: ship

@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title and one line: who sees the list, and what is not in it
 2. A strip with the state: “Recording is on”, what it is used for, how long it is kept, and Pause
 3. A search field, a filter by kind, and “Delete by time”
-4. While searching: “4 entries with ‘sleep’” and “Delete these 4”
+4. While searching: “3 entries with ‘sleep’” and “Delete these 3”
 5. Days, newest first, each with a heading, the number of entries and “Delete day”
 6. An entry: time, sign for its kind, what it was, where it was done, and a cross
 7. At the end “Show older” with how many more there are and how far back
@@ -27,8 +27,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Scroll the days, or type to search. The list narrows with each letter
-2. Press the cross: the entry goes at once, with Undo for 10 seconds, and the focus is on the next cross
-3. Press Delete day or “Delete these 4”: the same, for all that you see
+2. Press the cross: the entry goes at once, with Undo for 10 seconds, and the focus is on the next cross. Undo brings back this entry only, not others deleted before it
+3. Press Delete day or “Delete these 3”: the same, for all that you see
 4. “Delete by time”: today, the last 7 days, the last 30 days, other dates, all of it. A question gives the number before it happens
 5. “Other dates” has a from and to field, and the number changes with the dates
 6. Pause: for 24 hours, or until turned on again. The strip then says so, with “Turn on again”

@@ -54,7 +54,7 @@ One button opens all filters in a sheet; "Show 34 companies" applies them. Best 
 
 ### 4. Faceted filter sidebar (`panel-at-the-side`)
 
-All values are listed beside the results with counts; tick to narrow. Best for: Shops, catalogues and archives where people learn what there is by looking at the choices. Avoid when: The table needs the width, or people already know the two filters they use. In the test: The fewest presses for picking values on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
+All values are listed beside the results with counts; tick to narrow. Best for: Shops, catalogues and archives where people learn what there is by looking at the choices. Avoid when: The table needs the width, or people already know the two filters they use. Take search-results-pages/results-with-filter-sidebar when people arrive with a search and need the whole results page; this one when you only add filters to a list you have. In the test: The fewest presses for picking values on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html)
 
 ### 5. Quick filter chips (`one-press-chips`)
@@ -84,7 +84,7 @@ Type field:value in one line, with suggestions and errors at the exact word. Bes
 
 ### 10. Sentence filter (`a-sentence`)
 
-The filter is a readable sentence, and its underlined words are menus. Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else. Avoid when: There are more than about six conditions, or the product is translated into many languages. In the test: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
+The filter is a readable sentence, and its underlined words are menus. Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else. Avoid when: There are more than about six conditions, or the product is translated into many languages. Take rule-builders/sentence when the sentence is a rule that acts by itself later; this one when it only narrows the list on the page. In the test: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/a-sentence.html)
 
 ## Pitfalls

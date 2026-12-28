@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings
-- Avoid when: Short news, or a story whose headings would give away the end
+- Avoid when: Short news, or a story whose headings would give away the end. Take wayfinding/sticky-table-of-contents when you only add the list of headings to a page you have; this one when you need the whole article page
 - Gains: An overview before the first word is read; Any part is one press away, from anywhere; Always clear how much is left; A link to one part is two presses, without scrolling to look for it
 - Costs: Takes a column of 230 px and moves the text off the middle; On a phone the list is a line that some never open; Needs honest headings. Vague ones make it useless
 - Seen in: Wikipedia, Investopedia, GitHub Docs

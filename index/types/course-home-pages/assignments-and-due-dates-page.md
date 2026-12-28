@@ -87,8 +87,8 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: Work first. The task, its date and the lessons it needs are open before you press anything.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
-- Easy: Nothing to press to see what is due and what is missing for it; Marks and feedback one press away
-- Hard: With the keyboard, Carry on is the 20th stop on a wide screen; Lessons are only in the other tab, in a list of 44 rows
+- Feel: Homework first: what, when and what to know for it are open on arrival.
+- Reached 12 of 12 goals, 1.8 presses on average, ease 5.5 of 7
+- Easy: The next task needs no press to be understood; After handing in, the task moves to Waiting for a mark and the next date is on top
+- Hard: Lessons without a task are only in the other tab; Going on with a lesson is the second thing on the page
 - Verdict: ship

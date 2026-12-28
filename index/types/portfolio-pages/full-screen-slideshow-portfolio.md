@@ -21,14 +21,14 @@ Rebuild it with the product's own components.
 3. Top right: “All projects” and the filled button “Ask about your project”.
 4. Bottom left: name of the project, kind, place and year, and “About this project”. For a film also Play, its length and “no sound”.
 5. Bottom right: whole picture on or off, Previous, “3 of 11”, Next.
-6. About panel (380 px, at the right): one sentence, four small pictures (main, closer, before, plan), size, cost, time, who for, and three short texts.
+6. About panel (380 px, at the right): one sentence, four small pictures (main, closer, before, plan), size, cost, time, who for, three short texts, and “Ask about a project like this” at the end.
 7. All projects: every picture in its natural shape, in rows of equal height, with name and number; then earlier work, about and contact.
 8. Last slide: “That was the work. Shall we talk about yours?” with the ways to get in touch.
 
 ## Flow
 
 1. The first and best picture is there at once.
-2. Press Next, the Right arrow key, or swipe left: the next one fades in.
+2. Press Next, the Right arrow key, swipe left, or turn the mouse wheel: the next one fades in.
 3. Press “About this project”: the panel opens, and the picture moves over, with a 20 px gap, so that nothing of it is behind the panel. Press a small picture to put it on the stage.
 4. Go on with the panel open: it changes with the slide.
 5. Press “All projects” to see everything, and press one to jump there.
@@ -38,12 +38,15 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Nothing moves by itself: no timer, no film that starts alone.
+- One turn of the wheel or one push on a trackpad is one project, however long it is. Over the About panel the wheel scrolls the panel.
+- The browser’s Back closes the overview or About and stays on the slide. Turning slides adds no steps, so one Back leaves the slideshow.
 - The picture fills the window when that cuts off less than a third of it. Otherwise it is shown whole on a quiet ground. Tall pictures on a wide screen are therefore always whole.
 - “Whole picture” switches the crop off for this slide.
 - Each slide has its own address, so it can be sent to somebody.
 - The next picture is fetched while you look at this one. If it is late, name and count change at once and a grey ground waits.
 - About fifteen slides at most. Put the best three first and a strong one last.
 - Changing the slide takes 320 ms as a fade; with reduced motion it changes at once.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -62,10 +65,11 @@ Rebuild it with the product's own components.
 - A: all projects
 - W: whole picture
 - Escape: close the panel or the overview
+- Browser Back: close the panel or the overview
 
 ## On a phone
 
-The picture fills the screen, cropped around the point you chose for it. The whole-picture button is at the lower left, because wide pictures lose more than half. Name and controls sit at the bottom near the thumb. About opens as a sheet over the lower 62%, and the picture moves into the part above it.
+The picture fills the screen, cropped around the point you chose for it. The whole-picture button is at the lower left, because wide pictures lose more than half. Name and controls sit at the bottom near the thumb. About opens as a sheet over the lower 62%, and the picture moves into the part above it. The sheet covers the corner buttons, so it has its own button for a message.
 
 ## Accessibility
 
@@ -96,9 +100,9 @@ The picture fills the screen, cropped around the point you chose for it. The who
 
 ## Tested by agents, not by people
 
-- Feel: Each job gets the whole window; looking is a pleasure, looking for something is slow.
+- Feel: Each job gets the whole window. Looking is a pleasure; looking for something means leaving the slides.
 - Reached 10 of 10 goals, 2.6 presses on average, ease 5 of 7
-- Easy: Writing about the job on screen took one press, and it was already attached; The arrow keys, swipes and both ends behaved; the About panel stays open from slide to slide
-- Hard: Five presses to see six jobs, unless you find All projects; Cost and result are behind About on every slide; On a phone the wide library picture shows one of its three seats
+- Easy: The job on the screen was already in the message, without opening anything; Wheel, arrow keys and swipe all turn one slide; Back closes the overview and About
+- Hard: Five turns to see six jobs, unless you use All projects; Cost and result are behind About on every slide; On a phone the library shows one of its three seats
 - Still open: Wide pictures lose more than half on a phone until the whole-picture button is pressed
 - Verdict: ship-with-caveats

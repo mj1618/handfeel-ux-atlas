@@ -4,12 +4,12 @@
 Tasks as cards in status columns; the one you press opens beside the board.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of 3 to 20 who share one project and look at it every day
 - Avoid when: You work alone, or the order and the dates of tasks matter more than their status
 - Gains: Everybody sees the same state of things, and what is stuck; The board stays in view while you read, comment or change a date; A stuck task says who has to act and lets you remind them
-- Costs: Board and panel need about 1,200 px next to each other; Says little about time: a full column is not a late project; Only true if people move their cards
+- Costs: Board and panel need about 1,200 px next to each other; Warns about the next task one at a time, but never says whether the end date still works; Shows no hours, so a task can go to somebody who is already full; Only true if people move their cards
 - Seen in: Asana boards (cards with date, person and subtasks), Linear boards (board and list of the same issues), Trello, Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-board-with-task-panel.html (add `?state=board-only`, `?state=filtered`, `?state=list`, `?state=empty`, `?state=loading`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Header: project name, below it the launch date and how many working days are left. At the right the switch Board or List, and the filled button “Add task”.
 3. Tools: search; one round face per person; “1 stuck” and “1 late” as buttons with their count; “Show all” once a filter is on.
 4. Four columns: To do, In progress, In review, Done, each with its count, its own scroll and “Add task” at the foot. No “Add task” under Done.
-5. Card: title in up to three lines; if stuck, a line “Waits for Karen Whitlock” with a pause sign; then due date, steps done (3/5), number of comments, face of the person. What does not fit is left out, comments first.
+5. Card: title in full; if stuck, a line “Waits for Karen Whitlock” with a pause sign; then due date, steps done (3/5), number of comments, face of the person. What does not fit is left out, comments first.
 6. Panel, 400 px, from top to bottom: status as a button, task above, task below, more, close. Then title, one line of description, the box “Waits for ...” if stuck, who, due, phase, tasks that wait for this one, steps to tick, comments.
 7. Foot of the panel, always in view: the comment box and Send.
 
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Drag a card to another column. The place where it will land is shown at full height. A note says “Moved to In review” with Undo.
 4. “Send a reminder” opens the message to the person it waits for, already written. After sending, the box says “Reminded just now”.
 5. “It is solved” takes the box and the line on the card away.
-6. Change the due date in the panel. If a task that waits for this one starts too early now, the panel says so and offers to move it: “Start it Wed 6 Jan instead”.
+6. Change the due date in the panel. If a task that waits for this one starts too early now, the panel says so and offers to move it: “Start it Thu 7 Jan instead”. When that task then gets in the way of the one after it, the same panel offers that move too, until nothing collides.
 7. “Add task” opens a text box in the column. Enter adds the card and leaves the box open for the next one.
 
 ## Behaviour
@@ -101,3 +101,12 @@ One column at a time, chosen with tabs that show the counts. No dragging: the me
 - [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md): Your tasks from every project, next to today’s calendar, with the free hours added up.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Alternative to [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
+
+## Tested by agents, not by people
+
+- Feel: Familiar at once. The open task beside the board answers most questions without leaving it.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.4 of 7
+- Easy: Seeing what is stuck and who has to act; Moving a card on, by drag, menu or keyboard; A half-written comment survives when the task moves to another column
+- Hard: Knowing whether the end date still works; Knowing who has room before giving a task away
+- Still open: A date that hits several tasks is solved one task at a time.; No hours when choosing a person.
+- Verdict: ship

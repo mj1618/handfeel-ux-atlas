@@ -99,4 +99,5 @@ The tree fills the screen with rows of 46 px and a 44 px arrow. Choosing opens t
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
 - [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
 - Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
+- Alternative to [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.

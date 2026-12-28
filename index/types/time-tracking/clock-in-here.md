@@ -89,6 +89,7 @@ On a person's own phone there is no list and no PIN: it opens on the personal sc
 - phone: The running shift on the lock screen, with Start break and Clock out. See [Cutout Activity Pill](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/)
 - watch: At the door: "Clock in at the workshop?" with one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - voice: "Clock me in", with the voice or a code as proof.
+- Equivalent to [Employee self-service home](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
 
 ## Also consider
 

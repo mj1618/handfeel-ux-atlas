@@ -40,12 +40,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: app-home-pages, team-wiki-pages, social-feeds, people-directories, video-pages, job-board-pages, course-home-pages, lesson-pages
+- Screens: app-home-pages, team-wiki-pages, social-feeds, people-directories, hr-screen, job-board-pages, course-home-pages, lesson-pages
 - Parts: pipelines, change-history, working-hours, time-tracking, leave, rosters, pay-runs, quizzes
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, lesson-pages
+- Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, hr-screen
 - Parts: data-tables, table-filters, trend-charts, bar-share-charts, report-builders, financial-reports, tree-tables, funnel-retention-charts
 
 ## Content: articles, pages, media
@@ -55,7 +55,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, customer-profiles, booking-screen, local-business-pages, my-bookings-pages, people-directories, course-home-pages, health-record-pages
+- Screens: slot-pickers, customer-profiles, booking-screen, local-business-pages, people-directories, hr-screen, course-home-pages, health-record-pages
 - Parts: trend-charts, timelines, event-editors, working-hours, team-schedulers, maps, rosters, quizzes
 
 ## Education: courses, lessons, students
@@ -70,5 +70,5 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: record-pages, product-pages, checkouts, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages
+- Screens: record-pages, product-pages, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages, hr-screen
 - Parts: address-fields, status-trackers, rates-zones, stock-control, report-builders, team-schedulers, maps, rosters

@@ -4,12 +4,12 @@
 People down, weeks across: planned hours against the hours each person has.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Studios, agencies and departments where one person hands out work across projects
 - Avoid when: Fewer than three people, or tasks have no hours and nobody wants to guess them
 - Gains: Too much work shows weeks before somebody drops a task; Names a person who can help and has the hours; Leave, part-time and other projects are counted
-- Costs: Only as good as the hours people enter; Can feel like being watched. Show it to the whole team; Does not show the order of the tasks
+- Costs: Only as good as the hours people enter; Can feel like being watched. Show it to the whole team; Shows neither the order of the tasks nor what is stuck; Tasks cannot be finished here
 - Seen in: Asana Workload (hours or points against a weekly maximum), Float (schedule with free time and overtime), Microsoft Planner (capacity view)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-workload-by-week.html (add `?state=task-open`, `?state=balanced`, `?state=nobody-free`, `?state=loading`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The page opens with the largest problem as the sentence on top.
 2. Press “Give it to Samuel”: the task goes to his row, both sums change, a note says “Samuel has it now: 36 of 38 h” with Undo. The sentence shows the next problem, or that there is none.
 3. Or drag a chip to another person or week. The field under the pointer shows its new sum before you let go.
-4. Or press a chip: choose the week, then a person. Each person shows the sum they would have with this task.
+4. Or press a chip: choose another person, who shows the sum they would have with this task. For another week, press the week, then “Move to 4 Jan, Samuel keeps it”, or a person.
 5. Give out the tasks in “Nobody yet” in the same way.
 
 ## Behaviour
@@ -38,11 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - The way out, in this order: a task that is long enough, to somebody who does the same kind of work and has room; else to a later week that is still before the due date; else it says that nobody has room and leads to the timeline.
 - Nobody is hidden from the list of people, but those with the same kind of work come first.
 - A task may go to somebody who then has too much. The note says how much.
-- A task planned after its due date gets a line in the warning colour and “due 8 Jan”.
+- A week after the due date: “That is after it is due, and “Connect the form to the practice calendars” waits for it.” The chip then gets a line in the warning colour and “due 29 Dec”.
 - Nothing can be dropped on a week off.
 - Tasks over two weeks have a chip in each week, with the hours for that week.
 - Other projects are one sum and cannot be moved here.
-- Order of people: by kind of work, then name. It does not change with the load, so that everybody keeps their place.
+- Order of people: by kind of work. It does not change with the load, so that everybody keeps their place.
 
 ## States
 
@@ -93,3 +93,12 @@ One week at a time, chosen with tabs. A red number on a tab says how many people
 - Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 - Alternative to [Team deal review](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
+
+## Tested by agents, not by people
+
+- Feel: It finds the problem and offers the way out in the same line.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.8 of 7
+- Easy: Seeing who has too much and who has room; Handing a task over with the hours added up first
+- Hard: Knowing what is stuck; Finishing anything
+- Still open: Moving a task names only the next one that waits, not the end date.
+- Verdict: ship

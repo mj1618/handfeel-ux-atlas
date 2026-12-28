@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People new to a city or region, and visitors who arrive from a web search for an area
 - Avoid when: Locals who know where they want to be, or fewer than about five areas
 - Gains: Answers "where should I look", which a map of pins does not; Every area is a page with its own address, to share and to be found by; Quiet and simple on a phone: links and one still map
-- Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page; Comparing across areas needs a separate list of everything
+- Costs: One step more before the first home; Somebody has to write the areas and keep them true; Borders are arguable, and a home across the street belongs to another page; Comparing across areas needs a separate list of everything; On a phone the map is small and still: good for the overview, not for finding the home next door
 - Seen in: Trulia Neighborhoods, Marshall White suburb profiles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/browse-by-area-page.html (add `?state=area-open`, `?state=empty-area`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Set rent and bedrooms first, or not: the counts on cards and map follow.
 2. Point at a card: the area is outlined on the map, and the other way round.
 3. Press a card or its area on the map: the area page opens at the top.
-4. Press a pin: its row is marked and scrolled to the middle.
+4. Press a pin: its row is marked and scrolled to the middle. A pin with several homes puts them together at the top of the list: "4 homes at 133 School Street".
 5. Not right? Press a neighbour, or "All areas" to return to the same card and scroll.
 
 ## Behaviour
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - Typing an area in the search box opens its page. Typing a station opens a page "Within 2 km of ...", without the area facts.
 - Neighbours are the areas that share a border, most matching homes first.
 - Facts about an area name one drawback each. Without it people do not believe the rest.
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
 
 ## States
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column: title, still map of 270 px that only reacts to taps, key, cards. The area page puts the three figures side by side and a short map between the facts and the homes. Pressing a pin there scrolls to its row.
+One column: title, still map of 270 px that only reacts to taps, key, cards. The area page puts the three figures side by side and a short map between the facts and the homes. A pressed pin shows its home right under that map, so map and answer stay in view together. The map there cannot be zoomed, so finding what is next door needs one of the other layouts. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it.
 
 ## Accessibility
 
@@ -86,9 +86,9 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 
 ## Tested by agents, not by people
 
-- Feel: The only one that explains the town. One page more before the first home, and worth it for newcomers.
-- Reached 10 of 10 goals, 5.2 presses on average, ease 6 of 7
-- Easy: Choosing an area by usual rent and minutes to the centre: sort, read, press; Reading one good thing and one drawback of an area
-- Hard: Comparing across areas: that needs "See all homes" first; On a phone, seeing pins and rows together: pressing a pin scrolls the map away
-- Still open: On a phone, a pressed pin scrolls to its row and the map leaves the screen
-- Verdict: ship
+- Feel: The only page that tells a newcomer anything about the town. For somebody who knows the town it is one page in the way.
+- Reached 9 of 10 goals, 3.9 presses on average, ease 5.7 of 7
+- Easy: Choosing a part of town: usual rent and minutes to the centre stand on every card; Reading what is good and what is annoying about an area; On a phone a pressed pin shows its home right under the map
+- Hard: Anything across areas needs "See all homes" first; On a phone the map of the whole city is small and cannot be zoomed, so neighbours cannot be told apart; At a desk, pressing a pin moves the list to that row, so the row you came from is gone
+- Still open: On a phone the map cannot be made bigger: the home next door was not found there
+- Verdict: ship-with-caveats

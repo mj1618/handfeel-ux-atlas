@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Split map and list (`split-map-and-list`)
 
-List on the left, map on the right. Point at a home and its pin lights up. Best for: Homes, stays and venues, compared on a computer by people who care about both place and price. Avoid when: Nearly all visits are on phones, or the place hardly matters to the choice. In the test: Calm and complete on a computer. Row and pin answer each other, so you always know where a price is.
+List on the left, map on the right. Point at a home and its pin lights up. Best for: Homes, stays and venues, compared on a computer by people who care about both place and price. Avoid when: Nearly all visits are on phones, or the place hardly matters to the choice. In the test: Nothing to work out at a desk: rows and pins answer each other. On a phone the map is a strip until you press Bigger map.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/split-map-and-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/split-map-and-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/split-map-and-list.html)
 
 ### 2. List first with map toggle (`list-first-with-map-toggle`)
 
-A full-width list sorted by distance. One button swaps it for the map. Best for: Phones, and shops, clinics and pick-up points where "which is nearest" is the question. Avoid when: People choose by neighbourhood and would switch back and forth all the time. In the test: The quietest one, and the same on both sizes. The distance column answers "which is nearest" without a map.
+A full-width list sorted by distance. One button swaps it for the map. Best for: Phones, and shops, clinics and pick-up points where "which is nearest" is the question. Avoid when: People choose by neighbourhood and would switch back and forth all the time. In the test: The quietest one and the same at both widths. Distance has its own column, and Map opens on the home you just read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/list-first-with-map-toggle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/list-first-with-map-toggle.html)
 
 ### 3. Map with bottom sheet (`map-with-bottom-sheet`)
 
-The map fills the screen. Pull a sheet up from the bottom for the list. Best for: Phones used out and about: what is around me, and what does it cost. Avoid when: Work at a desk, long comparisons, or a team that cannot spend time on touch details. In the test: Good in the hand: one drag gives more map or more list. On a computer the sheet looks borrowed from a phone.
+The map fills the screen. Pull a sheet up from the bottom for the list. Best for: Phones used out and about: what is around me, and what does it cost. Avoid when: Work at a desk, long comparisons, or a team that cannot spend time on touch details. In the test: Right at home on a phone: map and list together, and one drag decides the share. At a desk it feels like a phone app in a corner.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/map-with-bottom-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/map-with-bottom-sheet.html)
 
 ### 4. Full-screen map with floating cards (`full-screen-map-with-floating-cards`)
 
-The map is the page. Press a price and one home opens as a card beside it. Best for: Looking around a neighbourhood, and anything where the location is the main attraction. Avoid when: People compare prices or facts across many results. In the test: Pleasant for strolling from home to home, tiring for anything that needs an order or a comparison.
+The map is the page. Press a price and one home opens as a card beside it. Best for: Looking around a neighbourhood, and anything where the location is the main attraction. Avoid when: People compare prices or facts across many results. In the test: Best for "what is next door": one button walks from home to home. Everything that needs an order costs a press more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/full-screen-map-with-floating-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/full-screen-map-with-floating-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/full-screen-map-with-floating-cards.html)
 
 ### 5. Browse by area page (`browse-by-area-page`)
 
-Choose an area first: each has a sentence, usual rent and travel time to the centre. Best for: People new to a city or region, and visitors who arrive from a web search for an area. Avoid when: Locals who know where they want to be, or fewer than about five areas. In the test: The only one that explains the town. One page more before the first home, and worth it for newcomers.
+Choose an area first: each has a sentence, usual rent and travel time to the centre. Best for: People new to a city or region, and visitors who arrive from a web search for an area. Avoid when: Locals who know where they want to be, or fewer than about five areas. In the test: The only page that tells a newcomer anything about the town. For somebody who knows the town it is one page in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/browse-by-area-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/browse-by-area-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/browse-by-area-page.html)
 
 ### 6. Travel-time search (`travel-time-search`)
 
-Say where you need to be and how fast. The map shows every place that works. Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips. Avoid when: Short stays and shops, or no reliable travel times for the region. In the test: Answers the daily trip directly, with minutes in every row. The trips filled in at the start must be yours.
+Say where you need to be and how fast. The map shows every place that works. Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips. Avoid when: Short stays and shops, or no reliable travel times for the region. In the test: Strong as soon as the trips are yours: every row says the minutes. For any other question the filled-in trips are in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/travel-time-search.html)
 
 ## Pitfalls
@@ -70,6 +70,7 @@ Say where you need to be and how fast. The map shows every place that works. Bes
 - Asking for the location as soon as the page opens. Ask when "Near me" is pressed, and when it is refused, put the focus in the search box.
 - An empty result without a way out, or with a button that drops the whole filter. Say what was asked for, and offer the smallest change that finds something, with its number.
 - Going back from a result to a reset map. It costs people the search, and many leave.
+- Losing the home somebody has just read when the map opens or zooms. Keep its price on the map and open the map there; otherwise they search for it among hundreds of dots.
 - Straight-line distances shown as if they were a walk. Name what they are, or give minutes.
 - Describing who lives in an area. Write about streets, transport, prices and noise; in housing the rest may be against the law.
 - A card that jumps while people step through results. The next press lands on something else: keep the card still and move the map.
@@ -78,28 +79,28 @@ Say where you need to be and how fast. The map shows every place that works. Bes
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Finding what is nearest to a known place: **List first with map toggle**. 3 presses at both widths, and every row says how far it is, so there is nothing to work out on a map
-- Best for Comparing price and place at a desk: **Split map and list**. No goal took more presses than in the list layout, and four homes and the whole map are visible at the same time
-- Best for Somebody new to the city: **Browse by area page**. Reached "cheap and within half an hour" in 4 presses. The split, list, sheet and full-map layouts never say how long the trip is
-- Best for A choice ruled by a daily trip: **Travel-time search**. It shows minutes in every row, and was the only other layout that answered the half-hour question, in 6 presses at 1280 px and 8 at 390 px
-- Best for Strolling through a neighbourhood and saving a few: **Full-screen map with floating cards**. Heart, "Next nearby", heart: three neighbours saved without moving the pointer between them. It is the slowest for finding the cheapest, 9 presses
-- Best for A phone where the map is half the job: **Map with bottom sheet**. As few presses as the list, with the map in view all the time and one drag to change the share. At a desk choose the split layout
+- Best for Finding what is nearest to a known place, and most visits by phone: **List first with map toggle**. 3 presses at both widths, and it is the only layout with a column that says how far and from where
+- Best for Comparing price and place at a desk: **Split map and list**. No goal took more presses than in any other layout except the area question, with four homes and the whole map in view
+- Best for Somebody new to the city: **Browse by area page**. "Cheap but quick to the middle" took 1 press. Split, list, sheet and full map could not answer it at all
+- Best for A choice ruled by a daily trip: **Travel-time search**. 3 presses to homes near work, each with its minutes. Without a trip in mind it hides homes: 9 shown where 54 fitted
+- Best for Looking around a street, home by home: **Full-screen map with floating cards**. The neighbour of a home took 3 presses without zooming or aiming, the easiest of all six. The cheapest home took 4 presses against 3
+- Best for A phone where the map is half the job: **Map with bottom sheet**. As few presses as the list, with the map in view all the time. At a desk choose the split layout
 
 Goals:
-1. My job is with the nurses at the big medical place. Find me something close by and open it.
-2. We have a dog and a car. Which one within our money takes both and costs least? Open it.
-3. I just moved here and know nothing of the town. Which part suits little money and at most about half an hour to the middle? Pick one there.
-4. Put three that are close together on my shortlist, then look at them again.
-5. Four bedrooms for very little money. When nothing comes up, get to something that would do, without starting over.
+1. Put aside the least expensive two-bedroom place there is, so you find it again tomorrow.
+2. You have a dog and a car and can spend 550 at most. How many would do? Look at one properly.
+3. You start as a lecturer next month. Find somewhere close to work and look at it properly.
+4. You know nobody here. Which part of town is cheap but quick to get into the middle, and what is there?
+5. Third one in the results: where exactly is it, and what does the one right beside it cost?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Split map and list | 4/5 | 4.8 | 4/5 | 5.8 | 4/5 | 5.2 | 4/5 | 5.6 | 0 |
-| List first with map toggle | 4/5 | 4.8 | 4/5 | 6.2 | 4/5 | 5.2 | 4/5 | 6 | 0 |
-| Map with bottom sheet | 4/5 | 4.8 | 4/5 | 5.2 | 4/5 | 5.2 | 4/5 | 5.6 | 0 |
-| Full-screen map with floating cards | 4/5 | 5.8 | 4/5 | 5.2 | 4/5 | 6.2 | 4/5 | 5 | 0 |
-| Browse by area page | 5/5 | 5 | 5/5 | 6.2 | 5/5 | 5.4 | 5/5 | 5.8 | 0 |
-| Travel-time search | 5/5 | 4.8 | 5/5 | 6.4 | 5/5 | 6 | 5/5 | 5.8 | 0 |
+| Split map and list | 4/5 | 3.6 | 4/5 | 5.6 | 4/5 | 3.8 | 4/5 | 5.6 | 0 |
+| List first with map toggle | 4/5 | 3.8 | 4/5 | 6 | 4/5 | 3.8 | 4/5 | 6 | 0 |
+| Map with bottom sheet | 4/5 | 3.8 | 4/5 | 5 | 4/5 | 3.8 | 4/5 | 5.6 | 1 |
+| Full-screen map with floating cards | 4/5 | 4.4 | 4/5 | 5 | 4/5 | 4.4 | 4/5 | 5 | 0 |
+| Browse by area page | 5/5 | 4 | 5/5 | 6 | 4/5 | 3.8 | 5/5 | 5.4 | 1 |
+| Travel-time search | 4/5 | 4.2 | 4/5 | 4.6 | 3/5 | 4.2 | 4/5 | 4.2 | 2 |
 
 ## Often used with it
 

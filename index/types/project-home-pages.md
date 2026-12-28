@@ -36,7 +36,7 @@ A written page: why, key links, what counts as done, the plan. Work sits in tabs
 
 ### 2. Task list with a details panel (`task-list-with-details-panel`)
 
-The project opens on its open tasks. A side panel holds purpose, status, plan and files. Best for: Teams that open the project several times a day to do and update tasks. Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks. In the test: You are at work the moment it opens. As a newcomer you stand in the middle of other people's tasks.
+The project opens on its open tasks. A side panel holds purpose, status, plan and files. Best for: Teams that open the project several times a day to do and update tasks. Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks. Take task-lists/list-with-detail-panel when the panel must show the chosen task; this one when the panel shows the project itself, and the list is its first page. In the test: You are at work the moment it opens. As a newcomer you stand in the middle of other people's tasks.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/task-list-with-details-panel.html)
 
 ### 3. Latest status update first (`status-update-first`)

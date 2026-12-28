@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Tabs: Path, Assignments, Messages
 3. Levels below one another: "Level 3: Bills and expenses", "1 of 7 stops done"
 4. Open level: a winding path of round stops, 56 px, 88 px apart, each with name, lesson number, kind and minutes
-5. Stops: filled check for done, filled accent for now, lock for later, an upload arrow for an assignment, a flag for the check at the end
+5. Stops: filled check for done, filled accent for now, grey with a lock for later, a plain ring for one that is open but not next, with an upload arrow for an assignment and a flag for the check at the end
 6. Live classes: small marks of 28 px on the line between two stops, with name and date. They open the class page and never hold anybody up
 7. Finished levels are one line with the result and "Show stops". Later levels are one line with what opens them
 8. Side column, 320 px: the card of the chosen stop, then how far you are, due next, next class, message
@@ -35,9 +35,9 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Lessons open one at a time, in the order of the course. Two things are never locked in an open level: the assignment, so that nobody misses a date, and the check
-- "Know this? Take the check" skips the rest of a level at any time
-- Pressing a stop only chooses it. The button in the card opens it
+- Lessons open one at a time, in the order of the course, and the lock holds from everywhere: the list on an assignment and the Next button lead to the open lesson, too. Two things are never locked in an open level: the assignment, so that nobody misses a date, and the check
+- "Know this? Take the check" skips the rest of a level at any time. After a pass the path goes on in the next level, and the skipped lessons stay open as optional. Their assignment still counts and stays under Due next
+- The first press on a stop chooses it and shows its card. A press on the chosen stop, which is the current one on arrival, opens it like the button in the card
 - On a wide screen the card stays at the top of the side column while the path scrolls, and the rest of the column goes under it
 - A practice stop asks the missed question right in the card. A wrong answer points to the lesson, and it can be tried again at once
 - What counts as done: a video played to its end, a reading marked as read, all steps of an exercise ticked, a check passed with 2 of 3, an assignment handed in. Opening something never counts
@@ -50,12 +50,13 @@ Rebuild it with the product's own components.
 - Locked stop: "Opens when you have done “Record ten bills”." and "Show where you are"
 - Assignment ahead of time: "You can hand it in now, but it needs lessons 13, 14 and 15."
 - After a missed check: practice stops in front of it, and "Try the check again" at the level
+- Check passed early: "Check passed, 3 of 3. 2 of 7 stops done, the other lessons are optional". Each optional lesson has "Open it"
 - Finished: the final mark, the certificate as the main button, and until when lessons and recordings stay open. All levels are closed, their stops can be shown
 
 ## Keyboard
 
 - Tab: tabs, level buttons, stops in order, then the card
-- Enter or Space on a stop: shows its card
+- Enter or Space on a stop: shows its card. Once more: opens it
 - Show where you are: moves the focus to the current stop
 
 ## On a phone
@@ -91,9 +92,9 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: Clear and encouraging for the next small step, slow for looking something up.
-- Reached 10 of 10 goals, 1.1 presses on average, ease 5.7 of 7
-- Easy: The card with its button follows, also on a phone; A locked stop says what opens it and leads back to the current one; After a missed check the practice question is answered in the card
-- Hard: An old lesson takes three presses; With the keyboard, Carry on is the 17th stop, after the whole path; On a phone the card of a practice question covers about a third of the screen
-- Still open: The card comes after all stops in keyboard order
+- Feel: Good for the next small step: the way fills up and the next stop opens. Slow for looking something up.
+- Reached 12 of 12 goals, 1.9 presses on average, ease 5.8 of 7
+- Easy: The current stop and the button both open the lesson; Passing the check early takes you to the next level at once; A missed check adds a practice question at the right place
+- Hard: An old lesson takes three presses; Homework takes one press more on a phone; On a phone the card of a practice question covers about a third of the screen
+- Still open: No choice of lesson inside a level: the price of the idea, not a fault
 - Verdict: ship-with-caveats

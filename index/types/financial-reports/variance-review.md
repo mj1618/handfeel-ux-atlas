@@ -4,7 +4,7 @@
 Bars lead from last year’s profit to this one; you write why each large change happened.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients
 - Avoid when: Nobody reads the explanations, or the books are too young to have something to compare with
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The largest change without an explanation is already chosen
 2. Look at who made the difference and whether it happened before
-3. Write what caused it. "Start with the figures" writes names and sums into the field, ending with "Because"
+3. Write what caused it. "Insert the figures" writes names and sums into the field, ending with "Because"
 4. Say whether it is a one-off or will stay
 5. Save and next: the row gets a check mark and the next open one is chosen
 6. After the last one, read all of them and send them with the statement
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An explanation belongs to one comparison. The one against last year is not shown against last month
 - What is typed is kept when another line is opened, also before it is saved
 - An empty explanation, or one that stops at "Because", is not taken
+- The limit takes numbers only; anything else is refused with a message
 - Any row can be opened in any order. A saved explanation can be changed or removed, with Undo
 
 ## States
@@ -91,3 +92,12 @@ First the bridge, with the bar under the name. A press opens the line as a page 
 - Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.
 - Alternative to [Tree opened to the biggest changes](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/opens-where-it-changed.md) in Tree and pivot tables: Compares two periods and opens the few lines that changed most. The rest is folded into "other" rows.
+
+## Tested by agents, not by people
+
+- Feel: The bars tell the story before any figure is read. Writing reasons one after another has a good pace.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.4 of 7
+- Easy: What hurt the profit most is the longest bar at the top; Save and next goes on to the next open line with the focus in the field; Figures without a cause are refused with a clear sentence
+- Hard: No way from a figure to its bills, so the cause must be known or looked up elsewhere; Many changes under the limit can add up to a large bar that nobody has to explain; It is a job of its own every month
+- Still open: Against the month before, the smaller changes together are one of the largest bars, and cannot be opened
+- Verdict: ship

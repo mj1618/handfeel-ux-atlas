@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. One-page checkout (`one-page-checkout`)
 
-Contact, address, delivery and payment on one page, with one Pay button. Best for: Most shops: guests who send one parcel to one address and pay by card. Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page. In the test: Long but honest: you see all of it, fill it in and press once.
+Contact, address, delivery and payment on one page, with one Pay button. Best for: Most shops: guests who send one parcel to one address and pay by card. Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page. Take storefront-screen/one-page-shop-with-checkout when you sell up to about six things and need no cart; this one when people come from a cart. In the test: Long but honest: you see all of it, fill it in and press once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/one-page-checkout.html)
 
 ### 2. Multi-step checkout (`multi-step-checkout`)
@@ -43,7 +43,7 @@ Details, delivery and payment are separate pages, with the steps shown on top. B
 
 ### 3. Express wallet checkout (`express-wallet-checkout`)
 
-A wallet button on top fills in address and card, so there is no form. Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout. Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out. In the test: By far the shortest: two presses and it is paid, nothing typed.
+A wallet button on top fills in address and card, so there is no form. Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout. Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out. Take payment-fields/wallet-buttons-first when you already have the address or nothing is sent; this one when the wallet must also fill in name and address for a delivery. In the test: By far the shortest: two presses and it is paid, nothing typed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/express-wallet-checkout.html)
 
 ### 4. Delivery and pickup options (`delivery-and-pickup-options`)
@@ -53,7 +53,7 @@ One list of all ways to get it, each with its day and price, collecting included
 
 ### 5. Accordion checkout (`accordion-checkout`)
 
-All steps on one page, one open at a time. Finished ones fold to a line. Best for: Three to five short parts, often on a phone, when you want steps without new pages. Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields. In the test: Like steps, but you always see where you are and what is left.
+All steps on one page, one open at a time. Finished ones fold to a line. Best for: Three to five short parts, often on a phone, when you want steps without new pages. Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields. Take multi-step-forms/folds-as-you-go when nothing is sold; this one when people pay, with the order and its total beside the parts. In the test: Like steps, but you always see where you are and what is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/accordion-checkout.html)
 
 ### 6. Returning customer checkout (`returning-customer-checkout`)

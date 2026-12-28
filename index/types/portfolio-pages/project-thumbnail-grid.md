@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Studios, builders, designers and makers whose work can be judged by sight.
-- Avoid when: The work is writing, code or advice, or most projects have no good picture.
+- Avoid when: The work is writing, code or advice, or most projects have no good picture. Take public-profile-pages/portfolio-grid-profile when it is one person's page inside a community; this one when it is your own website.
 - Gains: Range and quality in one look; Everybody knows how it works; Copes with 6 or 30 projects; A filter helps those who look for one kind
 - Costs: Says nothing about cost or how you work until a project is opened; One weak picture lowers all of them; Cropping to one shape cuts tall and wide pictures; Looks like many other sites
 - Seen in: Pentagram (cards with name, one sentence and sector), Snøhetta (grid as one of three views)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Grid, three columns (four from 1440 px). A tile is a 4 to 3 picture, the name in bold, then kind, place and year in grey.
 5. Work you may not show keeps its tile: a lock and “The owners asked us not to show their home. We can talk about it when we meet.”
 6. Page end: earlier work as a plain text list (year, name, place), two short texts about the studio, then email, phone, who answers and by when.
-7. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
+7. A project page is the same for every way in: Back, name, one sentence, six facts in a row (place, year, size, building cost, time on site, who for), large picture, three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name. A tall picture stands beside the facts and texts. On a phone the picture comes before the facts.
 
 ## Flow
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Above about 30 projects show 24 and a “Show more” button.
 - Films show a still picture. They start only on a press, on the project page, without sound.
 - The earlier work without pictures is hidden while a filter is on.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -95,9 +96,9 @@ The first tile across the full width, the others in two columns. The filters are
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn: twelve jobs seen in two or three screens, and every tile did what I expected.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.5 of 7
-- Easy: Six jobs on the first screen of a computer, twelve after a scroll; The bakery was found by eye, and one press gave the cost; Going back led to the same tile
-- Hard: No tile shows a cost, so finding a cheap job meant guessing that the small kitchen was one; On a computer the facts are below the large picture, so each project needs a scroll
-- Still open: Costs show only on the project page, so jobs cannot be compared by price
+- Feel: Nothing to learn. Range and taste are clear after two screens, and every press did what I expected.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.7 of 7
+- Easy: The kitchen was found by eye; one press gave size, cost and time on the first screen; Back returned to the tile I had opened; The project I had opened was already in the message
+- Hard: No tile shows cost or result, so both need a press for each project; The old job without a picture stands at the very end, a long way down on a phone
+- Still open: Projects cannot be compared by price without opening them
 - Verdict: ship

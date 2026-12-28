@@ -139,7 +139,7 @@ function goRooms(q = {}, by) {
   if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
   show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
     const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
-    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${q.hours ? '$' + r.p * Math.min(6, q.hours) + (q.every && q.every !== 'once' ? ' each time' : ' for ' + plural(q.hours, 'hour')) : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
   }).join('') + '</ul>', { by, hash: '#rooms' });
 }
 /* One field and one button: starting a company account or listing a room. */
@@ -190,6 +190,8 @@ function test(id) {
 }
 /* Check on leaving a field that has something in it; after an error, check while it is being put right. */
 for (const id of ['ppl', 'mail']) { const i = $('#' + id); i.addEventListener('blur', () => { if (i.value.trim()) test(id); }); i.addEventListener('input', () => { if (i.hasAttribute('aria-invalid')) test(id); }); }
+/* Said while typing, not on leaving: a line that appears during the next press would move the field away from the finger. */
+$('#ppl').addEventListener('input', () => { $('#ppl-h').hidden = !(count() > MOST); });
 day.addEventListener('ui:change', () => { if (day.uiValue) test('day'); });
 f.onsubmit = (e) => {
   e.preventDefault(); const send = $('#send'); if (send.getAttribute('aria-busy') === 'true') return;

@@ -4,7 +4,7 @@
 One page behind a link: how it goes, what the client must do, and what comes next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clients, boards and managers who look in every week or two and owe you answers
 - Avoid when: For the team itself, or when the client works in the project every day
@@ -75,7 +75,7 @@ The same page in one column, because clients open it from an email. The buttons 
 
 ## Wording
 
-- Headline: the answer and the condition. “We can launch on 22 January if we get into your booking system by Monday.”
+- Headline: the answer and the condition. “We can launch on 22 January if we get into your booking system by 4 January.” A date, because “Monday” is unclear when the report goes out on one.
 - No inner words: no “sprint”, “blocked” or “backlog”.
 - “By Mon 4 Jan” with the reason: “Without it, patients cannot book online on the day of the launch.”
 - Do not blame: “It has waited for access since 21 December”, not “You have not sent us access”.
@@ -94,3 +94,12 @@ The same page in one column, because clients open it from an email. The buttons 
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 - Alternative to [Hill chart](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a good letter: the answer, the reason, then what they need from you.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.4 of 7
+- Easy: Knowing whether it is on time; Answering a request on the page
+- Hard: Anything about the work inside the team
+- Still open: Somebody has to write two sentences for each report.
+- Verdict: ship

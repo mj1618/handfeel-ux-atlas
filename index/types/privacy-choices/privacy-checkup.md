@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. “Privacy checkup, question 1 of 4”, a bar with four parts, and “Finish later”
 2. The question as the title, and one line with a fact: “We have 487 entries, back to December 2023”
 3. Two or three answers as cards, each with an example or what happens. The present one is marked “Now” and chosen
-4. For people and apps: a row each, with when they last used it, and “May see it” or “Stop”
+4. For people and apps: a row each, with since when they have access, when they last used it, and “May see it” or “Stop”
 5. Back, and one main button: “Keep and go on”, or “Save and go on” after a change
 6. The end: how many settings changed, all four with their answer, “Changed” where it is so, and a Change button each
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - default: question 1 with the present answer
 - who: question 4, people and apps
-- finished: two changes in the overview
+- finished: three changes in the overview
 - nothing-changed: everything stays as it was
 - error: not saved, the answer is still marked
 

@@ -4,10 +4,10 @@
 Asks what brings you here; your choice changes the headline, facts and button.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to four groups with different goals: buyers and sellers, patients and clinics, guests and hosts
-- Avoid when: One group is most of your visitors, or the groups want the same thing in the end
+- Avoid when: One group is most of your visitors, or the groups want the same thing in the end. Take landing-pages/audience-split-home-page when each group needs a page of its own with an address; this one when only the first screen changes with the choice
 - Gains: Nobody reads the pitch for somebody else; Every group gets its own button; Shows that you serve all of them
 - Costs: One more press before anything useful; People who fit two groups, or none, hesitate; Three offers to write and keep up to date; The first screen says little about each
 - Seen in: Handshake (job seekers and employers, each with its own button), Deskpass (book a space, or manage a team's access)
@@ -33,8 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Two to four cards, the largest group first
 - Names exclude each other and are what people would say, not your word for the segment ("I book for a company", not "Enterprise")
-- Each choice has its own address, so adverts and search results can open a group directly
-- The choice is remembered. A returning visitor sees that group with "As you chose last time" beside the switch, and can change it with one press
+- Each choice has its own address (#company), so adverts and search results can open a group directly
+- Remember the choice. A returning visitor sees that group with "As you chose last time" beside the switch, and can change it with one press (the demo shows this as a state and does not store anything)
 - Never hide a price or a term because of the group; if they differ, say so
 - The "Find a room" button in the header disappears for groups it does not fit
 
@@ -80,3 +80,11 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+
+## Tested by agents, not by people
+
+- Feel: Easy to answer, because the cards talk the way people do. For a visitor with an ordinary wish it is one stop too many.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Nobody has to read the offer for the others; Changing the group takes one press, and Back returns to the card
+- Hard: Every goal of an ordinary customer starts one press later
+- Verdict: ship

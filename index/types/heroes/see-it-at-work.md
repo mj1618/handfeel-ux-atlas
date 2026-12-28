@@ -4,12 +4,12 @@
 Headline and button on top, a large picture of the product below that plays on request.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Software and devices with one screen that explains itself: calendars, editors, dashboards, inboxes
-- Avoid when: The product is a service, is not finished, or its main screen is an empty form
+- Avoid when: The product is a service, is not finished, or its main screen is an empty form. Take landing-pages/product-screenshot-landing-page when you need the whole page; this one when you only need the first screen
 - Gains: Visitors judge the real thing, not adjectives; Little text to write and translate; Twenty seconds show the whole process to those who want it
-- Costs: The picture is out of date after every redesign; A wide screen is unreadable on a phone, so you need a second cut; The headline gets less room, and a busy picture competes with the button; People try to press the picture
+- Costs: The picture is out of date after every redesign; A wide screen is unreadable on a phone, so you need a second cut; The headline gets less room, and a busy picture competes with the button; People press the picture as if it were the product; the film answers, but it is not a booking
 - Seen in: HubSpot CRM (picture of a contact record), Gusto (product picture beside sign-up and demo buttons)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/see-it-at-work.html (add `?state=playing`, `?state=ended`, `?state=no-picture`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Header: name, two or three links, and the main action in its plain look
 2. Centred and short, so that the picture starts high: headline (up to 8 words), one sentence of at most two lines
 3. Two buttons: the main one filled ("Find a room"), and "Watch a booking, 20 seconds" with a play sign, plain
-4. One line of small print: "From $18 an hour. No membership."
+4. One line of small print with the lowest price and the limits: "From $18 an hour, for 4 to 24 people. No membership."
 5. The product picture, 1120 px wide with a hairline and one soft shadow: rooms down the side, hours across, busy times in grey, one chosen time in colour, and at the right the price of that time. At 1280 by 800 all of it is on the first screen
 6. While the film plays or is paused, a bar at the foot of the picture: pause, one sentence for this part, four short progress lines
 7. The top edge of the next section
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The visitor sees a finished moment: a room is chosen and the price is there. The still picture must work alone, because most people never press play
-2. Press "Watch a booking": it plays in the same picture, not in a dialog. The button becomes "Pause", the bar appears
+2. Press "Watch a booking", or anywhere on the picture: it plays in the same picture, not in a dialog. The button becomes "Pause" without changing its width, the bar appears. A second press pauses
 3. Four parts of 5 seconds: say how many people, press a free time, see the price, get the door code. Only what changes moves
 4. Press a progress line: jump to that part. It keeps playing if it was playing, and stays still if it was paused
 5. At the end it stops on the last part, and both buttons say "Watch again"
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Nothing moves until somebody asks
+- The picture looks like the product, so people press it. A press must do something: here it plays and pauses the film
 - The length is in the button. Keep it under 30 seconds, without sound
 - If the foot of the picture is off the screen when play is pressed, scroll until the picture is at the top
 - It pauses when the picture leaves the screen or the tab goes to the background, and does not start again by itself
@@ -86,3 +87,12 @@ Text is left-aligned, both buttons take the full width. The picture is a second 
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
 - [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
+
+## Tested by agents, not by people
+
+- Feel: You believe it at once, because the screen and a real price are there. You also want to press the picture, and that only plays the film.
+- Reached 10 of 10 goals, 0.7 presses on average, ease 5.2 of 7
+- Easy: The price of a real booking is visible without a press; The film says its length and plays in place, with pause and parts; The phone picture is a second cut and stays readable
+- Hard: Pressing a time in the picture feels like booking and is not; Terms and contact are far down on a phone
+- Still open: The picture can still be mistaken for the working product. If you can, let it open the real thing
+- Verdict: ship-with-caveats

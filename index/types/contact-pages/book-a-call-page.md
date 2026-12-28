@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Sales, advice and anything that needs ten minutes of talking
-- Avoid when: The matter is urgent, or a one-line answer would do
+- Avoid when: The matter is urgent, or a one-line answer would do. Take calls-to-action/talk-to-someone when you only need a section at the end of a page; this one when booking a call is a page of its own
 - Gains: Ends with a fixed time instead of waiting for an answer; Both sides are prepared: the subject and the number are known; No messages back and forth to find a time
 - Costs: Needs real diaries that are kept up to date; Too much for a small question; The answer comes at the next free time, which can be days away
 - Seen in: Calendly, Doodle

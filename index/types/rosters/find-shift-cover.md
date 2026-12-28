@@ -86,3 +86,4 @@ The shifts stand side by side on top. Each person takes two lines, with the butt
 - [Open shifts and swaps](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/open-shifts-and-swaps.md): Staff take open shifts, or swap and give away their own, without calling the planner.
 - [Roster by role](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/roster-by-role.md): Rows are the shifts you need, by role. Press an empty one to see who can work it.
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
+- Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.

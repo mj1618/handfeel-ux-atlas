@@ -3,67 +3,67 @@
 
 Show visitors in five seconds what this is, whether it suits them and what to do next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: hero, hero section, hero header, above the fold, headline section, landing header, banner, jumbotron, masthead, video hero, split hero.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If one look at your screen explains the product: **Hero with product screenshot** (`see-it-at-work`). Visitors judge the real thing. You need one finished, readable screen, and a second cut of it for phones.
+- If one look at your screen explains the product: **Hero with product screenshot** (`see-it-at-work`). Visitors judge the real thing. You need one finished, readable screen, a second cut for phones, and a picture that answers when pressed.
 - If one sentence explains it, or you have no good picture: **Text-only hero** (`words-first`). It is the fastest to load, build and translate. Start here and add a picture only when it says something the words cannot.
 - If somebody on your side has to answer: a quote, a demo, a tailored offer: **Hero with a form** (`form-in-the-hero`). The next step is on the first screen. Say what comes back and when, or few will give an address.
 - If visitors arrive knowing what they want from a large range: **Search hero** (`search-hero`). The first press is already the job. With fewer than about 20 things, show the things instead.
 - If everybody's first question has a personal answer, such as a price: **Interactive hero** (`try-it-right-here`). Their own figure is worth more than your adjectives. It must work without data and without an account.
 - If two to four groups need different offers and different buttons: **Audience split hero** (`which-one-are-you`). Nobody has to read the pitch for the others. If one group is most of your visitors, write for that group instead.
-- If people understand the offer but still hesitate at the button: **Hero with common questions** (`answers-beside-the-button`). The usual doubts are answered beside the button, not five screens down.
+- If people understand the offer but still hesitate at the button: **Hero with common questions** (`answers-beside-the-button`). The usual doubts are answered beside the button. On a phone put the lowest price in the line above it: the answers start closed there.
 
 ## Compare
 
 | Option | First thing you see | First press does | Tells you the price | What you must have | Upkeep | On a phone |
 |---|---|---|---|---|---|---|
-| Hero with product screenshot | The product at work | Leaves for the product | Only if in the picture | A clear, finished screen | New picture after redesigns | Needs a narrower picture |
+| Hero with product screenshot | The product at work | Leaves for the product | Lowest price and an example | A clear, finished screen | New picture after redesigns | Needs a narrower picture |
 | Text-only hero | One large sentence | Leaves for the product | In the line below | One good sentence | Almost none | Best: all on one screen |
-| Hero with a form | A promise and four fields | Starts the form | Comes later, by email | Somebody who answers on time | Staff time for every request | Form fills the screen |
-| Search hero | A search bar | Sets the search | In the results | Many things, good data | Suggestions and empty results | Fields stack, button stays visible |
+| Hero with a form | A promise and four fields | Starts the form | Lowest; yours comes by email | Somebody who answers on time | Staff time for every request | Form fills the screen |
+| Search hero | A search bar | Sets the search | Lowest price only | Many things, good data | Suggestions and empty results | Fields stack, button stays visible |
 | Interactive hero | A tool with a result | Changes the answer | Yes, the visitor's own | A rule that gives answers | Like a product feature | Result needs a fixed bar |
-| Audience split hero | A choice of groups | Shows that group's offer | Only after choosing | A full offer per group | Every group's text | Good: choices are rows |
-| Hero with common questions | Offer beside five questions | Opens an answer | Yes, first question | Honest, short answers | Whenever terms change | Good: questions below the button |
+| Audience split hero | A choice of groups | Shows that group's offer | Lowest price only | A full offer per group | Every group's text | Good: choices are rows |
+| Hero with common questions | Offer beside five questions | Opens an answer | First answer; closed on phones | Honest, short answers | Whenever terms change | Good: questions below the button |
 
 ## Options
 
 ### 1. Hero with product screenshot (`see-it-at-work`)
 
-Headline and button on top, a large picture of the product below that plays on request. Best for: Software and devices with one screen that explains itself: calendars, editors, dashboards, inboxes. Avoid when: The product is a service, is not finished, or its main screen is an empty form.
+Headline and button on top, a large picture of the product below that plays on request. Best for: Software and devices with one screen that explains itself: calendars, editors, dashboards, inboxes. Avoid when: The product is a service, is not finished, or its main screen is an empty form. Take landing-pages/product-screenshot-landing-page when you need the whole page; this one when you only need the first screen. In the test: You believe it at once, because the screen and a real price are there. You also want to press the picture, and that only plays the film.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/see-it-at-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/see-it-at-work.html)
 
 ### 2. Text-only hero (`words-first`)
 
-One very large sentence, a line under it and one button. No picture at all. Best for: Offers one sentence can explain, new products without good pictures, many languages, slow connections. Avoid when: People must see it to believe or understand it: places, goods, visual tools.
+One very large sentence, a line under it and one button. No picture at all. Best for: Offers one sentence can explain, new products without good pictures, many languages, slow connections. Avoid when: People must see it to believe or understand it: places, goods, visual tools. In the test: The quickest to take in. One look gives the thing, the size, the price and the button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/words-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/words-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/words-first.html)
 
 ### 3. Hero with a form (`form-in-the-hero`)
 
-The promise on the left, a short form on the right. Sending it is the main action. Best for: Quotes, demos, tailored offers, trades and services: wherever a person on your side has to answer. Avoid when: Visitors could do it themselves at once, or nobody can answer within a day.
+The promise on the left, a short form on the right. Sending it is the main action. Best for: Quotes, demos, tailored offers, trades and services: wherever a person on your side has to answer. Avoid when: Visitors could do it themselves at once, or nobody can answer within a day. In the test: Clear about what comes back and when. Slow for anybody who only wants to look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/form-in-the-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/form-in-the-hero-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/form-in-the-hero.html)
 
 ### 4. Search hero (`search-hero`)
 
-A large search bar under the headline; its button says how many results are waiting. Best for: Travel, property, jobs, venues, large help sites: visitors know what they want from a big range. Avoid when: The range is small, or visitors do not yet know what you offer.
+A large search bar under the headline; its button says how many results are waiting. Best for: Travel, property, jobs, venues, large help sites: visitors know what they want from a big range. Avoid when: The range is small, or visitors do not yet know what you offer. In the test: Straight to work: the button already says how many rooms wait, and a dead end is announced before you search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/search-hero.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/search-hero-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/search-hero.html)
 
 ### 5. Interactive hero (`try-it-right-here`)
 
-A small working tool in the hero: move a slider and your own price changes at once. Best for: Prices, savings, loans, sizes, conversions: questions with a personal answer from few inputs. Avoid when: The answer needs more than about four inputs, or you may not name a figure without a salesperson.
+A small working tool in the hero: move a slider and your own price changes at once. Best for: Prices, savings, loans, sizes, conversions: questions with a personal answer from few inputs. Avoid when: The answer needs more than about four inputs, or you may not name a figure without a salesperson. In the test: The only one that gives your own figure without leaving. It feels like using the product already.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/try-it-right-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/try-it-right-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/try-it-right-here.html)
 
 ### 6. Audience split hero (`which-one-are-you`)
 
-Asks what brings you here; your choice changes the headline, facts and button. Best for: Two to four groups with different goals: buyers and sellers, patients and clinics, guests and hosts. Avoid when: One group is most of your visitors, or the groups want the same thing in the end.
+Asks what brings you here; your choice changes the headline, facts and button. Best for: Two to four groups with different goals: buyers and sellers, patients and clinics, guests and hosts. Avoid when: One group is most of your visitors, or the groups want the same thing in the end. Take landing-pages/audience-split-home-page when each group needs a page of its own with an address; this one when only the first screen changes with the choice. In the test: Easy to answer, because the cards talk the way people do. For a visitor with an ordinary wish it is one stop too many.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/which-one-are-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/which-one-are-you-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/which-one-are-you.html)
 
 ### 7. Hero with common questions (`answers-beside-the-button`)
 
-New idea, not seen in a product yet. Beside the offer and its button, five common questions that open their answer in place. Best for: Services with the same few doubts every time: cost, cancelling, what is included, who it is not for. Avoid when: Visitors do not yet understand what you offer, or your honest answers would put them off.
+New idea, not seen in a product yet. Beside the offer and its button, five common questions that open their answer in place. Best for: Services with the same few doubts every time: cost, cancelling, what is included, who it is not for. Avoid when: Visitors do not yet understand what you offer, or your honest answers would put them off. In the test: Like asking somebody at the counter. The button stays put while the doubts are answered.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/answers-beside-the-button.html)
 
 ## Pitfalls
@@ -76,6 +76,37 @@ New idea, not seen in a product yet. Beside the offer and its button, five commo
 - Two or three buttons of equal weight, or a button called "Learn more"
 - A hero that fills the whole screen exactly, so nothing shows that there is more below
 - Only testing the short English headline: German words are long, and one long word can break a phone
+- A product picture that looks like the working product and does nothing when pressed. Let a press play the film or open the real thing
+- A dead end for people just outside your limits, such as a group that is too large. Say the limit and offer a way to ask
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The product is a screen people will recognise: **Hero with product screenshot**. Shows the screen and a worked price of $64 without a press. Expect presses on the picture: that was the first press for the total at both widths.
+- Best for One sentence explains the offer, or most visitors are on phones: **Text-only hero**. What, how much, the way on and the cancelling rule were all on the first phone screen; three goals at ease 7 there.
+- Best for Your visitors want a figure of their own: **Interactive hero**. The only option that gave the total for nine people and four hours: two presses, no arithmetic. All the others left the sum to the visitor.
+- Best for A large range, and visitors who know what they want: **Search hero**. One press to a list, two presses to a list that holds only rooms for nine.
+- Best for Requests that a person has to answer: **Hero with a form**. The group of thirty was answered inside the form after one press. For people who want to look themselves it was the slowest, above all on a phone.
+- Best for Groups that need different offers: **Audience split hero**. Each group gets its own offer and button after one press. An ordinary customer pays for it: two presses to the list instead of one.
+- Best for People who hesitate over terms: **Hero with common questions**. Our own idea held up in part: on a phone the full cancelling rule was one press away without scrolling, and an odd question could be sent from the hero. On a wide screen a strip of facts did as well, and on a phone the price was hidden.
+
+Goals:
+1. Say what this business sells and roughly how much it would set me back, before scrolling
+2. Nine of us want somewhere from one until five: get the total
+3. Take the next step, to where I can pick one myself
+4. If it falls through at the last moment, what do we lose?
+5. Hard case: thirty of us are coming. Find out if they can take us, and get to where I can sort it out with them
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Hero with product screenshot | 5/5 | 0.6 | 4/5 | 5.4 | 5/5 | 0.8 | 4/5 | 5 | 2 |
+| Text-only hero | 5/5 | 0.4 | 5/5 | 5.8 | 5/5 | 0.6 | 5/5 | 5.8 | 0 |
+| Hero with a form | 5/5 | 0.6 | 5/5 | 5.4 | 5/5 | 0.6 | 5/5 | 4.6 | 0 |
+| Search hero | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
+| Interactive hero | 5/5 | 1 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Audience split hero | 5/5 | 0.8 | 5/5 | 5.4 | 5/5 | 0.8 | 5/5 | 5.2 | 0 |
+| Hero with common questions | 5/5 | 0.8 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

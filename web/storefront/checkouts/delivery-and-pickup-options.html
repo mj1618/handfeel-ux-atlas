@@ -161,10 +161,13 @@
     if (t.name === 'slot') { w.slot = t.value.split('-').map(Number); draw(`[name=slot][value="${t.value}"]`); say(); }
   });
   byId('sort').addEventListener('ui:change', (e) => { w.sort = e.detail.value; draw(); });
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
   const pc = byId('pc');
   function pcCheck() { const bad = !area(); byId('pc-e').hidden = !bad; byId('pc-e').innerHTML = bad ? `${icon('alert', 'sm')}<span>A postcode has 4 digits</span>` : ''; bad ? pc.setAttribute('aria-invalid', 'true') : pc.removeAttribute('aria-invalid'); return !bad; }
-  pc.addEventListener('input', () => {
-    w.pc = pc.value = pc.value.replace(/\D/g, ''); if (w.pc.length !== 4) return;
+  pc.addEventListener('input', (e) => {
+    if (tidying) return; if (!undoing(e)) retype(pc, pc.value.replace(/\D/g, '')); w.pc = pc.value.replace(/\D/g, ''); if (w.pc.length !== 4) return;
     const had = w.way; pcCheck(); draw(); const lost = WAYS.find((x) => x.id === had);
     byId('note').innerHTML = chosen() && had !== w.way ? `<div class="ui-alert" style="margin-bottom:16px">${icon('info')}<div class="ui-alert__body"><p>${lost.name} does not reach ${area()[0]}. We chose ${chosen().name.toLowerCase()} for ${money(chosen().price)}.</p></div></div>` : '';
     ui.say(chosen() ? `${offered().length} ways to ${area()[0]}` : `Nothing reaches ${area()[0]}`);
@@ -205,9 +208,9 @@
   }
   two.addEventListener('input', (e) => {
     const el = e.target, id = el.dataset.p; if (!id) return;
-    if (id === 'number' || id === 'exp') { /* groups of four, and MM / YY, without moving the text cursor away */
+    if ((id === 'number' || id === 'exp') && !tidying && !undoing(e)) { /* groups of four, and MM / YY, without moving the text cursor away */
       const before = digits(el.value.slice(0, el.selectionStart)).length, d = digits(el.value).slice(0, id === 'number' ? 16 : 4);
-      el.value = id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && e.inputType !== 'deleteContentBackward') ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
+      retype(el, id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && e.inputType !== 'deleteContentBackward') ? `${d.slice(0, 2)} / ${d.slice(2)}` : d);
       let at = 0, seen = 0; while (seen < before && at < el.value.length) if (/\d/.test(el.value[at++])) seen++;
       if (id === 'exp' && seen === d.length) at = el.value.length; el.setSelectionRange(at, at);
     }

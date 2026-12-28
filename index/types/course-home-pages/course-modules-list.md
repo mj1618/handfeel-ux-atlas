@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 
 - Behind: a calm notice says how many lessons and how many minutes, until when late work is marked, and offers "Ask Tom for new dates". Only the late assignment itself is red
 - Joined late: a notice names the three lessons to start with and their minutes in all, and says which assignments are not needed. Modules up to the current one are open
-- Teacher: no Carry on, each row says "9 of 22 done", the side says who is behind and offers to write to them
+- Teacher: no Carry on, each row says "9 of 22 done", the side says who is behind and offers to write to them. The Assignments tab counts who has handed in
 - Finished: the final mark, the certificate as the main button, and until when lessons and recordings stay open
 - Locked module: the reason stands in its head, the rows are readable but grey
 
@@ -91,8 +91,8 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete. Almost every answer is in one list, and the list is long.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 6 of 7
-- Easy: One button in the header goes back to the exact minute; Any earlier lesson: open its module, press the row; Later classes stand between the lessons they need
-- Hard: On a phone the next class and the message come after all modules
+- Feel: One list that answers nearly everything, with one button on top. Long, but never a dead end.
+- Reached 12 of 12 goals, 1.7 presses on average, ease 6.3 of 7
+- Easy: One button goes back to minute 5 of the video; The name of the module led straight to the old lesson: two presses; The list opens where the next step is
+- Hard: On a phone the next class and the message come after all modules; A later class and the lessons before it are separate rows to put together
 - Verdict: ship

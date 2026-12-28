@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Teams that open the project several times a day to do and update tasks.
-- Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks.
+- Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks. Take task-lists/list-with-detail-panel when the panel must show the chosen task; this one when the panel shows the project itself, and the list is its first page.
 - Gains: No press between opening the project and working; State and purpose stay in view, or close to give the list more room; Only one thing to keep up to date: the tasks
 - Costs: A newcomer meets 28 tasks before learning what it is for; The panel takes 320 px from the list; With a hundred tasks the page needs filters or a board; On a phone the purpose is hidden behind the row with the launch date
 - Seen in: Linear
@@ -90,7 +90,7 @@ The panel is gone. One row under the tabs shows the state and the launch date, a
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- Alternative to [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md) in Task lists and task pages: The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
 
 ## Tested by agents, not by people

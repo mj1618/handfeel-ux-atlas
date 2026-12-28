@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: guests who send one parcel to one address and pay by card.
-- Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page.
+- Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page. Take storefront-screen/one-page-shop-with-checkout when you sell up to about six things and need no cart; this one when people come from a cart.
 - Gains: Everything is in view, so people can judge the effort; The browser can fill in the whole form at once; No loading between parts, and nothing to click but Pay
 - Costs: Long on a phone: a bit over two screens; All mistakes turn up together at the end unless fields are checked as they are left; Delivery prices must update while the address is typed
 - Seen in: Shopify (the standard layout), WooCommerce Checkout block
@@ -95,6 +95,7 @@ One column. The summary is a folded line under the bar, "Your order, 3 items, $1
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
 - Alternative to [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
 - Alternative to [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
 - Alternative to [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md): A wallet button on top fills in address and card, so there is no form.

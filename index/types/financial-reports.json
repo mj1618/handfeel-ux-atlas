@@ -46,7 +46,7 @@
   {
    "if": "Somebody checks one account entry by entry",
    "use": "general-ledger-account-view",
-   "because": "Every entry in date order with the balance after it. It is where wrong and double entries are found."
+   "because": "Every entry in date order with the balance after it. It marks a bill that was entered twice, and takes it out or moves it to another account."
   },
   {
    "if": "Several people finish a month and nobody may change it afterwards",
@@ -94,7 +94,7 @@
     "What is in this account?",
     "It is the entries",
     "Poor: debit and credit",
-    "The account of an entry",
+    "Move an entry, remove a double",
     "Good: entries become two-line rows",
     "Medium: long lists"
    ],
@@ -330,6 +330,7 @@
     ],
     "behaviour": [
      "The sum stands on the heading, open or folded, so nothing jumps to another place",
+     "The table head with the period stays in view while the page scrolls",
      "Income and costs are both shown as plus. Only what goes against its own section has a minus, such as refunds",
      "Lines without an amount are left out. View brings them back, and turns account numbers and the percent column on and off",
      "Entries can be ordered by largest or newest. The choice holds for all accounts",
@@ -356,7 +357,7 @@
      "Enter or Space: open, fold, or show the entry",
      "Escape: close the drawer and go back to the entry"
     ],
-    "phone": "Name and amount only; the percent column goes. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.",
+    "phone": "Name and amount only; the percent column and its switch in View go. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.",
     "a11y": [
      "A real table with a caption. Each opening line is a button that says whether it is open",
      "The number of entries is announced when an account opens",
@@ -488,7 +489,9 @@
      "The plan has no entries, so lines do not open there",
      "The reasons in the sentence are the lines with the largest effect on profit in the direction of the change",
      "12 months: a cell is tinted when it is at least $1,000 and 40% away from the middle month of that line. Pressing or hovering says what is usual",
-     "12 months opens scrolled to the newest month"
+     "12 months opens scrolled to the newest month",
+     "With two periods the column heads stay in view while the page scrolls",
+     "The limit takes numbers only. Anything else is refused with a message, and the old limit stays"
     ],
     "states": [
      "Last year, month before, plan",
@@ -589,7 +592,7 @@
    "tradeoffs": {
     "gains": [
      "Every figure in a report can be proved here",
-     "Wrong and double entries stand out in the row",
+     "A bill entered twice is marked in the row, and removed there",
      "Leads from one account to the other side of the entry"
     ],
     "costs": [
@@ -617,26 +620,27 @@
     "flow": [
      "Arrive from a figure in a report, or choose the account",
      "Read down to the entry that does not fit, or search for a name, a sum or a reference",
-     "Press the entry. The drawer shows both sides of it",
+     "Press the entry. The drawer shows both sides of it, and its document opens there",
      "Press the other account to go there. \"Back to Courier and delivery\" brings back the same filter",
-     "Wrong account: press Move to another account, choose it, and it leaves the list. A message offers Undo"
+     "Wrong account: press Move to another account, choose it, and it leaves the list. A message offers Undo",
+     "Entered twice: the drawer names the other bill. Compare the two, then remove one. A message offers Undo"
     ],
     "behaviour": [
      "Oldest entry first, always. The order cannot be changed, because the balance follows from it",
      "Income and expense accounts start at zero on the first day of the financial year; all others carry their balance on",
      "While a search or filter is on, the balance column goes away and the last row is the sum of the shown entries",
      "Search takes names, words, references, days, and sums with or without a thousands comma",
-     "Entered twice? means the same supplier, sum and words within three days. It is a question, nothing is changed",
+     "Entered twice? means the same supplier, sum and words within three days. It is a question: nothing is changed until somebody presses Remove. Only an unpaid bill in an open month can be removed",
      "An entry can be moved only in an open month, and only to an account of the same kind",
      "In a closed month the drawer says so and offers a correcting entry from the first open day",
      "Sales, wages and payments cannot be moved here. They are put right where they were made",
-     "60 entries, then 100 more at a time. The figures at the top always count all of them",
+     "60 entries, then 100 more at a time. The figures at the top always count all of them, and the column heads stay in view",
      "Arrow buttons in the drawer go through the entries that are shown"
     ],
     "states": [
      "All entries with the balance",
      "Filtered: \"13 of 24 entries\", without the balance",
-     "Entry open, with a warning if it looks double",
+     "Entry open. If it looks double, a warning with the other bill and a button to remove this one",
      "Entry in a closed month",
      "Account with more than a thousand entries",
      "Account without entries",
@@ -754,7 +758,7 @@
     ],
     "flow": [
      "The first check with something to do is open when you arrive",
-     "Settle what it lists: attach the found file, remove the double, or go on without and say why",
+     "Settle what it lists: attach the found file, remove the double, or accept the bill without a document and say why",
      "The check ticks itself when nothing is left, and the next one opens",
      "The last check is reading the statement, with the largest changes beside it",
      "Close November turns into the main button. Press it, read the final profit, and confirm",
@@ -766,7 +770,7 @@
      "Close November can always be pressed. With open checks it lists them as links in place of closing",
      "The months are closed in order. A month cannot be closed while an earlier one is open",
      "A check that was done can be opened again by hand with \"Something is wrong\"",
-     "Go on without a document needs a reason, which is kept with the bill",
+     "Accept without a document needs a reason, which is kept with the bill",
      "Closing locks every entry dated in the period: add, change and delete",
      "Opening again is for named people, needs a reason, tells the others, and opens later closed months too",
      "After opening again, everything that changes is listed against the figures of the closing, and the last look has to be done again",
@@ -897,7 +901,7 @@
      "Set the date and write what it is for",
      "Type a part of an account name or its number, Enter, then a note and a sum on one side",
      "A new empty line appears as soon as the last one is used",
-     "The bar says \"120.00 left to place in credit\". Press \"Put it in the last line\", then choose the account",
+     "The bar says \"120.00 left to place in credit\". Press \"Fill it in\", which puts it in the line that waits for it, then choose the account if it is missing",
      "When both sides are equal the bar says so",
      "Post entry. The page turns into the posted entry"
     ],
@@ -906,7 +910,7 @@
      "The missing sum is worked out when a cell is left, not with each digit. An empty line shows it in grey on the side where it belongs; Enter there takes it",
      "Sums can be written: 1200/12 becomes 100.00",
      "Rows pasted from a spreadsheet (account, note, debit, credit) become lines. Accounts that are not found stay empty and are counted in the message",
-     "Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one",
+     "Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one. When the sides differ, the bar turns red: \"Not posted. 120.00 is missing in credit\"",
      "A date in a closed month is refused at once, with a button for the first open day",
      "Reverse it: the same entry with swapped sides, by default on the first of the next month",
      "Repeat it: every month or three months on the last day, a number of times or until stopped. The next two days are written out",
@@ -1025,7 +1029,7 @@
     "flow": [
      "The largest change without an explanation is already chosen",
      "Look at who made the difference and whether it happened before",
-     "Write what caused it. \"Start with the figures\" writes names and sums into the field, ending with \"Because\"",
+     "Write what caused it. \"Insert the figures\" writes names and sums into the field, ending with \"Because\"",
      "Say whether it is a one-off or will stay",
      "Save and next: the row gets a check mark and the next open one is chosen",
      "After the last one, read all of them and send them with the statement"
@@ -1039,6 +1043,7 @@
      "An explanation belongs to one comparison. The one against last year is not shown against last month",
      "What is typed is kept when another line is opened, also before it is saved",
      "An empty explanation, or one that stops at \"Because\", is not taken",
+     "The limit takes numbers only; anything else is refused with a message",
      "Any row can be opened in any order. A saved explanation can be changed or removed, with Undo"
     ],
     "states": [
@@ -1140,5 +1145,400 @@
  "path": "web/accounting/financial-reports",
  "doc": "index/types/financial-reports.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. On the phone the order of the entries in the expandable statement was set by a script. Goals not reached show the presses made until nothing more could be done; 0 means the page offers nothing to try.",
+  "date": "2026-12-28",
+  "tester": "Claude agent, did not build the demos",
+  "goals": [
+   "Are we in the black, and is that an improvement on a year ago?",
+   "Shipping looks dear. Show me the paperwork behind the priciest piece of it.",
+   "We paid for the same thing twice somewhere. Find it and get rid of it.",
+   "Freeze the period so that nobody can alter it.",
+   "Hard: a firm has not billed us yet. Get that cost counted in the right period anyway, and have it undone by itself later."
+  ],
+  "options": {
+   "expandable-financial-statement": {
+    "feel": "Reads like the statement on paper, and the proof opens right under the figure. Quiet, quick and hard to get lost in.",
+    "easy": [
+     "The dearest bill was on top, and one press showed its document",
+     "After closing the drawer the same lines are open and the focus is back on the entry",
+     "Income, cost and result can be read from the bold lines alone"
+    ],
+    "hard": [
+     "Nothing says whether the profit is good or bad compared with another year",
+     "Two equal bills lie one below the other without a word about it",
+     "With several accounts open the page gets long, and the result is far below"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Two equal bills under a line are not pointed out"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.8
+      }
+     }
+    }
+   },
+   "comparative-statement": {
+    "feel": "The answer comes as one sentence, then the marked lines say where to look. Calm for so many figures.",
+    "easy": [
+     "The first sentence says how much and why, before any figure is read",
+     "Better and Worse are right for costs too, where more is worse",
+     "Only marked lines cuts the page to the lines that count"
+    ],
+    "hard": [
+     "It stops at the customer or supplier: the bill behind it is on another screen",
+     "Twelve months on a phone shows two months and the total at a time",
+     "The word plan or last year decides everything, and is a small switch"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "No way from a supplier under a line to its entries"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.6
+      }
+     }
+    }
+   },
+   "general-ledger-account-view": {
+    "feel": "Dense but orderly. The mark in the row does the searching, and the drawer settles it. Needs a head for debit and credit.",
+    "easy": [
+     "Two marked rows made the double bill jump out",
+     "The drawer names the other bill, and Undo brings a removed one back",
+     "The search takes a sum and says how many entries are left"
+    ],
+    "hard": [
+     "Largest first is not possible, so a big bill is searched by eye",
+     "Only one account at a time, so you must know where to look",
+     "Dr and Cr mean nothing to an owner"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "A double in another account is only seen when that account is opened"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      }
+     }
+    }
+   },
+   "period-close-checklist": {
+    "feel": "You always know what is left. Pressing Close too early helps instead of scolding, and the end feels final.",
+    "easy": [
+     "Close November can be pressed at once and answers with links to the two open checks",
+     "The double bill waited at the top with its button",
+     "The focus moves to the next thing to do each time"
+    ],
+    "hard": [
+     "After Remove the double and Attach that file the next step is lower on the page",
+     "Costs that have no bill yet have no check of their own",
+     "The comparison with last year is hidden in the last check"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "No check for costs without a bill; it would lead to the journal entry"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4
+      }
+     }
+    }
+   },
+   "journal-entry-form": {
+    "feel": "Strict but fair: it says what is missing and on which side. Still a form for people who know their accounts.",
+    "easy": [
+     "The missing sum goes in with one press",
+     "Reverse it stands on the form with the date already right",
+     "Net profit before and after shows whether the sides were swapped"
+    ],
+    "hard": [
+     "Typing unp and Enter chose Unpaid invoices, not Unpaid bills: the first hit is taken",
+     "Which side is debit has to be known",
+     "On a phone an entry with five lines is a long scroll"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Accounts with names alike are easy to mix up when Enter takes the first hit",
+     "Nothing on the form explains debit and credit"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      }
+     }
+    }
+   },
+   "variance-review": {
+    "feel": "The bars tell the story before any figure is read. Writing reasons one after another has a good pace.",
+    "easy": [
+     "What hurt the profit most is the longest bar at the top",
+     "Save and next goes on to the next open line with the focus in the field",
+     "Figures without a cause are refused with a clear sentence"
+    ],
+    "hard": [
+     "No way from a figure to its bills, so the cause must be known or looked up elsewhere",
+     "Many changes under the limit can add up to a large bar that nobody has to explain",
+     "It is a job of its own every month"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Against the month before, the smaller changes together are one of the largest bars, and cannot be opened"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2.4
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "Better or worse than last year, at a glance",
+    "option": "comparative-statement",
+    "why": "Answered without a press at both widths, with the three largest reasons in one sentence."
+   },
+   {
+    "for": "From a figure to its document",
+    "option": "expandable-financial-statement",
+    "why": "One press to the dearest bill. The account ledger took two, and the largest had to be found by eye."
+   },
+   {
+    "for": "Finding and removing a double entry at any time",
+    "option": "general-ledger-account-view",
+    "why": "Marks both rows, names the other bill and removes one in two presses, with Undo."
+   },
+   {
+    "for": "Finishing the month and locking it",
+    "option": "period-close-checklist",
+    "why": "The only one that locks. Six presses with two open checks, no wrong turn, and it removed the double bill on the way."
+   },
+   {
+    "for": "A cost without a bill",
+    "option": "journal-entry-form",
+    "why": "The only one that reached it: four presses on a half-filled entry, and it reverses itself on the first of the next month."
+   },
+   {
+    "for": "Telling an owner or a board why",
+    "option": "variance-review",
+    "why": "Largest change first with who made the difference. It refuses an explanation that only repeats the figures."
+   },
+   {
+    "for": "Only one screen to build",
+    "option": "expandable-financial-statement",
+    "why": "No option reached all five goals. This one is what people look for first; add the comparison next, because it does not answer better or worse."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "general-ledger-account-view",
+    "severity": "major",
+    "what": "The document of an entry was a link that opened nothing",
+    "fix": "It opens the document inside the drawer"
+   },
+   {
+    "option": "general-ledger-account-view",
+    "severity": "major",
+    "what": "Entered twice? was shown, but nothing could be done about it and the other bill was not named",
+    "fix": "The drawer names the other bill, with buttons to show it and to remove this one, and Undo"
+   },
+   {
+    "option": "journal-entry-form",
+    "severity": "major",
+    "what": "Post entry with unequal sides did nothing that could be seen",
+    "fix": "The bar turns red and says \"Not posted. 120.00 is missing in credit\""
+   },
+   {
+    "option": "journal-entry-form",
+    "severity": "major",
+    "what": "On a phone the press on the button for the missing sum was lost, because leaving the field redrew the button",
+    "fix": "The button stays the same element; the press works from any field"
+   },
+   {
+    "option": "comparative-statement",
+    "severity": "major",
+    "what": "Letters in the limit were taken as the standard limit without a word",
+    "fix": "The field is marked, a message says what is needed, and the old limit stays"
+   },
+   {
+    "option": "variance-review",
+    "severity": "major",
+    "what": "Letters in the limit were taken as the standard limit without a word",
+    "fix": "The field is marked, a message says what is needed, and the old limit stays"
+   },
+   {
+    "option": "period-close-checklist",
+    "severity": "minor",
+    "what": "A check opened near the bottom unfolded below the edge of the screen",
+    "fix": "The page scrolls until the opened check is in view"
+   },
+   {
+    "option": "period-close-checklist",
+    "severity": "minor",
+    "what": "Go on without was unclear, and Income differed from the statement without a reason",
+    "fix": "Accept without a document; Income, with interest and Costs, with interest"
+   },
+   {
+    "option": "comparative-statement",
+    "severity": "minor",
+    "what": "Column heads scrolled away; Better and Worse sat too low",
+    "fix": "Heads stay in view; the words stand on the line"
+   },
+   {
+    "option": "general-ledger-account-view",
+    "severity": "minor",
+    "what": "Column heads scrolled away; sums on marked rows were out of line on a phone",
+    "fix": "Heads stay in view; sums line up"
+   },
+   {
+    "option": "expandable-financial-statement",
+    "severity": "minor",
+    "what": "The period in the table head scrolled away on long statements",
+    "fix": "The head stays in view"
+   },
+   {
+    "option": "expandable-financial-statement",
+    "severity": "minor",
+    "what": "On a phone Open all and View floated in the middle, results were not in line, and View had a switch for a column that is not shown",
+    "fix": "Aligned; the switch goes on a phone"
+   },
+   {
+    "option": "variance-review",
+    "severity": "minor",
+    "what": "Start with the figures and the heading of the list were hard to understand",
+    "fix": "Insert the figures; Largest change first"
+   },
+   {
+    "option": "journal-entry-form",
+    "severity": "minor",
+    "what": "The button Put it in the last line named the wrong line; the title wrapped on a phone",
+    "fix": "Fill it in; the buttons have their own row"
+   }
+  ]
+ }
 }

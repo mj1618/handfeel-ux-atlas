@@ -3,7 +3,7 @@
 
 Read how the business did, check any figure, and close the month.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: profit and loss, P&L, income statement, balance sheet, general ledger, account transactions, trial balance, journal entry, manual journal, month end close, period close, lock date, flux analysis, variance analysis, budget vs actual, management report.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people ask how the business did and where a figure comes from: **Expandable financial statement** (`expandable-financial-statement`). It is the statement everybody knows, and each line opens down to its entries and documents. Build this first.
 - If the question is whether things got better or worse: **Comparative statement** (`comparative-statement`). Two periods, or the plan, stand side by side, and only large changes are marked.
-- If somebody checks one account entry by entry: **General ledger account view** (`general-ledger-account-view`). Every entry in date order with the balance after it. It is where wrong and double entries are found.
+- If somebody checks one account entry by entry: **General ledger account view** (`general-ledger-account-view`). Every entry in date order with the balance after it. It marks a bill that was entered twice, and takes it out or moves it to another account.
 - If several people finish a month and nobody may change it afterwards: **Period close checklist** (`period-close-checklist`). It shows what is still open and why, and locks the month only when all of it is done.
 - If an accountant books something that has no bill or invoice: **Journal entry form** (`journal-entry-form`). It says all the time how much is missing on which side. Hide it from everybody else.
 - If an owner, lender or board wants reasons, not only figures: **Variance review (flux analysis)** (`variance-review`). It ranks the changes in profit and collects one written cause for each large one.
@@ -22,7 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Expandable financial statement | How did we do? | Opens in place, line by line | Good, in plain names | Nothing, reading only | Good: same lines, one figure | Medium |
 | Comparative statement | What changed? | By customer or supplier only | Good with the summary sentence | What gets marked | Good for two, fair for twelve | Medium |
-| General ledger account view | What is in this account? | It is the entries | Poor: debit and credit | The account of an entry | Good: entries become two-line rows | Medium: long lists |
+| General ledger account view | What is in this account? | It is the entries | Poor: debit and credit | Move an entry, remove a double | Good: entries become two-line rows | Medium: long lists |
 | Period close checklist | Is the month finished? | Proof under each check | Good | Checks and the lock | Good | High: real checks and locks |
 | Journal entry form | How do I correct the books? | You write the entry | Poor, for accountants | New entries only | Fair: one card per line | Medium to high |
 | Variance review (flux analysis) | Why did profit change? | Who made the difference | Best: bars and words | The explanations | Good: list, then one line | High: figures by who |
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Expandable financial statement (`expandable-financial-statement`)
 
-A profit and loss where every line opens in place, down to its entries and the document. Best for: Owners, bookkeepers and accountants who read a statement and want to know what is behind a figure. Avoid when: People only want to know whether it got better or worse, or need one number on a home page.
+A profit and loss where every line opens in place, down to its entries and the document. Best for: Owners, bookkeepers and accountants who read a statement and want to know what is behind a figure. Avoid when: People only want to know whether it got better or worse, or need one number on a home page. In the test: Reads like the statement on paper, and the proof opens right under the figure. Quiet, quick and hard to get lost in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/expandable-financial-statement.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/expandable-financial-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/expandable-financial-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/expandable-financial-statement.html)
 
 ### 2. Comparative statement (`comparative-statement`)
 
-The statement with last year, last month or the plan beside it, and large changes marked. Best for: Monthly reviews by an owner, manager or board who ask what is different this time. Avoid when: There is only one period of data, or people need the entries behind a figure.
+The statement with last year, last month or the plan beside it, and large changes marked. Best for: Monthly reviews by an owner, manager or board who ask what is different this time. Avoid when: There is only one period of data, or people need the entries behind a figure. In the test: The answer comes as one sentence, then the marked lines say where to look. Calm for so many figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/comparative-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/comparative-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/comparative-statement.html)
 
 ### 3. General ledger account view (`general-ledger-account-view`)
 
-One account at a time: every entry in date order, with the balance after it. Best for: Bookkeepers and accountants who look for a wrong, double or missing entry, or answer a question about one. Avoid when: Someone wants an overview, or does not know debit and credit. For a bank account seen by its owner use a transaction list.
+One account at a time: every entry in date order, with the balance after it. Best for: Bookkeepers and accountants who look for a wrong, double or missing entry, or answer a question about one. Avoid when: Someone wants an overview, or does not know debit and credit. For a bank account seen by its owner use a transaction list. In the test: Dense but orderly. The mark in the row does the searching, and the drawer settles it. Needs a head for debit and credit.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/general-ledger-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/general-ledger-account-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/general-ledger-account-view.html)
 
 ### 4. Period close checklist (`period-close-checklist`)
 
-A list of checks with proof under each, and a lock on the month when all are done. Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else. Avoid when: One person keeps the books and closes once a year: a lock date in the settings is enough.
+A list of checks with proof under each, and a lock on the month when all are done. Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else. Avoid when: One person keeps the books and closes once a year: a lock date in the settings is enough. In the test: You always know what is left. Pressing Close too early helps instead of scolding, and the end feels final.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/period-close-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/period-close-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/period-close-checklist.html)
 
 ### 5. Journal entry form (`journal-entry-form`)
 
-Lines with debit and credit that must come out equal; what is missing is always shown. Best for: Accountants who book month end entries, corrections, depreciation and payments in advance. Avoid when: There is a bill, invoice or bank line for it: use that screen, and nobody has to know debit from credit.
+Lines with debit and credit that must come out equal; what is missing is always shown. Best for: Accountants who book month end entries, corrections, depreciation and payments in advance. Avoid when: There is a bill, invoice or bank line for it: use that screen, and nobody has to know debit from credit. In the test: Strict but fair: it says what is missing and on which side. Still a form for people who know their accounts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/journal-entry-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/journal-entry-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/journal-entry-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/journal-entry-form.html)
 
 ### 6. Variance review (flux analysis) (`variance-review`)
 
-Bars lead from last year’s profit to this one; you write why each large change happened. Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients. Avoid when: Nobody reads the explanations, or the books are too young to have something to compare with.
+Bars lead from last year’s profit to this one; you write why each large change happened. Best for: Month ends where an owner, board, bank or auditor asks for reasons, and outside bookkeepers who report to clients. Avoid when: Nobody reads the explanations, or the books are too young to have something to compare with. In the test: The bars tell the story before any figure is read. Writing reasons one after another has a good pace.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/variance-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/previews/variance-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/variance-review.html)
 
 ## Pitfalls
@@ -71,6 +71,34 @@ Bars lead from last year’s profit to this one; you write why each large change
 - A lock message that only says no. Name the closed month, who can open it, and the first date that works.
 - The difference in a journal that changes with every digit typed, so nobody can read off what is still missing.
 - Entries that slip into a closed month without anybody being told. List them against the figures of the closing.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter where it takes an answer; choosing from a list counts as two; typed letters and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then. On the phone the order of the entries in the expandable statement was set by a script. Goals not reached show the presses made until nothing more could be done; 0 means the page offers nothing to try., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Better or worse than last year, at a glance: **Comparative statement**. Answered without a press at both widths, with the three largest reasons in one sentence.
+- Best for From a figure to its document: **Expandable financial statement**. One press to the dearest bill. The account ledger took two, and the largest had to be found by eye.
+- Best for Finding and removing a double entry at any time: **General ledger account view**. Marks both rows, names the other bill and removes one in two presses, with Undo.
+- Best for Finishing the month and locking it: **Period close checklist**. The only one that locks. Six presses with two open checks, no wrong turn, and it removed the double bill on the way.
+- Best for A cost without a bill: **Journal entry form**. The only one that reached it: four presses on a half-filled entry, and it reverses itself on the first of the next month.
+- Best for Telling an owner or a board why: **Variance review (flux analysis)**. Largest change first with who made the difference. It refuses an explanation that only repeats the figures.
+- Best for Only one screen to build: **Expandable financial statement**. No option reached all five goals. This one is what people look for first; add the comparison next, because it does not answer better or worse.
+
+Goals:
+1. Are we in the black, and is that an improvement on a year ago?
+2. Shipping looks dear. Show me the paperwork behind the priciest piece of it.
+3. We paid for the same thing twice somewhere. Find it and get rid of it.
+4. Freeze the period so that nobody can alter it.
+5. Hard: a firm has not billed us yet. Get that cost counted in the right period anyway, and have it undone by itself later.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Expandable financial statement | 1/5 | 1 | 1/5 | 2.8 | 1/5 | 1 | 1/5 | 2.8 | 0 |
+| Comparative statement | 1/5 | 0.4 | 1/5 | 2.6 | 1/5 | 0.4 | 1/5 | 2.6 | 0 |
+| General ledger account view | 2/5 | 0.8 | 2/5 | 2.8 | 2/5 | 0.8 | 2/5 | 2.8 | 0 |
+| Period close checklist | 3/5 | 1.6 | 3/5 | 4 | 3/5 | 1.6 | 3/5 | 4 | 0 |
+| Journal entry form | 1/5 | 0.8 | 1/5 | 2 | 1/5 | 0.8 | 1/5 | 2 | 0 |
+| Variance review (flux analysis) | 1/5 | 0.4 | 1/5 | 2.4 | 1/5 | 0.4 | 1/5 | 2.4 | 0 |
 
 ## Often used with it
 

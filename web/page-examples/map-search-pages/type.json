@@ -141,14 +141,13 @@
     "Asking for the location as soon as the page opens. Ask when \"Near me\" is pressed, and when it is refused, put the focus in the search box.",
     "An empty result without a way out, or with a button that drops the whole filter. Say what was asked for, and offer the smallest change that finds something, with its number.",
     "Going back from a result to a reset map. It costs people the search, and many leave.",
+    "Losing the home somebody has just read when the map opens or zooms. Keep its price on the map and open the map there; otherwise they search for it among hundreds of dots.",
     "Straight-line distances shown as if they were a walk. Name what they are, or give minutes.",
     "Describing who lives in an area. Write about streets, transport, prices and noise; in housing the rest may be against the law.",
     "A card that jumps while people step through results. The next press lands on something else: keep the card still and move the map."
   ],
   "usedIn": [
-    "property-screen",
-    "booking-screen",
-    "logistics-screen"
+    "booking-screen"
   ],
   "goesWith": [
     "maps",
@@ -316,15 +315,17 @@
           "The map never shows a home that the list does not have, and the other way round. Both are drawn from one result.",
           "Moving or zooming the map changes nothing in the list. A button \"Search this area\" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.",
           "With the tick on, the list follows 350 ms after the map stops, and the button is not shown.",
-          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
+          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
           "Pressing a dot counts within 12 px of its centre, 22 px with a finger. Pointing at a dot turns it into its price.",
           "Several homes at one address share one pin that says \"3 homes\". Its card lists them all.",
           "The map only moves by itself after a new place, after \"Show every result\", and just enough to show a chosen pin 100 px from the edge. It never moves because a filter changed.",
           "A press on the empty map, Escape or the cross closes the card.",
           "Order: newest (default), cheapest, nearest, largest. The order also decides who gets a price on the map. Choosing a place switches to nearest first, unless the person has chosen another order, and each row then says \"Eastfield, 100 m from Ellery Hospital\" instead of the walk to the train.",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.",
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.",
           "Place, area, filters and order are in the address, so reload, Back and a sent link give the same page.",
-          "Wheel zooms the map around the pointer when the map is its own pane. When the page is inside a frame, or the map sits in a scrolling page, ask for Ctrl or the command key and say so on the map."
+          "Wheel zooms the map around the pointer when the map is its own pane. When the page is inside a frame, or the map sits in a scrolling page, ask for Ctrl or the command key and say so on the map.",
+          "Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.",
+          "Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement."
         ],
         "states": [
           "Default: 447 homes, map of the whole city.",
@@ -335,13 +336,13 @@
           "Map did not load: a message in the map half, \"The list has all the same homes\", and \"Try again\". The list works as before."
         ],
         "keyboard": [
-          "Tab: bar, list, then map",
+          "Tab: bar, order, \"Go to the map\", list, then map. \"Go to the map\" is only visible while it has the focus; it saves 20 rows",
           "Arrow keys on the map: move it by 90 px",
           "+ and -: zoom. 0: show every result",
           "Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map",
           "Escape: closes the card"
         ],
-        "phone": "The map takes the top 38% and stays there; the list scrolls under it, so the finger never fights the map. A chosen home appears as a card right under the map. \"Bigger map\" gives it the whole screen and becomes \"List\". Rent and bedrooms move into the filter sheet. If most people come by phone, use the list with a map button instead.",
+        "phone": "The map takes the top 38% and stays there; the list scrolls under it, so the finger never fights the map. A chosen home appears as a card right under the map. \"Bigger map\" gives it the whole screen and becomes \"List\". After a home was read, the bigger map opens on that home, close enough to see what is next to it. Rent and bedrooms move into the filter sheet. If most people come by phone, use the list with a map button instead. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it.",
         "a11y": [
           "The map is one named group: \"Map of Ellery. Arrow keys move it, plus and minus zoom. Everything on it is also in the list\"",
           "Each pin is a button with rent, kind, rooms and address in its name. Dots are not in the tab order: their homes are in the list",
@@ -428,7 +429,7 @@
         "anatomy": [
           "Bar: search box for an area, a station or a place; \"Up to $700\"; \"2+ bedrooms\"; \"More filters\" with a count of what is on; Saved with a count.",
           "Head: \"447 homes in Ellery\". At its right end a switch: List, Map. Second line: order (nearest first), \"Distance from Central Station\", and \"Near me\".",
-          "Rows over the full 1080 px: picture 236 px wide, address, rent, kind and rooms, area and walk to the train; then a column with the distance in bold, \"from Central Station\", size and date free.",
+          "Rows over the full 1032 px: picture 236 px wide, address, rent, kind and rooms, area and walk to the train; then a column with the distance in bold, \"from Central Station\", size and date free.",
           "20 rows, then \"Show 20 more\".",
           "Map: takes the place of the list, as high as the window. The head with the switch stays where it was.",
           "A chosen home shows as one card at the bottom of the map."
@@ -436,22 +437,24 @@
         "flow": [
           "The page opens as a list, nearest first. The starting point is always named.",
           "Type a station or a place, or press \"Near me\": the distances and the order change, and the title says \"within 2 km of ...\".",
-          "Press Map. The same homes appear as pins, with a flag on the starting point.",
+          "Press Map. The same homes appear as pins, with a flag on the starting point. If a home was read since the last time, the map opens on it, with its card and its neighbours; otherwise it shows them all.",
           "Press a pin for its card, and the card for the home.",
           "Press List. The home last chosen on the map is marked \"Last seen on the map\"."
         ],
         "behaviour": [
           "List and map show the same result, filters and order. Switching never searches again.",
-          "The map remembers its position while you are in the list, and the list its scroll while you are on the map.",
+          "The map remembers its position while you are in the list, and the list its scroll while you are on the map. A home that was read in between moves the map once.",
           "Back on the list: when the chosen home is among the rows shown, it is scrolled to the middle and marked. When it is further down, it is put above the list, so that nobody is thrown 100 rows down.",
           "Location is asked for only after \"Near me\" is pressed. While waiting the button is busy. Pressed again it stops using the location.",
           "Refused: a message under the head explains it, and \"Type a place\" puts the cursor in the search box.",
           "Distances are in a straight line: 100 m steps under 1 km, then one decimal.",
           "Moving or zooming the map changes nothing in the list. A button \"Search this area\" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.",
-          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
+          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
           "Several homes at one address share one pin that says \"3 homes\".",
           "Switching to the map adds a step to the browser history, so Back goes to the list.",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map."
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.",
+          "Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.",
+          "Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement."
         ],
         "states": [
           "List (default).",
@@ -466,7 +469,7 @@
           "+ and -: zoom. 0: show every result",
           "Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map"
         ],
-        "phone": "The switch becomes a dark round-ended button at the bottom centre: \"Map\", then \"List\" in the same place. \"Near me\" sits beside the title. The map fills the screen under the search bar, and the card stands above the button.",
+        "phone": "The switch becomes a dark round-ended button at the bottom centre: \"Map\", then \"List\" in the same place. \"Near me\" sits beside the title. The map fills the screen under the search bar, and the card stands above the button. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it.",
         "a11y": [
           "The switch is a group named \"Show as\", with the pressed one marked",
           "Rows are headings with one link each, so a screen reader can jump from home to home",
@@ -571,9 +574,11 @@
           "A press on the empty map lowers the sheet, or goes back from one home to the list.",
           "On a phone the map is dimmed behind the full sheet. A press on it lowers the sheet.",
           "Moving or zooming the map changes nothing in the list. A button \"Search this area\" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.",
-          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
+          "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
           "Several homes at one address share one pin that says \"3 homes\". Pressing it lists only those homes in the sheet.",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map."
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.",
+          "Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.",
+          "Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement."
         ],
         "states": [
           "Half (default).",
@@ -589,7 +594,7 @@
           "+ and -: zoom. 0: show every result",
           "Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map"
         ],
-        "phone": "Made for it. The zoom buttons are left out, because two fingers do it; \"Show every result\" stays, just above the sheet.",
+        "phone": "Made for it. The zoom buttons are left out, because two fingers do it; \"Show every result\" stays, just above the sheet. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it.",
         "a11y": [
           "The handle is a button that says its state: \"List is half open. Press to raise it\". The arrow button does the same for people who cannot drag",
           "The hidden list cannot get the focus while the sheet is lowered",
@@ -689,12 +694,14 @@
           "After a pressed pin the map moves only when the pin would be under the controls or outside the window. After \"Next nearby\" the card keeps its place and the map moves instead.",
           "\"Next nearby\" goes by distance from the present home. Homes in the same building come first. The walk starts again when another pin is pressed.",
           "Several homes at one address share one pin that says \"3 homes\". Pressing it again shows the next one.",
-          "Pins: the first homes in the list order that find room get a price label, at most 90 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
+          "Pins: the first homes in the list order that find room get a price label, at most 90 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
           "Pressing a dot counts within 12 px of its centre, 22 px with a finger. Pointing at a dot turns it into its price.",
           "Moving or zooming the map changes nothing in the list. A button \"Search this area\" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.",
           "Homes whose card was open turn grey, so it shows where you have been.",
           "Filters change the pins at once. If the open home no longer fits, its card closes.",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map."
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.",
+          "Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.",
+          "Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement."
         ],
         "states": [
           "One card open (default).",
@@ -709,7 +716,7 @@
           "Enter on \"Next nearby\": the focus stays there, so it can be pressed again and again",
           "Escape: closes the card, focus goes to its pin"
         ],
-        "phone": "The card docks at the bottom over the full width. Swipe it left for the next nearby home and right for the one before; the arrows do the same. Under it one dark button: \"List of 447\". Name and Saved shrink to a heart.",
+        "phone": "The card docks at the bottom over the full width. Swipe it left for the next nearby home and right for the one before; the arrows do the same. Under it one dark button: \"List of 447\". Name and Saved shrink to a heart. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it. From 560 px the card is 440 px wide and centred.",
         "a11y": [
           "The List button comes before the map in the tab order: it is the way in for everybody who cannot use a map",
           "The card is a group with the address as its name, and is read out with rent and rooms when it opens",
@@ -780,7 +787,8 @@
           "One step more before the first home",
           "Somebody has to write the areas and keep them true",
           "Borders are arguable, and a home across the street belongs to another page",
-          "Comparing across areas needs a separate list of everything"
+          "Comparing across areas needs a separate list of everything",
+          "On a phone the map is small and still: good for the overview, not for finding the home next door"
         ]
       },
       "seenIn": [
@@ -800,7 +808,7 @@
           "Set rent and bedrooms first, or not: the counts on cards and map follow.",
           "Point at a card: the area is outlined on the map, and the other way round.",
           "Press a card or its area on the map: the area page opens at the top.",
-          "Press a pin: its row is marked and scrolled to the middle.",
+          "Press a pin: its row is marked and scrolled to the middle. A pin with several homes puts them together at the top of the list: \"4 homes at 133 School Street\".",
           "Not right? Press a neighbour, or \"All areas\" to return to the same card and scroll."
         ],
         "behaviour": [
@@ -812,7 +820,7 @@
           "Typing an area in the search box opens its page. Typing a station opens a page \"Within 2 km of ...\", without the area facts.",
           "Neighbours are the areas that share a border, most matching homes first.",
           "Facts about an area name one drawback each. Without it people do not believe the rest.",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map."
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened."
         ],
         "states": [
           "All areas (default).",
@@ -825,7 +833,7 @@
           "The areas on the still map are not in the tab order: the cards are the same links",
           "After \"All areas\" the focus is back on the card that was opened"
         ],
-        "phone": "One column: title, still map of 270 px that only reacts to taps, key, cards. The area page puts the three figures side by side and a short map between the facts and the homes. Pressing a pin there scrolls to its row.",
+        "phone": "One column: title, still map of 270 px that only reacts to taps, key, cards. The area page puts the three figures side by side and a short map between the facts and the homes. A pressed pin shows its home right under that map, so map and answer stay in view together. The map there cannot be zoomed, so finding what is next door needs one of the other layouts. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it.",
         "a11y": [
           "Each card is a list item with its name as a heading and link",
           "The shading repeats a number that is written on the card",
@@ -895,7 +903,8 @@
           "Needs travel times for every result, from a paid service or your own data",
           "Three inputs per place before the first look, unless good defaults are set",
           "Minutes are estimates and will be taken as promises",
-          "The first trips are a guess: people who go elsewhere have to change them before anything fits"
+          "The first trips are a guess: people who go elsewhere have to change them before anything fits",
+          "Cannot say what the whole city offers: with the first two trips, 9 of 54 homes that fitted were shown"
         ]
       },
       "seenIn": [
@@ -930,7 +939,8 @@
           "Suggestions for more time add 5 minutes to one trip at a time and are only shown with the number they bring.",
           "Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.",
           "Several homes at one address share one pin that says \"3 homes\".",
-          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map."
+          "A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.",
+          "Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement."
         ],
         "states": [
           "Two places (default).",
@@ -945,7 +955,7 @@
           "+ and -: zoom. 0: show every result",
           "Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map"
         ],
-        "phone": "The trips are two lines in words: \"Central Station, 20 min by train\", each with a pencil. Pressing one opens a sheet with the fields and \"Show 151 homes\". Under them the list with the minutes in each row. A dark button at the bottom swaps the list for the map.",
+        "phone": "The trips are two lines in words: \"Central Station, 20 min by train\", each with a pencil. Pressing one opens a sheet with the fields and \"Show 151 homes\". Under them the list with the minutes in each row. A dark button at the bottom swaps the list for the map. The page of a home keeps rent, next viewing and \"Book a viewing\" in one low bar at the bottom, so the facts stay readable above it. After a home was read, Map opens on it, and the card never covers its own pin.",
         "a11y": [
           "Every field is named with its letter: \"Longest trip to place A\"",
           "In the rows a screen reader hears the name of the place, not the letter",

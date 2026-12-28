@@ -4,7 +4,7 @@
 Invoices on the left; the chosen one beside it, with what is owed and what happened.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses that send invoices every week and have to follow them up
 - Avoid when: Customers pay at once, as in a shop, or hundreds of invoices are handled in bulk: use a full-width table
@@ -93,3 +93,12 @@ The list fills the screen. Pressing a row opens the invoice as its own page with
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+
+## Tested by agents, not by people
+
+- Feel: Quick and sure. The paper, the payments and the talk so far are all in view before you press anything.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.7 of 7
+- Easy: Seeing what was promised before writing again; Going through late invoices with the arrow keys; Matching a payment without opening the bank
+- Hard: Nothing about what the business owes; The list does not show who has been reminded today; Long customer names are cut in the list
+- Still open: The list still shows only the days late after a reminder went out; the reminder is seen in the opened invoice.
+- Verdict: ship

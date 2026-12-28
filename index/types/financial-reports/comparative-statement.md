@@ -4,7 +4,7 @@
 The statement with last year, last month or the plan beside it, and large changes marked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Monthly reviews by an owner, manager or board who ask what is different this time
 - Avoid when: There is only one period of data, or people need the entries behind a figure
@@ -45,6 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The reasons in the sentence are the lines with the largest effect on profit in the direction of the change
 - 12 months: a cell is tinted when it is at least $1,000 and 40% away from the middle month of that line. Pressing or hovering says what is usual
 - 12 months opens scrolled to the newest month
+- With two periods the column heads stay in view while the page scrolls
+- The limit takes numbers only. Anything else is refused with a message, and the old limit stays
 
 ## States
 
@@ -94,3 +96,12 @@ Each line becomes two rows: name and this period on top, the other period and th
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - Alternative to [Budget vs actual table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/plan-and-real.md) in Budgets and cash forecasts: Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - Alternative to [13-week cash flow table](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/thirteen-week-table.md) in Budgets and cash forecasts: Weeks across, money in and out down the side; press a figure to see or move its payments.
+
+## Tested by agents, not by people
+
+- Feel: The answer comes as one sentence, then the marked lines say where to look. Calm for so many figures.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.6 of 7
+- Easy: The first sentence says how much and why, before any figure is read; Better and Worse are right for costs too, where more is worse; Only marked lines cuts the page to the lines that count
+- Hard: It stops at the customer or supplier: the bill behind it is on another screen; Twelve months on a phone shows two months and the total at a time; The word plan or last year decides everything, and is a small switch
+- Still open: No way from a supplier under a line to its entries
+- Verdict: ship

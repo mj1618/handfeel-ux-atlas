@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Phones, first-time buyers and one-off payments, where typing a card loses people.
-- Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card.
+- Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card. Take checkouts/express-wallet-checkout when the wallet must also fill in name and address for a delivery; this one when only the payment is left.
 - Gains: No typing at all for people with a wallet; The wallet checks the person, so fewer refusals and checks; The card form is still in sight for everybody else
 - Costs: Buttons differ by device and browser; You must use the look the wallet makers prescribe; Two ways to finish on one screen
 - Seen in: Shopify, Stripe

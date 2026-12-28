@@ -4,7 +4,7 @@
 A small working tool in the hero: move a slider and your own price changes at once.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices, savings, loans, sizes, conversions: questions with a personal answer from few inputs
 - Avoid when: The answer needs more than about four inputs, or you may not name a figure without a salesperson
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. It opens with a common example already worked out: 8 people, 2 hours, $64. There is no empty state and no "Calculate" button
 2. Move a slider: price, room and sum change while it moves
 3. Press the alternative: its area is chosen and the price follows
-4. Press "See free times": the rooms that fit, the priced one first with the same total. Back returns with every input as it was
+4. Press "See free times": the rooms that fit, the priced one first, every room with its total for the same hours ("$144 for 4 hours"). Back returns with every input as it was
 
 ## Behaviour
 
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing in that area is large enough: say so, and price the nearest room that is
 - More than 24 people: no invented figure. "No single room is this large", and the button becomes "Ask for two rooms"
 - Every rule that changes the price is visible as a line. No figure without its working
+- The alternative uses the same unit as the big figure: a total for once, "a month" for a repeated booking
 
 ## States
 
@@ -83,3 +84,11 @@ The inputs come first and the result below them. A bar with the price and the bu
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
+
+## Tested by agents, not by people
+
+- Feel: The only one that gives your own figure without leaving. It feels like using the product already.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.8 of 7
+- Easy: A total for the group in two presses and no arithmetic; The next page keeps group and hours and shows every room with its total; Too large a group gets a way to ask instead of a made-up price
+- Hard: The headline is about cost, so the company itself comes second; On a phone inputs and button do not share a screen
+- Verdict: ship

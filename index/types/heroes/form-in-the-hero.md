@@ -4,7 +4,7 @@
 The promise on the left, a short form on the right. Sending it is the main action.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quotes, demos, tailored offers, trades and services: wherever a person on your side has to answer
 - Avoid when: Visitors could do it themselves at once, or nobody can answer within a day
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A field is checked when the person leaves it with something in it, and on sending. After an error it is checked again while they correct it
 - Sending with errors puts the focus in the first wrong field
 - The day can be typed ("7 jan", "fri") or picked; days before tomorrow cannot be chosen
-- More than 24 people is no error: "Our largest room seats 24, so we will look for two rooms side by side."
+- More than 24 people is no error: "Our largest room seats 24, so we will look for two rooms side by side." It appears while the number is typed, so that the next field does not move away during the press
 - The time of the answer is a promise with a clock time. Do not write "soon"
 - The header shows "Get three rooms" only while the form is out of sight; it leads back to the form and into its first field
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: through the fields in reading order
 - Enter in a field: send
-- Down in the day field: open the calendar
+- The calendar is a button after the day field: Enter opens it, Escape closes it. Typing the day is quicker
 
 ## On a phone
 
@@ -83,3 +83,12 @@ Headline, one sentence, then the form directly, one field per row with 44 px fie
 - [Search hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+
+## Tested by agents, not by people
+
+- Feel: Clear about what comes back and when. Slow for anybody who only wants to look.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5 of 7
+- Easy: An unusual request is handled in the same four fields; Sending twice by a double press sends once; "Change something" keeps the answers
+- Hard: No total and no list until tomorrow, unless you find the quiet link; On a phone everything but the form is far down
+- Still open: On a phone the Tab key reaches "See all rooms" before the form, though it stands below it
+- Verdict: ship

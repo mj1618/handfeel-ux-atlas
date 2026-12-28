@@ -9,20 +9,20 @@ Rebuild it with the product's own components.
 - Best for: Classes that move together and meet on fixed days, online or in a room.
 - Avoid when: People start at any time and go at their own speed.
 - Gains: One press answers "what do I do before that class?"; Shows what to bring and when the group rests; Everybody talks about the same week
-- Costs: Somebody who is behind lands on a week they cannot do yet; On a phone the weeks have no topic, only a number and a date; Dates must be right for every group
+- Costs: Somebody who is behind lands on a week they cannot do yet; On a phone only about three weeks fit in the strip at once; Dates must be right for every group
 - Seen in: Moodle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/week-by-week-course-plan.html (add `?state=behind`, `?state=joined-late`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan-phone.jpg)
 
 ## Anatomy
 
-1. Header: course name, group with teacher and week, and the button "Carry on with lesson 14"
+1. Header: course name, group with teacher and week. At the right how far you are, as one line and a bar, then the button "Carry on with lesson 14"
 2. Tabs: Weeks, Assignments, Messages
 3. Left, 248 px: ten weeks by topic, "Entering bills", with "Week 5, 28 Dec to 3 Jan" below. At the right of each a check, "4 left" or "This week". A week without class stands between them as a line of text
 4. Right: "Week 5: Entering bills", its dates, and two arrows to the week before and after. In any other week "Back to this week" stands beside the arrows
 5. Three parts with a line above each: Before class (by Tue 29 Dec), Class (day, time, what to bring), After class (by Sun 3 Jan)
 6. Rows as in a list: mark, name, kind and minutes, state at the right
-7. Below, in three columns: how far you are, due next, latest message
+7. Below, in two columns: due next, latest message
 
 ## Flow
 
@@ -54,10 +54,11 @@ Rebuild it with the product's own components.
 - Tab: main button, tabs, weeks, arrows, rows
 - Enter on a week: shows it, the focus stays on that week
 - Enter on an arrow: goes one week on, the focus stays on the arrow
+- At the first or last week the arrow stays in the tab order but does nothing, so the focus is not lost
 
 ## On a phone
 
-Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. The weeks become a strip that scrolls sideways, with the chosen week in the middle, by number and first day. The three parts stand below one another, with their dates under the heading. In another week, "Back to this week" and the arrows get a row of their own.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. The weeks become a strip that scrolls sideways, with the chosen week in the middle, by number and topic. The three parts stand below one another, with their dates under the heading. In another week, "Back to this week" and the arrows get a row of their own.
 
 ## Accessibility
 
@@ -89,8 +90,8 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a good timetable: before, in and after class. The quickest for planning ahead.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.2 of 7
-- Easy: One press shows a later class, its preparation and what to bring; Week topics in the list lead to an old lesson
-- Hard: Progress and due date are at the bottom on a wide screen; On a phone the week strip has numbers and dates only
+- Feel: Reads like a good timetable. The only one that shows a later class with everything to do for it in one press.
+- Reached 12 of 12 goals, 1.8 presses on average, ease 6.5 of 7
+- Easy: One press on a week: lessons before, the class, what to bring, and what comes after; The topics of the weeks lead to old lessons, on a phone too
+- Hard: Two weeks can sound alike, so an old lesson may take a second try; On a phone about three weeks fit in the strip
 - Verdict: ship

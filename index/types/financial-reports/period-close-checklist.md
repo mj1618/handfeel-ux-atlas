@@ -4,7 +4,7 @@
 A list of checks with proof under each, and a lock on the month when all are done.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that finish every month or quarter, share the work, and hand figures to somebody else
 - Avoid when: One person keeps the books and closes once a year: a lock date in the settings is enough
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The first check with something to do is open when you arrive
-2. Settle what it lists: attach the found file, remove the double, or go on without and say why
+2. Settle what it lists: attach the found file, remove the double, or accept the bill without a document and say why
 3. The check ticks itself when nothing is left, and the next one opens
 4. The last check is reading the statement, with the largest changes beside it
 5. Close November turns into the main button. Press it, read the final profit, and confirm
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Close November can always be pressed. With open checks it lists them as links in place of closing
 - The months are closed in order. A month cannot be closed while an earlier one is open
 - A check that was done can be opened again by hand with "Something is wrong"
-- Go on without a document needs a reason, which is kept with the bill
+- Accept without a document needs a reason, which is kept with the bill
 - Closing locks every entry dated in the period: add, change and delete
 - Opening again is for named people, needs a reason, tells the others, and opens later closed months too
 - After opening again, everything that changes is listed against the figures of the closing, and the last look has to be done again
@@ -92,3 +92,12 @@ One column. The button stands full width under the title. Person and day are lef
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
 - Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+
+## Tested by agents, not by people
+
+- Feel: You always know what is left. Pressing Close too early helps instead of scolding, and the end feels final.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4 of 7
+- Easy: Close November can be pressed at once and answers with links to the two open checks; The double bill waited at the top with its button; The focus moves to the next thing to do each time
+- Hard: After Remove the double and Attach that file the next step is lower on the page; Costs that have no bill yet have no check of their own; The comparison with last year is hidden in the last check
+- Still open: No check for costs without a bill; it would lead to the journal entry
+- Verdict: ship

@@ -4,14 +4,14 @@
 Beside the offer and its button, five common questions that open their answer in place.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other heroes answer the usual doubts (cost, cancelling, is it for me) far down the page, away from the button. Closest things: question sections lower on a page, and shop home pages whose suggested questions start an AI chat. Here written answers open at once beside the button, include what it is not for, and need no chat. It could fail if the questions pull people from the button, or if they have to repair a headline that explains nothing.
 
 - Best for: Services with the same few doubts every time: cost, cancelling, what is included, who it is not for
 - Avoid when: Visitors do not yet understand what you offer, or your honest answers would put them off
 - Gains: Doubts are settled beside the button, without scrolling; Only words: cheap to build, easy to change; An honest no saves both sides time; Questions people send in show you what is missing
-- Costs: Questions compete with the main button for attention; Looks like a help page if the headline is weak; Answers go wrong quietly when terms change
+- Costs: Questions compete with the main button for attention; Looks like a help page if the headline is weak; Answers go wrong quietly when terms change; On a phone the price is behind a press, unless the line above says it
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/answers-beside-the-button.html (add `?state=honest-no`, `?state=own-question`, `?state=sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/heroes/previews/answers-beside-the-button-phone.jpg)
 
@@ -35,10 +35,11 @@ A new idea of this library, not seen in a product yet. Other heroes answer the u
 
 - Four to six questions, in the order in which people really ask them. Take them from emails and calls, not from the marketing plan
 - One of them says who it is not for: "Can I have a party there? No."
-- One answer open at a time, so the hero keeps about the same height
+- One answer open at a time, so the hero keeps about the same height. The rows below move when one closes, so ignore the second press of a double press, or it opens a neighbour
 - Questions in the visitor's words, answers of at most 40 words. Longer ones belong on a help page
 - Terms in answers come from the same place as the real terms, so they cannot drift apart
 - The offer of a written answer compares words with each question and a short list of other words for it; it is one line and never stops the typing or the sending
+- An answer that would open below the edge of a phone screen is scrolled into view
 
 ## States
 
@@ -84,3 +85,12 @@ Headline, sentence and button first, then the six questions as rows of 48 px, al
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - Alternative to [CTA banner](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
 - Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+
+## Tested by agents, not by people
+
+- Feel: Like asking somebody at the counter. The button stays put while the doubts are answered.
+- Reached 10 of 10 goals, 1 presses on average, ease 6 of 7
+- Easy: Terms are one press away, beside the button; An odd question can be sent from the hero, and a written answer is offered while typing
+- Hard: On a phone the price is hidden until you press; Rows move when another answer closes
+- Still open: On a wide screen a strip of facts under the hero answers most of the same doubts without a press
+- Verdict: ship

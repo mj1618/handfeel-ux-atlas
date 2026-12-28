@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Firms with several teams and many messages
-- Avoid when: The same two people answer everything, or there are ten messages a week
+- Avoid when: The same two people answer everything, or there are ten messages a week. Take calls-to-action/contact-that-sorts when you only need a form at the end of a page; this one when you need the whole contact page for several teams
 - Gains: No forwarding: the message starts with the right team; Some questions are settled on the spot; The form asks the one detail that team always needs
 - Costs: One more choice, and people can pick the wrong topic; Answers and routing need an owner; Feels like a wall if the number is not beside it
 - Seen in: GOV.UK, HM Revenue and Customs, Stripe

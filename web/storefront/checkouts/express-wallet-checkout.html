@@ -193,15 +193,18 @@
     if (bad.length) { byId(`f-${bad[0]}`).focus(); ui.say(`${bad.length} ${bad.length === 1 ? 'field needs' : 'fields need'} a look`); }
     return !bad.length;
   }
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
   const KEEP = `checkout-${document.title}`;
   function keep() { if (new URLSearchParams(location.search).get('state')) return; const { number, exp, cvc, ...rest } = o; try { sessionStorage.setItem(KEEP, JSON.stringify(rest)); } catch { /* private window */ } }
   document.addEventListener('input', (e) => {
     const id = e.target.dataset?.f; if (!id || id === 'country') return; /* the country is handled on change, where the old price is still known */
     const el = e.target;
-    if (id === 'number' || id === 'exp') { /* groups of four, and MM / YY, without moving the text cursor away */
+    if ((id === 'number' || id === 'exp') && !tidying && !undoing(e)) { /* groups of four, and MM / YY, without moving the text cursor away */
       const before = digits(el.value.slice(0, el.selectionStart)).length, d = digits(el.value).slice(0, id === 'number' ? 16 : 4);
       const back = e.inputType === 'deleteContentBackward';
-      el.value = id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && !back) ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
+      retype(el, id === 'number' ? d.replace(/(.{4})(?=.)/g, '$1 ') : d.length > 2 || (d.length === 2 && !back) ? `${d.slice(0, 2)} / ${d.slice(2)}` : d);
       let at = 0, seen = 0; while (seen < before && at < el.value.length) if (/\d/.test(el.value[at++])) seen++;
       if (id === 'exp' && seen === d.length) at = el.value.length; el.setSelectionRange(at, at);
       if (id === 'number') byId("brand").textContent = brand(d);

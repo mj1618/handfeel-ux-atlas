@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Project thumbnail grid (`project-thumbnail-grid`)
 
-All projects as pictures of one size, each opening its own page. Best for: Studios, builders, designers and makers whose work can be judged by sight. Avoid when: The work is writing, code or advice, or most projects have no good picture. In the test: Nothing to learn: twelve jobs seen in two or three screens, and every tile did what I expected.
+All projects as pictures of one size, each opening its own page. Best for: Studios, builders, designers and makers whose work can be judged by sight. Avoid when: The work is writing, code or advice, or most projects have no good picture. Take public-profile-pages/portfolio-grid-profile when it is one person's page inside a community; this one when it is your own website. In the test: Nothing to learn. Range and taste are clear after two screens, and every press did what I expected.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/project-thumbnail-grid.html)
 
 ### 2. Selected case studies (`selected-case-studies`)
 
-Three to five projects told in full on the page, each beside a large picture. Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing. Avoid when: You have many small works, or cannot say what changed for the client. In the test: The most convincing: a figure and three short texts beside the picture, nothing to open.
+Three to five projects told in full on the page, each beside a large picture. Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing. Avoid when: You have many small works, or cannot say what changed for the client. In the test: The most convincing page: the result is a number beside the picture, and nothing has to be opened.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/selected-case-studies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/selected-case-studies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/selected-case-studies.html)
 
 ### 3. Before and after gallery (`before-and-after-gallery`)
 
-Each project is one picture with a handle; drag it to see the old state. Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there. Avoid when: You make new things, or have no picture from the same spot. In the test: The change is seen at once, and cost and time stand right under it.
+Each project is one picture with a handle; drag it to see the old state. Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there. Avoid when: You make new things, or have no picture from the same spot. In the test: The change is clear at once, and cost and time stand right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/before-and-after-gallery.html)
 
 ### 4. Full-screen slideshow portfolio (`full-screen-slideshow-portfolio`)
 
-One project fills the window; go on with arrows, keys or a swipe. Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures. Avoid when: People need to compare, look for one kind of work, or have a slow line. In the test: Each job gets the whole window; looking is a pleasure, looking for something is slow.
+One project fills the window; go on with arrows, keys or a swipe. Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures. Avoid when: People need to compare, look for one kind of work, or have a slow line. In the test: Each job gets the whole window. Looking is a pleasure; looking for something means leaving the slides.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/full-screen-slideshow-portfolio.html)
 
 ### 5. Project matcher (`projects-like-yours`)
 
-New idea, not seen in a product yet. Say what you plan and the budget; the closest projects come first, with the reason. Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost. Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work. In the test: Feels like an answer to my question, though the form comes before the work.
+New idea, not seen in a product yet. Say what you plan and the budget; the closest projects come first, with the reason. Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost. Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work. In the test: It answers “what would mine cost”, once all three answers are right. The form comes before the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/projects-like-yours.html)
 
 ### 6. Text list with image preview (`text-list-with-image-preview`)
 
-A sortable list of project names; the picture beside it follows the row you are on. Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures. Avoid when: You have ten strong pictures and nobody knows your name yet. In the test: Fast and calm with a mouse; on a phone it becomes a plain list with small pictures.
+A sortable list of project names; the picture beside it follows the row you are on. Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures. Avoid when: You have ten strong pictures and nobody knows your name yet. In the test: Fast and calm with a mouse. On a phone it is a plain list with small pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/text-list-with-image-preview.html)
 
 ## Pitfalls
@@ -70,34 +70,35 @@ A sortable list of project names; the picture beside it follows the row you are 
 - Slides that move by themselves, films that start by themselves, or sound nobody asked for.
 - Pictures that only appear on hover. Without a pointer they do not exist.
 - Coming back from a project to the top of the page instead of to where you were.
+- An overview or panel that looks like a page, but where Back leaves the whole site.
 - Results without a number or a source, such as “the client loved it”.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most studios and makers, above all when range and taste are what sells: **Project thumbnail grid**. Six different jobs were seen with no press at either width (ease 7). The slideshow needed five presses for the same.
-- Best for Expensive work, where a client must be convinced before calling: **Selected case studies**. The only page where proof with a number stood on the first screen: no press and no scroll, ease 7 at both widths.
-- Best for Renovation, repair, gardens and other work that changes something: **Before and after gallery**. Cost, change and a job within a fixed budget were all found by scrolling alone, with no press at either width.
-- Best for A few excellent pictures, or showing work in a meeting: **Full-screen slideshow portfolio**. Writing about the job on the screen took one press; every other page needed two. Finding a certain job took three.
-- Best for Visitors who ask what a job like theirs would cost: **Project matcher**. The idea held up: it ranked jobs against a budget, said when the closest cost 65% more, and wrote the message. Others showed costs sooner but did not compare them.
-- Best for A long record, read mostly on a computer: **Text list with image preview**. All 28 jobs in one table; picture and cost of any of them by pointing, with no press. On a phone cost took one press each.
+- Best for Most studios and makers, above all when range and taste are what sells: **Project thumbnail grid**. Range and taste were clear without a press at both widths (ease 7, the highest). The slideshow needed five turns for the same.
+- Best for Expensive work, where a client must be convinced before calling: **Selected case studies**. The only page with proof on the first screen: no press, ease 7 at both widths. Every other page needed a press and a scroll.
+- Best for Renovation, repair, gardens and other work that changes something: **Before and after gallery**. The change, the cost and the time of the kitchen were all found by scrolling, with no press at either width.
+- Best for A few excellent pictures, or showing work in a meeting: **Full-screen slideshow portfolio**. Writing about the job on the screen took two presses; every other page needed three. Finding a certain job took three.
+- Best for Visitors who ask what a job like theirs would cost: **Project matcher**. The idea held up, with a price: six presses to set three answers, then the right job stood beside the plan and the message was written. Pointing in the text list was faster, but compares nothing.
+- Best for A long record, read mostly on a computer: **Text list with image preview**. Picture, cost and time by pointing, with no press (ease 7), and the easiest page for finding an old job without a picture.
 
 Goals:
-1. See if they have done a place that sells food, and what the owners spent
-2. Get a feel for their taste: look at six different jobs
-3. Find proof with a number in it that a job made things better for somebody
-4. Hard: 100 thousand is all I have. Find something of theirs it would have paid for
-5. Write to them so that they know which job I liked
+1. Get a feel for the range of what they make, and their taste
+2. Our cooking space in the flat is tiny. What did one like that cost, and how long were the builders in?
+3. Is there proof that it paid off for the people who use the place?
+4. Hard: a friend’s animals are treated in a building they did years ago, out in the country. Find it and ask about it
+5. Send them a note about my place, so that they know which job I liked
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Project thumbnail grid | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1 | 5/5 | 5.6 | 0 |
-| Selected case studies | 5/5 | 0.8 | 5/5 | 5 | 5/5 | 0.8 | 5/5 | 4.2 | 0 |
-| Before and after gallery | 5/5 | 0.4 | 5/5 | 6.2 | 5/5 | 0.4 | 5/5 | 5.8 | 0 |
+| Project thumbnail grid | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.6 | 0 |
+| Selected case studies | 5/5 | 1 | 5/5 | 5.2 | 5/5 | 1 | 5/5 | 4.6 | 0 |
+| Before and after gallery | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1 | 5/5 | 5 | 0 |
 | Full-screen slideshow portfolio | 5/5 | 2.6 | 5/5 | 5 | 5/5 | 2.6 | 5/5 | 5 | 0 |
-| Project matcher | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.6 | 0 |
-| Text list with image preview | 5/5 | 0.6 | 5/5 | 5.6 | 5/5 | 1 | 5/5 | 5 | 0 |
+| Project matcher | 5/5 | 2.2 | 5/5 | 5.2 | 5/5 | 2.2 | 5/5 | 5 | 0 |
+| Text list with image preview | 5/5 | 1 | 5/5 | 5.6 | 5/5 | 1.2 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Folder tree with file table (`folders-and-table`)
 
-Folders on the left, the files of the open folder in a table on the right. Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing. Avoid when: Most visits are to fetch one file somebody worked on this week. Then open with recent files and a search. In the test: Like the files on a computer. Heavy jobs are quick; finding one file depends on how well it was filed.
+Folders on the left, the files of the open folder in a table on the right. Best for: A team that files things together: shared folders, many kinds of files, work such as moving, renaming and sharing. Avoid when: Most visits are to fetch one file somebody worked on this week. Then open with recent files and a search. Take trees-reordering/folders-that-open when you only need the tree; this one when you need the whole page for files. In the test: Like the files on a computer. Heavy jobs are quick; finding one file depends on how well it was filed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/previews/folders-and-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-managers/folders-and-table.html)
 
 ### 2. Recent files with search (`recent-and-search`)

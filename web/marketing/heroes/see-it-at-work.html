@@ -53,6 +53,7 @@
   .shot { position: relative; container: shot / inline-size; margin: var(--sp-8) 0 0; padding-bottom: var(--sp-10); text-align: left; scroll-margin-top: 72px; }
   .app { overflow: clip; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 18px; --from: 8; --span: 10; }
   .app__bar { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 16px; border-bottom: 1px solid var(--line); } .app__bar b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  #pic { cursor: pointer; } .hero #play { min-width: 264px; }
   .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); white-space: nowrap; margin-left: auto; transition: border-color var(--dur-2), background var(--dur-2); }
   .app__body { display: grid; grid-template-columns: minmax(0, 1fr) 272px; }
   .row { display: grid; grid-template-columns: 196px minmax(0, 1fr); border-bottom: 1px solid var(--line); } .row:last-child { border-bottom: 0; }
@@ -92,7 +93,7 @@
   <h1 id="h">Book a meeting room by the hour</h1>
   <p class="lead">See which rooms in Melbourne are free today, pay for the time you use, and open the door with a code.</p>
   <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-main data-rooms>Find a room</button><button class="ui-btn ui-btn--xl" type="button" id="play"><i data-ui-icon="play"></i><span>Watch a booking, 20 seconds</span></button></div>
-  <p class="fine">From $18 an hour. No membership.</p>
+  <p class="fine">From $18 an hour, for 4 to 24 people. No membership.</p>
   <figure class="shot" id="shot">
     <div class="app" id="app" data-scene="3">
       <div role="img" id="pic" aria-label="">
@@ -157,7 +158,7 @@ function goRooms(q = {}, by) {
   if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
   show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
     const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
-    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${q.hours ? '$' + r.p * Math.min(6, q.hours) + (q.every && q.every !== 'once' ? ' each time' : ' for ' + plural(q.hours, 'hour')) : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
   }).join('') + '</ul>', { by, hash: '#rooms' });
 }
 /* One field and one button: starting a company account or listing a room. */
@@ -219,6 +220,8 @@ const ended = () => scene === 3 && at >= EACH;
 function start() { if (film.hidden || ended()) { scene = 0; at = 0; } film.hidden = false; running = true; last = performance.now(); draw(); bars(); icon(play, 'pause', 'Pause'); icon(pause, 'pause', 'Pause'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
 function stop(end) { running = false; cancelAnimationFrame(raf); icon(play, end ? 'refresh' : 'play', end ? 'Watch again' : 'Go on'); icon(pause, end ? 'refresh' : 'play', end ? 'Watch again' : 'Go on'); }
 play.onclick = () => { if (running) return stop(); start(); const r = $('#shot').getBoundingClientRect(); if (r.bottom > innerHeight + 60) $('#shot').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+/* People press the picture as if it were the product: it answers like a film, play and pause. */
+$('#pic').onclick = () => play.click();
 pause.onclick = () => (running ? stop() : start());
 $('#marks').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; scene = +b.dataset.i; at = 0; draw(); bars(); if (!running) icon(play, 'play', 'Go on'), icon(pause, 'play', 'Go on'); };
 new IntersectionObserver((es) => { if (!es.at(-1).isIntersecting && running) stop(); }).observe($('#shot'));

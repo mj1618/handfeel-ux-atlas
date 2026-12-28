@@ -36,12 +36,14 @@ Rebuild it with the product's own components.
 - After a pressed pin the map moves only when the pin would be under the controls or outside the window. After "Next nearby" the card keeps its place and the map moves instead.
 - "Next nearby" goes by distance from the present home. Homes in the same building come first. The walk starts again when another pin is pressed.
 - Several homes at one address share one pin that says "3 homes". Pressing it again shows the next one.
-- Pins: the first homes in the list order that find room get a price label, at most 90 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
+- Pins: the first homes in the list order that find room get a price label, at most 90 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
 - Pressing a dot counts within 12 px of its centre, 22 px with a finger. Pointing at a dot turns it into its price.
 - Moving or zooming the map changes nothing in the list. A button "Search this area" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.
 - Homes whose card was open turn grey, so it shows where you have been.
 - Filters change the pins at once. If the open home no longer fits, its card closes.
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
+- Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.
+- Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement.
 
 ## States
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The card docks at the bottom over the full width. Swipe it left for the next nearby home and right for the one before; the arrows do the same. Under it one dark button: "List of 447". Name and Saved shrink to a heart.
+The card docks at the bottom over the full width. Swipe it left for the next nearby home and right for the one before; the arrows do the same. Under it one dark button: "List of 447". Name and Saved shrink to a heart. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it. From 560 px the card is 440 px wide and centred.
 
 ## Accessibility
 
@@ -89,9 +91,9 @@ The card docks at the bottom over the full width. Swipe it left for the next nea
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant for strolling from home to home, tiring for anything that needs an order or a comparison.
-- Reached 8 of 10 goals, 6 presses on average, ease 5.1 of 7
-- Easy: Saving several neighbours: heart and "Next nearby" stay in the same place; Seeing many prices at once
-- Hard: Finding the cheapest: open the list, sort, press the home, then open it, 9 presses against 7 elsewhere; Seeing which pin is the nearest to a place when the map is crowded; Comparing two homes: only one is open at a time
+- Feel: Best for "what is next door": one button walks from home to home. Everything that needs an order costs a press more.
+- Reached 8 of 10 goals, 4.4 presses on average, ease 5 of 7
+- Easy: The neighbour of any home: choose it in the list, press "Next nearby"; Seeing the most prices at once
+- Hard: The cheapest or the nearest: only the list behind a button has an order; Choosing among pins around a place without knowing which one is closest
 - Still open: The nearest home to a place has to be guessed from the pins, or looked up in the list
 - Verdict: ship-with-caveats

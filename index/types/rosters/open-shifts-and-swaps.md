@@ -88,3 +88,4 @@ One column: the request, open shifts, your shifts. The dialog comes up as a shee
 - [Find cover for a shift](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/find-shift-cover.md): Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 - [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 - [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
+- Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.

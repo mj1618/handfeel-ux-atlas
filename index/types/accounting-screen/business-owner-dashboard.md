@@ -4,7 +4,7 @@
 Three money figures, what is left after this week’s bills, and who to chase.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners of small businesses who look in for a few minutes and do not speak accounting
 - Avoid when: The person works in the books all day: give them the bank desk or the to-do list as home
@@ -86,3 +86,11 @@ One column: figures as three rows, the sentence and its sum without the running 
 - [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md): Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
+
+## Tested by agents, not by people
+
+- Feel: Calm. The worry is answered in the first sentence, and the next step stands beside each problem.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.9 of 7
+- Easy: What is left on Friday, with the sum that proves it; Reminding a late customer in two presses; Answering the bookkeeper in one press
+- Hard: Nothing beyond Friday; On a phone the late customers come after the whole sum, one long scroll down; A message at the bottom right covers the bookkeeper's answer buttons for a few seconds
+- Verdict: ship

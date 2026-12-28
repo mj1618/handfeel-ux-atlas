@@ -4,7 +4,7 @@
 A large search bar under the headline; its button says how many results are waiting.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Travel, property, jobs, venues, large help sites: visitors know what they want from a big range
 - Avoid when: The range is small, or visitors do not yet know what you offer
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Headline, centred: "Find a meeting room by the hour"
-2. One sentence with the limits of the range: 4 to 24 people, six parts of Melbourne
+2. One sentence with the limits of the range and the lowest price: 4 to 24 people, six parts of Melbourne, from $18 an hour
 3. The search bar, 980 px wide, the strongest thing on the screen: Where (list with typing), Day, People (minus, number, plus), and the filled button
 4. The button carries the count: "Show 9 rooms"
 5. Below it one of two things: up to three ready-made searches ("Training for 14 people"), or the message that nothing fits
@@ -34,8 +34,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Where opens on focus with all areas and the number of rooms in each, in alphabetical order; typing narrows it
 - Defaults are the widest: anywhere, any day, 4 people. An empty field says what empty means ("Any day"), not "Select"
-- Nothing fits: the ready-made searches make room for one sentence with the reason and one button to the nearest thing that does fit
-- Pressing the main button then does not open an empty page; it moves to that offer
+- Nothing fits: the ready-made searches make room for one sentence with the reason and a button to the nearest thing that does fit. A group too large for every room also gets "Ask about 30 people", which opens a page with one email field
+- Pressing the main button then does not open an empty page; the message is tinted for a second and a half and its first button gets the focus
 - An unknown place ("Geelong") stays in the field: "We have no rooms in “Geelong” yet", with the six areas
 - Someone who has searched before gets "Last time: Carlton, 8 people, Thursday 7 January" above the ready-made ones. It is offered, never filled in for them
 
@@ -69,7 +69,7 @@ The fields stack in one card with the button as the last row, all of it on the f
 
 - Button: the result, not the act. "Show 9 rooms" says more than "Search"
 - Ready-made searches in the words of the job: "Interviews in the City"
-- No result: the reason and the way on. "No room in Fitzroy seats 20. The largest there is for 16."
+- No result: the reason and the way on. "No room in Fitzroy seats 20. The largest there is for 16."; "No single room seats 30. The largest is for 24, but we can set up rooms side by side."
 
 ## The same job elsewhere
 
@@ -83,3 +83,11 @@ The fields stack in one card with the button as the last row, all of it on the f
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
 - [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md): The promise on the left, a short form on the right. Sending it is the main action.
 - [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md): A small working tool in the hero: move a slider and your own price changes at once.
+
+## Tested by agents, not by people
+
+- Feel: Straight to work: the button already says how many rooms wait, and a dead end is announced before you search.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.9 of 7
+- Easy: The first press gives a list, with nothing filled in; The list after it holds only rooms that fit the group
+- Hard: No hours in the search, so no total; Says little about why to choose this company
+- Verdict: ship

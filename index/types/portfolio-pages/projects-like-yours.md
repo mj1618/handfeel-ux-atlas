@@ -11,7 +11,7 @@ A new idea of this library, not seen in a product yet. Visitors ask “have you 
 - Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost.
 - Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work.
 - Gains: Answers the visitor’s real question on the first screen; Never an empty result: the nearest work, and an honest sentence; Cost and time come before the first call, so fewer enquiries lead nowhere; The enquiry arrives with kind, budget and hard part
-- Costs: Costs must be published and kept true; Somebody has to describe each project with the same three facts; Less impressive as a first sight than pictures alone; With few projects the same ones keep winning; On a phone the questions fill half of the first screen
+- Costs: Costs must be published and kept true; Somebody has to describe each project with the same three facts; Less impressive as a first sight than pictures alone; One wrong answer puts the wrong project first; it takes all three to be exact; With few projects the same ones keep winning; On a phone the questions fill half of the first screen
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/projects-like-yours.html (add `?state=shop-with-fixed-date`, `?state=nothing-close`, `?state=project-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg)
 
@@ -24,7 +24,7 @@ A new idea of this library, not seen in a product yet. Visitors ask “have you 
 5. Also close: up to three projects of the same or a related kind, with picture, name, the reason in words, then cost, time and place.
 6. Everything else: the remaining projects, smaller, in the same order of closeness.
 7. Page end: earlier work as a plain text list (year, name, place), two short texts about the studio, then email, phone, who answers and by when.
-8. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
+8. A project page is the same for every way in: Back, name, one sentence, six facts in a row (place, year, size, building cost, time on site, who for), large picture, three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name. A tall picture stands beside the facts and texts. On a phone the picture comes before the facts.
 
 ## Flow
 
@@ -44,6 +44,7 @@ A new idea of this library, not seen in a product yet. Visitors ask “have you 
 - “To be worked out” stands in the visitor’s column for time. The page makes no promise from past projects.
 - Costs are building costs of finished work, with the year on the project page. After about three years add what it would cost today.
 - Seven kinds, six budgets and seven hard parts are the limit for lists that can be read at a glance.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -92,9 +93,9 @@ The sentence becomes three labelled fields, one below the other, and the picture
 
 ## Tested by agents, not by people
 
-- Feel: Feels like an answer to my question, though the form comes before the work.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.8 of 7
-- Easy: Choosing a shop put the bakery first, with its cost beside my budget; For 100 thousand it said openly that the closest job cost 65% more, and the kitchen at $92,000 came next; The message was already written, with budget and hard part
-- Hard: On a phone the three fields fill half of the first screen; Only one job is large at first, so taste shows less than in the grid; Setting one answer counts as two presses (open, choose), and pointing in the text list was quicker
-- Still open: With eleven projects a tight budget leaves one job under Also close
+- Feel: It answers “what would mine cost”, once all three answers are right. The form comes before the work.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.1 of 7
+- Easy: With my kind, budget and hard part the kitchen came first, beside my own plan: $92,000, 9 weeks; The message was already written, with kind, budget and hard part; For a small hotel it said openly that they had not built one
+- Hard: With only the kind changed, a $360,000 staircase came first; the kitchen needed all three answers; On a phone the three fields fill half of the first screen; “Kitchen” is not among the kinds, so I had to translate
+- Still open: With eleven projects a small budget leaves one job under Also close
 - Verdict: ship

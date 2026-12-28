@@ -36,7 +36,7 @@ Title, picture and text in one centred column, with nothing beside them. Best fo
 
 ### 2. Article with sticky table of contents (`article-with-sticky-contents`)
 
-A list of the headings stays beside the text and marks the part you are reading. Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings. Avoid when: Short news, or a story whose headings would give away the end. In the test: You see what is inside before you read, and every part is one press away.
+A list of the headings stays beside the text and marks the part you are reading. Best for: Guides, explainers, reports and anything over 1,500 words with four or more headings. Avoid when: Short news, or a story whose headings would give away the end. Take wayfinding/sticky-table-of-contents when you only add the list of headings to a page you have; this one when you need the whole article page. In the test: You see what is inside before you read, and every part is one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sticky-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sticky-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sticky-contents.html)
 
 ### 3. Article with sidebar (`article-with-sidebar`)

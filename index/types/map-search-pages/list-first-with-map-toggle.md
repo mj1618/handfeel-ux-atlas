@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Bar: search box for an area, a station or a place; "Up to $700"; "2+ bedrooms"; "More filters" with a count of what is on; Saved with a count.
 2. Head: "447 homes in Ellery". At its right end a switch: List, Map. Second line: order (nearest first), "Distance from Central Station", and "Near me".
-3. Rows over the full 1080 px: picture 236 px wide, address, rent, kind and rooms, area and walk to the train; then a column with the distance in bold, "from Central Station", size and date free.
+3. Rows over the full 1032 px: picture 236 px wide, address, rent, kind and rooms, area and walk to the train; then a column with the distance in bold, "from Central Station", size and date free.
 4. 20 rows, then "Show 20 more".
 5. Map: takes the place of the list, as high as the window. The head with the switch stays where it was.
 6. A chosen home shows as one card at the bottom of the map.
@@ -27,23 +27,25 @@ Rebuild it with the product's own components.
 
 1. The page opens as a list, nearest first. The starting point is always named.
 2. Type a station or a place, or press "Near me": the distances and the order change, and the title says "within 2 km of ...".
-3. Press Map. The same homes appear as pins, with a flag on the starting point.
+3. Press Map. The same homes appear as pins, with a flag on the starting point. If a home was read since the last time, the map opens on it, with its card and its neighbours; otherwise it shows them all.
 4. Press a pin for its card, and the card for the home.
 5. Press List. The home last chosen on the map is marked "Last seen on the map".
 
 ## Behaviour
 
 - List and map show the same result, filters and order. Switching never searches again.
-- The map remembers its position while you are in the list, and the list its scroll while you are on the map.
+- The map remembers its position while you are in the list, and the list its scroll while you are on the map. A home that was read in between moves the map once.
 - Back on the list: when the chosen home is among the rows shown, it is scrolled to the middle and marked. When it is further down, it is put above the list, so that nobody is thrown 100 rows down.
 - Location is asked for only after "Near me" is pressed. While waiting the button is busy. Pressed again it stops using the location.
 - Refused: a message under the head explains it, and "Type a place" puts the cursor in the search box.
 - Distances are in a straight line: 100 m steps under 1 km, then one decimal.
 - Moving or zooming the map changes nothing in the list. A button "Search this area" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.
-- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
+- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
 - Several homes at one address share one pin that says "3 homes".
 - Switching to the map adds a step to the browser history, so Back goes to the list.
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
+- Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.
+- Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement.
 
 ## States
 
@@ -62,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The switch becomes a dark round-ended button at the bottom centre: "Map", then "List" in the same place. "Near me" sits beside the title. The map fills the screen under the search bar, and the card stands above the button.
+The switch becomes a dark round-ended button at the bottom centre: "Map", then "List" in the same place. "Near me" sits beside the title. The map fills the screen under the search bar, and the card stands above the button. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it.
 
 ## Accessibility
 
@@ -93,8 +95,8 @@ The switch becomes a dark round-ended button at the bottom centre: "Map", then "
 
 ## Tested by agents, not by people
 
-- Feel: The quietest one, and the same on both sizes. The distance column answers "which is nearest" without a map.
-- Reached 8 of 10 goals, 5 presses on average, ease 6.1 of 7
-- Easy: Reading and comparing distances: they stand in their own column, with the starting point named; Going to the map and back: the home seen there is marked in the list
-- Hard: Knowing whether two homes lie next to each other without pressing Map; Knowing how long the trip to the centre takes: kilometres are not minutes
+- Feel: The quietest one and the same at both widths. Distance has its own column, and Map opens on the home you just read.
+- Reached 8 of 10 goals, 3.8 presses on average, ease 6 of 7
+- Easy: Comparing distances: every row says how far, and from where; Going from a home to its place on the map: Back, Map, and it is there with its card; Seeing on return which home was last chosen on the map
+- Hard: Seeing whether two rows are neighbours: that always needs the map; Kilometres to Central Station do not say how long the trip takes
 - Verdict: ship

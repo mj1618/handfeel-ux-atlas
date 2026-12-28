@@ -4,7 +4,7 @@
 Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers who clear a month of bank lines in one sitting
 - Avoid when: An owner does it now and then: use suggested pairs, or ask one plain question at a time
@@ -95,3 +95,12 @@ Each line is a block: payee and amount with its sign, date, what it is in the bo
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Spreadsheet coding view](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/spreadsheet-coding.md) in Bank reconciliation: Bank lines as a spreadsheet: type an account once and fill it down.
 - [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md): Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+
+## Tested by agents, not by people
+
+- Feel: Dense but orderly. With the keys it has a rhythm: read, Enter, read, Enter.
+- Reached 4 of 10 goals, 0.7 presses on average, ease 2.7 of 7
+- Easy: 41 sure lines in one press, with the doubtful ones left apart; Enter, number keys, S, A and Z, without the mouse; Handing a strange payment to the owner
+- Hard: Finding one payment among sixty: no search, only the date order; The difference grows after some right answers, from $3,776.93 to $8,396.93 after matching one invoice; Very long on a phone
+- Still open: No search over the bank lines.; Nothing on the page explains that the difference can grow before it reaches zero.
+- Verdict: ship-with-caveats

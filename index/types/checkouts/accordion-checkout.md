@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Three to five short parts, often on a phone, when you want steps without new pages.
-- Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields.
+- Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields. Take multi-step-forms/folds-as-you-go when nothing is sold; this one when people pay, with the order and its total beside the parts.
 - Gains: What is done and what is left are on one screen; The folded lines are a review of the order; Changing one answer keeps the place
 - Costs: The page moves under the person after each step; Back in the browser leaves the checkout unless you build it in; Browser autofill cannot reach fields that are not there yet
 - Seen in: Retail sites in Baymard’s tests, such as Nike and Gap

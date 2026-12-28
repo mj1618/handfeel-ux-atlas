@@ -37,15 +37,17 @@ Rebuild it with the product's own components.
 - The map never shows a home that the list does not have, and the other way round. Both are drawn from one result.
 - Moving or zooming the map changes nothing in the list. A button "Search this area" appears at the top of the map. Pressing it takes the visible part as the area and drops the place that was typed.
 - With the tick on, the list follows 350 ms after the map stops, and the button is not shown.
-- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
+- Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are dots in the same place, 7 px at street level and 4 to 5 px when the whole city is in view, so that they do not run together. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
 - Pressing a dot counts within 12 px of its centre, 22 px with a finger. Pointing at a dot turns it into its price.
 - Several homes at one address share one pin that says "3 homes". Its card lists them all.
 - The map only moves by itself after a new place, after "Show every result", and just enough to show a chosen pin 100 px from the edge. It never moves because a filter changed.
 - A press on the empty map, Escape or the cross closes the card.
 - Order: newest (default), cheapest, nearest, largest. The order also decides who gets a price on the map. Choosing a place switches to nearest first, unless the person has chosen another order, and each row then says "Eastfield, 100 m from Ellery Hospital" instead of the walk to the train.
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
 - Place, area, filters and order are in the address, so reload, Back and a sent link give the same page.
 - Wheel zooms the map around the pointer when the map is its own pane. When the page is inside a frame, or the map sits in a scrolling page, ask for Ctrl or the command key and say so on the map.
+- Choosing another place or area adds a step to the browser history: Back brings the search before it, with its map.
+- Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement.
 
 ## States
 
@@ -58,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: bar, list, then map
+- Tab: bar, order, "Go to the map", list, then map. "Go to the map" is only visible while it has the focus; it saves 20 rows
 - Arrow keys on the map: move it by 90 px
 - + and -: zoom. 0: show every result
 - Tab from the map: into the pins, one stop for all of them. Arrow keys then go to the nearest pin in that direction, Enter opens it, Escape goes back to the map
@@ -66,7 +68,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The map takes the top 38% and stays there; the list scrolls under it, so the finger never fights the map. A chosen home appears as a card right under the map. "Bigger map" gives it the whole screen and becomes "List". Rent and bedrooms move into the filter sheet. If most people come by phone, use the list with a map button instead.
+The map takes the top 38% and stays there; the list scrolls under it, so the finger never fights the map. A chosen home appears as a card right under the map. "Bigger map" gives it the whole screen and becomes "List". After a home was read, the bigger map opens on that home, close enough to see what is next to it. Rent and bedrooms move into the filter sheet. If most people come by phone, use the list with a map button instead. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it.
 
 ## Accessibility
 
@@ -100,9 +102,9 @@ The map takes the top 38% and stays there; the list scrolls under it, so the fin
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete on a computer. Row and pin answer each other, so you always know where a price is.
-- Reached 8 of 10 goals, 5 presses on average, ease 5.7 of 7
-- Easy: Seeing at once where a home in the list lies, and the other way round; Finding the nearest home to a place: type it, and the first row is 100 m away; Leaving a home and being exactly where you were
-- Hard: Knowing whether an area is cheap or far out: the page never says how long the trip to the centre takes; Reaching the map with the keyboard: all 20 rows come first; On a phone the map is a strip of about a third of the screen
-- Still open: No link that skips from the list to the map for the keyboard
+- Feel: Nothing to work out at a desk: rows and pins answer each other. On a phone the map is a strip until you press Bigger map.
+- Reached 8 of 10 goals, 3.7 presses on average, ease 5.6 of 7
+- Easy: Seeing where a row lies: point at it and its pin turns black; Coming back from a home to the same list, map and filters; Getting from the list to the map with the keyboard: one stop, "Go to the map"
+- Hard: Judging an area: prices and the walk to the train are there, the trip to the centre is not; The nearest neighbour needs two zoom steps before its dot can be told from the others; On a phone the dots of the whole city stand close together in a map of about a third of the screen
+- Still open: The map opens on the whole city, so the first look at one street always takes two or three zoom steps
 - Verdict: ship

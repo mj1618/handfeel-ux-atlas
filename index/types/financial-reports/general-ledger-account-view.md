@@ -4,11 +4,11 @@
 One account at a time: every entry in date order, with the balance after it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers and accountants who look for a wrong, double or missing entry, or answer a question about one
 - Avoid when: Someone wants an overview, or does not know debit and credit. For a bank account seen by its owner use a transaction list
-- Gains: Every figure in a report can be proved here; Wrong and double entries stand out in the row; Leads from one account to the other side of the entry
+- Gains: Every figure in a report can be proved here; A bill entered twice is marked in the row, and removed there; Leads from one account to the other side of the entry
 - Costs: Long lists; Needs some accounting knowledge; Balance and filter do not go together
 - Seen in: Xero, Odoo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/financial-reports/general-ledger-account-view.html (add `?state=filtered`, `?state=entry`, `?state=closed-month`, `?state=many-entries`, `?state=no-entries`, `?state=no-match`)
@@ -29,9 +29,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Arrive from a figure in a report, or choose the account
 2. Read down to the entry that does not fit, or search for a name, a sum or a reference
-3. Press the entry. The drawer shows both sides of it
+3. Press the entry. The drawer shows both sides of it, and its document opens there
 4. Press the other account to go there. "Back to Courier and delivery" brings back the same filter
 5. Wrong account: press Move to another account, choose it, and it leaves the list. A message offers Undo
+6. Entered twice: the drawer names the other bill. Compare the two, then remove one. A message offers Undo
 
 ## Behaviour
 
@@ -39,18 +40,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Income and expense accounts start at zero on the first day of the financial year; all others carry their balance on
 - While a search or filter is on, the balance column goes away and the last row is the sum of the shown entries
 - Search takes names, words, references, days, and sums with or without a thousands comma
-- Entered twice? means the same supplier, sum and words within three days. It is a question, nothing is changed
+- Entered twice? means the same supplier, sum and words within three days. It is a question: nothing is changed until somebody presses Remove. Only an unpaid bill in an open month can be removed
 - An entry can be moved only in an open month, and only to an account of the same kind
 - In a closed month the drawer says so and offers a correcting entry from the first open day
 - Sales, wages and payments cannot be moved here. They are put right where they were made
-- 60 entries, then 100 more at a time. The figures at the top always count all of them
+- 60 entries, then 100 more at a time. The figures at the top always count all of them, and the column heads stay in view
 - Arrow buttons in the drawer go through the entries that are shown
 
 ## States
 
 - All entries with the balance
 - Filtered: "13 of 24 entries", without the balance
-- Entry open, with a warning if it looks double
+- Entry open. If it looks double, a warning with the other bill and a button to remove this one
 - Entry in a closed month
 - Account with more than a thousand entries
 - Account without entries
@@ -95,3 +96,12 @@ Two lines per entry: who and the sum with Dr or Cr, below them the date, the wor
 - [Statement tick-off](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
 - Alternative to [Drill-down table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/press-a-figure.md) in Tree and pivot tables: Press a name to split it further, or any figure to see the records behind it. The trail leads back.
 - Alternative to [Journal entry form](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/journal-entry-form.md): Lines with debit and credit that must come out equal; what is missing is always shown.
+
+## Tested by agents, not by people
+
+- Feel: Dense but orderly. The mark in the row does the searching, and the drawer settles it. Needs a head for debit and credit.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 2.8 of 7
+- Easy: Two marked rows made the double bill jump out; The drawer names the other bill, and Undo brings a removed one back; The search takes a sum and says how many entries are left
+- Hard: Largest first is not possible, so a big bill is searched by eye; Only one account at a time, so you must know where to look; Dr and Cr mean nothing to an owner
+- Still open: A double in another account is only seen when that account is opened
+- Verdict: ship

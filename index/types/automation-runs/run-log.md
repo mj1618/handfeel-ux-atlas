@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with hundreds of runs a day, and anybody who has to prove that something was sent and when.
-- Avoid when: There are a few runs a day: a history on each automation is enough. For one customer the record is quicker.
+- Avoid when: There are a few runs a day: a history on each automation is enough. For one customer the record is quicker. Take automation-builders/run-history when it is about one automation and the people in it; this one when you search the runs of all automations.
 - Gains: Finds one run among thousands in seconds; Shows what else went wrong at the same hour; One cause is one row, however many it hit
 - Costs: Almost everything in it is fine and never read; It only shows, repairs happen one step further; Search over weeks of runs must be built to be fast
 - Seen in: Zapier (Zap history), Shopify Flow (Recent runs), Pipedrive, GitHub Actions

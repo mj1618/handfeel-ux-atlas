@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Attached rows show your own state, not that of the group
 - The question box opens in place of the filter. Cancel closes it and keeps nothing
 - A new question offers Undo for 6 seconds
-- Reply stays in the line, so a second one can follow. An empty reply is not sent
+- Reply stays in the line, so a second one can follow. An empty reply is not sent. An empty question says "Write your question first."
 - A reply or question that was started is still there after a look at a lesson or another tab
 - Handing in and marks are never posted to the group
 - Opening something and coming back returns to the same place on the page, with the focus on the row that was opened
@@ -86,8 +86,8 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: Feels like a class with a teacher in it. The course itself stays in the background.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.2 of 7
-- Easy: Next lesson, due date and next class are together at the side, or on top on a phone; A lesson opens straight from the message about it; A half-written reply is still there after looking at a lesson
-- Hard: Old lessons and later classes are only in the Lessons tab, in a long list; Every post shows a reply box, which makes the page long
+- Feel: Feels like a class with a teacher in it. The next step is beside the news, so it is not lost.
+- Reached 12 of 12 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: The lesson is attached to the message about it; A question or reply that was started is still there after looking at a lesson; On a phone next lesson, due date and class are above the messages
+- Hard: Old lessons and later classes are only in the Lessons tab; Every post has a reply line, which makes the page long
 - Verdict: ship

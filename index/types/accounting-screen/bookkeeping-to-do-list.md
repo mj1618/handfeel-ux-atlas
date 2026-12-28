@@ -4,7 +4,7 @@
 Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: An owner and a visiting bookkeeper who close each month together
 - Avoid when: One person does it all day, or most work is of one kind: a page for that kind is faster
@@ -93,3 +93,12 @@ The same column. The button goes under the text of its row, 44 px high, and the 
 - [One transaction at a time](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
 - [Business owner dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md): Three money figures, what is left after this week’s bills, and who to chase.
 - Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md): Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+
+## Tested by agents, not by people
+
+- Feel: Restful. One thing is open with its proof, and it is always clear whose turn it is.
+- Reached 6 of 10 goals, 2 presses on average, ease 4 of 7
+- Easy: Starting without choosing: the first task is open; Seeing the proof before accepting; Handing a question over and getting it back
+- Hard: No idea of the money as a whole; Doing something that is on the other person's list takes a detour over two tabs; Bank lines are only a link to the bank page
+- Still open: After Take it back you stay on the other person's tab and have to go to your own list yourself.
+- Verdict: ship

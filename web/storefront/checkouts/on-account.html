@@ -125,11 +125,11 @@
   }
   function drawTot() { byId('tot').innerHTML = `<dt>Items without GST</dt><dd>${money(goods())}</dd><dt>Delivery, Tue 5 January</dt><dd>${post() ? money(post()) : 'Free'}</dd><dt>GST, 10%</dt><dd>${money(gst())}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${money(total())}</dd></div>`; const b = byId('sum').querySelector('summary b'); if (b) b.textContent = money(total()); }
   matchMedia('(min-width: 861px)').addEventListener('change', (e) => { byId('sum').querySelector('details').open = e.matches; });
-  function count(e) { const n = e.target.dataset?.n; if (n === undefined) return; const was = needsYes(); ITEMS[n].qty = Math.max(0, Math.min(99, +e.target.value || 0)); if (e.type === 'change') e.target.value = ITEMS[n].qty; const row = e.target.closest('li').querySelector('.ui-num'); row.textContent = money(ITEMS[n].qty * ITEMS[n].each); drawTot(); draw(); if (was !== needsYes()) ui.say(needsYes() ? 'Now needs approval' : 'No approval needed any more'); }
+  function count(e) { const n = e.target.dataset?.n; if (n === undefined) return; const was = needsYes(); ITEMS[n].qty = Math.max(0, Math.min(99, +e.target.value || 0)); if (e.type === 'change') ui.write(e.target, ITEMS[n].qty); const row = e.target.closest('li').querySelector('.ui-num'); row.textContent = money(ITEMS[n].qty * ITEMS[n].each); drawTot(); draw(); if (was !== needsYes()) ui.say(needsYes() ? 'Now needs approval' : 'No approval needed any more'); }
   byId('sum').addEventListener('input', count); byId('sum').addEventListener('change', count);
   const tell = (id, text) => { byId(`${id}-e`).hidden = !text; byId(`${id}-e`).innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; text ? byId(id).setAttribute('aria-invalid', 'true') : byId(id).removeAttribute('aria-invalid'); return text; };
   const poRule = (v) => !v ? 'Enter the number from your purchase order' : !/^PO-\d{5}$/.test(v) ? 'Larkfield numbers look like PO-20431' : USED[v] ? `Already used for ${USED[v]}. Enter a new number.` : '';
-  const tidy = () => { const d = byId('po').value.trim().toUpperCase().replace(/^PO[\s-]*/, ''); f.po = byId('po').value = d ? (/^\d+$/.test(d) ? `PO-${d}` : byId('po').value.trim().toUpperCase()) : ''; };
+  const tidy = () => { const d = byId('po').value.trim().toUpperCase().replace(/^PO[\s-]*/, ''); f.po = d ? (/^\d+$/.test(d) ? `PO-${d}` : byId('po').value.trim().toUpperCase()) : ''; ui.write(byId('po'), f.po); };
   byId('po').addEventListener('blur', () => settled(() => { tidy(); if (f.po) tell('po', poRule(f.po)); }));
   byId('po').addEventListener('input', (e) => { if (/^(PO-?)?\d{5}$/i.test(e.target.value.trim())) tell('po', ''); });
   main.addEventListener('input', (e) => { if (e.target.id === 'note') f.note = e.target.value; });

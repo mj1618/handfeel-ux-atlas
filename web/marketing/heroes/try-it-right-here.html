@@ -58,7 +58,7 @@
   .big { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: var(--fw-strong); letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); font-family: var(--font-ui); }
   .out h2 { margin-bottom: 4px; font-size: var(--fs-14); line-height: 20px; font-family: inherit; letter-spacing: 0; }
   .sum { margin: var(--sp-4) 0; border-top: 1px solid var(--line); } .sum > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 9px 0; border-bottom: 1px solid var(--line); } .sum dt { color: var(--text-muted); } .sum dd { font-variant-numeric: tabular-nums; text-align: right; }
-  .out .ui-btn--primary { margin-top: auto; } .out .fine { margin-top: var(--sp-3); }
+  .out #ok { margin-bottom: var(--sp-4); } .out .ui-btn--primary { margin-top: auto; } .out .fine { margin-top: var(--sp-3); }
   .other { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
   .now { display: none; }
   @media (max-width: 860px) { .now:not([hidden]) { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 10px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .now b { display: block; font-size: var(--fs-20); line-height: 24px; font-variant-numeric: tabular-nums; } .now small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } }
@@ -79,7 +79,7 @@
   <p class="lead">Set your meeting and see the price. Larkmere has rooms by the hour in Melbourne, with no membership.</p>
   <div class="tool">
     <div class="set" id="set">
-      <div class="ui-field"><label class="ui-label" for="ppl">People <output for="ppl" id="ppl-o">8</output></label><input class="ui-range" type="range" id="ppl" min="1" max="25" value="8" aria-valuetext="8 people"><div class="ends" aria-hidden="true"><span>1</span><span>More than 24</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="ppl">People <output id="ppl-o">8</output></label><input class="ui-range" type="range" id="ppl" min="1" max="25" value="8" aria-valuetext="8 people"><div class="ends" aria-hidden="true"><span>1</span><span>More than 24</span></div></div>
       <div class="ui-field"><label class="ui-label" for="hrs">Hours <output for="hrs" id="hrs-o">2</output></label><input class="ui-range" type="range" id="hrs" min="1" max="8" value="2" aria-valuetext="2 hours"><div class="ends" aria-hidden="true"><span>1</span><span>All day (8)</span></div></div>
       <div class="ui-field"><label class="ui-label" for="where">Where</label><span class="ui-select"><select id="where"><option value="">Anywhere, the lowest price</option></select></span></div>
       <div class="ui-field"><span class="ui-label" id="ev-l">How often</span><span class="ui-segment" role="group" aria-labelledby="ev-l" id="every"><button type="button" aria-pressed="true" data-value="once">Once</button><button type="button" aria-pressed="false" data-value="week">Every week</button><button type="button" aria-pressed="false" data-value="month">Every month</button></span></div>
@@ -140,7 +140,7 @@ function goRooms(q = {}, by) {
   if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
   show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
     const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
-    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${q.hours ? '$' + r.p * Math.min(6, q.hours) + (q.every && q.every !== 'once' ? ' each time' : ' for ' + plural(q.hours, 'hour')) : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
   }).join('') + '</ul>', { by, hash: '#rooms' });
 }
 /* One field and one button: starting a company account or listing a room. */
@@ -195,7 +195,7 @@ function work(say) {
   $('#o-dr').hidden = h < 7; $('#o-dr dt').textContent = h === 7 ? 'You pay at most 6 hours a day' : 'All day costs the same as 6 hours'; $('#o-d').textContent = ui.money(price - room.p * h);
   $('#o-mr').hidden = every !== 'week'; $('#o-m').textContent = ui.money(price);
   const next = all.filter((r) => r !== room).sort((a, b) => a.p - b.p)[0], o = $('#other'); o.hidden = !next || (!where.value && next.p <= room.p);
-  if (next) { const d = cost(next) - price; o.textContent = `${next.a} instead: ${dollars(cost(next))}, ${next.n}`; o.onclick = () => { where.value = next.a; work(true); where.focus({ preventScroll: true }); }; }
+  if (next) { o.textContent = `${next.a} instead: ${dollars(Math.round(cost(next) * times))}${every === 'once' ? '' : ' a month'}, ${next.n}`; o.onclick = () => { where.value = next.a; work(true); where.focus({ preventScroll: true }); }; }
   if (say) { clearTimeout(work.t); work.t = setTimeout(() => ui.say(`${dollars(total)} ${$('#o-u').textContent}, ${room.n}`), 600); }
 }
 ppl.oninput = hrs.oninput = where.onchange = () => work(true);
@@ -206,7 +206,7 @@ new IntersectionObserver((es) => { const seen = es.at(-1); $('#now').hidden = se
 $('#n-go').onclick = () => $('#go').click();
 $('#go').onclick = (e) => {
   if (+ppl.value > MOST) return goStart({ title: 'Two rooms side by side', text: `For more than 24 people, ${plural(+hrs.value, 'hour')}. Tell us where to send the price.`, button: 'Send me a price', done: 'We write to {} by 10 am on Tuesday 29 December.' }, e.currentTarget);
-  goRooms({ people: +ppl.value, hours: +hrs.value, every, area: room.a === where.value ? where.value : '', room: room.n, price }, e.currentTarget);
+  goRooms({ people: +ppl.value, hours: +hrs.value, every, area: room.a === where.value ? where.value : '', room: room.n }, e.currentTarget);
 };
 document.addEventListener('ui:state', () => queueMicrotask(() => {
   const set = (p, h, e) => { ppl.value = p; hrs.value = h; every = e; $$('#every button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === e)); };

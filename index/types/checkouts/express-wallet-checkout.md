@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout.
-- Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out.
+- Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out. Take payment-fields/wallet-buttons-first when you already have the address or nothing is sent; this one when the wallet must also fill in name and address for a delivery.
 - Gains: Two presses from basket to paid, with nothing typed; Card details never touch your page; The address comes from the wallet, so it has fewer typing mistakes
 - Costs: Only works for people whose device has a wallet set up, so a form is still needed; Little room for your own questions, extras or terms; Several branded buttons quickly crowd the top of the page
 - Seen in: Stripe Express Checkout Element, Google Pay, Shopify, WooCommerce
@@ -85,8 +85,8 @@ Its best place. The sheet comes up from the bottom with Approve under the thumb.
 
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md): Address, delivery and card are filled in from last time. Check three lines and pay.
+- [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
 - Alternative to [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
-- Alternative to [Wallet buttons above a card form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md) in Payment fields: Press a wallet button and approve, or fill in the card form below it.
 - Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
 
 ## Tested by agents, not by people

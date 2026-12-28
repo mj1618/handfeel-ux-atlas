@@ -23,7 +23,7 @@ Rebuild it with the product's own components.
 5. Under it: name, place, year, cost and time on site, a “More” button, and three ticks with what changed.
 6. Without a before picture: new buildings and work you may not show, with the reason.
 7. Page end: earlier work as a plain text list (year, name, place), two short texts about the studio, then email, phone, who answers and by when.
-8. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
+8. A project page is the same for every way in: Back, name, one sentence, six facts in a row (place, year, size, building cost, time on site, who for), large picture, three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name. A tall picture stands beside the facts and texts. On a phone the picture comes before the facts.
 
 ## Flow
 
@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - A drag sideways moves the edge; a drag up or down scrolls the page.
 - Do not darken or grey the old picture.
 - Choose first the pair where the change is seen at the smallest size.
+- After sending, the window says who answers and by when. Its Done button wakes after 600 ms, so a double press on Send cannot close it unread.
 
 ## States
 
@@ -91,8 +92,9 @@ Pictures are square, from edge to edge, and one below the other. Side by side be
 
 ## Tested by agents, not by people
 
-- Feel: The change is seen at once, and cost and time stand right under it.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 6 of 7
-- Easy: Three goals needed only scrolling, no press; Drag anywhere on the picture works; an up and down swipe still scrolls; The ticks say the change in words: 12 seats became 48
-- Hard: Half of each picture is the old state until you drag, so taste is harder to judge; The small kitchen was more than four screens down on a phone, and there is no filter
+- Feel: The change is clear at once, and cost and time stand right under it.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: Cost, time and what changed in the kitchen, by scrolling alone; The arrow keys, Home and End move the edge, and the handle was still where I left it after going back
+- Hard: The ticks say what was built; how it worked out for people is behind More; Half of each picture is the old state, so taste is slower to judge; No filter: the kitchen is the seventh pair
+- Still open: Going from Slide to Side by side is only possible at the top of the page
 - Verdict: ship

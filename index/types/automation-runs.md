@@ -36,7 +36,7 @@ One row per automation: last result, next run and an on switch, broken ones on t
 
 ### 2. Run log with filters (`run-log`)
 
-Every run of every automation, newest first, with search, filters and equal failures folded. Best for: Teams with hundreds of runs a day, and anybody who has to prove that something was sent and when. Avoid when: There are a few runs a day: a history on each automation is enough. For one customer the record is quicker.
+Every run of every automation, newest first, with search, filters and equal failures folded. Best for: Teams with hundreds of runs a day, and anybody who has to prove that something was sent and when. Avoid when: There are a few runs a day: a history on each automation is enough. For one customer the record is quicker. Take automation-builders/run-history when it is about one automation and the people in it; this one when you search the runs of all automations.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/run-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/run-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/run-log.html)
 
 ### 3. Run detail by step (`run-detail`)
@@ -46,7 +46,7 @@ One run from top to bottom, opened at the step that failed, with the field to re
 
 ### 4. Automation history on a record (`record-activity`)
 
-On the order itself: what automations will send, what they sent, and why some did not run. Best for: Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation. Avoid when: Automations never touch single records, such as reports by the clock. It does not replace the list that shows a failure of all.
+On the order itself: what automations will send, what they sent, and why some did not run. Best for: Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation. Avoid when: Automations never touch single records, such as reports by the clock. It does not replace the list that shows a failure of all. Take automation-builders/run-history when it is about one automation and everybody in it; this one when it is about one customer or order.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/record-activity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/previews/record-activity-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/automation-runs/record-activity.html)
 
 ### 5. Fix and replay failed runs (`fix-and-replay`)

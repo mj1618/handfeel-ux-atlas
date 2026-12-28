@@ -16,12 +16,12 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Header: course name, group with teacher and week. No button here
+1. Header: course name, group with teacher and week. At the right how far you are: "13 of 29 lessons done. You are up to date with the group." with a bar below. No button here
 2. Tabs: Next, Lessons, Assignments, Messages
 3. The lesson, over the whole width: a still with a progress line at the left. At the right "You were here", the title at 32 px, one sentence with kind and minutes left, the large button
 4. Second button beside it: "Start it from the beginning", only when the lesson was started
 5. Left half: "After that" with the next three things and a link to all 29 lessons, then the latest message
-6. Right half: due next, next class, how far you are
+6. Right half: due next, next class with what to bring
 
 ## Flow
 
@@ -83,8 +83,8 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 
 ## Tested by agents, not by people
 
-- Feel: The easiest start of all. Anything that is not the next step is a tab and a long scroll away.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.3 of 7
-- Easy: One large button, nothing to choose; On a phone the lesson, its button and the first of the next steps fill the first screen
-- Hard: An old lesson or a later class means scrolling through a list of 44 rows
+- Feel: The quickest start: one lesson, one large button. Looking anything up means the Lessons tab.
+- Reached 12 of 12 goals, 1.8 presses on average, ease 5.8 of 7
+- Easy: Nothing to choose, at both widths; After a lesson the same place shows the next one; Start it from the beginning can be undone
+- Hard: An old lesson or a later class is in a list of 44 rows
 - Verdict: ship

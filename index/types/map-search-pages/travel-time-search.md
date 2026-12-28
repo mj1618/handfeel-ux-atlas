@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Homes, jobs, schools and care chosen by the daily trip, above all for two people with two trips
 - Avoid when: Short stays and shops, or no reliable travel times for the region
 - Gains: Asks the question people really have, and nobody has to know suburb names; Finds places next to a fast train that a circle on a map leaves out; Two trips at once: the shape shows where both fit; The minutes stand in every row
-- Costs: Needs travel times for every result, from a paid service or your own data; Three inputs per place before the first look, unless good defaults are set; Minutes are estimates and will be taken as promises; The first trips are a guess: people who go elsewhere have to change them before anything fits
+- Costs: Needs travel times for every result, from a paid service or your own data; Three inputs per place before the first look, unless good defaults are set; Minutes are estimates and will be taken as promises; The first trips are a guess: people who go elsewhere have to change them before anything fits; Cannot say what the whole city offers: with the first two trips, 9 of 54 homes that fitted were shown
 - Seen in: Zoopla travel time search, Foxtons commute search, RealScout travel time boundaries
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/travel-time-search.html (add `?state=one-place`, `?state=out-of-reach`, `?state=home-chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/map-search-pages/previews/travel-time-search-phone.jpg)
@@ -42,7 +42,8 @@ Rebuild it with the product's own components.
 - Suggestions for more time add 5 minutes to one trip at a time and are only shown with the number they bring.
 - Pins: the first homes in the list order that find room get a price label, at most 60 at city zoom. All others are 7 px dots in the same place. Zooming in turns dots into prices. Which ones are labels does not depend on where the map stands, so nothing flickers while it moves.
 - Several homes at one address share one pin that says "3 homes".
-- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map.
+- A home opens over the results, which stay as they were underneath. Back returns to the same scroll, map and filters, with the focus on the home that was opened. Homes already opened are grey, in the list and on the map. The one read last keeps its price on the map, with a dark ring, until another one is opened.
+- Quick presses on zoom add up: each one starts from where the last one is heading, not from the middle of its movement.
 
 ## States
 
@@ -61,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The trips are two lines in words: "Central Station, 20 min by train", each with a pencil. Pressing one opens a sheet with the fields and "Show 151 homes". Under them the list with the minutes in each row. A dark button at the bottom swaps the list for the map.
+The trips are two lines in words: "Central Station, 20 min by train", each with a pencil. Pressing one opens a sheet with the fields and "Show 151 homes". Under them the list with the minutes in each row. A dark button at the bottom swaps the list for the map. The page of a home keeps rent, next viewing and "Book a viewing" in one low bar at the bottom, so the facts stay readable above it. After a home was read, Map opens on it, and the card never covers its own pin.
 
 ## Accessibility
 
@@ -94,9 +95,9 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 
 ## Tested by agents, not by people
 
-- Feel: Answers the daily trip directly, with minutes in every row. The trips filled in at the start must be yours.
-- Reached 10 of 10 goals, 5.4 presses on average, ease 6.1 of 7
-- Easy: Seeing at once what two trips leave over; Reading the minutes per home without opening it; Getting out of an impossible wish: each button says how many homes it brings
-- Hard: Starting with somebody else's trips: on a phone, removing one takes three presses; Looking outside the reach: the cheapest home here is only the cheapest within the line
-- Still open: With some trips one home stands a few metres outside the drawn line although it counts as within reach; Needs real travel times; those in the demo are estimates
+- Feel: Strong as soon as the trips are yours: every row says the minutes. For any other question the filled-in trips are in the way.
+- Reached 7 of 10 goals, 4.2 presses on average, ease 4.4 of 7
+- Easy: Swapping the place: homes, line and minutes change together; Two trips at once: the line shows what is left; Getting out of a wish nothing fits: each button says how many homes it brings
+- Hard: "How many would do" got 9, because the trips filled in at the start hide the other 45; The cheapest in the city takes six presses: one trip has to go and the other has to be set to 60 minutes; On a phone the trips are changed in a sheet, two presses more
+- Still open: The last trip cannot be removed, so there is no way to see every home at once; With some trips one home stands a few metres outside the drawn line although it counts as within reach; Needs real travel times; those in the demo are estimates
 - Verdict: ship-with-caveats

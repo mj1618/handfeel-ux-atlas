@@ -40,17 +40,17 @@ One card for each way to get in touch, with waiting time, hours and one button. 
 
 ### 3. Contact by topic (`contact-by-topic`)
 
-Pick what it is about first, then get the right team, a quick answer and a form. Best for: Firms with several teams and many messages. Avoid when: The same two people answer everything, or there are ten messages a week. In the test: A good receptionist: one question, then the name of the team, the wait and often the answer.
+Pick what it is about first, then get the right team, a quick answer and a form. Best for: Firms with several teams and many messages. Avoid when: The same two people answer everything, or there are ten messages a week. Take calls-to-action/contact-that-sorts when you only need a form at the end of a page; this one when you need the whole contact page for several teams. In the test: A good receptionist: one question, then the name of the team, the wait and often the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-by-topic.html)
 
 ### 4. Office locations page (`office-locations-page`)
 
-A list of branches with hours, phone and distance, next to a map. Best for: Shops, branches and clinics that people visit. Avoid when: Everything happens online, or there is one address. In the test: Quick and certain for a visit. Everything else waits at the end of a long page.
+A list of branches with hours, phone and distance, next to a map. Best for: Shops, branches and clinics that people visit. Avoid when: Everything happens online, or there is one address. Take maps/list-with-map when there are many places, or people filter them; this one when a few branches belong on the contact page. In the test: Quick and certain for a visit. Everything else waits at the end of a long page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/office-locations-page.html)
 
 ### 5. Book a call page (`book-a-call-page`)
 
-Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do. In the test: Calm and exact. The button carries the day and time, and a named person promises to call.
+Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do. Take calls-to-action/talk-to-someone when you only need a section at the end of a page; this one when booking a call is a page of its own. In the test: Calm and exact. The button carries the day and time, and a named person promises to call.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/book-a-call-page.html)
 
 ## Pitfalls

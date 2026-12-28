@@ -4,7 +4,7 @@
 A profit and loss where every line opens in place, down to its entries and the document.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners, bookkeepers and accountants who read a statement and want to know what is behind a figure
 - Avoid when: People only want to know whether it got better or worse, or need one number on a home page
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The sum stands on the heading, open or folded, so nothing jumps to another place
+- The table head with the period stays in view while the page scrolls
 - Income and costs are both shown as plus. Only what goes against its own section has a minus, such as refunds
 - Lines without an amount are left out. View brings them back, and turns account numbers and the percent column on and off
 - Entries can be ordered by largest or newest. The choice holds for all accounts
@@ -67,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Name and amount only; the percent column goes. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.
+Name and amount only; the percent column and its switch in View go. Each line is 44 px high and steps in less. Entries have who and what on the first line and the date below. The drawer fills the screen.
 
 ## Accessibility
 
@@ -100,3 +101,12 @@ Name and amount only; the percent column goes. Each line is 44 px high and steps
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - Alternative to [Spending by category](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/spending-by-category.md) in Transaction history pages: Categories with sum and bar, largest first. Each opens to show its payments.
 - Alternative to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
+
+## Tested by agents, not by people
+
+- Feel: Reads like the statement on paper, and the proof opens right under the figure. Quiet, quick and hard to get lost in.
+- Reached 2 of 10 goals, 1 presses on average, ease 2.8 of 7
+- Easy: The dearest bill was on top, and one press showed its document; After closing the drawer the same lines are open and the focus is back on the entry; Income, cost and result can be read from the bold lines alone
+- Hard: Nothing says whether the profit is good or bad compared with another year; Two equal bills lie one below the other without a word about it; With several accounts open the page gets long, and the result is far below
+- Still open: Two equal bills under a line are not pointed out
+- Verdict: ship

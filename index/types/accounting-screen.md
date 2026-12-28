@@ -3,7 +3,7 @@
 
 Know what is owed both ways, settle the bank, and get the invoices paid.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: accounting dashboard, bookkeeping screen, bank reconciliation page, invoice page, finance dashboard, small business finance home, accounts receivable page, cash flow forecast page, month-end checklist, accounting software UI.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Business owner dashboard (`business-owner-dashboard`)
 
-Three money figures, what is left after this week’s bills, and who to chase. Best for: Owners of small businesses who look in for a few minutes and do not speak accounting. Avoid when: The person works in the books all day: give them the bank desk or the to-do list as home.
+Three money figures, what is left after this week’s bills, and who to chase. Best for: Owners of small businesses who look in for a few minutes and do not speak accounting. Avoid when: The person works in the books all day: give them the bank desk or the to-do list as home. In the test: Calm. The worry is answered in the first sentence, and the next step stands beside each problem.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/business-owner-dashboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/business-owner-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/business-owner-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/business-owner-dashboard.html)
 
 ### 2. Invoice list with detail (`invoice-list-with-detail`)
 
-Invoices on the left; the chosen one beside it, with what is owed and what happened. Best for: Businesses that send invoices every week and have to follow them up. Avoid when: Customers pay at once, as in a shop, or hundreds of invoices are handled in bulk: use a full-width table.
+Invoices on the left; the chosen one beside it, with what is owed and what happened. Best for: Businesses that send invoices every week and have to follow them up. Avoid when: Customers pay at once, as in a shop, or hundreds of invoices are handled in bulk: use a full-width table. In the test: Quick and sure. The paper, the payments and the talk so far are all in view before you press anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/invoice-list-with-detail.html)
 
 ### 3. Bank reconciliation workspace (`bank-reconciliation-workspace`)
 
-Bank lines and books in one dense table; Enter accepts, and the difference is always in view. Best for: Bookkeepers who clear a month of bank lines in one sitting. Avoid when: An owner does it now and then: use suggested pairs, or ask one plain question at a time.
+Bank lines and books in one dense table; Enter accepts, and the difference is always in view. Best for: Bookkeepers who clear a month of bank lines in one sitting. Avoid when: An owner does it now and then: use suggested pairs, or ask one plain question at a time. In the test: Dense but orderly. With the keys it has a rhythm: read, Enter, read, Enter.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/bank-reconciliation-workspace.html)
 
 ### 4. Cash flow planner (`cash-flow-planner`)
 
-Six weeks side by side; drag a bill to a later week and see if the money lasts. Best for: Owners who decide each week which bill to pay when, with little money to spare. Avoid when: There is always plenty in the bank, or dates and amounts are not kept up: the plan would be wrong.
+Six weeks side by side; drag a bill to a later week and see if the money lasts. Best for: Owners who decide each week which bill to pay when, with little money to spare. Avoid when: There is always plenty in the bank, or dates and amounts are not kept up: the plan would be wrong. In the test: You move one bill and the whole month answers. The old line stays as dots, so you see what you gained.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/cash-flow-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/cash-flow-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/cash-flow-planner.html)
 
 ### 5. Bookkeeping to-do list (`bookkeeping-to-do-list`)
 
-Everything open in the books as one list, each with proof, a button, or "Ask Ruth". Best for: An owner and a visiting bookkeeper who close each month together. Avoid when: One person does it all day, or most work is of one kind: a page for that kind is faster.
+Everything open in the books as one list, each with proof, a button, or "Ask Ruth". Best for: An owner and a visiting bookkeeper who close each month together. Avoid when: One person does it all day, or most work is of one kind: a page for that kind is faster. In the test: Restful. One thing is open with its proof, and it is always clear whose turn it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/bookkeeping-to-do-list.html)
 
 ## Pitfalls
@@ -65,6 +65,31 @@ Everything open in the books as one list, each with proof, a button, or "Ask Rut
 - Red for every minus. Money going out is normal. Keep red for late and for below zero.
 - All five on one page. Pick the page people live in as home, and link the others from the figures.
 - "Reminder sent" while Undo is still offered. Say when it goes out, and "sent" only after that.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The home page for an owner who looks in for two minutes: **Business owner dashboard**. Four of the five goals, more than any other, with no more than 2 presses each. It was the only one that answered what is owed both ways, and it did so without a press.
+- Best for Getting late invoices paid, day after day: **Invoice list with detail**. The reminder took 3 presses against 2 on the dashboard, but only here were the earlier reminders and the customer's promise in view while writing.
+- Best for Clearing a whole month of bank lines: **Bank reconciliation workspace**. 41 of 63 lines went in one press and the other 22 stayed apart. For one known payment it is slower to use than the others: sixty lines to scroll and no search.
+- Best for Finding out whether the money lasts, and fixing it: **Cash flow planner**. The only one that reached the hard goal: 3 presses turned a gap of $3,456.80 into $758.20 left, at both widths. It reached none of the other four, so it is a second page and never the home.
+- Best for An owner and a bookkeeper who share the work: **Bookkeeping to-do list**. The insurance payment was open on arrival and took 1 press, and the strange payment had already been asked about. Taking over what the other person has cost 5 presses.
+
+Goals:
+1. How far behind are people with us, and what do we have to hand over ourselves by the weekend?
+2. Chase the one who has kept us waiting longest.
+3. The insurance firm swears it settled up on Christmas Eve. Make our side agree.
+4. Money went out and nobody knows what for. Get it explained by whoever would know.
+5. Hard: can we cover wages in the middle of next month? If not, do something about it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Business owner dashboard | 4/5 | 0.8 | 4/5 | 6 | 4/5 | 0.8 | 4/5 | 5.8 | 0 |
+| Invoice list with detail | 2/5 | 1 | 2/5 | 3.8 | 2/5 | 1 | 2/5 | 3.6 | 0 |
+| Bank reconciliation workspace | 2/5 | 0.6 | 2/5 | 2.8 | 2/5 | 0.8 | 2/5 | 2.6 | 0 |
+| Cash flow planner | 1/5 | 0.6 | 1/5 | 2.8 | 1/5 | 0.6 | 1/5 | 2.4 | 0 |
+| Bookkeeping to-do list | 3/5 | 2 | 3/5 | 4 | 3/5 | 2 | 3/5 | 4 | 0 |
 
 ## Often used with it
 

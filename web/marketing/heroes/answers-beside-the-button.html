@@ -53,7 +53,7 @@
   .hero h1 { font-size: 54px; line-height: 58px; letter-spacing: -.032em; } .hero .lead { margin-top: var(--sp-4); max-width: 28em; } .hero .acts { margin-top: var(--sp-6); } .hero .fine { margin-top: var(--sp-3); }
   .qs { min-height: 440px; } .qs h2 { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; font-family: inherit; letter-spacing: 0; }
   .qs summary { font-size: var(--fs-16); line-height: 24px; min-height: 52px; padding-inline: 0; } .qs details > div { padding: 0 28px var(--sp-4) 0; font-size: var(--fs-16); line-height: 24px; } .qs details > div > b { color: var(--text); font-weight: var(--fw-strong); } .qs details button.ui-link { display: block; min-height: 40px; margin-top: 2px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-14); cursor: pointer; }
-  .qs form .ui-label { color: var(--text); } .qs form { padding: 0 0 var(--sp-3); } .qs form .ui-field + .ui-field { margin-top: var(--sp-4); } .qs form .ui-btn { margin-top: var(--sp-4); } .qs .maybe { margin-top: var(--sp-2); }
+  .qs form .ui-label { color: var(--text); } .qs form { padding: 0 0 var(--sp-3); } .qs #own-in { padding-right: 0; } .qs form .ui-field ~ .ui-field { margin-top: var(--sp-4); } .qs form .ui-btn { margin-top: var(--sp-4); } .qs .maybe { margin-top: var(--sp-2); }
   @media (max-width: 1000px) { .hero h1 { font-size: 42px; line-height: 47px; } .hero .wrap { gap: var(--sp-8) var(--sp-8); } }
   @media (max-width: 860px) { .hero { padding: 28px 0 40px; } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .hero h1 { font-size: 36px; line-height: 41px; } .hero .lead { margin-top: var(--sp-3); } .hero .acts { margin-top: var(--sp-5); } .hero .acts .ui-btn { flex: 1 1 100%; } .qs { min-height: 0; } .qs summary { min-height: 48px; } }
 </style>
@@ -117,7 +117,7 @@ function goRooms(q = {}, by) {
   if (q.room) list.sort((a, b) => (b.n === q.room) - (a.n === q.room));
   show(`<h1>${ui.escape(title)}</h1><p class="fine">${ui.escape(sub)}. Free to cancel until 24 hours before.</p><ul class="rooms">` + list.map((r) => {
     const i = ROOMS.indexOf(r), k = (i * 5 + (when ? when.getDate() : 3)) % 4, times = [['9 am', '1 pm', '4 pm'], ['10 am', '2 pm'], ['8 am', '11 am', '3 pm'], ['12 noon']][k];
-    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${r.n === q.room && q.price ? ui.money(q.price).replace('.00', '') + (q.every === 'once' ? '' : ' each time') : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
+    return `<li><h2>${ui.escape(r.n)}</h2><span class="price">${q.hours ? '$' + r.p * Math.min(6, q.hours) + (q.every && q.every !== 'once' ? ' each time' : ' for ' + plural(q.hours, 'hour')) : '$' + r.p + ' an hour'}</span><p class="fine">${r.a}, seats ${r.s}. ${r.x}</p><div class="times" data-room="${i}">${times.map((t) => `<button class="ui-btn" type="button" data-time="${t}" aria-label="${t}, ${ui.escape(r.n)}">${t}</button>`).join('')}</div></li>`;
   }).join('') + '</ul>', { by, hash: '#rooms' });
 }
 /* One field and one button: starting a company account or listing a room. */
@@ -164,6 +164,12 @@ const wide = matchMedia('(min-width: 861px)'), all = $$('#qs details');
 const openOne = (d) => { all.forEach((x) => { x.open = x === d; }); };
 /* A browser without exclusive details still gets one open answer at a time. */
 all.forEach((d) => d.addEventListener('toggle', () => { if (d.open) all.forEach((x) => { if (x !== d) x.open = false; }); }));
+/* Opening one answer closes another, so the rows move under the pointer: the second press of a double press must not open a neighbour. */
+let pressed = null;
+$('#qs').addEventListener('mousedown', (e) => { if (e.detail > 1 && e.target.closest('summary')) e.preventDefault(); });
+$('#qs').addEventListener('click', (e) => { const s = e.target.closest('summary'); if (!s) return; if (e.detail > 1) return e.preventDefault(); pressed = s.parentElement; });
+/* Low on a phone screen the answer would open below the edge. */
+all.forEach((d) => d.addEventListener('toggle', () => { if (d.open && d === pressed) { pressed = null; d.scrollIntoView({ block: 'nearest' }); } }));
 let guess = -1;
 function suggest() {
   const words = $('#mine').value.toLowerCase().match(/[a-z]{3,}/g) ?? [];

@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title and one line: anything older is deleted every night
 2. One question, “Keep my data for”, with four cards: 3 months, 18 months, 3 years, until I delete it. Each says in one line what it means
-3. “What that does to today’s data”: a row per kind with its name, “203 of 487 entries deleted”, small bars per month over three years, and a select to choose differently for this kind
+3. “What that does to today’s data”: a row per kind with its name, “203 of 487 entries will go”, small bars per month over three years, and a select to choose differently for this kind
 4. In the bars, what stays is dark and what goes is pale red with an outline
 5. Rows that cannot be changed, with a lock and the reason
 6. The button with the total, “Save and delete 243 items”, and beside it when it happens and a link to get a copy first

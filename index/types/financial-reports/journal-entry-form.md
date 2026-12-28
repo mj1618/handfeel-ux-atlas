@@ -4,7 +4,7 @@
 Lines with debit and credit that must come out equal; what is missing is always shown.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accountants who book month end entries, corrections, depreciation and payments in advance
 - Avoid when: There is a bill, invoice or bank line for it: use that screen, and nobody has to know debit from credit
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Set the date and write what it is for
 2. Type a part of an account name or its number, Enter, then a note and a sum on one side
 3. A new empty line appears as soon as the last one is used
-4. The bar says "120.00 left to place in credit". Press "Put it in the last line", then choose the account
+4. The bar says "120.00 left to place in credit". Press "Fill it in", which puts it in the line that waits for it, then choose the account if it is missing
 5. When both sides are equal the bar says so
 6. Post entry. The page turns into the posted entry
 
@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The missing sum is worked out when a cell is left, not with each digit. An empty line shows it in grey on the side where it belongs; Enter there takes it
 - Sums can be written: 1200/12 becomes 100.00
 - Rows pasted from a spreadsheet (account, note, debit, credit) become lines. Accounts that are not found stay empty and are counted in the message
-- Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one
+- Post is never greyed out. When something is missing, the message stands at the field and the focus goes to the first one. When the sides differ, the bar turns red: "Not posted. 120.00 is missing in credit"
 - A date in a closed month is refused at once, with a button for the first open day
 - Reverse it: the same entry with swapped sides, by default on the first of the next month
 - Repeat it: every month or three months on the last day, a number of times or until stopped. The next two days are written out
@@ -95,3 +95,12 @@ One block per line: account, then debit and credit side by side, then the note. 
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md): One account at a time: every entry in date order, with the balance after it.
+
+## Tested by agents, not by people
+
+- Feel: Strict but fair: it says what is missing and on which side. Still a form for people who know their accounts.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2 of 7
+- Easy: The missing sum goes in with one press; Reverse it stands on the form with the date already right; Net profit before and after shows whether the sides were swapped
+- Hard: Typing unp and Enter chose Unpaid invoices, not Unpaid bills: the first hit is taken; Which side is debit has to be known; On a phone an entry with five lines is a long scroll
+- Still open: Accounts with names alike are easy to mix up when Enter takes the first hit; Nothing on the form explains debit and credit
+- Verdict: ship-with-caveats

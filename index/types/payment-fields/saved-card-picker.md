@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel.
-- Avoid when: People pay as guests, or share one sign-in with others.
+- Avoid when: People pay as guests, or share one sign-in with others. Take billing-pages/cards-on-file when people look after their cards and nothing is paid now; this one when they are about to pay.
 - Gains: One press for most people; Expired cards are repaired with a date and a code, not sixteen digits; Shows clearly which card will be charged
 - Costs: Needs an account and consent to keep cards; Similar cards are told apart by four digits only; Old cards pile up unless they are easy to remove
 - Seen in: Stripe

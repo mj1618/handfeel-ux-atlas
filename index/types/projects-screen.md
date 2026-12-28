@@ -3,13 +3,13 @@
 
 See what the team is doing, find your part, and move it on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: project page, project management screen, team workspace, sprint board, task board page, my work page, daily planner, gantt page, resource planning, capacity planning, client report, project dashboard.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If a team needs one shared page for its work: **Team board with task panel** (`team-board-with-task-panel`). It shows what is in hand and what is stuck, and the open task sits beside it. Build this first.
+- If a team needs one shared page for its work: **Team board with task panel** (`team-board-with-task-panel`). It did all five test goals: what is stuck, my part, done, a new date and a new person. Build this first.
 - If people get tasks from several projects: **My tasks with calendar** (`my-tasks-with-calendar`). It puts all their work next to their meetings and says whether the day is long enough.
 - If tasks wait for each other and a date is promised: **Project timeline with dependencies** (`project-timeline-with-dependencies`). It shows what a late task does to the end date before anything is saved.
 - If somebody hands out work to three or more people: **Team workload by week** (`team-workload-by-week`). It compares planned hours with the hours each person has, and names who has room.
@@ -19,37 +19,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Made for | You see at once | Who has too much | A date in danger | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Team board with task panel | The whole team, every day | Tasks by status, one open | Only by filtering per person | Late and stuck are marked | One status, task full screen | High: drag, panel, comments |
-| My tasks with calendar | One person, every morning | My day: work against free time | Only yourself | Only for your own tasks | Tasks or calendar | High: needs calendar access |
+| Team board with task panel | The whole team, every day | Tasks by status, one open | No hours, only tasks per person | Warns task by task, not the launch | One status, task full screen | High: drag, panel, comments |
+| My tasks with calendar | One person, every morning | My day: work against free time | Only yourself | Names who waits, not the launch | Tasks or calendar | High: needs calendar access |
 | Project timeline with dependencies | The lead, weekly or when late | What waits for what | No | Best: new end date before saving | A list by week | Highest: dates, links, drag |
-| Team workload by week | Whoever hands out work | Hours planned against hours free | Best: hours, and who can help | Only work planned after its date | One week at a time | Medium: needs hours per task |
+| Team workload by week | Whoever hands out work | Hours planned against hours free | Best: hours, and who can help | Names the next task, no end date | One week at a time | Medium: needs hours per task |
 | Client status report | Clients, boards, managers | One answer, then their part | Left out on purpose | Said in words, with the reason | The same page, one column | Low, plus a page to write it |
 
 ## Options
 
 ### 1. Team board with task panel (`team-board-with-task-panel`)
 
-Tasks as cards in status columns; the one you press opens beside the board. Best for: Teams of 3 to 20 who share one project and look at it every day. Avoid when: You work alone, or the order and the dates of tasks matter more than their status.
+Tasks as cards in status columns; the one you press opens beside the board. Best for: Teams of 3 to 20 who share one project and look at it every day. Avoid when: You work alone, or the order and the dates of tasks matter more than their status. In the test: Familiar at once. The open task beside the board answers most questions without leaving it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-board-with-task-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-board-with-task-panel.html)
 
 ### 2. My tasks with calendar (`my-tasks-with-calendar`)
 
-Your tasks from every project, next to today’s calendar, with the free hours added up. Best for: People who get tasks from several projects and have meetings in between. Avoid when: A lead wants to see the team, or nobody writes down how long a task takes.
+Your tasks from every project, next to today’s calendar, with the free hours added up. Best for: People who get tasks from several projects and have meetings in between. Avoid when: A lead wants to see the team, or nobody writes down how long a task takes. In the test: Calm. The day is laid out on opening, and one sentence says whether it fits.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/my-tasks-with-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/my-tasks-with-calendar.html)
 
 ### 3. Project timeline with dependencies (`project-timeline-with-dependencies`)
 
-Tasks as bars on a calendar; move one and see what else moves before you save. Best for: Leads with a promised date and tasks that wait for each other: websites, events, building, launches. Avoid when: Work comes in small pieces without an order, or nobody keeps the dates up to date.
+Tasks as bars on a calendar; move one and see what else moves before you save. Best for: Leads with a promised date and tasks that wait for each other: websites, events, building, launches. Avoid when: Work comes in small pieces without an order, or nobody keeps the dates up to date. In the test: Dense, but it is the only one that says what a late task costs before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/project-timeline-with-dependencies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/project-timeline-with-dependencies.html)
 
 ### 4. Team workload by week (`team-workload-by-week`)
 
-People down, weeks across: planned hours against the hours each person has. Best for: Studios, agencies and departments where one person hands out work across projects. Avoid when: Fewer than three people, or tasks have no hours and nobody wants to guess them.
+People down, weeks across: planned hours against the hours each person has. Best for: Studios, agencies and departments where one person hands out work across projects. Avoid when: Fewer than three people, or tasks have no hours and nobody wants to guess them. In the test: It finds the problem and offers the way out in the same line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/team-workload-by-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/team-workload-by-week.html)
 
 ### 5. Client status report (`client-status-report`)
 
-One page behind a link: how it goes, what the client must do, and what comes next. Best for: Clients, boards and managers who look in every week or two and owe you answers. Avoid when: For the team itself, or when the client works in the project every day.
+One page behind a link: how it goes, what the client must do, and what comes next. Best for: Clients, boards and managers who look in every week or two and owe you answers. Avoid when: For the team itself, or when the client works in the project every day. In the test: Reads like a good letter: the answer, the reason, then what they need from you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/client-status-report.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/client-status-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/previews/client-status-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/projects-screen/client-status-report.html)
 
 ## Pitfalls
@@ -64,6 +64,31 @@ One page behind a link: how it goes, what the client must do, and what comes nex
 - Drag as the only way to move a task. It needs a menu and keys too.
 - Inner notes, hours or names in what the client can open.
 - “You have no tasks” when the list has failed to load.
+
+## Test results
+
+agent-driven browser session, same goals on every option. The numbers are from the final version, after the fixes below, so the way was already known. A drag counts as one press. On the client report the goals were tried as the client., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One shared page for a team: **Team board with task panel**. All five goals were done here, at both widths, in a form people know.
+- Best for One person's day: **My tasks with calendar**. What to do first took no press, finishing took one.
+- Best for A date that slips: **Project timeline with dependencies**. One drag showed the new launch date and every task that moves, before saving.
+- Best for Handing out work: **Team workload by week**. One press moved the task to a person with room, with the hours shown.
+- Best for People outside the team: **Client status report**. The headline answered whether it is on time, and one press answered the request.
+
+Goals:
+1. What is holding everyone up, and who can end that?
+2. I am Mei. What should I get on with first?
+3. My piece is finished. Get it off my plate
+4. Hard: a piece cannot be ready by its day. Push it back and find out what else that hits
+5. One colleague is drowning. Pass a piece of hers to a colleague
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Team board with task panel | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 3.2 | 5/5 | 5.2 | 0 |
+| My tasks with calendar | 3/5 | 1.2 | 4/5 | 4.6 | 3/5 | 1.2 | 4/5 | 4.6 | 0 |
+| Project timeline with dependencies | 5/5 | 1.4 | 5/5 | 5.4 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
+| Team workload by week | 3/5 | 0.8 | 3/5 | 3.8 | 3/5 | 1.2 | 3/5 | 3.8 | 0 |
+| Client status report | 4/5 | 0.6 | 4/5 | 5.4 | 4/5 | 0.6 | 4/5 | 5.4 | 0 |
 
 ## Often used with it
 

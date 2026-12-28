@@ -44,14 +44,14 @@
     { id: 'tips', short: 'Product suggestions', ask: 'What may we use for your product suggestions?', text: 'Suggestions show on the home page and beside your basket.', opts: [['all', 'My orders and what I look at', 'Example: you looked at sleep masks, so we show you more of them.'], ['orders', 'Only my orders', 'Example: you buy vitamin D, so we remind you when it runs low.'], ['none', 'Nothing', 'You see our best sellers, the same as everybody.']] },
     { id: 'mail', short: 'Emails', ask: 'Which emails do you want?', text: 'They go to olivia.bennett@example.com.', opts: [['need', 'Only about my orders and prescriptions', 'Ready to collect, sent, paid back.'], ['offers', 'Those, and offers', 'About two more emails a month.']] },
     { id: 'keep', short: 'Searches and products viewed', ask: 'How long should we keep what you search for and look at?', text: 'We have 487 entries, back to December 2023.', opts: [['3', '3 months', '441 older entries are deleted tonight.'], ['18', '18 months', '203 older entries are deleted tonight.'], ['36', '3 years', 'Nothing is deleted today.']] },
-    { id: 'who', short: 'Who else can see your data', ask: 'Who else may see your prescriptions?', text: 'You gave them access. You can stop it here.', list: [['steady', 'Dose Diary', 'App, connected on 4 November 2024', 'It has not read anything for 14 months', 'mobile'], ['daniel', 'Daniel Bennett', 'Your partner. Last collected for you on 12 December', '', 'DB']] },
+    { id: 'who', short: 'Who else can see your data', ask: 'Who else may see your prescriptions?', text: 'You gave them access. You can stop it here.', list: [['steady', 'Steady Health', 'App, connected on 4 November. Reads new prescriptions every night', '', 'mobile'], ['dose', 'Dose Diary', 'App, connected on 18 September 2024', 'It has not read anything for 14 months', 'mobile'], ['daniel', 'Daniel Bennett', 'Your partner. Last collected for you on 12 December', '', 'DB']] },
   ];
-  const START = { tips: 'all', mail: 'need', keep: '36', who: { steady: 'keep', daniel: 'keep' } }, clone = (o) => JSON.parse(JSON.stringify(o));
+  const START = { tips: 'all', mail: 'need', keep: '36', who: { steady: 'keep', dose: 'keep', daniel: 'keep' } }, clone = (o) => JSON.parse(JSON.stringify(o));
   let saved = clone(START), now = clone(START), step = 0, from = '', fail = ui.state === 'error';
   if (ui.state === 'who') { step = 3; now.tips = saved.tips = 'orders'; }
   if (ui.state === 'finished' || ui.state === 'nothing-changed') step = 4;
-  if (ui.state === 'finished') { saved = { tips: 'orders', mail: 'need', keep: '18', who: { steady: 'stop', daniel: 'keep' } }; now = clone(saved); }
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), words = (q) => q.opts ? q.opts.find((o) => o[0] === saved[q.id])[1] : q.list.map(([k, n]) => `${n}: ${saved.who[k] === 'keep' ? 'may see it' : 'stopped'}`).join('. ');
+  if (ui.state === 'finished') { saved = { tips: 'orders', mail: 'need', keep: '18', who: { steady: 'keep', dose: 'stop', daniel: 'keep' } }; now = clone(saved); }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), words = (q) => q.opts ? q.opts.find((o) => o[0] === saved[q.id])[1] : [['keep', 'May see it: '], ['stop', 'Stopped: ']].map(([w, t]) => [t, q.list.filter(([k]) => saved.who[k] === w).map((x) => x[1]).join(', ')]).filter((x) => x[1]).map((x) => x.join('')).join('. ');
   function label() { const q = Q[step], ch = !same(now[q.id], saved[q.id]); $('.go span').textContent = ch ? (from ? 'Save' : step === 3 ? 'Save and finish' : 'Save and go on') : from ? 'Keep as it is' : step === 3 ? 'Keep and finish' : 'Keep and go on'; }
   function draw(focus = true) {
     const v = id('view');

@@ -4,7 +4,7 @@
 One very large sentence, a line under it and one button. No picture at all.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Offers one sentence can explain, new products without good pictures, many languages, slow connections
 - Avoid when: People must see it to believe or understand it: places, goods, visual tools
@@ -80,3 +80,11 @@ Same order, left-aligned. 42 px headline, or 31 px with a very long word. The bu
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - Alternative to [CTA banner](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
 - Alternative to [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md): Asks what brings you here; your choice changes the headline, facts and button.
+
+## Tested by agents, not by people
+
+- Feel: The quickest to take in. One look gives the thing, the size, the price and the button.
+- Reached 10 of 10 goals, 0.5 presses on average, ease 5.8 of 7
+- Easy: What, for whom, how much and the way on are all on the first phone screen; A long headline and a German page both hold up
+- Hard: Nothing personal: a total or a special case means leaving the hero
+- Verdict: ship

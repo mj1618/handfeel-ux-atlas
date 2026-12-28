@@ -43,12 +43,12 @@ Choose card, wallet, bank or invoice; only the chosen one opens. Best for: Two t
 
 ### 3. Saved cards with new card option (`saved-card-picker`)
 
-Pick a card you used before, renew its date, or add a new one. Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel. Avoid when: People pay as guests, or share one sign-in with others. In the test: One press and done. The best way out of a refusal, because another card is already there.
+Pick a card you used before, renew its date, or add a new one. Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel. Avoid when: People pay as guests, or share one sign-in with others. Take billing-pages/cards-on-file when people look after their cards and nothing is paid now; this one when they are about to pay. In the test: One press and done. The best way out of a refusal, because another card is already there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/saved-card-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/saved-card-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/saved-card-picker.html)
 
 ### 4. Wallet buttons above a card form (`wallet-buttons-first`)
 
-Press a wallet button and approve, or fill in the card form below it. Best for: Phones, first-time buyers and one-off payments, where typing a card loses people. Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card. In the test: Fast and reassuring: the wallet repeats who, how much and what today costs before the yes.
+Press a wallet button and approve, or fill in the card form below it. Best for: Phones, first-time buyers and one-off payments, where typing a card loses people. Avoid when: You offer many ways to pay: a list is calmer. Or business buyers who pay with a company card. Take checkouts/express-wallet-checkout when the wallet must also fill in name and address for a delivery; this one when only the payment is left. In the test: Fast and reassuring: the wallet repeats who, how much and what today costs before the yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/wallet-buttons-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/wallet-buttons-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/previews/wallet-buttons-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/payment-fields/wallet-buttons-first.html)
 
 ### 5. Bank account and direct debit (`bank-account-mandate`)

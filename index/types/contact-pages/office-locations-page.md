@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Shops, branches and clinics that people visit
-- Avoid when: Everything happens online, or there is one address
+- Avoid when: Everything happens online, or there is one address. Take maps/list-with-map when there are many places, or people filter them; this one when a few branches belong on the contact page
 - Gains: Which one, how far and open now are answered in one look; Hours for every place, holidays included, without a further page; Tells people when the nearest place is closed and which one is open
 - Costs: Hours of every place have to be kept true; Long page once there are more than about six places; People who only want to write have to go further down
 - Seen in: Banks and retail chains (tested by Nielsen Norman Group)
